@@ -246,6 +246,13 @@ removed.
 session constructor). It is an input of about 300 exact units, so any further
 edit of `src/AnimationVmId.hpp` needs `--file src/AnimationVmId.hpp`.
 
+The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
+`enqueue-menu-music-fade`. A separate float branch result preserves block
+order and parameter-slot rounding before FTOL. Its shared-source consumers
+are the six menu/clearing units; replay with
+`--file src/MenuPracticeStageSupport.cpp`. See
+[MENU_PRACTICE_STAGE](MENU_PRACTICE_STAGE.md#exact-music-fade-helper).
+
 ## Near frontiers (small, concrete gaps)
 
 | Unit | Gap |
@@ -276,7 +283,9 @@ did not change it for the pause update.
   initialization, update/draw, destruction and singleton deletion are exact.
 - The bullet update/draw callbacks and game.cpp's scene initializer at
   0x41F8F0 (1,292 bytes). Game creation/deletion and worker startup are exact;
-  the full scene-cleanup source has a maintained frontier.
+  the full scene-cleanup source is at1,201/1,203 bytes. Its transition-ID
+  reference keeps the slot address in ESI; delete copies, player destructor
+  ABI and the positioned factory hidden-result order remain open.
 - `ChangeSecondaryAnimationScript` (0x456770) has the body of the exact
   `ChangeSecondaryDialogueSprite` once its id parameter is a
   `const AnimationVmId &`.

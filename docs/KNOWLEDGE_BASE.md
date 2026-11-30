@@ -2518,3 +2518,16 @@ its range guard, and an Ascii member getter keeps the free getter's register
 choices. All five experiments were reverted; details and evidence are in
 [RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md) and
 [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
+
+## Float branch results preserve music-fade rounding and block order
+
+For the 80-byte music-fade helper at0x42A270, VC9 RTM `/GL` reproduces the
+target when three branches assign a separate float result, then write it
+back to the duration parameter before integer conversion. Reading the scale
+global directly removes the old copied-local spill. A flat conditional changes
+the comparison; nested conditionals recover 80 bytes but reorder the unscaled
+block. An inline early-return helper instead removes the target's float
+store/reload. The branch-result local recovers all 28 instructions and five
+address fields with zero strict differences. See
+[MENU_PRACTICE_STAGE](MENU_PRACTICE_STAGE.md#exact-music-fade-helper) for evidence
+and the affected cold replay.

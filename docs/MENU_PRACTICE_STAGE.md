@@ -2,8 +2,8 @@
 
 `src/MenuPracticeStage.cpp` reconstructs the complete page08 state machine.
 `src/MenuPracticeStageSupport.cpp` supplies its transition overlay and music-fade
-operations. This work adds complete source coverage and compiler context for
-large menu owners; it does not add accepted exact units or a runnable game.
+operations. The 80-byte music-fade helper is exact in its own small linked
+context; the page and transition overlay remain frontiers.
 
 ## Reviewed ownership
 
@@ -81,7 +81,7 @@ Complete PE/MAP/PDB contributions and every address field are compared; no
 prefix is cropped and no internal branch layout is normalized. Unresolved
 callee/data anchors keep this executable diagnostic rather than runnable.
 
-Current complete candidates in this broader context:
+Historical complete candidates in this broader context (before the fade fix):
 
 | Function | Native bytes | Source bytes | Full differences | Candidate fields |
 | --- | ---: | ---: | ---: | ---: |
@@ -116,5 +116,26 @@ Player-data now contains its formerly missing169th field, but the complete page
 changes2472/2273 to2488/2319 in the more complete caller graph; that larger owner
 remains open. Music stays2680/2416, and record formatting stays715/676.
 
-The public page08 and player-data recipes use48 supports and independently
-reproduced these results. No canonical exact dependency changed.
+The public page08 and player-data recipes used48 supports and independently
+reproduced those historical results.
+
+## Exact music-fade helper
+
+`enqueue-menu-music-fade` reproduces all 80 bytes and five address fields of
+0x42A270 in a cold VC9 RTM `/GL` context with the real sound queue body and
+a generic queue caller. A separate `adjusted` float local, assigned by the
+zero-scale, above-one and division branches, restores the target block order.
+Writing it back to the duration parameter preserves the shared float rounding
+before `__ftol2_sse`. A copied scale local had introduced a stack spill; flat
+conditional expressions changed the comparison or branch placement, and an
+inline early-return helper removed a required rounding store/reload.
+
+The complete strict comparison reports zero differences, with fields for the
+scale, FTOL, empty text, queue root and queue call. The extent review finds
+six direct incoming calls, no foreign interior entry or owned table, and the
+next owner immediately at0x42A2C0. Evidence:
+`.analysis/menu-transition-audio-extents-20261130.txt`,
+`.analysis/menu-transition-audio-adjusted-local-strict-20261130.json` and
+`.analysis/menu-transition-audio-affected-cold-replay-20261130.log`.
+The affected replay covers this new unit and the six existing exact consumers
+of `MenuPracticeStageSupport.cpp`, grouped into five compilation contexts.

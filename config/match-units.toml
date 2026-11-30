@@ -16208,3 +16208,23 @@ symbol = "?ReadRuntimeSpellGameMode@@YGHPBUGameInf@@@Z"
 target_address = 0x0040CF90
 size = 4
 linkages = []
+
+[units.enqueue-menu-music-fade]
+artifact_kind = "linked-pe"
+source = "src/MenuPracticeStageSupport.cpp"
+inputs = []
+support_sources = ["probes/menu-transition-audio-context.cpp", "src/SoundQueue.cpp"]
+output_dir = "build/match-linked/MenuTransitionAudio"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuTransitionAudioProbe@20"
+functions = ["EnqueueMenuMusicFade"]
+symbol = "?EnqueueMenuMusicFade@@YGHM@Z"
+target_address = 0x0042A270
+size = 80
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 52, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 60, type = "DIR32", symbol = "??_C@_00CNPNBAHC@?$AA@", target = 0x0049425D },
+  { offset = 65, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80 },
+  { offset = 70, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x0044A9C0 },
+]
