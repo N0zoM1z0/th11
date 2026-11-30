@@ -157,6 +157,16 @@ ordering. The nine-byte range guard, EDI versus native EBX and other register
 choices remain. Keep the generic lives-display probe call; removing it
 specializes that callee and shrinks the life award to66 bytes. See
 [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
+`RuntimeHudScore.cpp` supplies the complete271-byte displayed-score updater
+at41EF00: 18 fields, 23 strict byte differences, tied to notification EBX/EDI
+allocation. See [RUNTIME_HUD_SCORE](RUNTIME_HUD_SCORE.md).
+`SecondarySpellStageFinish.cpp` now calls the real kind0/1 notifications and
+uses typed90-byte records with independent index reads. It emits335 bytes
+instead of305, but its save/cached-one allocation still differs; all18 fields
+are bound. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
+`RuntimeSpellAccessors.cpp` adds eleven exact inventory gaps (99 bytes),
+covering spell/Ascii/replay/GameInf fields in one six-second cold context.
+See [RUNTIME_SPELL_ACCESSORS](RUNTIME_SPELL_ACCESSORS.md).
 `RuntimeGameStageBonus.cpp` now has all six stage-clear/chain-control helpers
 exact (414 bytes). The200-byte start uses the game-state root for stage,
 lives and score; this recovers both delayed stores. Its eight fields and the

@@ -3,24 +3,46 @@
 #include "SecondaryPattern.hpp"
 #include "MeshEffects.hpp"
 
-// The original score-feedback renderer at 0x41F010 owns its separate
-// jump dispatch and VM effects. We retain it as a real external callee
-// rather than folding it into the stage lifecycle.
-void __stdcall PublishSecondarySpellScoreEffect(int points);
+#include "RuntimeGameRewards.hpp"
+#include "SecondaryGameplay.hpp"
 
 struct SpellRecordStatusView;
 extern SpellRecordStatusView *g_StageSpellRecordStatus; // 0x4A8EB8
 extern unsigned char *g_StageSpellRecordData;           // 0x4A8EBC
-extern int g_SecondaryActorScore;
-extern int g_MeshEffectSelection0, g_MeshEffectSelection1;
 
 namespace
 {
-__forceinline void IncrementCompletionRecord(unsigned char *record)
+struct CompletionRecordView
 {
-    int &successful = *reinterpret_cast<int *>(record + 0x80);
-    if (successful < 99999)
-        ++successful;
+    unsigned char unknown000[0x80];
+    int successful;
+    unsigned char unknown084[0x90 - 0x84];
+};
+
+typedef char CompletionRecordSize[(sizeof(CompletionRecordView) == 0x90) ? 1 : -1];
+
+struct SpellFinishGameValues
+{
+    int unknown000, score;
+    unsigned char unknown008[0x30 - 8];
+    int character, shot;
+};
+
+__forceinline SpellFinishGameValues &Values()
+{
+    return *reinterpret_cast<SpellFinishGameValues *>(&g_SecondaryHostSelectionState);
+}
+
+__forceinline void IncrementCompletionRecord(CompletionRecordView *record)
+{
+    if (record->successful < 99999)
+        ++record->successful;
+}
+
+__forceinline void ReleaseStagePositionAnimation(unsigned int *id)
+{
+    ReleaseSecondaryAnimation(AnimationVmId(*id));
+    *id = 0;
 }
 }
 
@@ -42,40 +64,36 @@ void __stdcall FinishSecondarySpellStage()
 
     // Native clears both active and pending effect bits before the release.
     stage->flags &= ~0x21u;
-    ReleaseSecondaryAnimation(AnimationVmId(stage->positionVmId));
-    stage->positionVmId = 0;
+    ReleaseStagePositionAnimation(&stage->positionVmId);
 
     if (stage->flags & 2u)
     {
         const int bonus = stage->score / 10;
-        g_SecondaryActorScore = static_cast<int>(
-            static_cast<unsigned int>(g_SecondaryActorScore) +
+        Values().score = static_cast<int>(
+            static_cast<unsigned int>(Values().score) +
             static_cast<unsigned int>(bonus));
-        if (g_SecondaryActorScore >= 1000000000)
-            g_SecondaryActorScore = 999999999;
-        PublishSecondarySpellScoreEffect(stage->score);
+        if (Values().score >= 1000000000)
+            Values().score = 999999999;
+        ShowRuntimeGameReward(g_SecondaryActorHud, 0, stage->score);
 
         unsigned char *recordData = g_StageSpellRecordData;
         const unsigned char *status =
             reinterpret_cast<const unsigned char *>(g_StageSpellRecordStatus);
         if (*reinterpret_cast<const int *>(status + 0x10) != 1)
         {
-            const unsigned int spellOffset =
-                static_cast<unsigned int>(stage->spellIndex) * 0x90u;
-            const int characterMode =
-                g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1;
-            unsigned char *first = recordData +
-                static_cast<unsigned int>(characterMode) * 0x68d4u +
-                spellOffset + 0x66c;
-            IncrementCompletionRecord(first);
+            const int category = Values().character * 3 + Values().shot;
+            CompletionRecordView *first = reinterpret_cast<CompletionRecordView *>(
+                recordData + static_cast<unsigned int>(category) * 0x68d4u + 0x66c);
+            IncrementCompletionRecord(first + stage->spellIndex);
 
-            unsigned char *second = recordData + spellOffset + 0x27b64;
-            IncrementCompletionRecord(second);
+            CompletionRecordView *second = reinterpret_cast<CompletionRecordView *>(
+                recordData + 0x27b64);
+            IncrementCompletionRecord(second + stage->spellIndex);
         }
         QueueMeshEffectSound(0x2d);
     }
     else
     {
-        PublishSecondarySpellScoreEffect(0);
+        ShowRuntimeGameReward(g_SecondaryActorHud, 1, 0);
     }
 }

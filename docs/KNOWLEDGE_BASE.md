@@ -2448,3 +2448,26 @@ that callee and shrinks the life award to 66 bytes, so retain it. A member
 owner also leaves the reward receiver in EDI. See
 [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md) for the full candidate/target
 extent evidence and the unaffected fragment award's cold proof.
+
+## Spell completion needs two index reads and typed completion records
+
+For TH11 1.00a's 0x40CD60 owner under VC9 RTM /O2 /Ob1 /EHsc /GL, the second
+completion counter uses a fresh stage+0x8DC index after the first record
+write. A shared offset snapshot suppresses this native reload. Root-based
+game fields, a 0x90-byte record with its counter at +0x80, independent index
+reads and a pointer-based positioned-ID release recover the complete335-byte
+candidate and the native record/clear sequences; the first real-notification
+candidate was305 bytes. Its receiver/save and cached-one allocation remain
+open. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
+
+The adjacent eleven accessor gaps all reproduce their complete99 bytes and
+seven fields in one cold context. They reuse existing Ascii, replay, VM and
+GameInf views; the raw table getter reads owner+0xB4+index*0x24 without an
+inferred capacity. See [RUNTIME_SPELL_ACCESSORS](RUNTIME_SPELL_ACCESSORS.md).
+
+The newly reconstructed271-byte HUD score updater has only23 strict byte
+differences across18 fields in its small context. Linking all visible
+notification callers without a generic receiver specialized that receiver to
+the HUD singleton; passing the updater's cached pointer instead retained the
+parameter but changed its register placement. Keep the generic notification
+probe for now. See [RUNTIME_HUD_SCORE](RUNTIME_HUD_SCORE.md).

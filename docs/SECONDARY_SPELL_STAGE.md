@@ -298,13 +298,30 @@ and the generic record at
 The success path queues sound 0x2D; the failure path calls the
 score-feedback owner with zero without incrementing either record.
 
-The original target's complete contiguous 335 code bytes, one
-incoming caller, four actual callees, returns and neighboring
-alignment were checked independently. The 41F010 feedback routine
-is its own code owner with a native jump dispatch; this source
-does not replace it with fake bytecode. The pinned VC9 TU compiles.
-Private register allocation and strict full-span equivalence are
-not yet established, so this is source coverage rather than exact.
+The source now calls the real `ShowRuntimeGameReward` owner: success uses
+kind zero and the unscaled score; failure uses kind one and zero. This
+replaces the old one-argument placeholder, which could not express the two
+notification types or the HUD receiver.
+
+The maintained /O2 /Ob1 /EHsc /GL context emits a complete 335-byte owner.
+Root-based score/selection fields, a typed 0x90-byte completion record,
+independent spell-index reads and a pointer-based positioned-VM release
+restore the native record and clear sequences. The first candidate had
+cached one spell offset across both counter writes and emitted 305 bytes.
+Keep the independent index reads: the target reloads the stage index after
+the first record write. Moving the record-table local below category
+calculation worsens register allocation and was reverted.
+
+Full strict replay covers all 18 address fields and finds 318 byte
+differences; the missing entry save and different cached-one allocation
+shift most of the body. The notification receiver/save choice and table-load
+position remain open. Direct Ghidra reviewed all 335 bytes, the sole caller
+at 0x415C24, four actual callees, returns and the following CC byte. Evidence:
+`.analysis/secondary-spell-stage-finish-review-20261130.txt`,
+`.analysis/runtime-reward-callers-extents-20261130.txt`,
+`.analysis/secondary-spell-stage-finish-final-diff-20261130.txt`,
+`.analysis/secondary-spell-stage-finish-strict-20261130.json` and
+`.analysis/runtime-reward-callers-final-build-20261130.log`.
 
 ## Owning stage spell registration and callback pair
 
