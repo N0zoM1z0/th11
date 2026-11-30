@@ -2308,6 +2308,18 @@ one context; the local-static screen-position helper stays a frontier because
 its object and guard lack public MAP identities. See
 [RUNTIME_GAME_HELPERS](RUNTIME_GAME_HELPERS.md).
 
+## Reward notification's eleven-byte inventory prefix owns a seven-way switch
+
+The owner at0x41F010 extends through0x41F2A7:634 bytes code, two alignment
+bytes and seven table words at0x41F28C. Its five incoming calls use EBX HUD,
+EAX kind and one stack value; case five goes directly to the shared RET4
+epilogue. The complete source emits664 bytes but retains a range guard and
+EDI receiver. That receiver difference accounts for two missing save/restore
+bytes in both life and power awards. Moving the kind parameter first changes
+neither allocation nor sizes; it was reverted. Life-fragment collection is
+independently linked exact at77 bytes with ten fields. See
+[RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

@@ -987,3 +987,7 @@ ClearRuntimeGameDrawCounters,0x00420B50,function
 AdvanceRuntimeGameClock,0x00420B70,function
 SetRuntimeGameProgramFilename,0x00420900,function
 RuntimeGameScreenPosition,0x004208B0,function
+ShowRuntimeGameReward,0x0041F010,function
+AddRuntimeGameLife,0x00420950,function
+AddRuntimeGameLifeFragment,0x004209B0,function
+AddRuntimeGamePower,0x00420A00,function

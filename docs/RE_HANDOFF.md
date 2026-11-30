@@ -135,6 +135,13 @@ filename replacement. The chain callback needs an address-taking producer
 to retain ECX. The69-byte local-static position conversion is source-present
 but its object/guard MAP identities remain unresolved. See
 [RUNTIME_GAME_HELPERS](RUNTIME_GAME_HELPERS.md).
+`RuntimeGameRewards.cpp` adds exact life-fragment collection (77 bytes) and
+complete notification/life/power frontiers (664/82/96 versus664/84/98).
+Notification at0x41F010 was an11-byte inventory prefix: its full owner includes
+634 bytes code, two alignment bytes and a seven-entry table. Its EDI receiver
+versus native EBX explains both smaller reward helpers' save differences;
+the dispatch range guard and digit scheduling also remain. See
+[RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
 The 1,203-byte scene cleanup at0x41FE10 now has complete source in
 `RuntimeGameCleanup.cpp` (1,211 bytes). Transition block merging, extra delete
 pointer copies, player-storage ABI and small register choices remain; real

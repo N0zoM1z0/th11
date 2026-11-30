@@ -986,3 +986,7 @@ ClearRuntimeGameDrawCounters
 AdvanceRuntimeGameClock
 SetRuntimeGameProgramFilename
 RuntimeGameScreenPosition
+ShowRuntimeGameReward
+AddRuntimeGameLife
+AddRuntimeGameLifeFragment
+AddRuntimeGamePower
