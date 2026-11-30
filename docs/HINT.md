@@ -13,6 +13,9 @@ before the callback store) and `FreeHintLists` (0x421210, EAX this).
 The separate singleton deletion at0x4212E0 is now exact too (28 bytes).
 The complete 2,470-byte save at 0x422650 is also exact, including both final
 lookup-success tails; see [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
+Two neighbouring inventory gaps are also exact in `HintRuntime.cpp`: positive
+remaining-count decrement (39 bytes) and timeline-frame selection (20 bytes).
+See [HINT_RUNTIME](HINT_RUNTIME.md).
 Lifetime source and its two larger frontiers are in
 [HINT_LIFETIME](HINT_LIFETIME.md).
 

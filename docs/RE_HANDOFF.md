@@ -254,6 +254,11 @@ singleton deletion pass two affected cold contexts. The 362-byte destructor's
 early restores and 69/73-byte factory gap remain open. See
 [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
 
+`HintRuntime.cpp` adds two exact neighbouring inventory gaps (39/20 bytes):
+positive remaining-count decrement and selection of the primary/secondary
+frame. Their four fields pass one small cold context; existing shared Hint
+headers are unchanged. See [HINT_RUNTIME](HINT_RUNTIME.md).
+
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block
 order and parameter-slot rounding before FTOL. Its shared-source consumers

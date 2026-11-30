@@ -2555,3 +2555,13 @@ and End both pass an unused stage vararg; negative Remain skips formatting
 but still writes the previous Tips text. These observed details are retained.
 The Hint destructor's early restores and the factory's missing stack slot stay
 open with this exact save producer. See [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
+
+## Hint counters preserve nonpositive values and choose one of two clocks
+
+The 39-byte ECX-receiver helper at 0x423000 selects list 8+stage, captures the
+next node, and decrements record+0x70 only when positive. Zero and negative
+values remain untouched. The 20-byte helper at 0x423050 chooses state+0x58
+when selection+0x50 is nonzero and state+0x54 otherwise. A result local with
+conditional replacement retains its native load/branch order. Both previously
+unlisted bodies and all four fields cold-replay exactly under VC9 RTM `/GL`.
+See [HINT_RUNTIME](HINT_RUNTIME.md) for ownership and boundary evidence.

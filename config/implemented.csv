@@ -1039,3 +1039,5 @@ ReadRuntimeSpellTableValue
 RuntimeSpellReplayStage
 ReadRuntimeSpellGameMode
 SaveRuntimeHintLists
+HintRuntimeView::DecrementCurrentStageCounts
+ReadHintTimelineFrame

@@ -1040,3 +1040,5 @@ ReadRuntimeSpellTableValue,0x0040CF70,function
 RuntimeSpellReplayStage,0x0040CF80,function
 ReadRuntimeSpellGameMode,0x0040CF90,function
 SaveRuntimeHintLists,0x00422650,function
+HintRuntimeView::DecrementCurrentStageCounts,0x00423000,function
+ReadHintTimelineFrame,0x00423050,function
