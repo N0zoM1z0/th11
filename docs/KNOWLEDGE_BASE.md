@@ -1954,3 +1954,17 @@ EH-static handler address. Handler code has no separate exact claim.
 Creation still needs the ThreadInf member constructor inlined: `/Ob1` gives
 102/117 bytes, while `/Ob2` puts the complete HUD constructor out of line
 and gives 70 bytes. See [FRONT](FRONT.md).
+
+## Runtime render-target callbacks clear a viewport rectangle
+
+TH11 v1.00a's draw callbacks at 0x429220/0x4292B0 (priorities 11/35) select
+secondary/primary offscreen surfaces. Both require the primary surface,
+flush pending render batches and clear color plus depth. The four runtime
+words at +0x500 are x, y, width and height: the callbacks construct right and
+bottom by addition. Color is at +0x9C0, depth is 1 and stencil is 0.
+
+A normal `D3DRECT` aggregate in an inline helper reproduces both complete
+141-byte public owners with VC9 RTM `/O2 /Ob1 /EHsc /GL`, using a small real
+FlushRenderBatch producer. All 11 address fields per owner are replayed;
+the COM virtual calls add no relocated fields. See
+[RUNTIME_RENDER_TARGETS](RUNTIME_RENDER_TARGETS.md) for target review and units.

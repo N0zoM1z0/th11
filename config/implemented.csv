@@ -906,3 +906,5 @@ FrontDrawCallback
 ~FrontInf
 DeleteFront
 CreateFront
+BindRuntimeSecondarySurface
+BindRuntimePrimarySurface
