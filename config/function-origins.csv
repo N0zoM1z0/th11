@@ -471,7 +471,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00428980,authored_game,Front,authored,high,release-front-documents-2026-11-28-origin
 0x00428B40,unknown,Front,indeterminate,unknown,front-runtime-20261130-origin
 0x00428C30,unknown,Front,indeterminate,unknown,front-lifetime-20261130-origin
-0x00428E10,unknown,Front,indeterminate,unknown,front-lifetime-20261130-origin
+0x00428E10,unknown,Front,indeterminate,unknown,front-create-callee-inline-20261130-origin
 0x00428EB0,unknown,Front,indeterminate,unknown,front-lifetime-20261130-origin
 0x00428ED0,unknown,Front,indeterminate,unknown,front-runtime-20261130-origin
 0x00428F30,unknown,Front,indeterminate,unknown,front-runtime-20261130-origin

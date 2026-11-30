@@ -1951,9 +1951,12 @@ the member cleanups; retaining the ASCII pointer explicitly across its
 destructor and operator delete restores the target register allocation.
 The complete public owner has 42 reviewed fields, including its authenticated
 EH-static handler address. Handler code has no separate exact claim.
-Creation still needs the ThreadInf member constructor inlined: `/Ob1` gives
-102/117 bytes, while `/Ob2` puts the complete HUD constructor out of line
-and gives 70 bytes. See [FRONT](FRONT.md).
+CreateFront now matches all 117 bytes by retaining `/Ob1` on FrontLifetime
+and compiling its ThreadInfLifecycle callee with `/Ob2`. The callee's settings
+make its member constructor eligible for inlining. Uniform `/Ob1` had given
+102 bytes; raising the caller to `/Ob2` moved the entire HUD constructor out
+of line and gave 70 bytes. All three complete lifetime owners pass in the
+new context, with no C++ source change. See [FRONT](FRONT.md).
 
 ## Runtime render-target callbacks clear a viewport rectangle
 

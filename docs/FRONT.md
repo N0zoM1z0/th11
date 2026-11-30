@@ -13,6 +13,7 @@ animation or thread layouts.
 | --- | --- | ---: |
 | 0x428B40 | InitializeFront | 238 |
 | 0x428C30 | FrontInf destructor | 465 |
+| 0x428E10 | CreateFront | 117 |
 | 0x428EB0 | DeleteFront | 28 |
 | 0x428ED0 | UpdateFront | 83 |
 | 0x428F30 | DrawFront | 103 |
@@ -43,7 +44,7 @@ floating-point data (70.0 and 100.0), rather than identifying an interior code
 entry. Ghidra missed the draw adapter as a function, so its full ten-byte row
 was added independently of the auto-inventory.
 
-## Owner cleanup and creation frontier
+## Owner cleanup and creation
 
 `FrontLifetime.cpp` uses actual `StageEmbeddedVm` and `ThreadInfView` members.
 The target EH table at 0x49FB08 has two unwind states: 0x48A670 destroys the
@@ -61,11 +62,17 @@ The matching 28-byte singleton deletion uses the same retained-pointer form.
 The destructor has 42 reviewed fields, including an owner-qualified EH-static
 handler address at 0x48A686. Handler code is not separately accepted.
 
-CreateFront at 0x428E10 remains a frontier: 102 versus 117 bytes. Its inline
-HUD constructor calls the out-of-line ThreadInf constructor instead of
-inlining that member's five stores. `/Ob2` makes the complete HUD constructor
-out of line and reduces the creation body to 70 bytes; it does not recover
-the target. Keep the actual member model and resolve its inlining context.
+CreateFront at 0x428E10 matches all 117 bytes with eight reviewed address
+fields. Keep `/Ob1` on FrontLifetime and compile its ThreadInfLifecycle
+support TU with `/Ob2`. This makes the callee eligible for inlining and
+recovers the five member-initializer stores before the embedded VM constructor
+call and whole-HUD clear. No C++ source change is needed. The destructor and
+singleton deletion remain exact in the same family.
+
+Uniform `/Ob1` previously gave 102 bytes because the thread constructor
+stayed out of line. `/Ob2` on FrontLifetime itself put the complete HUD
+constructor out of line and gave 70 bytes. The callee's compilation settings,
+rather than raising the caller's inline level, resolve this case.
 The destructor has four direct callers (creation failure, 0x428E90,
 singleton deletion, and 0x42987A); creation is called from 0x42B15E. The raw
 reference scan found no incoming calls to singleton deletion. All three
@@ -77,5 +84,4 @@ Private evidence: `.analysis/front-lifecycle-ghidra-20261130.c`,
 `.analysis/front-runtime-extents-20261130.txt`,
 `.analysis/front-lifetime-extents-20261130.txt`; reproducible canonical units
 are in `config/match-units.toml`. Original TU partition and origin attribution
-remain indeterminate. The resource worker and creation inlining are the next
-lifecycle work.
+remain indeterminate. The resource worker is the next lifecycle work.

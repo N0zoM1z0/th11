@@ -77,8 +77,9 @@ producers; only its five units need replay for edits to that source.
 See [FRONT](FRONT.md) for the reviewed layout and fields.
 The separate `FrontLifetime.cpp` family adds the complete 465-byte destructor
 and 28-byte singleton deletion, using `/EHsc` and real member lifetimes.
-Creation remains 102/117 bytes because the ThreadInf constructor is not inline;
-`/Ob2` moves the entire HUD constructor out of line and does not help.
+Creation is now 117-byte exact: compile the ThreadInfLifecycle callee with
+`/Ob2` while retaining `/Ob1` on FrontLifetime. All three lifetime units pass
+in this context. Raising the caller itself to `/Ob2` had given only 70 bytes.
 The neighbouring runtime render-target callbacks at 0x429220/0x4292B0 are
 also exact (141 bytes each) in their own `RuntimeRenderTargets.cpp` family,
 now joined by the 315-byte initial draw callback, 90-byte backbuffer restore
@@ -126,10 +127,9 @@ did not change it for the pause update.
 ## Next manager groups
 
 - **front.cpp `FrontInf`** (global 0x4A8E98, 0x478 bytes, the object
-  `TitleMenuThread` waits on): resource thread 0x4289E0 (340 bytes),
-  create 0x428E10 (inline constructor: `ThreadInf`, `StageEmbeddedVm` at
-  +0x30, memset). Initialization, update/draw, destruction and singleton
-  deletion are exact.
+  `TitleMenuThread` waits on): resource thread 0x4289E0 (340 bytes) is the
+  remaining unsourced lifecycle owner. Creation,
+  initialization, update/draw, destruction and singleton deletion are exact.
 - The bullet update/draw callbacks; game.cpp `GameInf` (0x4202D0 publishes
   0x4A8E88).
 - `ChangeSecondaryAnimationScript` (0x456770) has the body of the exact
