@@ -2330,6 +2330,17 @@ do not restore the native schedule. The finish, message signal,120-frame
 pending query and two chain-pause helpers are complete linked exact,214 bytes
 in one cold context. See [RUNTIME_GAME_STAGE_BONUS](RUNTIME_GAME_STAGE_BONUS.md).
 
+## HUD accessors preserve signed division and the stage-selection root
+
+At0x41F450, a signed stage comparison against seven controls incrementing;
+the published record is `g_RuntimeStageSelections + stage * 0x40`, rooted at
+0x4A3828. The collision helper41F4E0 divides by100 and caps at899 without a
+lower clamp. Gauge helpers41F640/41F680 read the existing selection-state
+word+14, wrap multiplication by100 and divide the signed result by10000.
+Only41F640 checks the original gauge >=10000 first and returns100. All13
+new accessor owners and18 fields pass one cold context. See
+[RUNTIME_HUD_ACCESSORS](RUNTIME_HUD_ACCESSORS.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

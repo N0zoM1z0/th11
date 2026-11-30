@@ -146,6 +146,11 @@ the dispatch range guard and digit scheduling also remain. See
 (214 bytes). The200-byte bonus-start body is source-present with two store
 scheduling gaps; scalar ID assignment and a local bonus do not resolve them.
 See [RUNTIME_GAME_STAGE_BONUS](RUNTIME_GAME_STAGE_BONUS.md).
+`RuntimeHudAccessors.cpp` adds thirteen exact state accessors (242 bytes),
+including ten inventory gaps. Stage advancement uses a signed comparison;
+collision division caps at899; gauge multiplication wraps before signed
+division. The two gauge fields use the existing selection-state root+14.
+See [RUNTIME_HUD_ACCESSORS](RUNTIME_HUD_ACCESSORS.md).
 The 1,203-byte scene cleanup at0x41FE10 now has complete source in
 `RuntimeGameCleanup.cpp` (1,211 bytes). Transition block merging, extra delete
 pointer copies, player-storage ABI and small register choices remain; real

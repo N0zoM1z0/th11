@@ -15335,3 +15335,216 @@ size = 23
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_SecondaryGameplayChainsEC0@@3PAUSecondaryGameplayChainsView@@A", target = 0x004A8EC0 },
 ]
+
+[units.runtime-hud-stage-extra-score]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudStageExtraScore"]
+symbol = "?RuntimeHudStageExtraScore@@YAIXZ"
+target_address = 0x0041F410
+size = 6
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_ReplayStageExtraScore@@3IA", target = 0x004A5750 },
+]
+
+[units.runtime-hud-replay-flag2]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudReplayFlag2"]
+symbol = "?RuntimeHudReplayFlag2@@YAHXZ"
+target_address = 0x0041F420
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_ReplayStatusMask@@3IA", target = 0x004A5758 },
+]
+
+[units.set-runtime-hud-replay-flag2]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["SetRuntimeHudReplayFlag2"]
+symbol = "?SetRuntimeHudReplayFlag2@@YAXXZ"
+target_address = 0x0041F430
+size = 8
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_ReplayStatusMask@@3IA", target = 0x004A5758 },
+]
+
+[units.advance-runtime-hud-stage-selection]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["AdvanceRuntimeHudStageSelection"]
+symbol = "?AdvanceRuntimeHudStageSelection@@YAXXZ"
+target_address = 0x0041F450
+size = 30
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 12, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 20, type = "DIR32", symbol = "?g_RuntimeStageSelections@@3PAEA", target = 0x004A3828 },
+  { offset = 25, type = "DIR32", symbol = "?g_SecondaryGameplaySelectionEC8@@3PAUSecondaryGameplaySelectionView@@A", target = 0x004A8EC8 },
+]
+
+[units.runtime-hud-collision-hundreds]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudCollisionHundreds"]
+symbol = "?RuntimeHudCollisionHundreds@@YAHXZ"
+target_address = 0x0041F4E0
+size = 36
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryCollisionCount@@3HA", target = 0x004A5754 },
+]
+
+[units.runtime-hud-power-unit]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudPowerUnit"]
+symbol = "?RuntimeHudPowerUnit@@YAHXZ"
+target_address = 0x0041F570
+size = 6
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryPatternPowerUnit@@3HA", target = 0x004A574C },
+]
+
+[units.runtime-hud-power-level]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudPowerLevel"]
+symbol = "?RuntimeHudPowerLevel@@YAHXZ"
+target_address = 0x0041F580
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryPatternPower@@3HA", target = 0x004A56E8 },
+  { offset = 8, type = "DIR32", symbol = "?g_SecondaryPatternPowerUnit@@3HA", target = 0x004A574C },
+]
+
+[units.runtime-hud-power-level-alternate]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudPowerLevelAlternate"]
+symbol = "?RuntimeHudPowerLevelAlternate@@YAHXZ"
+target_address = 0x0041F590
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryPatternPower@@3HA", target = 0x004A56E8 },
+  { offset = 8, type = "DIR32", symbol = "?g_SecondaryPatternPowerUnit@@3HA", target = 0x004A574C },
+]
+
+[units.runtime-hud-gauge-percent]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudGaugePercent"]
+symbol = "?RuntimeHudGaugePercent@@YAHXZ"
+target_address = 0x0041F640
+size = 41
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 0x14 },
+]
+
+[units.runtime-hud-gauge-percent-uncapped]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudGaugePercentUncapped"]
+symbol = "?RuntimeHudGaugePercentUncapped@@YAHXZ"
+target_address = 0x0041F680
+size = 27
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 0x14 },
+]
+
+[units.runtime-hud-replay-mode]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudReplayMode"]
+symbol = "?RuntimeHudReplayMode@@YAIXZ"
+target_address = 0x0041F6A0
+size = 6
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_ReplayModeFlags@@3IA", target = 0x004C37E4 },
+]
+
+[units.runtime-hud-replay-header-flag]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["RuntimeHudReplayHeaderFlag"]
+symbol = "?RuntimeHudReplayHeaderFlag@@YAHXZ"
+target_address = 0x0041F470
+size = 16
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryReplayCurrent@@3PAUReplayStateView@@A", target = 0x004A8EB8 },
+]
+
+[units.set-runtime-hud-ascii-scale]
+artifact_kind = "linked-pe"
+source = "src/RuntimeHudAccessors.cpp"
+inputs = []
+support_sources = ["probes/runtime-hud-accessors-context.cpp"]
+output_dir = "build/match-linked/RuntimeHudAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeHudAccessorsProbe@12"
+functions = ["SetRuntimeHudAsciiScale"]
+symbol = "?SetRuntimeHudAsciiScale@@YGXMM@Z"
+target_address = 0x0041F5C0
+size = 28
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+]
