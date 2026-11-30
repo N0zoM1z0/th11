@@ -2226,3 +2226,18 @@ complete VC9 `/O2 /Ob1 /EHsc /GL` owners. The neighbouring generic setter,
 worker-stop wrapper and two twelve-section lifecycle helpers are also exact,
 all six in one small context with real flush/stop bodies. They were separate
 inventory gaps. See [RUNTIME_DEVICE_CONTROL](RUNTIME_DEVICE_CONTROL.md).
+
+## Three-VM runtime prompts share globals but keep separate creation owners
+
+The entries at 0x42A5A0/0x42A6A0 have identical complete 148-byte creation
+bodies: receiver file +0x58C, state +0x93C, scripts 0/1/2, layer22 and one
+shared position. The ID array starts at 0x4A8E9C. A shared inline helper
+stayed out of line under VC9 `/Ob1` and reduced each public wrapper to a
+five-byte jump; keeping complete source bodies recovers both owners.
+
+The endings at 0x42A640/0x42A740 send events1/2, clear all three IDs and move
+state1 to0/2. Their global flag clear at 0x4C323C is independent of state.
+Real factory/event/position/lookup bodies with generic callers reproduce the
+private interfaces naturally, including EDI/EBX creation inputs and different
+EBX/EDI receivers for the endings. All four functions and 46 fields replay
+exactly; see [RUNTIME_PROMPTS](RUNTIME_PROMPTS.md).

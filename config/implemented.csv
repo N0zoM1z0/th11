@@ -967,3 +967,7 @@ SetRuntimeRenderState
 StopMainRuntimeThread
 InitializeRuntimeCriticalSections
 DeleteRuntimeCriticalSections
+BeginRuntimePrompt
+BeginRuntimePromptAlternate
+DismissRuntimePrompt
+CompleteRuntimePrompt

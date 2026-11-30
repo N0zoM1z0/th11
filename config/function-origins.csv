@@ -504,8 +504,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042A3C0,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0042A590,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
-0x0042A640,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0042A740,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0042A5A0,unknown,Runtime,indeterminate,unknown,runtime-prompts-20261130-origin
+0x0042A640,unknown,Runtime,indeterminate,unknown,runtime-prompts-20261130-origin
+0x0042A6A0,unknown,Runtime,indeterminate,unknown,runtime-prompts-20261130-origin
+0x0042A740,unknown,Runtime,indeterminate,unknown,runtime-prompts-20261130-origin
 0x0042A7B0,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A7E0,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A810,authored_game,Rendering,authored,high,render-camera-origin-review-20261023
