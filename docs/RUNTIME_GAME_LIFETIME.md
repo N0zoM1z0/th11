@@ -39,6 +39,8 @@ cdecl entry and the observed CRT callback pointer conversion, as with the
 existing resource-worker code. The separate scene cleanup consumes one stack
 receiver and returns with RET4. Its 1,203-byte body also removes scene owners
 and callbacks before clearing g_Game.
+Its complete source and current codegen gaps are now recorded in
+[RUNTIME_GAME_CLEANUP](RUNTIME_GAME_CLEANUP.md).
 
 All four bodies matched on the first build. Direct Ghidra and independent PE
 reviews cover every branch, call or entry publication, return and adjacent

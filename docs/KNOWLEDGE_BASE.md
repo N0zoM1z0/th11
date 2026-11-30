@@ -2289,3 +2289,15 @@ The separate global deletion at 0x4212E0 is complete linked exact (28 bytes,
 three fields). It preserves the object pointer across destruction, which
 clears the global, and then frees the saved allocation. See
 [HINT_LIFETIME](HINT_LIFETIME.md).
+
+## Scene cleanup needs the positioned-VM producers in its linked context
+
+The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real
+VM allocation, script binding and publication to its direct-destructor
+context recovers the cached bit2 constant across transition creation. The
+positioned helper then keeps the native private argument layout but still
+differs in stack/saved-register placement (151/153 bytes); a normal-COFF
+control has a different hidden-result ABI and RET20 versus native RET16.
+The whole owner remains1,211/1,203, with transition-block merging, delete
+pointer copies and the player-storage destructor ABI still open. See
+[RUNTIME_GAME_CLEANUP](RUNTIME_GAME_CLEANUP.md).

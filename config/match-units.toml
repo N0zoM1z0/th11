@@ -15057,3 +15057,18 @@ linkages = [
   { offset = 13, type = "REL32", symbol = "?DestroyRuntimeHintManager@@YGXPAUHintInf@@@Z", target = 0x004210A0 },
   { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.destroy-runtime-game-scene]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameCleanup.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-cleanup-context.cpp", "src/StageLifecycle.cpp", "src/TitleMenuRecord.cpp", "src/PauseSession.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/Bullet.cpp", "src/Item.cpp", "src/Laser.cpp", "src/HintLifetime.cpp", "src/Hint.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/StageAuxiliaryLifecycle.cpp", "src/SecondarySpellStageLifecycle.cpp", "src/ChainRemove.cpp", "src/SoundQueue.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeGameCleanup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameCleanupProbe@44"
+functions = ["DestroyRuntimeGameScene"]
+symbol = "?DestroyRuntimeGameScene@@YGXPAUGameInf@@@Z"
+target_address = 0x0041FE10
+size = 1203
+linkages = []

@@ -979,3 +979,4 @@ RuntimeGameThreadEntry
 DeleteHintManager
 DestroyRuntimeHintManager
 CreateHintManager
+DestroyRuntimeGameScene

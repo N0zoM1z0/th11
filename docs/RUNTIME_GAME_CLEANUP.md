@@ -1,0 +1,64 @@
+# Runtime game scene cleanup
+
+The complete 1,203-byte owner at 0x41FE10 now has source in
+`RuntimeGameCleanup.cpp`. Its maintained VC9 RTM `/O2 /Ob1 /EHsc /GL`
+frontier produces 1,211 bytes and 336 instructions versus 329 native
+instructions. It receives GameInf on the stack and retains RET4. No exact
+credit is declared.
+
+Cleanup saves gameplay statistics, resets the animation scale, clears two
+stage flags and both post-draw callbacks, then handles the next scene.
+Scenes10/11 create the ASCII transition VM at (480,392,0) if absent and
+retain the restart flag when stage variants agree. Scene12 starts the
+transition and selects partial reuse; scenes4/16 only start the transition.
+Scene14 starts it, increments and caps the stage bonus at nine when variants
+differ, and sets the restart flag.
+
+The normal branch destroys recording state except for scenes15/16, both
+stages, pause, HUD, player, bullets, items, lasers, hints and replay browser.
+The reuse branch releases HUD resources, destroys only the secondary stage,
+assigns the primary stage into that slot, resumes the retained pause/bullet/
+record chains and clears just the item array (0x265E50 bytes at +0x14).
+Depending on flags, it destroys or prepares the script master, then destroys
+the auxiliary owner, stage auxiliary and spell owner.
+
+Both GameInf chain elements are removed under separately tested runtime
+locks. Cleanup then clears g_Game at0x420263, conditionally queues sound
+command3/4 with the native dummy text, sets the clear color and publishes
+the title initialization state. The saved allocation is freed by the outer
+deletion wrapper after this function returns; see
+[RUNTIME_GAME_LIFETIME](RUNTIME_GAME_LIFETIME.md).
+
+## Remaining code generation differences
+
+The first context, with real direct destructors, chain removal, sound queue
+and positioned-VM creation, produced1,207 bytes. Adding the real allocator,
+script binder and VM publisher changes it to1,211. It recovers the native
+cached bit2 constant and first32 diagnostic instruction keys, but several
+concrete gaps remain:
+
+- The scene4/16 transition call block merges into another transition block.
+- Global C++ delete expressions add pointer copies before several destructors.
+- Player-storage destruction receives its pointer in EAX instead of on the
+  stack; this changes the allocation register kept across the call.
+- The positioned-VM helper uses the target's private argument layout after
+  its real producers are visible, but differs in saved-register placement
+  and its temporary stack slot (151/153 bytes).
+- Resume-chain loads and small late register choices remain different.
+
+An explicit bonus comparison against ten recovers the native bound, separate
+sound-command statements recover the immediate-push branches, and a signed
+byte extraction recovers the native MOVSX for clear-color selection. These
+local improvements do not resolve the full owner. A normal-COFF diagnostic
+for positioned-VM creation has a different hidden-result ABI and RET20,
+so it cannot replace the target's private RET16 boundary.
+
+The context contains ordinary generic consumers of the real destructor and
+VM interfaces. Existing exact units' compilation inputs are unchanged.
+Direct Ghidra and independent PE reviews cover both incoming entries, every
+branch/return and following padding; no foreign interior entry or owned
+table was found. Evidence:
+`.analysis/runtime-game-scene-boundaries-review-20261130.txt`,
+`.analysis/runtime-game-cleanup-extents-20261130.txt`,
+`.analysis/runtime-game-cleanup-producers-build-20261130.log` and
+`.analysis/runtime-game-cleanup-producers-diff-20261130.txt`.

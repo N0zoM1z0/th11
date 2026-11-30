@@ -125,9 +125,13 @@ reuses the existing 60-byte settings view without changing shared inputs.
 See [RUNTIME_CONFIGURATION](RUNTIME_CONFIGURATION.md).
 `RuntimeGameLifetime.cpp` adds exact game creation/deletion, loader startup
 and its jump entry (99/38/134/5 bytes). Construction initializes +0x24 settings
-before zeroing the 0x78-byte game; scene cleanup clears g_Game. The scene bodies
-at 0x41F8F0/0x41FE10 are fully reviewed but still need source. See
+before zeroing the 0x78-byte game; scene cleanup clears g_Game. The initializer
+at0x41F8F0 is reviewed but still needs source. See
 [RUNTIME_GAME_LIFETIME](RUNTIME_GAME_LIFETIME.md).
+The 1,203-byte scene cleanup at0x41FE10 now has complete source in
+`RuntimeGameCleanup.cpp` (1,211 bytes). Transition block merging, extra delete
+pointer copies, player-storage ABI and small register choices remain; real
+destructors and VM producers are linked. See [RUNTIME_GAME_CLEANUP](RUNTIME_GAME_CLEANUP.md).
 `HintLifetime.cpp` adds exact singleton deletion (28 bytes) and two frontiers:
 destruction362 has the first90 instructions aligned after swapping the loop
 update order; only tail scheduling differs. Creation is69/73 with save/stack

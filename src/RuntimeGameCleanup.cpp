@@ -1,0 +1,198 @@
+#include "RuntimeGameLifetime.hpp"
+#include "MainRuntime.hpp"
+#include "AsciiLifecycle.hpp"
+#include "AnimationVmFactory.hpp"
+#include "StageAuxiliary.hpp"
+#include "Bullet.hpp"
+#include "Item.hpp"
+#include "Laser.hpp"
+#include "Hint.hpp"
+#include "PauseContinueMenu.hpp"
+#include "SecondaryDebugHudLifetime.hpp"
+#include "SecondaryPlayerController.hpp"
+#include "SecondaryActorRuntime.hpp"
+#include "SecondaryAuxiliaryOwner.hpp"
+#include "SecondarySpellStageOwned.hpp"
+#include "SecondaryReplayState.hpp"
+#include "ReplayFileBrowserLifetime.hpp"
+#include "SoundQueue.hpp"
+#include <new>
+#include <string.h>
+
+int __cdecl SaveSecondaryGameplayStatisticsFile();
+void __stdcall StartMenuTransitionOverlay(float x, float y);
+void __stdcall DestructSecondaryPlayerStorage(SecondaryPlayerControllerView *self);
+void __stdcall DestroyRuntimeHintManager(HintInf *self);
+void __stdcall DestroySecondaryMaster(SecondaryMasterView *self);
+void __stdcall PrepareSecondaryMasterDestruction(SecondaryMasterView *self);
+AnimationVmId __stdcall CreateDirectPositionAnimationVmId(AnimationFileView *file,
+    const CameraVector *position, int script, int layer);
+
+extern int g_MenuPreviousVariant;
+extern unsigned int g_ReplayStageBonus;
+extern int g_TitleMenuInitializationState;
+extern SecondaryPlayerControllerView *g_SecondaryPlayerControllerInstance;
+extern void (__cdecl *g_RuntimePrimaryPostDraw)();
+extern void (__cdecl *g_RuntimeSecondaryPostDraw)();
+
+namespace
+{
+struct GameChains
+{
+    unsigned int unknown000[2];
+    ChainElement *update, *draw;
+};
+
+struct RuntimeGameCleanupView
+{
+    unsigned char unknown000[0x200];
+    unsigned int options;
+    unsigned char unknown204[0x558 - 0x204];
+    int nextScene;
+    unsigned char unknown55c[0x9c0 - 0x55c];
+    unsigned int clearColor;
+};
+
+inline RuntimeGameCleanupView &Runtime()
+{
+    return *reinterpret_cast<RuntimeGameCleanupView *>(&g_MainRuntime);
+}
+
+inline void ResumeGameChain(ChainElement *const &element)
+{
+    if (element) element->flags &= ~2u;
+}
+
+__forceinline void RemoveGameChain(ChainElement *element)
+{
+    ChainManagerView *manager = g_ChainManager;
+    if (element)
+    {
+        if (g_MainRuntime.flags & 0x8000)
+        {
+            EnterCriticalSection(&g_MainRuntime.criticalSections[0]);
+            ++g_MainRuntime.criticalDepth[0];
+        }
+        UnregisterChainElement(manager, element);
+        if (g_MainRuntime.flags & 0x8000)
+        {
+            LeaveCriticalSection(&g_MainRuntime.criticalSections[0]);
+            --g_MainRuntime.criticalDepth[0];
+        }
+    }
+}
+}
+
+// 0x41FE10: preserve or destroy scene owners according to the next transition.
+void __stdcall DestroyRuntimeGameScene(GameInf *self)
+{
+    SaveSecondaryGameplayStatisticsFile();
+    g_AnimationTimeScale = 1.0f;
+    g_StageResourceFlags &= ~3u;
+    g_RuntimePrimaryPostDraw = 0;
+    g_RuntimeSecondaryPostDraw = 0;
+    int scene = Runtime().nextScene;
+    if (scene == 10 || scene == 11)
+    {
+        CameraVector position = {480.0f, 392.0f, 0.0f};
+        if (!g_AsciiManager->unknown184b4)
+            g_AsciiManager->unknown184b4 = CreateDirectPositionAnimationVmId(
+                reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), &position, 16, 22).value;
+        if (g_MenuPreviousVariant == g_StageVariant) g_StageResourceFlags |= 1;
+    }
+    else if (scene == 12)
+    {
+        StartMenuTransitionOverlay(480.0f, 392.0f);
+        g_StageResourceFlags |= 2;
+    }
+    else if (scene == 4 || scene == 16)
+        StartMenuTransitionOverlay(480.0f, 392.0f);
+    else if (scene == 14)
+    {
+        StartMenuTransitionOverlay(480.0f, 392.0f);
+        if (g_MenuPreviousVariant != g_StageVariant)
+        {
+            ++g_ReplayStageBonus;
+            if (static_cast<int>(g_ReplayStageBonus) >= 10) g_ReplayStageBonus = 9;
+            g_StageResourceFlags |= 8;
+        }
+        g_StageResourceFlags |= 1;
+    }
+
+    if (!(g_StageResourceFlags & 2))
+    {
+        if (Runtime().nextScene != 15 && Runtime().nextScene != 16)
+            delete reinterpret_cast<TitleMenuRecordView *>(g_SecondaryReplayCurrent);
+        delete g_StagePrimary;
+        delete g_StageSecondary;
+        delete g_SecondaryPauseSession;
+        delete reinterpret_cast<SecondaryDebugHudOwned *>(g_SecondaryActorHud);
+        SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
+        if (player)
+        {
+            DestructSecondaryPlayerStorage(player);
+            ::operator delete(player);
+        }
+        delete g_BulletManager;
+        delete g_ItemManager;
+        delete g_LaserManager;
+        HintInf *hint = g_HintManager;
+        if (hint)
+        {
+            DestroyRuntimeHintManager(hint);
+            ::operator delete(hint);
+        }
+        ReplayFileBrowserView *browser = g_ReplayFileBrowser;
+        if (browser)
+        {
+            DestroyReplayFileBrowser(browser);
+            ::operator delete(browser);
+        }
+    }
+    else
+    {
+        ClearSecondaryDebugHudResources();
+        delete g_StageSecondary;
+        g_StageSecondary = g_StagePrimary;
+        GameChains *pause = reinterpret_cast<GameChains *>(g_SecondaryPauseSession);
+        ResumeGameChain(pause->update);
+        ResumeGameChain(pause->draw);
+        ResumeGameChain(g_BulletManager->updateElement);
+        ResumeGameChain(g_BulletManager->drawElement);
+        TitleMenuRecordView *record = reinterpret_cast<TitleMenuRecordView *>(g_SecondaryReplayCurrent);
+        ResumeGameChain(record->secondaryChain);
+        ResumeGameChain(record->drawChain);
+        memset(g_ItemManager->items, 0, sizeof(g_ItemManager->items));
+    }
+
+    if (!(g_StageResourceFlags & 9))
+    {
+        SecondaryMasterView *master = g_SecondaryMaster;
+        if (master)
+        {
+            DestroySecondaryMaster(master);
+            ::operator delete(master);
+        }
+    }
+    else PrepareSecondaryMasterDestruction(g_SecondaryMaster);
+    SecondaryAuxiliaryOwnerView *auxiliary = g_SecondaryAuxiliaryOwner;
+    if (auxiliary)
+    {
+        DestroySecondaryAuxiliaryOwner(auxiliary);
+        ::operator delete(auxiliary);
+    }
+    delete reinterpret_cast<StageAuxiliaryView *>(g_MeshEffectEnemy);
+    delete reinterpret_cast<SecondarySpellStageOwned *>(g_MeshEffectSpell);
+
+    GameChains *chains = reinterpret_cast<GameChains *>(self);
+    RemoveGameChain(chains->update);
+    RemoveGameChain(chains->draw);
+    g_Game = 0;
+    if (!(g_StageResourceFlags & 0x22))
+    {
+        if (Runtime().options & 0x10) EnqueueSoundCommand(&g_SoundManagerQueue, 4, 0, "dummy");
+        else EnqueueSoundCommand(&g_SoundManagerQueue, 3, 0, "dummy");
+    }
+    Runtime().clearColor = static_cast<signed char>(g_StageResourceFlags & 1) ? 0 : 0xff000000;
+    g_TitleMenuInitializationState = 1;
+}
