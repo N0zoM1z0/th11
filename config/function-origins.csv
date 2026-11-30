@@ -823,10 +823,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004489E0,unknown,ScreenEffect,indeterminate,unknown,screen-effect-origin-2026-11-06
 0x00448A90,unknown,ScreenEffect,indeterminate,unknown,screen-effect-origin-2026-11-06
 0x00448F20,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00448FF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00448FF0,unknown,SoundManager,indeterminate,unknown,runtime-sound-workers-20261130-origin
 0x00449050,unknown,SoundManager,indeterminate,unknown,runtime-sound-initialization-20261130-origin
 0x00449100,unknown,SoundManager,indeterminate,unknown,runtime-sound-loading-20261130-origin
 0x00449140,unknown,SoundManager,indeterminate,unknown,runtime-sound-loading-20261130-origin
+0x00449480,unknown,SoundManager,indeterminate,unknown,runtime-sound-workers-20261130-origin
+0x004494F0,unknown,SoundManager,indeterminate,unknown,runtime-sound-workers-20261130-origin
 0x00449520,unknown,SoundManager,indeterminate,unknown,runtime-sound-loading-20261130-origin
 0x00449660,unknown,SoundManager,indeterminate,unknown,runtime-sound-loading-20261130-origin
 0x004496B0,unknown,SoundQueue,indeterminate,unknown,sound-queue-origin-2026-10-29

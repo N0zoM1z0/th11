@@ -924,3 +924,6 @@ InitializeRuntimeSoundDevice
 ReleaseRuntimeSoundDevice
 FindRuntimeWaveChunk
 RuntimeSoundLoadingThread
+StartRuntimeSoundLoading
+StartRuntimeSoundReadThread
+RuntimeSoundReadThread

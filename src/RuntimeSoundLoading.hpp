@@ -7,3 +7,6 @@ int __stdcall LoadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, con
 int __stdcall InitializeRuntimeSoundDevice(SoundManagerQueueView *self, HWND window);
 void __cdecl RuntimeSoundLoadingThread();
 int __cdecl ReleaseRuntimeSoundDevice();
+int __stdcall StartRuntimeSoundLoading(HWND window);
+void __cdecl RuntimeSoundReadThread();
+void __cdecl StartRuntimeSoundReadThread();

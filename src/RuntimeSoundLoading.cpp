@@ -1,6 +1,7 @@
 #include "RuntimeSoundLoading.hpp"
 #include "MusicStream.hpp"
 #include "ErrorLog.hpp"
+#include "ResourceFile.hpp"
 #include <new>
 #include <stdlib.h>
 #include <string.h>
@@ -45,6 +46,44 @@ __forceinline HWND &SoundTimerWindow(SoundManagerQueueView *self)
 {
     return *reinterpret_cast<HWND *>(reinterpret_cast<unsigned char *>(self) + 0x60c);
 }
+}
+
+// 0x448FF0: clear the complete manager and start its device-loading worker.
+int __stdcall StartRuntimeSoundLoading(HWND window)
+{
+    RuntimeSoundOwnerView *sound = reinterpret_cast<RuntimeSoundOwnerView *>(&g_SoundManagerQueue);
+    memset(sound, 0, sizeof(*sound));
+    sound->loadingWindow = window;
+    sound->effectThread = CreateThread(0, 0,
+        reinterpret_cast<LPTHREAD_START_ROUTINE>(RuntimeSoundLoadingThread), sound, 0,
+        reinterpret_cast<DWORD *>(&sound->unknown5220));
+    return 0;
+}
+
+// 0x449480: publish all pending WAV inputs, then wait for shutdown.
+void __cdecl RuntimeSoundReadThread()
+{
+    RuntimeSoundOwnerView *sound = reinterpret_cast<RuntimeSoundOwnerView *>(&g_SoundManagerQueue);
+    for (int i = 0; i < 46; ++i)
+    {
+        if (sound->stopEffects == 2) break;
+        sound->loadingSamples[i] = LoadResourceFile(g_RuntimeSoundFilenames[i], 0, 0);
+        if (!sound->loadingSamples[i])
+        {
+            AppendLog(&g_RuntimeLog.buffer, g_RuntimeSoundFileError, g_RuntimeSoundFilenames[i]);
+            return;
+        }
+    }
+    while (!sound->stopEffects) Sleep(1);
+}
+
+// 0x4494F0: start the independent file-reading worker with a local thread ID.
+void __cdecl StartRuntimeSoundReadThread()
+{
+    RuntimeSoundOwnerView *sound = reinterpret_cast<RuntimeSoundOwnerView *>(&g_SoundManagerQueue);
+    DWORD id;
+    sound->effectWorker = CreateThread(0, 0,
+        reinterpret_cast<LPTHREAD_START_ROUTINE>(RuntimeSoundReadThread), sound, 0, &id);
 }
 
 // 0x449660: traverse RIFF chunk headers, using the target's unpadded lengths.

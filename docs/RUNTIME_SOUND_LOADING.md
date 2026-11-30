@@ -8,13 +8,23 @@ fields without changing the physical layout.
 
 | Address | Function | Complete target bytes |
 | --- | --- | ---: |
+| 0x448FF0 | StartRuntimeSoundLoading | 66 |
 | 0x449100 | RuntimeSoundLoadingThread | 59 |
 | 0x449140 | InitializeRuntimeSoundDevice | 793 |
+| 0x449480 | RuntimeSoundReadThread | 107 |
+| 0x4494F0 | StartRuntimeSoundReadThread | 34 |
 | 0x449520 | ReleaseRuntimeSoundDevice | 306 |
 | 0x449660 | FindRuntimeWaveChunk | 71 |
 | 0x449790 | LoadRuntimeSoundBuffer | 822 |
 
-The thread entry consumes no parameter. It initializes the published manager
+The startup entry clears the complete 0x52F4-byte manager, stores the window
+and starts the loading thread, publishing its handle and thread ID. The
+independent read-thread startup stores its handle but uses a local ID. The
+reader loads 46 files in table order, publishing each pointer, and logs and
+returns on the first failed load. Stop value 2 cancels the loop; after all
+files are loaded it waits for any nonzero stop value.
+
+The loading-thread entry consumes no parameter. It initializes the published manager
 with the loading window, waits until the stop flag becomes nonzero and writes
 completion 1, even when initialization failed.
 
@@ -49,13 +59,20 @@ Compiler and profile remain VC9 RTM `/O2 /Ob1 /EHsc /GL`.
 
 ## Exact state and remaining differences
 
-FindRuntimeWaveChunk and RuntimeSoundLoadingThread are strict linked exact:
-71 and 59 bytes, with one and seven reviewed address fields. The three
-existing initialization units also cold-replay after the shared tail-view
-change. Only these two compilation families are affected.
+FindRuntimeWaveChunk, RuntimeSoundLoadingThread, StartRuntimeSoundLoading and
+StartRuntimeSoundReadThread are strict linked exact: 71, 59, 66 and 34 bytes,
+with one, seven, eight and four reviewed address fields. All four cold-replay
+in one family after adding the real resource-file body and generic caller.
+The three existing initialization units also cold-replayed after the earlier
+shared tail-view change.
 
 The remaining owners are source-present frontiers:
 
+- RuntimeSoundReadThread is 112/107 bytes. VC9 replaces scaled indexing in
+  the hot loop with a byte-offset induction variable, retaining a second
+  index for the cold error path. Moving the failure handling after the loop
+  gives 117 bytes; an explicit increment/break loop gives 128. Returning or
+  breaking on cancellation produces the same 112-byte candidate.
 - InitializeRuntimeSoundDevice is 793/793 bytes and 230/230 instructions.
   A 128-element integer fill produces the native REP STOSD; an equivalent
   memset had called the CRT. Clearing the description before the format
@@ -79,4 +96,8 @@ calls, returns, reached alignment instructions, incoming references and
 adjacent INT3 padding. No jump table or foreign interior entry was found.
 Evidence: `.analysis/runtime-sound-loading-review-20261130.txt`,
 `.analysis/runtime-sound-buffer-review-20261130.txt` and
-`.analysis/runtime-sound-loading-extents-20261130.txt`.
+`.analysis/runtime-sound-loading-extents-20261130.txt`. Startup/read-worker
+evidence is in `.analysis/runtime-sound-workers-review-20261130.txt`,
+`.analysis/runtime-sound-read-thread-review-20261130.txt` and
+`.analysis/runtime-sound-workers-extents-20261130.txt`. Cold replay:
+`.analysis/runtime-sound-workers-cold-20261130.log`.

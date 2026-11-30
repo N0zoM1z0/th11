@@ -2041,3 +2041,13 @@ rewrites grow to 321/327 bytes rather than recovering its signed branches.
 The WAV loader retains a 0x5C frame but merges native failure tails. Compile
 the no-op trace as normal COFF to retain its call. See
 [RUNTIME_SOUND_LOADING](RUNTIME_SOUND_LOADING.md).
+
+The 66-byte manager startup at 0x448FF0 and 34-byte read-thread startup at
+0x4494F0 also match completely, with eight and four reviewed fields. The
+startup's memset confirms the full manager size is 0x52F4. Its worker ID is
+stored at +0x5220, whereas the read-thread startup uses a local DWORD. Neither
+thread consumes the passed manager parameter. The 107-byte file-reading
+worker remains at 112 bytes: VC9 strength-reduces its two indexed arrays but
+keeps a second index for the error path. Moving that error handling outside
+the loop or using an explicit increment/break grows the candidate to 117/128
+bytes. Keep its source and the real ResourceFile context for further work.

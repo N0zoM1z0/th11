@@ -100,7 +100,10 @@ worker shutdown 0x449050 (173 bytes), archive preparation 0x449B30 (226) and
 effect initialization 0x44A0A0 (308). The new tail view keeps existing sound
 headers unchanged. See [RUNTIME_SOUND_INITIALIZATION](RUNTIME_SOUND_INITIALIZATION.md).
 `RuntimeSoundLoading.cpp` adds the device/WAV lifecycle: chunk lookup
-0x449660 (71 bytes) and loading-thread entry 0x449100 (59) are exact.
+0x449660 (71 bytes), loading-thread entry 0x449100 (59), manager startup
+0x448FF0 (66) and read-thread startup 0x4494F0 (34) are exact. The file-reading
+worker 0x449480 is source-present at 112/107: strength reduction leaves an
+extra counter. All four exact functions cold-replay in one context.
 Initialization is 793/793 with format-register differences, release is
 306/306 with signedness/store scheduling differences, and WAV consumption
 is 678/822 with merged failure tails. See [RUNTIME_SOUND_LOADING](RUNTIME_SOUND_LOADING.md).

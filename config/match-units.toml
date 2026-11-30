@@ -13663,11 +13663,11 @@ linkages = []
 artifact_kind = "linked-pe"
 source = "src/RuntimeSoundLoading.cpp"
 inputs = []
-support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp", "src/ResourceFile.cpp"]
 normal_support_sources = ["src/SoundQueueTrace.cpp"]
 output_dir = "build/match-linked/RuntimeSoundLoading"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RuntimeSoundLoadingProbe@32"
+entry = "RuntimeSoundLoadingProbe@36"
 functions = ["FindRuntimeWaveChunk"]
 symbol = "?FindRuntimeWaveChunk@@YGPAEPAEIPBDPAI@Z"
 target_address = 0x00449660
@@ -13681,11 +13681,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeSoundLoading.cpp"
 inputs = []
-support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp", "src/ResourceFile.cpp"]
 normal_support_sources = ["src/SoundQueueTrace.cpp"]
 output_dir = "build/match-linked/RuntimeSoundLoading"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RuntimeSoundLoadingProbe@32"
+entry = "RuntimeSoundLoadingProbe@36"
 functions = ["LoadRuntimeSoundBuffer"]
 symbol = "?LoadRuntimeSoundBuffer@@YGHPAUSoundManagerQueueView@@HPBD@Z"
 target_address = 0x00449790
@@ -13697,11 +13697,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeSoundLoading.cpp"
 inputs = []
-support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp", "src/ResourceFile.cpp"]
 normal_support_sources = ["src/SoundQueueTrace.cpp"]
 output_dir = "build/match-linked/RuntimeSoundLoading"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RuntimeSoundLoadingProbe@32"
+entry = "RuntimeSoundLoadingProbe@36"
 functions = ["InitializeRuntimeSoundDevice"]
 symbol = "?InitializeRuntimeSoundDevice@@YGHPAUSoundManagerQueueView@@PAUHWND__@@@Z"
 target_address = 0x00449140
@@ -13712,11 +13712,11 @@ linkages = []
 artifact_kind = "linked-pe"
 source = "src/RuntimeSoundLoading.cpp"
 inputs = []
-support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp", "src/ResourceFile.cpp"]
 normal_support_sources = ["src/SoundQueueTrace.cpp"]
 output_dir = "build/match-linked/RuntimeSoundLoading"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RuntimeSoundLoadingProbe@32"
+entry = "RuntimeSoundLoadingProbe@36"
 functions = ["RuntimeSoundLoadingThread"]
 symbol = "?RuntimeSoundLoadingThread@@YAXXZ"
 target_address = 0x00449100
@@ -13736,13 +13736,73 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeSoundLoading.cpp"
 inputs = []
-support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp", "src/ResourceFile.cpp"]
 normal_support_sources = ["src/SoundQueueTrace.cpp"]
 output_dir = "build/match-linked/RuntimeSoundLoading"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RuntimeSoundLoadingProbe@32"
+entry = "RuntimeSoundLoadingProbe@36"
 functions = ["ReleaseRuntimeSoundDevice"]
 symbol = "?ReleaseRuntimeSoundDevice@@YAHXZ"
 target_address = 0x00449520
 size = 306
 linkages = []
+
+[units.start-runtime-sound-loading]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+inputs = []
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp", "src/ResourceFile.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@36"
+functions = ["StartRuntimeSoundLoading"]
+symbol = "?StartRuntimeSoundLoading@@YGHPAUHWND__@@@Z"
+target_address = 0x00448FF0
+size = 66
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80 },
+  { offset = 13, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 25, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x5220 },
+  { offset = 32, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80 },
+  { offset = 37, type = "DIR32", symbol = "?RuntimeSoundLoadingThread@@YAXXZ", target = 0x00449100 },
+  { offset = 46, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x5228 },
+  { offset = 52, type = "DIR32", symbol = "__imp__CreateThread@24", target = 0x0048B0EC },
+  { offset = 57, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x5218 },
+]
+
+[units.runtime-sound-read-thread]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+inputs = []
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp", "src/ResourceFile.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@36"
+functions = ["RuntimeSoundReadThread"]
+symbol = "?RuntimeSoundReadThread@@YAXXZ"
+target_address = 0x00449480
+size = 107
+linkages = []
+
+[units.start-runtime-sound-read-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+inputs = []
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp", "src/ResourceFile.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@36"
+functions = ["StartRuntimeSoundReadThread"]
+symbol = "?StartRuntimeSoundReadThread@@YAXXZ"
+target_address = 0x004494F0
+size = 34
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80 },
+  { offset = 13, type = "DIR32", symbol = "?RuntimeSoundReadThread@@YAXXZ", target = 0x00449480 },
+  { offset = 23, type = "DIR32", symbol = "__imp__CreateThread@24", target = 0x0048B0EC },
+  { offset = 28, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x521C },
+]

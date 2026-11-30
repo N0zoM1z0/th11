@@ -925,3 +925,6 @@ InitializeRuntimeSoundDevice,0x00449140,function
 ReleaseRuntimeSoundDevice,0x00449520,function
 FindRuntimeWaveChunk,0x00449660,function
 RuntimeSoundLoadingThread,0x00449100,function
+StartRuntimeSoundLoading,0x00448FF0,function
+StartRuntimeSoundReadThread,0x004494F0,function
+RuntimeSoundReadThread,0x00449480,function
