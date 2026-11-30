@@ -911,3 +911,7 @@ BindRuntimePrimarySurface
 BeginRuntimeDrawing
 BindRuntimeBackBuffer
 ResetRuntimeCameraOffset
+CompositeRuntimePrimarySurface
+CompositeRuntimeSecondarySurface
+CompositeRuntimeOverlay
+AdvanceRuntimeMusicFade

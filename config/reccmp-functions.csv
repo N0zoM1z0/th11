@@ -912,3 +912,7 @@ BindRuntimePrimarySurface,0x004292B0,function
 BeginRuntimeDrawing,0x004290E0,function
 BindRuntimeBackBuffer,0x00429340,function
 ResetRuntimeCameraOffset,0x004293A0,function
+CompositeRuntimePrimarySurface,0x004293D0,function
+CompositeRuntimeSecondarySurface,0x00429420,function
+CompositeRuntimeOverlay,0x00429470,function
+AdvanceRuntimeMusicFade,0x0042B8E0,function

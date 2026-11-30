@@ -1,0 +1,47 @@
+# Runtime music fade update
+
+TH11 v1.00a's 255-byte function at 0x42B8E0 advances the global music
+controller's fade modes in order 1, 2, 4, 3. The runtime update calls it at
+0x42905D. A null controller returns immediately. Each matching mode decrements
+the remaining frame count, clears the mode on completion and otherwise calls
+SetMusicBufferVolume. Only mode 1 stops the first sound buffer on completion.
+
+The gain formulas are remaining / initial scaled by 5000, -5000, 1000 or
+-1000; modes 1 and 4 then subtract 5000 or 1000. The global controller is
+reloaded between modes, including after buffer/volume calls. No additional
+null check, final-volume write or division guard is present.
+
+`RuntimeMusicFade.cpp` retains the decremented count in a local and references
+the mode field explicitly. With real SoundQueue/MusicStream producers and a
+generic volume caller, pinned VC9 `/O2 /Ob1 /EHsc /GL` produces a complete
+228-byte candidate against the 255-byte target. The target reloads through
+ECX and addresses the mode through EDX; the candidate keeps the controller
+in ESI and caches zero in EDI. The four signed divisions, multipliers,
+volume-call conventions and final tail call are present. This is a
+source-present frontier, without exact credit.
+
+Useful failed attempts:
+
+- A helper that rereads the remaining field produces 230 bytes and caches
+  both zero and minus one in preserved registers.
+- Calling the four existing StepMusicFadeMode functions gives a 30-byte
+  wrapper: the compiler specializes their controller arguments away but does
+  not inline them, even with `/Ob2` on the caller.
+- Compiling the MusicStream producer with `/Ob2` inlines modes 2, 4 and 3,
+  leaving mode 1 as a call and producing 176 bytes. It also uses memory
+  decrements, unlike the target's load/decrement/store sequence.
+
+Direct Ghidra review confirms a contiguous 0x42B8E0..0x42B9DE body, both
+returns, the final tail call, no jump table or foreign interior reference,
+and one INT3 byte before the next entry. The raw apparent pointer at 0x43C33B
+crosses a short-branch displacement and `MOV ECX, 0x42`; the unaligned .rdata
+match at 0x48E2F3 is not a recognized reference and points into an instruction.
+Evidence: `.analysis/runtime-mode-and-music-review-20261130.txt` and
+`.analysis/runtime-music-fade-extents-20261130.txt`.
+
+The `advance-runtime-music-fade` frontier records the complete target extent
+and the candidate's actual global/call fields. Strict comparison rejects
+the 228-byte PDB contribution against the full 255-byte
+requirement before byte replay. The next code-generation
+question is how the original inline method context preserves each mode's
+receiver and mode-field address without sharing a constant-zero register.

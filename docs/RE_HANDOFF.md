@@ -85,6 +85,15 @@ now joined by the 315-byte initial draw callback, 90-byte backbuffer restore
 and 33-byte camera-offset reset. An address-taken callback producer preserves
 the initial draw's ECX entry. See [RUNTIME_RENDER_TARGETS](RUNTIME_RENDER_TARGETS.md).
 Nearby unsourced runtime work includes the 169-byte update callback at 0x429030.
+`RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
+callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because
+the VM/renderer pointer loads are reversed. Their real draw and layer callees
+are linked; explicit VM locals and a renderer-first helper do not fix it.
+See [RUNTIME_SURFACE_COMPOSITING](RUNTIME_SURFACE_COMPOSITING.md).
+`AdvanceRuntimeMusicFade` at 0x42B8E0 is now source-present (228/255 bytes).
+The formulas and volume-call convention agree; controller/mode addressing and
+cached zero differ. Existing fade-method calls do not all inline, including
+with `/Ob2` on MusicStream. See [RUNTIME_MUSIC_FADE](RUNTIME_MUSIC_FADE.md).
 
 New TUs with exact functions: laser.cpp ([LASER](LASER.md)), item.cpp
 ([ITEM](ITEM.md)), bullet.cpp ([BULLET](BULLET.md)), hint.cpp

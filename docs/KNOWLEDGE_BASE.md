@@ -1978,3 +1978,21 @@ camera body and retain its generic caller. The same family now also matches
 the full 90-byte backbuffer restore and 33-byte camera-offset reset; the
 existing two surface switches still replay exactly. See
 [RUNTIME_RENDER_TARGETS](RUNTIME_RENDER_TARGETS.md).
+
+The neighbouring surface-compositing callbacks at 0x4293D0/0x429420/0x429470
+have the native 73/73/59-byte lengths with real VM drawing, layer dispatch
+and flushing bodies. Each still has nine differing bytes: the renderer load
+into ECX precedes the VM load into EAX, whereas the target reverses them.
+A renderer-first inline helper and explicit VM locals leave this unchanged.
+Keep the three source-present frontiers separate from exact claims; see
+[RUNTIME_SURFACE_COMPOSITING](RUNTIME_SURFACE_COMPOSITING.md).
+
+The 255-byte runtime music update at 0x42B8E0 advances modes 1, 2, 4 and 3
+in that order. It reloads the global controller between modes, stops the
+first buffer only on mode-1 completion, and otherwise uses the existing
+SetMusicBufferVolume interface. Explicitly retaining the decremented count
+improves the natural source from 230 to 228 bytes, but the target's separate
+ECX receiver/EDX mode address and lack of a cached-zero register remain open.
+Calling the existing four fade methods does not recover the owner: `/Ob2`
+on the caller leaves a 30-byte wrapper, while `/Ob2` on MusicStream inlines
+three modes and gives 176 bytes. See [RUNTIME_MUSIC_FADE](RUNTIME_MUSIC_FADE.md).
