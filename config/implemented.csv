@@ -1045,3 +1045,7 @@ ProcessRuntimeHintRecords
 UpdateRuntimeHintManager
 HintManagerUpdateCallback
 HintManagerDrawCallback
+LookupHintNameValue
+ReadHintTextLine
+SplitHintTextLine
+TrimHintText

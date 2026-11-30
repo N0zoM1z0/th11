@@ -2581,3 +2581,18 @@ the unchanged setter API removes that alignment, restores the stack/EDI
 boundaries and makes both callbacks exact. A member-only manager spelling did
 not help. The full record/update sources still have lookup, tween, scheduling
 and floating-rounding differences. See [HINT_CALLBACKS](HINT_CALLBACKS.md).
+
+
+## Hint trimming returns its pointer and controls caller registers
+
+The TH11 helpers at 0x421B40, 0x4223B0, 0x422490 and 0x4224E0 are exact
+across 484 bytes in `HintParsing.cpp` with VC9 RTM `/GL`. The trim's EAX
+result is consumed directly by `atoi` at native calls 0x422216 and 0x42225A.
+Returning the same pointer recovers its native EAX input and both caller
+interfaces; a void declaration had selected EDX. Its overlapping left shift
+is a forward character loop that VC9 lowers to REP MOVSB, while `memcpy`
+remains an external call. In the line reader, breaking from the unterminated
+case instead of returning directly preserves the native conditional EDI save.
+The complete owners and twelve address fields pass strict comparison and one
+four-unit cold context. See [HINT_PARSING](HINT_PARSING.md) for target paths,
+failed attempts and private evidence. The main loader at0x421BD0 remains open.

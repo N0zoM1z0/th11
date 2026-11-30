@@ -1046,3 +1046,7 @@ ProcessRuntimeHintRecords,0x00421300,function
 UpdateRuntimeHintManager,0x00421860,function
 HintManagerUpdateCallback,0x00421B20,function
 HintManagerDrawCallback,0x00421B30,function
+LookupHintNameValue,0x00421B40,function
+ReadHintTextLine,0x004223B0,function
+SplitHintTextLine,0x00422490,function
+TrimHintText,0x004224E0,function

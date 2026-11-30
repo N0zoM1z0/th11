@@ -429,11 +429,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00421860,unknown,Hint,indeterminate,unknown,hint-callbacks-20261201-origin
 0x00421B20,unknown,Hint,indeterminate,unknown,hint-callbacks-20261201-origin
 0x00421B30,unknown,Hint,indeterminate,unknown,hint-callbacks-20261201-origin
-0x00421B40,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00421B40,unknown,hint parsing,indeterminate,unknown,lookup-hint-name-value-20261201-origin
 0x00421BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004223B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00422490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004224E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004223B0,unknown,hint parsing,indeterminate,unknown,read-hint-text-line-20261201-origin
+0x00422490,unknown,hint parsing,indeterminate,unknown,split-hint-text-line-20261201-origin
+0x004224E0,unknown,hint parsing,indeterminate,unknown,trim-hint-text-20261201-origin
 0x00422560,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-death-effect-origin-2026-11-05
 0x00422650,unknown,Hint,indeterminate,unknown,hint-persistence-20261201-origin
 0x00423000,unknown,Hint,indeterminate,unknown,hint-runtime-20261201-origin

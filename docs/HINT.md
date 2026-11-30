@@ -19,6 +19,8 @@ See [HINT_RUNTIME](HINT_RUNTIME.md).
 Both initialized chain callbacks are now exact (10/6 bytes). Their complete
 record processor and update body have source at 1,342/1,371 and 654/681 bytes;
 see [HINT_CALLBACKS](HINT_CALLBACKS.md).
+The four text parsing helpers are also exact (484 bytes/twelve fields); see
+[HINT_PARSING](HINT_PARSING.md).
 Lifetime source and its two larger frontiers are in
 [HINT_LIFETIME](HINT_LIFETIME.md).
 

@@ -16537,3 +16537,73 @@ symbol = "?HintManagerDrawCallback@@YIHPAUHintInf@@@Z"
 target_address = 0x00421B30
 size = 6
 linkages = []
+
+[units.lookup-hint-name-value]
+artifact_kind = "linked-pe"
+source = "src/HintParsing.cpp"
+inputs = []
+support_sources = ["probes/hint-parsing-context.cpp"]
+output_dir = "build/match-linked/HintParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintParsingProbe@32"
+functions = ["LookupHintNameValue"]
+symbol = "?LookupHintNameValue@@YGHPBUHintNameValue@@HPBD@Z"
+target_address = 0x00421B40
+size = 83
+linkages = []
+
+[units.read-hint-text-line]
+artifact_kind = "linked-pe"
+source = "src/HintParsing.cpp"
+inputs = []
+support_sources = ["probes/hint-parsing-context.cpp"]
+output_dir = "build/match-linked/HintParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintParsingProbe@32"
+functions = ["ReadHintTextLine"]
+symbol = "?ReadHintTextLine@@YGPADPADPAH0@Z"
+target_address = 0x004223B0
+size = 210
+linkages = [
+  { offset = 17, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 39, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 56, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 89, type = "REL32", symbol = "_memcpy", target = 0x0046D630 },
+  { offset = 121, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 148, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 161, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 189, type = "REL32", symbol = "_memcpy", target = 0x0046D630 },
+]
+
+[units.split-hint-text-line]
+artifact_kind = "linked-pe"
+source = "src/HintParsing.cpp"
+inputs = []
+support_sources = ["probes/hint-parsing-context.cpp"]
+output_dir = "build/match-linked/HintParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintParsingProbe@32"
+functions = ["SplitHintTextLine"]
+symbol = "?SplitHintTextLine@@YGXPBDPAD1@Z"
+target_address = 0x00422490
+size = 75
+linkages = [
+  { offset = 18, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 32, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 63, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 71, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+]
+
+[units.trim-hint-text]
+artifact_kind = "linked-pe"
+source = "src/HintParsing.cpp"
+inputs = []
+support_sources = ["probes/hint-parsing-context.cpp"]
+output_dir = "build/match-linked/HintParsing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintParsingProbe@32"
+functions = ["TrimHintText"]
+symbol = "?TrimHintText@@YGPADPAD@Z"
+target_address = 0x004224E0
+size = 116
+linkages = []

@@ -267,6 +267,13 @@ registers, case scheduling and floating staging remain open. Only the two new
 callbacks require cold replay for edits to this file. See
 [HINT_CALLBACKS](HINT_CALLBACKS.md).
 
+`HintParsing.cpp` adds four exact loader helpers (83/210/75/116 bytes).
+Returning the trimmed pointer restores EAX and the splitter; the line reader's
+unterminated-path break restores its conditional EDI save. All four pass one
+small cold context, with twelve fields. Next: the 2,002-byte `LoadHints` body
+at0x421BD0 and the unreferenced lookup at0x421BA0. See
+[HINT_PARSING](HINT_PARSING.md).
+
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block
 order and parameter-slot rounding before FTOL. Its shared-source consumers
