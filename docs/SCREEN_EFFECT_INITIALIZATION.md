@@ -88,8 +88,8 @@ node pointer is published to the effect after registration. Constructor guards
 and the following unconditional writes preserve the observed unchecked paths.
 After mode selection, only the update node receives cleanup callback4489A0 in
 slot10. The cleanup callback and release owner are reconstructed below;
-four opacity updates are exact in [SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md).
-Random-shake updates and draw callbacks remain open. The declarations follow
+four opacity updates and shake mode 1 are exact in [SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md).
+Shake mode 8 is source-present at 362/361; draw callbacks remain open. The declarations follow
 the observed ECX context and ChainCallback interface.
 
 Timer30 is lazily initialized only when its flag bit0 is clear: fraction/current0,

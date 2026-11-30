@@ -1,6 +1,6 @@
 # Screen-effect callbacks
 
-Four opacity-update callbacks now reproduce their complete TH11 v1.00a
+Five update callbacks now reproduce their complete TH11 v1.00a
 bodies under VC9 RTM `/O2 /Ob1 /EHsc /GL`. They use the physical effect view
 from SecondaryHud.hpp, with signed views of opacity and the mode-4 repeat
 counter. Shared layouts remain unchanged.
@@ -8,6 +8,7 @@ counter. Shared layouts remain unchanged.
 | Address | Callback | Bytes | Reviewed fields |
 | --- | --- | ---: | ---: |
 | 0x447F10 | ScreenEffectUpdate0 | 93 | 4 |
+| 0x448720 | ScreenEffectUpdate1 | 265 | 11 |
 | 0x448420 | ScreenEffectUpdate2 | 130 | 5 |
 | 0x448500 | ScreenEffectUpdate6 | 123 | 7 |
 | 0x448610 | ScreenEffectUpdate4 | 172 | 5 |
@@ -31,6 +32,14 @@ current time at most duration, then advances. The other phase computes
 `128 - int(fraction * 128.0 * 0.125)` through current time 8 and returns 7
 after that. It does not consult the global initialization state or change phase.
 
+Mode 1 advances before testing duration, interpolates from the signed color0
+word to color1 through separately rounded float multiply/divide/add stages,
+and chooses each camera offset from zero, positive amplitude and negative
+amplitude using RandomNext32 modulo 3. It consumes two random words and writes
+MainRuntime +0x51C/+0x520. The target camera starts at +0x434. A single
+combined amplitude expression omitted two float round trips and gave 249
+rather than 265 bytes.
+
 ## Compiler findings and exact evidence
 
 Opacity is signed in these updates. Casting the result to int but assigning
@@ -47,11 +56,11 @@ different-width unsigned-adjustment constant. Its two explicit opacity clears
 around the repeat test recover the native CMP/store/JLE schedule. A positive
 phase-duration guard in mode 6 places the terminal return after its update body.
 
-The small ScreenEffectUpdates family links real StageTween timer bodies and
-keeps generic timer/frame callers. The probe publishes callback pointers so
+The small ScreenEffectUpdates family links real StageTween timer and Random
+bodies and keeps generic timer/frame/random callers. The probe publishes callback pointers so
 LTCG retains their ECX callback interface. Complete public primary-TU PDB
 contributions, PE/MAP/PDB identities and every address field are replayed with
-zero byte differences. All four cold-replay in one compilation context.
+zero byte differences. All five cold-replay in one compilation context.
 
 Direct Ghidra spans and independent PE reviews cover all instructions,
 branches, calls, returns, incoming callback references and adjacent INT3
@@ -62,4 +71,16 @@ none enters an owner interior. There are no owned tables. Evidence:
 `.analysis/screen-effect-updates-extents-20261130.txt` and
 `.analysis/screen-effect-updates-cold-20261130.log`.
 
-Random-shake updates at 0x448720/0x448830 and the draw callbacks remain open.
+Mode 8 at 0x448830 is source-present at 362/361 bytes. It advances only with a
+GameInf, clear flag0/flag2 and none of mask 0x72. Its color0/color1/value028
+words supply rising/held/falling durations; duration is the amplitude. It
+writes camera offsets at MainRuntime +0x2EC/+0x2F0 (camera +0x204). A separate
+float decline numerator and a positive last guard recover the rounding and
+exit placement. The only remaining difference is the third phase's end sum:
+target LEA of two registers then ADD of a memory word versus candidate MOV
+of that word then two register ADDs. Regrouping the sum, signed operand casts
+and a named two-step finish value did not fix it; the latter also moved the
+terminal return. It receives no exact credit. Evidence and cold replay of the
+five exact functions: `.analysis/screen-effect-shake-cold-20261130.log`.
+
+The draw callbacks remain open.

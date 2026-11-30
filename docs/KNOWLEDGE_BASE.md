@@ -2092,3 +2092,12 @@ trailing frames. Modes 0/2 return 7 on the global initialization flag, mode 4
 returns 0, and mode 6 has no such check. Preserve those differences. All four
 cold-replay in a small real-timer context; see
 [SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md).
+
+The 265-byte shake update at 0x448720 is also exact with eleven fields. Its
+amplitude needs separate float multiply, divide and add statements; combining
+them omits two rounding stores/loads and gives 249 bytes. It advances before
+the duration check, consumes two RandomNext32 values modulo 3 and writes
+MainRuntime +0x51C/+0x520. Mode 8 at 0x448830 needs a rounded decline numerator
+and keeps a guarded +0x2EC/+0x2F0 camera offset. Its 362-byte candidate differs
+from 361 only at the third phase's end sum: MOV/ADD/ADD instead of LEA/ADD.
+Regrouping, signed casts and a local two-step sum leave that gap open.

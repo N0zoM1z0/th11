@@ -116,8 +116,11 @@ the callback in auxiliaryCallback preserves the target ECX interface; a direct
 call alone changed it to ESI. The four opacity-update callbacks (modes 0/2/4/6)
 are also exact in the separate `ScreenEffectUpdates` family. Signed opacity
 storage, bitwise OR of GameInf bits and the mode-4 float alpha conversion
-recover the native conversions and flow. Random-shake updates, draw callbacks
-and the separate deletion helper remain open. See
+recover the native conversions and flow. Shake mode 1 is also exact (265 bytes);
+its float multiply/divide/add
+rounding stages matter. Mode 8 is source-present at 362/361, with one extra
+addition at the third phase boundary. All five update units cold-replay in one
+context. Draw callbacks and the separate deletion helper remain open. See
 [SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md) and
 [SCREEN_EFFECT_INITIALIZATION](SCREEN_EFFECT_INITIALIZATION.md).
 

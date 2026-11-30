@@ -937,3 +937,5 @@ ScreenEffectUpdate0,0x00447F10,function
 ScreenEffectUpdate2,0x00448420,function
 ScreenEffectUpdate4,0x00448610,function
 ScreenEffectUpdate6,0x00448500,function
+ScreenEffectUpdate8,0x00448830,function
+ScreenEffectUpdate1,0x00448720,function
