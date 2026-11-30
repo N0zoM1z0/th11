@@ -2060,3 +2060,18 @@ the self/index registers. For the 793-byte initializer, actual SDK
 WAVEFORMATEX packing and local declaration order leave code unchanged;
 conventional PCM field ordering gives 778 bytes. These attempts do not
 resolve its format-store scheduling. See [RUNTIME_SOUND_LOADING](RUNTIME_SOUND_LOADING.md).
+
+## Address-taken screen-effect cleanup preserves the callback ABI
+
+The 166-byte chain-release owner at 0x448F20 and 27-byte cleanup callback at
+0x4489A0 are complete linked exact under VC9 RTM `/O2 /Ob1 /EHsc /GL`, with
+19 and two reviewed fields. The release helper uses fresh manager pointers
+for update and draw and keeps both member slots. Its natural section-zero
+wrappers recover the cached EBP import and second EBX flag mask.
+
+An isolated direct call to ScreenEffectCleanup lets LTCG take the context in
+ESI and removes four save/copy bytes. Publishing the callback through
+ChainElement::auxiliaryCallback restores its ECX interface and all 27 bytes.
+This follows the actual initializer's pointer store at 0x448EA3; merely writing
+a fastcall declaration does not preserve the callback interface in a context
+that never takes its address. See [SCREEN_EFFECT_INITIALIZATION](SCREEN_EFFECT_INITIALIZATION.md).

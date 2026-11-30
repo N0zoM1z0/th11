@@ -931,3 +931,5 @@ RuntimeSoundReadThread,0x00449480,function
 PreloadRuntimeSoundBuffer,0x00449AD0,function
 CancelRuntimeSoundLoading,0x00449040,function
 LoadRuntimeSoundFormats,0x00449B00,function
+ReleaseSecondaryHudScreenEffect,0x00448F20,function
+ScreenEffectCleanup,0x004489A0,function

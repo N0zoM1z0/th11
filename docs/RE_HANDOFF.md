@@ -110,6 +110,12 @@ Initialization is 793/793 with format-register differences, release is
 306/306 with signedness/store scheduling differences, and WAV consumption
 is 678/822 with merged failure tails. See [RUNTIME_SOUND_LOADING](RUNTIME_SOUND_LOADING.md).
 
+Screen-effect chain release 0x448F20 (166 bytes) and cleanup callback
+0x4489A0 (27) are exact in the small `ScreenEffectRelease` family. Publishing
+the callback in auxiliaryCallback preserves the target ECX interface; a direct
+call alone changed it to ESI. Update/draw callbacks and the separate deletion
+helper remain open. See [SCREEN_EFFECT_INITIALIZATION](SCREEN_EFFECT_INITIALIZATION.md).
+
 New TUs with exact functions: laser.cpp ([LASER](LASER.md)), item.cpp
 ([ITEM](ITEM.md)), bullet.cpp ([BULLET](BULLET.md)), hint.cpp
 ([HINT](HINT.md)), the pause session ([PAUSE_SESSION](PAUSE_SESSION.md)) and

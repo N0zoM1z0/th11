@@ -87,8 +87,9 @@ sets node flag bits0/1 and calls the real AddToUpdateChain/AddToDrawChain. The
 node pointer is published to the effect after registration. Constructor guards
 and the following unconditional writes preserve the observed unchecked paths.
 After mode selection, only the update node receives cleanup callback4489A0 in
-slot10. Callback bodies, their full extents and destructor448F20 remain open;
-the declarations follow the observed ECX context and ChainCallback interface.
+slot10. The cleanup callback and release owner are reconstructed below;
+other callback bodies remain open. The declarations follow the observed
+ECX context and ChainCallback interface.
 
 Timer30 is lazily initialized only when its flag bit0 is clear: fraction/current0,
 previous-999999, scale4A7948 and flag bit0. The subsequent reset sets previous-1,
@@ -148,3 +149,32 @@ new context. Totals are234 exact functions/27,546 bytes (9 COFF/225 linked).
 The range-RNG and AnimationTween.cpp updates were checked in affected canonical
 contexts. The complete1168-byte initializer and all54 fields replayed with zero
 differences. Rebuild `initialize-secondary-hud-screen-effect` for new work.
+
+## Complete chain release and cleanup (2026-11-30)
+
+ReleaseSecondaryHudScreenEffect at 0x448F20 now matches all 166 bytes and
+19 address fields. It unregisters the update then draw node, taking a fresh
+chain-manager pointer for each. For a nonnull node, it enters section zero
+only when runtime flag 0x8000 is set, increments the byte depth, unregisters
+the node and conditionally leaves/decrements. It retains both member pointers.
+The target caches EnterCriticalSection in EBP and the second test mask in EBX;
+the natural inline helper reproduces this scheduling without changing shared
+types. The owner receives self in EAX and returns no value.
+
+ScreenEffectCleanup at 0x4489A0 matches its complete 27 bytes and two call
+fields. It accepts the callback context in ECX, tolerates null, releases both
+chains, deletes the allocation and returns zero. A diagnostic context that
+only called this callback directly let LTCG move the context to ESI, producing
+23 bytes. Publishing its address in a ChainElement auxiliaryCallback field,
+as the target initializer does at 0x448EA3, restores ECX and the complete body.
+
+The small ScreenEffectRelease family links real ChainRemove with generic
+manager/element callers. No existing initialization context or shared header
+changes. Direct Ghidra span and independent PE reviews cover every instruction,
+call, branch, return, entry/reference and adjacent INT3 padding; neither owner
+has an interior entry or table. The 0x4489C0 deletion helper and 0x448FD0 RNG
+wrapper are separate and receive no credit here. Evidence:
+`.analysis/screen-effect-release-review-20261130.txt`,
+`.analysis/screen-effect-cleanup-review-20261130.txt`, the corresponding
+`-extents-20261130.txt` files, and
+`.analysis/screen-effect-release-cold-20261130.log`.
