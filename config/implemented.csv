@@ -990,3 +990,9 @@ ShowRuntimeGameReward
 AddRuntimeGameLife
 AddRuntimeGameLifeFragment
 AddRuntimeGamePower
+BeginRuntimeGameStageBonus
+EndRuntimeGameStageBonus
+SignalRuntimeGameRewardMessage
+RuntimeGameStageBonusPending
+PauseRuntimeGamePrimaryChains
+PauseRuntimeGameSecondaryChains

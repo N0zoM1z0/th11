@@ -142,6 +142,10 @@ Notification at0x41F010 was an11-byte inventory prefix: its full owner includes
 versus native EBX explains both smaller reward helpers' save differences;
 the dispatch range guard and digit scheduling also remain. See
 [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
+`RuntimeGameStageBonus.cpp` adds five exact stage-clear/chain-control helpers
+(214 bytes). The200-byte bonus-start body is source-present with two store
+scheduling gaps; scalar ID assignment and a local bonus do not resolve them.
+See [RUNTIME_GAME_STAGE_BONUS](RUNTIME_GAME_STAGE_BONUS.md).
 The 1,203-byte scene cleanup at0x41FE10 now has complete source in
 `RuntimeGameCleanup.cpp` (1,211 bytes). Transition block merging, extra delete
 pointer copies, player-storage ABI and small register choices remain; real

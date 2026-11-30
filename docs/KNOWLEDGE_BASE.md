@@ -2320,6 +2320,16 @@ neither allocation nor sizes; it was reverted. Life-fragment collection is
 independently linked exact at77 bytes with ten fields. See
 [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
 
+## Stage-clear bonus retains the full award and adds its signed quotient
+
+At0x41F2B0 the HUD bonus is the wrapped32-bit `(stage + lives) * 1000000`;
+score increases by its signed quotient by ten and caps at999999999. Script48,
+HUD bit200 and the timer at4424 drive the stage-clear display. Its200-byte
+source delays two stores; scalar ID assignment and a separate bonus local
+do not restore the native schedule. The finish, message signal,120-frame
+pending query and two chain-pause helpers are complete linked exact,214 bytes
+in one cold context. See [RUNTIME_GAME_STAGE_BONUS](RUNTIME_GAME_STAGE_BONUS.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

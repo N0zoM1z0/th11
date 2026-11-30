@@ -991,3 +991,9 @@ ShowRuntimeGameReward,0x0041F010,function
 AddRuntimeGameLife,0x00420950,function
 AddRuntimeGameLifeFragment,0x004209B0,function
 AddRuntimeGamePower,0x00420A00,function
+BeginRuntimeGameStageBonus,0x0041F2B0,function
+EndRuntimeGameStageBonus,0x0041F380,function
+SignalRuntimeGameRewardMessage,0x0041F770,function
+RuntimeGameStageBonusPending,0x0041F780,function
+PauseRuntimeGamePrimaryChains,0x0041F7B0,function
+PauseRuntimeGameSecondaryChains,0x0041F860,function
