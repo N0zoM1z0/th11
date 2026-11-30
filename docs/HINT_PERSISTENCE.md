@@ -31,7 +31,11 @@ The retained source needs no explicit stack alignment: its current natural
 64-bit timestamp and write locals produce the native 64-byte-aligned frame.
 Record traversal, stack-slot allocation, branch placement and register choices
 still differ. A do/while variant reaches 2,470 bytes but remains non-exact; the
-conventional saved-next traversal is retained.
+conventional saved-next traversal is retained. Returning the shared writer's
+real -1/-2/0 statuses from the inline helper also leaves 2,454 bytes and 767
+instructions with the same loop/store gaps. That isolated control is in
+`.analysis/hint-persistence-status-writer-diff-20261201.txt`; the simpler
+void helper is retained because the caller ignores the status.
 
 The sole native incoming call is Hint destruction at 0x4211EB. The real save and
 shared-file bodies now participate in the HintLifetime context, with generic
