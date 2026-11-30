@@ -1999,3 +1999,19 @@ ECX receiver/EDX mode address and lack of a cached-zero register remain open.
 Calling the existing four fade methods does not recover the owner: `/Ob2`
 on the caller leaves a 30-byte wrapper, while `/Ob2` on MusicStream inlines
 three modes and gives 176 bytes. See [RUNTIME_MUSIC_FADE](RUNTIME_MUSIC_FADE.md).
+
+## Front's sound initialization callees share a small exact context
+
+VC9 RTM `/O2 /Ob1 /EHsc /GL` reproduces StopRuntimeSoundThreads at 0x449050
+(173 bytes), PrepareRuntimeMusicArchive at 0x449B30 (226) and
+InitializeRuntimeSoundEffects at 0x44A0A0 (308). The family links real
+prepared-music cleanup and stream creation, with generic callers. The effect
+initializer's 56 eight-byte table records contain buffer indices and signed
+volumes: COM slot +0x3C is SetVolume. Its twelve-ID reset loop fully unrolls.
+
+PrepareRuntimeMusicArchive needs two separate failure checks and direct
+evaluation of the device receiver at CreateFileMusicStream. A combined check
+and named receiver gave a shared late failure block and a spilled pointer.
+Explicit unsigned doublings also preserve the target's wrapped duration
+calculation. These natural changes reduce 247 to 234 to the exact 226 bytes.
+See [RUNTIME_SOUND_INITIALIZATION](RUNTIME_SOUND_INITIALIZATION.md).

@@ -95,6 +95,10 @@ See [RUNTIME_SURFACE_COMPOSITING](RUNTIME_SURFACE_COMPOSITING.md).
 The formulas and volume-call convention agree; controller/mode addressing and
 cached zero differ. Existing fade-method calls do not all inline, including
 with `/Ob2` on MusicStream. See [RUNTIME_MUSIC_FADE](RUNTIME_MUSIC_FADE.md).
+Front's sound callees are now exact in `RuntimeSoundInitialization.cpp`:
+worker shutdown 0x449050 (173 bytes), archive preparation 0x449B30 (226) and
+effect initialization 0x44A0A0 (308). The new tail view keeps existing sound
+headers unchanged. See [RUNTIME_SOUND_INITIALIZATION](RUNTIME_SOUND_INITIALIZATION.md).
 
 New TUs with exact functions: laser.cpp ([LASER](LASER.md)), item.cpp
 ([ITEM](ITEM.md)), bullet.cpp ([BULLET](BULLET.md)), hint.cpp
