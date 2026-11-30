@@ -22,7 +22,7 @@ extern const char g_RuntimeSceneTrace[];
 extern unsigned int g_TitleMenuStartupErrorFlags;
 extern int g_MenuEntryMode, g_MenuPreviousVariant;
 extern unsigned int g_StageVariant;
-extern unsigned char g_MenuStageSelections[];
+extern unsigned char g_RuntimeStageSelections[];
 extern SecondaryGameplaySelectionView *g_SecondaryGameplaySelectionEC8;
 
 namespace
@@ -171,7 +171,7 @@ int __stdcall UpdateRuntimeScene(MainRuntimeView *self)
             RuntimeVariantState &variant = *reinterpret_cast<RuntimeVariantState *>(&g_StageVariant);
             variant.current = variant.previous;
             g_SecondaryGameplaySelectionEC8 = reinterpret_cast<SecondaryGameplaySelectionView *>(
-                g_MenuStageSelections + variant.current * 0x40);
+                g_RuntimeStageSelections + variant.current * 0x40);
             CreateGame(0);
             break;
         }
@@ -183,7 +183,7 @@ int __stdcall UpdateRuntimeScene(MainRuntimeView *self)
             RuntimeVariantState &variant = *reinterpret_cast<RuntimeVariantState *>(&g_StageVariant);
             variant.current = variant.previous;
             g_SecondaryGameplaySelectionEC8 = reinterpret_cast<SecondaryGameplaySelectionView *>(
-                g_MenuStageSelections + variant.current * 0x40);
+                g_RuntimeStageSelections + variant.current * 0x40);
             CreateGame(1);
             break;
         }

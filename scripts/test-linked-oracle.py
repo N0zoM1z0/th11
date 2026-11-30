@@ -250,6 +250,88 @@ linkages=[{{offset=1,type="DIR32",symbol="_data",target=0x405000}},
             oracle.compare_unit('fixture')
 
 
+class TailSelectorControls(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.e = Evidence(Path(self.temp.name))
+        # CMP EAX,2; JA default; MOVZX EAX,byte[EAX+selector];
+        # JMP dword[EAX*4+table]; three RETs and alignment, then data.
+        self.code = bytearray(b'\x83\xf8\x02\x77\x0e\x0f\xb6\x80' +
+            struct.pack('<I', 0x401058) + b'\xff\x24\x85' + struct.pack('<I', 0x401018) +
+            b'\xc3\xc3\xc3\x90\x90' +
+            b''.join(struct.pack('<I', 0x401014 + i % 2) for i in range(16)) +
+            b'\x00\x0f\x0f')
+        self.offsets = [8, 15, *range(24, 88, 4)]
+        self.e.publics = [row('_unit', 0)]
+        self.e.contributions = [(0, len(self.code), CODE, 0)]
+        self.unit = dict(symbol='_unit', size=len(self.code), target_address=0x401080,
+            linkages=[dict(offset=o, type='DIR32', local=True,
+                           target=struct.unpack_from('<I', self.code, o)[0] + 0x80)
+                      for o in self.offsets])
+        self.original = bytes(self.code)
+
+    def replay(self):
+        self.e.write()
+        data = bytearray(self.e.image.read_bytes())
+        data[0x200:0x200 + len(self.code)] = self.code
+        records = [0x3000 + o for o in self.offsets]
+        records += [0] * (len(records) % 2)
+        struct.pack_into('<II', data, 0x98 + 96 + 5 * 8, 0x1200, 8 + 2 * len(records))
+        struct.pack_into('<II', data, 0x400, 0x1000, 8 + 2 * len(records))
+        struct.pack_into('<' + 'H' * len(records), data, 0x408, *records)
+        self.e.image.write_bytes(data)
+        original = bytearray(self.original)
+        for o in [8, 15, *range(24, 88, 4)]:
+            struct.pack_into('<I', original, o, struct.unpack_from('<I', original, o)[0] + 0x80)
+        data[0x280:0x280 + len(original)] = original
+        target = self.e.image.parent / 'target.exe'
+        target.write_bytes(data)
+        return oracle.replay(self.unit, PEImage(self.e.image), self.e.map, self.e.pdb, PEImage(target))
+
+    def test_complete_bounded_selector_is_compared(self):
+        self.assertEqual(self.replay()['result'], 'exact')
+        # A different final selector remains valid data, but must fail equality.
+        self.code[-1] = 1
+        result = self.replay()
+        self.assertEqual(result['result'], 'mismatch')
+        self.assertIn(len(self.code) - 1, result['first_differences'])
+
+    def test_wrong_guard_count_register_or_scale_rejected(self):
+        baseline = self.code[:]
+        for offset, value in [(2, 3), (1, 0xf9), (3, 0x72), (6, 0xb7), (14, 0x45)]:
+            self.code = baseline[:]
+            self.code[offset] = value
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'decoder'):
+                self.replay()
+
+    def test_edge_bypassing_bound_or_remap_rejected(self):
+        baseline = self.code[:]
+        for destination in [3, 5, 12]:
+            self.code = baseline[:]
+            self.code[22:24] = bytes([0xeb, (destination - 24) & 0xff])
+            with self.subTest(destination=destination), self.assertRaisesRegex(ValueError, 'decoder'):
+                self.replay()
+
+    def test_unrelocated_or_invalid_pointer_cell_rejected(self):
+        for offset in [8, 15, 24]:
+            original = self.offsets[:]
+            self.offsets.remove(offset)
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'decoder'):
+                self.replay()
+            self.offsets = original
+        struct.pack_into('<I', self.code, 24, 0x401005)
+        with self.assertRaisesRegex(ValueError, 'decoder'):
+            self.replay()
+
+    def test_selector_cannot_hide_extra_trailing_bytes(self):
+        self.code += b'\x0f'
+        self.unit['size'] += 1
+        self.e.contributions = [(0, len(self.code), CODE, 0)]
+        with self.assertRaisesRegex(ValueError, 'decoder'):
+            self.replay()
+
+
 class ReceiptControls(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

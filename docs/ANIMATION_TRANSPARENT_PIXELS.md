@@ -60,7 +60,7 @@ surface routine has different behavior and is not evidence for this function.
 
 ## Code generation and validation
 
-The current VC9 /GL family produces a complete1,383-byte public contribution:
+The recorded VC9 /GL family produced a complete1,383-byte public contribution:
 1,338 code bytes, two alignment bytes and the same43 bytes of switch-table
 structure. Target ownership remains1,427 bytes. Diagnostic address-field
 masking leaves1,339 unequal positions including the size difference. Stack
@@ -70,10 +70,11 @@ and truth-test versus unsigned-positive condition syntax produced the same
 candidate; do not repeat those probes unchanged. No padding, fake ABI or
 instruction bytes were added.
 
-The linked Oracle's current linear decoder also leaves a final selector byte
-unaccounted for in this contribution. No exact unit is configured for it. Its
-tables and full extent must remain intact; cropping to the RET or treating a
-masked comparison as exact would be invalid.
+That candidate also exposed the linear decoder's uncovered final selector
+byte. The Oracle now recognizes bounded trailing selectors from their actual
+guard/load/jump and relocated pointer table; see [RUNTIME_UPDATE](RUNTIME_UPDATE.md).
+This function remains non-exact because its complete code generation differs.
+Its tables and full extent must remain intact.
 
 Resolving the real helper through ordinary source declarations naturally gives
 the file constructor its original EAX helper argument. The constructor now has

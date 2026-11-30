@@ -55,8 +55,13 @@ multiple same-start symbols, interior public entries and nonexecutable owners
 are rejected. A shorter `compare_size` is not supported.
 
 The decoder enumerates every PE HIGHLOW field and every decoded relative
-control transfer leaving the contribution. All bytes must be decoded or
-covered by authoritative PE fields. The manifest must declare exactly that
+control transfer leaving the contribution. All bytes must be decoded, covered
+by authoritative PE fields, or belong to a bounded trailing byte selector.
+The latter requires the observed CMP/JA/MOVZX/JMP sequence, matching bound and
+index registers, relocated selector/table addresses, a complete adjacent
+relocated pointer table and no edge bypassing the guard or remap. Its literal
+bytes still compare unchanged. No caller-supplied data span is accepted.
+The manifest must declare exactly that
 field set, with no overlap or unsupported selectors. Ordinary external
 bindings must resolve uniquely through the real MAP symbol or its declared
 anchor alias. The sole special case is `eh_static = true` on a DIR32
@@ -82,7 +87,7 @@ through diagnostic anchors still depend on manual target review.
 
 Run the synthetic tests when changing Oracle/receipt/build infrastructure.
 They are not per-function or per-documentation checkpoint requirements.
-Twenty-seven public synthetic tests use generated PE32/MSF7/PDB fixtures,
+Public synthetic tests use generated PE32/MSF7/PDB fixtures,
 without game bytes or the historical compiler. They cover complete positive
 replay, final-byte corruption, cropped/overlapping contributions, wrong
 owners, interior entries, MAP/PDB identity conflicts, undeclared fields, wrong

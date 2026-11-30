@@ -2134,7 +2134,15 @@ The adjacent scene switch at 0x42B0E0 owns 739 rather than 636 bytes: 636 code,
 18 primary and four secondary pointer cells, then fifteen selector bytes.
 Grouping the adjacent current/previous variant words at 0x4A5728/+4 recovers
 four state stores otherwise scheduled after variant publication. Complete
-source now has the native executable instructions and full PDB length, but
-the linked Oracle stops decoding in the last selector and rejects acceptance.
-Keep its tables intact; bounded recognition of the selector is the next tool
-work. See [RUNTIME_UPDATE](RUNTIME_UPDATE.md).
+source now has the native executable instructions and full PDB length. The
+initial Oracle stopped in the last selector; bounded CMP/JA/MOVZX/JMP
+recognition now covers that literal tail while retaining every-byte comparison.
+All 739 bytes and 63 fields strict-replay, including 22 pointer cells and all 15
+unchanged selector bytes. Positive/negative controls reject wrong bounds,
+registers, guard-bypass edges, missing relocations and extra tails.
+
+The full stage-selection table at 0x4A3828 needs its own g_RuntimeStageSelections
+binding: g_MenuStageSelections already names record index 7 at 0x4A39E8 in the
+exact pause-continue owner. These addresses differ by 7*64, matching the runtime's
+indexed record stride. Do not reuse the narrower symbol for the root. See
+[RUNTIME_UPDATE](RUNTIME_UPDATE.md).

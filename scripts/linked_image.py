@@ -642,6 +642,62 @@ def _static_function(image: PEImage, publics: list[dict[str, object]],
     }
 
 
+def _bounded_tail_selector_bytes(code: bytes, address: int, instructions: list,
+                                 fields: list[dict[str, object]]) -> set[int]:
+    """Recognize VC9's CMP/JA/MOVZX/JMP tail selector, without masking it."""
+    from capstone import CS_GRP_CALL, CS_GRP_JUMP
+    from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
+    end = address + len(code)
+    relocations = {int(f['offset']): int(f['candidate_target'])
+                   for f in fields if f['type'] == 'DIR32'}
+    starts = {i.address for i in instructions}
+    for compare, guard, load, jump in zip(instructions, instructions[1:],
+                                         instructions[2:], instructions[3:]):
+        if (compare.mnemonic != 'cmp' or len(compare.operands) != 2
+                or compare.operands[0].type != X86_OP_REG
+                or compare.operands[1].type != X86_OP_IMM
+                or guard.mnemonic != 'ja' or guard.operands[0].type != X86_OP_IMM
+                or load.mnemonic != 'movzx' or len(load.operands) != 2
+                or load.operands[0].type != X86_OP_REG
+                or load.operands[1].type != X86_OP_MEM or load.operands[1].size != 1
+                or jump.mnemonic != 'jmp' or jump.operands[0].type != X86_OP_MEM):
+            continue
+        selector, table = load.operands[1].mem, jump.operands[0].mem
+        first, pointer_table = selector.disp & 0xffffffff, table.disp & 0xffffffff
+        count = int(compare.operands[1].imm) + 1
+        if (compare.operands[0].size != 4 or load.operands[0].size != 4
+                or jump.operands[0].size != 4
+                or selector.base != compare.operands[0].reg or selector.index
+                or selector.segment or table.segment or table.base
+                or table.index != load.operands[0].reg or table.scale != 4
+                or not jump.address + jump.size <= pointer_table < first < end
+                or pointer_table % 4 or not 0 < count <= len(code)
+                or first + count != end
+                or relocations.get(load.address - address + load.disp_offset) != first
+                or relocations.get(jump.address - address + jump.disp_offset) != pointer_table):
+            continue
+        # The bounded byte values must index the complete adjacent pointer table.
+        payload = code[first - address:]
+        if pointer_table + 4 * (max(payload) + 1) != first:
+            continue
+        cells = list(range(pointer_table - address, first - address, 4))
+        if (any(o not in relocations or relocations[o] not in starts
+                or relocations[o] >= pointer_table for o in cells)
+                or any(first - address <= o < len(code) for o in relocations)):
+            continue
+        # No direct edge or relocated pointer may bypass the comparison's guard.
+        unsafe = range(compare.address + compare.size, jump.address + jump.size)
+        edges = [int(i.operands[0].imm) & 0xffffffff for i in instructions
+                 if i.address < pointer_table and (i.group(CS_GRP_CALL) or i.group(CS_GRP_JUMP))
+                 and i.operands and i.operands[0].type == X86_OP_IMM]
+        guard_target = int(guard.operands[0].imm) & 0xffffffff
+        if (guard_target not in starts or guard_target >= pointer_table
+                or any(a in unsafe for a in [*edges, *relocations.values()])):
+            continue
+        return set(range(first - address, len(code)))
+    return set()
+
+
 def linked_code_fields(
     image: PEImage,
     publics: list[dict[str, object]],
@@ -686,10 +742,12 @@ def linked_code_fields(
     decoder = Cs(CS_ARCH_X86, CS_MODE_32)
     decoder.detail = True
     decoded = 0
+    instructions = []
     for instruction in decoder.disasm(code, address):
         if instruction.address != address + decoded:
             break
         decoded += instruction.size
+        instructions.append(instruction)
         is_control = instruction.group(CS_GRP_CALL) or instruction.group(CS_GRP_JUMP)
         if not is_control or not instruction.operands:
             continue
@@ -738,6 +796,8 @@ def linked_code_fields(
     # account for such bytes exactly, so regard the extent as normalized when
     # every undecoded byte belongs to a complete authoritative DIR32 field.
     normalized_bytes = set(range(decoded)) | base_relocation_bytes
+    if len(normalized_bytes) != len(code):
+        normalized_bytes |= _bounded_tail_selector_bytes(code, address, instructions, fields)
     return {
         "decoded_bytes": decoded,
         "normalization_complete": len(normalized_bytes) == len(code),

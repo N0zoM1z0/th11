@@ -14192,7 +14192,6 @@ linkages = [
 ]
 
 [units.update-runtime-scene]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeUpdate.cpp"
 inputs = []
@@ -14205,4 +14204,68 @@ functions = ["UpdateRuntimeScene"]
 symbol = "?UpdateRuntimeScene@@YGHPAUMainRuntimeView@@@Z"
 target_address = 0x0042B0E0
 size = 739
-linkages = []
+linkages = [
+  { offset = 49, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 74, type = "DIR32", symbol = "?g_RuntimeSceneTrace@@3QBDB", target = 0x004950B8 },
+  { offset = 85, type = "REL32", symbol = "?TraceRuntimeScene@@YAXPBDZZ", target = 0x0042B8D0 },
+  { offset = 116, type = "DIR32", local = true, target = 0x0042B35C },
+  { offset = 127, type = "REL32", symbol = "?CreateFront@@YAPAUFrontInf@@XZ", target = 0x00428E10 },
+  { offset = 152, type = "REL32", symbol = "?ReleaseRuntimeSceneOwners@@YAXXZ", target = 0x00429830 },
+  { offset = 162, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x0042B700 },
+  { offset = 188, type = "DIR32", local = true, target = 0x0042B3B4 },
+  { offset = 195, type = "DIR32", local = true, target = 0x0042B3A4 },
+  { offset = 200, type = "REL32", symbol = "?DeleteGame@@YAXXZ", target = 0x00420340 },
+  { offset = 205, type = "REL32", symbol = "?StartTitleMenu@@YAPAUTitleMenuView@@XZ", target = 0x00439900 },
+  { offset = 242, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 259, type = "REL32", symbol = "?DeleteEnding@@YAXXZ", target = 0x0040F100 },
+  { offset = 287, type = "REL32", symbol = "?DeleteEnding@@YAXXZ", target = 0x0040F100 },
+  { offset = 294, type = "REL32", symbol = "?DeleteGame@@YAXXZ", target = 0x00420340 },
+  { offset = 310, type = "DIR32", symbol = "?g_MenuEntryMode@@3HA", target = 0x004C3250 },
+  { offset = 330, type = "REL32", symbol = "?DeleteTitleMenu@@YAXXZ", target = 0x00439970 },
+  { offset = 343, type = "REL32", symbol = "?CreateGame@@YGPAUGameInf@@H@Z", target = 0x004202D0 },
+  { offset = 362, type = "REL32", symbol = "?DeleteTitleMenu@@YAXXZ", target = 0x00439970 },
+  { offset = 384, type = "REL32", symbol = "?CreateGame@@YGPAUGameInf@@H@Z", target = 0x004202D0 },
+  { offset = 402, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 422, type = "REL32", symbol = "?DeleteGame@@YAXXZ", target = 0x00420340 },
+  { offset = 438, type = "REL32", symbol = "?CreateGame@@YGPAUGameInf@@H@Z", target = 0x004202D0 },
+  { offset = 448, type = "REL32", symbol = "?DeleteGame@@YAXXZ", target = 0x00420340 },
+  { offset = 469, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728, addend = 4 },
+  { offset = 474, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 482, type = "DIR32", symbol = "?g_RuntimeStageSelections@@3PAEA", target = 0x004A3828 },
+  { offset = 489, type = "DIR32", symbol = "?g_SecondaryGameplaySelectionEC8@@3PAUSecondaryGameplaySelectionView@@A", target = 0x004A8EC8 },
+  { offset = 494, type = "REL32", symbol = "?CreateGame@@YGPAUGameInf@@H@Z", target = 0x004202D0 },
+  { offset = 504, type = "REL32", symbol = "?DeleteGame@@YAXXZ", target = 0x00420340 },
+  { offset = 525, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728, addend = 4 },
+  { offset = 530, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 538, type = "DIR32", symbol = "?g_RuntimeStageSelections@@3PAEA", target = 0x004A3828 },
+  { offset = 544, type = "DIR32", symbol = "?g_SecondaryGameplaySelectionEC8@@3PAUSecondaryGameplaySelectionView@@A", target = 0x004A8EC8 },
+  { offset = 549, type = "REL32", symbol = "?CreateGame@@YGPAUGameInf@@H@Z", target = 0x004202D0 },
+  { offset = 559, type = "REL32", symbol = "?DeleteGame@@YAXXZ", target = 0x00420340 },
+  { offset = 582, type = "REL32", symbol = "?CreateGame@@YGPAUGameInf@@H@Z", target = 0x004202D0 },
+  { offset = 601, type = "REL32", symbol = "?DeleteGame@@YAXXZ", target = 0x00420340 },
+  { offset = 606, type = "REL32", symbol = "?CreateEnding@@YAPAXXZ", target = 0x0040F080 },
+  { offset = 616, type = "REL32", symbol = "?ReleaseRuntimeSceneOwners@@YAXXZ", target = 0x00429830 },
+  { offset = 626, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x0042B700 },
+  { offset = 636, type = "DIR32", local = true, target = 0x0042B158 },
+  { offset = 640, type = "DIR32", local = true, target = 0x0042B1B1 },
+  { offset = 644, type = "DIR32", local = true, target = 0x0042B1B1 },
+  { offset = 648, type = "DIR32", local = true, target = 0x0042B177 },
+  { offset = 652, type = "DIR32", local = true, target = 0x0042B18D },
+  { offset = 656, type = "DIR32", local = true, target = 0x0042B1B1 },
+  { offset = 660, type = "DIR32", local = true, target = 0x0042B1B1 },
+  { offset = 664, type = "DIR32", local = true, target = 0x0042B220 },
+  { offset = 668, type = "DIR32", local = true, target = 0x0042B1B1 },
+  { offset = 672, type = "DIR32", local = true, target = 0x0042B1B1 },
+  { offset = 676, type = "DIR32", local = true, target = 0x0042B29F },
+  { offset = 680, type = "DIR32", local = true, target = 0x0042B2D7 },
+  { offset = 684, type = "DIR32", local = true, target = 0x0042B269 },
+  { offset = 688, type = "DIR32", local = true, target = 0x0042B240 },
+  { offset = 692, type = "DIR32", local = true, target = 0x0042B30E },
+  { offset = 696, type = "DIR32", local = true, target = 0x0042B32F },
+  { offset = 700, type = "DIR32", local = true, target = 0x0042B1E9 },
+  { offset = 704, type = "DIR32", local = true, target = 0x0042B347 },
+  { offset = 708, type = "DIR32", local = true, target = 0x0042B1AC },
+  { offset = 712, type = "DIR32", local = true, target = 0x0042B1A7 },
+  { offset = 716, type = "DIR32", local = true, target = 0x0042B1E2 },
+  { offset = 720, type = "DIR32", local = true, target = 0x0042B1B1 },
+]

@@ -47,13 +47,27 @@ physical view restores four scene-state stores that separate extern scalars
 had moved after variant publication. All executable instructions now align
 in the complete 739-byte candidate.
 
-UpdateRuntimeScene remains source-present without exact credit. The current
-linked Oracle's linear decoder stops in its final compressed selector and
-rejects incomplete normalization, despite the complete PDB extent. The next
-useful tool change is a bounded recognition of this compiler-emitted selector
-with positive/negative cases; the full owner must stay intact.
+The complete selection table begins at 0x4A3828 and is named
+g_RuntimeStageSelections here. The older g_MenuStageSelections binding points
+at record index 7 (0x4A39E8); reusing that symbol for the root would violate
+the existing exact binding. Both offsets are kept explicit.
+
+UpdateRuntimeScene is now strict linked exact across all 739 bytes and 63
+reviewed fields, including all 22 pointer cells and the unchanged fifteen
+selector bytes. The linked Oracle recognizes the bounded trailing selector
+from its CMP/JA/MOVZX/JMP sequence, authoritative address/table relocations
+and guard-entry checks. The old linear coverage rule rejected this same
+complete owner; no extent was cropped and no selector byte is masked.
+
+Synthetic controls cover valid replay, changed final data, wrong bounds or
+registers, wrong jump scale, guard/remap bypass edges, missing relocations and
+extra tail bytes. Existing Oracle and EH controls pass; unchanged rectangle
+and opacity-update owners still replay exactly. Only this two-function family
+was cold-rebuilt for the final source change.
 
 Evidence: `.analysis/runtime-update-review-20261130.txt`,
 `.analysis/runtime-transition-review-20261130.txt`,
 `.analysis/runtime-update-extents-20261130.txt` and
-`.analysis/runtime-update-cold-20261130.log`.
+`.analysis/runtime-update-cold-20261130.log`,
+`.analysis/runtime-scene-strict-20261130.json` and
+`.analysis/runtime-scene-table-root-cold-20261130.log`.

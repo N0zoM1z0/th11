@@ -86,11 +86,12 @@ now joined by the 315-byte initial draw callback, 90-byte backbuffer restore
 and 33-byte camera-offset reset. An address-taken callback producer preserves
 the initial draw's ECX entry. See [RUNTIME_RENDER_TARGETS](RUNTIME_RENDER_TARGETS.md).
 The 169-byte update callback at 0x429030 is now exact in `RuntimeUpdate.cpp`.
-Its real scene-transition callee at 0x42B0E0 has complete source and a corrected
-739-byte extent, including both jump tables and the byte selector. All code
-instructions align, but the linked decoder stops in the final selector, so it
-has no exact credit. Next: bounded selector recognition in the existing Oracle
-with positive/negative cases. See [RUNTIME_UPDATE](RUNTIME_UPDATE.md).
+Its real scene-transition callee at 0x42B0E0 is also exact across the corrected
+739-byte extent, including both jump tables and the byte selector. The bounded
+selector decoder keeps literal-byte comparison intact; Oracle/EH controls and
+the two-function cold family pass. The selection-table root at 0x4A3828 uses
+g_RuntimeStageSelections; existing g_MenuStageSelections denotes record index 7.
+See [RUNTIME_UPDATE](RUNTIME_UPDATE.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because
 the VM/renderer pointer loads are reversed. Their real draw and layer callees
