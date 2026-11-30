@@ -2265,7 +2265,8 @@ Keeping that nested construction in a source-local GameInf-derived view
 recovers all instructions on the first VC9 RTM `/O2 /Ob1 /EHsc /GL` build.
 The later frame-delay reset, D3D eviction, flag2/mode/global stores and worker
 startup also match. The 38-byte deletion entry calls scene cleanup and frees
-the object while retaining the global pointer value.
+the saved object. It has no direct g_Game store; the called cleanup clears
+that global at 0x420263.
 
 The 134-byte worker startup uses critical section six and the existing +0x7F0
 thread view. Its published entry at 0x41FE00 is a separate five-byte jump to
@@ -2273,3 +2274,18 @@ the zero-input scene initializer. Full initializer and cleanup review confirms
 plain RET status0/-1 versus a one-stack-input RET4 boundary, respectively.
 All four lifetime owners and 30 fields are exact in one small context; see
 [RUNTIME_GAME_LIFETIME](RUNTIME_GAME_LIFETIME.md).
+
+## Hint VM cleanup needs pointer advancement before the countdown decrement
+
+In the 362-byte destruction entry at 0x4210A0, `++id, --remaining` recovers
+the native renderer/count/mask registers and ADD/SUB/JNE sequence. The reverse
+comma order had different registers plus DEC/ADD/TEST. With real list and
+chain implementations linked under VC9 RTM `/O2 /Ob1 /EHsc /GL`, the first
+90 instructions now agree diagnostically; early register restoration around
+the final save/list calls remains. The 73-byte factory emits69 bytes because
+its register saves and temporary stack slot differ. Both stay frontiers.
+
+The separate global deletion at 0x4212E0 is complete linked exact (28 bytes,
+three fields). It preserves the object pointer across destruction, which
+clears the global, and then frees the saved allocation. See
+[HINT_LIFETIME](HINT_LIFETIME.md).

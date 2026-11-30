@@ -976,3 +976,6 @@ CreateRuntimeGame
 DeleteRuntimeGame
 StartRuntimeGameThread
 RuntimeGameThreadEntry
+DeleteHintManager
+DestroyRuntimeHintManager
+CreateHintManager

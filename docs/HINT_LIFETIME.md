@@ -1,0 +1,45 @@
+# Hint manager lifetime
+
+`HintLifetime.cpp` adds complete source for the 362-byte destruction owner at
+0x4210A0, 73-byte factory at 0x421270 and separate 28-byte singleton deletion
+at 0x4212E0. The deletion wrapper is linked exact under VC9 RTM
+`/O2 /Ob1 /EHsc /GL`, with all three address fields and its full public
+primary-TU PDB contribution. The two larger entries remain frontiers.
+
+Destruction unregisters both chain elements with independent flag-guarded
+critical-section operations. It walks ten VM IDs, searches both renderer
+lists, marks each found VM and its unowned related VMs with 0x04000000, then
+clears the ID. Hint mode two calls the separately reviewed save boundary at
+0x422650. It frees all sixteen lists and clears g_HintManager. The save body
+is still a source gap; its 2,470-byte extent has a 64-byte-aligned frame.
+
+The initial source had the correct 362-byte length but used different loop
+registers and DEC/ADD/TEST instead of ADD/SUB/JNE. In the comma update of the
+countdown loop, advancing the ID pointer before decrementing the count
+recovers the native allocation and the first 90 instructions. The resulting
+body has all 102 native instructions, but restores registers before the final
+save/list calls rather than after them. This tail scheduling remains open.
+
+The factory allocates 0x1A8 bytes, constructs HintInf and initializes it. A
+nonzero initialization result destroys and frees a nonnull object, then
+returns null; success returns the object. Its maintained context links the
+real constructor, initializer, destructor, list release and chain bodies.
+It emits 69 rather than 73 bytes: ESI is saved only around construction, and
+the target's PUSH/POP ECX stack slot is absent.
+
+The exact deletion wrapper saves the global pointer, invokes destruction and
+frees that saved allocation when nonnull. The called destruction clears the
+global. It has no explicit status result. The adjacent 20-byte entry at
+0x4212C0 also frees an object and returns its old address; its original
+compiler-generated role needs separate review before source registration.
+
+Direct Ghidra and independent PE reviews cover all three complete bodies,
+incoming calls, returns and padding. No foreign interior entry or owned table
+was found. Evidence: `.analysis/hint-lifetime-review-20261130.txt`,
+`.analysis/hint-deletion-review-20261130.txt`,
+`.analysis/hint-lifetime-extents-20261130.txt`,
+`.analysis/hint-deletion-extents-20261130.txt`,
+`.analysis/hint-lifetime-loop-build-20261130.log` and
+`.analysis/hint-and-game-lifetime-cold-20261130.log`. The latter replays only
+the new exact wrapper and the four game-lifetime units whose source comment
+was corrected after reviewing the scene cleanup's global-pointer store.

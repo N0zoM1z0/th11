@@ -10,14 +10,18 @@ byte at `g_MainRuntime + 0x1EA` is set, keeps sixteen lists of hint data
 Exact (2026-11-28): `InitializeHintManager` (0x420F90, EDI this; update
 priority 25, draw priority 51; the draw element clears its two extra callbacks
 before the callback store) and `FreeHintLists` (0x421210, EAX this).
+The separate singleton deletion at0x4212E0 is now exact too (28 bytes).
+Lifetime source and its two larger frontiers are in
+[HINT_LIFETIME](HINT_LIFETIME.md).
 
 Open:
+
 - The constructor (0x420E90) has the native size; only the order of its
   sixteen list-head stores differs. Native writes the sixteen lists as
   straight-line code (a loop stays a loop in VC9), and reordering the three
   field stores in source does not change the scheduled order.
-- The destructor (0x4210A0) inlines both `FindAnimationVmById` and
-  `ReleaseSecondaryAnimation` for the ten VM IDs, then saves user hints in
-  hint mode 2 (0x422650) and frees the lists. Those two helpers are separate
-  functions elsewhere, so ZUN's headers have inline versions; the create
-  function (0x421270) needs the destructor's stack `this`.
+- Destruction (0x4210A0) now has complete 362-byte source with the first90
+  instructions aligned diagnostically. Register restoration around the last
+  save/list calls differs. The 2,470-byte hint save at0x422650 still needs source.
+- Creation (0x421270) emits69/73 bytes: ESI save placement and the temporary
+  stack slot differ. Its real constructor, initializer and destructor are linked.

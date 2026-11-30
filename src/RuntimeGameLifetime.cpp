@@ -42,7 +42,7 @@ GameInf *__stdcall CreateRuntimeGame(int mode)
     return game;
 }
 
-// 0x420340: the global pointer is not cleared by the native deletion path.
+// 0x420340: scene cleanup clears the global; release the saved allocation.
 void __cdecl DeleteRuntimeGame()
 {
     GameInf *game = g_Game;

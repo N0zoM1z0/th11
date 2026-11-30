@@ -977,3 +977,6 @@ CreateRuntimeGame,0x004202D0,function
 DeleteRuntimeGame,0x00420340,function
 StartRuntimeGameThread,0x0042A500,function
 RuntimeGameThreadEntry,0x0041FE00,function
+DeleteHintManager,0x004212E0,function
+DestroyRuntimeHintManager,0x004210A0,function
+CreateHintManager,0x00421270,function

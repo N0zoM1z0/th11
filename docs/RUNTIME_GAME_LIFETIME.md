@@ -21,8 +21,8 @@ evicts managed D3D resources, sets GameInf flag2, publishes g_Game at
 0x4A8E88, stores the supplied mode at +0x74 and starts the loader. Its mode
 is a stack argument and the complete body ends in RET4. The deletion entry
 also resets the frame-delay index; if g_Game is present, it invokes the
-reviewed scene cleanup at 0x41FE10 and frees the allocation. It leaves the
-global pointer value unchanged.
+reviewed scene cleanup at 0x41FE10 and frees the saved allocation. The wrapper
+has no direct g_Game store; scene cleanup clears that global at 0x420263.
 
 Thread startup conditionally enters MainRuntime critical section six and
 increments its depth byte. It stops the embedded worker at +0x7F0, publishes
@@ -37,7 +37,8 @@ Review of the full 1,292-byte initializer confirms zero explicit arguments,
 ordinary RET exits and status 0/-1. The source therefore keeps a zero-input
 cdecl entry and the observed CRT callback pointer conversion, as with the
 existing resource-worker code. The separate scene cleanup consumes one stack
-receiver and returns with RET4. Its 1,203-byte body remains future source work.
+receiver and returns with RET4. Its 1,203-byte body also removes scene owners
+and callbacks before clearing g_Game.
 
 All four bodies matched on the first build. Direct Ghidra and independent PE
 reviews cover every branch, call or entry publication, return and adjacent
