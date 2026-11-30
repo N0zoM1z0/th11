@@ -2,7 +2,7 @@
 
 The complete 1,203-byte owner at 0x41FE10 now has source in
 `RuntimeGameCleanup.cpp`. Its maintained VC9 RTM `/O2 /Ob1 /EHsc /GL`
-frontier produces 1,211 bytes and 336 instructions versus 329 native
+frontier produces 1,201 bytes and 336 instructions versus 329 native
 instructions. It receives GameInf on the stack and retains RET4. No exact
 credit is declared.
 
@@ -41,9 +41,8 @@ concrete gaps remain:
 - Global C++ delete expressions add pointer copies before several destructors.
 - Player-storage destruction receives its pointer in EAX instead of on the
   stack; this changes the allocation register kept across the call.
-- The positioned-VM helper uses the target's private argument layout after
-  its real producers are visible, but differs in saved-register placement
-  and its temporary stack slot (151/153 bytes).
+- The positioned-VM helper still differs in hidden-result argument order,
+  saved-register placement and its temporary stack slot (151/153 bytes).
 - Resume-chain loads and small late register choices remain different.
 
 An explicit bonus comparison against ten recovers the native bound, separate
@@ -72,3 +71,21 @@ are unaligned fragments crossing neighbouring data words: the float32.0
 constant and tables containing scalar0x42. They are not pointer cells or
 code entries. The instruction and aligned-word evidence is in
 `.analysis/runtime-game-cleanup-reference-refinement-20261130.txt`.
+
+Binding the transition ID field as a reference before VM creation keeps its
+address in ESI across the call, matching the target and removing a global
+reload. The current owner is 1,201 bytes and 336 instructions; strict comparison
+rejects its extent. The full diagnostic aligns 250 instruction keys, which
+is useful for locating gaps but gives no exact credit. Evidence:
+`.analysis/runtime-game-cleanup-transition-reference-build-20261130.log`,
+`.analysis/runtime-game-cleanup-transition-reference-strict-20261130.err` and
+`.analysis/runtime-game-cleanup-transition-reference-diff-20261130.txt`.
+
+A manual destructor/free template left the pointer copies unchanged. Modeling
+the positioned factory as a file member corrected one callee stack ordering
+but left the factory at 151/153 bytes and changed caller allocation. Direct
+member calls with a generic consumer still left the transition helper's
+vector/result slots different. Those shared-source experiments were reverted;
+only the field reference remains. The target factory receives position in
+EAX, file in stack argument one and hidden result in argument two. Its
+transition caller reuses the incoming X argument slot for that result.

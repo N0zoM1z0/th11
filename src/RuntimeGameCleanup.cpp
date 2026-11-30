@@ -94,9 +94,10 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
     int scene = Runtime().nextScene;
     if (scene == 10 || scene == 11)
     {
+        unsigned int &transition = g_AsciiManager->unknown184b4;
         CameraVector position = {480.0f, 392.0f, 0.0f};
-        if (!g_AsciiManager->unknown184b4)
-            g_AsciiManager->unknown184b4 = CreateDirectPositionAnimationVmId(
+        if (!transition)
+            transition = CreateDirectPositionAnimationVmId(
                 reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), &position, 16, 22).value;
         if (g_MenuPreviousVariant == g_StageVariant) g_StageResourceFlags |= 1;
     }

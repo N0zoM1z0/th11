@@ -2408,11 +2408,15 @@ all six owners in RuntimeGameStageBonus.cpp pass one cold context. See
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real
 VM allocation, script binding and publication to its direct-destructor
 context recovers the cached bit2 constant across transition creation. The
-positioned helper then keeps the native private argument layout but still
-differs in stack/saved-register placement (151/153 bytes); a normal-COFF
+positioned helper still differs in hidden-result argument order and
+stack/saved-register placement (151/153 bytes); a normal-COFF
 control has a different hidden-result ABI and RET20 versus native RET16.
-The whole owner remains1,211/1,203, with transition-block merging, delete
-pointer copies and the player-storage destructor ABI still open. See
+Binding the transition ID field as a reference preserves its address in ESI
+across creation and reduces the owner to1,201/1,203. Transition-block merging, delete
+pointer copies and the player-storage destructor ABI remain open. A manual
+destructor/free template did not remove those copies. The factory takes
+position in EAX, file in stack argument one and hidden result in argument two;
+a file-member model alone does not recover its caller temporary slots. See
 [RUNTIME_GAME_CLEANUP](RUNTIME_GAME_CLEANUP.md).
 
 ## VM reset's nine explicit duration stores restore the complete 303-byte body
