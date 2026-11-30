@@ -2351,6 +2351,15 @@ The adjacent65-byte41F880 resets the master timer50 and clears list endpoints
 68/6C. All three owners and four fields pass a small cold family. See
 [RUNTIME_GAME_OBJECT_RESET](RUNTIME_GAME_OBJECT_RESET.md).
 
+## The gameplay VM-vector helper returns3E8, not the view's position3DC
+
+The complete six-byte0x41F5E0 helper returns `&vm->translation` at3E8 in the
+current AnimationVmView. Returning position3DC passed the instruction-key
+diagnostic but failed strict comparison in one immediate byte. At41F620,
+ordinary `(corner, vm, value)` parameters recover EAX base/ECX index; VM-first
+source swaps them. Ten helpers,96 bytes and one event-call field pass one
+cold context. See [RUNTIME_VM_HELPERS](RUNTIME_VM_HELPERS.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

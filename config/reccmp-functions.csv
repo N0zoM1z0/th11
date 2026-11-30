@@ -1013,3 +1013,13 @@ SetRuntimeHudAsciiScale,0x0041F5C0,function
 UnlinkRuntimeGameLaser,0x0041F7F0,function
 ReleaseSecondaryGameplayObjects,0x0041F810,function
 ResetRuntimeGameMasterState,0x0041F880,function
+ReadRuntimeVmColor,0x0041F4D0,function
+RuntimeVmPosition,0x0041F5E0,function
+RuntimeVmIdAssigned,0x0041F5F0,function
+SetRuntimeVmWidth,0x0041F600,function
+SetRuntimeVmCornerU,0x0041F620,function
+ReadRuntimeVmFirstU,0x0041F630,function
+HideRuntimeVm,0x0041F720,function
+SetRuntimeVmLifeFragmentEvent,0x0041F730,function
+ShowRuntimeVm,0x0041F740,function
+SignalRuntimeVmEvent8,0x0041F490,function

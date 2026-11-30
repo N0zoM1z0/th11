@@ -156,6 +156,10 @@ See [RUNTIME_HUD_ACCESSORS](RUNTIME_HUD_ACCESSORS.md).
 not call manager Remove. Master reset initializes timer50 and clears list
 endpoints68/6C. Shared Laser/master headers are unchanged. See
 [RUNTIME_GAME_OBJECT_RESET](RUNTIME_GAME_OBJECT_RESET.md).
+`RuntimeVmHelpers.cpp` adds ten exact field/event helpers (96 bytes). The
+pointer return at41F5E0 uses translation3E8; position3DC fails strict comparison.
+Corner-first ordinary parameters retain native EAX VM/ECX index at41F620.
+See [RUNTIME_VM_HELPERS](RUNTIME_VM_HELPERS.md).
 The 1,203-byte scene cleanup at0x41FE10 now has complete source in
 `RuntimeGameCleanup.cpp` (1,211 bytes). Transition block merging, extra delete
 pointer copies, player-storage ABI and small register choices remain; real

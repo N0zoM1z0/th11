@@ -15596,3 +15596,145 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
   { offset = 36, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
 ]
+
+[units.read-runtime-vm-color]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["ReadRuntimeVmColor"]
+symbol = "?ReadRuntimeVmColor@@YGIPBUAnimationVmView@@@Z"
+target_address = 0x0041F4D0
+size = 7
+linkages = []
+
+[units.runtime-vm-position]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["RuntimeVmPosition"]
+symbol = "?RuntimeVmPosition@@YGPAUCameraVector@@PAUAnimationVmView@@@Z"
+target_address = 0x0041F5E0
+size = 6
+linkages = []
+
+[units.runtime-vm-id-assigned]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["RuntimeVmIdAssigned"]
+symbol = "?RuntimeVmIdAssigned@@YGHABUAnimationVmId@@@Z"
+target_address = 0x0041F5F0
+size = 8
+linkages = []
+
+[units.set-runtime-vm-width]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["SetRuntimeVmWidth"]
+symbol = "?SetRuntimeVmWidth@@YGXPAUAnimationVmView@@M@Z"
+target_address = 0x0041F600
+size = 17
+linkages = []
+
+[units.set-runtime-vm-corner-u]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["SetRuntimeVmCornerU"]
+symbol = "?SetRuntimeVmCornerU@@YGXHPAUAnimationVmView@@M@Z"
+target_address = 0x0041F620
+size = 11
+linkages = []
+
+[units.read-runtime-vm-first-u]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["ReadRuntimeVmFirstU"]
+symbol = "?ReadRuntimeVmFirstU@@YGMPBUAnimationVmView@@@Z"
+target_address = 0x0041F630
+size = 4
+linkages = []
+
+[units.hide-runtime-vm]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["HideRuntimeVm"]
+symbol = "?HideRuntimeVm@@YGXPAUAnimationVmView@@@Z"
+target_address = 0x0041F720
+size = 8
+linkages = []
+
+[units.set-runtime-vm-life-fragment-event]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["SetRuntimeVmLifeFragmentEvent"]
+symbol = "?SetRuntimeVmLifeFragmentEvent@@YGXPAUAnimationVmView@@H@Z"
+target_address = 0x0041F730
+size = 11
+linkages = []
+
+[units.show-runtime-vm]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["ShowRuntimeVm"]
+symbol = "?ShowRuntimeVm@@YGXPAUAnimationVmView@@@Z"
+target_address = 0x0041F740
+size = 8
+linkages = []
+
+[units.signal-runtime-vm-event8]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVmHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-vm-helpers-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/RuntimeVmHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVmHelpersProbe@28"
+functions = ["SignalRuntimeVmEvent8"]
+symbol = "?SignalRuntimeVmEvent8@@YGXABUAnimationVmId@@@Z"
+target_address = 0x0041F490
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+]

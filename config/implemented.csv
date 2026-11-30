@@ -1012,3 +1012,13 @@ SetRuntimeHudAsciiScale
 UnlinkRuntimeGameLaser
 ReleaseSecondaryGameplayObjects
 ResetRuntimeGameMasterState
+ReadRuntimeVmColor
+RuntimeVmPosition
+RuntimeVmIdAssigned
+SetRuntimeVmWidth
+SetRuntimeVmCornerU
+ReadRuntimeVmFirstU
+HideRuntimeVm
+SetRuntimeVmLifeFragmentEvent
+ShowRuntimeVm
+SignalRuntimeVmEvent8
