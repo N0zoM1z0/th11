@@ -156,13 +156,11 @@ itself remains 672/664: range guard, first-case score-copy/register choices and
 an EDX Ascii-root load remain. Retain the inline getter and generic probe.
 See [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md) and
 [RUNTIME_HUD_SCORE](RUNTIME_HUD_SCORE.md).
-`SecondarySpellStageFinish.cpp` now emits the native 335 bytes/79 instructions
-with real kind 0/1 notifications, shared replay/statistics roots and typed
-records. Only the statistics-pointer load is early: 13 strict byte differences
-across 18 fields. Moving its declaration/assignment inside the branch worsens
-register allocation; retain the early local for now. A statistics receiver
-method whose arguments read character/shot before the table pointer is an
-untested next approach. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
+`SecondarySpellStageFinish.cpp` is now exact across all 335 bytes/18 fields.
+Statistics receiver methods put the table-pointer read after character/shot
+and preserve pointer reuse across both completion records, closing the last
+13 differences. Retain those methods and the inline Ascii getter in the reward
+callee. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
 `RuntimeSpellAccessors.cpp` adds eleven exact inventory gaps (99 bytes),
 covering spell/Ascii/replay/GameInf fields in one six-second cold context.
 See [RUNTIME_SPELL_ACCESSORS](RUNTIME_SPELL_ACCESSORS.md).

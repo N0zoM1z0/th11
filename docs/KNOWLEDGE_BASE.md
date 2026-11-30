@@ -2491,3 +2491,16 @@ record-register allocation and were reverted. The finisher now uses the
 shared replay/statistics roots. See [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md)
 and [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md) for complete field and
 cold evidence.
+
+## A statistics receiver closes spell completion's last load-order gap
+
+For TH11 1.00a's 0x40CD60 owner under VC9 RTM /O2 /Ob1 /EHsc /GL, an early
+statistics-pointer local loaded before character/shot and left 13 byte
+differences. Looking up category records through a statistics receiver reads
+the arguments before that pointer. The second receiver lookup then reuses
+the cached base across the first counter write. All 335 bytes and 18 fields
+now agree in a cold context. Plain declaration moves, separate category
+inputs and deferred assignment had changed register allocation without
+fixing the order. Keep the receiver methods, independent spell-index reads
+and the real reward/VM callees. See
+[SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md) for full extent and cold evidence.

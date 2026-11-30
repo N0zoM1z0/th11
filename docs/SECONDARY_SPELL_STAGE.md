@@ -312,22 +312,27 @@ Keep the independent index reads: the target reloads the stage index after
 the first record write. Moving the record-table local below category
 calculation worsens register allocation and was reverted.
 
-An inline Ascii-document getter in the real reward callee restores its EBX
-receiver and recovers the finisher's entry save and cached one. Full strict
-replay now finds 13 byte differences across all 18 address fields, reduced
-from 318. Only the statistics-pointer load differs: the candidate reads it
-before character/shot, while the target reads it after them. Moving its
-declaration or assignment inside the branch changes the group registers and
-does not recover the target order; those variants were reverted. The source
-now reuses g_SecondaryReplayCurrent and g_SecondaryGameplayStatistics.
+The complete owner is now linked exact: 335 bytes, 79 instructions and
+18 address fields. The inline Ascii-document getter in the reward callee
+first recovered the entry save and cached one, leaving 13 byte differences.
+Moving the category lookup onto a statistics receiver restores the final
+load order: character/shot precede the table pointer. A second receiver
+lookup reuses the same pointer across the first counter write, matching the
+native code without an explicit early snapshot. The source uses
+g_SecondaryReplayCurrent and g_SecondaryGameplayStatistics.
+
+Moving the table declaration or assignment inside the branch and separating
+category inputs had changed register allocation without fixing the order;
+those variants were reverted. Retain the receiver methods and the real
+notification/VM producers. One affected cold context passes.
 
 Direct Ghidra reviewed all 335 bytes, the sole caller at 0x415C24, four actual
 callees, returns and the following CC byte. Evidence:
 `.analysis/secondary-spell-stage-finish-review-20261130.txt`,
 `.analysis/runtime-reward-callers-extents-20261130.txt`,
-`.analysis/secondary-spell-stage-finish-ascii-getter-final-diff-20261130.txt`,
-`.analysis/secondary-spell-stage-finish-ascii-getter-strict-20261130.json` and
-`.analysis/secondary-spell-stage-finish-ascii-getter-final-build-20261130.log`.
+`.analysis/secondary-spell-stage-finish-statistics-method-diff-20261130.txt`,
+`.analysis/secondary-spell-stage-finish-statistics-method-strict-20261130.json` and
+`.analysis/secondary-spell-stage-finish-statistics-method-cold-20261130.log`.
 
 ## Owning stage spell registration and callback pair
 

@@ -18,6 +18,22 @@ struct CompletionRecordView
 
 typedef char CompletionRecordSize[(sizeof(CompletionRecordView) == 0x90) ? 1 : -1];
 
+struct CompletionStatisticsView
+{
+    __forceinline CompletionRecordView *CharacterRecords(int character, int shot)
+    {
+        const unsigned int category = static_cast<unsigned int>(character * 3 + shot);
+        return reinterpret_cast<CompletionRecordView *>(
+            reinterpret_cast<unsigned char *>(this) + category * 0x68d4u + 0x66c);
+    }
+
+    __forceinline CompletionRecordView *SharedRecords()
+    {
+        return reinterpret_cast<CompletionRecordView *>(
+            reinterpret_cast<unsigned char *>(this) + 0x27b64);
+    }
+};
+
 struct SpellFinishGameValues
 {
     int unknown000, score;
@@ -73,16 +89,15 @@ void __stdcall FinishSecondarySpellStage()
             Values().score = 999999999;
         ShowRuntimeGameReward(g_SecondaryActorHud, 0, stage->score);
 
-        unsigned char *recordData = g_SecondaryGameplayStatistics;
         if (g_SecondaryReplayCurrent->mode != 1)
         {
-            const int category = Values().character * 3 + Values().shot;
-            CompletionRecordView *first = reinterpret_cast<CompletionRecordView *>(
-                recordData + static_cast<unsigned int>(category) * 0x68d4u + 0x66c);
+            CompletionRecordView *first =
+                reinterpret_cast<CompletionStatisticsView *>(g_SecondaryGameplayStatistics)->
+                    CharacterRecords(Values().character, Values().shot);
             IncrementCompletionRecord(first + stage->spellIndex);
 
-            CompletionRecordView *second = reinterpret_cast<CompletionRecordView *>(
-                recordData + 0x27b64);
+            CompletionRecordView *second =
+                reinterpret_cast<CompletionStatisticsView *>(g_SecondaryGameplayStatistics)->SharedRecords();
             IncrementCompletionRecord(second + stage->spellIndex);
         }
         QueueMeshEffectSound(0x2d);
