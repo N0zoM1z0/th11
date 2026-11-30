@@ -16,6 +16,9 @@ struct FrontInf
     AnimationVmId animationId;
     AnimationFileView *animation;
     int animationState, overlayState, frame;
+
+    FrontInf();
+    ~FrontInf();
 };
 typedef char FrontSize[(sizeof(FrontInf) == 0x478) ? 1 : -1];
 typedef char FrontVmOffset[(offsetof(FrontInf, vm) == 0x30) ? 1 : -1];
@@ -28,3 +31,5 @@ int __stdcall DrawFront(FrontInf *self);
 int __fastcall FrontUpdateCallback(FrontInf *self);
 int __fastcall FrontDrawCallback(FrontInf *self);
 unsigned int __stdcall LoadFrontResources(void *context);
+FrontInf *__cdecl CreateFront();
+void __cdecl DeleteFront();

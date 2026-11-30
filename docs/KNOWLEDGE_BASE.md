@@ -1943,3 +1943,14 @@ registration, StopRuntimeThread and CreateAnimationVmId bodies, with generic
 probe callers to preserve their parameters. All five complete public PDB
 contributions pass strict field replay; see [FRONT](FRONT.md) for target review
 and canonical unit names. No existing shared header needed modification.
+
+The HUD destructor at 0x428C30 also reproduces all 465 bytes with real
+ThreadInf/StageEmbeddedVm members. Its native EH table has two member cleanup
+states. `/EHsc` removes two late EH state stores that `/EHs` retains around
+the member cleanups; retaining the ASCII pointer explicitly across its
+destructor and operator delete restores the target register allocation.
+The complete public owner has 42 reviewed fields, including its authenticated
+EH-static handler address. Handler code has no separate exact claim.
+Creation still needs the ThreadInf member constructor inlined: `/Ob1` gives
+102/117 bytes, while `/Ob2` puts the complete HUD constructor out of line
+and gives 70 bytes. See [FRONT](FRONT.md).

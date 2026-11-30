@@ -75,6 +75,10 @@ initialization, update, draw and both chain adapters. The separate
 `src/FrontRuntime.cpp` family uses the real chain, thread-stop and VM factory
 producers; only its five units need replay for edits to that source.
 See [FRONT](FRONT.md) for the reviewed layout and fields.
+The separate `FrontLifetime.cpp` family adds the complete 465-byte destructor
+and 28-byte singleton deletion, using `/EHsc` and real member lifetimes.
+Creation remains 102/117 bytes because the ThreadInf constructor is not inline;
+`/Ob2` moves the entire HUD constructor out of line and does not help.
 
 New TUs with exact functions: laser.cpp ([LASER](LASER.md)), item.cpp
 ([ITEM](ITEM.md)), bullet.cpp ([BULLET](BULLET.md)), hint.cpp
@@ -108,10 +112,9 @@ did not change it for the pause update.
 
 - **front.cpp `FrontInf`** (global 0x4A8E98, 0x478 bytes, the object
   `TitleMenuThread` waits on): resource thread 0x4289E0 (340 bytes),
-  destructor 0x428C30 (465 bytes, EH frame and GS cookie; releases
-  slots 0/1/5/6, deletes the ascii manager and the 0x4A8EBC object, frees
-  +0x430), create 0x428E10 (inline constructor: `ThreadInf`,
-  `StageEmbeddedVm` at +0x30, memset). Initialization and update/draw are exact.
+  create 0x428E10 (inline constructor: `ThreadInf`, `StageEmbeddedVm` at
+  +0x30, memset). Initialization, update/draw, destruction and singleton
+  deletion are exact.
 - The bullet update/draw callbacks; game.cpp `GameInf` (0x4202D0 publishes
   0x4A8E88).
 - `ChangeSecondaryAnimationScript` (0x456770) has the body of the exact

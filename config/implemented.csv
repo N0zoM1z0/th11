@@ -903,3 +903,6 @@ UpdateFront
 DrawFront
 FrontUpdateCallback
 FrontDrawCallback
+~FrontInf
+DeleteFront
+CreateFront

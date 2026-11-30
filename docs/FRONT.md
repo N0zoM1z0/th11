@@ -12,6 +12,8 @@ animation or thread layouts.
 | Address | Function | Complete bytes |
 | --- | --- | ---: |
 | 0x428B40 | InitializeFront | 238 |
+| 0x428C30 | FrontInf destructor | 465 |
+| 0x428EB0 | DeleteFront | 28 |
 | 0x428ED0 | UpdateFront | 83 |
 | 0x428F30 | DrawFront | 103 |
 | 0x428FA0 | FrontUpdateCallback | 10 |
@@ -41,9 +43,39 @@ floating-point data (70.0 and 100.0), rather than identifying an interior code
 entry. Ghidra missed the draw adapter as a function, so its full ten-byte row
 was added independently of the auto-inventory.
 
+## Owner cleanup and creation frontier
+
+`FrontLifetime.cpp` uses actual `StageEmbeddedVm` and `ThreadInfView` members.
+The target EH table at 0x49FB08 has two unwind states: 0x48A670 destroys the
+thread member at +0x10 and 0x48A67B destroys the VM at +0x30. The normal body
+stops the worker, removes both chains, releases documents 5/6/1, deletes the
+ASCII owner, releases document 0, saves statistics and deletes the two-buffer
+owner at 0x4A8EBC. Member destruction then frees VM storage at +0x430 and stops
+the worker again.
+
+VC9 `/EHsc /Ob1 /GL` reproduces the complete 465-byte destructor. `/EHs`
+retains two extra EH state stores because C linkage alone does not rule out
+exceptions in that mode. Explicitly retaining the ASCII pointer across its
+destructor and scalar delete also recovers the native register assignment.
+The matching 28-byte singleton deletion uses the same retained-pointer form.
+The destructor has 42 reviewed fields, including an owner-qualified EH-static
+handler address at 0x48A686. Handler code is not separately accepted.
+
+CreateFront at 0x428E10 remains a frontier: 102 versus 117 bytes. Its inline
+HUD constructor calls the out-of-line ThreadInf constructor instead of
+inlining that member's five stores. `/Ob2` makes the complete HUD constructor
+out of line and reduces the creation body to 70 bytes; it does not recover
+the target. Keep the actual member model and resolve its inlining context.
+The destructor has four direct callers (creation failure, 0x428E90,
+singleton deletion, and 0x42987A); creation is called from 0x42B15E. The raw
+reference scan found no incoming calls to singleton deletion. All three
+complete bodies and the intervening 18-byte entry at 0x428E90 have distinct
+INT3 padding. The latter entry remains unclassified.
+
 Private evidence: `.analysis/front-lifecycle-ghidra-20261130.c`,
 `.analysis/front-runtime-review-20261130.txt`,
-`.analysis/front-runtime-extents-20261130.txt`; reproducible canonical units
+`.analysis/front-runtime-extents-20261130.txt`,
+`.analysis/front-lifetime-extents-20261130.txt`; reproducible canonical units
 are in `config/match-units.toml`. Original TU partition and origin attribution
-remain indeterminate. The resource worker, destructor and creation path are
-the next lifecycle work.
+remain indeterminate. The resource worker and creation inlining are the next
+lifecycle work.

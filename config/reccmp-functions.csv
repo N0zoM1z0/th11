@@ -904,3 +904,6 @@ UpdateFront,0x00428ED0,function
 DrawFront,0x00428F30,function
 FrontUpdateCallback,0x00428FA0,function
 FrontDrawCallback,0x00428FB0,function
+~FrontInf,0x00428C30,function
+DeleteFront,0x00428EB0,function
+CreateFront,0x00428E10,function
