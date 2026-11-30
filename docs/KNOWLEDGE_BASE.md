@@ -2395,6 +2395,14 @@ mode-bit update; a separate alias had allowed it to move afterward. The full
 owner and 22 fields cold-replay exactly. See
 [RUNTIME_REPLAY_SCENE_RESTORE](RUNTIME_REPLAY_SCENE_RESTORE.md).
 
+The same change resolves the 200-byte stage-clear start at 0x41F2B0. Reading
+stage/lives/score through g_SecondaryHostSelectionState+0x48/+0x38/+0x04 keeps
+the banner write before input loads and the bonus write before the score load.
+Independent aliases had let both stores move; scalar ID assignment and a local
+bonus had not repaired them. All 200 bytes and eight fields now match, and
+all six owners in RuntimeGameStageBonus.cpp pass one cold context. See
+[RUNTIME_GAME_STAGE_BONUS](RUNTIME_GAME_STAGE_BONUS.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

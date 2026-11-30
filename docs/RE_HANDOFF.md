@@ -155,9 +155,10 @@ Notification at0x41F010 was an11-byte inventory prefix: its full owner includes
 versus native EBX explains both smaller reward helpers' save differences;
 the dispatch range guard and digit scheduling also remain. See
 [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
-`RuntimeGameStageBonus.cpp` adds five exact stage-clear/chain-control helpers
-(214 bytes). The200-byte bonus-start body is source-present with two store
-scheduling gaps; scalar ID assignment and a local bonus do not resolve them.
+`RuntimeGameStageBonus.cpp` now has all six stage-clear/chain-control helpers
+exact (414 bytes). The200-byte start uses the game-state root for stage,
+lives and score; this recovers both delayed stores. Its eight fields and the
+five existing owners pass one six-unit cold context.
 See [RUNTIME_GAME_STAGE_BONUS](RUNTIME_GAME_STAGE_BONUS.md).
 `RuntimeHudAccessors.cpp` adds thirteen exact state accessors (242 bytes),
 including ten inventory gaps. Stage advancement uses a signed comparison;

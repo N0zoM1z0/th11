@@ -45,8 +45,11 @@ four in EDI. Both experiments were reverted. The maintained body has its first
 40 instructions aligned and 330/343 diagnostic instruction keys aligned.
 An inline difficulty getter, the established difficulty global and an expanded
 byte-address expression for the statistics record leave the same register
-allocation; these experiments were reverted. Retain the inline-setter context
-and the separated value calculations for further register-allocation work.
+allocation. An inline record-index method and score/lives getters also leave
+330 instruction keys aligned. Reading the initial-value table before the
+maximum-value table changes allocation but reduces alignment to 328 keys.
+These experiments were reverted. Retain the inline-setter context and the
+separated value calculations for further register-allocation work.
 
 Direct Ghidra and independent PE review cover the full extent, sole incoming
 tail jump at 0x41FE00, returns and four following CC bytes. Evidence:

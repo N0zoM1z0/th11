@@ -4,6 +4,21 @@
 
 namespace
 {
+struct StageBonusGameValues
+{
+    unsigned char unknown000[4];
+    int score;
+    unsigned char unknown008[0x38 - 8];
+    int lives;
+    unsigned char unknown03c[0x48 - 0x3c];
+    unsigned int stage;
+};
+
+__forceinline StageBonusGameValues &Values()
+{
+    return *reinterpret_cast<StageBonusGameValues *>(&g_SecondaryHostSelectionState);
+}
+
 struct StageBonusHudView
 {
     unsigned char unknown000[0x4370];
@@ -24,9 +39,9 @@ void __cdecl BeginRuntimeGameStageBonus()
 {
     StageBonusHudView *self = reinterpret_cast<StageBonusHudView *>(g_SecondaryActorHud);
     self->banner = CreateAnimationVmId(self->file, 0x48, 22);
-    self->bonus = static_cast<int>((g_StageVariant + g_SecondaryPlayerLives) * 1000000u);
-    g_SecondaryActorScore += self->bonus / 10;
-    if (g_SecondaryActorScore >= 1000000000) g_SecondaryActorScore = 999999999;
+    self->bonus = static_cast<int>((Values().stage + Values().lives) * 1000000u);
+    Values().score += self->bonus / 10;
+    if (Values().score >= 1000000000) Values().score = 999999999;
     self->flags |= 0x200;
     self->time.SetFrame(-1);
 }
