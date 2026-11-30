@@ -945,3 +945,5 @@ ScreenEffectDraw4,0x004486C0,function
 ScreenEffectDraw6,0x00448580,function
 ScreenEffectDraw7,0x004485C0,function
 DrawHudColoredRectangle,0x00448180,function
+UpdateRuntimeScene,0x0042B0E0,function
+UpdateRuntimeFrame,0x00429030,function

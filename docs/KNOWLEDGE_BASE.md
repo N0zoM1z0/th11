@@ -2121,3 +2121,20 @@ to RGB, while the other callbacks OR shifted opacity into color0 without
 clearing its alpha. The two identical game-rectangle computations remain
 separate authenticated public PDB owners. See
 [SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md).
+
+## Runtime scene switches own their compressed selector data
+
+The 169-byte frame callback at 0x429030 is strict linked exact with eleven
+fields. Its F10 pressed edge updates the pending resize bit and a two-bit
+cycle after the delay counter permits it. A bit-field physical view recovers
+the native OR/XOR/increment sequence. The scene-result comparison against 1
+also retains the native zero-distance JNE.
+
+The adjacent scene switch at 0x42B0E0 owns 739 rather than 636 bytes: 636 code,
+18 primary and four secondary pointer cells, then fifteen selector bytes.
+Grouping the adjacent current/previous variant words at 0x4A5728/+4 recovers
+four state stores otherwise scheduled after variant publication. Complete
+source now has the native executable instructions and full PDB length, but
+the linked Oracle stops decoding in the last selector and rejects acceptance.
+Keep its tables intact; bounded recognition of the selector is the next tool
+work. See [RUNTIME_UPDATE](RUNTIME_UPDATE.md).
