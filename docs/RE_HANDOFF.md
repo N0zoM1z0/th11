@@ -129,6 +129,12 @@ and its jump entry (99/38/134/5 bytes). Construction initializes +0x24 settings
 before zeroing the 0x78-byte game; scene cleanup clears g_Game. The initializer
 at0x41F8F0 is reviewed but still needs source. See
 [RUNTIME_GAME_LIFETIME](RUNTIME_GAME_LIFETIME.md).
+`RuntimeGameHelpers.cpp` adds five exact neighbouring helpers (187 bytes):
+three renderer-counter reset entries, two-word clock advancement and shared
+filename replacement. The chain callback needs an address-taking producer
+to retain ECX. The69-byte local-static position conversion is source-present
+but its object/guard MAP identities remain unresolved. See
+[RUNTIME_GAME_HELPERS](RUNTIME_GAME_HELPERS.md).
 The 1,203-byte scene cleanup at0x41FE10 now has complete source in
 `RuntimeGameCleanup.cpp` (1,211 bytes). Transition block merging, extra delete
 pointer copies, player-storage ABI and small register choices remain; real
@@ -136,7 +142,8 @@ destructors and VM producers are linked. See [RUNTIME_GAME_CLEANUP](RUNTIME_GAME
 `HintLifetime.cpp` adds exact singleton deletion (28 bytes) and two frontiers:
 destruction362 has the first90 instructions aligned after swapping the loop
 update order; only tail scheduling differs. Creation is69/73 with save/stack
-differences. The called hint save at0x422650 still lacks source. See
+differences. An owning C++ destructor experiment gives the same differences
+and was reverted. The called hint save at0x422650 still lacks source. See
 [HINT_LIFETIME](HINT_LIFETIME.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because

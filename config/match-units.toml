@@ -15071,3 +15071,98 @@ symbol = "?DestroyRuntimeGameScene@@YGXPAUGameInf@@@Z"
 target_address = 0x0041FE10
 size = 1203
 linkages = []
+
+[units.reset-runtime-game-draw-counters]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-helpers-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameHelpersProbe@20"
+functions = ["ResetRuntimeGameDrawCounters"]
+symbol = "?ResetRuntimeGameDrawCounters@@YAHXZ"
+target_address = 0x00420810
+size = 35
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.runtime-game-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-helpers-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameHelpersProbe@20"
+functions = ["RuntimeGameDrawCallback"]
+symbol = "?RuntimeGameDrawCallback@@YIHPAUGameInf@@@Z"
+target_address = 0x00420850
+size = 43
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.clear-runtime-game-draw-counters]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-helpers-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameHelpersProbe@20"
+functions = ["ClearRuntimeGameDrawCounters"]
+symbol = "?ClearRuntimeGameDrawCounters@@YAXXZ"
+target_address = 0x00420B50
+size = 32
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.advance-runtime-game-clock]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-helpers-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameHelpersProbe@20"
+functions = ["AdvanceRuntimeGameClock"]
+symbol = "?AdvanceRuntimeGameClock@@YGXPAURuntimeGameClockView@@@Z"
+target_address = 0x00420B70
+size = 12
+linkages = []
+
+[units.set-runtime-game-program-filename]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-helpers-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameHelpersProbe@20"
+functions = ["SetRuntimeGameProgramFilename"]
+symbol = "?SetRuntimeGameProgramFilename@@YAPADPBD@Z"
+target_address = 0x00420900
+size = 65
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004C9928 },
+  { offset = 26, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004C9928 },
+  { offset = 59, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004C9928 },
+]
+
+[units.runtime-game-screen-position]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-helpers-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameHelpersProbe@20"
+functions = ["RuntimeGameScreenPosition"]
+symbol = "?RuntimeGameScreenPosition@@YAPAUCameraVector@@PBU1@@Z"
+target_address = 0x004208B0
+size = 69
+linkages = []

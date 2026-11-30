@@ -2290,6 +2290,24 @@ three fields). It preserves the object pointer across destruction, which
 clears the global, and then frees the saved allocation. See
 [HINT_LIFETIME](HINT_LIFETIME.md).
 
+An owning HintInf destructor, ordinary failure-path delete and direct member
+destructor call produce the same362-byte destruction tail and69-byte factory.
+Changing free-function spelling to a member is insufficient; the private
+experiment was reverted. Evidence:
+`.analysis/hint-owning-destructor-build-20261130.log`.
+
+## A chain callback producer preserves the game's ECX draw interface
+
+The 43-byte callback at0x420850 tests GameInf flag2 before clearing four
+renderer counters. In a direct-call-only VC9 `/GL` context, it instead takes
+the owner in EAX. Publishing its address in a ChainElement restores ECX and
+complete strict equality. The neighbouring filename helper at0x420900 needs
+`strcat(buffer, input); return buffer;`: returning strcat directly has the
+same length but different pointer bookkeeping. Five helpers cold-replay in
+one context; the local-static screen-position helper stays a frontier because
+its object and guard lack public MAP identities. See
+[RUNTIME_GAME_HELPERS](RUNTIME_GAME_HELPERS.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

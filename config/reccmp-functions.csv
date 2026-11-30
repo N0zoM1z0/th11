@@ -981,3 +981,9 @@ DeleteHintManager,0x004212E0,function
 DestroyRuntimeHintManager,0x004210A0,function
 CreateHintManager,0x00421270,function
 DestroyRuntimeGameScene,0x0041FE10,function
+ResetRuntimeGameDrawCounters,0x00420810,function
+RuntimeGameDrawCallback,0x00420850,function
+ClearRuntimeGameDrawCounters,0x00420B50,function
+AdvanceRuntimeGameClock,0x00420B70,function
+SetRuntimeGameProgramFilename,0x00420900,function
+RuntimeGameScreenPosition,0x004208B0,function

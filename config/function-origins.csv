@@ -364,13 +364,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004202D0,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
 0x00420340,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
 0x00420390,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
+0x00420810,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
 0x00420840,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
+0x00420850,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
 0x00420880,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29
 0x004208B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00420900,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
 0x00420950,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004209B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00420A00,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00420A70,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-dependencies-origin-2026-11-06
+0x00420B50,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
+0x00420B70,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
 0x00420B80,authored_game,SecondaryGameplay,authored,high,game-music-resume-2026-11-28-origin
 0x00420BA0,authored_game,SecondaryGameplay,authored,high,game-music-pause-2026-11-28-origin
 0x00420D80,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
