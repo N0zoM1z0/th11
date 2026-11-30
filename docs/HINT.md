@@ -11,6 +11,8 @@ Exact (2026-11-28): `InitializeHintManager` (0x420F90, EDI this; update
 priority 25, draw priority 51; the draw element clears its two extra callbacks
 before the callback store) and `FreeHintLists` (0x421210, EAX this).
 The separate singleton deletion at0x4212E0 is now exact too (28 bytes).
+The complete 2,470-byte save at 0x422650 is also exact, including both final
+lookup-success tails; see [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
 Lifetime source and its two larger frontiers are in
 [HINT_LIFETIME](HINT_LIFETIME.md).
 
@@ -23,8 +25,5 @@ Open:
 - Destruction (0x4210A0) now has complete 362-byte source with the first90
   instructions aligned diagnostically. Register restoration around the last
   save/list calls still differs with the real save producer connected.
-- Persistence at 0x422650 now has complete source, including both final lookup
-  tails, in `HintPersistence.cpp` (2,454/2,470 bytes). See
-  [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
 - Creation (0x421270) emits69/73 bytes: ESI save placement and the temporary
   stack slot differ. Its real constructor, initializer and destructor are linked.

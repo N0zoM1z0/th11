@@ -13,7 +13,7 @@ clears the ID. Hint mode two calls the separately reviewed save boundary at
 0x422650. It frees all sixteen lists and clears g_HintManager. The complete
 save body now lives in `HintPersistence.cpp`; its natural
 64-bit timestamp and inline write locals reproduce the 64-byte-aligned frame.
-Its 2,454/2,470-byte frontier and the connected lifetime context are described
+Its complete 2,470-byte owner is now exact; the connected lifetime context is described
 in [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
 
 The initial source had the correct 362-byte length but used different loop

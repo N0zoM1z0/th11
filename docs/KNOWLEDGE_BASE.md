@@ -2532,22 +2532,26 @@ address fields with zero strict differences. See
 [MENU_PRACTICE_STAGE](MENU_PRACTICE_STAGE.md#exact-music-fade-helper) for evidence
 and the affected cold replay.
 
-## Hint persistence mixes external header writes and inline record writes
+## Hint persistence needs captured-next traversal and a scoped timestamp
 
 The complete TH11 save at 0x422650 serializes lists 8..15 into hint_auto.txt.
 Its 2,470-byte owner includes two final name-lookup success tails after RET4.
 Header writes call the shared-file writer; the 15 record/stage writes expand
 its short-write close/unlock path. A private inline record writer preserves
-that split under VC9 RTM `/GL /Ob1`, producing 2,454 bytes. All-external writes
-produce 1,459 bytes; `/Ob2` on the file TU expands header writes too and gives
-3,046 bytes. Natural 64-bit timestamp/write locals already recover the target's
-64-byte stack alignment. All 200 candidate address fields resolve, but the
-complete replay still differs.
+that split under VC9 RTM `/GL /Ob1`. All-external writes produce 1,459 bytes;
+`/Ob2` on the file TU expands header writes too and gives 3,046 bytes.
+
+The saved-next for-loop gives 2,454 bytes. A guarded do/while testing the
+captured next pointer recovers the native branch/register layout and all 772
+instruction forms, but full field replay still finds 46 stack-offset changes.
+Scoping timestamp formatting before traversal recovers the target's reuse of
+ESP+0x78 for the final write's byte count. Every loop local then lands in its
+native slot, closing all 46 differences. The complete 2,470 bytes and 200 fields
+pass strict comparison and two affected cold contexts. Standard time wrappers
+and an inline writer returning status had not resolved the slot differences.
 
 The original Japanese TH11 data retains an older wind-god header title. Tips
 and End both pass an unused stage vararg; negative Remain skips formatting
 but still writes the previous Tips text. These observed details are retained.
-Adding the real save/file producers does not resolve the Hint destructor's
-early restores or the factory's missing stack slot. The exact singleton
-deletion survives the affected cold replay. See
-[HINT_PERSISTENCE](HINT_PERSISTENCE.md).
+The Hint destructor's early restores and the factory's missing stack slot stay
+open with this exact save producer. See [HINT_PERSISTENCE](HINT_PERSISTENCE.md).

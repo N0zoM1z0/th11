@@ -77,12 +77,14 @@ int __stdcall SaveRuntimeHintLists(HintInf *self)
         WriteHintBuffer(buffer);
         sprintf(buffer, "#\r\n");
         WriteHintBuffer(buffer);
-        __time64_t timestamp;
-        _time64(&timestamp);
-        tm *date = _localtime64(&timestamp);
-        sprintf(buffer, "#                                Time-stamp: <%.4d/%.2d/%.2d %.2d:%.2d>\r\n",
-            date->tm_year + 1900, date->tm_mon + 1, date->tm_mday, date->tm_hour, date->tm_min);
-        WriteHintBuffer(buffer);
+        {
+            __time64_t timestamp;
+            _time64(&timestamp);
+            tm *date = _localtime64(&timestamp);
+            sprintf(buffer, "#                                Time-stamp: <%.4d/%.2d/%.2d %.2d:%.2d>\r\n",
+                date->tm_year + 1900, date->tm_mon + 1, date->tm_mday, date->tm_hour, date->tm_min);
+            WriteHintBuffer(buffer);
+        }
         sprintf(buffer, "\r\n\r\n");
         WriteHintBuffer(buffer);
         sprintf(buffer, "Version = %s\r\n\r\n", "0.0");
@@ -91,46 +93,55 @@ int __stdcall SaveRuntimeHintLists(HintInf *self)
         for (int stage = 0; stage < 8; ++stage)
         {
             int count = 0;
-            HintNode *next;
-            for (HintNode *node = self->lists[stage + 8].first; node; node = next)
+            HintNode *node = self->lists[stage + 8].first;
+            if (node)
             {
-                HintRecordView *record = static_cast<HintRecordView *>(node->data);
-                next = node->next;
-                if (!record->remaining) continue;
-                if (!count)
+                HintNode *next;
+                do
                 {
-                    sprintf(buffer, "# ================================== \r\n");
+                    HintRecordView *record = static_cast<HintRecordView *>(node->data);
+                    next = node->next;
+                    if (!record->remaining)
+                    {
+                        node = next;
+                        continue;
+                    }
+                    if (!count)
+                    {
+                        sprintf(buffer, "# ================================== \r\n");
+                        WriteHintRecordBuffer(buffer);
+                        sprintf(buffer, "Stage : %d\r\n\r\n", stage);
+                        WriteHintRecordBuffer(buffer);
+                    }
+                    // The original delimiter calls also pass the stage vararg.
+                    sprintf(buffer, "Tips\r\n", stage);
                     WriteHintRecordBuffer(buffer);
-                    sprintf(buffer, "Stage : %d\r\n\r\n", stage);
+                    if (record->remaining > 0)
+                        sprintf(buffer, "\tRemain\t: %d\r\n", record->remaining);
                     WriteHintRecordBuffer(buffer);
-                }
-                // The original delimiter calls also pass the stage vararg.
-                sprintf(buffer, "Tips\r\n", stage);
-                WriteHintRecordBuffer(buffer);
-                if (record->remaining > 0)
-                    sprintf(buffer, "\tRemain\t: %d\r\n", record->remaining);
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tText\t: \"%s\"\r\n", record->text);
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tPos\t\t: %d, %d\r\n", static_cast<int>(record->x), static_cast<int>(record->y));
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tCount\t: %d\r\n", record->count);
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tBase\t: %s\r\n", FindHintName(g_HintBaseNames, 61, record->base));
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tAlign\t: %s\r\n", FindHintName(g_HintAlignmentNames, 3, record->alignment));
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tTime\t: %d\r\n", record->time);
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tAlpha\t: %d\r\n", record->alpha);
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tColor\t: %d, %d, %d\r\n", record->red, record->green, record->blue);
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "\tScale\t: %.1f\r\n", static_cast<double>(record->scale));
-                WriteHintRecordBuffer(buffer);
-                sprintf(buffer, "End\r\n\r\n", stage);
-                WriteHintRecordBuffer(buffer);
-                if (++count >= 255) break;
+                    sprintf(buffer, "\tText\t: \"%s\"\r\n", record->text);
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "\tPos\t\t: %d, %d\r\n", static_cast<int>(record->x), static_cast<int>(record->y));
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "\tCount\t: %d\r\n", record->count);
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "\tBase\t: %s\r\n", FindHintName(g_HintBaseNames, 61, record->base));
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "\tAlign\t: %s\r\n", FindHintName(g_HintAlignmentNames, 3, record->alignment));
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "\tTime\t: %d\r\n", record->time);
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "\tAlpha\t: %d\r\n", record->alpha);
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "\tColor\t: %d, %d, %d\r\n", record->red, record->green, record->blue);
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "\tScale\t: %.1f\r\n", static_cast<double>(record->scale));
+                    WriteHintRecordBuffer(buffer);
+                    sprintf(buffer, "End\r\n\r\n", stage);
+                    WriteHintRecordBuffer(buffer);
+                    if (++count >= 255) break;
+                    node = next;
+                } while (next);
             }
             if (count)
             {

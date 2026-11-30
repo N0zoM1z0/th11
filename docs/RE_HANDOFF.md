@@ -191,7 +191,7 @@ destructors and VM producers are linked. See [RUNTIME_GAME_CLEANUP](RUNTIME_GAME
 destruction362 has the first90 instructions aligned after swapping the loop
 update order; only tail scheduling differs. Creation is69/73 with save/stack
 differences. An owning C++ destructor experiment gives the same differences
-and was reverted. The called hint save at0x422650 still lacks source. See
+and was reverted. The called hint save at0x422650 is now exact. See
 [HINT_LIFETIME](HINT_LIFETIME.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because
@@ -246,12 +246,12 @@ removed.
 session constructor). It is an input of about 300 exact units, so any further
 edit of `src/AnimationVmId.hpp` needs `--file src/AnimationVmId.hpp`.
 
-`HintPersistence.cpp` now supplies the complete 2,470-byte save at 0x422650,
-including both lookup-success tails after the main return. The natural source
-emits 2,454 bytes with all 200 fields resolved; traversal, stack slots and
-registers remain open. Real persistence/file producers leave the 362-byte
-destructor's early restores and 69/73-byte factory gap unchanged; singleton
-deletion remains exact in the updated context. See
+`HintPersistence.cpp` now reproduces the complete 2,470-byte save at 0x422650,
+including both lookup-success tails and all 200 fields. Captured-next traversal
+restores the branch layout; a scoped timestamp block lets the final write reuse
+its stack slot and closes the last 46 byte differences. The save and existing
+singleton deletion pass two affected cold contexts. The 362-byte destructor's
+early restores and 69/73-byte factory gap remain open. See
 [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
 
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
