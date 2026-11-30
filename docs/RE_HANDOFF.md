@@ -104,6 +104,12 @@ The presentation helper 0x4465D0 (119 bytes) and frame-timing update 0x419D90
 a normal-COFF caller changes stack alignment and tail-call decisions. The
 real frame clock is linked; only these two new units need cold replay. See
 [RUNTIME_PRESENT](RUNTIME_PRESENT.md).
+The neighbouring adaptive presentation owner 0x4461F0 is exact across all
+554 bytes in `RuntimeFramePacing.cpp`, together with system power-setting
+save/restore and timing-only settlement (100/62/31 bytes). Explicit if/else
+clamping fixes its last two register differences; ternary and max forms do
+not. The four units share one small cold context with real clock/timing bodies.
+See [RUNTIME_FRAME_PACING](RUNTIME_FRAME_PACING.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because
 the VM/renderer pointer loads are reversed. Their real draw and layer callees

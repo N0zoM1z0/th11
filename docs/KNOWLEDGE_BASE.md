@@ -2196,3 +2196,22 @@ prologue. The no-argument presentation helper's caller-visibility solution
 therefore does not directly resolve this member entry. `run-frame` remains
 315/307 because ExecuteUpdateChain receives its manager on the stack instead
 of EBX. See [FRAME_LOOP](FRAME_LOOP.md).
+
+## Explicit clamp branches preserve the adaptive present register choice
+
+The complete 554-byte adaptive presentation owner at 0x4461F0 is linked exact
+under VC9 RTM `/O2 /Ob1 /EHsc /GL` with the real clock and record-timing bodies.
+Its initial source matched 163 of 165 instructions; only an integer clamp's
+AND destination and following store differed. A ternary and the Windows max
+macro both selected EAX. Explicit negative/nonnegative if/else assignments
+select ECX and recover all 165 instructions. When a clamp differs only in its
+mask-result register, compare the ordinary conditional statement form before
+changing types or the surrounding calculations.
+
+The receiver's +0x78 index selects four 12-byte records at +0x7C: maximum,
+current delay and growth counter. Window initialization confirms maxima
+15/12/12/8. Growth requires fifteen consecutive opportunities; the raster wait
+uses 13 ms and 1/57-second thresholds, separately from the requested-wait
+formula's 1/60 and 2.5 ms bias. The neighbouring system save/restore and
+timing-only entries are also exact (100/62/31 bytes); the latter two were
+unreferenced inventory gaps. See [RUNTIME_FRAME_PACING](RUNTIME_FRAME_PACING.md).

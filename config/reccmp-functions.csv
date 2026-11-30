@@ -958,3 +958,7 @@ ClearRuntimeInputReference,0x00447DC0,function
 RuntimeInputSlot,0x00447DD0,function
 PresentRuntimeDevice,0x004465D0,function
 UpdateRuntimeFrameTiming,0x00419D90,function
+SuspendRuntimePowerSaving,0x00445FB0,function
+RestoreRuntimePowerSaving,0x00446020,function
+SettleRuntimeFrameTiming,0x00446060,function
+RuntimeFramePacingView::PresentAdaptive,0x004461F0,function
