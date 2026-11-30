@@ -1,18 +1,25 @@
 # Hint text parsing
 
-`src/HintParsing.cpp` reproduces four complete native helpers in one small
+`src/HintParsing.cpp` reproduces five complete native helpers in one small
 VC9 RTM `/GL` context. Their public primary-TU PDB contributions pass strict
-comparison across 484 bytes and all twelve linked address fields.
+comparison across 519 bytes and all twelve linked address fields.
 
 | Address | Function | Bytes | Fields | Native interface |
 | --- | --- | ---: | ---: | --- |
 | 0x421B40 | `LookupHintNameValue` | 83 | 0 | EDI table, EBX text, stack count; EAX result, RET4 |
+| 0x421BA0 | `LookupHintValueName` | 35 | 0 | EDI table, EDX count, ESI value; EAX name or zero, RET |
 | 0x4223B0 | `ReadHintTextLine` | 210 | 8 | EAX cursor, EBX remaining-count pointer, stack output; EAX cursor, RET4 |
 | 0x422490 | `SplitHintTextLine` | 75 | 4 | EAX input, EDI key, EBX value; tail call to trim |
 | 0x4224E0 | `TrimHintText` | 116 | 0 | EAX text; returns the same pointer in EAX |
 
 The lookup scans name/value pairs with `strcmp`, returning zero for an absent
-name or nonpositive count. The line reader clears its 4,096-byte output once,
+name or nonpositive count. Its reverse helper at 0x421BA0 searches values and
+returns a name or null. This 35-byte owner was absent from the initial
+inventory; direct Ghidra span review and independent PE decoding show two
+returns, thirteen following INT3 bytes and no observed incoming or foreign
+interior references. Evidence is
+`.analysis/hint-reverse-lookup-review-20261201.txt` and
+`.analysis/hint-reverse-lookup-extents-20261201.txt`. The line reader clears its 4,096-byte output once,
 searches for LF before falling back to CR, and copies at most 4,095 bytes of
 a terminated line. It subtracts the full consumed distance, skips consecutive
 line endings, removes everything from `#` onward, trims, and skips empty lines.
@@ -45,11 +52,12 @@ three-byte alignment instruction at 0x42251D, outside Ghidra's sparse ranges.
 Independent PE review is `.analysis/hint-parsing-extents-20261201.txt`.
 Its apparent interior pointer at 0x498371 is an unaligned four-byte window
 across the adjacent floats 41.0 and 214.0 at 0x498370/0x498374, not a code entry.
-All four owners end in reviewed returns and are followed by INT3 padding;
+All five owners end in reviewed returns and are followed by INT3 padding;
 there is no owned table or foreign interior entry.
 
 Canonical units are `lookup-hint-name-value`, `read-hint-text-line`,
-`split-hint-text-line` and `trim-hint-text`. Only these four units need replay
+`split-hint-text-line`, `trim-hint-text` and `lookup-hint-value-name`. Only these
+five units need replay
 for changes to this source or its probe. The 2,002-byte `LoadHints` at
 0x421BD0 remains unreconstructed; its observed calls establish these helper
 interfaces but do not establish the original source signatures or TU partition.

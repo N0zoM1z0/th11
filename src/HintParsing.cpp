@@ -83,3 +83,15 @@ char *__stdcall TrimHintText(char *text)
     }
     return text;
 }
+
+// 0x421BA0, the reverse name/value lookup with no observed incoming reference.
+const char *__stdcall LookupHintValueName(const HintNameValue *table, int count,
+                                         int value)
+{
+    for (int i = 0; i < count; ++i)
+    {
+        if (table[i].value == value)
+            return table[i].name;
+    }
+    return 0;
+}

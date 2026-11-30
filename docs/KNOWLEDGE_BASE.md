@@ -2596,3 +2596,9 @@ case instead of returning directly preserves the native conditional EDI save.
 The complete owners and twelve address fields pass strict comparison and one
 four-unit cold context. See [HINT_PARSING](HINT_PARSING.md) for target paths,
 failed attempts and private evidence. The main loader at0x421BD0 remains open.
+
+The neighbouring reverse lookup at0x421BA0 is now exact too (35 bytes, no
+address fields). It was missing from the inventory and has no observed
+incoming reference. Natural indexed traversal recovers its EDI table, EDX
+count and ESI value interface; adding its generic caller leaves the first
+four helpers exact. All five cold-replay in one context (519 bytes total).

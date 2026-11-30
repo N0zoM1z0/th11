@@ -1049,3 +1049,4 @@ LookupHintNameValue
 ReadHintTextLine
 SplitHintTextLine
 TrimHintText
+LookupHintValueName
