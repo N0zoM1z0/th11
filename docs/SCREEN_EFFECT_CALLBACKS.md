@@ -1,0 +1,65 @@
+# Screen-effect callbacks
+
+Four opacity-update callbacks now reproduce their complete TH11 v1.00a
+bodies under VC9 RTM `/O2 /Ob1 /EHsc /GL`. They use the physical effect view
+from SecondaryHud.hpp, with signed views of opacity and the mode-4 repeat
+counter. Shared layouts remain unchanged.
+
+| Address | Callback | Bytes | Reviewed fields |
+| --- | --- | ---: | ---: |
+| 0x447F10 | ScreenEffectUpdate0 | 93 | 4 |
+| 0x448420 | ScreenEffectUpdate2 | 130 | 5 |
+| 0x448500 | ScreenEffectUpdate6 | 123 | 7 |
+| 0x448610 | ScreenEffectUpdate4 | 172 | 5 |
+
+Mode 0 computes `int(255.0 - fraction * 255.0 / duration)` when duration is
+nonzero, clamps negative opacity and returns 7 once the integer timer reaches
+duration. Otherwise it advances time and returns 1. Mode 2 computes the rising
+version, selects 255 after duration and keeps two trailing frames. It advances
+only when there is no GameInf or neither flag0 nor flag2 is set. Both callbacks
+return 7 immediately when the global initialization state at 0x4C2EF4 is nonzero.
+
+Mode 4 takes the high alpha byte of color1 and subtracts the unsigned truncated
+fraction of that alpha. Negative opacity is clamped. Once duration is reached,
+it decrements the signed repeat count stored in color0, clears opacity and
+returns 0 if no repetitions remain; otherwise it resets the timer and advances.
+Its global-initialization exit also returns 0.
+
+Mode 6 uses unknown02c as an externally controlled phase. In phase zero it
+computes `int(fraction * 128.0 / duration)` only for nonzero duration and
+current time at most duration, then advances. The other phase computes
+`128 - int(fraction * 128.0 * 0.125)` through current time 8 and returns 7
+after that. It does not consult the global initialization state or change phase.
+
+## Compiler findings and exact evidence
+
+Opacity is signed in these updates. Casting the result to int but assigning
+it to the shared unsigned word let VC9 generate an unsigned 64-bit FISTP
+conversion, growing modes 0/2/6 to 118/146/172 bytes. An int reference to the
+same physical word recovers the signed ftol2 calls and register allocation.
+The corresponding signed/unsigned integer views may alias in C++.
+
+Mode 2 needs the bitwise OR of its two one-bit GameInf members. Logical OR
+became a single TEST with mask 5 and shortened the owner to 121 bytes. The
+bitwise form emits the native word load, shift, OR and low-bit test. Mode 4
+converts alpha to float before multiplication; a double conversion used a
+different-width unsigned-adjustment constant. Its two explicit opacity clears
+around the repeat test recover the native CMP/store/JLE schedule. A positive
+phase-duration guard in mode 6 places the terminal return after its update body.
+
+The small ScreenEffectUpdates family links real StageTween timer bodies and
+keeps generic timer/frame callers. The probe publishes callback pointers so
+LTCG retains their ECX callback interface. Complete public primary-TU PDB
+contributions, PE/MAP/PDB identities and every address field are replayed with
+zero byte differences. All four cold-replay in one compilation context.
+
+Direct Ghidra spans and independent PE reviews cover all instructions,
+branches, calls, returns, incoming callback references and adjacent INT3
+padding. References into the larger span are starts of separate callbacks;
+none enters an owner interior. There are no owned tables. Evidence:
+`.analysis/screen-effect-update0-review-20261130.txt`,
+`.analysis/screen-effect-updates-review-20261130.txt`,
+`.analysis/screen-effect-updates-extents-20261130.txt` and
+`.analysis/screen-effect-updates-cold-20261130.log`.
+
+Random-shake updates at 0x448720/0x448830 and the draw callbacks remain open.

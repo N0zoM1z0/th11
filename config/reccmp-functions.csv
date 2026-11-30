@@ -933,3 +933,7 @@ CancelRuntimeSoundLoading,0x00449040,function
 LoadRuntimeSoundFormats,0x00449B00,function
 ReleaseSecondaryHudScreenEffect,0x00448F20,function
 ScreenEffectCleanup,0x004489A0,function
+ScreenEffectUpdate0,0x00447F10,function
+ScreenEffectUpdate2,0x00448420,function
+ScreenEffectUpdate4,0x00448610,function
+ScreenEffectUpdate6,0x00448500,function

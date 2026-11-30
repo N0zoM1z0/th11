@@ -932,3 +932,7 @@ CancelRuntimeSoundLoading
 LoadRuntimeSoundFormats
 ReleaseSecondaryHudScreenEffect
 ScreenEffectCleanup
+ScreenEffectUpdate0
+ScreenEffectUpdate2
+ScreenEffectUpdate4
+ScreenEffectUpdate6

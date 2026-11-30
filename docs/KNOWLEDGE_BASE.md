@@ -2075,3 +2075,20 @@ ChainElement::auxiliaryCallback restores its ECX interface and all 27 bytes.
 This follows the actual initializer's pointer store at 0x448EA3; merely writing
 a fastcall declaration does not preserve the callback interface in a context
 that never takes its address. See [SCREEN_EFFECT_INITIALIZATION](SCREEN_EFFECT_INITIALIZATION.md).
+
+## Screen-effect opacity uses signed storage and distinct callback exits
+
+VC9 RTM `/O2 /Ob1 /EHsc /GL` reproduces the complete opacity-update callbacks
+at 0x447F10 (93 bytes), 0x448420 (130), 0x448610 (172) and 0x448500 (123).
+The shared word at +0x18 is signed in these updates. Assigning an int cast
+into its unsigned physical view still generated unsigned FISTP64; a signed
+int reference recovers the native ftol2 calls. Mode 4 also treats color0 as
+a signed repeat count and converts color1's alpha to float before multiplying.
+The double conversion chose a different-width adjustment constant.
+
+Mode 2's GameInf flag0/flag2 condition is bitwise OR. Logical OR collapses it
+to TEST mask 5 and gives 121 rather than 130 bytes. Its timer retains two
+trailing frames. Modes 0/2 return 7 on the global initialization flag, mode 4
+returns 0, and mode 6 has no such check. Preserve those differences. All four
+cold-replay in a small real-timer context; see
+[SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md).

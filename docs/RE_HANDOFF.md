@@ -113,8 +113,13 @@ is 678/822 with merged failure tails. See [RUNTIME_SOUND_LOADING](RUNTIME_SOUND_
 Screen-effect chain release 0x448F20 (166 bytes) and cleanup callback
 0x4489A0 (27) are exact in the small `ScreenEffectRelease` family. Publishing
 the callback in auxiliaryCallback preserves the target ECX interface; a direct
-call alone changed it to ESI. Update/draw callbacks and the separate deletion
-helper remain open. See [SCREEN_EFFECT_INITIALIZATION](SCREEN_EFFECT_INITIALIZATION.md).
+call alone changed it to ESI. The four opacity-update callbacks (modes 0/2/4/6)
+are also exact in the separate `ScreenEffectUpdates` family. Signed opacity
+storage, bitwise OR of GameInf bits and the mode-4 float alpha conversion
+recover the native conversions and flow. Random-shake updates, draw callbacks
+and the separate deletion helper remain open. See
+[SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md) and
+[SCREEN_EFFECT_INITIALIZATION](SCREEN_EFFECT_INITIALIZATION.md).
 
 New TUs with exact functions: laser.cpp ([LASER](LASER.md)), item.cpp
 ([ITEM](ITEM.md)), bullet.cpp ([BULLET](BULLET.md)), hint.cpp
