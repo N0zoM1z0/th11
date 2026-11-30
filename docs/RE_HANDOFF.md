@@ -103,7 +103,9 @@ headers unchanged. See [RUNTIME_SOUND_INITIALIZATION](RUNTIME_SOUND_INITIALIZATI
 0x449660 (71 bytes), loading-thread entry 0x449100 (59), manager startup
 0x448FF0 (66) and read-thread startup 0x4494F0 (34) are exact. The file-reading
 worker 0x449480 is source-present at 112/107: strength reduction leaves an
-extra counter. All four exact functions cold-replay in one context.
+extra counter. Cancellation 0x449040 (13) and format-table preloading
+0x449B00 (34) are also exact; single-WAV preloading 0x449AD0 is 34/34 with
+self/index registers reversed. All six exact functions cold-replay in one context.
 Initialization is 793/793 with format-register differences, release is
 306/306 with signedness/store scheduling differences, and WAV consumption
 is 678/822 with merged failure tails. See [RUNTIME_SOUND_LOADING](RUNTIME_SOUND_LOADING.md).

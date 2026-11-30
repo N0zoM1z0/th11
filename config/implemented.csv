@@ -927,3 +927,6 @@ RuntimeSoundLoadingThread
 StartRuntimeSoundLoading
 StartRuntimeSoundReadThread
 RuntimeSoundReadThread
+PreloadRuntimeSoundBuffer
+CancelRuntimeSoundLoading
+LoadRuntimeSoundFormats

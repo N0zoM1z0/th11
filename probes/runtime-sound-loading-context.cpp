@@ -9,6 +9,9 @@ extern "C" int __stdcall RuntimeSoundLoadingProbe(SoundManagerQueueView *sound, 
     SoundDeviceOwnerView *device, int fromDisk)
 {
     int result = StartRuntimeSoundLoading(window);
+    result += CancelRuntimeSoundLoading();
+    result += PreloadRuntimeSoundBuffer(sound, index, name);
+    result += LoadRuntimeSoundFormats(sound);
     StartRuntimeSoundReadThread();
     RuntimeSoundReadThread();
     result += InitializeRuntimeSoundDevice(sound, window);

@@ -9,6 +9,7 @@ fields without changing the physical layout.
 | Address | Function | Complete target bytes |
 | --- | --- | ---: |
 | 0x448FF0 | StartRuntimeSoundLoading | 66 |
+| 0x449040 | CancelRuntimeSoundLoading | 13 |
 | 0x449100 | RuntimeSoundLoadingThread | 59 |
 | 0x449140 | InitializeRuntimeSoundDevice | 793 |
 | 0x449480 | RuntimeSoundReadThread | 107 |
@@ -16,6 +17,8 @@ fields without changing the physical layout.
 | 0x449520 | ReleaseRuntimeSoundDevice | 306 |
 | 0x449660 | FindRuntimeWaveChunk | 71 |
 | 0x449790 | LoadRuntimeSoundBuffer | 822 |
+| 0x449AD0 | PreloadRuntimeSoundBuffer | 34 |
+| 0x449B00 | LoadRuntimeSoundFormats | 34 |
 
 The startup entry clears the complete 0x52F4-byte manager, stores the window
 and starts the loading thread, publishing its handle and thread ID. The
@@ -23,6 +26,12 @@ independent read-thread startup stores its handle but uses a local ID. The
 reader loads 46 files in table order, publishing each pointer, and logs and
 returns on the first failed load. Stop value 2 cancels the loop; after all
 files are loaded it waits for any nonzero stop value.
+
+Cancellation writes stop value 2 and returns zero. The single-WAV preloader
+loads its filename through LoadResourceFile, publishes the pointer at
++0x5230 + index * 4 and returns zero or -1. The format-table preloader does
+the same for `../../bgm/thbgm.fmt`, publishing the records pointer at +0x1F84.
+The latter pathname is the target string at 0x494B60.
 
 The loading-thread entry consumes no parameter. It initializes the published manager
 with the loading window, waits until the stop flag becomes nonzero and writes
@@ -59,10 +68,12 @@ Compiler and profile remain VC9 RTM `/O2 /Ob1 /EHsc /GL`.
 
 ## Exact state and remaining differences
 
-FindRuntimeWaveChunk, RuntimeSoundLoadingThread, StartRuntimeSoundLoading and
-StartRuntimeSoundReadThread are strict linked exact: 71, 59, 66 and 34 bytes,
-with one, seven, eight and four reviewed address fields. All four cold-replay
-in one family after adding the real resource-file body and generic caller.
+FindRuntimeWaveChunk, RuntimeSoundLoadingThread, StartRuntimeSoundLoading,
+StartRuntimeSoundReadThread, CancelRuntimeSoundLoading and
+LoadRuntimeSoundFormats are strict linked exact: 71, 59, 66, 34, 13 and 34
+bytes, with one, seven, eight, four, one and two reviewed address fields.
+All six cold-replay in one family with the real resource-file body and
+generic caller.
 The three existing initialization units also cold-replayed after the earlier
 shared tail-view change.
 
@@ -73,12 +84,19 @@ The remaining owners are source-present frontiers:
   index for the cold error path. Moving the failure handling after the loop
   gives 117 bytes; an explicit increment/break loop gives 128. Returning or
   breaking on cancellation produces the same 112-byte candidate.
+- PreloadRuntimeSoundBuffer is 34/34 bytes. The target loads self into ECX
+  and index into EDX; the candidate reverses those registers. A named loaded
+  pointer and direct assignment both produce the same allocation.
 - InitializeRuntimeSoundDevice is 793/793 bytes and 230/230 instructions.
   A 128-element integer fill produces the native REP STOSD; an equivalent
   memset had called the CRT. Clearing the description before the format
   restores the native zero-store order. Format constants still use different
   registers, despite moving the format pointer/thread stores and expressing
   block alignment and byte rate through their PCM relationships.
+  The actual SDK WAVEFORMATEX uses pack(1); substituting it for the pack(2)
+  view leaves all instructions unchanged. Reversing the local declarations
+  also has no effect. A conventional field order, with either zeroing order,
+  gives 778 bytes and loses the target's loop-alignment sequence.
 - ReleaseRuntimeSoundDevice is 306/306 bytes and 103/103 instructions.
   Three pointer-loop comparisons use JB rather than target JL, and the device
   owner load crosses the final music-pointer clear. Explicit integer counts
@@ -100,4 +118,9 @@ Evidence: `.analysis/runtime-sound-loading-review-20261130.txt`,
 evidence is in `.analysis/runtime-sound-workers-review-20261130.txt`,
 `.analysis/runtime-sound-read-thread-review-20261130.txt` and
 `.analysis/runtime-sound-workers-extents-20261130.txt`. Cold replay:
-`.analysis/runtime-sound-workers-cold-20261130.log`.
+`.analysis/runtime-sound-workers-cold-20261130.log`. The preload wrappers
+and cancellation have no raw incoming references or foreign interior entry;
+their evidence is `.analysis/runtime-sound-preloads-review-20261130.txt`,
+the cancellation span in `.analysis/runtime-sound-workers-review-20261130.txt`,
+and `.analysis/runtime-sound-preloads-extents-20261130.txt`. Their cold family
+replay is `.analysis/runtime-sound-preloads-cold-20261130.log`.

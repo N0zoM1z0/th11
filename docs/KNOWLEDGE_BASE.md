@@ -2051,3 +2051,12 @@ worker remains at 112 bytes: VC9 strength-reduces its two indexed arrays but
 keeps a second index for the error path. Moving that error handling outside
 the loop or using an explicit increment/break grows the candidate to 117/128
 bytes. Keep its source and the real ResourceFile context for further work.
+
+Two unreferenced entries in the same group are also complete linked exact:
+0x449040 publishes cancellation value 2 (13 bytes), and 0x449B00 loads
+`../../bgm/thbgm.fmt` into the records field (34 bytes). The neighbouring
+single-WAV preloader at 0x449AD0 has the native 34-byte length but reverses
+the self/index registers. For the 793-byte initializer, actual SDK
+WAVEFORMATEX packing and local declaration order leave code unchanged;
+conventional PCM field ordering gives 778 bytes. These attempts do not
+resolve its format-store scheduling. See [RUNTIME_SOUND_LOADING](RUNTIME_SOUND_LOADING.md).

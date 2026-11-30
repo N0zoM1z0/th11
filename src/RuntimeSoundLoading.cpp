@@ -12,6 +12,7 @@ void __cdecl TraceSoundQueue(const char *format, ...);
 extern const char *g_RuntimeSoundFilenames[46];
 extern const char g_RuntimeSoundDeviceError[], g_RuntimeSoundFileError[], g_RuntimeSoundReady[];
 extern const char g_RuntimeSoundRiffError[], g_RuntimeSoundWaveError[], g_RuntimeSoundLoadedTrace[];
+extern const char g_RuntimeSoundFormatFilename[];
 
 namespace
 {
@@ -58,6 +59,28 @@ int __stdcall StartRuntimeSoundLoading(HWND window)
         reinterpret_cast<LPTHREAD_START_ROUTINE>(RuntimeSoundLoadingThread), sound, 0,
         reinterpret_cast<DWORD *>(&sound->unknown5220));
     return 0;
+}
+
+// 0x449040: ask both sound-loading workers to stop.
+int __cdecl CancelRuntimeSoundLoading()
+{
+    reinterpret_cast<RuntimeSoundOwnerView *>(&g_SoundManagerQueue)->stopEffects = 2;
+    return 0;
+}
+
+// 0x449AD0: synchronously publish one WAV input for the buffer loader.
+int __stdcall PreloadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, const char *filename)
+{
+    RuntimeSoundOwnerView *sound = reinterpret_cast<RuntimeSoundOwnerView *>(self);
+    sound->loadingSamples[index] = LoadResourceFile(filename, 0, 0);
+    return sound->loadingSamples[index] ? 0 : -1;
+}
+
+// 0x449B00: publish the music-format records loaded from thbgm.fmt.
+int __stdcall LoadRuntimeSoundFormats(SoundManagerQueueView *self)
+{
+    self->records = reinterpret_cast<SoundTrackRecord *>(LoadResourceFile(g_RuntimeSoundFormatFilename, 0, 0));
+    return self->records ? 0 : -1;
 }
 
 // 0x449480: publish all pending WAV inputs, then wait for shutdown.
