@@ -2375,6 +2375,14 @@ order remain; a local difficulty and a ternary do not improve them. Preserve
 the setter calls while working on those regions. See
 [RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md).
 
+Separating initial and rounded player-value calculations from their stores puts
+both writes after the score/collision clears, recovering the native schedule
+and reducing the initializer from 91 to 75 strict byte differences. The final
+281 instructions then align diagnostically. The difficulty/statistics EAX/ECX exchange survives
+an inline getter, the existing difficulty global and a flat statistics-address
+expression. Keep the simpler structured view; those experiments were reverted.
+Evidence: `.analysis/runtime-game-scene-init-value-locals-strict-20261130.json`.
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

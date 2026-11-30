@@ -131,10 +131,10 @@ before zeroing the 0x78-byte game; scene cleanup clears g_Game. See
 `RuntimeGameSceneInitialization.cpp` now supplies the complete1292-byte
 initializer at41F8F0. Inlining its real double setters recovers the aligned
 frame; a same-probe direct-store control loses it. Both15-byte setters are
-exact. The initializer has122 reviewed fields and91 strict byte differences,
-mainly difficulty/statistics registers and player-value store scheduling.
-Next separate initial/rounded calculations from their stores; retain the
-inline-setter context. See
+exact. Separating initial/rounded calculations from their stores reduces the
+initializer to 75 strict byte differences across 122 fields. Only the EAX/ECX
+difficulty/statistics allocation remains; getter/global/expanded-address forms
+do not resolve it. Retain the inline setters and value locals. See
 [RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md).
 `RuntimeGameHelpers.cpp` adds five exact neighbouring helpers (187 bytes):
 three renderer-counter reset entries, two-word clock advancement and shared

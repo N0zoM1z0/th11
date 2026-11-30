@@ -3,7 +3,7 @@
 The complete 1,292-byte owner at 0x41F8F0 now has source in
 `RuntimeGameSceneInitialization.cpp`. Its maintained VC9 RTM
 `/O2 /Ob1 /EHsc /GL` context emits the same 1,292 bytes and 343 instructions.
-Strict comparison replays all 122 fields and finds 91 byte differences, so
+Strict comparison replays all 122 fields and finds 75 byte differences, so
 the initializer remains a frontier. The two neighbouring timing setters at
 0x41F7D0/0x41F7E0 are independently exact: 15 bytes and one field each, with
 a two-unit cold family.
@@ -34,19 +34,24 @@ dependencies and setter definitions, changing only these calls to direct
 stores, returns to 1,281 bytes/336 instructions and loses the aligned frame.
 Adding the real thread-entry producer alone did not recover it.
 
-The remaining differences are difficulty/statistics register allocation and
-the placement of the initial/rounded player-value stores. A separate difficulty
+Separating the initial and rounded player-value calculations from their stores
+recovers both native store positions and reduces strict differences from 91
+to 75. All 281 instructions after the initial-value table reads now align
+diagnostically. The remaining differences swap EAX/ECX for difficulty and the
+statistics-record pointer. A separate difficulty
 local does not help; the ternary variant emits 1,300 bytes and caches constant
 four in EDI. Both experiments were reverted. The maintained body has its first
-40 instructions aligned and 328/343 diagnostic instruction keys aligned.
-The next useful change is to separate the initial/rounded value calculations
-from their stores while preserving the recovered inline-setter context.
+40 instructions aligned and 330/343 diagnostic instruction keys aligned.
+An inline difficulty getter, the established difficulty global and an expanded
+byte-address expression for the statistics record leave the same register
+allocation; these experiments were reverted. Retain the inline-setter context
+and the separated value calculations for further register-allocation work.
 
 Direct Ghidra and independent PE review cover the full extent, sole incoming
 tail jump at 0x41FE00, returns and four following CC bytes. Evidence:
 `.analysis/runtime-game-scene-boundaries-review-20261130.txt`,
 `.analysis/runtime-game-scene-initialization-extents-20261130.txt`,
 `.analysis/runtime-game-scene-initialization-direct-timing-control-diff-20261130.txt`,
-`.analysis/runtime-game-scene-initialization-final-diff-20261130.txt`,
-`.analysis/runtime-game-scene-initialization-strict-diff-20261130.json` and
-`.analysis/runtime-game-scene-timing-cold-20261130.log`.
+`.analysis/runtime-game-scene-init-value-locals-diff-20261130.txt`,
+`.analysis/runtime-game-scene-init-value-locals-strict-20261130.json` and
+`.analysis/runtime-game-scene-init-value-locals-cold-20261130.log`.

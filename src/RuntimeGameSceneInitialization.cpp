@@ -197,11 +197,13 @@ int __cdecl InitializeRuntimeGameScene()
         if (!(State().flags & 8)) State().shotType = 0;
         State().maximumPlayerValue = static_cast<int>(
             static_cast<unsigned int>(g_RuntimeMaximumPlayerValues[State().difficulty]) * 100u);
-        State().initialPlayerValue = static_cast<int>(
+        const int initialPlayerValue = static_cast<int>(
             static_cast<unsigned int>(g_RuntimeInitialPlayerValues[State().difficulty]) * 100u);
-        State().playerValue = State().initialPlayerValue / 100 * 100;
+        const int roundedPlayerValue = initialPlayerValue / 100 * 100;
         State().collisions = 0;
         State().score = 0;
+        State().initialPlayerValue = initialPlayerValue;
+        State().playerValue = roundedPlayerValue;
         State().fragments = 0;
         if (!(State().flags & 0x10)) State().lives = 2;
         else if (!State().initialLives) State().lives = 9;
