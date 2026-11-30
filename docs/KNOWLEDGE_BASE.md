@@ -2165,3 +2165,8 @@ is populated. The object callback uses dwType with DIPROP_RANGE/DIPH_BYID to
 set axis bounds -1000..1000. Both refresh entries republish pointer presence
 regardless of the initialization result. All six owners and 43 fields replay
 exactly; see [RUNTIME_INPUT_INITIALIZATION](RUNTIME_INPUT_INITIALIZATION.md).
+
+The three unreferenced pointer helpers at 0x447DB0/0x447DC0/0x447DD0 are also
+complete linked exact (4/8/4 bytes). They read, clear and take the address of
+the interface slot at +0xC, using EAX self. The clear helper performs no COM
+release. All nine input owners cold-replay in the same small family.

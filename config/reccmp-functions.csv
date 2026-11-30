@@ -953,3 +953,6 @@ RefreshRuntimeInput,0x00447C60,function
 EnumerateRuntimeJoystick,0x00447CB0,function
 ConfigureRuntimeInputAxis,0x00447CF0,function
 ReinitializeRuntimeInput,0x00447D60,function
+GetRuntimeInput,0x00447DB0,function
+ClearRuntimeInputReference,0x00447DC0,function
+RuntimeInputSlot,0x00447DD0,function

@@ -43,6 +43,21 @@ void __stdcall ReleaseRuntimeInput(MainRuntimeView *self)
     ReleaseInterface(Input(self));
 }
 
+RuntimeInputInterface *__stdcall GetRuntimeInput(MainRuntimeView *self)
+{
+    return Input(self).input;
+}
+
+void __stdcall ClearRuntimeInputReference(MainRuntimeView *self)
+{
+    Input(self).input = 0;
+}
+
+RuntimeInputInterface **__stdcall RuntimeInputSlot(MainRuntimeView *self)
+{
+    return &Input(self).input;
+}
+
 int __stdcall InitializeRuntimeInput(MainRuntimeView *self)
 {
     RuntimeInputOwnerView &input = Input(self);

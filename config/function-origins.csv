@@ -813,6 +813,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00447CB0,unknown,Input,indeterminate,unknown,runtime-input-20261130-origin
 0x00447CF0,unknown,Input,indeterminate,unknown,runtime-input-20261130-origin
 0x00447D60,unknown,Input,indeterminate,unknown,runtime-input-20261130-origin
+0x00447DB0,unknown,Input,indeterminate,unknown,runtime-input-pointers-20261130-origin
+0x00447DC0,unknown,Input,indeterminate,unknown,runtime-input-pointers-20261130-origin
+0x00447DD0,unknown,Input,indeterminate,unknown,runtime-input-pointers-20261130-origin
 0x00447E00,authored_game,DeviceInitialization,authored,high,device-init-runtime-origin-20261024
 0x00447EA0,authored_game,DeviceInitialization,authored,high,device-init-runtime-origin-20261024
 0x00447F10,unknown,SecondaryHud,indeterminate,unknown,screen-effect-updates-20261130-origin

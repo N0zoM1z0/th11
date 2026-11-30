@@ -96,8 +96,8 @@ DirectInput initialization 0x447AB0, interface release 0x42B7F0, the two
 enumeration callbacks and both availability-refresh entries are exact in
 `RuntimeInputInitialization.cpp`. Moving the process-instance local before
 the option guard restores the initializer's only scheduling difference. All
-six units cold-replay together; shared input headers are unchanged. Nearby
-input pointer helpers at 0x447DB0/0x447DC0/0x447DD0 remain open. See
+nine units cold-replay together, including raw pointer read/clear/address
+helpers at 0x447DB0/0x447DC0/0x447DD0; shared input headers are unchanged. See
 [RUNTIME_INPUT_INITIALIZATION](RUNTIME_INPUT_INITIALIZATION.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because

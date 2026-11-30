@@ -952,3 +952,6 @@ RefreshRuntimeInput
 EnumerateRuntimeJoystick
 ConfigureRuntimeInputAxis
 ReinitializeRuntimeInput
+GetRuntimeInput
+ClearRuntimeInputReference
+RuntimeInputSlot

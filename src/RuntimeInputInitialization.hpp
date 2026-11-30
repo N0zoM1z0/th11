@@ -76,6 +76,9 @@ typedef char RuntimeInputOptionsOffset[(offsetof(RuntimeInputOwnerView, options)
 
 int __stdcall InitializeRuntimeInput(MainRuntimeView *self);
 void __stdcall ReleaseRuntimeInput(MainRuntimeView *self);
+RuntimeInputInterface *__stdcall GetRuntimeInput(MainRuntimeView *self);
+void __stdcall ClearRuntimeInputReference(MainRuntimeView *self);
+RuntimeInputInterface **__stdcall RuntimeInputSlot(MainRuntimeView *self);
 void __cdecl RefreshRuntimeInput();
 void __cdecl ReinitializeRuntimeInput();
 BOOL CALLBACK EnumerateRuntimeJoystick(const RuntimeInputDeviceInstanceView *instance, void *context);

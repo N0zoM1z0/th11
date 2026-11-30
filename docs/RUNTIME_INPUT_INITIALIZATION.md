@@ -1,6 +1,6 @@
 # Runtime DirectInput initialization
 
-Six functions now reproduce their complete TH11 v1.00a bodies under VC9 RTM
+Nine functions now reproduce their complete TH11 v1.00a bodies under VC9 RTM
 `/O2 /Ob1 /EHsc /GL`, using the real log-buffer implementation.
 
 | Address | Function | Bytes | Reviewed fields |
@@ -11,6 +11,9 @@ Six functions now reproduce their complete TH11 v1.00a bodies under VC9 RTM
 | 0x447CB0 | EnumerateRuntimeJoystick | 54 | 3 |
 | 0x447CF0 | ConfigureRuntimeInputAxis | 100 | 1 |
 | 0x447D60 | ReinitializeRuntimeInput | 79 | 7 |
+| 0x447DB0 | GetRuntimeInput | 4 | 0 |
+| 0x447DC0 | ClearRuntimeInputReference | 8 | 0 |
+| 0x447DD0 | RuntimeInputSlot | 4 | 0 |
 
 The input view shares the runtime root at 0x4C3280. Its interface pointer is
 +0xC, keyboard +0x20, joystick +0x24, 44-byte capabilities +0x2C and window
@@ -46,6 +49,12 @@ the two bit fields regardless of initialization's return value. Existing
 pointers are not preemptively released. The 23-byte helper releases only the
 interface and clears its member slot.
 
+The three following pointer helpers respectively read the interface, clear
+its slot without a COM call and return the slot's address. Each is a complete
+two-instruction owner with EAX self, a plain RET and no address field. Their
+unreferenced target entries have separate reviewed padding up to the next
+function; they are not slices of initialization or release.
+
 ## Code generation and evidence
 
 The first source matched five bodies immediately. The initializer also had
@@ -61,11 +70,13 @@ unchanged. Generic log-buffer/format callers preserve AppendLog's receiver,
 and actual COM enumeration calls publish both callback addresses.
 
 Every strict linked comparison covers the complete public primary-TU PDB
-contribution, PE/MAP/PDB identity and all 43 address fields. All six cold-replay
+contribution, PE/MAP/PDB identity and all 43 address fields. All nine cold-replay
 in one small compilation context. Direct Ghidra and independent PE reviews
 cover every branch, call, return, incoming entry and adjacent INT3 padding;
 no foreign interior entry or owned table was found. Evidence:
 `.analysis/runtime-input-review-20261130.txt`,
 `.analysis/runtime-input-release-review-20261130.txt`,
 `.analysis/runtime-input-extents-20261130.txt` and
-`.analysis/runtime-input-cold-20261130.log`.
+`.analysis/runtime-input-cold-20261130.log`. Pointer-helper extent evidence and
+the final nine-unit replay are `.analysis/runtime-input-pointer-extents-20261130.txt`
+and `.analysis/runtime-input-pointer-cold-20261130.log`.
