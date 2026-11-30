@@ -15,7 +15,8 @@ updates the score floor. Both paths initialize the gauge timer, register game
 update/draw chains at priorities 10/55, and copy the 60-byte settings block.
 The normal path creates the recording, stage, HUD, bullet/item/laser/pause/hint
 managers and replay browser. The alternate path restores replay state through
-the still-unwritten 0x436F30 boundary and refreshes the HUD/stage. It then
+0x436F30, now exact in [RuntimeReplaySceneRestore](RUNTIME_REPLAY_SCENE_RESTORE.md),
+and refreshes the HUD/stage. It then
 creates or resets the master, creates the remaining owners, settles music and
 timing, waits for the first sound command to drain, and publishes completion.
 All failure paths settle the prompt/worker and pause any registered chains.

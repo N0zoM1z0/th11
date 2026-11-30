@@ -2383,6 +2383,18 @@ an inline getter, the existing difficulty global and a flat statistics-address
 expression. Keep the simpler structured view; those experiments were reverted.
 Evidence: `.analysis/runtime-game-scene-init-value-locals-strict-20261130.json`.
 
+## Parent data roots recover replay setup's memory ordering
+
+The 297-byte replay stage setup at 0x436F30 first compiled to 278 bytes using
+separate global aliases. Reading stage through the existing game-state root
++0x48 restores its reloads and length; using that root for restored values
+recovers further scheduling. Passing RandomStateView* to an inline counter
+reset recovers all but one store. Reading the runtime source-mode field
+through g_MainRuntime+0x564 restores that last stage-number write before the
+mode-bit update; a separate alias had allowed it to move afterward. The full
+owner and 22 fields cold-replay exactly. See
+[RUNTIME_REPLAY_SCENE_RESTORE](RUNTIME_REPLAY_SCENE_RESTORE.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

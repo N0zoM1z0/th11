@@ -136,6 +136,12 @@ initializer to 75 strict byte differences across 122 fields. Only the EAX/ECX
 difficulty/statistics allocation remains; getter/global/expanded-address forms
 do not resolve it. Retain the inline setters and value locals. See
 [RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md).
+`RuntimeReplaySceneRestore.cpp` adds the complete exact 297-byte callee at
+0x436F30. Game-state container accesses, a pointer-based RNG-counter reset and
+the mode field at MainRuntime+0x564 recover all native reload/store positions.
+The new callee has its own small cold context; initializer remains at 75
+differences in its existing context. See
+[RUNTIME_REPLAY_SCENE_RESTORE](RUNTIME_REPLAY_SCENE_RESTORE.md).
 `RuntimeGameHelpers.cpp` adds five exact neighbouring helpers (187 bytes):
 three renderer-counter reset entries, two-word clock advancement and shared
 filename replacement. The chain callback needs an address-taking producer

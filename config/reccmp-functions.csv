@@ -1026,3 +1026,4 @@ SignalRuntimeVmEvent8,0x0041F490,function
 SetRuntimeGameSceneElapsed,0x0041F7D0,function
 SetRuntimeGameSceneLimit,0x0041F7E0,function
 InitializeRuntimeGameScene,0x0041F8F0,function
+RestoreRuntimeReplaySceneState,0x00436F30,function

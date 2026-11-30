@@ -1025,3 +1025,4 @@ SignalRuntimeVmEvent8
 SetRuntimeGameSceneElapsed
 SetRuntimeGameSceneLimit
 InitializeRuntimeGameScene
+RestoreRuntimeReplaySceneState
