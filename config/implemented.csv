@@ -946,3 +946,9 @@ ScreenEffectDraw7
 DrawHudColoredRectangle
 UpdateRuntimeScene
 UpdateRuntimeFrame
+InitializeRuntimeInput
+ReleaseRuntimeInput
+RefreshRuntimeInput
+EnumerateRuntimeJoystick
+ConfigureRuntimeInputAxis
+ReinitializeRuntimeInput

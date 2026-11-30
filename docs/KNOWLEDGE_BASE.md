@@ -2146,3 +2146,22 @@ binding: g_MenuStageSelections already names record index 7 at 0x4A39E8 in the
 exact pause-continue owner. These addresses differ by 7*64, matching the runtime's
 indexed record stride. Do not reuse the narrower symbol for the root. See
 [RUNTIME_UPDATE](RUNTIME_UPDATE.md).
+
+## DirectInput setup preserves the staged keyboard cleanup
+
+VC9 RTM `/O2 /Ob1 /EHsc /GL` reproduces the complete 422-byte initializer at
+0x447AB0, the 23-byte interface release at 0x42B7F0, both enumeration callbacks
+(54/100 bytes) and two 79-byte availability wrappers. HINSTANCE initialization
+must precede the option guard to recover the native TEST/MOV/JE schedule.
+The first source otherwise matched all instructions; no shared header change
+was required.
+
+The global input fields are interface +0xC, keyboard +0x20, joystick +0x24,
+44-byte capabilities +0x2C and window alias +0x58 at the common runtime root.
+Callbacks use that global root even if initialization receives another pointer.
+Keyboard failure cleanup is progressive; joystick setup ignores its HRESULTs.
+The device callback continues on CreateDevice failure and stops when a slot
+is populated. The object callback uses dwType with DIPROP_RANGE/DIPH_BYID to
+set axis bounds -1000..1000. Both refresh entries republish pointer presence
+regardless of the initialization result. All six owners and 43 fields replay
+exactly; see [RUNTIME_INPUT_INITIALIZATION](RUNTIME_INPUT_INITIALIZATION.md).

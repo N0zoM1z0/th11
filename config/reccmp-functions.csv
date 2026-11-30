@@ -947,3 +947,9 @@ ScreenEffectDraw7,0x004485C0,function
 DrawHudColoredRectangle,0x00448180,function
 UpdateRuntimeScene,0x0042B0E0,function
 UpdateRuntimeFrame,0x00429030,function
+InitializeRuntimeInput,0x00447AB0,function
+ReleaseRuntimeInput,0x0042B7F0,function
+RefreshRuntimeInput,0x00447C60,function
+EnumerateRuntimeJoystick,0x00447CB0,function
+ConfigureRuntimeInputAxis,0x00447CF0,function
+ReinitializeRuntimeInput,0x00447D60,function

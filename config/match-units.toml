@@ -14269,3 +14269,135 @@ linkages = [
   { offset = 716, type = "DIR32", local = true, target = 0x0042B1E2 },
   { offset = 720, type = "DIR32", local = true, target = 0x0042B1B1 },
 ]
+
+[units.initialize-runtime-input]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputInitialization.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-context.cpp", "src/LogBuffer.cpp"]
+output_dir = "build/match-linked/RuntimeInputInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeInputProbe@24"
+functions = ["InitializeRuntimeInput"]
+symbol = "?InitializeRuntimeInput@@YGHPAUMainRuntimeView@@@Z"
+target_address = 0x00447AB0
+size = 422
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB10 },
+  { offset = 30, type = "DIR32", symbol = "?g_RuntimeInput8InterfaceId@@3U_GUID@@B", target = 0x0048CAEC },
+  { offset = 41, type = "REL32", symbol = "_DirectInput8Create@20", target = 0x0045DF64 },
+  { offset = 50, type = "DIR32", symbol = "?g_RuntimeInputUnavailable@@3QBDB", target = 0x00496BA4 },
+  { offset = 55, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004A5940 },
+  { offset = 66, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00458A10 },
+  { offset = 94, type = "DIR32", symbol = "?g_RuntimeSystemKeyboardId@@3U_GUID@@B", target = 0x0048CC5C },
+  { offset = 126, type = "DIR32", symbol = "?g_RuntimeInputUnavailable@@3QBDB", target = 0x00496BA4 },
+  { offset = 140, type = "DIR32", symbol = "?g_RuntimeKeyboardDataFormat@@3URuntimeInputDataFormat@@B", target = 0x0048B55C },
+  { offset = 192, type = "DIR32", symbol = "?g_RuntimeInputFormatError@@3QBDB", target = 0x00496BC4 },
+  { offset = 237, type = "REL32", symbol = "?ReleaseRuntimeInput@@YGXPAUMainRuntimeView@@@Z", target = 0x0042B7F0 },
+  { offset = 242, type = "DIR32", symbol = "?g_RuntimeInputCooperativeError@@3QBDB", target = 0x00496BF4 },
+  { offset = 247, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004A5940 },
+  { offset = 252, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00458A10 },
+  { offset = 277, type = "DIR32", symbol = "?g_RuntimeInputReady@@3QBDB", target = 0x00496C28 },
+  { offset = 282, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004A5940 },
+  { offset = 287, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00458A10 },
+  { offset = 306, type = "DIR32", symbol = "?EnumerateRuntimeJoystick@@YGHPBURuntimeInputDeviceInstanceView@@PAX@Z", target = 0x00447CB0 },
+  { offset = 328, type = "DIR32", symbol = "?g_RuntimeJoystickDataFormat@@3URuntimeInputDataFormat@@B", target = 0x0048B764 },
+  { offset = 354, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x2C },
+  { offset = 371, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x2C },
+  { offset = 391, type = "DIR32", symbol = "?ConfigureRuntimeInputAxis@@YGHPBURuntimeInputObjectInstanceView@@PAX@Z", target = 0x00447CF0 },
+  { offset = 399, type = "DIR32", symbol = "?g_RuntimeJoystickReady@@3QBDB", target = 0x00496C50 },
+  { offset = 404, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004A5940 },
+  { offset = 409, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00458A10 },
+]
+
+[units.release-runtime-input]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputInitialization.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-context.cpp", "src/LogBuffer.cpp"]
+output_dir = "build/match-linked/RuntimeInputInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeInputProbe@24"
+functions = ["ReleaseRuntimeInput"]
+symbol = "?ReleaseRuntimeInput@@YGXPAUMainRuntimeView@@@Z"
+target_address = 0x0042B7F0
+size = 23
+linkages = []
+
+[units.refresh-runtime-input]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputInitialization.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-context.cpp", "src/LogBuffer.cpp"]
+output_dir = "build/match-linked/RuntimeInputInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeInputProbe@24"
+functions = ["RefreshRuntimeInput"]
+symbol = "?RefreshRuntimeInput@@YAXXZ"
+target_address = 0x00447C60
+size = 79
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 16, type = "REL32", symbol = "?InitializeRuntimeInput@@YGHPAUMainRuntimeView@@@Z", target = 0x00447AB0 },
+  { offset = 21, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 29, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x20 },
+  { offset = 53, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x24 },
+  { offset = 74, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+]
+
+[units.enumerate-runtime-joystick]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputInitialization.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-context.cpp", "src/LogBuffer.cpp"]
+output_dir = "build/match-linked/RuntimeInputInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeInputProbe@24"
+functions = ["EnumerateRuntimeJoystick"]
+symbol = "?EnumerateRuntimeJoystick@@YGHPBURuntimeInputDeviceInstanceView@@PAX@Z"
+target_address = 0x00447CB0
+size = 54
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x24 },
+  { offset = 10, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xC },
+  { offset = 23, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x24 },
+]
+
+[units.configure-runtime-input-axis]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputInitialization.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-context.cpp", "src/LogBuffer.cpp"]
+output_dir = "build/match-linked/RuntimeInputInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeInputProbe@24"
+functions = ["ConfigureRuntimeInputAxis"]
+symbol = "?ConfigureRuntimeInputAxis@@YGHPBURuntimeInputObjectInstanceView@@PAX@Z"
+target_address = 0x00447CF0
+size = 100
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x24 },
+]
+
+[units.reinitialize-runtime-input]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputInitialization.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-context.cpp", "src/LogBuffer.cpp"]
+output_dir = "build/match-linked/RuntimeInputInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeInputProbe@24"
+functions = ["ReinitializeRuntimeInput"]
+symbol = "?ReinitializeRuntimeInput@@YAXXZ"
+target_address = 0x00447D60
+size = 79
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 16, type = "REL32", symbol = "?InitializeRuntimeInput@@YGHPAUMainRuntimeView@@@Z", target = 0x00447AB0 },
+  { offset = 21, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 29, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x20 },
+  { offset = 53, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x24 },
+  { offset = 74, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+]
