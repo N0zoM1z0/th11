@@ -43,7 +43,7 @@ body ends at RET immediately before the getter at0x0042B650, without CC padding.
 
 Reset preserves DWORD+0x20 and the12-byte block at+0x3E8 across a0x434-byte
 clear. It restores unit X/Y scale, identity transform, packed primary color
-FFFFFFFF, low flags word7, timer fields and nine additional reset DWORDs. The
+FFFFFFFF, low flags word7, timer fields and all nine tween durations. The
 interpreter's RGB/alpha writes prove374 is color; the old spriteIndex field name
 in the physical view is a legacy label. Each of two list
 nodes receives a VM-owner self pointer and null next/previous links.
@@ -58,6 +58,15 @@ the target's store order. The final complete303-byte contribution has one
 REL32 at45 bound independently to CRT memset0x0046A720 and otherwise matches
 without normalization. A64-bit-head alternative left four differences and
 was discarded; no dummy stack space or register ABI was introduced.
+
+The reset claim was withdrawn on 2026-11-28 when its maintained source emitted
+249 rather than 303 bytes. Nine explicit duration resets had been lost:
+position, color, alpha, rotation, scale, second color/alpha and U/V velocity.
+Restoring those assignments after the main timer reset recovers all 69 native
+instructions and all 303 bytes with the same single memset field. Their native
+offsets are 0xD4/0x120/0x14C/0x198/0x1D4/0x220/0x24C/0x278/0x2A4. The existing
+memset does not replace these stores in the target's code-generation contract.
+The shared header and established `/GL` profile stay unchanged.
 
 Binding checks the selected script pointer before the file's nonzero disable
 guard. Valid binding resets the VM, writes truncated16-bit script/file IDs,
@@ -104,9 +113,12 @@ scripts/repo-python scripts/replay-exact-units.py \
   --unit reset-animation-vm --unit release-runtime-surfaces
 ```
 
-Only these two new units were replayed. All previous27 canonical source/header
-inputs remain intact. The new views are not native allocations; full resource,
-animation interpreter and game-product/runtime ownership remain open.
+The original two-unit proof is supplemented by the 2026-11-30 duration-reset
+restoration. Its shared `AnimationVm.cpp` change selects 56 existing exact
+consumers in 15 contexts, plus the restored reset's own context. Evidence is
+`.analysis/animation-reset-affected-cold-20261130.log` and
+`.analysis/animation-reset-restored-cold-20261130.log`. Full resource,
+animation-interpreter and game-product/runtime ownership remain open.
 
 Canonical families are `build/match-linked/AnimationVm` and
 `build/match-linked/RuntimeSurfaces`.

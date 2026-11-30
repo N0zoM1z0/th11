@@ -11,11 +11,12 @@ direct Ghidra through `scripts/ghidra.py`. Use the commit prefix your operator
 gives you (`gpt-6.1-sol:`).
 
 Generated totals are in [PROGRESS](PROGRESS.md). Every committed source change
-passed cold replay of its affected exact units. Four older claims stay
-withdrawn because they fail at HEAD: `secondary-actor-instruction-adapter`
-(13 bytes instead of 11), `draw-fan-animation-vm`, `animation-distance-root`
-and `reset-animation-vm` (249 vs 303 bytes, missing nine tween-duration zero
-stores).
+passed cold replay of its affected exact units. Three older claims stay
+withdrawn: `secondary-actor-instruction-adapter` (last checked at 13 bytes
+instead of 11), `draw-fan-animation-vm` and `animation-distance-root`.
+`reset-animation-vm` is restored to 303 bytes after explicitly resetting all
+nine tween durations in `AnimationVm.cpp`. Only its known source consumers
+need replay; shared headers and the established `/GL` profile are unchanged.
 
 ## Roadmap: breadth first, large owners later
 
@@ -218,8 +219,9 @@ did not change it for the pause update.
   and generic callers do not resolve it. The no-argument cdecl declaration
   reflects its two plain RETs; the initializer keeps the CRT cast. Creation,
   initialization, update/draw, destruction and singleton deletion are exact.
-- The bullet update/draw callbacks; game.cpp `GameInf` (0x4202D0 publishes
-  0x4A8E88).
+- The bullet update/draw callbacks and game.cpp's scene initializer at
+  0x41F8F0 (1,292 bytes). Game creation/deletion and worker startup are exact;
+  the full scene-cleanup source has a maintained frontier.
 - `ChangeSecondaryAnimationScript` (0x456770) has the body of the exact
   `ChangeSecondaryDialogueSprite` once its id parameter is a
   `const AnimationVmId &`.

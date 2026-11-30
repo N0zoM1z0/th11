@@ -2301,3 +2301,19 @@ control has a different hidden-result ABI and RET20 versus native RET16.
 The whole owner remains1,211/1,203, with transition-block merging, delete
 pointer copies and the player-storage destructor ABI still open. See
 [RUNTIME_GAME_CLEANUP](RUNTIME_GAME_CLEANUP.md).
+
+## VM reset's nine explicit duration stores restore the complete 303-byte body
+
+The maintained reset at 0x401FD0 had regressed to 249 bytes after losing its
+nine tween-duration assignments. Adding explicit zero resets for position,
+color, alpha, rotation, scale, second color/alpha and both UV velocities
+after the main timer reset recovers all 69 instructions and 303 bytes under
+the existing VC9 RTM `/O2 /Ob1 /GL` profile. The full extent still has only
+the memset REL32 field at offset 45. No shared header change is needed.
+
+Although the whole VM is already cleared, these duration stores are present
+in the native owner and remain in the compiled natural field assignments.
+Keep them explicit rather than relying on memset's equivalent final values.
+The source file is a linked input of 56 older exact units in 15 contexts;
+its restoration therefore also replays that bounded dependency set. See
+[RUNTIME_SURFACES](RUNTIME_SURFACES.md).

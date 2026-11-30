@@ -19,6 +19,15 @@ void __stdcall ResetAnimationVm(AnimationVmView *self)
     m._11 = m._22 = m._33 = m._44 = 1.0f;
     self->flags.halves.low = 7;
     self->time.ResetFields();
+    self->positionTween.duration = 0;
+    self->colorTween.duration = 0;
+    self->alphaTween.duration = 0;
+    self->rotationTween.duration = 0;
+    self->scaleTween.duration = 0;
+    self->color2Tween.duration = 0;
+    self->alpha2Tween.duration = 0;
+    self->uVelocityTween.duration = 0;
+    self->vVelocityTween.duration = 0;
     self->updateNode.Reset(self);
     self->drawNode.Reset(self);
 }

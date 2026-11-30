@@ -727,7 +727,6 @@ linkages = [
 ]
 
 [units.reset-animation-vm]
-frontier = true # exact claim withdrawn 2026-11-28; 249 vs 303 bytes at HEAD
 artifact_kind = "linked-pe"
 source = "src/AnimationVm.cpp"
 inputs = ["src/AnimationVm.hpp", "src/RuntimeSurfaces.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp"]

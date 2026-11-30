@@ -55,10 +55,20 @@ so it cannot replace the target's private RET16 boundary.
 
 The context contains ordinary generic consumers of the real destructor and
 VM interfaces. Existing exact units' compilation inputs are unchanged.
-Direct Ghidra and independent PE reviews cover both incoming entries, every
+Direct Ghidra and independent PE reviews cover three incoming calls, every
 branch/return and following padding; no foreign interior entry or owned
 table was found. Evidence:
 `.analysis/runtime-game-scene-boundaries-review-20261130.txt`,
 `.analysis/runtime-game-cleanup-extents-20261130.txt`,
 `.analysis/runtime-game-cleanup-producers-build-20261130.log` and
 `.analysis/runtime-game-cleanup-producers-diff-20261130.txt`.
+After restoring the shared VM reset's duration assignments, the active
+cleanup context was rebuilt and remains at1,211/1,203 bytes. Its current
+diagnostic is `.analysis/runtime-game-cleanup-reset-dependency-diff-20261130.txt`.
+
+The raw reference review also finds the unreferenced deletion wrapper at
+0x420370, whose call at0x420372 enters this owner. Raw interior-address hits
+are unaligned fragments crossing neighbouring data words: the float32.0
+constant and tables containing scalar0x42. They are not pointer cells or
+code entries. The instruction and aligned-word evidence is in
+`.analysis/runtime-game-cleanup-reference-refinement-20261130.txt`.

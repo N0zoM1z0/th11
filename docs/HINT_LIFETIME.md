@@ -32,6 +32,8 @@ frees that saved allocation when nonnull. The called destruction clears the
 global. It has no explicit status result. The adjacent 20-byte entry at
 0x4212C0 also frees an object and returns its old address; its original
 compiler-generated role needs separate review before source registration.
+The same helper shape at 0x420370 for GameInf makes an owning C++ destructor
+model a useful next ABI experiment for these physical views.
 
 Direct Ghidra and independent PE reviews cover all three complete bodies,
 incoming calls, returns and padding. No foreign interior entry or owned table
