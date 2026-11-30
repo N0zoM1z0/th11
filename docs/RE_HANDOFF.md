@@ -80,10 +80,11 @@ and 28-byte singleton deletion, using `/EHsc` and real member lifetimes.
 Creation remains 102/117 bytes because the ThreadInf constructor is not inline;
 `/Ob2` moves the entire HUD constructor out of line and does not help.
 The neighbouring runtime render-target callbacks at 0x429220/0x4292B0 are
-also exact (141 bytes each) in their own `RuntimeRenderTargets.cpp` family;
-see [RUNTIME_RENDER_TARGETS](RUNTIME_RENDER_TARGETS.md). Nearby unsourced
-runtime work includes the 169-byte update callback at 0x429030 and the
-315-byte initial draw callback at 0x4290E0.
+also exact (141 bytes each) in their own `RuntimeRenderTargets.cpp` family,
+now joined by the 315-byte initial draw callback, 90-byte backbuffer restore
+and 33-byte camera-offset reset. An address-taken callback producer preserves
+the initial draw's ECX entry. See [RUNTIME_RENDER_TARGETS](RUNTIME_RENDER_TARGETS.md).
+Nearby unsourced runtime work includes the 169-byte update callback at 0x429030.
 
 New TUs with exact functions: laser.cpp ([LASER](LASER.md)), item.cpp
 ([ITEM](ITEM.md)), bullet.cpp ([BULLET](BULLET.md)), hint.cpp

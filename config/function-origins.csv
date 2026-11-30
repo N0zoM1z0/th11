@@ -478,8 +478,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00428FA0,unknown,Front,indeterminate,unknown,front-runtime-20261130-origin
 0x00428FB0,unknown,Front,indeterminate,unknown,front-runtime-20261130-origin
 0x00429030,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004290E0,unknown,MainRuntime,indeterminate,unknown,runtime-frame-draw-20261130-origin
 0x00429220,unknown,MainRuntime,indeterminate,unknown,runtime-render-targets-20261130-origin
 0x004292B0,unknown,MainRuntime,indeterminate,unknown,runtime-render-targets-20261130-origin
+0x00429340,unknown,MainRuntime,indeterminate,unknown,runtime-frame-draw-20261130-origin
+0x004293A0,unknown,MainRuntime,indeterminate,unknown,runtime-frame-draw-20261130-origin
 0x004294B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00429650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00429830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

@@ -31,3 +31,41 @@ Private evidence: `.analysis/runtime-render-target-review-20261130.txt`,
 comparison covers both complete public primary-TU PDB contributions and all
 address fields. Original TU partition and nominal callback signature remain
 open; the target bodies consume no callback argument.
+
+## Draw-chain setup and completion
+
+Three neighbouring callbacks use the same family:
+
+| Address | Function | Complete bytes | Address fields |
+| --- | --- | ---: | ---: |
+| 0x4290E0 | BeginRuntimeDrawing | 315 | 13 |
+| 0x429340 | BindRuntimeBackBuffer | 90 | 7 |
+| 0x4293A0 | ResetRuntimeCameraOffset | 33 | 4 |
+
+BeginRuntimeDrawing clears the current target to white before selecting the
+primary offscreen surface and clearing its runtime rectangle. Without that
+surface, it clears the current target to the configured color. It resets
+renderer camera offsets, cached texture/sprite and render-state bytes, sets
+tint to 0x80808080 with tinting disabled, selects the screen camera at receiver
++0x31C, applies that camera, reloads the active-camera pointer for SetViewport
+and publishes camera index 1.
+
+The source must remain an address-taken fastcall callback, as in the target's
+chain registration. A direct-call-only probe lets VC9 specialize the receiver
+into ESI and removes four bytes. Publishing the callback into a supplied
+ChainElement preserves ECX entry and the complete 315-byte body. The context
+also links the real ApplyPerspectiveCamera and calls it with a generic camera.
+
+BindRuntimeBackBuffer flushes and binds +0x1B4 when the primary surface exists,
+then clears the whole target rather than a rectangle. ResetRuntimeCameraOffset
+always flushes and clears the first runtime camera's offsets at +0x2EC/+0x2F0.
+The entry pointers are stored at 0x429967, 0x429AE8 and 0x429B82. All bodies
+end before distinct INT3 padding, with no jump table or foreign interior
+entries. Raw apparent pointers to 0x429383 at 0x41C4DB/0x41C512/0x41C542
+cross instruction encodings for byte stores to `[ebx + 0x4293]`.
+
+Evidence: `.analysis/runtime-frame-draw-review-20261130.txt` and
+`.analysis/runtime-frame-draw-extents-20261130.txt`. Canonical unit names are
+`begin-runtime-drawing`, `bind-runtime-backbuffer` and
+`reset-runtime-camera-offset`. Only this five-unit family needs replay for
+the source and probe changes.

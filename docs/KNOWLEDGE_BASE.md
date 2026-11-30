@@ -1968,3 +1968,13 @@ A normal `D3DRECT` aggregate in an inline helper reproduces both complete
 FlushRenderBatch producer. All 11 address fields per owner are replayed;
 the COM virtual calls add no relocated fields. See
 [RUNTIME_RENDER_TARGETS](RUNTIME_RENDER_TARGETS.md) for target review and units.
+
+The 315-byte initial drawing callback at 0x4290E0 needs its function address
+published to a chain node. With only a direct call, VC9 RTM `/GL` specializes
+the fastcall receiver into ESI and produces 311 bytes. Storing the callback
+and context in a supplied ChainElement, as the target registration does,
+preserves ECX entry and recovers all 315 bytes. Link the real perspective
+camera body and retain its generic caller. The same family now also matches
+the full 90-byte backbuffer restore and 33-byte camera-offset reset; the
+existing two surface switches still replay exactly. See
+[RUNTIME_RENDER_TARGETS](RUNTIME_RENDER_TARGETS.md).

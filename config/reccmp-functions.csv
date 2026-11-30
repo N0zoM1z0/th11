@@ -909,3 +909,6 @@ DeleteFront,0x00428EB0,function
 CreateFront,0x00428E10,function
 BindRuntimeSecondarySurface,0x00429220,function
 BindRuntimePrimarySurface,0x004292B0,function
+BeginRuntimeDrawing,0x004290E0,function
+BindRuntimeBackBuffer,0x00429340,function
+ResetRuntimeCameraOffset,0x004293A0,function

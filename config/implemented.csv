@@ -908,3 +908,6 @@ DeleteFront
 CreateFront
 BindRuntimeSecondarySurface
 BindRuntimePrimarySurface
+BeginRuntimeDrawing
+BindRuntimeBackBuffer
+ResetRuntimeCameraOffset
