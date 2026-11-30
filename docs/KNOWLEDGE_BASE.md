@@ -2256,3 +2256,20 @@ mode, while file operations always use the global configuration. The +0x57C
 clear uses the receiver; the no-vsync write uses the global root. Preserve
 these distinctions when implementing surrounding startup code. All 62 fields
 and 542 bytes replay exactly; see [RUNTIME_CONFIGURATION](RUNTIME_CONFIGURATION.md).
+
+## Game creation preserves settings construction before the outer memset
+
+The 99-byte factory at 0x4202D0 clears bit zero at object +0x20 and calls the
+settings initializer on +0x24 before zeroing its whole 0x78-byte allocation.
+Keeping that nested construction in a source-local GameInf-derived view
+recovers all instructions on the first VC9 RTM `/O2 /Ob1 /EHsc /GL` build.
+The later frame-delay reset, D3D eviction, flag2/mode/global stores and worker
+startup also match. The 38-byte deletion entry calls scene cleanup and frees
+the object while retaining the global pointer value.
+
+The 134-byte worker startup uses critical section six and the existing +0x7F0
+thread view. Its published entry at 0x41FE00 is a separate five-byte jump to
+the zero-input scene initializer. Full initializer and cleanup review confirms
+plain RET status0/-1 versus a one-stack-input RET4 boundary, respectively.
+All four lifetime owners and 30 fields are exact in one small context; see
+[RUNTIME_GAME_LIFETIME](RUNTIME_GAME_LIFETIME.md).

@@ -359,9 +359,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041F810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041F880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041F8F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041FE00,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
 0x0041FE10,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x004202D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00420340,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004202D0,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
+0x00420340,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
 0x00420390,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
 0x00420840,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
 0x00420880,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29
@@ -502,7 +503,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042A340,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A380,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A3C0,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
-0x0042A500,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0042A500,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
 0x0042A590,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A5A0,unknown,Runtime,indeterminate,unknown,runtime-prompts-20261130-origin
 0x0042A640,unknown,Runtime,indeterminate,unknown,runtime-prompts-20261130-origin

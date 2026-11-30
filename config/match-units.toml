@@ -14919,3 +14919,93 @@ linkages = [
   { offset = 511, type = "DIR32", symbol = "?g_RuntimeConfigurationWriteAdvice@@3QBDB", target = 0x00495038 },
   { offset = 516, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x00458AF0 },
 ]
+
+[units.create-runtime-game]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameLifetime.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-lifetime-context.cpp", "src/FrameRuntime.cpp", "src/ReplayHeaderStorageInitialization.cpp"]
+output_dir = "build/match-linked/RuntimeGameLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameLifetimeProbe@12"
+functions = ["CreateRuntimeGame"]
+symbol = "?CreateRuntimeGame@@YGPAUGameInf@@H@Z"
+target_address = 0x004202D0
+size = 99
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 26, type = "REL32", symbol = "?InitializeReplayHeaderStorage@@YGXPAUReplayHeaderStorageView@@@Z", target = 0x00420D80 },
+  { offset = 36, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 49, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 55, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB80 },
+  { offset = 81, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 89, type = "REL32", symbol = "?StartRuntimeGameThread@@YAHXZ", target = 0x0042A500 },
+]
+
+[units.delete-runtime-game]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameLifetime.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-lifetime-context.cpp", "src/FrameRuntime.cpp", "src/ReplayHeaderStorageInitialization.cpp"]
+output_dir = "build/match-linked/RuntimeGameLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameLifetimeProbe@12"
+functions = ["DeleteRuntimeGame"]
+symbol = "?DeleteRuntimeGame@@YAXXZ"
+target_address = 0x00420340
+size = 38
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 9, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB80 },
+  { offset = 23, type = "REL32", symbol = "?DestroyRuntimeGameScene@@YGXPAUGameInf@@@Z", target = 0x0041FE10 },
+  { offset = 29, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.start-runtime-game-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameLifetime.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-lifetime-context.cpp", "src/FrameRuntime.cpp", "src/ReplayHeaderStorageInitialization.cpp"]
+output_dir = "build/match-linked/RuntimeGameLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameLifetimeProbe@12"
+functions = ["StartRuntimeGameThread"]
+symbol = "?StartRuntimeGameThread@@YAHXZ"
+target_address = 0x0042A500
+size = 134
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 13, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8A0 },
+  { offset = 19, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 25, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x936 },
+  { offset = 31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x7F0 },
+  { offset = 36, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x00459430 },
+  { offset = 41, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x7F8 },
+  { offset = 50, type = "DIR32", symbol = "?RuntimeGameThreadEntry@@YAHXZ", target = 0x0041FE00 },
+  { offset = 60, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x808 },
+  { offset = 64, type = "DIR32", symbol = "?RuntimeGameThreadEntry@@YAHXZ", target = 0x0041FE00 },
+  { offset = 70, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x800 },
+  { offset = 80, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x7FC },
+  { offset = 89, type = "REL32", symbol = "__beginthreadex", target = 0x0046184B },
+  { offset = 98, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 107, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x7F4 },
+  { offset = 115, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8A0 },
+  { offset = 121, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 127, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x936 },
+]
+
+[units.runtime-game-thread-entry]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameLifetime.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-lifetime-context.cpp", "src/FrameRuntime.cpp", "src/ReplayHeaderStorageInitialization.cpp"]
+output_dir = "build/match-linked/RuntimeGameLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameLifetimeProbe@12"
+functions = ["RuntimeGameThreadEntry"]
+symbol = "?RuntimeGameThreadEntry@@YAHXZ"
+target_address = 0x0041FE00
+size = 5
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?InitializeRuntimeGameScene@@YAHXZ", target = 0x0041F8F0 },
+]

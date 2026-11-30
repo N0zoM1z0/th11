@@ -972,3 +972,7 @@ BeginRuntimePromptAlternate
 DismissRuntimePrompt
 CompleteRuntimePrompt
 LoadRuntimeConfiguration
+CreateRuntimeGame
+DeleteRuntimeGame
+StartRuntimeGameThread
+RuntimeGameThreadEntry

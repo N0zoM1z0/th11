@@ -973,3 +973,7 @@ BeginRuntimePromptAlternate,0x0042A6A0,function
 DismissRuntimePrompt,0x0042A640,function
 CompleteRuntimePrompt,0x0042A740,function
 LoadRuntimeConfiguration,0x00429EB0,function
+CreateRuntimeGame,0x004202D0,function
+DeleteRuntimeGame,0x00420340,function
+StartRuntimeGameThread,0x0042A500,function
+RuntimeGameThreadEntry,0x0041FE00,function

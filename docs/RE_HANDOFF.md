@@ -123,6 +123,11 @@ a shared inline helper. See [RUNTIME_PROMPTS](RUNTIME_PROMPTS.md).
 0x429EB0, exact on its first build with real settings/file/log callees. It
 reuses the existing 60-byte settings view without changing shared inputs.
 See [RUNTIME_CONFIGURATION](RUNTIME_CONFIGURATION.md).
+`RuntimeGameLifetime.cpp` adds exact game creation/deletion, loader startup
+and its jump entry (99/38/134/5 bytes). Construction initializes +0x24 settings
+before zeroing the 0x78-byte game; deletion retains g_Game. The scene bodies
+at 0x41F8F0/0x41FE10 are fully reviewed but still need source. See
+[RUNTIME_GAME_LIFETIME](RUNTIME_GAME_LIFETIME.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because
 the VM/renderer pointer loads are reversed. Their real draw and layer callees
