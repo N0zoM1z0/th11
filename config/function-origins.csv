@@ -433,7 +433,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00422490,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004224E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00422560,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-death-effect-origin-2026-11-05
-0x00422650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00422650,unknown,Hint,indeterminate,unknown,hint-persistence-20261201-origin
 0x00423120,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
 0x00423220,authored_game,Item,authored,high,item-data-constructor-2026-11-28-origin
 0x00423240,authored_game,Item,authored,high,item-data-destructor-2026-11-28-origin

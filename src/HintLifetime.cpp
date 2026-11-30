@@ -1,9 +1,8 @@
 #include "HintLifetime.hpp"
+#include "HintPersistence.hpp"
 #include "VmBindings.hpp"
 #include "MainRuntime.hpp"
 #include <new>
-
-void __stdcall SaveRuntimeHintLists(HintInf *self);
 
 namespace
 {

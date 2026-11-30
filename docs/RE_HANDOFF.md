@@ -1,4 +1,4 @@
-# TH11 reconstruction handoff — 2026-11-30
+# TH11 reconstruction handoff — 2026-12-01
 
 ## Start here
 
@@ -184,7 +184,7 @@ pointer return at41F5E0 uses translation3E8; position3DC fails strict comparison
 Corner-first ordinary parameters retain native EAX VM/ECX index at41F620.
 See [RUNTIME_VM_HELPERS](RUNTIME_VM_HELPERS.md).
 The 1,203-byte scene cleanup at0x41FE10 now has complete source in
-`RuntimeGameCleanup.cpp` (1,211 bytes). Transition block merging, extra delete
+`RuntimeGameCleanup.cpp` (1,201 bytes). Transition block merging, extra delete
 pointer copies, player-storage ABI and small register choices remain; real
 destructors and VM producers are linked. See [RUNTIME_GAME_CLEANUP](RUNTIME_GAME_CLEANUP.md).
 `HintLifetime.cpp` adds exact singleton deletion (28 bytes) and two frontiers:
@@ -245,6 +245,14 @@ removed.
 `AnimationVmId` now has an empty default constructor (needed by the pause
 session constructor). It is an input of about 300 exact units, so any further
 edit of `src/AnimationVmId.hpp` needs `--file src/AnimationVmId.hpp`.
+
+`HintPersistence.cpp` now supplies the complete 2,470-byte save at 0x422650,
+including both lookup-success tails after the main return. The natural source
+emits 2,454 bytes with all 200 fields resolved; traversal, stack slots and
+registers remain open. Real persistence/file producers leave the 362-byte
+destructor's early restores and 69/73-byte factory gap unchanged; singleton
+deletion remains exact in the updated context. See
+[HINT_PERSISTENCE](HINT_PERSISTENCE.md).
 
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block

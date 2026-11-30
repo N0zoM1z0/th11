@@ -1039,3 +1039,4 @@ SetRuntimeSpellAsciiVariant,0x0040CF60,function
 ReadRuntimeSpellTableValue,0x0040CF70,function
 RuntimeSpellReplayStage,0x0040CF80,function
 ReadRuntimeSpellGameMode,0x0040CF90,function
+SaveRuntimeHintLists,0x00422650,function

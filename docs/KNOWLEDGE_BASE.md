@@ -2531,3 +2531,23 @@ store/reload. The branch-result local recovers all 28 instructions and five
 address fields with zero strict differences. See
 [MENU_PRACTICE_STAGE](MENU_PRACTICE_STAGE.md#exact-music-fade-helper) for evidence
 and the affected cold replay.
+
+## Hint persistence mixes external header writes and inline record writes
+
+The complete TH11 save at 0x422650 serializes lists 8..15 into hint_auto.txt.
+Its 2,470-byte owner includes two final name-lookup success tails after RET4.
+Header writes call the shared-file writer; the 15 record/stage writes expand
+its short-write close/unlock path. A private inline record writer preserves
+that split under VC9 RTM `/GL /Ob1`, producing 2,454 bytes. All-external writes
+produce 1,459 bytes; `/Ob2` on the file TU expands header writes too and gives
+3,046 bytes. Natural 64-bit timestamp/write locals already recover the target's
+64-byte stack alignment. All 200 candidate address fields resolve, but the
+complete replay still differs.
+
+The original Japanese TH11 data retains an older wind-god header title. Tips
+and End both pass an unused stage vararg; negative Remain skips formatting
+but still writes the previous Tips text. These observed details are retained.
+Adding the real save/file producers does not resolve the Hint destructor's
+early restores or the factory's missing stack slot. The exact singleton
+deletion survives the affected cold replay. See
+[HINT_PERSISTENCE](HINT_PERSISTENCE.md).

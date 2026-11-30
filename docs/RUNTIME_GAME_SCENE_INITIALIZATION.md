@@ -48,6 +48,8 @@ byte-address expression for the statistics record leave the same register
 allocation. An inline record-index method and score/lives getters also leave
 330 instruction keys aligned. Reading the initial-value table before the
 maximum-value table changes allocation but reduces alignment to 328 keys.
+A private five-value difficulty enum also leaves 330 diagnostic keys aligned;
+it was reverted (`.analysis/runtime-game-scene-init-difficulty-enum-diff-20261130.txt`).
 These experiments were reverted. Retain the inline-setter context and the
 separated value calculations for further register-allocation work.
 

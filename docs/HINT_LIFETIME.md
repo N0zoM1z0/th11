@@ -10,8 +10,10 @@ Destruction unregisters both chain elements with independent flag-guarded
 critical-section operations. It walks ten VM IDs, searches both renderer
 lists, marks each found VM and its unowned related VMs with 0x04000000, then
 clears the ID. Hint mode two calls the separately reviewed save boundary at
-0x422650. It frees all sixteen lists and clears g_HintManager. The save body
-is still a source gap; its 2,470-byte extent has a 64-byte-aligned frame.
+0x422650. It frees all sixteen lists and clears g_HintManager. The complete save body now lives in `HintPersistence.cpp`; its natural
+64-bit timestamp and inline write locals reproduce the 64-byte-aligned frame.
+Its 2,454/2,470-byte frontier and the connected lifetime context are described
+in [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
 
 The initial source had the correct 362-byte length but used different loop
 registers and DEC/ADD/TEST instead of ADD/SUB/JNE. In the comma update of the
@@ -49,3 +51,9 @@ was found. Evidence: `.analysis/hint-lifetime-review-20261130.txt`,
 `.analysis/hint-and-game-lifetime-cold-20261130.log`. The latter replays only
 the new exact wrapper and the four game-lifetime units whose source comment
 was corrected after reviewing the scene cleanup's global-pointer store.
+
+The connected save producer returns the native zero result and preserves the
+stack receiver. Linking it and the shared-file producer leaves destruction at
+362 bytes with the same early register restoration, and creation at 69/73.
+The existing deletion wrapper cold-replays exactly in the updated context;
+evidence is `.analysis/hint-persistence-lifetime-final-cold-20261201.log`.

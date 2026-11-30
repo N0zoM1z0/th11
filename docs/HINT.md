@@ -22,6 +22,9 @@ Open:
   field stores in source does not change the scheduled order.
 - Destruction (0x4210A0) now has complete 362-byte source with the first90
   instructions aligned diagnostically. Register restoration around the last
-  save/list calls differs. The 2,470-byte hint save at0x422650 still needs source.
+  save/list calls still differs with the real save producer connected.
+- Persistence at 0x422650 now has complete source, including both final lookup
+  tails, in `HintPersistence.cpp` (2,454/2,470 bytes). See
+  [HINT_PERSISTENCE](HINT_PERSISTENCE.md).
 - Creation (0x421270) emits69/73 bytes: ESI save placement and the temporary
   stack slot differ. Its real constructor, initializer and destructor are linked.
