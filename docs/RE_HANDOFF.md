@@ -168,6 +168,8 @@ edit of `src/AnimationVmId.hpp` needs `--file src/AnimationVmId.hpp`.
 | `laser-line-acceleration` (0x425BD0) | 237 vs 235 bytes |
 | `draw-item-manager` (0x423F40) | 334/336 bytes; `g_SecondaryActorFiles` in EAX instead of EDX |
 | `convert-items-to-drops` (0x4240F0) | Callee conventions of `SpawnSecondaryPlayerDrop`/`CreatePositionedVmId` |
+| `present-frame` (0x446790) | 233/226; all middle instructions agree, dynamic ESP alignment replaces PUSH/POP ECX; real clock/timing and one/two generic callers tried |
+| `run-frame` (0x446650) | 315/307; update-chain manager arrives on the stack instead of EBX |
 
 The register-choice gaps share one open question: how VC9 LTCG decides
 whether a private parameter arrives in EAX or in a callee-saved register.

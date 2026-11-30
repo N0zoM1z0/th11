@@ -3,6 +3,13 @@
 #include "RenderBatch.hpp"
 #include "Chain.hpp"
 #include "Screenshot.hpp"
+#include "RuntimePresent.hpp"
+
+struct PauseRecordTimingView;
+extern PauseRecordTimingView *g_PauseRecordTiming;
+struct MeshEffectSpellView;
+extern MeshEffectSpellView *g_MeshEffectSpell;
+void __stdcall SettleSecondarySpellStageTime();
 
 int __stdcall RunFrame(FrameLoopView *self)
 {
@@ -69,8 +76,8 @@ void FrameLoopView::PresentFrame()
         FrameRuntime().presentationState = 2;
     }
     this->lastPresent = GetFrameClockSeconds();
-    if (g_PostPresentClock)
-        UpdatePostPresentClock();
-    if (g_PostPresentAudio)
-        UpdatePostPresentAudio();
+    if (g_PauseRecordTiming)
+        UpdateRuntimeFrameTiming();
+    if (g_MeshEffectSpell)
+        SettleSecondarySpellStageTime();
 }

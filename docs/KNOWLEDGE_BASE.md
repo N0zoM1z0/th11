@@ -2186,3 +2186,13 @@ insertion. Its sample time is +0x14, unsigned frames +0x20 and float FPS +0x34;
 the elapsed/limit counters retain the existing +0x24/+0x2C layout. Presentation
 updates record timing before secondary spell timing. Both complete bodies
 and 23 fields strict-compare; see [RUNTIME_PRESENT](RUNTIME_PRESENT.md).
+
+The neighbouring member presentation entry at 0x446790 is now a separate
+`present-frame` frontier. Real clock/timing bodies align all 65 middle
+instructions in the diagnostic comparison, but it keeps dynamic ESP
+alignment and totals 233 rather than
+226 bytes. One/two generic frame callers and `/EHsc` do not change that
+prologue. The no-argument presentation helper's caller-visibility solution
+therefore does not directly resolve this member entry. `run-frame` remains
+315/307 because ExecuteUpdateChain receives its manager on the stack instead
+of EBX. See [FRAME_LOOP](FRAME_LOOP.md).

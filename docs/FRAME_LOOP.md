@@ -9,7 +9,7 @@ instructions and actual callers.
 | Function | Complete target extent | Bytes | Current source candidate |
 | --- | --- | ---: | --- |
 | `RunFrame` | 0x00446650..0x00446782 | 307 | 315, non-exact |
-| `PresentFrame` | 0x00446790..0x00446871 | 226 | 224, non-exact |
+| `PresentFrame` | 0x00446790..0x00446871 | 226 | 233, non-exact |
 | `DisableRuntimeFog` | 0x0042A300..0x0042A335 | 54 | 54, exact |
 | `StopRuntimeThread` | 0x00459430..0x00459494 | 101 | 101, exact |
 
@@ -55,8 +55,11 @@ D3D Present with four null arguments. Every negative HRESULT triggers the
 observed release/prepare/Reset/restore/surface/render-state sequence and
 assigns presentation state2. Reset's HRESULT is ignored. It then records the
 last-present time and invokes each of two guarded global post-present hooks.
-Those callback names are call-boundary labels; their complete roles and
-implementations remain open.
+The first is now identified as `UpdateRuntimeFrameTiming` through the record
+timing pointer at 0x4A8D80; the second is `SettleSecondarySpellStageTime`
+through the spell pointer at 0x4A8D6C. The source uses these real symbols.
+See [RUNTIME_PRESENT](RUNTIME_PRESENT.md) for the separate presentation helper
+and complete exact record-timing implementation.
 
 The timing literals were independently read: double1/60 at0x00497F68,
 1000 at0x00497EA8 and3.5 at0x004983F8. The integer conversion is emitted by
@@ -65,14 +68,38 @@ explicit inputs for the reset/post-present hooks, except the runtime surface
 helper at0x0042B530, which takes a stack receiver. The decompiler's apparent
 incoming ECX to0x00447270 is not a native input.
 
-The current field-based source produces224 bytes without the target's
+The earlier field-based context produced224 bytes without the target's
 PUSH/POP ECX temporary frame;126 unrelocated diagnostic bytes differ after
 that shift. Double time locals produced233 bytes with8-byte realignment;
 a float elapsed temporary produced235 with rounding stores absent from the
 target. `/fp:fast` removed those stores but returned224. A member declaration
-also leaves224. Final source keeps the ordinary precise profile and double
+also left224. The source keeps the ordinary precise profile and double
 state fields. No dummy local, inert stack reservation or executable bytes
 were introduced to force the missing frame.
+
+### Current linked frontiers (2026-11-30)
+
+`present-frame` now provides a reproducible small context with the real frame
+clock and record-timing implementations. The 65 instructions between the
+prologue and epilogue align in the diagnostic comparison with hex addresses
+normalized, but VC9
+emits PUSH EBP/MOV EBP,ESP/AND ESP,-8 and restores EBP instead of the target's
+PUSH/POP ECX. The complete candidate is 233 bytes versus 226. A generic
+one-frame caller, two independent frame callers and `/EHsc` all retain this
+gap. The final context keeps both ordinary frame calls and `/EHsc`.
+
+`run-frame` provides the larger existing camera/render/chain context with
+the real clock and timing source. Its complete candidate remains 315 versus
+307 bytes; the update-chain manager is passed on the stack instead of EBX.
+That changes zero reuse, register saves and the epilogue. Both are frontier
+units with no exact credit. Logs are
+`.analysis/frame-loop-timing-build-20261130.log`,
+`.analysis/frame-present-two-callers-build-20261130.log` and
+`.analysis/frame-present-eh-build-20261130.log`. Final diagnostic comparisons
+are `.analysis/frame-loop-final-diff-20261130.txt` and
+`.analysis/frame-present-final-diff-20261130.txt`. The source-symbol correction
+only affects the two existing FrameRuntime exact consumers; their selected
+cold replay is `.analysis/frame-loop-affected-cold-20261130.log`.
 
 ## Runtime views and helper behavior
 
