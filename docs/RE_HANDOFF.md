@@ -99,6 +99,11 @@ the option guard restores the initializer's only scheduling difference. All
 nine units cold-replay together, including raw pointer read/clear/address
 helpers at 0x447DB0/0x447DC0/0x447DD0; shared input headers are unchanged. See
 [RUNTIME_INPUT_INITIALIZATION](RUNTIME_INPUT_INITIALIZATION.md).
+The presentation helper 0x4465D0 (119 bytes) and frame-timing update 0x419D90
+(257) are exact in `RuntimePresent.cpp`. Keep their ordinary probe in `/GL`:
+a normal-COFF caller changes stack alignment and tail-call decisions. The
+real frame clock is linked; only these two new units need cold replay. See
+[RUNTIME_PRESENT](RUNTIME_PRESENT.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because
 the VM/renderer pointer loads are reversed. Their real draw and layer callees

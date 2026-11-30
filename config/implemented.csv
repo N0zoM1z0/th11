@@ -955,3 +955,5 @@ ReinitializeRuntimeInput
 GetRuntimeInput
 ClearRuntimeInputReference
 RuntimeInputSlot
+PresentRuntimeDevice
+UpdateRuntimeFrameTiming

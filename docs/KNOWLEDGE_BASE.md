@@ -2170,3 +2170,19 @@ The three unreferenced pointer helpers at 0x447DB0/0x447DC0/0x447DD0 are also
 complete linked exact (4/8/4 bytes). They read, clear and take the address of
 the interface slot at +0xC, using EAX self. The clear helper performs no COM
 release. All nine input owners cold-replay in the same small family.
+
+## LTCG caller visibility controls the frame-timing stack alignment
+
+The complete presentation helper at 0x4465D0 (119 bytes) and timing update
+at 0x419D90 (257 bytes) match under VC9 RTM `/O2 /Ob1 /EHsc /GL` with the
+real frame clock. A normal-COFF probe instead produced 117/261 bytes: the
+timing entry dynamically aligned ESP to eight bytes and presentation lost
+its stack slot and ended in a tail jump. Keeping the ordinary probe in LTCG
+restores both owners without a source change. Check caller visibility before
+rewriting otherwise matching floating-point code to fix a stack prologue.
+
+The record timing view shares the global pointer at 0x4A8D80 with pause-record
+insertion. Its sample time is +0x14, unsigned frames +0x20 and float FPS +0x34;
+the elapsed/limit counters retain the existing +0x24/+0x2C layout. Presentation
+updates record timing before secondary spell timing. Both complete bodies
+and 23 fields strict-compare; see [RUNTIME_PRESENT](RUNTIME_PRESENT.md).

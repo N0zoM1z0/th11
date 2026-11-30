@@ -14443,3 +14443,56 @@ symbol = "?RuntimeInputSlot@@YGPAPAURuntimeInputInterface@@PAUMainRuntimeView@@@
 target_address = 0x00447DD0
 size = 4
 linkages = []
+
+[units.present-runtime-device]
+artifact_kind = "linked-pe"
+source = "src/RuntimePresent.cpp"
+inputs = []
+support_sources = ["probes/runtime-present-context.cpp", "src/FrameClock.cpp"]
+output_dir = "build/match-linked/RuntimePresent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimePresentProbe@0"
+functions = ["PresentRuntimeDevice"]
+symbol = "?PresentRuntimeDevice@@YAXXZ"
+target_address = 0x004465D0
+size = 119
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?HandleScreenshotHotkey@@YGXXZ", target = 0x00446880 },
+  { offset = 7, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 32, type = "REL32", symbol = "?ReleaseRuntimeSurfaces@@YAXXZ", target = 0x0042B600 },
+  { offset = 37, type = "REL32", symbol = "?PrepareRendererForReset@@YAXXZ", target = 0x00445320 },
+  { offset = 42, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 52, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xF4 },
+  { offset = 60, type = "REL32", symbol = "?RestoreRendererAfterReset@@YAXXZ", target = 0x004453B0 },
+  { offset = 65, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 70, type = "REL32", symbol = "?EnsureRuntimeSurfaces@@YGXPAUMainRuntimeView@@@Z", target = 0x0042B530 },
+  { offset = 75, type = "REL32", symbol = "?ResetDeviceRenderStates@@YAXXZ", target = 0x00447270 },
+  { offset = 81, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x574 },
+  { offset = 91, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004A8D80 },
+  { offset = 99, type = "REL32", symbol = "?UpdateRuntimeFrameTiming@@YAHXZ", target = 0x00419D90 },
+  { offset = 105, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 113, type = "REL32", symbol = "?SettleSecondarySpellStageTime@@YGXXZ", target = 0x0040C310 },
+]
+
+[units.update-runtime-frame-timing]
+artifact_kind = "linked-pe"
+source = "src/RuntimePresent.cpp"
+inputs = []
+support_sources = ["probes/runtime-present-context.cpp", "src/FrameClock.cpp"]
+output_dir = "build/match-linked/RuntimePresent"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimePresentProbe@0"
+functions = ["UpdateRuntimeFrameTiming"]
+symbol = "?UpdateRuntimeFrameTiming@@YAHXZ"
+target_address = 0x00419D90
+size = 257
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004A8D80 },
+  { offset = 11, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x00446920 },
+  { offset = 66, type = "DIR32", symbol = "__real@41f0000000000000", target = 0x00497EB0 },
+  { offset = 85, type = "DIR32", symbol = "__real@42820000", target = 0x00497FD8 },
+  { offset = 112, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 131, type = "DIR32", symbol = "__real@404e000000000000", target = 0x00497E98 },
+  { offset = 146, type = "DIR32", symbol = "__real@404c800000000000", target = 0x00497FD0 },
+  { offset = 239, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1E6 },
+]
