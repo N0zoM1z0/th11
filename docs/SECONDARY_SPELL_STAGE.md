@@ -312,16 +312,22 @@ Keep the independent index reads: the target reloads the stage index after
 the first record write. Moving the record-table local below category
 calculation worsens register allocation and was reverted.
 
-Full strict replay covers all 18 address fields and finds 318 byte
-differences; the missing entry save and different cached-one allocation
-shift most of the body. The notification receiver/save choice and table-load
-position remain open. Direct Ghidra reviewed all 335 bytes, the sole caller
-at 0x415C24, four actual callees, returns and the following CC byte. Evidence:
+An inline Ascii-document getter in the real reward callee restores its EBX
+receiver and recovers the finisher's entry save and cached one. Full strict
+replay now finds 13 byte differences across all 18 address fields, reduced
+from 318. Only the statistics-pointer load differs: the candidate reads it
+before character/shot, while the target reads it after them. Moving its
+declaration or assignment inside the branch changes the group registers and
+does not recover the target order; those variants were reverted. The source
+now reuses g_SecondaryReplayCurrent and g_SecondaryGameplayStatistics.
+
+Direct Ghidra reviewed all 335 bytes, the sole caller at 0x415C24, four actual
+callees, returns and the following CC byte. Evidence:
 `.analysis/secondary-spell-stage-finish-review-20261130.txt`,
 `.analysis/runtime-reward-callers-extents-20261130.txt`,
-`.analysis/secondary-spell-stage-finish-final-diff-20261130.txt`,
-`.analysis/secondary-spell-stage-finish-strict-20261130.json` and
-`.analysis/runtime-reward-callers-final-build-20261130.log`.
+`.analysis/secondary-spell-stage-finish-ascii-getter-final-diff-20261130.txt`,
+`.analysis/secondary-spell-stage-finish-ascii-getter-strict-20261130.json` and
+`.analysis/secondary-spell-stage-finish-ascii-getter-final-build-20261130.log`.
 
 ## Owning stage spell registration and callback pair
 

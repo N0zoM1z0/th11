@@ -1,10 +1,11 @@
 # Displayed score and threshold lives
 
-The complete 271-byte owner at 0x41EF00 is now reconstructed as
-`UpdateSecondaryGameplayHud` in `RuntimeHudScore.cpp`. VC9 RTM
-/O2 /Ob1 /EHsc /GL emits the same 271 bytes and 69 instructions. Full strict
-comparison replays 18 fields and finds 23 byte differences, concentrated in
-the EBX/EDI choices around the nonexact reward-notification callee.
+The complete 271-byte owner at 0x41EF00 is now linked exact as
+`UpdateSecondaryGameplayHud` in `RuntimeHudScore.cpp` under VC9 RTM
+/O2 /Ob1 /EHsc /GL. All 69 instructions and 18 address fields agree. An inline
+Ascii-document getter in the real reward-notification callee restores its
+EBX receiver, resolving the updater's previous 23 byte differences. The
+updater and three award helpers pass two cold contexts in 26 seconds.
 
 The HUD retains displayed score and step at +0x43E4/+0x43E8. When displayed
 and real scores differ, the desired signed step is their difference divided
@@ -21,8 +22,8 @@ HUD bit 0x20 suppresses threshold lives. Difficulty four selects the table at
 threshold. Meeting it awards one life and advances the index once per call.
 The tables remain external target data.
 
-A diagnostic context linking all five visible notification call sites removed
-the HUD parameter by specializing it to the global singleton. This grew the
+An earlier diagnostic context linking all five visible notification call
+sites removed the HUD parameter by specializing it to the global singleton. This grew the
 notification to 684 bytes and shrank this updater to 267. Passing a cached
 HUD instead preserved the notification parameter but selected EDI for the
 updater's receiver. Both context experiments were reverted; the maintained
@@ -34,6 +35,5 @@ all returns and the following CC byte. Two raw .rdata interior hits span
 Evidence: `.analysis/runtime-hud-score-update-review-20261130.txt`,
 `.analysis/runtime-reward-callers-extents-20261130.txt`,
 `.analysis/runtime-reward-callers-reference-refinement-20261130.txt`,
-`.analysis/runtime-hud-score-final-diff-20261130.txt`,
-`.analysis/runtime-hud-score-strict-20261130.json` and
-`.analysis/runtime-reward-callers-final-build-20261130.log`.
+`.analysis/runtime-hud-score-ascii-getter-strict-20261130.json` and
+`.analysis/runtime-game-rewards-ascii-getter-cold-20261130.log`.

@@ -2465,9 +2465,29 @@ seven fields in one cold context. They reuse existing Ascii, replay, VM and
 GameInf views; the raw table getter reads owner+0xB4+index*0x24 without an
 inferred capacity. See [RUNTIME_SPELL_ACCESSORS](RUNTIME_SPELL_ACCESSORS.md).
 
-The newly reconstructed271-byte HUD score updater has only23 strict byte
+The HUD score updater initially had23 strict byte
 differences across18 fields in its small context. Linking all visible
 notification callers without a generic receiver specialized that receiver to
 the HUD singleton; passing the updater's cached pointer instead retained the
 parameter but changed its register placement. Keep the generic notification
 probe for now. See [RUNTIME_HUD_SCORE](RUNTIME_HUD_SCORE.md).
+
+## An inline Ascii field getter restores the notification's EBX receiver
+
+Under TH11's VC9 RTM /O2 /Ob1 /EHsc /GL context, replacing the direct Ascii
+animation-field read in the score-digit loop with an inline getter taking
+`const AsciiManagerObject*` changes the reward notification receiver from EDI
+to the native EBX. The getter returns the animation pointer; its field-read
+body agrees with the separately exact 0x40CF10 accessor. No caller API changes.
+
+Life and power awards then reproduce their complete 84/98-byte bodies, and
+the complete 271-byte HUD score updater loses all 23 differences. All four
+exact consumers, including the 77-byte fragment award, pass two cold contexts
+in 26 seconds. Spell completion also recovers its entry save and cached one:
+only its statistics-pointer load is early, leaving 13 strict byte differences
+in the full 335-byte owner. Keep the inline getter. Source-local declaration
+moves, separate category inputs and deferred table assignment worsened the
+record-register allocation and were reverted. The finisher now uses the
+shared replay/statistics roots. See [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md)
+and [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md) for complete field and
+cold evidence.

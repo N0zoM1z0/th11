@@ -19,6 +19,11 @@ struct RewardHudView
     AnimationFileView *file;
 };
 
+__forceinline AnimationDocumentView *RewardAsciiDocument(const AsciiManagerObject *ascii)
+{
+    return ascii->animation;
+}
+
 __forceinline void ClearRewardAnimation(AnimationVmId *id)
 {
     ReleaseSecondaryAnimation(*id);
@@ -33,7 +38,7 @@ __forceinline void BuildScoreDigits(RewardHudView *self, int value)
     {
         ClearRewardAnimation(&self->digits[i]);
         self->digits[i] = CreateAnimationVmId(
-            reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), i + 5, 22);
+            reinterpret_cast<AnimationFileView *>(RewardAsciiDocument(g_AsciiManager)), i + 5, 22);
         int digit = value / divisor;
         const int remaining = value % divisor;
         if (digit) visible = 1;

@@ -5,10 +5,7 @@
 
 #include "RuntimeGameRewards.hpp"
 #include "SecondaryGameplay.hpp"
-
-struct SpellRecordStatusView;
-extern SpellRecordStatusView *g_StageSpellRecordStatus; // 0x4A8EB8
-extern unsigned char *g_StageSpellRecordData;           // 0x4A8EBC
+#include "SecondaryReplayState.hpp"
 
 namespace
 {
@@ -76,10 +73,8 @@ void __stdcall FinishSecondarySpellStage()
             Values().score = 999999999;
         ShowRuntimeGameReward(g_SecondaryActorHud, 0, stage->score);
 
-        unsigned char *recordData = g_StageSpellRecordData;
-        const unsigned char *status =
-            reinterpret_cast<const unsigned char *>(g_StageSpellRecordStatus);
-        if (*reinterpret_cast<const int *>(status + 0x10) != 1)
+        unsigned char *recordData = g_SecondaryGameplayStatistics;
+        if (g_SecondaryReplayCurrent->mode != 1)
         {
             const int category = Values().character * 3 + Values().shot;
             CompletionRecordView *first = reinterpret_cast<CompletionRecordView *>(

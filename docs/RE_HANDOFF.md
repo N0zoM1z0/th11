@@ -148,22 +148,21 @@ filename replacement. The chain callback needs an address-taking producer
 to retain ECX. The69-byte local-static position conversion is source-present
 but its object/guard MAP identities remain unresolved. See
 [RUNTIME_GAME_HELPERS](RUNTIME_GAME_HELPERS.md).
-`RuntimeGameRewards.cpp` adds exact life-fragment collection (77 bytes) and
-complete notification/life/power frontiers (672/82/96 versus664/84/98).
-Notification at0x41F010 owns634 code bytes, two alignment bytes and a
-seven-entry table. An inline digit helper, late remainder assignment and
-pointer-based ID clear recover its score-local lifetime, loop copy and clear
-ordering. The nine-byte range guard, EDI versus native EBX and other register
-choices remain. Keep the generic lives-display probe call; removing it
-specializes that callee and shrinks the life award to66 bytes. See
-[RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
-`RuntimeHudScore.cpp` supplies the complete271-byte displayed-score updater
-at41EF00: 18 fields, 23 strict byte differences, tied to notification EBX/EDI
-allocation. See [RUNTIME_HUD_SCORE](RUNTIME_HUD_SCORE.md).
-`SecondarySpellStageFinish.cpp` now calls the real kind0/1 notifications and
-uses typed90-byte records with independent index reads. It emits335 bytes
-instead of305, but its save/cached-one allocation still differs; all18 fields
-are bound. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
+`RuntimeGameRewards.cpp` now has exact life/fragment/power awards (259 bytes,
+28 fields). An inline Ascii-document getter restores notification's EBX
+receiver, fixing both award callers and the 271-byte HUD score updater.
+The four exact units cold-replay in two contexts (26 seconds). Notification
+itself remains 672/664: range guard, first-case score-copy/register choices and
+an EDX Ascii-root load remain. Retain the inline getter and generic probe.
+See [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md) and
+[RUNTIME_HUD_SCORE](RUNTIME_HUD_SCORE.md).
+`SecondarySpellStageFinish.cpp` now emits the native 335 bytes/79 instructions
+with real kind 0/1 notifications, shared replay/statistics roots and typed
+records. Only the statistics-pointer load is early: 13 strict byte differences
+across 18 fields. Moving its declaration/assignment inside the branch worsens
+register allocation; retain the early local for now. A statistics receiver
+method whose arguments read character/shot before the table pointer is an
+untested next approach. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
 `RuntimeSpellAccessors.cpp` adds eleven exact inventory gaps (99 bytes),
 covering spell/Ascii/replay/GameInf fields in one six-second cold context.
 See [RUNTIME_SPELL_ACCESSORS](RUNTIME_SPELL_ACCESSORS.md).
