@@ -16477,3 +16477,63 @@ linkages = [
   { offset = 8, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 0x58 },
   { offset = 15, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 0x54 },
 ]
+
+[units.process-runtime-hint-records]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/HintCallbacks.cpp"
+inputs = []
+support_sources = ["probes/hint-callbacks-context.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationExecutionSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp"]
+output_dir = "build/match-linked/HintCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintCallbacksProbe@40"
+functions = ["ProcessRuntimeHintRecords"]
+symbol = "?ProcessRuntimeHintRecords@@YGHPAUHintNode@@PAUHintInf@@@Z"
+target_address = 0x00421300
+size = 1371
+linkages = []
+
+[units.update-runtime-hint-manager]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/HintCallbacks.cpp"
+inputs = []
+support_sources = ["probes/hint-callbacks-context.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationExecutionSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp"]
+output_dir = "build/match-linked/HintCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintCallbacksProbe@40"
+functions = ["UpdateRuntimeHintManager"]
+symbol = "?UpdateRuntimeHintManager@@YGHPAUHintInf@@@Z"
+target_address = 0x00421860
+size = 681
+linkages = []
+
+[units.hint-manager-update-callback]
+artifact_kind = "linked-pe"
+source = "src/HintCallbacks.cpp"
+inputs = []
+support_sources = ["probes/hint-callbacks-context.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationExecutionSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp"]
+output_dir = "build/match-linked/HintCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintCallbacksProbe@40"
+functions = ["HintManagerUpdateCallback"]
+symbol = "?HintManagerUpdateCallback@@YIHPAUHintInf@@@Z"
+target_address = 0x00421B20
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?UpdateRuntimeHintManager@@YGHPAUHintInf@@@Z", target = 0x00421860 },
+]
+
+[units.hint-manager-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/HintCallbacks.cpp"
+inputs = []
+support_sources = ["probes/hint-callbacks-context.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationExecutionSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp"]
+output_dir = "build/match-linked/HintCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintCallbacksProbe@40"
+functions = ["HintManagerDrawCallback"]
+symbol = "?HintManagerDrawCallback@@YIHPAUHintInf@@@Z"
+target_address = 0x00421B30
+size = 6
+linkages = []

@@ -1042,3 +1042,7 @@ ReadRuntimeSpellGameMode,0x0040CF90,function
 SaveRuntimeHintLists,0x00422650,function
 HintRuntimeView::DecrementCurrentStageCounts,0x00423000,function
 ReadHintTimelineFrame,0x00423050,function
+ProcessRuntimeHintRecords,0x00421300,function
+UpdateRuntimeHintManager,0x00421860,function
+HintManagerUpdateCallback,0x00421B20,function
+HintManagerDrawCallback,0x00421B30,function

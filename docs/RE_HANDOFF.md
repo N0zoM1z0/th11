@@ -259,6 +259,14 @@ positive remaining-count decrement and selection of the primary/secondary
 frame. Their four fields pass one small cold context; existing shared Hint
 headers are unchanged. See [HINT_RUNTIME](HINT_RUNTIME.md).
 
+`HintCallbacks.cpp` adds the complete record processor/update body at
+0x421300/0x421860 (1,342/1,371 and 654/681 bytes) and exact initialized
+callbacks at 0x421B20/0x421B30 (10/6). Two-float tween storage removes the
+record alignment and recovers the update body's EDI boundary. Lookup/tween
+registers, case scheduling and floating staging remain open. Only the two new
+callbacks require cold replay for edits to this file. See
+[HINT_CALLBACKS](HINT_CALLBACKS.md).
+
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block
 order and parameter-slot rounding before FTOL. Its shared-source consumers

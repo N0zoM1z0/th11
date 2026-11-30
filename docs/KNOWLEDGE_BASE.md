@@ -2565,3 +2565,19 @@ when selection+0x50 is nonzero and state+0x54 otherwise. A result local with
 conditional replacement retains its native load/branch order. Both previously
 unlisted bodies and all four fields cold-replay exactly under VC9 RTM `/GL`.
 See [HINT_RUNTIME](HINT_RUNTIME.md) for ownership and boundary evidence.
+
+## Hint callback boundaries depend on the record processor's vector storage
+
+The initialized callbacks are 0x421B20/0x421B30, not the larger entries before
+them. Update saves EDI, forwards ECX to the EDI body at 0x421860 and returns;
+drawing only returns 1. Record processing at 0x421300 receives the list node in
+EAX and its owner on the stack. Its manager tail holds ten positions at 0x104,
+widths at 0x17C and a ring index at 0x1A4. Manual alpha checks VM alpha-tween duration
+0x14C, not mode 0x150.
+
+Named two-float pair objects and constructor temporaries introduced an aligned
+record frame and a different owner register. Plain two-float storage through
+the unchanged setter API removes that alignment, restores the stack/EDI
+boundaries and makes both callbacks exact. A member-only manager spelling did
+not help. The full record/update sources still have lookup, tween, scheduling
+and floating-rounding differences. See [HINT_CALLBACKS](HINT_CALLBACKS.md).

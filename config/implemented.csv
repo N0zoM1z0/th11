@@ -1041,3 +1041,7 @@ ReadRuntimeSpellGameMode
 SaveRuntimeHintLists
 HintRuntimeView::DecrementCurrentStageCounts
 ReadHintTimelineFrame
+ProcessRuntimeHintRecords
+UpdateRuntimeHintManager
+HintManagerUpdateCallback
+HintManagerDrawCallback
