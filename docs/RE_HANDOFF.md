@@ -99,6 +99,11 @@ Front's sound callees are now exact in `RuntimeSoundInitialization.cpp`:
 worker shutdown 0x449050 (173 bytes), archive preparation 0x449B30 (226) and
 effect initialization 0x44A0A0 (308). The new tail view keeps existing sound
 headers unchanged. See [RUNTIME_SOUND_INITIALIZATION](RUNTIME_SOUND_INITIALIZATION.md).
+`RuntimeSoundLoading.cpp` adds the device/WAV lifecycle: chunk lookup
+0x449660 (71 bytes) and loading-thread entry 0x449100 (59) are exact.
+Initialization is 793/793 with format-register differences, release is
+306/306 with signedness/store scheduling differences, and WAV consumption
+is 678/822 with merged failure tails. See [RUNTIME_SOUND_LOADING](RUNTIME_SOUND_LOADING.md).
 
 New TUs with exact functions: laser.cpp ([LASER](LASER.md)), item.cpp
 ([ITEM](ITEM.md)), bullet.cpp ([BULLET](BULLET.md)), hint.cpp

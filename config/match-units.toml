@@ -13658,3 +13658,91 @@ symbol = "?LoadFrontResources@@YAIXZ"
 target_address = 0x004289E0
 size = 340
 linkages = []
+
+[units.find-runtime-wave-chunk]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+inputs = []
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@32"
+functions = ["FindRuntimeWaveChunk"]
+symbol = "?FindRuntimeWaveChunk@@YGPAEPAEIPBDPAI@Z"
+target_address = 0x00449660
+size = 71
+linkages = [
+  { offset = 26, type = "REL32", symbol = "_strncmp", target = 0x00460F03 },
+]
+
+[units.load-runtime-sound-buffer]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+inputs = []
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@32"
+functions = ["LoadRuntimeSoundBuffer"]
+symbol = "?LoadRuntimeSoundBuffer@@YGHPAUSoundManagerQueueView@@HPBD@Z"
+target_address = 0x00449790
+size = 822
+linkages = []
+
+[units.initialize-runtime-sound-device]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+inputs = []
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@32"
+functions = ["InitializeRuntimeSoundDevice"]
+symbol = "?InitializeRuntimeSoundDevice@@YGHPAUSoundManagerQueueView@@PAUHWND__@@@Z"
+target_address = 0x00449140
+size = 793
+linkages = []
+
+[units.runtime-sound-loading-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+inputs = []
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@32"
+functions = ["RuntimeSoundLoadingThread"]
+symbol = "?RuntimeSoundLoadingThread@@YAXXZ"
+target_address = 0x00449100
+size = 59
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x5228 },
+  { offset = 8, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80 },
+  { offset = 13, type = "REL32", symbol = "?InitializeRuntimeSoundDevice@@YGHPAUSoundManagerQueueView@@PAUHWND__@@@Z", target = 0x00449140 },
+  { offset = 19, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x5224 },
+  { offset = 30, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0048B080 },
+  { offset = 40, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x5224 },
+  { offset = 50, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x522C },
+]
+
+[units.release-runtime-sound-device]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSoundLoading.cpp"
+inputs = []
+support_sources = ["probes/runtime-sound-loading-context.cpp", "src/LogBuffer.cpp", "src/PreparedMusicClose.cpp", "src/MusicStream.cpp", "src/SoundQueueTrace.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/RuntimeSoundLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSoundLoadingProbe@32"
+functions = ["ReleaseRuntimeSoundDevice"]
+symbol = "?ReleaseRuntimeSoundDevice@@YAHXZ"
+target_address = 0x00449520
+size = 306
+linkages = []

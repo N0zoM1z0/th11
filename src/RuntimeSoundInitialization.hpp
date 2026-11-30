@@ -11,12 +11,15 @@ struct RuntimeSoundOwnerView : SoundManagerQueueView
     HANDLE effectThread, effectWorker;
     unsigned int unknown5220;
     int stopEffects;
-    unsigned char unknown5228[0x52e8 - 0x5228];
+    HWND loadingWindow;
+    int loadingFinished;
+    unsigned char *loadingSamples[46];
     int musicVolume, effectVolume, effectAttenuation;
 };
 typedef char RuntimeSoundArchiveOffset[(offsetof(RuntimeSoundOwnerView, archiveName) == 0x5108) ? 1 : -1];
 typedef char RuntimeSoundThreadOffset[(offsetof(RuntimeSoundOwnerView, effectThread) == 0x5218) ? 1 : -1];
 typedef char RuntimeSoundVolumeOffset[(offsetof(RuntimeSoundOwnerView, musicVolume) == 0x52e8) ? 1 : -1];
+typedef char RuntimeSoundSampleOffset[(offsetof(RuntimeSoundOwnerView, loadingSamples) == 0x5230) ? 1 : -1];
 
 extern const char g_RuntimeMusicArchiveName[];
 int __cdecl StopRuntimeSoundThreads();

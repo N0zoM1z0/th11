@@ -920,3 +920,8 @@ StopRuntimeSoundThreads,0x00449050,function
 PrepareRuntimeMusicArchive,0x00449B30,function
 InitializeRuntimeSoundEffects,0x0044A0A0,function
 LoadFrontResources,0x004289E0,function
+LoadRuntimeSoundBuffer,0x00449790,function
+InitializeRuntimeSoundDevice,0x00449140,function
+ReleaseRuntimeSoundDevice,0x00449520,function
+FindRuntimeWaveChunk,0x00449660,function
+RuntimeSoundLoadingThread,0x00449100,function

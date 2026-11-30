@@ -919,3 +919,8 @@ StopRuntimeSoundThreads
 PrepareRuntimeMusicArchive
 InitializeRuntimeSoundEffects
 LoadFrontResources
+LoadRuntimeSoundBuffer
+InitializeRuntimeSoundDevice
+ReleaseRuntimeSoundDevice
+FindRuntimeWaveChunk
+RuntimeSoundLoadingThread

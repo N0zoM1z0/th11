@@ -2024,3 +2024,20 @@ the worker's HUD pointer in EBP instead of target EDI. Real reset/sprite
 callees and generic callers do not fix it. Both native worker returns are
 plain RET; the no-argument cdecl declaration and original CRT callback cast
 preserve that entry boundary. See [FRONT](FRONT.md).
+
+## WAV loading preserves the target's chunk traversal
+
+The complete 71-byte FindRuntimeWaveChunk at 0x449660 is strict linked exact
+with its strncmp field replayed. It traverses raw chunk length + 8 without
+odd-byte padding. The 59-byte loading-thread entry at 0x449100 also matches
+all bytes and seven fields; it waits for any nonzero stop value and publishes
+completion 1 even when device initialization failed.
+
+The 793-byte device initializer needs an integer fill loop to produce its
+REP STOSD and description-before-format clearing to restore zero-store order.
+Its format constants still allocate different registers. The 306-byte release
+is close with pointer loops, but signed integer-count and pointer-difference
+rewrites grow to 321/327 bytes rather than recovering its signed branches.
+The WAV loader retains a 0x5C frame but merges native failure tails. Compile
+the no-op trace as normal COFF to retain its call. See
+[RUNTIME_SOUND_LOADING](RUNTIME_SOUND_LOADING.md).
