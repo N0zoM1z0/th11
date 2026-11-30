@@ -49,6 +49,13 @@ calls did not remove the dispatch check either. Removing the generic lives
 display call specialized that callee and shrank the life award to 66 bytes;
 keep that call. These context experiments were reverted.
 
+Casting the integer selector to a local seven-value enum retains the range
+guard and 672-byte body. A member getter on a private Ascii view produces
+the same 162 diagnostic instruction keys as the retained free getter; its
+root load still uses EDX. Both variants were reverted. Evidence:
+`.analysis/runtime-game-rewards-enum-selector-diff-20261130.txt` and
+`.analysis/runtime-game-rewards-ascii-member-diff-20261130.txt`.
+
 Life awards at 0x420950 increment and cap lives at nine. A successful award
 queues sound 0x2C and notification kind four, then refreshes the display.
 Fragment collection clears fragments immediately when lives are already nine;

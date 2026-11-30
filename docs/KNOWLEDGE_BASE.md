@@ -2504,3 +2504,13 @@ inputs and deferred assignment had changed register allocation without
 fixing the order. Keep the receiver methods, independent spell-index reads
 and the real reward/VM callees. See
 [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md) for full extent and cold evidence.
+
+The finisher's receiver pattern does not by itself fix the 1,292-byte scene
+initializer. A three-index statistics receiver, a record-loading member and
+a common root for its adjacent default tables all retain the difficulty/
+record EAX/ECX exchange. The last variant replays all 122 fields with the same
+75 byte differences. A local enum cast of the reward selector likewise keeps
+its range guard, and an Ascii member getter keeps the free getter's register
+choices. All five experiments were reverted; details and evidence are in
+[RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md) and
+[RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).

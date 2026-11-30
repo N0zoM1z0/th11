@@ -51,6 +51,16 @@ maximum-value table changes allocation but reduces alignment to 328 keys.
 These experiments were reverted. Retain the inline-setter context and the
 separated value calculations for further register-allocation work.
 
+The statistics receiver pattern that made the spell finisher exact does not
+change this initializer: a receiver taking character/shot/difficulty and a
+record method loading score/tag both leave 330 instruction keys aligned.
+Viewing the adjacent default-value tables through one data root also leaves
+330 keys; complete replay still finds 75 differences across all 122 fields.
+These three variants were reverted. Evidence:
+`.analysis/runtime-game-scene-init-statistics-receiver-diff-20261130.txt`,
+`.analysis/runtime-game-scene-init-load-record-diff-20261130.txt` and
+`.analysis/runtime-game-scene-init-defaults-root-full-replay-20261130.json`.
+
 Direct Ghidra and independent PE review cover the full extent, sole incoming
 tail jump at 0x41FE00, returns and four following CC bytes. Evidence:
 `.analysis/runtime-game-scene-boundaries-review-20261130.txt`,
