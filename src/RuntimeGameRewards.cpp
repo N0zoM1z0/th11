@@ -18,6 +18,34 @@ struct RewardHudView
     unsigned char unknown43c4[0x444c - 0x43c4];
     AnimationFileView *file;
 };
+
+__forceinline void ClearRewardAnimation(AnimationVmId *id)
+{
+    ReleaseSecondaryAnimation(*id);
+    id->value = 0;
+}
+
+__forceinline void BuildScoreDigits(RewardHudView *self, int value)
+{
+    int visible = 0;
+    int divisor = 10000000;
+    for (int i = 0; i < 8; ++i)
+    {
+        ClearRewardAnimation(&self->digits[i]);
+        self->digits[i] = CreateAnimationVmId(
+            reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), i + 5, 22);
+        int digit = value / divisor;
+        const int remaining = value % divisor;
+        if (digit) visible = 1;
+        AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, self->digits[i]);
+        if (vm)
+            BindAnimationSprite(reinterpret_cast<AnimationDocumentView *>(vm->file), digit + 0xf3, vm);
+        if (!visible) HideMenuAnimationTree(self->digits[i]);
+        else ShowPauseMenuAnimationTree(self->digits[i]);
+        value = remaining;
+        divisor /= 10;
+    }
+}
 }
 
 // 0x41F010: display a reward notification and, for kind zero, its score digits.
@@ -28,56 +56,33 @@ void __stdcall ShowRuntimeGameReward(SecondaryActorHudView *hud, int kind, int v
     {
     case 0:
     {
-        ReleaseSecondaryAnimation(self->message);
-        self->message.value = 0;
+        ClearRewardAnimation(&self->message);
         self->message = CreateAnimationVmId(self->file, 0x24, 22);
-        int visible = 0;
-        int divisor = 10000000;
-        for (int i = 0; i < 8; ++i)
-        {
-            ReleaseSecondaryAnimation(self->digits[i]);
-            self->digits[i].value = 0;
-            self->digits[i] = CreateAnimationVmId(
-                reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), i + 5, 22);
-            int digit = value / divisor;
-            value %= divisor;
-            if (digit) visible = 1;
-            AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, self->digits[i]);
-            if (vm)
-                BindAnimationSprite(reinterpret_cast<AnimationDocumentView *>(vm->file), digit + 0xf3, vm);
-            if (!visible) HideMenuAnimationTree(self->digits[i]);
-            else ShowPauseMenuAnimationTree(self->digits[i]);
-            divisor /= 10;
-        }
+        BuildScoreDigits(self, value);
         self->state = 1;
         self->stateVm = CreateAnimationVmId(self->file, 0x47, 22);
         break;
     }
     case 1:
-        ReleaseSecondaryAnimation(self->message);
-        self->message.value = 0;
+        ClearRewardAnimation(&self->message);
         self->message = CreateAnimationVmId(self->file, 0x25, 22);
         self->state = 1;
         self->stateVm = CreateAnimationVmId(self->file, 0x47, 22);
         break;
     case 2:
-        ReleaseSecondaryAnimation(self->status);
-        self->status.value = 0;
+        ClearRewardAnimation(&self->status);
         self->status = CreateAnimationVmId(self->file, 0x26, 22);
         break;
     case 3:
-        ReleaseSecondaryAnimation(self->status);
-        self->status.value = 0;
+        ClearRewardAnimation(&self->status);
         self->status = CreateAnimationVmId(self->file, 0x27, 22);
         break;
     case 4:
-        ReleaseSecondaryAnimation(self->status);
-        self->status.value = 0;
+        ClearRewardAnimation(&self->status);
         self->status = CreateAnimationVmId(self->file, 0x28, 22);
         break;
     case 6:
-        ReleaseSecondaryAnimation(self->message);
-        self->message.value = 0;
+        ClearRewardAnimation(&self->message);
         self->message = CreateAnimationVmId(self->file, 0x29, 22);
         break;
     }

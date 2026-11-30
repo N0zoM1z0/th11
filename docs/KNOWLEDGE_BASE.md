@@ -2430,3 +2430,21 @@ Keep them explicit rather than relying on memset's equivalent final values.
 The source file is a linked input of 56 older exact units in 15 contexts;
 its restoration therefore also replays that bounded dependency set. See
 [RUNTIME_SURFACES](RUNTIME_SURFACES.md).
+
+## Score-digit temporaries explain the reward loop's retained stack copy
+
+For TH11 1.00a's 0x41F010 owner under VC9 RTM /O2 /Ob1 /EHsc /GL, an inline
+digit helper recovers the incoming-score copy before the argument slot becomes
+the digit index. Computing a remainder temporary and committing it at the end
+of the iteration recovers the load/store at 0x41F0E8/0x41F0EC: the compiler
+coalesces both locals into one slot and retains their copy. A pointer-based
+release/clear helper restores clearing message/status IDs before loading the
+file. Keep these source forms when working on the remaining receiver and
+dispatch differences; the complete candidate is still 672 versus 664 bytes.
+
+Neither a guarded generic kind nor separate constant-kind probe calls removes
+the range check. Removing the generic lives-display probe call specializes
+that callee and shrinks the life award to 66 bytes, so retain it. A member
+owner also leaves the reward receiver in EDI. See
+[RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md) for the full candidate/target
+extent evidence and the unaffected fragment award's cold proof.

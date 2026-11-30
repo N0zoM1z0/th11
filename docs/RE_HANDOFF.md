@@ -149,11 +149,13 @@ to retain ECX. The69-byte local-static position conversion is source-present
 but its object/guard MAP identities remain unresolved. See
 [RUNTIME_GAME_HELPERS](RUNTIME_GAME_HELPERS.md).
 `RuntimeGameRewards.cpp` adds exact life-fragment collection (77 bytes) and
-complete notification/life/power frontiers (664/82/96 versus664/84/98).
-Notification at0x41F010 was an11-byte inventory prefix: its full owner includes
-634 bytes code, two alignment bytes and a seven-entry table. Its EDI receiver
-versus native EBX explains both smaller reward helpers' save differences;
-the dispatch range guard and digit scheduling also remain. See
+complete notification/life/power frontiers (672/82/96 versus664/84/98).
+Notification at0x41F010 owns634 code bytes, two alignment bytes and a
+seven-entry table. An inline digit helper, late remainder assignment and
+pointer-based ID clear recover its score-local lifetime, loop copy and clear
+ordering. The nine-byte range guard, EDI versus native EBX and other register
+choices remain. Keep the generic lives-display probe call; removing it
+specializes that callee and shrinks the life award to66 bytes. See
 [RUNTIME_GAME_REWARDS](RUNTIME_GAME_REWARDS.md).
 `RuntimeGameStageBonus.cpp` now has all six stage-clear/chain-control helpers
 exact (414 bytes). The200-byte start uses the game-state root for stage,
