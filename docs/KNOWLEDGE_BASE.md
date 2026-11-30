@@ -2241,3 +2241,18 @@ Real factory/event/position/lookup bodies with generic callers reproduce the
 private interfaces naturally, including EDI/EBX creation inputs and different
 EBX/EDI receivers for the endings. All four functions and 46 fields replay
 exactly; see [RUNTIME_PROMPTS](RUNTIME_PROMPTS.md).
+
+## The runtime configuration reuses the 60-byte settings layout
+
+The full 542-byte loader at 0x429EB0 is linked exact on its first VC9 RTM
+`/O2 /Ob1 /EHsc /GL` build with real initializer, file and log bodies. It loads
+`th11.cfg` into MainRuntime +0x1C8; the existing ReplayHeaderStorageView is the
+same physical layout used here. No shared type change is needed. A valid
+version0x110003/60-byte block publishes its 18-byte defaults to 0x4C93DC.
+Six mode bytes have bounds 2/3/2/4/3/3. The native copy precedes size validation.
+
+Compatibility logs read the supplied receiver's +0x200 flags and +0x114 window
+mode, while file operations always use the global configuration. The +0x57C
+clear uses the receiver; the no-vsync write uses the global root. Preserve
+these distinctions when implementing surrounding startup code. All 62 fields
+and 542 bytes replay exactly; see [RUNTIME_CONFIGURATION](RUNTIME_CONFIGURATION.md).

@@ -972,3 +972,4 @@ BeginRuntimePrompt,0x0042A5A0,function
 BeginRuntimePromptAlternate,0x0042A6A0,function
 DismissRuntimePrompt,0x0042A640,function
 CompleteRuntimePrompt,0x0042A740,function
+LoadRuntimeConfiguration,0x00429EB0,function

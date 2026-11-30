@@ -119,6 +119,10 @@ The adjacent three-VM prompt entries are also exact in `RuntimePrompts.cpp`
 (148/93/148/92 bytes). Real factory/event/position/lookup bodies recover their
 private interfaces. Both creation entries need complete bodies rather than
 a shared inline helper. See [RUNTIME_PROMPTS](RUNTIME_PROMPTS.md).
+`RuntimeConfiguration.cpp` adds the complete 542-byte `th11.cfg` loader at
+0x429EB0, exact on its first build with real settings/file/log callees. It
+reuses the existing 60-byte settings view without changing shared inputs.
+See [RUNTIME_CONFIGURATION](RUNTIME_CONFIGURATION.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because
 the VM/renderer pointer loads are reversed. Their real draw and layer callees

@@ -971,3 +971,4 @@ BeginRuntimePrompt
 BeginRuntimePromptAlternate
 DismissRuntimePrompt
 CompleteRuntimePrompt
+LoadRuntimeConfiguration
