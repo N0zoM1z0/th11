@@ -2093,6 +2093,16 @@ returns 0, and mode 6 has no such check. Preserve those differences. All four
 cold-replay in a small real-timer context; see
 [SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md).
 
+The unreferenced 517-byte helper at 0x448180 is a four-color rectangle draw,
+now complete linked exact with fourteen fields. Its ordinary five-argument
+declaration becomes EDI rectangle/four stack colors/RET16 under VC9 LTCG.
+Top-left/top-right/bottom-left/bottom-right vertices keep independent colors.
+The same vector-copy shape as the solid helper, reverse RHW initialization
+and separate color assignments recover all 161 instructions in a 0x5C frame.
+The real flush body and generic rectangle/color/renderer inputs preserve the
+target's private interfaces. See
+[SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md).
+
 The 265-byte shake update at 0x448720 is also exact with eleven fields. Its
 amplitude needs separate float multiply, divide and add statements; combining
 them omits two rounding stores/loads and gives 249 bytes. It advances before

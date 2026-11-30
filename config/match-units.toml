@@ -14134,3 +14134,32 @@ linkages = [
   { offset = 50, type = "DIR32", symbol = "__real@43e80000", target = 0x00498038 },
   { offset = 59, type = "REL32", symbol = "?DrawHudSolidRectangle@@YGXPBMI@Z", target = 0x00447F70 },
 ]
+
+[units.draw-hud-colored-rectangle]
+artifact_kind = "linked-pe"
+source = "src/ScreenEffectGradient.cpp"
+inputs = []
+support_sources = ["probes/screen-effect-gradient-context.cpp", "src/RenderBatch.cpp"]
+output_dir = "build/match-linked/ScreenEffectGradient"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ScreenEffectGradientProbe@24"
+functions = ["DrawHudColoredRectangle"]
+symbol = "?DrawHudColoredRectangle@@YGXPBMIIII@Z"
+target_address = 0x00448180
+size = 517
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 11, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 228, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 257, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 278, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 298, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 318, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 338, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 356, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 383, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 429, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 448, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 469, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 490, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+]

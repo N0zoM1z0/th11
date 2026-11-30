@@ -119,3 +119,27 @@ INT3 padding. No interior entry or table was found. Evidence:
 `.analysis/screen-effect-updates-review-20261130.txt`,
 `.analysis/screen-effect-draw-extents-20261130.txt` and
 `.analysis/screen-effect-drawing-cold-20261130.log`.
+
+## Four-color rectangle helper
+
+DrawHudColoredRectangle at 0x448180 is also strict linked exact: all 517
+bytes, 161 instructions and fourteen reviewed address fields. It accepts a
+four-float rectangle in EDI and four stack colors, returning void through
+RET16. Colors belong to top-left, top-right, bottom-left and bottom-right
+vertices in that order. The target has no incoming reference in the image.
+
+It flushes first, builds four 20-byte XYZRHW/diffuse vertices with z=0/rhw=1,
+selects diffuse color/alpha, sets inverse-source-alpha destination blending
+and FVF 0x44, then draws two triangle-strip primitives through DrawPrimitiveUP.
+It invalidates the same six renderer-cache fields as the solid-color helper
+and restores texture modulation/texture arguments. Reverse-order RHW setup
+followed by independent color assignments reproduces the native scheduling
+on the first compile, including all temporary vector copies in a 0x5C frame.
+
+The independent ScreenEffectGradient family links the real flush body and
+retains generic rectangle/color/renderer inputs. Complete direct Ghidra and
+raw PE reviews find no interior entry or table; eleven trailing INT3 bytes
+precede Draw0. Evidence:
+`.analysis/screen-effect-colored-rectangle-review-20261130.txt`,
+`.analysis/screen-effect-colored-rectangle-extents-20261130.txt` and
+`.analysis/screen-effect-colored-rectangle-cold-20261130.log`.

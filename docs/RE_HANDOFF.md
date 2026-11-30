@@ -122,8 +122,9 @@ rounding stages matter. Mode 8 is source-present at 362/361, with one extra
 addition at the third phase boundary. All five update units cold-replay in one
 context. All five draw callbacks are now exact (425 bytes) in the separate
 `ScreenEffectDrawing` family, using real solid-rectangle/flush bodies. Only
-Draw0 resets the viewport; Draw4 masks the old color alpha. The separate
-deletion helper remains open. See
+Draw0 resets the viewport; Draw4 masks the old color alpha. The neighbouring
+four-color rectangle helper 0x448180 is exact (517 bytes/14 fields) in its own
+`ScreenEffectGradient` family. The separate deletion helper remains open. See
 [SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md) and
 [SCREEN_EFFECT_INITIALIZATION](SCREEN_EFFECT_INITIALIZATION.md).
 

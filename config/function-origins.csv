@@ -813,7 +813,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00447EA0,authored_game,DeviceInitialization,authored,high,device-init-runtime-origin-20261024
 0x00447F10,unknown,SecondaryHud,indeterminate,unknown,screen-effect-updates-20261130-origin
 0x00447F70,unknown,Rendering,indeterminate,unknown,secondary-hud-draw-origin-2026-11-06
-0x00448180,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00448180,unknown,SecondaryHud,indeterminate,unknown,screen-effect-colored-rectangle-20261130-origin
 0x00448390,unknown,SecondaryHud,indeterminate,unknown,screen-effect-drawing-20261130-origin
 0x00448420,unknown,SecondaryHud,indeterminate,unknown,screen-effect-updates-20261130-origin
 0x004484B0,unknown,SecondaryHud,indeterminate,unknown,screen-effect-drawing-20261130-origin
