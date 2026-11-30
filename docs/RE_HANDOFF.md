@@ -126,9 +126,16 @@ reuses the existing 60-byte settings view without changing shared inputs.
 See [RUNTIME_CONFIGURATION](RUNTIME_CONFIGURATION.md).
 `RuntimeGameLifetime.cpp` adds exact game creation/deletion, loader startup
 and its jump entry (99/38/134/5 bytes). Construction initializes +0x24 settings
-before zeroing the 0x78-byte game; scene cleanup clears g_Game. The initializer
-at0x41F8F0 is reviewed but still needs source. See
+before zeroing the 0x78-byte game; scene cleanup clears g_Game. See
 [RUNTIME_GAME_LIFETIME](RUNTIME_GAME_LIFETIME.md).
+`RuntimeGameSceneInitialization.cpp` now supplies the complete1292-byte
+initializer at41F8F0. Inlining its real double setters recovers the aligned
+frame; a same-probe direct-store control loses it. Both15-byte setters are
+exact. The initializer has122 reviewed fields and91 strict byte differences,
+mainly difficulty/statistics registers and player-value store scheduling.
+Next separate initial/rounded calculations from their stores; retain the
+inline-setter context. See
+[RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md).
 `RuntimeGameHelpers.cpp` adds five exact neighbouring helpers (187 bytes):
 three renderer-counter reset entries, two-word clock advancement and shared
 filename replacement. The chain callback needs an address-taking producer

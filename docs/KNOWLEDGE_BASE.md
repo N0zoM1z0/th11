@@ -2360,6 +2360,21 @@ ordinary `(corner, vm, value)` parameters recover EAX base/ECX index; VM-first
 source swaps them. Ten helpers,96 bytes and one event-call field pass one
 cold context. See [RUNTIME_VM_HELPERS](RUNTIME_VM_HELPERS.md).
 
+## Inlined double setters recover the gameplay initializer's aligned frame
+
+The15-byte setters41F7D0/41F7E0 accept a stack double, store it at timing owner
++24/+2C and retain ST0 for the return. Both are now linked exact. Inlining
+their zero-reset calls in41F8F0 recovers its native aligned frame, second EBP
+save and epilogues. A controlled same-probe build replacing only those calls
+with direct stores loses the frame and falls from1292/343 to1281/336 bytes/
+instructions. The real thread-entry producer alone did not restore alignment.
+
+The complete initializer now replays122 fields with91 remaining byte
+differences. Difficulty/statistics register allocation and player-value store
+order remain; a local difficulty and a ternary do not improve them. Preserve
+the setter calls while working on those regions. See
+[RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

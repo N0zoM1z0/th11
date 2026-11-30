@@ -1023,3 +1023,6 @@ HideRuntimeVm,0x0041F720,function
 SetRuntimeVmLifeFragmentEvent,0x0041F730,function
 ShowRuntimeVm,0x0041F740,function
 SignalRuntimeVmEvent8,0x0041F490,function
+SetRuntimeGameSceneElapsed,0x0041F7D0,function
+SetRuntimeGameSceneLimit,0x0041F7E0,function
+InitializeRuntimeGameScene,0x0041F8F0,function

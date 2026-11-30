@@ -1022,3 +1022,6 @@ HideRuntimeVm
 SetRuntimeVmLifeFragmentEvent
 ShowRuntimeVm
 SignalRuntimeVmEvent8
+SetRuntimeGameSceneElapsed
+SetRuntimeGameSceneLimit
+InitializeRuntimeGameScene
