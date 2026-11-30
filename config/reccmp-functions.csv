@@ -1010,3 +1010,6 @@ RuntimeHudGaugePercentUncapped,0x0041F680,function
 RuntimeHudReplayMode,0x0041F6A0,function
 RuntimeHudReplayHeaderFlag,0x0041F470,function
 SetRuntimeHudAsciiScale,0x0041F5C0,function
+UnlinkRuntimeGameLaser,0x0041F7F0,function
+ReleaseSecondaryGameplayObjects,0x0041F810,function
+ResetRuntimeGameMasterState,0x0041F880,function

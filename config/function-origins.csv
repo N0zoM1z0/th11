@@ -369,9 +369,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041F770,unknown,RuntimeGameStageBonus,indeterminate,unknown,runtime-game-stage-bonus-20261130-origin
 0x0041F780,unknown,RuntimeGameStageBonus,indeterminate,unknown,runtime-game-stage-bonus-20261130-origin
 0x0041F7B0,unknown,RuntimeGameStageBonus,indeterminate,unknown,runtime-game-stage-bonus-20261130-origin
-0x0041F810,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041F7F0,unknown,RuntimeGameObjectReset,indeterminate,unknown,runtime-game-object-reset-20261130-origin
+0x0041F810,unknown,RuntimeGameObjectReset,indeterminate,unknown,runtime-game-object-reset-20261130-origin
 0x0041F860,unknown,RuntimeGameStageBonus,indeterminate,unknown,runtime-game-stage-bonus-20261130-origin
-0x0041F880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041F880,unknown,RuntimeGameObjectReset,indeterminate,unknown,runtime-game-object-reset-20261130-origin
 0x0041F8F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041FE00,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
 0x0041FE10,unknown,RuntimeGame,indeterminate,unknown,runtime-game-cleanup-20261130-origin

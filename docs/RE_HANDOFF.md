@@ -151,6 +151,11 @@ including ten inventory gaps. Stage advancement uses a signed comparison;
 collision division caps at899; gauge multiplication wraps before signed
 division. The two gauge fields use the existing selection-state root+14.
 See [RUNTIME_HUD_ACCESSORS](RUNTIME_HUD_ACCESSORS.md).
+`RuntimeGameObjectReset.cpp` adds exact laser release/unlink and master reset
+(156 bytes). Release reuses LaserDataInf's virtual slot10 and Unlink; it does
+not call manager Remove. Master reset initializes timer50 and clears list
+endpoints68/6C. Shared Laser/master headers are unchanged. See
+[RUNTIME_GAME_OBJECT_RESET](RUNTIME_GAME_OBJECT_RESET.md).
 The 1,203-byte scene cleanup at0x41FE10 now has complete source in
 `RuntimeGameCleanup.cpp` (1,211 bytes). Transition block merging, extra delete
 pointer copies, player-storage ABI and small register choices remain; real

@@ -15548,3 +15548,51 @@ size = 28
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
 ]
+
+[units.unlink-runtime-game-laser]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameObjectReset.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-object-reset-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameObjectReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameObjectResetProbe@4"
+functions = ["UnlinkRuntimeGameLaser"]
+symbol = "?UnlinkRuntimeGameLaser@@YGXPAVLaserDataInf@@@Z"
+target_address = 0x0041F7F0
+size = 23
+linkages = []
+
+[units.release-secondary-gameplay-objects]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameObjectReset.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-object-reset-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameObjectReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameObjectResetProbe@4"
+functions = ["ReleaseSecondaryGameplayObjects"]
+symbol = "?ReleaseSecondaryGameplayObjects@@YAXXZ"
+target_address = 0x0041F810
+size = 68
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_LaserManager@@3PAVLaserInf@@A", target = 0x004A8E94 },
+  { offset = 52, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.reset-runtime-game-master-state]
+artifact_kind = "linked-pe"
+source = "src/RuntimeGameObjectReset.cpp"
+inputs = []
+support_sources = ["probes/runtime-game-object-reset-context.cpp"]
+output_dir = "build/match-linked/RuntimeGameObjectReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameObjectResetProbe@4"
+functions = ["ResetRuntimeGameMasterState"]
+symbol = "?ResetRuntimeGameMasterState@@YAHXZ"
+target_address = 0x0041F880
+size = 65
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 36, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]

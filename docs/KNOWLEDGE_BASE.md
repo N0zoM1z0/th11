@@ -2341,6 +2341,16 @@ Only41F640 checks the original gauge >=10000 first and returns100. All13
 new accessor owners and18 fields pass one cold context. See
 [RUNTIME_HUD_ACCESSORS](RUNTIME_HUD_ACCESSORS.md).
 
+## Gameplay's release helper walks the existing LaserInf list
+
+The68-byte0x41F810 owner starts from LaserInf head.next, saves the next pointer,
+calls virtual slot10, unlinks and deletes each laser. Existing LaserDataInf
+types reproduce the whole body and the23-byte standalone unlink at41F7F0.
+Use Unlink directly: manager Remove would also change count/tail, absent here.
+The adjacent65-byte41F880 resets the master timer50 and clears list endpoints
+68/6C. All three owners and four fields pass a small cold family. See
+[RUNTIME_GAME_OBJECT_RESET](RUNTIME_GAME_OBJECT_RESET.md).
+
 ## Scene cleanup needs the positioned-VM producers in its linked context
 
 The full 1,203-byte cleanup at0x41FE10 now has complete source. Adding real

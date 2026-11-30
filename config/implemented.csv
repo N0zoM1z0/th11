@@ -1009,3 +1009,6 @@ RuntimeHudGaugePercentUncapped
 RuntimeHudReplayMode
 RuntimeHudReplayHeaderFlag
 SetRuntimeHudAsciiScale
+UnlinkRuntimeGameLaser
+ReleaseSecondaryGameplayObjects
+ResetRuntimeGameMasterState
