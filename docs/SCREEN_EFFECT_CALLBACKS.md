@@ -83,4 +83,39 @@ and a named two-step finish value did not fix it; the latter also moved the
 terminal return. It receives no exact credit. Evidence and cold replay of the
 five exact functions: `.analysis/screen-effect-shake-cold-20261130.log`.
 
-The draw callbacks remain open.
+## Rectangle drawing callbacks
+
+All five draw callbacks are complete linked exact in the separate
+ScreenEffectDrawing family. They return 1 without a global-state guard.
+
+| Address | Callback | Bytes | Reviewed fields |
+| --- | --- | ---: | ---: |
+| 0x448390 | ScreenEffectDraw0 | 132 | 11 |
+| 0x4484B0 | ScreenEffectDraw2 | 74 | 5 |
+| 0x4486C0 | ScreenEffectDraw4 | 81 | 5 |
+| 0x448580 | ScreenEffectDraw6 | 64 | 3 |
+| 0x4485C0 | ScreenEffectDraw7 | 74 | 5 |
+
+Draw0 and Draw6 use the full-screen rectangle (0, 0, 640, 480). Draw0 first
+flushes the renderer, clears viewport X/Y and sets width/height to 640/480 at
+MainRuntime +0xDC, then calls SetViewport. It leaves MinZ/MaxZ alone. Draw6
+has no viewport prefix. Draw2 and Draw7 use (32, 16, 416, 464); the separate
+complete bodies have identical calculations. These four combine color0 with
+opacity shifted left 24, without masking color0. Draw4 uses the same game
+rectangle but masks color1 to RGB before combining opacity.
+
+Natural four-float array initialization and calls to the real
+DrawHudSolidRectangle/FlushRenderBatch bodies match every instruction on the
+first compile. Generic rectangle/color/renderer callers retain the native
+private callee interfaces; publishing all five callback pointers retains ECX
+entry. Each strict comparison authenticates its complete public PDB owner and
+all address fields. Only this new family needs cold replay; reused source and
+shared headers are unchanged.
+
+Direct Ghidra and PE reviews cover the complete bodies and incoming callback
+pointers. Draw6 ends immediately before Draw7; the other bodies have reviewed
+INT3 padding. No interior entry or table was found. Evidence:
+`.analysis/screen-effect-draw0-review-20261130.txt`, the draw bodies in
+`.analysis/screen-effect-updates-review-20261130.txt`,
+`.analysis/screen-effect-draw-extents-20261130.txt` and
+`.analysis/screen-effect-drawing-cold-20261130.log`.

@@ -2101,3 +2101,13 @@ MainRuntime +0x51C/+0x520. Mode 8 at 0x448830 needs a rounded decline numerator
 and keeps a guarded +0x2EC/+0x2F0 camera offset. Its 362-byte candidate differs
 from 361 only at the third phase's end sum: MOV/ADD/ADD instead of LEA/ADD.
 Regrouping, signed casts and a local two-step sum leave that gap open.
+
+All five screen-effect drawing callbacks at 0x448390/0x4484B0/0x4486C0/
+0x448580/0x4485C0 match completely (132/74/81/64/74 bytes; 29 fields) in a
+small VC9 `/GL` context with real DrawHudSolidRectangle and FlushRenderBatch.
+Only Draw0 resets the viewport to 640x480, leaving its depth range untouched.
+Draw0/6 use the full screen; Draw2/7 use (32,16,416,464). Draw4 masks color1
+to RGB, while the other callbacks OR shifted opacity into color0 without
+clearing its alpha. The two identical game-rectangle computations remain
+separate authenticated public PDB owners. See
+[SCREEN_EFFECT_CALLBACKS](SCREEN_EFFECT_CALLBACKS.md).

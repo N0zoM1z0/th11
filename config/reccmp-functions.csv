@@ -939,3 +939,8 @@ ScreenEffectUpdate4,0x00448610,function
 ScreenEffectUpdate6,0x00448500,function
 ScreenEffectUpdate8,0x00448830,function
 ScreenEffectUpdate1,0x00448720,function
+ScreenEffectDraw0,0x00448390,function
+ScreenEffectDraw2,0x004484B0,function
+ScreenEffectDraw4,0x004486C0,function
+ScreenEffectDraw6,0x00448580,function
+ScreenEffectDraw7,0x004485C0,function
