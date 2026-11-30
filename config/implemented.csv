@@ -961,3 +961,9 @@ SuspendRuntimePowerSaving
 RestoreRuntimePowerSaving
 SettleRuntimeFrameTiming
 RuntimeFramePacingView::PresentAdaptive
+EnableRuntimeDepthWrite
+DisableRuntimeDepthWrite
+SetRuntimeRenderState
+StopMainRuntimeThread
+InitializeRuntimeCriticalSections
+DeleteRuntimeCriticalSections

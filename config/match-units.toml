@@ -14637,3 +14637,102 @@ linkages = [
   { offset = 514, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x00446920 },
   { offset = 541, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x00446920 },
 ]
+
+[units.enable-runtime-depth-write]
+artifact_kind = "linked-pe"
+source = "src/RuntimeDeviceControl.cpp"
+inputs = []
+support_sources = ["probes/runtime-device-control-context.cpp", "src/FrameRuntime.cpp", "src/RenderBatch.cpp"]
+output_dir = "build/match-linked/RuntimeDeviceControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeDeviceControlProbe@24"
+functions = ["EnableRuntimeDepthWrite"]
+symbol = "?EnableRuntimeDepthWrite@@YGJPAUMainRuntimeView@@@Z"
+target_address = 0x0042A340
+size = 54
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+]
+
+[units.disable-runtime-depth-write]
+artifact_kind = "linked-pe"
+source = "src/RuntimeDeviceControl.cpp"
+inputs = []
+support_sources = ["probes/runtime-device-control-context.cpp", "src/FrameRuntime.cpp", "src/RenderBatch.cpp"]
+output_dir = "build/match-linked/RuntimeDeviceControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeDeviceControlProbe@24"
+functions = ["DisableRuntimeDepthWrite"]
+symbol = "?DisableRuntimeDepthWrite@@YGJPAUMainRuntimeView@@@Z"
+target_address = 0x0042A380
+size = 54
+linkages = [
+  { offset = 12, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+]
+
+[units.set-runtime-render-state]
+artifact_kind = "linked-pe"
+source = "src/RuntimeDeviceControl.cpp"
+inputs = []
+support_sources = ["probes/runtime-device-control-context.cpp", "src/FrameRuntime.cpp", "src/RenderBatch.cpp"]
+output_dir = "build/match-linked/RuntimeDeviceControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeDeviceControlProbe@24"
+functions = ["SetRuntimeRenderState"]
+symbol = "?SetRuntimeRenderState@@YGJPAUMainRuntimeView@@W4_D3DRENDERSTATETYPE@@K@Z"
+target_address = 0x0042A3C0
+size = 34
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 8, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+]
+
+[units.stop-main-runtime-thread]
+artifact_kind = "linked-pe"
+source = "src/RuntimeDeviceControl.cpp"
+inputs = []
+support_sources = ["probes/runtime-device-control-context.cpp", "src/FrameRuntime.cpp", "src/RenderBatch.cpp"]
+output_dir = "build/match-linked/RuntimeDeviceControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeDeviceControlProbe@24"
+functions = ["StopMainRuntimeThread"]
+symbol = "?StopMainRuntimeThread@@YGXPAUMainRuntimeView@@@Z"
+target_address = 0x0042A590
+size = 16
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x00459430 },
+]
+
+[units.initialize-runtime-critical-sections]
+artifact_kind = "linked-pe"
+source = "src/RuntimeDeviceControl.cpp"
+inputs = []
+support_sources = ["probes/runtime-device-control-context.cpp", "src/FrameRuntime.cpp", "src/RenderBatch.cpp"]
+output_dir = "build/match-linked/RuntimeDeviceControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeDeviceControlProbe@24"
+functions = ["InitializeRuntimeCriticalSections"]
+symbol = "?InitializeRuntimeCriticalSections@@YGXPAUMainRuntimeView@@@Z"
+target_address = 0x0042A7B0
+size = 47
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "__imp__InitializeCriticalSection@4", target = 0x0048B08C },
+]
+
+[units.delete-runtime-critical-sections]
+artifact_kind = "linked-pe"
+source = "src/RuntimeDeviceControl.cpp"
+inputs = []
+support_sources = ["probes/runtime-device-control-context.cpp", "src/FrameRuntime.cpp", "src/RenderBatch.cpp"]
+output_dir = "build/match-linked/RuntimeDeviceControl"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeDeviceControlProbe@24"
+functions = ["DeleteRuntimeCriticalSections"]
+symbol = "?DeleteRuntimeCriticalSections@@YGXPAUMainRuntimeView@@@Z"
+target_address = 0x0042A7E0
+size = 47
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "__imp__DeleteCriticalSection@4", target = 0x0048B090 },
+]

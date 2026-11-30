@@ -962,3 +962,9 @@ SuspendRuntimePowerSaving,0x00445FB0,function
 RestoreRuntimePowerSaving,0x00446020,function
 SettleRuntimeFrameTiming,0x00446060,function
 RuntimeFramePacingView::PresentAdaptive,0x004461F0,function
+EnableRuntimeDepthWrite,0x0042A340,function
+DisableRuntimeDepthWrite,0x0042A380,function
+SetRuntimeRenderState,0x0042A3C0,function
+StopMainRuntimeThread,0x0042A590,function
+InitializeRuntimeCriticalSections,0x0042A7B0,function
+DeleteRuntimeCriticalSections,0x0042A7E0,function

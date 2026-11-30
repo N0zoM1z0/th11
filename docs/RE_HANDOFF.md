@@ -110,6 +110,11 @@ save/restore and timing-only settlement (100/62/31 bytes). Explicit if/else
 clamping fixes its last two register differences; ternary and max forms do
 not. The four units share one small cold context with real clock/timing bodies.
 See [RUNTIME_FRAME_PACING](RUNTIME_FRAME_PACING.md).
+Six former inventory gaps are exact in `RuntimeDeviceControl.cpp` (252 bytes):
+depth-write enable/disable, generic render-state forwarding, the embedded
+worker-stop wrapper and twelve-section initialization/deletion. Conditional
+change blocks followed by return zero recover both depth helpers' native
+layout. See [RUNTIME_DEVICE_CONTROL](RUNTIME_DEVICE_CONTROL.md).
 `RuntimeSurfaceCompositing.cpp` adds the three complete neighbouring draw
 callbacks as frontiers (73/73/59 bytes). Each differs in nine bytes because
 the VM/renderer pointer loads are reversed. Their real draw and layer callees

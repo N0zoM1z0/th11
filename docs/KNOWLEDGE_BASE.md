@@ -2215,3 +2215,14 @@ uses 13 ms and 1/57-second thresholds, separately from the requested-wait
 formula's 1/60 and 2.5 ms bias. The neighbouring system save/restore and
 timing-only entries are also exact (100/62/31 bytes); the latter two were
 unreferenced inventory gaps. See [RUNTIME_FRAME_PACING](RUNTIME_FRAME_PACING.md).
+
+## Runtime depth-write helpers keep the zero return after the change block
+
+The two 54-byte entries at 0x42A340/0x42A380 flush before writing the depth
+cache at runtime +0x994 and invoking SetRenderState(ZWRITEENABLE, 1/0).
+Early-return source has the right length and instructions but reverses the
+two blocks. A conditional change block followed by return zero recovers both
+complete VC9 `/O2 /Ob1 /EHsc /GL` owners. The neighbouring generic setter,
+worker-stop wrapper and two twelve-section lifecycle helpers are also exact,
+all six in one small context with real flush/stop bodies. They were separate
+inventory gaps. See [RUNTIME_DEVICE_CONTROL](RUNTIME_DEVICE_CONTROL.md).
