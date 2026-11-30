@@ -919,3 +919,4 @@ AdvanceRuntimeMusicFade,0x0042B8E0,function
 StopRuntimeSoundThreads,0x00449050,function
 PrepareRuntimeMusicArchive,0x00449B30,function
 InitializeRuntimeSoundEffects,0x0044A0A0,function
+LoadFrontResources,0x004289E0,function

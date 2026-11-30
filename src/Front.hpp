@@ -30,6 +30,6 @@ int __stdcall UpdateFront(FrontInf *self);
 int __stdcall DrawFront(FrontInf *self);
 int __fastcall FrontUpdateCallback(FrontInf *self);
 int __fastcall FrontDrawCallback(FrontInf *self);
-unsigned int __stdcall LoadFrontResources(void *context);
+unsigned int __cdecl LoadFrontResources();
 FrontInf *__cdecl CreateFront();
 void __cdecl DeleteFront();

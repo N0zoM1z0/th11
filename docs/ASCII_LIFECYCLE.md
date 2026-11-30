@@ -137,3 +137,9 @@ game. Profiles remain VC9 RTM `/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc /GL`.
 
 Canonical receipts and outputs are in `build/match-linked/AsciiLifecycle`.
 Cold-replay selected units through `config/match-units.toml`.
+
+The Front resource worker is a second initializer caller: its complete
+340-byte body at 0x4289E0 calls InitializeAsciiManager at 0x428A38. Its
+338-byte reconstruction encounters the same EDI-versus-EAX receiver gap as
+the standalone lifecycle family. The earlier only-caller inference for the
+0x4013F0 factory is superseded by this explicit span review. See [FRONT](FRONT.md).

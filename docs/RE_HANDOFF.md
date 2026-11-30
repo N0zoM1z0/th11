@@ -131,8 +131,11 @@ did not change it for the pause update.
 ## Next manager groups
 
 - **front.cpp `FrontInf`** (global 0x4A8E98, 0x478 bytes, the object
-  `TitleMenuThread` waits on): resource thread 0x4289E0 (340 bytes) is the
-  remaining unsourced lifecycle owner. Creation,
+  `TitleMenuThread` waits on): resource thread 0x4289E0 is now source-present,
+  at 338/340 bytes. The ASCII initializer receives its pointer in EDI instead
+  of EAX, forcing the worker's HUD pointer into EBP. Real reset/sprite callees
+  and generic callers do not resolve it. The no-argument cdecl declaration
+  reflects its two plain RETs; the initializer keeps the CRT cast. Creation,
   initialization, update/draw, destruction and singleton deletion are exact.
 - The bullet update/draw callbacks; game.cpp `GameInf` (0x4202D0 publishes
   0x4A8E88).

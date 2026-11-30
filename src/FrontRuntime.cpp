@@ -50,7 +50,8 @@ int __stdcall InitializeFront(FrontInf *self)
     thread->pending = 1;
     thread->stopRequested = 0;
     thread->thread = reinterpret_cast<HANDLE>(_beginthreadex(
-        0, 0, LoadFrontResources, self, 0, &thread->unknown08));
+        0, 0, reinterpret_cast<unsigned (__stdcall *)(void *)>(LoadFrontResources),
+        self, 0, &thread->unknown08));
     return 0;
 }
 

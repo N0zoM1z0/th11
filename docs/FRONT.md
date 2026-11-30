@@ -84,4 +84,39 @@ Private evidence: `.analysis/front-lifecycle-ghidra-20261130.c`,
 `.analysis/front-runtime-extents-20261130.txt`,
 `.analysis/front-lifetime-extents-20261130.txt`; reproducible canonical units
 are in `config/match-units.toml`. Original TU partition and origin attribution
-remain indeterminate. The resource worker is the next lifecycle work.
+remain indeterminate. The resource worker's register allocation remains open.
+
+## Resource worker frontier
+
+The complete worker at 0x4289E0..0x428B33 is now in `FrontResources.cpp`.
+It consumes no argument and returns zero with plain RET on both paths. Its
+declaration therefore uses a no-argument cdecl entry; InitializeFront retains
+the observed CRT callback cast and context argument. The two stored entry
+addresses still bind 0x4289E0.
+
+The worker loads `sig.anm` into slot 1, enables the draw chain and starts its
+animation state. It allocates and initializes the ASCII manager, loads
+`text.anm` into slot 0 and reads `../../bgm/thbgm.fmt` into the sound manager's
+record table. A missing format table logs an error and continues. It then
+initializes effects and, when `thbgm.dat` exists, either prepares file music
+or publishes the archive name for memory playback. Finally it loads the front
+documents, enables the update chain and creates replay leaderboard storage.
+Resource/ASCII failure instead publishes runtime mode 3 and enables the
+update chain.
+
+The genuine ASCII, VM reset/sprite binding, document/log, resource-loader and
+sound producers give a 338-byte candidate against 340 target bytes. The
+candidate keeps the HUD in EBP and the ASCII pointer in EDI; target keeps
+the HUD in EDI and passes the ASCII initializer's receiver in EAX. Adding
+real reset/sprite bodies and generic callers does not change the worker gap.
+The same ASCII receiver convention remains open in the standalone lifecycle
+context. Strict acceptance rejects the complete PDB extent; no exact credit
+is assigned to this worker.
+
+Direct Ghidra span and independent PE review find only the initializer's two
+entry-pointer stores, no foreign interior entry or jump table, and twelve
+INT3 bytes before InitializeFront. Evidence:
+`.analysis/front-resource-thread-review-20261130.txt` and
+`.analysis/front-resources-extents-20261130.txt`. This also establishes another
+caller of InitializeAsciiManager at 0x428A38, in addition to the previously
+known 0x4013F0 factory.

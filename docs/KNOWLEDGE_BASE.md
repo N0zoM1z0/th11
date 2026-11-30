@@ -2015,3 +2015,12 @@ and named receiver gave a shared late failure block and a spilled pointer.
 Explicit unsigned doublings also preserve the target's wrapped duration
 calculation. These natural changes reduce 247 to 234 to the exact 226 bytes.
 See [RUNTIME_SOUND_INITIALIZATION](RUNTIME_SOUND_INITIALIZATION.md).
+
+Front's full 340-byte resource worker is now source-present at 0x4289E0.
+It is another InitializeAsciiManager caller (0x428A38), beyond the previously
+known factory. Its 338-byte candidate exposes the same private ABI gap:
+the initializer receives the ASCII pointer in EDI instead of EAX, leaving
+the worker's HUD pointer in EBP instead of target EDI. Real reset/sprite
+callees and generic callers do not fix it. Both native worker returns are
+plain RET; the no-argument cdecl declaration and original CRT callback cast
+preserve that entry boundary. See [FRONT](FRONT.md).
