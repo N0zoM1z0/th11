@@ -899,3 +899,8 @@ PauseContinueMenuView::Update,0x0042BF30,function
 PauseSessionUpdateCallback,0x0042C600,function
 LoadFrontDocuments,0x00428920,function
 ReleaseFrontDocuments,0x00428980,function
+InitializeFront,0x00428B40,function
+UpdateFront,0x00428ED0,function
+DrawFront,0x00428F30,function
+FrontUpdateCallback,0x00428FA0,function
+FrontDrawCallback,0x00428FB0,function

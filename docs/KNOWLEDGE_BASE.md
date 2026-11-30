@@ -1927,3 +1927,19 @@ spelling or real chain removal did not help. The related 429-byte replay
 record destructor still differs in exactly three ECX/EDX load pairs, 6
 nonfield bytes. No unsupported match credit is assigned; probe evidence is
 retained in `.analysis/probe-title-*20261112.log`.
+
+## Front HUD runtime: preserve the returned ID expression
+
+For TH11 v1.00a with VC9 RTM `/GL`, assigning
+`self->animationId = CreateAnimationVmId(...)` directly reproduces DrawFront's
+103-byte owner at 0x428F30. Copying the return into a named local first makes
+VC9 reload that local from the stack, producing 105 bytes instead of loading
+through the returned EAX pointer. The direct assignment also lets the compiler
+schedule the state increment before the destination store, as in the target.
+
+The same small context recovers InitializeFront (238 bytes), UpdateFront
+(83 bytes), and both ten-byte fastcall adapters. It needs real chain
+registration, StopRuntimeThread and CreateAnimationVmId bodies, with generic
+probe callers to preserve their parameters. All five complete public PDB
+contributions pass strict field replay; see [FRONT](FRONT.md) for target review
+and canonical unit names. No existing shared header needed modification.

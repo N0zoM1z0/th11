@@ -13146,3 +13146,100 @@ linkages = [
   { offset = 65, type = "REL32", symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z", target = 0x004549E0 },
   { offset = 73, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.initialize-front]
+artifact_kind = "linked-pe"
+source = "src/FrontRuntime.cpp"
+inputs = []
+support_sources = ["probes/front-runtime-context.cpp", "src/ChainRegistration.cpp", "src/FrameRuntime.cpp", "src/AnimationVmFactory.cpp"]
+output_dir = "build/match-linked/FrontRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "FrontRuntimeProbe@28"
+functions = ["InitializeFront"]
+symbol = "?InitializeFront@@YGHPAUFrontInf@@@Z"
+target_address = 0x00428B40
+size = 238
+linkages = [
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 71, type = "DIR32", symbol = "?FrontUpdateCallback@@YIHPAUFrontInf@@@Z", target = 0x00428FA0 },
+  { offset = 88, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00456B70 },
+  { offset = 98, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 156, type = "DIR32", symbol = "?FrontDrawCallback@@YIHPAUFrontInf@@@Z", target = 0x00428FB0 },
+  { offset = 173, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 184, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x00459430 },
+  { offset = 195, type = "DIR32", symbol = "?LoadFrontResources@@YGIPAX@Z", target = 0x004289E0 },
+  { offset = 204, type = "DIR32", symbol = "?LoadFrontResources@@YGIPAX@Z", target = 0x004289E0 },
+  { offset = 219, type = "REL32", symbol = "__beginthreadex", target = 0x0046184B },
+]
+
+[units.update-front]
+artifact_kind = "linked-pe"
+source = "src/FrontRuntime.cpp"
+inputs = []
+support_sources = ["probes/front-runtime-context.cpp", "src/ChainRegistration.cpp", "src/FrameRuntime.cpp", "src/AnimationVmFactory.cpp"]
+output_dir = "build/match-linked/FrontRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "FrontRuntimeProbe@28"
+functions = ["UpdateFront"]
+symbol = "?UpdateFront@@YGHPAUFrontInf@@@Z"
+target_address = 0x00428ED0
+size = 83
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 11, type = "REL32", symbol = "?EnsureRuntimeSurfaces@@YGXPAUMainRuntimeView@@@Z", target = 0x0042B530 },
+  { offset = 16, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 22, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB80 },
+  { offset = 56, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 66, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x558 },
+]
+
+[units.draw-front]
+artifact_kind = "linked-pe"
+source = "src/FrontRuntime.cpp"
+inputs = []
+support_sources = ["probes/front-runtime-context.cpp", "src/ChainRegistration.cpp", "src/FrameRuntime.cpp", "src/AnimationVmFactory.cpp"]
+output_dir = "build/match-linked/FrontRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "FrontRuntimeProbe@28"
+functions = ["DrawFront"]
+symbol = "?DrawFront@@YGHPAUFrontInf@@@Z"
+target_address = 0x00428F30
+size = 103
+linkages = [
+  { offset = 32, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 61, type = "DIR32", symbol = "__real@43c40000", target = 0x00498450 },
+  { offset = 74, type = "DIR32", symbol = "__real@43f00000", target = 0x00498040 },
+  { offset = 82, type = "REL32", symbol = "?StartMenuTransitionOverlay@@YGXMM@Z", target = 0x0040FCA0 },
+]
+
+[units.front-update-callback]
+artifact_kind = "linked-pe"
+source = "src/FrontRuntime.cpp"
+inputs = []
+support_sources = ["probes/front-runtime-context.cpp", "src/ChainRegistration.cpp", "src/FrameRuntime.cpp", "src/AnimationVmFactory.cpp"]
+output_dir = "build/match-linked/FrontRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "FrontRuntimeProbe@28"
+functions = ["FrontUpdateCallback"]
+symbol = "?FrontUpdateCallback@@YIHPAUFrontInf@@@Z"
+target_address = 0x00428FA0
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?UpdateFront@@YGHPAUFrontInf@@@Z", target = 0x00428ED0 },
+]
+
+[units.front-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/FrontRuntime.cpp"
+inputs = []
+support_sources = ["probes/front-runtime-context.cpp", "src/ChainRegistration.cpp", "src/FrameRuntime.cpp", "src/AnimationVmFactory.cpp"]
+output_dir = "build/match-linked/FrontRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "FrontRuntimeProbe@28"
+functions = ["FrontDrawCallback"]
+symbol = "?FrontDrawCallback@@YIHPAUFrontInf@@@Z"
+target_address = 0x00428FB0
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DrawFront@@YGHPAUFrontInf@@@Z", target = 0x00428F30 },
+]

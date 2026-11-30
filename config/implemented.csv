@@ -898,3 +898,8 @@ PauseContinueMenuView::Update
 PauseSessionUpdateCallback
 LoadFrontDocuments
 ReleaseFrontDocuments
+InitializeFront
+UpdateFront
+DrawFront
+FrontUpdateCallback
+FrontDrawCallback

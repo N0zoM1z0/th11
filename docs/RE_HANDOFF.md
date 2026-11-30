@@ -1,4 +1,4 @@
-# TH11 reconstruction handoff — 2026-11-28
+# TH11 reconstruction handoff — 2026-11-30
 
 ## Start here
 
@@ -8,8 +8,7 @@ The code-generation target is VC9 RTM build 21022. Keep `/GL` for established
 LTCG owners and write natural C/C++ only: no inline assembly, padding, byte
 stubs or cropped extents. Use the repository shell, `scripts/repo-python` and
 direct Ghidra through `scripts/ghidra.py`. Use the commit prefix your operator
-gives you (AGENTS.md says `gpt-6.1-sol:`; the last session used
-`claude-opus-5.5:` without a trailer).
+gives you (`gpt-6.1-sol:`).
 
 Generated totals are in [PROGRESS](PROGRESS.md). Every committed source change
 passed cold replay of its affected exact units. Four older claims stay
@@ -71,6 +70,12 @@ one template").
 
 ## Recent work (2026-11-28)
 
+2026-11-30: front.cpp now has five exact runtime functions (444 bytes):
+initialization, update, draw and both chain adapters. The separate
+`src/FrontRuntime.cpp` family uses the real chain, thread-stop and VM factory
+producers; only its five units need replay for edits to that source.
+See [FRONT](FRONT.md) for the reviewed layout and fields.
+
 New TUs with exact functions: laser.cpp ([LASER](LASER.md)), item.cpp
 ([ITEM](ITEM.md)), bullet.cpp ([BULLET](BULLET.md)), hint.cpp
 ([HINT](HINT.md)), the pause session ([PAUSE_SESSION](PAUSE_SESSION.md)) and
@@ -102,12 +107,11 @@ did not change it for the pause update.
 ## Next manager groups
 
 - **front.cpp `FrontInf`** (global 0x4A8E98, 0x478 bytes, the object
-  `TitleMenuThread` waits on): initializer 0x428B40 (two chains, priority 3
-  and 53, then starts the loading thread 0x4289E0 through its `ThreadInf` at
-  +0x10), destructor 0x428C30 (465 bytes, EH frame and GS cookie; releases
+  `TitleMenuThread` waits on): resource thread 0x4289E0 (340 bytes),
+  destructor 0x428C30 (465 bytes, EH frame and GS cookie; releases
   slots 0/1/5/6, deletes the ascii manager and the 0x4A8EBC object, frees
   +0x430), create 0x428E10 (inline constructor: `ThreadInf`,
-  `StageEmbeddedVm` at +0x30, memset), update/draw 0x428ED0/0x428F30.
+  `StageEmbeddedVm` at +0x30, memset). Initialization and update/draw are exact.
 - The bullet update/draw callbacks; game.cpp `GameInf` (0x4202D0 publishes
   0x4A8E88).
 - `ChangeSecondaryAnimationScript` (0x456770) has the body of the exact
