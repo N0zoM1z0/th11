@@ -28,6 +28,7 @@ int __stdcall CreateAnimationFileTexture(AnimationDocumentTextureView *texture,
         return -1;
 
     IDirect3DSurface9 *source;
+    IDirect3DSurface9 *destination;
     created->GetSurfaceLevel(0, &source);
     D3DSURFACE_DESC description;
     source->GetDesc(&description);
@@ -45,7 +46,6 @@ int __stdcall CreateAnimationFileTexture(AnimationDocumentTextureView *texture,
         static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->CreateTexture(
             width, height, 0, 0, g_AnimationTextureFormats[format], D3DPOOL_MANAGED,
             &texture->texture, 0);
-        IDirect3DSurface9 *destination;
         texture->texture->GetSurfaceLevel(0, &destination);
         int copyWidth = width, copyHeight = height;
         if (offsetX + copyWidth > static_cast<int>(description.Width))

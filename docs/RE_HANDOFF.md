@@ -2,10 +2,11 @@
 
 ## Resume
 
-The complete 603-byte stage destructor is now exact. The shared source's
-116 existing exact consumers and the new owner all passed affected cold replay:
-117 units in 52 contexts, 2,674 seconds. Recent earlier checkpoints closed
-the 180-byte stage constructor and 475-byte ASCII destructor.
+The file-texture constructor now matches its complete 484-byte owner. A
+function-scope destination surface restores the native 0x4C frame; all ten
+units in seven related cold contexts passed, 716 seconds. The earlier 603-byte
+stage destructor, 180-byte constructor and 475-byte ASCII destructor proofs
+remain accepted.
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending source
 edits, compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
@@ -22,6 +23,14 @@ Keep this game's prefix, project and caches isolated. Commit with
 Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
 ## Latest accepted owners
+
+`CreateAnimationFileTexture` at 0x453D90 matches 484 bytes, 177 instructions
+and eleven fields. Move destination surface into function scope to restore
+all native local slots and the 0x4C frame. All ten selected units in seven
+related cold contexts passed, 716 seconds. Proof:
+`.analysis/create-animation-file-texture-strict-20261201.json`; log:
+`.analysis/animation-file-texture-affected-canonical-cold-20261201.log`.
+See [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#function-scope-destination-restores-every-file-constructor-local-slot).
 
 `StageResourceDestructor` at 0x402740 matches 603 bytes, 145 instructions and
 all 47 fields. Real document cleanup restores EBP/EDI; mixed signed/unsigned

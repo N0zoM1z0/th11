@@ -8,7 +8,7 @@ ABI-correct SDK declarations take precedence.
 
 | Function | Complete target span | Current source bytes | State |
 | --- | --- | ---: | --- |
-| CreateAnimationFileTexture | 0x00453D90..0x00453F73, 484 bytes | 484 | non-exact, 40 diagnostic differences |
+| CreateAnimationFileTexture | 0x00453D90..0x00453F73, 484 bytes | 484 | canonical linked-PE exact, 11 bindings |
 | CreateAnimationEmbeddedTexture | 0x00453F80..0x0045409E, 287 bytes | 287 | canonical linked-PE exact, 10 bindings |
 | CreateAnimationEmptyTexture | 0x004540A0..0x004540E2, 67 bytes | 67 | canonical linked-PE exact, 5 bindings |
 | CreateAnimationRenderTarget | 0x004540F0..0x00454134, 69 bytes | 69 | canonical linked-PE exact, 5 bindings |
@@ -44,8 +44,9 @@ publishing bytesPerPixel; the return is requested width*height*selected byte cou
 not the copied rectangle size. Its complete1,427-byte ownership includes the
 1,381-byte code body and owned switch tables. It is not a source-buffer free
 operation. The real source definition naturally restores the native EAX helper
-argument; the file constructor is now484 bytes/40 diagnostic differences, with
-its local-frame gap still open. See `ANIMATION_TRANSPARENT_PIXELS.md`.
+argument. Its complete 484-byte caller now has a strict proof after the
+destination surface is moved into function scope; the pixel helper remains
+nonexact. See `ANIMATION_TRANSPARENT_PIXELS.md`.
 
 The embedded constructor reads a16-byte texture header: signed format+6 and
 signed width/height+8/+A; pixel data starts at+10. Its zero-origin source and
@@ -110,3 +111,43 @@ was also cold-replayed. Earlier41 exact contexts were not modified or replayed.
 The current family additionally includes AnimationTransparentPixels.cpp, and
 only its three affected exact constructors were cold-replayed after that
 addition. Original TU partition and full native product closure remain open.
+
+
+## Function-scope destination restores every file-constructor local slot
+
+`CreateAnimationFileTexture` now matches its complete **484-byte,
+177-instruction owner and all eleven address fields** under VC9 RTM
+`/O2 /Ob1 /Gy /MT /GL`. Move only the destination-surface declaration from
+the mismatch branch into function scope beside the source surface. This
+restores the native 0x4C-byte frame and every local offset; expressions,
+pointer initialization and release order stay the same.
+
+The old branch-scoped destination shared a slot with the cached format-table
+pointer, producing a 0x44-byte frame and forty complete byte differences.
+Declaring destination first, or declaring all three resource pointers at
+function entry, gives the same complete match. Grouping source/destination
+or created/destination into real pairs restores the frame but leaves 23/16
+slot differences. The source/created pair retains forty differences; grouping
+format with all resources changes early format scheduling and gives 464
+bytes/453 differences. Those diagnostic forms remain private. The accepted
+source needs only the moved declaration.
+
+Direct hash-attested Ghidra and independent PE review cover the complete
+owner, its sole caller at 0x4546AE, all internal branches, RET8 and twelve
+following CC bytes. The D3DX calls bind to the actual D3DX9_37 thunks at
+0x45FA0A/0x45FA16; the transparent-pixel call targets 0x4534C0. The remaining
+fields name the runtime/device and format/bytes-per-pixel tables.
+
+The new unit shares the existing `AnimationTexture` context with its three
+already exact siblings. All **ten units in seven affected cold contexts pass,
+716 seconds**, including decoder, loader, slot-update, advance and both wide
+menu/clearing consumers. All four texture constructors now have complete
+individual owner proofs. The pixel helper's 1,427-byte body remains open.
+
+Evidence: `.analysis/animation-file-texture-complete-review-20261201.txt`,
+`.analysis/animation-file-texture-independent-review-20261201.txt`,
+`.analysis/create-animation-file-texture-strict-20261201.json`,
+`.analysis/animation-file-texture-affected-canonical-cold-20261201.log` and
+`.analysis/animation-file-texture-{local-groups,resource-groups,pointer-scopes}-trials-20261201.py`.
+The private expression trials reused verified support objects for diagnosis;
+the accepted result uses the fresh canonical cold family.

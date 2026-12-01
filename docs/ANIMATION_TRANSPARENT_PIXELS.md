@@ -77,9 +77,9 @@ This function remains non-exact because its complete code generation differs.
 Its tables and full extent must remain intact.
 
 Resolving the real helper through ordinary source declarations naturally gives
-the file constructor its original EAX helper argument. The constructor now has
-484 bytes with40 diagnostic differences, improved from483/70; its own0x44/0x4C
-local-frame gap remains open. The three existing exact constructors were
+the file constructor its original EAX helper argument. Its complete 484-byte caller now matches all eleven fields and
+every byte after moving the destination surface into function scope; see
+[the constructor proof](ANIMATION_TEXTURES.md#function-scope-destination-restores-every-file-constructor-local-slot). The three existing exact constructors were
 cold-replayed with the real pixel helper in their declared family; all423 bytes
 and20 linked fields still agree. The other42 exact contexts were unchanged
 and were not replayed. Decoder codegen remains811 bytes/10 diagnostic differences.

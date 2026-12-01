@@ -18390,3 +18390,30 @@ linkages = [
   { offset = 550, type = "DIR32", symbol = "??1StageEmbeddedVm@@QAE@XZ", target = 0x00402170 },
   { offset = 577, type = "REL32", symbol = "??_M@YGXPAXIHP6EX0@Z@Z", target = 0x00460066 },
 ]
+
+# The destination surface stays in function scope to preserve the native slots.
+[units.create-animation-file-texture]
+artifact_kind = "linked-pe"
+source = "src/AnimationTexture.cpp"
+inputs = ["src/AnimationTexture.hpp", "src/AnimationDocument.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/AnimationTransparentPixels.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+output_dir = "build/match-linked/AnimationTexture"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationTextureProbe@20"
+functions = ["CreateAnimationFileTexture"]
+symbol = "?CreateAnimationFileTexture@@YGHPAUAnimationDocumentTextureView@@IHHHH@Z"
+target_address = 0x00453D90
+size = 484
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x200 },
+  { offset = 27, type = "DIR32", symbol = "?g_AnimationTextureFormats@@3QBW4_D3DFORMAT@@B", target = 0x00496548 },
+  { offset = 74, type = "DIR32", symbol = "?g_AnimationTextureFormats@@3QBW4_D3DFORMAT@@B", target = 0x00496548 },
+  { offset = 101, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 108, type = "DIR32", symbol = "?g_AnimationTextureFormats@@3QBW4_D3DFORMAT@@B", target = 0x00496548 },
+  { offset = 131, type = "REL32", symbol = "_D3DXCreateTextureFromFileInMemoryEx@60", target = 0x0045FA0A },
+  { offset = 244, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 372, type = "REL32", symbol = "_D3DXLoadSurfaceFromSurface@32", target = 0x0045FA16 },
+  { offset = 443, type = "REL32", symbol = "?FixAnimationTextureTransparentPixels@@YGXPAUAnimationDocumentTextureView@@@Z", target = 0x004534C0 },
+  { offset = 454, type = "DIR32", symbol = "?g_AnimationTextureBytesPerPixel@@3QBIB", target = 0x00496560 },
+  { offset = 461, type = "DIR32", symbol = "?g_AnimationTextureBytesPerPixel@@3QBIB", target = 0x00496560 },
+]

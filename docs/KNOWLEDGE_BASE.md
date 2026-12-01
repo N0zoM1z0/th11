@@ -3369,3 +3369,14 @@ a volatile reference retain four operand differences. The complete 603-byte,
 145-instruction owner now passes strict cold replay of all 47 fields; every
 existing exact consumer of the changed source also passes. See the
 [complete destructor evidence](STAGE_LIFECYCLE.md#complete-destructor-with-mixed-bounds-and-untyped-deallocation-storage).
+
+
+## A branch-scoped COM output can share a cached table-pointer slot
+
+For TH11 v1.00a with VC9 RTM `/O2 /Ob1 /Gy /MT /GL`, the file-texture
+constructor's branch-scoped destination surface allows its local slot to
+share the cached format-table pointer. Moving the declaration into function
+scope restores the 0x4C frame and closes all forty byte differences. All 484
+bytes, 177 instructions and eleven fields then match. Resource pairs recover
+the frame but still place locals differently; no aggregate is needed. See
+[the complete constructor proof](ANIMATION_TEXTURES.md#function-scope-destination-restores-every-file-constructor-local-slot).
