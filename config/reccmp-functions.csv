@@ -1116,3 +1116,5 @@ SpellRecordCountersView::IncrementSecond,0x0040BC40,function
 SetSecondarySpellRecordCode,0x0040BBA0,function
 SecondaryActorWorldPosition,0x0040BBD0,function
 SecondarySpellStatisticsGroup,0x0040BC60,function
+UpdateAnimationTextureData,0x00453B50,function
+UpdateAnimationTextureRegion,0x00453C50,function

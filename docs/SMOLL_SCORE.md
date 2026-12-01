@@ -298,3 +298,15 @@ replayed. The aligned frame remains. This support-source trial stays private:
 `.analysis/popup-draw-uv-alias-trial-20261201.log` and
 `.analysis/popup-frame-sprite-bound-alias-full-replay-20261201.json`.
 Other recipes and logs are `.analysis/popup-draw-{frame,frame-followup,caller,fp,fp-followup}-trials-20261201.*`.
+
+The upstream flag writes are now observed in `CgNewDoubleAlignDecision`:
+RVA 0x2916E sets popup draw's node bit 0x80000, and RVA 0x291DD propagates
+bit 0x100000 from the renderer decision to that caller. The later
+`CgFinalDoubleAlignDecision` is a separate pass; following only its writes
+misses these decisions. The renderer still has four real `_frnd` calls where
+the target inlines FRNDINT. A pinned `/Oi /fp:fast` compiler probe rejects
+`#pragma intrinsic(_frnd)` with C4163 and retains the external call. This does
+not yet supply a natural source correction for the caller's frame.
+See `.analysis/compiler-vc9/popup-new-graph-20261201.txt` and its successful
+12,460-byte debugger/ordinary control, plus
+`.analysis/frnd-intrinsics-fast-20261201.log`.

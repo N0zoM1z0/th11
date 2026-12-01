@@ -151,3 +151,46 @@ Evidence: `.analysis/animation-file-texture-complete-review-20261201.txt`,
 `.analysis/animation-file-texture-{local-groups,resource-groups,pointer-scopes}-trials-20261201.py`.
 The private expression trials reused verified support objects for diagnosis;
 the accepted result uses the fresh canonical cold family.
+
+## Existing-texture uploads at 0x453B50 and 0x453C50
+
+`AnimationTextureUpload.cpp` now supplies both complete existing-surface
+upload paths. `UpdateAnimationTextureData` covers 252 target bytes and 79
+instructions; `UpdateAnimationTextureRegion` covers 319 bytes and 107
+instructions. Direct Ghidra and independent PE review find contiguous owners,
+no owned tables or foreign interior entries, and four/one following INT3 bytes.
+Neither entry has an incoming target reference, so its original nominal API
+and TU remain unknown. The generic ANM/D3D work does not establish authorship.
+
+Both functions clear texture flag 1, publish the supplied source byte count,
+obtain level zero, and choose encoded-file or embedded-ANM upload. The embedded
+header is at the chunk's `textureOffset`; its signed format/width/height select
+the source format, row pitch and rectangle. After uploading, both release the
+surface without a null guard, call the real transparent-pixel owner at
+0x4534C0 and publish the selected destination bytes per pixel. They return zero
+and do not inspect the COM or D3DX results.
+
+The region variant preserves a concrete difference between the branches:
+encoded data uses a destination bottom of surface Height, while embedded
+data uses header height plus the vertical offset.
+
+The isolated VC9 RTM `/O2 /Ob1 /Gy /MT /GL` family includes real transparent-pixel
+support and an ordinary caller with independent texture records and dynamic
+inputs. It recovers native ESI texture/EAX format in both owners, EDI data/EBX
+size/RET4 in the first, and EBX data/EDI offset/stack size and flag/RET8 in the
+second. Complete field replay gives 251/252 bytes with 124 differences and
+319/319 bytes with 33 differences respectively. Neither is exact.
+
+The first gap is one shorter embedded-header address calculation and its
+ECX/EDX allocation. The second emits a 0x40 frame instead of 0x38; differences
+are local/argument slots and the source-rectangle zero-store order. Its compiler
+trace has six stack colors, eight four-byte-aligned elements and 56 payload
+bytes. Debugger and ordinary links reproduce all 2,258 text bytes identically.
+Field assignments, moved declarations, `/GS-` and member-owner controls retain
+these measurements. Those controls remain private.
+
+Evidence: `.analysis/texture-create-{453b50,453c50}-review-20261201.txt`,
+`.analysis/animation-texture-upload-independent-review-20261201.txt`,
+`.analysis/animation-texture-upload-canonical-cold-20261201.log`,
+`.analysis/animation-texture-upload-{data,region}-canonical-full-replay-20261201.json`
+and `.analysis/compiler-vc9/texture-upload-stack-20261201.txt`.

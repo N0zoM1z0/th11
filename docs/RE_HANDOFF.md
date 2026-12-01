@@ -10,15 +10,23 @@ remain accepted.
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending source
 edits, compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
-Current investigation is the complete 845-byte popup draw at 0x4380D0.
-Pinned compiler tracing shows four-byte stack colors, then
-`MdmInitFrameInfo+0x43` raises alignment to eight from function flags +0xB4
-(0x181). Trace the origin of bits 0x100/0x80 and the LTCG call graph next.
-Local grouping, direct callers and explicit `/Oy`/`/EHs` do not change the
-843-byte/737-difference frontier. A bound-sprite alias trial gives 720
-differences but remains private. Traced/ordinary links reproduce all 12,460
-text bytes identically. Evidence and controls:
+Two previously unmapped existing-texture uploads now have complete source:
+252-byte `UpdateAnimationTextureData` at 0x453B50 and 319-byte
+`UpdateAnimationTextureRegion` at 0x453C50. Their isolated cold family recovers
+all native private arguments. Complete eight-field frontiers are 251/252
+bytes, 124 differences, and 319/319 bytes, 33 differences. Next: the first
+owner's embedded-header LEA/register choice and the second's 0x40 versus
+0x38 frame/local slots. Its stack trace has only four-byte-aligned colors,
+56 payload bytes. [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#existing-texture-uploads-at-0x453b50-and-0x453c50)
+records source, reviews, cold evidence and controls. No exact credit added.
+
+Popup draw's alignment flags are now traced upstream to
+`CgNewDoubleAlignDecision`: its own bit 0x80000 and renderer-propagated
+0x100000. Four `_frnd` calls still differ from native inline FRNDINT; VC9
+rejects an `_frnd` intrinsic declaration. See
 [SMOLL_SCORE](SMOLL_SCORE.md#draw-alignment-is-imposed-during-final-frame-initialization).
+The 729-byte HUD destructor was cold-refreshed and remains nonexact;
+unregister/operation/deletion controls stay private.
 
 Read [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md), [ORACLES](ORACLES.md)
 and [SHARED_TOOLS](SHARED_TOOLS.md). Inspect Git status/diff and verify target

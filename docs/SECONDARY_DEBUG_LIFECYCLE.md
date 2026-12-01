@@ -598,3 +598,14 @@ an older 725-byte / 192-instruction trial but remains nonexact. The tracked
 source currently retains `UnregisterHudChain` and there are no pending dirty
 unregister edits. The dependent 150-byte factory and 28-byte global-destroy
 owners passed their separately selected cold replays in that earlier work.
+
+A fresh 2026-12-01 canonical cold build reproduces the maintained 725-byte
+owner; all 42 fields replay against the complete 729-byte target, leaving
+649 differing positions. Direct Ghidra review confirms the full contiguous
+extent, no foreign interior entries and seven following INT3 bytes. Reading
+the chain manager separately for each unregister produces 741 bytes, 44 fields
+and 635 differences. Moving that read inside the helper or expanding the three
+blocks gives the same measurements. Operation-pointer references, a real
+operation pair, declaration order and deletion-bitfield controls do not improve
+that form. The public source is unchanged. Evidence:
+`.analysis/hud-destructor-{complete-review,frontier-cold,baseline-replay,unregister-trials,operation-lifetime-trials,delete-bitfield-trials}-20261201.*`.

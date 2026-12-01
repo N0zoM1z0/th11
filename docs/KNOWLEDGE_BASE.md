@@ -3020,6 +3020,28 @@ but retain the frame, so the shared source remains unchanged. Evidence and
 the other rejected controls are in
 [SMOLL_SCORE](SMOLL_SCORE.md#draw-alignment-is-imposed-during-final-frame-initialization).
 
+The upstream writes are in `CgNewDoubleAlignDecision`, not its later final
+pass: popup draw receives node bit 0x80000, then renderer analysis propagates
+0x100000 to that caller. The successful 12,460-byte control is
+`.analysis/compiler-vc9/popup-new-graph-20261201.txt`. VC9 rejects an `_frnd`
+intrinsic declaration with C4163; four actual CRT calls still distinguish
+the renderer source from native inline FRNDINT.
+
+## Two existing-surface texture upload owners (2026-12-01)
+
+Japanese TH11 0x453B50/0x453C50 update existing D3D level-zero surfaces,
+then run transparent-pixel cleanup and publish destination bytes per pixel.
+Their complete 252/319-byte owners have no incoming target references.
+Natural C++ with real pixel support recovers all native private arguments
+under VC9 RTM `/O2 /Ob1 /Gy /MT /GL`; complete eight-field comparisons remain
+251/252 bytes with 124 differences and 319/319 bytes with 33 differences.
+The region's encoded branch uses surface height as destination bottom;
+only the embedded branch adds the vertical offset to its header height.
+Preserve that distinction. Its six stack colors have 56 payload bytes and
+only four-byte alignment, despite the source frame being eight bytes larger.
+Evidence and rejected controls:
+[ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#existing-texture-uploads-at-0x453b50-and-0x453c50).
+
 ## A file receiver fixes the positioned draw factories' hidden-result slots
 
 For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1 /EHsc /GL`, the ordinary
