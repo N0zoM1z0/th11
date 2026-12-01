@@ -8,10 +8,10 @@ part of the reconstruction, not a closed native game build.
 | --- | --- | ---: | --- |
 | StageEmbeddedVmDestructor | 0x00402170..0x00402191, 34 bytes | 34 | canonical linked-PE exact |
 | StageEmbeddedVmConstructor | 0x00402270..0x004022D4, 101 bytes | 101 | canonical linked-PE exact |
-| StageResourceConstructor | 0x004023F0..0x004024A3, 180 bytes | 180 | diagnostic address-field match; EH owner remains open |
+| StageResourceConstructor | 0x004023F0..0x004024A3, 180 bytes | 180 | canonical linked-PE exact |
 | InitializeStageResource | 0x004024C0..0x00402735, 630 bytes | 630 | canonical linked-PE exact |
 | StageResourceDestructor | 0x00402740..0x0040299A, 603 bytes | 597 | non-exact; EH owner also open |
-| CreateStageResource | 0x004029C0..0x00402A5E, 159 bytes | 159 | diagnostic address-field match; EH owner remains open |
+| CreateStageResource | 0x004029C0..0x00402A5E, 159 bytes | 159 | canonical linked-PE exact |
 | StageUpdateCallback | 0x00403900..0x00403906, 7 bytes | 10 | Natural C++ forwarding; non-exact |
 | StageDrawCallback | 0x00403910..0x00403916, 7 bytes | 7 | canonical linked-PE exact |
 | StageOverlayCallback | 0x00403920..0x00403926, 7 bytes | 7 | canonical linked-PE exact |
@@ -98,9 +98,9 @@ exception bytes or fabricated ABI are embedded. The source destructor remains
 CreateStageResource allocates/constructs a stage, invokes initialization, and
 destroys/deletes it on initialization failure. Native null allocation still
 reaches initialization and faults; the source adds no early-null return.
-The180-byte constructor and159-byte factory have diagnostic zero differences
-after address-field masking, but their EH handlers/funclets and ownership are
-outside the current exact acceptance lane. They are not canonical exact units.
+The 180-byte constructor and 159-byte factory now have complete public-owner
+proofs, including authenticated owner-named EH address fields. Separate
+handler code remains outside those proofs.
 
 ## Strict exact proofs
 
@@ -124,8 +124,33 @@ owner. The non-exact natural C++ update callback can be rebuilt separately
 with `scripts/repo-python scripts/build-match-unit.py --unit stage-update-callback`.
 Earlier45 exact contexts were unchanged and were not replayed.
 
-Constructor/destructor/factory EH and specialized-owner gaps remain open.
+The 603-byte destructor remains nonexact; constructor and factory public
+owners now have strict EH-field proofs.
 The older loader contexts remain non-exact:297/434/131 source bytes. The new
 lifecycle context's loader has297 bytes/25 diagnostic differences, compared
 with297/17 in the earlier family. Keep those contexts distinct when pursuing
 byte equality; broad runtime/fault matrices are not checkpoint requirements.
+
+
+## Complete constructor with the real member-array lifetime
+
+`StageResourceConstructor` at 0x4023F0 matches all **180 bytes,
+48 instructions and nine address fields**. The unchanged natural constructor
+already emits the target's timer flags, eight- and three-element VM arrays,
+whole-object clear and flag write. Its earlier masked match can now be
+replaced by complete cold replay with the supported owner-named EH field.
+The new `stage-resource-constructor` unit uses an isolated
+`StageResourceConstructor` output and the existing lifecycle context/profile.
+
+Independent original-PE review covers all instructions, internal branches,
+RET4 and twelve following CC bytes. The VM constructor/destructor callbacks
+at 0x402270/0x402170 and the two real EH vector-constructor calls to 0x45FF91
+are reviewed address fields. The MAP Static symbol authenticates the owner
+handler at 0x48A49B; PE/MAP/PDB identity, the complete public primary-TU owner
+and all nine replayed fields agree with zero differences. No source or
+existing exact context changed.
+
+Evidence: `.analysis/stage-lifetime-eh-complete-review-20261201.txt`,
+`.analysis/stage-resource-constructor-independent-review-20261201.txt`,
+`.analysis/stage-resource-constructor-canonical-build-20261201.log` and
+`.analysis/stage-resource-constructor-strict-20261201.json`.

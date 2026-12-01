@@ -3343,3 +3343,15 @@ both differences. A value divisor produces reciprocal multiplication throughout;
 standard div is not an intrinsic in this toolchain. The complete target,
 actual-parent context, failed forms and cold strict proof are linked in
 [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#complete-checksum-through-caller-owned-quotientremainder-pairs).
+
+
+## The stage constructor retains real EH vector callbacks
+
+The unchanged stage constructor now has a complete VC9 RTM
+`/O2 /Ob1 /EHsc /GL` proof: 180 bytes, 48 instructions and nine fields.
+Preserve its two actual VM arrays and member lifetimes before the whole-object
+clear. Their constructor/destructor callback addresses and both calls to the
+EH vector iterator at 0x45FF91 are executable inputs; masking those fields
+was insufficient. The owner-named handler field is now authenticated without
+claiming separate handler-code equality. See the
+[constructor proof](STAGE_LIFECYCLE.md#complete-constructor-with-the-real-member-array-lifetime).

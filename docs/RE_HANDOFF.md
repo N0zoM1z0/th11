@@ -2,6 +2,7 @@
 
 ## Resume
 
+The 180-byte stage constructor also has a complete nine-field cold proof.
 The complete 475-byte ASCII destructor is now exact in an isolated real-document
 callee context. The complete 368-byte time settlement joins the exact 624-byte updater
 and 370-byte HUD draw. Earlier checkpoints: updater `907a620`, draw `0758f0c`,
@@ -23,6 +24,13 @@ Keep this game's prefix, project and caches isolated. Commit with
 Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
 ## Latest accepted owners
+
+`StageResourceConstructor` at 0x4023F0 matches 180 bytes, 48 instructions and
+nine fields. Its unchanged member arrays and constructor body retain the
+real VM constructor/destructor callbacks and both EH vector-iterator calls.
+Only its new isolated family was cold-built. Proof:
+`.analysis/stage-resource-constructor-strict-20261201.json`; evidence:
+[STAGE_LIFECYCLE](STAGE_LIFECYCLE.md#complete-constructor-with-the-real-member-array-lifetime).
 
 `AsciiManagerDestructor` at 0x401210 matches 475 bytes, 117 instructions and
 all 40 fields. Adding real `AnimationDocumentDestructor.cpp` removes the two
