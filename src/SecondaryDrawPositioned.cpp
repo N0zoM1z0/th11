@@ -1,12 +1,13 @@
-#include "SecondaryEmitterAnimation.hpp"
+#include "SecondaryDrawPositioned.hpp"
 #include "MainRuntime.hpp"
 #include "Camera.hpp"
 
 // 00455E60..00455EF6: copy XYZ and append to the secondary draw chain.
 // This preserves the supplied position through direct BindAnimationScript.
-AnimationVmId __stdcall CreatePositionedSecondaryDrawAnimationVmId(
-    AnimationFileView *file, const CameraVector *position, int script)
+AnimationVmId SecondaryDrawFileView::CreatePositionedSecondaryDrawAnimationVmId(
+    const CameraVector *position, int script)
 {
+    AnimationFileView *file = this;
     if (g_MainRuntime.flags & 0x8000)
     {
         EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
@@ -29,9 +30,10 @@ AnimationVmId __stdcall CreatePositionedSecondaryDrawAnimationVmId(
 
 // 00455F00..00455FA6: translate X by double 32+192 and Y by double 16
 // before direct binding; unlike the front-draw factories this APPENDS.
-AnimationVmId __stdcall CreateOffsetSecondaryDrawAnimationVmId(
-    AnimationFileView *file, const CameraVector *position, int script)
+AnimationVmId SecondaryDrawFileView::CreateOffsetSecondaryDrawAnimationVmId(
+    const CameraVector *position, int script)
 {
+    AnimationFileView *file = this;
     if (g_MainRuntime.flags & 0x8000)
     {
         EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
@@ -52,4 +54,18 @@ AnimationVmId __stdcall CreateOffsetSecondaryDrawAnimationVmId(
         --g_MainRuntime.criticalDepth[9];
     }
     return id;
+}
+
+AnimationVmId __stdcall CreatePositionedSecondaryDrawAnimationVmId(
+    AnimationFileView *file, const CameraVector *position, int script)
+{
+    return reinterpret_cast<SecondaryDrawFileView *>(file)->CreatePositionedSecondaryDrawAnimationVmId(
+        position, script);
+}
+
+AnimationVmId __stdcall CreateOffsetSecondaryDrawAnimationVmId(
+    AnimationFileView *file, const CameraVector *position, int script)
+{
+    return reinterpret_cast<SecondaryDrawFileView *>(file)->CreateOffsetSecondaryDrawAnimationVmId(
+        position, script);
 }

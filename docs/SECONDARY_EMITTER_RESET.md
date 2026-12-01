@@ -93,8 +93,8 @@ menu. The secondary append publisher at4557E0 is now strict exact at123/123
 bytes. Its private ABI is EBX=VM node and EAX=hidden result slot; it has no
 stack arguments. The explicit-layer append factory at455DF0 is112/112 exact.
 The primary prepend publisher at455760 and secondary prepend publisher at455860
-remain open at111/118 and116/118 respectively. The remaining positioned
-factories are source-present but non-exact; no fake register signatures,
+remain open at111/118 and116/118 respectively. The primary-list positioned
+factories at 455A70/455C30/455CD0 remain source-present but non-exact; no fake register signatures,
 barriers or padding are used.
 
 Each factory's eleven fields was reviewed independently: runtime flags base
@@ -106,10 +106,10 @@ and the existing four-byte AnimationVmId preserve the hidden-result ABI.
 
 All thirteen origins remain **indeterminate**. Useful renderer/gameplay roles,
 common lock scaffolding and sibling similarity do not establish original
-class/header/library versus game authorship. Six of the thirteen reviewed
+class/header/library versus game authorship. Eight of the thirteen reviewed
 factory/publisher owners are now canonical exact (4557E0, 455BC0, 455D80,
-455DF0, 455FB0 and 456020); the other seven remain source-only/non-exact
-(455760, 455860, 455A70, 455C30, 455CD0, 455E60 and 455F00). Six new
+455DF0, 455E60, 455F00, 455FB0 and 456020); five remain source-only/non-exact
+(455760, 455860, 455A70, 455C30 and 455CD0). Six new
 mappings cover2997 target bytes; source presence is separate from exactness.
 
 ## Proof and remaining work
@@ -233,19 +233,14 @@ owner at 4557E0. The offset version preserves distinct double `+32`, `+192`
 and `+16` additions with native float stores; it is not a reassociated
 `+224` float operation.
 
-Under a real `AnimationVm.cpp` script binder and the real
-`SecondaryEmitterAnimation.cpp` publisher, the complete scoped VC9 `/GL`
-contributions match native extents and instruction totals exactly:
-**151/151 bytes, 39/39 instructions** and **167/167 bytes, 41/41
-instructions**, each with five calls. Only **two nonfield bytes per owner**
-remain different, at +0x0E and +0x5A / +0x6C. These are the original
-hidden-result/file pointer stack-slot order; three dynamic result consumer
-variants (conditional, stored-output and sequential) retain the same gap.
-Because this is an original private ABI question, we do not swap source
-parameters or misdeclare a convention to force equality. Both remain
-**source-only, non-exact**. Private scoped evidence:
-`.analysis/probe-secondary-draw-positioned-20261112.py` and
-`.analysis/try-draw-positioned-consumers-20261112.py`.
+The initial free-function source matched both complete extents and
+instruction totals but reversed the file and hidden-result stack slots.
+Its two differing bytes were +0x0E/+0x5A for the 151-byte owner and
++0x0E/+0x6C for the 167-byte owner. Conditional, stored-output and sequential
+result consumers retained the same gap. That baseline repeats with current
+sources in `.analysis/secondary-draw-positioned-member-trial-20261201.log`.
+The file-member finding below identifies the source interface that removes
+those differences.
 
 The neighboring `CreateDefaultSecondaryDrawAnimationVmId` at 455D80
 (previously source-present in `PauseContinueMenuSupport.cpp`) is now
@@ -279,3 +274,31 @@ independently accepted 105/112-byte front factories stayed zero-difference
 through every experiment; no established canonical source was replaced.
 Private script and evidence:
 `.analysis/try-front-publisher-counter-20261112.py` and its log.
+
+## File-owned positioned factories recover the native stack order
+
+The file is now the receiver of both routines in
+`SecondaryDrawPositioned.{hpp,cpp}`. Native keeps position in EAX, with file,
+hidden result and script in successive stack slots; the ordinary C++ member
+interface reproduces that arrangement under VC9 RTM `/O2 /Ob1 /EHsc /GL`.
+The old free APIs forward to the members. The probe supplies variable file,
+position and script values and consumes both results.
+
+Complete canonical cold replay reproduces all 151 and 167 bytes, including
+all five calls in each owner. They replay 11 and 14 fields respectively:
+runtime flags, critical section 9, depth byte 9, Enter/Leave IAT, allocator,
+direct script binding and secondary append publisher. The offset form also
+binds the double constants 32, 192 and 16; their additions remain ordered.
+Independent target checks are
+`.analysis/secondary-draw-positioned-members-field-review-20261201.txt`.
+Original nominal class and library/game origin remain indeterminate.
+
+Canonical units are `create-positioned-secondary-draw-animation-vm-id` and
+`create-offset-secondary-draw-animation-vm-id` in
+`build/match-linked/SecondaryDrawPositioned`. Their public primary-TU proofs
+are `.analysis/secondary-draw-positioned-{151,167}-strict-20261201.json`.
+The two new units and six existing consumers pass all eight comparisons in
+six cold contexts (1,161 seconds):
+`.analysis/secondary-draw-positioned-members-affected-cold-20261201.log`.
+Reproduce only the affected scope with
+`scripts/repo-python scripts/replay-exact-units.py --file src/SecondaryDrawPositioned.cpp --keep-going`.

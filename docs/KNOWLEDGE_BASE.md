@@ -2905,3 +2905,19 @@ call-setup instructions under VC9 RTM `/O2 /Ob1 /EHsc /GL`. The complete
 caller is 843/845 bytes and still needs its aligned-frame and register gaps
 resolved. All 22 fields replay, and all four related exact runtime units
 pass cold replay. See [SMOLL_SCORE](SMOLL_SCORE.md#popup-draw-calls-the-renderer-body-directly).
+
+## A file receiver fixes the positioned draw factories' hidden-result slots
+
+For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1 /EHsc /GL`, the ordinary
+free-function interface reproduces 151/167-byte factory bodies but swaps two
+file/result stack selectors in each. Making the file the receiver of a normal
+C++ member preserves position in EAX and places file, hidden result and script
+in the native stack order. All bytes and all 11/14 fields pass the complete
+canonical cold-linked comparison. No explicit register convention or reordered
+argument list is needed. Original file-class identity remains indeterminate.
+
+`SecondaryDrawPositioned.hpp` supplies a view derived from the existing file
+layout, with the old free APIs forwarding to the members. The probe keeps all
+three inputs variable and consumes both returned IDs. Complete target field
+review and the affected canonical replay are linked in
+[SECONDARY_EMITTER_RESET](SECONDARY_EMITTER_RESET.md#file-owned-positioned-factories-recover-the-native-stack-order).

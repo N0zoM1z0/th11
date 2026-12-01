@@ -41,9 +41,12 @@ Evidence:
 
 The next useful work is to resolve:
 
-1. Item pointer EBX versus native EDI, with different saved pointer/stack slots.
+1. The linked emitter reset receives the player in EDI rather than native
+   EBX, constraining the item pointer's allocation. Adding its two real VM
+   factories changes both complete owners but does not fix that allocation.
 2. Script binding's ECX script argument versus native EBX. The linked binder
-   is 197/204 bytes and the VM execution call also has a different convention.
+   is 197/204 bytes and VM execution still uses its private EBX input rather
+   than native's stack argument.
 3. Floating spills and the final `ConvertItemsToDrops` call convention.
 
 The maintained vector bounds reproduce native's twelve-byte bounds spacing
@@ -75,12 +78,22 @@ adding this separate source did not change their executable inputs.
 
 ## Dependency and completed nearby work
 
+The positioned secondary append factories at 0x455E60/0x455F00 now match
+all 151/167 bytes and 11/14 fields. Moving their implementations onto the file
+receiver recovers the native file/hidden-result stack order; the old free
+APIs forward to the members. Both new units and six existing consumers pass
+eight comparisons in six cold contexts. See
+[SECONDARY_EMITTER_RESET](SECONDARY_EMITTER_RESET.md#file-owned-positioned-factories-recover-the-native-stack-order).
+
 The formerly unmapped `ActivateSecondaryPlayerDrop` at 0x424590 is now exact
-across all 67 bytes and three fields. `src/ItemActivation.cpp` naturally
+across all 67 bytes and three fields. Reuse trials still leave the larger
+updater nonexact; the local-inline, independent-call, emitter-factory and
+game-state address experiments are recorded in [ITEM](ITEM.md#activation-reuse-and-emitter-dependency-trials).
+`src/ItemActivation.cpp` naturally
 recovers EAX-item and the binder's EBX-script/EDI-file/EAX-VM sequence using
 the existing VM TU and a generic caller. Direct review and strict cold proof
-are linked in [ITEM](ITEM.md#standalone-item-activation). Use it as the next
-source reference for the updater's delayed-activation block.
+are linked in [ITEM](ITEM.md#standalone-item-activation). Its narrow-context
+ABI supplies a useful reference while the linked callees remain nonexact.
 
 `SecondaryDialogueClearValue` at 0x41F510 is mapped to its existing definition
 in `SecondaryDialogue.cpp`. Its separate `secondary-dialogue-clear-value`
@@ -118,10 +131,10 @@ quoting its measurements. Prioritize complete functions, including substantial
 owners, and their exact byte gaps.
 
 All configured build families, useful analysis sources/logs, target, toolchain,
-Wine prefix and Ghidra project are retained. Two unconfigured caches remain
-for useful follow-up: `build/probe-ltcg/ItemUpdateInlinedMotion` (the verified
-support-object base for private incremental trials) and
-`build/probe-ltcg/HintRecordAllocation-frame-callee-scalar-mode`.
+Wine prefix and Ghidra project are retained. Use the current
+`build/match-linked/ItemUpdate` receipt for new incremental trials. Historical
+trial caches retain their original source epochs; older private receipts may
+need rebuilding before reuse.
 Other obsolete experiment binaries were removed; their sources, recipes and
 findings remain. Old full-manifest backups are compressed in a private archive.
 See [ARTIFACTS](ARTIFACTS.md) for the cleanup inventory and extraction command.
