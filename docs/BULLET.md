@@ -244,12 +244,11 @@ vector tween at record +0x8C0, subtracts the previous position, derives heading
 from nontrivial XY velocity and always zeros Z velocity. Expiry restores the
 saved position and speed from pattern nine.
 
-Three complete primary-TU frontiers remain:
+Two complete primary-TU frontiers remain:
 
 | Owner | Candidate / target bytes | Fields | Differences |
 | --- | ---: | ---: | ---: |
 | Initial speed 0x40A280 | 121 / 120 | 5 | 119 |
-| Angular acceleration 0x40A420 | 161 / 159 | 6 | 78 |
 | Velocity tween 0x40AC60 | 370 / 352 | 5 | 354 |
 
 Initial speed needs the polar callee's register-preservation information;
@@ -257,9 +256,8 @@ native keeps the record in EDX, while the candidate saves it in ESI.
 Velocity tween retains extra return copying, frame and saved-register gaps.
 Its current frame is unaligned again after removing the acceleration's explicit
 alignment annotation; the later rounded-result section explains the exact
-acceleration form. Angular acceleration caches the angle
-across the speed update where native stores and reloads it. The initial speed
-boost must round `5 - fraction * 5 * 0.0625` to float before adding base speed.
+acceleration form. Angular acceleration is now exact through a stored-angle
+read, as described below. The initial speed boost must round `5 - fraction * 5 * 0.0625` to float before adding base speed.
 
 Direct Ghidra evidence is
 `.analysis/bullet-motion-patterns-complete-review-20261201.txt`. Independent
@@ -804,3 +802,38 @@ Logs are `.analysis/bullet-tween-{value-addition,four-byte,hermite-value,scalar-
 and `.analysis/bullet-tween-{typed-local-value-return,typed-previous-value-return,typed-state-value-return,sampled-control-value-return,coefficients-value}-trial-20261201.log`.
 The next unresolved question is which value/temporary semantics preserve both
 mode 17's operand choice and the native Hermite schedule in one complete owner.
+
+## Exact angular acceleration through a stored-angle read
+
+`UpdateBulletAngularAcceleration` at 0x40A420..0x40A4BE matches all 159 bytes
+and six fields under the pinned VC9 RTM `/O2 /Ob1 /EHsc /GL` family. Native
+writes the float result of `AddAngles` to record +0x458 before updating speed,
+then reloads the angle for the polar setter. The ordinary inline velocity
+helper retained the angle across that update, producing 161 bytes. A local
+const volatile reference to the stored angle preserves both operations and
+closes the complete owner without changing the shared helper.
+
+The prior direct Ghidra and independent PE boundary review covers all 39
+instructions, both returns, no owned data and no foreign interior entry.
+The six independent target fields are in
+`.analysis/bullet-angular-acceleration-target-fields-20261201.txt`: timer calls
+at +32/+152 to 0x459270, time-scale reads at +50/+103 to 0x4A7948,
+`AddAngles` at +76 to 0x458E30 and the polar setter at +141 to 0x40B9D0.
+The private complete comparison is
+`.analysis/bullet-stored-angle-update-bullet-angular-acceleration-full-replay-20261201.json`.
+Strict acceptance is recorded in
+`.analysis/update-bullet-angular-acceleration-stored-strict-20261201.json`.
+All 12 affected exact units passed four cold contexts in 139 seconds:
+`.analysis/bullet-angular-stored-canonical-cold-20261201.log`.
+
+Further paired value-return experiments preserve the earlier tween gap.
+An in-place control2 update shrinks the complete callee to 859/883 bytes.
+Class-valued previous locals in both incremental branches yield 887/883 bytes;
+a class previous only in mode 7 retains the four original differences. A class
+copy of control2 yields 907/883 bytes. Removing the previous-Y volatile view
+from the typed-previous experiment retains its 887-byte Hermite gap; removing
+the control volatile view also changes the first incremental add and ordinary
+interpolation. These are complete owner comparisons, with no source adoption.
+Sources and reports are under
+`.analysis/bullet-tween-{inplace-value-trial,value-locals-trials,value-observation-trials}-20261201.{py,log}`
+and their per-case full-replay JSON files.

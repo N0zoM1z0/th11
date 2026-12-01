@@ -3209,3 +3209,14 @@ A class-typed previous value fixes the entire mode 17 branch but changes Hermite
 scheduling, yielding 887 bytes; it cannot be combined with the other form's tail
 to claim a match. Full paired source epochs and useful rejected forms are in
 [BULLET](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes).
+
+## Reloading the stored heading closes bullet angular acceleration
+
+For Japanese TH11's 159-byte owner at 0x40A420, VC9 RTM
+`/O2 /Ob1 /EHsc /GL` otherwise retains the `AddAngles` result across the
+scalar-speed update. Reading record +0x458 through a local const volatile
+float reference forces the native float writeback followed by its later
+reload. The complete public primary-TU contribution and all six fields then
+agree. The shared velocity helper remains unchanged. Target fields and the
+affected cold comparison are linked in
+[BULLET](BULLET.md#exact-angular-acceleration-through-a-stored-angle-read).

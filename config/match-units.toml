@@ -17550,7 +17550,6 @@ linkages = [
 ]
 
 [units.update-bullet-angular-acceleration]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletMotionPatterns.cpp"
 inputs = []
@@ -17564,6 +17563,12 @@ symbol = "?UpdateBulletAngularAcceleration@@YGHPAUBulletUpdateRecordView@@@Z"
 target_address = 0x0040A420
 size = 159
 linkages = [
+  { offset = 32, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x459270 },
+  { offset = 50, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4a7948 },
+  { offset = 76, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x458e30 },
+  { offset = 103, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4a7948 },
+  { offset = 141, type = "REL32", symbol = "?SetPolar@BulletPolarVector@@QAEXMM@Z", target = 0x40b9d0 },
+  { offset = 152, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x459270 },
 ]
 
 [units.update-bullet-repeated-relative-turn]

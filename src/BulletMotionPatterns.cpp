@@ -103,7 +103,8 @@ int __stdcall UpdateBulletAngularAcceleration(BulletUpdateRecordView *self)
     }
     self->angle = AddAngles(self->angle, Motion(self, 2).angle * g_AnimationTimeScale);
     self->speed += Motion(self, 2).speed * g_AnimationTimeScale;
-    SetBulletVelocity(self, self->speed);
+    const volatile float &storedAngle = self->angle;
+    reinterpret_cast<BulletPolarVector *>(&self->velocity)->SetPolar(storedAngle, self->speed);
     return AdvanceStageTimer(&Motion(self, 2).timer);
 }
 

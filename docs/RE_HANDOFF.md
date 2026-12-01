@@ -20,7 +20,15 @@ No compiler or Ghidra job is running.
 
 ## Current work: the vector-value return boundary
 
-Canonical source is unchanged after the exact 274-byte acceleration checkpoint.
+Canonical motion source now also reproduces the complete 159-byte angular
+acceleration owner with six fields. A local const volatile angle reference
+preserves native float writeback/reload; the shared velocity helper is unchanged.
+All 12 affected exact units passed four cold contexts in 139 seconds:
+`.analysis/bullet-angular-stored-canonical-cold-20261201.log`.
+Strict new-owner proof:
+`.analysis/update-bullet-angular-acceleration-stored-strict-20261201.json`.
+
+The exact 274-byte acceleration checkpoint remains intact.
 `UpdateBulletAcceleration` matches all six fields using stored-velocity reads and
 an ordinary volatile float work value. Its proof is
 `.analysis/update-bullet-acceleration-rounded-strict-20261201.json`;
@@ -65,7 +73,10 @@ and [paired boundaries](BULLET.md#paired-value-return-boundaries-and-the-remaini
 A direct StageScript.hpp return-interface edit reaches 404 exact units / 180 output
 families; the isolated conversion bridge avoids that edit in the experiment.
 Private scope plan: `.analysis/bullet-value-interface-affected-plan-20261201.txt`.
-Original nominal class, qualifiers and TU remain unknown.
+Original nominal class, qualifiers and TU remain unknown. Later in-place,
+consistent previous-value locals and reduced volatile-view experiments also
+retain or enlarge the gap; see
+[BULLET](BULLET.md#exact-angular-acceleration-through-a-stored-angle-read).
 
 ## Other complete bullet frontiers
 
@@ -82,10 +93,10 @@ float-division RNG trials failed. The polar setter at 0x40B9D0 still lacks a nat
 FSINCOS reconstruction. Useful exact motion, bounce/wrap, viewport, callbacks,
 sprite transform, weighted proximity and VM/vector leaves are also in BULLET.
 
-Three motion owners remain nonexact in the maintained source: initial speed
-121/120 bytes/five fields/119 differences, angular acceleration 161/159/six/78,
-velocity tween 370/352/five/354. Current complete reports use
-`.analysis/bullet-{initial-speed,angular-acceleration,tween}-rounded-source-full-replay-20261201.json`.
+Two motion owners remain nonexact in the maintained source: initial speed
+121/120 bytes/five fields/119 differences and velocity tween 370/352/five/354.
+Their last complete reports use
+`.analysis/bullet-{initial-speed,tween}-rounded-source-full-replay-20261201.json`.
 Other command/update/spawn measurements in older reports retain their source
 epochs; rebuild the relevant frontier before treating them as current.
 
