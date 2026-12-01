@@ -1054,3 +1054,11 @@ LookupHintValueName,0x00421BA0,function
 LoadHints,0x00421BD0,function
 HintTextRecord::HintTextRecord,0x00420E50,function
 HintRecordLink::Append,0x0040EA30,function
+FindHintLastCharacter,0x00423070,function
+ReadHintFloatPairTweenFrame,0x00423080,function
+ReadHintVmAlphaTweenDuration,0x00423090,function
+SetHintFloatPairTweenDuration,0x004230A0,function
+SetHintFloatPairTweenMode,0x004230B0,function
+SetHintFloatPairTweenInitial,0x004230C0,function
+SetHintFloatPairTweenTarget,0x004230D0,function
+ResetHintFloatPairTweenTime,0x004230E0,function

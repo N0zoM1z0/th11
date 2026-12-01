@@ -2636,3 +2636,18 @@ value or common selection-state root emits233/71; a reference position does
 not fix the register. The public shared allocation source remains unchanged.
 See [SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md#complete-death-effect-caller-chain)
 for the bounded contexts, complete comparison and remaining work.
+
+
+## Hint-adjacent tween helpers reuse the physical timer and pair layout
+
+The eight inventory gaps at 0x423070..0x423113 now reproduce 99 bytes in
+`HintTweenHelpers.cpp` with VC9 RTM `/GL`. They include the cdecl `strrchr`
+tail wrapper, current-frame/alpha-duration reads, duration/mode setters,
+two pair copies and a lazy timer reset. Existing `StageTimerView::SetFrame(-1)`
+reproduces the complete 52-byte reset, including its initialization stores and
+later overwrite. Value-first duration parameters retain EAX object/ECX value;
+owner-first mode parameters retain ECX object/EAX value. Their two fields bind
+`strrchr` and `g_AnimationTimeScale`. All eight have reviewed complete extents,
+no observed incoming references, and one independent cold context; shared
+animation types are unchanged. See [HINT_TWEEN_HELPERS](HINT_TWEEN_HELPERS.md).
+The original class/template owner is unknown.

@@ -23,6 +23,9 @@ The five text parsing/lookup helpers are also exact (519 bytes/twelve fields); s
 [HINT_PARSING](HINT_PARSING.md).
 `LoadHints` is now exact across all 2,002 bytes/72 fields, together with record
 construction/list append (60/50 bytes); see [HINT_LOADING](HINT_LOADING.md).
+Eight unreferenced string/tween helpers at 0x423070..0x423113 are exact too
+(99 bytes/two fields), using existing physical views; see
+[HINT_TWEEN_HELPERS](HINT_TWEEN_HELPERS.md).
 Lifetime source and its two larger frontiers are in
 [HINT_LIFETIME](HINT_LIFETIME.md).
 

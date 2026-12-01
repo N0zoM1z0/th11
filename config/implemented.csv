@@ -1053,3 +1053,11 @@ LookupHintValueName
 LoadHints
 HintTextRecord::HintTextRecord
 HintRecordLink::Append
+FindHintLastCharacter
+ReadHintFloatPairTweenFrame
+ReadHintVmAlphaTweenDuration
+SetHintFloatPairTweenDuration
+SetHintFloatPairTweenMode
+SetHintFloatPairTweenInitial
+SetHintFloatPairTweenTarget
+ResetHintFloatPairTweenTime

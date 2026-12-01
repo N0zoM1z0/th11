@@ -147,7 +147,10 @@ frame through `g_SecondaryHostSelectionState` gives the same result, including
 with the real frame getter: VC9 reuses the first selection read. Keeping the
 existing scalar mode access and the getter's subobject access prevents this
 merge in the probe. A private position-reference signature also gives233/71
-and retains EDI. These controls use two/three-TU contexts; the real frame
+and retains EDI. A manager-member allocation form also gives229/67 with the
+same position/store differences; see the private
+`.analysis/hint-record-allocation-frame-callee-member-unit-20261201.json` and
+its diagnostic build. These controls use two/three-TU contexts; the real frame
 getter itself keeps its20-byte form. Original global declarations remain
 unknown. Next work is the allocator's field-store scheduling and private
 position interface, not another frame-value local or reference conversion.

@@ -286,8 +286,16 @@ Private allocation controls at0x422560 now reach229/229 bytes and67/67
 instructions through the real timeline getter (`/Ob2` support TU). Nine fields
 replay;32 differences remain in EDI/EBX position and+64/+68 store order.
 Shared public `SecondaryDeathEffect.cpp` is unchanged; local-frame/common-root
-and reference-parameter controls failed. Evidence and next work are in
+and reference-parameter controls failed. A manager-member allocator gives
+the same229/67 forms and remaining register/store differences. Evidence and
+next work are in
 [SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md#complete-death-effect-caller-chain).
+
+`HintTweenHelpers.cpp` adds eight exact inventory gaps (99 bytes/two fields):
+string tail wrapper, tween frame/alpha duration reads, duration/mode writes,
+pair copies and lazy timer reset. Only their one small eight-unit context
+needs replay; shared animation headers are unchanged. Original owner types
+remain unknown. See [HINT_TWEEN_HELPERS](HINT_TWEEN_HELPERS.md).
 
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block
