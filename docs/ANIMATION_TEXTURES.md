@@ -194,3 +194,43 @@ Evidence: `.analysis/texture-create-{453b50,453c50}-review-20261201.txt`,
 `.analysis/animation-texture-upload-canonical-cold-20261201.log`,
 `.analysis/animation-texture-upload-{data,region}-canonical-full-replay-20261201.json`
 and `.analysis/compiler-vc9/texture-upload-stack-20261201.txt`.
+
+## Missing-entry file loader is complete linked exact
+
+`LoadAnimationTextureFile` at 0x453A60..0x453B4C was absent from the initial
+function inventory. Direct Ghidra explicit-span review and independent PE
+decoding establish its complete 237 bytes, 76 instructions, internal branches,
+shared RET8 and three following INT3 bytes. There are no owned tables or
+foreign interior references; Ghidra entry references and raw entry-address
+pointers are absent. The new ledger row retains indeterminate origin.
+
+The source copies the requested filename into a `MAX_PATH` buffer using
+`sprintf("%s")`, then calls the real resource loader in disk mode. It creates
+a managed texture with the supplied color key, frees the source on creation
+failure, and otherwise clears texture flag 1, fixes transparent pixels,
+publishes bytes per pixel and retains the source pointer. The source byte
+count is published before D3DX creation. These paths include the original
+GS cookie prologue and shared cookie-check tail.
+
+The isolated VC9 RTM `/O2 /Ob1 /Gy /MT /GL` family includes real resource-loader
+and transparent-pixel bodies. Its ordinary caller supplies an independent
+resource filename, output cell and dynamic mode, retaining the resource
+loader's native EAX filename and two stack arguments. The new owner receives
+texture in ESI, format in ECX and filename/color key on the stack naturally.
+The first cold diagnostic matched, and the canonical cold family then passed
+the strict linked Oracle across all 237 bytes and all thirteen fields.
+No existing exact context includes the new source, header or probe.
+
+Fields cover the cookie/check, runtime flags/device, format and byte-width
+tables, the target `%s` string, sprintf, resource load, D3DX9_37 thunk at
+0x45FA0A, failure free and pixel cleanup. Proof:
+`.analysis/load-animation-texture-file-strict-20261201.json`; build:
+`.analysis/animation-texture-file-load-canonical-cold-20261201.log`.
+Reviews: `.analysis/texture-file-loader-453a60-span-review-20261201.txt` and
+`.analysis/animation-texture-file-load-independent-review-20261201.json`.
+
+Further upload controls remain private. Grouping surface and selected format
+gives a 317-byte region owner with 314 differences; genuine rectangle
+construction gives 328 bytes/293 differences. They do not resolve the
+319-byte owner's frame. Recipes:
+`.analysis/texture-upload-local-objects-trials-20261201.py` and its log.

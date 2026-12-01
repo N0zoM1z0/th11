@@ -2,11 +2,12 @@
 
 ## Resume
 
-The file-texture constructor now matches its complete 484-byte owner. A
-function-scope destination surface restores the native 0x4C frame; all ten
-units in seven related cold contexts passed, 716 seconds. The earlier 603-byte
-stage destructor, 180-byte constructor and 475-byte ASCII destructor proofs
-remain accepted.
+`LoadAnimationTextureFile` at 0x453A60 was missing from the initial inventory
+and now matches its complete 237-byte owner, 76 instructions and thirteen
+fields. Real resource/pixel support preserves its native ESI texture/ECX
+format and two stack inputs. Only its new isolated family required cold
+compilation. Proof: `.analysis/load-animation-texture-file-strict-20261201.json`;
+context and reviews: [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#missing-entry-file-loader-is-complete-linked-exact).
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending source
 edits, compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 

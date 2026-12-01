@@ -1034,6 +1034,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00453460,unknown,AnimationPixelHelpers,indeterminate,unknown,renderer-lifecycle-origin-2026-10-29
 0x00453490,unknown,AnimationPixelHelpers,indeterminate,unknown,renderer-lifecycle-origin-2026-10-29
 0x004534C0,unknown,AnimationTexture,indeterminate,unknown,animation-transparent-origin-20261028
+0x00453A60,unknown,AnimationTextureFileLoad,indeterminate,unknown,animation-texture-file-load-origin-20261201
 0x00453B50,unknown,AnimationTextureUpload,indeterminate,unknown,animation-texture-upload-origin-20261201
 0x00453C50,unknown,AnimationTextureUpload,indeterminate,unknown,animation-texture-upload-origin-20261201
 0x00453D90,authored_game,AnimationTexture,authored,high,animation-texture-origin-20261028

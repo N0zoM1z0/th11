@@ -3042,6 +3042,20 @@ only four-byte alignment, despite the source frame being eight bytes larger.
 Evidence and rejected controls:
 [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#existing-texture-uploads-at-0x453b50-and-0x453c50).
 
+## An omitted file-texture loader matches all 237 bytes (2026-12-01)
+
+The gap before 0x453B50 contains a complete owner at 0x453A60..0x453B4C,
+not padding. Its `MAX_PATH` sprintf buffer, disk-resource load, variable D3DX
+color key, failure free and success retention of source bytes reconstruct
+naturally under pinned VC9 RTM `/O2 /Ob1 /Gy /MT /GL`. Real resource/pixel
+support and a caller with an independent dynamic resource mode recover ESI
+texture/ECX format and two stack arguments. The fresh canonical public
+primary-TU contribution passes all thirteen fields and all 237 bytes.
+Direct Ghidra and independent 76-instruction review exclude the three trailing
+INT3 bytes. No incoming reference establishes its original nominal API or
+authorship. Proof and source context:
+[ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#missing-entry-file-loader-is-complete-linked-exact).
+
 ## A file receiver fixes the positioned draw factories' hidden-result slots
 
 For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1 /EHsc /GL`, the ordinary
