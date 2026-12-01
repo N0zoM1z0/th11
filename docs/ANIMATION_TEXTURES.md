@@ -181,14 +181,17 @@ The isolated VC9 RTM `/O2 /Ob1 /Gy /MT /GL` family includes real transparent-pix
 support and an ordinary caller with independent texture records and dynamic
 inputs. It recovers native ESI texture/EAX format in both owners, EDI data/EBX
 size/RET4 in the first, and EBX data/EDI offset/stack size and flag/RET8 in the
-second. Complete field replay gives 251/252 bytes with 124 differences and
-319/319 bytes with 33 differences respectively. Neither is exact.
+second. The data upload now matches all 252 bytes and eight fields after a
+fresh canonical cold family. The region upload remains 319/319 bytes with 33
+differences and no exact credit.
 
-The first gap is one shorter embedded-header address calculation and its
-ECX/EDX allocation. The second emits a 0x40 frame instead of 0x38; differences
+The data upload's former one-byte embedded-header address gap and ECX/EDX
+allocation are resolved by direct field access, described below. The region
+upload emits a 0x40 frame instead of 0x38; differences
 are local/argument slots and the source-rectangle zero-store order. Its compiler
 trace has six stack colors, eight four-byte-aligned elements and 56 payload
-bytes. Debugger and ordinary links reproduce all 2,258 text bytes identically.
+bytes. The earlier debugger and ordinary links reproduce all 2,258 text bytes
+identically.
 Field assignments, moved declarations, `/GS-` and member-owner controls retain
 these measurements. Those controls remain private.
 
@@ -197,6 +200,33 @@ Evidence: `.analysis/texture-create-{453b50,453c50}-review-20261201.txt`,
 `.analysis/animation-texture-upload-canonical-cold-20261201.log`,
 `.analysis/animation-texture-upload-{data,region}-canonical-full-replay-20261201.json`
 and `.analysis/compiler-vc9/texture-upload-stack-20261201.txt`.
+
+## Direct embedded-header fields close the 252-byte data upload
+
+`UpdateAnimationTextureData` at 0x453B50 is complete linked exact under the
+existing VC9 RTM `/O2 /Ob1 /Gy /MT /GL` family: 252 bytes, 79 instructions and
+all eight fields. The full owner ends in RET4 at 0x453C49..0x453C4B and is
+followed by four CC bytes. No extent or target binding changed.
+
+Read width/height/format through the inline `EmbeddedTextureHeader(data)`
+reference accessor at each use; form pixel data from the original byte base,
+chunk offset and 16-byte header size. Caching a header pointer leaves a
+251-byte body with 124 complete differences. Direct fields recover the native
+LEA and ECX/EDX allocation. Keeping or removing the chunk pointer both match;
+the maintained source keeps it for pixel addressing. The accessor preserves
+the direct-expression match while avoiding repeated casts. This follows the
+same useful control as the scene initializer's record-pointer gap.
+
+Only this source's isolated family needed cold compilation. Its unchanged
+region sibling still replays all eight fields with 33 differences; direct
+header fields in that sibling also retain the gap. Original upload API and
+source ownership remain indeterminate because neither entry has target
+callers. Evidence:
+`.analysis/texture-upload-direct-header-fields-20261201.log`,
+`.analysis/texture-upload-direct-header-accessor-20261201.log`,
+`.analysis/texture-upload-direct-fields-canonical-cold-20261201.log`,
+`.analysis/update-animation-texture-data-strict-20261201.json` and
+`.analysis/animation-texture-upload-after-direct-fields-region-full-replay-20261201.json`.
 
 ## Missing-entry file loader is complete linked exact
 
@@ -290,25 +320,25 @@ Evidence: `.analysis/compiler-vc9/texture-upload-frame-20261201.txt`,
 `.analysis/texture-function-order-trials-20261201.log` and
 `.analysis/texture-upload-call-count-trials-20261201.log`.
 
-After the pixel fixer's chain-clearing change, a fresh upload family retains
-251/252 bytes with 124 differences and 319/319 bytes with 33 differences.
+The pixel fixer's earlier chain-clearing change left 251/252 bytes with 124
+differences and 319/319 bytes with 33 differences.
 Signed chunk offsets, a header reference and `header + 1` pixel addressing
 leave both complete measurements unchanged. Evidence:
 `.analysis/animation-texture-upload-after-pixel-chain-{data,region}-full-replay-20261201.json`
 and `.analysis/texture-upload-header-types-20261201.log`.
 
-The complete packed-field pixel match also preserves both upload frontiers
-after a fresh cold family: 251/252 bytes with 124 differences and 319/319 bytes
-with 33 differences, all eight fields replayed in each. Current evidence:
+The later packed-field pixel match also retained both upload gaps after a
+fresh cold family: 251/252 bytes with 124 differences and 319/319 bytes with
+33 differences, all eight fields replayed in each. Historical evidence:
 `.analysis/animation-texture-upload-after-bitfields-{data,region}-full-replay-20261201.json`.
 
-Further type controls do not explain either gap. Grouped THTX dimensions,
+Earlier type controls do not explain either gap. Grouped THTX dimensions,
 full-width signed bitfields, LONG/POINT rectangle arrays, an eight-DWORD
 surface descriptor and their combination all retain the same complete
 measurements. Consistent source-and-caller APIs using opaque, mutable-byte,
 signed-byte or chunk-header data pointers also retain all native private
-arguments and the same 124/33 differences. Keep the maintained source;
-these equivalent views do not resolve the address choice or final frame
-padding. Recipes and full eight-field reports:
+arguments and the same 124/33 differences. Those equivalent views did not
+recover the data upload's address choice or the region's final frame padding.
+Recipes and full eight-field reports:
 `.analysis/texture-upload-{header-layouts,api-storage,data-api-types}-20261201.py`
 and the corresponding logs.

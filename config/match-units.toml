@@ -18439,7 +18439,6 @@ linkages = [
 ]
 
 [units.update-animation-texture-data]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationTextureUpload.cpp"
 inputs = ["src/AnimationTextureUpload.hpp"]

@@ -3062,8 +3062,16 @@ Japanese TH11 0x453B50/0x453C50 update existing D3D level-zero surfaces,
 then run transparent-pixel cleanup and publish destination bytes per pixel.
 Their complete 252/319-byte owners have no incoming target references.
 Natural C++ with real pixel support recovers all native private arguments
-under VC9 RTM `/O2 /Ob1 /Gy /MT /GL`; complete eight-field comparisons remain
-251/252 bytes with 124 differences and 319/319 bytes with 33 differences.
+under VC9 RTM `/O2 /Ob1 /Gy /MT /GL`. The data upload now matches all 252
+bytes, 79 instructions and eight fields. Read embedded width/height/format
+directly through the inline reference accessor; form pixel data from the byte
+base, chunk offset and header size. A cached header pointer instead produces
+251 bytes with 124 complete differences. Direct access restores the native
+LEA and ECX/EDX allocation. The isolated cold context passes in 46 seconds;
+proof: `.analysis/update-animation-texture-data-strict-20261201.json`.
+
+The region upload remains 319/319 bytes with 33 differences after replaying
+all eight fields, including when its header fields are read directly.
 The region's encoded branch uses surface height as destination bottom;
 only the embedded branch adds the vertical offset to its header height.
 Preserve that distinction. Its six stack colors have 56 payload bytes and
@@ -3072,7 +3080,7 @@ The later VC9 trace identifies that gap: `MdmFixFrameAlignment` adds eight
 bytes after packing finishes at -56. The call graph selects alignment 8;
 its collector counts eight-byte aggregate accesses as well as eight-byte
 operations. Header, rectangle/descriptor-storage and consistent source/caller
-data-pointer controls also leave both complete frontiers unchanged. Retain
+data-pointer controls had left both complete frontiers unchanged. Retain
 these measurements when resuming allocator analysis.
 Evidence and rejected controls:
 [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#existing-texture-uploads-at-0x453b50-and-0x453c50).

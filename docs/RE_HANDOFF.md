@@ -10,8 +10,8 @@ The initializer and both existing setters pass one cold context (three units,
 27 seconds). Proof: `.analysis/initialize-runtime-game-scene-strict-20261201.json`;
 log: `.analysis/runtime-scene-direct-fields-canonical-cold-20261201.log`.
 [Scene initialization](RUNTIME_GAME_SCENE_INITIALIZATION.md) records the
-compiler trace and useful failed controls. Next: continue the texture-upload
-LEA/frame gaps below, or another complete substantial owner.
+compiler trace and useful failed controls. Next: continue the region-upload
+frame gap below, or another complete substantial owner.
 
 `FixAnimationTextureTransparentPixels` at 0x4534C0 now matches its complete
 1,427-byte public primary-TU owner and all six local address fields. Actual
@@ -33,20 +33,24 @@ context and reviews: [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#missing-entry-fi
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending source
 edits, compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
-Two previously unmapped existing-texture uploads now have complete source:
-252-byte `UpdateAnimationTextureData` at 0x453B50 and 319-byte
-`UpdateAnimationTextureRegion` at 0x453C50. Their isolated cold family recovers
-all native private arguments. Complete eight-field frontiers are 251/252
-bytes, 124 differences, and 319/319 bytes, 33 differences. Next: the first
-owner's embedded-header LEA/register choice and the second's 0x40 versus
-0x38 frame/local slots. The compiler trace now locates the extra eight bytes
-in `MdmFixFrameAlignment`, after 56 bytes of four-byte-aligned locals are
-packed. Call-graph selection imposes alignment 8; its score comes from the
-32-byte description and three 16-byte rectangle address formations (4+2+2+2).
-Definition order, caller count and `/Os` controls do not recover native code.
-Equivalent header, API-storage and data-pointer types retain both gaps.
-[ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#upload-frame-padding-comes-from-the-ltcg-alignment-decision)
-records source, reviews, cold evidence and controls. No exact credit added.
+`UpdateAnimationTextureData` at 0x453B50 now matches its complete 252-byte
+owner, 79 instructions and all eight fields. Direct embedded-header field
+access recovers the native LEA and ECX/EDX allocation; use the inline reference
+accessor and form pixel data from the original byte base/chunk offset/header
+size. One isolated cold context passes in 46 seconds. Proof:
+`.analysis/update-animation-texture-data-strict-20261201.json`; log:
+`.analysis/texture-upload-direct-fields-canonical-cold-20261201.log`.
+
+`UpdateAnimationTextureRegion` at 0x453C50 remains 319/319 bytes with 33
+differences after all eight fields replay. Its frame is 0x40 versus native
+0x38. `MdmFixFrameAlignment` adds eight bytes after 56 bytes of four-byte-aligned
+locals are packed. Call-graph alignment is 8; the collector's score is
+4+2+2+2 for description/rectangle addresses. Direct header fields, equivalent
+header/API storage types, definition order, caller count and `/Os` do not
+recover it. Current full diagnostic:
+`.analysis/animation-texture-upload-after-direct-fields-region-full-replay-20261201.json`.
+[ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#direct-embedded-header-fields-close-the-252-byte-data-upload)
+records the accepted data owner and remaining region gap.
 
 Popup draw's alignment flags are now traced upstream to
 `CgNewDoubleAlignDecision`: its own bit 0x80000 and renderer-propagated

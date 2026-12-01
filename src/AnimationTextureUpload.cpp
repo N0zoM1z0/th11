@@ -3,6 +3,12 @@
 
 namespace
 {
+__forceinline const AnimationEmbeddedTextureView &EmbeddedTextureHeader(const unsigned char *data)
+{
+    const AnimationChunkHeaderView *chunk = reinterpret_cast<const AnimationChunkHeaderView *>(data);
+    return *reinterpret_cast<const AnimationEmbeddedTextureView *>(data + chunk->textureOffset);
+}
+
 __forceinline unsigned int SelectUploadFormat(unsigned int format)
 {
     if (*reinterpret_cast<const unsigned int *>(g_MainRuntime.unknown00c + 0x1f4) & 1)
@@ -34,13 +40,12 @@ int __stdcall UpdateAnimationTextureData(AnimationDocumentTextureView *texture,
     {
         const AnimationChunkHeaderView *chunk =
             reinterpret_cast<const AnimationChunkHeaderView *>(data);
-        const AnimationEmbeddedTextureView *header =
-            reinterpret_cast<const AnimationEmbeddedTextureView *>(data + chunk->textureOffset);
-        RECT sourceRect = {0, 0, header->width, header->height};
+        RECT sourceRect = {0, 0,
+            EmbeddedTextureHeader(data).width, EmbeddedTextureHeader(data).height};
         D3DXLoadSurfaceFromMemory(surface, 0, 0,
-            reinterpret_cast<const unsigned char *>(header) + sizeof(*header),
-            g_AnimationTextureFormats[header->format],
-            header->width * g_AnimationTextureBytesPerPixel[header->format],
+            data + chunk->textureOffset + sizeof(AnimationEmbeddedTextureView),
+            g_AnimationTextureFormats[EmbeddedTextureHeader(data).format],
+            EmbeddedTextureHeader(data).width * g_AnimationTextureBytesPerPixel[EmbeddedTextureHeader(data).format],
             0, &sourceRect, 1, 0);
     }
     surface->Release();
