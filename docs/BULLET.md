@@ -777,13 +777,13 @@ a private copy of StageTween.cpp and forwards the existing CameraVector API
 through an ordinary inline C++ value conversion. The bullet calls the value
 function directly. This still gives a complete 352-byte/five-field caller match,
 274-byte acceleration match, and an 883-byte callee differing only at the same
-four mode17 operand bytes. Thus retaining the old implementation as a separate
+four mode 17 operand bytes. Thus retaining the old implementation as a separate
 baseline was not the cause. The private diagnostic removes the native binding
 from the compatibility wrapper; its calls cannot masquerade as the native tween.
 Sources and complete reports use the `integrated-value` prefixes under `.analysis/`,
 with log `.analysis/bullet-tween-integrated-value-trial-20261201.log`.
 
-Making only mode17's previous value a class object reproduces its whole branch:
+Making only mode 17's previous value a class object reproduces its whole branch:
 the first 128 complete instructions agree. It shifts the remaining gap into
 Hermite evaluation, however: an early X load and an extra FXCH yield 887/883 bytes
 and 262 differences. The base-copy form remains the closest complete callee at
@@ -792,15 +792,15 @@ instruction ranges. Relevant reports are
 `.analysis/bullet-tween-typed-previous-value-return-callee-full-replay-20261201.json`
 and `.analysis/bullet-tween-base-copy-value-return-callee-full-replay-20261201.json`.
 
-A class-typed result local emits907 bytes; method receivers emit883 bytes with
-67/77 differences; a value-class state view emits883 with105 differences.
+A class-typed result local emits 907 bytes; method receivers emit 883 bytes with
+67/77 differences; a value-class state view emits883 with 105 differences.
 Compound additions and promoted arithmetic retain the four-byte gap. Volatile
 operand/read forms add spills or change unrelated slots; class-valued addition
 or scaling changes other return/copy scheduling. Scalar reference arguments and
 switching the target's scale-helper order leave the Hermite gap unchanged.
-Calling the existing coefficient helper instead yields882 bytes/320 differences.
+Calling the existing coefficient helper instead yields 882 bytes/320 differences.
 All these are rejected private forms; canonical sources and credit are unchanged.
 Logs are `.analysis/bullet-tween-{value-addition,four-byte,hermite-value,scalar-argument,method-value}-trials-20261201.log`
 and `.analysis/bullet-tween-{typed-local-value-return,typed-previous-value-return,typed-state-value-return,sampled-control-value-return,coefficients-value}-trial-20261201.log`.
 The next unresolved question is which value/temporary semantics preserve both
-mode17's operand choice and the native Hermite schedule in one complete owner.
+mode 17's operand choice and the native Hermite schedule in one complete owner.
