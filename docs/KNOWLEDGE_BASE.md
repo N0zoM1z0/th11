@@ -3001,6 +3001,25 @@ caller is 843/845 bytes and still needs its aligned-frame and register gaps
 resolved. All 22 fields replay, and all four related exact runtime units
 pass cold replay. See [SMOLL_SCORE](SMOLL_SCORE.md#popup-draw-calls-the-renderer-body-directly).
 
+## Popup draw alignment comes from final function flags (2026-12-01)
+
+For the Japanese TH11 845-byte popup draw owner under pinned VC9 RTM
+`/O2 /Ob1 /EHsc /GL`, all eight stack colors and 22 elements require only
+four-byte alignment. `StkSetStackAlignment` also leaves alignment at four.
+A hardware watchpoint catches `MdmInitFrameInfo+0x43` (C2 RVA 0x1F7703)
+raising it to eight: function flags +0xB4 are 0x181, and the emitter tests
+bits 0x100/0x80 before setting dynamic alignment. Investigate the creation
+of these flags and the LTCG call graph before attributing the EBP frame to
+an eight-byte local. Successful debugger/ordinary controls reproduce all
+12,460 `.text` bytes identically.
+
+Grouping XY locals, hoisting them, adding direct callers and explicit
+`/Oy`, `/EHs` or `/fp:precise` retain the 843-byte/737-difference frontier.
+Bound-sprite alias reads reduce the complete diagnostic to 720 differences
+but retain the frame, so the shared source remains unchanged. Evidence and
+the other rejected controls are in
+[SMOLL_SCORE](SMOLL_SCORE.md#draw-alignment-is-imposed-during-final-frame-initialization).
+
 ## A file receiver fixes the positioned draw factories' hidden-result slots
 
 For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1 /EHsc /GL`, the ordinary

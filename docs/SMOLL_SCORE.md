@@ -257,3 +257,44 @@ Publication's fresh complete proof is
 The item updater is also cold-built and fully compared after this dependency
 change; it remains 2,512/2,544 bytes with 111 fields and 2,271 differing
 positions. See [ITEM](ITEM.md) for those receipts.
+
+## Draw alignment is imposed during final frame initialization
+
+In the pinned VC9 RTM popup family, `StkSetStackAlignment` leaves
+`DrawSmallScorePopups` with four-byte alignment and no dynamic-alignment flag.
+The subsequent stack-packing trace contains eight colors, each with a
+four-byte payload; every one of the 22 elements has alignment code 3
+(four bytes). Twelve UV spill temporaries share one color. There is no
+eight-byte local color explaining the maintained aligned prologue.
+
+A hardware watchpoint identifies the later four-to-eight change at
+`MdmInitFrameInfo+0x43`, C2 RVA 0x1F7703. Its function flags at +0xB4 are
+0x181. The preceding instructions test bits 0x100 and 0x80, enforce a minimum
+alignment of eight and set the dynamic-alignment flag at +0x52. The next
+useful investigation is the origin of those function flags, including the
+LTCG call graph; changing a local's nominal alignment does not address this
+observed write. Each successful traced link and its ordinary control have
+identical complete 12,460-byte `.text` sections.
+
+Evidence is in `.analysis/compiler-vc9/popup-stack-complete-20261201.txt`,
+`popup-alignment-20261201.txt`, `popup-alignment-write-20261201.txt` and the
+corresponding `trace-*.log` files. The direct Ghidra review is
+`.analysis/numeric-popup-draw-complete-review-20261201.txt`; its sparse ranges
+exclude two internal alignment bytes, which remain included in the complete
+845-byte comparison.
+
+Private incremental controls retain the 843-byte/737-difference baseline
+after grouping XY distance components, hoisting locals, adding either direct
+draw caller, explicitly selecting `/Oy`, `/EHs` or `/fp:precise`. A byte alpha
+produces 828 bytes/807 differences; reading the player per active slot gives
+844/763. Changing only the sprite support TU to `/fp:fast` or `/fp:strict`
+prevents the expected UV inlining and gives 575/767. Primary `/fp:strict`
+requires `__ftol2_sse_excpt`, unlike the native conversion; primary
+`/fp:fast` changes constant precision. None is adopted.
+
+Reading the bound sprite through the VM, as the existing index-binding path
+does, changes the draw to 843 bytes/720 differences with all 22 fields
+replayed. The aligned frame remains. This support-source trial stays private:
+`.analysis/popup-draw-uv-alias-trial-20261201.log` and
+`.analysis/popup-frame-sprite-bound-alias-full-replay-20261201.json`.
+Other recipes and logs are `.analysis/popup-draw-{frame,frame-followup,caller,fp,fp-followup}-trials-20261201.*`.

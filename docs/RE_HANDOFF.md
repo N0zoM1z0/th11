@@ -10,6 +10,16 @@ remain accepted.
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending source
 edits, compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
+Current investigation is the complete 845-byte popup draw at 0x4380D0.
+Pinned compiler tracing shows four-byte stack colors, then
+`MdmInitFrameInfo+0x43` raises alignment to eight from function flags +0xB4
+(0x181). Trace the origin of bits 0x100/0x80 and the LTCG call graph next.
+Local grouping, direct callers and explicit `/Oy`/`/EHs` do not change the
+843-byte/737-difference frontier. A bound-sprite alias trial gives 720
+differences but remains private. Traced/ordinary links reproduce all 12,460
+text bytes identically. Evidence and controls:
+[SMOLL_SCORE](SMOLL_SCORE.md#draw-alignment-is-imposed-during-final-frame-initialization).
+
 Read [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md), [ORACLES](ORACLES.md)
 and [SHARED_TOOLS](SHARED_TOOLS.md). Inspect Git status/diff and verify target
 and toolchain once on resume. Preserve existing work and private evidence.
