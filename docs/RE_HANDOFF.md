@@ -110,6 +110,11 @@ wall bounce/two wraps totaling 609 bytes. Their complete fields and cold proofs
 are linked in [BULLET](BULLET.md). Four other motion bodies remain complete
 frontiers; velocity tween uses record +0x8C0, and position drift resets its
 timer on every call and clears mask 0xA at expiry.
+Motion expression trials (const result reference, returned vectors, double
+math arguments, component writes and member heading) remain private. They do
+not recover native aligned frames and memory reloads; explicit double math
+also removes the native float return round-trip. See
+[BULLET](BULLET.md#motion-expression-trials-retain-the-aligned-frame-gap).
 
 `BulletPlaneMath.cpp` now exactly maps the omitted 0x40B810..0x40B825
 XY squared-length owner: 22 bytes, no address fields. The generic probe keeps

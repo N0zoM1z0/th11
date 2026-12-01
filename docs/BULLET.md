@@ -279,6 +279,36 @@ The four frontier diagnostics are
 Source trials are retained in
 `.analysis/BulletMotionPatterns-{draft,direct-v2,direct-v3}-20261201.cpp`.
 
+## Motion expression trials retain the aligned-frame gap
+
+The following private VC9 RTM `/O2 /Ob1 /EHsc /GL` trials compare complete
+274-byte acceleration and 352-byte velocity-tween owners. Each report replays
+every candidate address field; none of these forms is adopted.
+
+| Source form | Acceleration bytes / fields / differences | Velocity tween bytes / fields / differences |
+| --- | ---: | ---: |
+| const reference to tween result | 284 / 7 / 248 | 370 / 5 / 354 |
+| inline vector-valued addition/subtraction | 292 / 6 / 262 | 370 / 5 / 354 |
+| explicit double math arguments | 276 / 7 / 240 | 362 / 5 / 347 |
+| direct tween component writes | unchanged | 348 / 5 / 326 |
+| inline vector-member heading | 278 / 6 / 241 | 370 / 5 / 354 |
+
+A const reference does not remove the extra tween-result copy. Direct component
+writes shorten the body but replace the native aggregate store sequence with
+cached x87 values. Vector-valued addition materializes another result. Explicit
+double arguments bypass VC9's float math overloads and remove the native float
+atan2 return round-trip, without recovering the aligned frame. The member-heading
+form merges the acceleration tail but still caches XY values where native reloads
+memory. Putting the angular speed increment inside the polar-call argument also
+leaves its 161 bytes, six fields and 78 differences unchanged.
+
+Sources are `.analysis/BulletMotionPatterns-{const-tween,vector-returns,double-math,components,member-heading}-20261201.cpp`.
+Complete comparisons are `.analysis/bullet-motion-<form>-<owner>-full-replay-20261201.json`
+with adjacent semantic diffs and unit files. Cold build logs are
+`.analysis/bullet-motion-expression-trials-20261201.log`,
+`.analysis/bullet-motion-followup-trials-20261201.log` and
+`.analysis/bullet-motion-member-heading-trial-20261201.log`.
+
 ## Exact wall bounce and horizontal/vertical wrapping
 
 `BulletBounceWrap.cpp` recovers three complete public primary-TU owners,

@@ -3131,3 +3131,15 @@ all four corners after both bounds instead emits 397 bytes. The complete owner
 includes width-dependent tails after its RET4; stopping at that RET would omit
 57 bytes. Target review, failed source forms and the complete cold strict proof
 are linked in [BULLET](BULLET.md#exact-407-byte-weighted-proximity-query).
+
+## VC9 float math wrappers remain visible in the bullet motion owners
+
+Japanese TH11's acceleration and velocity-tween targets retain a float
+atan2 return store/reload. Explicit double arguments in the current VC9 RTM
+`/O2 /Ob1 /EHsc /GL` graph remove that round-trip but leave the aligned-frame
+gap. A const tween-result reference does not remove its extra copy; direct
+component writes shorten the code while changing native aggregate stores and
+XY reloads. An inline vector-member heading merges the acceleration tail but
+retains the floating-value cache. Keep the maintained source while resolving
+actual vector operations and frame layout. Complete trials and failed forms
+are linked in [BULLET](BULLET.md#motion-expression-trials-retain-the-aligned-frame-gap).
