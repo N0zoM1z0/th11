@@ -576,6 +576,7 @@ SecondaryDefaultFloat,0x0040FE50,function
 SecondaryDefaultFloatPointer,0x0040FE60,function
 SecondaryDefaultInt,0x0040FE30,function
 SecondaryDefaultIntPointer,0x0040FE40,function
+SecondaryDialogueClearValue,0x0041F510,function
 SecondaryDropPolarVector::SetPolar,0x00424670,function
 SecondaryEclDebugOwner::~SecondaryEclDebugOwner,0x0040D320,function
 SecondaryEffectPolarVector::SetPolar,0x00419BB0,function

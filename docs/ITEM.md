@@ -90,3 +90,21 @@ Evidence is `.analysis/item-update-code-span-review-20261201.txt`,
 `.analysis/item-update-complete-extents-20261201.txt`. Code and tables were
 reviewed separately: linear instruction decoding of the table bytes stops at
 0x423F3B. Source remains absent and the boundary correction earns no exact credit.
+
+## Point-item base-value dependency
+
+The existing `SecondaryDialogueClearValue` in `SecondaryDialogue.cpp` is
+0x41F510, also called twice by the item updater. It reads game-state +0x10,
+divides by 100 and removes the signed remainder modulo ten. Direct Ghidra
+review retains all 37 bytes, four entry calls and eleven following INT3 bytes;
+there are no foreign interior references or owned tables.
+
+The new `secondary-dialogue-clear-value` frontier keeps `/O2 /Ob1 /GL` and
+its ordinary pointer interface. Its complete cold primary owner is 43 bytes,
+with no address fields and 22 differing byte positions: native uses `IDIV`
+for the final remainder, while this source uses multiplication. `/Os` and
+`/O1` trials emit 24 bytes and change both divisions. Source presence earns
+no exact credit. Evidence is
+`.analysis/item-hud-point-value-span-review-20261201.txt`,
+`.analysis/secondary-dialogue-clear-value-extents-20261201.txt` and
+`.analysis/secondary-dialogue-clear-value-full-replay-20261201.json`.

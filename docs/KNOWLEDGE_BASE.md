@@ -2817,3 +2817,14 @@ EDX. Calling the existing file-binding interface instead emits the native
 EDX loads and all 336 bytes, with 15 fields, under unchanged primary and
 support profiles. See [ITEM](ITEM.md) for the complete direct Ghidra extent
 review and affected cold proof.
+
+## The item updater reuses the dialogue clear-value helper
+
+For Japanese TH11 v1.00a, the complete 37-byte 0x41F510 owner is the existing
+`SecondaryDialogueClearValue` source: game-state +0x10 divided by 100, then
+rounded toward zero to a multiple of ten. Its four callers include two
+point-item reward paths and two dialogue-clear paths. This mapping was absent
+from the ledger even though the source existed. VC9 `/O2 /GL` emits a full
+43-byte owner; the native final `IDIV 10` remains a codegen gap. Size profiles
+change both divisions and emit 24 bytes. See [ITEM](ITEM.md) for the bounded
+cold recipe and full-extent evidence.

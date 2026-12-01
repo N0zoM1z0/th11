@@ -17120,3 +17120,18 @@ linkages = [
   { offset = 199, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
   { offset = 219, type = "REL32", symbol = "?BindAnimationSprite@SpriteBindingFileView@@QAIHPAUAnimationVmView@@H@Z", target = 0x0044AB40 },
 ]
+
+[units.secondary-dialogue-clear-value]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDialogue.cpp"
+inputs = []
+support_sources = ["probes/secondary-dialogue-clear-value-context.cpp"]
+output_dir = "build/match-linked/SecondaryDialogueClearValue"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDialogueClearValueProbe@4"
+functions = ["SecondaryDialogueClearValue"]
+symbol = "?SecondaryDialogueClearValue@@YGHPAUSecondaryHostSelectionState@@@Z"
+target_address = 0x0041F510
+size = 37
+linkages = []

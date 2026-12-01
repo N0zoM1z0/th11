@@ -573,6 +573,7 @@ SecondaryDefaultFloat
 SecondaryDefaultFloatPointer
 SecondaryDefaultInt
 SecondaryDefaultIntPointer
+SecondaryDialogueClearValue
 SecondaryDropPolarVector::SetPolar
 SecondaryEclDebugOwner::~SecondaryEclDebugOwner
 SecondaryEffectPolarVector::SetPolar

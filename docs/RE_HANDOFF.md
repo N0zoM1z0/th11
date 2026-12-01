@@ -421,6 +421,13 @@ Item.cpp-only cold proof are linked in [ITEM](ITEM.md).
 
 Publication remains 221/225 bytes with a misplaced negative block; complete
 draw remains 837/845 with register/UV/renderer gaps.
-The item updater still lacks source; its corrected 2,544-byte extent includes
-both jump tables through 0x423F3F. Decompile it directly and build natural
-source privately before changing Item.cpp. See [ITEM](ITEM.md).
+The item updater's complete private source candidate is
+`.analysis/ItemUpdate-inlined-motion-20261201.cpp`: 2,508/2,544 bytes with all
+111 candidate fields replayed and 2,273 differing positions. Both tables,
+including five identical entries in the second, remain owned by the body.
+Script binding is 197/204 bytes and receives the script in ECX rather than
+native EBX; item registers, floating spills and the final conversion call also
+differ. A file-member binding trial does not close them. The next step is to
+retain the full updater as a maintained frontier, then address those ABI and
+vector-operation gaps. `SecondaryDialogueClearValue` at 0x41F510 is now mapped
+to its existing source, still 43/37 bytes. See [ITEM](ITEM.md).
