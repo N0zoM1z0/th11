@@ -2948,3 +2948,18 @@ the equality behavior on the latter two is visible in x87's AH/JP sequence.
 Natural methods recover all 94/94/64 bytes and nine fields in one `/GL`
 family with existing normal-COFF angle support. Complete target reviews,
 failed forms and canonical cold proofs are in [BULLET](BULLET.md#exact-viewport-and-boundary-methods).
+
+## Direct bullet draw fields avoid a second retained VM address
+
+For Japanese TH11 v1.00a under VC9 RTM `/O2 /Ob1 /EHsc /GL`, a nested VM
+reference makes layer drawing retain EDI and emits 157/150 bytes. Naming the
+physical position, rotation and flags directly in a partial record view
+recovers the native single record pointer and forms VM+8 only at the renderer
+call. The complete 150-byte primary owner then passes all seven fields.
+
+Its 44-byte chain callback also needs its entry address exposed to preserve
+the known ECX callback boundary; a direct-call-only probe emits 41 bytes.
+The original registration at 0x408527 supplies independent evidence for this
+constraint. Both complete owners pass one affected cold context. See
+[BULLET](BULLET.md#exact-layer-drawing-and-draw-chain-callback) for sources,
+target reviews and strict proof.

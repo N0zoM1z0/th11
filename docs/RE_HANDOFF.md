@@ -92,6 +92,15 @@ were cold-built; no shared source changed. Lazy height calculation and the
 right/bottom equality tests matter. Recipes and scope are in
 [BULLET](BULLET.md#exact-viewport-and-boundary-methods).
 
+The complete 150-byte bullet layer draw and previously uninventoried
+44-byte draw-chain callback are exact too, including all nine fields.
+`BulletDrawing.cpp` uses direct physical fields to avoid a retained EDI VM
+address; the probe exposes the original callback registration boundary.
+Both units pass one cold context. Next bullet work is the 256-byte manager
+update at 0x408D00, its 1,019-byte per-bullet callee at 0x408900 and repairing
+the 0x408EC0/0x408EDE callback inventory split. See
+[BULLET](BULLET.md#exact-layer-drawing-and-draw-chain-callback).
+
 The positioned secondary append factories at 0x455E60/0x455F00 now match
 all 151/167 bytes and 11/14 fields. Moving their implementations onto the file
 receiver recovers the native file/hidden-result stack order; the old free

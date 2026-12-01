@@ -19,9 +19,9 @@ build with the laser/item template.
 `DeleteBulletManager` (0x408800) is exact with the local-and-test delete form
 (KNOWLEDGE_BASE, "Manager lifetimes share one template").
 
-Open: the update
-callback 0x408EC0 overlaps a bogus inventory row at 0x408EDE; the draw
-callback 0x408EF0 draws six layers through 0x408E20 (EAX this, ECX layer).
+Open: the update callback 0x408EC0 overlaps a bogus inventory row at
+0x408EDE. The draw callback 0x408EF0 and its six-layer drawing callee
+0x408E20 are now exact, as described below.
 Unreferenced copies: the manager constructor 0x408390 and small getters
 0x408350..0x408380.
 
@@ -77,3 +77,44 @@ Reproduce only these inputs with:
 ```bash
 scripts/repo-python scripts/replay-exact-units.py --file src/BulletViewport.cpp --file src/BulletBoundary.cpp --keep-going
 ```
+
+## Exact layer drawing and draw-chain callback
+
+`BulletDrawing.cpp` reproduces the complete 150-byte layer draw owner at
+0x408E20 and the previously uninventoried 44-byte callback at 0x408EF0.
+The manager's six heads start at +0x14. Each linked record supplies XYZ at
++0x43C, heading at +0x458 and next at +0x4B8; its VM starts at +8. Drawing
+retains the ordered double X+32+192 and Y+16 translation, copies Z, optionally
+sets rotation Z to `AddAngles(heading, pi/2)` for flag 0x08000000 and dispatches
+the actual `ImmediateVmView::DrawByMode` body at 0x451EF0. The callback skips
+all six layers while GameInf flag2 is set and returns 1.
+
+A nested VM reference emitted 157 rather than 150 bytes: VC9 retained a second
+VM address in EDI and hoisted the flag test before position stores. A partial
+physical view naming draw position, rotation and flags directly leaves only
+the record pointer live; the VM address is formed at the renderer call. This
+recovers all 150 bytes, including the loop alignment, without extra storage.
+The retained failed form is `.analysis/BulletDrawing-nested-20261201.cpp`,
+with `.analysis/bullet-drawing-embedded-trial-20261201.*`.
+
+The callback's first direct-call probe allowed LTCG to replace its fixed ECX
+input, emitting 41 bytes. Exposing its function address retains the real draw
+chain's callback boundary and all 44 bytes. The target registers that address
+at 0x408527; the probe also keeps layer, renderer and VM inputs variable.
+The renderer retains its existing `/GL` owner and angle math its normal-COFF
+support lane. No existing shared source changed.
+
+Direct Ghidra layer review and explicit callback-span review are
+`.analysis/bullet-neighbor-leaf-review-20261201.txt` and
+`.analysis/bullet-callback-explicit-spans-20261201.txt`. The callback has one
+registered entry, a complete RET at 0x408F1B and four following INT3 bytes;
+neither owner has a foreign interior entry or owned data. Independent PE
+review checks all **nine fields** in
+`.analysis/bullet-drawing-target-field-review-20261201.txt`.
+
+Canonical units are `draw-bullet-layer` and `bullet-manager-draw-callback`,
+both in `build/match-linked/BulletDrawing`. The one new cold context passes
+both comparisons in five seconds:
+`.analysis/bullet-drawing-affected-cold-20261201.log`. Full primary-TU
+PE/MAP/PDB and field proofs are `.analysis/draw-bullet-layer-strict-20261201.json`
+and `.analysis/bullet-manager-draw-callback-strict-20261201.json`.

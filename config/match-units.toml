@@ -17372,3 +17372,46 @@ size = 64
 linkages = [
   { offset = 8, type = "DIR32", symbol = "__real@407c000000000000", target = 0x00497EB8 },
 ]
+
+[units.draw-bullet-layer]
+artifact_kind = "linked-pe"
+source = "src/BulletDrawing.cpp"
+inputs = []
+support_sources = ["probes/bullet-drawing-context.cpp", "src/AnimationVmRendererOwner.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"] }
+output_dir = "build/match-linked/BulletDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletDrawingProbe@16"
+functions = ["BulletDrawManagerView::DrawLayer"]
+symbol = "?DrawLayer@BulletDrawManagerView@@QAEHH@Z"
+target_address = 0x00408E20
+size = 150
+linkages = [
+  { offset = 24, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
+  { offset = 30, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 48, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+  { offset = 84, type = "DIR32", symbol = "__real@3fc90fdb", target = 0x00497F90 },
+  { offset = 105, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00458E30 },
+  { offset = 121, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 129, type = "REL32", symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z", target = 0x00451EF0 },
+]
+
+[units.bullet-manager-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/BulletDrawing.cpp"
+inputs = []
+support_sources = ["probes/bullet-drawing-context.cpp", "src/AnimationVmRendererOwner.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"] }
+output_dir = "build/match-linked/BulletDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletDrawingProbe@16"
+functions = ["BulletManagerDrawCallback"]
+symbol = "?BulletManagerDrawCallback@@YIHPAUBulletInf@@@Z"
+target_address = 0x00408EF0
+size = 44
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 26, type = "REL32", symbol = "?DrawLayer@BulletDrawManagerView@@QAEHH@Z", target = 0x00408E20 },
+]

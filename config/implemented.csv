@@ -1077,3 +1077,5 @@ BulletBoundaryView::ReflectLeft
 BulletBoundaryView::ReflectRight
 BulletViewportPoint::IsOutsideExtendedArea
 BulletViewportPoint::IsOutsidePlayfield
+BulletDrawManagerView::DrawLayer
+BulletManagerDrawCallback

@@ -1078,3 +1078,5 @@ BulletBoundaryView::ReflectLeft,0x0040A7F0,function
 BulletBoundaryView::ReflectRight,0x0040A850,function
 BulletViewportPoint::IsOutsideExtendedArea,0x00408820,function
 BulletViewportPoint::IsOutsidePlayfield,0x00408890,function
+BulletDrawManagerView::DrawLayer,0x00408E20,function
+BulletManagerDrawCallback,0x00408EF0,function
