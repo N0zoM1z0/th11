@@ -1112,3 +1112,6 @@ ClearPrimaryStageSpellFlag
 SetPrimaryStageSpellFlag
 SpellRecordCountersView::IncrementFirst
 SpellRecordCountersView::IncrementSecond
+SetSecondarySpellRecordCode
+SecondaryActorWorldPosition
+SecondarySpellStatisticsGroup

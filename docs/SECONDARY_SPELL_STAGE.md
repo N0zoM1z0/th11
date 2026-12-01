@@ -706,8 +706,9 @@ Original helper identity and TU partition remain unknown.
 
 Direct Ghidra read-only review of 0x40BBA0..0x40BC6F decoded the complete
 208-byte region, including CC gaps, with no recorded incoming references.
-These possible entries have no standalone source mappings or acceptance units yet.
-The code-setting arithmetic already appears inline in the settlement source.
+The first inspection left these entries unmapped. All nine now have complete
+source mappings and exact units; the final three are documented below.
+The code-setting arithmetic also appears inline in the settlement source.
 
 | Entry | RET-terminated bytes | Observed operation |
 | --- | ---: | --- |
@@ -722,9 +723,9 @@ The code-setting arithmetic already appears inline in the settlement source.
 | 0x40BC60 | 11 | Return base+8+index*0x68D4 |
 
 Evidence: `.analysis/spell-adjacent-inline-span-review-20261201.txt` and its
-attested Ghidra log. Each complete owner, references, fields and origin still
-need independent review before source mapping or exact credit. No source or
-build family was created for this region.
+attested Ghidra log. The subsequent independent owner/field reviews and cold
+proofs supersede that initial mapping state. Original class and authorship
+remain indeterminate.
 
 ## Full-byte updater replay exposes the stack-layout gap (2026-12-01)
 
@@ -1052,3 +1053,43 @@ its semantic diff; recipes `.analysis/spell-init-{record-members-trials,object-a
 The maintained output is `SecondarySpellStageInitializationCallees`; the older
 families remain available. The affected exact-unit selection is empty:
 `.analysis/spell-init-affected-exact-selection-20261201.log`.
+
+
+A named inline ID-output helper and an inline four-byte ID receiver setter
+also retain the 0x3C-byte frame. Both give 1,828 bytes, 101 fields and 1,289
+complete differences. Neither resolves the native return-slot reuse, so the
+public source remains unchanged. Evidence:
+`.analysis/spell-init-id-store-trials-20261201.py` and its two full replay reports.
+
+## Remaining adjacent record operations match complete owners
+
+The three remaining entries from the 208-byte neighborhood now match their
+complete public primary-TU PDB contributions under VC9 RTM
+`/O2 /Ob1 /EHsc /GL`. Ordinary stdcall declarations and a caller with
+independent inputs naturally recover their private register contracts.
+
+| Function | Address | Complete bytes | Instructions | Address fields |
+| --- | --- | ---: | ---: | ---: |
+| SetSecondarySpellRecordCode | 0x40BBA0 | 47 | 14 | 0 |
+| SecondaryActorWorldPosition | 0x40BBD0 | 6 | 2 | 0 |
+| SecondarySpellStatisticsGroup | 0x40BC60 | 11 | 3 | 0 |
+
+The setter wraps the combined seconds/hundredths arithmetic in 32 bits,
+adds the signed remainder of `(hundredths+33)/100`, then writes stage+0x90C.
+The caller-owned `div_t` helper with a const-reference divisor, already useful
+for the checksum, retains the target's signed IDIV rather than reciprocal
+multiplication. VC9 places hundredths in EAX, seconds in ECX and stage on the
+stack, ending in RET4. The other two functions return actor+0x1070 and
+base+8+index*0x68D4. Their standard declarations leave the private EAX/ECX
+allocation to LTCG.
+
+Direct hash-attested Ghidra and independent PE review retain every byte of
+each owner, exclude only the following CC padding and find no address fields,
+owned tables or foreign interior references. All three pass strict cold
+comparison in one isolated context; existing exact units include neither the
+new source nor its header. Original class, authorship and TU remain unknown.
+
+Evidence: `.analysis/spell-adjacent-three-owner-review-20261201.txt`,
+`.analysis/spell-record-operations-independent-review-20261201.txt`,
+`.analysis/spell-record-operations-canonical-cold-20261201.log` and
+`.analysis/{set-secondary-spell-record-code,secondary-actor-world-position,secondary-spell-statistics-group}-strict-20261201.json`.

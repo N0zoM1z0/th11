@@ -18203,3 +18203,45 @@ linkages = [
   { offset = 314, type = "DIR32", symbol = "?g_StageSpellDifficulty@@3HA", target = 0x004A5728 },
   { offset = 338, type = "REL32", symbol = "?CheckSecondarySpellRecordCode@@YGHPBUSecondarySpellStageView@@@Z", target = 0x0040BB50 },
 ]
+
+[units.set-secondary-spell-record-code]
+artifact_kind = "linked-pe"
+source = "src/SecondarySpellRecordOperations.cpp"
+inputs = []
+support_sources = ["probes/secondary-spell-record-operations-context.cpp"]
+output_dir = "build/match-linked/SecondarySpellRecordOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SpellRecordAccessorsProbe@24"
+functions = ["SetSecondarySpellRecordCode"]
+symbol = "?SetSecondarySpellRecordCode@@YGXPAUSecondarySpellStageView@@HH@Z"
+target_address = 0x0040BBA0
+size = 47
+linkages = []
+
+[units.secondary-actor-world-position]
+artifact_kind = "linked-pe"
+source = "src/SecondarySpellRecordOperations.cpp"
+inputs = []
+support_sources = ["probes/secondary-spell-record-operations-context.cpp"]
+output_dir = "build/match-linked/SecondarySpellRecordOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SpellRecordAccessorsProbe@24"
+functions = ["SecondaryActorWorldPosition"]
+symbol = "?SecondaryActorWorldPosition@@YGPAUCameraVector@@PAUSecondaryActorManagerView@@@Z"
+target_address = 0x0040BBD0
+size = 6
+linkages = []
+
+[units.secondary-spell-statistics-group]
+artifact_kind = "linked-pe"
+source = "src/SecondarySpellRecordOperations.cpp"
+inputs = []
+support_sources = ["probes/secondary-spell-record-operations-context.cpp"]
+output_dir = "build/match-linked/SecondarySpellRecordOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SpellRecordAccessorsProbe@24"
+functions = ["SecondarySpellStatisticsGroup"]
+symbol = "?SecondarySpellStatisticsGroup@@YGPAXPAXH@Z"
+target_address = 0x0040BC60
+size = 11
+linkages = []

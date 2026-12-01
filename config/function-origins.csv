@@ -154,12 +154,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040BAA0,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
 0x0040BB10,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
 0x0040BB50,authored_game,SecondaryGameplay,authored,high,spell-record-checksum-ghidra-20261117
+0x0040BBA0,unknown,SecondaryGameplay,indeterminate,unknown,spell-record-operations-origin-20261201
+0x0040BBD0,unknown,SecondaryGameplay,indeterminate,unknown,spell-record-operations-origin-20261201
 0x0040BBE0,unknown,SecondaryGameplay,indeterminate,unknown,spell-scene-accessors-origin-20261201
 0x0040BBF0,unknown,SecondaryGameplay,indeterminate,unknown,spell-scene-accessors-origin-20261201
 0x0040BC00,unknown,SecondaryGameplay,indeterminate,unknown,spell-scene-accessors-origin-20261201
 0x0040BC10,unknown,SecondaryGameplay,indeterminate,unknown,spell-scene-accessors-origin-20261201
 0x0040BC20,unknown,SecondaryGameplay,indeterminate,unknown,spell-scene-accessors-origin-20261201
 0x0040BC40,unknown,SecondaryGameplay,indeterminate,unknown,spell-scene-accessors-origin-20261201
+0x0040BC60,unknown,SecondaryGameplay,indeterminate,unknown,spell-record-operations-origin-20261201
 0x0040BC70,unknown,ConfigurationMenu,indeterminate,unknown,menu-player-data-origin-2026-11-06
 0x0040BD00,authored_game,SecondaryGameplay,authored,high,spell-stage-chains-ghidra-pe-20261117
 0x0040BE20,authored_game,SecondaryGameplay,authored,high,game-pause-chains-d6c-2026-11-28-origin
