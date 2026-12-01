@@ -3197,3 +3197,15 @@ acceleration remains exact. The interface has not been adopted or credited;
 the remaining callee bytes and shared consumers must be preserved first.
 Complete experiments and scope planning are linked in
 [BULLET](BULLET.md#a-class-valued-tween-result-reproduces-the-complete-bullet-caller).
+
+## A genuine value-conversion bridge preserves the tween caller match
+
+The TH11 VC9 RTM value-class experiment also works with a single actual tween
+algorithm in its own TU and an ordinary inline conversion to the existing POD
+view API: the complete bullet caller stays352 bytes/five fields/zero differences.
+The callee stays883 bytes with four mode17 operand differences, so no canonical
+credit is added. Its wrapper has no native target binding in the diagnostic.
+A class-typed previous value fixes the entire mode17 branch but changes Hermite
+scheduling, yielding887 bytes; it cannot be combined with the other form's tail
+to claim a match. Full paired source epochs and useful rejected forms are in
+[BULLET](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes).

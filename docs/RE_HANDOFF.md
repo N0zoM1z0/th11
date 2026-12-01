@@ -47,9 +47,18 @@ remains exact. The shared interface is unchanged and no new exact credit is
 claimed. Source, full comparisons, failed operand helpers and the scope plan
 (404 exact header consumers /180 families) are linked in
 [BULLET](BULLET.md#a-class-valued-tween-result-reproduces-the-complete-bullet-caller).
-Further compound/class-valued addition trials are in
-`.analysis/bullet-tween-value-addition-trials-20261201.log`; revalidate any live
-job before starting another compiler/Ghidra operation.
+A single-algorithm arrangement in a private StageTween TU, with a genuine inline
+value conversion for the existing API, preserves the352-byte caller match and
+the same883-byte/four-difference callee. It does not require a shared header edit
+for the experiment. Its wrapper is deliberately not bound to the native target.
+A class-typed previous value instead makes all of mode17 agree (first128 complete
+instructions), but changes Hermite scheduling and produces887 bytes. Neither
+form is adopted. Their complete epochs and other failed constructor/operand/
+receiver forms are linked in
+[BULLET](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes).
+All private jobs have finished. Focus next on preserving mode17 and Hermite
+scheduling together; do not repeat the rejected addition-spelling, scalar-ref,
+member-view, typed-result, method-receiver or coefficient-helper trials.
 
 ## Current work: complete bullet command graph
 
