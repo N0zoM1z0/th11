@@ -31,6 +31,16 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## Observed dispatcher locals restore register allocation (2026-12-02)
+
+In TH11's 352-byte update-chain owner, the count and next-node snapshot are
+both stored on the stack. Preserving those local accesses with volatile
+declarations lets VC9 RTM `/O2 /Ob1 /MT /GL` choose native EBX for the manager
+and EBP for the cached EnterCriticalSection pointer. The complete public
+primary-TU contribution, including its nine-entry table and all 26 fields,
+then cold-replays with zero differences. Next-node alone leaves 312 bytes;
+the count's storage matters as well. See [the update dispatch closure](CALLBACK_CHAIN.md#observed-count-and-next-node-snapshot-close-update-dispatch-2026-12-02).
+
 ## Frame scheduling has separate update-admission and presentation paths (2026-12-02)
 
 Native TH11 0x446080 and 0x446420 own complete 358/418-byte frame loops.
@@ -41,7 +51,8 @@ idle path leaves elapsed time unchanged. Both have stack receivers and RET4.
 Direct-call VC9 `/GL` probes specialize that receiver into a register;
 smaller bodies in that context do not establish the native boundary. The
 maintained generic-address context retains RET4 but still has stack-alignment
-and update-manager register gaps. See [the complete frame-mode findings](FRAME_LOOP.md#scheduled-frame-modes-2026-12-02).
+and receiver-register gaps after closing the update-manager boundary.
+See [the complete frame-mode findings](FRAME_LOOP.md#scheduled-frame-modes-2026-12-02).
 
 ## An observed vector input can fix operands while changing temporary slots (2026-12-02)
 

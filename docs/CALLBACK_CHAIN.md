@@ -1,16 +1,48 @@
 # Callback chain reconstruction
 
-Five maintained functions now cover ordered registration, frame dispatch and
-removal. The two dispatchers have reviewed switch tables in addition to the
-instruction ranges initially reported by Ghidra.
+All five maintained functions covering ordered registration, frame dispatch
+and removal are now canonical linked exact. The two dispatchers include their
+reviewed switch tables in addition to the instruction ranges initially
+reported by Ghidra.
 
 | Function | Complete target owner span | Source/codegen state |
 | --- | --- | --- |
 | AddToUpdateChain | 0x00456B70..0x00456C02, 147 bytes | canonical linked-PE exact |
 | AddToDrawChain | 0x00456C10..0x00456CA2, 147 bytes | canonical linked-PE exact |
-| ExecuteUpdateChain | 0x00456CB0..0x00456E0F, 352 bytes | conventional member source348; non-exact |
-| ExecuteDrawChain | 0x00456E10..0x00456F2B, 284 bytes | canonical normal-COFF exact |
-| UnregisterChainElement | 0x00457080..0x004570F1, 114 bytes | canonical normal-COFF exact |
+| ExecuteUpdateChain | 0x00456CB0..0x00456E0F, 352 bytes | canonical linked-PE exact |
+| ExecuteDrawChain | 0x00456E10..0x00456F2B, 284 bytes | canonical linked-PE exact |
+| UnregisterChainElement | 0x00457080..0x004570F1, 114 bytes | canonical linked-PE exact |
+
+## Observed count and next-node snapshot close update dispatch (2026-12-02)
+
+The native dispatcher reads and writes its count and saved next-node pointer
+in stack storage. Declaring those two locals volatile preserves exactly those
+accesses. With the real scheduled-frame callers, VC9 RTM `/O2 /Ob1 /MT /GL`
+then places the manager in EBX, caches EnterCriticalSection in EBP and emits
+the two native stack locals. Its complete 352-byte public primary-TU PDB
+contribution matches every byte, including all 316 code/alignment bytes and
+the 36-byte nine-entry switch table.
+
+All 26 fields are independently inspected in
+`.analysis/update-chain-target-fields-20261202.txt`: the shared flag, lock,
+depth and import cells, real UnregisterChainElement call, local table base
+and nine case cells. The strict cold proof, with current receipt and matching
+PE/MAP/PDB ownership, is
+`.analysis/execute-update-chain-strict-20261202.json`; build log:
+`.analysis/update-chain-primary-cold-20261202.log`.
+
+Keeping only next-node in observed storage leaves a 312-byte support owner.
+Both locals are needed for the full match; merely expressing lock accesses
+through MainRuntime leaves the old frame callers unchanged. The useful
+private control is `.analysis/frame-modes-count-next-snapshot-trial-20261202.log`.
+The initial match was a complete support contribution; acceptance uses the
+separate primary source context `execute-update-chain`.
+
+The four existing exact consumers pass three affected cold contexts in
+16 seconds: draw dispatch, unregister, fog disable and thread stop.
+Evidence: `.analysis/update-chain-affected-cold-20261202.log`.
+Original nominal class and TU partition remain open. The scheduled frame
+callers still have their separate stack-alignment/receiver gaps.
 
 `Chain.hpp` models the target's 0x24-byte element: priority +0, flags +4,
 fastcall main callback +8, initialization callback +0xC, auxiliary callback
@@ -84,11 +116,12 @@ shared header, profile, target, tools and object.
 
 Update's352-byte reviewed span contains304 Ghidra instruction addresses,
 twelve alignment bytes and a36-byte nine-entry table. Its normal member
-candidate is348 bytes. The actual target manager arrives in EBX; source uses
-an ordinary member declaration. Registration targets receive element in ESI
+candidate was348 bytes. The actual target manager arrives in EBX; the current
+linked proof above recovers it with an ordinary member declaration.
+Registration targets receive element in ESI
 and priority in EBX. Their ordinary two-argument stdcall declarations now
 reproduce that private convention naturally in the canonical /GL caller
-context. Only update dispatch remains non-exact among these five functions.
+context.
 
 ## Focused verification
 

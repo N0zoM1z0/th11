@@ -6,8 +6,8 @@
 
 | Function | Target span | Target bytes | Canonical candidate | Replayed fields |
 | --- | --- | ---: | ---: | ---: |
-| RunAdaptiveFrame | 0x446080..0x4461E5 | 358 | 381 | 30 |
-| RunFixedRateFrame | 0x446420..0x4465C1 | 418 | 441 | 33 |
+| RunAdaptiveFrame | 0x446080..0x4461E5 | 358 | 383 | 30 |
+| RunFixedRateFrame | 0x446420..0x4465C1 | 418 | 443 | 33 |
 
 Both use a signed skip counter at +0x14 and the existing camera/update/draw
 sequence. Update result zero stops the worker and returns one; minus one
@@ -34,24 +34,27 @@ and no foreign interior entries or owned tables:
 Independent full PE decoding and field inventory are in
 `.analysis/frame-modes-independent-20261202.txt`.
 
-The two maintained frontier units share one cold pinned VC9 `/GL` family:
-`.analysis/frame-modes-canonical-cold-20261202.log`.
+The two maintained frontier units share one cold pinned VC9 `/GL` family.
+The current build follows the update-chain closure:
+`.analysis/frame-modes-after-update-exact-cold-20261202.log`.
 Complete primary-owner comparisons replay every candidate address field and
-leave 351/412 differences respectively. Reports use
-`.analysis/{run-adaptive-frame,run-fixed-rate-frame}-canonical-20261202-full-replay-20261201.json`.
+leave 362/421 differences respectively. Reports use
+`.analysis/{run-adaptive-frame,run-fixed-rate-frame}-after-update-exact-20261202-full-replay-20261201.json`.
 The generic probe preserves the observed stack-call/RET4 boundary through
 ordinary function addresses. It also emits dynamic eight-byte stack
-alignment and keeps the update manager on the stack rather than native EBX,
-changing register saves and zero reuse. These are source-present owners
-with no exact credit. No previous executable input changed.
+alignment, changing the receiver allocation, register saves and zero reuse.
+The update manager now correctly arrives in EBX. These remain source-present
+owners with no exact credit. The initial source addition changed no previous
+executable input; the subsequent dispatcher change passed its affected exact
+consumers as recorded in [callback chains](CALLBACK_CHAIN.md).
 
 The initial direct-call families produced 367/427-byte owners but specialized
 their receiver into a register and returned with RET. Their smaller size
 does not close the native boundary. Expressing just the update dispatcher's
 lock accesses through the shared MainRuntime view leaves both maintained
 callers unchanged; that private control was not adopted. The useful next
-work is the real 0x445510 dispatcher and complete update-chain callee,
-rather than more generic caller-only variants.
+work is the real 0x445510 dispatcher and the remaining frame alignment.
+The complete update-chain callee is now independently linked exact.
 
 ## Existing frame dispatch and helpers
 
@@ -63,7 +66,7 @@ instructions and actual callers.
 
 | Function | Complete target extent | Bytes | Current source candidate |
 | --- | --- | ---: | --- |
-| `RunFrame` | 0x00446650..0x00446782 | 307 | 315, non-exact |
+| `RunFrame` | 0x00446650..0x00446782 | 307 | 307, 14 differences |
 | `PresentFrame` | 0x00446790..0x00446871 | 226 | 233, non-exact |
 | `DisableRuntimeFog` | 0x0042A300..0x0042A335 | 54 | 54, exact |
 | `StopRuntimeThread` | 0x00459430..0x00459494 | 101 | 101, exact |
@@ -89,13 +92,15 @@ The continuing path publishes current clock minus frame-start time; the two
 early exits do not. BeginScene/EndScene and texture-stage HRESULTs are ignored
 as observed. No null-renderer fallback or counter-saturation rule was added.
 
-The native update entry receives its manager in EBX; the currently maintained
-member implementation instead chooses a stack argument in this generic /GL
-family. This affects the caller's register save/zero reuse and leaves315
-bytes versus307. A global-only family specializes the manager and gives308;
-the conservative independent-manager context gives315 and a312-byte update
-callee. This repeats the previously known update-context limitation; do not
-force a private register ABI or repeat those caller-only probes.
+The update-chain closure now restores native EBX at that call boundary.
+A fresh cold `run-frame` family gives the complete 307/307-byte owner with
+all 28 address fields replayed. Only fourteen bytes differ: each early return
+loads its status after popping EDI/ESI/EBP, while native loads it before those
+three pops. All other instructions and bytes agree after field replay.
+Evidence: `.analysis/run-frame-after-update-exact-cold-20261202.log` and
+`.analysis/run-frame-after-update-exact-20261202-full-replay-20261201.json`.
+The earlier 315-byte generic family and 308-byte global-only specialization
+are superseded by this complete comparison.
 
 ## Presentation
 
@@ -143,10 +148,10 @@ PUSH/POP ECX. The complete candidate is 233 bytes versus 226. A generic
 one-frame caller, two independent frame callers and `/EHsc` all retain this
 gap. The final context keeps both ordinary frame calls and `/EHsc`.
 
-`run-frame` provides the larger existing camera/render/chain context with
-the real clock and timing source. Its complete candidate remains 315 versus
-307 bytes; the update-chain manager is passed on the stack instead of EBX.
-That changes zero reuse, register saves and the epilogue. Both are frontier
+At that checkpoint, `run-frame` provided the larger camera/render/chain context
+with the real clock and timing source. Its candidate was 315 versus307 bytes
+with the update manager on the stack. The December 2 comparison above
+supersedes that gap. Both frame functions remain frontier
 units with no exact credit. Logs are
 `.analysis/frame-loop-timing-build-20261130.log`,
 `.analysis/frame-present-two-callers-build-20261130.log` and

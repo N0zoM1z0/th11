@@ -2,11 +2,20 @@
 
 ## Current checkpoint
 
+The update-chain dispatcher at0x456CB0 is now complete linked exact:
+352 bytes, 26 fields, including the nine-entry switch table. Observed count
+and next-node storage recover native EBX manager and EBP cached import.
+The public primary-TU cold proof is
+`.analysis/execute-update-chain-strict-20261202.json`.
+Four actual exact consumers pass three cold contexts in16 seconds:
+`.analysis/update-chain-affected-cold-20261202.log`.
+See [callback chains](CALLBACK_CHAIN.md). Current totals are generated in
+[PROGRESS](PROGRESS.md); source mappings and origins remain separate.
+
 The player storage lifetime is complete linked exact: constructor
 0x42F760/272 bytes/10 fields, destructor 0x430010/415 bytes/32 fields,
 and compiler-generated iterator 0x4021A0/33 bytes/no fields. Commits
-`852539e` and `460a80b` are pushed. Current totals are generated in
-[PROGRESS](PROGRESS.md); source mappings and origins remain separate.
+`852539e` and `460a80b` are pushed.
 
 The final three-owner family passes one cold context in 37 seconds.
 Both debug owners retain their unaffected cold passes. All six wide exact
@@ -61,10 +70,15 @@ The 1,292-byte gameplay scene initializer is already exact; the old
 Texture-region upload remains 319/319 bytes with 33 differences and frame
 0x40 versus native 0x38; see [textures](ANIMATION_TEXTURES.md).
 Two previously unmapped frame loops are now source-present with reviewed
-358/418-byte extents and a shared cold frontier. Their 381/441-byte public
-owners retain native RET4 but differ in stack alignment and update-chain ABI.
-Next investigate their real dispatcher at0x445510 and the full update-chain
-callee; see [frame modes](FRAME_LOOP.md#scheduled-frame-modes-2026-12-02).
+358/418-byte extents and a shared cold frontier. Their current383/443-byte
+public owners retain native RET4 and the corrected EBX manager boundary,
+but differ in stack alignment and receiver allocation. Next investigate
+their real dispatcher at0x445510; see
+[frame modes](FRAME_LOOP.md#scheduled-frame-modes-2026-12-02).
+The existing0x446650 `RunFrame` frontier is now307/307 bytes after that same
+callee repair. Its only14 differences move each early status assignment
+across three register pops; all28 fields replay. See
+`.analysis/run-frame-after-update-exact-20261202-full-replay-20261201.json`.
 The [knowledge index](KNOWLEDGE_BASE.md#topic-index) links other completed
 owners and frontiers.
 

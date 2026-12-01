@@ -18630,3 +18630,44 @@ symbol = "?RunFixedRateFrame@@YGHPAURuntimeFrameScheduleView@@@Z"
 target_address = 0x446420
 size = 418
 linkages = []
+
+[units.execute-update-chain]
+artifact_kind = "linked-pe"
+source = "src/ChainDispatch.cpp"
+inputs = []
+support_sources = ["src/RuntimeFrameModes.cpp", "src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "src/RuntimeFramePacing.cpp", "probes/runtime-frame-modes-context.cpp"]
+output_dir = "build/match-linked/ChainUpdateDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeFrameModesProbe@16"
+functions = ["ExecuteUpdateChain"]
+symbol = "?ExecuteUpdateChain@ChainManagerView@@QAEHXZ"
+target_address = 0x00456CB0
+size = 352
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x4c3810 },
+  { offset = 16, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x48b084 },
+  { offset = 25, type = "DIR32", symbol = "?g_ChainCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x4c3a90 },
+  { offset = 33, type = "DIR32", symbol = "?g_ChainCriticalDepth@@3EA", target = 0x4c3bb0 },
+  { offset = 109, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x4c3810 },
+  { offset = 120, type = "DIR32", symbol = "?g_ChainCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x4c3a90 },
+  { offset = 126, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x48b088 },
+  { offset = 132, type = "DIR32", symbol = "?g_ChainCriticalDepth@@3EA", target = 0x4c3bb0 },
+  { offset = 146, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x4c3810 },
+  { offset = 159, type = "DIR32", symbol = "?g_ChainCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x4c3a90 },
+  { offset = 167, type = "DIR32", symbol = "?g_ChainCriticalDepth@@3EA", target = 0x4c3bb0 },
+  { offset = 179, type = "DIR32", local = true, target = 0x456dec },
+  { offset = 207, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x457080 },
+  { offset = 279, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x4c3810 },
+  { offset = 293, type = "DIR32", symbol = "?g_ChainCriticalSection@@3U_RTL_CRITICAL_SECTION@@A", target = 0x4c3a90 },
+  { offset = 299, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x48b088 },
+  { offset = 305, type = "DIR32", symbol = "?g_ChainCriticalDepth@@3EA", target = 0x4c3bb0 },
+  { offset = 316, type = "DIR32", local = true, target = 0x456d7a },
+  { offset = 320, type = "DIR32", local = true, target = 0x456d9c },
+  { offset = 324, type = "DIR32", local = true, target = 0x456d67 },
+  { offset = 328, type = "DIR32", local = true, target = 0x456db3 },
+  { offset = 332, type = "DIR32", local = true, target = 0x456da9 },
+  { offset = 336, type = "DIR32", local = true, target = 0x456dbd },
+  { offset = 340, type = "DIR32", local = true, target = 0x456ce0 },
+  { offset = 344, type = "DIR32", local = true, target = 0x456d90 },
+  { offset = 348, type = "DIR32", local = true, target = 0x456da9 },
+]

@@ -76,9 +76,9 @@ loopExit:
 int ChainManagerView::ExecuteUpdateChain()
 {
     ChainNode *node;
-    ChainNode *next;
+    ChainNode *volatile next;
     ChainElement *element;
-    int count;
+    volatile int count;
     int result;
 
     EnterChain();
