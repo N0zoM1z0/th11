@@ -1062,3 +1062,4 @@ SetHintFloatPairTweenMode,0x004230B0,function
 SetHintFloatPairTweenInitial,0x004230C0,function
 SetHintFloatPairTweenTarget,0x004230D0,function
 ResetHintFloatPairTweenTime,0x004230E0,function
+ItemInf::ItemInf,0x004231E0,function

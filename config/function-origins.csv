@@ -448,6 +448,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004230D0,unknown,hint adjacent tween helpers,indeterminate,unknown,hint-tween-helpers-20261201-origin
 0x004230E0,unknown,hint adjacent tween helpers,indeterminate,unknown,hint-tween-helpers-20261201-origin
 0x00423120,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
+0x004231E0,unknown,item manager,indeterminate,unknown,item-manager-constructor-20261201-origin
 0x00423220,authored_game,Item,authored,high,item-data-constructor-2026-11-28-origin
 0x00423240,authored_game,Item,authored,high,item-data-destructor-2026-11-28-origin
 0x00423270,authored_game,Item,authored,high,initialize-item-manager-2026-11-28-origin

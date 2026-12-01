@@ -45,4 +45,25 @@ context even with generic probe calls; the existing
 
 `DeleteItemManager` (0x423530) is exact with the local-and-test delete form.
 
+The standalone `ItemInf::ItemInf` at 0x4231E0 is also exact (57 bytes/five
+fields). It first constructs 0x896 `ItemData` objects of 0x478 bytes through
+the EH vector constructor iterator, then clears the full 0x265E70-byte manager,
+sets flag 2 and publishes `g_ItemManager`. This owner was missing from the
+inventory; direct Ghidra span review and independent PE decoding retain all
+16 instructions and the seven following INT3 bytes, with no observed incoming
+or foreign interior reference or owned table.
+
+Its separate `item-manager-constructor` unit uses the existing `Item.cpp`
+with `/Ob0 /EHs /GL` to emit the inline constructor independently; support
+sources retain their existing profiles. The five fields bind both ItemData
+callbacks, the EH vector constructor iterator, `memset` and `g_ItemManager`.
+Existing `/Ob1` item units use their unchanged contexts. This emission setting
+does not establish the original TU's inlining setting. Cold-replay the new
+unit for an emission-profile change; shared source/probe changes also require
+their existing consumers. Evidence is
+`.analysis/item-constructor-review-20261201.txt`,
+`.analysis/item-constructor-extents-20261201.txt`,
+`.analysis/item-constructor-complete-strict-20261201.json` and
+`.analysis/item-constructor-cold-20261201.log`.
+
 Open: the update loop 0x423550 (2,478 bytes).

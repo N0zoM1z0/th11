@@ -297,6 +297,12 @@ pair copies and lazy timer reset. Only their one small eight-unit context
 needs replay; shared animation headers are unchanged. Original owner types
 remain unknown. See [HINT_TWEEN_HELPERS](HINT_TWEEN_HELPERS.md).
 
+The standalone57-byte `ItemInf::ItemInf` at0x4231E0 is now exact with all five
+fields. Its existing inline source emits unchanged in a separate `/Ob0 /GL`
+unit with original support profiles; only this new context needs initial
+cold replay. The eight older exact item units retain their existing profiles.
+See [ITEM](ITEM.md). The2,478-byte item update at0x423550 still lacks source.
+
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block
 order and parameter-slot rounding before FTOL. Its shared-source consumers

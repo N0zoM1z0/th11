@@ -2651,3 +2651,16 @@ owner-first mode parameters retain ECX object/EAX value. Their two fields bind
 no observed incoming references, and one independent cold context; shared
 animation types are unchanged. See [HINT_TWEEN_HELPERS](HINT_TWEEN_HELPERS.md).
 The original class/template owner is unknown.
+
+
+## The standalone ItemInf constructor matches its existing inline body
+
+The previously unlisted owner at 0x4231E0 is the complete 57-byte `ItemInf`
+constructor. Existing `Item.cpp`, compiled with `/Ob0 /EHs /GL` in an
+independent context, emits all 16 native instructions and five fields exactly.
+Keep the support-source profiles unchanged. The body constructs the ItemData
+array through the real EH vector constructor iterator, then clears the whole
+manager, sets flag 2 and publishes its global. This covers the standalone
+owner separately from the inlined body already accepted inside creation.
+No source edit or old item-context replay was needed. See [ITEM](ITEM.md) for
+complete extent review, fields and the new one-unit cold proof.
