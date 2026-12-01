@@ -149,8 +149,9 @@ restore eleven factory sites. Physical 0x90-byte records with count +0x84
 and ordered selector observations recover the count-update sequence.
 Current complete comparison: 1,828/1,808 bytes, 101 fields, 1,202 differences.
 The main gap is the 0x3C-byte local frame versus native four bytes: the first
-four hidden VM return buffers do not reuse one slot. Whole-ID assignments
-and an inline scalar-ID wrapper do not fix it. String-copy cursors and later
+four hidden VM return buffers do not reuse one slot. Whole-ID assignments,
+an inline scalar-ID wrapper and an isolated empty ID destructor do not fix it.
+The empty-destructor control leaves all 1,828 fully replayed owner bytes unchanged. String-copy cursors and later
 register scheduling also differ. Next resolve the return-object lifetimes;
 keep the full switch table in every comparison. No existing exact context
 consumes this source, and the final affected selection is empty.

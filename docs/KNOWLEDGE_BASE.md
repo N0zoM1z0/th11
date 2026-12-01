@@ -3380,3 +3380,14 @@ scope restores the 0x4C frame and closes all forty byte differences. All 484
 bytes, 177 instructions and eleven fields then match. Resource pairs recover
 the frame but still place locals differently; no aggregate is needed. See
 [the complete constructor proof](ANIMATION_TEXTURES.md#function-scope-destination-restores-every-file-constructor-local-slot).
+
+
+## An empty ID destructor leaves spell initialization temporaries unchanged
+
+In the isolated TH11 v1.00a/VC9 RTM `/O2 /Ob1 /EHsc /GL` initialization
+context, adding an inline empty destructor to `AnimationVmId` changes none
+of the complete 1,828 owner bytes after all 101 address fields are replayed.
+The 0x3C frame and 1,202 differences against the full 1,808-byte target remain.
+This type-lifetime control does not solve return-slot reuse; keep the current
+public declaration. The isolated source/header copies differ only at that
+one header. See the [initializer experiment](SECONDARY_SPELL_STAGE.md#real-initialization-callees-restore-the-name-abi-and-record-accesses).

@@ -1061,6 +1061,17 @@ complete differences. Neither resolves the native return-slot reuse, so the
 public source remains unchanged. Evidence:
 `.analysis/spell-init-id-store-trials-20261201.py` and its two full replay reports.
 
+An isolated cold type control adds only an inline empty
+`~AnimationVmId() {}` to the ID value class. The complete initializer remains
+1,828 bytes with 101 fields and 1,202 target differences; its local frame is
+still 0x3C. After exhaustive field replay, all 1,828 candidate bytes are
+identical to the maintained baseline. An empty ID destructor therefore does
+not recover the missing return-slot lifetimes in this context. Retain the
+existing public ID type. Evidence:
+`.analysis/spell-init-empty-id-destructor-unit-20261201.json`,
+`.analysis/spell-init-empty-id-destructor-full-replay-20261201.json` and
+`.analysis/spell-init-empty-id-destructor-owner-comparison-20261201.txt`.
+
 ## Remaining adjacent record operations match complete owners
 
 The three remaining entries from the 208-byte neighborhood now match their
