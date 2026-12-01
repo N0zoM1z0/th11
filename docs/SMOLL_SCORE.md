@@ -110,8 +110,10 @@ with three fields; the old normal-COFF artifacts remain historical evidence.
 The factory now constructs `NumericPopupStorage` in `SmollScoreStorage.cpp`,
 with its constructor defined inline in `SmollScoreStorage.hpp`. It retains the
 standalone constructor contribution and avoids the manual placement guard.
-Initialization and factory remain nonexact; the source now assigns the real
-VM file field and keeps an independent sprite-index caller. Generic sprite
+The factory is now exact across all 117 bytes and seven fields. Source
+captures the document before VM reset, making it live in EDI across that call
+and recovering the initialization receiver in EAX. Initialization remains
+nonexact; the context keeps an independent sprite-index caller. Generic sprite
 arguments recover the index parameter that a constant-C4 context removes,
 but do not alone recover the native owner/file registers.
 
@@ -137,9 +139,9 @@ private diagnostic is `.analysis/smoll-score-sprite-alias-diagnostic-20261201.tx
 ## Standalone constructors are exact
 
 `SmollScoreStorage.cpp` adds the previously unlisted constructor at
-0x437D00. VC9 `/Ob1 /EHsc /GL` emits the complete 58-byte public primary-TU contribution of the inline constructor. Real
-VM construction and the thirteen slot constructors precede the whole-object
-clear, flag-2 update and singleton publication. All three fields bind the VM
+0x437D00. VC9 `/Ob1 /EHsc /GL` emits the complete 58-byte public primary-TU
+contribution of the inline constructor. Real VM construction and the thirteen
+slot constructors precede the whole-object clear, flag-2 update and singleton publication. All three fields bind the VM
 constructor at 0x402270, `memset` at 0x46A720 and singleton at 0x4A8EC0.
 
 The same compilation emits the implicit `NumericPopupSlotView` constructor
@@ -162,17 +164,29 @@ owner under `/EHsc` still emits a 209-byte destructor without EH. That support
 profile alone does not explain the 273-byte target. The private diagnostic is
 `.analysis/smoll-score-lifetime-callee-ehs-diagnostic-20261201.txt`.
 
-The current complete primary frontiers are initialization 224/230 bytes
-(nine fields, 201 differing positions), factory 119/117 (seven fields,
-39 differing positions), and scene cleanup 1201/1203 (120 fields,
-975 differing positions). Full replay files are
-`.analysis/initialize-numeric-popup-full-replay-20261201.json`,
-`.analysis/create-numeric-popup-full-replay-20261201.json` and
+The scene-cleanup frontier remains 1201/1203 bytes with all 120 candidate
+fields replayed and 975 differing positions. Its full diagnostic is
 `.analysis/destroy-runtime-game-scene-full-replay-20261201.json`.
 
-Native initialization captures the document into EDI at 0x437E13, before
-`ResetAnimationVm` at 0x437E16. Current source captures it afterward. Moving
-that snapshot before reset is the next focused codegen question: it makes the
-file value live across the reset call and may explain both the EDI allocation
-and the native EAX initialization receiver. Raw evidence is
-`.analysis/numeric-popup-initializer-native-20261201.txt`.
+## Pre-reset document capture closes the factory
+
+Native initialization captures the document at 0x437E13, before VM reset at
+0x437E16. Moving the source snapshot before reset preserves that pointer in
+EDI across the call. The initializer now naturally receives its owner in EAX;
+the factory no longer saves EDI around that call and reproduces the entire
+117-byte primary owner with all seven fields. Registration is
+`.analysis/numeric-popup-factory-registration-20261201.log`; affected cold
+replay passes all eight units in five contexts (415 seconds), recorded in
+`.analysis/numeric-popup-pre-reset-affected-cold-20261201.log`.
+
+Initialization reaches 230 bytes and 77 instructions but still swaps the VM
+and file register moves immediately before sprite binding. The public primary-TU full
+replay has two differing operand bytes, at owner offsets 209/211, after all
+nine fields are replayed. Direct VM member syntax leaves the same order;
+the binding owner's `/Ob1` profile changes the placement of the VM move but
+still differs. These are bounded failed trials, not exact claims. Evidence
+is `.analysis/initialize-numeric-popup-full-replay-20261201.json` and
+the three `.analysis/numeric-popup-*-unit-20261201.json` capture/direct-bind
+profiles. Before changing shared interfaces, test the binder body as well as
+its caller; the remaining ordering may reflect the original receiver or
+parameter order.

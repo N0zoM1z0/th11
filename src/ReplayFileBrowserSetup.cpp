@@ -57,8 +57,8 @@ int __stdcall InitializeReplayFileBrowser(ReplayFileBrowserView *self)
 
     AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(
         reinterpret_cast<unsigned char *>(self) + 0x18);
-    ResetAnimationVm(vm);
     AnimationDocumentView *file = self->animation;
+    ResetAnimationVm(vm);
     vm->file = reinterpret_cast<AnimationFileView *>(file);
     BindAnimationSprite(file, 0xc4, vm);
     return 0;

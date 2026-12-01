@@ -406,10 +406,16 @@ the exact 462-byte caller with all 47 fields. Twelve units passed the initial
 thirteen-unit affected replay; the caller and related filename helper pass
 the final two-context repair. See [SMOLL_SCORE](SMOLL_SCORE.md) for both logs.
 
-Initialization/factory remain 224/230 and 119/117 bytes. Native code captures
-the file pointer before VM reset; current source does so afterward. Test that
-real cross-call lifetime before changing interfaces. The linked context keeps a genuine variable-index
-sprite-binding caller. Publication remains 221/225 bytes with a misplaced
-negative block; complete draw remains 837/845 with register/UV/renderer gaps.
+The 117-byte factory at 0x437F60 is now exact with all seven fields. Loading
+the file before VM reset, as at native 0x437E13/0x437E16, keeps it live across
+the call and recovers the initializer's EAX receiver. All eight related units
+pass in five contexts (415 seconds), recorded in
+`numeric-popup-pre-reset-affected-cold-20261201.log`. Initialization reaches
+230 bytes but still swaps two operand bytes in the final VM/file moves.
+Direct member syntax and binding `/Ob1` do not solve that. Test binder
+receiver/parameter order privately against both the complete 389-byte binder
+and this caller before changing shared headers.
+Publication remains 221/225 bytes with a misplaced negative block; complete
+draw remains 837/845 with register/UV/renderer gaps.
 The item updater still lacks source; its corrected 2,544-byte extent includes
 both jump tables through 0x423F3F. See [ITEM](ITEM.md).

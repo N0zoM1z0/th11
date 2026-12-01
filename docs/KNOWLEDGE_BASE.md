@@ -2782,3 +2782,15 @@ the allocator contract on the primary, preserving all support profiles,
 the popup body is 273 bytes and the caller is exactly 462 bytes with all
 47 fields. Both affected contexts pass in
 `.analysis/numeric-popup-session-consumer-repair-cold-20261201.log`.
+
+## Document capture before VM reset recovers the popup factory
+
+Native initialization loads the document into EDI before `ResetAnimationVm`,
+at 0x437E13/0x437E16. Capturing it afterward had kept the owner in EDI and
+made the 119-byte factory save/restore EDI around initialization. The real
+pre-reset snapshot preserves the document across the call, changes the
+initializer receiver to EAX and reproduces all 117 factory bytes and seven
+fields. The initializer reaches its complete 230-byte extent but retains two
+operand-byte differences in the final VM/file moves. Direct member syntax
+and the binder's `/Ob1` profile do not close those moves. See
+[SMOLL_SCORE](SMOLL_SCORE.md) for field replay and related cold proof.
