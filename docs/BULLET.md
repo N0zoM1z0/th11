@@ -205,14 +205,15 @@ The current frontiers' complete diagnostic reports are
 private context trials are `.analysis/bullet-update-context-trials-20261201.*`
 and `.analysis/bullet-update-generic-sound-trial-20261201.*`.
 
-## Five exact motion patterns and four complete frontiers
+## Six exact motion patterns and three complete frontiers
 
 `BulletMotionPatterns.cpp` reconstructs nine complete owners covering 2,090
-target bytes. Five now pass strict comparison under VC9 RTM
-`/O2 /Ob1 /EHsc /GL`, across **1,185 bytes and 24 fields**:
+target bytes. Six now pass strict comparison under VC9 RTM
+`/O2 /Ob1 /EHsc /GL`, across **1,459 bytes and 30 fields**:
 
 | Owner | Address | Exact bytes | Fields |
 | --- | --- | ---: | ---: |
+| UpdateBulletAcceleration | 0x40A300 | 274 | 6 |
 | UpdateBulletRepeatedRelativeTurn | 0x40A4C0 | 262 | 4 |
 | UpdateBulletRepeatedAbsoluteTurn | 0x40A5D0 | 256 | 4 |
 | UpdateBulletRepeatedAimTurn | 0x40A6D0 | 280 | 6 |
@@ -243,21 +244,20 @@ vector tween at record +0x8C0, subtracts the previous position, derives heading
 from nontrivial XY velocity and always zeros Z velocity. Expiry restores the
 saved position and speed from pattern nine.
 
-Four complete primary-TU frontiers remain:
+Three complete primary-TU frontiers remain:
 
 | Owner | Candidate / target bytes | Fields | Differences |
 | --- | ---: | ---: | ---: |
 | Initial speed 0x40A280 | 121 / 120 | 5 | 119 |
-| Acceleration 0x40A300 | 290 / 274 | 7 | 153 |
 | Angular acceleration 0x40A420 | 161 / 159 | 6 | 78 |
-| Velocity tween 0x40AC60 | 375 / 352 | 5 | 331 |
+| Velocity tween 0x40AC60 | 370 / 352 | 5 | 354 |
 
 Initial speed needs the polar callee's register-preservation information;
 native keeps the record in EDX, while the candidate saves it in ESI.
-Acceleration now reproduces the native aligned frame and movement slots;
-its remaining XY cache/reload differences start at +0x80. Velocity tween now
-realigns its frame too, but reserves 0x30 bytes instead of native 0x2C and
-retains extra return copying and different saved-register placement. Angular acceleration caches the angle
+Velocity tween retains extra return copying, frame and saved-register gaps.
+Its current frame is unaligned again after removing the acceleration's explicit
+alignment annotation; the later rounded-result section explains the exact
+acceleration form. Angular acceleration caches the angle
 across the speed update where native stores and reloads it. The initial speed
 boost must round `5 - fraction * 5 * 0.0625` to float before adding base speed.
 
@@ -268,7 +268,7 @@ PE checks cover every byte, branch target, return and following boundary in
 owners have no data or foreign interior entry. All 24 exact fields are checked
 in `.analysis/bullet-motion-patterns-target-fields-20261201.txt`.
 
-The five exact `update-bullet-*` units share the cold
+The five initially exact `update-bullet-*` units share the cold
 `build/match-linked/BulletMotionPatterns` context. Reset and update callback
 also pass after the header/callee changes. Three affected contexts were
 cold-built in 50 seconds; the initial strict run needed the new reviewed
@@ -313,13 +313,13 @@ with adjacent semantic diffs and unit files. Cold build logs are
 
 ## An aligned heading result recovers the acceleration frame
 
-The maintained acceleration now computes heading directly through a live
+Before the stored-float fix below, a direct-heading trial used a live
 `__declspec(align(8)) float` result, following the existing
 `SecondaryAngleMath.cpp` result contract. Heading math is also direct in the
 tween owner. Under VC9 RTM `/O2 /Ob1 /EHsc /GL`, acceleration reproduces the
 native 0x14-byte aligned frame and movement slots. Its first 33 complete
-instructions agree; the first differing byte is +0x80, inside the first velocity
-store. The complete contribution remains a frontier at 290/274 bytes, seven
+instructions agreed; the first differing byte was +0x80, inside the first velocity
+store. That complete contribution was a frontier at 290/274 bytes, seven
 replayed fields and 153 differences. Native stores then reloads XY velocity;
 the candidate spills to a temporary, writes the record and retains x87 values.
 Its resulting live values also duplicate the timer-advance tail.
@@ -338,7 +338,7 @@ their unresolved reports are in
 The earlier dual-aligned direct draft remains
 `.analysis/BulletMotionPatterns-direct-aligned-heading-20261201.cpp`.
 
-Complete current comparisons are
+The earlier direct-heading comparisons are
 `.analysis/bullet-{acceleration,tween}-direct-math-source-full-replay-20261201.json`
 and their adjacent semantic diffs. Initial/angular comparisons have
 `bullet-{initial-speed,angular-acceleration}-direct-math-source` prefixes.
@@ -347,6 +347,52 @@ owners in 219 seconds, then update callback, three bounce/wrap owners and sprite
 transform in 291 seconds. Logs are
 `.analysis/bullet-acceleration-direct-math-primary-cold-20261201.log` and
 `.analysis/bullet-acceleration-direct-math-consumers-cold-20261201.log`.
+
+## Exact acceleration through stored float velocity and a rounded work result
+
+`UpdateBulletAcceleration` is now exact at **0x40A300..0x40A411: 274 bytes,
+72 instructions and six fields** under the existing VC9 RTM
+`/O2 /Ob1 /EHsc /GL` profile. The complete owner has two RETs, no owned data
+and no foreign interior entry. It scales scalar speed and XYZ acceleration,
+keeps heading for tiny XY velocity and advances its timer on both paths.
+
+Heading explicitly reads the float velocity already stored in the record.
+A read-only volatile view prevents x87 cached values from replacing those
+observed memory loads. An ordinary volatile float work variable preserves the
+absolute-value and atan2 stores/reloads. Double math inputs avoid the additional
+float-argument temporaries introduced by the CRT float overloads. The work
+variable has no explicit alignment annotation: adding one reserves eight extra
+stack bytes and shifts all movement slots by eight, leaving exactly seven byte
+differences. Removing it lets VC9 naturally emit the native aligned 0x14-byte
+frame. Scoping or predeclaring the work value, using a qualified view of its
+storage, or disabling GS did not remove those seven differences.
+
+Complete target and six-field review is
+`.analysis/bullet-acceleration-target-fields-20261201.txt`, corroborating the
+cached direct Ghidra/full-extent reviews above. The final private proof is
+`.analysis/bullet-motion-natural-rounded-result-acceleration-full-replay-20261201.json`.
+Seven-difference forms and other failed trials are retained as
+`.analysis/BulletMotionPatterns-{rounded-velocity,shared-rounded-result,scoped-rounded-result,rounded-double-inputs,qualified-result-view,predeclared-result,scaled-result}-20261201.cpp`,
+with matching `bullet-motion-<form>-acceleration-full-replay-20261201.json`
+reports. The GS comparison is
+`.analysis/bullet-motion-shared-result-gsminus-acceleration-full-replay-20261201.json`.
+
+All ten existing affected exact units pass four cold contexts in 237 seconds:
+`.analysis/bullet-acceleration-rounded-canonical-cold-20261201.log`.
+The acceleration unit then passes strict comparison against
+the same cold primary image:
+`.analysis/update-bullet-acceleration-rounded-strict-20261201.json`.
+Current remaining frontiers are `.analysis/bullet-{initial-speed,angular-acceleration,tween}-rounded-source-full-replay-20261201.json`.
+Their complete measurements are 121/120/five/119, 161/159/six/78 and
+370/352/five/354, respectively. Original source qualifiers and TU/class identity
+remain unknown.
+
+An isolated application of the same rounded math to velocity tween leaves
+acceleration exact, but emits 376/352 bytes, five fields and 207 differences.
+Its frame grows to 0x3C versus native 0x2C, and the extra returned-vector copy
+remains. That form is private, not adopted:
+`.analysis/BulletMotionPatterns-rounded-tween-20261201.cpp` and
+`.analysis/bullet-motion-rounded-tween-velocity-tween-full-replay-20261201.json`.
 
 ## Exact wall bounce and horizontal/vertical wrapping
 

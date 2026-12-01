@@ -3010,7 +3010,7 @@ follow-player name was misleading.
 
 Full source, remaining four frontiers, target reviews, failed trials and
 cold strict proofs are linked in
-[BULLET](BULLET.md#five-exact-motion-patterns-and-four-complete-frontiers).
+[BULLET](BULLET.md#six-exact-motion-patterns-and-three-complete-frontiers).
 
 ## Bullet wrap branches determine VC9's register saves and block layout
 
@@ -3158,14 +3158,28 @@ unknown. Full target review and five cold strict proofs are linked in
 
 ## A live aligned float recovers the bullet acceleration frame
 
-The Japanese TH11 VC9 RTM `/O2 /Ob1 /EHsc /GL` acceleration now uses a direct,
-eight-byte-aligned float heading result, as in the existing exact nearby angle
-wrapper. Together with direct heading math in the tween owner, this recovers
+An initial Japanese TH11 VC9 RTM `/O2 /Ob1 /EHsc /GL` acceleration trial used
+a direct, eight-byte-aligned float heading result, as in the existing exact
+nearby angle wrapper. Together with direct heading math in the tween owner, this recovers
 the acceleration's native 0x14-byte aligned frame and movement slots. The first
-33 instructions agree; the first differing byte is +0x80. Its complete owner
-is still nonexact at 290/274 bytes, seven fields and 153 differences, with XY
+33 instructions agree; the first differing byte is +0x80. That complete owner
+remained nonexact at 290/274 bytes, seven fields and 153 differences, with XY
 values cached in x87 registers instead of reloaded from the record. An aligned
 member was not inlined, and the shared-helper/extra-accumulation-helper forms
 introduced non-native fabsf/atan2f calls. Full failed forms, comparisons and all
 ten affected exact units' four cold contexts are linked in
 [BULLET](BULLET.md#an-aligned-heading-result-recovers-the-acceleration-frame).
+
+## An unannotated volatile float closes the full bullet acceleration owner
+
+Japanese TH11's 0x40A300..0x40A411 acceleration is exact across 274 bytes and
+six fields under VC9 RTM `/O2 /Ob1 /EHsc /GL`. Reading stored velocity through
+a const volatile view preserves native XY reloads; one volatile float work value
+preserves the absolute-value and atan2 rounding. Passing double math inputs
+avoids the float overloads' extra argument round-trips. Explicitly aligning the
+work value instead reserves eight extra stack bytes and shifts movement slots,
+leaving seven differences. Ordinary float alignment yields the entire native
+body and its naturally aligned frame. Scope/declaration changes and GS removal
+did not fix the annotated form. Full target fields, failed forms and cold strict
+proofs are linked in
+[BULLET](BULLET.md#exact-acceleration-through-stored-float-velocity-and-a-rounded-work-result).

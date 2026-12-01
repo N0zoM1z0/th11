@@ -78,13 +78,17 @@ int __stdcall UpdateBulletAcceleration(BulletUpdateRecordView *self)
     self->velocity.x += movement.x;
     self->velocity.y += movement.y;
     self->velocity.z = movement.z + self->velocity.z;
-    if (static_cast<float>(fabs(self->velocity.x)) > static_cast<double>(0.0001f) ||
-        static_cast<float>(fabs(self->velocity.y)) > static_cast<double>(0.0001f))
+    // Heading observes the rounded velocity already written to the record.
+    const volatile CameraVector &velocity = self->velocity;
+    volatile float result;
+    result = static_cast<float>(fabs(static_cast<double>(velocity.x)));
+    if (static_cast<double>(result) > static_cast<double>(0.0001f) ||
+        (result = static_cast<float>(fabs(static_cast<double>(velocity.y))),
+            static_cast<double>(result) > static_cast<double>(0.0001f)))
     {
-        // Native rounds the heading through an eight-byte-aligned float slot.
-        __declspec(align(8)) float heading =
-            static_cast<float>(atan2(self->velocity.y, self->velocity.x));
-        self->angle = heading;
+        result = static_cast<float>(atan2(static_cast<double>(velocity.y),
+            static_cast<double>(velocity.x)));
+        self->angle = result;
     }
     return AdvanceStageTimer(&Motion(self, 1).timer);
 }

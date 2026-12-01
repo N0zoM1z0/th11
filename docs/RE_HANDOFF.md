@@ -14,26 +14,33 @@ Java heap limit is 768 MiB. Shared runtime details are in [SHARED_TOOLS](SHARED_
 Inspect Git status and the current diff, then verify target/toolchain identity
 once on resume. Commit with `gpt-6.1-sol: ` and push meaningful checkpoints.
 Current totals come from [PROGRESS](PROGRESS.md), generated from the ledgers.
-No compiler or Ghidra job remains from the aligned-heading checkpoint.
+No compiler or Ghidra job is running.
 
 ## Current motion work
 
-`BulletMotionPatterns.cpp` now places heading math directly in acceleration
-and tween, with an eight-byte-aligned live float heading in acceleration.
-Its first 33 complete instructions agree with native; first byte difference
-is +0x80. Complete frontiers are acceleration 290/274 bytes, seven fields,
-153 differences, and velocity tween 375/352, five fields, 331 differences.
-Initial/angular remain 121/120/five/119 and 161/159/six/78.
+`UpdateBulletAcceleration` is **exact at 274 bytes/six fields**. Stored-velocity
+reads and an ordinary volatile float work value reproduce native float rounding
+and reloads. Explicitly aligning that work value leaves seven differences from
+an extra eight-byte stack gap; the final source needs no annotation or flag change.
 
-All ten affected exact units pass four cold contexts (219 + 291 seconds):
-`.analysis/bullet-acceleration-direct-math-{primary,consumers}-cold-20261201.log`.
-Current complete reports are
-`.analysis/bullet-{acceleration,tween}-direct-math-source-full-replay-20261201.json`.
-The remaining acceleration gap is native XY memory reloads versus cached x87
-values and a duplicated timer tail. Tween still has extra returned-vector
-copying, 0x30 versus 0x2C local storage and different register-save placement.
-Failed aligned-member/helper forms and evidence are in
-[BULLET](BULLET.md#an-aligned-heading-result-recovers-the-acceleration-frame).
+All ten existing affected exact owners pass four cold contexts in 237 seconds;
+the new acceleration owner then passes strict comparison of that same cold image.
+Evidence is `.analysis/bullet-acceleration-rounded-canonical-cold-20261201.log`
+and `.analysis/update-bullet-acceleration-rounded-strict-20261201.json`.
+Full review, failed forms and bindings are linked in
+[BULLET](BULLET.md#exact-acceleration-through-stored-float-velocity-and-a-rounded-work-result).
+
+Three complete motion frontiers remain: initial speed 121/120 bytes/five fields/
+119 differences, angular acceleration 161/159/six/78, and velocity tween
+370/352/five/354. Their current reports use
+`.analysis/bullet-{initial-speed,angular-acceleration,tween}-rounded-source-full-replay-20261201.json`.
+The tween still has extra returned-vector copying, frame and saved-register gaps.
+The isolated rounded-tween trial keeps acceleration exact but emits 376/352
+bytes, five fields and 207 differences, with a 0x3C rather than 0x2C frame.
+It retains the extra result copy and is not adopted. Evidence is
+`.analysis/bullet-motion-rounded-tween-velocity-tween-full-replay-20261201.json`.
+Next useful work is the tween's actual aggregate-result/subtraction geometry;
+const-reference and free vector-return forms already failed to remove its copy.
 
 ## Current work: complete bullet command graph
 
@@ -124,9 +131,9 @@ Target/table reviews, command semantics, source trials and recipes are in
 [BULLET](BULLET.md#complete-command-interpreter-emission-loop-and-exact-sprite-callback).
 
 Nearby exact work remains intact: reset162, update callback40, draw150/callback44,
-five viewport/reflection methods, five motion owners totaling 1,185 bytes and
+five viewport/reflection methods, six exact motion owners and
 wall bounce/two wraps totaling 609 bytes. Their complete fields and cold proofs
-are linked in [BULLET](BULLET.md). Four other motion bodies remain complete
+are linked in [BULLET](BULLET.md). Three other motion bodies remain complete
 frontiers; velocity tween uses record +0x8C0, and position drift resets its
 timer on every call and clears mask 0xA at expiry.
 Motion expression trials (const result reference, returned vectors, double
