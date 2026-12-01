@@ -130,6 +130,28 @@ store scheduling remains open. Current complete diagnostics are228/37 for the
 allocator and102/14 for penalty. An independent manager/position context and the
 real death caller give the same results. No artificial ABI or padding is adopted.
 
+A 2026-12-01 private follow-up reaches229 bytes/67 instructions by retaining
+`g_SecondaryDeathEffectMode` for the mode store and calling the real
+`ReadHintTimelineFrame` for lifetime. Compile the latter support TU with `/Ob2`
+and keep `/Ob1` on the allocator. Complete field replay resolves all nine
+candidate fields and leaves32 differing byte positions. Position still arrives
+in EDI instead of EBX; the clear at+64 and mode store+68 occur after the frame
+preload instead of before it. This remains diagnostic; the public shared
+source is unchanged at228 bytes. Evidence is
+`.analysis/hint-record-allocation-frame-callee-scalar-mode-unit-20261201.json`,
+`.analysis/hint-record-allocation-frame-callee-scalar-mode-full-replay-20261201.json`
+and its semantic diff.
+
+Using a lifetime local gives233 bytes/71 instructions. Reading both mode and
+frame through `g_SecondaryHostSelectionState` gives the same result, including
+with the real frame getter: VC9 reuses the first selection read. Keeping the
+existing scalar mode access and the getter's subobject access prevents this
+merge in the probe. A private position-reference signature also gives233/71
+and retains EDI. These controls use two/three-TU contexts; the real frame
+getter itself keeps its20-byte form. Original global declarations remain
+unknown. Next work is the allocator's field-store scheduling and private
+position interface, not another frame-value local or reference conversion.
+
 Six additional death-loop/order probes fail: pointer-count loops give721/434,
 end-pointer loops712/481, and field iterators721/443. Swapping score/lives updates
 leaves each result unchanged. None replaces the maintained715/423 death source;

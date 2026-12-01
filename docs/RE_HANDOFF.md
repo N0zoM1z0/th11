@@ -282,6 +282,13 @@ three-unit cold context. Only these three units need replay for edits to this
 source. See [HINT_LOADING](HINT_LOADING.md). Next Hint gaps are record/update
 scheduling in `HintCallbacks.cpp` and constructor/lifetime store/restore order.
 
+Private allocation controls at0x422560 now reach229/229 bytes and67/67
+instructions through the real timeline getter (`/Ob2` support TU). Nine fields
+replay;32 differences remain in EDI/EBX position and+64/+68 store order.
+Shared public `SecondaryDeathEffect.cpp` is unchanged; local-frame/common-root
+and reference-parameter controls failed. Evidence and next work are in
+[SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md#complete-death-effect-caller-chain).
+
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block
 order and parameter-slot rounding before FTOL. Its shared-source consumers

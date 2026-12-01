@@ -2624,3 +2624,15 @@ helper alone did not fix allocation; a cursor-reference tokenizer gave1,998
 bytes/695 instructions and was discarded. All three loading owners pass one
 affected cold context. See [HINT_LOADING](HINT_LOADING.md) for the complete
 flow, earlier trials, reviewed extents and strict evidence.
+
+
+## Hint allocation distinguishes scalar mode and timeline-view accesses
+
+Private VC9 RTM `/GL` controls for0x422560 reach229 bytes/67 instructions when
+the existing scalar mode read is followed by the real `ReadHintTimelineFrame`
+callee, compiled as an `/Ob2` support TU. All nine fields replay, leaving32
+byte differences: EDI/EBX position and late stores at+64/+68. A local frame
+value or common selection-state root emits233/71; a reference position does
+not fix the register. The public shared allocation source remains unchanged.
+See [SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md#complete-death-effect-caller-chain)
+for the bounded contexts, complete comparison and remaining work.
