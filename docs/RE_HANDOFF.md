@@ -106,9 +106,9 @@ replaces the bogus 0x408EDE row. Both pass two affected cold contexts.
 The manager frontier is 256/256 bytes with six fields and **two differences**,
 at offsets 200/202: the timer fraction/scale floating-add operands are reversed.
 Sound-record read order and pointer queue traversal restore native record EBX;
-an indexed record loop restores timer EDI and induction setup. With nine real
-motion bodies, the record frontier is **1,009/1,019 bytes**, with 34 fields and
-858 differences. All seven affected exact units pass six cold contexts after
+an indexed record loop restores timer EDI and induction setup. With twelve real
+motion/boundary bodies, the record frontier is **1,023/1,019 bytes**, with 35
+fields and 775 differences. All seven affected exact units pass six cold contexts after
 the shared sound change; the item updater retains its measurements above.
 Timer spelling/helper trials leave the same two manager bytes.
 Evidence and recipes are in
@@ -124,9 +124,15 @@ complete frontiers. Position drift always resets its timer and clears mask
 See [BULLET](BULLET.md#five-exact-motion-patterns-and-four-complete-frontiers)
 for full evidence, measurements and failed source forms.
 
-Next useful bullet work is the actual wall-bounce and wrap owners, then the
-0x409700 command interpreter. Review its trailing tables beyond Ghidra's
-default code extent before defining its complete comparison. Initial speed
+`BulletBounceWrap.cpp` now exactly recovers wall bounce and both wraps:
+609 bytes and 21 fields. All three units and the affected update callback
+pass two cold contexts in 57 seconds. Integer reflection state and retaining
+timer/sound handling in each directional branch recover the native layout.
+See [BULLET](BULLET.md#exact-wall-bounce-and-horizontalvertical-wrapping).
+
+Next useful bullet work is the 0x409700 command interpreter, the last declared
+pattern body. Review its trailing tables beyond Ghidra's default code extent
+before defining its complete comparison. Initial speed
 also needs the 0x40B9D0 polar callee's register-preservation information; its
 FSINCOS body remains open to natural C++ reconstruction.
 

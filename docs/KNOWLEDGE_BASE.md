@@ -2980,9 +2980,9 @@ the positional sound record before pan conversion and walking its queue by
 pointer restores sound EDI, record EBX and timer EDI across the real call
 graph. The full manager now differs only at offsets 200/202, where VC9 swaps
 the floating-add operands. Float-local, double and timer-helper forms leave
-the same two bytes. Nine actual motion bodies subsequently improve the full
-record to 1,009/1,019 bytes, 34 fields and 858 differences; the remaining
-command, bounce and wrap conventions still need their bodies.
+the same two bytes. Twelve actual motion/boundary bodies subsequently give
+the full record 1,023/1,019 bytes, 35 fields and 775 differences; the command
+interpreter remains a declaration.
 The adjacent reset's two `SetFrame(-1)` operations reproduce all 162 bytes
 and both scale-pointer fields. Complete target and cold evidence is in
 [BULLET](BULLET.md#complete-update-source-and-exact-resetupdate-entry).
@@ -3009,3 +3009,19 @@ follow-player name was misleading.
 Full source, remaining four frontiers, target reviews, failed trials and
 cold strict proofs are linked in
 [BULLET](BULLET.md#five-exact-motion-patterns-and-four-complete-frontiers).
+
+## Bullet wrap branches determine VC9's register saves and block layout
+
+Japanese TH11's complete horizontal/vertical wrap owners match 153/175 bytes
+when each direction retains its timer decrement and optional sound in source.
+VC9 RTM `/O2 /Ob1 /EHsc /GL` naturally merges those instructions into the
+native shared blocks. A common source tail instead moves ESI's save/restore
+and changes the vertical branch ordering. Compiling the actual viewport body
+with `/GL` also supplies its preserved point ECX/sprite EDX information.
+
+The neighboring 281-byte wall-bounce owner needs a 32-bit integer reflection
+result. A `bool` changes EBX operations to BL and emits 269 bytes. Pattern-four
+count/limit/side fields are +0x778/+0x77C/+0x780; the speed replacement threshold
+is double -990. All three complete owners and their 21 fields pass strict
+cold proof. Source forms, independent target review and proof links are in
+[BULLET](BULLET.md#exact-wall-bounce-and-horizontalvertical-wrapping).

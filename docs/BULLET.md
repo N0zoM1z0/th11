@@ -137,8 +137,9 @@ changes. Active state dispatches each pattern flag separately, moves the
 bullet, checks rectangular/radial player collision and publishes hit/graze
 effects. The common tail wraps, checks the extended viewport, decrements
 grace/countdown values and executes the VM. Retirement calls the real reset
-owner. Nine motion-pattern bodies now live in `BulletMotionPatterns.cpp`;
-the command interpreter, wall bounce and two wrap owners remain declarations.
+owner. Nine motion-pattern bodies now live in `BulletMotionPatterns.cpp`,
+with wall bounce and both wrap owners in `BulletBounceWrap.cpp`. Only the
+command interpreter remains a declaration.
 
 The reset at 0x408270 is now **exact across 162 bytes and two fields**.
 It disables the record and applies the existing `SetFrame(-1)` contract to
@@ -157,7 +158,7 @@ Current complete frontiers under VC9 RTM `/O2 /Ob1 /EHsc /GL` are:
 | Owner | Candidate / target bytes | Replayed fields | Differing positions |
 | --- | ---: | ---: | ---: |
 | Manager 0x408D00 | 256 / 256 | 6 | 2 |
-| Record 0x408900 | 1,009 / 1,019 | 34 | 858 |
+| Record 0x408900 | 1,023 / 1,019 | 35 | 775 |
 
 Nine real existing callee TUs restore manager-in-ESI and the callback's exact
 entry. Reading the positional sound's signed-short record before calculating
@@ -172,10 +173,9 @@ timer helpers leave the same two bytes. A direct expanded timer body grows to
 `.analysis/bullet-update-final-idiom-trials-20261201.*`,
 `.analysis/bullet-timer-add-trials-20261201.*` and
 `.analysis/bullet-timer-pointer-inline-trials-20261201.*`.
-The nine motion bodies recover several native private call conventions in
-the record updater. The command interpreter, wall bounce and wrap boundaries
-still need their actual bodies; floating temporaries and control flow remain
-different too.
+The twelve motion/boundary bodies recover several native private call
+conventions in the record updater. The command interpreter still needs its
+actual body; floating temporaries and control flow remain different too.
 
 The positional sound owner itself remains nonexact at 145/148 bytes, with
 12 fields replayed and 100 differing positions. Its remaining loop-bound and
@@ -198,8 +198,8 @@ passes both exact units in two affected contexts (20 seconds), recorded in
 Full strict results are `.analysis/reset-bullet-record-strict-20261201.json`
 and `.analysis/bullet-manager-update-callback-strict-20261201.json`.
 The current frontiers' complete diagnostic reports are
-`.analysis/update-bullet-manager-motion-canonical-full-replay-20261201.json` and
-`.analysis/update-bullet-record-full-replay-20261201.json`;
+`.analysis/bullet-manager-bounce-wrap-full-replay-20261201.json` and
+`.analysis/bullet-record-bounce-wrap-full-replay-20261201.json`;
 private context trials are `.analysis/bullet-update-context-trials-20261201.*`
 and `.analysis/bullet-update-generic-sound-trial-20261201.*`.
 
@@ -276,3 +276,57 @@ The four frontier diagnostics are
 `.analysis/update-bullet-*-motion-canonical-full-replay-20261201.json`.
 Source trials are retained in
 `.analysis/BulletMotionPatterns-{draft,direct-v2,direct-v3}-20261201.cpp`.
+
+## Exact wall bounce and horizontal/vertical wrapping
+
+`BulletBounceWrap.cpp` recovers three complete public primary-TU owners,
+**609 bytes and 21 fields**, under VC9 RTM `/O2 /Ob1 /EHsc /GL`:
+
+| Owner | Address | Exact bytes | Fields |
+| --- | --- | ---: | ---: |
+| UpdateBulletWallBounce | 0x40A930 | 281 | 7 |
+| WrapBulletHorizontal | 0x40AA50 | 153 | 8 |
+| WrapBulletVertical | 0x40AAF0 | 175 | 6 |
+
+Wall bounce first tests the center against the playfield. Pattern-four side
+bits select top, bottom, right and left reflection. A configured speed above
+-990 replaces the current speed, and polar velocity is recomputed even if no
+selected wall reflected. Only an actual reflection increments the count and
+queues sound; reaching the limit clears flag 0x100. The local reflection
+result must be an `int`: `bool` emits byte BL operations and shortens the
+owner to 269 bytes. Its physical count/limit/side fields are +0x778/+0x77C/+0x780.
+
+Wrapping first checks the complete sprite rectangle, then moves a center
+beyond X +/-192 or Y 0/448 by sprite width plus 384 or sprite height plus 448.
+Each crossing subtracts 1.0 through the real scaled-timer owner and optionally
+queues sound. Timers +0x7B8/+0x7EC track the remaining crossings; an exhausted
+timer toggles flag 0x20000/0x40000 on the outside path.
+
+Keeping timer/sound handling in each directional branch lets VC9 merge the
+shared instructions into the native layout. Factoring them into a common
+source tail instead saves ESI later and changes the vertical branch layout:
+the failed owners are 153/153 with 64 differences and 175/175 with 109.
+Horizontal accesses use the position view; vertical accesses retain the full
+record base. The real viewport body is compiled with `/GL` in this context,
+preserving point ECX and sprite EDX across its call. Its existing standalone
+normal-COFF proof remains separate.
+
+Direct full Ghidra review is
+`.analysis/bullet-bounce-wrap-complete-review-20261201.txt`. Independent
+complete PE extent, branch, neighbor and field checks are
+`.analysis/bullet-bounce-wrap-owned-extents-fields-20261201.txt`.
+All three owners have no owned data or foreign interior entry. Failed and
+successful source forms are retained as
+`.analysis/BulletBounceWrap-{initial,integer,structured}-20261201.cpp`.
+
+Canonical units `update-bullet-wall-bounce`, `wrap-bullet-horizontal` and
+`wrap-bullet-vertical` share `build/match-linked/BulletBounceWrap`. All three
+and the affected update callback pass two cold contexts in 57 seconds:
+`.analysis/bullet-bounce-wrap-affected-cold-20261201.log`.
+Full strict proofs are `.analysis/update-bullet-wall-bounce-strict-20261201.json`
+and `.analysis/wrap-bullet-{horizontal,vertical}-strict-20261201.json`.
+The complete record updater now contributes 1,023/1,019 bytes, with all 35
+fields replayed and 775 differing positions. Its native early retirement
+branch is restored, but movement temporaries, control flow and the remaining
+command boundary still differ. The manager retains only its two floating-add
+operand differences.

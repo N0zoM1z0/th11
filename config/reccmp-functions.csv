@@ -1093,3 +1093,6 @@ UpdateBulletRepeatedAbsoluteTurn,0x0040A5D0,function
 UpdateBulletRepeatedAimTurn,0x0040A6D0,function
 UpdateBulletRepeatedRelativeTurn,0x0040A4C0,function
 UpdateBulletVelocityTween,0x0040AC60,function
+UpdateBulletWallBounce,0x0040A930,function
+WrapBulletHorizontal,0x0040AA50,function
+WrapBulletVertical,0x0040AAF0,function
