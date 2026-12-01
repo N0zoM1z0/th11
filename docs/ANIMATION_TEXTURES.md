@@ -301,3 +301,14 @@ The complete packed-field pixel match also preserves both upload frontiers
 after a fresh cold family: 251/252 bytes with 124 differences and 319/319 bytes
 with 33 differences, all eight fields replayed in each. Current evidence:
 `.analysis/animation-texture-upload-after-bitfields-{data,region}-full-replay-20261201.json`.
+
+Further type controls do not explain either gap. Grouped THTX dimensions,
+full-width signed bitfields, LONG/POINT rectangle arrays, an eight-DWORD
+surface descriptor and their combination all retain the same complete
+measurements. Consistent source-and-caller APIs using opaque, mutable-byte,
+signed-byte or chunk-header data pointers also retain all native private
+arguments and the same 124/33 differences. Keep the maintained source;
+these equivalent views do not resolve the address choice or final frame
+padding. Recipes and full eight-field reports:
+`.analysis/texture-upload-{header-layouts,api-storage,data-api-types}-20261201.py`
+and the corresponding logs.

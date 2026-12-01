@@ -33,6 +33,7 @@ in `MdmFixFrameAlignment`, after 56 bytes of four-byte-aligned locals are
 packed. Call-graph selection imposes alignment 8; its score comes from the
 32-byte description and three 16-byte rectangle address formations (4+2+2+2).
 Definition order, caller count and `/Os` controls do not recover native code.
+Equivalent header, API-storage and data-pointer types retain both gaps.
 [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#upload-frame-padding-comes-from-the-ltcg-alignment-decision)
 records source, reviews, cold evidence and controls. No exact credit added.
 

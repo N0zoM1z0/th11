@@ -3058,8 +3058,9 @@ only four-byte alignment, despite the source frame being eight bytes larger.
 The later VC9 trace identifies that gap: `MdmFixFrameAlignment` adds eight
 bytes after packing finishes at -56. The call graph selects alignment 8;
 its collector counts eight-byte aggregate accesses as well as eight-byte
-operations. Investigate those source types before trying more declaration
-orders or caller counts, which leave both complete frontiers unchanged.
+operations. Header, rectangle/descriptor-storage and consistent source/caller
+data-pointer controls also leave both complete frontiers unchanged. Retain
+these measurements when resuming allocator analysis.
 Evidence and rejected controls:
 [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#existing-texture-uploads-at-0x453b50-and-0x453c50).
 Frame-pass evidence:
