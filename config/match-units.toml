@@ -12708,8 +12708,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/Item.cpp"
 inputs = []
-support_sources = ["probes/item-manager-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageLifecycle.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmRendererOwner.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp"]
-output_dir = "build/match-linked/ItemManager"
+support_sources = ["probes/item-manager-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageLifecycle.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmRendererOwner.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp"]
+output_dir = "build/match-linked/ItemConversion"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
 support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"] }
 entry = "ItemManagerProbe@40"
@@ -12717,7 +12717,16 @@ functions = ["ConvertItemsToDrops"]
 symbol = "?ConvertItemsToDrops@@YGHPAUItemInf@@@Z"
 target_address = 0x004240F0
 size = 308
-linkages = []
+linkages = [
+  { offset = 38, type = "DIR32", symbol = "__real@400ccccd", target = 0x00498430 },
+  { offset = 44, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 119, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+  { offset = 161, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+  { offset = 203, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+  { offset = 213, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
+  { offset = 232, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
+  { offset = 270, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+]
 
 # bullet.cpp manager lifetime (same template as item.cpp, /EHs).
 [units.bullet-data-constructor]

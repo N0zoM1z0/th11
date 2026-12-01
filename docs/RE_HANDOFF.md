@@ -49,6 +49,13 @@ The next useful work is to resolve:
    than native's stack argument.
 3. Floating spills and the final `ConvertItemsToDrops` call convention.
 
+The separate conversion frontier now has a reproducible **308/308-byte**
+owner in `build/match-linked/ItemConversion`, with all eight fields replayed.
+Its manager and four positioned-VM result slots agree; 52 byte differences
+remain only at four drop-spawn register setups. Its real VM/factory/publisher
+supports provide a narrower ABI reference; this does not resolve the updater's
+conversion call. See [ITEM](ITEM.md) for failed boundary/layout trials.
+
 The maintained vector bounds reproduce native's twelve-byte bounds spacing
 and floating store/reload order; their slots are still eight bytes higher.
 Output-parameter scaling also restores twelve-byte movement slots, but its

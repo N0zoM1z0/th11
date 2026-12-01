@@ -2921,3 +2921,16 @@ layout, with the old free APIs forwarding to the members. The probe keeps all
 three inputs variable and consumes both returned IDs. Complete target field
 review and the affected canonical replay are linked in
 [SECONDARY_EMITTER_RESET](SECONDARY_EMITTER_RESET.md#file-owned-positioned-factories-recover-the-native-stack-order).
+
+## The real VM graph recovers the complete item-conversion shape
+
+For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1 /EHs /GL`, adding the existing
+VM, VM factory and emitter publisher TUs to the item conversion context
+recovers all 308 bytes of owner extent, the EBX manager and four independent
+positioned-VM return slots. Exhaustive replay of all eight address fields
+leaves 52 byte differences solely at four drop-spawn argument setups.
+The maintained algorithm and source interface are unchanged. This isolates
+the next question to the allocator's EAX-position/ECX-kind/EDX-manager private
+convention. Keep this separate frontier in `build/match-linked/ItemConversion`
+so the accepted lifetime/draw contexts retain their executable inputs.
+Evidence and useful failed source/profile trials are in [ITEM](ITEM.md).
