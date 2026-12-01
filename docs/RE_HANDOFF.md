@@ -36,8 +36,8 @@ No compiler or Ghidra jobs remain. The completed replay used one CPU
    offsets/branches. Adding the actual initializer does not repair it.
    Read `.analysis/player-factory-current-support-full-replay-20261201.json`
    and `.analysis/player-factory-direct-members-semantic-diff-20261201.txt`.
-   A natural value-initialization control is prepared but uncompiled in
-   `.analysis/player-factory-next-20261202/SecondaryPlayerFactory.cpp`.
+   The value-initialization control is now compiled and unchanged at150 bytes;
+   see `.analysis/player-factory-value-init-20261202.log`.
 2. **Large scene cleanup, 0x41FE10.** The complete support contribution is
    1,207/1,203 bytes, 120 fields and 972 differences. The native player
    stack-argument boundary and 104-byte resume region are restored.
@@ -46,7 +46,10 @@ No compiler or Ghidra jobs remain. The completed replay used one CPU
    and `.analysis/runtime-cleanup-final-player-lifetime-support-full-replay-20261201.json`.
 3. **Other substantial frontiers.** The paired bullet/vector caller is
    privately exact at 352 bytes; its 883-byte callee still has four operand
-   differences. The four best paired build families remain unpacked;
+   differences. A new volatile-left addition control preserves Hermite and
+   fixes those operands but moves three temporary stores/reloads, leaving six
+   stack-offset differences. Compare the two full883-byte epochs before
+   changing shared interfaces. The four best paired build families remain unpacked;
    see [bullet findings](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes).
    Spell-stage initialization owns 1,808 bytes including its switch table;
    the current 1,828-byte candidate has a 0x3C frame versus native four bytes.

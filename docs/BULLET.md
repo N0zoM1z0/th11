@@ -804,6 +804,27 @@ and `.analysis/bullet-tween-{typed-local-value-return,typed-previous-value-retur
 The next unresolved question is which value/temporary semantics preserve both
 mode 17's operand choice and the native Hermite schedule in one complete owner.
 
+### Observed control operands preserve Hermite but move the temporary (2026-12-02)
+
+A dedicated inline addition helper taking a `const volatile CameraVector &`
+left operand reproduces all three native control2-add operand orders without
+changing the Hermite branch. The complete value-return callee is 883/883 bytes
+with all four address fields replayed. Its six remaining differences are the
+three temporary stores and their corresponding integer reloads: candidate
+ESP+14/18/1C instead of native ESP+20/24/28. This is a second useful frontier
+beside the original four operand differences, not an exact addition.
+
+Evidence is `.analysis/bullet-control-left-volatile-20261202-full-replay-20261201.json`
+and its sibling semantic diff; the recipe and results are in
+`.analysis/bullet-tween-control-value-trials-20261202.{py,log}`.
+Passing either vector by value introduces copies (911 bytes), both by value
+yield 935 bytes, and the compound value form yields 907 bytes. Assignment and
+`memcpy` conversion constructors retain the original four differences; a
+class-typed previous local with the latter still yields the 887-byte Hermite
+gap. See `.analysis/bullet-tween-copy-constructor-trials-20261202.log`.
+The next useful comparison is the second addition's temporary lifetime and
+slot reuse in these two complete 883-byte owners.
+
 ## Exact angular acceleration through a stored-angle read
 
 `UpdateBulletAngularAcceleration` at 0x40A420..0x40A4BE matches all 159 bytes

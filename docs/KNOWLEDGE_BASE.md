@@ -31,6 +31,17 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## An observed vector input can fix operands while changing temporary slots (2026-12-02)
+
+In the VC9 RTM `/O2 /Ob1 /EHsc /GL` value-return tween experiment, making
+the second control addition's left vector a const volatile reference fixes
+all four remaining operand bytes and preserves Hermite scheduling. The
+complete 883-byte owner then differs at six stack displacements instead:
+its temporary uses ESP+14/18/1C rather than ESP+20/24/28. Operand agreement
+and temporary-slot agreement need separate inspection even at equal length.
+The two full-owner comparisons and failed copy controls are linked in
+[the bullet findings](BULLET.md#observed-control-operands-preserve-hermite-but-move-the-temporary-2026-12-02).
+
 ## Compare stack operands before reporting a codegen frontier (2026-12-01)
 
 A normalized instruction comparison that replaces all hexadecimal operands

@@ -163,6 +163,12 @@ This remains a frontier; no storage is added to force the frame. Evidence:
 The current cold family's complete support contribution reproduces the
 same result: `.analysis/player-factory-current-support-full-replay-20261201.json`.
 
+Value-initializing the same user-constructed owner (`new SecondaryPlayerVmOwner()`)
+also leaves the complete factory at 150/152 bytes and 127 differences after
+all seven fields replay. The December 2 control uses the current family's
+support objects; it rules out that spelling as the frame repair, with no source
+adoption. Recipe and output: `.analysis/player-factory-value-init-20261202.{py,log}`.
+
 ## Initializer data flow and floating operand order
 
 Native instructions at 0x42FAF2 and 0x42FB50 both read the character table
