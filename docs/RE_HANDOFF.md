@@ -27,16 +27,16 @@ The target at 0x423550 owns **2,544 bytes through 0x423F3F**: 2,478 code
 bytes, two alignment bytes, an eleven-entry table and a five-entry table.
 The next owner is item draw at 0x423F40. Do not crop the tables.
 
-The current cold public primary-TU contribution is **2,508/2,544 bytes**.
+The current cold public primary-TU contribution is **2,512/2,544 bytes**.
 All **111 candidate fields** have been replayed against the full target;
-**2,273 byte positions differ**. Both tables remain in the candidate, including
+**2,271 byte positions differ**. Both tables remain in the candidate, including
 five identical entries in the second. This is source progress, not exact credit.
 
 Evidence:
 
-- `.analysis/item-update-public-build-20261201.log`
-- `.analysis/update-item-manager-full-replay-20261201.json`
-- `.analysis/update-item-manager-semantic-diff-20261201.txt`
+- `.analysis/item-update-bounds-vectors-public-build-20261201.log`
+- `.analysis/update-item-manager-bounds-vectors-full-replay-20261201.json`
+- `.analysis/update-item-manager-bounds-vectors-semantic-diff-20261201.txt`
 - Full target code/table reviews and layout findings in [ITEM](ITEM.md).
 
 The next useful work is to resolve:
@@ -46,11 +46,19 @@ The next useful work is to resolve:
    is 197/204 bytes and the VM execution call also has a different convention.
 3. Floating spills and the final `ConvertItemsToDrops` call convention.
 
-An ordinary inline motion helper stayed out of line and gave 1,996 bytes;
-explicitly inlining the vector arithmetic restores all four movement blocks.
-Changing script binding to a file-owned member did not close the gap; keep
-that failed trial private. The widened `0.03f`/`0.2f` constants, staged reward
-rounding and delayed-activation semantics are documented in [ITEM](ITEM.md).
+The maintained vector bounds reproduce native's twelve-byte bounds spacing
+and floating store/reload order; their slots are still eight bytes higher.
+Output-parameter scaling also restores twelve-byte movement slots, but its
+private combined trial has a 0x54-byte frame versus native 0x5C and keeps the
+extra position-y cache. Simply expanding locals or adding vector operators
+does not close it. See [ITEM](ITEM.md) for recipes and failed trials.
+
+An independent address-returning execution probe restores the VM's stack
+argument and binder's EBX script argument. It leaves the binder at 191/204
+bytes and the updater at 2,492/2,544 with 113 fields; do not adopt it as a fix.
+`/Oy-` and early file-ID capture do not recover the binder's aligned frame.
+Evidence: `.analysis/item-update-executor-address-*` and
+`.analysis/item-script-binding-trials-repaired-20261201.log`.
 
 For a source/probe edit, rebuild this frontier and inspect its complete owner:
 

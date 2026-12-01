@@ -97,9 +97,9 @@ reviewed separately: linear instruction decoding of the table bytes stops at
 ## Maintained update frontier
 
 `update-item-manager` cold-compiles the complete `ItemUpdate.cpp` owner under
-VC9 `/O2 /Ob1 /EHs /GL`. The public primary-TU contribution is 2,508/2,544
+VC9 `/O2 /Ob1 /EHs /GL`. The public primary-TU contribution is 2,512/2,544
 bytes. All 111 candidate fields, including both dispatch roots and sixteen
-owned table entries, are replayed against the full target extent; 2,273 byte
+owned table entries, are replayed against the full target extent; 2,271 byte
 positions differ. The five entries in the second table still share one target.
 
 The source covers inactive slots, delayed activation, falling, both attraction
@@ -120,9 +120,9 @@ ECX versus native EBX script parameter, float spills and the final conversion
 call. A private file-member binding trial keeps the binder at 197/204 bytes
 and does not close the updater.
 
-Current evidence is `.analysis/item-update-public-build-20261201.log` and
-`.analysis/update-item-manager-full-replay-20261201.json`. Rebuild only this
-frontier when changing its source or probe:
+Current evidence is `.analysis/item-update-bounds-vectors-public-build-20261201.log`
+and `.analysis/update-item-manager-bounds-vectors-full-replay-20261201.json`.
+Rebuild only this frontier when changing its source or probe:
 
 ```bash
 scripts/repo-python scripts/build-match-unit.py --unit update-item-manager
@@ -144,6 +144,26 @@ their sources, recipes and results are under
 `.analysis/item-update-motion-trials-20261201.*` and
 `.analysis/item-update-{aggregate-add,pointer-add,array-add,reverse-yz}-*`.
 
+The maintained collision bounds now use two `CameraVector` values. Native
+stores minimum x/y at ESP+0x50/+0x54 and maximum x/y at +0x5C/+0x60;
+the unused z slots explain the twelve-byte spacing. The candidate reproduces
+the four floating stores, their order and the later reload sequence, with
+slots eight bytes higher. Its frame is 0x64 rather than native 0x5C. A two-float
+array trial has the same 2,512-byte length but loses the native spacing.
+The cold public owner remains nonexact, with both complete tables and all
+111 fields included. Original vector class identity is unresolved.
+
+Output-parameter scaling gives twelve-byte movement temporaries instead of
+the sixteen-byte slots produced by aggregate returns. Combined with vector
+bounds it gives 2,508 bytes and a 0x54-byte frame; the cached position-y value
+and register gaps remain. Member vector operators give 2,440 bytes, while
+expanding four named motion locals gives 2,504. Keep these trials private.
+Evidence: `.analysis/item-update-{bounds,output-motion,class-motion,local-motion}-trials-20261201.*`.
+`/fp:strict` gives 2,440 bytes and leaves the interpreter's private EBX argument;
+`/fp:fast` replaces the native division by three with a float reciprocal,
+so its address fields cannot all bind to the target.
+See `.analysis/item-update-float-profiles-20261201.log`.
+
 ## Point-item base-value dependency
 
 The existing `SecondaryDialogueClearValue` in `SecondaryDialogue.cpp` is
@@ -161,3 +181,9 @@ no exact credit. Evidence is
 `.analysis/item-hud-point-value-span-review-20261201.txt`,
 `.analysis/secondary-dialogue-clear-value-extents-20261201.txt` and
 `.analysis/secondary-dialogue-clear-value-full-replay-20261201.json`.
+
+`div`/`ldiv` trials introduce external CRT calls (48 bytes for remainder,
+44 for quotient), rather than the native inline `IDIV`. Ordinary and forced
+inline generic rounding helpers still emit the same 43-byte multiply-based
+owner; a size pragma on the inlined helper does not change it. Recipes and
+results are `.analysis/clear-value-{div,helper}-trials-20261201.*`.

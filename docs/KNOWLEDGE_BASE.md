@@ -2845,3 +2845,21 @@ rounding as division by 100 followed by truncation to a multiple of ten, and
 keep the widened float acceleration constants. Script-binding parameter
 allocation and floating spills remain open; a file-member binding trial did
 not resolve them. Full evidence and the bounded recipe are in [ITEM](ITEM.md).
+
+## Item collision bounds retain vector-shaped floating storage
+
+For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1 /EHs /GL`, representing the
+item's minimum and maximum as `CameraVector` values recovers the native
+floating store/reload order and twelve-byte spacing. Native x/y slots are
+ESP+0x50/+0x54 and +0x5C/+0x60. Four scalar locals or two two-float arrays
+lose that spacing. The maintained cold owner is 2,512/2,544 bytes with all
+111 fields replayed and 2,271 differing positions; it remains a frontier.
+The original vector class is unknown. See [ITEM](ITEM.md) for full evidence.
+
+Motion has a separate return-value issue: aggregate scaling returns allocate
+sixteen-byte temporary slots, while an output-parameter helper uses twelve.
+Combining that helper with vector bounds still leaves register and floating
+cache differences, so it stays private. `/fp:fast` introduces a float
+reciprocal absent from the target; `/fp:strict` still leaves the VM's private
+EBX argument instead of native's stack input. Neither replaces the maintained
+profile.

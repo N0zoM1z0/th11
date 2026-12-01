@@ -154,12 +154,12 @@ attract:
         SecondaryPlayerControllerView *player = Player();
         if (player->mode != 2)
         {
-            float left = item->position.x - 0.0f;
-            float top = item->position.y - 0.0f;
-            float right = item->position.x + 0.0f;
-            float bottom = item->position.y + 0.0f;
-            if (!(player->scaledMinimum.x > right || player->scaledMinimum.y > bottom ||
-                player->scaledMaximum.x < left || player->scaledMaximum.y < top))
+            CameraVector minimum = { item->position.x - 0.0f, item->position.y - 0.0f,
+                item->position.z - 0.0f };
+            CameraVector maximum = { item->position.x + 0.0f, item->position.y + 0.0f,
+                item->position.z + 0.0f };
+            if (!(player->scaledMinimum.x > maximum.x || player->scaledMinimum.y > maximum.y ||
+                player->scaledMaximum.x < minimum.x || player->scaledMaximum.y < minimum.y))
             {
                 switch (item->kind)
                 {
@@ -259,10 +259,10 @@ attract:
             if (item->state != 4 && item->state != 3)
             {
                 unsigned int focused = g_InputState.current & 8;
-                if ((focused && !(player->otherMinimum.x > right || player->otherMinimum.y > bottom ||
-                    player->otherMaximum.x < left || player->otherMaximum.y < top)) ||
-                    (!focused && !(player->fullMinimum.x > right || player->fullMinimum.y > bottom ||
-                    player->fullMaximum.x < left || player->fullMaximum.y < top)))
+                if ((focused && !(player->otherMinimum.x > maximum.x || player->otherMinimum.y > maximum.y ||
+                    player->otherMaximum.x < minimum.x || player->otherMaximum.y < minimum.y)) ||
+                    (!focused && !(player->fullMinimum.x > maximum.x || player->fullMinimum.y > maximum.y ||
+                    player->fullMaximum.x < minimum.x || player->fullMaximum.y < minimum.y)))
                 {
                     item->state = 4;
                     AttractionSpeed(item) = static_cast<float>(ConfiguredAttractionSpeed(player) / 3.0);

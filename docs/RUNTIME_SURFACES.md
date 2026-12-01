@@ -99,6 +99,15 @@ scalar form was199; aggregate/timer/node work yields the maintained191.
 No masked comparison, cropped extent or inferred equivalence grants credit.
 Do not repeat these bounded configurations or invent inert stack reservations.
 
+A private item-update context independently exposes the interpreter's stdcall
+address through a probe getter. This restores its stack VM argument and the
+binder's native EBX script argument, but leaves binding at 191/204 bytes.
+All five address fields replay; `/Oy-` and early file-ID capture still leave
+the aligned frame absent. These are separate ABI and frame gaps, not evidence
+that the original program took the interpreter's address. Evidence:
+`.analysis/item-update-executor-address-*` and
+`.analysis/item-script-binding-trials-repaired-20261201.log`.
+
 ## Strict proof and focused reproduction
 
 Pinned VC9 RTM profile: `/TP /O2 /Ob1 /Gy /MT /Isrc /GL`. One family places
