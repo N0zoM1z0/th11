@@ -414,7 +414,7 @@
             float y = ReadF(self, instruction, 3);
             AnimationFloatPair target(ReadF(self, instruction, 2), y);
             int duration = ReadI(self, instruction, 0);
-            SetAnimationScaleTween(self, &target, &self->scale, duration, static_cast<unsigned char>(Words(instruction)[1]));
+            SetAnimationScaleTween(self, &self->scale, &target, duration, static_cast<unsigned char>(Words(instruction)[1]));
             self->flags.value |= 8;
             break;
         }

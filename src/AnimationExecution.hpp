@@ -22,7 +22,7 @@ float *__stdcall AnimationFloatDestination(AnimationVmView *vm, float *encoded);
 void __stdcall ResetAnimationVectorTweenTime(StageVectorTween *self);
 void __stdcall InsertAnimationRelatedNode(AnimationVmNode *after, AnimationVmNode *node);
 void __stdcall SetAnimationScaleTween(AnimationVmView *vm,
-    const AnimationFloatPair *target, const AnimationFloatPair *initial, int duration, unsigned char mode);
+    const AnimationFloatPair *initial, const AnimationFloatPair *target, int duration, unsigned char mode);
 void __stdcall SetAnimationColorTween(AnimationVmView *vm, const AnimationColorTriple *target,
     const AnimationColorTriple *initial, int duration, unsigned char mode);
 void __stdcall SetAnimationColor2Tween(AnimationVmView *vm, const AnimationColorTriple *target,

@@ -72,7 +72,7 @@ void __stdcall SetAnimationAlpha2Tween(AnimationVmView *vm, int duration,
 }
 
 void __stdcall SetAnimationScaleTween(AnimationVmView *vm,
-    const AnimationFloatPair *target, const AnimationFloatPair *initial,
+    const AnimationFloatPair *initial, const AnimationFloatPair *target,
     int duration, unsigned char mode)
 {
     AnimationFloatPairTween *self = &State(vm)->scaleTween;

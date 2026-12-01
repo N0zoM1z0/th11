@@ -500,8 +500,11 @@ node insertion and RGB/alpha/scale setup bodies. Alternate-alpha setup leaves
 its controls untouched, unlike the primary-alpha setup. Scale setup receives
 the whole VM, not a falsely declared tween pointer. It now also implements the
 actual range-RNG dependency40B9F0..40BA21/50, whose only target caller is44D550.
-These thirteen small source mappings are direct dependencies of the full12056-
-byte owner and receive no independent leaf acceptance units or exact credit.
+The complete 138-byte scale setup at0x423120 now has an independent exact
+unit. Its source argument order is VM, initial pair, target pair, duration and
+mode; the interpreter case passes its current scale before the new target.
+See [ANIMATION_SCALE_TWEEN](ANIMATION_SCALE_TWEEN.md) for the complete owner,
+private register mapping, field and affected cold scope.
 
 Range RNG consumes the state in ESI and one stack float, returning ST0/RET4.
 Natural conventional C++ parameters and real /GL bodies recover that private

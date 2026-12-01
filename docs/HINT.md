@@ -26,6 +26,8 @@ construction/list append (60/50 bytes); see [HINT_LOADING](HINT_LOADING.md).
 Eight unreferenced string/tween helpers at 0x423070..0x423113 are exact too
 (99 bytes/two fields), using existing physical views; see
 [HINT_TWEEN_HELPERS](HINT_TWEEN_HELPERS.md).
+The shared scale setup at 0x423120 is exact across all 138 bytes; its initial
+pair precedes its target pair. See [ANIMATION_SCALE_TWEEN](ANIMATION_SCALE_TWEEN.md).
 Lifetime source and its two larger frontiers are in
 [HINT_LIFETIME](HINT_LIFETIME.md).
 

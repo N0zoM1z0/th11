@@ -79,8 +79,8 @@ __forceinline void AnimateHintScale(AnimationVmView *vm,
 {
     float initial[2] = {initialX, initialY};
     float target[2] = {targetX, targetY};
-    SetAnimationScaleTween(vm, reinterpret_cast<const AnimationFloatPair *>(target),
-        reinterpret_cast<const AnimationFloatPair *>(initial), 8, 4);
+    SetAnimationScaleTween(vm, reinterpret_cast<const AnimationFloatPair *>(initial),
+        reinterpret_cast<const AnimationFloatPair *>(target), 8, 4);
 }
 
 __forceinline void RetireHintVm(unsigned int &id)

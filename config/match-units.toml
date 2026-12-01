@@ -16876,3 +16876,19 @@ linkages = [
   { offset = 38, type = "REL32", symbol = "_memset", target = 0x0046A720 },
   { offset = 50, type = "DIR32", symbol = "?g_ItemManager@@3PAUItemInf@@A", target = 0x004A8E90 },
 ]
+
+[units.set-animation-scale-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationExecutionSupport.cpp"
+inputs = []
+support_sources = ["probes/animation-scale-tween-context.cpp"]
+output_dir = "build/match-linked/AnimationScaleTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationScaleTweenProbe@20"
+functions = ["SetAnimationScaleTween"]
+symbol = "?SetAnimationScaleTween@@YGXPAUAnimationVmView@@PBUAnimationFloatPair@@1HE@Z"
+target_address = 0x00423120
+size = 138
+linkages = [
+  { offset = 103, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]

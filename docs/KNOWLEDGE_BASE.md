@@ -2664,3 +2664,23 @@ manager, sets flag 2 and publishes its global. This covers the standalone
 owner separately from the inlined body already accepted inside creation.
 No source edit or old item-context replay was needed. See [ITEM](ITEM.md) for
 complete extent review, fields and the new one-unit cold proof.
+
+
+## Scale-tween argument order determines its private pointer registers
+
+`SetAnimationScaleTween` at 0x423120 matches all 138 bytes/29 instructions when
+its ordinary VC9 RTM `/GL` definition accepts initial before target. The native
+private interface is EAX VM, EDX initial, ECX target and stack duration/mode.
+The two same-typed pointer parameters had been reversed in the source API.
+Correcting their order and both source consumers retains the whole-VM receiver
+and all existing timer/field operations; no register convention is declared.
+A private version using the adjacent checked helpers still had 24/29 aligned
+instruction forms, so extraction alone did not fix it. The canonical setter
+and both initialized Hint callbacks compare identically; record/update owners
+remain at 1,342/1,371 and 654/681 with 27/14 fields. See
+[ANIMATION_SCALE_TWEEN](ANIMATION_SCALE_TWEEN.md) for extent and field evidence.
+
+The shared-header correction passes all 131 related exact units in 62 cold
+contexts (2,003 seconds). Only the affected closure was replayed. The one-field
+setter proof and the two existing Hint callback proofs remain complete; the
+larger record/update bodies receive no additional exact credit.

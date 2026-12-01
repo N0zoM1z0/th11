@@ -19,8 +19,8 @@ extern "C" int __stdcall HintCallbacksProbe(HintInf *self, HintNode *node,
     HintManagerDrawCallback(self);
     file->CreatePositionedVmId(position, script, layer);
     FindAnimationVmById(renderer, AnimationVmId(script));
-    SetAnimationScaleTween(vm, reinterpret_cast<const AnimationFloatPair *>(position),
-        &vm->scale, script, static_cast<unsigned char>(layer));
+    SetAnimationScaleTween(vm, &vm->scale,
+        reinterpret_cast<const AnimationFloatPair *>(position), script, static_cast<unsigned char>(layer));
     FormattedTextProbe(reinterpret_cast<FormattedTextVmView *>(vm), textVm,
         script, layer, script, layer, script, text, script, text);
     BindAnimationScript(file, script, vm);

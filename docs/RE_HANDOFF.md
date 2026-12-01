@@ -303,6 +303,14 @@ unit with original support profiles; only this new context needs initial
 cold replay. The eight older exact item units retain their existing profiles.
 See [ITEM](ITEM.md). The2,478-byte item update at0x423550 still lacks source.
 
+`SetAnimationScaleTween` at0x423120 is now exact across138 bytes/one field.
+Initial-first/target-second ordinary parameters recover EDX initial/ECX target;
+the interpreter, Hint producer and generic probe all use that order. All131
+related exact units pass62 affected cold contexts (2,003 seconds), selected
+through the shared execution header. Record/update frontiers retain their
+complete27/14-field comparisons and existing gaps. See
+[ANIMATION_SCALE_TWEEN](ANIMATION_SCALE_TWEEN.md).
+
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block
 order and parameter-slot rounding before FTOL. Its shared-source consumers

@@ -48,8 +48,11 @@ ordinary generic/initializer/text producers. A member spelling for the manager
 alone left the original allocation unchanged. Float fabs/abs overloads also
 failed to reproduce the native rounding sequence; fabsf is retained.
 
-The record body still differs in VM lookup shape, tween registers, stores and
-case scheduling. Its full replay resolves 27 fields and compares all 1,371
+The scale setup at0x423120 is now independently exact (138 bytes). Its
+initial-first/target-second API and the Hint producer agree on native EDX
+initial/ECX target inputs; see [ANIMATION_SCALE_TWEEN](ANIMATION_SCALE_TWEEN.md).
+The record body still differs in VM lookup shape, pair-temporary placement,
+stores and case scheduling. Its full replay resolves 27 fields and compares all 1,371
 native bytes. The update body's 14 fields also resolve; its floating staging
 and lookup/register differences remain. Field replay reports 970/549 differing
 positions respectively, including extent/layout changes. Evidence:
