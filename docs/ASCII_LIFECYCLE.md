@@ -5,14 +5,13 @@ review six complete source-mapped owners, totaling1,369 target bytes. Two
 callback entries were absent from the initial Ghidra function inventory and
 are now tracked separately. All six reviewed extents are contiguous, end at
 RET/RET4, contain no embedded tables or external interior references, and are
-followed by CC padding. Destructor EH metadata and funclets are a separate
-ownership question.
+followed by CC padding.
 
 | Function | Address | Target bytes | State |
 | --- | --- | ---: | --- |
 | AsciiManagerConstructor | 401000 | 98 | Exact linked proof |
 | InitializeAsciiManager | 401080 | 391 | Source present; non-exact |
-| AsciiManagerDestructor | 401210 | 475 | Source present; EH/non-exact |
+| AsciiManagerDestructor | 401210 | 475 | Exact complete public owner |
 | AsciiManagerDrawCallback | 4014C0 | 9 | Exact linked proof |
 | AsciiManagerOverlayCallback | 4014D0 | 7 | Exact linked proof |
 | BindAnimationSprite | 44AB40 | 389 | Source present; non-exact |
@@ -21,7 +20,8 @@ ownership question.
 
 `AsciiManagerObject` supplies a lifecycle view alongside the existing partial
 `AsciiManagerView`; size and key offsets are checked at compile time. It has
-a virtual destructor, flags+4, update/draw chains+C/+10, two actual embedded
+a virtual storage-size method, nonvirtual destructor, flags+4, update/draw
+chains+C/+10, two actual embedded
 0x434-byte VM members at+14/+448, string records+87C, animation pointer+184AC,
 and overlay chain+184B8. It reuses the already recovered `StageEmbeddedVm`
 constructor/destructor; the name denotes shared physical storage rather than
@@ -58,8 +58,9 @@ order, with the same conditional section0 lock and depth bookkeeping as the
 stage lifecycle; then destroys/deletes/clears renderer document slots2 and0.
 It clears the singleton and automatically destroys overlay VM before text VM.
 It does not test whether the singleton aliases this object. The original
-475-byte body has an actual C++ EH registration; no exact proof is claimed
-for this owner or its unwind contexts.
+475-byte body has an actual C++ EH registration. Its complete public owner
+now has a cold exact proof, including the authenticated owner-named handler
+address field; separately owned handler code remains outside that proof.
 
 ## Sprite binding
 
@@ -143,3 +144,35 @@ The Front resource worker is a second initializer caller: its complete
 338-byte reconstruction encounters the same EDI-versus-EAX receiver gap as
 the standalone lifecycle family. The earlier only-caller inference for the
 0x4013F0 factory is superseded by this explicit span review. See [FRONT](FRONT.md).
+
+
+## Real document cleanup closes the 475-byte destructor
+
+The complete owner at 0x401210..0x4013EA matches all **475 bytes,
+117 instructions and 40 address fields**. Add the existing
+`AnimationDocumentDestructor.cpp` to the lifecycle caller context; the
+maintained ASCII source and declarations need no changes. The real document
+callee acquires its native EDI input, eliminating two stack argument pushes
+and restoring the ASCII object's EBX lifetime across all three unregister
+paths. The unchanged lifecycle context had 477 bytes and 162 full-byte
+differences. Preserve that older family for its existing exact units.
+
+The new `ascii-manager-destructor` unit uses the separate `AsciiDestructor`
+output with the same VC9 RTM `/O2 /Ob1 /EHsc /GL` profile. Its cold receipt,
+PE/MAP/PDB identity and complete public primary-TU contribution agree;
+exhaustive field replay has zero differences. No existing executable inputs
+changed, so no older family needed cold replay.
+
+Direct hash-attested Ghidra review finds one contiguous 475-byte owner,
+no foreign interior references and five following CC bytes. Independent PE
+review covers all 117 instructions and every field. The four operands
+0x4350C0/0x4350C8 used to locate document slots are fixed renderer member
+offsets, not address relocations. The handler at 0x48A219 is authenticated
+through the exact destructor's MAP Static symbol using `eh_static = true`.
+The vtable's sole function is the storage-size method, as the source header
+already models; the destructor is not virtual.
+
+Evidence: `.analysis/ascii-destructor-complete-review-20261201.txt`,
+`.analysis/ascii-destructor-independent-review-20261201.txt`,
+`.analysis/ascii-destructor-canonical-build-20261201.log` and
+`.analysis/ascii-manager-destructor-strict-20261201.json`.

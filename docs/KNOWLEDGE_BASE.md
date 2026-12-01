@@ -40,6 +40,16 @@ vector slots. Full field replay exposes 12 differing bytes. Use complete byte
 comparison to describe the remaining gap; normalized alignment only locates
 candidate regions. See the latest [spell updater review](SECONDARY_SPELL_STAGE.md#full-byte-updater-replay-exposes-the-stack-layout-gap-2026-12-01).
 
+## Real document cleanup restores an ASCII destructor's receiver lifetime (2026-12-01)
+
+For TH11 v1.00a with VC9 RTM `/O2 /Ob1 /EHsc /GL`, adding the actual document
+destructor TU to the ASCII lifecycle context removes two argument pushes and
+keeps the ASCII object in EBX across unregister operations. The unchanged
+source then matches its complete 475-byte public owner and all forty fields,
+including the owner-named EH handler address. The narrow context was
+477 bytes/162 differences. Keep this separate family so existing lifecycle
+receipts remain valid. See the [complete destructor proof](ASCII_LIFECYCLE.md#real-document-cleanup-closes-the-475-byte-destructor).
+
 ## Observed record reads do not preserve a later difficulty index (2026-12-01)
 
 In TH11's 1,292-byte scene initializer under VC9 RTM `/O2 /Ob1 /EHsc /GL`,

@@ -2,7 +2,8 @@
 
 ## Resume
 
-The complete 368-byte time settlement now joins the exact 624-byte updater
+The complete 475-byte ASCII destructor is now exact in an isolated real-document
+callee context. The complete 368-byte time settlement joins the exact 624-byte updater
 and 370-byte HUD draw. Earlier checkpoints: updater `907a620`, draw `0758f0c`,
 scene/record leaves `569f257`. The final three adjacent record operations
 now also have complete exact proofs (47, 6 and 11 bytes).
@@ -22,6 +23,14 @@ Keep this game's prefix, project and caches isolated. Commit with
 Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
 ## Latest accepted owners
+
+`AsciiManagerDestructor` at 0x401210 matches 475 bytes, 117 instructions and
+all 40 fields. Adding real `AnimationDocumentDestructor.cpp` removes the two
+argument pushes and restores EBX as the ASCII object. Its owner-named EH
+field is authenticated; the source is unchanged. Only the new isolated family
+was cold-built. Proof: `.analysis/ascii-manager-destructor-strict-20261201.json`;
+build: `.analysis/ascii-destructor-canonical-build-20261201.log`.
+See [ASCII_LIFECYCLE](ASCII_LIFECYCLE.md#real-document-cleanup-closes-the-475-byte-destructor).
 
 `SettleSecondarySpellStageTime` at 0x40C310 matches all 368 bytes, 94
 instructions and 16 fields. Call the small table/record receiver methods
