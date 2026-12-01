@@ -40,6 +40,17 @@ vector slots. Full field replay exposes 12 differing bytes. Use complete byte
 comparison to describe the remaining gap; normalized alignment only locates
 candidate regions. See the latest [spell updater review](SECONDARY_SPELL_STAGE.md#full-byte-updater-replay-exposes-the-stack-layout-gap-2026-12-01).
 
+## Real clock callers restore timing-settlement stack layout (2026-12-01)
+
+The 368-byte spell settlement needs the actual presentation caller in its VC9
+LTCG context. An isolated checksum probe gives a 380-byte body with 64-byte
+stack realignment; `PresentRuntimeDevice` removes that prologue. Native also
+stores both raw elapsed and elapsed-minus-residue to the packed stage field.
+Retaining those stores and capturing the record-table root restores 368 bytes,
+with the first 247 bytes agreeing after full field replay. Forty tail bytes
+still differ, so the owner remains a frontier. See the latest
+[settlement finding](SECONDARY_SPELL_STAGE.md#timing-settlement-restores-the-full-extent-and-floating-prefix-2026-12-01).
+
 ## Relocation targets must match the named symbol (2026-11-22)
 
 Both comparators bind the candidate side of a relocation through the MAP

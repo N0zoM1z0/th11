@@ -18063,3 +18063,36 @@ symbol = "?IncrementSecond@SpellRecordCountersView@@QAEXXZ"
 target_address = 0x0040BC40
 size = 21
 relocations = []
+
+# Complete owner frontier; the floating prefix agrees, tail register/load order remains open.
+[units.settle-secondary-spell-stage-time-frontier]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpellStageTimeSettlement.cpp"
+inputs = []
+support_sources = ["src/SecondarySpellRecordChecksum.cpp", "src/FrameClock.cpp", "src/RuntimePresent.cpp", "probes/runtime-present-context.cpp"]
+output_dir = "build/match-linked/SecondarySpellStageTimeSettlementFrontier"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimePresentProbe@0"
+functions = ["SettleSecondarySpellStageTime"]
+symbol = "?SettleSecondarySpellStageTime@@YGXXZ"
+target_address = 0x0040C310
+size = 368
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 30, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x00446920 },
+  { offset = 74, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x00446920 },
+  { offset = 96, type = "DIR32", symbol = "__real@3f9119ce075f6fd2", target = 0x00497FE8 },
+  { offset = 101, type = "REL32", symbol = "__CIfmod", target = 0x004866CA },
+  { offset = 119, type = "DIR32", symbol = "__real@3f8119ce075f6fd2", target = 0x00497FE0 },
+  { offset = 136, type = "DIR32", symbol = "__real@3f9119ce075f6fd2", target = 0x00497FE8 },
+  { offset = 163, type = "REL32", symbol = "_floor", target = 0x00486590 },
+  { offset = 173, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 200, type = "DIR32", symbol = "__real@4059000000000000", target = 0x00497E50 },
+  { offset = 205, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 249, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 271, type = "DIR32", symbol = "?g_StageSpellRecordStatus@@3PAUSpellRecordStatusView@@A", target = 0x004A8EB8 },
+  { offset = 289, type = "DIR32", symbol = "?g_StageSpellDifficulty@@3HA", target = 0x004A5728 },
+  { offset = 314, type = "DIR32", symbol = "?g_StageSpellDifficulty@@3HA", target = 0x004A5728 },
+  { offset = 338, type = "REL32", symbol = "?CheckSecondarySpellRecordCode@@YGHPBUSecondarySpellStageView@@@Z", target = 0x0040BB50 },
+]

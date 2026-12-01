@@ -790,6 +790,49 @@ pointer and large-record accessor from the earlier adjacent review remain open.
 Further updater trials keep the canonical source unchanged. Giving the scaled
 vector, rather than the delta, explicit 8-byte alignment emits 624 bytes with
 19 differences; constructor-bearing delta/scaled locals, singly or together,
-retain the 624-byte/12-difference result. The reports use the
+retain the 624-byte/12-difference result. Combining the real chain/updater definitions into one TU, in either source
+order, also retains 624 bytes/12 differences; those reports use the
+`spell-state-{chains-first,state-first}` prefixes. The vector-local reports use
 `.analysis/spell-state-{align-scaled,class-delta,class-scaled,class-both}-full-replay-20261201.json`
 prefixes, with reproducer `.analysis/spell-state-vector-storage-trials-20261201.py`.
+
+## Timing settlement restores the full extent and floating prefix (2026-12-01)
+
+`SettleSecondarySpellStageTime` now reproduces the native 368-byte extent and
+all bytes through +0xF6 after address replay. The complete owner still has
+**40 differing bytes**, confined to the tail's pointer loads, register choices
+and replay-code store. It has a maintained `settle-secondary-spell-stage-time-frontier`
+unit with all 16 fields declared, not an exact ledger entry.
+
+The target stores raw elapsed time to +0x904 before `fmod`, then stores
+elapsed-minus-residue before the half-tick test. Keeping the entire expression
+in a local omitted those intermediate field writes. The source now retains
+both writes and captures the record-table root once for the two mode branches.
+It also uses the existing `GameInf::mode` view of global 0x4A8E88 instead of
+introducing a separate pointer symbol for the same object.
+
+The real `PresentRuntimeDevice` caller is necessary in this LTCG family.
+The isolated checksum probe produced a dynamically aligned 64-byte stack and
+380-byte stored-elapsed body. The actual presentation caller removes that
+prologue, yielding 374 bytes; arranging the local elapsed store before the
+field write preserves native floating scheduling. Capturing the record table
+removes its duplicate absolute load and restores 368 bytes. A packed sample,
+class/code-setter helper, captured mode and typed record-pointer forms do not
+improve the final 40 differences. A volatile context read leaves 69 differences;
+combining it with captured mode grows to 373 bytes/116 differences. A referenced
+record index yields 374/73. These experiments remain private.
+
+The open tail loads the game pointer early into EDI; target delays it until
+after the completion-code LEA and uses EDX. Candidate loads the table before
+the mode comparison; target places that load between CMP and JNE. In replay
+mode the candidate uses EDX/EAX for the table entry/code, versus EAX/ECX natively.
+Resolve these as one complete owner; retain the now-matching floating prefix.
+
+Evidence: `.analysis/spell-settlement-canonical-frontier-full-replay-20261201.json`,
+`.analysis/spell-settlement-{complete-review,independent-review,native-fields}-20261201.txt`,
+and `.analysis/spell-settlement-*-trials-20261201.py` with per-case complete
+reports and semantic diffs. Ghidra independently confirms all 368 bytes, all
+three incoming calls, immediate following code at 0x40C480 and no external
+interior references. The source edit affects only the existing checksum exact
+family; its selected cold replay is
+`.analysis/spell-settlement-affected-canonical-cold-20261201.log`.

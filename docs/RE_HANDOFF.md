@@ -2,8 +2,9 @@
 
 ## Resume
 
-Latest reconstruction checkpoint adds six adjacent scene/record leaves (87 bytes)
-after `de291d9`, the full-byte updater gap review.
+Latest exact checkpoint: `569f257` (six scene/record leaves, 87 bytes), with
+origin notes completed in `f4d1e28`. Current work restores the complete 368-byte timing-settlement extent and
+floating prefix; its remaining 40 tail differences have a maintained frontier.
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending C++ edits,
 compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
@@ -77,6 +78,22 @@ adopting the interface. A shared-header edit has a broad include closure;
 inspect the current affected contexts rather than reusing an old scope count.
 The four best paired build families remain unpacked; see [ARTIFACTS](ARTIFACTS.md).
 
+## Current timing-settlement frontier
+
+`SettleSecondarySpellStageTime` now retains the raw/residue-subtracted elapsed
+field writes and uses the existing `GameInf` mode. The maintained
+`settle-secondary-spell-stage-time-frontier` uses real presentation, checksum
+and frame-clock sources. Complete strict comparison: 368 bytes, 16 fields,
+40 tail differences; the first 247 bytes agree after replay. Remaining issues:
+early game-pointer load into EDI instead of delayed EDX, table load before CMP
+instead of between CMP/JNE, and replay code/table registers. Ghidra reconfirms
+all 368 bytes, three callers and no foreign interior entry. Evidence:
+`.analysis/spell-settlement-canonical-frontier-full-replay-20261201.json` and
+`.analysis/spell-settlement-affected-canonical-cold-20261201.log`.
+The isolated probe's 64-byte stack realignment disappears with the actual
+presentation caller. Packed-sample, volatile/captured-mode, code-setter and
+reference-local experiments do not close the tail. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
+
 ## Current updater frontier
 
 The complete 624-byte `UpdateSecondarySpellStageState` has 12 differences after
@@ -86,15 +103,17 @@ normalized comparison hid those hexadecimal operands. Direct Ghidra reconfirmed
 the complete owner and no external interior entries. Z volatile-reference forms
 retain the gap; a separately sequenced read adds a spill, and removing the
 explicit delta alignment changes the wider frame/register schedule. Canonical
-source is unchanged. See the latest section of [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
+updater source is unchanged. Combining real chain/updater definitions in either
+source order also leaves all 12 differences. Reports use
+`.analysis/spell-state-{chains-first,state-first}-full-replay-20261201.json`.
+See the updater review in [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
 
 ## Next target review and other frontiers
 
-The adjacent 0x40BBA0..0x40BC6F region was inspected through direct Ghidra.
-It contains nine possible RET-terminated bodies, including the code setter,
-scene-pointer accessors and record counters. No source or build family was
-created and no ledger credit added. Per-owner boundaries, fields and origins
-still need independent review. The entry table and evidence are in
+The adjacent scene-pointer/flag/counter leaves have their own six exact units.
+Three inspected entries remain unmapped: code setter 0x40BBA0 (47 bytes),
+actor-position pointer 0x40BBD0 (6 bytes) and large-record accessor 0x40BC60
+(11 bytes). The entry table and evidence are in
 [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#adjacent-code-inspected-before-handoff).
 
 The bullet interpreter at 0x409700 owns 2,796 bytes including tables/selectors;
