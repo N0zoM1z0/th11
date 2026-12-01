@@ -44,7 +44,8 @@ void __stdcall FixAnimationTextureTransparentPixels(AnimationDocumentTextureView
             {
                 if (!pixel->alpha)
                 {
-                    AnimationPixelSums sums = {0, 0, 0};
+                    AnimationPixelSums sums;
+                    sums.red = sums.green = sums.blue = 0;
                     unsigned int count = 0;
                     if (column > 0) AccumulateAnimationArgbPixel(&sums, reinterpret_cast<const AnimationArgbPixel *>(pixel - 1), &count);
                     if (column < description.Width - 1) AccumulateAnimationArgbPixel(&sums, reinterpret_cast<const AnimationArgbPixel *>(pixel + 1), &count);
@@ -70,7 +71,8 @@ void __stdcall FixAnimationTextureTransparentPixels(AnimationDocumentTextureView
             {
                 if (!pixel->a1.alpha)
                 {
-                    AnimationPixelSums sums = {0, 0, 0};
+                    AnimationPixelSums sums;
+                    sums.red = sums.green = sums.blue = 0;
                     unsigned int count = 0;
                     if (column > 0) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel - 1), &count);
                     if (column < description.Width - 1) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel + 1), &count);
@@ -96,7 +98,8 @@ void __stdcall FixAnimationTextureTransparentPixels(AnimationDocumentTextureView
             {
                 if (!pixel->a4.alpha)
                 {
-                    AnimationPixelSums sums = {0, 0, 0};
+                    AnimationPixelSums sums;
+                    sums.red = sums.green = sums.blue = 0;
                     unsigned int count = 0;
                     if (column > 0) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel - 1), &count);
                     if (column < description.Width - 1) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel + 1), &count);

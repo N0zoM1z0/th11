@@ -3027,6 +3027,21 @@ pass: popup draw receives node bit 0x80000, then renderer analysis propagates
 intrinsic declaration with C4163; four actual CRT calls still distinguish
 the renderer source from native inline FRNDINT.
 
+## RGB clearing order recovers the transparent-pixel loop registers (2026-12-01)
+
+For Japanese TH11 0x4534C0 and VC9 RTM `/O2 /Ob1 /EHsc /GL`, replace each
+three-field aggregate zero initializer with ordinary chain assignments to
+those same fields. The complete source contribution moves from 1,403 to
+1,423 bytes against the 1,427-byte owner. The isolated family leaves 650
+differences; real texture/chunk/sprite/resource sources restore the 0x44 frame
+and prologue saves, leaving 570 after full six-field replay. The cold real
+family retains the pixel fixer as the public primary-TU owner. `/EHsc` does
+not change either result. Most of the first pixel loop follows the native
+register choices; 16-bit neighbor address forms remain open. Keep all alignment
+and switch tables in the comparison. The public strict Oracle rejects the size mismatch;
+this adds no exact credit. Evidence and rejected lifetime/storage controls:
+[ANIMATION_TRANSPARENT_PIXELS](ANIMATION_TRANSPARENT_PIXELS.md#chain-clearing-restores-the-pixel-loop-register-choices).
+
 ## Two existing-surface texture upload owners (2026-12-01)
 
 Japanese TH11 0x453B50/0x453C50 update existing D3D level-zero surfaces,

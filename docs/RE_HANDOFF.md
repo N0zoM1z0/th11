@@ -2,6 +2,18 @@
 
 ## Resume
 
+The complete 1,427-byte transparent-pixel owner at 0x4534C0 now has a maintained
+frontier. Ordinary chain clearing gives 1,423 bytes; real texture/chunk/sprite/
+resource sources restore the native 0x44 frame and prologue saves. The cold
+public primary-TU owner now leaves 570 differences after all six fields,
+versus 1,403/1,375 previously. The remaining differences start in the 16-bit
+neighbor address forms; shorter code moves later branches/alignment/tables.
+`/EHsc` controls do not help.
+See [pixel processing](ANIMATION_TRANSPARENT_PIXELS.md#chain-clearing-restores-the-pixel-loop-register-choices).
+All fourteen selected exact units pass nine affected cold contexts in 1,116
+seconds: `.analysis/transparent-pixels-chain-zero-affected-cold-20261201.log`.
+No exact credit is added.
+
 `LoadAnimationTextureFile` at 0x453A60 was missing from the initial inventory
 and now matches its complete 237-byte owner, 76 instructions and thirteen
 fields. Real resource/pixel support preserves its native ESI texture/ECX
@@ -19,8 +31,9 @@ bytes, 124 differences, and 319/319 bytes, 33 differences. Next: the first
 owner's embedded-header LEA/register choice and the second's 0x40 versus
 0x38 frame/local slots. The compiler trace now locates the extra eight bytes
 in `MdmFixFrameAlignment`, after 56 bytes of four-byte-aligned locals are
-packed. Call-graph selection imposes alignment 8; inspect the collector's
-aggregate-access score next. Definition order and caller count do not help.
+packed. Call-graph selection imposes alignment 8; its score comes from the
+32-byte description and three 16-byte rectangle address formations (4+2+2+2).
+Definition order, caller count and `/Os` controls do not recover native code.
 [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#upload-frame-padding-comes-from-the-ltcg-alignment-decision)
 records source, reviews, cold evidence and controls. No exact credit added.
 

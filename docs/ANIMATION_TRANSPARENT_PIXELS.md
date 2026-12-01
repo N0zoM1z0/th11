@@ -28,8 +28,8 @@ come from this owner's jump table; they are internal to the complete span.
 Every owned-tail byte was checked for references: only the two internal table
 reads enter it. Three reviewed callers enter the function itself. Preceding
 RET/CC, following thirteen CC bytes and the next code at0x00453A60 were checked.
-That next entry is absent from the provisional inventory and has not been
-mapped or credited; the padding/gap must not be absorbed into this function.
+That next entry is now the independently exact 237-byte
+`LoadAnimationTextureFile`; its body and the intervening padding are separate.
 
 Ghidra's default decompilation has incorrect COM prototypes/stack recovery;
 its vertical-neighbor expressions must not override the signed pitch/division
@@ -60,21 +60,66 @@ surface routine has different behavior and is not evidence for this function.
 
 ## Code generation and validation
 
-The recorded VC9 /GL family produced a complete1,383-byte public contribution:
-1,338 code bytes, two alignment bytes and the same43 bytes of switch-table
-structure. Target ownership remains1,427 bytes. Diagnostic address-field
-masking leaves1,339 unequal positions including the size difference. Stack
-layout differs (source0x3C versus target0x44), and immediate-zero/register
-scheduling context remains open. Byte-pointer versus typed32-bit pixel source
-and truth-test versus unsigned-positive condition syntax produced the same
-candidate; do not repeat those probes unchanged. No padding, fake ABI or
-instruction bytes were added.
+Before the current change, the canonical VC9 RTM `/O2 /Ob1 /EHsc /GL` family
+produced a complete 1,403-byte public contribution. Full replay of all six
+local address fields left 1,375 differing positions against the 1,427-byte
+owner. The source frame was 0x40 versus native 0x44. Byte-pointer versus typed
+32-bit pixel source and truth-test versus unsigned-positive condition syntax
+previously produced the same candidate; do not repeat those probes unchanged.
 
 That candidate also exposed the linear decoder's uncovered final selector
 byte. The Oracle now recognizes bounded trailing selectors from their actual
 guard/load/jump and relocated pointer table; see [RUNTIME_UPDATE](RUNTIME_UPDATE.md).
 This function remains non-exact because its complete code generation differs.
 Its tables and full extent must remain intact.
+
+## Chain clearing restores the pixel-loop register choices
+
+Replacing each `AnimationPixelSums sums = {0, 0, 0}` with an ordinary local
+followed by `sums.red = sums.green = sums.blue = 0` gives a complete 1,423-byte
+owner in the isolated helper family. All six local fields and every byte,
+including alignment, four switch cells and the 27-byte selector, leave 650
+differences. The previous canonical source gave 1,403 bytes and 1,375
+differences. The clearing order recovers most of the native first pixel loop;
+the operation and initialized values are
+unchanged.
+
+All fourteen exact units selected by the changed source pass nine affected
+cold contexts in 1,116 seconds, including the three accumulator leaves, four
+texture constructors, resource/decoder/slot/advance consumers, both wide
+menu/clearing consumers and the new file loader. Log:
+`.analysis/transparent-pixels-chain-zero-affected-cold-20261201.log`.
+
+Using the actual texture-constructor/chunk/sprite/resource sources restores
+the native 0x44 frame and all four prologue register saves. A separate cold
+family with the pixel fixer as its public primary-TU owner retains 1,423
+bytes and reduces the complete mismatch to 570 positions. The opening 33
+instructions and the first pixel loop's 111 instructions agree, apart from
+branches whose destinations move with the shorter later code. `/EHsc` controls
+leave both the isolated and real-context measurements unchanged.
+
+This real context is now canonical frontier
+`fix-animation-texture-transparent-pixels`. The remaining gap lies in the two
+16-bit branches' vertical-neighbor address calculations: native forms the
+neighbor address before loading it, while the source folds some addresses
+into the load. Keep those paths and the owned tables in every comparison.
+The strict Oracle rejects the 1,423/1,427 size mismatch.
+
+Cold build: `.analysis/transparent-pixels-real-context-canonical-cold-20261201.log`.
+Full replay: `.analysis/transparent-pixels-real-context-canonical-full-replay-20261201.json`.
+Context controls: `.analysis/transparent-pixels-context-controls-20261201.log`.
+The isolated control moves three saves between selector load and jump; retain
+its full 27-byte selector when inspecting that layout.
+
+Direct Ghidra and independent PE review confirm 463 code instructions and all
+six target fields. The three owned alignment bytes are `LEA ECX,[ECX]`.
+Evidence: `.analysis/transparent-pixels-complete-review-20261201.txt` and
+`.analysis/transparent-pixels-independent-owner-review-20261201.json`.
+
+Function-scope counters alone, shared accumulators, grouped scan storage and
+reusable sums do not improve this source. Their recipes and full comparisons
+remain private in `.analysis/transparent-pixels-{lifetime,zero,storage}-trials-20261201.py`
+and the corresponding logs.
 
 Resolving the real helper through ordinary source declarations naturally gives
 the file constructor its original EAX helper argument. Its complete 484-byte caller now matches all eleven fields and

@@ -286,3 +286,10 @@ Evidence: `.analysis/compiler-vc9/texture-upload-frame-20261201.txt`,
 `.analysis/texture-combined-file-semantic-diff-20261201.txt`,
 `.analysis/texture-function-order-trials-20261201.log` and
 `.analysis/texture-upload-call-count-trials-20261201.log`.
+
+After the pixel fixer's chain-clearing change, a fresh upload family retains
+251/252 bytes with 124 differences and 319/319 bytes with 33 differences.
+Signed chunk offsets, a header reference and `header + 1` pixel addressing
+leave both complete measurements unchanged. Evidence:
+`.analysis/animation-texture-upload-after-pixel-chain-{data,region}-full-replay-20261201.json`
+and `.analysis/texture-upload-header-types-20261201.log`.

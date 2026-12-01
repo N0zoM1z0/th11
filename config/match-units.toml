@@ -2324,6 +2324,28 @@ target_address = 0x453490
 size = 45
 linkages = []
 
+[units.fix-animation-texture-transparent-pixels]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationTransparentPixels.cpp"
+inputs = ["src/AnimationPixelHelpers.hpp", "src/AnimationTexture.hpp", "src/AnimationDocument.hpp", "src/MainRuntime.hpp"]
+support_sources = ["src/AnimationTexture.cpp", "src/AnimationChunk.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+output_dir = "build/match-linked/AnimationTransparentPixelsRealConstructors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTextureProbe@20"
+functions = ["FixAnimationTextureTransparentPixels"]
+symbol = "?FixAnimationTextureTransparentPixels@@YGXPAUAnimationDocumentTextureView@@@Z"
+target_address = 0x004534C0
+size = 1427
+linkages = [
+  { offset = 81, type = "DIR32", local = true, target = 0x00453A38 },
+  { offset = 88, type = "DIR32", local = true, target = 0x00453A28 },
+  { offset = 1384, type = "DIR32", local = true, target = 0x0045351C },
+  { offset = 1388, type = "DIR32", local = true, target = 0x00453688 },
+  { offset = 1392, type = "DIR32", local = true, target = 0x0045384A },
+  { offset = 1396, type = "DIR32", local = true, target = 0x00453A05 },
+]
+
 [units.resolve-animation-texture-format]
 artifact_kind = "linked-pe"
 source = "src/AnimationPixelHelpers.cpp"
