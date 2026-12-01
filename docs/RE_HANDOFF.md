@@ -35,9 +35,23 @@ unknown. Support contexts override only this new TU with `/GS-`.
 `BulletEmission.cpp` implements the existing `EmitSecondaryHostRecord`
 declaration at 0x40A1F0, using the existing 0x214-byte record layout. Its
 separate frontier is 132/136 bytes with four fields and 133 differing positions.
-TEST-zero/CMP-one handling now agrees; native local storage is eight bytes
-versus the candidate's four. The underlying 0x408F20 spawner is still declared,
-with its five observed stack arguments and RET14.
+TEST-zero/CMP-one handling agrees; native local storage is eight bytes versus
+the candidate's four. The underlying spawner now has complete source.
+
+`BulletSpawn.cpp` implements **2,004 owned bytes at 0x408F20..0x4096F3**:
+1,945 code bounding bytes (including six bytes omitted by Ghidra's sparse
+body), three alignment bytes and 9/5-entry jump tables. Twelve CC bytes precede
+the interpreter. Its canonical frontier is **2,000/2,004 bytes**, all 59 fields
+replayed and 1,549 differences. Natural source reproduces fivefold pool-search
+unrolling and preserves all nine firing modes, player rejection before
+activation, timer/VM/command initialization and cursor wrap. The type table's
++0xC8 field is now named `drawLayer`.
+
+Remaining spawner gaps include ESI save placement, the RNG conversion's
+float-versus-double 2^32 constant, binding loads and exit layout. An early
+kind-load trial changed native read order and was rejected. An actual VM-body
+support trial did not change spawner/emitter sizes, so it remains private.
+The affected update and sprite callbacks pass two cold contexts in 105 seconds.
 
 `BulletSpriteTransform.cpp` maps the previously uninventoried 0x40B7D0
 callback and is **exact across 59 bytes and two fields**. VM ECX supplies the
@@ -61,18 +75,21 @@ as an ABI reference, rather than treating it as the current complete graph.
 
 Next useful work:
 
-1. Resolve the interpreter's input/register allocation and appearance-case
-   event-store placement. Native repeats the event store in its switch exits;
-   the source currently stores after the inner switch.
+1. Resolve the interpreter's input/register allocation. Complete comparison
+   shows that VC9 already duplicates the post-switch event store into the
+   native appearance-case exits; no source duplication is needed there.
 2. Explain the emitter's eight-byte native local frame through real source
    structure and its spawner boundary. Do not add unused storage.
-3. Reconstruct the actual 0x408F20 spawner and recover the 0x40B9D0 polar
+3. Close the spawner's concrete gaps above and recover the 0x40B9D0 polar
    setter's register preservation. Its FSINCOS body remains open to natural C++.
 
 Current full comparisons are
-`.analysis/bullet-{commands,emission}-canonical-full-replay-20261201.json` and
-`.analysis/bullet-{manager,record}-commands-full-replay-20261201.json`.
-Cold proof is `.analysis/bullet-commands-affected-cold-20261201.log` and
+`.analysis/bullet-{commands,emission}-spawn-full-replay-20261201.json` and
+`.analysis/bullet-{manager,record}-spawn-full-replay-20261201.json`.
+Current affected cold log and spawner diagnostic are
+`.analysis/bullet-spawn-affected-cold-20261201.log` and
+`.analysis/bullet-spawn-canonical-full-replay-20261201.json`.
+Sprite callback proof is
 `.analysis/transform-bullet-sprite-strict-20261201.json`.
 Target/table reviews, command semantics, source trials and recipes are in
 [BULLET](BULLET.md#complete-command-interpreter-emission-loop-and-exact-sprite-callback).

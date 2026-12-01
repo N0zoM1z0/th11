@@ -1099,3 +1099,4 @@ WrapBulletVertical,0x0040AAF0,function
 ExecuteBulletPatternCommands,0x00409700,function
 EmitSecondaryHostRecord,0x0040A1F0,function
 TransformBulletSprite,0x0040B7D0,function
+SpawnBulletFromRecord,0x00408F20,function

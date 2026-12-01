@@ -3053,3 +3053,28 @@ the draft's cookie and restores the target's 0x220-byte aligned frame, but its
 input is still EBX rather than native ECX. The complete emitter similarly
 retains a four-byte-versus-eight-byte local-frame gap. Current proofs and failed
 status forms are linked in the same note.
+
+## The spawner's natural search loop unrolls five times under VC9
+
+Japanese TH11's 0x408F20 owner is 2,004 bytes through 0x4096F3, including
+1,945 code bounding bytes, three alignment bytes and 9/5-entry pointer tables.
+Ghidra's sparse 1,939-byte body omits six loop-alignment bytes. All fourteen
+apparent external code entries originate in its owned tables; twelve CC bytes
+separate the next interpreter. Full review is in
+[BULLET](BULLET.md#complete-2004-byte-bullet-spawner).
+
+An ordinary bounded 2,000-slot cursor scan with state-5 wrapping naturally
+produces the native fivefold unrolling under VC9 RTM `/O2 /Ob1 /EHsc /GL`.
+The record kind must remain unread until a slot is acquired. Hoisting it gives
+closer register saves but changes the original operation order and was rejected.
+Random bounds by reference remove argument copies. Squared player distance
+uses one final float rounding, rather than rounding separate XY differences.
+Together with the native branch structure these forms reduce the whole
+contribution from 2,048 to 2,000 bytes; 1,549 full-byte differences remain.
+
+The complete interpreter comparison also corrects an earlier working
+hypothesis: VC9 already duplicates the post-switch event write into its
+appearance-case exits. Copying that store into each source branch would not
+address the remaining input/register gap. Adding the actual VM execution body
+changes neither the spawner nor emission-loop sizes in the private trial.
+Sources, complete field comparisons and cold evidence are linked in the same note.

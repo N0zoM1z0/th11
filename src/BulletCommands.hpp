@@ -7,7 +7,7 @@ struct BulletTypeRecord
     int script;
     int sprites[48];
     float collisionSize;
-    int unknown0c8, clearKind;
+    int drawLayer, clearKind;
 };
 extern BulletTypeRecord g_BulletTypes[];
 extern int g_BulletClearScripts[];

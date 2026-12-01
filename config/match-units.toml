@@ -17439,7 +17439,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletRecordUpdate.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletRecordUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17457,7 +17457,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletManagerUpdate.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17480,7 +17480,7 @@ support_profiles = {"src/BulletCommands.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/M
 artifact_kind = "linked-pe"
 source = "src/BulletManagerUpdate.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17756,7 +17756,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletCommands.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletRecordUpdate.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletRecordUpdate.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletCommands"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/GS-"]
@@ -17773,7 +17773,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletEmission.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletRecordUpdate.cpp", "src/BulletCommands.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletRecordUpdate.cpp", "src/BulletCommands.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletEmission"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17790,7 +17790,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/BulletSpriteTransform.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletRecordUpdate.cpp", "src/BulletEmission.cpp", "src/BulletCommands.cpp", "src/AnimationExecutionSupport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletRecordUpdate.cpp", "src/BulletEmission.cpp", "src/BulletCommands.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp"]
 normal_support_sources = ["src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletSpriteTransform"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17804,3 +17804,20 @@ linkages = [
   { offset = 26, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x004A3EC0, addend = 4 },
   { offset = 53, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x004A3EC0, addend = 4 },
 ]
+
+[units.spawn-bullet-from-record]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletSpawn.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletRecordUpdate.cpp", "src/BulletCommands.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletEmission.cpp", "src/Random.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletSpawn"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["SpawnBulletFromRecord"]
+symbol = "?SpawnBulletFromRecord@@YGHPAUBulletInf@@PAUSecondaryHostRecord@@HHM@Z"
+target_address = 0x00408F20
+size = 2004
+support_profiles = {"src/BulletCommands.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/GS-"]}
+linkages = []

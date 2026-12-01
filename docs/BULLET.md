@@ -200,8 +200,8 @@ passes both exact units in two affected contexts (20 seconds), recorded in
 Full strict results are `.analysis/reset-bullet-record-strict-20261201.json`
 and `.analysis/bullet-manager-update-callback-strict-20261201.json`.
 The current frontiers' complete diagnostic reports are
-`.analysis/bullet-manager-commands-full-replay-20261201.json` and
-`.analysis/bullet-record-commands-full-replay-20261201.json`;
+`.analysis/bullet-manager-spawn-full-replay-20261201.json` and
+`.analysis/bullet-record-spawn-full-replay-20261201.json`;
 private context trials are `.analysis/bullet-update-context-trials-20261201.*`
 and `.analysis/bullet-update-generic-sound-trial-20261201.*`.
 
@@ -360,7 +360,8 @@ and flags. The whole 18-command array is copied. The command index advances
 twice on ordinary emission and three times when the high bit also requests
 clearing. `BulletEmission.cpp` implements the actual signed-short row/column
 loops and captures player aim once; spawner result 1 stops emission before
-optional positional sound. The underlying 0x408F20 spawner remains a declaration.
+optional positional sound. The underlying 0x408F20 spawner now has complete
+source in `BulletSpawn.cpp`.
 
 `BulletSpriteTransform.cpp` is **exact across all 59 bytes and both fields**
 at the previously unlisted 0x40B7D0 entry. Its published fastcall receives VM
@@ -382,8 +383,9 @@ cookie in the target's aligned 0x220-byte frame. The initial default-GS build
 has a cookie and a 0x228-byte frame. This observation does not identify the
 original TU flags or record declaration. Ordinary support contexts apply
 `/GS-` only to this new interpreter TU. Other remaining differences include
-EBX versus native ECX input, angle temporaries and event-store placement in
-appearance cases. The emitter now reproduces the native TEST-zero/CMP-one
+EBX versus native ECX input and angle temporaries. Inspection of the complete
+comparison confirms that VC9 already duplicates the post-switch event store
+into the native appearance-case exits. The emitter reproduces TEST-zero/CMP-one
 status handling, but uses four bytes of local storage instead of eight.
 Switch-based status handling emits SUB instructions instead; adding unused
 storage would not explain the original source.
@@ -395,7 +397,7 @@ Target evidence is `.analysis/bullet-command-interpreter-review-20261201.txt`,
 Independent helper extents and callback fields are in
 `.analysis/bullet-command-helpers-extents-fields-20261201.txt`.
 Canonical complete diagnostic reports are
-`.analysis/bullet-{commands,emission}-canonical-full-replay-20261201.json`;
+`.analysis/bullet-{commands,emission}-spawn-full-replay-20261201.json`;
 the interpreter comparison includes every table and selector byte.
 
 Canonical `transform-bullet-sprite` and the affected update callback pass
@@ -404,3 +406,66 @@ two cold contexts in 43 seconds:
 Full callback proof is `.analysis/transform-bullet-sprite-strict-20261201.json`.
 The interpreter and emitter are separate frontier units
 `execute-bullet-pattern-commands` and `emit-secondary-host-record`.
+
+## Complete 2,004-byte bullet spawner
+
+`BulletSpawn.cpp` reconstructs the complete 0x408F20 owner through 0x4096F3.
+Its 1,945-byte code bounding span includes six loop-alignment bytes omitted
+from Ghidra's sparse 1,939-byte body. Three more alignment bytes and 9/5-entry
+jump tables complete the **2,004-byte** owner. All fourteen apparent external
+interior references originate in those owned tables; every trailing-byte
+reference comes from the spawner. Twelve CC bytes precede the interpreter.
+
+The source scans at most 2,000 records from the manager cursor and wraps at
+state-5 sentinel entries. VC9 RTM `/O2 /Ob1 /EHsc /GL` naturally unrolls this
+ordinary loop five times, matching the native search structure. Pool exhaustion
+returns 1 before reading the emission kind. Nine modes cover alternating fans,
+aimed/absolute rings, half-step rings, random angle, random speed and both.
+The RNG uses the real unsigned 32-bit owner and distinct calls for each sample;
+the unit and range product round separately before adding the lower bound.
+
+Position-offset polar conversion uses the normalized heading, while initial
+velocity uses the original heading argument. Z is then forced to float 0.1.
+Manager +0x60 holds the squared player cutoff. A positive cutoff rejects a
+nearby bullet with -1 after writing speed/angle/position, before activation,
+timer/VM initialization or cursor advancement. The squared distance rounds
+once after the complete expression; materializing separate float differences
+adds native-absent rounding stores.
+
+Successful setup preserves both lazy timer resets, signed type/subtype,
+animation callback/closure and binding, clear behavior, draw layer, sound,
+ten-frame outside grace and the optional state-2 four-velocity backstep.
+It copies all 18 commands, retains the original flags, clears active patterns,
+loads the initial command index, runs commands and executes the VM before
+advancing the cursor. The type table's formerly unnamed +0xC8 field is now
+`drawLayer`.
+
+An early kind-load trial improves register-save placement but moves a record
+read before successful pool acquisition; that form was rejected. The retained
+source preserves the native read order. Passing random bounds by reference
+removes extra copies. An actual `AnimationExecution.cpp` support trial leaves
+spawner and emission-loop sizes unchanged, so that larger context remains
+private. The existing unresolved VM call stays declared in this family.
+
+The canonical frontier contributes **2,000/2,004 bytes**, with all **59 fields**
+replayed and **1,549 differing positions**. Remaining differences include
+ESI save/restore placement, the unsigned RNG conversion's double 2^32 constant
+versus native float 2^32, binding argument-load order and cursor-exit layout.
+The original simple draft emitted 2,048 bytes; reference bounds and unsigned
+kind handling reduced it to 2,012, while the direct distance expression and
+native branch structure reduced it to 2,000. The four-byte size gap is not an
+exact match.
+
+Target evidence is `.analysis/bullet-spawn-complete-review-20261201.txt`,
+`.analysis/bullet-spawn-table-references-20261201.txt` and
+`.analysis/bullet-spawn-owned-code-tables-20261201.txt`.
+Complete source trials and comparisons are retained under
+`.analysis/bullet-spawn-{rounding-trials,idioms-trial,real-vm-trial}-20261201.*`.
+Canonical `spawn-bullet-from-record` remains a nonexact frontier; its full
+comparison includes both tables in
+`.analysis/bullet-spawn-canonical-full-replay-20261201.json`.
+
+The existing update and sprite callbacks both pass their affected cold
+contexts in 105 seconds:
+`.analysis/bullet-spawn-affected-cold-20261201.log`.
+No exact total is added for the spawner's source or near-sized contribution.
