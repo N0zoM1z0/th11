@@ -131,6 +131,19 @@ scripts/repo-python scripts/build-match-unit.py --unit update-item-manager
 Existing exact item lifetime/draw contexts do not include `ItemUpdate.cpp`.
 Adding this separate frontier changes none of their executable inputs.
 
+Private incremental motion trials reused the verified `ItemUpdateInlinedMotion`
+support objects. Reversing the y/z additions produces the same 2,508-byte
+owner and the same 2,273 differing positions. Returning an aggregate sum
+instead expands the stack frame from 0x5C to 0x9C and gives 2,580 bytes.
+A three-pointer vector-add helper and an unrolled float-array loop both give
+2,440 bytes. The pointer helper removes the extra cached position-y value in
+the first falling block, but its operand order, later floating-stack handling
+and register allocation still differ. None replaces the maintained source.
+All four comparisons retain the full owner, both tables and all 111 fields;
+their sources, recipes and results are under
+`.analysis/item-update-motion-trials-20261201.*` and
+`.analysis/item-update-{aggregate-add,pointer-add,array-add,reverse-yz}-*`.
+
 ## Point-item base-value dependency
 
 The existing `SecondaryDialogueClearValue` in `SecondaryDialogue.cpp` is
