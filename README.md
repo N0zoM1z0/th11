@@ -109,7 +109,8 @@ The private database is `ghidra-project/TH11`.
 
 Ghidra runs at nice 10 with one CPU affinity, one analysis worker, and a 768 MiB
 Java heap limit. JVM and native overhead are additional. Ghidra jobs and
-Wine/compiler jobs are serialized. Tool installation and reproduction details
+Wine/compiler jobs are serialized. Start with the shared-runtime instructions
+in [`docs/SHARED_TOOLS.md`](docs/SHARED_TOOLS.md); detailed reproduction notes
 are in [`docs/TOOLS.md`](docs/TOOLS.md).
 
 ## Current workflow

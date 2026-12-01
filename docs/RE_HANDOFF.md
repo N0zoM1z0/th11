@@ -1,101 +1,101 @@
 # TH11 reconstruction handoff — 2026-12-01
 
-## Resume and checkpoint rules
+## Resume
 
-Follow [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md),
-[ORACLES](ORACLES.md) and [SHARED_TOOLS](SHARED_TOOLS.md). Use only ignored
-`resources/th11.exe`, original Japanese TH11 v1.00a, SHA-256
+Latest reconstruction checkpoint: `d271849`, the complete spell-record checksum.
+Current totals come from [PROGRESS](PROGRESS.md). There are no pending C++ edits,
+compiler jobs or Ghidra jobs. The subsequent handoff cleanup changes prose and
+private storage only; [ARTIFACTS](ARTIFACTS.md) records the archive and restore commands.
+
+Read [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md), [ORACLES](ORACLES.md)
+and [SHARED_TOOLS](SHARED_TOOLS.md). Inspect Git status/diff and verify target
+and toolchain once on resume. Preserve existing work and private evidence.
+Use only ignored `resources/th11.exe`, original Japanese TH11 v1.00a, SHA-256
 `2978b17f6184d100d249d4311348dd30c5c32ec75c014b667a525b797d3d8813`.
-Compiler candidate: pinned VC9 RTM 21022. Preserve established `/GL` owners.
+The compiler candidate is pinned VC9 RTM 21022; preserve established `/GL` owners.
 Use `scripts/repo-python` and direct `scripts/ghidra.py`, without REA.
-Serialize compiler/Wine and Ghidra jobs; one CPU, nice 10, Ghidra heap 768 MiB.
-Keep this game's prefix, analyzer project and caches isolated.
+Serialize compiler/Wine and Ghidra jobs: one CPU, nice 10, Ghidra heap 768 MiB.
+Keep this game's prefix, project and caches isolated. Commit with
+`gpt-6.1-sol: ` and push meaningful progress. Replay only affected exact units.
+Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
-Inspect status/diff and verify target/toolchain once on resume. Preserve dirty
-and ignored evidence. Commit with `gpt-6.1-sol: ` and push meaningful progress.
-Use complete affected comparisons; private diagnostics grant no exact credit.
-Progress comes from [PROGRESS](PROGRESS.md). Documentation needs diff review,
-not compiler/analyzer/receipt refreshes. No compiler or Ghidra job is running.
+## Latest accepted owners
 
-## Current exact checkpoint
+`CheckSecondarySpellRecordCode` at 0x40BB50 matches all 80 bytes, 33 instructions
+and zero address fields. A caller-owned quotient/remainder pair with a
+const-reference divisor resolves the returned-pair form's 79-byte gap. Its real
+time-settlement/frame-clock context is retained. Only the new unit needed cold
+replay; no previous exact context included the changed source. Evidence:
 
-`ApplyPerspectiveCamera` at 0x42A970 matches all 361 bytes and 12 fields. A
-const volatile target-X reference in only the cross-product Z expression
-preserves native multiply operand order. All 10 affected exact units passed
-five cold contexts in 51 seconds:
-`.analysis/perspective-camera-canonical-cold-20261201.log`.
-Strict proof: `.analysis/apply-perspective-camera-strict-20261201.json`.
-Target review and source forms: [RENDER_CAMERA](RENDER_CAMERA.md#perspective-camera).
+- `.analysis/spell-record-checksum-canonical-cold-20261201.log`: one context, 10 seconds.
+- `.analysis/check-secondary-spell-record-code-strict-20261201.json`.
+- [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#complete-checksum-through-caller-owned-quotientremainder-pairs).
+
+`ApplyPerspectiveCamera` at 0x42A970 matches all 361 bytes and 12 fields. A const
+volatile target-X reference in the cross-product Z expression preserves native
+multiply operand order. All 10 affected units passed five cold contexts in
+51 seconds. Evidence: `.analysis/perspective-camera-canonical-cold-20261201.log`
+and `.analysis/apply-perspective-camera-strict-20261201.json`; [RENDER_CAMERA](RENDER_CAMERA.md).
 Bullet acceleration (274 bytes/six fields) and angular acceleration
-(159 bytes/six fields) also remain exact; their motion-source checkpoint passed
-12 units/four cold contexts in `.analysis/bullet-angular-stored-canonical-cold-20261201.log`.
+(159 bytes/six fields) remain exact; their 12-unit/four-context cold checkpoint
+is `.analysis/bullet-angular-stored-canonical-cold-20261201.log`.
 
-## Exact spell-record checksum
+## Open paired vector-value tween
 
-`CheckSecondarySpellRecordCode` at 0x40BB50 now matches the complete 80 bytes,
-33 instructions and zero address fields. A caller-owned quotient/remainder
-pair with a const-reference divisor resolves the returned-pair form's 79-byte
-MOV/ADD and sum-register gap. The real time-settlement/frame-clock context
-is retained. No previous exact unit included the changed source; the single
-cold context passed in 10 seconds:
-`.analysis/spell-record-checksum-canonical-cold-20261201.log`.
-Strict proof: `.analysis/check-secondary-spell-record-code-strict-20261201.json`.
-Details and rejected forms: [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#complete-checksum-through-caller-owned-quotientremainder-pairs).
+A real 12-byte vector class return plus member subtraction reproduces the
+complete 352-byte bullet caller at 0x40AC60 and all five fields. Both actual
+caller and callee definitions use that type. Normal base copying preserves the
+callee's integer copies: 883/883 bytes, four differences at
++0x166/+0x169/+0x170/+0x173, where mode 17 commutes the Y/Z control-add operands.
+This remains a private experiment; the canonical return interface is unchanged.
 
-## Paired vector-value tween frontier
+Best paired source: `.analysis/BulletMotionPatterns-base-copy-value-return-20261201.cpp`.
+Reports: `.analysis/bullet-tween-base-copy-value-return-{caller,callee,acceleration}-full-replay-20261201.json`.
+A single actual algorithm in a private StageTween TU plus an ordinary inline
+POD conversion preserves these measurements. Use
+`.analysis/bullet-tween-integrated-no-wrapper-diagnostic-20261201.py`: it excludes
+the compatibility wrapper after the final name fallback. The older diagnostic
+could rebind it. Corrected full rechecks retain the same measurements.
 
-A real 12-byte vector class return plus member subtraction matches the complete
-352-byte bullet caller at 0x40AC60 and all five fields. Both actual caller and
-actual tween definition use that type. Normal base-copy construction preserves
-the callee's integer copies: 883/883 bytes, four differences at
-+0x166/+0x169/+0x170/+0x173, where mode 17 commutes the second control update's
-Y/Z add operands. The canonical interface remains unchanged.
+A class-typed previous local fixes mode 17 but changes Hermite scheduling:
+887/883 bytes, an early X load and extra FXCH. Preserve
+`.analysis/BulletMotionPatterns-typed-previous-value-return-20261201.cpp` separately;
+never combine its branch with another trial's tail. Output-vector addition
+helpers also fail: both keep 883 bytes but leave 43 differences. Their caches
+are archived; sources, recipes and reports remain in `.analysis/`.
 
-Best paired source: `.analysis/BulletMotionPatterns-base-copy-value-return-20261201.cpp`;
-reports: `.analysis/bullet-tween-base-copy-value-return-{caller,callee,acceleration}-full-replay-20261201.json`.
-A single actual algorithm in a private StageTween TU with an honest inline POD
-conversion preserves these measurements. Its wrapper has no native binding.
-Use the corrected `.analysis/bullet-tween-integrated-no-wrapper-diagnostic-20261201.py`:
-its exclusion follows the final name fallback. The old diagnostic could rebind
-the wrapper; complete receipt-verified rechecks leave all measurements unchanged.
-The opposite conversion, from a POD return to a class at the caller, retains
-extra copies and a 376-byte caller.
+Other arithmetic/read/helper/type/return forms have been tested. Search
+[BULLET](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes)
+and its later notes before repeating a form. Resolve the complete callee before
+adopting the interface. A shared-header edit has a broad include closure;
+inspect the current affected contexts rather than reusing an old scope count.
+The four best paired build families remain unpacked; see [ARTIFACTS](ARTIFACTS.md).
 
-A class-typed previous value fixes all of mode 17, but moves the gap into
-Hermite scheduling: 887/883 bytes, an early X load and extra FXCH. Preserve
-that full epoch separately:
-`.analysis/BulletMotionPatterns-typed-previous-value-return-20261201.cpp`.
-Do not combine its mode 17 with another trial's Hermite tail.
-Addition/read forms, helper return types, typed locals/state, method receivers,
-coefficient factoring and explicit/named return construction have been tested.
-They retain or move the gap. See [BULLET](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes)
-and its final sections before repeating a form. A direct StageScript.hpp
-interface edit reaches 404 exact units/180 families; the private conversion
-bridge avoids that edit. No production architecture has been chosen.
+## Next target review and other frontiers
 
-## Other complete bullet frontiers and storage
+The adjacent 0x40BBA0..0x40BC6F region was inspected through direct Ghidra.
+It contains nine possible RET-terminated bodies, including the code setter,
+scene-pointer accessors and record counters. No source or build family was
+created and no ledger credit added. Per-owner boundaries, fields and origins
+still need independent review. The entry table and evidence are in
+[SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#adjacent-code-inspected-before-handoff).
 
-The interpreter at 0x409700 owns 2,796 bytes through 0x40A1EB including tables
-and selectors; the spawner at 0x408F20 owns 2,004 bytes through 0x4096F3 including
-both tables. Never use their sparse Ghidra code-only sizes. Input allocation,
-emission local storage and spawner RNG/binding/exit layout remain open.
+The bullet interpreter at 0x409700 owns 2,796 bytes including tables/selectors;
+the spawner at 0x408F20 owns 2,004 bytes including both tables. Never use their
+sparse Ghidra sizes. Input allocation, emission local storage and spawner
+RNG/binding/exit layout remain open. Motion frontiers are initial speed
+121/120 bytes/five fields/119 differences and velocity tween 370/352/five/354;
+current reports use `.analysis/bullet-{initial-speed,tween}-stored-angle-source-full-replay-20261201.json`.
 The polar setter at 0x40B9D0 still lacks a natural FSINCOS reconstruction.
-Maintained motion frontiers are initial speed 121/120 bytes/five fields/119
-differences and velocity tween 370/352/five/354. Current complete reports:
-`.analysis/bullet-{initial-speed,tween}-stored-angle-source-full-replay-20261201.json`.
-Other older graph measurements retain their source epochs; rebuild a relevant
-frontier before treating it as current. Full reviews and failed forms: [BULLET](BULLET.md).
+Other older graph measurements retain their source epochs. Reviews: [BULLET](BULLET.md).
 
-Other substantial frontiers have focused notes: [ITEM](ITEM.md),
-[animation VM](ANIMATION_EXECUTION.md), [secondary script](SECONDARY_SCRIPT.md),
-[dialogue](SECONDARY_DIALOGUE.md), [stage script](STAGE_SCRIPT.md),
-[hint](HINT.md), [front/HUD](FRONT.md), [numeric popup](SMOLL_SCORE.md),
-[emitter reset](SECONDARY_EMITTER_RESET.md) and [runtime surfaces](RUNTIME_SURFACES.md).
-Three older exact claims remain withdrawn: secondary-actor-instruction-adapter,
+The [knowledge index](KNOWLEDGE_BASE.md#topic-index) links other substantial
+frontiers. Three older claims remain withdrawn: secondary-actor-instruction-adapter,
 draw-fan-animation-vm and animation-distance-root. Native product closure,
 broad runtime comparisons and portability are later work.
 
-Keep experiments/dumps/logs in `.analysis/`, builds in `build/`, private tools
-in `.tools/`, mutable database in `ghidra-project/`. Never commit target/data,
-compiler payloads, decompiler dumps or databases. Never edit historical receipts
-to manufacture a pass. Old compressed manifest backups: [ARTIFACTS](ARTIFACTS.md).
+Keep sources/logs/reviews in `.analysis/`, builds in `build/`, tools in `.tools/`
+and the mutable database in `ghidra-project/`. Never commit private payloads or
+edit historical receipts to manufacture a pass. Restore an archived family
+before reusing its old artifact paths; rebuild only the needed context if its
+executable inputs changed.

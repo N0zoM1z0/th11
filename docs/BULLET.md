@@ -749,8 +749,8 @@ does not change these observations.
 
 This is a diagnostic caller match, not a canonical exact addition. The shared
 return interface remains unchanged until the complete callee and affected
-consumers are preserved. A StageScript.hpp interface edit reaches 404 exact
-units in 180 output families under the current include contracts; the private
+consumers are preserved. At that source epoch, a StageScript.hpp interface edit
+reached 404 exact units in 180 output families; the historical private
 scope plan is `.analysis/bullet-value-interface-affected-plan-20261201.txt`.
 Original nominal class and TU identity remain unknown.
 
@@ -904,3 +904,12 @@ acceleration have zero differences after all five and six fields are replayed.
 The caller's field names the actual class-valued kernel. New reports use
 `.analysis/bullet-tween-integrated-no-wrapper-{callee,caller,acceleration}-full-replay-20261201.json`;
 no compilation inputs or canonical exact claims changed.
+
+Writing mode 17's control addition into a caller-owned vector temporary does
+not transfer the checksum result to this floating-point owner. Both aggregate
+and field-writing output helpers retain 883 bytes but leave 43 differences:
+the original mode-17 operand gap plus changed Hermite scheduling. Neither is
+adopted. Retained sources/recipes and reports use the
+`.analysis/bullet-tween-output-add-{aggregate,fields}-callee` prefixes and
+`.analysis/bullet-tween-output-add-trials-20261201.{py,log}`. Their build caches
+are archived as described in [ARTIFACTS](ARTIFACTS.md).

@@ -1,5 +1,12 @@
 # Secondary spell stage update (TH11 1.00a)
 
+Current canonical exact owners are the 80-byte record checker, 256-byte chain
+registrar, 317-byte destructor, 206-byte factory, 18-byte scalar deleting
+destructor, 28-byte global destroy, 335-byte finish routine and 10/7-byte
+update/draw callbacks. The 624-byte updater, 368-byte timing settlement,
+370-byte draw routine and 1,777-byte initializer remain source-present frontiers.
+The sections below retain the useful earlier experiments and their later closures.
+
 The 624-byte native owner at 0x40C0A0..0x40C30F now has natural
 C++ source in `src/SecondarySpellStageState.cpp`. Ghidra verified
 the complete native body (621 instruction bytes and 3 in-function
@@ -52,12 +59,9 @@ In that native initializer, the spell name is copied into the
 +0x8DC. Both have compile-time offset assertions in the shared header,
 along with VM, timer, follower IDs, flag and position offsets.
 
-Only the updater is mapped as source-complete. The header declaration
-for `InitializeSecondarySpellStage` does **not** imply the 40C650
-initializer has been reconstructed; its score-history writes, multiple
-VM binding owners and seven-way stage-configuration switch still need
-their own complete C++ recovery. No exact credit is added by this
-layout extraction.
+At the layout-extraction stage only the updater was source-mapped. The
+initializer's score-history writes, VM bindings and seven-way configuration
+switch were subsequently recovered in the complete source section below.
 
 ## Complete stage-spell initialization boss (0x40C650, 1,777 bytes)
 
@@ -269,11 +273,10 @@ with the 80-byte leaf; an invalid entry is replaced by
 the original sentinel `0x06AE9C24`. Both paths advance the
 record index at +8F0 once.
 
-The packed physical source view retains original +8FC/+904
-double offsets. The function and its dependent 80-byte leaf
-compile with pinned VC9; their native private x87 scheduling
-and full linked exactness are unresolved, so source coverage
-does not increase the canonical exact count.
+The packed physical source view retains original +8FC/+904 double offsets.
+The 368-byte settlement owner remains nonexact; its x87 scheduling and full
+linked comparison are open. Its dependent 80-byte checker has a separate
+canonical exact proof, described below.
 
 ## Complete stage-spell termination (0x40CD60, 335 bytes)
 
@@ -462,16 +465,12 @@ native storage400 pointers. This is naturally expressed by
 the owning C++ destructor body and the member-array destructor,
 not handwritten EH instructions or padding.
 
-The source also restores two distinct, previously unmapped
-native entry points. `DeleteSecondarySpellStageReturningPointer`
-(40C060, 18 bytes) deletes the given stage object and returns
-the previous pointer value as the native wrapper does.
-`DestroySecondarySpellStage` (40C080, 28 bytes) captures the
-global pointer once, skips null, otherwise destroys and deletes
-it. Both source bodies are ordinary C++ and maintain independent
-function boundaries. The factory is now canonical byte-exact;
-the 317-byte destructor and both delete wrappers remain nonexact
-pending their own complete proof.
+The adjacent 18-byte entry at 40C060 is the compiler-generated scalar deleting
+destructor from the real owning class. The earlier hand-written
+`DeleteSecondarySpellStageReturningPointer` source was removed.
+`DestroySecondarySpellStage` at 40C080 is the separate 28-byte nullable
+singleton release. Both entries, the factory and the 317-byte destructor
+have their own canonical exact proofs below.
 
 ### Strict exact chain registration (0x40BD00, 256 bytes)
 
@@ -501,9 +500,8 @@ seven individually reviewed native relocation fields:
 Strict result: `exact`, difference_count=0, with no mismatched
 relocation. Run only this unit with
 `scripts/repo-python scripts/replay-exact-units.py --unit register-secondary-spell-stage-chains`.
-This is a canonical exact unit. Its two callback owners and
-the 317-byte destructor remain nonexact; the separate 206-byte
-factory now has its own full strict exact receipt below.
+This is a canonical exact unit. Both callback owners, the 317-byte destructor
+and the 206-byte factory have separate canonical proofs below.
 
 ## Scoped constructor and destructor codegen (2026-11-17)
 
@@ -526,7 +524,7 @@ actual MAP section and current source owner, not inferred or masked.
 The independent selected cold replay proves 206/206 bytes with zero
 differences; the handler function's own code remains a separate owner.
 
-The complete 317-byte destructor continues to be emitted as
+At this earlier checkpoint the complete destructor was emitted as
 **317 bytes**. Preserving the three individually accessed VM IDs
 through a `volatile unsigned int *` physical view keeps each
 original zero store between releases and improves its normalized
@@ -540,7 +538,8 @@ The adjacent 256-byte `RegisterSecondarySpellStageChains` remains
 **strict exact** after these changes: a separate selected cold replay
 still reports zero differences in 256 bytes with all seven known
 relocation fields reviewed. The factory has now passed its own strict proof;
-the destructor is the remaining nonexact large lifecycle owner.
+the destructor was still the remaining nonexact lifecycle owner. The later
+317-byte strict proof below resolves it.
 
 
 ### Strict exact spell-stage factory (0x40BF90, 206 bytes)
@@ -567,8 +566,8 @@ relocation wildcard can establish exactness.
 
 Run just this selected unit:
 `scripts/repo-python scripts/replay-exact-units.py --unit secondary-spell-stage-factory-frontier`.
-The public owner's *body* is exact; neither the external EH handler
-code nor the nonexact destructor and callbacks inherit that status.
+The public factory body is exact. Its EH handler code remains unproved;
+the destructor and callbacks now have separate canonical exact proofs.
 
 ### Exact natural scalar deleting destructor and global destroy (2026-11-17)
 
@@ -593,9 +592,8 @@ Neither owner was reproduced with ASM or a hand-coded jump.
 
 These two new exact receipts are separate from the 206-byte factory
 and 256-byte registration receipts, which were rechecked after
-the source change. The 317-byte destructor itself is still
-nonexact: exact calls to a function do not establish the callee's
-exactness. Use only the affected units with
+the source change. The 317-byte destructor subsequently received its own
+strict proof below. Use only the affected units with
 `scripts/repo-python scripts/replay-exact-units.py --unit secondary-spell-stage-scalar-deleting-destructor`
 and
 `scripts/repo-python scripts/replay-exact-units.py --unit destroy-secondary-spell-stage`.
@@ -614,7 +612,7 @@ exact**, including the sole original REL32 field at +03 targeting
 0x40C4A0, with zero differences. No user-authored machine-code
 JMP, inline ASM, naked function, NOP or padding was introduced.
 In the same wide producer the update callback now also has a strict linked
-exact receipt (10/10 bytes), including its REL32 to the 617-byte updater. The
+exact receipt (10/10 bytes), including its REL32 to the 624-byte native updater. The
 updater itself is still nonexact, but its private receiver has moved to EDI and
 its timer object is carried in ESI through the new natural member call. The
 existing independently exact 256-byte chain registrar remains exact.
@@ -706,3 +704,27 @@ Only the new unit required cold replay: no previous exact context included
 the changed source. The single cold context passed in 10 seconds:
 `.analysis/spell-record-checksum-canonical-cold-20261201.log`.
 Original helper identity and TU partition remain unknown.
+
+## Adjacent code inspected before handoff
+
+Direct Ghidra read-only review of 0x40BBA0..0x40BC6F decoded the complete
+208-byte region, including CC gaps, with no recorded incoming references.
+These possible entries have no standalone source mappings or acceptance units yet.
+The code-setting arithmetic already appears inline in the settlement source.
+
+| Entry | RET-terminated bytes | Observed operation |
+| --- | ---: | --- |
+| 0x40BBA0 | 47 | Encode seconds/hundredths and store stage+0x90C |
+| 0x40BBD0 | 6 | Return input pointer+0x1070 |
+| 0x40BBE0 | 10 | Read global 0x4A8D7C, then slot +0x40+index*4 |
+| 0x40BBF0 | 9 | Read global 0x4A8D7C, then pointer +0x1C |
+| 0x40BC00 | 13 | Clear bit 0 at primary stage+0x2FF0 |
+| 0x40BC10 | 13 | Set that bit |
+| 0x40BC20 | 21 | Increment signed field +0x80 only below 99,999 |
+| 0x40BC40 | 21 | Increment signed field +0x84 only below 99,999 |
+| 0x40BC60 | 11 | Return base+8+index*0x68D4 |
+
+Evidence: `.analysis/spell-adjacent-inline-span-review-20261201.txt` and its
+attested Ghidra log. Each complete owner, references, fields and origin still
+need independent review before source mapping or exact credit. No source or
+build family was created for this region.

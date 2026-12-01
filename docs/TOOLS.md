@@ -5,6 +5,11 @@
 > notes do not require full CI, native replay or document-hash/pin refreshes.
 > Older broad validation instructions apply only when their impact is relevant.
 
+Use [SHARED_TOOLS](SHARED_TOOLS.md) for the existing workspace. Ghidra/JDK and
+Wine come from Factory; keep the TH11 prefix, project and caches isolated.
+The provisioning and helper-bootstrap notes below are for missing components,
+not routine resume steps.
+
 Python 3.11+ is required for TOML parsing. `scripts/repo-python` selects only
 an interpreter that reproduces the four Capstone 5.0.6 file hashes in the lock.
 An ignored `.tools/capstone` package root can supply that decoder without
@@ -22,8 +27,8 @@ Local tool selection:
 
 | Ignored path | Role |
 | --- | --- |
-| `.tools/ghidra` | Ghidra 12.1.3 installation |
-| `.tools/jdk` | Temurin JDK 21.0.12.1+1 |
+| `.tools/ghidra` | Selector for shared Ghidra 12.1.3 |
+| `.tools/jdk` | Selector for shared JDK 21.0.12.1+1 |
 | `.tools/capstone` | Capstone 5.0.6 Python-package root |
 | `.tools/msvc900` | Pinned VC9 RTM compiler/SDK payload |
 | `.tools/wineprefix-msvc900` | TH11-only 32-bit Wine state |
@@ -40,8 +45,8 @@ reproducible from seven exact package URLs/SHA-256 values plus a complete
 extracted-tree hash in the lock:
 
 ```bash
-python3 scripts/bootstrap-ntlm-auth.py
-python3 scripts/bootstrap-ntlm-auth.py --check
+scripts/repo-python scripts/bootstrap-ntlm-auth.py
+scripts/repo-python scripts/bootstrap-ntlm-auth.py --check
 ```
 
 A `.tools/winbind` link to a matching shared runtime is verified in place; the
@@ -55,7 +60,6 @@ open after the linker exits.
 
 ```bash
 scripts/repo-python scripts/verify-analysis-tools.py
-scripts/repo-python scripts/ghidra.py import
 scripts/repo-python scripts/ghidra.py check
 scripts/repo-python scripts/ghidra.py query .analysis/review.txt review 0x004014A0 0x00401D50
 scripts/repo-python scripts/ghidra.py decompile .analysis/functions.c 0x00401D50

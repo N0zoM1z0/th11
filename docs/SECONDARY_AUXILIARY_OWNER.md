@@ -34,7 +34,7 @@ The 0x424970 laser manager initializer has the same shape (see [LASER](LASER.md)
 
 Historical state before these changes:
 
-| Original owner | Native size | Current scoped VC9 diagnostic | State |
+| Original owner | Native size | Earlier scoped VC9 diagnostic | State |
 | --- | ---: | ---: | --- |
 | `0x40E0A0` resource/chain setup | 238 | 217–234 bytes, all six native calls | Source-present, nonexact |
 | `0x40E190` double-chain teardown | 176 | **176 bytes, 47 instructions, six calls; four non-field differences** | Source-present, nonexact |
@@ -55,9 +55,7 @@ Direct full-body original Ghidra reviews confirm all three function
 boundaries, calls and following padding. Pinned VC9 normal-COFF and scoped
 `/GL` matrix (`probes/secondary-auxiliary-owner-context.cpp` plus genuine
 `ChainRegistration.cpp`, document and logger producers) compile all three.
-The destructor has the correct full 176-byte instruction layout; only the
-ordering of `MOV ECX,ESI` and `MOV EDX,EDI` before its two real
-`UnregisterChainElement` calls differs, resulting in four non-address bytes.
-No instruction patches, clipped bounds or masked-difference exceptions are
-used, and no new exactness is credited. The remaining work is original
-private argument-move scheduling and separate caller context analysis.
+The earlier destructor diagnostic had the correct 176-byte layout but four
+argument-move bytes differed. Linking the real unregister implementation
+resolved that gap, as described above. Original class/TU attribution remains
+indeterminate.

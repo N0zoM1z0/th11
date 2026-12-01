@@ -22,41 +22,70 @@ An unconfigured parent can contain a configured exact child. Preserve active
 jobs and the inputs they reuse. A historical path reference alone does not
 make an obsolete generated cache an active model.
 
-## Handoff cleanup on 2026-12-01
+## Current handoff cleanup — 2026-12-01
 
-Reclaimed **74,077,242 bytes (70.65 MiB)** of file content:
+Archived 181 unconfigured, inactive probe-build directories
+(3,862 files), then removed their loose copies after verifying
+every archived file against its original SHA-256. The archive preserves the
+complete objects, PE/MAP/PDB outputs and receipts byte-for-byte.
 
-| Action | Result |
-| --- | --- |
-| Removed obsolete unconfigured private build caches | 44 directories, 788 files, 52,851,472 bytes |
-| Compressed old complete manifest snapshots | 28 files, from 23,451,122 to 2,225,352 bytes |
+| Measure | File-content bytes | MiB |
+| --- | ---: | ---: |
+| Loose caches archived | 386,107,422 | 368.22 |
+| Compressed archive | 109,595,682 | 104.52 |
+| Net storage reduction | 276,511,740 | 263.70 |
 
-All configured artifact families were protected, including nested families;
-6,880 retained files had unchanged size and modification time. The original
-target, compiler, game-specific prefix, analyzer state and useful analysis
-sources/logs were untouched. The retained private caches are listed in
-[RE_HANDOFF](RE_HANDOFF.md). Removed cache outputs can be rebuilt from their
-retained recipes if a historical experiment is needed again.
+All configured build families, including configured descendants, were retained.
+The 7,367 protected files kept their sizes and modification
+times. The target, compiler, TH11 Wine prefix, analyzer project/settings and
+analysis sources/logs were untouched. No TH11 compiler or Ghidra process was
+active during the cleanup. No configured `build/match-linked/` cache was removed.
 
-Private inventories:
+The archive is
+`.analysis/archives/inactive-probe-builds-agent-handoff-20261201.tar.gz`.
+Private inventories are `.analysis/agent-handoff-storage-plan-20261201.json`,
+`.analysis/agent-handoff-archive-files-20261201.json` and
+`.analysis/agent-handoff-storage-summary-20261201.json`.
 
-- `.analysis/storage-delete-candidates-20261201.tsv`: removed build paths,
-  file counts and bytes.
-- `.analysis/storage-snapshot-candidates-20261201.txt`: archived snapshot paths.
-- `.analysis/storage-cleanup-summary-20261201.json`: measured totals.
+These `build/probe-ltcg/` families remain unpacked:
 
-The 28 snapshots are preserved byte-for-byte in
-`.analysis/archives/config-snapshots-20261201-handoff.tar.gz`; archive contents
-were compared with the originals before removing the loose copies. Inspect
-or extract an individual historical file from the repository root:
+- `AnimationSurfaceCopyTracked`
+- `BulletMotion-base-copy-value-return`
+- `BulletMotion-integrated-value`
+- `BulletMotion-typed-previous-value-return`
+- `MenuControllerOwner`
+- `PauseContinueMenuOwner`
+- `SecondaryBrowserModeThreadTracked`
+- `StageTween-integrated-value`
+
+The four BulletMotion/StageTween value-return families are the current paired
+frontier. The other four are configured families. Other historical recipes
+still refer to their original paths; restore only the needed family before
+using those artifacts, for example from the repository root:
+
+```bash
+tar -tzf .analysis/archives/inactive-probe-builds-agent-handoff-20261201.tar.gz
+tar -xzf .analysis/archives/inactive-probe-builds-agent-handoff-20261201.tar.gz build/probe-ltcg/SpellRecordChecksum-output-pairs
+```
+
+After this pass, measured allocated usage is about 651 MiB for `build/`,
+217 MiB for `.analysis/` (including the archive), 764 MiB for `.tools/` and
+14 MiB for `ghidra-project/`.
+
+## Earlier pass on 2026-12-01
+
+The earlier pass reclaimed 74,077,242 bytes (70.65 MiB): 44 unconfigured build
+caches were removed and 28 complete manifest snapshots were compressed.
+Its records remain in `.analysis/storage-delete-candidates-20261201.tsv`,
+`.analysis/storage-snapshot-candidates-20261201.txt` and
+`.analysis/storage-cleanup-summary-20261201.json`.
+The snapshots are byte-for-byte preserved in
+`.analysis/archives/config-snapshots-20261201-handoff.tar.gz`:
 
 ```bash
 tar -tzf .analysis/archives/config-snapshots-20261201-handoff.tar.gz
 tar -xzf .analysis/archives/config-snapshots-20261201-handoff.tar.gz .analysis/OLD_FILENAME
 ```
-
-After cleanup, measured usage was about 602 MiB for `build/`, 101 MiB for
-`.analysis/`, 764 MiB for `.tools/` and 14 MiB for `ghidra-project/`.
 
 ## Earlier cleanup records
 

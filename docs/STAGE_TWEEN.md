@@ -1,8 +1,11 @@
 # Stage interpolation and timers
 
-The StageTween family has nine complete function owners with natural C++ source in src/StageTween.cpp. AdvanceStageTimer additionally has its own natural C++ translation unit, src/StageTimer.cpp, whose /GL build reproduces the complete 83-byte private-ESI native owner without changing the vector-tween LTCG context.
+The StageTween family provides complete vector/fog interpolation, control and
+timer helpers in `src/StageTween.cpp`. `AdvanceStageTimer` also has its own
+`src/StageTimer.cpp` TU, whose `/GL` build reproduces the complete 83-byte
+private-ESI owner without changing the vector-tween context.
 Direct local Ghidra review attested the mapped text hash and reconciled full
-flows, returns, references and neighbors. These nine owners are contiguous,
+flows, returns, references and neighbors. The reviewed owners are contiguous,
 without embedded tables or external interior references.
 
 | Function | Address | Target bytes | Selected candidate bytes | State |
@@ -181,8 +184,8 @@ linked-PDB primary contributions exactly match the native bodies: **43/43**
 and **33/33** bytes, no relocations and no different code bytes. Focused
 verification uses `scale-stage-vector-by-reciprocal` and
 `stage-vector-squared-length`; both pass independent cold replay. The
-neighboring `AddStageVectorComponents` at `405DF0` is source-present but
-remains non-exact with six native operand-selector differences.
+neighboring 25-byte owner at `405DF0` is also exact as
+`StageVectorMathView::operator+` in `add-stage-vector-components`, described above.
 
 ## Adjacent exact integer-frame timer offset wrapper
 
