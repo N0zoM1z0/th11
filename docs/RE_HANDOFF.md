@@ -2,9 +2,9 @@
 
 ## Resume
 
-Latest work makes both the complete 624-byte updater and 370-byte HUD draw
-exact; the draw checkpoint is `0758f0c`. Timing settlement retains its
-368-byte/40-difference frontier. Earlier scene/record leaves are in `569f257`.
+The complete 368-byte time settlement now joins the exact 624-byte updater
+and 370-byte HUD draw. Earlier checkpoints: updater `907a620`, draw `0758f0c`,
+scene/record leaves `569f257`.
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending C++ edits,
 compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
@@ -21,6 +21,13 @@ Keep this game's prefix, project and caches isolated. Commit with
 Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
 ## Latest accepted owners
+
+`SettleSecondarySpellStageTime` at 0x40C310 matches all 368 bytes, 94
+instructions and 16 fields. Call the small table/record receiver methods
+directly in each mode branch; caching their table pointer retains the old
+40-byte tail gap. The settlement and its checksum consumer passed two cold
+contexts in 31 seconds: `.analysis/spell-settlement-receiver-canonical-cold-20261201.log`.
+Strict proof: `.analysis/settle-secondary-spell-stage-time-strict-20261201.json`.
 
 `UpdateSecondarySpellStageState` at 0x40C0A0 matches all 624 bytes, 167
 instructions and 16 fields. Group the actual difference/scaled vectors to
@@ -95,22 +102,6 @@ and its later notes before repeating a form. Resolve the complete callee before
 adopting the interface. A shared-header edit has a broad include closure;
 inspect the current affected contexts rather than reusing an old scope count.
 The four best paired build families remain unpacked; see [ARTIFACTS](ARTIFACTS.md).
-
-## Current timing-settlement frontier
-
-`SettleSecondarySpellStageTime` now retains the raw/residue-subtracted elapsed
-field writes and uses the existing `GameInf` mode. The maintained
-`settle-secondary-spell-stage-time-frontier` uses real presentation, checksum
-and frame-clock sources. Complete strict comparison: 368 bytes, 16 fields,
-40 tail differences; the first 247 bytes agree after replay. Remaining issues:
-early game-pointer load into EDI instead of delayed EDX, table load before CMP
-instead of between CMP/JNE, and replay code/table registers. Ghidra reconfirms
-all 368 bytes, three callers and no foreign interior entry. Evidence:
-`.analysis/spell-settlement-canonical-frontier-full-replay-20261201.json` and
-`.analysis/spell-settlement-affected-canonical-cold-20261201.log`.
-The isolated probe's 64-byte stack realignment disappears with the actual
-presentation caller. Packed-sample, volatile/captured-mode, code-setter and
-reference-local experiments do not close the tail. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
 
 ## Next target review and other frontiers
 

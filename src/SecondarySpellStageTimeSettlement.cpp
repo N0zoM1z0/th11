@@ -13,6 +13,17 @@ extern int g_StageSpellDifficulty;                        // 0x004A5728
 
 namespace
 {
+struct SpellCompletionTimeRecord
+{
+    __forceinline int &Code(int index)
+    { return reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(this) + 0x3c)[index]; }
+};
+struct SpellCompletionTimeTables
+{
+    __forceinline SpellCompletionTimeRecord *Record(int index)
+    { return reinterpret_cast<SpellCompletionTimeRecord **>(this)[index]; }
+};
+
 __forceinline int CompletionCode(int seconds, int hundredths)
 {
     // Native x86 arithmetic wraps in 32 bits before the final signed
@@ -65,18 +76,19 @@ void __stdcall SettleSecondarySpellStageTime()
     stage->recordCode = CompletionCode(seconds, hundredths);
 
     const int slot = stage->recordIndex;
-    unsigned char **records = reinterpret_cast<unsigned char **>(g_StageSpellRecordStatus);
     if (g_Game->mode == 0)
     {
-        unsigned char *record = records[0x7 + g_StageSpellDifficulty];
-        *reinterpret_cast<int *>(record + 0x3c + slot * 4) =
-            stage->recordCode;
+        SpellCompletionTimeRecord *record =
+            reinterpret_cast<SpellCompletionTimeTables *>(g_StageSpellRecordStatus)->
+                Record(0x7 + g_StageSpellDifficulty);
+        record->Code(slot) = stage->recordCode;
     }
     else
     {
-        unsigned char *record = records[g_StageSpellDifficulty * 9 + 0x2d];
-        stage->recordCode =
-            *reinterpret_cast<int *>(record + 0x3c + slot * 4);
+        SpellCompletionTimeRecord *record =
+            reinterpret_cast<SpellCompletionTimeTables *>(g_StageSpellRecordStatus)->
+                Record(g_StageSpellDifficulty * 9 + 0x2d);
+        stage->recordCode = record->Code(slot);
         if (CheckSecondarySpellRecordCode(stage))
             stage->recordCode = 0x06ae9c24;
     }

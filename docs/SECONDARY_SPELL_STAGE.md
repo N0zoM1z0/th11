@@ -1,11 +1,11 @@
 # Secondary spell stage update (TH11 1.00a)
 
 Current canonical exact owners are the 624-byte updater, 370-byte HUD draw,
+368-byte time settlement,
 80-byte record checker, 256-byte chain
 registrar, 317-byte destructor, 206-byte factory, 18-byte scalar deleting
 destructor, 28-byte global destroy, 335-byte finish routine and 10/7-byte
-update/draw callbacks. The 368-byte timing settlement and 1,777-byte initializer
-remain source-present frontiers.
+update/draw callbacks. The 1,777-byte initializer remains a source-present frontier.
 The sections below retain the useful earlier experiments and their later closures.
 
 The 624-byte native owner at 0x40C0A0..0x40C30F now has natural
@@ -274,9 +274,9 @@ the original sentinel `0x06AE9C24`. Both paths advance the
 record index at +8F0 once.
 
 The packed physical source view retains original +8FC/+904 double offsets.
-The 368-byte settlement owner remains nonexact; its x87 scheduling and full
-linked comparison are open. Its dependent 80-byte checker has a separate
-canonical exact proof, described below.
+The complete 368-byte settlement now has a strict exact proof through direct
+record receivers, described in the latest section below. Its dependent
+80-byte checker retains its separate canonical exact proof.
 
 ## Complete stage-spell termination (0x40CD60, 335 bytes)
 
@@ -933,3 +933,33 @@ spell callbacks. Evidence:
 context includes the changed updater source. The earlier successful cold run
 with the legacy lookup adapter is retained as an intermediate source epoch;
 it is not the final source/ABI evidence.
+
+## Complete timing settlement through direct record receivers
+
+`SettleSecondarySpellStageTime` reproduces the complete **368-byte,
+94-instruction owner and all 16 address fields**. Small physical record views
+expose the table's record pointer and the code at record+0x3C+index*4. Calling
+these receiver methods directly on the global table in each mode branch
+restores the native pointer lifetimes and register reuse. Caching the same
+typed receiver, or using its combined table/code getter, retains the previous
+40 differences. This is the same useful source pattern as the already exact
+spell-finish statistics receivers.
+
+The direct form restores the delayed game-pointer load into EDX, table-root
+load between CMP and JNE, and replay record/code in EAX/ECX. Every byte of the
+floating prefix and integer encoding remains preserved. No extra public ABI
+or shared layout header changes are needed.
+
+Moving the captured mode ahead of the index still leaves 368 bytes/40
+differences. Reading the index only inside its branches gives 374 bytes/72
+differences, with or without separate branch-local index variables. Those
+forms remain private. Recipes and complete reports:
+`.analysis/spell-settlement-{index-scope,record-receiver}-trials-20261201.py`,
+`.analysis/spell-settlement-direct-record-receiver-full-replay-20261201.json`
+and its semantic diff, which aligns all 94 instructions.
+
+The final `settle-secondary-spell-stage-time` owner passes strict cold replay
+with zero differences. The existing checksum consumer is the only affected
+exact context and also passes: **two units in two contexts, 31 seconds**.
+Evidence: `.analysis/spell-settlement-receiver-canonical-cold-20261201.log`
+and `.analysis/settle-secondary-spell-stage-time-strict-20261201.json`.

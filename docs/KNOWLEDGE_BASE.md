@@ -73,6 +73,15 @@ with the actual two-input `FindAnimationVmById` source preserves that result
 when the compile-only caller keeps renderer/ID inputs independent. See the
 [complete updater finding](SECONDARY_SPELL_STAGE.md#complete-624-byte-updater-with-contiguous-interpolation-values).
 
+## Direct record receivers close the timing-settlement tail (2026-12-01)
+
+Use the record table as a receiver directly in each live/replay branch rather
+than caching its pointer before the mode test. With ordinary inline record
+and code accessors, VC9 restores the delayed game load, table load after CMP
+and EAX/ECX replay registers. The complete 368-byte owner then matches all
+94 instructions and sixteen address fields; caching the typed receiver still
+leaves forty differences. See the [settlement closure](SECONDARY_SPELL_STAGE.md#complete-timing-settlement-through-direct-record-receivers).
+
 ## Relocation targets must match the named symbol (2026-11-22)
 
 Both comparators bind the candidate side of a relocation through the MAP
