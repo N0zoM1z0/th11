@@ -1062,3 +1062,8 @@ SetHintFloatPairTweenInitial
 SetHintFloatPairTweenTarget
 ResetHintFloatPairTweenTime
 ItemInf::ItemInf
+DrawSmallScorePopups
+ShowSmallScorePopup
+UpdateSmallScorePopups
+ReplayFileBrowserUpdateCallback
+ReplayFileBrowserDrawCallback

@@ -47,9 +47,37 @@ outside references all target the listed entries. Raw apparent interior
 pointers in other code are ModRM/offset byte windows; the data window at
 0x49839D crosses floats 265.0/2.0. They are not foreign entries.
 
-These runtime owners remain without maintained source or exact credit.
-A private publication/update draft is
-`.analysis/SmollScoreRuntime-first-20261201.cpp`. Next: compile that scope with
-the real registration producer, then reconstruct the complete draw and both
-adapters. Existing lifetime bodies and their exact singleton delete remain
-under the legacy names documented in [REPLAY_FILE_BROWSER](REPLAY_FILE_BROWSER.md).
+The update and both adapters now have complete exact linked proofs in
+`src/SmollScoreRuntime.cpp`, with five/one/one reviewed fields. The family
+links the real registration producer, VM reset, sprite binding, render batch
+and renderer owner. The physical runtime view preserves the legacy global
+pointer and callback types without changing existing lifetime sources.
+
+The update needs an ascending thirteen-iteration loop: VC9 naturally emits
+the target's descending register counter. Explicit descending loops instead
+add a separate TEST or change the return sequence. In the scaled timer path,
+assign `time.fraction` before converting that field to integer. A temporary
+`advanced` value emits the same length but reverses the x87 load/add operands.
+The lower scale bound is the double conversion of `0.99f`, not the double
+literal `0.99`.
+
+Publication and the complete draw now have maintained natural source but
+remain frontiers. Publication emits 221 bytes against 225, with two fields
+replayed and 156 differing byte positions. Its negative-glyph block stays
+before the positive loop instead of after RET. Reversing the
+condition or using tail labels does not recover the native layout. Draw's
+837-byte source owner compares against all 845 native bytes, with all 22
+candidate fields replayed and 574 differing positions. Open work is
+player/alpha/digit pointer allocation, sprite-source aliases and
+the renderer's private VM/flags convention. An explicit renderer-member trial
+adds a dynamic alignment frame; `/Oy` does not remove it. Keep that failed
+trial separate from the simpler maintained renderer API call.
+
+Exact registration is recorded in
+`.analysis/smoll-score-runtime-registration-20261201.log`; affected cold replay
+is `.analysis/smoll-score-runtime-cold-20261201.log`: all three units in one
+context pass in eight seconds. Complete frontier field
+replays use `.analysis/draw-small-score-popups-full-replay-20261201.json` and
+`.analysis/show-small-score-popup-full-replay-20261201.json`. Existing lifetime
+bodies and their exact singleton delete remain under the legacy names in
+[REPLAY_FILE_BROWSER](REPLAY_FILE_BROWSER.md).

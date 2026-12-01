@@ -1063,3 +1063,8 @@ SetHintFloatPairTweenInitial,0x004230C0,function
 SetHintFloatPairTweenTarget,0x004230D0,function
 ResetHintFloatPairTweenTime,0x004230E0,function
 ItemInf::ItemInf,0x004231E0,function
+DrawSmallScorePopups,0x004380D0,function
+ShowSmallScorePopup,0x00438440,function
+UpdateSmallScorePopups,0x00438020,function
+ReplayFileBrowserUpdateCallback,0x00438420,function
+ReplayFileBrowserDrawCallback,0x00438430,function

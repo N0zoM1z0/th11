@@ -16892,3 +16892,90 @@ size = 138
 linkages = [
   { offset = 103, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
 ]
+
+[units.show-small-score-popup]
+artifact_kind = "linked-pe"
+frontier = true
+source = "src/SmollScoreRuntime.cpp"
+inputs = []
+support_sources = ["probes/smoll-score-runtime-context.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/AnimationVmRendererOwner.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/SmollScoreRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SmollScoreRuntimeProbe@36"
+functions = ["ShowSmallScorePopup"]
+symbol = "?ShowSmallScorePopup@@YGXHPBUCameraVector@@I@Z"
+target_address = 0x00438440
+size = 225
+linkages = []
+
+[units.update-small-score-popups]
+artifact_kind = "linked-pe"
+source = "src/SmollScoreRuntime.cpp"
+inputs = []
+support_sources = ["probes/smoll-score-runtime-context.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/AnimationVmRendererOwner.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/SmollScoreRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SmollScoreRuntimeProbe@36"
+functions = ["UpdateSmallScorePopups"]
+symbol = "?UpdateSmallScorePopups@@YGHPAUNumericPopupManagerView@@@Z"
+target_address = 0x00438020
+size = 162
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 10, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x00497F28 },
+  { offset = 18, type = "DIR32", symbol = "__real@3f8147ae", target = 0x00497F24 },
+  { offset = 47, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 118, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+]
+
+[units.draw-small-score-popups]
+artifact_kind = "linked-pe"
+frontier = true
+source = "src/SmollScoreRuntime.cpp"
+inputs = []
+support_sources = ["probes/smoll-score-runtime-context.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/AnimationVmRendererOwner.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/SmollScoreRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SmollScoreRuntimeProbe@36"
+functions = ["DrawSmallScorePopups"]
+symbol = "?DrawSmallScorePopups@@YGHPAUNumericPopupManagerView@@@Z"
+target_address = 0x004380D0
+size = 845
+linkages = []
+
+[units.small-score-update-callback]
+artifact_kind = "linked-pe"
+source = "src/SmollScoreRuntime.cpp"
+inputs = []
+support_sources = ["probes/smoll-score-runtime-context.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/AnimationVmRendererOwner.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/SmollScoreRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SmollScoreRuntimeProbe@36"
+functions = ["ReplayFileBrowserUpdateCallback"]
+symbol = "?ReplayFileBrowserUpdateCallback@@YIHPAUReplayFileBrowserView@@@Z"
+target_address = 0x00438420
+size = 7
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?UpdateSmallScorePopups@@YGHPAUNumericPopupManagerView@@@Z", target = 0x00438020 },
+]
+
+[units.small-score-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/SmollScoreRuntime.cpp"
+inputs = []
+support_sources = ["probes/smoll-score-runtime-context.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/AnimationVmRendererOwner.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/SmollScoreRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SmollScoreRuntimeProbe@36"
+functions = ["ReplayFileBrowserDrawCallback"]
+symbol = "?ReplayFileBrowserDrawCallback@@YIHPAUReplayFileBrowserView@@@Z"
+target_address = 0x00438430
+size = 7
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?DrawSmallScorePopups@@YGHPAUNumericPopupManagerView@@@Z", target = 0x004380D0 },
+]

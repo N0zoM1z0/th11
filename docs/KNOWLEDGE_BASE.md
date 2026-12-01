@@ -2705,3 +2705,20 @@ equal entries at 0x423F2C. Keep those tables in full comparisons. Linear
 decoding of table data stops at 0x423F3B; the successful code-span and table-root
 reviews are separate. This is a boundary correction with no exact credit.
 See [ITEM](ITEM.md).
+
+## Inline popup timer code depends on writing the fraction field
+
+The complete 162-byte numeric-popup update at 0x438020 is reproduced by an
+ascending thirteen-slot loop and direct `time.fraction = *time.scale +
+time.fraction; time.current = static_cast<int>(time.fraction);`. Holding the
+sum in a local before both assignments gives the same extent but reverses
+the native x87 load/add operands. Explicit countdown loops also move the
+counter setup and add TEST or change the return sequence. The scale lower
+bound is `static_cast<double>(0.99f)`, whose widened float bits matter.
+
+The real initialization producer preserves both seven-byte fastcall adapter
+entries. Update moves ECX into EAX and tail-jumps; draw pushes ECX and calls
+the complete stack-owner function. All three owners pass strict complete
+linked replay with seven fields in total. Publication and draw have complete
+source but remain nonexact. See [SMOLL_SCORE](SMOLL_SCORE.md) for evidence and
+bounded layout/register trials.

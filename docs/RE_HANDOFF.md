@@ -388,12 +388,18 @@ in `.analysis/` and ANIMATION_EXECUTION.md) and my scratch objects and
 backups in `.analysis/`. Retention rules: [ARTIFACTS](ARTIFACTS.md).
 
 
-## Next target reviews and source
+## Current numeric popup work
 
 The 0x4A8EC0 object previously labeled ReplayFileBrowser is the numeric popup
-manager; source-tag link order supports SmollScoreInf. Publication at
-0x438440 (225 bytes) and update at 0x438020 (162 bytes) have a private source
-draft. Draw at 0x4380D0 (845 bytes) and adapters at 0x438420/0x438430 (seven
-bytes each) complete the next group. Direct Ghidra and PE reviews are recorded
-in [SMOLL_SCORE](SMOLL_SCORE.md). The item updater's corrected 2,544-byte
-extent includes eleven/five-entry tables; see [ITEM](ITEM.md).
+manager; source-tag link order supports SmollScoreInf. Its complete 162-byte
+update at 0x438020 and both seven-byte callbacks at 0x438420/0x438430 are now
+exact in `SmollScoreRuntime.cpp`. The separate family links the existing real
+registration and rendering producers; only its three exact units need replay.
+
+Publication at 0x438440 remains 221/225 bytes: the negative-glyph block is
+before the positive loop rather than after RET. Complete draw at 0x4380D0
+has source; next resolve its player/alpha/digit registers, sprite aliases and
+renderer VM/flags convention. See [SMOLL_SCORE](SMOLL_SCORE.md) for full proof
+and failed trials. Existing lifetime files retain their legacy names.
+The item updater still lacks source; its corrected 2,544-byte extent includes
+both jump tables through 0x423F3F. See [ITEM](ITEM.md).
