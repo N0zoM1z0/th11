@@ -393,8 +393,11 @@ backups in `.analysis/`. Retention rules: [ARTIFACTS](ARTIFACTS.md).
 The 0x4A8EC0 object previously labeled ReplayFileBrowser is the numeric popup
 manager; source-tag link order supports SmollScoreInf. Its complete 162-byte
 update at 0x438020 and both seven-byte callbacks at 0x438420/0x438430 are now
-exact in `SmollScoreRuntime.cpp`. The separate family links the existing real
-registration and rendering producers; only its three exact units need replay.
+exact in `SmollScoreRuntime.cpp`. The independent `SmollScoreStorage.cpp`
+family also adds the complete 58-byte storage constructor at 0x437D00 and
+seven-byte implicit slot constructor at 0x437D40; both are exact. The runtime
+family links the existing real registration and rendering producers; only
+its three exact units need replay.
 
 Publication at 0x438440 remains 221/225 bytes: the negative-glyph block is
 before the positive loop rather than after RET. Complete draw at 0x4380D0

@@ -2739,3 +2739,16 @@ or 281/273 under `/EHs`, with the native stack receiver but an extra write
 of -1 to the EH state before inline VM cleanup. The target keeps state zero armed. The next
 question is the compiler's lifetime/exception knowledge across those calls;
 the new class model alone does not close these owners.
+
+## Numeric popup constructors were hidden in the inventory gap
+
+The gap before popup initialization contains a standalone 58-byte owner
+constructor at 0x437D00 and a seven-byte slot constructor at 0x437D40.
+`SmollScoreStorage.cpp` gives the owning storage an ordinary out-of-line
+constructor; VC9 `/Ob1 /EHsc /GL` naturally keeps its complete public body
+and inlines the thirteen member flag clears. The implicit slot constructor
+also survives as its own public primary-TU PDB contribution. Both bodies and
+all three address fields are exact, without editing shared timer or runtime
+headers. See [SMOLL_SCORE](SMOLL_SCORE.md) for direct target review and cold
+proof. The independent constructor proof leaves factory and destructor gaps
+open.

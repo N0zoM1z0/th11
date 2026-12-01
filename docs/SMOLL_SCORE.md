@@ -15,6 +15,8 @@ storage.
 
 | Address | Complete bytes | Observed operation |
 | --- | ---: | --- |
+| 0x437D00 | 58 | Standalone storage constructor; six following INT3 bytes |
+| 0x437D40 | 7 | Implicit slot timer constructor; nine following INT3 bytes |
 | 0x438020 | 162 | Update thirteen popup slots; fourteen following INT3 bytes |
 | 0x4380D0 | 845 | Draw numeric glyphs; three following INT3 bytes |
 | 0x438420 | 7 | ECX-to-EAX update adapter, tail jump |
@@ -117,3 +119,30 @@ A separate digit-formatting helper returning the count emits 212/225 bytes
 and changes the count/owner/position registers. Passing the count by reference
 restores the 221-byte frontier but keeps the same negative-block placement.
 Both failed trials are in `.analysis/SmollScoreRuntime-format-*-20261201.cpp`.
+
+## Standalone constructors are exact
+
+`SmollScoreStorage.cpp` adds the previously unlisted constructor at
+0x437D00. With an ordinary out-of-line constructor definition, VC9 `/Ob1 /EHsc /GL` emits the complete 58-byte public primary-TU contribution. Real
+VM construction and the thirteen slot constructors precede the whole-object
+clear, flag-2 update and singleton publication. All three fields bind the VM
+constructor at 0x402270, `memset` at 0x46A720 and singleton at 0x4A8EC0.
+
+The same compilation emits the implicit `NumericPopupSlotView` constructor
+as a complete seven-byte primary-TU owner matching 0x437D40. It returns the
+slot pointer and clears bit zero of its timer flags at +2C. No new slot body
+or shared-header edit is needed. The original slot class identity remains
+unknown; its origin classification is kept indeterminate.
+
+Both native owners have no observed incoming or foreign interior references,
+no tables and separate INT3 padding. Direct Ghidra and PE extent evidence is
+`.analysis/smoll-score-constructor-gap-review-20261201.txt` and
+`.analysis/smoll-score-constructor-gap-extents-20261201.txt`. Exact registration
+and affected cold replay are `.analysis/smoll-score-storage-registration-20261201.log`
+and `.analysis/smoll-score-storage-cold-20261201.log`; both units pass in
+one context in 23 seconds.
+
+Compiling the real chain-removal support with `/EHs` while keeping the private
+owner under `/EHsc` still emits a 209-byte destructor without EH. That support
+profile alone does not explain the 273-byte target. The private diagnostic is
+`.analysis/smoll-score-lifetime-callee-ehs-diagnostic-20261201.txt`.

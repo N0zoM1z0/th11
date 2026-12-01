@@ -16979,3 +16979,35 @@ size = 7
 linkages = [
   { offset = 2, type = "REL32", symbol = "?DrawSmallScorePopups@@YGHPAUNumericPopupManagerView@@@Z", target = 0x004380D0 },
 ]
+
+[units.numeric-popup-storage-constructor]
+artifact_kind = "linked-pe"
+source = "src/SmollScoreStorage.cpp"
+inputs = []
+support_sources = ["probes/smoll-score-storage-context.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/SmollScoreStorage"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SmollScoreStorageProbe@8"
+functions = ["NumericPopupStorage::NumericPopupStorage"]
+symbol = "??0NumericPopupStorage@@QAE@XZ"
+target_address = 0x00437D00
+size = 58
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??0StageEmbeddedVm@@QAE@XZ", target = 0x00402270 },
+  { offset = 39, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 51, type = "DIR32", symbol = "?g_ReplayFileBrowser@@3PAUReplayFileBrowserView@@A", target = 0x004A8EC0 },
+]
+
+[units.numeric-popup-slot-constructor]
+artifact_kind = "linked-pe"
+source = "src/SmollScoreStorage.cpp"
+inputs = []
+support_sources = ["probes/smoll-score-storage-context.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/SmollScoreStorage"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SmollScoreStorageProbe@8"
+functions = ["NumericPopupSlotView::NumericPopupSlotView"]
+symbol = "??0NumericPopupSlotView@@QAE@XZ"
+target_address = 0x00437D40
+size = 7
+linkages = []

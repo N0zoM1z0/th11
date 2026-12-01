@@ -1067,3 +1067,5 @@ ShowSmallScorePopup
 UpdateSmallScorePopups
 ReplayFileBrowserUpdateCallback
 ReplayFileBrowserDrawCallback
+NumericPopupStorage::NumericPopupStorage
+NumericPopupSlotView::NumericPopupSlotView

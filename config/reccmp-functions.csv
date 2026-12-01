@@ -1068,3 +1068,5 @@ ShowSmallScorePopup,0x00438440,function
 UpdateSmallScorePopups,0x00438020,function
 ReplayFileBrowserUpdateCallback,0x00438420,function
 ReplayFileBrowserDrawCallback,0x00438430,function
+NumericPopupStorage::NumericPopupStorage,0x00437D00,function
+NumericPopupSlotView::NumericPopupSlotView,0x00437D40,function
