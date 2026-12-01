@@ -3355,3 +3355,17 @@ EH vector iterator at 0x45FF91 are executable inputs; masking those fields
 was insufficient. The owner-named handler field is now authenticated without
 claiming separate handler-code equality. See the
 [constructor proof](STAGE_LIFECYCLE.md#complete-constructor-with-the-real-member-array-lifetime).
+
+
+## An untyped allocation snapshot closes the stage destructor
+
+For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1 /EHsc /GL`, adding the actual
+document cleanup callee restores the stage receiver in EBP and file in EDI.
+Retain the signed lower index test and unsigned capacity test to reproduce
+both native branches. Reload the post-cleanup allocation into `void *memory`
+before operator delete; this restores EAX at deletion and EDX for the first
+automatic VM-array cleanup. Direct typed access, an inline release helper and
+a volatile reference retain four operand differences. The complete 603-byte,
+145-instruction owner now passes strict cold replay of all 47 fields; every
+existing exact consumer of the changed source also passes. See the
+[complete destructor evidence](STAGE_LIFECYCLE.md#complete-destructor-with-mixed-bounds-and-untyped-deallocation-storage).

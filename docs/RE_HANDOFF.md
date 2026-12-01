@@ -2,14 +2,12 @@
 
 ## Resume
 
-The 180-byte stage constructor also has a complete nine-field cold proof.
-The complete 475-byte ASCII destructor is now exact in an isolated real-document
-callee context. The complete 368-byte time settlement joins the exact 624-byte updater
-and 370-byte HUD draw. Earlier checkpoints: updater `907a620`, draw `0758f0c`,
-scene/record leaves `569f257`. The final three adjacent record operations
-now also have complete exact proofs (47, 6 and 11 bytes).
-Current totals come from [PROGRESS](PROGRESS.md). There are no pending C++ edits,
-compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
+The complete 603-byte stage destructor is now exact. The shared source's
+116 existing exact consumers and the new owner all passed affected cold replay:
+117 units in 52 contexts, 2,674 seconds. Recent earlier checkpoints closed
+the 180-byte stage constructor and 475-byte ASCII destructor.
+Current totals come from [PROGRESS](PROGRESS.md). There are no pending source
+edits, compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
 Read [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md), [ORACLES](ORACLES.md)
 and [SHARED_TOOLS](SHARED_TOOLS.md). Inspect Git status/diff and verify target
@@ -25,19 +23,27 @@ Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
 ## Latest accepted owners
 
+`StageResourceDestructor` at 0x402740 matches 603 bytes, 145 instructions and
+all 47 fields. Real document cleanup restores EBP/EDI; mixed signed/unsigned
+bounds retain both branches, and a post-cleanup `void *` allocation snapshot
+restores the last EAX/EDX choices. All 117 selected units in 52 affected cold
+contexts passed. Proof: `.analysis/stage-resource-destructor-strict-20261201.json`;
+log: `.analysis/stage-destructor-affected-canonical-cold-20261201.log`.
+See [STAGE_LIFECYCLE](STAGE_LIFECYCLE.md#complete-destructor-with-mixed-bounds-and-untyped-deallocation-storage).
+
 `StageResourceConstructor` at 0x4023F0 matches 180 bytes, 48 instructions and
 nine fields. Its unchanged member arrays and constructor body retain the
 real VM constructor/destructor callbacks and both EH vector-iterator calls.
-Only its new isolated family was cold-built. Proof:
-`.analysis/stage-resource-constructor-strict-20261201.json`; evidence:
+Its updated shared-source context also passes. Current proof:
+`.analysis/stage-resource-constructor-after-stage-cleanup-strict-20261201.json`; evidence:
 [STAGE_LIFECYCLE](STAGE_LIFECYCLE.md#complete-constructor-with-the-real-member-array-lifetime).
 
 `AsciiManagerDestructor` at 0x401210 matches 475 bytes, 117 instructions and
 all 40 fields. Adding real `AnimationDocumentDestructor.cpp` removes the two
 argument pushes and restores EBX as the ASCII object. Its owner-named EH
-field is authenticated; the source is unchanged. Only the new isolated family
-was cold-built. Proof: `.analysis/ascii-manager-destructor-strict-20261201.json`;
-build: `.analysis/ascii-destructor-canonical-build-20261201.log`.
+field is authenticated. Its updated support-source context also passes.
+Current proof: `.analysis/ascii-manager-destructor-after-stage-cleanup-strict-20261201.json`;
+affected replay: `.analysis/stage-destructor-affected-canonical-cold-20261201.log`.
 See [ASCII_LIFECYCLE](ASCII_LIFECYCLE.md#real-document-cleanup-closes-the-475-byte-destructor).
 
 `SettleSecondarySpellStageTime` at 0x40C310 matches all 368 bytes, 94

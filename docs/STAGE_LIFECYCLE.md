@@ -10,7 +10,7 @@ part of the reconstruction, not a closed native game build.
 | StageEmbeddedVmConstructor | 0x00402270..0x004022D4, 101 bytes | 101 | canonical linked-PE exact |
 | StageResourceConstructor | 0x004023F0..0x004024A3, 180 bytes | 180 | canonical linked-PE exact |
 | InitializeStageResource | 0x004024C0..0x00402735, 630 bytes | 630 | canonical linked-PE exact |
-| StageResourceDestructor | 0x00402740..0x0040299A, 603 bytes | 597 | non-exact; EH owner also open |
+| StageResourceDestructor | 0x00402740..0x0040299A, 603 bytes | 603 | canonical linked-PE exact |
 | CreateStageResource | 0x004029C0..0x00402A5E, 159 bytes | 159 | canonical linked-PE exact |
 | StageUpdateCallback | 0x00403900..0x00403906, 7 bytes | 10 | Natural C++ forwarding; non-exact |
 | StageDrawCallback | 0x00403910..0x00403916, 7 bytes | 7 | canonical linked-PE exact |
@@ -91,9 +91,9 @@ document in slot `(variant&1)+3` when global0x004A5758 bit0 is clear; and clears
 the two global stage aliases only when equal to this object. Document deletion
 reloads the slot after its helper returns. Automatic member destruction then
 visits the three VMs in reverse order, followed by the eight VMs in reverse
-order. Natural C++ provides the real EH/member cleanup structure; no target
-exception bytes or fabricated ABI are embedded. The source destructor remains
-597 bytes/143 unequal diagnostic positions and grants no exact credit.
+order. Natural C++ provides the real EH/member cleanup structure. The complete
+603-byte public owner now has a strict cold proof, including its authenticated
+owner-named EH handler address field.
 
 CreateStageResource allocates/constructs a stage, invokes initialization, and
 destroys/deletes it on initialization failure. Native null allocation still
@@ -122,10 +122,9 @@ The four float constant contents were separately checked against the target.
 Callback proofs use StageCallbacks.cpp as primary, not a borrowed support-TU
 owner. The non-exact natural C++ update callback can be rebuilt separately
 with `scripts/repo-python scripts/build-match-unit.py --unit stage-update-callback`.
-Earlier45 exact contexts were unchanged and were not replayed.
 
-The 603-byte destructor remains nonexact; constructor and factory public
-owners now have strict EH-field proofs.
+The stage constructor, initializer, destructor, factory and both embedded-VM
+lifetime methods now have complete public-owner proofs.
 The older loader contexts remain non-exact:297/434/131 source bytes. The new
 lifecycle context's loader has297 bytes/25 diagnostic differences, compared
 with297/17 in the earlier family. Keep those contexts distinct when pursuing
@@ -154,3 +153,42 @@ Evidence: `.analysis/stage-lifetime-eh-complete-review-20261201.txt`,
 `.analysis/stage-resource-constructor-independent-review-20261201.txt`,
 `.analysis/stage-resource-constructor-canonical-build-20261201.log` and
 `.analysis/stage-resource-constructor-strict-20261201.json`.
+
+
+## Complete destructor with mixed bounds and untyped deallocation storage
+
+Adding the real document destructor to the stage lifecycle context restores
+EBP as the stage object and EDI as the document argument. The complete
+603-byte target has 145 instructions and 47 address fields. The unchanged
+source in this context gives 601 bytes/161 differences; its signed/signed
+range test has merged into one unsigned comparison.
+
+Preserve the observed signed lower bound and unsigned capacity bound with
+`index >= 0 && static_cast<unsigned int>(index) < 32u`. This restores 603
+bytes and leaves four operand-byte differences: EAX/EDX at the document
+reload before operator delete and the first automatic VM-array cleanup.
+Snapshot the freshly reloaded allocation as `void *memory` before calling
+operator delete; this restores both native register choices. Extracting the
+release block into an inline helper or observing the pointer through a
+volatile reference leaves the same four differences.
+
+The complete `stage-resource-destructor` owner passes canonical cold replay:
+**603 bytes, 145 instructions, all 47 fields and zero differences**. Its
+owner-named handler at 0x48A646 is authenticated through the MAP Static
+symbol; all branches, the complete RET4 tail and five following CC bytes are
+reviewed. The final three expression trials used verified support objects
+for diagnosis; acceptance uses the fresh canonical family.
+
+The shared source change required checking its 116 existing exact consumers.
+All **117 units in 52 affected cold contexts pass, 2,674 seconds**, including
+the new destructor. The constructor and ASCII destructor also retain their
+full matches in their updated contexts. No other cohort was replayed.
+Evidence: `.analysis/stage-lifetime-eh-complete-review-20261201.txt`,
+`.analysis/stage-resource-destructor-independent-review-20261201.txt`,
+`.analysis/stage-destructor-{mixed-bounds-trial,release-trials}-20261201.py`,
+`.analysis/stage-destructor-void-delete-local-full-replay-20261201.json`,
+`.analysis/stage-resource-destructor-strict-20261201.json` and
+`.analysis/stage-destructor-affected-canonical-cold-20261201.log`.
+Updated consumer proofs:
+`.analysis/stage-resource-constructor-after-stage-cleanup-strict-20261201.json`
+and `.analysis/ascii-manager-destructor-after-stage-cleanup-strict-20261201.json`.

@@ -134,14 +134,15 @@ StageResourceView::~StageResourceView()
     if (!(g_StageResourceFlags & 1))
     {
         int index = (variant & 1) + 3;
-        if (index >= 0 && index < 32)
+        if (index >= 0 && static_cast<unsigned int>(index) < 32u)
         {
             AnimationDocumentView **slot =
                 &reinterpret_cast<AnimationDocumentSlotsView *>(g_RenderBatch)->files[index];
             if (*slot)
             {
                 DestroyAnimationDocument(*slot);
-                operator delete(*slot);
+                void *memory = *slot;
+                operator delete(memory);
                 *slot = 0;
             }
         }
