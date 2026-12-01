@@ -69,11 +69,12 @@ The Windows i386 production build, full runtime and portability are open.
 | Buffered drawing and randomized fan | [fan evidence](docs/ANIMATION_FAN.md) |
 | ASCII lifecycle, glyph drawing and formatting | [lifecycle](docs/ASCII_LIFECYCLE.md), [drawing](docs/ASCII_DRAWING.md) |
 | Mesh effects and VM factory | [mesh](docs/STAGE_MESH.md), [effects](docs/MESH_EFFECTS.md), [factory](docs/ANIMATION_VM_FACTORY.md) |
-| Animation VM interpreter (current main thread) | [execution](docs/ANIMATION_EXECUTION.md) |
+| Animation VM interpreter | [execution](docs/ANIMATION_EXECUTION.md) |
 | Stage interpreter and interpolation | [script](docs/STAGE_SCRIPT.md), [tweens](docs/STAGE_TWEEN.md), [easing](docs/STAGE_EASING.md) |
 | Stage lifecycle/update/drawing/culling | [lifecycle](docs/STAGE_LIFECYCLE.md), [update](docs/STAGE_UPDATE.md), [drawing](docs/STAGE_DRAWING.md), [12-point culling and layer dispatch](docs/STAGE_CULLING.md), [auxiliary stage owner](docs/STAGE_AUXILIARY.md) |
 | HUD owning lifetime, initialization and exact VM cleanup | [secondary debug HUD](docs/SECONDARY_DEBUG_LIFECYCLE.md), [spell stage](docs/SECONDARY_SPELL_STAGE.md) |
 | Animation resources | [chunks](docs/ANIMATION_CHUNKS.md), [textures](docs/ANIMATION_TEXTURES.md), [pixels](docs/ANIMATION_TRANSPARENT_PIXELS.md) |
+| Items and numeric popups | [items](docs/ITEM.md), [popups](docs/SMOLL_SCORE.md), [popup lifetime](docs/REPLAY_FILE_BROWSER.md) |
 | Other subsystems | [topic index](docs/KNOWLEDGE_BASE.md#topic-index) |
 
 TH11's PE linker version is **9.0** and its dominant Rich compiler build is
@@ -129,7 +130,7 @@ private toolchain. Run comparator tests when their implementation changes;
 - [`AGENTS.md`](AGENTS.md) — session recovery and evidence rules.
 - [`config/target.toml`](config/target.toml) — TH11 identity, PE, and Rich facts.
 - [`config/build.toml`](config/build.toml) — explicitly open production graph.
-- [`config/match-units.toml`](config/match-units.toml) — canonical exact contexts.
+- [`config/match-units.toml`](config/match-units.toml) — exact and frontier build contexts.
 - [`docs/RE_WORKFLOW.md`](docs/RE_WORKFLOW.md) — reconstruction loop and gates.
 - [`docs/ORACLES.md`](docs/ORACLES.md) — bounded acceptance rules.
 - [`docs/RE_HANDOFF.md`](docs/RE_HANDOFF.md) — resume state and next work.

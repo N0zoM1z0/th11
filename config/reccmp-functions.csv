@@ -754,6 +754,7 @@ UpdateAnimationRenderer,0x00455480,function
 UpdateConfigurationAudioMenu,0x0043A6F0,function
 UpdateFanAnimationVm,0x00452420,function
 UpdateInputRepeatState,0x00459B50,function
+UpdateItemManager,0x00423550,function
 UpdateMenuController,0x004399B0,function
 UpdateMenuPage01,0x0043A0A0,function
 UpdateMenuPage04,0x0043B9D0,function

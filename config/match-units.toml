@@ -17135,3 +17135,63 @@ symbol = "?SecondaryDialogueClearValue@@YGHPAUSecondaryHostSelectionState@@@Z"
 target_address = 0x0041F510
 size = 37
 linkages = []
+
+[units.update-item-manager]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ItemUpdate.cpp"
+inputs = []
+support_sources = [
+  "probes/item-update-context.cpp",
+  "src/Item.cpp",
+  "src/ChainRegistration.cpp",
+  "src/ChainRemove.cpp",
+  "src/StageLifecycle.cpp",
+  "src/AnimationSpriteBinding.cpp",
+  "src/AnimationVmRendererOwner.cpp",
+  "src/SecondaryPlayerDrop.cpp",
+  "src/MeshEffects.cpp",
+  "src/AnimationVm.cpp",
+  "src/SecondaryDropPolar.cpp",
+  "src/RuntimeGameRewards.cpp",
+  "src/RuntimeHudAccessors.cpp",
+  "src/SecondaryDialogue.cpp",
+  "src/SecondaryPlayerValue.cpp",
+  "src/SecondaryPlayerControllerHelpers.cpp",
+  "src/SecondaryEmitterReset.cpp",
+  "src/SecondaryDamageSound.cpp",
+  "src/SecondaryActorCounters.cpp",
+  "src/SmollScoreRuntime.cpp",
+  "src/StageTimer.cpp",
+  "src/AnimationExecution.cpp",
+]
+output_dir = "build/match-linked/ItemUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "ItemUpdateProbe@56"
+functions = ["UpdateItemManager"]
+symbol = "?UpdateItemManager@@YGHPAUItemInf@@@Z"
+target_address = 0x00423550
+size = 2544
+linkages = []
+
+[units.update-item-manager.support_profiles]
+"src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"]
+"src/MeshEffects.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryDropPolar.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeGameRewards.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/RuntimeHudAccessors.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryDialogue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryPlayerValue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryPlayerControllerHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryEmitterReset.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryDamageSound.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryActorCounters.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SmollScoreRuntime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/StageTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationExecution.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"probes/item-update-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]

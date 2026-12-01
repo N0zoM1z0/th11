@@ -4,7 +4,9 @@ The item manager (`item.cpp:60 ItemInf`, global 0x4A8E90, also
 `g_SecondaryAttractionItems`) is a 0x265E70-byte object holding 0x896 items of
 0x478 bytes from +0x14; update and draw chain elements sit at +8/+0xC. Each
 item starts with its `StageEmbeddedVm` and has a `StageTimerView` at +0x450.
-Source: `src/Item.{hpp,cpp}`, context `build/match-linked/ItemManager`.
+Lifetime and drawing source: `src/Item.{hpp,cpp}`, context
+`build/match-linked/ItemManager`. Update source: `src/ItemUpdate.cpp`, context
+`build/match-linked/ItemUpdate`.
 
 Exact (2026-11-28): the implicit item constructor and destructor (0x423220,
 0x423240, called through the vector iterators), `InitializeItemManager`
@@ -22,7 +24,8 @@ the VM-member facade recovers both native EDX document loads; the earlier
 facade calls emitted 334 bytes. Primary `/EHs /GL` and support profiles are
 unchanged. Item fields used there are position +0x434, state +0x464 and type
 +0x46C; the VM uses position +0x3DC, alpha byte +0x377 and sprite marker
-+0x39C. Items above the playfield top (y < 8 after the +16 offset) are drawn as an arrow at y 24 with alpha `distance / 32 * 255`,
++0x39C. Items above the playfield top (y < 8 after the +16 offset) are drawn
+as an arrow at y 24 with alpha `distance / 32 * 255`,
 written as `static_cast<unsigned char>(static_cast<int>(...))`, which VC9
 compiles to an inline truncating `fistp`. Writing the position through a
 `CameraVector &` and the alpha test as `distance >= 32.0f` were needed for the
@@ -76,7 +79,7 @@ their existing consumers. Evidence is
 `.analysis/item-constructor-complete-strict-20261201.json` and
 `.analysis/item-constructor-cold-20261201.log`.
 
-Open: the complete update owner at 0x423550 spans 2,544 bytes through
+The complete update owner at 0x423550 spans 2,544 bytes through
 0x423F3F: 2,478 code bytes, two alignment bytes and sixteen jump-table DWORDs.
 The default inventory stopped at RET 0x423EFD. Tables at 0x423F00/0x423F2C
 have eleven/five entries, guarded by bounds ten/four; every entry targets the
@@ -89,7 +92,44 @@ Evidence is `.analysis/item-update-code-span-review-20261201.txt`,
 `.analysis/item-update-table-roots-review-20261201.txt` and
 `.analysis/item-update-complete-extents-20261201.txt`. Code and tables were
 reviewed separately: linear instruction decoding of the table bytes stops at
-0x423F3B. Source remains absent and the boundary correction earns no exact credit.
+0x423F3B. The maintained update source remains a nonexact frontier.
+
+## Maintained update frontier
+
+`update-item-manager` cold-compiles the complete `ItemUpdate.cpp` owner under
+VC9 `/O2 /Ob1 /EHs /GL`. The public primary-TU contribution is 2,508/2,544
+bytes. All 111 candidate fields, including both dispatch roots and sixteen
+owned table entries, are replayed against the full target extent; 2,273 byte
+positions differ. The five entries in the second table still share one target.
+
+The source covers inactive slots, delayed activation, falling, both attraction
+states, pickup rewards, VM/timer updates and the final power-item conversion.
+State 5 decrements +0x474 and skips normal VM/timer updates, even when it
+activates a slot. Manager +0x265E64 counts normal active updates. The counter
+at +0x265E6C is cleared here and incremented by spawning, so the legacy
+`historyCount` field is a per-update spawn sequence, not a lifetime total.
+Slot +0x470 is the float attraction speed.
+
+Preserve the staged reward arithmetic: divide the product by 100, then
+truncate to a multiple of ten. Acceleration uses `double(0.03f)` and
+`double(0.2f)`, not the corresponding double literals. The first candidate's
+ordinary inline motion helper remained out of line and gave 1,996 bytes;
+explicitly inlining the vector arithmetic restores all four movement blocks.
+The remaining gaps include EBX versus native EDI for the item, script binding's
+ECX versus native EBX script parameter, float spills and the final conversion
+call. A private file-member binding trial keeps the binder at 197/204 bytes
+and does not close the updater.
+
+Current evidence is `.analysis/item-update-public-build-20261201.log` and
+`.analysis/update-item-manager-full-replay-20261201.json`. Rebuild only this
+frontier when changing its source or probe:
+
+```bash
+scripts/repo-python scripts/build-match-unit.py --unit update-item-manager
+```
+
+Existing exact item lifetime/draw contexts do not include `ItemUpdate.cpp`.
+Adding this separate frontier changes none of their executable inputs.
 
 ## Point-item base-value dependency
 

@@ -2703,8 +2703,8 @@ The item updater at 0x423550 owns 2,544 bytes, rather than the default
 tables follow RET. All sixteen entries target the same owner, including five
 equal entries at 0x423F2C. Keep those tables in full comparisons. Linear
 decoding of table data stops at 0x423F3B; the successful code-span and table-root
-reviews are separate. This is a boundary correction with no exact credit.
-See [ITEM](ITEM.md).
+reviews are separate. The later maintained source is `ItemUpdate.cpp`; its
+full cold owner is 2,508/2,544 bytes and remains nonexact. See [ITEM](ITEM.md).
 
 ## Inline popup timer code depends on writing the fraction field
 
@@ -2828,3 +2828,20 @@ from the ledger even though the source existed. VC9 `/O2 /GL` emits a full
 43-byte owner; the native final `IDIV 10` remains a codegen gap. Size profiles
 change both divisions and emit 24 bytes. See [ITEM](ITEM.md) for the bounded
 cold recipe and full-extent evidence.
+
+## The complete item updater retains both tables in natural C++
+
+Japanese TH11 v1.00a's 0x423550 owner now has maintained source in
+`ItemUpdate.cpp`. Under VC9 `/O2 /Ob1 /EHs /GL`, explicitly inlined vector
+motion gives 2,508/2,544 bytes; the ordinary inline helper stayed out of line
+and gave 1,996. Separate source cases assigning the same value preserve the
+five identical entries of the second jump table. The full 111-field replay
+includes both tables and still differs at 2,273 positions.
+
+State 5 decrements slot +0x474 and skips normal VM/timer advancement. Manager
++0x265E6C is reset each update, so its legacy `historyCount` name denotes a
+per-update spawn sequence. Slot +0x470 is float attraction speed. Keep reward
+rounding as division by 100 followed by truncation to a multiple of ten, and
+keep the widened float acceleration constants. Script-binding parameter
+allocation and floating spills remain open; a file-member binding trial did
+not resolve them. Full evidence and the bounded recipe are in [ITEM](ITEM.md).

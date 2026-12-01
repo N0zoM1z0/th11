@@ -1,0 +1,279 @@
+#include "Item.hpp"
+#include "SecondaryPlayerDrop.hpp"
+#include "SecondaryPlayerWrapItems.hpp"
+#include "RuntimeGameRewards.hpp"
+#include "RuntimeHudAccessors.hpp"
+#include "SecondaryDialogue.hpp"
+#include "SmollScoreRuntime.hpp"
+#include "InputState.hpp"
+
+extern InputStateView g_InputState;
+int __stdcall AdvanceStageTimer(StageTimerView *self);
+void __stdcall AddSecondaryPlayerValue(int amount);
+
+namespace
+{
+__forceinline CameraVector ScaleItemVelocity(const CameraVector &value, float scale)
+{
+    CameraVector result = { value.x * scale, value.y * scale, value.z * scale };
+    return result;
+}
+
+__forceinline void MoveItem(SecondaryDropRecord *item)
+{
+    CameraVector movement = ScaleItemVelocity(item->velocity, g_AnimationTimeScale);
+    item->position.x += movement.x;
+    item->position.y += movement.y;
+    item->position.z += movement.z;
+}
+
+inline float &AttractionSpeed(SecondaryDropRecord *item)
+{
+    return *reinterpret_cast<float *>(&item->unknown470);
+}
+
+inline float ConfiguredAttractionSpeed(SecondaryPlayerControllerView *player)
+{
+    return reinterpret_cast<SecondaryAttractionConfigurationView *>(player->configuration)->parameter;
+}
+
+inline void ChangeItemGauge(int amount)
+{
+    g_SecondaryControllerGauge = static_cast<int>(
+        static_cast<unsigned int>(g_SecondaryControllerGauge) + amount);
+    if (g_SecondaryControllerGauge > 1024) g_SecondaryControllerGauge = 1024;
+    else if (g_SecondaryControllerGauge < -1024) g_SecondaryControllerGauge = -1024;
+}
+
+inline SecondaryPlayerControllerView *Player()
+{
+    return reinterpret_cast<SecondaryPlayerControllerView *>(g_SecondaryActorReferences);
+}
+}
+
+// Full original owner: code through 0x423EFD, alignment and both jump tables
+// through 0x423F3F. Preserve every state, pickup case and early continuation.
+int __stdcall UpdateItemManager(ItemInf *self)
+{
+    SecondaryControllerDropManager *manager = reinterpret_cast<SecondaryControllerDropManager *>(self);
+    SecondaryDropRecord *item = manager->records;
+    int convertPowerItems = 0;
+    manager->historyCount = 0;
+    manager->unknown265e64 = 0;
+    for (int i = 0; i < 0x896; ++i, ++item)
+    {
+        if (!item->state)
+            continue;
+        if (item->state == 5)
+        {
+            if (--item->group < 0)
+            {
+                item->state = 2;
+                AnimationFileView *file = g_SecondaryActorFiles->file;
+                int script = item->kind + 0x60;
+                ResetAnimationVm(&item->animation);
+                reinterpret_cast<unsigned char *>(&item->animation)[0x41d] = 0x10;
+                reinterpret_cast<unsigned char *>(&item->animation)[0x41c] = 0x10;
+                BindAnimationScript(file, script, &item->animation);
+            }
+            continue;
+        }
+
+        if (item->state == 1)
+        {
+            SecondaryPlayerControllerView *player = Player();
+            if ((player->mode == 2 || player->mode == 4 ||
+                (item->timer.current < 40 && !(player->position.y < 128.0f)) ||
+                (g_SecondaryHostSelectionState.gaugeValue014 < 10000 && !(player->position.y < 128.0f))) &&
+                !reinterpret_cast<SecondaryControllerHudView *>(g_SecondaryActorHud)->blocked)
+            {
+                MoveItem(item);
+                item->velocity.y = static_cast<float>(item->velocity.y +
+                    g_AnimationTimeScale * static_cast<double>(0.03f));
+                if (item->velocity.y >= 0.0f) item->velocity.x = 0.0f;
+                if (item->velocity.y > 2.0f) item->velocity.y = 2.0f;
+                if (item->position.y > 472.0)
+                {
+                    item->state = 0;
+                    continue;
+                }
+            }
+            else
+            {
+                AttractionSpeed(item) = ConfiguredAttractionSpeed(player);
+                item->state = 3;
+                goto attract;
+            }
+        }
+        else if (item->state == 2)
+        {
+            MoveItem(item);
+            item->velocity.y = static_cast<float>(item->velocity.y +
+                g_AnimationTimeScale * static_cast<double>(0.03f));
+            if (item->velocity.y >= 0.0f)
+            {
+                AttractionSpeed(item) = ConfiguredAttractionSpeed(Player());
+                item->state = 3;
+                goto attract;
+            }
+            if (item->position.y > 472.0)
+            {
+                item->state = 0;
+                ChangeItemGauge(-4);
+                continue;
+            }
+        }
+        else if (item->state == 3)
+        {
+attract:
+            reinterpret_cast<SecondaryDropPolarVector *>(&item->velocity)->SetPolar(
+                AngleToSecondaryPlayer(&item->position), AttractionSpeed(item));
+            MoveItem(item);
+            if (AttractionSpeed(item) < 12.0f)
+                AttractionSpeed(item) = static_cast<float>(AttractionSpeed(item) + static_cast<double>(0.2f));
+            if (Player()->mode == 4)
+            {
+                item->state = 1;
+                item->velocity.x = item->velocity.y = 0.0f;
+            }
+        }
+        else if (item->state == 4)
+        {
+            reinterpret_cast<SecondaryDropPolarVector *>(&item->velocity)->SetPolar(
+                AngleToSecondaryPlayer(&item->position), AttractionSpeed(item));
+            MoveItem(item);
+            if (AttractionSpeed(item) < 12.0f)
+                AttractionSpeed(item) = static_cast<float>(AttractionSpeed(item) + static_cast<double>(0.2f));
+            if (Player()->mode == 4)
+            {
+                item->state = 1;
+                item->velocity.x = item->velocity.y = 0.0f;
+            }
+        }
+
+        SecondaryPlayerControllerView *player = Player();
+        if (player->mode != 2)
+        {
+            float left = item->position.x - 0.0f;
+            float top = item->position.y - 0.0f;
+            float right = item->position.x + 0.0f;
+            float bottom = item->position.y + 0.0f;
+            if (!(player->scaledMinimum.x > right || player->scaledMinimum.y > bottom ||
+                player->scaledMaximum.x < left || player->scaledMaximum.y < top))
+            {
+                switch (item->kind)
+                {
+                case 1:
+                case 10:
+                    if (AddRuntimeGamePower(g_SecondaryPatternMaximumPower))
+                    {
+                        ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(Player()));
+                        ShowSmallScorePopup(-1, &item->position, 0xffffff40);
+                        QueueSecondaryActorSound(0x1d, item->position.x);
+                        if (g_SecondaryPatternPower >= g_SecondaryPatternMaximumPower) convertPowerItems = 1;
+                        ChangeItemGauge(12);
+                    }
+                    break;
+                case 6:
+                    if (AddRuntimeGamePower(1))
+                    {
+                        ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(Player()));
+                        ShowSmallScorePopup(-1, &item->position, 0xffffff40);
+                        QueueSecondaryActorSound(0x1d, item->position.x);
+                        if (g_SecondaryPatternPower >= g_SecondaryPatternMaximumPower) convertPowerItems = 1;
+                        ChangeItemGauge(12);
+                    }
+                    break;
+                case 2:
+                    if (g_SecondaryHostSelectionState.gaugeValue014 < 10000)
+                    {
+                        int percent = RuntimeHudGaugePercent();
+                        int collisions = RuntimeHudCollisionHundreds();
+                        int base = SecondaryDialogueClearValue(&g_SecondaryHostSelectionState);
+                        int value = (percent + collisions) * base / 100;
+                        value = value / 10 * 10;
+                        if (value <= 0) value = 10;
+                        ShowSmallScorePopup(value, &item->position, 0xffffffff);
+                        AddSecondaryActorScore(value);
+                    }
+                    else
+                    {
+                        int base = SecondaryDialogueClearValue(&g_SecondaryHostSelectionState);
+                        int collisions = RuntimeHudCollisionHundreds();
+                        int value = base * (collisions + 100) / 100;
+                        value = value / 10 * 10;
+                        ShowSmallScorePopup(value, &item->position, 0xffffff00);
+                        AddSecondaryActorScore(value);
+                    }
+                    break;
+                case 5:
+                    AddRuntimeGameLifeFragment();
+                    ChangeItemGauge(256);
+                    break;
+                case 3:
+                {
+                    int value = 5000;
+                    switch (g_SecondaryActorDifficulty)
+                    {
+                    case 0: value = 10000; break;
+                    case 1: value = 10000; break;
+                    case 2: value = 10000; break;
+                    case 3: value = 10000; break;
+                    case 4: value = 10000; break;
+                    }
+                    ShowSmallScorePopup(value / 100, &item->position, 0xff00ff00);
+                    AddSecondaryPlayerValue(value);
+                    break;
+                }
+                case 8:
+                    AddSecondaryPlayerValue(10);
+                    AddSecondaryActorScore(10);
+                    break;
+                case 9:
+                    ShowSmallScorePopup(10, &item->position, 0xff00ff00);
+                    AddSecondaryPlayerValue(1000);
+                    break;
+                case 4:
+                case 11:
+                    if (AddRuntimeGamePower(g_SecondaryPatternPowerUnit))
+                    {
+                        ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(Player()));
+                        QueueSecondaryActorSound(0x1d, item->position.x);
+                        ShowSmallScorePopup(-1, &item->position, 0xffffff40);
+                        ChangeItemGauge(24);
+                        if (g_SecondaryPatternPower >= g_SecondaryPatternMaximumPower) convertPowerItems = 1;
+                    }
+                    else
+                        ShowSmallScorePopup(g_SecondaryPatternPower / 2, &item->position, 0xffff4040);
+                    break;
+                case 7:
+                    AddRuntimeGameLife();
+                    ChangeItemGauge(256);
+                    break;
+                }
+                item->state = 0;
+                QueueSecondaryActorSound(0x14, item->position.x);
+                continue;
+            }
+
+            if (item->state != 4 && item->state != 3)
+            {
+                unsigned int focused = g_InputState.current & 8;
+                if ((focused && !(player->otherMinimum.x > right || player->otherMinimum.y > bottom ||
+                    player->otherMaximum.x < left || player->otherMaximum.y < top)) ||
+                    (!focused && !(player->fullMinimum.x > right || player->fullMinimum.y > bottom ||
+                    player->fullMaximum.x < left || player->fullMaximum.y < top)))
+                {
+                    item->state = 4;
+                    AttractionSpeed(item) = static_cast<float>(ConfiguredAttractionSpeed(player) / 3.0);
+                }
+            }
+        }
+        ExecuteAnimationVm(&item->animation);
+        AdvanceStageTimer(&item->timer);
+        ++manager->unknown265e64;
+    }
+    if (convertPowerItems)
+        ConvertItemsToDrops(self);
+    return 1;
+}

@@ -751,6 +751,7 @@ UpdateAnimationRenderer
 UpdateConfigurationAudioMenu
 UpdateFanAnimationVm
 UpdateInputRepeatState
+UpdateItemManager
 UpdateMenuController
 UpdateMenuPage01
 UpdateMenuPage04
