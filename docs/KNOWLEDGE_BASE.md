@@ -92,6 +92,19 @@ also includes its own trailing table. Compare both full contributions; the
 old instruction to exclude the target table was wrong. See the
 [ownership review](SECONDARY_SPELL_STAGE.md#the-initialization-owner-includes-its-switch-table).
 
+## Spell-name intrinsic and physical records restore initializer codegen (2026-12-01)
+
+With the actual VM/text/sound callees under VC9 RTM `/O2 /Ob1 /EHsc /GL`,
+intrinsic `strcpy` restores the initializer's EAX name argument and RET8.
+Explicit switch-path overlay calls and per-call event-file reads recover
+all eleven factory sites. A 0x90-byte record with its count at +0x84,
+plus separately observed selector rereads, restores the native count-update
+receiver and fifteen consecutive instructions. The full 1,808-byte owner
+still differs: candidate 1,828 bytes, 101 fields, 1,202 differences and a
+0x3C-byte local frame instead of four bytes. Whole-ID assignment and an
+inline scalar-ID wrapper do not fix return-slot reuse. See the
+[initializer codegen finding](SECONDARY_SPELL_STAGE.md#real-initialization-callees-restore-the-name-abi-and-record-accesses).
+
 ## Relocation targets must match the named symbol (2026-11-22)
 
 Both comparators bind the candidate side of a relocation through the MAP

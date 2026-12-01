@@ -982,14 +982,14 @@ the actor interpreter whose entry is 0x412E30.
 A fresh pinned build of the existing narrow context still produces a complete
 1,564-byte contribution, including its own seven trailing cells. Complete
 field replay now compares that entire contribution against 1,808 target bytes:
-77 fields and 1,626 differences. The old family remains preserved; the revised
-frontier uses `SecondarySpellStageInitializationFullOwner` as its output.
+77 fields and 1,626 differences. The old family remains preserved; this baseline
+used `SecondarySpellStageInitializationFullOwner` as its output.
 This changes reviewed coverage, not exact credit.
 
 Evidence: `.analysis/spell-init-owner-review-20261201.txt`,
 `.analysis/spell-init-independent-owner-review-20261201.txt`,
-`.analysis/spell-init-full-owner-baseline-build-20261201.log` and
-`.analysis/secondary-spell-stage-init-frontier-full-replay-20261201.json`.
+`.analysis/spell-init-full-owner-baseline-build-20261201.log` and the retained
+`build/match-linked/SecondarySpellStageInitializationFullOwner` family.
 The private `.analysis/spell-init-full-owner-replay-20261201.py` compares every
 owned byte and field; only its instruction display separates trailing table
 data from code. Target linear instruction decoding does not cover data cells,
@@ -1006,3 +1006,49 @@ rather than the native EAX-name/RET8 boundary. Keep these as whole-owner
 frontiers, not matches. Evidence:
 `.analysis/spell-init-{real-callees,record-receivers}-full-replay-20261201.json`,
 `.analysis/spell-init-real-callees-trials-20261201.py` and its context source.
+
+
+## Real initialization callees restore the name ABI and record accesses
+
+The maintained initializer frontier now includes the actual VM factory,
+lookup, reset/binding, position, formatted-text and sound sources. Its
+compile-only caller keeps those operations' inputs independent. An intrinsic
+`strcpy` for spell names restores the native name argument in EAX and RET8;
+the natural three-argument stdcall declaration remains unchanged. The stage
+receiver is EBP. The earlier real-callee trial's stack-name/RET12 result is
+superseded by this source epoch.
+
+Read `EventOwner()->file` at each binding call and retain explicit overlay
+creation/return paths in the difficulty switch. Caching the file or merging
+the overlay calls into a common tail omits native reloads or call sites.
+The current source retains all eleven VM-creation sites and replays 101
+address fields, including the seven owned table cells.
+
+The record is physically 0x90 bytes, with its attempt count at +0x84. Use that
+member for both count updates and observe character/shot separately after
+the first unbounded name copy. This restores the native count receiver and
+fifteen consecutive instructions from the selector reread through the shared
+record address. A raw combined integer reference produces a different LEA
+schedule. These observations are local to Japanese TH11 v1.00a and VC9 RTM
+`/O2 /Ob1 /EHsc /GL`.
+
+The complete contribution remains **1,828 bytes against 1,808 target bytes,
+101 replayed fields and 1,202 byte differences**. It still reserves 0x3C
+local bytes instead of the target's one four-byte slot. The first four VM
+return buffers occupy distinct candidate slots; native code reuses one.
+String-copy cursor/register choices and later scheduling also differ.
+Keep the full owner, including alignment and all switch cells, in this comparison.
+
+Whole-ID assignment leaves the earlier source's 1,463 differences unchanged.
+A scalar-return inline ID wrapper changes register choices (1,114 differences)
+but leaves the same frame and extent. A hand-written first-record copy also
+retains that frame and lowers to an offset cursor, not the native two-cursor
+loop (1,270 differences). These forms remain private; the maintained source
+keeps direct factory expressions and ordinary intrinsic name copies.
+
+Evidence: `.analysis/spell-init-canonical-record-members-build-20261201.log`,
+`.analysis/secondary-spell-stage-init-frontier-full-replay-20261201.json` and
+its semantic diff; recipes `.analysis/spell-init-{record-members-trials,object-assignment-trial,scalar-id-wrapper-trial,first-record-copy-trial}-20261201.py`.
+The maintained output is `SecondarySpellStageInitializationCallees`; the older
+families remain available. The affected exact-unit selection is empty:
+`.analysis/spell-init-affected-exact-selection-20261201.log`.

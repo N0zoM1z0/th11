@@ -109,15 +109,23 @@ The initializer's complete owner is now reviewed as **1,808 bytes**, not the
 old 1,777-byte code span. It includes three alignment bytes and its seven-cell
 switch table through 0x40CD5F. The sole table reference is the indexed JMP at
 0x40C9C1; all cells point into its code, and the next function starts 0x40CD60.
-The maintained frontier uses `SecondarySpellStageInitializationFullOwner` and
-retains the old family. Fresh baseline: 1,564/1,808 bytes, 77 fields, 1,626
-differences. Real VM/text/sound callees give 1,600 bytes/78 fields/1,603
-differences and the EBP stage receiver, but still stack name/RET12. A record
-receiver trial leaves 1,600/1,650 differences. Next inspect native string-copy
-lowering and actual interpreter caller before further register work.
+The maintained frontier now uses `SecondarySpellStageInitializationCallees`
+with real VM/text/sound sources and independent compile-only inputs. Intrinsic
+name copying restores EAX/RET8; explicit switch paths/per-call file reads
+restore eleven factory sites. Physical 0x90-byte records with count +0x84
+and ordered selector observations recover the count-update sequence.
+Current complete comparison: 1,828/1,808 bytes, 101 fields, 1,202 differences.
+The main gap is the 0x3C-byte local frame versus native four bytes: the first
+four hidden VM return buffers do not reuse one slot. Whole-ID assignments
+and an inline scalar-ID wrapper do not fix it. String-copy cursors and later
+register scheduling also differ. Next resolve the return-object lifetimes;
+keep the full switch table in every comparison. No existing exact context
+consumes this source, and the final affected selection is empty.
 Evidence: `.analysis/spell-init-owner-review-20261201.txt`,
-`.analysis/spell-init-independent-owner-review-20261201.txt` and
-`.analysis/spell-init-{real-callees,record-receivers}-full-replay-20261201.json`.
+`.analysis/spell-init-independent-owner-review-20261201.txt`,
+`.analysis/spell-init-canonical-record-members-build-20261201.log` and
+`.analysis/secondary-spell-stage-init-frontier-full-replay-20261201.json`.
+See [the current initializer finding](SECONDARY_SPELL_STAGE.md#real-initialization-callees-restore-the-name-abi-and-record-accesses).
 
 The adjacent scene-pointer/flag/counter leaves have their own six exact units.
 Three inspected entries remain unmapped: code setter 0x40BBA0 (47 bytes),

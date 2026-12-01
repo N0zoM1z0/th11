@@ -10516,13 +10516,16 @@ linkages = []
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondarySpellStageInitialization.cpp"
-inputs = ["src/SecondarySpellStage.hpp", "src/SecondarySpellStageState.cpp",
-          "probes/secondary-spell-stage-initialization-context.cpp"]
-support_sources = ["src/SecondarySpellStageState.cpp",
-                   "probes/secondary-spell-stage-initialization-context.cpp"]
-output_dir = "build/match-linked/SecondarySpellStageInitializationFullOwner"
+inputs = []
+support_sources = ["probes/secondary-spell-stage-initialization-callees-context.cpp",
+                   "src/AnimationVmFactory.cpp", "src/StageMesh.cpp",
+                   "src/AnimationVm.cpp", "src/StageAnimationVmBind.cpp",
+                   "src/SecondaryActorAnimation.cpp", "src/FormattedTextureText.cpp",
+                   "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp",
+                   "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/MeshEffects.cpp"]
+output_dir = "build/match-linked/SecondarySpellStageInitializationCallees"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondarySpellStageInitProbe@12"
+entry = "SpellInitCalleesProbe@40"
 functions = ["InitializeSecondarySpellStage"]
 symbol = "?InitializeSecondarySpellStage@@YGXPBDHH@Z"
 target_address = 0x0040C650

@@ -1,3 +1,5 @@
+#include <string.h>
+#pragma intrinsic(strcpy)
 #include "SecondarySpellStage.hpp"
 #include "SecondaryActorState.hpp"
 #include "SecondaryActorRuntime.hpp"
@@ -23,6 +25,17 @@ struct SpellStageEventView
     unsigned char unknown020[0x48 - 0x20];
     AnimationFileView *file;
 };
+struct SpellAttemptRecordView
+{
+    char name[0x80];
+    int unknown080;
+    int attempts;
+    unsigned char unknown088[8];
+};
+typedef char SpellAttemptRecordSize[(sizeof(SpellAttemptRecordView) == 0x90) ? 1 : -1];
+typedef char SpellAttemptCountOffset[
+    (offsetof(SpellAttemptRecordView, attempts) == 0x84) ? 1 : -1];
+
 struct SpellRecordStatusView
 {
     unsigned char unknown000[0x10];
@@ -62,20 +75,7 @@ __forceinline SecondarySpellStageView *StageOwner()
 // data file controls spell-name length; no bound check was present natively.
 __forceinline void CopyStageSpellName(char *output, const char *name)
 {
-    char value;
-    do
-    {
-        value = *name++;
-        *output++ = value;
-    } while (value);
-}
-
-__forceinline void RecordStageSpellName(char *record, const char *name)
-{
-    CopyStageSpellName(record, name);
-    int &count = *reinterpret_cast<int *>(record + 0x84);
-    if (count < 99999)
-        ++count;
+    strcpy(output, name);
 }
 
 __forceinline void BindStageSpellVm(
@@ -114,7 +114,7 @@ __forceinline void SetStageSpellChildDuration(
 }
 }
 
-// Complete native TH11 0x40C650..0x40CD40 spell-stage initializer.
+// Complete TH11 0x40C650..0x40CD5F owner, including the switch table.
 // The original VC9 /GL caller passes the string in EAX and two integer
 // arguments on the stack; the source signature leaves that private
 // calling convention for a real whole-caller LTCG compilation.
@@ -140,14 +140,22 @@ void __stdcall InitializeSecondarySpellStage(
 
     if (g_StageSpellRecordStatus->mode != 1)
     {
-        const int category = g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1;
+        unsigned char *records = g_StageSpellRecordData;
         const int spellOffset = spellIndex * 0x90;
-        char *first = reinterpret_cast<char *>(
-            g_StageSpellRecordData + category * 0x68d4 + spellOffset + 0x66c);
-        RecordStageSpellName(first, spellName);
-        char *second = reinterpret_cast<char *>(
-            g_StageSpellRecordData + spellOffset + 0x27b64);
-        RecordStageSpellName(second, spellName);
+        const int category = g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1;
+        CopyStageSpellName(reinterpret_cast<char *>(records +
+            category * 0x68d4 + spellOffset + 0x66c), spellName);
+        // The native re-reads the selectors after the unbounded name copy.
+        const int character = static_cast<const volatile int &>(g_MeshEffectSelection0);
+        const int shot = static_cast<const volatile int &>(g_MeshEffectSelection1);
+        const int countCategory = character * 3 + shot;
+        SpellAttemptRecordView *firstRecord = reinterpret_cast<SpellAttemptRecordView *>(
+            records + countCategory * 0x68d4 + spellOffset + 0x66c);
+        if (firstRecord->attempts < 99999) ++firstRecord->attempts;
+        SpellAttemptRecordView *secondRecord = reinterpret_cast<SpellAttemptRecordView *>(
+            records + spellOffset + 0x27b64);
+        CopyStageSpellName(secondRecord->name, spellName);
+        if (secondRecord->attempts < 99999) ++secondRecord->attempts;
     }
 
     stage->flags &= ~0x20u;
@@ -198,65 +206,65 @@ void __stdcall InitializeSecondarySpellStage(
 
     CreateAnimationVmId(g_SecondaryActorFiles->file, 0x95, 0x16);
 
-    AnimationFileView *file = EventOwner()->file;
-    int overlayScript = 0xa;
     switch (g_StageSpellDifficulty)
     {
     case 1:
-        BindStageSpellVm(&stage->vm0, file, 7);
-        BindStageSpellVm(&stage->vm1, file, 8);
+        BindStageSpellVm(&stage->vm0, EventOwner()->file, 7);
+        BindStageSpellVm(&stage->vm1, EventOwner()->file, 8);
         if (spellIndex < 2)
         {
             CreateStageSpellOverlayVm(0xb);
             return;
         }
-        break;
+        CreateStageSpellOverlayVm(0xa);
+        return;
     case 2:
-        BindStageSpellVm(&stage->vm0, file, 7);
-        BindStageSpellVm(&stage->vm1, file, 8);
-        break;
+        BindStageSpellVm(&stage->vm0, EventOwner()->file, 7);
+        BindStageSpellVm(&stage->vm1, EventOwner()->file, 8);
+        CreateStageSpellOverlayVm(0xa);
+        return;
     case 3:
-        BindStageSpellVm(&stage->vm0, file, 8);
-        BindStageSpellVm(&stage->vm1, file, 9);
+        BindStageSpellVm(&stage->vm0, EventOwner()->file, 8);
+        BindStageSpellVm(&stage->vm1, EventOwner()->file, 9);
         CreateStageSpellOverlayVm(0xb);
         return;
     case 4:
-        BindStageSpellVm(&stage->vm0, file, 0xc);
-        BindStageSpellVm(&stage->vm1, file, 0xd);
+        BindStageSpellVm(&stage->vm0, EventOwner()->file, 0xc);
+        BindStageSpellVm(&stage->vm1, EventOwner()->file, 0xd);
         CreateStageSpellOverlayVm(0xf);
         return;
     case 5:
-        BindStageSpellVm(&stage->vm0, file, 0x10);
-        BindStageSpellVm(&stage->vm1, file, 0x11);
+        BindStageSpellVm(&stage->vm0, EventOwner()->file, 0x10);
+        BindStageSpellVm(&stage->vm1, EventOwner()->file, 0x11);
         if (spellIndex < 0x7a)
             return;
-        overlayScript = 0x13;
-        break;
+        CreateStageSpellOverlayVm(0x13);
+        return;
     case 6:
         if (g_StageSpellProgress < 0x18)
         {
-            ResetAndBindStageAnimationVm(&stage->vm0, file, 0x15);
-            ResetAndBindStageAnimationVm(&stage->vm1, file, 0x16);
+            ResetAndBindStageAnimationVm(&stage->vm0, EventOwner()->file, 0x15);
+            ResetAndBindStageAnimationVm(&stage->vm1, EventOwner()->file, 0x16);
             CreateStageSpellOverlayVm(0x17);
             return;
         }
-        ResetAndBindStageAnimationVm(&stage->vm0, file, 0x12);
-        ResetAndBindStageAnimationVm(&stage->vm1, file, 0x11);
-        overlayScript = 0x14;
-        break;
+        ResetAndBindStageAnimationVm(&stage->vm0, EventOwner()->file, 0x12);
+        ResetAndBindStageAnimationVm(&stage->vm1, EventOwner()->file, 0x11);
+        CreateStageSpellOverlayVm(0x14);
+        return;
     case 7:
         if (g_StageSpellProgress < 0x18)
         {
-            ResetAndBindStageAnimationVm(&stage->vm0, file, 0xb);
-            ResetAndBindStageAnimationVm(&stage->vm1, file, 0xc);
+            ResetAndBindStageAnimationVm(&stage->vm0, EventOwner()->file, 0xb);
+            ResetAndBindStageAnimationVm(&stage->vm1, EventOwner()->file, 0xc);
             CreateStageSpellOverlayVm(0xd);
             return;
         }
-        ResetAndBindStageAnimationVm(&stage->vm0, file, 7);
-        ResetAndBindStageAnimationVm(&stage->vm1, file, 8);
-        break;
+        ResetAndBindStageAnimationVm(&stage->vm0, EventOwner()->file, 7);
+        ResetAndBindStageAnimationVm(&stage->vm1, EventOwner()->file, 8);
+        CreateStageSpellOverlayVm(0xa);
+        return;
     default:
         return;
     }
-    CreateStageSpellOverlayVm(overlayScript);
 }
