@@ -751,7 +751,7 @@ Const volatile references to either or both Z operands retain the complete
 624-byte/12-difference result. Sequencing the scaled-Z read in a separate float
 adds a spill and yields 632 bytes/76 differences. Removing the delta's explicit
 8-byte alignment changes the frame and register-save placement throughout:
-595 bytes/601 differences, or 603/599 with the sequenced Z read. None is adopted.
+595 bytes/601 differences, or 601/602 with the sequenced Z read. None is adopted.
 The next useful experiment is vector temporary/copy layout, preserving both
 full extent and every stack operand in the comparison.
 
@@ -761,3 +761,35 @@ and the matching semantic diffs. Reproducers are
 `.analysis/spell-state-{trials,storage-trials}-20261201.py`; the first trial's
 initial resolver omitted two constants, subsequently supplied in
 `.analysis/spell-state-diagnostic-20261201.py` before the complete baseline replay.
+
+## Six adjacent scene/record leaves are complete exact owners (2026-12-01)
+
+The six entries at 0x40BBE0, 0x40BBF0, 0x40BC00, 0x40BC10, 0x40BC20
+and 0x40BC40 now have complete strict normal-COFF proofs: **87 bytes total**.
+The first two return the master object's indexed slot at +0x40 and first actor
+at +0x1C. The next two clear/set primary-stage flag bit0 at +0x2FF0. The last
+two increment signed record fields +0x80/+0x84 only below 99,999, preserving
+negative values and leaving values already above the limit unchanged.
+
+`SecondarySpellSceneAccessors.cpp` uses the existing master/stage physical
+views and ordinary fastcall, no-argument and member boundaries. Each complete
+single-function COMDAT matches its RET-terminated target; CC gaps are excluded.
+The four address fields are independently bound to master 0x4A8D7C or primary
+stage 0x4A8D60. Both counter branches stay inside their owners. Direct Ghidra
+review of the entire 0x40BBE0..0x40BC5F region finds no external interior
+references; independent PE decoding resolves every local branch and padding
+gap. Original class/TU attribution remains indeterminate.
+
+All six new units passed **one cold compilation in three seconds**; no existing
+exact source context includes the new file. Evidence:
+`.analysis/spell-scene-accessors-canonical-cold-20261201.log`,
+`.analysis/spell-scene-accessors-{review,independent-review}-20261201.txt`,
+and the six `<unit>-strict-20261201.json` files. The code setter, actor-position
+pointer and large-record accessor from the earlier adjacent review remain open.
+
+Further updater trials keep the canonical source unchanged. Giving the scaled
+vector, rather than the delta, explicit 8-byte alignment emits 624 bytes with
+19 differences; constructor-bearing delta/scaled locals, singly or together,
+retain the 624-byte/12-difference result. The reports use the
+`.analysis/spell-state-{align-scaled,class-delta,class-scaled,class-both}-full-replay-20261201.json`
+prefixes, with reproducer `.analysis/spell-state-vector-storage-trials-20261201.py`.

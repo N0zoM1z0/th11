@@ -17983,3 +17983,83 @@ symbol = "?BulletPlaneDistanceSquared@@YGMPBUCameraVector@@0@Z"
 target_address = 0x0040B9B0
 size = 27
 linkages = []
+
+[units.get-secondary-scene-indexed-actor]
+artifact_kind = "coff"
+source = "src/SecondarySpellSceneAccessors.cpp"
+inputs = []
+object = "build/match/SecondarySpellSceneAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["GetSecondarySceneIndexedActor"]
+symbol = "?GetSecondarySceneIndexedActor@@YIPAUSecondaryActorManagerView@@H@Z"
+target_address = 0x0040BBE0
+size = 10
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]
+
+[units.get-secondary-scene-first-actor]
+artifact_kind = "coff"
+source = "src/SecondarySpellSceneAccessors.cpp"
+inputs = []
+object = "build/match/SecondarySpellSceneAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["GetSecondarySceneFirstActor"]
+symbol = "?GetSecondarySceneFirstActor@@YGPAUSecondaryActorManagerView@@XZ"
+target_address = 0x0040BBF0
+size = 9
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]
+
+[units.clear-primary-stage-spell-flag]
+artifact_kind = "coff"
+source = "src/SecondarySpellSceneAccessors.cpp"
+inputs = []
+object = "build/match/SecondarySpellSceneAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ClearPrimaryStageSpellFlag"]
+symbol = "?ClearPrimaryStageSpellFlag@@YGXXZ"
+target_address = 0x0040BC00
+size = 13
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004A8D60 },
+]
+
+[units.set-primary-stage-spell-flag]
+artifact_kind = "coff"
+source = "src/SecondarySpellSceneAccessors.cpp"
+inputs = []
+object = "build/match/SecondarySpellSceneAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["SetPrimaryStageSpellFlag"]
+symbol = "?SetPrimaryStageSpellFlag@@YGXXZ"
+target_address = 0x0040BC10
+size = 13
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004A8D60 },
+]
+
+[units.increment-first-spell-record-counter]
+artifact_kind = "coff"
+source = "src/SecondarySpellSceneAccessors.cpp"
+inputs = []
+object = "build/match/SecondarySpellSceneAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["SpellRecordCountersView::IncrementFirst"]
+symbol = "?IncrementFirst@SpellRecordCountersView@@QAEXXZ"
+target_address = 0x0040BC20
+size = 21
+relocations = []
+
+[units.increment-second-spell-record-counter]
+artifact_kind = "coff"
+source = "src/SecondarySpellSceneAccessors.cpp"
+inputs = []
+object = "build/match/SecondarySpellSceneAccessors.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["SpellRecordCountersView::IncrementSecond"]
+symbol = "?IncrementSecond@SpellRecordCountersView@@QAEXXZ"
+target_address = 0x0040BC40
+size = 21
+relocations = []

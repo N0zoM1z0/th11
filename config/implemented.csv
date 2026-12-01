@@ -1106,3 +1106,9 @@ SetBulletVmAdditiveBlend
 SignalBulletVmEvent2
 SubtractBulletVector
 BulletPlaneDistanceSquared
+GetSecondarySceneIndexedActor
+GetSecondarySceneFirstActor
+ClearPrimaryStageSpellFlag
+SetPrimaryStageSpellFlag
+SpellRecordCountersView::IncrementFirst
+SpellRecordCountersView::IncrementSecond

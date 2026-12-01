@@ -1107,3 +1107,9 @@ SetBulletVmAdditiveBlend,0x0040B960,function
 SignalBulletVmEvent2,0x0040B980,function
 SubtractBulletVector,0x0040B990,function
 BulletPlaneDistanceSquared,0x0040B9B0,function
+GetSecondarySceneIndexedActor,0x0040BBE0,function
+GetSecondarySceneFirstActor,0x0040BBF0,function
+ClearPrimaryStageSpellFlag,0x0040BC00,function
+SetPrimaryStageSpellFlag,0x0040BC10,function
+SpellRecordCountersView::IncrementFirst,0x0040BC20,function
+SpellRecordCountersView::IncrementSecond,0x0040BC40,function

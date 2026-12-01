@@ -2,10 +2,10 @@
 
 ## Resume
 
-Latest reconstruction checkpoint: `d271849`, the complete spell-record checksum.
+Latest reconstruction checkpoint adds six adjacent scene/record leaves (87 bytes)
+after `de291d9`, the full-byte updater gap review.
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending C++ edits,
-compiler jobs or Ghidra jobs. The subsequent handoff cleanup changes prose and
-private storage only; [ARTIFACTS](ARTIFACTS.md) records the archive and restore commands.
+compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
 Read [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md), [ORACLES](ORACLES.md)
 and [SHARED_TOOLS](SHARED_TOOLS.md). Inspect Git status/diff and verify target
@@ -20,6 +20,12 @@ Keep this game's prefix, project and caches isolated. Commit with
 Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
 ## Latest accepted owners
+
+Six scene/record leaves at 0x40BBE0..0x40BC54 match their complete owners and
+four total DIR32 fields. One cold context passed all six units in three seconds:
+`.analysis/spell-scene-accessors-canonical-cold-20261201.log`. This isolated new
+source changes no existing compilation context. Boundaries/fields and the three
+remaining adjacent entries are documented in [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
 
 `CheckSecondarySpellRecordCode` at 0x40BB50 matches all 80 bytes, 33 instructions
 and zero address fields. A caller-owned quotient/remainder pair with a
