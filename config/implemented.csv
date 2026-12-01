@@ -1083,3 +1083,12 @@ ResetBulletRecord
 UpdateBulletRecord
 BulletUpdateManagerView::Update
 BulletManagerUpdateCallback
+UpdateBulletAcceleration
+UpdateBulletAngularAcceleration
+UpdateBulletHomingTurn
+UpdateBulletInitialSpeed
+UpdateBulletPositionDrift
+UpdateBulletRepeatedAbsoluteTurn
+UpdateBulletRepeatedAimTurn
+UpdateBulletRepeatedRelativeTurn
+UpdateBulletVelocityTween

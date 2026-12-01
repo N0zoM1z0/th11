@@ -71,7 +71,7 @@ active:
             if (self->patternFlags & 0x20) UpdateBulletRepeatedAimTurn(self);
             if (self->patternFlags & 0x100) UpdateBulletWallBounce(self);
             if (self->patternFlags & 0x800000) UpdateBulletHomingTurn(self);
-            if (self->patternFlags & 0x2000000) UpdateBulletFollowPlayer(self);
+            if (self->patternFlags & 0x2000000) UpdateBulletVelocityTween(self);
             if (self->patternFlags & 0x8000000) UpdateBulletPositionDrift(self);
             if (self->patternFlags & 0x1000)
             {

@@ -17439,8 +17439,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletRecordUpdate.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp"]
-normal_support_sources = ["src/BulletViewport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletRecordUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "BulletUpdateProbe@8"
@@ -17456,8 +17456,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletManagerUpdate.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp"]
-normal_support_sources = ["src/BulletViewport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "BulletUpdateProbe@8"
@@ -17478,8 +17478,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/BulletManagerUpdate.cpp"
 inputs = []
-support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp"]
-normal_support_sources = ["src/BulletViewport.cpp"]
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
 output_dir = "build/match-linked/BulletUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "BulletUpdateProbe@8"
@@ -17506,3 +17506,175 @@ symbol = "?QueueSecondaryActorSound@@YGXHM@Z"
 target_address = 0x0044A260
 size = 148
 linkages = []
+
+[units.update-bullet-initial-speed]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletInitialSpeed"]
+symbol = "?UpdateBulletInitialSpeed@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040A280
+size = 120
+linkages = [
+]
+
+[units.update-bullet-acceleration]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletAcceleration"]
+symbol = "?UpdateBulletAcceleration@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040A300
+size = 274
+linkages = [
+]
+
+[units.update-bullet-angular-acceleration]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletAngularAcceleration"]
+symbol = "?UpdateBulletAngularAcceleration@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040A420
+size = 159
+linkages = [
+]
+
+[units.update-bullet-repeated-relative-turn]
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletRepeatedRelativeTurn"]
+symbol = "?UpdateBulletRepeatedRelativeTurn@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040A4C0
+size = 262
+linkages = [
+  { offset = 35, type = "REL32", symbol = "?QueueMeshEffectSound@@YGXH@Z", target = 0x0044A1E0 },
+  { offset = 155, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 244, type = "REL32", symbol = "?SetPolar@BulletPolarVector@@QAEXMM@Z", target = 0x0040B9D0 },
+  { offset = 255, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
+]
+
+[units.update-bullet-repeated-absolute-turn]
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletRepeatedAbsoluteTurn"]
+symbol = "?UpdateBulletRepeatedAbsoluteTurn@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040A5D0
+size = 256
+linkages = [
+  { offset = 35, type = "REL32", symbol = "?QueueMeshEffectSound@@YGXH@Z", target = 0x0044A1E0 },
+  { offset = 149, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 238, type = "REL32", symbol = "?SetPolar@BulletPolarVector@@QAEXMM@Z", target = 0x0040B9D0 },
+  { offset = 249, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
+]
+
+[units.update-bullet-repeated-aim-turn]
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletRepeatedAimTurn"]
+symbol = "?UpdateBulletRepeatedAimTurn@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040A6D0
+size = 280
+linkages = [
+  { offset = 35, type = "REL32", symbol = "?QueueMeshEffectSound@@YGXH@Z", target = 0x0044A1E0 },
+  { offset = 83, type = "REL32", symbol = "?AngleToSecondaryPlayer@@YGMPBUCameraVector@@@Z", target = 0x00431D90 },
+  { offset = 92, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00458E30 },
+  { offset = 173, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 262, type = "REL32", symbol = "?SetPolar@BulletPolarVector@@QAEXMM@Z", target = 0x0040B9D0 },
+  { offset = 273, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
+]
+
+[units.update-bullet-homing-turn]
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletHomingTurn"]
+symbol = "?UpdateBulletHomingTurn@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040ABA0
+size = 189
+linkages = [
+  { offset = 35, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
+  { offset = 59, type = "REL32", symbol = "?AngleToSecondaryPlayer@@YGMPBUCameraVector@@@Z", target = 0x00431D90 },
+  { offset = 80, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00458E30 },
+  { offset = 89, type = "REL32", symbol = "?SecondaryAngleDifference40B830@@YGMMM@Z", target = 0x0040B830 },
+  { offset = 104, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 130, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00458E30 },
+  { offset = 171, type = "REL32", symbol = "?SetPolar@BulletPolarVector@@QAEXMM@Z", target = 0x0040B9D0 },
+  { offset = 182, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
+]
+
+[units.update-bullet-velocity-tween]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletVelocityTween"]
+symbol = "?UpdateBulletVelocityTween@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040AC60
+size = 352
+linkages = [
+]
+
+[units.update-bullet-position-drift]
+artifact_kind = "linked-pe"
+source = "src/BulletMotionPatterns.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletRecordUpdate.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletMotionPatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletPositionDrift"]
+symbol = "?UpdateBulletPositionDrift@@YGXPAUBulletUpdateRecordView@@@Z"
+target_address = 0x0040ADC0
+size = 198
+linkages = [
+  { offset = 34, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 162, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]

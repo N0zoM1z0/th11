@@ -50,7 +50,7 @@ int __stdcall UpdateBulletRepeatedAbsoluteTurn(BulletUpdateRecordView *self);
 int __stdcall UpdateBulletRepeatedAimTurn(BulletUpdateRecordView *self);
 void __stdcall UpdateBulletWallBounce(BulletUpdateRecordView *self);
 int __stdcall UpdateBulletHomingTurn(BulletUpdateRecordView *self);
-int __stdcall UpdateBulletFollowPlayer(BulletUpdateRecordView *self);
+int __stdcall UpdateBulletVelocityTween(BulletUpdateRecordView *self);
 void __stdcall UpdateBulletPositionDrift(BulletUpdateRecordView *self);
 void __stdcall WrapBulletHorizontal(BulletUpdateRecordView *self);
 void __stdcall WrapBulletVertical(BulletUpdateRecordView *self);

@@ -137,8 +137,8 @@ changes. Active state dispatches each pattern flag separately, moves the
 bullet, checks rectangular/radial player collision and publishes hit/graze
 effects. The common tail wraps, checks the extended viewport, decrements
 grace/countdown values and executes the VM. Retirement calls the real reset
-owner. Pattern bodies remain separate declarations; this source does not
-substitute implementations for them.
+owner. Nine motion-pattern bodies now live in `BulletMotionPatterns.cpp`;
+the command interpreter, wall bounce and two wrap owners remain declarations.
 
 The reset at 0x408270 is now **exact across 162 bytes and two fields**.
 It disables the record and applies the existing `SetFrame(-1)` contract to
@@ -157,7 +157,7 @@ Current complete frontiers under VC9 RTM `/O2 /Ob1 /EHsc /GL` are:
 | Owner | Candidate / target bytes | Replayed fields | Differing positions |
 | --- | ---: | ---: | ---: |
 | Manager 0x408D00 | 256 / 256 | 6 | 2 |
-| Record 0x408900 | 1,000 / 1,019 | 34 | 912 |
+| Record 0x408900 | 1,009 / 1,019 | 34 | 858 |
 
 Nine real existing callee TUs restore manager-in-ESI and the callback's exact
 entry. Reading the positional sound's signed-short record before calculating
@@ -172,9 +172,10 @@ timer helpers leave the same two bytes. A direct expanded timer body grows to
 `.analysis/bullet-update-final-idiom-trials-20261201.*`,
 `.analysis/bullet-timer-add-trials-20261201.*` and
 `.analysis/bullet-timer-pointer-inline-trials-20261201.*`.
-Per-record pattern calls still use their external conventions rather than
-native private registers; further work belongs in those actual bodies and
-the existing collision/VM call graph.
+The nine motion bodies recover several native private call conventions in
+the record updater. The command interpreter, wall bounce and wrap boundaries
+still need their actual bodies; floating temporaries and control flow remain
+different too.
 
 The positional sound owner itself remains nonexact at 145/148 bytes, with
 12 fields replayed and 100 differing positions. Its remaining loop-bound and
@@ -197,7 +198,81 @@ passes both exact units in two affected contexts (20 seconds), recorded in
 Full strict results are `.analysis/reset-bullet-record-strict-20261201.json`
 and `.analysis/bullet-manager-update-callback-strict-20261201.json`.
 The current frontiers' complete diagnostic reports are
-`.analysis/bullet-manager-sound-order-full-replay-20261201.json` and
-`.analysis/bullet-record-sound-order-full-replay-20261201.json`;
+`.analysis/update-bullet-manager-motion-canonical-full-replay-20261201.json` and
+`.analysis/update-bullet-record-full-replay-20261201.json`;
 private context trials are `.analysis/bullet-update-context-trials-20261201.*`
 and `.analysis/bullet-update-generic-sound-trial-20261201.*`.
+
+## Five exact motion patterns and four complete frontiers
+
+`BulletMotionPatterns.cpp` reconstructs nine complete owners covering 2,090
+target bytes. Five now pass strict comparison under VC9 RTM
+`/O2 /Ob1 /EHsc /GL`, across **1,185 bytes and 24 fields**:
+
+| Owner | Address | Exact bytes | Fields |
+| --- | --- | ---: | ---: |
+| UpdateBulletRepeatedRelativeTurn | 0x40A4C0 | 262 | 4 |
+| UpdateBulletRepeatedAbsoluteTurn | 0x40A5D0 | 256 | 4 |
+| UpdateBulletRepeatedAimTurn | 0x40A6D0 | 280 | 6 |
+| UpdateBulletHomingTurn | 0x40ABA0 | 189 | 8 |
+| UpdateBulletPositionDrift | 0x40ADC0 | 198 | 2 |
+
+The three repeated-turn owners use the third 0x34-byte pattern record:
+timer +0x71C, speed/angle +0x730/+0x734 and duration/limit/count
++0x744/+0x748/+0x74C. At expiry they optionally queue sound, increment the
+repeat count, set the next heading/speed and lazily reset the timer. The
+assignment `speed = self->speed = pattern.speed` preserves the native float
+store order. Reversing the assignments omits a four-byte store and shifts
+the remainder of each owner. Holding a separate pattern reference also
+hoists its address and shortens native full-record displacements.
+
+Homing keeps the existing angle-difference owner at 0x40B830 in `/GL`.
+Nesting aim, angle addition and shortest-angle difference preserves the native
+argument placement and x87 return flow. The previous angle stays on the stack
+across aim and addition; angle difference consumes two floats with RET8.
+Explicit float intermediates add spills. `AddAngles` retains its normal-COFF support
+lane; the separate 0x40B9D0 polar setter remains a declaration.
+
+Position drift resets timer +0x888 on **every call**, including the active
+path. Its expired branch clears mask **0xA**, rather than its dispatch flag
+0x08000000. The direct PE instructions confirm both behaviors. The owner at
+0x40AC60 is now named `UpdateBulletVelocityTween`: it calls the embedded
+vector tween at record +0x8C0, subtracts the previous position, derives heading
+from nontrivial XY velocity and always zeros Z velocity. Expiry restores the
+saved position and speed from pattern nine.
+
+Four complete primary-TU frontiers remain:
+
+| Owner | Candidate / target bytes | Fields | Differences |
+| --- | ---: | ---: | ---: |
+| Initial speed 0x40A280 | 121 / 120 | 5 | 119 |
+| Acceleration 0x40A300 | 284 / 274 | 7 | 248 |
+| Angular acceleration 0x40A420 | 161 / 159 | 6 | 78 |
+| Velocity tween 0x40AC60 | 370 / 352 | 5 | 354 |
+
+Initial speed needs the polar callee's register-preservation information;
+native keeps the record in EDX, while the candidate saves it in ESI.
+Acceleration and velocity tween still differ in aligned frames, vector
+temporaries and cached floating values. Angular acceleration caches the angle
+across the speed update where native stores and reloads it. The initial speed
+boost must round `5 - fraction * 5 * 0.0625` to float before adding base speed.
+
+Direct Ghidra evidence is
+`.analysis/bullet-motion-patterns-complete-review-20261201.txt`. Independent
+PE checks cover every byte, branch target, return and following boundary in
+`.analysis/bullet-motion-patterns-independent-extents-20261201.txt`; all nine
+owners have no data or foreign interior entry. All 24 exact fields are checked
+in `.analysis/bullet-motion-patterns-target-fields-20261201.txt`.
+
+The five exact `update-bullet-*` units share the cold
+`build/match-linked/BulletMotionPatterns` context. Reset and update callback
+also pass after the header/callee changes. Three affected contexts were
+cold-built in 50 seconds; the initial strict run needed the new reviewed
+owner rows registered before comparison. All seven complete comparisons
+then passed against those unchanged cold inputs:
+`.analysis/bullet-motion-patterns-cold-strict-20261201.log` and
+`.analysis/update-bullet-*-motion-strict-20261201.json`.
+The four frontier diagnostics are
+`.analysis/update-bullet-*-motion-canonical-full-replay-20261201.json`.
+Source trials are retained in
+`.analysis/BulletMotionPatterns-{draft,direct-v2,direct-v3}-20261201.cpp`.

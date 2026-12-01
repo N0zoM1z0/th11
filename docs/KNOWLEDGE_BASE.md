@@ -2980,8 +2980,32 @@ the positional sound record before pan conversion and walking its queue by
 pointer restores sound EDI, record EBX and timer EDI across the real call
 graph. The full manager now differs only at offsets 200/202, where VC9 swaps
 the floating-add operands. Float-local, double and timer-helper forms leave
-the same two bytes. The full record remains 1,000/1,019 bytes with 34 fields
-and 912 differences; actual pattern-call conventions still need their bodies.
+the same two bytes. Nine actual motion bodies subsequently improve the full
+record to 1,009/1,019 bytes, 34 fields and 858 differences; the remaining
+command, bounce and wrap conventions still need their bodies.
 The adjacent reset's two `SetFrame(-1)` operations reproduce all 162 bytes
 and both scale-pointer fields. Complete target and cold evidence is in
 [BULLET](BULLET.md#complete-update-source-and-exact-resetupdate-entry).
+
+## Bullet motion assignment order recovers three complete repeated turns
+
+On Japanese TH11 with VC9 RTM `/O2 /Ob1 /EHsc /GL`, assigning the member
+speed before its local copy (`speed = self->speed = pattern.speed`) recovers
+the native x87 store/reload sequence. Reversing the assignments omits four
+bytes in each repeated relative/absolute/aim turn. Direct pattern-field
+expressions also avoid hoisting a separate pattern pointer and shortening
+the native full-record displacements. These three complete owners now match
+262, 256 and 280 bytes, including all 14 fields.
+
+Keeping the real 0x40B830 angle difference in its established `/GL` lane and
+nesting the homing angle expression recovers the argument placement and all
+189 caller bytes/eight fields. The previous angle remains on the stack across
+the nested calls; angle difference consumes two floats with RET8. A float-local form introduces
+extra rounding spills. Position drift separately matches all 198 bytes and
+two fields: its timer resets on every call, and expiry clears mask 0xA.
+The nearby 0x40AC60 owner uses the vector tween at record +0x8C0; its former
+follow-player name was misleading.
+
+Full source, remaining four frontiers, target reviews, failed trials and
+cold strict proofs are linked in
+[BULLET](BULLET.md#five-exact-motion-patterns-and-four-complete-frontiers).

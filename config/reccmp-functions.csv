@@ -1084,3 +1084,12 @@ ResetBulletRecord,0x00408270,function
 UpdateBulletRecord,0x00408900,function
 BulletUpdateManagerView::Update,0x00408D00,function
 BulletManagerUpdateCallback,0x00408EC0,function
+UpdateBulletAcceleration,0x0040A300,function
+UpdateBulletAngularAcceleration,0x0040A420,function
+UpdateBulletHomingTurn,0x0040ABA0,function
+UpdateBulletInitialSpeed,0x0040A280,function
+UpdateBulletPositionDrift,0x0040ADC0,function
+UpdateBulletRepeatedAbsoluteTurn,0x0040A5D0,function
+UpdateBulletRepeatedAimTurn,0x0040A6D0,function
+UpdateBulletRepeatedRelativeTurn,0x0040A4C0,function
+UpdateBulletVelocityTween,0x0040AC60,function
