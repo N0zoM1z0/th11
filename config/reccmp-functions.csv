@@ -1119,3 +1119,5 @@ SecondarySpellStatisticsGroup,0x0040BC60,function
 UpdateAnimationTextureData,0x00453B50,function
 UpdateAnimationTextureRegion,0x00453C50,function
 LoadAnimationTextureFile,0x00453A60,function
+RunAdaptiveFrame,0x00446080,function
+RunFixedRateFrame,0x00446420,function

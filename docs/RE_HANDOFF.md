@@ -60,6 +60,11 @@ The 1,292-byte gameplay scene initializer is already exact; the old
 `.analysis/initialize-runtime-game-scene-strict-20261201.json`.
 Texture-region upload remains 319/319 bytes with 33 differences and frame
 0x40 versus native 0x38; see [textures](ANIMATION_TEXTURES.md).
+Two previously unmapped frame loops are now source-present with reviewed
+358/418-byte extents and a shared cold frontier. Their 381/441-byte public
+owners retain native RET4 but differ in stack alignment and update-chain ABI.
+Next investigate their real dispatcher at0x445510 and the full update-chain
+callee; see [frame modes](FRAME_LOOP.md#scheduled-frame-modes-2026-12-02).
 The [knowledge index](KNOWLEDGE_BASE.md#topic-index) links other completed
 owners and frontiers.
 

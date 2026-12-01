@@ -31,6 +31,18 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## Frame scheduling has separate update-admission and presentation paths (2026-12-02)
+
+Native TH11 0x446080 and 0x446420 own complete 358/418-byte frame loops.
+The former optionally advances a 60 Hz deadline before every update and uses
+adaptive presentation. The latter samples time, handles rollback, sleeps
+when ahead and admits updates only after the deadline falls behind; its
+idle path leaves elapsed time unchanged. Both have stack receivers and RET4.
+Direct-call VC9 `/GL` probes specialize that receiver into a register;
+smaller bodies in that context do not establish the native boundary. The
+maintained generic-address context retains RET4 but still has stack-alignment
+and update-manager register gaps. See [the complete frame-mode findings](FRAME_LOOP.md#scheduled-frame-modes-2026-12-02).
+
 ## An observed vector input can fix operands while changing temporary slots (2026-12-02)
 
 In the VC9 RTM `/O2 /Ob1 /EHsc /GL` value-return tween experiment, making

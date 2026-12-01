@@ -1,5 +1,60 @@
 # Frame dispatch, presentation and direct runtime helpers
 
+## Scheduled frame modes (2026-12-02)
+
+`RuntimeFrameModes.cpp` now covers two additional complete owners:
+
+| Function | Target span | Target bytes | Canonical candidate | Replayed fields |
+| --- | --- | ---: | ---: | ---: |
+| RunAdaptiveFrame | 0x446080..0x4461E5 | 358 | 381 | 30 |
+| RunFixedRateFrame | 0x446420..0x4465C1 | 418 | 441 | 33 |
+
+Both use a signed skip counter at +0x14 and the existing camera/update/draw
+sequence. Update result zero stops the worker and returns one; minus one
+stops it and returns two. Successful work publishes elapsed frame time only
+after the update/draw path. Their game-specific camera, renderer and callback
+integration supports authored-game origin independently of codegen.
+
+The adaptive mode advances nextFrame (+0x50) by 1/60 second until it catches
+frameStart (+0x40), but only when bit0x10 of the cell at 0x4C3DC0 is set.
+It presents through the already reconstructed adaptive presentation member.
+It does not sample frameStart itself.
+
+The fixed-rate mode samples frameStart, resets nextFrame on clock rollback
+against previousStart (+0x48), then updates previousStart. It sleeps one
+millisecond when the next deadline is at least 1.5 ms ahead. It runs updates
+only when nextFrame is strictly behind frameStart, advancing that deadline
+in 1/60-second steps first. Drawing uses `PresentRuntimeDevice`. An idle
+call returns zero without updating elapsed time.
+
+Direct Ghidra review covers all 106/124 instructions, three RET4 exits in
+each owner, sole incoming calls at 0x44587E/0x4458A7, following CC padding
+and no foreign interior entries or owned tables:
+`.analysis/frame-modes-complete-review-20261202.txt`.
+Independent full PE decoding and field inventory are in
+`.analysis/frame-modes-independent-20261202.txt`.
+
+The two maintained frontier units share one cold pinned VC9 `/GL` family:
+`.analysis/frame-modes-canonical-cold-20261202.log`.
+Complete primary-owner comparisons replay every candidate address field and
+leave 351/412 differences respectively. Reports use
+`.analysis/{run-adaptive-frame,run-fixed-rate-frame}-canonical-20261202-full-replay-20261201.json`.
+The generic probe preserves the observed stack-call/RET4 boundary through
+ordinary function addresses. It also emits dynamic eight-byte stack
+alignment and keeps the update manager on the stack rather than native EBX,
+changing register saves and zero reuse. These are source-present owners
+with no exact credit. No previous executable input changed.
+
+The initial direct-call families produced 367/427-byte owners but specialized
+their receiver into a register and returned with RET. Their smaller size
+does not close the native boundary. Expressing just the update dispatcher's
+lock accesses through the shared MainRuntime view leaves both maintained
+callers unchanged; that private control was not adopted. The useful next
+work is the real 0x445510 dispatcher and complete update-chain callee,
+rather than more generic caller-only variants.
+
+## Existing frame dispatch and helpers
+
 Direct Ghidra review covers four complete contiguous bodies in the attested
 original Japanese TH11 v1.00a. Returns, incoming/callee references and adjacent
 return/CC padding were reviewed; there are no tables or external interior

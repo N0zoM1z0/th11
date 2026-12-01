@@ -886,9 +886,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00445FB0,unknown,Runtime,indeterminate,unknown,runtime-frame-pacing-20261130-origin
 0x00446020,unknown,Runtime,indeterminate,unknown,runtime-frame-pacing-20261130-origin
 0x00446060,unknown,Runtime,indeterminate,unknown,runtime-frame-pacing-20261130-origin
-0x00446080,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00446080,authored_game,RuntimeFrameModes,authored,high,runtime-frame-modes-origin-20261202
 0x004461F0,unknown,Runtime,indeterminate,unknown,runtime-frame-pacing-20261130-origin
-0x00446420,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00446420,authored_game,RuntimeFrameModes,authored,high,runtime-frame-modes-origin-20261202
 0x004465D0,unknown,Runtime,indeterminate,unknown,runtime-present-20261130-origin
 0x00446650,authored_game,FrameLoop,authored,high,frame-loop-origin-review-20261023
 0x00446790,authored_game,FrameLoop,authored,high,frame-loop-origin-review-20261023

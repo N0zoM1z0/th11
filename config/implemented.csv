@@ -1118,3 +1118,5 @@ SecondarySpellStatisticsGroup
 UpdateAnimationTextureData
 UpdateAnimationTextureRegion
 LoadAnimationTextureFile
+RunAdaptiveFrame
+RunFixedRateFrame
