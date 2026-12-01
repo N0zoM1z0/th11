@@ -21,7 +21,30 @@ and pinned VC9 RTM21022 compilation. Diagnostic images are never executed.
 | PositionSecondaryDamageAnimation | 420880 | 35 | Source35/6 |
 | AllocateSecondaryDamageRegion | 433A90 | 192 | Exact;3 fields |
 | SecondaryDamageTimerElapsed | 433D60 | 29 | Exact;0 fields |
-| QueueSecondaryActorSound | 44A260 | 148 | Source144/93 |
+| QueueSecondaryActorSound | 44A260 | 148 | Source145/148; 12 fields, 100 differences |
+
+## Positional sound read order recovers the bullet register
+
+The native 0x44A260 owner reads its signed-short sound record before the
+floating pan conversion and walks the queue through a slot pointer. Applying
+that order to `SecondaryDamageSound.cpp` makes VC9 RTM `/O2 /Ob1 /EHsc /GL`
+retain the sound argument in native EDI. In the real bullet call graph this
+also restores the bullet record in EBX and frees EDI for the manager's timer.
+The standalone `queue-secondary-actor-sound` frontier exposes the complete
+145/148-byte contribution, with all 12 fields replayed and 100 differences:
+`.analysis/positional-sound-canonical-full-replay-20261201.json` and
+`.analysis/positional-sound-canonical-semantic-diff-20261201.txt`.
+
+The target terminates its scan with a signed pointer comparison; the source
+still uses an integer trip count. A direct pointer bound emits unsigned JB
+and 143 bytes; pointer-distance arithmetic grows to 150 bytes. Shared-root
+aliasing recovers the final store order but leaves the scan gap. These failed
+forms are retained in `.analysis/positional-sound-pointer-trials-20261201.*`
+and `.analysis/positional-sound-alias-trials-20261201.*`. The maintained form
+passes all seven affected exact units across six cold contexts in
+`.analysis/bullet-sound-order-affected-cold-20261201.log`. The separate item
+updater was rebuilt too and remains 2,512/2,544 bytes, 111 fields and 2,271
+differences; see [handoff](RE_HANDOFF.md).
 
 ## Complete large owner and physical data
 

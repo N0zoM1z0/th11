@@ -17491,3 +17491,18 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
   { offset = 34, type = "REL32", symbol = "?Update@BulletUpdateManagerView@@QAEHXZ", target = 0x00408D00 },
 ]
+
+[units.queue-secondary-actor-sound]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDamageSound.cpp"
+inputs = []
+support_sources = ["probes/secondary-positional-sound-context.cpp"]
+output_dir = "build/match-linked/SecondaryPositionalSound"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPositionalSoundProbe@8"
+functions = ["QueueSecondaryActorSound"]
+symbol = "?QueueSecondaryActorSound@@YGXHM@Z"
+target_address = 0x0044A260
+size = 148
+linkages = []

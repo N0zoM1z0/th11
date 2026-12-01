@@ -2973,11 +2973,15 @@ the complete callback resolves the inventory split. A source probe retaining
 the address boundary and nine real callee TUs reproduces all 40 bytes and
 both fields under VC9 RTM `/O2 /Ob1 /EHsc /GL`.
 
-The manager's pointer increment must precede decrement of the remaining
-count. That natural loop order recovers the full 256-byte extent; reversing
-them emits 262 bytes. The real-callee context recovers manager ESI, but the
-record/timer register allocation still leaves 35 differences. Full record
-source separately exposes the remaining private pattern-call conventions.
+In the first remaining-count loop, advancing the record pointer before the
+count recovers the full 256-byte extent; reversing them emits 262 bytes.
+The current indexed loop additionally restores timer induction setup. Reading
+the positional sound record before pan conversion and walking its queue by
+pointer restores sound EDI, record EBX and timer EDI across the real call
+graph. The full manager now differs only at offsets 200/202, where VC9 swaps
+the floating-add operands. Float-local, double and timer-helper forms leave
+the same two bytes. The full record remains 1,000/1,019 bytes with 34 fields
+and 912 differences; actual pattern-call conventions still need their bodies.
 The adjacent reset's two `SetFrame(-1)` operations reproduce all 162 bytes
 and both scale-pointer fields. Complete target and cold evidence is in
 [BULLET](BULLET.md#complete-update-source-and-exact-resetupdate-entry).

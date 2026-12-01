@@ -156,19 +156,32 @@ Current complete frontiers under VC9 RTM `/O2 /Ob1 /EHsc /GL` are:
 
 | Owner | Candidate / target bytes | Replayed fields | Differing positions |
 | --- | ---: | ---: | ---: |
-| Manager 0x408D00 | 256 / 256 | 6 | 35 |
-| Record 0x408900 | 1,000 / 1,019 | 34 | 916 |
+| Manager 0x408D00 | 256 / 256 | 6 | 2 |
+| Record 0x408900 | 1,000 / 1,019 | 34 | 912 |
 
 Nine real existing callee TUs restore manager-in-ESI and the callback's exact
-entry. The record remains in EDI rather than native EBX, constraining the
-manager's bullet/timer register allocation. Native carries its timer address
-across iterations; the candidate recomputes it. The timer's floating load
-order also differs. A generic positional-sound caller leaves these gaps
-unchanged. Keep the manager's increment clause in pointer-before-count order:
-the reverse order emits 262 bytes with an extra count load/store sequence.
+entry. Reading the positional sound's signed-short record before calculating
+pan, then scanning its queue through a pointer, restores that callee's sound
+argument in EDI and the bullet record in native EBX. An indexed 2,000-record
+loop also recovers the manager's timer-address induction and initialization
+order. Its only remaining differences are offsets 200/202: native loads the
+timer fraction then adds the scale; VC9 loads the scale then adds the fraction.
+Compound assignment, a float local, explicit double arithmetic and small
+timer helpers leave the same two bytes. A direct expanded timer body grows to
+293 bytes. These trials are retained in
+`.analysis/bullet-update-final-idiom-trials-20261201.*`,
+`.analysis/bullet-timer-add-trials-20261201.*` and
+`.analysis/bullet-timer-pointer-inline-trials-20261201.*`.
 Per-record pattern calls still use their external conventions rather than
 native private registers; further work belongs in those actual bodies and
 the existing collision/VM call graph.
+
+The positional sound owner itself remains nonexact at 145/148 bytes, with
+12 fields replayed and 100 differing positions. Its remaining loop-bound and
+block-layout gaps are recorded in [SECONDARY_DAMAGE](SECONDARY_DAMAGE.md#positional-sound-read-order-recovers-the-bullet-register).
+The shared sound edit and manager loop change pass all seven affected exact
+units in six cold contexts (1,450 seconds):
+`.analysis/bullet-sound-order-affected-cold-20261201.log`.
 
 Direct Ghidra evidence is `.analysis/bullet-reset-complete-review-20261201.txt`,
 `.analysis/bullet-manager-update-complete-review-20261201.txt`, the untruncated
@@ -183,7 +196,8 @@ passes both exact units in two affected contexts (20 seconds), recorded in
 `.analysis/bullet-reset-update-callback-affected-cold-20261201.log`.
 Full strict results are `.analysis/reset-bullet-record-strict-20261201.json`
 and `.analysis/bullet-manager-update-callback-strict-20261201.json`.
-The frontiers' complete diagnostic reports are
-`.analysis/bullet-update-canonical-{manager,record}-full-replay-20261201.json`;
+The current frontiers' complete diagnostic reports are
+`.analysis/bullet-manager-sound-order-full-replay-20261201.json` and
+`.analysis/bullet-record-sound-order-full-replay-20261201.json`;
 private context trials are `.analysis/bullet-update-context-trials-20261201.*`
 and `.analysis/bullet-update-generic-sound-trial-20261201.*`.

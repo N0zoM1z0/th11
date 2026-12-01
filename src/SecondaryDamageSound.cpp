@@ -11,13 +11,14 @@ extern int g_SecondaryPositionalSoundValues[];
 
 void __stdcall QueueSecondaryActorSound(int sound, float x)
 {
-    int pan = static_cast<int>(x * 1000.0 / 192.0);
     int value = g_SecondaryPositionalSoundRecords[sound].value;
+    int pan = static_cast<int>(x * 1000.0 / 192.0);
     SoundEffectQueue *queue = &g_SoundManagerQueue.effects;
     int i;
-    for (i = 0; i < 12; ++i)
+    int *slot = queue->ids;
+    for (i = 0; i < 12; ++i, ++slot)
     {
-        int id = queue->ids[i];
+        int id = *slot;
         if (id < 0) break;
         if (id == sound)
         {

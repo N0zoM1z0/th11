@@ -34,9 +34,9 @@ five identical entries in the second. This is source progress, not exact credit.
 
 Evidence:
 
-- `.analysis/item-update-popup-renderer-dependency-build-20261201.log`
-- `.analysis/item-update-popup-renderer-dependency-full-replay-20261201.json`
-- `.analysis/item-update-popup-renderer-dependency-semantic-diff-20261201.txt`
+- `.analysis/item-update-sound-order-build-20261201.log`
+- `.analysis/item-update-sound-order-full-replay-20261201.json`
+- `.analysis/item-update-sound-order-semantic-diff-20261201.txt`
 - Full target code/table reviews and layout findings in [ITEM](ITEM.md).
 
 The next useful work is to resolve:
@@ -103,12 +103,15 @@ Bullet update now has complete source in `BulletManagerUpdate.cpp` and
 `BulletRecordUpdate.cpp`. Reset 0x408270 is exact at 162 bytes/two fields;
 the complete 0x408EC0 update callback is exact at 40 bytes/two fields and
 replaces the bogus 0x408EDE row. Both pass two affected cold contexts.
-The manager frontier is 256/256 bytes with six fields and 35 differences;
-the record frontier is 1,000/1,019 with 34 fields and 916 differences. Real
-callees recover manager ESI, while record EDI versus native EBX constrains
-the timer pointer and induction. Next work is the actual pattern owners and
-the collision/VM graph, plus floating-load order; a generic sound caller does
-not help. Evidence and recipes are in
+The manager frontier is 256/256 bytes with six fields and **two differences**,
+at offsets 200/202: the timer fraction/scale floating-add operands are reversed.
+Sound-record read order and pointer queue traversal restore native record EBX;
+an indexed record loop restores timer EDI and induction setup. The record
+frontier is 1,000/1,019 with 34 fields and 912 differences. All seven affected
+exact units pass six cold contexts after the shared sound change; the item
+updater retains its measurements above. Next work is the actual pattern owners
+and collision/VM graph. Timer spelling/helper trials leave the same two bytes.
+Evidence and recipes are in
 [BULLET](BULLET.md#complete-update-source-and-exact-resetupdate-entry).
 
 The positioned secondary append factories at 0x455E60/0x455F00 now match

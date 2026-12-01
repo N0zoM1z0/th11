@@ -27,7 +27,7 @@ int BulletUpdateManagerView::Update()
     heads[0] = heads[1] = heads[2] = heads[3] = heads[4] = heads[5] = 0;
     tails[0] = tails[1] = tails[2] = tails[3] = tails[4] = tails[5] = 0;
     BulletUpdateRecordView *bullet = records;
-    for (int remaining = 2000; remaining; ++bullet, --remaining)
+    for (int index = 0; index < 2000; ++bullet, ++index)
     {
         if (!bullet->state) continue;
         GameInf *game = g_Game;
