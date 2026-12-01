@@ -3078,3 +3078,20 @@ appearance-case exits. Copying that store into each source branch would not
 address the remaining input/register gap. Adding the actual VM execution body
 changes neither the spawner nor emission-loop sizes in the private trial.
 Sources, complete field comparisons and cold evidence are linked in the same note.
+
+## The unlisted XY squared-length owner ends at 0x40B825
+
+Japanese TH11's complete 0x40B810..0x40B825 owner contains eleven instructions
+and 22 bytes, including the final float store/reload and RET. Ten following CC
+bytes precede the angle-difference function. Direct Ghidra explicit-span and
+independent PE review find no data, address fields or foreign interior entry;
+no original caller or class identity was recovered. A normal float squared-sum
+local under VC9 RTM `/O2 /Ob1 /EHsc /GL` matches all 22 bytes with the vector
+naturally in EAX. Canonical source and complete cold proof are linked in
+[BULLET](BULLET.md#exact-unlisted-xy-squared-length-owner).
+
+For the nearby 136-byte emission loop, changing the implementation to a record
+member, hoisting the live status variable or hoisting both loop counters leaves
+the same 132-byte contribution and four-byte frame gap. All four fields were
+replayed in each failed form. These trials do not justify changing the shared
+record interface; retained sources and full comparisons are linked in the same note.

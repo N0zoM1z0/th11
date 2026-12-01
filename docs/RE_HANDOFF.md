@@ -14,7 +14,9 @@ Java heap limit is 768 MiB. Shared runtime details are in [SHARED_TOOLS](SHARED_
 Inspect Git status and the current diff, then verify target/toolchain identity
 once on resume. Commit with `gpt-6.1-sol: ` and push meaningful checkpoints.
 Current totals come from [PROGRESS](PROGRESS.md), generated from the ledgers.
-There is no reconstruction job left running at this handoff.
+The private double-aim emitter probe is still running in
+`.analysis/bullet-emission-double-aim-trial-20261201.log`; inspect its existing
+process before restarting. It has not changed maintained source.
 
 ## Current work: complete bullet command graph
 
@@ -37,6 +39,10 @@ declaration at 0x40A1F0, using the existing 0x214-byte record layout. Its
 separate frontier is 132/136 bytes with four fields and 133 differing positions.
 TEST-zero/CMP-one handling agrees; native local storage is eight bytes versus
 the candidate's four. The underlying spawner now has complete source.
+Record-member form and outer-scope status/counter declarations all retain
+132/136 bytes with four fields and 133 differences. Their private sources and
+comparisons are linked in [BULLET](BULLET.md#exact-unlisted-xy-squared-length-owner);
+do not repeat those forms as a frame fix.
 
 `BulletSpawn.cpp` implements **2,004 owned bytes at 0x408F20..0x4096F3**:
 1,945 code bounding bytes (including six bytes omitted by Ghidra's sparse
@@ -100,6 +106,12 @@ wall bounce/two wraps totaling 609 bytes. Their complete fields and cold proofs
 are linked in [BULLET](BULLET.md). Four other motion bodies remain complete
 frontiers; velocity tween uses record +0x8C0, and position drift resets its
 timer on every call and clears mask 0xA at expiry.
+
+`BulletPlaneMath.cpp` now exactly maps the omitted 0x40B810..0x40B825
+XY squared-length owner: 22 bytes, no address fields. The generic probe keeps
+its input variable; original caller/class/TU and authorship remain unknown.
+Target review and cold proof are linked in
+[BULLET](BULLET.md#exact-unlisted-xy-squared-length-owner).
 
 ## Other substantial frontiers and storage
 

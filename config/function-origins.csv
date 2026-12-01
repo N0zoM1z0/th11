@@ -138,6 +138,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040B3A0,unknown,SecondaryClearing,review,unknown,scene-boundary-effects-ghidra-20261117
 0x0040B5C0,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-controller-callee-origin-2026-10-29
 0x0040B7D0,authored_game,Bullet,authored,high,bullet-command-game-record-contract-20261201
+0x0040B810,unknown,BulletPlaneMath,indeterminate,unknown,bullet-plane-length-squared-origin-open-20261201
 0x0040B830,unknown,SecondarySceneAngleMath,indeterminate,unknown,secondary-scene-angle-origin-2026-11-19
 0x0040B8A0,unknown,SecondaryClearing,indeterminate,unknown,secondary-clearing-origin-2026-11-05
 0x0040B900,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-script-origin-2026-10-29

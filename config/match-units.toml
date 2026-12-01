@@ -17821,3 +17821,18 @@ target_address = 0x00408F20
 size = 2004
 support_profiles = {"src/BulletCommands.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/GS-"]}
 linkages = []
+
+[units.bullet-plane-length-squared]
+artifact_kind = "linked-pe"
+source = "src/BulletPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/bullet-plane-math-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/BulletPlaneLengthSquared"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletPlaneLengthSquaredProbe@4"
+functions = ["BulletPlaneLengthSquared"]
+symbol = "?BulletPlaneLengthSquared@@YGMPBUCameraVector@@@Z"
+target_address = 0x0040B810
+size = 22
+linkages = []

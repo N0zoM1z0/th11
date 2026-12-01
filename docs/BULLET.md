@@ -469,3 +469,32 @@ The existing update and sprite callbacks both pass their affected cold
 contexts in 105 seconds:
 `.analysis/bullet-spawn-affected-cold-20261201.log`.
 No exact total is added for the spawner's source or near-sized contribution.
+
+## Exact unlisted XY squared-length owner
+
+The previously uninventoried entry at **0x40B810..0x40B825** computes the
+float-rounded value `x*x + y*y`. Its complete owner is **22 bytes**, with one
+RET, no calls, branches, data or address fields. Five preceding and ten
+following CC bytes separate the adjacent sprite callback and angle-difference
+owners. Direct Ghidra explicit-span review finds no recovered caller or
+foreign interior entry. The arithmetic establishes the physical two-float
+input, while original class, TU and game/library authorship remain unknown.
+
+`BulletPlaneMath.cpp` retains the final float local and return reload;
+`bullet-plane-math-context.cpp` keeps the pointer variable. VC9 RTM
+`/O2 /Ob1 /EHsc /GL` naturally assigns the vector to native EAX and reproduces
+all 22 bytes as a unique public primary-TU contribution. Canonical unit is
+`bullet-plane-length-squared` in `build/match-linked/BulletPlaneLengthSquared`.
+Target evidence is `.analysis/bullet-plane-length-squared-review-20261201.txt`
+and `.analysis/bullet-plane-length-squared-independent-review-20261201.txt`;
+the cold log and strict proof are
+`.analysis/bullet-plane-length-squared-affected-cold-20261201.log` and
+`.analysis/bullet-plane-length-squared-strict-20261201.json`.
+
+The emission-loop frame gap remains open. A record-member implementation
+with an inline compatibility wrapper, an outer-scope status variable and
+outer-scope loop counters each remain 132/136 bytes, four replayed fields
+and 133 differences. None is adopted. Sources and full comparisons are
+`.analysis/BulletEmission-{member,outer-status,outer-counters}-20261201.cpp`,
+`.analysis/bullet-emission-member-trial-20261201.*` and
+`.analysis/bullet-emission-scope-trials-20261201.*`.
