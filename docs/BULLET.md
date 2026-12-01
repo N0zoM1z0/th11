@@ -883,3 +883,11 @@ control2 add operands and Hermite temporary slots. Its complete report is
 `.analysis/bullet-tween-add-conversion-callee-full-replay-20261201.json`, produced
 by `.analysis/bullet-tween-add-conversion-trial-20261201.py`. The original
 883-byte/four-difference callee remains the closest complete paired result.
+
+Explicitly constructing all class-valued tween returns leaves the same complete
+883-byte/four-difference callee. Naming a class return object only in mode 17
+instead leaves 883 bytes with 77 differences, including mode 7 and Hermite
+scheduling. Evidence: `.analysis/bullet-tween-return-construction-trials-20261201.{py,log}`.
+A volatile float aim in the emission loop retains the 132/136-byte frontier;
+`.analysis/bullet-emission-volatile-aim-trial-20261201.{py,log}` rules out that
+qualifier as the explanation for its native eight-byte local frame.

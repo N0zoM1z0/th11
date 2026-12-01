@@ -18,22 +18,23 @@ grant no exact credit. Progress comes from [PROGRESS](PROGRESS.md).
 Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 No compiler or Ghidra job is running.
 
+## Current exact checkpoint
+
+`ApplyPerspectiveCamera` at 0x42A970 now matches its complete 361-byte owner
+and all 12 fields. A const volatile target-X reference in only the cross-product
+Z expression preserves native multiply operand order. All 10 affected exact
+units passed five cold contexts in 51 seconds:
+`.analysis/perspective-camera-canonical-cold-20261201.log`.
+Strict new-owner proof: `.analysis/apply-perspective-camera-strict-20261201.json`.
+Target review and rejected/positive forms are in [RENDER_CAMERA](RENDER_CAMERA.md#perspective-camera).
+
 ## Current work: the vector-value return boundary
 
-Canonical motion source now also reproduces the complete 159-byte angular
-acceleration owner with six fields. A local const volatile angle reference
-preserves native float writeback/reload; the shared velocity helper is unchanged.
-All 12 affected exact units passed four cold contexts in 139 seconds:
+Bullet acceleration (274 bytes/six fields) and angular acceleration
+(159 bytes/six fields) remain exact. Their current motion-source checkpoint
+passed all 12 affected exact units across four cold contexts:
 `.analysis/bullet-angular-stored-canonical-cold-20261201.log`.
-Strict new-owner proof:
-`.analysis/update-bullet-angular-acceleration-stored-strict-20261201.json`.
-
-The exact 274-byte acceleration checkpoint remains intact.
-`UpdateBulletAcceleration` matches all six fields using stored-velocity reads and
-an ordinary volatile float work value. Its proof is
-`.analysis/update-bullet-acceleration-rounded-strict-20261201.json`;
-ten existing affected exact units passed four cold contexts in 237 seconds:
-`.analysis/bullet-acceleration-rounded-canonical-cold-20261201.log`.
+The shared velocity helper is unchanged.
 
 The next lead is a real 12-byte vector value class, not a member view over a POD
 return. Both actual caller and actual tween implementation were compiled with
@@ -67,6 +68,9 @@ full differences. Preserve this whole epoch separately:
 The next question is how to preserve both schedules in one complete owner.
 Explicit base-copy construction of the class itself retains the four-byte gap;
 class-valued addition through a POD intermediate leaves 52 differences.
+Explicit value construction at every return retains the four-byte gap, while
+a named mode-17 return value leaves 77 differences. A volatile aim also leaves
+the emission-loop frame gap unchanged.
 
 Addition spelling, compound/promoted arithmetic, member views, volatile operand
 helpers, typed result/state objects, method receivers, scalar-reference/helper

@@ -672,6 +672,33 @@ linkages = [
   { offset = 306, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268, addend = 0x0 },
 ]
 
+[units.apply-perspective-camera]
+artifact_kind = "linked-pe"
+source = "src/PerspectiveCamera.cpp"
+inputs = []
+support_sources = ["probes/runtime-render-target-context.cpp", "src/RenderBatch.cpp", "src/RuntimeRenderTargets.cpp"]
+output_dir = "build/match-linked/PerspectiveCamera"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeRenderTargetProbe@16"
+functions = ["ApplyPerspectiveCamera"]
+symbol = "?ApplyPerspectiveCamera@@YGXPAUPerspectiveCameraView@@@Z"
+target_address = 0x0042A970
+size = 361
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10 },
+  { offset = 98, type = "REL32", symbol = "_D3DXMatrixLookAtLH@16", target = 0x45f9d4 },
+  { offset = 104, type = "DIR32", symbol = "__real@44e10000", target = 0x497fa0 },
+  { offset = 129, type = "DIR32", symbol = "__real@41f00000", target = 0x497f9c },
+  { offset = 149, type = "DIR32", symbol = "__real@4f800000", target = 0x497f98 },
+  { offset = 171, type = "DIR32", symbol = "__real@4f800000", target = 0x497f98 },
+  { offset = 197, type = "REL32", symbol = "_D3DXMatrixPerspectiveFovLH@20", target = 0x45f9da },
+  { offset = 202, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 221, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 317, type = "REL32", symbol = "_D3DXVec3Normalize@8", target = 0x45f9bc },
+  { offset = 322, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+]
+
 [units.flush-render-batch]
 artifact_kind = "linked-pe"
 source = "src/RenderBatch.cpp"

@@ -1,14 +1,14 @@
 # Camera setup and batch submission
 
 Direct Ghidra12.1.3 review covers three complete bodies in the attested original
-Japanese TH11 v1.00a. Two have strict cold exact proofs totaling487 owned bytes.
+Japanese TH11 v1.00a. All three have complete cold exact proofs.
 All are contiguous, have reviewed entry/return paths, no embedded tables or
 external interior references, and adjacent CC padding.
 
 | Function | Complete target extent | Bytes | State |
 | --- | --- | ---: | --- |
 | `ApplyCamera` | 0x0042A810..0x0042A967 | 344 | Exact |
-| `ApplyPerspectiveCamera` | 0x0042A970..0x0042AAD8 | 361 | Source present, non-exact |
+| `ApplyPerspectiveCamera` | 0x0042A970..0x0042AAD8 | 361 | Exact |
 | `FlushRenderBatch` | 0x0044FD10..0x0044FD9E | 143 | Exact |
 
 Camera setup has four caller functions, including three frame paths and
@@ -57,7 +57,9 @@ relative to the camera position, and uses the stored up vector for LookAtLH.
 It sets a perspective projection with stored field of view, unsigned viewport
 aspect, near30 and far1800, then publishes both D3D transforms. It computes
 and normalizes the target-direction/up cross product into camera+0x30 and
-propagates both renderer offsets. There are six caller functions.
+propagates both renderer offsets. Ten native call sites include the exact
+`BeginRuntimeDrawing` call at 0x4291E6, in addition to the six callers listed by
+Ghidra's default function inventory.
 
 The eye offset is+0x3C; target direction is+0x0C. The target is evaluated
 before the eye but passed as LookAtLH's second vector. Matching complete
@@ -65,17 +67,32 @@ native argument/temporary stores resolved the initially reversed hypothesis.
 `PerspectiveCameraView` separately describes these formerly opaque fields
 without changing the already-proven screen-camera header.
 
-The maintained vector-output helper uses a three-float temporary and aggregate
-copy. It gives361 bytes; four unrelocated bytes at offsets288,289,291,292
-remain different in one x87 multiplication with commuted operands. A scalar
-helper gave353 bytes; aggregate initialization/field assignment both left
-four differences, while a value-return helper left16. No masked, cropped or
-commutativity-based exact credit is granted. All of these contexts are private
-diagnostics; the current routine has no canonical exact unit.
-Replaying its12 independently reviewed bindings over the full361-byte primary
-contribution leaves those same four differences. Additional bindings include
-30/1800 float cells at0x00497F9C/0x00497FA0 and the normalization thunk at
-0x0045F9BC. This noncanonical diagnostic has no receipt acceptance authority.
+The complete 361-byte owner is now exact. Its output-vector helper computes
+all three components in a temporary before copying them to the camera. VC9
+otherwise commutes one multiplication in the final component: it loads target
+X before up Y, where native loads up Y and multiplies by target X. A local
+const volatile reference to that target X preserves the native reload and
+closes all four differing operand bytes. An equivalent read-only up-Y view
+also matches; the maintained source uses only the X reference. Scalar and
+value-return helpers previously changed the extent or other scheduling.
+
+The pinned `/O2 /Ob1 /EHsc /GL` family retains the real runtime-render-target
+caller, with this camera function in its primary TU. Every one of its 113
+instructions and all 12 fields agree. The complete direct Ghidra review,
+independent PE decode and native-field list are respectively
+`.analysis/perspective-camera-complete-review-20261201.txt`,
+`.analysis/perspective-camera-independent-extents-20261201.txt` and
+`.analysis/perspective-camera-target-fields-20261201.txt`.
+The private baseline and three local-read variants are retained in
+`.analysis/perspective-camera-operand-trials-20261201.{py,log}` and per-case
+full-replay JSON files. Only the baseline has four differences; all three
+local-read forms match the complete owner. These compiler observations do not
+identify the original source qualifiers or TU partition.
+
+The canonical unit is `apply-perspective-camera`. Strict proof is
+`.analysis/apply-perspective-camera-strict-20261201.json`; the affected cold log
+is `.analysis/perspective-camera-canonical-cold-20261201.log`: all 10 selected
+exact units passed five cold contexts in 51 seconds.
 
 ## Batch submission
 
@@ -96,8 +113,8 @@ by the non-runnable proof family.
 
 ## Independent bindings and strict proof
 
-The canonical manifest declares all19 fields:15 for camera setup and four
-for batch submission. Global bindings are the renderer-pointer cell at
+The canonical manifest declares 15 fields for camera setup, 12 for the
+perspective camera and four for batch submission. Global bindings are the renderer-pointer cell at
 0x004C3268 and MainRuntime root0x004C3280 plus device offset8. The independently
 read literal cells are2^32 as float at0x00497F98,0.5 as double at0x00497E60,
 the helper angle at0x00497FAC, negative-one float at0x00497F20, far plane at
@@ -116,10 +133,14 @@ scripts/repo-python scripts/replay-exact-units.py \
   --unit apply-camera --unit flush-render-batch
 ```
 
-Only these two new units are replayed; no previous canonical unit shares a
-changed source/header. Existing MainRuntime and D3D headers remain intact.
+The initial camera/batch checkpoint changed no shared exact inputs. The later
+perspective-camera source change selects nine existing exact consumers in four
+contexts, plus the new primary camera context. Its affected cold replay uses
+`--file src/PerspectiveCamera.cpp`. Existing MainRuntime and D3D headers remain
+intact.
 Full frame dispatch, presentation/recovery, native renderer ownership and
 complete-game runtime validation remain open.
 
 Canonical families are `build/match-linked/Camera` and
-`build/match-linked/RenderBatch`.
+`build/match-linked/RenderBatch`; the perspective owner uses
+`build/match-linked/PerspectiveCamera`.

@@ -8,7 +8,9 @@ static __forceinline CameraVector *CameraCross(CameraVector *output,
     CameraVector result;
     result.x = left->y * right->z - left->z * right->y;
     result.y = left->z * right->x - left->x * right->z;
-    result.z = left->x * right->y - left->y * right->x;
+    // Preserve the native reload of X for the final cross-product component.
+    const volatile float &leftX = left->x;
+    result.z = leftX * right->y - left->y * right->x;
     *output = result;
     return output;
 }

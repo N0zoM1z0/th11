@@ -3224,3 +3224,15 @@ reload. The complete public primary-TU contribution and all six fields then
 agree. The shared velocity helper remains unchanged. Target fields and the
 affected cold comparison are linked in
 [BULLET](BULLET.md#exact-angular-acceleration-through-a-stored-angle-read).
+
+## A local operand reload closes the perspective-camera owner
+
+Japanese TH11's complete 361-byte `ApplyPerspectiveCamera` at 0x42A970 is
+exact under VC9 RTM `/O2 /Ob1 /EHsc /GL`. A const volatile reference to target
+X in only the cross-product Z expression preserves native `FLD up.y; FMUL
+target.x`; the unqualified source commutes those two memory operands. This
+closes all four differing bytes without changing the 0x28-byte frame, vector
+temporary copies, other instructions or 12 address fields. A corresponding
+up-Y reference also matches. Complete target review, compiler variants and
+affected cold proofs are linked in
+[RENDER_CAMERA](RENDER_CAMERA.md#perspective-camera).
