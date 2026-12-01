@@ -1,12 +1,10 @@
 # Gameplay scene initialization and double timing setters
 
-The complete 1,292-byte owner at 0x41F8F0 now has source in
-`RuntimeGameSceneInitialization.cpp`. Its maintained VC9 RTM
-`/O2 /Ob1 /EHsc /GL` context emits the same 1,292 bytes and 343 instructions.
-Strict comparison replays all 122 fields and finds 75 byte differences, so
-the initializer remains a frontier. The two neighbouring timing setters at
-0x41F7D0/0x41F7E0 are independently exact: 15 bytes and one field each, with
-a two-unit cold family.
+`InitializeRuntimeGameScene` at 0x41F8F0 matches its complete 1,292-byte public
+primary-TU PDB contribution: 343 instructions, all 122 address fields and zero
+byte differences under pinned VC9 RTM `/O2 /Ob1 /EHsc /GL`. The two neighbouring
+15-byte timing setters also pass the same affected cold family. Original
+source ownership and TU partition remain unknown.
 
 The initializer waits for the renderer, signals the loading VM and resets
 scene state. Fresh setup reads the selected statistics record, initializes
@@ -35,68 +33,66 @@ dependencies and setter definitions, changing only these calls to direct
 stores, returns to 1,281 bytes/336 instructions and loses the aligned frame.
 Adding the real thread-entry producer alone did not recover it.
 
-Separating the initial and rounded player-value calculations from their stores
-recovers both native store positions and reduces strict differences from 91
-to 75. All 281 instructions after the initial-value table reads now align
-diagnostically. The remaining differences swap EAX/ECX for difficulty and the
-statistics-record pointer. A separate difficulty
-local does not help; the ternary variant emits 1,300 bytes and caches constant
-four in EDI. Both experiments were reverted. The maintained body has its first
-40 instructions aligned and 330/343 diagnostic instruction keys aligned.
-An inline difficulty getter, the established difficulty global and an expanded
-byte-address expression for the statistics record leave the same register
-allocation. An inline record-index method and score/lives getters also leave
-330 instruction keys aligned. Reading the initial-value table before the
-maximum-value table changes allocation but reduces alignment to 328 keys.
-A private five-value difficulty enum also leaves 330 diagnostic keys aligned;
-it was reverted (`.analysis/runtime-game-scene-init-difficulty-enum-diff-20261130.txt`).
-These experiments were reverted. Retain the inline-setter context and the
-separated value calculations for further register-allocation work.
+## Direct record fields recover the final register allocation
 
-The statistics receiver pattern that made the spell finisher exact does not
-change this initializer: a receiver taking character/shot/difficulty and a
-record method loading score/tag both leave 330 instruction keys aligned.
-Viewing the adjacent default-value tables through one data root also leaves
-330 keys; complete replay still finds 75 differences across all 122 fields.
-These three variants were reverted. Evidence:
-`.analysis/runtime-game-scene-init-statistics-receiver-diff-20261130.txt`,
-`.analysis/runtime-game-scene-init-load-record-diff-20261130.txt` and
-`.analysis/runtime-game-scene-init-defaults-root-full-replay-20261130.json`.
+Read `Statistics().records[State().difficulty].highScore` and `.lives` directly
+in their respective assignments. Caching that record's address in a local
+pointer changes difficulty from native EAX to ECX and the record pointer from
+ECX to EAX. The resulting body still has 1,292 bytes and 343 instructions, but
+complete field replay finds 75 byte differences. Removing the pointer recovers
+all 343 instructions and all 122 fields without changing the build context.
+The manifest adjusts seven field offsets in this prefix; every destination
+and addend remains unchanged.
 
-Direct Ghidra and independent PE review cover the full extent, sole incoming
-tail jump at 0x41FE00, returns and four following CC bytes. Evidence:
-`.analysis/runtime-game-scene-boundaries-review-20261130.txt`,
-`.analysis/runtime-game-scene-initialization-extents-20261130.txt`,
-`.analysis/runtime-game-scene-initialization-direct-timing-control-diff-20261130.txt`,
-`.analysis/runtime-game-scene-init-value-locals-diff-20261130.txt`,
-`.analysis/runtime-game-scene-init-value-locals-strict-20261130.json` and
-`.analysis/runtime-game-scene-init-value-locals-cold-20261130.log`.
+A read-only trace of pinned C2 explains why the pointer is worth testing.
+`ChoosePhysReg` (RVA 0x369A0) selects the named `_record` node before the
+other prefix values. Its EAX/ECX/EDX preferences tie, and candidate order picks
+EAX. The debugger and ordinary links produce identical 16,135-byte
+`.text` sections. Evidence:
+`.analysis/compiler-vc9/runtime-scene-register-roots-20261201.txt` and
+`.analysis/compiler-vc9/trace-runtime-scene-register-roots-20261201.log`.
 
-## The difficulty value must survive both record reads
+The pointer-to-reference control retains 75 differences. Holding a group
+reference and then reading its two fields gives 94 differences. Keep the
+direct expressions. These three private trials reused verified support
+objects for diagnosis; acceptance comes from the subsequent canonical cold
+family, including both existing exact timing setters.
 
-The remaining prefix needs difficulty in EAX through the score/lives reads
-and both player-default table accesses, with the record pointer in ECX.
-An observed volatile score read restores EAX at the initial difficulty branch,
-but lets the value die during record indexing and introduces a reload after
-the record stores: 1,295 bytes and 123 fields. Observing the whole record also
-splits the signed-byte read into two instructions (1,296/123). Capturing a
-plain local difficulty alone retains the existing 1,292/122/75 result;
-combining that snapshot with the observed score read changes the entry's
-constant lifetime and gives 1,296/122/1,224 differences. These forms remain
-private. A next candidate must preserve the difficulty lifetime without a
-volatile read barrier.
+Separating initial and rounded player-value calculations from their stores
+had already recovered native store order, reducing the earlier 91 differences
+to 75 and aligning the final 281 instructions. Preserve that calculation order
+and the inline double-setter calls when changing this TU.
 
-Capturing score/lives before their stores changes load order and leaves 74
-complete differences, so the smaller number is not a reason to adopt it.
-Plain-char versus explicitly sign-extended unsigned-char records and a
-conditional difficulty assignment retain 75 differences. The `/Os` control
-loses target call/field structure (1,193 bytes, 118 fields); `/O1` introduces
-an out-of-line memcpy absent from the existing anchor family. Keep the
-maintained source and `/O2` profile.
+## Useful unsuccessful controls
 
-The observed-read and captured-index trials are cold families. The four
-source-expression and two size controls reuse verified, unchanged support
-objects for mismatch diagnosis; they have no cold acceptance receipt.
-Evidence: `.analysis/runtime-scene-{observed-record,captured-index}-trials-20261201.py`,
-`.analysis/runtime-scene-dataflow-trials-20261201.py`,
-`.analysis/runtime-scene-size-controls-20261201.py` and their logs/replay reports.
+Difficulty locals/getters/enums, separate difficulty aliases, expanded record
+addresses, record getters/receivers and a shared root for the two default-value
+tables retain the old allocation. Signed-byte bitfields, a 32-bit score
+bitfield, const record pointers and a genuine difficulty/record aggregate
+also retain 1,292 bytes, 122 fields and 75 differences. Their logs are
+`.analysis/runtime-scene-record-bitfields-20261201.log` and
+`.analysis/runtime-scene-selection-lifetime-20261201.log`.
+
+An observed volatile score read restores initial EAX but loses difficulty
+before the table reads, adding a reload (1,295 bytes/123 fields). Observing the
+whole record adds a separate signed-byte extension (1,296/123). Capturing
+score/lives before their stores leaves 74 differences with the wrong load
+order. A ternary assignment emits 1,300 bytes and caches four in EDI. `/Os`
+loses native call/field structure (1,193/118); `/O1` introduces an absent memcpy
+call. Keep the maintained `/O2` context. Earlier evidence is in
+`.analysis/runtime-game-scene-init-value-locals-strict-20261130.json`,
+`.analysis/runtime-scene-{observed-record,captured-index}-trials-20261201.py`,
+`.analysis/runtime-scene-dataflow-trials-20261201.py` and
+`.analysis/runtime-scene-size-controls-20261201.py`.
+
+## Complete owner and cold evidence
+
+Direct Ghidra and independent PE review cover 0x41F8F0..0x41FDFB, both returns,
+the sole incoming tail jump at 0x41FE00 and four following CC bytes:
+`.analysis/runtime-game-scene-boundaries-review-20261130.txt` and
+`.analysis/runtime-game-scene-initialization-extents-20261130.txt`.
+
+The canonical affected replay passes three units in one cold context:
+`.analysis/runtime-scene-direct-fields-canonical-cold-20261201.log`.
+Strict complete-owner proof:
+`.analysis/initialize-runtime-game-scene-strict-20261201.json`.

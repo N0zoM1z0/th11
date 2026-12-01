@@ -2464,19 +2464,32 @@ save and epilogues. A controlled same-probe build replacing only those calls
 with direct stores loses the frame and falls from1292/343 to1281/336 bytes/
 instructions. The real thread-entry producer alone did not restore alignment.
 
-The complete initializer now replays122 fields with91 remaining byte
-differences. Difficulty/statistics register allocation and player-value store
-order remain; a local difficulty and a ternary do not improve them. Preserve
-the setter calls while working on those regions. See
-[RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md).
+Separating initial and rounded player-value calculations from their stores
+recovers the native schedule, reducing the earlier 91 differences to 75.
+Keep those calculations and the double-setter calls in the maintained source.
 
-Separating initial and rounded player-value calculations from their stores puts
-both writes after the score/collision clears, recovering the native schedule
-and reducing the initializer from 91 to 75 strict byte differences. The final
-281 instructions then align diagnostically. The difficulty/statistics EAX/ECX exchange survives
-an inline getter, the existing difficulty global and a flat statistics-address
-expression. Keep the simpler structured view; those experiments were reverted.
-Evidence: `.analysis/runtime-game-scene-init-value-locals-strict-20261130.json`.
+## Direct statistics fields recover the initializer's difficulty register
+
+The complete 1,292-byte scene initializer at 0x41F8F0 is now linked exact.
+Read `Statistics().records[State().difficulty].highScore` and `.lives`
+directly. Caching the record pointer instead produces the same length but
+75 byte differences: record/character use EAX and difficulty uses ECX.
+Direct expressions recover native EAX difficulty and ECX record, including
+the one-byte absolute load/store forms and every downstream field position.
+All 122 fields and all 343 instructions match; both existing timing setters
+also pass the same canonical cold family (three units, 27 seconds).
+
+A pinned C2 trace identifies the local `_record` node taking EAX before the
+other prefix values. Its EAX/ECX/EDX preference weights tie, so candidate order
+chooses EAX. Debugger and ordinary links have identical 16,135-byte `.text`
+sections. This suggested testing whether the pointer itself affected
+allocation. A record reference retains 75 differences; a group reference
+with direct field reads gives 94. Earlier difficulty getters/enums, record
+getters, signed-byte bitfields and selection aggregates also retain the gap.
+See [RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md)
+for the complete owner review, trace and failed controls. Acceptance:
+`.analysis/initialize-runtime-game-scene-strict-20261201.json` and
+`.analysis/runtime-scene-direct-fields-canonical-cold-20261201.log`.
 
 ## Parent data roots recover replay setup's memory ordering
 

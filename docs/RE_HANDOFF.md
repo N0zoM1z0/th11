@@ -2,6 +2,17 @@
 
 ## Resume
 
+`InitializeRuntimeGameScene` at 0x41F8F0 now matches all 1,292 bytes,
+343 instructions and 122 fields. Read both statistics-record fields directly;
+a local record pointer changes EAX/ECX allocation and leaves 75 differences.
+Preserve the separated player-value calculations and inline double setters.
+The initializer and both existing setters pass one cold context (three units,
+27 seconds). Proof: `.analysis/initialize-runtime-game-scene-strict-20261201.json`;
+log: `.analysis/runtime-scene-direct-fields-canonical-cold-20261201.log`.
+[Scene initialization](RUNTIME_GAME_SCENE_INITIALIZATION.md) records the
+compiler trace and useful failed controls. Next: continue the texture-upload
+LEA/frame gaps below, or another complete substantial owner.
+
 `FixAnimationTextureTransparentPixels` at 0x4534C0 now matches its complete
 1,427-byte public primary-TU owner and all six local address fields. Actual
 packed alpha/RGB reads in the two inline helpers recover the last neighbor

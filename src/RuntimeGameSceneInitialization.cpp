@@ -191,9 +191,8 @@ int __cdecl InitializeRuntimeGameScene()
     if (g_ReplayModeFlags)
     {
         if (State().stage == 7) State().difficulty = 4;
-        SceneStatisticsRecord *record = &Statistics().records[State().difficulty];
-        State().highScore = record->highScore;
-        State().stageLives = record->lives;
+        State().highScore = Statistics().records[State().difficulty].highScore;
+        State().stageLives = Statistics().records[State().difficulty].lives;
         if (!(State().flags & 8)) State().shotType = 0;
         State().maximumPlayerValue = static_cast<int>(
             static_cast<unsigned int>(g_RuntimeMaximumPlayerValues[State().difficulty]) * 100u);
