@@ -66,4 +66,17 @@ their existing consumers. Evidence is
 `.analysis/item-constructor-complete-strict-20261201.json` and
 `.analysis/item-constructor-cold-20261201.log`.
 
-Open: the update loop 0x423550 (2,478 bytes).
+Open: the complete update owner at 0x423550 spans 2,544 bytes through
+0x423F3F: 2,478 code bytes, two alignment bytes and sixteen jump-table DWORDs.
+The default inventory stopped at RET 0x423EFD. Tables at 0x423F00/0x423F2C
+have eleven/five entries, guarded by bounds ten/four; every entry targets the
+same owner. The second table's five entries all target 0x423C98. Preserve the
+complete tables in future source comparisons. Ghidra's sixteen apparent
+outside references into the code all come from these owned tables; no foreign
+interior entry was found. The next owner is the draw at 0x423F40.
+
+Evidence is `.analysis/item-update-code-span-review-20261201.txt`,
+`.analysis/item-update-table-roots-review-20261201.txt` and
+`.analysis/item-update-complete-extents-20261201.txt`. Code and tables were
+reviewed separately: linear instruction decoding of the table bytes stops at
+0x423F3B. Source remains absent and the boundary correction earns no exact credit.

@@ -2684,3 +2684,24 @@ The shared-header correction passes all 131 related exact units in 62 cold
 contexts (2,003 seconds). Only the affected closure was replayed. The one-field
 setter proof and the two existing Hint callback proofs remain complete; the
 larger record/update bodies receive no additional exact credit.
+
+
+## The former replay-browser view is the numeric popup manager
+
+Original TH11 code at 0x438440 publishes decimal glyph records into the
+0x4A8EC0 singleton, with a cursor at +14 and 0x40-stride slots from +44C.
+Update at 0x438020 ages thirteen slots; draw at 0x4380D0 renders their glyphs.
+The 0x78C-byte allocation fits one 0x434-byte VM at +18 and thirteen slots;
+constructor flag clears at +478 address the slot timers. The previous browser
+interpretation is withdrawn. Link order supports association with the tag
+`smollscore.cpp:59 SmollScoreInf` at 0x495908, without recovering original
+C++ symbols. See [SMOLL_SCORE](SMOLL_SCORE.md) for direct Ghidra/PE evidence
+and the private publication/update source draft.
+
+The item updater at 0x423550 owns 2,544 bytes, rather than the default
+2,478-byte Ghidra code span: two alignment bytes and eleven/five-entry jump
+tables follow RET. All sixteen entries target the same owner, including five
+equal entries at 0x423F2C. Keep those tables in full comparisons. Linear
+decoding of table data stops at 0x423F3B; the successful code-span and table-root
+reviews are separate. This is a boundary correction with no exact credit.
+See [ITEM](ITEM.md).

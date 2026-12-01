@@ -1,17 +1,18 @@
-# Replay file browser lifetime (2026-11-12)
+# Numeric popup lifetime (legacy ReplayFileBrowser names)
 
-The original TH11 v1.00a replay file browser is distinct from the leaderboard
-resource manager. It owns the singleton at **0x4A8EC0**; the leaderboard's
-0x2E21C-byte resource manager uses **0x4A8EBC**. Its physical storage has
-update/draw callback pointers at `+8/+0xC` and an optional allocation at
-`+0x418`. Neither its original class name nor its complete data layout is
-established.
+The singleton at **0x4A8EC0** is the numeric gameplay popup manager. The
+previous replay-file-browser interpretation is withdrawn; existing
+`ReplayFileBrowser*` identifiers remain legacy source-view labels. Its 0x78C
+layout contains a VM at +18 and thirteen numeric slots at +44C, and link order
+associates it with the target's `smollscore.cpp:59 SmollScoreInf` tag. Full
+runtime evidence and the next reconstruction scope are in [SMOLL_SCORE](SMOLL_SCORE.md).
+The resource manager at **0x4A8EBC** is a distinct object.
 
 The **273-byte** destructor at `0x437E40..0x437F50` is implemented in
 `ReplayFileBrowserLifetime.cpp`. It independently tests and unregisters the
 two callback chains, entering/leaving the observed runtime critical section
 around each removal when enabled. It then clears the singleton, frees the
-optional data allocation, and zeroes the pointer. Direct Ghidra review
+embedded VM vertex allocation, and zeroes the pointer. Direct Ghidra review
 established the entire EH-bearing original range and its calls. The first
 natural VC9 normal-COFF source is 223 bytes, with 21 relocation fields,
 so this owner remains nonexact. Its distinct EH frame, stack parameter and

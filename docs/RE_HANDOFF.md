@@ -301,7 +301,8 @@ The standalone57-byte `ItemInf::ItemInf` at0x4231E0 is now exact with all five
 fields. Its existing inline source emits unchanged in a separate `/Ob0 /GL`
 unit with original support profiles; only this new context needs initial
 cold replay. The eight older exact item units retain their existing profiles.
-See [ITEM](ITEM.md). The2,478-byte item update at0x423550 still lacks source.
+See [ITEM](ITEM.md). The item update still lacks source; its corrected complete extent is 2,544
+bytes, including both jump tables through 0x423F3F.
 
 `SetAnimationScaleTween` at0x423120 is now exact across138 bytes/one field.
 Initial-first/target-second ordinary parameters recover EDX initial/ECX target;
@@ -385,3 +386,14 @@ two unconfigured build directories, the old private
 `build/probe-ltcg/Execution*` interpreter models (their findings and logs stay
 in `.analysis/` and ANIMATION_EXECUTION.md) and my scratch objects and
 backups in `.analysis/`. Retention rules: [ARTIFACTS](ARTIFACTS.md).
+
+
+## Next target reviews and source
+
+The 0x4A8EC0 object previously labeled ReplayFileBrowser is the numeric popup
+manager; source-tag link order supports SmollScoreInf. Publication at
+0x438440 (225 bytes) and update at 0x438020 (162 bytes) have a private source
+draft. Draw at 0x4380D0 (845 bytes) and adapters at 0x438420/0x438430 (seven
+bytes each) complete the next group. Direct Ghidra and PE reviews are recorded
+in [SMOLL_SCORE](SMOLL_SCORE.md). The item updater's corrected 2,544-byte
+extent includes eleven/five-entry tables; see [ITEM](ITEM.md).
