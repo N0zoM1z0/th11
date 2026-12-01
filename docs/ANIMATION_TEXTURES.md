@@ -250,9 +250,17 @@ receiving 0x200000, propagating 0x100000 to their caller, then receiving
 0x100000 themselves through the real pixel-cleanup edge. The region's six-word
 input record begins `10, 15, 0`; the data node begins `2, 7, 0`. The collector
 counts eight-byte operations and aggregate accesses, so these records do not
-require floating-point source variables. Next inspect which local aggregate
-accesses produce the region's score and how their natural source types affect
-that decision.
+require floating-point source variables. A second trace identifies every
+increment: the description address contributes four and three rectangle
+addresses contribute two each, all at `CgDoubleAlignCollectInfo` RVA 0x28838.
+The data owner has only one rectangle contribution. Each is the aggregate's
+size divided by eight, not a floating-point operation.
+
+Compiling the actual family with `/O2 /Os` gives 217/282 bytes, far from the
+252/319-byte targets. Calling the region owner only once retains those
+measurements. The size-optimization control therefore does not recover the
+native frame. Evidence: `.analysis/compiler-vc9/texture-upload-collect3-20261201.txt`
+and `.analysis/texture-upload-size-controls-20261201.log`.
 
 Definition-order and caller-count controls do not change either complete
 frontier. A separate cold family containing both uploads and the real file
