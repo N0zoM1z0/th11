@@ -1095,3 +1095,6 @@ UpdateBulletVelocityTween
 UpdateBulletWallBounce
 WrapBulletHorizontal
 WrapBulletVertical
+ExecuteBulletPatternCommands
+EmitSecondaryHostRecord
+TransformBulletSprite

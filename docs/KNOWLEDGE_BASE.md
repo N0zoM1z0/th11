@@ -2978,11 +2978,13 @@ count recovers the full 256-byte extent; reversing them emits 262 bytes.
 The current indexed loop additionally restores timer induction setup. Reading
 the positional sound record before pan conversion and walking its queue by
 pointer restores sound EDI, record EBX and timer EDI across the real call
-graph. The full manager now differs only at offsets 200/202, where VC9 swaps
+graph. In the pre-interpreter context, the manager differs only at offsets
+200/202, where VC9 swaps
 the floating-add operands. Float-local, double and timer-helper forms leave
 the same two bytes. Twelve actual motion/boundary bodies subsequently give
-the full record 1,023/1,019 bytes, 35 fields and 775 differences; the command
-interpreter remains a declaration.
+the full record 1,023/1,019 bytes, 35 fields and 775 differences. Adding the
+complete interpreter subsequently gives 1,026/1,019 with 742 differences,
+while exposing a new EAX-versus-EBX record entry gap.
 The adjacent reset's two `SetFrame(-1)` operations reproduce all 162 bytes
 and both scale-pointer fields. Complete target and cold evidence is in
 [BULLET](BULLET.md#complete-update-source-and-exact-resetupdate-entry).
@@ -3025,3 +3027,29 @@ count/limit/side fields are +0x778/+0x77C/+0x780; the speed replacement threshol
 is double -990. All three complete owners and their 21 fields pass strict
 cold proof. Source forms, independent target review and proof links are in
 [BULLET](BULLET.md#exact-wall-bounce-and-horizontalvertical-wrapping).
+
+## The bullet interpreter owns its fifteen apparent external entries
+
+Japanese TH11's 0x409700 interpreter owns 2,796 bytes through 0x40A1EB,
+including 2,670 code bytes, two alignment bytes, three five-entry jump tables
+and 64 selectors. Ghidra's default code-only owner reports fifteen external
+interior references; every one originates in those owned tables. All table-byte
+references come from the interpreter. Four CC bytes precede the separate
+0x40A1F0 emission loop. Full review and complete-table comparison recipes are
+in [BULLET](BULLET.md#complete-command-interpreter-emission-loop-and-exact-sprite-callback).
+
+Its 24-byte commands use a raw integer execution gate. Child emission consumes
+an additional command, packs the existing 0x214-byte record and copies the full
+18-command array. Non-clearing emission advances twice; clearing advances
+three times. Native appearance setup first indexes size/script with the full
+integer type, then uses the stored signed short to choose clear behavior.
+The shared type table has 0xD0 stride, 48 sprite indices and collision size at +0xC4.
+
+The omitted 0x40B7D0 sprite callback is now exact at 59 bytes/two fields under
+VC9 RTM `/O2 /Ob1 /EHsc /GL`. A short type local emits MOVZX followed by MOVSX;
+an int local directly recovers native MOVSX. The full interpreter remains
+2,692/2,796 bytes with 67 replayed fields and 2,541 differences. `/GS-` removes
+the draft's cookie and restores the target's 0x220-byte aligned frame, but its
+input is still EBX rather than native ECX. The complete emitter similarly
+retains a four-byte-versus-eight-byte local-frame gap. Current proofs and failed
+status forms are linked in the same note.

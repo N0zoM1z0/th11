@@ -138,8 +138,8 @@ bullet, checks rectangular/radial player collision and publishes hit/graze
 effects. The common tail wraps, checks the extended viewport, decrements
 grace/countdown values and executes the VM. Retirement calls the real reset
 owner. Nine motion-pattern bodies now live in `BulletMotionPatterns.cpp`,
-with wall bounce and both wrap owners in `BulletBounceWrap.cpp`. Only the
-command interpreter remains a declaration.
+with wall bounce and both wrap owners in `BulletBounceWrap.cpp`. The command
+interpreter now has complete source in `BulletCommands.cpp`.
 
 The reset at 0x408270 is now **exact across 162 bytes and two fields**.
 It disables the record and applies the existing `SetFrame(-1)` contract to
@@ -157,15 +157,16 @@ Current complete frontiers under VC9 RTM `/O2 /Ob1 /EHsc /GL` are:
 
 | Owner | Candidate / target bytes | Replayed fields | Differing positions |
 | --- | ---: | ---: | ---: |
-| Manager 0x408D00 | 256 / 256 | 6 | 2 |
-| Record 0x408900 | 1,023 / 1,019 | 35 | 775 |
+| Manager 0x408D00 | 258 / 256 | 6 | 160 |
+| Record 0x408900 | 1,026 / 1,019 | 35 | 742 |
 
 Nine real existing callee TUs restore manager-in-ESI and the callback's exact
 entry. Reading the positional sound's signed-short record before calculating
 pan, then scanning its queue through a pointer, restores that callee's sound
 argument in EDI and the bullet record in native EBX. An indexed 2,000-record
 loop also recovers the manager's timer-address induction and initialization
-order. Its only remaining differences are offsets 200/202: native loads the
+order. Before adding the command interpreter, its only remaining differences
+were offsets 200/202: native loads the
 timer fraction then adds the scale; VC9 loads the scale then adds the fraction.
 Compound assignment, a float local, explicit double arithmetic and small
 timer helpers leave the same two bytes. A direct expanded timer body grows to
@@ -173,9 +174,10 @@ timer helpers leave the same two bytes. A direct expanded timer body grows to
 `.analysis/bullet-update-final-idiom-trials-20261201.*`,
 `.analysis/bullet-timer-add-trials-20261201.*` and
 `.analysis/bullet-timer-pointer-inline-trials-20261201.*`.
-The twelve motion/boundary bodies recover several native private call
-conventions in the record updater. The command interpreter still needs its
-actual body; floating temporaries and control flow remain different too.
+The complete command graph currently gives the record updater an EAX input
+with an extra EBX save, rather than native EBX. This adds a two-byte move in
+the manager. The interpreter's EBX input versus native ECX is a concrete next
+ABI gap; floating temporaries and control flow remain different too.
 
 The positional sound owner itself remains nonexact at 145/148 bytes, with
 12 fields replayed and 100 differing positions. Its remaining loop-bound and
@@ -198,8 +200,8 @@ passes both exact units in two affected contexts (20 seconds), recorded in
 Full strict results are `.analysis/reset-bullet-record-strict-20261201.json`
 and `.analysis/bullet-manager-update-callback-strict-20261201.json`.
 The current frontiers' complete diagnostic reports are
-`.analysis/bullet-manager-bounce-wrap-full-replay-20261201.json` and
-`.analysis/bullet-record-bounce-wrap-full-replay-20261201.json`;
+`.analysis/bullet-manager-commands-full-replay-20261201.json` and
+`.analysis/bullet-record-commands-full-replay-20261201.json`;
 private context trials are `.analysis/bullet-update-context-trials-20261201.*`
 and `.analysis/bullet-update-generic-sound-trial-20261201.*`.
 
@@ -325,8 +327,80 @@ and the affected update callback pass two cold contexts in 57 seconds:
 `.analysis/bullet-bounce-wrap-affected-cold-20261201.log`.
 Full strict proofs are `.analysis/update-bullet-wall-bounce-strict-20261201.json`
 and `.analysis/wrap-bullet-{horizontal,vertical}-strict-20261201.json`.
-The complete record updater now contributes 1,023/1,019 bytes, with all 35
+Before adding the interpreter, the complete record updater contributed
+1,023/1,019 bytes, with all 35
 fields replayed and 775 differing positions. Its native early retirement
 branch is restored, but movement temporaries, control flow and the remaining
 command boundary still differ. The manager retains only its two floating-add
 operand differences.
+
+## Complete command interpreter, emission loop and exact sprite callback
+
+The interpreter at 0x409700 owns **2,796 bytes through 0x40A1EB**. Ghidra's
+default 2,670-byte extent stops at the final RET, omitting two alignment
+bytes, three five-entry jump tables and 64 selector bytes. All fifteen apparent
+external interior references come from those owned tables. Reviewing every
+trailing byte finds only references from this interpreter; four CC bytes
+separate it from the independent emission loop at 0x40A1F0.
+
+`BulletCommands.cpp` implements the complete 18-record dispatcher. Each record
+is the existing 24-byte `SecondaryHostPattern`: two floats, two integer
+arguments, opcode and execution gate. The gate is a raw integer test, rather
+than a floating comparison. Commands configure all eleven pattern records,
+change bullet appearance, alter heading/speed, set VM flags, manipulate the
+command index and emit child bullets. Appearance keeps the original full-width
+type lookup for size/script and the later signed-short type lookup for clear
+behavior. Its table stride is 0xD0: script at zero, 48 sprite indices at +4,
+collision size at +0xC4 and clear kind at +0xCC.
+
+Child emission consumes the next command too and fills the existing
+0x214-byte `SecondaryHostRecord`. Packed argument bytes select type, signed
+subtype, kind and auxiliary flags; the next command supplies angles, count
+and flags. The whole 18-command array is copied. The command index advances
+twice on ordinary emission and three times when the high bit also requests
+clearing. `BulletEmission.cpp` implements the actual signed-short row/column
+loops and captures player aim once; spawner result 1 stops emission before
+optional positional sound. The underlying 0x408F20 spawner remains a declaration.
+
+`BulletSpriteTransform.cpp` is **exact across all 59 bytes and both fields**
+at the previously unlisted 0x40B7D0 entry. Its published fastcall receives VM
+in ECX and sprite in EDX. The VM's +0x430 closure points to the bullet; signed
+type/subtype are at +0x90C/+0x90E. A negative first sprite preserves the input;
+otherwise it returns `sprites[sprite + 3 * subtype]`. An `int` type local
+recovers the single native MOVSX; a short local adds MOVZX plus MOVSX and
+emits 62 bytes.
+
+Current complete frontiers are:
+
+| Owner | Candidate / target bytes | Fields | Differences |
+| --- | ---: | ---: | ---: |
+| ExecuteBulletPatternCommands | 2,692 / 2,796 | 67 | 2,541 |
+| EmitSecondaryHostRecord | 132 / 136 | 4 | 133 |
+
+The interpreter's provisional `/GS-` profile reproduces the absence of a
+cookie in the target's aligned 0x220-byte frame. The initial default-GS build
+has a cookie and a 0x228-byte frame. This observation does not identify the
+original TU flags or record declaration. Ordinary support contexts apply
+`/GS-` only to this new interpreter TU. Other remaining differences include
+EBX versus native ECX input, angle temporaries and event-store placement in
+appearance cases. The emitter now reproduces the native TEST-zero/CMP-one
+status handling, but uses four bytes of local storage instead of eight.
+Switch-based status handling emits SUB instructions instead; adding unused
+storage would not explain the original source.
+
+Target evidence is `.analysis/bullet-command-interpreter-review-20261201.txt`,
+`.analysis/bullet-command-table-references-20261201.txt`,
+`.analysis/bullet-command-owned-code-tables-20261201.txt` and
+`.analysis/bullet-sprite-transform-explicit-span-20261201.txt`.
+Independent helper extents and callback fields are in
+`.analysis/bullet-command-helpers-extents-fields-20261201.txt`.
+Canonical complete diagnostic reports are
+`.analysis/bullet-{commands,emission}-canonical-full-replay-20261201.json`;
+the interpreter comparison includes every table and selector byte.
+
+Canonical `transform-bullet-sprite` and the affected update callback pass
+two cold contexts in 43 seconds:
+`.analysis/bullet-commands-affected-cold-20261201.log`.
+Full callback proof is `.analysis/transform-bullet-sprite-strict-20261201.json`.
+The interpreter and emitter are separate frontier units
+`execute-bullet-pattern-commands` and `emit-secondary-host-record`.

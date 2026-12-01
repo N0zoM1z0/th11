@@ -1096,3 +1096,6 @@ UpdateBulletVelocityTween,0x0040AC60,function
 UpdateBulletWallBounce,0x0040A930,function
 WrapBulletHorizontal,0x0040AA50,function
 WrapBulletVertical,0x0040AAF0,function
+ExecuteBulletPatternCommands,0x00409700,function
+EmitSecondaryHostRecord,0x0040A1F0,function
+TransformBulletSprite,0x0040B7D0,function

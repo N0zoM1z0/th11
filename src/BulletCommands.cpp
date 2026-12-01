@@ -1,0 +1,249 @@
+#include "BulletCommands.hpp"
+#include "AnimationExecution.hpp"
+#include "AnimationVmFactory.hpp"
+#include "SecondaryPlayerController.hpp"
+#include "SecondaryActorRuntime.hpp"
+#include "SecondaryClearing.hpp"
+#include "MeshEffects.hpp"
+#include "AngleMath.hpp"
+#include <string.h>
+
+struct BulletPolarVector
+{
+    float x, y;
+    void SetPolar(float angle, float speed);
+};
+
+namespace
+{
+struct MotionPatternView
+{
+    StageTimerView timer;
+    float speed, angle;
+    CameraVector vector;
+    int duration, limit, count;
+};
+__forceinline MotionPatternView &Pattern(BulletUpdateRecordView *self, int index)
+{ return *reinterpret_cast<MotionPatternView *>(&self->patterns[index]); }
+__forceinline SecondaryHostPattern *Commands(BulletUpdateRecordView *self)
+{ return reinterpret_cast<SecondaryHostPattern *>(self->unknown4d0); }
+__forceinline int &Index(BulletUpdateRecordView *self)
+{ return *reinterpret_cast<int *>(self->unknown4bc + 12); }
+__forceinline int Sound(BulletUpdateRecordView *self)
+{ return *reinterpret_cast<int *>(self->unknown4bc + 8); }
+__forceinline short &Type(BulletUpdateRecordView *self)
+{ return *reinterpret_cast<short *>(self->unknown8bc + 0x50); }
+__forceinline short &Subtype(BulletUpdateRecordView *self)
+{ return *reinterpret_cast<short *>(self->unknown8bc + 0x52); }
+__forceinline void IncrementIndex(BulletUpdateRecordView *self)
+{ Index(self) = static_cast<int>(static_cast<unsigned int>(Index(self)) + 1u); }
+__forceinline float CommandAngle(BulletUpdateRecordView *self, const float &encoded)
+{
+    if (encoded <= -990.0) return self->angle;
+    if (encoded >= 990.0) return AngleToSecondaryPlayer(&self->position);
+    return encoded;
+}
+__forceinline void ChangeAppearance(BulletUpdateRecordView *self, int type, int subtype, bool signal)
+{
+    Type(self) = static_cast<short>(type);
+    Subtype(self) = static_cast<short>(subtype);
+    float size = g_BulletTypes[type].collisionSize;
+    self->width = self->height = size;
+    ResetAnimationVm(&self->animation);
+    self->animation.spriteTransform = TransformBulletSprite;
+    self->animation.unknown430 = reinterpret_cast<unsigned int>(self);
+    BindAnimationFileScript(reinterpret_cast<AnimationFileView *>(g_BulletManager->document),
+        g_BulletTypes[type].script, &self->animation);
+    self->flags &= ~0x10u;
+    switch (g_BulletTypes[Type(self)].clearKind)
+    {
+    case 0: self->clearScript = Subtype(self) * 2 + 2; break;
+    case 1: self->clearScript = g_BulletClearScripts[Subtype(self)]; break;
+    case 2: self->clearScript = -1; self->flags |= 0x10; break;
+    case 3: self->clearScript = 14; break;
+    case 4: self->clearScript = 4; break;
+    }
+    if (signal) self->animation.event = 2;
+}
+}
+
+void __stdcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
+{
+    while (Index(self) < 18)
+    {
+        SecondaryHostPattern *command = &Commands(self)[Index(self)];
+        unsigned int opcode = command->value4;
+        if (!opcode || (!command->value5 && self->patternFlags)) return;
+        if (opcode == 0x80000000u)
+        {
+            IncrementIndex(self);
+            continue;
+        }
+        switch (opcode)
+        {
+        case 1:
+            self->patternFlags |= 1;
+            SetStageTimer(&self->patterns[0].timer, 0);
+            Pattern(self, 0).vector.z = 0.0f;
+            break;
+        case 4:
+            self->patternFlags |= 4;
+            Pattern(self, 1).speed = command->real0;
+            Pattern(self, 1).angle = CommandAngle(self, command->real1);
+            SetStageTimer(&self->patterns[1].timer, 0);
+            Pattern(self, 1).duration = command->value2;
+            reinterpret_cast<BulletPolarVector *>(&Pattern(self, 1).vector)->SetPolar(
+                Pattern(self, 1).angle, Pattern(self, 1).speed);
+            if (Index(self) && Sound(self) >= 0) QueueMeshEffectSound(Sound(self));
+            break;
+        case 8:
+            self->patternFlags |= 8;
+            Pattern(self, 2).speed = command->real0;
+            Pattern(self, 2).angle = command->real1;
+            SetStageTimer(&self->patterns[2].timer, 0);
+            Pattern(self, 2).duration = command->value2;
+            if (Index(self) && Sound(self) >= 0) QueueMeshEffectSound(Sound(self));
+            break;
+        case 0x10: case 0x20: case 0x40:
+            self->patternFlags |= opcode;
+            Pattern(self, 3).angle = CommandAngle(self, command->real0);
+            Pattern(self, 3).speed = command->real1 > -999.0 ? command->real1 : self->speed;
+            SetStageTimer(&self->patterns[3].timer, 0);
+            Pattern(self, 3).duration = command->value2;
+            Pattern(self, 3).limit = command->value3;
+            Pattern(self, 3).count = 0;
+            break;
+        case 0x100:
+            self->patternFlags |= opcode;
+            Pattern(self, 4).speed = command->real0;
+            Pattern(self, 4).limit = command->value2;
+            Pattern(self, 4).duration = 0;
+            Pattern(self, 4).count = command->value3;
+            break;
+        case 0x200:
+            self->countdown004 = command->value2;
+            break;
+        case 0x400:
+            self->outsideGrace = command->value2;
+            IncrementIndex(self);
+            continue;
+        case 0x800:
+            ChangeAppearance(self, command->value2, command->value3, false);
+            break;
+        case 0x1000:
+            self->patternFlags |= opcode;
+            SetStageTimer(&self->patterns[5].timer, command->value2);
+            break;
+        case 0x2000:
+            ClearSceneProjectile(reinterpret_cast<SceneClearProjectileView *>(self));
+            break;
+        case 0x4000:
+            QueueSecondaryActorSound(command->value2, self->position.x);
+            break;
+        case 0x20000:
+            self->patternFlags |= opcode;
+            SetStageTimer(&self->patterns[6].timer, command->value2);
+            break;
+        case 0x40000:
+            self->patternFlags |= opcode;
+            SetStageTimer(&self->patterns[7].timer, command->value2);
+            break;
+        case 0x80000:
+        {
+            SecondaryHostRecord record;
+            memset(&record, 0, sizeof(record));
+            record.speed = command->real0;
+            record.position = self->position;
+            record.speed2 = command->real1;
+            unsigned int packed = command->value2;
+            record.kind = static_cast<short>((packed >> 24) & 0x7f);
+            *reinterpret_cast<unsigned int *>(&record.unknown20c) = packed & 0xff;
+            record.subtype = static_cast<signed char>(packed >> 8);
+            record.count0 = static_cast<short>(command->value3);
+            IncrementIndex(self);
+            record.type = static_cast<unsigned char>(packed >> 16);
+            SecondaryHostPattern *next = command + 1;
+            record.count1 = static_cast<short>(next->value2);
+            record.angle = next->real0;
+            record.angle2 = next->real1;
+            record.flags = next->value3;
+            record.value208 = -1;
+            memcpy(&record.patterns, Commands(self), sizeof(record.patterns));
+            EmitSecondaryHostRecord(&record);
+            IncrementIndex(self);
+            if (!(packed & 0x80000000u)) continue;
+            ClearSceneProjectile(reinterpret_cast<SceneClearProjectileView *>(self));
+            break;
+        }
+        case 0x200000:
+            *reinterpret_cast<int *>(self->unknown48c) = command->value2;
+            IncrementIndex(self);
+            continue;
+        case 0x400000:
+            Index(self) = command->value2;
+            continue;
+        case 0x800000:
+            self->patternFlags |= opcode;
+            Pattern(self, 8).speed = command->real0;
+            Pattern(self, 8).angle = command->real1;
+            self->patterns[8].timer.SetFrame(-1);
+            Pattern(self, 8).duration = command->value2;
+            break;
+        case 0x1000000:
+            ChangeAppearance(self, command->value2, command->value3, true);
+            break;
+        case 0x2000000:
+        {
+            self->patternFlags |= opcode;
+            Pattern(self, 9).vector.x = command->real0;
+            Pattern(self, 9).vector.y = command->real1;
+            if (command->value3 & 0x100)
+            {
+                Pattern(self, 9).vector.x += self->position.x;
+                Pattern(self, 9).vector.y = self->position.y + Pattern(self, 9).vector.y;
+                Pattern(self, 9).vector.z = self->position.z + Pattern(self, 9).vector.z;
+            }
+            Pattern(self, 9).speed = self->speed;
+            Pattern(self, 9).vector.z = 0.0f;
+            Pattern(self, 9).duration = command->value2;
+            Pattern(self, 9).limit = command->value3 & 0xff;
+            SetStageTimer(&self->patterns[9].timer, 0);
+            StageVectorTween *tween = reinterpret_cast<StageVectorTween *>(self->unknown8bc + 4);
+            tween->initial = self->position;
+            tween->target = Pattern(self, 9).vector;
+            tween->control1 = g_AnimationExecutionZero;
+            tween->control2 = g_AnimationExecutionZero;
+            tween->duration = command->value2;
+            tween->mode = command->value3 & 0xff;
+            ResetAnimationVectorTweenTime(tween);
+            break;
+        }
+        case 0x4000000:
+            if (command->real0 >= 990.0)
+                self->angle = AddAngles(AngleToSecondaryPlayer(&self->position),
+                    static_cast<float>(command->real0 - 999.0));
+            else if (command->real0 >= -990.0)
+                self->angle = command->real0;
+            if (command->real1 >= -990.0) self->speed = command->real1;
+            reinterpret_cast<BulletPolarVector *>(&self->velocity)->SetPolar(self->angle, self->speed);
+            break;
+        case 0x8000000:
+            self->patternFlags |= opcode;
+            reinterpret_cast<BulletPolarVector *>(&Pattern(self, 10).vector)->SetPolar(
+                command->real0, command->real1);
+            Pattern(self, 10).vector.z = 0.0f;
+            Pattern(self, 10).angle = command->real0;
+            Pattern(self, 10).speed = command->real1;
+            Pattern(self, 10).duration = command->value2;
+            self->patterns[10].timer.SetFrame(-1);
+            break;
+        case 0x10000000:
+            if (command->value2)
+                self->animation.flags.value = (self->animation.flags.value & ~0x60u) | 0x10;
+            else
+                self->animation.flags.value &= ~0x70u;
+            break;
+        }
+        IncrementIndex(self);
+    }
+}

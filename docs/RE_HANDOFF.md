@@ -9,202 +9,106 @@ Follow [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md) and
 The compiler candidate is VC9 RTM 21022. Preserve established `/GL` owners.
 Use `scripts/repo-python` and direct `scripts/ghidra.py`, without REA.
 Ghidra and compiler jobs stay serialized, at one CPU and nice 10; Ghidra's
-Java heap limit is 768 MiB.
+Java heap limit is 768 MiB. Shared runtime details are in [SHARED_TOOLS](SHARED_TOOLS.md).
 
 Inspect Git status and the current diff, then verify target/toolchain identity
 once on resume. Commit with `gpt-6.1-sol: ` and push meaningful checkpoints.
 Current totals come from [PROGRESS](PROGRESS.md), generated from the ledgers.
 There is no reconstruction job left running at this handoff.
 
-## Current work: complete item update
+## Current work: complete bullet command graph
 
-Maintained source is [ItemUpdate.cpp](../src/ItemUpdate.cpp), with
-[item-update-context.cpp](../probes/item-update-context.cpp). Unit
-`update-item-manager` is a **nonexact frontier**, compiled under
-`/O2 /Ob1 /EHs /GL` into `build/match-linked/ItemUpdate`.
+`BulletCommands.cpp` now implements the complete 0x409700 interpreter.
+Its reviewed owner is **2,796 bytes through 0x40A1EB**: 2,670 code bytes,
+two alignment bytes, three five-entry tables and 64 selector bytes. All fifteen
+apparent external code entries originate in those owned tables. Four CC bytes
+precede the separate 0x40A1F0 emission loop. Do not use Ghidra's default
+2,670-byte extent as the comparison size.
 
-The target at 0x423550 owns **2,544 bytes through 0x423F3F**: 2,478 code
-bytes, two alignment bytes, an eleven-entry table and a five-entry table.
-The next owner is item draw at 0x423F40. Do not crop the tables.
+Canonical `execute-bullet-pattern-commands` is a **nonexact frontier**:
+2,692/2,796 bytes, all 67 fields replayed and 2,541 differing positions.
+The provisional `/O2 /Ob1 /EHsc /GL /GS-` profile matches the target's lack
+of a cookie and its aligned 0x220-byte frame; the default-GS draft adds a
+cookie and uses 0x228 bytes. The original flags and record declaration remain
+unknown. Support contexts override only this new TU with `/GS-`.
 
-The current cold public primary-TU contribution is **2,512/2,544 bytes**.
-All **111 candidate fields** have been replayed against the full target;
-**2,271 byte positions differ**. Both tables remain in the candidate, including
-five identical entries in the second. This is source progress, not exact credit.
+`BulletEmission.cpp` implements the existing `EmitSecondaryHostRecord`
+declaration at 0x40A1F0, using the existing 0x214-byte record layout. Its
+separate frontier is 132/136 bytes with four fields and 133 differing positions.
+TEST-zero/CMP-one handling now agrees; native local storage is eight bytes
+versus the candidate's four. The underlying 0x408F20 spawner is still declared,
+with its five observed stack arguments and RET14.
 
-Evidence:
+`BulletSpriteTransform.cpp` maps the previously uninventoried 0x40B7D0
+callback and is **exact across 59 bytes and two fields**. VM ECX supplies the
+bullet closure; sprite EDX is preserved for negative first entries, otherwise
+type/subtype select `sprites[sprite + 3 * subtype]`. The new callback and the
+affected update callback pass two cold contexts in 43 seconds.
 
-- `.analysis/item-update-sound-order-build-20261201.log`
-- `.analysis/item-update-sound-order-full-replay-20261201.json`
-- `.analysis/item-update-sound-order-semantic-diff-20261201.txt`
-- Full target code/table reviews and layout findings in [ITEM](ITEM.md).
+Current complete update frontiers after adding the real command graph:
 
-The next useful work is to resolve:
+| Owner | Candidate / target bytes | Fields | Differences |
+| --- | ---: | ---: | ---: |
+| BulletUpdateManagerView::Update | 258 / 256 | 6 | 160 |
+| UpdateBulletRecord | 1,026 / 1,019 | 35 | 742 |
 
-1. The linked emitter reset receives the player in EDI rather than native
-   EBX, constraining the item pointer's allocation. Adding its two real VM
-   factories changes both complete owners but does not fix that allocation.
-2. Script binding's ECX script argument versus native EBX. The linked binder
-   is 197/204 bytes and VM execution still uses its private EBX input rather
-   than native's stack argument.
-3. Floating spills and the final `ConvertItemsToDrops` call convention.
+The record now receives EAX and saves EBX, where native receives EBX directly;
+this adds a manager-side move. The interpreter receives EBX where native
+receives ECX and retains the record in EBP. The earlier twelve-pattern context
+had a 256/256 manager with only two differences at offsets 200/202, from
+reversed fraction/scale floating-add operands. Keep that narrower diagnostic
+as an ABI reference, rather than treating it as the current complete graph.
 
-The separate conversion frontier now has a reproducible **308/308-byte**
-owner in `build/match-linked/ItemConversion`, with all eight fields replayed.
-Its manager and four positioned-VM result slots agree; 52 byte differences
-remain only at four drop-spawn register setups. Its real VM/factory/publisher
-supports provide a narrower ABI reference; this does not resolve the updater's
-conversion call. See [ITEM](ITEM.md) for failed boundary/layout trials.
+Next useful work:
 
-The maintained vector bounds reproduce native's twelve-byte bounds spacing
-and floating store/reload order; their slots are still eight bytes higher.
-Output-parameter scaling also restores twelve-byte movement slots, but its
-private combined trial has a 0x54-byte frame versus native 0x5C and keeps the
-extra position-y cache. Simply expanding locals or adding vector operators
-does not close it. See [ITEM](ITEM.md) for recipes and failed trials.
+1. Resolve the interpreter's input/register allocation and appearance-case
+   event-store placement. Native repeats the event store in its switch exits;
+   the source currently stores after the inner switch.
+2. Explain the emitter's eight-byte native local frame through real source
+   structure and its spawner boundary. Do not add unused storage.
+3. Reconstruct the actual 0x408F20 spawner and recover the 0x40B9D0 polar
+   setter's register preservation. Its FSINCOS body remains open to natural C++.
 
-An independent address-returning execution probe restores the VM's stack
-argument and binder's EBX script argument. It leaves the binder at 191/204
-bytes and the updater at 2,492/2,544 with 113 fields; do not adopt it as a fix.
-`/Oy-` and early file-ID capture do not recover the binder's aligned frame.
-Evidence: `.analysis/item-update-executor-address-*` and
-`.analysis/item-script-binding-trials-repaired-20261201.log`.
+Current full comparisons are
+`.analysis/bullet-{commands,emission}-canonical-full-replay-20261201.json` and
+`.analysis/bullet-{manager,record}-commands-full-replay-20261201.json`.
+Cold proof is `.analysis/bullet-commands-affected-cold-20261201.log` and
+`.analysis/transform-bullet-sprite-strict-20261201.json`.
+Target/table reviews, command semantics, source trials and recipes are in
+[BULLET](BULLET.md#complete-command-interpreter-emission-loop-and-exact-sprite-callback).
 
-For a source/probe edit, rebuild this frontier and inspect its complete owner:
+Nearby exact work remains intact: reset162, update callback40, draw150/callback44,
+five viewport/reflection methods, five motion owners totaling 1,185 bytes and
+wall bounce/two wraps totaling 609 bytes. Their complete fields and cold proofs
+are linked in [BULLET](BULLET.md). Four other motion bodies remain complete
+frontiers; velocity tween uses record +0x8C0, and position drift resets its
+timer on every call and clears mask 0xA at expiry.
 
-```bash
-scripts/repo-python scripts/build-match-unit.py --unit update-item-manager
-scripts/repo-python .analysis/item-update-full-field-diagnostic-20261201.py update-item-manager
-```
+## Other substantial frontiers and storage
 
-The second command is a retained private diagnostic, not an acceptance Oracle.
-Instruction-alignment helpers can mask literals and grant no exact credit.
-Acceptance still requires the canonical full owner/field comparison and cold
-proof. Existing exact item lifetime/draw contexts do not include ItemUpdate.cpp;
-adding this separate source did not change their executable inputs.
+[ItemUpdate.cpp](../src/ItemUpdate.cpp) remains 2,512/2,544 bytes, 111 fields
+and 2,271 differences. Its complete target includes both trailing tables.
+The linked emitter reset still takes EDI rather than native EBX; script binding
+uses ECX rather than native EBX and remains 197/204 bytes. An address-returning
+execution probe restores both call conventions but worsens whole-owner codegen.
+Vector bounds/scaling preserve twelve-byte spacing, but frame/spill positions
+and the final conversion call remain open. The separate conversion owner is
+308/308 bytes with 52 differences at four drop-spawn setups. Current evidence
+is `.analysis/item-update-sound-order-*`; see [ITEM](ITEM.md),
+[SECONDARY_EMITTER_RESET](SECONDARY_EMITTER_RESET.md) and
+[RUNTIME_SURFACES](RUNTIME_SURFACES.md) for failed trials and factory proofs.
 
-## Dependency and completed nearby work
-
-Five newly mapped bullet viewport/reflection methods now pass complete strict
-proof: 0x408820/0x408890 at 103 bytes each, 0x40A7F0/0x40A850 at 94 each and
-0x40A8F0 at 64. All 19 fields agree. Only the two new compilation contexts
-were cold-built; no shared source changed. Lazy height calculation and the
-right/bottom equality tests matter. Recipes and scope are in
-[BULLET](BULLET.md#exact-viewport-and-boundary-methods).
-
-The complete 150-byte bullet layer draw and previously uninventoried
-44-byte draw-chain callback are exact too, including all nine fields.
-`BulletDrawing.cpp` uses direct physical fields to avoid a retained EDI VM
-address; the probe exposes the original callback registration boundary.
-Both units pass one cold context. See
-[BULLET](BULLET.md#exact-layer-drawing-and-draw-chain-callback).
-
-Bullet update now has complete source in `BulletManagerUpdate.cpp` and
-`BulletRecordUpdate.cpp`. Reset 0x408270 is exact at 162 bytes/two fields;
-the complete 0x408EC0 update callback is exact at 40 bytes/two fields and
-replaces the bogus 0x408EDE row. Both pass two affected cold contexts.
-The manager frontier is 256/256 bytes with six fields and **two differences**,
-at offsets 200/202: the timer fraction/scale floating-add operands are reversed.
-Sound-record read order and pointer queue traversal restore native record EBX;
-an indexed record loop restores timer EDI and induction setup. With twelve real
-motion/boundary bodies, the record frontier is **1,023/1,019 bytes**, with 35
-fields and 775 differences. All seven affected exact units pass six cold contexts after
-the shared sound change; the item updater retains its measurements above.
-Timer spelling/helper trials leave the same two manager bytes.
-Evidence and recipes are in
-[BULLET](BULLET.md#complete-update-source-and-exact-resetupdate-entry).
-
-`BulletMotionPatterns.cpp` adds nine complete mappings across 2,090 target
-bytes. Repeated relative/absolute/aim turns, homing and position drift are
-**exact across 1,185 bytes and 24 fields**. The five new units plus reset and
-callback pass strict comparison against three affected cold contexts.
-Initial speed, acceleration, angular acceleration and velocity tween remain
-complete frontiers. Position drift always resets its timer and clears mask
-0xA at expiry; velocity tween uses the embedded tween at record +0x8C0.
-See [BULLET](BULLET.md#five-exact-motion-patterns-and-four-complete-frontiers)
-for full evidence, measurements and failed source forms.
-
-`BulletBounceWrap.cpp` now exactly recovers wall bounce and both wraps:
-609 bytes and 21 fields. All three units and the affected update callback
-pass two cold contexts in 57 seconds. Integer reflection state and retaining
-timer/sound handling in each directional branch recover the native layout.
-See [BULLET](BULLET.md#exact-wall-bounce-and-horizontalvertical-wrapping).
-
-Next useful bullet work is the 0x409700 command interpreter, the last declared
-pattern body. Review its trailing tables beyond Ghidra's default code extent
-before defining its complete comparison. Initial speed
-also needs the 0x40B9D0 polar callee's register-preservation information; its
-FSINCOS body remains open to natural C++ reconstruction.
-
-The positioned secondary append factories at 0x455E60/0x455F00 now match
-all 151/167 bytes and 11/14 fields. Moving their implementations onto the file
-receiver recovers the native file/hidden-result stack order; the old free
-APIs forward to the members. Both new units and six existing consumers pass
-eight comparisons in six cold contexts. See
-[SECONDARY_EMITTER_RESET](SECONDARY_EMITTER_RESET.md#file-owned-positioned-factories-recover-the-native-stack-order).
-
-The formerly unmapped `ActivateSecondaryPlayerDrop` at 0x424590 is now exact
-across all 67 bytes and three fields. Reuse trials still leave the larger
-updater nonexact; the local-inline, independent-call, emitter-factory and
-game-state address experiments are recorded in [ITEM](ITEM.md#activation-reuse-and-emitter-dependency-trials).
-`src/ItemActivation.cpp` naturally
-recovers EAX-item and the binder's EBX-script/EDI-file/EAX-VM sequence using
-the existing VM TU and a generic caller. Direct review and strict cold proof
-are linked in [ITEM](ITEM.md#standalone-item-activation). Its narrow-context
-ABI supplies a useful reference while the linked callees remain nonexact.
-
-`SecondaryDialogueClearValue` at 0x41F510 is mapped to its existing definition
-in `SecondaryDialogue.cpp`. Its separate `secondary-dialogue-clear-value`
-frontier is **43/37 bytes**, with no address fields and 22 differing positions.
-Native uses `IDIV` for the final remainder; `/Os` and `/O1` change both divisions
-and give 24 bytes. Reuse this implementation rather than adding a duplicate.
-
-Item draw at 0x423F40 is already exact across 336 bytes and 15 fields. Numeric
-popup constructors, destructor, factory, initialization, singleton deletion,
-update and chain callbacks also have exact units. `ShowSmallScorePopup` at
-0x438440 now matches all 225 bytes and both fields; its negative tail needs a
-live outer do-loop around decimal extraction. Related cold replay passes all
-four runtime units; the updater retains its prior full-comparison measurements.
-Popup draw now calls the actual renderer member at 0x44F880 instead of its
-separate thirteen-byte facade. Its argument sequence matches native, but the
-843/845-byte owner still has an aligned frame and register/UV gaps. All four
-exact runtime units pass the latest affected cold replay. See
-[SMOLL_SCORE](SMOLL_SCORE.md#popup-draw-calls-the-renderer-body-directly).
-Preserve the member lifetime,
-explicit standard `free` contract and relevant `/EHs` profiles. Their evidence
-is in [ITEM](ITEM.md), [SMOLL_SCORE](SMOLL_SCORE.md) and
-[REPLAY_FILE_BROWSER](REPLAY_FILE_BROWSER.md).
-
-The primary prepend positioned pair at 0x455C30/0x455CD0 remains nonexact:
-a private file-member trial aligns all body instructions and argument slots,
-but EBX/ESI entry/exit save placement leaves 54 byte differences per owner.
-Real publisher/reset dependencies and `/EHs` do not change it. Cross-TU
-float/double timer helpers likewise fail to recover binding's aligned frame.
-Recipes and scope are in [SECONDARY_EMITTER_RESET](SECONDARY_EMITTER_RESET.md#primary-prepend-factories-still-need-entry-register-saves)
-and [RUNTIME_SURFACES](RUNTIME_SURFACES.md#remaining-codegen-differences).
-
-Three older claims remain withdrawn: `secondary-actor-instruction-adapter`,
-`draw-fan-animation-vm` and `animation-distance-root`. They are frontier units,
-with no exact match rows.
-
-## Other work and storage
-
-Other substantial frontiers have their own current notes:
+Other substantial frontiers have focused notes:
 [animation VM](ANIMATION_EXECUTION.md), [secondary script](SECONDARY_SCRIPT.md),
 [dialogue](SECONDARY_DIALOGUE.md), [stage script](STAGE_SCRIPT.md),
-[hint](HINT.md) and [front/HUD](FRONT.md). Rebuild an old frontier before
-quoting its measurements. Prioritize complete functions, including substantial
-owners, and their exact byte gaps.
+[hint](HINT.md), [front/HUD](FRONT.md) and [numeric popup](SMOLL_SCORE.md).
+Rebuild an old frontier before quoting its measurements. Three older claims
+remain withdrawn: `secondary-actor-instruction-adapter`, `draw-fan-animation-vm`
+and `animation-distance-root`; they are frontier units with no exact rows.
 
-All configured build families, useful analysis sources/logs, target, toolchain,
-Wine prefix and Ghidra project are retained. Use the current
-`build/match-linked/ItemUpdate` receipt for new incremental trials. Historical
-trial caches retain their original source epochs; older private receipts may
-need rebuilding before reuse.
-Other obsolete experiment binaries were removed; their sources, recipes and
-findings remain. Old full-manifest backups are compressed in a private archive.
-See [ARTIFACTS](ARTIFACTS.md) for the cleanup inventory and extraction command.
-
-Use affected exact replays after executable changes, not the full cohort.
-Documentation cleanup needs diff review; do not run compiler/analyzer jobs or
-refresh historical receipts for prose.
+All useful sources/logs, configured build families, target/toolchain, game Wine
+prefix and Ghidra project are retained. Historical trial receipts retain their
+source epochs and may need rebuilding. Old full-manifest backups are compressed;
+see [ARTIFACTS](ARTIFACTS.md) for extraction. Use affected exact replays, not the
+full cohort. Prose edits need diff review without compiler/analyzer runs or
+historical receipt refreshes.
