@@ -17836,3 +17836,24 @@ symbol = "?BulletPlaneLengthSquared@@YGMPBUCameraVector@@@Z"
 target_address = 0x0040B810
 size = 22
 linkages = []
+
+[units.count-nearby-bullet-weight]
+artifact_kind = "linked-pe"
+source = "src/BulletProximity.cpp"
+inputs = ["src/BulletProximity.hpp"]
+support_sources = ["probes/bullet-proximity-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/BulletProximity"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletProximityProbe@12"
+functions = ["CountNearbyBulletWeight"]
+symbol = "?CountNearbyBulletWeight@@YGHPBUBulletUpdateManagerView@@PBUCameraVector@@M@Z"
+target_address = 0x0040B630
+size = 407
+linkages = [
+  { offset = 34, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x497e60 },
+  { offset = 40, type = "DIR32", symbol = "__real@41000000", target = 0x497fdc },
+  { offset = 46, type = "DIR32", symbol = "__real@41800000", target = 0x497ff0 },
+  { offset = 367, type = "DIR32", symbol = "__real@42000000", target = 0x497ef0 },
+  { offset = 388, type = "DIR32", symbol = "__real@42800000", target = 0x497f8c },
+]

@@ -3117,3 +3117,17 @@ bytes and 2,569 differences. Neither form is adopted. Child emission can
 re-enter the command graph, so post-call index increments must read current
 record memory. Full cold evidence and retained sources are linked in
 [BULLET](BULLET.md#interpreter-input-and-indexed-loop-trials).
+
+## The weighted bullet query preserves corners before mutating their Y values
+
+Japanese TH11's previously unlisted 0x40B630..0x40B7C6 query is exact across
+407 bytes and five constant fields under VC9 RTM `/O2 /Ob1 /EHsc /GL`.
+It scans 2,000 slots, skips state0/3 and scores nearby corners by sprite width.
+The native condition skips only when every float-rounded squared corner
+distance exceeds the squared radius, including equality on the scoring path.
+Preserving two corners before adjusting the original Y coordinates by the full
+height reproduces native float stores and common X-distance squares. Computing
+all four corners after both bounds instead emits 397 bytes. The complete owner
+includes width-dependent tails after its RET4; stopping at that RET would omit
+57 bytes. Target review, failed source forms and the complete cold strict proof
+are linked in [BULLET](BULLET.md#exact-407-byte-weighted-proximity-query).

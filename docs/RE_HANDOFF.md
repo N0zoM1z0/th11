@@ -117,6 +117,15 @@ its input variable; original caller/class/TU and authorship remain unknown.
 Target review and cold proof are linked in
 [BULLET](BULLET.md#exact-unlisted-xy-squared-length-owner).
 
+`BulletProximity.cpp` now maps the previously unlisted weighted query at
+0x40B630..0x40B7C6 exactly: **407 bytes and five fields**. Its complete owner
+includes tails after RET4. Preserved corners followed by in-place Y adjustment
+recover the native float sequence. Only its new two-TU context was cold-built
+(41 seconds); the strict proof is
+`.analysis/count-nearby-bullet-weight-strict-20261201.json`.
+The inclusive radius boundary, sprite weights, source trials and complete
+review are linked in [BULLET](BULLET.md#exact-407-byte-weighted-proximity-query).
+
 ## Other substantial frontiers and storage
 
 [ItemUpdate.cpp](../src/ItemUpdate.cpp) remains 2,512/2,544 bytes, 111 fields

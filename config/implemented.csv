@@ -1100,3 +1100,4 @@ EmitSecondaryHostRecord
 TransformBulletSprite
 SpawnBulletFromRecord
 BulletPlaneLengthSquared
+CountNearbyBulletWeight

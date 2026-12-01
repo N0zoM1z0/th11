@@ -532,3 +532,45 @@ leaves the complete spawner at 2,000/2,004 bytes, 59 fields and 1,549 difference
 It retains the same double-width 2^32 conversion constant and is not adopted.
 Evidence is `.analysis/BulletSpawn-float-division-20261201.cpp` and
 `.analysis/bullet-spawn-float-division-full-replay-20261201.json`.
+
+## Exact 407-byte weighted proximity query
+
+`CountNearbyBulletWeight` in `BulletProximity.cpp` matches the previously
+unlisted **0x40B630..0x40B7C6 owner: 407 bytes, 139 instructions and five
+constant fields** under VC9 RTM `/O2 /Ob1 /EHsc /GL`. Its RET4 at 0x40B78B
+precedes several width-dependent tails; the final backward branch ends the
+owner. There are no calls, owned tables/data or foreign interior entries.
+Nine CC bytes separate the sprite callback at 0x40B7D0. Original caller,
+nominal class and TU remain unknown.
+
+The query scans 2,000 bullet slots and skips state zero or three. It squares
+the float radius, constructs four XY corners and skips only if **all four
+float-rounded squared distances exceed the radius squared**. Equality is
+included; an unordered distance prevents that skip. This is the observed
+corner test, rather than a general circle/rectangle intersection algorithm.
+The VM pointer at record +0x3B4 supplies sprite width at +0x38. Missing sprites
+contribute nothing; widths at most 8/16/32/64 contribute 1/1/4/10, respectively.
+Larger or unordered widths contribute nothing.
+
+Corner construction matters to exact codegen. Preserve the first left and
+right corners, then move the two original Y coordinates by the full height.
+This reproduces the native float stores/reloads and reuse of each X-distance
+square. A first draft initialized/copied whole vectors and used an incorrect
+strict-inside test, producing 479 bytes. Correcting the bound and assigning
+all corners after both bounds produced 397 bytes. Interleaving the preserved
+corners with the original mutations gives the complete 407-byte match.
+The natural free-function boundary becomes native manager ECX, point EDI
+and stack radius through LTCG.
+
+Direct Ghidra review is `.analysis/bullet-proximity-score-review-20261201.txt`;
+independent complete extent/field review is
+`.analysis/bullet-proximity-independent-review-20261201.txt`.
+Private drafts and complete comparisons are
+`.analysis/BulletProximity-{corners,mutating}-20261201.cpp` and
+`.analysis/bullet-proximity-{corners,mutating}-full-replay-20261201.json`.
+Canonical `count-nearby-bullet-weight` cold-built its new two-TU context in
+41 seconds: `.analysis/bullet-proximity-canonical-cold-20261201.log`.
+That log's first comparison stopped before the new reviewed ledger row existed;
+strict comparison of the same cold image passes after adding the row:
+`.analysis/count-nearby-bullet-weight-strict-20261201.json`.
+No existing executable input changed, so there are no affected older contexts.

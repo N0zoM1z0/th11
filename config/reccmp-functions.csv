@@ -1101,3 +1101,4 @@ EmitSecondaryHostRecord,0x0040A1F0,function
 TransformBulletSprite,0x0040B7D0,function
 SpawnBulletFromRecord,0x00408F20,function
 BulletPlaneLengthSquared,0x0040B810,function
+CountNearbyBulletWeight,0x0040B630,function
