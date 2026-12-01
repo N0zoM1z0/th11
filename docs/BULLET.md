@@ -407,6 +407,27 @@ Full callback proof is `.analysis/transform-bullet-sprite-strict-20261201.json`.
 The interpreter and emitter are separate frontier units
 `execute-bullet-pattern-commands` and `emit-secondary-host-record`.
 
+## Interpreter input and indexed-loop trials
+
+A private record-member implementation leaves the complete interpreter at
+2,692/2,796 bytes, with all 67 fields replayed and the same 2,541 differences.
+It still receives the record in EBX. Declaring a natural member alone does not
+recover native ECX input under the current LTCG graph.
+
+A second trial checks the initial bound before a do/while loop, reads opcode
+through the captured index and advances that index on non-recursive paths.
+It emits 2,696 bytes and 2,569 differences across the same 67 fields. It neither
+recovers the native register allocation nor improves the complete owner.
+Neither source form is adopted. Recursive child emission retains fresh memory
+index updates after the call; a cached pre-call index would change behavior.
+
+Retained sources are `.analysis/BulletCommands-{member,indexed-do}-20261201.cpp`.
+Cold contexts, full comparisons and instruction diffs are
+`.analysis/bullet-command-{member,indexed-do}-unit-20261201.json`,
+`.analysis/bullet-command-{member,indexed-do}-full-replay-20261201.json` and
+`.analysis/bullet-command-{member,indexed-do}-semantic-diff-20261201.txt`.
+Build output is `.analysis/bullet-command-input-trials-20261201.log`.
+
 ## Complete 2,004-byte bullet spawner
 
 `BulletSpawn.cpp` reconstructs the complete 0x408F20 owner through 0x4096F3.

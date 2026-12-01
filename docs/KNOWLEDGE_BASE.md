@@ -3106,3 +3106,14 @@ retains the same 2,000-byte contribution, 59 fields, 1,549 differences and
 qword 2^32 conversion constant. That form does not resolve the native dword
 constant. The complete trial is
 `.analysis/bullet-spawn-float-division-full-replay-20261201.json`.
+
+## A member declaration alone leaves the bullet interpreter in EBX
+
+Under the current Japanese TH11 VC9 RTM `/O2 /Ob1 /EHsc /GL /GS-` graph,
+a private record-member implementation of 0x409700 retains the canonical
+2,692-byte contribution, all 67 fields and 2,541 differences. Its input remains
+EBX rather than native ECX. An indexed do/while form instead grows to 2,696
+bytes and 2,569 differences. Neither form is adopted. Child emission can
+re-enter the command graph, so post-call index increments must read current
+record memory. Full cold evidence and retained sources are linked in
+[BULLET](BULLET.md#interpreter-input-and-indexed-loop-trials).

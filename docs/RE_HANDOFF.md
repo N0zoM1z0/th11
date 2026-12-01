@@ -85,6 +85,9 @@ Next useful work:
 1. Resolve the interpreter's input/register allocation. Complete comparison
    shows that VC9 already duplicates the post-switch event store into the
    native appearance-case exits; no source duplication is needed there.
+   A member implementation retains EBX and all canonical measurements; an
+   indexed do/while form grows to 2,696 bytes. Both failed trials are recorded in
+   [BULLET](BULLET.md#interpreter-input-and-indexed-loop-trials).
 2. Explain the emitter's eight-byte native local frame through real source
    structure and its spawner boundary. Do not add unused storage.
 3. Close the spawner's concrete gaps above and recover the 0x40B9D0 polar
