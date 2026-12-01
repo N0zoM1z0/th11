@@ -207,3 +207,8 @@ cold replay passes all 64 units in 39 contexts (1,938 seconds), recorded in
 
 Reproduce the affected scope with
 `scripts/repo-python scripts/replay-exact-units.py --file src/AnimationSpriteBinding.cpp --keep-going`.
+
+Sharing the negative/zero digit-count assignment in source also retains the
+221/225-byte publication frontier and the same misplaced negative block.
+The complete two-field private diagnostic is
+`.analysis/smoll-score-shared-digit-count-full-replay-20261201.json`.

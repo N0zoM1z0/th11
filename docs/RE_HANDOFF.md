@@ -413,7 +413,14 @@ recovers its final argument moves. The complete 389-byte binder stays exact.
 Only `AnimationSpriteBinding.cpp` changes for that interface correction;
 VM-member and stdcall calls forward to the existing file view. Strict proof
 and the related cold replay are linked in [SMOLL_SCORE](SMOLL_SCORE.md).
+
+The complete 336-byte item draw at 0x423F40 is also exact with all 15 fields.
+Its existing file-binding interface recovers the two EDX document loads;
+primary and support profiles stay fixed. Full Ghidra extent review and the
+Item.cpp-only cold proof are linked in [ITEM](ITEM.md).
+
 Publication remains 221/225 bytes with a misplaced negative block; complete
 draw remains 837/845 with register/UV/renderer gaps.
 The item updater still lacks source; its corrected 2,544-byte extent includes
-both jump tables through 0x423F3F. See [ITEM](ITEM.md).
+both jump tables through 0x423F3F. Decompile it directly and build natural
+source privately before changing Item.cpp. See [ITEM](ITEM.md).

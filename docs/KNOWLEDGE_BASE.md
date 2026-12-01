@@ -2810,3 +2810,10 @@ the old VM-member and stdcall APIs are simple forwards. The first private
 file-derived-class trial and the smaller file-view trial both match the
 binder and caller. Strict public evidence and affected cold replay are linked
 in [SMOLL_SCORE](SMOLL_SCORE.md). Original class identity remains unknown.
+
+The item draw loop supplies a second caller check. Keeping its VM-member
+facade calls emits 334/336 bytes: the document root loads into EAX before
+EDX. Calling the existing file-binding interface instead emits the native
+EDX loads and all 336 bytes, with 15 fields, under unchanged primary and
+support profiles. See [ITEM](ITEM.md) for the complete direct Ghidra extent
+review and affected cold proof.

@@ -15,18 +15,28 @@ KNOWLEDGE_BASE, "item.cpp needs /EHs, not /EHsc". The manager constructor is
 inlined into the create function: members first (the vector constructor
 iterator), then `memset`, flag 2 and the global publication.
 
-`ItemManagerDrawCallback` (0x4240D0) is exact too. The draw loop
-`DrawItemManager` (0x423F40, 336 bytes, after the update loop's switch table)
-is a frontier at 334 bytes / 85 of 89 instructions: it loads
-`g_SecondaryActorFiles` into EAX where native uses EDX before computing the
-sprite argument. Item fields used there: position +0x434, state +0x464, type
-+0x46C; the VM's position (+0x3DC), alpha byte (+0x377) and sprite number
-(`marker`, +0x39C). Items above the playfield top (y < 8 after the +16
-offset) are drawn as an arrow at y 24 with alpha `distance / 32 * 255`,
+`ItemManagerDrawCallback` (0x4240D0) is exact too. The complete 336-byte draw
+loop at 0x423F40, immediately after the update owner's tables, is now exact
+with all 15 fields. Calling the existing file-binding interface instead of
+the VM-member facade recovers both native EDX document loads; the earlier
+facade calls emitted 334 bytes. Primary `/EHs /GL` and support profiles are
+unchanged. Item fields used there are position +0x434, state +0x464 and type
++0x46C; the VM uses position +0x3DC, alpha byte +0x377 and sprite marker
++0x39C. Items above the playfield top (y < 8 after the +16 offset) are drawn as an arrow at y 24 with alpha `distance / 32 * 255`,
 written as `static_cast<unsigned char>(static_cast<int>(...))`, which VC9
 compiles to an inline truncating `fistp`. Writing the position through a
 `CameraVector &` and the alpha test as `distance >= 32.0f` were needed for the
 native shape.
+
+Direct Ghidra review decodes all 336 bytes through RET 0x42408F, with one
+callback tail entry at 0x4240E8, no foreign interior reference and no owned
+table. Raw absolute-byte hits inside two OR instructions and adjacent float
+constants are not references. Evidence is
+`.analysis/item-draw-file-binding-span-review-20261201.txt`,
+`.analysis/item-draw-file-binding-extents-20261201.txt` and
+`.analysis/item-draw-file-binding-registration-20261201.log`. Related cold
+proof passes all ten units in two contexts (24 seconds), recorded in
+`.analysis/item-draw-file-binding-affected-cold-20261201.log`.
 
 Context notes: `DrawByMode` needs `AnimationVmRendererOwner.cpp` compiled with
 `/DANIMATION_VM_RENDERER_OWNER_MATCH` (a support profile) and a probe call

@@ -1,4 +1,5 @@
 #include "Item.hpp"
+#include "AnimationSpriteBinding.hpp"
 #include "ChainRegistration.hpp"
 #include "GameInf.hpp"
 #include "AnimationImmediateDrawViews.hpp"
@@ -108,13 +109,13 @@ int __stdcall DrawItemManager(ItemInf *self)
             else
                 *alpha = static_cast<unsigned char>(static_cast<int>(distance / 32.0 * 255.0));
             if (vm->marker != item->type + 0x162)
-                vm->BindAnimationSprite(reinterpret_cast<AnimationDocumentView *>(g_SecondaryActorFiles->file),
-                    item->type + 0x161);
+                BindAnimationSprite(reinterpret_cast<AnimationDocumentView *>(g_SecondaryActorFiles->file),
+                    item->type + 0x161, vm);
         }
         else if (vm->marker != item->type + 0x159)
         {
-            vm->BindAnimationSprite(reinterpret_cast<AnimationDocumentView *>(g_SecondaryActorFiles->file),
-                item->type + 0x158);
+            BindAnimationSprite(reinterpret_cast<AnimationDocumentView *>(g_SecondaryActorFiles->file),
+                item->type + 0x158, vm);
             *alpha = 0xff;
         }
         reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(g_RenderBatch);
