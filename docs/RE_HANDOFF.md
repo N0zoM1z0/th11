@@ -39,8 +39,17 @@ The isolated rounded-tween trial keeps acceleration exact but emits 376/352
 bytes, five fields and 207 differences, with a 0x3C rather than 0x2C frame.
 It retains the extra result copy and is not adopted. Evidence is
 `.analysis/bullet-motion-rounded-tween-velocity-tween-full-replay-20261201.json`.
-Next useful work is the tween's actual aggregate-result/subtraction geometry;
-const-reference and free vector-return forms already failed to remove its copy.
+The next lead is now a real class-valued return: an isolated implementation
+and caller both use a 12-byte vector class, and the complete352-byte caller plus
+all five fields match. Base-copy construction preserves integer copies in the
+callee and restores883 bytes, leaving four mode17 Y/Z operand bytes. Acceleration
+remains exact. The shared interface is unchanged and no new exact credit is
+claimed. Source, full comparisons, failed operand helpers and the scope plan
+(404 exact header consumers /180 families) are linked in
+[BULLET](BULLET.md#a-class-valued-tween-result-reproduces-the-complete-bullet-caller).
+Further compound/class-valued addition trials are in
+`.analysis/bullet-tween-value-addition-trials-20261201.log`; revalidate any live
+job before starting another compiler/Ghidra operation.
 
 ## Current work: complete bullet command graph
 

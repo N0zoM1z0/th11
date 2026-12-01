@@ -3183,3 +3183,17 @@ body and its naturally aligned frame. Scope/declaration changes and GS removal
 did not fix the annotated form. Full target fields, failed forms and cold strict
 proofs are linked in
 [BULLET](BULLET.md#exact-acceleration-through-stored-float-velocity-and-a-rounded-work-result).
+
+## The bullet tween copy depends on the returned vector's C++ value type
+
+Under TH11's VC9 RTM `/O2 /Ob1 /EHsc /GL` context, a real 12-byte vector class
+return plus inline member subtraction reproduces the complete 352-byte bullet
+tween caller and all five fields. A member view over a POD return does not.
+Both actual caller and callee definitions were compiled with the class type.
+Its CameraVector conversion must use the ordinary base copy: float field
+assignments replace native MOVs with x87 copies. Base copying restores the
+callee's 883-byte extent, leaving four mode17 Y/Z add-operand bytes, while
+acceleration remains exact. The interface has not been adopted or credited;
+the remaining callee bytes and shared consumers must be preserved first.
+Complete experiments and scope planning are linked in
+[BULLET](BULLET.md#a-class-valued-tween-result-reproduces-the-complete-bullet-caller).

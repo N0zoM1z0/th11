@@ -726,3 +726,46 @@ The private complete comparisons are
 All five canonical units pass **one cold context in seven seconds**:
 `.analysis/bullet-inline-leaves-canonical-cold-20261201.log`.
 Their individual `<unit>-strict-20261201.json` proofs remain under `.analysis/`.
+
+## A class-valued tween result reproduces the complete bullet caller
+
+An isolated VC9 RTM `/O2 /Ob1 /EHsc /GL` experiment reproduces all **352 bytes
+and five fields of 0x40AC60** when the tween actually returns a 12-byte vector
+value class and subtraction is its inline member operation. The class derives
+from the existing physical CameraVector and has ordinary float-component and
+base-copy constructors. Both the caller and the complete tween implementation
+are compiled with this return type; the original implementation remains a
+separate inspected baseline. The extra returned-POD copy disappears, and the
+native 0x2C-byte aligned frame and saved-register placement follow naturally.
+Acceleration remains 274/274 bytes with zero differences.
+
+A member subtraction view alone leaves the old 370/352-byte caller unchanged;
+with rounded math it leaves 376/352 unchanged too. The return-value class is
+the effective difference. Copying CameraVector fields through float assignments
+in its conversion constructor makes the tween implementation 887/883 bytes,
+with FLD/FSTP replacing native integer copies. Initializing its CameraVector
+base through the ordinary copy constructor restores the full 883-byte extent.
+Only four bytes then differ: +0x166/+0x169/+0x170/+0x173, where mode17's second
+control update commutes the Y/Z add operands. An explicit class copy constructor
+does not change these observations.
+
+This is a diagnostic caller match, not a canonical exact addition. The shared
+return interface remains unchanged until the complete callee and affected
+consumers are preserved. A StageScript.hpp interface edit reaches 404 exact
+units in 180 output families under the current include contracts; the private
+scope plan is `.analysis/bullet-value-interface-affected-plan-20261201.txt`.
+Original nominal class and TU identity remain unknown.
+
+Retained sources are
+`.analysis/BulletMotionPatterns-{member-subtraction,member-rounded-subtraction,value-return,copy-value-return,base-copy-value-return}-20261201.cpp`.
+Complete caller/callee/acceleration reports are
+`.analysis/bullet-tween-base-copy-value-return-{caller,callee,acceleration}-full-replay-20261201.json`.
+Logs are `.analysis/bullet-tween-member-subtraction-trials-20261201.log`,
+`.analysis/bullet-tween-value-return-trials-20261201.log` and
+`.analysis/bullet-tween-base-copy-value-return-trial-20261201.log`.
+Changing addition spelling leaves the same four callee differences; volatile
+operand helpers fix some operand choices but change stack slots and other
+floating operations. Those failed reports use
+`bullet-tween-{ordered-value-return,commuted-value-return,right-read-value-return}-callee`
+prefixes under `.analysis/`. Further compound/class-valued addition trials are
+recorded in `.analysis/bullet-tween-value-addition-trials-20261201.log`.
