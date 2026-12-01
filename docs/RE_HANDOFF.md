@@ -14,9 +14,7 @@ Java heap limit is 768 MiB. Shared runtime details are in [SHARED_TOOLS](SHARED_
 Inspect Git status and the current diff, then verify target/toolchain identity
 once on resume. Commit with `gpt-6.1-sol: ` and push meaningful checkpoints.
 Current totals come from [PROGRESS](PROGRESS.md), generated from the ledgers.
-The private double-aim emitter probe is still running in
-`.analysis/bullet-emission-double-aim-trial-20261201.log`; inspect its existing
-process before restarting. It has not changed maintained source.
+There is no reconstruction job left running at this handoff.
 
 ## Current work: complete bullet command graph
 
@@ -42,7 +40,10 @@ the candidate's four. The underlying spawner now has complete source.
 Record-member form and outer-scope status/counter declarations all retain
 132/136 bytes with four fields and 133 differences. Their private sources and
 comparisons are linked in [BULLET](BULLET.md#exact-unlisted-xy-squared-length-owner);
-do not repeat those forms as a frame fix.
+do not repeat those forms as a frame fix. A double aim local instead emits
+144 bytes with a 16-byte frame, qword storage and an extra float conversion;
+that form is rejected too. The float-division RNG form also retains the
+spawner's 2,000 bytes, 59 fields and 1,549 differences; neither experiment is adopted.
 
 `BulletSpawn.cpp` implements **2,004 owned bytes at 0x408F20..0x4096F3**:
 1,945 code bounding bytes (including six bytes omitted by Ghidra's sparse

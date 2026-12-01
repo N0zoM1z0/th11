@@ -3095,3 +3095,14 @@ member, hoisting the live status variable or hoisting both loop counters leaves
 the same 132-byte contribution and four-byte frame gap. All four fields were
 replayed in each failed form. These trials do not justify changing the shared
 record interface; retained sources and full comparisons are linked in the same note.
+
+A further double-aim local trial emits 144 bytes, a 16-byte local frame,
+qword storage and an extra float conversion. Native uses dword storage and
+an eight-byte frame, so the double local is rejected as an explanation.
+The full comparison is `.analysis/bullet-emission-double-aim-full-replay-20261201.json`.
+
+Likewise, spelling the spawner RNG unit as all-float division by 4294967296.0f
+retains the same 2,000-byte contribution, 59 fields, 1,549 differences and
+qword 2^32 conversion constant. That form does not resolve the native dword
+constant. The complete trial is
+`.analysis/bullet-spawn-float-division-full-replay-20261201.json`.

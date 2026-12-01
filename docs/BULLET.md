@@ -498,3 +498,16 @@ and 133 differences. None is adopted. Sources and full comparisons are
 `.analysis/BulletEmission-{member,outer-status,outer-counters}-20261201.cpp`,
 `.analysis/bullet-emission-member-trial-20261201.*` and
 `.analysis/bullet-emission-scope-trials-20261201.*`.
+
+A double-precision aim local does not explain the frame either:
+it emits 144 bytes with a 16-byte local frame, qword aim storage and another
+float conversion before the spawner call. Native retains dword storage and
+eight local bytes. This failed form is
+`.analysis/BulletEmission-double-aim-20261201.cpp`, with its complete
+`.analysis/bullet-emission-double-aim-full-replay-20261201.json`.
+
+The all-float division form `float(RandomNext32(...)) / 4294967296.0f` also
+leaves the complete spawner at 2,000/2,004 bytes, 59 fields and 1,549 differences.
+It retains the same double-width 2^32 conversion constant and is not adopted.
+Evidence is `.analysis/BulletSpawn-float-division-20261201.cpp` and
+`.analysis/bullet-spawn-float-division-full-replay-20261201.json`.
