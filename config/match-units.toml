@@ -17857,3 +17857,78 @@ linkages = [
   { offset = 367, type = "DIR32", symbol = "__real@42000000", target = 0x497ef0 },
   { offset = 388, type = "DIR32", symbol = "__real@42800000", target = 0x497f8c },
 ]
+
+[units.clear-bullet-vm-blend-mode]
+artifact_kind = "linked-pe"
+source = "src/BulletInlineLeaves.cpp"
+inputs = ["src/BulletInlineLeaves.hpp"]
+support_sources = ["probes/bullet-inline-leaves-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/BulletInlineLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletInlineLeavesProbe@12"
+functions = ["ClearBulletVmBlendMode"]
+symbol = "?ClearBulletVmBlendMode@@YGXPAUAnimationVmView@@@Z"
+target_address = 0x0040B950
+size = 8
+linkages = []
+
+[units.set-bullet-vm-additive-blend]
+artifact_kind = "linked-pe"
+source = "src/BulletInlineLeaves.cpp"
+inputs = ["src/BulletInlineLeaves.hpp"]
+support_sources = ["probes/bullet-inline-leaves-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/BulletInlineLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletInlineLeavesProbe@12"
+functions = ["SetBulletVmAdditiveBlend"]
+symbol = "?SetBulletVmAdditiveBlend@@YGXPAUAnimationVmView@@@Z"
+target_address = 0x0040B960
+size = 19
+linkages = []
+
+[units.signal-bullet-vm-event2]
+artifact_kind = "linked-pe"
+source = "src/BulletInlineLeaves.cpp"
+inputs = ["src/BulletInlineLeaves.hpp"]
+support_sources = ["probes/bullet-inline-leaves-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/BulletInlineLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletInlineLeavesProbe@12"
+functions = ["SignalBulletVmEvent2"]
+symbol = "?SignalBulletVmEvent2@@YGXPAUAnimationVmView@@@Z"
+target_address = 0x0040B980
+size = 13
+linkages = []
+
+[units.subtract-bullet-vector]
+artifact_kind = "linked-pe"
+source = "src/BulletInlineLeaves.cpp"
+inputs = ["src/BulletInlineLeaves.hpp"]
+support_sources = ["probes/bullet-inline-leaves-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/BulletInlineLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletInlineLeavesProbe@12"
+functions = ["SubtractBulletVector"]
+symbol = "?SubtractBulletVector@@YGXPAUCameraVector@@PBU1@@Z"
+target_address = 0x0040B990
+size = 25
+linkages = []
+
+[units.bullet-plane-distance-squared]
+artifact_kind = "linked-pe"
+source = "src/BulletInlineLeaves.cpp"
+inputs = ["src/BulletInlineLeaves.hpp"]
+support_sources = ["probes/bullet-inline-leaves-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/BulletInlineLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletInlineLeavesProbe@12"
+functions = ["BulletPlaneDistanceSquared"]
+symbol = "?BulletPlaneDistanceSquared@@YGMPBUCameraVector@@0@Z"
+target_address = 0x0040B9B0
+size = 27
+linkages = []

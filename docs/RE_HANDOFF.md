@@ -131,6 +131,13 @@ recover the native float sequence. Only its new two-TU context was cold-built
 The inclusive radius boundary, sprite weights, source trials and complete
 review are linked in [BULLET](BULLET.md#exact-407-byte-weighted-proximity-query).
 
+`BulletInlineLeaves.cpp` also maps five previously unlisted VM/vector leaves
+in 0x40B950..0x40B9CA: **92 exact bytes**, no address fields. All five pass
+one new cold context in seven seconds. The void event assignment naturally
+leaves EAX2; keep original return/class/TU identity separate. Complete spans,
+source and proof links are in
+[BULLET](BULLET.md#five-exact-vm-and-vector-leaves-in-the-bullet-neighborhood).
+
 ## Other substantial frontiers and storage
 
 [ItemUpdate.cpp](../src/ItemUpdate.cpp) remains 2,512/2,544 bytes, 111 fields

@@ -604,3 +604,40 @@ That log's first comparison stopped before the new reviewed ledger row existed;
 strict comparison of the same cold image passes after adding the row:
 `.analysis/count-nearby-bullet-weight-strict-20261201.json`.
 No existing executable input changed, so there are no affected older contexts.
+
+## Five exact VM and vector leaves in the bullet neighborhood
+
+Five previously unlisted owners in 0x40B950..0x40B9CA now match complete
+public primary-TU PDB contributions under VC9 RTM `/O2 /Ob1 /EHsc /GL`.
+Their 92 owned bytes exclude the intervening CC separators. Each has one RET,
+no branches/calls, no owned data/address fields and no foreign interior entry.
+
+| Source function | Complete target span | Bytes |
+| --- | --- | ---: |
+| ClearBulletVmBlendMode | 0x40B950..0x40B957 | 8 |
+| SetBulletVmAdditiveBlend | 0x40B960..0x40B972 | 19 |
+| SignalBulletVmEvent2 | 0x40B980..0x40B98C | 13 |
+| SubtractBulletVector | 0x40B990..0x40B9A8 | 25 |
+| BulletPlaneDistanceSquared | 0x40B9B0..0x40B9CA | 27 |
+
+The first two replace VM blend bits4..6 with zero/one, as also seen in the
+interpreter's 0x10000000 command. The renderer uses this field as its blend
+selector; one selects source-alpha/additive destination blending. The event
+leaf writes word2 at VM+0x37C. A plain **void** assignment naturally emits
+`MOV EAX,2` followed by the AX store, so that register value alone does not
+establish an integer return contract. The vector subtraction updates XYZ in
+place; squared distance uses only XY, rounding the completed sum once. No
+original caller, nominal class/TU or game/library authorship was recovered.
+
+Source is `BulletInlineLeaves.cpp`, with a variable-input probe in
+`probes/bullet-inline-leaves-context.cpp`. No existing compilation input was
+modified. Direct Ghidra review covers the complete 123-byte neighborhood,
+including its separators:
+`.analysis/bullet-inline-leaves-review-20261201.txt`.
+Each owner is independently decoded in
+`.analysis/bullet-inline-leaves-independent-review-20261201.txt`.
+The private complete comparisons are
+`.analysis/bullet-inline-{clear-blend,additive-blend,event2,subtract,distance}-full-replay-20261201.json`.
+All five canonical units pass **one cold context in seven seconds**:
+`.analysis/bullet-inline-leaves-canonical-cold-20261201.log`.
+Their individual `<unit>-strict-20261201.json` proofs remain under `.analysis/`.

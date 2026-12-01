@@ -1102,3 +1102,8 @@ TransformBulletSprite,0x0040B7D0,function
 SpawnBulletFromRecord,0x00408F20,function
 BulletPlaneLengthSquared,0x0040B810,function
 CountNearbyBulletWeight,0x0040B630,function
+ClearBulletVmBlendMode,0x0040B950,function
+SetBulletVmAdditiveBlend,0x0040B960,function
+SignalBulletVmEvent2,0x0040B980,function
+SubtractBulletVector,0x0040B990,function
+BulletPlaneDistanceSquared,0x0040B9B0,function

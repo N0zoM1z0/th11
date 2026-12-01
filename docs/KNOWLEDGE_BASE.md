@@ -3143,3 +3143,15 @@ XY reloads. An inline vector-member heading merges the acceleration tail but
 retains the floating-value cache. Keep the maintained source while resolving
 actual vector operations and frame layout. Complete trials and failed forms
 are linked in [BULLET](BULLET.md#motion-expression-trials-retain-the-aligned-frame-gap).
+
+## A void VM event assignment can leave EAX equal to two
+
+Japanese TH11's unlisted 0x40B980..0x40B98C leaf matches a plain void function
+that assigns `vm->event = 2` under VC9 RTM `/O2 /Ob1 /EHsc /GL`. The compiler
+naturally chooses VM ECX and emits `MOV EAX,2` followed by a word store from AX.
+That EAX value does not establish an integer return type. This owner and four
+neighboring VM/vector leaves are exact across 92 complete bytes with no address
+fields. The XY distance helper rounds only the final squared sum; its adjacent
+subtraction helper updates XYZ in place. Original class/TU and authorship remain
+unknown. Full target review and five cold strict proofs are linked in
+[BULLET](BULLET.md#five-exact-vm-and-vector-leaves-in-the-bullet-neighborhood).

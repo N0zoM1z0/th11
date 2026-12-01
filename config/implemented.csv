@@ -1101,3 +1101,8 @@ TransformBulletSprite
 SpawnBulletFromRecord
 BulletPlaneLengthSquared
 CountNearbyBulletWeight
+ClearBulletVmBlendMode
+SetBulletVmAdditiveBlend
+SignalBulletVmEvent2
+SubtractBulletVector
+BulletPlaneDistanceSquared
