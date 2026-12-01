@@ -1612,17 +1612,16 @@ at4021D0 and433F00 are now distinct **3/3-byte cold normal-COFF exact**
 owners with zero fields; each is an identity-only ECX-to-EAX constructor.
 The initializer42F8A0/1557 also has a source-level data-flow correction:
 the second collision extent reads table4A7AB0, not focus table4A7AC0.
-The large initializer and storage constructor remain non-exact;
-see [SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md).
+The large initializer remains nonexact. The storage constructor now matches
+all 272 bytes and ten fields; see [SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md).
 
 
-The TH11 player allocation factory4301B0/152 now has a natural C++
-RAII source whose 0x8D24-byte typed storage restores VC9 exception
-handling: normal COFF150, focused initializer /GL149, and
-initializer+storage lifecycle /GL **152/native152** with five calls
-and two returns. It remains **non-exact** (121 raw byte differences
-and distinct optimized helper ABIs); see
-[SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md).
+The player allocation factory at 0x4301B0 now directly owns a
+`SecondaryPlayerVmOwner`. It remains 150/152 bytes after all seven fields
+replay: its local frame is four bytes versus native eight. Removing the
+old raw-storage wrapper fixes the extra construction unwind state and the
+constructor-return data flow; adding the real initializer does not fix the
+frame. See [player lifetime](SECONDARY_PLAYER_INITIALIZATION.md).
 
 
 The player iterator at 0x4021A0 is now emitted by real C++ member-array
@@ -2497,8 +2496,9 @@ Binding the transition-ID field as a reference preserves its address in ESI
 across creation. Directly testing and updating the six chain fields now
 recovers their memory-test/load pairs: the relocated candidate's 104-byte
 resume region agrees locally with native 0x4200BC..0x420123. The complete
-cold owner remains nonexact at 1,207/1,203 bytes, 336/329 instructions and
-986 differences after all 120 fields replay. No exact credit is added.
+support contribution remains nonexact at 1,207/1,203 bytes and 972
+differences after all 120 fields replay. The older primary context had 986
+differences before the player member-lifetime repair. No exact credit is added.
 
 Both owners contain three transition-overlay calls; their block order
 differs, correcting the old merge hypothesis. A switch adds dispatch tables

@@ -59,7 +59,7 @@ The Windows i386 production build, full runtime and portability are open.
 | Secondary extension parser and trace context | [extension evidence](docs/SECONDARY_EXTENSION.md) |
 | Secondary lifetime, counters and large actor owners | [lifetime evidence](docs/SECONDARY_LIFETIME.md) |
 | Secondary actor state, damage and projectiles | [state](docs/SECONDARY_ACTOR_STATE.md), [damage](docs/SECONDARY_DAMAGE.md), [projectiles](docs/SECONDARY_PROJECTILES.md) |
-| Player controller and emitter reset | [controller](docs/SECONDARY_PLAYER_CONTROLLER.md), [reset](docs/SECONDARY_EMITTER_RESET.md), [pattern callbacks](docs/SECONDARY_PATTERN_CALLBACKS.md) |
+| Player controller, lifetime and emitter reset | [controller](docs/SECONDARY_PLAYER_CONTROLLER.md), [lifetime](docs/SECONDARY_PLAYER_INITIALIZATION.md), [reset](docs/SECONDARY_EMITTER_RESET.md), [pattern callbacks](docs/SECONDARY_PATTERN_CALLBACKS.md) |
 | Streaming factories and lifetime ownership | [factory evidence](docs/MUSIC_FACTORIES.md) |
 | Device setup and buffer recreation | [device evidence](docs/AUDIO_DEVICE.md) |
 | Streaming buffers, decoder state and fades | [streaming evidence](docs/MUSIC_STREAM.md) |

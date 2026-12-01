@@ -4,7 +4,48 @@ The durable reconstruction is tracked in `src/`, `probes/`, `config/`,
 `scripts/` and `docs/`. Resume from [RE_HANDOFF](RE_HANDOFF.md); generated totals
 are in [PROGRESS](PROGRESS.md).
 
-## Retain
+## Current handoff cleanup — 2026-12-02
+
+After the final affected replay passed, 245 inactive build directories
+containing 4,293 files were archived. Every archived file was compared with
+its expanded source before those directories were removed. Selection excluded
+all manifest output families and their ancestors/descendants, plus the four
+paired vector experiments and both current factory-frame experiments.
+
+| Item | Bytes | MiB |
+| --- | ---: | ---: |
+| Expanded files archived | 361,755,610 | 345.00 |
+| Single-threaded xz archive | 10,148,328 | 9.68 |
+| Net reduction | 351,607,282 | 335.32 |
+
+Archive: `.analysis/archives/inactive-builds-handoff-20261202.tar.xz`.
+Its SHA-256 is
+`2f3ff810a24b0b94f1240cc746ed8afa2232a37018727a97ca7ff9191647a916`.
+Private selection and verification records are
+`.analysis/storage-archive-candidates-20261202.tsv`,
+`.analysis/storage-archive-verified-files-20261202.tsv` and
+`.analysis/storage-cleanup-summary-20261202.txt`.
+
+The eight reference/configured probe families from the preceding archive
+remain unpacked. Two newer families also remain available:
+`PlayerFactory-direct-members-20261201` and
+`PlayerFactory-real-initializer-20261201`. All configured exact and frontier
+outputs, analysis sources/reports/logs, earlier archives, target, toolchain,
+Wine prefixes and Ghidra project are retained. No compiler or Ghidra job
+was running during archiving/removal.
+
+Restore only a family needed for the next experiment, from the repository root:
+
+```bash
+tar -tJf .analysis/archives/inactive-builds-handoff-20261202.tar.xz
+tar -xJf .analysis/archives/inactive-builds-handoff-20261202.tar.xz build/probe-ltcg/PlayerStorage-typed-emitter-timer-20261201
+```
+
+After this pass, allocated usage is about 734 MiB for `build/`, 243 MiB for
+`.analysis/` including all archives, 764 MiB for `.tools/` and 14 MiB for
+`ghidra-project/`. These are a cleanup snapshot, not build requirements.
+
+## What must remain available
 
 - `resources/th11.exe`: the pinned original Japanese v1.00a target.
 - `.tools/`, including the configured TH11 Wine prefix and pinned compiler.
@@ -22,7 +63,7 @@ An unconfigured parent can contain a configured exact child. Preserve active
 jobs and the inputs they reuse. A historical path reference alone does not
 make an obsolete generated cache an active model.
 
-## Current handoff cleanup — 2026-12-01
+## Previous archive on 2026-12-01
 
 Archived 181 unconfigured, inactive probe-build directories
 (3,862 files), then removed their loose copies after verifying
@@ -47,7 +88,7 @@ Private inventories are `.analysis/agent-handoff-storage-plan-20261201.json`,
 `.analysis/agent-handoff-archive-files-20261201.json` and
 `.analysis/agent-handoff-storage-summary-20261201.json`.
 
-These `build/probe-ltcg/` families remain unpacked:
+That pass left these `build/probe-ltcg/` families unpacked:
 
 - `AnimationSurfaceCopyTracked`
 - `BulletMotion-base-copy-value-return`
@@ -68,7 +109,7 @@ tar -tzf .analysis/archives/inactive-probe-builds-agent-handoff-20261201.tar.gz
 tar -xzf .analysis/archives/inactive-probe-builds-agent-handoff-20261201.tar.gz build/probe-ltcg/SpellRecordChecksum-output-pairs
 ```
 
-After this pass, measured allocated usage is about 651 MiB for `build/`,
+Immediately after that earlier pass, allocated usage was about 651 MiB for `build/`,
 217 MiB for `.analysis/` (including the archive), 764 MiB for `.tools/` and
 14 MiB for `ghidra-project/`.
 

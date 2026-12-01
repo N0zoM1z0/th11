@@ -1,10 +1,12 @@
 # Runtime game scene cleanup
 
-The complete 1,203-byte target owner at 0x41FE10 remains a frontier. The
-maintained VC9 RTM `/O2 /Ob1 /EHsc /GL` cold body has 1,207 bytes and 336
-instructions versus 329 native instructions. Complete diagnostic replay of
-all 120 address fields finds 986 differing byte positions. Strict ownership
-comparison rejects the size; no exact credit is declared.
+The complete 1,203-byte target owner at 0x41FE10 remains a frontier.
+The latest complete support contribution in the player-lifetime cold family
+has 1,207 bytes and 972 differences after all 120 address fields replay.
+This is support-owner diagnostic evidence; it does not establish a primary
+exact owner. The earlier primary context had 986 differences before the
+player member-lifetime repair. Current report:
+`.analysis/runtime-cleanup-final-player-lifetime-support-full-replay-20261201.json`.
 
 Cleanup saves gameplay statistics, resets the animation scale, clears two
 stage flags and both post-draw callbacks, then handles the next scene.

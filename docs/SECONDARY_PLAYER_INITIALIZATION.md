@@ -1,4 +1,25 @@
-# Secondary player initializer, 0x42F8A0 (1557 bytes)
+# Secondary player initialization and storage lifetime
+
+## Current state
+
+| Native owner | Bytes | Current result |
+| --- | ---: | --- |
+| Player initializer, 0x42F8A0 | 1,557 | Frontier; earlier linked contexts 1,479 or 1,520 bytes |
+| Allocation factory, 0x4301B0 | 152 | Frontier; current 150 bytes, local frame 4 versus native 8 |
+| Storage constructor, 0x42F760 | 272 | Complete linked exact; ten fields |
+| Storage destructor, 0x430010 | 415 | Complete linked exact; 32 fields |
+| Generated vector constructor iterator, 0x4021A0 | 33 | Complete linked exact; no fields |
+| Polar/offset constructors, 0x4021D0 and 0x433F00 | 3 each | Complete normal-COFF exact; no fields |
+
+`SecondaryPlayerStorageLifecycle.hpp/.cpp` expresses the physical owner and
+its member lifetimes. `SecondaryPlayerFactory.cpp` uses direct C++ new/delete;
+the former raw-storage wrapper and handwritten iterator are removed.
+`SecondaryPlayerInitialization.cpp` still owns the large nonexact initializer.
+All results concern the original Japanese TH11 v1.00a and pinned VC9 RTM
+21022. Physical type names and the diagnostic link do not establish original
+class names, TU partition or native product closure.
+
+## Initializer extent and current source
 
 The original Japanese TH11 1.00a initializer occupies the complete
 `0x42F8A0..0x42FEB4` extent: 1557 bytes / **348 decoded
@@ -15,279 +36,24 @@ selection (`pl00.anm` or `pl01.anm`), failure logging, pattern table
 loading/ownership, two 0x24-byte update/draw chain nodes with callbacks,
 VM reset/script binding, four speeds converted to fixed-point units,
 selected character hitbox dimensions, bounding vectors, and three
-controller timers. It reuses the established
-`SecondaryPlayerControllerView` and
-`SecondaryPlayerMovementView` rather than inventing a second full
-controller layout. Unknown external data symbols remain physical
+controller timers. It uses the established physical
+`SecondaryPlayerControllerView` and `SecondaryPlayerMovementView` layouts. Unknown external data symbols remain physical
 observations, not asserted original source names.
 
-Only the relevant owner and direct helper context were compiled:
-the fixed VC9 normal-COFF candidate is **1492 bytes with 40 relocation
+Earlier initializer-only experiments produced a VC9 normal-COFF candidate of **1492 bytes with 40 relocation
 fields**. A local `/GL` link of the owner with its simple caller
 produces **1479 bytes, 13 calls, 2 returns**. Adding six actual
 source dependency TUs (chain registration, animation document, logging,
 pattern dispatch, animation VM and player callbacks) produces a
 **1520-byte** linked owner but changes the call/return count to
-14/3. Both remain **non-exact**; the different register specialization
-and producer TU arrangement are unsolved, and no complete runtime
-behavior is claimed.
+14/3. Both remain **non-exact**, with register specialization and producer
+context still unresolved.
 
 Evidence: `.analysis/pause-next-big-20261111-review.txt`,
 `.analysis/player-initialize-native-linear.txt`,
 `.analysis/player-initialize-main-coff-20261111.json`,
 `.analysis/secondary-player-initialization-linked.log`, and
 `.analysis/secondary-player-init-helpers-linked.log`.
-Next useful work: reconstruct the 152-byte construction caller
-at `0x4301B0` and determine whether it restores native prologue and
-callee-specialized register ownership, without unrelated cold replay.
-
-## Real factory caller, 0x4301B0 (152 bytes)
-
-The reviewed source-visible caller at `0x4301B0..0x430247` has
-**49 instructions, five calls and two plain returns**. It allocates
-0x8D24 bytes, calls the separate constructed-storage owner at
-42F760, invokes the 1557-byte initialization function, and
-destroys/deallocates the player if initialization fails. The
-native exception prologue preserves the unwind state around this
-construction, and it has two known incoming calls.
-
-The maintained implementation in `src/SecondaryPlayerFactory.cpp` now
-constructs a genuine RAII storage object with a 0x8D24-byte physical
-buffer, whose constructor invokes the 272-byte storage constructor
-and whose destructor invokes the 415-byte cleanup routine. This
-preserves C++ exceptional construction/deallocation and naturally
-restores the original VC9 SEH/unwind stack frame, without assembly or
-inert register/byte padding.
-
-The first manual-allocation source compiled to just **67 bytes** and
-linked to **66** in the narrow initializer/factory context; its native
-SEH frame was missing. The RAII source now compiles to **150 bytes**
-with seven relocation fields; a limited /GL link with the initializer
-produces **149 bytes**, still five calls/two returns. A second, scoped
-/GL link including the real constructor/destructor source yields a
-**152-byte** complete PDB contribution, **identical length** to
-native, with the native five-call/two-return shape. It is **not exact**:
-native uses `SUB ESP,8; PUSH ESI` while the linked draft
-uses `PUSH ECX; PUSH ESI; PUSH EDI`; the optimizer also
-specializes helper call registers ESI/EDI, and **121 of 152 raw
-bytes differ**. Only full independently reviewed native field replay
-and zero-byte-difference comparison can confer exact credit.
-
-Alternative natural source trials include a separate placement-new
-raw pointer (156 normal COFF /144 limited linked) and equivalent
-conditional delete forms (150 normal COFF), neither improving the
-native stack lifetime. Source experiment records are in
-`.analysis/player-factory-raii-*` and the scoped PE/MAP/PDB outputs
-in `build/probe-ltcg/SecondaryPlayerInitializationFactory/` and
-`build/probe-ltcg/SecondaryPlayerLifecycleFactory/`. The original
-nominal class, EH table and TU partition are still unknown.
-## Storage constructor and destructor, source-present
-
-The original storage constructor at `42F760..42F86F` has 272 bytes,
-71 instructions, five native calls and one RET4 with EH cleanup.
-Its two embedded 0x434-byte VM objects are initialized through
-`StageEmbeddedVm::StageEmbeddedVm`, an independently exact native
-constructor at `402270`. The native vector-construction iterator
-`4021A0` visits two **seven-element 8-byte-stride arrays** in each of eight emitter
-records; the callback bodies `4021D0` and `433F00` are identity-only
-constructors with no field writes. They now have independently tracked
-cold normal-COFF exact source in `src/SecondaryPlayerEmitterPairConstructors.cpp`:
-both **3/3 bytes**, zero relocations. Their tentative C++ type names
-do not establish original class or translation-unit identity. The remaining work clears the
-flags of 256, eight and 33 records, resets the 0x8D24-byte storage,
-and publishes the singleton. Earlier maintained source only cleared the
-emitter flags and compiled to **255 normal-COFF bytes / 236 linked bytes**,
-with the two original array-construction calls absent. Updated source
-in `src/SecondaryPlayerStorageLifecycle.cpp` now explicitly calls
-`ConstructSecondaryPlayerElementArray` twice per eight-byte-stride
-emitter pair, via ordinary typed C++ placement construction callbacks.
-In a focused VC9 /GL context with the player factory, initializer and
-exact three-byte element constructors, the complete constructor
-produces **278 bytes / five calls / one RET4**, compared with
-native **272 bytes / five calls / one RET4**. Its ordinary COFF
-is now **271 bytes with ten relocation fields** (the earlier
-separate placement-member source produced 287). This is a substantial
-call-graph recovery, but still **non-exact** (different private
-register allocation and EH/loop code generation).
-
-The matched destructor-shaped native owner at
-`430010..4301AE` occupies 415 bytes /103 instructions and makes
-12 physical calls. Maintained source in the same TU reconstructs
-both update/draw chain removals with optional runtime locks, conditional
-animation document disposal or retention, pending pattern ownership
-handoff, and the reverse-order destructors of two embedded VM members.
-Its scoped lock and member destructors now naturally express the native
-C++ EH and object lifetime. The **current normal COFF** is 389 bytes,
-and a focused /GL link with real `StageLifecycle.cpp` code produces
-**400 bytes, 12 calls and one return**, against original
-**415 bytes, 12 calls and one return**. Earlier hand-coded unlock/free
-source compiled to COFF371 and /GL357 with two returns.
-The native ABI and all bytes still do **not** match.
-Neither helper modifies the already exact 286-byte animation-pair reset.
-Evidence: `.analysis/player-storage-lifecycle-review-20261111.txt`,
-`.analysis/player-lifecycle-ConstructSecondaryPlayerStorage-coff-compare.json`,
-`.analysis/player-lifecycle-DestructSecondaryPlayerStorage-coff-compare.json`,
-`.analysis/secondary-player-lifecycle-factory-link.log`.
-
-
-## Collision extent table correction and identity constructors (2026-11-11)
-
-Original native instructions at `0042FAF2` and `0042FB50` both read the
-**same** character-indexed table at `0x004A7AB0`: once to set the pattern
-configuration's diagonal/extent field, then again to compute the second
-collision-bounds half-size. Earlier source instead used the *focus*
-table at `0x004A7AC0` for that second calculation. The maintained
-initializer now uses `g_SecondaryPlayerHalfSizeZ[character]`, the same
-abstract source table used by the first store. This is an actual
-data-flow/behavior correction, **not a code-size match claim**. The
-pinned VC9 normal COFF remains 1492 bytes with 40 fields; full
-1557-byte original exactness is still open and the current unresolved
-symbol names require independent address bindings.
-
-The native generic array iterator at `0x4021A0` receives a count of
-**7**, an 8-byte stride, and callbacks at `0x4021D0` (first array)
-and `0x433F00` (second array). The two callbacks are not separately
-identified as functions by default Ghidra analysis, but the original PE
-contains distinct complete three-byte `MOV EAX, ECX; RET` bodies and
-direct callback-pointer references at `0x42F7ED` / `0x42F801`. The
-out-of-line empty C++ constructors in
-`src/SecondaryPlayerEmitterPairConstructors.cpp` reproduce both
-**3/3 bytes** in independently cold-built, strict VC9 normal-COFF
-Oracle units with no relocations:
-
-- `secondary-player-polar-pair-constructor` (physical `0x4021D0`)
-- `secondary-player-offset-pair-constructor` (physical `0x433F00`)
-
-These exact leaf proofs do not imply that the 272-byte containing
-constructor or 1557-byte initialization main is exact.
-
-
-## Vector-constructor codegen experiment
-
-The native 272-byte storage constructor explicitly calls the
-generic array constructor at `4021A0` twice per emitter, each
-time with count 7, stride 8 and an identity-only callback. A
-genuine C++ placement-new array expression for the two seven-element
-types was compiled as a local experiment. It increased normal COFF
-from 255 to **367 bytes**, but the whole-function /GL optimizer
-eliminated the empty constructors and emitted only **215 bytes** with
-three calls (native: 272 bytes and five calls), even when the
-out-of-line callbacks were marked noinline. This is a codegen
-regression, not evidence that native omitted those calls. The
-maintained constructor's existing physical traversal is retained
-until a realistic compilation context can recover the native
-shared array-constructor helper. Local experiments:
-`.analysis/player-storage-vector-ctor-v1-compare.json`,
-`.analysis/player-storage-vector-variant-linked.log`,
-`.analysis/player-storage-vector-noinline-linked.log`.
-
-
-## Maximum-corner floating operand order (2026-11-11)
-
-The original 1557-byte initializer contains **12 FADD instructions** to
-build maximum corners for four overlapping three-component boxes, each
-loading the extent before adding the position. In the previously
-maintained code, VC9 generally loaded the position first. Reversing
-the four natural `Plus` call argument orders in
-`src/SecondaryPlayerInitialization.cpp` retains all geometry values
-but restores **11 of the 12 native FADD operand sequences**, compared
-with just one matching sequence before the edit. The residual FADD
-is the X component of the final duplicate full maximum; it appears
-subject to the optimizer's common-expression scheduling.
-
-The focused original-toolchain `/GL` link produces the same
-**1479/1557** bytes, **13/13 calls**, **2/2 returns**. Normal COFF
-remains 1492 bytes, and the relocation-masked comparable-byte
-agreement moves 58/1397 -> 60/1397. Alternate natural C++ attempts
-(copy-then-add, a separate final vector, scalar assignments and
-statement reorder) either introduce unnecessary stack copies or
-reduce the FADD ordering match, so were not adopted. They are kept
-only as ignored evidence in `.analysis/player-init-plus-*` and
-`.analysis/player-init-swap-plus-args-linked.log`. The owner remains
-**non-exact**; no broader cold exact cohort was rerun.
-
-
-## Historical array-construction controls (2026-11-11)
-
-The native generic iterator at `0x4021A0..0x4021C0` has been
-independently reviewed via pinned hash-attested Ghidra and a full
-**17-instruction / 33-byte** original PE decode. It is the only helper
-called twice from the 272-byte player storage constructor:
-the array receiver is in ECX, element count in EAX, callback in EBX
-and stride as the single stack argument. It performs a count-minus-one
-signed loop with an indirect callback call and returns via RET4.
-
-The earlier handwritten source used `src/SecondaryPlayerElementIterator.cpp`
-and `src/SecondaryPlayerElementIterator.hpp`; both are now removed. The
-complete member model below generates the exact iterator automatically.
-The ordinary source-level signature is not a fabricated native
-register ABI; it is lowered privately by VC9 /GL as compiler context
-allows. Normal COFF generates **50 bytes**; with a generic dynamic
-caller, a complete PDB-owned linked contribution is **33 bytes**,
-with **29/33 literal bytes matching native**. The four differences
-at offsets 8, 10, 11 and 13 correspond to the count/receiver
-register assignment and the initial `ADD -1` versus native
-`SUB 1`. When the real seven-element caller supplies constant
-count and stride, /GL instead specializes the helper to
-**31 bytes**. It is thus **source-present, not exact**.
-
-The accepted storage-constructor source retains two genuine calls,
-one per array, and all five native call-site occurrences. A
-source-level countdown-loop experiment changes its three loops
-to native-style JNS branches but grows the scoped 278-byte
-contribution to 279 bytes. Replacing the two placement-constructed
-VMs with a **non-inlined** physical aggregate reduced the linked
-contribution to 246 bytes and lost a call; a header-local
-`__forceinline` aggregate constructor instead retains both
-VM constructor calls and the full five-call owner. A native-looking C++ array
-placement-constructor experiment also collapses to a 215-byte
-linked contribution after optimizer dead-code elimination. All
-three alternatives were rejected as the maintained source.
-Scoped artifacts:
-`build/probe-ltcg/PlayerStorageWithIterator/`,
-`.analysis/player-storage-loop-*-linked.log`,
-`.analysis/player-storage-embedded-batch-linked.log` and
-`.analysis/player-array-dual-context.log`.
-
-The two exactly reconstructed three-byte element constructors now
-share `src/SecondaryPlayerEmitterPairConstructors.hpp` with the
-player storage caller, and both canonical cold-compiled units include
-that header in their build receipts. This does **not** change their
-exact machine code.
-
-
-## Historical embedded-VM prefix (2026-11-11)
-
-The player object stores two 0x434-byte embedded VM objects at offsets
-`0x14` and `0x448`. The earlier storage constructor replaced two separate placement-new
-expressions with one physical `SecondaryPlayerEmbeddedVms`
-prefix whose two real C++ member fields have those exact offsets.
-Its short constructor is inlined by the ordinary VC9 optimizer,
-while the two `StageEmbeddedVm` constructor calls remain separately
-observable. This models C++ member lifetime without hardcoded native
-instructions or fake private-register declarations.
-
-That change improves the **normal COFF** body from 287 bytes /
-27 of 232 relocation-masked comparable bytes to **271 bytes /
-46 of 232**, against native 272 bytes. In a focused five-TU
-VC9 `/GL` link, the complete primary PDB contribution remains
-**278 bytes with five calls and one RET4**, versus native
-**272 bytes, five calls and one RET4**; the 33-byte generic
-array iterator still privately specializes to 31 bytes in
-this context. All owner and return inventories were rerun after
-the source edit. It remains **non-exact**, with native control-flow
-and EH/stack allocation differences open.
-
-The non-inlined aggregate experiment previously produced 246 bytes
-with four calls: its C++ aggregate constructor remained a separate
-helper, merging the two embedded VM calls into one parent call.
-The inlined source version is intentionally distinct and supersedes
-that rejected variant. Local evidence:
-`.analysis/player-storage-embedded-forced-inline-coff.json`,
-`.analysis/player-storage-embedded-forced-inline-linked.log`,
-`.analysis/player-storage-inline-aggregate-current-compare.json`,
-and `.analysis/player-storage-inline-aggregate-current-linked.log`.
-
 
 ## Complete player member destructor (2026-12-01)
 
@@ -396,3 +162,44 @@ This remains a frontier; no storage is added to force the frame. Evidence:
 `.analysis/player-factory-real-initializer-full-replay-20261201.json`.
 The current cold family's complete support contribution reproduces the
 same result: `.analysis/player-factory-current-support-full-replay-20261201.json`.
+
+## Initializer data flow and floating operand order
+
+Native instructions at 0x42FAF2 and 0x42FB50 both read the character table
+at 0x4A7AB0. The second read must not use the focus table at 0x4A7AC0.
+The maintained initializer uses `g_SecondaryPlayerHalfSizeZ[character]`
+for both observed uses. Evidence:
+`.analysis/player-initialize-native-linear.txt` and
+`.analysis/player-init-plus-*`.
+
+The twelve native maximum-corner FADD sequences load extent before position.
+Reversing the four natural `Plus` argument orders recovers eleven of them;
+the final duplicate maximum's X component still differs. Copy-then-add,
+scalar stores, extra vector temporaries and statement reordering worsened
+scheduling or added copies. These controls remain in
+`.analysis/player-init-swap-plus-args-linked.log`. This is a local operand
+finding; the complete 1,557-byte initializer remains nonexact.
+
+## Useful historical controls
+
+- Manual allocation omitted the factory's EH frame (66 linked bytes).
+  A raw-storage RAII wrapper recovered EH but introduced a second construction
+  state. Direct ownership now leaves only the frame-size gap described above.
+- A standalone placement-new array experiment lost the empty callback calls
+  under LTCG (215 bytes, three calls). The accepted member arrays retain both
+  calls using the existing normal-COFF pair-constructor support lane.
+- The former inline VM prefix preserved both VM constructor calls but left
+  a 278/272-byte parent. Only the complete member lifetime covers the later
+  array initialization and matches the native unwind states.
+- The manual iterator produced 50 normal-COFF bytes or a private 31-byte
+  specialization. Its replacement is the compiler-generated 33-byte owner.
+  The old source/header files have been removed.
+
+Historical evidence remains in
+`.analysis/player-storage-lifecycle-review-20261111.txt`,
+`.analysis/player-storage-vector-variant-linked.log`,
+`.analysis/player-storage-embedded-forced-inline-linked.log` and
+`.analysis/player-array-dual-context.log`. Historical binary directories may
+need restoration from the [artifact archives](ARTIFACTS.md); sources and
+reports remain directly available in `.analysis/`. Earlier measurements in
+those logs describe their own source versions, not the current result.
