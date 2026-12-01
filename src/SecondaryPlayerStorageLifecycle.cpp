@@ -5,8 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <new>
-#include "SecondaryPlayerEmitterPairConstructors.hpp"
-#include "SecondaryPlayerElementIterator.hpp"
 
 // Original nominal C++ owner unknown. Both globals are physically observed.
 extern SecondaryPlayerControllerView *g_SecondaryPlayerControllerInstance;
@@ -26,20 +24,14 @@ typedef char PlayerSecondVmStorageOffset[
     (offsetof(SecondaryPlayerVmOwner, secondary) +
      offsetof(StageEmbeddedVm, storage400) == 0x848) ? 1 : -1];
 
+typedef char PlayerPatternOffset[(offsetof(SecondaryPlayerVmOwner, patternTime) == 0x930) ? 1 : -1];
+typedef char PlayerRegionsOffset[(offsetof(SecondaryPlayerVmOwner, regions) == 0x96c) ? 1 : -1];
+typedef char PlayerEmittersOffset[(offsetof(SecondaryPlayerVmOwner, emitters) == 0x7570) ? 1 : -1];
+typedef char PlayerDamageRegionsOffset[(offsetof(SecondaryPlayerVmOwner, damageRegions) == 0x7c9c) ? 1 : -1];
+typedef char PlayerStatusOffset[(offsetof(SecondaryPlayerVmOwner, statusTime) == 0x8bb0) ? 1 : -1];
+
 namespace
 {
-// The native storage constructor's two seven-element arrays use real
-// identity-only default constructors. Keep the callback behavior expressed
-// through the C++ type, rather than supplying a fake register shim.
-static void *__fastcall ConstructPolarPair(void *memory)
-{
-    return new (memory) PlayerEmitterPolarPair;
-}
-static void *__fastcall ConstructOffsetPair(void *memory)
-{
-    return new (memory) PlayerEmitterOffsetPair;
-}
-
 // The native destructor conditionally locks separately around each chain
 // unregister call. C++ scoped cleanup also preserves the EH/unwind lifetime.
 struct ScopedPlayerChainLock
@@ -107,46 +99,9 @@ SecondaryPlayerVmOwner::~SecondaryPlayerVmOwner()
     }
 }
 
-// Original 0042F760..0042F86F, 272 bytes. Two StageEmbeddedVm objects
-// live back-to-back at offsets 0x14 and 0x448; their constructor itself
-// has a separate native exact owner (00402270).
-SecondaryPlayerControllerView *__stdcall ConstructSecondaryPlayerStorage(
-    SecondaryPlayerControllerView *owner)
+// 0x42F760..0x42F86F: construct every member before clearing and publishing storage.
+SecondaryPlayerVmOwner::SecondaryPlayerVmOwner()
 {
-    unsigned char *base = reinterpret_cast<unsigned char *>(owner);
-    new (base) SecondaryPlayerVmOwner;
-
-    owner->patternTime.flags &= ~1u;
-    owner->stateTime.flags &= ~1u;
-    owner->auxiliaryTime.flags &= ~1u;
-
-    // The original contains two vector-constructor calls per emitter,
-    // both with count 7 and stride 8. Their linked identity callbacks
-    // have no member writes, but the calls themselves are real work.
-    for (int i = 0; i < 256; ++i)
-    {
-        unsigned int *flag = reinterpret_cast<unsigned int *>(
-            base + 0x97c + i * 0x6c);
-        *flag &= ~1u;
-    }
-    for (int i = 0; i < 8; ++i)
-    {
-        unsigned char *emitter = base + 0x7570 + i * 0xe4;
-        ConstructSecondaryPlayerElementArray(emitter + 0x1c, 8, 7,
-            ConstructPolarPair);
-        ConstructSecondaryPlayerElementArray(emitter + 0x64, 8, 7,
-            ConstructOffsetPair);
-        unsigned int *flag = reinterpret_cast<unsigned int *>(emitter + 0xc8);
-        *flag &= ~1u;
-    }
-    for (int i = 0; i < 33; ++i)
-    {
-        unsigned int *flag = reinterpret_cast<unsigned int *>(
-            base + 0x7cf8 + i * 0x74);
-        *flag &= ~1u;
-    }
-    owner->statusTime.flags &= ~1u;
-    memset(owner, 0, sizeof(*owner));
-    g_SecondaryPlayerControllerInstance = owner;
-    return owner;
+    memset(this, 0, sizeof(*this));
+    g_SecondaryPlayerControllerInstance = reinterpret_cast<SecondaryPlayerControllerView *>(this);
 }

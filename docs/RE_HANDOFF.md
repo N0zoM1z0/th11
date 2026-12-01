@@ -1,27 +1,30 @@
-# TH11 reconstruction handoff — 2026-12-01
+# TH11 reconstruction handoff — 2026-12-02
 
 ## Resume
 
-`DestructSecondaryPlayerStorage` at 0x430010 now matches its complete
-415-byte public primary-TU owner, 103 instructions and all 32 fields.
-`SecondaryPlayerVmOwner` owns the two real VM members; native FuncInfo
-0x49F8F4 confirms their unwind order. Passing the chain manager before the
-null test, retaining the flag-first branch and reloading document slot 7
-after destruction recover the remaining reads/registers. Callers now invoke
-the member directly; the old free adapter is removed. Proof:
-`.analysis/secondary-player-storage-destructor-direct-callers-strict-20261201.json`.
-The new destructor and eight existing exact units pass eight cold contexts:
-`.analysis/player-storage-direct-callers-small-cold-20261201.log` (3 units,
-93 seconds) and `.analysis/player-storage-direct-callers-wide-cold-20261201.log`
-(6 units, 1,493 seconds). Only the affected dependency set was replayed.
-[Player lifetime](SECONDARY_PLAYER_INITIALIZATION.md#complete-player-member-destructor-2026-12-01)
-records the source requirements and useful failed controls.
+The complete player storage lifetime now has three exact public primary-TU
+owners: constructor 0x42F760/272 bytes/10 fields, destructor 0x430010/415
+bytes/32 fields and compiler-generated iterator 0x4021A0/33 bytes/no fields.
+Real VM/timer/array members preserve the native unwind states. The emitter
+timer at +0xB8 removes a cached array pointer and count spill, restoring
+EDI owner/EBP count. C++ pair arrays emit the iterator directly; the manual
+replacement is removed. Factory calls the constructor/destructor members.
 
-Next test the prepared private typed-member constructor in
-`.analysis/player-storage-typed-members-trial-20261201.py`. No compiler or
-Ghidra jobs remain. Its header overlay is consistent across source callers. The current free constructor is 190/272 bytes with eight fields
-and 260 differences; native constructor FuncInfo 0x49F928 keeps both VMs
-live throughout array initialization. No constructor exact credit is added.
+The final constructor/iterator/destructor family passes one cold context
+in 37 seconds: `.analysis/player-storage-final-lifetime-cold-20261201.log`.
+Both debug owners retain their unaffected passes from
+`.analysis/player-storage-complete-members-small-cold-20261201.log`.
+All six affected wide exact units pass five cold contexts in 905 seconds:
+`.analysis/player-storage-final-members-wide-cold-20261201.log`.
+Strict proofs: `.analysis/secondary-player-storage-constructor-strict-20261201.json`,
+`.analysis/secondary-player-element-iterator-strict-20261201.json` and
+`.analysis/secondary-player-storage-destructor-complete-members-strict-20261201.json`.
+[Player lifetime](SECONDARY_PLAYER_INITIALIZATION.md#complete-member-constructor-and-generated-iterator-2026-12-01)
+records the physical layout and useful failed controls. Next inspect the
+factory frame gap: direct ownership is 150/152 bytes, with a four-byte
+local frame versus native eight bytes. The actual initializer does not
+repair it. Then continue the large cleanup owner below. No compiler or
+Ghidra jobs remain.
 
 `DestroyRuntimeGameScene` remains a substantial frontier. Its complete
 support contribution in the destructor's cold family is 1,207/1,203 bytes
@@ -29,7 +32,7 @@ with all 120 fields replayed and 972 differences. The player call now has
 the native stack boundary; transition ordering, positioned-VM hidden result
 layout and other delete receiver copies remain different. The restored
 104-byte resume region is retained. See [scene cleanup](RUNTIME_GAME_CLEANUP.md)
-and `.analysis/runtime-cleanup-after-member-source-support-full-replay-20261201.json`.
+and `.analysis/runtime-cleanup-final-player-lifetime-support-full-replay-20261201.json`.
 
 `InitializeRuntimeGameScene` at 0x41F8F0 now matches all 1,292 bytes,
 343 instructions and 122 fields. Read both statistics-record fields directly;

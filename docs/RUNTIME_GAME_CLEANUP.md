@@ -90,7 +90,7 @@ down from 986 in its previous primary context; the player call now has the
 native push/RET4 boundary. This is a support-owner diagnostic. Its
 positioned-VM creation, transition blocks and other delete receiver copies
 remain different. Evidence:
-`.analysis/runtime-cleanup-after-member-source-support-full-replay-20261201.json`.
+`.analysis/runtime-cleanup-final-player-lifetime-support-full-replay-20261201.json`.
 
 ## Complete target review and private probe inputs
 

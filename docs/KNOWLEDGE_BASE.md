@@ -1625,36 +1625,13 @@ and distinct optimized helper ABIs); see
 [SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md).
 
 
-The complete 33-byte original compiler-style element iterator4021A0
-has reviewed ownership and maintained source in
-`SecondaryPlayerElementIterator.cpp`. It is called twice per
-player emitter in constructor42F760. Generic VC9 /GL gives 33 bytes
-with29/33 identical but with the count/array registers swapped;
-the actual seven-element callsite specializes it to31 bytes,
-so **not exact**. Restoring explicit caller-level helper invocations
-in the 272-byte storage constructor recovers its original five calls,
-one RET4, and a focused linked **278/native272** contribution
-(previously236/three calls). See
-[SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md).
-
-
-The player storage constructor42F760/272 now uses a physical inline
-two-embedded-VM prefix (members at14/448) instead of two unrelated
-placement-new statements. Pinned normal COFF improves
-287/27-of-232 comparable bytes to **271/46-of-232**.
-Scoped /GL remains **278/native272**, with all five native calls
-and one RET4. This is still non-exact; see
-[SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md).
-
-
-The player destructor430010/415 now models two scope-guarded
-chain unregister operations and **automatic reverse C++ destruction**
-of embedded VM members. Their `storage400` fields are precisely
-controller offsets848 and414, matching the native cleanup order.
-In a limited VC9 /GL context including StageLifecycle.cpp the
-owner improves from357/12 calls/2 returns to **400 bytes/
-12 calls/1 return**, versus native415/12/1. It is still non-exact;
-see [SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md).
+The player iterator at 0x4021A0 is now emitted by real C++ member-array
+construction and matches all 33 bytes. Earlier handwritten-loop and inline
+VM-prefix controls recovered call counts but left private register and EH
+layout differences. The complete member constructor and destructor now
+match as well; the emitter's actual timer removes the remaining pointer
+cache and loop-count spill. Current proofs and useful controls are in
+[SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md#complete-member-constructor-and-generated-iterator-2026-12-01).
 
 
 Animation document cleanup4549E0/243 is now **strict cold-linked
@@ -1669,13 +1646,10 @@ complete source/support/tool/PE/MAP/PDB receipts. See
 [ANIMATION_DOCUMENT_DESTROY](ANIMATION_DOCUMENT_DESTROY.md).
 
 
-The player storage destructor430010/415 now directly inlines the
-observable two StageEmbeddedVm `storage400` cleanup operations after
-its configuration free. With exact animation-document/marker callees,
-the scoped /GL parent has all **three native direct free calls**
-and the full **12-call/one-RET** graph, producing435/native415 bytes.
-It remains non-exact; the storage constructor42F760 is unaffected.
-See [SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md).
+An earlier manual player-buffer teardown recovered all three native direct
+free calls but left a 435/415-byte parent. Real member lifetime supersedes
+that control; see
+[SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md#complete-player-member-destructor-2026-12-01).
 
 
 Animation document slot free4549A0/51 now has strict cold-linked
@@ -2544,8 +2518,14 @@ before deallocation. Actual document/marker definitions plus the generic
 document caller preserve their native private register allocation. These
 changes recover all 415 bytes and 32 fields in the public primary-TU owner.
 The old free adapter is removed; all source callers invoke the member.
-The 272-byte constructor still needs the remaining arrays inside the same
-owner lifetime. See
+The 272-byte constructor now also matches all ten fields. Actual timer and
+array members keep the two VM unwind states alive through initialization.
+The emitter timer at +0xB8 removes a cached array pointer and extra count
+spill, restoring native EDI owner/EBP count. Automatic seven-pair array
+construction emits the exact 33-byte public compiler iterator at 0x4021A0;
+the handwritten replacement is removed. The final three-owner family passes
+one canonical cold context, and both debug owners retain their passes.
+The broader affected consumers are replayed separately. See
 [SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md#complete-player-member-destructor-2026-12-01).
 
 ## VM reset's nine explicit duration stores restore the complete 303-byte body

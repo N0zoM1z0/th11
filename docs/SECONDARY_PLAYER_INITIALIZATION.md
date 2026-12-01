@@ -207,7 +207,7 @@ only as ignored evidence in `.analysis/player-init-plus-*` and
 **non-exact**; no broader cold exact cohort was rerun.
 
 
-## Array construction loop ownership and codegen (2026-11-11)
+## Historical array-construction controls (2026-11-11)
 
 The native generic iterator at `0x4021A0..0x4021C0` has been
 independently reviewed via pinned hash-attested Ghidra and a full
@@ -217,8 +217,9 @@ the array receiver is in ECX, element count in EAX, callback in EBX
 and stride as the single stack argument. It performs a count-minus-one
 signed loop with an indirect callback call and returns via RET4.
 
-Source is now in `src/SecondaryPlayerElementIterator.cpp` with a
-shared declaration in `src/SecondaryPlayerElementIterator.hpp`.
+The earlier handwritten source used `src/SecondaryPlayerElementIterator.cpp`
+and `src/SecondaryPlayerElementIterator.hpp`; both are now removed. The
+complete member model below generates the exact iterator automatically.
 The ordinary source-level signature is not a fabricated native
 register ABI; it is lowered privately by VC9 /GL as compiler context
 allows. Normal COFF generates **50 bytes**; with a generic dynamic
@@ -255,12 +256,11 @@ that header in their build receipts. This does **not** change their
 exact machine code.
 
 
-## Inlined physical embedded-VM members (2026-11-11)
+## Historical embedded-VM prefix (2026-11-11)
 
 The player object stores two 0x434-byte embedded VM objects at offsets
-`0x14` and `0x448`. Rather than separately invoking placement-new
-at those two raw addresses, the maintained storage constructor now
-placement-constructs one physical `SecondaryPlayerEmbeddedVms`
+`0x14` and `0x448`. The earlier storage constructor replaced two separate placement-new
+expressions with one physical `SecondaryPlayerEmbeddedVms`
 prefix whose two real C++ member fields have those exact offsets.
 Its short constructor is inlined by the ordinary VC9 optimizer,
 while the two `StageEmbeddedVm` constructor calls remain separately
@@ -327,21 +327,72 @@ Useful evidence: `.analysis/player-storage-unwind-map-20261201.txt`,
 `.analysis/player-storage-member-marker-trials-20261201.log` and
 `.analysis/player-storage-member-order-trial-20261201.log`.
 
-The canonical cold proof is
-`.analysis/secondary-player-storage-destructor-direct-callers-strict-20261201.json`.
-The new destructor and both affected debug-lifecycle owners pass three cold
-contexts in 93 seconds:
-`.analysis/player-storage-direct-callers-small-cold-20261201.log`.
-The six existing wide-context consumers also pass five cold contexts in
-1,493 seconds: `.analysis/player-storage-direct-callers-wide-cold-20261201.log`.
+The current cold proof is
+`.analysis/secondary-player-storage-destructor-complete-members-strict-20261201.json`.
+The final family verification is summarized below.
 
-The 272-byte constructor remains nonexact. Its current free entry ends the
-VM-prefix construction lifetime before initializing the remaining arrays.
-Next model the real timer, emitter and damage-region members so their
-initialization runs inside the same owner lifetime. Native constructor
-FuncInfo 0x49F928 has the same two VM unwind actions. The current complete
-constructor contribution is 190/272 bytes with eight fields and 260 byte
-differences in the destructor's cold family:
-`.analysis/player-storage-constructor-direct-callers-full-replay-20261201.json`.
-See
-`.analysis/player-storage-typed-constructor-next-20261201.txt`.
+## Complete member constructor and generated iterator (2026-12-01)
+
+`SecondaryPlayerVmOwner::SecondaryPlayerVmOwner()` now matches all 272
+bytes at 0x42F760, 71 instructions and ten fields. Its body only clears
+0x8D24 bytes and publishes the singleton. Real member initialization emits
+the preceding VM, timer and array construction, retaining the two VM unwind
+states across all of it. Native FuncInfo 0x49F928 confirms those actions.
+The constructor's owner-named EH-handler address is authenticated at
+0x48A3C9; separate handler-code exactness is not included.
+
+The physical layout contains timers at +0x930/+0x944/+0x958, 256 records
+at +0x96C with stride 0x6C, eight emitters at +0x7570 with stride 0xE4,
+33 damage records at +0x7C9C with stride 0x74 and the final timer at +0x8BB0.
+Each emitter owns two seven-element pair arrays at +0x1C and +0x64 and a
+real `StageTimerView` at +0xB8, whose flags occupy +0xC8.
+
+A scalar flag plus an emitter constructor produced the right 272-byte
+extent but 159 differences. VC9 cached the second array address in EDI,
+kept the owner in EBP and spilled the emitter count to an extra stack slot.
+Using the actual timer member removes that cache and restores native EDI
+owner/EBP count. Modeling the other record timers gives the same complete
+match. Both controls preserve the 415-byte destructor.
+
+The pair arrays automatically emit `??_H@YGXPAXIHP6EPAX0@Z@Z`, the complete
+33-byte iterator at 0x4021A0. It naturally receives base in ECX, count in
+EAX, constructor in EBX and stride on the stack, returning with RET4.
+All 33 bytes agree; there are no address fields. The former handwritten
+iterator and callback wrappers are removed. Factory construction now invokes
+the real member directly. Keep the existing normal-COFF pair constructor
+lane in this family so both callback calls remain present.
+
+The constructor, iterator and destructor pass one canonical cold family
+again after the direct factory ownership change (37 seconds):
+`.analysis/player-storage-final-lifetime-cold-20261201.log`.
+The two debug owners retain their passes from
+`.analysis/player-storage-complete-members-small-cold-20261201.log`;
+that earlier run passed five units in three contexts in 81 seconds.
+The six wide consumers pass five final cold contexts in 905 seconds:
+`.analysis/player-storage-final-members-wide-cold-20261201.log`.
+Strict proofs:
+`.analysis/secondary-player-storage-constructor-strict-20261201.json`,
+`.analysis/secondary-player-element-iterator-strict-20261201.json` and
+`.analysis/secondary-player-storage-destructor-complete-members-strict-20261201.json`.
+Useful failed control and timer comparison:
+`.analysis/player-storage-typed-real-pairs-trial-20261201.log`,
+`.analysis/player-storage-typed-emitter-timer-trial-20261201.log` and
+`.analysis/player-storage-typed-all-timers-trial-20261201.log`.
+
+## Direct factory ownership and remaining frame gap (2026-12-01)
+
+The factory now directly allocates `SecondaryPlayerVmOwner` and deletes it
+when initialization fails. Removing the outer raw-storage wrapper removes
+its extra construction unwind state and restores the native use of the
+constructor's returned EAX. The complete primary-owner diagnostic is
+150/152 bytes with all seven fields replayed and 127 differences. Its
+instruction sequence agrees apart from the four-byte local frame versus
+the native eight-byte frame and the resulting offsets/branch displacements.
+Adding the actual initializer leaves that frame unchanged.
+
+This remains a frontier; no storage is added to force the frame. Evidence:
+`.analysis/player-factory-direct-members-full-replay-20261201.json`,
+`.analysis/player-factory-direct-members-semantic-diff-20261201.txt` and
+`.analysis/player-factory-real-initializer-full-replay-20261201.json`.
+The current cold family's complete support contribution reproduces the
+same result: `.analysis/player-factory-current-support-full-replay-20261201.json`.
