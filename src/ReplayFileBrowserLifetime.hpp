@@ -3,9 +3,8 @@
 #include "AnimationDocument.hpp"
 #include <stddef.h>
 
-// Physical native 0x78C-byte replay file browser owner. The private original
-// class/TU identity is unknown; observed linked callback and blob offsets are
-// preserved, without claiming to understand the intervening UI storage.
+// Legacy physical view of the numeric popup singleton. Its owning VM and
+// slot layout is modeled by NumericPopupStorage in SmollScoreStorage.hpp.
 struct ReplayFileBrowserView
 {
     unsigned int flags;
@@ -21,7 +20,6 @@ typedef char ReplayFileBrowserUpdateOffset[(offsetof(ReplayFileBrowserView, upda
 typedef char ReplayFileBrowserBlobOffset[(offsetof(ReplayFileBrowserView, ownedData) == 0x418) ? 1 : -1];
 
 extern ReplayFileBrowserView *g_ReplayFileBrowser;
-void __stdcall DestroyReplayFileBrowser(ReplayFileBrowserView *self);
 void __cdecl DeleteReplayFileBrowser();
 int __stdcall InitializeReplayFileBrowser(ReplayFileBrowserView *self);
 ReplayFileBrowserView *__cdecl CreateReplayFileBrowser();

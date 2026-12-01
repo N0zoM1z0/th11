@@ -390,25 +390,26 @@ backups in `.analysis/`. Retention rules: [ARTIFACTS](ARTIFACTS.md).
 
 ## Current numeric popup work
 
-The 0x4A8EC0 object previously labeled ReplayFileBrowser is the numeric popup
-manager; source-tag link order supports SmollScoreInf. Its complete 162-byte
-update at 0x438020 and both seven-byte callbacks at 0x438420/0x438430 are now
-exact in `SmollScoreRuntime.cpp`. The independent `SmollScoreStorage.cpp`
-family also adds the complete 58-byte storage constructor at 0x437D00 and
-seven-byte implicit slot constructor at 0x437D40; both are exact. The runtime
-family links the existing real registration and rendering producers; only
-its three exact units need replay.
+The 0x4A8EC0 object is the numeric popup manager; `ReplayFileBrowser*` remains
+a legacy label. `SmollScoreRuntime.cpp` has the exact 162-byte update at
+0x438020 and both seven-byte callbacks at 0x438420/0x438430.
+`SmollScoreStorage.cpp` adds the exact 58-byte constructor at 0x437D00 and
+seven-byte implicit slot constructor at 0x437D40. The constructor is now
+inline in the owning header and the factory creates the real class.
 
-Publication at 0x438440 remains 221/225 bytes: the negative-glyph block is
-before the positive loop rather than after RET. Complete draw at 0x4380D0
-has source; next resolve its player/alpha/digit registers, sprite aliases and
-renderer VM/flags convention. See [SMOLL_SCORE](SMOLL_SCORE.md) for full proof
-and failed trials. Existing lifetime files retain their legacy names.
-The private owning lifetime model now ties EH unwind state zero directly to
-the VM at +0x18. Its factory remains 119/117 bytes (initialization EDI versus
-EAX); `/EHs` gives a 281/273-byte destructor with an extra eight-byte write of -1
-to the EH state before VM cleanup. `/EHsc` drops EH entirely. Resolve that exception
-knowledge gap before promoting the private class model; the class-member
-initialization trial does not fix EDI. Evidence is in [SMOLL_SCORE](SMOLL_SCORE.md).
+The 273-byte `NumericPopupStorage` destructor at 0x437E40 is exact with all
+23 fields. The 28-byte singleton delete now uses its real linked family.
+An explicit standard `free` contract with `/EHs` preserves native VM cleanup.
+Native callers invoke the member directly. The debug-session primary also
+needs `/EHs` and that contract: it retains the popup's EH frame and restores
+the exact 462-byte caller with all 47 fields. Twelve units passed the initial
+thirteen-unit affected replay; the caller and related filename helper pass
+the final two-context repair. See [SMOLL_SCORE](SMOLL_SCORE.md) for both logs.
+
+Initialization/factory remain 224/230 and 119/117 bytes. Native code captures
+the file pointer before VM reset; current source does so afterward. Test that
+real cross-call lifetime before changing interfaces. The linked context keeps a genuine variable-index
+sprite-binding caller. Publication remains 221/225 bytes with a misplaced
+negative block; complete draw remains 837/845 with register/UV/renderer gaps.
 The item updater still lacks source; its corrected 2,544-byte extent includes
 both jump tables through 0x423F3F. See [ITEM](ITEM.md).

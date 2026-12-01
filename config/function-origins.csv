@@ -714,7 +714,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00437D00,authored_game,numeric popup construction,authored,high,smoll-score-storage-20261201-origin
 0x00437D40,unknown,numeric popup construction,indeterminate,unknown,smoll-score-storage-20261201-origin
 0x00437D50,unknown,ReplayFileBrowser,indeterminate,unknown,replay-browser-setup-origin-2026-11-12
-0x00437E40,unknown,ReplayFileBrowser,indeterminate,unknown,replay-file-browser-lifetime-origin-2026-11-12
+0x00437E40,authored_game,numeric popup lifetime,authored,high,numeric-popup-member-destructor-20261201-origin
 0x00437F60,unknown,ReplayFileBrowser,indeterminate,unknown,replay-browser-setup-origin-2026-11-12
 0x00438000,unknown,ReplayFileBrowser,indeterminate,unknown,replay-file-browser-lifetime-origin-2026-11-12
 0x00438020,authored_game,numeric gameplay popups,authored,high,smoll-score-runtime-20261201-origin

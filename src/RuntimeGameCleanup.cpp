@@ -14,7 +14,7 @@
 #include "SecondaryAuxiliaryOwner.hpp"
 #include "SecondarySpellStageOwned.hpp"
 #include "SecondaryReplayState.hpp"
-#include "ReplayFileBrowserLifetime.hpp"
+#include "SmollScoreStorage.hpp"
 #include "SoundQueue.hpp"
 #include <new>
 #include <string.h>
@@ -146,7 +146,7 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
         ReplayFileBrowserView *browser = g_ReplayFileBrowser;
         if (browser)
         {
-            DestroyReplayFileBrowser(browser);
+            reinterpret_cast<NumericPopupStorage *>(browser)->~NumericPopupStorage();
             ::operator delete(browser);
         }
     }

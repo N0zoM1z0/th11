@@ -1,10 +1,13 @@
+// Preserve nonthrowing C allocator cleanup under the native /EHs scope.
+extern "C" __declspec(nothrow) void __cdecl free(void *);
+
 #include "SecondaryDebugSessionLifecycle.hpp"
 #include "SecondaryDebugHudLifetime.hpp"
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryClearing.hpp"
 #include "SecondaryPlayerController.hpp"
 #include "SecondaryPlayerWrapItems.hpp"
-#include "ReplayFileBrowserLifetime.hpp"
+#include "SmollScoreStorage.hpp"
 #include "StageAuxiliary.hpp"
 #include "MainRuntime.hpp"
 #include <new>
@@ -100,7 +103,7 @@ SecondaryEclDebugOwner::~SecondaryEclDebugOwner()
     ReplayFileBrowserView *replay = g_ReplayFileBrowser;
     if (replay)
     {
-        DestroyReplayFileBrowser(replay);
+        reinterpret_cast<NumericPopupStorage *>(replay)->~NumericPopupStorage();
         ::operator delete(replay);
     }
 

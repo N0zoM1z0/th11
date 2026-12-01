@@ -10,7 +10,7 @@
 #include "SecondaryActorState.hpp"
 #include "SecondaryAuxiliaryOwner.hpp"
 #include "SecondarySpellStageOwned.hpp"
-#include "ReplayFileBrowserLifetime.hpp"
+#include "SmollScoreStorage.hpp"
 #include "SoundQueue.hpp"
 
 void __stdcall DestructSecondaryPlayerStorage(SecondaryPlayerControllerView *self);
@@ -34,7 +34,7 @@ extern "C" void __stdcall RuntimeGameCleanupProbe(GameInf *self, void **owners,
     static_cast<ItemInf *>(owners[6])->~ItemInf();
     static_cast<LaserInf *>(owners[7])->~LaserInf();
     DestroyRuntimeHintManager(static_cast<HintInf *>(owners[8]));
-    DestroyReplayFileBrowser(static_cast<ReplayFileBrowserView *>(owners[9]));
+    static_cast<NumericPopupStorage *>(owners[9])->~NumericPopupStorage();
     DestroySecondaryMaster(static_cast<SecondaryMasterView *>(owners[10]));
     PrepareSecondaryMasterDestruction(static_cast<SecondaryMasterView *>(owners[10]));
     DestroySecondaryAuxiliaryOwner(static_cast<SecondaryAuxiliaryOwnerView *>(owners[11]));

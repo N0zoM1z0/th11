@@ -84,46 +84,60 @@ replays use `.analysis/draw-small-score-popups-full-replay-20261201.json` and
 bodies and their exact singleton delete remain under the legacy names in
 [REPLAY_FILE_BROWSER](REPLAY_FILE_BROWSER.md).
 
-## Owning lifetime model and EH cleanup
+## Owning lifetime and EH cleanup
 
 The original destructor's state-zero unwind action is 0x48A2D0. It retrieves
 the owner, adds 0x18 and tail-calls the independently exact VM destructor at
 0x402170. Handler 0x48A2DB uses FuncInfo 0x49F868 and unwind map 0x49F860;
-there is one cleanup state. This directly confirms the embedded VM lifetime.
-Evidence is `.analysis/smoll-score-eh-unwind-review-20261201.txt` and
+there is one cleanup state. Direct evidence is
+`.analysis/smoll-score-eh-unwind-review-20261201.txt` and
 `.analysis/smoll-score-eh-metadata-20261201.txt`.
 
-A private `NumericPopupOwned` model uses a real `StageEmbeddedVm` and thirteen
-slot timers. Its factory removes the manual placement-construction null guard
-and emits 119 bytes against 117. The remaining detour saves EDI, moves the
-owner into EDI for initialization and restores EDI, instead of passing EAX.
-Changing initialization to a class member still chooses EDI and emits
-219/230 bytes; that conversion alone does not solve the convention.
+The owning member destructor now reproduces the complete 273-byte public
+primary-TU contribution in `ReplayFileBrowserLifetime.cpp`. All 23 fields
+replay with zero differences; the EH field authenticates the owner-named
+compiler handler, without claiming its separate code. `free` releases storage
+without throwing C++ exceptions. Making that contract explicit removes the
+extra eight-byte write of -1 seen under `/EHs`, while preserving cleanup for
+the chain calls. The `/EHsc` private model had dropped the frame entirely.
 
-With the support profiles unchanged, `/EHsc` emits a 209-byte destructor
-without the target EH frame. `/EHs` emits 281/273 bytes with the target stack
-receiver and EH frame. Its extra eight-byte
-store sets the EH state to -1 before inline VM cleanup; the target leaves
-state zero armed. It also schedules the zero register earlier. Next establish
-which lifetime or cross-TU exception assumption retains the target frame
-without that final state write.
+The former free-function facade could not inline the EH-bearing destructor,
+even with `__forceinline`; it remained a seven-byte adapter. Maintained native
+callers now invoke `NumericPopupStorage`'s destructor directly. The existing
+28-byte singleton deletion stays exact in the real linked lifetime family,
+with three fields; the old normal-COFF artifacts remain historical evidence.
 
-The owning models remain private in
-`.analysis/SmollScoreLifetime-owned-20261201.cpp` and
-`.analysis/SmollScoreLifetime-method-20261201.cpp`. Their build logs are
-`.analysis/smoll-score-lifetime-owned-ehs-build-20261201.log` and
-`.analysis/smoll-score-lifetime-method-ehs-build-20261201.log`.
-The maintained lifetime sources and exact receipts are unchanged.
+The factory now constructs `NumericPopupStorage` in `SmollScoreStorage.cpp`,
+with its constructor defined inline in `SmollScoreStorage.hpp`. It retains the
+standalone constructor contribution and avoids the manual placement guard.
+Initialization and factory remain nonexact; the source now assigns the real
+VM file field and keeps an independent sprite-index caller. Generic sprite
+arguments recover the index parameter that a constant-C4 context removes,
+but do not alone recover the native owner/file registers.
+
+Exact registration is
+`.analysis/numeric-popup-member-destructor-registration-20261201.log`;
+the direct deletion proof is `.analysis/numeric-popup-delete-member-strict-20261201.json`.
+Related caller replay is
+`.analysis/numeric-popup-member-lifetime-affected-cold-20261201.log`: twelve
+of thirteen units pass there. The remaining debug-session owner initially
+loses one PUSH because its popup callee drops EH and switches to EBX. Keeping
+that primary TU under `/EHs` with the same allocator contract restores the
+full 462-byte caller and all 47 fields; every support profile stays fixed.
+Both it and the related filename helper pass the final two-context repair in
+`.analysis/numeric-popup-session-consumer-repair-cold-20261201.log` (18 seconds).
 
 A separate digit-formatting helper returning the count emits 212/225 bytes
 and changes the count/owner/position registers. Passing the count by reference
 restores the 221-byte frontier but keeps the same negative-block placement.
 Both failed trials are in `.analysis/SmollScoreRuntime-format-*-20261201.cpp`.
+The local sprite-alias helper also remains nonexact at 837/845 bytes; its
+private diagnostic is `.analysis/smoll-score-sprite-alias-diagnostic-20261201.txt`.
 
 ## Standalone constructors are exact
 
 `SmollScoreStorage.cpp` adds the previously unlisted constructor at
-0x437D00. With an ordinary out-of-line constructor definition, VC9 `/Ob1 /EHsc /GL` emits the complete 58-byte public primary-TU contribution. Real
+0x437D00. VC9 `/Ob1 /EHsc /GL` emits the complete 58-byte public primary-TU contribution of the inline constructor. Real
 VM construction and the thirteen slot constructors precede the whole-object
 clear, flag-2 update and singleton publication. All three fields bind the VM
 constructor at 0x402270, `memset` at 0x46A720 and singleton at 0x4A8EC0.
@@ -138,11 +152,27 @@ Both native owners have no observed incoming or foreign interior references,
 no tables and separate INT3 padding. Direct Ghidra and PE extent evidence is
 `.analysis/smoll-score-constructor-gap-review-20261201.txt` and
 `.analysis/smoll-score-constructor-gap-extents-20261201.txt`. Exact registration
-and affected cold replay are `.analysis/smoll-score-storage-registration-20261201.log`
-and `.analysis/smoll-score-storage-cold-20261201.log`; both units pass in
-one context in 23 seconds.
+and initial cold replay are `.analysis/smoll-score-storage-registration-20261201.log`
+and `.analysis/smoll-score-storage-cold-20261201.log`. After moving the
+constructor inline, both units pass again in the affected lifetime replay
+referenced above.
 
 Compiling the real chain-removal support with `/EHs` while keeping the private
 owner under `/EHsc` still emits a 209-byte destructor without EH. That support
 profile alone does not explain the 273-byte target. The private diagnostic is
 `.analysis/smoll-score-lifetime-callee-ehs-diagnostic-20261201.txt`.
+
+The current complete primary frontiers are initialization 224/230 bytes
+(nine fields, 201 differing positions), factory 119/117 (seven fields,
+39 differing positions), and scene cleanup 1201/1203 (120 fields,
+975 differing positions). Full replay files are
+`.analysis/initialize-numeric-popup-full-replay-20261201.json`,
+`.analysis/create-numeric-popup-full-replay-20261201.json` and
+`.analysis/destroy-runtime-game-scene-full-replay-20261201.json`.
+
+Native initialization captures the document into EDI at 0x437E13, before
+`ResetAnimationVm` at 0x437E16. Current source captures it afterward. Moving
+that snapshot before reset is the next focused codegen question: it makes the
+file value live across the reset call and may explain both the EDI allocation
+and the native EAX initialization receiver. Raw evidence is
+`.analysis/numeric-popup-initializer-native-20261201.txt`.

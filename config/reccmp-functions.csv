@@ -218,7 +218,7 @@ DestroyPbgResourceEntry,0x00441C00,function
 DestroyPbgResourceSession,0x004415B0,function
 DestroyPbgWinResourceMemoryFile,0x00442F90,function
 DestroyRendererAnimationVm,0x004558E0,function
-DestroyReplayFileBrowser,0x00437E40,function
+NumericPopupStorage::~NumericPopupStorage,0x00437E40,function
 DestroyReplayRecordStageLink,0x004374D0,function
 DestroySecondaryAuxiliaryOwner,0x0040E190,function
 DestroySecondaryDebugHudSingleton,0x0041B360,function

@@ -1,10 +1,15 @@
 #include "SmollScoreStorage.hpp"
-#include <string.h>
+#include <new>
 
-// 0x437D00: the VM and thirteen slot timers are constructed before the clear.
-NumericPopupStorage::NumericPopupStorage()
+// 0x437F60: initialization failure destroys the complete owning object.
+ReplayFileBrowserView *__cdecl CreateReplayFileBrowser()
 {
-    memset(this, 0, sizeof(*this));
-    flags |= 2;
-    g_ReplayFileBrowser = reinterpret_cast<ReplayFileBrowserView *>(this);
+    NumericPopupStorage *storage = new NumericPopupStorage;
+    ReplayFileBrowserView *self = reinterpret_cast<ReplayFileBrowserView *>(storage);
+    if (InitializeReplayFileBrowser(self))
+    {
+        delete storage;
+        return 0;
+    }
+    return self;
 }

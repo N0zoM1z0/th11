@@ -5,8 +5,7 @@
 #include "AsciiLifecycle.hpp"
 #include <new>
 
-// The native source publishes the two callback addresses 0x438420/0x438430;
-// their complete separate owner functions remain to be established.
+// Address-taken numeric popup callbacks at 0x438420/0x438430.
 int __fastcall ReplayFileBrowserUpdateCallback(ReplayFileBrowserView *self);
 int __fastcall ReplayFileBrowserDrawCallback(ReplayFileBrowserView *self);
 
@@ -42,7 +41,7 @@ __forceinline BrowserChainElement *MakeReplayChain(
 
 // Native 0x437D50..0x437E35 (230-byte original). Register priorities are
 // update 15 and draw 41; the two separately observed callback pointers
-// are associated with the full browser owner, not the leaderboard manager.
+// belong to the numeric popup owner.
 int __stdcall InitializeReplayFileBrowser(ReplayFileBrowserView *self)
 {
     self->animation = g_AsciiManager->animation;
@@ -59,8 +58,8 @@ int __stdcall InitializeReplayFileBrowser(ReplayFileBrowserView *self)
     AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(
         reinterpret_cast<unsigned char *>(self) + 0x18);
     ResetAnimationVm(vm);
-    *reinterpret_cast<AnimationDocumentView **>(
-        reinterpret_cast<unsigned char *>(self) + 0x3c8) = self->animation;
-    BindAnimationSprite(self->animation, 0xc4, vm);
+    AnimationDocumentView *file = self->animation;
+    vm->file = reinterpret_cast<AnimationFileView *>(file);
+    BindAnimationSprite(file, 0xc4, vm);
     return 0;
 }

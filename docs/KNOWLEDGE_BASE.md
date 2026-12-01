@@ -2752,3 +2752,33 @@ all three address fields are exact, without editing shared timer or runtime
 headers. See [SMOLL_SCORE](SMOLL_SCORE.md) for direct target review and cold
 proof. The independent constructor proof leaves factory and destructor gaps
 open.
+
+## The popup destructor's EH scope depends on the allocator contract
+
+The complete 273-byte member destructor at 0x437E40 matches with a real VM
+member, thirteen timer-bearing slots and VC9 `/EHs /GL`. The C allocator's
+`free` release does not throw C++ exceptions. An explicit contract on that
+function removes the extra eight-byte write of -1 to the EH state while the chain calls
+retain the native EH frame. All 23 reviewed fields replay exactly, including
+the compiler's owner-qualified EH-handler address.
+
+A free-function facade stays a seven-byte adapter because VC9 does not inline
+the EH-bearing member destructor, even when forced. Native callers therefore
+use the owning member directly. The global deletion remains 28-byte exact in
+the coupled linked context. The constructor body moves to the owning header
+and the real factory replaces the old manual placement construction. See
+[SMOLL_SCORE](SMOLL_SCORE.md) for the current proof and affected callers.
+
+An independent real `BindAnimationSprite(file, index, vm)` caller must keep
+all arguments variable: a constant-C4-only context specializes away the index.
+Restoring that argument is necessary but leaves the initialization owner/file
+register choice open.
+
+The primary caller's exception profile matters too. In the debug-session
+family, compiling popup support with `/EHs` still leaves its body at 209
+bytes when the primary remains `/EHsc`; the caller becomes 461/462 bytes
+because the callee accepts EBX instead of a stack argument. With `/EHs` and
+the allocator contract on the primary, preserving all support profiles,
+the popup body is 273 bytes and the caller is exactly 462 bytes with all
+47 fields. Both affected contexts pass in
+`.analysis/numeric-popup-session-consumer-repair-cold-20261201.log`.

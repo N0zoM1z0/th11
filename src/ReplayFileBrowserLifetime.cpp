@@ -1,7 +1,10 @@
-#include "ReplayFileBrowserLifetime.hpp"
+// The C allocator release does not throw C++ exceptions. Under /EHs the
+// chain calls still need the VM member's exception cleanup.
+extern "C" __declspec(nothrow) void __cdecl free(void *);
+
+#include "SmollScoreStorage.hpp"
 #include "MainRuntime.hpp"
 #include <new>
-#include <stdlib.h>
 
 namespace
 {
@@ -25,31 +28,22 @@ __forceinline void RemoveReplayBrowserChain(ChainElement *element)
 }
 }
 
-// Original 0x437E40..0x437F50, 273 bytes. The two chain removals use the
-// original independently guarded runtime lock/unlock operations, and the
-// optional owned replay data is freed and cleared after singleton teardown.
-void __stdcall DestroyReplayFileBrowser(ReplayFileBrowserView *self)
+// 0x437E40: the embedded VM finishes cleanup after the two chains and global.
+NumericPopupStorage::~NumericPopupStorage()
 {
-    RemoveReplayBrowserChain(self->update);
-    RemoveReplayBrowserChain(self->draw);
+    RemoveReplayBrowserChain(update);
+    RemoveReplayBrowserChain(draw);
     g_ReplayFileBrowser = 0;
-    if (self->ownedData)
-    {
-        free(self->ownedData);
-        self->ownedData = 0;
-    }
-    else
-        self->ownedData = 0;
 }
 
 // Complete native 0x438000..0x43801B, null-guarded singleton destruction
 // and scalar delete. The dtor owns the global reset, not this leaf.
 void __cdecl DeleteReplayFileBrowser()
 {
-    ReplayFileBrowserView *self = g_ReplayFileBrowser;
+    NumericPopupStorage *self = reinterpret_cast<NumericPopupStorage *>(g_ReplayFileBrowser);
     if (self)
     {
-        DestroyReplayFileBrowser(self);
+        self->~NumericPopupStorage();
         ::operator delete(self);
     }
 }
