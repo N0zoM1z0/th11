@@ -3237,14 +3237,14 @@ up-Y reference also matches. Complete target review, compiler variants and
 affected cold proofs are linked in
 [RENDER_CAMERA](RENDER_CAMERA.md#perspective-camera).
 
-## A const-reference divisor preserves paired IDIV in the spell checksum
+## Caller-owned division pairs close the spell checksum
 
-For TH11's 80-byte record checker, a natural inline quotient/remainder helper
-with a value divisor expands constant divisions into reciprocal multiplication
-under pinned VC9 RTM `/O2 /Ob1 /EHsc /GL`. Passing the divisor by const reference
-instead reproduces native's four IDIVs and final reciprocal divide. The complete
-owner is still 79/80 bytes: one MOV/ADD becomes LEA and the final sum uses a
-different register. Accumulation spelling and mutable pairs leave that gap.
-Standard div is not an intrinsic in this toolchain. Actual-parent source epochs,
-full comparisons and remaining instructions are in
-[SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#paired-division-narrows-the-complete-checksum-to-7980-bytes).
+Japanese TH11's 80-byte record checker at 0x40BB50 is exact under pinned VC9
+RTM `/O2 /Ob1 /EHsc /GL`. A natural inline helper writes quotient and remainder
+into a caller-owned `div_t` and takes its divisor by const reference. Returning
+the pair instead preserves native's four IDIVs but leaves 79 bytes: MOV/ADD
+becomes LEA and the final sum uses another register. Output storage resolves
+both differences. A value divisor produces reciprocal multiplication throughout;
+standard div is not an intrinsic in this toolchain. The complete target,
+actual-parent context, failed forms and cold strict proof are linked in
+[SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#complete-checksum-through-caller-owned-quotientremainder-pairs).

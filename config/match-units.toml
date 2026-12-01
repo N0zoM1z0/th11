@@ -10496,6 +10496,20 @@ target_address = 0x00407680
 size = 159
 linkages = []
 
+[units.check-secondary-spell-record-code]
+artifact_kind = "linked-pe"
+source = "src/SecondarySpellRecordChecksum.cpp"
+inputs = []
+support_sources = ["probes/secondary-spell-record-checksum-context.cpp", "src/SecondarySpellStageTimeSettlement.cpp", "src/FrameClock.cpp"]
+output_dir = "build/match-linked/SecondarySpellRecordChecksum"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SpellRecordSettlementProbe@0"
+functions = ["CheckSecondarySpellRecordCode"]
+symbol = "?CheckSecondarySpellRecordCode@@YGHPBUSecondarySpellStageView@@@Z"
+target_address = 0x0040BB50
+size = 80
+linkages = []
+
 # Large nonexact scene-spell initializer. Its native seven-entry jump
 # table at 40CD44 is separate from the 1777-byte compiled owner.
 [units.secondary-spell-stage-init-frontier]

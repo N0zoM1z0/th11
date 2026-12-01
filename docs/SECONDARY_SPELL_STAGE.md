@@ -223,8 +223,8 @@ rules. The native function receives its physical stage pointer in
 EAX (private VC9 register allocation), has one caller at 40C461
 and contains no external calls or embedded tables. Ghidra reviewed
 the full 80 bytes and their neighbors. A separate pinned VC9
-normal-COFF diagnostic is 102 bytes with no relocations and does
-**not** match; this leaf is not exact.
+normal-COFF diagnostic was 102 bytes with no relocations and did not match.
+The later output-pair form below closes the complete owner under `/GL`.
 
 The shared `SecondarySpellStageView` now identifies the actual
 +8F0 record index, +8F8 final frame count, +8FC/904 double clock
@@ -665,12 +665,12 @@ are retained in these pinned VC9 `/O2 /Ob1 /EHsc /GL` primary-TU experiments:
 | Inline quotient/remainder pair, value divisor | 137 / 80 | Reciprocal multiplication throughout |
 | Same pair, const-reference divisor | 79 / 80 | Native four IDIVs and final reciprocal divide |
 
-The last form differs in `LEA EAX,[EDX+34]` instead of native MOV/ADD, and a
+The returned-pair form differs in `LEA EAX,[EDX+34]` instead of native MOV/ADD, and a
 sum held in ESI instead of EDI. Explicit group accumulation and mutable pair
 objects retain that complete 79-byte result. Both-reference parameters do too.
 Using the helper only for the first pair or explicitly splitting scalar locals
-makes other divisions and registers differ. Production source remains unchanged;
-the missing byte and differing instructions still require a complete match.
+makes other divisions and registers differ. These returned-pair forms were not
+adopted; the output-pair helper below resolves the remaining instructions.
 Best source: `.analysis/SecondarySpellRecordChecksum-divisor-reference-20261201.cpp`;
 full comparison: `.analysis/spell-record-divisor-reference-full-replay-20261201.json`.
 Trial logs use `spell-record-{linked,quotrem,div-reference,group-accumulation}-trials-20261201.log`
@@ -681,3 +681,28 @@ Calling standard `div` is not a shortcut: this VC9 compiler reports C4163 for
 selected libcmt div member is a 14-byte normal-COFF function, not LTCG IR.
 A mixed-profile group-helper experiment also retains a real helper call,
 which the complete field diagnostic rejects.
+
+## Complete checksum through caller-owned quotient/remainder pairs
+
+`CheckSecondarySpellRecordCode` now matches all 80 bytes and 33 instructions
+at 0x40BB50..0x40BB9F. The inline helper writes both signed results into a
+caller-owned `div_t` and retains the const-reference divisor. This reproduces
+the four native IDIVs, MOV/ADD materialization and final EDI sum, whereas
+returning each pair left a 79-byte body with LEA and a different sum register.
+The integer arithmetic and signed remainder rules are unchanged.
+
+The canonical `/O2 /Ob1 /EHsc /GL` context retains the real time-settlement
+caller and frame clock. Its plain C++ pointer parameter naturally arrives in
+EAX; the reviewed parent tests the complete EAX result. The primary public PDB
+contribution spans the full 80 bytes, with zero address fields, no owned data
+and no foreign interior entry. Target review is linked above; the private
+output-pair source and complete comparison are
+`.analysis/SecondarySpellRecordChecksum-output-pairs-20261201.cpp` and
+`.analysis/spell-record-output-pairs-full-replay-20261201.json`.
+
+Strict acceptance is
+`.analysis/check-secondary-spell-record-code-strict-20261201.json`.
+Only the new unit required cold replay: no previous exact context included
+the changed source. The single cold context passed in 10 seconds:
+`.analysis/spell-record-checksum-canonical-cold-20261201.log`.
+Original helper identity and TU partition remain unknown.

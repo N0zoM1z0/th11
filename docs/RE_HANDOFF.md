@@ -30,17 +30,17 @@ Bullet acceleration (274 bytes/six fields) and angular acceleration
 (159 bytes/six fields) also remain exact; their motion-source checkpoint passed
 12 units/four cold contexts in `.analysis/bullet-angular-stored-canonical-cold-20261201.log`.
 
-## Current compiler frontier: spell-record checksum
+## Exact spell-record checksum
 
-The complete 80-byte checker at 0x40BB50 has four signed IDIVs and no address
-fields. A const-reference divisor in a real inline quotient/remainder helper
-narrows its actual-parent `/GL` candidate to 79 bytes. Native MOV/ADD versus LEA
-and EDI versus ESI sum allocation remain. Production source is unchanged.
-Best source/report: `.analysis/SecondarySpellRecordChecksum-divisor-reference-20261201.cpp`
-and `.analysis/spell-record-divisor-reference-full-replay-20261201.json`.
-Accumulation/mutable-pair forms retain the gap; scalar/value-divisor/size-profile
-and standard-div forms are rejected. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#paired-division-narrows-the-complete-checksum-to-7980-bytes).
-Next: resolve those complete-owner instruction and lifetime choices.
+`CheckSecondarySpellRecordCode` at 0x40BB50 now matches the complete 80 bytes,
+33 instructions and zero address fields. A caller-owned quotient/remainder
+pair with a const-reference divisor resolves the returned-pair form's 79-byte
+MOV/ADD and sum-register gap. The real time-settlement/frame-clock context
+is retained. No previous exact unit included the changed source; the single
+cold context passed in 10 seconds:
+`.analysis/spell-record-checksum-canonical-cold-20261201.log`.
+Strict proof: `.analysis/check-secondary-spell-record-code-strict-20261201.json`.
+Details and rejected forms: [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#complete-checksum-through-caller-owned-quotientremainder-pairs).
 
 ## Paired vector-value tween frontier
 
