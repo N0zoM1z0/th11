@@ -121,7 +121,7 @@ the helper angle at0x00497FAC, negative-one float at0x00497F20, far plane at
 0x00497FA8 and field of view at0x00497FA4. Function bindings cover the batch
 submitter, angle helper and the two D3DX thunks.
 
-Two separate cold VC9 RTM families use `/TP /O2 /Ob1 /Gy /MT /Isrc /GL`,
+The initial camera/batch cold VC9 RTM families use `/TP /O2 /Ob1 /Gy /MT /Isrc /GL`,
 each placing the accepted function in its primary source TU. The caller
 context retains independent camera/batch inputs and both paths. Full
 receipt-bound PE/MAP/PDB ownership, exhaustive binding replay and byte equality

@@ -644,3 +644,40 @@ factory, 256-byte registrar, 18-byte scalar deleting destructor
 and 28-byte global destroy. Compiler-generated EH *handler code*
 is still its own unproven function extent, not included in the
 317-byte owner.
+
+## Paired division narrows the complete checksum to 79/80 bytes
+
+A new direct Ghidra review and independent PE decode confirm the entire
+0x40BB50..0x40BB9F owner: 33 instructions, four signed IDIVs, no address fields
+and one caller at 0x40C461. The caller tests all of EAX, as recorded in
+`.analysis/spell-record-checksum-caller-boundary-20261201.txt`. The first divide by
+100 supplies both quotient and remainder; the last divide by 100000 uses the
+compiler's reciprocal multiplication. Evidence is
+`.analysis/spell-record-checksum-{complete-review,independent-extents}-20261201.txt`.
+
+The real `SettleSecondarySpellStageTime` caller and frame-clock implementation
+are retained in these pinned VC9 `/O2 /Ob1 /EHsc /GL` primary-TU experiments:
+
+| Source form | Complete bytes | Division pattern |
+| --- | ---: | --- |
+| Existing scalar arithmetic | 96 / 80 | First /100 uses reciprocal multiplication |
+| Same source with /Os | 70 / 80 | All five divides use IDIV |
+| Inline quotient/remainder pair, value divisor | 137 / 80 | Reciprocal multiplication throughout |
+| Same pair, const-reference divisor | 79 / 80 | Native four IDIVs and final reciprocal divide |
+
+The last form differs in `LEA EAX,[EDX+34]` instead of native MOV/ADD, and a
+sum held in ESI instead of EDI. Explicit group accumulation and mutable pair
+objects retain that complete 79-byte result. Both-reference parameters do too.
+Using the helper only for the first pair or explicitly splitting scalar locals
+makes other divisions and registers differ. Production source remains unchanged;
+the missing byte and differing instructions still require a complete match.
+Best source: `.analysis/SecondarySpellRecordChecksum-divisor-reference-20261201.cpp`;
+full comparison: `.analysis/spell-record-divisor-reference-full-replay-20261201.json`.
+Trial logs use `spell-record-{linked,quotrem,div-reference,group-accumulation}-trials-20261201.log`
+and `spell-record-{split-locals,first-pair-reference}-trial-20261201.log`.
+
+Calling standard `div` is not a shortcut: this VC9 compiler reports C4163 for
+`#pragma intrinsic(div)`, and the candidate retains four external calls. Its
+selected libcmt div member is a 14-byte normal-COFF function, not LTCG IR.
+A mixed-profile group-helper experiment also retains a real helper call,
+which the complete field diagnostic rejects.

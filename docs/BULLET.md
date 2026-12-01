@@ -776,8 +776,9 @@ through an ordinary inline C++ value conversion. The bullet calls the value
 function directly. This still gives a complete 352-byte/five-field caller match,
 274-byte acceleration match, and an 883-byte callee differing only at the same
 four mode 17 operand bytes. Thus retaining the old implementation as a separate
-baseline was not the cause. The private diagnostic removes the native binding
-from the compatibility wrapper; its calls cannot masquerade as the native tween.
+baseline was not the cause. The corrected private diagnostic removes the
+wrapper binding after the final name fallback; the measured bullet caller
+references the actual value kernel.
 Sources and complete reports use the `integrated-value` prefixes under `.analysis/`,
 with log `.analysis/bullet-tween-integrated-value-trial-20261201.log`.
 
@@ -891,3 +892,15 @@ scheduling. Evidence: `.analysis/bullet-tween-return-construction-trials-2026120
 A volatile float aim in the emission loop retains the 132/136-byte frontier;
 `.analysis/bullet-emission-volatile-aim-trial-20261201.{py,log}` rules out that
 qualifier as the explanation for its native eight-byte local frame.
+
+A later resolver audit found that the integrated diagnostic's early wrapper
+exclusion could be undone by its generic function-name fallback. The corrected
+`.analysis/bullet-tween-integrated-no-wrapper-diagnostic-20261201.py` excludes
+it after that fallback and asserts the absence of a wrapper binding. The
+existing cold StageTween family exercises that negative case: its wrapper had
+been rebound. Complete receipt-verified rechecks leave four differences in the
+883-byte callee after replaying its four fields. The 352-byte caller and 274-byte
+acceleration have zero differences after all five and six fields are replayed.
+The caller's field names the actual class-valued kernel. New reports use
+`.analysis/bullet-tween-integrated-no-wrapper-{callee,caller,acceleration}-full-replay-20261201.json`;
+no compilation inputs or canonical exact claims changed.

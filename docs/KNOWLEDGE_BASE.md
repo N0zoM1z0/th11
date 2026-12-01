@@ -3236,3 +3236,15 @@ temporary copies, other instructions or 12 address fields. A corresponding
 up-Y reference also matches. Complete target review, compiler variants and
 affected cold proofs are linked in
 [RENDER_CAMERA](RENDER_CAMERA.md#perspective-camera).
+
+## A const-reference divisor preserves paired IDIV in the spell checksum
+
+For TH11's 80-byte record checker, a natural inline quotient/remainder helper
+with a value divisor expands constant divisions into reciprocal multiplication
+under pinned VC9 RTM `/O2 /Ob1 /EHsc /GL`. Passing the divisor by const reference
+instead reproduces native's four IDIVs and final reciprocal divide. The complete
+owner is still 79/80 bytes: one MOV/ADD becomes LEA and the final sum uses a
+different register. Accumulation spelling and mutable pairs leave that gap.
+Standard div is not an intrinsic in this toolchain. Actual-parent source epochs,
+full comparisons and remaining instructions are in
+[SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#paired-division-narrows-the-complete-checksum-to-7980-bytes).
