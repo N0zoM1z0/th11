@@ -112,10 +112,10 @@ with its constructor defined inline in `SmollScoreStorage.hpp`. It retains the
 standalone constructor contribution and avoids the manual placement guard.
 The factory is now exact across all 117 bytes and seven fields. Source
 captures the document before VM reset, making it live in EDI across that call
-and recovering the initialization receiver in EAX. Initialization remains
-nonexact; the context keeps an independent sprite-index caller. Generic sprite
-arguments recover the index parameter that a constant-C4 context removes,
-but do not alone recover the native owner/file registers.
+and recovering the initialization receiver in EAX. The complete 230-byte
+initializer is also exact after sprite binding becomes a file-owned member.
+The context keeps an independent sprite-index caller so LTCG retains the
+real index parameter.
 
 Exact registration is
 `.analysis/numeric-popup-member-destructor-registration-20261201.log`;
@@ -141,8 +141,8 @@ private diagnostic is `.analysis/smoll-score-sprite-alias-diagnostic-20261201.tx
 `SmollScoreStorage.cpp` adds the previously unlisted constructor at
 0x437D00. VC9 `/Ob1 /EHsc /GL` emits the complete 58-byte public primary-TU
 contribution of the inline constructor. Real VM construction and the thirteen
-slot constructors precede the whole-object clear, flag-2 update and singleton publication. All three fields bind the VM
-constructor at 0x402270, `memset` at 0x46A720 and singleton at 0x4A8EC0.
+slot constructors precede the whole-object clear, flag-2 update and singleton
+publication. All three fields bind the VM constructor at 0x402270, `memset` at 0x46A720 and singleton at 0x4A8EC0.
 
 The same compilation emits the implicit `NumericPopupSlotView` constructor
 as a complete seven-byte primary-TU owner matching 0x437D40. It returns the
@@ -179,14 +179,31 @@ the factory no longer saves EDI around that call and reproduces the entire
 replay passes all eight units in five contexts (415 seconds), recorded in
 `.analysis/numeric-popup-pre-reset-affected-cold-20261201.log`.
 
-Initialization reaches 230 bytes and 77 instructions but still swaps the VM
-and file register moves immediately before sprite binding. The public primary-TU full
-replay has two differing operand bytes, at owner offsets 209/211, after all
-nine fields are replayed. Direct VM member syntax leaves the same order;
-the binding owner's `/Ob1` profile changes the placement of the VM move but
-still differs. These are bounded failed trials, not exact claims. Evidence
-is `.analysis/initialize-numeric-popup-full-replay-20261201.json` and
-the three `.analysis/numeric-popup-*-unit-20261201.json` capture/direct-bind
-profiles. Before changing shared interfaces, test the binder body as well as
-its caller; the remaining ordering may reflect the original receiver or
-parameter order.
+The snapshot alone reached 230 bytes but swapped two operand bytes in the
+final VM/file moves, at offsets 209/211. Direct VM member syntax and binding
+`/Ob1` did not close that gap; the private diagnostic is
+`.analysis/numeric-popup-pre-reset-complete-diagnostic-20261201.json`.
+
+## File-owned sprite binding closes initialization
+
+Moving the existing binding implementation onto `SpriteBindingFileView`
+reproduces both its complete 389-byte body at 0x44AB40 and the initializer's
+complete 230-byte body at 0x437D50. The native final moves are now emitted in
+order: sprite ECX, VM EAX, file EDX. All nine initializer fields and the
+binder's 1/256 coefficient field replay exactly. The earlier VM-owned body
+also matched by itself; the caller distinguishes these source interfaces.
+
+The file view already existed in `AnimationSpriteBinding.cpp`; its layout
+and standard `__fastcall` convention are unchanged. The VM-member and
+stdcall interfaces now forward to the file member. No shared header changed.
+A private file-derived-class trial first established the same paired result;
+using the existing view preserves the smaller source change.
+
+Strict evidence is
+`.analysis/numeric-popup-file-binding-body-strict-20261201.json` and
+`.analysis/numeric-popup-initialization-registration-20261201.log`. Related
+cold replay passes all 64 units in 39 contexts (1,938 seconds), recorded in
+`.analysis/numeric-popup-file-binding-affected-cold-20261201.log`.
+
+Reproduce the affected scope with
+`scripts/repo-python scripts/replay-exact-units.py --file src/AnimationSpriteBinding.cpp --keep-going`.

@@ -326,14 +326,15 @@ exact, while original TU/authorship attribution remains indeterminate.
 the canonical 104-byte exact proof described above. Its EAX encoded-pointer /
 EDX VM / EAX result convention is selected by LTCG. Original TU ownership
 remains indeterminate. `BindAnimationSprite` (0x44AB40) is exact since
-2026-11-28 (`bind-animation-sprite-member`): the owner is the
-`AnimationVmView::BindAnimationSprite` member body, built with the standard
-`/O2 /Ob1 /GL` profile beside `AnimationExecution.cpp`. The older frontier
-declared the stdcall wrapper as its symbol, which LTCG reduces to a 5-byte
-jump thunk, and used a `/Ob2` support profile; it was removed. Native has no
-wrapper: making it an inline forwarder in `AnimationSpriteBinding.hpp`
-would let callers call the body directly, but that header reaches many
-contexts.
+2026-11-28 (`bind-animation-sprite-member`). The current complete owner is
+`SpriteBindingFileView::BindAnimationSprite`, built with the standard
+`/O2 /Ob1 /GL` profile beside `AnimationExecution.cpp`. Moving the body from
+the VM view to the existing file view preserves all 389 bytes and also
+reproduces the complete 230-byte numeric-popup initializer. The former
+VM-owned version matched the binder alone but reversed two operand bytes
+in that caller. Both the VM-member and stdcall interfaces now forward to the
+file member, without changing shared headers. See
+[SMOLL_SCORE](SMOLL_SCORE.md) for the paired comparison and affected replay.
 
 `UpdateStageRealInterpreterAnimationOy` is stale: its receipt records an older
 `src/AnimationTween.cpp` hash (`b527a00b...`) than the current source. Do not

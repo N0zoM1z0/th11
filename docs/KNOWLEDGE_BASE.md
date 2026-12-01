@@ -2790,7 +2790,23 @@ at 0x437E13/0x437E16. Capturing it afterward had kept the owner in EDI and
 made the 119-byte factory save/restore EDI around initialization. The real
 pre-reset snapshot preserves the document across the call, changes the
 initializer receiver to EAX and reproduces all 117 factory bytes and seven
-fields. The initializer reaches its complete 230-byte extent but retains two
-operand-byte differences in the final VM/file moves. Direct member syntax
-and the binder's `/Ob1` profile do not close those moves. See
+fields. That snapshot alone reaches the complete 230-byte initializer but
+retains two operand-byte differences in the final VM/file moves. Direct VM
+member syntax and the binder's `/Ob1` profile do not close those moves. See
 [SMOLL_SCORE](SMOLL_SCORE.md) for field replay and related cold proof.
+
+## Sprite binding's file receiver reproduces its popup caller
+
+For Japanese TH11 v1.00a and VC9 RTM `/GL`, both a VM-owned and a file-owned
+sprite-binding body reproduce all 389 bytes at 0x44AB40. The file receiver
+also reproduces the final sprite/VM/file argument moves of the complete
+230-byte initializer at 0x437D50; the VM receiver leaves two differing
+operand bytes. This makes the caller useful evidence when a callee's exact
+body does not distinguish source interfaces.
+
+`SpriteBindingFileView` already supplies the implementation's read-only file
+layout. Giving that view the binding member keeps the shared headers intact;
+the old VM-member and stdcall APIs are simple forwards. The first private
+file-derived-class trial and the smaller file-view trial both match the
+binder and caller. Strict public evidence and affected cold replay are linked
+in [SMOLL_SCORE](SMOLL_SCORE.md). Original class identity remains unknown.

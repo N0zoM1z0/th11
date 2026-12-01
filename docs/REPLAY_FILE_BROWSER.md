@@ -29,15 +29,15 @@ on initialization failure. The inline constructor still has its separate
 58-byte exact owner at 0x437D00, with the seven-byte implicit slot constructor
 at 0x437D40.
 
-The **117-byte factory** at `0x437F60..0x437FD4` is now exact with all seven
+The **117-byte factory** at `0x437F60..0x437FD4` is exact with all seven
 fields. Capturing the document before VM reset in initialization recovers
 its EAX receiver and removes the factory's EDI detour. The **230-byte
-initialization** at `0x437D50..0x437E35` still differs in two parameter moves. Initialization registers
-priorities 15/41, resets the VM, assigns its animation document and binds sprite C4.
-The linked context keeps a genuine sprite-binding caller with variable file,
-index and VM arguments; otherwise LTCG specializes away the constant index.
-The remaining initialization gap is the ordering of its VM/file register
-moves before sprite binding.
+initialization** at `0x437D50..0x437E35` is now exact with all nine fields.
+It registers priorities 15/41, resets the VM, assigns its animation document
+and binds sprite C4. File-owned sprite binding recovers the final VM/file
+move order while preserving the complete 389-byte binding owner. The linked
+context keeps a genuine sprite-binding caller with variable file, index and
+VM arguments; otherwise LTCG specializes away the constant index.
 
 Current strict evidence is
 `.analysis/numeric-popup-member-destructor-registration-20261201.log` and
@@ -51,3 +51,9 @@ The factory's registration and related replay are
 `.analysis/numeric-popup-factory-registration-20261201.log` and
 `.analysis/numeric-popup-pre-reset-affected-cold-20261201.log`: all eight
 units pass across five contexts in 415 seconds.
+
+Initialization registration is
+`.analysis/numeric-popup-initialization-registration-20261201.log`;
+the shared binding implementation's related replay is
+`.analysis/numeric-popup-file-binding-affected-cold-20261201.log`: all 64
+units in 39 contexts pass in 1,938 seconds.

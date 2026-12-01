@@ -1,7 +1,5 @@
 #include "AnimationSpriteBinding.hpp"
 
-namespace
-{
 // This read-only binding path observes the ready flag as an ordinary int.
 struct SpriteBindingFileView
 {
@@ -11,8 +9,12 @@ struct SpriteBindingFileView
     AnimationSpriteView *sprites;
     unsigned char unknown11c[8];
     int busy;
+
+    int __fastcall BindAnimationSprite(AnimationVmView *vm, int sprite);
 };
 
+namespace
+{
 struct SpriteUv
 {
     float u, v;
@@ -47,14 +49,14 @@ __forceinline void Identity(D3DMATRIX &m)
 }
 }
 
-int __fastcall AnimationVmView::BindAnimationSprite(AnimationDocumentView *file, int sprite)
+int __fastcall SpriteBindingFileView::BindAnimationSprite(AnimationVmView *vm, int sprite)
 {
-    const SpriteBindingFileView *source = reinterpret_cast<const SpriteBindingFileView *>(file);
+    const SpriteBindingFileView *source = this;
     if (!source->data || source->busy)
         return -1;
-    SpriteBindingVmView *self = reinterpret_cast<SpriteBindingVmView *>(this);
+    SpriteBindingVmView *self = reinterpret_cast<SpriteBindingVmView *>(vm);
     self->spriteId = static_cast<short>(sprite);
-    self->file = file;
+    self->file = reinterpret_cast<AnimationDocumentView *>(this);
     self->sprite = &source->sprites[sprite];
     AnimationSpriteView *spriteData = self->sprite;
     self->corners[0].u = self->corners[2].u = self->sprite->u0;
@@ -74,9 +76,14 @@ int __fastcall AnimationVmView::BindAnimationSprite(AnimationDocumentView *file,
 }
 
 
+int __fastcall AnimationVmView::BindAnimationSprite(AnimationDocumentView *file, int sprite)
+{
+    return reinterpret_cast<SpriteBindingFileView *>(file)->BindAnimationSprite(this, sprite);
+}
+
 int __stdcall BindAnimationSprite(AnimationDocumentView *file, int sprite, AnimationVmView *vm)
 {
-    return vm->BindAnimationSprite(file, sprite);
+    return reinterpret_cast<SpriteBindingFileView *>(file)->BindAnimationSprite(vm, sprite);
 }
 
 void __stdcall SetAnimationSpriteUv(AnimationVmView *vm, AnimationSpriteView *sprite)
