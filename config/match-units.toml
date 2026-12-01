@@ -18096,3 +18096,43 @@ linkages = [
   { offset = 314, type = "DIR32", symbol = "?g_StageSpellDifficulty@@3HA", target = 0x004A5728 },
   { offset = 338, type = "REL32", symbol = "?CheckSecondarySpellRecordCode@@YGHPBUSecondarySpellStageView@@@Z", target = 0x0040BB50 },
 ]
+
+# Complete 370-byte spell HUD with real ASCII/VM callees and dynamic renderer inputs.
+[units.draw-secondary-spell-stage]
+artifact_kind = "linked-pe"
+source = "src/SecondarySpellStageDrawing.cpp"
+inputs = []
+support_sources = ["probes/secondary-spell-stage-draw-dynamic-context.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/StageMesh.cpp", "src/AnimationVmRendererOwner.cpp", "src/RenderBatch.cpp"]
+output_dir = "build/match-linked/SecondarySpellStageDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
+entry = "SpellDrawDynamicProbe@16"
+functions = ["DrawSecondarySpellStage"]
+symbol = "?DrawSecondarySpellStage@@YGHPAUSecondarySpellStageView@@@Z"
+target_address = 0x0040C4A0
+size = 370
+linkages = [
+  { offset = 22, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 30, type = "REL32", symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z", target = 0x00451EF0 },
+  { offset = 36, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 47, type = "REL32", symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z", target = 0x00451EF0 },
+  { offset = 59, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 65, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 89, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 136, type = "DIR32", symbol = "__real@43848000", target = 0x0049839C },
+  { offset = 153, type = "DIR32", symbol = "__real@424c0000", target = 0x00498398 },
+  { offset = 158, type = "DIR32", symbol = "??_C@_04FLPIGKBA@?$CF?48d?$AA@", target = 0x00493B8C },
+  { offset = 173, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 184, type = "DIR32", symbol = "__real@438b8000", target = 0x00498394 },
+  { offset = 189, type = "DIR32", symbol = "??_C@_01EPMOAMKG@$?$AA@", target = 0x00493B94 },
+  { offset = 199, type = "DIR32", symbol = "__real@424c0000", target = 0x00498398 },
+  { offset = 214, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 222, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 228, type = "DIR32", symbol = "__real@43b40000", target = 0x00498090 },
+  { offset = 234, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 250, type = "DIR32", symbol = "__real@424c0000", target = 0x00498398 },
+  { offset = 277, type = "DIR32", symbol = "?g_StageSpellRecordData@@3PAEA", target = 0x004A8EBC },
+  { offset = 305, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 311, type = "DIR32", symbol = "??_C@_09NOGLGKBN@?$CF?42d?1?$CF?42d?$AA@", target = 0x00493B98 },
+  { offset = 320, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 325, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+]

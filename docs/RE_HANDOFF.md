@@ -2,9 +2,9 @@
 
 ## Resume
 
-Latest exact checkpoint: `569f257` (six scene/record leaves, 87 bytes), with
-origin notes completed in `f4d1e28`. Current work restores the complete 368-byte timing-settlement extent and
-floating prefix; its remaining 40 tail differences have a maintained frontier.
+Latest checkpoint makes the complete 370-byte spell HUD draw exact. Timing
+settlement retains its 368-byte/40-difference frontier, and the 624-byte updater
+still has 12 differences. Earlier scene/record leaves are in `569f257`.
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending C++ edits,
 compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
@@ -21,6 +21,15 @@ Keep this game's prefix, project and caches isolated. Commit with
 Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
 ## Latest accepted owners
+
+`DrawSecondarySpellStage` at 0x40C4A0 matches all 370 bytes, 89 instructions and
+24 fields. Real print/append/lookup/renderer callees recover native private
+arguments; independent renderer inputs keep LTCG from deleting three singleton
+loads. Re-read `g_AsciiManager` at the third print. All seven affected units
+passed seven cold contexts in 107 seconds:
+`.analysis/spell-draw-affected-canonical-cold-20261201.log`; strict proof
+`.analysis/draw-secondary-spell-stage-strict-20261201.json`. See the latest
+[SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md) note.
 
 Six scene/record leaves at 0x40BBE0..0x40BC54 match their complete owners and
 four total DIR32 fields. One cold context passed all six units in three seconds:

@@ -51,6 +51,17 @@ with the first 247 bytes agreeing after full field replay. Forty tail bytes
 still differ, so the owner remains a frontier. See the latest
 [settlement finding](SECONDARY_SPELL_STAGE.md#timing-settlement-restores-the-full-extent-and-floating-prefix-2026-12-01).
 
+## Singleton-only callers can erase native LTCG arguments (2026-12-01)
+
+The spell HUD's actual ASCII/lookup/renderer callees recover its private call
+registers, but a family that always passes `g_RenderBatch` lets VC9 remove
+three renderer loads. Its 352-byte body then lacks exactly those 18 bytes of
+the 370-byte target. Keeping independent renderer/VM/ID inputs in an ordinary
+compile-only probe restores all three loads and a complete zero-difference
+owner with 24 address fields. Also reload the manager at the third print as
+the native does; caching it changes EDI lifetime. See the latest
+[spell HUD finding](SECONDARY_SPELL_STAGE.md#complete-370-byte-hud-through-real-callees-and-independent-renderer-inputs).
+
 ## Relocation targets must match the named symbol (2026-11-22)
 
 Both comparators bind the candidate side of a relocation through the MAP

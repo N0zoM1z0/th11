@@ -58,7 +58,8 @@ int __stdcall DrawSecondarySpellStage(SecondarySpellStageView *self)
         category * 0x68d4 + self->spellIndex * 0x90;
     const int first = *reinterpret_cast<const int *>(record + 0x6ec);
     const int second = *reinterpret_cast<const int *>(record + 0x6f0);
-    AsciiManagerPrint(ascii, position, "%.2d/%.2d", first, second);
+    AsciiManagerPrint(reinterpret_cast<AsciiManagerView *>(g_AsciiManager),
+        position, "%.2d/%.2d", first, second);
 
     ascii = reinterpret_cast<AsciiManagerView *>(g_AsciiManager);
     ascii->unknown18498 = 0;

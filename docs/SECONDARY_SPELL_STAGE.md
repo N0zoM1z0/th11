@@ -1,10 +1,10 @@
 # Secondary spell stage update (TH11 1.00a)
 
-Current canonical exact owners are the 80-byte record checker, 256-byte chain
+Current canonical exact owners are the 370-byte HUD draw, 80-byte record checker, 256-byte chain
 registrar, 317-byte destructor, 206-byte factory, 18-byte scalar deleting
 destructor, 28-byte global destroy, 335-byte finish routine and 10/7-byte
-update/draw callbacks. The 624-byte updater, 368-byte timing settlement,
-370-byte draw routine and 1,777-byte initializer remain source-present frontiers.
+update/draw callbacks. The 624-byte updater, 368-byte timing settlement and
+1,777-byte initializer remain source-present frontiers.
 The sections below retain the useful earlier experiments and their later closures.
 
 The 624-byte native owner at 0x40C0A0..0x40C30F now has natural
@@ -132,8 +132,8 @@ ownership and relocation comparison remain to be resolved.
 The native 370-byte `DrawSecondarySpellStage` owner now has a
 complete source body in `src/SecondarySpellStageDrawing.cpp`,
 sharing `SecondarySpellStageView` with the 1,777-byte initializer
-and 624-byte updater. The source is natural C++ and compiles under
-the fixed VC9 toolchain; this owner remains nonexact.
+and 624-byte updater. The source now has a strict complete exact proof in the real callee/dynamic
+renderer context described in the latest section below.
 
 Only when stage spell flag bit0 is active does it draw the two
 embedded VMs at +10/+444 and look up follower VM ID +880. An
@@ -185,7 +185,7 @@ with the event owner fetched at its use sites. The candidate is 1,564 bytes and
 Two new diagnostics build only their affected source owners and a
 live dynamic caller under the pinned VC9 RTM `/O2 /GL` context:
 
-| Unit | Native span | Current PDB contribution | Normalized native instruction keys |
+| Unit | Native span | 2026-11-17 PDB contribution | Normalized native instruction keys |
 | --- | ---: | ---: | ---: |
 | `secondary-spell-stage-init-frontier` | 1,777 B | 1,564 B | 134 / 468 |
 | `secondary-spell-stage-draw-frontier` | 370 B | 384 B | 65 / 89 |
@@ -836,3 +836,52 @@ three incoming calls, immediate following code at 0x40C480 and no external
 interior references. The source edit affects only the existing checksum exact
 family; its selected cold replay is
 `.analysis/spell-settlement-affected-canonical-cold-20261201.log`.
+
+## Complete 370-byte HUD through real callees and independent renderer inputs
+
+`DrawSecondarySpellStage` has a complete 370-byte, 89-instruction match with
+all **24 address fields** replayed. The owner draws both embedded VMs, looks
+up its follower, prints score/currency and record counters, then restores the
+ASCII style and alpha. The third print now reads `g_AsciiManager` again, as
+the native does, instead of carrying the earlier manager pointer across calls.
+
+The caller needs actual `AsciiManagerPrint`/append, VM lookup and renderer
+bodies in its LTCG family to recover the native private argument registers.
+With those bodies but only singleton-renderer calls, VC9 specializes away
+both `DrawByMode` renderer loads and the lookup renderer load. The resulting
+352-byte body otherwise aligns with all 89 native instructions; the missing
+three loads account for exactly 18 bytes. A normal compilation probe with
+independent renderer, VM and ID arguments keeps these real callee inputs
+dynamic. It restores the three loads and complete owner, without source-level
+register conventions or assembly. The old cached-manager form also saves EDI
+and changes the print setup; its real-callee candidate is 354 bytes.
+
+Direct hash-attested Ghidra again reviews the complete owner, sole caller at
+0x40C642, next alignment bytes and zero external interior entries. Independent
+original-PE decoding verifies all branches and the exhaustive field set:
+six direct calls, fifteen absolute memory operands and three format-string
+immediates. The three format strings and float constants were read from their
+original target addresses, and all print calls name the actual 0x4015A0 owner.
+
+Evidence: `.analysis/spell-draw-{complete-review,independent-review,native-fields}-20261201.txt`,
+`.analysis/spell-draw-dynamic-context-full-replay-20261201.json` and
+`.analysis/spell-draw-dynamic-context-semantic-diff-20261201.txt`. Recipes and
+rejected narrower contexts are in
+`.analysis/spell-draw-{callee-context-trials,dynamic-trial}-20261201.py`.
+
+The canonical `draw-secondary-spell-stage` unit passes strict cold replay with
+zero differences. Its six existing exact consumers also pass: color channel,
+quad builder, both spell callbacks, front HUD and world VM draw. The affected
+selection is **seven units in seven contexts, 107 seconds**, recorded in
+`.analysis/spell-draw-affected-canonical-cold-20261201.log`. Strict new-owner
+proof is `.analysis/draw-secondary-spell-stage-strict-20261201.json`.
+
+Further timing-tail experiments retain its canonical source. Volatile mode
+fields produce 369 bytes/109 differences, or 374/113 when the comparison is
+captured. Adding the real frame-loop caller to the presentation family retains
+368/40. Explicitly preserving a local completion code instead gives 368/77;
+combining that local with a volatile game pointer gives 368/71, or 369/85 with
+a volatile mode field. Full reports use the `spell-settlement-{volatile-mode-field,captured-volatile-mode-field,three-frame-callers,code-value,code-value-volatile-game,code-value-volatile-mode}`
+prefixes under `.analysis/`. The `three-frame-callers` filename includes the
+frame-loop/presentation/screenshot sources; it does not include the separate
+adaptive-presentation TU.
