@@ -75,6 +75,13 @@ adding this separate source did not change their executable inputs.
 
 ## Dependency and completed nearby work
 
+The formerly unmapped `ActivateSecondaryPlayerDrop` at 0x424590 is now exact
+across all 67 bytes and three fields. `src/ItemActivation.cpp` naturally
+recovers EAX-item and the binder's EBX-script/EDI-file/EAX-VM sequence using
+the existing VM TU and a generic caller. Direct review and strict cold proof
+are linked in [ITEM](ITEM.md#standalone-item-activation). Use it as the next
+source reference for the updater's delayed-activation block.
+
 `SecondaryDialogueClearValue` at 0x41F510 is mapped to its existing definition
 in `SecondaryDialogue.cpp`. Its separate `secondary-dialogue-clear-value`
 frontier is **43/37 bytes**, with no address fields and 22 differing positions.

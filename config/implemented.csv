@@ -1071,3 +1071,4 @@ ReplayFileBrowserUpdateCallback
 ReplayFileBrowserDrawCallback
 NumericPopupStorage::NumericPopupStorage
 NumericPopupSlotView::NumericPopupSlotView
+ActivateSecondaryPlayerDrop

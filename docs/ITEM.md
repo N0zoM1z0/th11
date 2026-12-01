@@ -94,6 +94,36 @@ Evidence is `.analysis/item-update-code-span-review-20261201.txt`,
 reviewed separately: linear instruction decoding of the table bytes stops at
 0x423F3B. The maintained update source remains a nonexact frontier.
 
+## Standalone item activation
+
+`ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
+bytes and three fields. It sets state 2, computes `kind + 0x60`, captures the
+gameplay animation file, resets the VM, writes bytes +0x41D/+0x41C to 0x10
+and binds the selected script. It returns zero. Maintained source is
+`ItemActivation.{hpp,cpp}`, with `probes/item-activation-context.cpp`.
+
+Direct Ghidra and independent PE review cover all twenty instructions and
+the thirteen INT3 bytes before 0x4245E0. There are no observed incoming or
+foreign interior references, raw absolute entry/body hits or owned tables.
+The gameplay state, script selection and resource root identify authored
+item glue; the original nominal class is unresolved. Evidence is
+`.analysis/item-activation-review-20261201.txt` and
+`.analysis/item-activation-extents-20261201.txt`.
+
+The pinned `/O2 /Ob1 /EHsc /GL` family links the existing `AnimationVm.cpp`
+and an independent generic binding probe. The three native fields bind the
+resource root at offset 11, VM reset at 36 and script binding at 57. The
+current cold receipt and complete Oracle pass are retained in
+`build/match-linked/ItemActivation` and
+`.analysis/item-activation-canonical-cold-strict-20261201.json`. No existing exact
+unit consumes these new source files. Reproduce with
+`scripts/repo-python scripts/replay-exact-units.py --unit activate-secondary-player-drop`.
+
+This helper supplies the same operation as the updater's delayed activation
+block. Its natural standard declaration yields the native private EAX item
+input and EBX-script/EDI-file/EAX-VM binding call. Use that independently
+verified sequence when resolving the larger updater's allocation differences.
+
 ## Maintained update frontier
 
 `update-item-manager` cold-compiles the complete `ItemUpdate.cpp` owner under

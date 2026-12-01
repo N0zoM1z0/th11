@@ -2876,3 +2876,18 @@ A fixed one-iteration loop gives 221 bytes; a zero-guarded outer while gives
 Both address fields pass the complete cold linked Oracle. See
 [SMOLL_SCORE](SMOLL_SCORE.md#decimal-loop-structure-closes-publication) for
 failed forms, field meanings and affected replay.
+
+## Standalone item activation provides a native binding sequence
+
+Japanese TH11 v1.00a's previously unmapped 0x424590 owner sets item state 2
+and binds script `kind + 0x60` after VM reset. Direct Ghidra and PE review
+retain all 67 bytes, both calls, the RET and thirteen following INT3 bytes;
+no incoming or foreign interior reference or table was found. Its game-state
+and resource operations establish authored item glue independently of codegen.
+
+`ItemActivation.cpp` with the existing VM TU and a variable-argument binding
+probe reproduces all 67 bytes and three fields under VC9 RTM
+`/O2 /Ob1 /EHsc /GL`. An ordinary stdcall source declaration becomes native's
+EAX item input, while binding receives EBX script, EDI file and EAX VM.
+This supplies a reviewed counterpart of the larger updater's delayed
+activation block. Exact recipe and evidence are in [ITEM](ITEM.md#standalone-item-activation).
