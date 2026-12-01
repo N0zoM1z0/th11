@@ -122,6 +122,10 @@ and does not close the updater.
 
 Current evidence is `.analysis/item-update-bounds-vectors-public-build-20261201.log`
 and `.analysis/update-item-manager-bounds-vectors-full-replay-20261201.json`.
+After the popup publication dependency becomes exact, the updater is rebuilt
+and all 111 fields replay again with the same comparison measurements:
+`.analysis/item-update-popup-publication-dependency-{build,diagnostic}-20261201.log`
+and `.analysis/item-update-popup-publication-dependency-full-replay-20261201.json`.
 Rebuild only this frontier when changing its source or probe:
 
 ```bash

@@ -16917,7 +16917,6 @@ linkages = [
 
 [units.show-small-score-popup]
 artifact_kind = "linked-pe"
-frontier = true
 source = "src/SmollScoreRuntime.cpp"
 inputs = []
 support_sources = ["probes/smoll-score-runtime-context.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/AnimationVmRendererOwner.cpp"]
@@ -16929,7 +16928,10 @@ functions = ["ShowSmallScorePopup"]
 symbol = "?ShowSmallScorePopup@@YGXHPBUCameraVector@@I@Z"
 target_address = 0x00438440
 size = 225
-linkages = []
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_ReplayFileBrowser@@3PAUReplayFileBrowserView@@A", target = 0x004A8EC0 },
+  { offset = 168, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]
 
 [units.update-small-score-popups]
 artifact_kind = "linked-pe"

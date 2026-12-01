@@ -63,11 +63,8 @@ assign `time.fraction` before converting that field to integer. A temporary
 The lower scale bound is the double conversion of `0.99f`, not the double
 literal `0.99`.
 
-Publication and the complete draw now have maintained natural source but
-remain frontiers. Publication emits 221 bytes against 225, with two fields
-replayed and 156 differing byte positions. Its negative-glyph block stays
-before the positive loop instead of after RET. Reversing the
-condition or using tail labels does not recover the native layout. Draw's
+Publication is now exact across all 225 bytes and both fields; see the
+loop-layout finding below. The complete draw remains a frontier. Its
 837-byte source owner compares against all 845 native bytes, with all 22
 candidate fields replayed and 574 differing positions. Open work is
 player/alpha/digit pointer allocation, sprite-source aliases and
@@ -208,7 +205,31 @@ cold replay passes all 64 units in 39 contexts (1,938 seconds), recorded in
 Reproduce the affected scope with
 `scripts/repo-python scripts/replay-exact-units.py --file src/AnimationSpriteBinding.cpp --keep-going`.
 
-Sharing the negative/zero digit-count assignment in source also retains the
+Earlier sharing of the negative/zero digit-count assignment in source retained the
 221/225-byte publication frontier and the same misplaced negative block.
 The complete two-field private diagnostic is
 `.analysis/smoll-score-shared-digit-count-full-replay-20261201.json`.
+
+## Decimal-loop structure closes publication
+
+An outer `do` loop checks negative input before the inner decimal loop and
+breaks after storing glyph ten. The inner loop consumes positive input; the
+outer condition retains the remaining-value test. Zero digits are handled
+afterward. Under unchanged VC9 `/O2 /Ob1 /EHsc /GL`, this emits the native
+negative test before the zero guard, the positive loop's original backedge
+and the five-byte negative-glyph tail after RET. All 225 bytes match.
+
+Checking the sign inside a single `while (value)` moves the negative tail
+correctly but repeats the sign check on each digit, leaving eight differing
+bytes. Nesting the decimal loop inside that while removes the repeated check
+but tests zero before negative, leaving seven. A fixed one-iteration outer
+loop returns to the old 221-byte layout. Both tested live-condition `do`
+forms match the complete owner; the maintained form keeps the simpler inner
+while. Recipes are `.analysis/popup-sign-{layout,loop,live-do}-trials-20261201.*`.
+
+The fields are singleton `g_ReplayFileBrowser` at offset 10, bound to
+0x4A8EC0, and timer scale `g_AnimationTimeScale` at offset 168, bound to
+0x4A7948. Strict public proof is
+`.analysis/numeric-popup-publication-strict-20261201.json`. The affected cold
+replay passes all four units in the shared runtime context in 16 seconds:
+`.analysis/numeric-popup-publication-affected-cold-20261201.log`.

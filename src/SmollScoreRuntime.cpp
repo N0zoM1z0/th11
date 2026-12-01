@@ -14,24 +14,25 @@ void __stdcall ShowSmallScorePopup(int value, const CameraVector *position, unsi
     NumericPopupSlotView *slot = &self->slots[self->nextSlot];
     slot->active = 1;
     int count = 0;
-    if (value < 0)
+    do
     {
-        slot->digits[0] = 10;
-        count = 1;
-    }
-    else
-    {
+        if (value < 0)
+        {
+            slot->digits[0] = 10;
+            count = 1;
+            break;
+        }
         while (value)
         {
             slot->digits[count] = static_cast<unsigned char>(value % 10);
             ++count;
             value /= 10;
         }
-        if (!count)
-        {
-            slot->digits[0] = 0;
-            count = 1;
-        }
+    } while (value);
+    if (!count)
+    {
+        slot->digits[0] = 0;
+        count = 1;
     }
     slot->digitCount = static_cast<unsigned char>(count);
     slot->color = color;

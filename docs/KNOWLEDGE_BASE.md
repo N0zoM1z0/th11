@@ -2863,3 +2863,16 @@ cache differences, so it stays private. `/fp:fast` introduces a float
 reciprocal absent from the target; `/fp:strict` still leaves the VM's private
 EBX argument instead of native's stack input. Neither replaces the maintained
 profile.
+
+## A live outer do-loop recovers the popup publisher's cold negative tail
+
+For Japanese TH11 v1.00a, VC9 RTM `/O2 /Ob1 /EHsc /GL` reproduces all
+225 bytes of `ShowSmallScorePopup` at 0x438440 with an outer `do` loop
+around sign handling and an inner decimal while. The outer condition uses
+the remaining value. This preserves the native negative-before-zero tests,
+the positive backedge and the five-byte negative-glyph block after RET.
+A fixed one-iteration loop gives 221 bytes; a zero-guarded outer while gives
+225 bytes but swaps the first two branches, leaving seven differences.
+Both address fields pass the complete cold linked Oracle. See
+[SMOLL_SCORE](SMOLL_SCORE.md#decimal-loop-structure-closes-publication) for
+failed forms, field meanings and affected replay.

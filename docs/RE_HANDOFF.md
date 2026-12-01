@@ -34,8 +34,8 @@ five identical entries in the second. This is source progress, not exact credit.
 
 Evidence:
 
-- `.analysis/item-update-bounds-vectors-public-build-20261201.log`
-- `.analysis/update-item-manager-bounds-vectors-full-replay-20261201.json`
+- `.analysis/item-update-popup-publication-dependency-build-20261201.log`
+- `.analysis/item-update-popup-publication-dependency-full-replay-20261201.json`
 - `.analysis/update-item-manager-bounds-vectors-semantic-diff-20261201.txt`
 - Full target code/table reviews and layout findings in [ITEM](ITEM.md).
 
@@ -83,7 +83,11 @@ and give 24 bytes. Reuse this implementation rather than adding a duplicate.
 
 Item draw at 0x423F40 is already exact across 336 bytes and 15 fields. Numeric
 popup constructors, destructor, factory, initialization, singleton deletion,
-update and chain callbacks also have exact units. Preserve the member lifetime,
+update and chain callbacks also have exact units. `ShowSmallScorePopup` at
+0x438440 now matches all 225 bytes and both fields; its negative tail needs a
+live outer do-loop around decimal extraction. Related cold replay passes all
+four runtime units; the updater retains its prior full-comparison measurements.
+Preserve the member lifetime,
 explicit standard `free` contract and relevant `/EHs` profiles. Their evidence
 is in [ITEM](ITEM.md), [SMOLL_SCORE](SMOLL_SCORE.md) and
 [REPLAY_FILE_BROWSER](REPLAY_FILE_BROWSER.md).
