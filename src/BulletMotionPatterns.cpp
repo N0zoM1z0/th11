@@ -38,13 +38,6 @@ __forceinline void SetBulletVelocity(BulletUpdateRecordView *self, float speed)
     reinterpret_cast<BulletPolarVector *>(&self->velocity)->SetPolar(self->angle, speed);
 }
 
-__forceinline void UpdateVelocityAngle(BulletUpdateRecordView *self)
-{
-    if (static_cast<float>(fabs(self->velocity.x)) > static_cast<double>(0.0001f) ||
-        static_cast<float>(fabs(self->velocity.y)) > static_cast<double>(0.0001f))
-        self->angle = static_cast<float>(atan2(self->velocity.y, self->velocity.x));
-}
-
 __forceinline void QueuePatternSound(BulletUpdateRecordView *self)
 {
     int sound = *reinterpret_cast<int *>(self->unknown4bc + 8);
@@ -85,7 +78,14 @@ int __stdcall UpdateBulletAcceleration(BulletUpdateRecordView *self)
     self->velocity.x += movement.x;
     self->velocity.y += movement.y;
     self->velocity.z = movement.z + self->velocity.z;
-    UpdateVelocityAngle(self);
+    if (static_cast<float>(fabs(self->velocity.x)) > static_cast<double>(0.0001f) ||
+        static_cast<float>(fabs(self->velocity.y)) > static_cast<double>(0.0001f))
+    {
+        // Native rounds the heading through an eight-byte-aligned float slot.
+        __declspec(align(8)) float heading =
+            static_cast<float>(atan2(self->velocity.y, self->velocity.x));
+        self->angle = heading;
+    }
     return AdvanceStageTimer(&Motion(self, 1).timer);
 }
 
@@ -192,7 +192,9 @@ int __stdcall UpdateBulletVelocityTween(BulletUpdateRecordView *self)
         CameraVector velocity = { position.x - previous.x, position.y - previous.y,
             position.z - previous.z };
         self->velocity = velocity;
-        UpdateVelocityAngle(self);
+        if (static_cast<float>(fabs(self->velocity.x)) > static_cast<double>(0.0001f) ||
+            static_cast<float>(fabs(self->velocity.y)) > static_cast<double>(0.0001f))
+            self->angle = static_cast<float>(atan2(self->velocity.y, self->velocity.x));
     }
     self->velocity.z = 0.0f;
     return AdvanceStageTimer(&Motion(self, 9).timer);

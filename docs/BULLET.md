@@ -248,14 +248,16 @@ Four complete primary-TU frontiers remain:
 | Owner | Candidate / target bytes | Fields | Differences |
 | --- | ---: | ---: | ---: |
 | Initial speed 0x40A280 | 121 / 120 | 5 | 119 |
-| Acceleration 0x40A300 | 284 / 274 | 7 | 248 |
+| Acceleration 0x40A300 | 290 / 274 | 7 | 153 |
 | Angular acceleration 0x40A420 | 161 / 159 | 6 | 78 |
-| Velocity tween 0x40AC60 | 370 / 352 | 5 | 354 |
+| Velocity tween 0x40AC60 | 375 / 352 | 5 | 331 |
 
 Initial speed needs the polar callee's register-preservation information;
 native keeps the record in EDX, while the candidate saves it in ESI.
-Acceleration and velocity tween still differ in aligned frames, vector
-temporaries and cached floating values. Angular acceleration caches the angle
+Acceleration now reproduces the native aligned frame and movement slots;
+its remaining XY cache/reload differences start at +0x80. Velocity tween now
+realigns its frame too, but reserves 0x30 bytes instead of native 0x2C and
+retains extra return copying and different saved-register placement. Angular acceleration caches the angle
 across the speed update where native stores and reloads it. The initial speed
 boost must round `5 - fraction * 5 * 0.0625` to float before adding base speed.
 
@@ -308,6 +310,43 @@ with adjacent semantic diffs and unit files. Cold build logs are
 `.analysis/bullet-motion-expression-trials-20261201.log`,
 `.analysis/bullet-motion-followup-trials-20261201.log` and
 `.analysis/bullet-motion-member-heading-trial-20261201.log`.
+
+## An aligned heading result recovers the acceleration frame
+
+The maintained acceleration now computes heading directly through a live
+`__declspec(align(8)) float` result, following the existing
+`SecondaryAngleMath.cpp` result contract. Heading math is also direct in the
+tween owner. Under VC9 RTM `/O2 /Ob1 /EHsc /GL`, acceleration reproduces the
+native 0x14-byte aligned frame and movement slots. Its first 33 complete
+instructions agree; the first differing byte is +0x80, inside the first velocity
+store. The complete contribution remains a frontier at 290/274 bytes, seven
+replayed fields and 153 differences. Native stores then reloads XY velocity;
+the candidate spills to a temporary, writes the record and retains x87 values.
+Its resulting live values also duplicate the timer-advance tail.
+
+The complete tween changes to 375/352 bytes, five fields and 331 differences.
+It now realigns its stack but retains the frame-size, saved-register and returned
+vector copying gaps. Initial speed remains 121/120 bytes/five fields/119
+differences; angular acceleration remains 161/159/six/78.
+
+An aligned member Heading implementation was not inlined. Keeping the old
+shared heading helper while aligning only acceleration, or adding an inline
+accumulation helper, instead emitted extra fabsf/atan2f calls. Native contains
+inline FABS and the x87 CRT atan2 intrinsic. Those configurations were rejected;
+their unresolved reports are in
+`.analysis/bullet-motion-{aligned-heading,aligned-accumulate}-trial-20261201.log`.
+The earlier dual-aligned direct draft remains
+`.analysis/BulletMotionPatterns-direct-aligned-heading-20261201.cpp`.
+
+Complete current comparisons are
+`.analysis/bullet-{acceleration,tween}-direct-math-source-full-replay-20261201.json`
+and their adjacent semantic diffs. Initial/angular comparisons have
+`bullet-{initial-speed,angular-acceleration}-direct-math-source` prefixes.
+All ten affected exact units pass four cold contexts: the five primary motion
+owners in 219 seconds, then update callback, three bounce/wrap owners and sprite
+transform in 291 seconds. Logs are
+`.analysis/bullet-acceleration-direct-math-primary-cold-20261201.log` and
+`.analysis/bullet-acceleration-direct-math-consumers-cold-20261201.log`.
 
 ## Exact wall bounce and horizontal/vertical wrapping
 

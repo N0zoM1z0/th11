@@ -3155,3 +3155,17 @@ fields. The XY distance helper rounds only the final squared sum; its adjacent
 subtraction helper updates XYZ in place. Original class/TU and authorship remain
 unknown. Full target review and five cold strict proofs are linked in
 [BULLET](BULLET.md#five-exact-vm-and-vector-leaves-in-the-bullet-neighborhood).
+
+## A live aligned float recovers the bullet acceleration frame
+
+The Japanese TH11 VC9 RTM `/O2 /Ob1 /EHsc /GL` acceleration now uses a direct,
+eight-byte-aligned float heading result, as in the existing exact nearby angle
+wrapper. Together with direct heading math in the tween owner, this recovers
+the acceleration's native 0x14-byte aligned frame and movement slots. The first
+33 instructions agree; the first differing byte is +0x80. Its complete owner
+is still nonexact at 290/274 bytes, seven fields and 153 differences, with XY
+values cached in x87 registers instead of reloaded from the record. An aligned
+member was not inlined, and the shared-helper/extra-accumulation-helper forms
+introduced non-native fabsf/atan2f calls. Full failed forms, comparisons and all
+ten affected exact units' four cold contexts are linked in
+[BULLET](BULLET.md#an-aligned-heading-result-recovers-the-acceleration-frame).
