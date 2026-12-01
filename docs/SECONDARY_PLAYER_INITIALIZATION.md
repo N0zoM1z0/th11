@@ -289,72 +289,59 @@ that rejected variant. Local evidence:
 and `.analysis/player-storage-inline-aggregate-current-linked.log`.
 
 
-## Player destructor EH and reversed VM ownership (2026-11-11)
+## Complete player member destructor (2026-12-01)
 
-The last two native releases in destructor `430010` are exactly
-`owner+0x848` and `owner+0x414`, in that order. These are respectively
-the `storage400` fields of the second and first `StageEmbeddedVm`
-members declared at `owner+0x448` and `owner+0x14`. They correspond to
-the real `StageEmbeddedVm::~StageEmbeddedVm` lifetime logic, not
-independent anonymous heap fields. The maintained source now inlines the exact observable VM-storage
-cleanup on the second member, then the first. It conditionally frees
-the two `storage400` pointers and publishes null afterward, matching
-the behavior of the separate StageEmbeddedVm destructor without
-forcing the original parent to call that out-of-line helper. Compile-time offset assertions protect both releases.
+The complete owner at `0x430010..0x4301AE` is reconstructed as
+`SecondaryPlayerVmOwner::~SecondaryPlayerVmOwner()`: 415 bytes, 103
+instructions and 32 address fields. The physical class occupies 0x8D24
+bytes and owns two `StageEmbeddedVm` members at +0x14 and +0x448. Its
+ordinary member destructor supplies the native unwind lifetime and inlines
+the reverse-order buffer releases at +0x848 and +0x414. Callers invoke this
+member directly; the former free-function adapter has been removed.
 
-The original also enters/leaves a critical section around the update
-and draw chain removals, checking the runtime flag independently
-before and after each unregister. The new source uses a normal
-`ScopedPlayerChainLock` with the same two checks and C++ scope
-cleanup, preserving exception unwinding. No artificial SEH prologue,
-hardcoded machine code, or fake register ABI was inserted.
+Direct Ghidra review of handler 0x48A389 and FuncInfo 0x49F8F4 identifies
+two unwind states. State 1 destroys the second VM, then state 0 destroys
+the first; both native actions call the actual VM destructor at 0x402170.
+The optimized parent receives its owner on the stack and returns with RET4.
+A guessed thiscall decompiler signature misses that LTCG argument boundary.
+The handler-address field is authenticated through the owner's MAP Static
+symbol; its separate code is outside this owner's exact extent.
 
-In the scoped VC9 /GL link **including the actual
-`StageLifecycle.cpp`**, this changes destructor `430010/415` from
-357 bytes / 12 calls / 2 returns to **400 bytes / 12 calls /
-1 return**, matching the native call/return structure. The new
-normal COFF has 389 bytes and 32 relocation fields (formerly
-371/31). Linking without the VM destructor source instead gives
-387 bytes / 11 calls / 1 return because the compiler emits a
-specialized member-destruction tail; this narrower variant is
-**not** treated as the native call graph. Full machine-code and
-address-field equality remain open.
+Keep these source and context details:
 
-Trial results: the lock-only RAII version generated 454 linked bytes,
-and implicit VM destruction without scoped locks generated 312 bytes
-and lost the matching return path. Their combination was necessary
-to recover the 400/12/1 owner. Evidence:
-`.analysis/player-storage-dtor-lock-members-linked.log`,
-`.analysis/player-storage-dtor-raii-final-coff.json` and
-`.analysis/player-storage-dtor-raii-current-linked.log`.
-The constructor and the already exact 286-byte animation reset retain
-separate validation scopes.
+- Pass `g_ChainManager` into the inline removal helper before its null test.
+  Loading it inside the helper moves both native manager reads.
+- Express the retain flag branch first. This preserves native block order.
+- Destroy document slot 7, reload the slot into `void *`, then delete and
+  clear it. A saved document pointer loses the native post-call read.
+- Retain actual document destruction, menu VM marking and the existing
+  generic document probe. Their independent inputs recover the native EDI
+  document and ESI renderer argument allocation.
 
+The earlier manual buffer teardown produced a 357-byte body without the
+required VM unwind frame. Merely adding `/EHs` or the real factory did not
+repair it. True member lifetime recovered the frame; helper input placement,
+slot reload and retain-first block order closed the remaining differences.
+Useful evidence: `.analysis/player-storage-unwind-map-20261201.txt`,
+`.analysis/player-storage-unwind-actions-complete-20261201.txt`,
+`.analysis/player-storage-member-marker-trials-20261201.log` and
+`.analysis/player-storage-member-order-trial-20261201.log`.
 
-## Inline VM buffer teardown in the parent destructor
+The canonical cold proof is
+`.analysis/secondary-player-storage-destructor-direct-callers-strict-20261201.json`.
+The new destructor and both affected debug-lifecycle owners pass three cold
+contexts in 93 seconds:
+`.analysis/player-storage-direct-callers-small-cold-20261201.log`.
+The six existing wide-context consumers also pass five cold contexts in
+1,493 seconds: `.analysis/player-storage-direct-callers-wide-cold-20261201.log`.
 
-The original 415-byte player storage destructor issues **three direct
-`_free` calls**: one for its per-player configuration and two for the
-0x434-byte embedded VMs' buffer fields at `owner+0x848` and
-`owner+0x414`. The previous typed aggregate `~SecondaryPlayerEmbeddedVms`
-source caused VC9 /GL to call two separate StageEmbeddedVm destructors,
-leaving only **one direct free** in the parent contribution.
-
-The maintained `src/SecondaryPlayerStorageLifecycle.cpp` now directly
-spells the native VM destructor body in reverse member order
-(conditional free, then zero) and retains the surrounding scoped
-critical-section lifetime. This restores all **12 native physical
-callee categories**, including **3/3 direct free** calls. With the
-already exact animation-document destroy and menu VM marker sources
-supplied in a focused related /GL context, the complete parent is now
-**435 bytes / 12 calls / one RET4** against native **415 / 12 / one**;
-ordinary COFF is **446 bytes** with 33 relocations. It remains
-**non-exact**, as native helper-private registers and the parent
-EH/branch layout still differ. The separate 272-byte storage
-constructor is unchanged (normal COFF271 bytes in the same scope).
-
-Local source alternatives with redundant explicit if/else zero stores
-or raw untyped VM member views were compiled and linked; these gave
-429-435 bytes and were not adopted over the ordinary typed-field
-cleanup. See `.analysis/player-dtor-manual-final-*` and
-`.analysis/player-dtor-three-free-final-linked.log`.
+The 272-byte constructor remains nonexact. Its current free entry ends the
+VM-prefix construction lifetime before initializing the remaining arrays.
+Next model the real timer, emitter and damage-region members so their
+initialization runs inside the same owner lifetime. Native constructor
+FuncInfo 0x49F928 has the same two VM unwind actions. The current complete
+constructor contribution is 190/272 bytes with eight fields and 260 byte
+differences in the destructor's cold family:
+`.analysis/player-storage-constructor-direct-callers-full-replay-20261201.json`.
+See
+`.analysis/player-storage-typed-constructor-next-20261201.txt`.

@@ -6,14 +6,13 @@
 #include "HintLifetime.hpp"
 #include "PauseContinueMenu.hpp"
 #include "SecondaryDebugHudLifetime.hpp"
-#include "SecondaryPlayerController.hpp"
+#include "SecondaryPlayerStorageLifecycle.hpp"
 #include "SecondaryActorState.hpp"
 #include "SecondaryAuxiliaryOwner.hpp"
 #include "SecondarySpellStageOwned.hpp"
 #include "SmollScoreStorage.hpp"
 #include "SoundQueue.hpp"
 
-void __stdcall DestructSecondaryPlayerStorage(SecondaryPlayerControllerView *self);
 void __stdcall DestroySecondaryMaster(SecondaryMasterView *self);
 void __stdcall PrepareSecondaryMasterDestruction(SecondaryMasterView *self);
 AnimationVmId __stdcall CreateDirectPositionAnimationVmId(AnimationFileView *file,
@@ -29,7 +28,7 @@ extern "C" void __stdcall RuntimeGameCleanupProbe(GameInf *self, void **owners,
     static_cast<StageResourceView *>(owners[1])->~StageResourceView();
     static_cast<PauseContinueMenuView *>(owners[2])->~PauseContinueMenuView();
     static_cast<SecondaryDebugHudOwned *>(owners[3])->~SecondaryDebugHudOwned();
-    DestructSecondaryPlayerStorage(static_cast<SecondaryPlayerControllerView *>(owners[4]));
+    reinterpret_cast<SecondaryPlayerVmOwner *>(owners[4])->~SecondaryPlayerVmOwner();
     static_cast<BulletInf *>(owners[5])->~BulletInf();
     static_cast<ItemInf *>(owners[6])->~ItemInf();
     static_cast<LaserInf *>(owners[7])->~LaserInf();

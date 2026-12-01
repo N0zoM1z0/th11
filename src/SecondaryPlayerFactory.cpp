@@ -1,10 +1,9 @@
-#include "SecondaryPlayerController.hpp"
+#include "SecondaryPlayerStorageLifecycle.hpp"
 #include <new>
 
 // A physical RAII view of the 0x8D24-byte allocation, deliberately not
 // claiming the original game's nominal class or complete C++ hierarchy.
 SecondaryPlayerControllerView *__stdcall ConstructSecondaryPlayerStorage(SecondaryPlayerControllerView *);
-void __stdcall DestructSecondaryPlayerStorage(SecondaryPlayerControllerView *);
 int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView *);
 
 // The native factory has a real C++ EH/unwind state. Binding construction
@@ -19,7 +18,7 @@ struct SecondaryPlayerStorageObject
     }
     ~SecondaryPlayerStorageObject()
     {
-        DestructSecondaryPlayerStorage(reinterpret_cast<SecondaryPlayerControllerView *>(this));
+        reinterpret_cast<SecondaryPlayerVmOwner *>(this)->~SecondaryPlayerVmOwner();
     }
 };
 typedef char SecondaryPlayerRAIISize[

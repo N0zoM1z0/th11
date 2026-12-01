@@ -9,7 +9,7 @@
 #include "Hint.hpp"
 #include "PauseContinueMenu.hpp"
 #include "SecondaryDebugHudLifetime.hpp"
-#include "SecondaryPlayerController.hpp"
+#include "SecondaryPlayerStorageLifecycle.hpp"
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryAuxiliaryOwner.hpp"
 #include "SecondarySpellStageOwned.hpp"
@@ -21,7 +21,6 @@
 
 int __cdecl SaveSecondaryGameplayStatisticsFile();
 void __stdcall StartMenuTransitionOverlay(float x, float y);
-void __stdcall DestructSecondaryPlayerStorage(SecondaryPlayerControllerView *self);
 void __stdcall DestroyRuntimeHintManager(HintInf *self);
 void __stdcall DestroySecondaryMaster(SecondaryMasterView *self);
 void __stdcall PrepareSecondaryMasterDestruction(SecondaryMasterView *self);
@@ -126,7 +125,7 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
         SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
         if (player)
         {
-            DestructSecondaryPlayerStorage(player);
+            reinterpret_cast<SecondaryPlayerVmOwner *>(player)->~SecondaryPlayerVmOwner();
             ::operator delete(player);
         }
         delete g_BulletManager;

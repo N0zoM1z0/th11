@@ -5,7 +5,7 @@ extern "C" __declspec(nothrow) void __cdecl free(void *);
 #include "SecondaryDebugHudLifetime.hpp"
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryClearing.hpp"
-#include "SecondaryPlayerController.hpp"
+#include "SecondaryPlayerStorageLifecycle.hpp"
 #include "SecondaryPlayerWrapItems.hpp"
 #include "SmollScoreStorage.hpp"
 #include "StageAuxiliary.hpp"
@@ -18,7 +18,6 @@ extern "C" __declspec(nothrow) void __cdecl free(void *);
 // ASM shim, or invented destructor implementation is introduced here.
 extern SecondaryPlayerControllerView *g_SecondaryPlayerControllerInstance;
 extern SecondaryEclDebugOwner *g_SecondaryDebugSession;
-void __stdcall DestructSecondaryPlayerStorage(SecondaryPlayerControllerView *self);
 void __stdcall DestroySceneProjectilePool(SceneClearPoolView *self);
 void __stdcall DestroySecondaryMaster(SecondaryMasterView *self);
 void __stdcall DestroySecondaryAttractionItems(SecondaryAttractionManagerView *self);
@@ -70,7 +69,7 @@ SecondaryEclDebugOwner::~SecondaryEclDebugOwner()
     SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
     if (player)
     {
-        DestructSecondaryPlayerStorage(player);
+        reinterpret_cast<SecondaryPlayerVmOwner *>(player)->~SecondaryPlayerVmOwner();
         ::operator delete(player);
     }
 

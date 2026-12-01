@@ -51,7 +51,6 @@ source. Evidence:
 - Transition calls have a different block order. Both owners contain three
   `StartMenuTransitionOverlay` calls; the earlier merge hypothesis was wrong.
 - Global delete expressions add pointer copies before several destructors.
-- Player-storage destruction has a different physical argument boundary.
 - Positioned-VM creation has different hidden-result argument order, saved
   registers and temporary slot placement (151/153 bytes in this context).
 - Small late register choices remain different.
@@ -74,22 +73,24 @@ at 151/153 bytes. Relevant controls:
 `.analysis/runtime-cleanup-transition-switch-20261201.py` and
 `.analysis/runtime-game-cleanup-positioned-member-diff-20261130.txt`.
 
-## The player destructor's VM unwind lifetime needs reconstruction
+## Player member lifetime restores the native argument boundary
 
-Direct Ghidra review of 0x430010 shows a 415-byte body, an owner load from
-`[ESP+0x24]` after its EH prologue, and RET4. Its guessed thiscall signature
-does not describe that physical argument. The cleanup family instead emits
-a 357-byte support body using EDI, no EH frame and two plain returns.
-Changing only this support TU to `/EHs`, or adding the actual player factory,
-leaves both bodies unchanged. Real document destruction and VM marking give
-a 347-byte player body using EBX and still two plain returns; cleanup becomes
-1,200/1,203 bytes with 977 differences. These controls remain private.
-Next inspect how the two embedded VM members supply the native unwind states
-before revisiting caller allocation. Evidence:
-`.analysis/runtime-game-cleanup-abi-review-20261201.txt`,
-`.analysis/runtime-cleanup-player-storage-ehs-20261201.log`,
-`.analysis/runtime-cleanup-player-factory-consumer-20261201.log` and
-`.analysis/runtime-cleanup-actual-document-and-marker-full-replay-20261201.json`.
+The player destructor at 0x430010 is now a real member of the physical
+0x8D24-byte owner. Its two VM members supply the native unwind states and
+recover the stack owner/RET4 boundary. Cleanup invokes that member directly.
+The old 357-byte support body had no VM unwind frame; `/EHs` and the real
+factory alone left it unchanged. Real document cleanup and VM marking alone
+gave 347 bytes, still with two returns. These were useful failed controls.
+See [player lifetime](SECONDARY_PLAYER_INITIALIZATION.md#complete-player-member-destructor-2026-12-01)
+for the complete owner comparison and source requirements.
+
+The cleanup owner's complete support contribution in the destructor's cold
+family remains 1,207/1,203 bytes. All 120 fields replay with 972 differences,
+down from 986 in its previous primary context; the player call now has the
+native push/RET4 boundary. This is a support-owner diagnostic. Its
+positioned-VM creation, transition blocks and other delete receiver copies
+remain different. Evidence:
+`.analysis/runtime-cleanup-after-member-source-support-full-replay-20261201.json`.
 
 ## Complete target review and private probe inputs
 

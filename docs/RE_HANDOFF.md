@@ -2,16 +2,34 @@
 
 ## Resume
 
-`DestroyRuntimeGameScene` at 0x41FE10 now directly tests and updates all six
-chain fields, recovering the native 104-byte resume region locally. The
-complete cold owner remains a frontier: 1,207/1,203 bytes, 336/329 instructions,
-all 120 fields replayed, 986 differences. Strict ownership rejects its size;
-no exact credit is added. Evidence:
-`.analysis/runtime-cleanup-direct-resume-canonical-full-replay-20261201.json`.
-Next inspect the two player VM members' native unwind lifetimes. The native
-415-byte player destructor uses a stack owner/RET4, while cleanup's support
-body uses EDI, 357 bytes and two returns; `/EHs` and the real player factory
-do not repair it. See [scene cleanup](RUNTIME_GAME_CLEANUP.md). No jobs remain.
+`DestructSecondaryPlayerStorage` at 0x430010 now matches its complete
+415-byte public primary-TU owner, 103 instructions and all 32 fields.
+`SecondaryPlayerVmOwner` owns the two real VM members; native FuncInfo
+0x49F8F4 confirms their unwind order. Passing the chain manager before the
+null test, retaining the flag-first branch and reloading document slot 7
+after destruction recover the remaining reads/registers. Callers now invoke
+the member directly; the old free adapter is removed. Proof:
+`.analysis/secondary-player-storage-destructor-direct-callers-strict-20261201.json`.
+The new destructor and eight existing exact units pass eight cold contexts:
+`.analysis/player-storage-direct-callers-small-cold-20261201.log` (3 units,
+93 seconds) and `.analysis/player-storage-direct-callers-wide-cold-20261201.log`
+(6 units, 1,493 seconds). Only the affected dependency set was replayed.
+[Player lifetime](SECONDARY_PLAYER_INITIALIZATION.md#complete-player-member-destructor-2026-12-01)
+records the source requirements and useful failed controls.
+
+Next test the prepared private typed-member constructor in
+`.analysis/player-storage-typed-members-trial-20261201.py`. No compiler or
+Ghidra jobs remain. Its header overlay is consistent across source callers. The current free constructor is 190/272 bytes with eight fields
+and 260 differences; native constructor FuncInfo 0x49F928 keeps both VMs
+live throughout array initialization. No constructor exact credit is added.
+
+`DestroyRuntimeGameScene` remains a substantial frontier. Its complete
+support contribution in the destructor's cold family is 1,207/1,203 bytes
+with all 120 fields replayed and 972 differences. The player call now has
+the native stack boundary; transition ordering, positioned-VM hidden result
+layout and other delete receiver copies remain different. The restored
+104-byte resume region is retained. See [scene cleanup](RUNTIME_GAME_CLEANUP.md)
+and `.analysis/runtime-cleanup-after-member-source-support-full-replay-20261201.json`.
 
 `InitializeRuntimeGameScene` at 0x41F8F0 now matches all 1,292 bytes,
 343 instructions and 122 fields. Read both statistics-record fields directly;
@@ -41,8 +59,7 @@ fields. Real resource/pixel support preserves its native ESI texture/ECX
 format and two stack inputs. Only its new isolated family required cold
 compilation. Proof: `.analysis/load-animation-texture-file-strict-20261201.json`;
 context and reviews: [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#missing-entry-file-loader-is-complete-linked-exact).
-Current totals come from [PROGRESS](PROGRESS.md). There are no pending source
-edits, compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
+Current totals come from [PROGRESS](PROGRESS.md). [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
 `UpdateAnimationTextureData` at 0x453B50 now matches its complete 252-byte
 owner, 79 instructions and all eight fields. Direct embedded-header field

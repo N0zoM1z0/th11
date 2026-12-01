@@ -1215,6 +1215,54 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0xfc },
 ]
 
+[units.secondary-player-storage-destructor]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerStorageLifecycle.cpp"
+inputs = []
+support_sources = ["src/RuntimeGameCleanup.cpp", "probes/runtime-game-cleanup-context.cpp", "src/StageLifecycle.cpp", "src/TitleMenuRecord.cpp", "src/PauseSession.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/Bullet.cpp", "src/Item.cpp", "src/Laser.cpp", "src/HintLifetime.cpp", "src/Hint.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/StageAuxiliaryLifecycle.cpp", "src/SecondarySpellStageLifecycle.cpp", "src/ChainRemove.cpp", "src/SoundQueue.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationDocumentDestructor.cpp", "src/MenuControllerSupport.cpp", "probes/animation-document-destructor-context.cpp"]
+support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+output_dir = "build/match-linked/SecondaryPlayerStorageDestructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeGameCleanupProbe@44"
+functions = ["DestructSecondaryPlayerStorage"]
+symbol = "??1SecondaryPlayerVmOwner@@QAE@XZ"
+target_address = 0x00430010
+size = 415
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__ehhandler$??1SecondaryPlayerVmOwner@@QAE@XZ", target = 0x0048A389, eh_static = true },
+  { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 0x004A2088 },
+  { offset = 53, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004C3234 },
+  { offset = 59, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 69, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 80, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x810 },
+  { offset = 88, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x930 },
+  { offset = 97, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00457080 },
+  { offset = 103, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 114, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x810 },
+  { offset = 120, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 126, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x930 },
+  { offset = 135, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x004C3234 },
+  { offset = 145, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 156, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x810 },
+  { offset = 164, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x930 },
+  { offset = 173, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00457080 },
+  { offset = 179, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 190, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x810 },
+  { offset = 196, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 202, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x930 },
+  { offset = 208, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 215, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 221, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
+  { offset = 235, type = "REL32", symbol = "?MarkMenuFileAnimations@@YGXPAURenderBatchView@@PAUAnimationFileView@@@Z", target = 0x004564C0 },
+  { offset = 246, type = "DIR32", symbol = "?g_SecondaryPlayerPreparedConfiguration@@3PAUSecondaryPatternConfigurationView@@A", target = 0x004C3240 },
+  { offset = 269, type = "REL32", symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z", target = 0x004549E0 },
+  { offset = 277, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+  { offset = 302, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 321, type = "DIR32", symbol = "?g_SecondaryPlayerPreparedConfiguration@@3PAUSecondaryPatternConfigurationView@@A", target = 0x004C3240 },
+  { offset = 341, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 368, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+]
+
 [units.stage-embedded-vm-destructor]
 artifact_kind = "linked-pe"
 source = "src/StageLifecycle.cpp"
@@ -10793,13 +10841,8 @@ source = "src/SecondaryDebugSessionLifecycle.cpp"
 inputs = ["src/SecondaryDebugSessionLifecycle.hpp", "src/StageResource.hpp",
           "src/SecondaryGameplay.hpp", "src/SecondaryDebugFilenameCleanup.cpp",
           "probes/secondary-debug-session-lifecycle-context.cpp"]
-support_sources = ["src/ReplayFileBrowserLifetime.cpp", "src/StageLifecycle.cpp", "src/SecondaryDebugFilenameCleanup.cpp",
-                   "src/ChainRemove.cpp",
-                   "src/SecondaryMasterDestruction.cpp",
-                   "src/StageAuxiliaryLifecycle.cpp",
-                   "src/SecondaryDebugHudLifetime.cpp", "src/FrameRuntime.cpp",
-                   "probes/secondary-debug-session-lifecycle-context.cpp"]
-support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryDebugFilenameCleanup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryMasterDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageAuxiliaryLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryDebugHudLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/FrameRuntime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/secondary-debug-session-lifecycle-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+support_sources = ["src/ReplayFileBrowserLifetime.cpp", "src/StageLifecycle.cpp", "src/SecondaryDebugFilenameCleanup.cpp", "src/ChainRemove.cpp", "src/SecondaryMasterDestruction.cpp", "src/StageAuxiliaryLifecycle.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/FrameRuntime.cpp", "probes/secondary-debug-session-lifecycle-context.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/MenuControllerSupport.cpp", "probes/animation-document-destructor-context.cpp"]
+support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryDebugFilenameCleanup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryMasterDestruction.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageAuxiliaryLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryDebugHudLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/FrameRuntime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/secondary-debug-session-lifecycle-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryPlayerStorageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/MenuControllerSupport.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/animation-document-destructor-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/SecondaryDebugSessionDestructorFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
 entry = "SecondaryDebugSessionLifecycleProbe@4"
@@ -10834,7 +10877,7 @@ linkages = [
   { offset = 223, type = "REL32", symbol = "??1SecondaryDebugHudOwned@@QAE@XZ", target = 0x0041AFC0 },
   { offset = 229, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
   { offset = 238, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
-  { offset = 248, type = "REL32", symbol = "?DestructSecondaryPlayerStorage@@YGXPAUSecondaryPlayerControllerView@@@Z", target = 0x00430010 },
+  { offset = 248, type = "REL32", symbol = "??1SecondaryPlayerVmOwner@@QAE@XZ", target = 0x00430010 },
   { offset = 254, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
   { offset = 263, type = "DIR32", symbol = "?g_SceneClearPool@@3PAUSceneClearPoolView@@A", target = 0x004A8D68 },
   { offset = 273, type = "REL32", symbol = "?DestroySceneProjectilePool@@YGXPAUSceneClearPoolView@@@Z", target = 0x004085F0 },
@@ -10865,8 +10908,8 @@ source = "src/SecondaryDebugFilenameCleanup.cpp"
 inputs = ["src/SecondaryGameplay.hpp", "src/SecondaryDebugSessionLifecycle.cpp",
           "src/SecondaryDebugSessionLifecycle.hpp", "src/StageResource.hpp",
           "probes/secondary-debug-session-lifecycle-context.cpp"]
-support_sources = ["src/SecondaryDebugSessionLifecycle.cpp",
-                   "probes/secondary-debug-session-lifecycle-context.cpp"]
+support_sources = ["src/SecondaryDebugSessionLifecycle.cpp", "probes/secondary-debug-session-lifecycle-context.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/MenuControllerSupport.cpp", "probes/animation-document-destructor-context.cpp"]
+support_profiles = { "src/SecondaryPlayerStorageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/MenuControllerSupport.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/animation-document-destructor-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/SecondaryDebugFilenameCleanup"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDebugSessionLifecycleProbe@4"

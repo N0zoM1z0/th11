@@ -2535,14 +2535,18 @@ one and hidden result in argument two. A file-member model does not recover
 the caller temporary slots. See
 [RUNTIME_GAME_CLEANUP](RUNTIME_GAME_CLEANUP.md).
 
-Direct Ghidra review confirms the player destructor's 415-byte physical body
-loads its owner from the stack and returns with RET4. Cleanup's support body
-instead uses EDI, has 357 bytes, no EH frame and two plain returns. `/EHs`
-and the actual factory leave it unchanged. Real document cleanup plus VM
-marking produce 347 bytes using EBX and still two returns. Inspect the two
-embedded VM members' native unwind states next. Full cold evidence:
-`.analysis/runtime-cleanup-direct-resume-canonical-full-replay-20261201.json`;
-local observation: `.analysis/runtime-cleanup-direct-resume-local-observation-20261201.txt`.
+The player destructor's native stack argument and RET4 come from the full
+C++ member lifetime. `SecondaryPlayerVmOwner` owns the two VMs at +0x14
+and +0x448; ordinary implicit destruction supplies the unwind states and
+inlines both buffer releases. Pass the chain manager before the null test,
+put the retain branch first, and reload document slot 7 after its destructor
+before deallocation. Actual document/marker definitions plus the generic
+document caller preserve their native private register allocation. These
+changes recover all 415 bytes and 32 fields in the public primary-TU owner.
+The old free adapter is removed; all source callers invoke the member.
+The 272-byte constructor still needs the remaining arrays inside the same
+owner lifetime. See
+[SECONDARY_PLAYER_INITIALIZATION](SECONDARY_PLAYER_INITIALIZATION.md#complete-player-member-destructor-2026-12-01).
 
 ## VM reset's nine explicit duration stores restore the complete 303-byte body
 
