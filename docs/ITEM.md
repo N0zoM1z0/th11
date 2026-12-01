@@ -226,3 +226,27 @@ Late cross-TU inlining also retains the 43-byte owner: an `/Ob2` caller with
 a separate generic rounding TU gives the same multiplication under either
 speed or size optimization on that TU. Evidence:
 `.analysis/clear-value-late-inline-trials-20261201.log`.
+
+## Activation reuse and emitter-dependency trials
+
+Inlining the verified activation operation locally preserves the complete
+2,512-byte updater and its 111 fields, with 2,266 differing positions rather
+than 2,271. The item remains EBX and the binder's script argument remains
+ECX. Calling the standalone owner instead gives 2,496 bytes and 113 fields;
+a declaration-only cross-TU force-inline trial fails to emit that public
+callee. The maintained activation owner and updater stay unchanged. Recipe:
+`.analysis/item-update-activation-reuse-trials-20261201.py`.
+
+The updater's linked emitter reset takes the player in EDI, whereas native
+uses EBX. Adding the actual emitter and general VM factories changes that
+reset from 2,520 to 2,412 bytes and grows the updater to 2,648 bytes with
+117 fields. An independent generic emitter-factory probe leaves the same
+result. This does not recover the native caller registers. Evidence:
+`.analysis/item-update-real-emitter-factories-trials-20261201.*`.
+
+The existing game-state address probe leaves the updater's comparison
+unchanged. Extending it to the actual gauge and power-unit fields changes
+four more differing positions. Combining those exposed fields with the real
+factories prevents the new gauge hoist but still gives 2,620 bytes and 121
+fields. The narrow context remains the maintained frontier. Evidence:
+`.analysis/item-update-game-state-visibility-trials-20261201.*`.
