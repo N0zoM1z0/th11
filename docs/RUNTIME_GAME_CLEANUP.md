@@ -1,10 +1,10 @@
 # Runtime game scene cleanup
 
-The complete 1,203-byte owner at 0x41FE10 now has source in
-`RuntimeGameCleanup.cpp`. Its maintained VC9 RTM `/O2 /Ob1 /EHsc /GL`
-frontier produces 1,201 bytes and 336 instructions versus 329 native
-instructions. It receives GameInf on the stack and retains RET4. No exact
-credit is declared.
+The complete 1,203-byte target owner at 0x41FE10 remains a frontier. The
+maintained VC9 RTM `/O2 /Ob1 /EHsc /GL` cold body has 1,207 bytes and 336
+instructions versus 329 native instructions. Complete diagnostic replay of
+all 120 address fields finds 986 differing byte positions. Strict ownership
+comparison rejects the size; no exact credit is declared.
 
 Cleanup saves gameplay statistics, resets the animation scale, clears two
 stage flags and both post-draw callbacks, then handles the next scene.
@@ -22,70 +22,87 @@ record chains and clears just the item array (0x265E50 bytes at +0x14).
 Depending on flags, it destroys or prepares the script master, then destroys
 the auxiliary owner, stage auxiliary and spell owner.
 
-Both GameInf chain elements are removed under separately tested runtime
+Both GameInf chain elements are removed under independent conditional runtime
 locks. Cleanup then clears g_Game at0x420263, conditionally queues sound
 command3/4 with the native dummy text, sets the clear color and publishes
 the title initialization state. The saved allocation is freed by the outer
 deletion wrapper after this function returns; see
 [RUNTIME_GAME_LIFETIME](RUNTIME_GAME_LIFETIME.md).
 
+## Direct chain fields recover the native reloads
+
+Read each pause, bullet and recording chain field in both its null test and
+flag update. The old const-reference helper let VC9 retain the pointer from
+the test. Direct expressions recover the six native memory-test/load pairs.
+After complete owner/field replay, the relocated candidate's 104-byte resume
+region agrees with native 0x4200BC..0x420123.
+
+The prior helper body was 1,201/1,203 bytes with 975 differences. Later byte
+and branch shifts increase that count after the local repair. Preserve the
+restored reads while fixing the other blocks. Only this isolated context
+needed cold compilation; no existing exact context consumes the changed
+source. Evidence:
+`.analysis/runtime-cleanup-direct-resume-canonical-cold-20261201.log`,
+`.analysis/runtime-cleanup-direct-resume-canonical-full-replay-20261201.json` and
+`.analysis/runtime-cleanup-direct-resume-local-observation-20261201.txt`.
+
 ## Remaining code generation differences
 
-The first context, with real direct destructors, chain removal, sound queue
-and positioned-VM creation, produced1,207 bytes. Adding the real allocator,
-script binder and VM publisher changes it to1,211. It recovers the native
-cached bit2 constant and first32 diagnostic instruction keys, but several
-concrete gaps remain:
+- Transition calls have a different block order. Both owners contain three
+  `StartMenuTransitionOverlay` calls; the earlier merge hypothesis was wrong.
+- Global delete expressions add pointer copies before several destructors.
+- Player-storage destruction has a different physical argument boundary.
+- Positioned-VM creation has different hidden-result argument order, saved
+  registers and temporary slot placement (151/153 bytes in this context).
+- Small late register choices remain different.
 
-- The scene4/16 transition call block merges into another transition block.
-- Global C++ delete expressions add pointer copies before several destructors.
-- Player-storage destruction receives its pointer in EAX instead of on the
-  stack; this changes the allocation register kept across the call.
-- The positioned-VM helper still differs in hidden-result argument order,
-  saved-register placement and its temporary stack slot (151/153 bytes).
-- Resume-chain loads and small late register choices remain different.
+Keep the real VM allocator, script binder and publisher: they recover the
+cached bit2 constant. Binding the transition-ID field as a reference preserves
+its address in ESI across creation. The target positioned factory receives
+position in EAX, file in stack argument one and hidden result in argument two;
+the transition caller reuses its incoming X argument slot for that result.
+A normal-COFF control has RET20, unlike native RET16, and cannot replace it.
 
-An explicit bonus comparison against ten recovers the native bound, separate
-sound-command statements recover the immediate-push branches, and a signed
-byte extraction recovers the native MOVSX for clear-color selection. These
-local improvements do not resolve the full owner. A normal-COFF diagnostic
-for positioned-VM creation has a different hidden-result ABI and RET20,
-so it cannot replace the target's private RET16 boundary.
+Explicit signed bonus comparison against ten, separate sound-command branches
+and signed-byte clear-color extraction recover their native operations.
+Typed and void-address destructor/free templates retain the old pointer
+copies. A semantically equivalent switch adds dispatch tables absent from the
+target: 1,221 bytes, 123 fields and 1,121 differences. Keep the if form.
+A file-member factory model changes caller allocation and leaves the factory
+at 151/153 bytes. Relevant controls:
+`.analysis/runtime-cleanup-dataflow-trials-20261201.py`,
+`.analysis/runtime-cleanup-transition-switch-20261201.py` and
+`.analysis/runtime-game-cleanup-positioned-member-diff-20261130.txt`.
 
-The context contains ordinary generic consumers of the real destructor and
-VM interfaces. Existing exact units' compilation inputs are unchanged.
-Direct Ghidra and independent PE reviews cover three incoming calls, every
-branch/return and following padding; no foreign interior entry or owned
-table was found. Evidence:
+## The player destructor's VM unwind lifetime needs reconstruction
+
+Direct Ghidra review of 0x430010 shows a 415-byte body, an owner load from
+`[ESP+0x24]` after its EH prologue, and RET4. Its guessed thiscall signature
+does not describe that physical argument. The cleanup family instead emits
+a 357-byte support body using EDI, no EH frame and two plain returns.
+Changing only this support TU to `/EHs`, or adding the actual player factory,
+leaves both bodies unchanged. Real document destruction and VM marking give
+a 347-byte player body using EBX and still two plain returns; cleanup becomes
+1,200/1,203 bytes with 977 differences. These controls remain private.
+Next inspect how the two embedded VM members supply the native unwind states
+before revisiting caller allocation. Evidence:
+`.analysis/runtime-game-cleanup-abi-review-20261201.txt`,
+`.analysis/runtime-cleanup-player-storage-ehs-20261201.log`,
+`.analysis/runtime-cleanup-player-factory-consumer-20261201.log` and
+`.analysis/runtime-cleanup-actual-document-and-marker-full-replay-20261201.json`.
+
+## Complete target review and private probe inputs
+
+Direct Ghidra and independent PE review cover 0x41FE10..0x4202C2, all known
+incoming calls, returns and following padding. There is no foreign interior
+entry or owned table. The deletion wrapper at 0x420370 calls this owner at
+0x420372. Raw interior-address hits are unaligned fragments across data words,
+not pointer cells. Reviews:
 `.analysis/runtime-game-scene-boundaries-review-20261130.txt`,
-`.analysis/runtime-game-cleanup-extents-20261130.txt`,
-`.analysis/runtime-game-cleanup-producers-build-20261130.log` and
-`.analysis/runtime-game-cleanup-producers-diff-20261130.txt`.
-After restoring the shared VM reset's duration assignments, the active
-cleanup context was rebuilt and remains at1,211/1,203 bytes. Its current
-diagnostic is `.analysis/runtime-game-cleanup-reset-dependency-diff-20261130.txt`.
-
-The raw reference review also finds the unreferenced deletion wrapper at
-0x420370, whose call at0x420372 enters this owner. Raw interior-address hits
-are unaligned fragments crossing neighbouring data words: the float32.0
-constant and tables containing scalar0x42. They are not pointer cells or
-code entries. The instruction and aligned-word evidence is in
+`.analysis/runtime-game-cleanup-extents-20261130.txt` and
 `.analysis/runtime-game-cleanup-reference-refinement-20261130.txt`.
 
-Binding the transition ID field as a reference before VM creation keeps its
-address in ESI across the call, matching the target and removing a global
-reload. The current owner is 1,201 bytes and 336 instructions; strict comparison
-rejects its extent. The full diagnostic aligns 250 instruction keys, which
-is useful for locating gaps but gives no exact credit. Evidence:
-`.analysis/runtime-game-cleanup-transition-reference-build-20261130.log`,
-`.analysis/runtime-game-cleanup-transition-reference-strict-20261130.err` and
-`.analysis/runtime-game-cleanup-transition-reference-diff-20261130.txt`.
-
-A manual destructor/free template left the pointer copies unchanged. Modeling
-the positioned factory as a file member corrected one callee stack ordering
-but left the factory at 151/153 bytes and changed caller allocation. Direct
-member calls with a generic consumer still left the transition helper's
-vector/result slots different. Those shared-source experiments were reverted;
-only the field reference remains. The target factory receives position in
-EAX, file in stack argument one and hidden result in argument two. Its
-transition caller reuses the incoming X argument slot for that result.
+Scratch sources live in a private subdirectory to avoid the existing
+`.analysis/PauseContinueMenu.hpp` shadowing the maintained header. Reused
+objects are selected from declared support sources; an old, undeclared
+`support-23-MenuPracticeStageSupport` object also remains in this family.

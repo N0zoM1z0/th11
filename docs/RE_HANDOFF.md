@@ -2,6 +2,17 @@
 
 ## Resume
 
+`DestroyRuntimeGameScene` at 0x41FE10 now directly tests and updates all six
+chain fields, recovering the native 104-byte resume region locally. The
+complete cold owner remains a frontier: 1,207/1,203 bytes, 336/329 instructions,
+all 120 fields replayed, 986 differences. Strict ownership rejects its size;
+no exact credit is added. Evidence:
+`.analysis/runtime-cleanup-direct-resume-canonical-full-replay-20261201.json`.
+Next inspect the two player VM members' native unwind lifetimes. The native
+415-byte player destructor uses a stack owner/RET4, while cleanup's support
+body uses EDI, 357 bytes and two returns; `/EHs` and the real player factory
+do not repair it. See [scene cleanup](RUNTIME_GAME_CLEANUP.md). No jobs remain.
+
 `InitializeRuntimeGameScene` at 0x41F8F0 now matches all 1,292 bytes,
 343 instructions and 122 fields. Read both statistics-record fields directly;
 a local record pointer changes EAX/ECX allocation and leaves 75 differences.
@@ -10,8 +21,8 @@ The initializer and both existing setters pass one cold context (three units,
 27 seconds). Proof: `.analysis/initialize-runtime-game-scene-strict-20261201.json`;
 log: `.analysis/runtime-scene-direct-fields-canonical-cold-20261201.log`.
 [Scene initialization](RUNTIME_GAME_SCENE_INITIALIZATION.md) records the
-compiler trace and useful failed controls. Next: continue the region-upload
-frame gap below, or another complete substantial owner.
+compiler trace and useful failed controls. The region-upload frame gap below
+also remains open.
 
 `FixAnimationTextureTransparentPixels` at 0x4534C0 now matches its complete
 1,427-byte public primary-TU owner and all six local address fields. Actual

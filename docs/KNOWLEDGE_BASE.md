@@ -2519,13 +2519,30 @@ context recovers the cached bit2 constant across transition creation. The
 positioned helper still differs in hidden-result argument order and
 stack/saved-register placement (151/153 bytes); a normal-COFF
 control has a different hidden-result ABI and RET20 versus native RET16.
-Binding the transition ID field as a reference preserves its address in ESI
-across creation and reduces the owner to1,201/1,203. Transition-block merging, delete
-pointer copies and the player-storage destructor ABI remain open. A manual
-destructor/free template did not remove those copies. The factory takes
-position in EAX, file in stack argument one and hidden result in argument two;
-a file-member model alone does not recover its caller temporary slots. See
+Binding the transition-ID field as a reference preserves its address in ESI
+across creation. Directly testing and updating the six chain fields now
+recovers their memory-test/load pairs: the relocated candidate's 104-byte
+resume region agrees locally with native 0x4200BC..0x420123. The complete
+cold owner remains nonexact at 1,207/1,203 bytes, 336/329 instructions and
+986 differences after all 120 fields replay. No exact credit is added.
+
+Both owners contain three transition-overlay calls; their block order
+differs, correcting the old merge hypothesis. A switch adds dispatch tables
+absent from the target (1,221 bytes/123 fields/1,121 differences). A void-address
+destructor/free template leaves the earlier 1,201-byte result unchanged.
+The actual positioned factory takes position in EAX, file in stack argument
+one and hidden result in argument two. A file-member model does not recover
+the caller temporary slots. See
 [RUNTIME_GAME_CLEANUP](RUNTIME_GAME_CLEANUP.md).
+
+Direct Ghidra review confirms the player destructor's 415-byte physical body
+loads its owner from the stack and returns with RET4. Cleanup's support body
+instead uses EDI, has 357 bytes, no EH frame and two plain returns. `/EHs`
+and the actual factory leave it unchanged. Real document cleanup plus VM
+marking produce 347 bytes using EBX and still two returns. Inspect the two
+embedded VM members' native unwind states next. Full cold evidence:
+`.analysis/runtime-cleanup-direct-resume-canonical-full-replay-20261201.json`;
+local observation: `.analysis/runtime-cleanup-direct-resume-local-observation-20261201.txt`.
 
 ## VM reset's nine explicit duration stores restore the complete 303-byte body
 

@@ -58,11 +58,6 @@ inline RuntimeGameCleanupView &Runtime()
     return *reinterpret_cast<RuntimeGameCleanupView *>(&g_MainRuntime);
 }
 
-inline void ResumeGameChain(ChainElement *const &element)
-{
-    if (element) element->flags &= ~2u;
-}
-
 __forceinline void RemoveGameChain(ChainElement *element)
 {
     ChainManagerView *manager = g_ChainManager;
@@ -156,13 +151,13 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
         delete g_StageSecondary;
         g_StageSecondary = g_StagePrimary;
         GameChains *pause = reinterpret_cast<GameChains *>(g_SecondaryPauseSession);
-        ResumeGameChain(pause->update);
-        ResumeGameChain(pause->draw);
-        ResumeGameChain(g_BulletManager->updateElement);
-        ResumeGameChain(g_BulletManager->drawElement);
+        if (pause->update) pause->update->flags &= ~2u;
+        if (pause->draw) pause->draw->flags &= ~2u;
+        if (g_BulletManager->updateElement) g_BulletManager->updateElement->flags &= ~2u;
+        if (g_BulletManager->drawElement) g_BulletManager->drawElement->flags &= ~2u;
         TitleMenuRecordView *record = reinterpret_cast<TitleMenuRecordView *>(g_SecondaryReplayCurrent);
-        ResumeGameChain(record->secondaryChain);
-        ResumeGameChain(record->drawChain);
+        if (record->secondaryChain) record->secondaryChain->flags &= ~2u;
+        if (record->drawChain) record->drawChain->flags &= ~2u;
         memset(g_ItemManager->items, 0, sizeof(g_ItemManager->items));
     }
 
