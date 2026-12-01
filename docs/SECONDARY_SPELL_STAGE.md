@@ -728,3 +728,36 @@ Evidence: `.analysis/spell-adjacent-inline-span-review-20261201.txt` and its
 attested Ghidra log. Each complete owner, references, fields and origin still
 need independent review before source mapping or exact credit. No source or
 build family was created for this region.
+
+## Full-byte updater replay exposes the stack-layout gap (2026-12-01)
+
+The current 624-byte updater has **12 differing bytes after all 16 address
+fields are replayed**, not only the two Z-add instructions described in the
+older normalized comparison. That comparison replaced every hexadecimal
+operand with `IMM`, hiding the frame size and local offsets. The fresh complete
+comparison finds `sub esp,0x28` instead of `0x20`, with the scaled vector at
++0x24/+0x28/+0x2C instead of +0x1C/+0x20/+0x24, as well as the commuted Z add.
+The candidate remains nonexact.
+
+Direct hash-attested Ghidra review again covers all 624 bytes, the preceding
+padding, next owner and sole incoming call at 0x40C633; there are no external
+interior references. Independent PE decoding confirms all 167 instructions.
+The 16 fields include six call sites, both player reads, both renderer reads,
+the stage/master/auxiliary globals and the 96, 128 and double 0.05 constants.
+The alternate position member calls the real 0x4563A0 operation; it must not be
+bound to the nearby accessor at 0x40BC70.
+
+Const volatile references to either or both Z operands retain the complete
+624-byte/12-difference result. Sequencing the scaled-Z read in a separate float
+adds a spill and yields 632 bytes/76 differences. Removing the delta's explicit
+8-byte alignment changes the frame and register-save placement throughout:
+595 bytes/601 differences, or 603/599 with the sequenced Z read. None is adopted.
+The next useful experiment is vector temporary/copy layout, preserving both
+full extent and every stack operand in the comparison.
+
+Evidence: `.analysis/spell-state-complete-review-20261201.txt`,
+`.analysis/spell-state-{baseline,stored-z,rounded-z,both-z,sequenced-z,noalign,noalign-sequenced-z}-full-replay-20261201.json`,
+and the matching semantic diffs. Reproducers are
+`.analysis/spell-state-{trials,storage-trials}-20261201.py`; the first trial's
+initial resolver omitted two constants, subsequently supplied in
+`.analysis/spell-state-diagnostic-20261201.py` before the complete baseline replay.

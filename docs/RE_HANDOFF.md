@@ -71,6 +71,17 @@ adopting the interface. A shared-header edit has a broad include closure;
 inspect the current affected contexts rather than reusing an old scope count.
 The four best paired build families remain unpacked; see [ARTIFACTS](ARTIFACTS.md).
 
+## Current updater frontier
+
+The complete 624-byte `UpdateSecondarySpellStageState` has 12 differences after
+all 16 fields are replayed. In addition to the known Z-add order, its frame is
+8 bytes too large and its scaled-vector slots are 8 bytes too high. The old
+normalized comparison hid those hexadecimal operands. Direct Ghidra reconfirmed
+the complete owner and no external interior entries. Z volatile-reference forms
+retain the gap; a separately sequenced read adds a spill, and removing the
+explicit delta alignment changes the wider frame/register schedule. Canonical
+source is unchanged. See the latest section of [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
+
 ## Next target review and other frontiers
 
 The adjacent 0x40BBA0..0x40BC6F region was inspected through direct Ghidra.

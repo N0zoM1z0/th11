@@ -31,6 +31,15 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## Compare stack operands before reporting a codegen frontier (2026-12-01)
+
+A normalized instruction comparison that replaces all hexadecimal operands
+also hides stack offsets and frame sizes. The 624-byte spell updater's older
+165/167 instruction alignment concealed an 8-byte larger frame and shifted
+vector slots. Full field replay exposes 12 differing bytes. Use complete byte
+comparison to describe the remaining gap; normalized alignment only locates
+candidate regions. See the latest [spell updater review](SECONDARY_SPELL_STAGE.md#full-byte-updater-replay-exposes-the-stack-layout-gap-2026-12-01).
+
 ## Relocation targets must match the named symbol (2026-11-22)
 
 Both comparators bind the candidate side of a relocation through the MAP
