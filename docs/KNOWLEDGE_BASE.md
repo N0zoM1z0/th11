@@ -2963,3 +2963,21 @@ The original registration at 0x408527 supplies independent evidence for this
 constraint. Both complete owners pass one affected cold context. See
 [BULLET](BULLET.md#exact-layer-drawing-and-draw-chain-callback) for sources,
 target reviews and strict proof.
+
+## The bullet update callback includes its apparent ten-byte neighbor
+
+Japanese TH11's address registration at 0x4084D2 points to 0x408EC0. The
+complete entry owns 40 bytes through 0x408EE7; 0x408EDE is reached by its two
+internal conditional branches. Replacing the ten-byte auto-analysis row with
+the complete callback resolves the inventory split. A source probe retaining
+the address boundary and nine real callee TUs reproduces all 40 bytes and
+both fields under VC9 RTM `/O2 /Ob1 /EHsc /GL`.
+
+The manager's pointer increment must precede decrement of the remaining
+count. That natural loop order recovers the full 256-byte extent; reversing
+them emits 262 bytes. The real-callee context recovers manager ESI, but the
+record/timer register allocation still leaves 35 differences. Full record
+source separately exposes the remaining private pattern-call conventions.
+The adjacent reset's two `SetFrame(-1)` operations reproduce all 162 bytes
+and both scale-pointer fields. Complete target and cold evidence is in
+[BULLET](BULLET.md#complete-update-source-and-exact-resetupdate-entry).

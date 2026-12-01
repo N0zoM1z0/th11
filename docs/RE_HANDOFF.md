@@ -96,10 +96,20 @@ The complete 150-byte bullet layer draw and previously uninventoried
 44-byte draw-chain callback are exact too, including all nine fields.
 `BulletDrawing.cpp` uses direct physical fields to avoid a retained EDI VM
 address; the probe exposes the original callback registration boundary.
-Both units pass one cold context. Next bullet work is the 256-byte manager
-update at 0x408D00, its 1,019-byte per-bullet callee at 0x408900 and repairing
-the 0x408EC0/0x408EDE callback inventory split. See
+Both units pass one cold context. See
 [BULLET](BULLET.md#exact-layer-drawing-and-draw-chain-callback).
+
+Bullet update now has complete source in `BulletManagerUpdate.cpp` and
+`BulletRecordUpdate.cpp`. Reset 0x408270 is exact at 162 bytes/two fields;
+the complete 0x408EC0 update callback is exact at 40 bytes/two fields and
+replaces the bogus 0x408EDE row. Both pass two affected cold contexts.
+The manager frontier is 256/256 bytes with six fields and 35 differences;
+the record frontier is 1,000/1,019 with 34 fields and 916 differences. Real
+callees recover manager ESI, while record EDI versus native EBX constrains
+the timer pointer and induction. Next work is the actual pattern owners and
+the collision/VM graph, plus floating-load order; a generic sound caller does
+not help. Evidence and recipes are in
+[BULLET](BULLET.md#complete-update-source-and-exact-resetupdate-entry).
 
 The positioned secondary append factories at 0x455E60/0x455F00 now match
 all 151/167 bytes and 11/14 fields. Moving their implementations onto the file

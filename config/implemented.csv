@@ -1079,3 +1079,7 @@ BulletViewportPoint::IsOutsideExtendedArea
 BulletViewportPoint::IsOutsidePlayfield
 BulletDrawManagerView::DrawLayer
 BulletManagerDrawCallback
+ResetBulletRecord
+UpdateBulletRecord
+BulletUpdateManagerView::Update
+BulletManagerUpdateCallback

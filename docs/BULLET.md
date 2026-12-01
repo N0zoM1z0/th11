@@ -19,9 +19,10 @@ build with the laser/item template.
 `DeleteBulletManager` (0x408800) is exact with the local-and-test delete form
 (KNOWLEDGE_BASE, "Manager lifetimes share one template").
 
-Open: the update callback 0x408EC0 overlaps a bogus inventory row at
-0x408EDE. The draw callback 0x408EF0 and its six-layer drawing callee
-0x408E20 are now exact, as described below.
+Both chain callbacks are now exact. The former 0x408EDE inventory row was
+an interior block of the complete 40-byte update entry at 0x408EC0 and has
+been replaced. The manager and per-bullet update bodies have complete source
+and remain nonexact frontiers, as described below.
 Unreferenced copies: the manager constructor 0x408390 and small getters
 0x408350..0x408380.
 
@@ -118,3 +119,71 @@ both comparisons in five seconds:
 `.analysis/bullet-drawing-affected-cold-20261201.log`. Full primary-TU
 PE/MAP/PDB and field proofs are `.analysis/draw-bullet-layer-strict-20261201.json`
 and `.analysis/bullet-manager-draw-callback-strict-20261201.json`.
+
+## Complete update source and exact reset/update entry
+
+`BulletUpdate.hpp` describes the physical 0x910-byte record and the manager's
+six head/tail pairs at +0x14/+0x2C. `BulletManagerUpdate.cpp` clears those
+chains and the +0x5C count, scans the 2,000 ordinary records and appends live
+survivors by their +0x4CC layer. GameInf freezeTime together with flag10 skips
+the per-record update while preserving drawing and clear-time advancement.
+The 2,001st sentinel is not scanned. The original timer fast path tests the
+float-rounded 0.99 double and float 1.01, then increments the integer frame
+and adds double 1.0 to its fraction.
+
+`BulletRecordUpdate.cpp` retains the complete state switch: states 2/3 move
+at half speed, and state 2 can re-enter active state 1 after the VM variable
+changes. Active state dispatches each pattern flag separately, moves the
+bullet, checks rectangular/radial player collision and publishes hit/graze
+effects. The common tail wraps, checks the extended viewport, decrements
+grace/countdown values and executes the VM. Retirement calls the real reset
+owner. Pattern bodies remain separate declarations; this source does not
+substitute implementations for them.
+
+The reset at 0x408270 is now **exact across 162 bytes and two fields**.
+It disables the record and applies the existing `SetFrame(-1)` contract to
+timers +0x464/+0x478: current/fraction become zero, previous becomes -1,
+and an uninitialized timer acquires the real scale pointer at 0x4A7948.
+
+The complete update-chain callback at 0x408EC0 is **exact across 40 bytes and
+two fields**. It skips on GameInf flag0 or flag2, tolerates a missing game
+and otherwise enters the manager with native ESI. Its address registration
+is at 0x4084D2. The old ten-byte 0x408EDE candidate is reached by two internal
+branches and is not another function. Ghidra's private database is retained;
+the maintained inventory now records the complete entry.
+
+Current complete frontiers under VC9 RTM `/O2 /Ob1 /EHsc /GL` are:
+
+| Owner | Candidate / target bytes | Replayed fields | Differing positions |
+| --- | ---: | ---: | ---: |
+| Manager 0x408D00 | 256 / 256 | 6 | 35 |
+| Record 0x408900 | 1,000 / 1,019 | 34 | 916 |
+
+Nine real existing callee TUs restore manager-in-ESI and the callback's exact
+entry. The record remains in EDI rather than native EBX, constraining the
+manager's bullet/timer register allocation. Native carries its timer address
+across iterations; the candidate recomputes it. The timer's floating load
+order also differs. A generic positional-sound caller leaves these gaps
+unchanged. Keep the manager's increment clause in pointer-before-count order:
+the reverse order emits 262 bytes with an extra count load/store sequence.
+Per-record pattern calls still use their external conventions rather than
+native private registers; further work belongs in those actual bodies and
+the existing collision/VM call graph.
+
+Direct Ghidra evidence is `.analysis/bullet-reset-complete-review-20261201.txt`,
+`.analysis/bullet-manager-update-complete-review-20261201.txt`, the untruncated
+`.analysis/bullet-record-full-span-20261201.txt` and
+`.analysis/bullet-callback-explicit-spans-20261201.txt`. Independent full PE
+extent/field checks are `.analysis/bullet-update-owned-extents-fields-20261201.txt`.
+Neither update owner contains owned data or a foreign interior entry.
+
+Canonical units are `reset-bullet-record`, `bullet-manager-update-callback`
+and the `update-bullet-manager` / `update-bullet-record` frontiers. Cold proof
+passes both exact units in two affected contexts (20 seconds), recorded in
+`.analysis/bullet-reset-update-callback-affected-cold-20261201.log`.
+Full strict results are `.analysis/reset-bullet-record-strict-20261201.json`
+and `.analysis/bullet-manager-update-callback-strict-20261201.json`.
+The frontiers' complete diagnostic reports are
+`.analysis/bullet-update-canonical-{manager,record}-full-replay-20261201.json`;
+private context trials are `.analysis/bullet-update-context-trials-20261201.*`
+and `.analysis/bullet-update-generic-sound-trial-20261201.*`.

@@ -17415,3 +17415,79 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
   { offset = 26, type = "REL32", symbol = "?DrawLayer@BulletDrawManagerView@@QAEHH@Z", target = 0x00408E20 },
 ]
+
+[units.reset-bullet-record]
+artifact_kind = "linked-pe"
+source = "src/BulletReset.cpp"
+inputs = []
+support_sources = ["probes/bullet-reset-context.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/BulletReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletResetProbe@4"
+functions = ["ResetBulletRecord"]
+symbol = "?ResetBulletRecord@@YGXPAUBulletUpdateRecordView@@@Z"
+target_address = 0x00408270
+size = 162
+linkages = [
+  { offset = 55, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 129, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]
+
+[units.update-bullet-record]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletRecordUpdate.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp"]
+output_dir = "build/match-linked/BulletRecordUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["UpdateBulletRecord"]
+symbol = "?UpdateBulletRecord@@YGHPAUBulletUpdateRecordView@@@Z"
+target_address = 0x00408900
+size = 1019
+linkages = [
+]
+
+[units.update-bullet-manager]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/BulletManagerUpdate.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp"]
+output_dir = "build/match-linked/BulletUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["BulletUpdateManagerView::Update"]
+symbol = "?Update@BulletUpdateManagerView@@QAEHXZ"
+target_address = 0x00408D00
+size = 256
+linkages = [
+  { offset = 75, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 98, type = "REL32", symbol = "?UpdateBulletRecord@@YGHPAUBulletUpdateRecordView@@@Z", target = 0x00408900 },
+  { offset = 157, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x00497F28 },
+  { offset = 170, type = "DIR32", symbol = "__real@3f8147ae", target = 0x00497F24 },
+  { offset = 188, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x00497E48 },
+  { offset = 214, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+]
+
+[units.bullet-manager-update-callback]
+artifact_kind = "linked-pe"
+source = "src/BulletManagerUpdate.cpp"
+inputs = []
+support_sources = ["probes/bullet-update-context.cpp", "src/BulletRecordUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryDamage.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp"]
+normal_support_sources = ["src/BulletViewport.cpp"]
+output_dir = "build/match-linked/BulletUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletUpdateProbe@8"
+functions = ["BulletManagerUpdateCallback"]
+symbol = "?BulletManagerUpdateCallback@@YIHPAUBulletInf@@@Z"
+target_address = 0x00408EC0
+size = 40
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 34, type = "REL32", symbol = "?Update@BulletUpdateManagerView@@QAEHXZ", target = 0x00408D00 },
+]

@@ -1080,3 +1080,7 @@ BulletViewportPoint::IsOutsideExtendedArea,0x00408820,function
 BulletViewportPoint::IsOutsidePlayfield,0x00408890,function
 BulletDrawManagerView::DrawLayer,0x00408E20,function
 BulletManagerDrawCallback,0x00408EF0,function
+ResetBulletRecord,0x00408270,function
+UpdateBulletRecord,0x00408900,function
+BulletUpdateManagerView::Update,0x00408D00,function
+BulletManagerUpdateCallback,0x00408EC0,function
