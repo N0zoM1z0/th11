@@ -82,6 +82,16 @@ and EAX/ECX replay registers. The complete 368-byte owner then matches all
 94 instructions and sixteen address fields; caching the typed receiver still
 leaves forty differences. See the [settlement closure](SECONDARY_SPELL_STAGE.md#complete-timing-settlement-through-direct-record-receivers).
 
+## Keep the initialization switch cells after the last RET (2026-12-01)
+
+The initializer's 1,777-byte code span omits three alignment bytes and seven
+owned switch cells. Full ownership is 1,808 bytes through 0x40CD5F. Ghidra's
+seven external-to-code table references all originate inside that complete
+owner; the next function starts at 0x40CD60. The fresh compiler contribution
+also includes its own trailing table. Compare both full contributions; the
+old instruction to exclude the target table was wrong. See the
+[ownership review](SECONDARY_SPELL_STAGE.md#the-initialization-owner-includes-its-switch-table).
+
 ## Relocation targets must match the named symbol (2026-11-22)
 
 Both comparators bind the candidate side of a relocation through the MAP

@@ -5,7 +5,7 @@ Current canonical exact owners are the 624-byte updater, 370-byte HUD draw,
 80-byte record checker, 256-byte chain
 registrar, 317-byte destructor, 206-byte factory, 18-byte scalar deleting
 destructor, 28-byte global destroy, 335-byte finish routine and 10/7-byte
-update/draw callbacks. The 1,777-byte initializer remains a source-present frontier.
+update/draw callbacks. The full 1,808-byte initializer, including its switch table, remains a source-present frontier.
 The sections below retain the useful earlier experiments and their later closures.
 
 The 624-byte native owner at 0x40C0A0..0x40C30F now has natural
@@ -53,7 +53,7 @@ C++ caller/callee context. Original class and TU identity remain open.
 The formerly local `SecondarySpellStageView` physical definition now lives
 in `src/SecondarySpellStage.hpp`, while its 624-byte update code stays
 in `src/SecondarySpellStageState.cpp`. This makes the same real state
-view available to the source-open **1,777-byte initializer** at 40C650.
+view available to the source-open **1,808-byte initializer owner** at 40C650.
 In that native initializer, the spell name is copied into the
 0x40-byte field at +0x89C and the signed spell index is stored at
 +0x8DC. Both have compile-time offset assertions in the shared header,
@@ -63,16 +63,14 @@ At the layout-extraction stage only the updater was source-mapped. The
 initializer's score-history writes, VM bindings and seven-way configuration
 switch were subsequently recovered in the complete source section below.
 
-## Complete stage-spell initialization boss (0x40C650, 1,777 bytes)
+## Stage-spell initialization (0x40C650, 1,808 owned bytes)
 
-The original initializer at `0x40C650..0x40CD40` now has natural C++
-source in `src/SecondarySpellStageInitialization.cpp`, and the
-624-byte update owner shares its typed physical layout through
-`src/SecondarySpellStage.hpp`. The function extent has 1,769 Ghidra
-body bytes and 8 internal alignment bytes. The original VC9 compiler
-places its **seven-entry jump table** at `0x40CD44..0x40CD5F`,
-immediately *outside* this function boundary; no table data or
-instruction padding was inserted into the source.
+The initializer has natural C++ source in `src/SecondarySpellStageInitialization.cpp`
+and shares its physical layout with the updater through `SecondarySpellStage.hpp`.
+Its full owner is `0x40C650..0x40CD5F`: 1,777 code bytes, three alignment bytes
+and the owned seven-entry table at `0x40CD44..0x40CD5F`. Ghidra lists only
+1,769 sparse code-body bytes. The latest ownership review below corrects the
+earlier code-only extent. The table is emitted naturally by the C++ switch.
 
 It resets the timer at stage+0x888 to frame -1. This owner uses its
 native field-write order directly: fraction zero, current zero, previous
@@ -131,7 +129,7 @@ ownership and relocation comparison remain to be resolved.
 
 The native 370-byte `DrawSecondarySpellStage` owner now has a
 complete source body in `src/SecondarySpellStageDrawing.cpp`,
-sharing `SecondarySpellStageView` with the 1,777-byte initializer
+sharing `SecondarySpellStageView` with the 1,808-byte initializer owner
 and 624-byte updater. The source now has a strict complete exact proof in the real callee/dynamic
 renderer context described in the latest section below.
 
@@ -155,7 +153,7 @@ reviewed; no extra null guards or fake render methods were added.
 
 ## Real instruction-owner call edge for spell initialization (2026-11-18)
 
-The spell-start opcode in `SecondaryActorInstructionControl.inc` now calls
+The spell-start opcode in `SecondaryActorInstructionCases.inc` now calls
 `InitializeSecondarySpellStage` directly instead of the unresolved
 `BeginSecondaryHostSpell` placeholder. The `secondary-actor-instruction-adapter`
 frontier links `SecondarySpellStageInitialization.cpp` and
@@ -166,7 +164,7 @@ and its linked PDB contains both the 16,260-byte candidate
 candidate.
 
 This restores the real source-level call edge; it does not yet restore the
-private native ABI. The native call at `0x412E30` places the spell-name pointer
+private native ABI. The native call at `0x415BF1` (interpreter entry `0x412E30`) places the spell-name pointer
 in EAX, pushes only the signed spell index and duration, and reaches the
 initializer's `ret 8`. The natural C++ candidate still pushes all three
 arguments and the initializer returns with `ret 12`. Keep this explicit as an
@@ -193,10 +191,9 @@ live dynamic caller under the pinned VC9 RTM `/O2 /GL` context:
 Both are **nonexact frontiers**. The initialization owner's private
 EAX spell-name argument, register allocation, seven-branch producer
 partition and real animation/script callees have not yet been
-recovered in a native-equivalent whole-caller link. The original
-seven-entry jump table begins at 40CD44, outside the 1,777-byte
-function extent; adding it to the source owner would corrupt the
-comparison.
+recovered in a native-equivalent whole-caller link. The historical 1,777-byte figure in this table excludes the owned
+seven-entry jump table and three alignment bytes. Use the corrected complete
+1,808-byte owner below for further comparisons.
 
 The drawing owner originally built a single three-float text
 position before its branch. This produced 352 candidate bytes and
@@ -235,7 +232,7 @@ The shared `SecondarySpellStageView` now identifies the actual
 fields and +90C record code. A scoped `#pragma pack(push,4)` keeps
 those double fields at their real x86 offsets, rather than allowing
 the compiler to align the first double to +900. Compile probes of
-the 1,777-byte initializer, 624-byte updater and 370-byte HUD
+the initialization code, 624-byte updater and 370-byte HUD
 owner all pass with this shared physical layout.
 
 ## Complete spell result timing/settlement owner (0x40C310, 368 bytes)
@@ -963,3 +960,49 @@ with zero differences. The existing checksum consumer is the only affected
 exact context and also passes: **two units in two contexts, 31 seconds**.
 Evidence: `.analysis/spell-settlement-receiver-canonical-cold-20261201.log`
 and `.analysis/settle-secondary-spell-stage-time-strict-20261201.json`.
+
+## The initialization owner includes its switch table
+
+The complete initializer owner is **1,808 bytes at 0x40C650..0x40CD5F**:
+1,777 code bytes through the final RET8, three alignment bytes, and seven
+four-byte switch cells. The earlier 1,777-byte ledger row described only the
+code span. Its claim that adding the table would corrupt the comparison was
+incorrect; both the target's owned data and the candidate's complete PDB
+contribution must be retained.
+
+Direct hash-attested Ghidra review finds exactly one reference to the table
+base, from the indexed JMP at 0x40C9C1. Each cell at 0x40CD44..0x40CD5F
+points to a reviewed instruction in this initializer; no other function owns
+or references the cells. The seven table-to-case references reported as
+external to Ghidra's sparse code body are internal to the complete owner.
+Independent original-PE decoding covers all 468 code instructions and seven
+cells, then the next function at 0x40CD60. The actual call is at 0x415BF1 in
+the actor interpreter whose entry is 0x412E30.
+
+A fresh pinned build of the existing narrow context still produces a complete
+1,564-byte contribution, including its own seven trailing cells. Complete
+field replay now compares that entire contribution against 1,808 target bytes:
+77 fields and 1,626 differences. The old family remains preserved; the revised
+frontier uses `SecondarySpellStageInitializationFullOwner` as its output.
+This changes reviewed coverage, not exact credit.
+
+Evidence: `.analysis/spell-init-owner-review-20261201.txt`,
+`.analysis/spell-init-independent-owner-review-20261201.txt`,
+`.analysis/spell-init-full-owner-baseline-build-20261201.log` and
+`.analysis/secondary-spell-stage-init-frontier-full-replay-20261201.json`.
+The private `.analysis/spell-init-full-owner-replay-20261201.py` compares every
+owned byte and field; only its instruction display separates trailing table
+data from code. Target linear instruction decoding does not cover data cells,
+so that diagnostic flag is not used as a boundary or acceptance assertion.
+
+A private family with the real VM factory/lookup/binding, position publisher,
+formatted-text and sound sources restores more call boundaries and moves the
+initializer's stage receiver into EBP. Its complete contribution is 1,600
+bytes with 78 replayed fields and 1,603 differences against the 1,808-byte
+owner. Repeated record receiver expressions do not yet preserve the native
+category reread after copying a name: that trial also owns 1,600 bytes but has
+1,650 differences. Both still receive the name on the stack and end in RET12
+rather than the native EAX-name/RET8 boundary. Keep these as whole-owner
+frontiers, not matches. Evidence:
+`.analysis/spell-init-{real-callees,record-receivers}-full-replay-20261201.json`,
+`.analysis/spell-init-real-callees-trials-20261201.py` and its context source.

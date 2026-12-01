@@ -105,6 +105,20 @@ The four best paired build families remain unpacked; see [ARTIFACTS](ARTIFACTS.m
 
 ## Next target review and other frontiers
 
+The initializer's complete owner is now reviewed as **1,808 bytes**, not the
+old 1,777-byte code span. It includes three alignment bytes and its seven-cell
+switch table through 0x40CD5F. The sole table reference is the indexed JMP at
+0x40C9C1; all cells point into its code, and the next function starts 0x40CD60.
+The maintained frontier uses `SecondarySpellStageInitializationFullOwner` and
+retains the old family. Fresh baseline: 1,564/1,808 bytes, 77 fields, 1,626
+differences. Real VM/text/sound callees give 1,600 bytes/78 fields/1,603
+differences and the EBP stage receiver, but still stack name/RET12. A record
+receiver trial leaves 1,600/1,650 differences. Next inspect native string-copy
+lowering and actual interpreter caller before further register work.
+Evidence: `.analysis/spell-init-owner-review-20261201.txt`,
+`.analysis/spell-init-independent-owner-review-20261201.txt` and
+`.analysis/spell-init-{real-callees,record-receivers}-full-replay-20261201.json`.
+
 The adjacent scene-pointer/flag/counter leaves have their own six exact units.
 Three inspected entries remain unmapped: code setter 0x40BBA0 (47 bytes),
 actor-position pointer 0x40BBD0 (6 bytes) and large-record accessor 0x40BC60

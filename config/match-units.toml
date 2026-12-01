@@ -10510,8 +10510,8 @@ target_address = 0x0040BB50
 size = 80
 linkages = []
 
-# Large nonexact scene-spell initializer. Its native seven-entry jump
-# table at 40CD44 is separate from the 1777-byte compiled owner.
+# Complete initializer owner: 1777 code bytes, 3 alignment bytes and 28 table bytes.
+# The code-only 1777-byte span must not crop the owned seven-cell switch table.
 [units.secondary-spell-stage-init-frontier]
 frontier = true
 artifact_kind = "linked-pe"
@@ -10520,13 +10520,13 @@ inputs = ["src/SecondarySpellStage.hpp", "src/SecondarySpellStageState.cpp",
           "probes/secondary-spell-stage-initialization-context.cpp"]
 support_sources = ["src/SecondarySpellStageState.cpp",
                    "probes/secondary-spell-stage-initialization-context.cpp"]
-output_dir = "build/match-linked/SecondarySpellStageInitializationFrontier"
+output_dir = "build/match-linked/SecondarySpellStageInitializationFullOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondarySpellStageInitProbe@12"
 functions = ["InitializeSecondarySpellStage"]
 symbol = "?InitializeSecondarySpellStage@@YGXPBDHH@Z"
 target_address = 0x0040C650
-size = 1777
+size = 1808
 linkages = []
 
 # Scoped producer for the 370-byte spell HUD owner (nonexact).
