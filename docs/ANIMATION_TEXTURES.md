@@ -234,3 +234,47 @@ gives a 317-byte region owner with 314 differences; genuine rectangle
 construction gives 328 bytes/293 differences. They do not resolve the
 319-byte owner's frame. Recipes:
 `.analysis/texture-upload-local-objects-trials-20261201.py` and its log.
+
+## Upload frame padding comes from the LTCG alignment decision
+
+The region owner's 0x40 frame consists of 56 packed local bytes plus eight
+bytes added by VC9's `MdmFixFrameAlignment`. A read-only compiler trace sees
+alignment 8 and call-graph flags 0x00300100 at stack packing. `Alloc_local`
+finishes at -56; the later frame pass changes the function's stack adjustment
+from zero to eight. The debugger and ordinary links produce identical full
+2,258-byte text sections. This identifies an alignment decision rather than
+an undiscovered eight-byte local.
+
+Tracing `CgNewDoubleAlignDecision` further shows the region and data nodes
+receiving 0x200000, propagating 0x100000 to their caller, then receiving
+0x100000 themselves through the real pixel-cleanup edge. The region's six-word
+input record begins `10, 15, 0`; the data node begins `2, 7, 0`. The collector
+counts eight-byte operations and aggregate accesses, so these records do not
+require floating-point source variables. Next inspect which local aggregate
+accesses produce the region's score and how their natural source types affect
+that decision.
+
+Definition-order and caller-count controls do not change either complete
+frontier. A separate cold family containing both uploads and the real file
+loader retains the upload measurements, but adds eight bytes of loader frame
+padding: its otherwise identical 237-byte owner has six differing bytes.
+Moving the loader or reversing the upload definitions leaves those results
+unchanged. Keep the loader's accepted isolated context.
+
+Grouping the actual surface pointer with its description preserves all region
+instructions except fourteen stack-displacement bytes, but grows the frame
+to 0x50. Grouping format with description gives 317 bytes and 315 differences.
+The smaller difference count therefore does not resolve the native layout;
+both forms remain private. Recipe:
+`.analysis/texture-upload-description-groups-20261201.py` and its log.
+Explicit unions that reuse description/destination storage retain 319 bytes
+and 33 differences; grouping all working fields gives 317 bytes and 314
+differences. Recipe: `.analysis/texture-upload-union-storage-20261201.py`.
+
+Evidence: `.analysis/compiler-vc9/texture-upload-frame-20261201.txt`,
+`.analysis/compiler-vc9/texture-upload-graph-20261201.txt`,
+`.analysis/compiler-vc9/texture-double-align-collect-20261201.asm`,
+`.analysis/texture-combined-context-cold-20261201.log`,
+`.analysis/texture-combined-file-semantic-diff-20261201.txt`,
+`.analysis/texture-function-order-trials-20261201.log` and
+`.analysis/texture-upload-call-count-trials-20261201.log`.

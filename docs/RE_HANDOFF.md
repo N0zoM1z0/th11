@@ -17,8 +17,11 @@ Two previously unmapped existing-texture uploads now have complete source:
 all native private arguments. Complete eight-field frontiers are 251/252
 bytes, 124 differences, and 319/319 bytes, 33 differences. Next: the first
 owner's embedded-header LEA/register choice and the second's 0x40 versus
-0x38 frame/local slots. Its stack trace has only four-byte-aligned colors,
-56 payload bytes. [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#existing-texture-uploads-at-0x453b50-and-0x453c50)
+0x38 frame/local slots. The compiler trace now locates the extra eight bytes
+in `MdmFixFrameAlignment`, after 56 bytes of four-byte-aligned locals are
+packed. Call-graph selection imposes alignment 8; inspect the collector's
+aggregate-access score next. Definition order and caller count do not help.
+[ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#upload-frame-padding-comes-from-the-ltcg-alignment-decision)
 records source, reviews, cold evidence and controls. No exact credit added.
 
 Popup draw's alignment flags are now traced upstream to

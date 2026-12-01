@@ -3039,8 +3039,15 @@ The region's encoded branch uses surface height as destination bottom;
 only the embedded branch adds the vertical offset to its header height.
 Preserve that distinction. Its six stack colors have 56 payload bytes and
 only four-byte alignment, despite the source frame being eight bytes larger.
+The later VC9 trace identifies that gap: `MdmFixFrameAlignment` adds eight
+bytes after packing finishes at -56. The call graph selects alignment 8;
+its collector counts eight-byte aggregate accesses as well as eight-byte
+operations. Investigate those source types before trying more declaration
+orders or caller counts, which leave both complete frontiers unchanged.
 Evidence and rejected controls:
 [ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#existing-texture-uploads-at-0x453b50-and-0x453c50).
+Frame-pass evidence:
+[ANIMATION_TEXTURES](ANIMATION_TEXTURES.md#upload-frame-padding-comes-from-the-ltcg-alignment-decision).
 
 ## An omitted file-texture loader matches all 237 bytes (2026-12-01)
 
