@@ -1,12 +1,13 @@
 # Hint loading and record construction
 
 `HintLoading.cpp` supplies the complete 2,002-byte loader at 0x421BD0 and its
-real record-construction/list-append callees. The loader currently compiles to
-2,000 bytes and remains a frontier. The two callees reproduce their complete
-public primary-TU PDB owners in the VC9 RTM `/GL` loading context:
+real record-construction/list-append callees. All three reproduce their complete
+public primary-TU PDB owners in the VC9 RTM `/GL` loading context. The loader
+passes strict comparison across all 2,002 bytes and 72 linked address fields:
 
 | Address | Owner | Bytes | Fields | Native interface |
 | --- | --- | ---: | ---: | --- |
+| 0x421BD0 | `LoadHints` | 2,002 | 72 | Three stack parameters; EAX status, RET12 |
 | 0x420E50 | `HintTextRecord::HintTextRecord` | 60 | 1 | ESI object; EAX object, RET |
 | 0x40EA30 | `HintRecordLink::Append` | 50 | 0 | EAX head, EDX node; RET |
 
@@ -40,38 +41,44 @@ constructed record receives a complete 0x88-byte copy, resets its own link,
 and is appended to the matching second-bank list. All four allocated buffers
 are freed on normal exit; the loaded file is not separately NUL-extended.
 
-## Current code-generation gap
+## Exact code-generation findings
 
 An explicit forward copy in the first header split restores the native
-opposite traversal directions of the two copies. Changing the stage guard
-to `stage <= 0 || stage >= 8` restores its native comparisons. Together these
-reduce the first 2,016-byte/704-instruction build to 2,000 bytes/697
-instructions against the native 2,002/698. The first 568 diagnostic instruction
-forms and final 107 agree. All 72 candidate address fields resolve and replay;
-comparison of both complete extents leaves 409 differing byte positions,
-including the shifted tail and its incoming branch displacements.
+opposite traversal directions of the two copies. The stage guard
+`stage <= 0 || stage >= 8` restores its native comparisons. These reduce the
+first 2,016-byte/704-instruction build to 2,000 bytes/697 instructions, leaving
+only Color allocation/scheduling and the resulting tail displacement.
 
-The remaining gap starts in `Color`: native advances the first comma in ESI
-before trimming/converting red, copies the green pointer to EDI, and reuses
-ESI for the second comma. The candidate delays that increment until after
-red conversion and keeps green in ESI/second comma in EDI, saving one move.
-Shared token locals, an inline color helper, explicit channel fields, and
-separate trim/atoi statements produce the same gap. A cursor-by-reference
-token helper instead emits 1,998 bytes/695 instructions and was reverted.
-No shared parser or compiler-profile change was retained.
+In Color, assigning the trim result back to the component pointer recovers
+the native EDI green pointer and ESI second comma. The second `strchr` must
+use the advancing comma cursor itself, even though the component pointer has
+the same value. This retains the early ESI increment and the copy to EDI
+instead of combining both as `LEA EDI,[ESI+1]`. Green trimming keeps its
+original pointer for `atoi`; consuming its trim return had instead pushed EAX.
+Together these choices recover all 698 native instructions and all bytes.
+
+The first same-size result still had 27 strict byte differences; it was not
+accepted until all 72 fields and the full owner compared identically. Shared
+token locals, an inline color helper, channel fields and separate trim/atoi
+statements alone did not close the gap. A cursor-reference token helper gave
+1,998 bytes/695 instructions. A private void-return trim experiment selected
+EDX and a 112-byte body, breaking the existing 116-byte EAX trim interface;
+it was discarded. Existing parser source and compiler profiles are unchanged.
 
 Evidence: direct Ghidra review in `.analysis/hint-loading-review-20261201.txt`
 and `.analysis/hint-link-append-review-20261201.txt`; complete native decode in
 `.analysis/hint-loading-native-disassembly-20261201.txt`; independent extents
 in `.analysis/hint-loading-extents-20261201.txt`; full field replay in
-`.analysis/load-hints-full-replay-20261201.json` and its semantic diff. The
+`.analysis/load-hints-full-replay-20261201.json`; canonical strict comparison
+is `.analysis/hint-loading-complete-strict-20261201.json` and the three-unit
+cold replay is `.analysis/hint-loading-full-cold-20261201.log`. The
 loader includes the five internal alignment bytes at 0x421C5B..0x421C5F.
 The apparent 0x422000 pointer at unaligned 0x4981A1 crosses adjacent floats
 40.0/3.0 and supplies no code reference. The owners have no foreign interior
 entries or owned tables and end before reviewed INT3 padding.
 
-Canonical units are `load-hints` (frontier), `hint-text-record-constructor`
-and `append-hint-record-link`. Replay only the latter two exact units after
-changes to the loading source/header/probe; all share one twelve-support-TU
+Canonical units are `load-hints`, `hint-text-record-constructor` and
+`append-hint-record-link`. Replay these three units after changes to the
+loading source/header/probe; all share one twelve-support-TU
 context with real parser, list-release, file and archive callees. The five
 existing parser units use their independent unchanged context.

@@ -2604,17 +2604,23 @@ count and ESI value interface; adding its generic caller leaves the first
 four helpers exact. All five cold-replay in one context (519 bytes total).
 
 
-## Hint header copy direction recovers the loading frame and registers
+## Hint loading keeps the comma cursor distinct from its component pointer
 
-The full TH11 loader at0x421BD0 now has natural source in `HintLoading.cpp`.
-With VC9 RTM `/GL`, an explicit forward destination walk in its first header
-copy restores the target's two cached pointer differences and outer EBP key
-register. A second header split is present in the native body and remains in
-source. Together with the `stage <= 0 || stage >= 8` guard, this reduces
-2,016/704 bytes/instructions to2,000/697 against2,002/698. All72 address fields
-replay; only Color's scheduling/register allocation and resulting tail shifts
-remain (409 differing positions). Shared locals, a color helper and channel
-fields do not change that gap; a cursor-reference helper gives1,998/695 and
-was reverted. The same full context makes the60-byte record constructor and
-50-byte list append exact. See [HINT_LOADING](HINT_LOADING.md) for target
-behavior, complete extent reviews, field replay and the next concrete gap.
+The complete 2,002-byte TH11 loader at0x421BD0 is now exact in `HintLoading.cpp`
+with VC9 RTM `/GL`, including all698 instructions and72 address fields.
+An explicit destination walk in the first header copy restores two cached
+pointer differences and the outer EBP key register. A second split is present
+in the native body. The guard `stage <= 0 || stage >= 8` restores its compares.
+
+Color initially emitted2,000 bytes; assigning trim results back to the
+component pointer made it2,002 with27 strict differences. Passing the advancing
+comma cursor itself to the second `strchr`, rather than the equal component
+alias, preserves the early ESI increment and later EDI copy. Ignoring the
+green trim result keeps its original EDI pointer for `atoi`; its returned
+pointer had pushed EAX instead. These choices close all byte differences.
+A private void-trim experiment selected EDX and112 bytes, so retain the real
+116-byte pointer-returning trim. Shared locals, channel fields and a color
+helper alone did not fix allocation; a cursor-reference tokenizer gave1,998
+bytes/695 instructions and was discarded. All three loading owners pass one
+affected cold context. See [HINT_LOADING](HINT_LOADING.md) for the complete
+flow, earlier trials, reviewed extents and strict evidence.

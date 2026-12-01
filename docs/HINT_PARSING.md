@@ -59,7 +59,7 @@ Canonical units are `lookup-hint-name-value`, `read-hint-text-line`,
 `split-hint-text-line`, `trim-hint-text` and `lookup-hint-value-name`. Only these
 five units need replay
 for changes to this source or its probe. The 2,002-byte `LoadHints` at
-0x421BD0 now has complete source at 2,000 bytes, with real constructor/append
+0x421BD0 is now exact across all 2,002 bytes, with real constructor/append
 callees; see [HINT_LOADING](HINT_LOADING.md). Its observed calls establish
 these helper interfaces; original source signatures and TU partition remain
 unknown.

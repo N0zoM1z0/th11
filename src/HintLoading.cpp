@@ -176,24 +176,23 @@ int __stdcall LoadHints(HintInf *self, const char *path, int user)
                 }
                 else if (!strcmp(key, "Color"))
                 {
-                    char *comma = strchr(value, ',');
+                    char *component = value;
+                    char *comma = strchr(component, ',');
                     if (comma)
                     {
                         *comma = 0;
                         ++comma;
-                        TrimHintText(value);
-                        record->channels.red = static_cast<unsigned char>(atoi(value));
-                        char *green = comma;
-                        comma = strchr(green, ',');
+                        component = TrimHintText(component);
+                        record->channels.red = static_cast<unsigned char>(atoi(component));
+                        component = comma;
+                        comma = strchr(comma, ',');
                         if (comma)
                         {
                             *comma = 0;
-                            TrimHintText(green);
-                            record->channels.green =
-                                static_cast<unsigned char>(atoi(green));
-                            char *blue = comma + 1;
-                            TrimHintText(blue);
-                            record->channels.blue = static_cast<unsigned char>(atoi(blue));
+                            TrimHintText(component);
+                            record->channels.green = static_cast<unsigned char>(atoi(component));
+                            component = TrimHintText(comma + 1);
+                            record->channels.blue = static_cast<unsigned char>(atoi(component));
                         }
                     }
                 }

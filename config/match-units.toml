@@ -16624,7 +16624,6 @@ linkages = []
 
 [units.load-hints]
 artifact_kind = "linked-pe"
-frontier = true
 source = "src/HintLoading.cpp"
 inputs = []
 support_sources = ["probes/hint-loading-context.cpp", "src/HintParsing.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
@@ -16635,7 +16634,80 @@ functions = ["LoadHints"]
 symbol = "?LoadHints@@YGHPAUHintInf@@PBDH@Z"
 target_address = 0x00421BD0
 size = 2002
-linkages = []
+linkages = [
+  { offset = 32, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00458400 },
+  { offset = 64, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 80, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 96, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 166, type = "REL32", symbol = "?ReadHintTextLine@@YGPADPADPAH0@Z", target = 0x004223B0 },
+  { offset = 190, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 204, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 240, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 247, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 270, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 307, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 314, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 319, type = "DIR32", symbol = "??_C@_07NGFJPNPN@Version?$AA@", target = 0x004945E0 },
+  { offset = 374, type = "DIR32", symbol = "??_C@_03MDAFIFFL@0?40?$AA@", target = 0x004945E8 },
+  { offset = 433, type = "REL32", symbol = "?FreeHintLists@@YGXPAUHintInf@@@Z", target = 0x00421210 },
+  { offset = 448, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 454, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 464, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 470, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 489, type = "DIR32", symbol = "??_C@_05BOPNLACL@Stage?$AA@", target = 0x004945EC },
+  { offset = 538, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 580, type = "DIR32", symbol = "??_C@_08PMMDGJIA@StageEnd?$AA@", target = 0x004945F4 },
+  { offset = 642, type = "DIR32", symbol = "??_C@_04OCIDJLAF@Tips?$AA@", target = 0x00494600 },
+  { offset = 727, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 741, type = "REL32", symbol = "??0HintTextRecord@@QAE@XZ", target = 0x00420E50 },
+  { offset = 787, type = "REL32", symbol = "?ReadHintTextLine@@YGPADPADPAH0@Z", target = 0x004223B0 },
+  { offset = 806, type = "REL32", symbol = "?SplitHintTextLine@@YGXPBDPAD1@Z", target = 0x00422490 },
+  { offset = 811, type = "DIR32", symbol = "??_C@_03FCCPIJGJ@Pos?$AA@", target = 0x0049462C },
+  { offset = 864, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 890, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 897, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 903, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 920, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 944, type = "DIR32", symbol = "??_C@_04OJAHODMC@Text?$AA@", target = 0x00494630 },
+  { offset = 997, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 1019, type = "REL32", symbol = "_strrchr", target = 0x00460560 },
+  { offset = 1045, type = "REL32", symbol = "_strncpy", target = 0x00460590 },
+  { offset = 1058, type = "DIR32", symbol = "??_C@_05IJGIMMHE@Count?$AA@", target = 0x00494638 },
+  { offset = 1107, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 1123, type = "DIR32", symbol = "??_C@_04OKOFBOPB@Time?$AA@", target = 0x00494640 },
+  { offset = 1179, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 1195, type = "DIR32", symbol = "??_C@_04NGEJNKEG@Base?$AA@", target = 0x00494648 },
+  { offset = 1245, type = "DIR32", symbol = "?g_HintBaseNames@@3PAUHintNameValue@@A", target = 0x004A3B78 },
+  { offset = 1250, type = "REL32", symbol = "?LookupHintNameValue@@YGHPBUHintNameValue@@HPBD@Z", target = 0x00421B40 },
+  { offset = 1263, type = "DIR32", symbol = "??_C@_05CGDDDONM@Align?$AA@", target = 0x00494650 },
+  { offset = 1313, type = "DIR32", symbol = "?g_HintAlignmentNames@@3PAUHintNameValue@@A", target = 0x004A3B60 },
+  { offset = 1318, type = "REL32", symbol = "?LookupHintNameValue@@YGHPBUHintNameValue@@HPBD@Z", target = 0x00421B40 },
+  { offset = 1331, type = "DIR32", symbol = "??_C@_06NAKANDOK@Remain?$AA@", target = 0x00494658 },
+  { offset = 1387, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 1403, type = "DIR32", symbol = "??_C@_05MAGIBEFI@Scale?$AA@", target = 0x00494660 },
+  { offset = 1452, type = "REL32", symbol = "_atof", target = 0x004607F7 },
+  { offset = 1472, type = "DIR32", symbol = "__real@40800000", target = 0x00498140 },
+  { offset = 1499, type = "DIR32", symbol = "__real@c0800000", target = 0x00498188 },
+  { offset = 1527, type = "DIR32", symbol = "??_C@_05PDOBBJNA@Color?$AA@", target = 0x00494668 },
+  { offset = 1583, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 1607, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 1613, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 1629, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+  { offset = 1652, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 1658, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 1675, type = "REL32", symbol = "?TrimHintText@@YGPADPAD@Z", target = 0x004224E0 },
+  { offset = 1681, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 1697, type = "DIR32", symbol = "??_C@_05IHOGHNDL@Alpha?$AA@", target = 0x00494670 },
+  { offset = 1746, type = "REL32", symbol = "_atoi", target = 0x0046043D },
+  { offset = 1762, type = "DIR32", symbol = "??_C@_03DBKJMAGF@End?$AA@", target = 0x00494678 },
+  { offset = 1856, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 1876, type = "DIR32", symbol = "__real@402e000000000000", target = 0x00498078 },
+  { offset = 1888, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 1899, type = "REL32", symbol = "?Append@HintRecordLink@@QAEXPAU1@@Z", target = 0x0040EA30 },
+  { offset = 1916, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 1932, type = "REL32", symbol = "??0HintTextRecord@@QAE@XZ", target = 0x00420E50 },
+  { offset = 1978, type = "REL32", symbol = "?Append@HintRecordLink@@QAEXPAU1@@Z", target = 0x0040EA30 },
+]
 
 [units.hint-text-record-constructor]
 artifact_kind = "linked-pe"

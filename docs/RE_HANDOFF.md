@@ -274,13 +274,13 @@ complete35-byte owner is also exact. All five pass one small cold context,
 with twelve fields. See
 [HINT_PARSING](HINT_PARSING.md).
 
-`HintLoading.cpp` supplies the complete loader at0x421BD0 (2,000/2,002 bytes)
-and exact record construction/list append (60/50 bytes). Explicit destination
-traversal in the first of two header splits restores the first568 instruction
-forms; Color's early ESI increment and EDI green/ESI comma allocation remain.
-All72 fields replay; full frontier comparison has409 differing positions,
-including the shifted tail. Only the two new exact units need cold replay for
-this source. See [HINT_LOADING](HINT_LOADING.md).
+`HintLoading.cpp` now reproduces the complete 2,002-byte loader at0x421BD0,
+including all698 instructions/72 fields. Trim-result assignments and the
+second `strchr`'s advancing-cursor argument close Color's last register gap.
+The loader and existing60/50-byte record constructor/append pass one affected
+three-unit cold context. Only these three units need replay for edits to this
+source. See [HINT_LOADING](HINT_LOADING.md). Next Hint gaps are record/update
+scheduling in `HintCallbacks.cpp` and constructor/lifetime store/restore order.
 
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block
