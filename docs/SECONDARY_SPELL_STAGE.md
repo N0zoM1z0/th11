@@ -1,18 +1,19 @@
 # Secondary spell stage update (TH11 1.00a)
 
-Current canonical exact owners are the 370-byte HUD draw, 80-byte record checker, 256-byte chain
+Current canonical exact owners are the 624-byte updater, 370-byte HUD draw,
+80-byte record checker, 256-byte chain
 registrar, 317-byte destructor, 206-byte factory, 18-byte scalar deleting
 destructor, 28-byte global destroy, 335-byte finish routine and 10/7-byte
-update/draw callbacks. The 624-byte updater, 368-byte timing settlement and
-1,777-byte initializer remain source-present frontiers.
+update/draw callbacks. The 368-byte timing settlement and 1,777-byte initializer
+remain source-present frontiers.
 The sections below retain the useful earlier experiments and their later closures.
 
 The 624-byte native owner at 0x40C0A0..0x40C30F now has natural
 C++ source in `src/SecondarySpellStageState.cpp`. Ghidra verified
 the complete native body (621 instruction bytes and 3 in-function
 alignment bytes), six direct calls, all returns and no foreign
-interior references. This is a full source reconstruction,
-**not a byte-exact producer**.
+interior references. The complete owner now passes strict linked exact comparison; see the
+latest contiguous-interpolation section below.
 
 The physical `SecondarySpellStageView` has two animation VMs at
 +0x10 and +0x444, three follower animation IDs at +0x878,
@@ -44,9 +45,8 @@ then publishes it to animation ID +884 through the existing
 `PositionSecondaryAnimation` function. Finally it clears spell
 flag bit5 if the auxiliary-stage singleton at 4A8D64 is inactive.
 
-The original register ABI is a private VC9 /GL EDI receiver; the
-natural C++ call boundary and EH ownership still need a wider
-producer comparison. No ASM or padding was used.
+The native private VC9 /GL EDI receiver is reproduced by the selected natural
+C++ caller/callee context. Original class and TU identity remain open.
 
 ## Shared state layout for the original initializer (2026-11-17)
 
@@ -885,3 +885,51 @@ a volatile mode field. Full reports use the `spell-settlement-{volatile-mode-fie
 prefixes under `.analysis/`. The `three-frame-callers` filename includes the
 frame-loop/presentation/screenshot sources; it does not include the separate
 adaptive-presentation TU.
+
+## Complete 624-byte updater with contiguous interpolation values
+
+`UpdateSecondarySpellStageState` now reproduces all **624 bytes, 167
+instructions and 16 address fields**. Keeping the rounded difference and
+scaled movement in a two-vector array restores the native 0x20-byte aligned
+frame and +0x10/+0x1C vector starts. All six components are used by the actual
+interpolation. The prior separate locals left an eight-byte gap in the frame.
+
+The grouped values alone leave the Y/Z add operands commuted. Observing the
+stored Y position through a double local and the rounded scaled Z through a
+const volatile float reference followed by a double local recovers the native
+x87 order. These locals add no instructions. Ordinary compound/reference
+addition alternatives retain six or twelve differences; they are not mixed
+with the accepted complete owner.
+
+The old `FindSecondarySpellVm` adapter included an unused context parameter
+solely to describe the register boundary. It has been removed. The updater
+and position publisher now call the real two-input `FindAnimationVmById`
+definition from `StageMesh.cpp`. The compilation probe retains the actual
+callbacks/registration and independent renderer/ID lookup inputs, allowing
+LTCG to select the native EDX renderer and stack ID naturally. The complete
+624-byte zero-difference result survives this replacement.
+
+Target boundaries, all branches/returns, sole incoming callback and neighboring
+bytes remain covered by the direct hash-attested Ghidra review. Independent
+PE decoding rechecks the complete 167 instructions and all sixteen fields:
+six direct calls and ten absolute memory operands. The native timer and
+position-publishing targets remain 0x459270 and 0x4563A0 respectively.
+
+Evidence: `.analysis/spell-state-complete-review-20261201.txt`,
+`.analysis/spell-state-{independent-complete-review,native-fields}-20261201.txt`,
+`.analysis/spell-state-real-lookup-full-replay-20261201.json`, and
+`.analysis/spell-state-{packed-vectors,paired-add,paired-double}-trials-20261201.py`
+plus `.analysis/spell-state-real-lookup-trial-20261201.py`. The earlier
+value-return/reference-scalar trials do not restore the frame: POD forms
+remain 595 bytes/601 differences, class forms 616/596, and explicitly aligned
+POD return 624/12. These private forms remain separate from the accepted source.
+
+The canonical `update-secondary-spell-stage-state` proof is
+`.analysis/update-secondary-spell-stage-state-strict-20261201.json`.
+The final source, including the real lookup replacement, passes **three units
+in three cold contexts, 104 seconds**: the new updater plus both existing
+spell callbacks. Evidence:
+`.analysis/spell-state-real-lookup-canonical-cold-20261201.log`. No other exact
+context includes the changed updater source. The earlier successful cold run
+with the legacy lookup adapter is retained as an intermediate source epoch;
+it is not the final source/ABI evidence.

@@ -3,29 +3,11 @@
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryPlayerController.hpp"
 #include "StageTween.hpp"
+#include "StageMesh.hpp"
 #include <stddef.h>
 
 extern SecondaryPlayerControllerView *g_SecondaryPlayerControllerInstance;
 
-
-// Match the native renderer lookup boundary: hidden context in ECX, renderer
-// in EDX, and the animation ID as the sole stack argument.
-#pragma optimize("y", on)
-__declspec(noinline) AnimationVmView *__fastcall FindSecondarySpellVm(
-    void *context, RenderBatchView *renderer, AnimationVmId id)
-{
-    if (!id.value)
-        return 0;
-    BoundVmListsView *lists = reinterpret_cast<BoundVmListsView *>(renderer);
-    for (BoundVmNodeView *node = lists->first; node; node = node->next)
-        if (node->vm->id == id.value)
-            return reinterpret_cast<AnimationVmView *>(node->vm);
-    for (BoundVmNodeView *node = lists->second; node; node = node->next)
-        if (node->vm->id == id.value)
-            return reinterpret_cast<AnimationVmView *>(node->vm);
-    return 0;
-}
-#pragma optimize("", on)
 
 #pragma optimize("y", on)
 __declspec(noinline) int StageTimerView::Advance()
@@ -55,8 +37,7 @@ typedef char SecondarySpellPositionViewSize[(sizeof(SecondarySpellPositionView) 
 #pragma optimize("y", on)
 __declspec(noinline) void SecondarySpellPositionView::PositionAnimation(AnimationVmId id) const
 {
-    AnimationVmView *vm = FindSecondarySpellVm(
-        const_cast<SecondarySpellPositionView *>(this),
+    AnimationVmView *vm = FindAnimationVmById(
         *reinterpret_cast<RenderBatchView * volatile *>(&g_RenderBatch), id);
     if (!vm)
         return;
@@ -86,7 +67,7 @@ static __forceinline void SetSpellFollowerEventThree(SecondarySpellStageView *se
     {
         AnimationVmId followerId(*follower);
         RenderBatchView *renderer = *reinterpret_cast<RenderBatchView * volatile *>(&g_RenderBatch);
-        AnimationVmView *vm = FindSecondarySpellVm(self, renderer, followerId);
+        AnimationVmView *vm = FindAnimationVmById(renderer, followerId);
         if (vm)
         {
             reinterpret_cast<SecondaryActorAnimationView *>(vm)->event = 3;
@@ -106,7 +87,7 @@ static __forceinline void SetSpellFollowerEventTwo(SecondarySpellStageView *self
     int remaining = 3;
     do
     {
-        AnimationVmView *vm = FindSecondarySpellVm(self, renderer, AnimationVmId(*follower));
+        AnimationVmView *vm = FindAnimationVmById(renderer, AnimationVmId(*follower));
         if (vm)
         {
             reinterpret_cast<SecondaryActorAnimationView *>(vm)->event = 2;
@@ -164,21 +145,25 @@ int __stdcall UpdateSecondarySpellStageState(SecondarySpellStageView *self)
 
         CameraVector *position = &self->position;
         const CameraVector *target = &g_SecondaryMaster->Slot(0)->state.world.position;
-        __declspec(align(8)) CameraVector delta = {
-            static_cast<float>(target->x - position->x),
-            static_cast<float>(target->y - position->y),
-            static_cast<float>(target->z - position->z)
-        };
-        CameraVector scaled = {
-            static_cast<float>(delta.x * 0.05),
-            static_cast<float>(delta.y * 0.05),
-            static_cast<float>(delta.z * 0.05)
-        };
+        // Keep the rounded difference and scaled movement together.
+        __declspec(align(8)) CameraVector movement[2];
+        movement[0].x = target->x - position->x;
+        movement[0].y = target->y - position->y;
+        movement[0].z = target->z - position->z;
+        CameraVector &delta = movement[0];
+        CameraVector &scaled = movement[1];
+        scaled.x = static_cast<float>(delta.x * 0.05);
+        scaled.y = static_cast<float>(delta.y * 0.05);
+        scaled.z = static_cast<float>(delta.z * 0.05);
         volatile float &positionX = position->x;
         positionX = static_cast<float>(positionX + scaled.x);
         volatile float &positionY = position->y;
-        positionY = static_cast<float>(positionY + scaled.y);
-        position->z = static_cast<float>(scaled.z + position->z);
+        const double previousY = positionY;
+        positionY = static_cast<float>(previousY + scaled.y);
+        // Observe the rounded scale before adding the stored Z position.
+        const volatile float &scaledZ = scaled.z;
+        const double movementZ = scaledZ;
+        position->z = static_cast<float>(movementZ + position->z);
 
         reinterpret_cast<SecondarySpellPositionView *>(position)->PositionAnimation(AnimationVmId(self->positionVmId));
         if ((self->flags & 0x20u) &&

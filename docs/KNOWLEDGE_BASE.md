@@ -62,6 +62,17 @@ owner with 24 address fields. Also reload the manager at the third print as
 the native does; caching it changes EDI lifetime. See the latest
 [spell HUD finding](SECONDARY_SPELL_STAGE.md#complete-370-byte-hud-through-real-callees-and-independent-renderer-inputs).
 
+## Contiguous vector intermediates restore the spell updater frame (2026-12-01)
+
+A pair of real three-float interpolation values restores the 624-byte updater's
+native frame size and vector slots. Separate aligned locals left an eight-byte
+gap. A double observation of stored Y and rounded scaled Z then preserves the
+native x87 operand order without extra instructions. The full owner matches
+all 624 bytes and sixteen fields. Replacing the unused-context lookup adapter
+with the actual two-input `FindAnimationVmById` source preserves that result
+when the compile-only caller keeps renderer/ID inputs independent. See the
+[complete updater finding](SECONDARY_SPELL_STAGE.md#complete-624-byte-updater-with-contiguous-interpolation-values).
+
 ## Relocation targets must match the named symbol (2026-11-22)
 
 Both comparators bind the candidate side of a relocation through the MAP

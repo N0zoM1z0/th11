@@ -18136,3 +18136,35 @@ linkages = [
   { offset = 320, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
   { offset = 325, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
 ]
+
+# Complete 624-byte spell updater; retain the real callbacks and owned lifecycle.
+[units.update-secondary-spell-stage-state]
+artifact_kind = "linked-pe"
+source = "src/SecondarySpellStageState.cpp"
+inputs = []
+support_sources = ["src/SecondarySpellStageChains.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondarySpellStageLifecycle.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageMesh.cpp", "probes/secondary-spell-stage-state-context.cpp"]
+output_dir = "build/match-linked/SecondarySpellStageState"
+profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SpellStateRealLookupProbe@16"
+functions = ["UpdateSecondarySpellStageState"]
+symbol = "?UpdateSecondarySpellStageState@@YGHPAUSecondarySpellStageView@@@Z"
+target_address = 0x0040C0A0
+size = 624
+linkages = [
+  { offset = 40, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004A8D60 },
+  { offset = 145, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
+  { offset = 157, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
+  { offset = 168, type = "REL32", symbol = "?Advance@StageTimerView@@QAEHXZ", target = 0x00459270 },
+  { offset = 200, type = "DIR32", symbol = "__real@42c00000", target = 0x00498208 },
+  { offset = 206, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
+  { offset = 244, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 250, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 330, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
+  { offset = 336, type = "DIR32", symbol = "__real@43000000", target = 0x00497F30 },
+  { offset = 355, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 379, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 456, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 512, type = "DIR32", symbol = "__real@3fa999999999999a", target = 0x004982F8 },
+  { offset = 578, type = "REL32", symbol = "?PositionAnimation@SecondarySpellPositionView@@QBEXUAnimationVmId@@@Z", target = 0x004563A0 },
+  { offset = 594, type = "DIR32", symbol = "?g_MeshEffectEnemy@@3PAUMeshEffectEnemyView@@A", target = 0x004A8D64 },
+]

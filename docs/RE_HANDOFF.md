@@ -2,9 +2,9 @@
 
 ## Resume
 
-Latest checkpoint makes the complete 370-byte spell HUD draw exact. Timing
-settlement retains its 368-byte/40-difference frontier, and the 624-byte updater
-still has 12 differences. Earlier scene/record leaves are in `569f257`.
+Latest work makes both the complete 624-byte updater and 370-byte HUD draw
+exact; the draw checkpoint is `0758f0c`. Timing settlement retains its
+368-byte/40-difference frontier. Earlier scene/record leaves are in `569f257`.
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending C++ edits,
 compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
@@ -21,6 +21,15 @@ Keep this game's prefix, project and caches isolated. Commit with
 Documentation needs diff review, not compiler/analyzer/receipt refreshes.
 
 ## Latest accepted owners
+
+`UpdateSecondarySpellStageState` at 0x40C0A0 matches all 624 bytes, 167
+instructions and 16 fields. Group the actual difference/scaled vectors to
+restore frame/slots; double observations preserve Y/Z x87 order. The old
+unused-context lookup adapter is removed: real `StageMesh.cpp` lookup and a
+caller with independent renderer/ID inputs preserve the match. Both old
+callbacks and the updater passed three cold contexts in 104 seconds:
+`.analysis/spell-state-real-lookup-canonical-cold-20261201.log`; strict proof
+`.analysis/update-secondary-spell-stage-state-strict-20261201.json`.
 
 `DrawSecondarySpellStage` at 0x40C4A0 matches all 370 bytes, 89 instructions and
 24 fields. Real print/append/lookup/renderer callees recover native private
@@ -102,20 +111,6 @@ all 368 bytes, three callers and no foreign interior entry. Evidence:
 The isolated probe's 64-byte stack realignment disappears with the actual
 presentation caller. Packed-sample, volatile/captured-mode, code-setter and
 reference-local experiments do not close the tail. See [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
-
-## Current updater frontier
-
-The complete 624-byte `UpdateSecondarySpellStageState` has 12 differences after
-all 16 fields are replayed. In addition to the known Z-add order, its frame is
-8 bytes too large and its scaled-vector slots are 8 bytes too high. The old
-normalized comparison hid those hexadecimal operands. Direct Ghidra reconfirmed
-the complete owner and no external interior entries. Z volatile-reference forms
-retain the gap; a separately sequenced read adds a spill, and removing the
-explicit delta alignment changes the wider frame/register schedule. Canonical
-updater source is unchanged. Combining real chain/updater definitions in either
-source order also leaves all 12 differences. Reports use
-`.analysis/spell-state-{chains-first,state-first}-full-replay-20261201.json`.
-See the updater review in [SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md).
 
 ## Next target review and other frontiers
 
