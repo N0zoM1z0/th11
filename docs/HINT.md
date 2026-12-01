@@ -21,6 +21,8 @@ record processor and update body have source at 1,342/1,371 and 654/681 bytes;
 see [HINT_CALLBACKS](HINT_CALLBACKS.md).
 The five text parsing/lookup helpers are also exact (519 bytes/twelve fields); see
 [HINT_PARSING](HINT_PARSING.md).
+`LoadHints` now has complete source at 2,000/2,002 bytes, with exact record
+construction/list append (60/50 bytes); see [HINT_LOADING](HINT_LOADING.md).
 Lifetime source and its two larger frontiers are in
 [HINT_LIFETIME](HINT_LIFETIME.md).
 

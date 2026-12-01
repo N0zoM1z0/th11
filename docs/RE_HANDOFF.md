@@ -271,8 +271,16 @@ callbacks require cold replay for edits to this file. See
 Returning the trimmed pointer restores EAX and the splitter; the line reader's
 unterminated-path break restores its conditional EDI save. The reverse lookup at0x421BA0 has no observed incoming reference; its
 complete35-byte owner is also exact. All five pass one small cold context,
-with twelve fields. Next: the 2,002-byte `LoadHints` body at0x421BD0. See
+with twelve fields. See
 [HINT_PARSING](HINT_PARSING.md).
+
+`HintLoading.cpp` supplies the complete loader at0x421BD0 (2,000/2,002 bytes)
+and exact record construction/list append (60/50 bytes). Explicit destination
+traversal in the first of two header splits restores the first568 instruction
+forms; Color's early ESI increment and EDI green/ESI comma allocation remain.
+All72 fields replay; full frontier comparison has409 differing positions,
+including the shifted tail. Only the two new exact units need cold replay for
+this source. See [HINT_LOADING](HINT_LOADING.md).
 
 The menu music-fade helper at0x42A270 is now exact (80 bytes/five fields) in
 `enqueue-menu-music-fade`. A separate float branch result preserves block

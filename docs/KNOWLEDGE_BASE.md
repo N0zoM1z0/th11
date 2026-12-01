@@ -2602,3 +2602,19 @@ address fields). It was missing from the inventory and has no observed
 incoming reference. Natural indexed traversal recovers its EDI table, EDX
 count and ESI value interface; adding its generic caller leaves the first
 four helpers exact. All five cold-replay in one context (519 bytes total).
+
+
+## Hint header copy direction recovers the loading frame and registers
+
+The full TH11 loader at0x421BD0 now has natural source in `HintLoading.cpp`.
+With VC9 RTM `/GL`, an explicit forward destination walk in its first header
+copy restores the target's two cached pointer differences and outer EBP key
+register. A second header split is present in the native body and remains in
+source. Together with the `stage <= 0 || stage >= 8` guard, this reduces
+2,016/704 bytes/instructions to2,000/697 against2,002/698. All72 address fields
+replay; only Color's scheduling/register allocation and resulting tail shifts
+remain (409 differing positions). Shared locals, a color helper and channel
+fields do not change that gap; a cursor-reference helper gives1,998/695 and
+was reverted. The same full context makes the60-byte record constructor and
+50-byte list append exact. See [HINT_LOADING](HINT_LOADING.md) for target
+behavior, complete extent reviews, field replay and the next concrete gap.

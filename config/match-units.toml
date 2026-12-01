@@ -16621,3 +16621,48 @@ symbol = "?LookupHintValueName@@YGPBDPBUHintNameValue@@HH@Z"
 target_address = 0x00421BA0
 size = 35
 linkages = []
+
+[units.load-hints]
+artifact_kind = "linked-pe"
+frontier = true
+source = "src/HintLoading.cpp"
+inputs = []
+support_sources = ["probes/hint-loading-context.cpp", "src/HintParsing.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
+output_dir = "build/match-linked/HintLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintLoadingProbe@48"
+functions = ["LoadHints"]
+symbol = "?LoadHints@@YGHPAUHintInf@@PBDH@Z"
+target_address = 0x00421BD0
+size = 2002
+linkages = []
+
+[units.hint-text-record-constructor]
+artifact_kind = "linked-pe"
+source = "src/HintLoading.cpp"
+inputs = []
+support_sources = ["probes/hint-loading-context.cpp", "src/HintParsing.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
+output_dir = "build/match-linked/HintLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintLoadingProbe@48"
+functions = ["HintTextRecord::HintTextRecord"]
+symbol = "??0HintTextRecord@@QAE@XZ"
+target_address = 0x00420E50
+size = 60
+linkages = [
+  { offset = 9, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
+
+[units.append-hint-record-link]
+artifact_kind = "linked-pe"
+source = "src/HintLoading.cpp"
+inputs = []
+support_sources = ["probes/hint-loading-context.cpp", "src/HintParsing.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
+output_dir = "build/match-linked/HintLoading"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "HintLoadingProbe@48"
+functions = ["HintRecordLink::Append"]
+symbol = "?Append@HintRecordLink@@QAEXPAU1@@Z"
+target_address = 0x0040EA30
+size = 50
+linkages = []
