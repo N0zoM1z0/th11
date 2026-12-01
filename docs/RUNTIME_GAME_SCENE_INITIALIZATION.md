@@ -71,3 +71,32 @@ tail jump at 0x41FE00, returns and four following CC bytes. Evidence:
 `.analysis/runtime-game-scene-init-value-locals-diff-20261130.txt`,
 `.analysis/runtime-game-scene-init-value-locals-strict-20261130.json` and
 `.analysis/runtime-game-scene-init-value-locals-cold-20261130.log`.
+
+## The difficulty value must survive both record reads
+
+The remaining prefix needs difficulty in EAX through the score/lives reads
+and both player-default table accesses, with the record pointer in ECX.
+An observed volatile score read restores EAX at the initial difficulty branch,
+but lets the value die during record indexing and introduces a reload after
+the record stores: 1,295 bytes and 123 fields. Observing the whole record also
+splits the signed-byte read into two instructions (1,296/123). Capturing a
+plain local difficulty alone retains the existing 1,292/122/75 result;
+combining that snapshot with the observed score read changes the entry's
+constant lifetime and gives 1,296/122/1,224 differences. These forms remain
+private. A next candidate must preserve the difficulty lifetime without a
+volatile read barrier.
+
+Capturing score/lives before their stores changes load order and leaves 74
+complete differences, so the smaller number is not a reason to adopt it.
+Plain-char versus explicitly sign-extended unsigned-char records and a
+conditional difficulty assignment retain 75 differences. The `/Os` control
+loses target call/field structure (1,193 bytes, 118 fields); `/O1` introduces
+an out-of-line memcpy absent from the existing anchor family. Keep the
+maintained source and `/O2` profile.
+
+The observed-read and captured-index trials are cold families. The four
+source-expression and two size controls reuse verified, unchanged support
+objects for mismatch diagnosis; they have no cold acceptance receipt.
+Evidence: `.analysis/runtime-scene-{observed-record,captured-index}-trials-20261201.py`,
+`.analysis/runtime-scene-dataflow-trials-20261201.py`,
+`.analysis/runtime-scene-size-controls-20261201.py` and their logs/replay reports.

@@ -4,7 +4,8 @@
 
 The complete 368-byte time settlement now joins the exact 624-byte updater
 and 370-byte HUD draw. Earlier checkpoints: updater `907a620`, draw `0758f0c`,
-scene/record leaves `569f257`.
+scene/record leaves `569f257`. The final three adjacent record operations
+now also have complete exact proofs (47, 6 and 11 bytes).
 Current totals come from [PROGRESS](PROGRESS.md). There are no pending C++ edits,
 compiler jobs or Ghidra jobs. [ARTIFACTS](ARTIFACTS.md) records the private archive and restore commands.
 
@@ -127,11 +128,20 @@ Evidence: `.analysis/spell-init-owner-review-20261201.txt`,
 `.analysis/secondary-spell-stage-init-frontier-full-replay-20261201.json`.
 See [the current initializer finding](SECONDARY_SPELL_STAGE.md#real-initialization-callees-restore-the-name-abi-and-record-accesses).
 
-The adjacent scene-pointer/flag/counter leaves have their own six exact units.
-Three inspected entries remain unmapped: code setter 0x40BBA0 (47 bytes),
-actor-position pointer 0x40BBD0 (6 bytes) and large-record accessor 0x40BC60
-(11 bytes). The entry table and evidence are in
-[SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#adjacent-code-inspected-before-handoff).
+All nine entries from the inspected 0x40BBA0..0x40BC6F neighborhood now have
+complete exact units. The final three are `SetSecondarySpellRecordCode`
+(47 bytes), `SecondaryActorWorldPosition` (6) and `SecondarySpellStatisticsGroup`
+(11). They pass one isolated three-unit cold context; no previous exact unit
+consumes the new source/header. Proofs and complete boundary/field reviews:
+[SECONDARY_SPELL_STAGE](SECONDARY_SPELL_STAGE.md#remaining-adjacent-record-operations-match-complete-owners).
+
+The other close large owner is the 1,292-byte gameplay scene initializer:
+122 fields, 75 remaining differences in its difficulty/statistics prefix.
+Observed record reads restore the initial EAX choice but introduce a reload
+or change entry scheduling; captured score/lives reorder native loads.
+Keep its source unchanged. The next form must retain difficulty through both
+record reads and both defaults tables without a volatile barrier. Evidence:
+[RUNTIME_GAME_SCENE_INITIALIZATION](RUNTIME_GAME_SCENE_INITIALIZATION.md#the-difficulty-value-must-survive-both-record-reads).
 
 The bullet interpreter at 0x409700 owns 2,796 bytes including tables/selectors;
 the spawner at 0x408F20 owns 2,004 bytes including both tables. Never use their

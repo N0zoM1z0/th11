@@ -40,6 +40,17 @@ vector slots. Full field replay exposes 12 differing bytes. Use complete byte
 comparison to describe the remaining gap; normalized alignment only locates
 candidate regions. See the latest [spell updater review](SECONDARY_SPELL_STAGE.md#full-byte-updater-replay-exposes-the-stack-layout-gap-2026-12-01).
 
+## Observed record reads do not preserve a later difficulty index (2026-12-01)
+
+In TH11's 1,292-byte scene initializer under VC9 RTM `/O2 /Ob1 /EHsc /GL`,
+an observed score read recovers the initial EAX difficulty choice but also
+ends that value's lifetime before two later table accesses. The extra reload
+and changed record addressing still leave the complete owner nonexact. A plain captured index
+still leaves the old 75 differences; combining it with the observed read
+changes entry scheduling. Preserve the current source and keep EAX live
+through both record reads when testing the next form. See the
+[scene-initializer evidence](RUNTIME_GAME_SCENE_INITIALIZATION.md#the-difficulty-value-must-survive-both-record-reads).
+
 ## Real clock callers restore timing-settlement stack layout (2026-12-01)
 
 The 368-byte spell settlement needs the actual presentation caller in its VC9
