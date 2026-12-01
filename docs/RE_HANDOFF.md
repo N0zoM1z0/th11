@@ -55,6 +55,9 @@ Its compatibility wrapper has no native target binding in the diagnostic.
 Evidence: `.analysis/bullet-tween-integrated-value-trial-20261201.log` and
 `.analysis/bullet-tween-integrated-value-{caller,callee,acceleration}-full-replay-20261201.json`.
 The real source interface has not changed and no new exact credit is claimed.
+The opposite inline conversion, from the existing POD callee to a class value
+at the caller, retains a 376-byte caller and extra copy; it cannot narrow this
+change. See [BULLET](BULLET.md#an-inline-conversion-cannot-forward-the-pod-tween-result).
 
 A class-typed previous value fixes all of mode 17 (first 128 complete instructions),
 but adds an early X load and FXCH in Hermite evaluation: 887/883 bytes and 262
@@ -62,6 +65,8 @@ full differences. Preserve this whole epoch separately:
 `.analysis/BulletMotionPatterns-typed-previous-value-return-20261201.cpp` and
 `.analysis/bullet-tween-typed-previous-value-return-callee-full-replay-20261201.json`.
 The next question is how to preserve both schedules in one complete owner.
+Explicit base-copy construction of the class itself retains the four-byte gap;
+class-valued addition through a POD intermediate leaves 52 differences.
 
 Addition spelling, compound/promoted arithmetic, member views, volatile operand
 helpers, typed result/state objects, method receivers, scalar-reference/helper
@@ -95,8 +100,8 @@ sprite transform, weighted proximity and VM/vector leaves are also in BULLET.
 
 Two motion owners remain nonexact in the maintained source: initial speed
 121/120 bytes/five fields/119 differences and velocity tween 370/352/five/354.
-Their last complete reports use
-`.analysis/bullet-{initial-speed,tween}-rounded-source-full-replay-20261201.json`.
+Their current complete reports use
+`.analysis/bullet-{initial-speed,tween}-stored-angle-source-full-replay-20261201.json`.
 Other command/update/spawn measurements in older reports retain their source
 epochs; rebuild the relevant frontier before treating them as current.
 

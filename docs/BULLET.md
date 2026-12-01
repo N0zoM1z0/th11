@@ -837,3 +837,49 @@ interpolation. These are complete owner comparisons, with no source adoption.
 Sources and reports are under
 `.analysis/bullet-tween-{inplace-value-trial,value-locals-trials,value-observation-trials}-20261201.{py,log}`
 and their per-case full-replay JSON files.
+
+## An inline conversion cannot forward the POD tween result
+
+Keeping the actual `StepStageVectorTween` implementation and return declaration
+unchanged, an inline function that genuinely converts its POD result to
+`BulletTweenVectorValue` still leaves the bullet caller at 376/352 bytes, five
+fields and 207 differences. Native uses a 0x2C-byte frame and reads the tween
+result through the returned pointer. The conversion instead reserves 0x3C
+bytes, reloads XYZ into integer registers and copies the result before the
+subtraction. Both exact acceleration owners remain unchanged. This rules out
+that narrower conversion as a way to adopt the 352-byte caller while retaining
+the existing return interface.
+
+Source and complete comparisons:
+`.analysis/BulletMotionPatterns-inline-conversion-20261201.cpp`,
+`.analysis/bullet-tween-inline-conversion-trial-20261201.{py,log}` and
+`.analysis/bullet-inline-conversion-update-bullet-velocity-tween-{full-replay-20261201.json,semantic-diff-20261201.txt}`.
+The source includes the newly exact angular-acceleration change. The opposite
+conversion direction in the earlier integrated experiment still needs the
+actual value-class callee's four remaining bytes resolved.
+
+Using value-class returns consistently in all four vector helpers produces a
+complete 863-byte callee with 308 differences; also making the algorithm's
+locals class-valued produces 883 bytes with 434 differences. Neither preserves
+the native temporary-copy and Hermite schedules. Complete epochs are in
+`.analysis/bullet-tween-complete-value-trials-20261201.{py,log}` and
+`.analysis/bullet-tween-class-{helpers,locals}-callee-full-replay-20261201.json`.
+
+The maintained initial-speed and velocity-tween frontiers were also compared
+against the new canonical cold family: they retain 121/120 bytes/five fields/119
+differences and 370/352/five/354, respectively. Their current reports are
+`.analysis/bullet-{initial-speed,tween}-stored-angle-source-full-replay-20261201.json`.
+
+An explicit class copy constructor using the same ordinary base copy also
+retains exactly the original four differences, at +0x166/+0x169/+0x170/+0x173.
+Its actual callee definition and header are retained separately in
+`.analysis/StageTween-explicit-base-copy-20261201.cpp` and
+`.analysis/bullet-tween-explicit-base-copy-20261201.hpp`; the complete comparison
+is `.analysis/bullet-tween-explicit-base-copy-callee-full-replay-20261201.json`.
+
+Returning a class value from the addition helper through a POD intermediate
+preserves 883 bytes but leaves 52 differences: mode 7 scheduling, all three
+control2 add operands and Hermite temporary slots. Its complete report is
+`.analysis/bullet-tween-add-conversion-callee-full-replay-20261201.json`, produced
+by `.analysis/bullet-tween-add-conversion-trial-20261201.py`. The original
+883-byte/four-difference callee remains the closest complete paired result.

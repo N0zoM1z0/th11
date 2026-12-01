@@ -3195,8 +3195,12 @@ assignments replace native MOVs with x87 copies. Base copying restores the
 callee's 883-byte extent, leaving four mode17 Y/Z add-operand bytes, while
 acceleration remains exact. The interface has not been adopted or credited;
 the remaining callee bytes and shared consumers must be preserved first.
-Complete experiments and scope planning are linked in
-[BULLET](BULLET.md#a-class-valued-tween-result-reproduces-the-complete-bullet-caller).
+An inline function that converts the existing POD result into a real class
+value also retains the extra caller copy: 376/352 bytes with a larger frame.
+The native caller match requires the actual class-return implementation in
+these experiments. Complete experiments and scope planning are linked in
+[BULLET](BULLET.md#a-class-valued-tween-result-reproduces-the-complete-bullet-caller)
+and [the inline conversion result](BULLET.md#an-inline-conversion-cannot-forward-the-pod-tween-result).
 
 ## A genuine value-conversion bridge preserves the tween caller match
 
