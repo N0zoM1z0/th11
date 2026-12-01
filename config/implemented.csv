@@ -1072,3 +1072,8 @@ ReplayFileBrowserDrawCallback
 NumericPopupStorage::NumericPopupStorage
 NumericPopupSlotView::NumericPopupSlotView
 ActivateSecondaryPlayerDrop
+BulletBoundaryView::ReflectBottom
+BulletBoundaryView::ReflectLeft
+BulletBoundaryView::ReflectRight
+BulletViewportPoint::IsOutsideExtendedArea
+BulletViewportPoint::IsOutsidePlayfield

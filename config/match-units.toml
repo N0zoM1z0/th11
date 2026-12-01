@@ -17279,3 +17279,96 @@ linkages = [
   { offset = 150, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
   { offset = 156, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x939 },
 ]
+
+[units.bullet-viewport-extended-outside]
+artifact_kind = "coff"
+source = "src/BulletViewport.cpp"
+inputs = ["src/BulletViewport.hpp", "src/Camera.hpp"]
+object = "build/match/BulletViewport.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["BulletViewportPoint::IsOutsideExtendedArea"]
+symbol = "?IsOutsideExtendedArea@BulletViewportPoint@@QBEHMM@Z"
+target_address = 0x00408820
+size = 103
+relocations = [
+  { offset = 6, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 18, type = "DIR32", symbol = "__real@c068000000000000", target = 0x00497EC8 },
+  { offset = 37, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 59, type = "DIR32", symbol = "__real@c050000000000000", target = 0x00497F18 },
+  { offset = 75, type = "DIR32", symbol = "__real@407c000000000000", target = 0x00497EB8 },
+]
+
+[units.bullet-viewport-playfield-outside]
+artifact_kind = "coff"
+source = "src/BulletViewport.cpp"
+inputs = ["src/BulletViewport.hpp", "src/Camera.hpp"]
+object = "build/match/BulletViewport.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["BulletViewportPoint::IsOutsidePlayfield"]
+symbol = "?IsOutsidePlayfield@BulletViewportPoint@@QBEHMM@Z"
+target_address = 0x00408890
+size = 103
+relocations = [
+  { offset = 6, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 18, type = "DIR32", symbol = "__real@c068000000000000", target = 0x00497EC8 },
+  { offset = 37, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 59, type = "DIR32", symbol = "__real@0000000000000000", target = 0x00497EC0 },
+  { offset = 75, type = "DIR32", symbol = "__real@407c000000000000", target = 0x00497EB8 },
+]
+
+[units.reflect-bullet-left]
+artifact_kind = "linked-pe"
+source = "src/BulletBoundary.cpp"
+inputs = []
+support_sources = ["probes/bullet-boundary-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletBoundary"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletBoundaryProbe@12"
+functions = ["BulletBoundaryView::ReflectLeft"]
+symbol = "?ReflectLeft@BulletBoundaryView@@QAEHXZ"
+target_address = 0x0040A7F0
+size = 94
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__real@c3400000", target = 0x00497F10 },
+  { offset = 39, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x00497E80 },
+  { offset = 55, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00458E30 },
+  { offset = 78, type = "DIR32", symbol = "__real@c078000000000000", target = 0x00497F08 },
+]
+
+[units.reflect-bullet-right]
+artifact_kind = "linked-pe"
+source = "src/BulletBoundary.cpp"
+inputs = []
+support_sources = ["probes/bullet-boundary-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletBoundary"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletBoundaryProbe@12"
+functions = ["BulletBoundaryView::ReflectRight"]
+symbol = "?ReflectRight@BulletBoundaryView@@QAEHXZ"
+target_address = 0x0040A850
+size = 94
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "__real@43400000", target = 0x00497F00 },
+  { offset = 39, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x00497E80 },
+  { offset = 55, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x00458E30 },
+  { offset = 78, type = "DIR32", symbol = "__real@4078000000000000", target = 0x00497EF8 },
+]
+
+[units.reflect-bullet-bottom]
+artifact_kind = "linked-pe"
+source = "src/BulletBoundary.cpp"
+inputs = []
+support_sources = ["probes/bullet-boundary-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/BulletBoundary"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletBoundaryProbe@12"
+functions = ["BulletBoundaryView::ReflectBottom"]
+symbol = "?ReflectBottom@BulletBoundaryView@@QAEHXZ"
+target_address = 0x0040A8F0
+size = 64
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "__real@407c000000000000", target = 0x00497EB8 },
+]

@@ -85,6 +85,13 @@ adding this separate source did not change their executable inputs.
 
 ## Dependency and completed nearby work
 
+Five newly mapped bullet viewport/reflection methods now pass complete strict
+proof: 0x408820/0x408890 at 103 bytes each, 0x40A7F0/0x40A850 at 94 each and
+0x40A8F0 at 64. All 19 fields agree. Only the two new compilation contexts
+were cold-built; no shared source changed. Lazy height calculation and the
+right/bottom equality tests matter. Recipes and scope are in
+[BULLET](BULLET.md#exact-viewport-and-boundary-methods).
+
 The positioned secondary append factories at 0x455E60/0x455F00 now match
 all 151/167 bytes and 11/14 fields. Moving their implementations onto the file
 receiver recovers the native file/hidden-result stack order; the old free

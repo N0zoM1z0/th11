@@ -2934,3 +2934,17 @@ the next question to the allocator's EAX-position/ECX-kind/EDX-manager private
 convention. Keep this separate frontier in `build/match-linked/ItemConversion`
 so the accepted lifetime/draw contexts retain their executable inputs.
 Evidence and useful failed source/profile trials are in [ITEM](ITEM.md).
+
+## Bullet bounds require lazy half-extents and asymmetric reflection tests
+
+For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1`, the two full-size rectangle
+predicates at 0x408820/0x408890 match all 103 bytes each only when height is
+halved after the X checks. Eager half-width/height locals preserve length but
+move the multiply and leave 31 diagnostic differences. Direct short-circuit
+expressions recover all ten fields and all bytes in the normal-COFF lane.
+
+The neighboring reflection owners use `x < -192`, `x >= 192` and `y >= 448`;
+the equality behavior on the latter two is visible in x87's AH/JP sequence.
+Natural methods recover all 94/94/64 bytes and nine fields in one `/GL`
+family with existing normal-COFF angle support. Complete target reviews,
+failed forms and canonical cold proofs are in [BULLET](BULLET.md#exact-viewport-and-boundary-methods).

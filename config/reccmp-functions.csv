@@ -1073,3 +1073,8 @@ ReplayFileBrowserDrawCallback,0x00438430,function
 NumericPopupStorage::NumericPopupStorage,0x00437D00,function
 NumericPopupSlotView::NumericPopupSlotView,0x00437D40,function
 ActivateSecondaryPlayerDrop,0x00424590,function
+BulletBoundaryView::ReflectBottom,0x0040A8F0,function
+BulletBoundaryView::ReflectLeft,0x0040A7F0,function
+BulletBoundaryView::ReflectRight,0x0040A850,function
+BulletViewportPoint::IsOutsideExtendedArea,0x00408820,function
+BulletViewportPoint::IsOutsidePlayfield,0x00408890,function
