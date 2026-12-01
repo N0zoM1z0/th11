@@ -401,5 +401,11 @@ before the positive loop rather than after RET. Complete draw at 0x4380D0
 has source; next resolve its player/alpha/digit registers, sprite aliases and
 renderer VM/flags convention. See [SMOLL_SCORE](SMOLL_SCORE.md) for full proof
 and failed trials. Existing lifetime files retain their legacy names.
+The private owning lifetime model now ties EH unwind state zero directly to
+the VM at +0x18. Its factory remains 119/117 bytes (initialization EDI versus
+EAX); `/EHs` gives a 281/273-byte destructor with an extra eight-byte write of -1
+to the EH state before VM cleanup. `/EHsc` drops EH entirely. Resolve that exception
+knowledge gap before promoting the private class model; the class-member
+initialization trial does not fix EDI. Evidence is in [SMOLL_SCORE](SMOLL_SCORE.md).
 The item updater still lacks source; its corrected 2,544-byte extent includes
 both jump tables through 0x423F3F. See [ITEM](ITEM.md).

@@ -2722,3 +2722,20 @@ the complete stack-owner function. All three owners pass strict complete
 linked replay with seven fields in total. Publication and draw have complete
 source but remain nonexact. See [SMOLL_SCORE](SMOLL_SCORE.md) for evidence and
 bounded layout/register trials.
+
+## Numeric popup unwind state owns its embedded VM
+
+Native destructor 0x437E40 uses one EH cleanup state. Its unwind action at
+0x48A2D0 retrieves the owner and tail-calls `StageEmbeddedVmDestructor`
+(0x402170) on owner +0x18. Direct Ghidra handler review and the original
+FuncInfo/unwind-map fields confirm the real VM member, complementing the
+numeric runtime layout. See [SMOLL_SCORE](SMOLL_SCORE.md) for evidence.
+
+A private owning model with that VM and thirteen timer-bearing slots emits a
+119/117-byte factory without the manual placement-construction null guard.
+Initialization still uses EDI where the target passes EAX; making it a member
+does not change that. The destructor is 209 bytes under `/EHsc`, without EH,
+or 281/273 under `/EHs`, with the native stack receiver but an extra write
+of -1 to the EH state before inline VM cleanup. The target keeps state zero armed. The next
+question is the compiler's lifetime/exception knowledge across those calls;
+the new class model alone does not close these owners.

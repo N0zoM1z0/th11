@@ -81,3 +81,39 @@ replays use `.analysis/draw-small-score-popups-full-replay-20261201.json` and
 `.analysis/show-small-score-popup-full-replay-20261201.json`. Existing lifetime
 bodies and their exact singleton delete remain under the legacy names in
 [REPLAY_FILE_BROWSER](REPLAY_FILE_BROWSER.md).
+
+## Owning lifetime model and EH cleanup
+
+The original destructor's state-zero unwind action is 0x48A2D0. It retrieves
+the owner, adds 0x18 and tail-calls the independently exact VM destructor at
+0x402170. Handler 0x48A2DB uses FuncInfo 0x49F868 and unwind map 0x49F860;
+there is one cleanup state. This directly confirms the embedded VM lifetime.
+Evidence is `.analysis/smoll-score-eh-unwind-review-20261201.txt` and
+`.analysis/smoll-score-eh-metadata-20261201.txt`.
+
+A private `NumericPopupOwned` model uses a real `StageEmbeddedVm` and thirteen
+slot timers. Its factory removes the manual placement-construction null guard
+and emits 119 bytes against 117. The remaining detour saves EDI, moves the
+owner into EDI for initialization and restores EDI, instead of passing EAX.
+Changing initialization to a class member still chooses EDI and emits
+219/230 bytes; that conversion alone does not solve the convention.
+
+With the support profiles unchanged, `/EHsc` emits a 209-byte destructor
+without the target EH frame. `/EHs` emits 281/273 bytes with the target stack
+receiver and EH frame. Its extra eight-byte
+store sets the EH state to -1 before inline VM cleanup; the target leaves
+state zero armed. It also schedules the zero register earlier. Next establish
+which lifetime or cross-TU exception assumption retains the target frame
+without that final state write.
+
+The owning models remain private in
+`.analysis/SmollScoreLifetime-owned-20261201.cpp` and
+`.analysis/SmollScoreLifetime-method-20261201.cpp`. Their build logs are
+`.analysis/smoll-score-lifetime-owned-ehs-build-20261201.log` and
+`.analysis/smoll-score-lifetime-method-ehs-build-20261201.log`.
+The maintained lifetime sources and exact receipts are unchanged.
+
+A separate digit-formatting helper returning the count emits 212/225 bytes
+and changes the count/owner/position registers. Passing the count by reference
+restores the 221-byte frontier but keeps the same negative-block placement.
+Both failed trials are in `.analysis/SmollScoreRuntime-format-*-20261201.cpp`.
