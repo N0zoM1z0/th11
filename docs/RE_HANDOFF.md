@@ -117,6 +117,14 @@ explicit standard `free` contract and relevant `/EHs` profiles. Their evidence
 is in [ITEM](ITEM.md), [SMOLL_SCORE](SMOLL_SCORE.md) and
 [REPLAY_FILE_BROWSER](REPLAY_FILE_BROWSER.md).
 
+The primary prepend positioned pair at 0x455C30/0x455CD0 remains nonexact:
+a private file-member trial aligns all body instructions and argument slots,
+but EBX/ESI entry/exit save placement leaves 54 byte differences per owner.
+Real publisher/reset dependencies and `/EHs` do not change it. Cross-TU
+float/double timer helpers likewise fail to recover binding's aligned frame.
+Recipes and scope are in [SECONDARY_EMITTER_RESET](SECONDARY_EMITTER_RESET.md#primary-prepend-factories-still-need-entry-register-saves)
+and [RUNTIME_SURFACES](RUNTIME_SURFACES.md#remaining-codegen-differences).
+
 Three older claims remain withdrawn: `secondary-actor-instruction-adapter`,
 `draw-fan-animation-vm` and `animation-distance-root`. They are frontier units,
 with no exact match rows.

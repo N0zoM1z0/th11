@@ -113,6 +113,16 @@ fractional parts folds to the same 191-byte binder, with all five fields
 replayed. It does not retain the native aligned frame. These bounded trials
 are `.analysis/item-binder-fractional-frame-trials-20261201.*`.
 
+Moving that float/double timer assignment into a separate `/GL` TU does not
+recover the frame either. An ordinary helper remains a call; making its
+definition force-inline and exposing its address through a getter lets LTCG
+inline it, but constant folding again produces the same 191-byte binder.
+The complete five-field replay has 183 differing byte positions against the
+204-byte target. Keep the ABI and aligned-frame questions separate rather
+than repeating this late-inlining hypothesis. Recipes and cold diagnostics:
+`.analysis/binder-late-timer-trials-20261201.*` and
+`.analysis/binder-late-timer-address-trials-20261201.*`.
+
 ## Strict proof and focused reproduction
 
 Pinned VC9 RTM profile: `/TP /O2 /Ob1 /Gy /MT /Isrc /GL`. One family places

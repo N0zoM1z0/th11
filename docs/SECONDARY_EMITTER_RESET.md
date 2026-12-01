@@ -302,3 +302,20 @@ six cold contexts (1,161 seconds):
 `.analysis/secondary-draw-positioned-members-affected-cold-20261201.log`.
 Reproduce only the affected scope with
 `scripts/repo-python scripts/replay-exact-units.py --file src/SecondaryDrawPositioned.cpp --keep-going`.
+
+## Primary prepend factories still need entry register saves
+
+The analogous file-member trial for primary prepend at 0x455C30/0x455CD0
+reproduces the complete 151/167-byte extents and native argument selectors,
+but leaves 54 differing byte positions in each. The remaining instruction
+difference is EBX/ESI save placement: native saves them at entry and restores
+them at the common return; the candidate saves them after the optional entry
+lock and restores them before the optional exit lock. The body between those
+saves, including all five calls, agrees after exhaustive field replay.
+
+Adding the real emitter-reset/publisher call graph or using `/EHs` in place
+of `/EHsc` leaves that result unchanged under VC9 RTM `/O2 /Ob1 /GL`.
+The maintained source is unchanged. Complete comparisons, including all
+11/14 fields, are `.analysis/secondary-emitter-file-member-{151,167}-full-replay-20261201.json`;
+the wider and exception-profile recipes/results are
+`.analysis/secondary-emitter-positioned-wide-trial-20261201.*`.
