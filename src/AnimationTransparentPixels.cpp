@@ -5,25 +5,6 @@ struct AnimationPixel32
     unsigned char blue, green, red, alpha;
 };
 
-union AnimationPixel16
-{
-    unsigned short value;
-    struct
-    {
-        unsigned short blue : 5;
-        unsigned short green : 5;
-        unsigned short red : 5;
-        unsigned short alpha : 1;
-    } a1;
-    struct
-    {
-        unsigned short blue : 4;
-        unsigned short green : 4;
-        unsigned short red : 4;
-        unsigned short alpha : 4;
-    } a4;
-};
-
 void __stdcall FixAnimationTextureTransparentPixels(AnimationDocumentTextureView *texture)
 {
     IDirect3DSurface9 *surface = 0;
@@ -74,10 +55,10 @@ void __stdcall FixAnimationTextureTransparentPixels(AnimationDocumentTextureView
                     AnimationPixelSums sums;
                     sums.red = sums.green = sums.blue = 0;
                     unsigned int count = 0;
-                    if (column > 0) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel - 1), &count);
-                    if (column < description.Width - 1) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel + 1), &count);
-                    if (row > 0) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel - locked.Pitch / 2), &count);
-                    if (row < description.Height - 1) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel + locked.Pitch / 2), &count);
+                    if (column > 0) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const AnimationPixel16 *>(pixel - 1), &count);
+                    if (column < description.Width - 1) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const AnimationPixel16 *>(pixel + 1), &count);
+                    if (row > 0) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const AnimationPixel16 *>(pixel - locked.Pitch / 2), &count);
+                    if (row < description.Height - 1) AccumulateAnimationA1Pixel(&sums, reinterpret_cast<const AnimationPixel16 *>(pixel + locked.Pitch / 2), &count);
                     if (count > 1)
                     {
                         sums.red /= count; sums.green /= count; sums.blue /= count;
@@ -101,10 +82,10 @@ void __stdcall FixAnimationTextureTransparentPixels(AnimationDocumentTextureView
                     AnimationPixelSums sums;
                     sums.red = sums.green = sums.blue = 0;
                     unsigned int count = 0;
-                    if (column > 0) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel - 1), &count);
-                    if (column < description.Width - 1) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel + 1), &count);
-                    if (row > 0) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel - locked.Pitch / 2), &count);
-                    if (row < description.Height - 1) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const unsigned short *>(pixel + locked.Pitch / 2), &count);
+                    if (column > 0) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const AnimationPixel16 *>(pixel - 1), &count);
+                    if (column < description.Width - 1) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const AnimationPixel16 *>(pixel + 1), &count);
+                    if (row > 0) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const AnimationPixel16 *>(pixel - locked.Pitch / 2), &count);
+                    if (row < description.Height - 1) AccumulateAnimationA4Pixel(&sums, reinterpret_cast<const AnimationPixel16 *>(pixel + locked.Pitch / 2), &count);
                     if (count > 1)
                     {
                         sums.red /= count; sums.green /= count; sums.blue /= count;

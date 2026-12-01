@@ -30,8 +30,10 @@ neighbors of a transparent pixel; native keeps their dead out-of-line copies.
 With the helpers inline in `AnimationPixelHelpers.hpp` and the fixer using
 them, the fixer TU emits all three byte-identically, including the formerly
 non-exact ARGB one. Their units live in the AnimationTransparentPixels family
-(entry `AnimationTransparentPixelsProbe@4`). The fixer itself stays non-exact
-(1403/1427 bytes, previously 1411 in the same context).
+(entry `AnimationTransparentPixelsProbe@4`). The complete 1,427-byte fixer now
+also matches in its real constructor context after the 16-bit helpers read
+their packed fields directly. Both 45-byte out-of-line copies remain exact;
+see [pixel processing](ANIMATION_TRANSPARENT_PIXELS.md#packed-field-reads-close-the-complete-owner).
 
 ## Complete object lifetime
 

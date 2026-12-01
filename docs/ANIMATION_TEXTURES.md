@@ -45,8 +45,9 @@ not the copied rectangle size. Its complete1,427-byte ownership includes the
 1,381-byte code body and owned switch tables. It is not a source-buffer free
 operation. The real source definition naturally restores the native EAX helper
 argument. Its complete 484-byte caller now has a strict proof after the
-destination surface is moved into function scope; the pixel helper remains
-nonexact. See `ANIMATION_TRANSPARENT_PIXELS.md`.
+destination surface is moved into function scope. The complete pixel helper
+also now matches; see
+[pixel processing](ANIMATION_TRANSPARENT_PIXELS.md#packed-field-reads-close-the-complete-owner).
 
 The embedded constructor reads a16-byte texture header: signed format+6 and
 signed width/height+8/+A; pixel data starts at+10. Its zero-origin source and
@@ -142,7 +143,9 @@ The new unit shares the existing `AnimationTexture` context with its three
 already exact siblings. All **ten units in seven affected cold contexts pass,
 716 seconds**, including decoder, loader, slot-update, advance and both wide
 menu/clearing consumers. All four texture constructors now have complete
-individual owner proofs. The pixel helper's 1,427-byte body remains open.
+individual owner proofs. The pixel helper now has a complete 1,427-byte strict
+proof after its 16-bit accumulators use the packed fields directly; see
+[pixel processing](ANIMATION_TRANSPARENT_PIXELS.md#packed-field-reads-close-the-complete-owner).
 
 Evidence: `.analysis/animation-file-texture-complete-review-20261201.txt`,
 `.analysis/animation-file-texture-independent-review-20261201.txt`,
@@ -293,3 +296,8 @@ Signed chunk offsets, a header reference and `header + 1` pixel addressing
 leave both complete measurements unchanged. Evidence:
 `.analysis/animation-texture-upload-after-pixel-chain-{data,region}-full-replay-20261201.json`
 and `.analysis/texture-upload-header-types-20261201.log`.
+
+The complete packed-field pixel match also preserves both upload frontiers
+after a fresh cold family: 251/252 bytes with 124 differences and 319/319 bytes
+with 33 differences, all eight fields replayed in each. Current evidence:
+`.analysis/animation-texture-upload-after-bitfields-{data,region}-full-replay-20261201.json`.

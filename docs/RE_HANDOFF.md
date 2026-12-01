@@ -2,17 +2,16 @@
 
 ## Resume
 
-The complete 1,427-byte transparent-pixel owner at 0x4534C0 now has a maintained
-frontier. Ordinary chain clearing gives 1,423 bytes; real texture/chunk/sprite/
-resource sources restore the native 0x44 frame and prologue saves. The cold
-public primary-TU owner now leaves 570 differences after all six fields,
-versus 1,403/1,375 previously. The remaining differences start in the 16-bit
-neighbor address forms; shorter code moves later branches/alignment/tables.
-`/EHsc` controls do not help.
-See [pixel processing](ANIMATION_TRANSPARENT_PIXELS.md#chain-clearing-restores-the-pixel-loop-register-choices).
-All fourteen selected exact units pass nine affected cold contexts in 1,116
-seconds: `.analysis/transparent-pixels-chain-zero-affected-cold-20261201.log`.
-No exact credit is added.
+`FixAnimationTextureTransparentPixels` at 0x4534C0 now matches its complete
+1,427-byte public primary-TU owner and all six local address fields. Actual
+packed alpha/RGB reads in the two inline helpers recover the last neighbor
+address instructions; both 45-byte out-of-line bodies remain exact. Keep the
+chain clearing and real texture/chunk/sprite/resource context. The owned
+alignment and switch tables are included. Proof:
+`.analysis/fix-animation-texture-transparent-pixels-strict-20261201.json`.
+All fifteen affected existing exact units pass ten cold contexts in 1,578
+seconds: `.analysis/transparent-pixels-bitfield-affected-cold-20261201.log`.
+See [pixel processing](ANIMATION_TRANSPARENT_PIXELS.md#packed-field-reads-close-the-complete-owner).
 
 `LoadAnimationTextureFile` at 0x453A60 was missing from the initial inventory
 and now matches its complete 237-byte owner, 76 instructions and thirteen

@@ -10,6 +10,24 @@ struct AnimationArgbPixel
 {
     unsigned char blue, green, red, alpha;
 };
+union AnimationPixel16
+{
+    unsigned short value;
+    struct
+    {
+        unsigned short blue : 5;
+        unsigned short green : 5;
+        unsigned short red : 5;
+        unsigned short alpha : 1;
+    } a1;
+    struct
+    {
+        unsigned short blue : 4;
+        unsigned short green : 4;
+        unsigned short red : 4;
+        unsigned short alpha : 4;
+    } a4;
+};
 unsigned int __stdcall ResolveAnimationTextureFormat(unsigned int index);
 
 // Inline neighbor accumulators. Native keeps only dead out-of-line copies at
@@ -27,27 +45,25 @@ inline void __stdcall AccumulateAnimationArgbPixel(AnimationPixelSums *sums,
 }
 
 inline void __stdcall AccumulateAnimationA1Pixel(AnimationPixelSums *sums,
-    const unsigned short *pixel, unsigned int *count)
+    const AnimationPixel16 *pixel, unsigned int *count)
 {
-    unsigned short value = *pixel;
-    if (value & 0x8000)
+    if (pixel->a1.alpha)
     {
-        sums->red += (value >> 10) & 31;
-        sums->green += (value >> 5) & 31;
-        sums->blue += value & 31;
+        sums->red += pixel->a1.red;
+        sums->green += pixel->a1.green;
+        sums->blue += pixel->a1.blue;
         ++*count;
     }
 }
 
 inline void __stdcall AccumulateAnimationA4Pixel(AnimationPixelSums *sums,
-    const unsigned short *pixel, unsigned int *count)
+    const AnimationPixel16 *pixel, unsigned int *count)
 {
-    unsigned short value = *pixel;
-    if (value & 0xf000)
+    if (pixel->a4.alpha)
     {
-        sums->red += (value >> 8) & 15;
-        sums->green += (value >> 4) & 15;
-        sums->blue += value & 15;
+        sums->red += pixel->a4.red;
+        sums->green += pixel->a4.green;
+        sums->blue += pixel->a4.blue;
         ++*count;
     }
 }

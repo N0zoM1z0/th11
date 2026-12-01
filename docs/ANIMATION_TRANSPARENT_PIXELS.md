@@ -1,7 +1,8 @@
 # Animation transparent-pixel processing
 
-FixAnimationTextureTransparentPixels at0x004534C0 now has complete maintained
-source in `AnimationTransparentPixels.cpp`. It is a non-exact reconstruction.
+FixAnimationTextureTransparentPixels at 0x004534C0 now matches its complete
+1,427-byte linked owner through `AnimationTransparentPixels.cpp` and the real
+packed-pixel helpers in `AnimationPixelHelpers.hpp`.
 It fills transparent texels' RGB from opaque horizontal/vertical neighbors,
 leaves alpha intact, and performs the original surface acquisition/lock/unlock/
 release sequence without new validation or cleanup paths.
@@ -26,7 +27,8 @@ and all other indices0..26 to the default exit. Unsigned values above26 also
 take the default path. The four apparent external code-interior references
 come from this owner's jump table; they are internal to the complete span.
 Every owned-tail byte was checked for references: only the two internal table
-reads enter it. Three reviewed callers enter the function itself. Preceding
+reads enter it. The file loader, both upload owners and file constructor enter
+the function itself. Preceding
 RET/CC, following thirteen CC bytes and the next code at0x00453A60 were checked.
 That next entry is now the independently exact 237-byte
 `LoadAnimationTextureFile`; its body and the intervening padding are separate.
@@ -70,8 +72,7 @@ previously produced the same candidate; do not repeat those probes unchanged.
 That candidate also exposed the linear decoder's uncovered final selector
 byte. The Oracle now recognizes bounded trailing selectors from their actual
 guard/load/jump and relocated pointer table; see [RUNTIME_UPDATE](RUNTIME_UPDATE.md).
-This function remains non-exact because its complete code generation differs.
-Its tables and full extent must remain intact.
+The following steps retain the full extent and explain the former mismatch.
 
 ## Chain clearing restores the pixel-loop register choices
 
@@ -84,12 +85,6 @@ differences. The clearing order recovers most of the native first pixel loop;
 the operation and initialized values are
 unchanged.
 
-All fourteen exact units selected by the changed source pass nine affected
-cold contexts in 1,116 seconds, including the three accumulator leaves, four
-texture constructors, resource/decoder/slot/advance consumers, both wide
-menu/clearing consumers and the new file loader. Log:
-`.analysis/transparent-pixels-chain-zero-affected-cold-20261201.log`.
-
 Using the actual texture-constructor/chunk/sprite/resource sources restores
 the native 0x44 frame and all four prologue register saves. A separate cold
 family with the pixel fixer as its public primary-TU owner retains 1,423
@@ -98,12 +93,12 @@ instructions and the first pixel loop's 111 instructions agree, apart from
 branches whose destinations move with the shorter later code. `/EHsc` controls
 leave both the isolated and real-context measurements unchanged.
 
-This real context is now canonical frontier
-`fix-animation-texture-transparent-pixels`. The remaining gap lies in the two
-16-bit branches' vertical-neighbor address calculations: native forms the
-neighbor address before loading it, while the source folds some addresses
-into the load. Keep those paths and the owned tables in every comparison.
-The strict Oracle rejects the 1,423/1,427 size mismatch.
+Before the packed-field correction, this real context maintained frontier
+`fix-animation-texture-transparent-pixels`. The remaining gap lay in the two
+16-bit branches' vertical-neighbor address calculations: native formed the
+neighbor address before loading it, while that source folded some addresses
+into the load. Those paths and the owned tables stayed in every comparison.
+The strict Oracle rejected the 1,423/1,427 size mismatch.
 
 Cold build: `.analysis/transparent-pixels-real-context-canonical-cold-20261201.log`.
 Full replay: `.analysis/transparent-pixels-real-context-canonical-full-replay-20261201.json`.
@@ -121,13 +116,44 @@ reusable sums do not improve this source. Their recipes and full comparisons
 remain private in `.analysis/transparent-pixels-{lifetime,zero,storage}-trials-20261201.py`
 and the corresponding logs.
 
+## Packed field reads close the complete owner
+
+Reading packed alpha/RGB fields through `AnimationPixel16` closes the remaining
+16-bit codegen gap. Move the existing two-byte union into the shared helper
+header, accept that type in both helper definitions and pass it consistently
+from the fixer. Direct `a1`/`a4` field reads restore native vertical-neighbor
+address formation before the load. With the preceding chain clearing and
+real constructor context, all 1,427 bytes and all six local fields now match
+in a fresh canonical cold family. The three alignment bytes, four switch
+destinations and 27-byte selector are included.
+
+Both 45-byte out-of-line accumulator bodies remain identical to native. Their
+scalar-pointer, scalar-reference and single-word-view controls also match
+those standalone bodies, but leave the fixer's 570 differences. Matching an
+out-of-line helper alone therefore did not determine its inlined source form.
+Indexed addressing, casts before arithmetic and scoped/shared neighbor
+pointers likewise leave the complete mismatch unchanged. Both a word snapshot
+used only for the alpha test and direct alpha-field access reach the full
+match when the channel reads use bitfields; the maintained source uses direct
+fields throughout.
+
+Strict proof: `.analysis/fix-animation-texture-transparent-pixels-strict-20261201.json`.
+Cold build: `.analysis/transparent-pixels-bitfield-canonical-cold-20261201.log`.
+Controls: `.analysis/transparent-pixels-neighbor-address-trials-20261201.log`,
+`.analysis/transparent-pixels-helper-types-20261201.log` and
+`.analysis/transparent-pixels-reference-bitfield-trials-20261201.log`.
+
+All fifteen existing exact units affected by the source and shared header
+pass ten cold contexts in 1,578 seconds, including both packed helpers and
+the format resolver. The new owner was cold-built and proved separately;
+its family was not rebuilt during that affected replay. Log:
+`.analysis/transparent-pixels-bitfield-affected-cold-20261201.log`.
+
 Resolving the real helper through ordinary source declarations naturally gives
-the file constructor its original EAX helper argument. Its complete 484-byte caller now matches all eleven fields and
-every byte after moving the destination surface into function scope; see
-[the constructor proof](ANIMATION_TEXTURES.md#function-scope-destination-restores-every-file-constructor-local-slot). The three existing exact constructors were
-cold-replayed with the real pixel helper in their declared family; all423 bytes
-and20 linked fields still agree. The other42 exact contexts were unchanged
-and were not replayed. Decoder codegen remains811 bytes/10 diagnostic differences.
+the file constructor its original EAX helper argument. Its complete 484-byte
+caller matches all eleven fields and every byte after moving the destination
+surface into function scope; see
+[the constructor proof](ANIMATION_TEXTURES.md#function-scope-destination-restores-every-file-constructor-local-slot).
 
 ## Descriptor layout correction
 

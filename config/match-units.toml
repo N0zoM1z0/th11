@@ -2305,7 +2305,7 @@ output_dir = "build/match-linked/AnimationTransparentPixels"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AnimationTransparentPixelsProbe@4"
 functions = ["AccumulateAnimationA1Pixel"]
-symbol = "?AccumulateAnimationA1Pixel@@YGXPAUAnimationPixelSums@@PBGPAI@Z"
+symbol = "?AccumulateAnimationA1Pixel@@YGXPAUAnimationPixelSums@@PBTAnimationPixel16@@PAI@Z"
 target_address = 0x453460
 size = 45
 linkages = []
@@ -2319,13 +2319,12 @@ output_dir = "build/match-linked/AnimationTransparentPixels"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AnimationTransparentPixelsProbe@4"
 functions = ["AccumulateAnimationA4Pixel"]
-symbol = "?AccumulateAnimationA4Pixel@@YGXPAUAnimationPixelSums@@PBGPAI@Z"
+symbol = "?AccumulateAnimationA4Pixel@@YGXPAUAnimationPixelSums@@PBTAnimationPixel16@@PAI@Z"
 target_address = 0x453490
 size = 45
 linkages = []
 
 [units.fix-animation-texture-transparent-pixels]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationTransparentPixels.cpp"
 inputs = ["src/AnimationPixelHelpers.hpp", "src/AnimationTexture.hpp", "src/AnimationDocument.hpp", "src/MainRuntime.hpp"]
