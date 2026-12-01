@@ -108,6 +108,11 @@ that the original program took the interpreter's address. Evidence:
 `.analysis/item-update-executor-address-*` and
 `.analysis/item-script-binding-trials-repaired-20261201.log`.
 
+A timer-assignment helper taking float or double and separating integer and
+fractional parts folds to the same 191-byte binder, with all five fields
+replayed. It does not retain the native aligned frame. These bounded trials
+are `.analysis/item-binder-fractional-frame-trials-20261201.*`.
+
 ## Strict proof and focused reproduction
 
 Pinned VC9 RTM profile: `/TP /O2 /Ob1 /Gy /MT /Isrc /GL`. One family places

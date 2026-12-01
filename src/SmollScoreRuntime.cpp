@@ -5,6 +5,11 @@
 #include "SecondaryPlayerController.hpp"
 #include "MainRuntime.hpp"
 
+struct AnimationVmDrawRendererView : RenderBatchView
+{
+    int DrawAnimationVm(AnimationVmView *vm, unsigned char flags);
+};
+
 // 0x438440: least-significant digit first; negative inputs select glyph ten.
 void __stdcall ShowSmallScorePopup(int value, const CameraVector *position, unsigned int color)
 {
@@ -133,7 +138,7 @@ int __stdcall DrawSmallScorePopups(NumericPopupManagerView *self)
                 reinterpret_cast<CameraVector *>(&g_AnimationQuad[1]),
                 reinterpret_cast<CameraVector *>(&g_AnimationQuad[2]),
                 reinterpret_cast<CameraVector *>(&g_AnimationQuad[3]));
-            DrawAnimationVm(g_RenderBatch, vm, 1);
+            reinterpret_cast<AnimationVmDrawRendererView *>(g_RenderBatch)->DrawAnimationVm(vm, 1);
             self->vm.translation.x += spacing;
         }
         player = g_SecondaryPlayerControllerInstance;

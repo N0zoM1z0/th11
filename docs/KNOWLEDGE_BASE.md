@@ -2891,3 +2891,17 @@ probe reproduces all 67 bytes and three fields under VC9 RTM
 EAX item input, while binding receives EBX script, EDI file and EAX VM.
 This supplies a reviewed counterpart of the larger updater's delayed
 activation block. Exact recipe and evidence are in [ITEM](ITEM.md#standalone-item-activation).
+
+## Check a renderer facade's actual extent before binding its call target
+
+In the Japanese TH11 popup context, `DrawAnimationVm` as a free stdcall
+function owns a separate thirteen-byte forwarding contribution. Native
+0x4383C8 calls the 0x44F880 member body with ECX renderer, EAX VM and a stack
+flag. Mapping the facade symbol to that body address obscured a real ABI
+difference in the earlier nonexact diagnostic.
+
+Calling the existing renderer member directly restores all four native
+call-setup instructions under VC9 RTM `/O2 /Ob1 /EHsc /GL`. The complete
+caller is 843/845 bytes and still needs its aligned-frame and register gaps
+resolved. All 22 fields replay, and all four related exact runtime units
+pass cold replay. See [SMOLL_SCORE](SMOLL_SCORE.md#popup-draw-calls-the-renderer-body-directly).

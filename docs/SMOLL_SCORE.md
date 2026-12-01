@@ -65,12 +65,11 @@ literal `0.99`.
 
 Publication is now exact across all 225 bytes and both fields; see the
 loop-layout finding below. The complete draw remains a frontier. Its
-837-byte source owner compares against all 845 native bytes, with all 22
-candidate fields replayed and 574 differing positions. Open work is
-player/alpha/digit pointer allocation, sprite-source aliases and
-the renderer's private VM/flags convention. An explicit renderer-member trial
-adds a dynamic alignment frame; `/Oy` does not remove it. Keep that failed
-trial separate from the simpler maintained renderer API call.
+843-byte source owner compares against all 845 native bytes, with all 22
+candidate fields replayed and 737 differing positions. It calls the actual
+renderer member and recovers the native call arguments. Open work is its
+dynamic alignment frame, player/alpha/digit registers and sprite-source
+aliases. See the renderer-callee finding below.
 
 Exact registration is recorded in
 `.analysis/smoll-score-runtime-registration-20261201.log`; affected cold replay
@@ -233,3 +232,28 @@ The fields are singleton `g_ReplayFileBrowser` at offset 10, bound to
 `.analysis/numeric-popup-publication-strict-20261201.json`. The affected cold
 replay passes all four units in the shared runtime context in 16 seconds:
 `.analysis/numeric-popup-publication-affected-cold-20261201.log`.
+
+## Popup draw calls the renderer body directly
+
+The target call at 0x4383C8 enters the complete renderer member at 0x44F880,
+with renderer ECX, VM EAX and flag 1 on the stack. The earlier free-function
+call reached a separate thirteen-byte stdcall facade in the candidate link.
+Rebinding that facade's call field to the native member address did not
+supply the native argument convention.
+
+The maintained source now calls the existing `AnimationVmDrawRendererView`
+member directly. Its four call-setup instructions match the target after
+field replay. The complete caller becomes 843/845 bytes, with all 22 fields
+replayed and 737 differing positions; its new aligned EBP frame remains
+unlike native's frameless stack allocation. The generic probe stays unchanged:
+a direct-member probe trial produces the same caller. Current evidence is
+`.analysis/draw-small-score-renderer-body-full-replay-20261201.json` and
+`.analysis/popup-draw-member-call-trials-20261201.log`.
+
+The shared source's four exact units pass the affected cold replay in eight
+seconds: `.analysis/popup-renderer-body-affected-cold-20261201.log`.
+Publication's fresh complete proof is
+`.analysis/numeric-popup-publication-renderer-body-strict-20261201.json`.
+The item updater is also cold-built and fully compared after this dependency
+change; it remains 2,512/2,544 bytes with 111 fields and 2,271 differing
+positions. See [ITEM](ITEM.md) for those receipts.

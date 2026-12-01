@@ -34,9 +34,9 @@ five identical entries in the second. This is source progress, not exact credit.
 
 Evidence:
 
-- `.analysis/item-update-popup-publication-dependency-build-20261201.log`
-- `.analysis/item-update-popup-publication-dependency-full-replay-20261201.json`
-- `.analysis/update-item-manager-bounds-vectors-semantic-diff-20261201.txt`
+- `.analysis/item-update-popup-renderer-dependency-build-20261201.log`
+- `.analysis/item-update-popup-renderer-dependency-full-replay-20261201.json`
+- `.analysis/item-update-popup-renderer-dependency-semantic-diff-20261201.txt`
 - Full target code/table reviews and layout findings in [ITEM](ITEM.md).
 
 The next useful work is to resolve:
@@ -94,6 +94,11 @@ update and chain callbacks also have exact units. `ShowSmallScorePopup` at
 0x438440 now matches all 225 bytes and both fields; its negative tail needs a
 live outer do-loop around decimal extraction. Related cold replay passes all
 four runtime units; the updater retains its prior full-comparison measurements.
+Popup draw now calls the actual renderer member at 0x44F880 instead of its
+separate thirteen-byte facade. Its argument sequence matches native, but the
+843/845-byte owner still has an aligned frame and register/UV gaps. All four
+exact runtime units pass the latest affected cold replay. See
+[SMOLL_SCORE](SMOLL_SCORE.md#popup-draw-calls-the-renderer-body-directly).
 Preserve the member lifetime,
 explicit standard `free` contract and relevant `/EHs` profiles. Their evidence
 is in [ITEM](ITEM.md), [SMOLL_SCORE](SMOLL_SCORE.md) and

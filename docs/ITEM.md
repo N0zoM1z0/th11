@@ -152,10 +152,10 @@ and does not close the updater.
 
 Current evidence is `.analysis/item-update-bounds-vectors-public-build-20261201.log`
 and `.analysis/update-item-manager-bounds-vectors-full-replay-20261201.json`.
-After the popup publication dependency becomes exact, the updater is rebuilt
-and all 111 fields replay again with the same comparison measurements:
-`.analysis/item-update-popup-publication-dependency-{build,diagnostic}-20261201.log`
-and `.analysis/item-update-popup-publication-dependency-full-replay-20261201.json`.
+After the popup publication and renderer-call dependency changes, the updater
+is cold-built and all 111 fields replay again with the same measurements:
+`.analysis/item-update-popup-renderer-dependency-{build,diagnostic}-20261201.log`
+and `.analysis/item-update-popup-renderer-dependency-full-replay-20261201.json`.
 Rebuild only this frontier when changing its source or probe:
 
 ```bash
@@ -221,3 +221,8 @@ no exact credit. Evidence is
 inline generic rounding helpers still emit the same 43-byte multiply-based
 owner; a size pragma on the inlined helper does not change it. Recipes and
 results are `.analysis/clear-value-{div,helper}-trials-20261201.*`.
+
+Late cross-TU inlining also retains the 43-byte owner: an `/Ob2` caller with
+a separate generic rounding TU gives the same multiplication under either
+speed or size optimization on that TU. Evidence:
+`.analysis/clear-value-late-inline-trials-20261201.log`.
