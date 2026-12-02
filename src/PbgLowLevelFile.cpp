@@ -1,35 +1,11 @@
 #include "PbgLowLevelFile.hpp"
 #include <new>
 
-extern const unsigned int g_PbgFileVtable[];
-extern const unsigned int g_PbgIFileVtable[];
-
-// Complete native 0x441D20..0x441D4D: transition through derived and base
-// vtables, close the real Win32 handle only when it is not INVALID_HANDLE_VALUE.
-PbgLowLevelFileView::~PbgLowLevelFileView()
-{
-    vtable = g_PbgFileVtable;
-    if (handle != INVALID_HANDLE_VALUE)
-    {
-        CloseHandle(handle);
-        handle = INVALID_HANDLE_VALUE;
-        access = 0;
-    }
-    vtable = g_PbgIFileVtable;
-}
-
 // Original 0x441CD0..0x441D11: the scalar deleting destructor performs the
 // same close and vtable lifetime and conditionally frees storage on bit 0.
 PbgLowLevelFileView *PbgLowLevelFileView::DestroyAndMaybeDelete(unsigned int flags)
 {
-    vtable = g_PbgFileVtable;
-    if (handle != INVALID_HANDLE_VALUE)
-    {
-        CloseHandle(handle);
-        handle = INVALID_HANDLE_VALUE;
-        access = 0;
-    }
-    vtable = g_PbgIFileVtable;
+    this->~PbgLowLevelFileView();
     if (flags & 1u)
         ::operator delete(this);
     return this;

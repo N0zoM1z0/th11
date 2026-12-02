@@ -20,7 +20,7 @@ scalar `operator delete` `0x45FD49`; there are no mismatches.
 
 The neighboring full resource lookup (`0x4420E0`, 203-byte span), resource
 read (`0x4421E0`, 218 bytes), and size lookup (`0x4422C0`, 202 bytes) have
-separate native bodies and are the next larger owners to reconstruct.
+separate native bodies; the complete read and size APIs are now exact, as below.
 
 ## Exact 203-byte resource-name normalization and record lookup boss
 
@@ -70,7 +70,7 @@ bytes**, 28 native instructions and exactly one independently bound REL32 at
 +0x15 to `_stricmp` `0x4616F8`. Canonical `pbg-archive-resource-size` verifies
 the complete public PDB/MAP primary-TU contribution and all bytes without
 masked differences. The larger 202-byte resource-size API that calls this
-function remains separately nonexact.
+function now also has its complete primary proof below.
 
 ## Complete 218-byte resource read and 202-byte size APIs
 
@@ -78,33 +78,61 @@ The two real outward-facing Pbg resource APIs now have maintainable natural
 C++ source in `src/PbgResourceApis.cpp`; neither is a placeholder or an
 isolated wrapper disconnected from the already reconstructed lower layers.
 
-**ReadPbgResourceByName** (`0x4421E0..0x4422B9`, 218 native bytes) calls the
-exact 203-byte mounted-record resolver. When a resource is mounted, it takes
-the filename suffix following `/` and requests the actual 300-byte
-`ReadArchivedFile` decompression/stream owner. If no mounted archive exists,
-it constructs a genuine local 12-byte `PbgLowLevelFileView`, opens the path
-in mode `"r"`, determines size, calls the complete 145-byte `ReadWhole` and
-allows C++ member destruction to release the Win32 file handle. All seven
-observed native calls and the original success/failure behavior are
-represented in source. The original uses a private EH descriptor at
-`0x48A2A8`; the present standalone VC9 owner is 195/218 bytes and the
-full real-file `/GL` producer is 172/218, **nonexact**.
+**ReadPbgResourceByName** (`0x4421E0..0x4422B9`) is now complete primary exact:
+**218 bytes, 70 instructions, seven calls and eleven address fields**.
+It resolves mounted archives first, then passes the basename to the real
+300-byte ReadArchivedFile. The disk branch constructs a real local 12-byte
+Pbg::File, opens it in mode `"r"`, obtains its Win32 size, invokes the 145-byte
+ReadWhole and closes the handle through C++ destruction.
 
-**GetPbgResourceSizeByName** (`0x4422C0..0x442389`, 202 native bytes) reuses
-the exact 203-byte resolver and, on a mounted hit, the newly exact 51-byte
-per-archive uncompressed-size lookup. Without a mount, it opens the same
-short-lived Pbg::File, returns the actual disk size and closes the handle
-through the real destructor. This native has six calls and a distinct
-private EH registration at `0x48A278`. Normal VC9 source is 183/202 bytes;
-real-file `/GL` produces 165/202. Its whole owner is **nonexact**.
+**GetPbgResourceSizeByName** (`0x4422C0..0x442389`) is independently complete
+primary exact: **202 bytes, 71 instructions, six calls and ten fields**.
+Its mounted branch calls the 51-byte GetPbgArchivedResourceSize with private
+EAX archive/EBX basename. Its disk branch constructs, opens, sizes and destroys
+the same local File object.
 
-Five scoped producer variants (`base`, `lookup`, `file`, `real`, `archive`)
-were compared against the entire hash-pinned original functions. The
-participating real child sources preserved all branch/call intent but
-changed exception frames and private register lifetimes, rather than
-improving whole-byte equality; no accepted exactness credit is claimed for
-either outward-facing API. The complete diagnostic is retained as
-`.analysis/probe-pbg-resource-apis-ltcg-20261113.py` and its log, and the
-dynamic compile-only producer is `probes/pbg-resource-apis-context.cpp`.
-The exactness of their 203/51/145-byte child functions is independently
-replayable and remains separately credited.
+A real inline constructor places the three initial field stores before EH
+state zero is registered. The old trivial object plus initialization helper
+registered cleanup before those stores. Making the actual destructor available
+inline restores the normal-path derived-vtable store and conditional CloseHandle.
+The shared body retains its handle/access clear and base-vtable transition;
+VC9 removes those final dead stores for the local object. Its independent
+46-byte destructor and 66-byte deleting entry remain exact.
+
+The common inline PbgFileSizeFromHandle operation supplies each API's observed
+inlined GetFileSize test/call and the separate Size method's 21-byte body.
+Moving an unused Size member definition into the header alone stopped its
+standalone COFF symbol from being emitted. Sharing the small operation keeps
+both the inlined paths and the existing complete owner available.
+
+The original dynamic context plus the now-exact Open boundary gave 189/218
+and 179/202 bytes. Inline construction/destruction and size recovery gave
+218 bytes with one differing byte, and 202 with none. That last byte was
+ReadWhole's input: private ESI instead of native ECX. The ordinary-COFF caller
+in `probes/pbg-lowlevel-readwhole-boundary.cpp` preserves the reviewed virtual
+ECX this/stack limit/RET4 interface; the real ReadWhole and both APIs remain
+`/GL`. All remaining bytes then agree. Complete diagnostics:
+`.analysis/pbg-resource-read-shared-size-20261202-full-replay-20261201.json` and
+`.analysis/pbg-resource-size-shared-size-20261202-full-replay-20261201.json`.
+
+The read unit's eleven fields bind its owner-named EH handler at 0x48A2A8,
+security cookie, FindPbgResourceRecord, strchr, ReadArchivedFile, File vtable,
+read mode, Open, GetFileSize, ReadWhole and CloseHandle. The size unit's ten
+fields use its own handler at 0x48A278 and GetPbgArchivedResourceSize, omitting
+ReadWhole. The `eh_static` bindings authenticate the owner-qualified handler
+addresses; separate handler-code exactness remains open.
+
+Canonical units are `read-pbg-resource-by-name` and
+`get-pbg-resource-size-by-name`. Strict cold reports use
+`.analysis/UNIT-local-file-inline-strict-20261202.json`.
+All eighteen affected exact units pass eight cold contexts:
+`.analysis/pbg-resource-inline-affected-cold-20261202.log`.
+The shared header is the reason for that affected scope; no unrelated cohort
+was rebuilt.
+
+Direct hash-attested Ghidra review confirms both full contiguous owners,
+callers, six following CC bytes and no foreign interior entry:
+`.analysis/pbg-resource-apis-review-20261202.txt`.
+Independent complete PE decode: `.analysis/pbg-resource-apis-native-20261202.txt`.
+Earlier isolated and five-scope producer trials remain in
+`.analysis/probe-pbg-resource-apis-ltcg-20261113.py` and its log.

@@ -3720,3 +3720,23 @@ Together these recover all 79 instructions, the 0x10C-byte cookie frame and
 six address fields. Either change alone remains nonexact. See
 [the full Open proof](PBG_LOW_LEVEL_FILE.md#complete-238-byte-open-owner)
 for direct Ghidra review, independent decode and affected cold replay.
+
+## Real local File construction and inline cleanup close both resource APIs
+
+For TH11 v1.00a/VC9 RTM `/O2 /Ob1 /EHsc /GL`, a real Pbg::File constructor
+places the three local field stores before EH cleanup becomes active. A
+trivial object followed by a field-initialization helper activates cleanup
+too early. Keeping the actual destructor inline then recovers the local
+conditional CloseHandle path, while ordinary dead-store elimination removes
+its final handle/access/base-vtable writes. Those writes remain in the shared
+body needed by the exact standalone destructor.
+
+A shared inline Win32 size operation preserves both the observed inlined
+GetFileSize paths and the existing independent 21-byte Size owner. An unused
+header-only Size member lost that standalone COFF symbol. ReadWhole's observed
+ECX this/stack limit/RET4 boundary also needs an ordinary-COFF caller in this
+otherwise /GL family; without it, private ESI leaves one byte different.
+Both complete resource APIs now pass primary cold proof: 218 bytes/eleven
+fields and 202 bytes/ten fields, including authenticated owner-named EH
+addresses. See [the resource APIs](PBG_RESOURCE_LOOKUP.md#complete-218-byte-resource-read-and-202-byte-size-apis)
+for target review, complete comparisons and the affected header replay.

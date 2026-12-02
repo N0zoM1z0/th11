@@ -3,7 +3,6 @@
 #include "Archive.hpp"
 #include <string.h>
 
-extern const unsigned int g_PbgFileVtable[];
 extern const char g_PbgFileReadMode[];
 unsigned int __stdcall GetPbgArchivedResourceSize(ArchiveStateView *archive,
     const char *name);
@@ -14,13 +13,6 @@ __forceinline const char *ArchiveResourceBasename(const char *filename)
 {
     const char *slash = strchr(filename, '/');
     return slash ? slash + 1 : filename;
-}
-
-__forceinline void InitializeLocalPbgStream(PbgLowLevelFileView *stream)
-{
-    stream->vtable = g_PbgFileVtable;
-    stream->handle = INVALID_HANDLE_VALUE;
-    stream->access = 0;
 }
 }
 
@@ -37,9 +29,8 @@ void *__fastcall ReadPbgResourceByName(const char *filename)
     }
 
     PbgLowLevelFileView file;
-    InitializeLocalPbgStream(&file);
     file.Open(filename, g_PbgFileReadMode);
-    unsigned int size = file.Size();
+    unsigned int size = PbgFileSizeFromHandle(file.handle);
     return file.ReadWhole(size);
 }
 
@@ -57,7 +48,6 @@ unsigned int __fastcall GetPbgResourceSizeByName(const char *filename)
     }
 
     PbgLowLevelFileView file;
-    InitializeLocalPbgStream(&file);
     file.Open(filename, g_PbgFileReadMode);
-    return file.Size();
+    return PbgFileSizeFromHandle(file.handle);
 }

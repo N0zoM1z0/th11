@@ -44,9 +44,7 @@ unsigned int PbgLowLevelFileView::Tell()
 // 0x441F10..0x441F24: invalid handles have size zero, not INVALID_FILE_SIZE.
 unsigned int PbgLowLevelFileView::Size()
 {
-    if (handle == INVALID_HANDLE_VALUE)
-        return 0;
-    return GetFileSize(handle, 0);
+    return PbgFileSizeFromHandle(handle);
 }
 
 // 0x441F30..0x441F54: only AL reports success. The native leaves the

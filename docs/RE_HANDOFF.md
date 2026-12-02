@@ -2,6 +2,17 @@
 
 ## Current checkpoint
 
+ReadPbgResourceByName (0x4421E0, 218 bytes/eleven fields) and
+GetPbgResourceSizeByName (0x4422C0, 202 bytes/ten fields) are complete primary
+exact. The real inline File constructor fixes EH activation order; inline
+cleanup and a common Win32 size operation restore the disk paths. An ordinary-
+COFF ReadWhole caller preserves ECX this/RET4 while the body remains /GL.
+All eighteen actual header consumers pass eight cold contexts in 61 seconds:
+`.analysis/pbg-resource-inline-affected-cold-20261202.log`. Current strict
+reports use `.analysis/UNIT-local-file-inline-strict-20261202.json`.
+See [the resource APIs](PBG_RESOURCE_LOOKUP.md#complete-218-byte-resource-read-and-202-byte-size-apis)
+for complete extents, field meanings and useful failed forms.
+
 OpenPbgLowLevelFile at 0x441D50 is complete primary exact: 238 bytes,
 79 instructions and six fields. Conditional mode scanning retains the native
 post-loop character check. An ordinary-COFF caller preserves the virtual-slot
@@ -54,9 +65,6 @@ Progress totals are generated from canonical ledgers in [PROGRESS](PROGRESS.md).
   runtime pointer in EBP and gives 713 bytes. Preserve native EBP flags3 while
   fixing scheduling. Real resource/camera bodies leave the gap unchanged:
   `.analysis/runtime-session-initialize-real-resources-20261202-full-replay-20261201.json`.
-- The 218/202-byte [Pbg resource APIs](PBG_RESOURCE_LOOKUP.md) are useful next
-  callers to inspect with the now-exact Open body and its observed virtual ABI.
-  Their EH frames and private register lifetimes remain open.
 - Larger frontiers: [scene cleanup](RUNTIME_GAME_CLEANUP.md),
   [bullet value returns](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes)
   and [spell initialization](SECONDARY_SPELL_STAGE.md).
