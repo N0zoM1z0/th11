@@ -74,18 +74,22 @@ int __stdcall SpawnSecondaryProjectile(SecondaryDamageReferencesView *self,
     }
     if (parameters->kind == 4) self->SlotId(parameters->index) = 1;
     projectile->motion.speed = parameters->speed;
-    if (parameters->angle >= 1000.0 && parameters->index)
+    if (parameters->angle >= 1000.0)
     {
-        float random = static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState)) *
-            4.656612873077392578125e-10 - 1.0);
-        projectile->motion.angle = NormalizeAngle(static_cast<float>(
-            EmitterAt(self, parameters->index - 1)->angle +
-            random * static_cast<double>(3.1415927f) / 12.0));
-        random = static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState)) *
-            4.656612873077392578125e-10 - 1.0);
-        projectile->motion.speed = random + random + parameters->speed;
+        if (parameters->index)
+        {
+            float random = static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState)) *
+                4.656612873077392578125e-10 - 1.0);
+            projectile->motion.angle = NormalizeAngle(static_cast<float>(
+                EmitterAt(self, parameters->index - 1)->angle +
+                random * static_cast<double>(3.1415927f) / 12.0));
+            random = static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState)) *
+                4.656612873077392578125e-10 - 1.0);
+            projectile->motion.speed = random + random + parameters->speed;
+        }
+        else projectile->motion.angle = NormalizeAngle(parameters->angle);
     }
-    else if (parameters->angle >= 995.0 && parameters->angle < 1000.0 && parameters->index)
+    else if (parameters->angle >= 995.0 && parameters->index)
         projectile->motion.angle = NormalizeAngle(EmitterAt(self, parameters->index - 1)->angle);
     else
         projectile->motion.angle = NormalizeAngle(parameters->angle);

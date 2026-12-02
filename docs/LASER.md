@@ -1016,3 +1016,10 @@ extent rejection. Current cold and strict logs are
 `.analysis/laser-radius-rng-{family-cold,final-strict}-20261202ho.log`;
 full reports are `laser-radius-rng-{final,support-final}-20261202ho-full-replay-20261201.json`.
 The projectile now has its own [complete primary frontier](SECONDARY_PATTERN.md#complete-spawn-primary-frontier-2026-12-02).
+
+After the projectile's nested sentinel edit, the radius caller is cold-rechecked
+and remains 1,574 bytes/40 fields/1,393 differences. RNG support remains
+153 bytes/eight fields/zero differences. Current reports:
+`.analysis/laser-radius-sentinel-final-20261202hu-full-replay-20261201.json` and
+`laser-radius-sentinel-rng-support-final-20261202hu-full-replay-20261201.json`;
+cold/strict logs: `laser-radius-sentinel-final-20261202hu-{cold,strict}.log`.

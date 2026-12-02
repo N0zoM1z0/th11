@@ -4571,3 +4571,28 @@ A coherent member-function callee does not change those private registers.
 The real RNG body restores ESI at its calls and independently matches all
 153 bytes/eight fields, although the parent remains nonexact.
 [Trace and complete parent evidence](LASER.md#radius-frame-trace-and-the-real-rng-boundary).
+
+## Projectile angle sentinels use nested index gates (2026-12-02)
+
+TH11 `0x433F90` first tests angle against 1000, then tests the signed emitter
+index. Index zero goes directly to ordinary normalization. Only the lower-angle
+path tests 995, so it needs no second upper-bound comparison. Keeping the index
+test inside the high-angle arm reproduces that control flow in natural VC9
+`/GL` source and preserves the unordered fallback. In the complete primary
+family, the bounded control removes 17 bytes while retaining all 26 address
+fields; owner/descriptor registers and frame layout remain open.
+[Full target review and comparison](SECONDARY_PATTERN.md#complete-spawn-primary-frontier-2026-12-02).
+
+## A consumed stack argument supplies the projectile RNG scratch word (2026-12-02)
+
+For the pinned VC9 `/GL` projectile-spawn candidate, the descriptor arrives at
+entry ESP+4 and is copied to EBP. After twelve bytes of locals and three saved
+registers, each RNG result is written to ESP+1Ch: the same consumed argument
+word. Native receives the descriptor in EAX, saves four registers and uses a
+separate scratch word in its sixteen-byte local frame. This explains the
+candidate's four-byte frame reduction as an argument-lifetime consequence.
+Its owner must also survive RNG's ESI input; native reloads the stack owner,
+while the candidate keeps it in EBX. Preserve these actual data lifetimes
+when investigating the private interface.
+Evidence: `.analysis/secondary-projectile-spawn-argument-slot-review-20261202ht.txt`
+and the [complete native review](SECONDARY_PATTERN.md#complete-spawn-primary-frontier-2026-12-02).

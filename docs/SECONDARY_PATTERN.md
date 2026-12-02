@@ -377,12 +377,15 @@ the private database. Evidence:
 `secondary-projectile-spawn-native-review-20261202hk.json`.
 
 The cold primary-TU family retains the radius caller, real VM/laser/drop and RNG
-bodies, and dynamic callee callers. It emits 860 bytes with all 26 fields
-resolved and 825 differing positions. Native receives descriptor in EAX,
+bodies, and dynamic callee callers. With nested angle/index gates it emits
+843 bytes with all 26 fields resolved and 818 differing positions; the prior
+compound-gate form was 860 bytes/825 differences. Native receives descriptor in EAX,
 position in ECX and owner/context on the stack; source still uses EBX owner
 and a stack descriptor. Its real RNG callee now receives ESI correctly.
-Cold/strict logs: `.analysis/secondary-projectile-spawn-primary-{cold,strict}-20261202hq.log`;
-full comparison: `secondary-projectile-spawn-primary-20261202hq-full-replay-20261201.json`.
+Current cold/strict logs:
+`.analysis/secondary-projectile-spawn-sentinel-final-20261202hu-{cold,strict}.log`;
+full comparison: `secondary-projectile-spawn-sentinel-final-20261202hu-full-replay-20261201.json`.
+The primary contribution is complete; strict acceptance still rejects its extent.
 The older emitter-only context instead leaves an anonymous double 2^32 field
 unresolved; do not bind it to the native float correction constant.
 
@@ -393,5 +396,21 @@ unordered fallback behavior. Neither changes the radius caller's private
 registers. Controls:
 `.analysis/secondary-projectile-spawn-shape-controls-20261202hl.log` and
 `secondary-projectile-spawn-rng-context-20261202hm.log`.
-The nested sentinel is the next useful source change; scan/register/one sharing
-and the four-byte callee-frame gap remain open.
+The nested sentinel is now maintained source. Its actual 29 exact consumers
+pass all thirteen cold contexts in 1,046 seconds:
+`.analysis/secondary-projectile-sentinel-affected-cold-20261202hr.log`.
+The bounded scan remains private. Scan/register/one sharing and the four-byte
+callee-frame gap remain open.
+
+The nested candidate reuses its consumed descriptor argument word as RNG
+scratch: after twelve local bytes and three saves, ESP+1Ch is entry ESP+4.
+Native's EAX descriptor leaves no such argument word; it allocates sixteen
+local bytes and uses ESP+10h after four saves. The callee frame therefore depends on the private argument lifetimes. Review:
+`.analysis/secondary-projectile-spawn-argument-slot-review-20261202ht.txt`.
+The other two source callers were rechecked in their current cold contexts:
+fixed spawn is 29/31 bytes, four fields, 22 differences; frame dispatch is
+140/142 bytes, five fields, 34 differences. Full reports are
+`.analysis/secondary-projectile-{fixed,frame}-sentinel-20261202hs-full-replay-20261201.json`.
+In the fixed-only context, LTCG also specializes away constant context zero;
+the generic and frame contexts keep that actual argument. No fixed private
+register signature is assumed across these families.
