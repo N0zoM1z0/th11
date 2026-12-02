@@ -114,7 +114,7 @@ laser is at +0x18 (`head.next`). Further fields: +0x450 tail, +0x454 count
 | 0x4248B0 | Unreferenced: copies 0x1E4 bytes (0x79 dwords) from EDX to EAX | EAX/EDX |
 | 0x4248C0 | Unreferenced: append ECX to the manager (EAX) list tail, count++ | EAX manager, ECX laser |
 | 0x4248E0 | Unreferenced: count--, unlink EAX, move the tail back if it was the tail | ECX manager, EAX laser |
-| 0x424910, 0x424920 | Unreferenced: cursor at +0x478 begin (first laser) and next | no arguments |
+| 0x424910, 0x424920 | `BeginLaserIteration` / `NextLaserIteration`: reset or advance cursor +0x478 | no arguments |
 | 0x424940 | Unreferenced out-of-line `LaserInf` constructor (inlined in 0x424B60) | LTCG EDI this |
 | 0x424970 | `InitializeLaserManager`: animation document 6, update chain 19 (callback 0x424D70), draw chain 27 (0x424DD0), tail = head; exact | stdcall manager |
 | 0x424A70 | `LaserInf::~LaserInf`: unregister both chain elements, delete every laser after slot 4, clear the global; exact | LTCG EBX this |
@@ -148,8 +148,8 @@ time-scale local adds a spill. Slot 13 (0x425AD0) is the matching pattern 3
 (angular change with a repeat count) and calls the FSINCOS helper copy at
 0x4288B0.
 
-The functions marked unreferenced are absent from `config/functions.csv`
-(0x424BD0 is listed); see KNOWLEDGE_BASE, "Unreferenced functions survive".
+The remaining helpers marked unreferenced are absent from `config/functions.csv`
+(0x424BD0 and the traversal pair are listed); see KNOWLEDGE_BASE, "Unreferenced functions survive".
 
 ## Complete line-command processor (2026-12-02)
 
@@ -471,6 +471,51 @@ consume these files, as confirmed by
 `.analysis/laser-collision-exact-consumer-selection-20261202af.log`.
 Relevant compiler controls are retained under
 `.analysis/laser-collision-{shapes,constructors,profile-controls,output3d}-20261202*.log`.
+
+## Traversal cursor and complete iterator helpers (2026-12-02)
+
+The two previously unlisted functions at `0x424910` and `0x424920` identify
+manager `+0x478` as a traversal cursor. `BeginLaserIteration` resets it to
+`head.next` and returns that pointer. `NextLaserIteration` follows node `+8`,
+stores the next cursor and returns it; an already-null cursor returns zero.
+The maintained layout now names this pointer without changing the 0x47C size.
+
+Direct Ghidra review and independent PE decoding cover separate complete 16-
+and 29-byte owners: four instructions/one return and nine instructions/two
+returns respectively. The second owns its null-return branch and excludes the
+three CC bytes before `0x424940`. Neither has incoming references, foreign
+interior entry or tables. Each has one `g_LaserManager` address field at +2.
+
+Natural VC9 `/O2 /Gy /MT` source in `LaserTraversal.cpp` reproduces both full
+COFF extents and address fields. The next function needs the positive
+`if (current)` main block: an early null return instead emits 27 bytes, placing
+the null return before the main block and omitting the native zeroing instruction.
+This difference follows ordinary source control flow; no padding is added.
+
+Target evidence: `.analysis/laser-traversal-review-20261202al.txt` and
+`.analysis/laser-traversal-native-review-20261202am.json`. Initial strict proofs:
+`.analysis/laser-iteration-{begin,next}-strict-20261202am.json`.
+Both are canonical exact as `laser-iteration-begin` / `laser-iteration-next`;
+final full proofs are `.analysis/laser-iteration-{begin,next}-final-strict-20261202an.json`.
+All 48 selected functions, including the 46 prior exact header consumers,
+pass nine cold contexts in
+`.analysis/laser-traversal-header-affected-cold-20261202an.log`.
+The two related collision/Update frontiers were also cold-rebuilt; their
+complete reports under `cursor-header-20261202an` retain 643/7/481 and
+1,174/34/955 respectively.
+
+## Further collision controls (2026-12-02)
+
+Local player references and reversing the Y rotation sum retain the same
+643-byte/481-difference owner. `/fp:strict` emits ordinary `_sin`/`_cos`
+references instead of the target's CI intrinsics and is unsuitable here.
+Using a float scale or a double reference produces 640 bytes but loses the
+native aligned frame; copying half-size before scaling produces 673 bytes.
+Three-component vector classes, including a base-vector form, retain 643 bytes
+and 484 differences. None was adopted. Logs:
+`.analysis/laser-collision-{targeted,scale-controls,vectorclass}-20261202*.log`.
+The retained by-value double scale and three-dimensional output helpers remain
+the closest reviewed frame shape.
 
 ## Next
 

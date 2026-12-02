@@ -204,7 +204,7 @@ public:
     CameraVector clearPosition;
     unsigned char unknown468[0x474 - 0x468];
     AnimationDocumentView *document;
-    unsigned char unknown478[0x47c - 0x478];
+    LaserDataInf *cursor;
 };
 
 // Same address as g_SecondaryClearManager (0x4A8E94), an older partial view.
@@ -245,3 +245,4 @@ typedef char LaserInfHead[(offsetof(LaserInf, head) == 0x10) ? 1 : -1];
 typedef char LaserInfTail[(offsetof(LaserInf, tail) == 0x450) ? 1 : -1];
 typedef char LaserInfClearPosition[(offsetof(LaserInf, clearPosition) == 0x45c) ? 1 : -1];
 typedef char LaserInfDocument[(offsetof(LaserInf, document) == 0x474) ? 1 : -1];
+typedef char LaserInfCursor[(offsetof(LaserInf, cursor) == 0x478) ? 1 : -1];

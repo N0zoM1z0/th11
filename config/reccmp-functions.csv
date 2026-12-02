@@ -1175,3 +1175,5 @@ LaserLineInf::Unknown40,0x00425850,function
 LaserLineInf::Draw,0x00426160,function
 LaserLineInf::Update,0x00425CC0,function
 CheckLaserPlayerCollision,0x00432070,function
+BeginLaserIteration,0x00424910,function
+NextLaserIteration,0x00424920,function

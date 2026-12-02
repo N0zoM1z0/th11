@@ -32,6 +32,17 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## The laser manager keeps an explicit traversal cursor (2026-12-02)
+
+The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
+`+0x478` as a cursor: begin copies `head.next`; next advances along node `+8`
+and returns zero when already exhausted. Both have complete natural source and
+strict normal-COFF equality, including their sole global pointer fields.
+The positive main branch in next preserves the native out-of-line null return;
+an early null return emits 27 bytes instead of 29. See
+[traversal helpers](LASER.md#traversal-cursor-and-complete-iterator-helpers-2026-12-02)
+for the full boundary and compiler evidence. Original TU partition remains open.
+
 ## The real collision body restores EAX point passing at the laser caller (2026-12-02)
 
 The complete 639-byte helper at `0x432070` now has natural C++ source shared by

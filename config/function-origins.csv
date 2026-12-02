@@ -513,6 +513,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00424810,authored_game,Laser,authored,high,laser-rtti-origin-2026-11-28
 0x00424820,authored_game,Laser,authored,high,laser-rtti-origin-2026-11-28
 0x00424830,authored_game,Laser,authored,high,laser-data-constructor-2026-11-28-origin
+0x00424910,unknown,LaserTraversal,indeterminate,unknown,laser-traversal-origin-20261202am
+0x00424920,unknown,LaserTraversal,indeterminate,unknown,laser-traversal-origin-20261202am
 0x00424970,authored_game,Laser,authored,high,laser-manager-initialize-2026-11-28-origin
 0x00424A70,authored_game,Laser,authored,high,laser-manager-destructor-2026-11-28-origin
 0x00424B60,authored_game,Laser,authored,high,laser-manager-create-2026-11-28-origin

@@ -1,8 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. The current checkpoint adds the complete shared laser
-collision helper, restores its real EAX point interface at Update and records two
-read-only C2 stack traces. No heavy job is active at this checkpoint.
+Reconstruction is active. The current checkpoint makes the 16-/29-byte laser
+traversal helpers exact and identifies manager +0x478 as the cursor. Collision
+controls retain the current source; no heavy job is active at this checkpoint.
 
 ## Resume
 
@@ -26,8 +26,14 @@ Recent complete exact contributions are the shared sprite callback at
 `.analysis/laser-sprite-transform-final-strict-20261202o.json`,
 `.analysis/laser-line-angular-step-final-strict-20261202o.json` and
 `.analysis/laser-line-draw-final-strict-20261202s.json`.
-The last shared-header/base-source change passed all 46 existing exact consumers
-in `.analysis/laser-update-header-affected-cold-20261202w.log`.
+
+`BeginLaserIteration` at `0x424910` and `NextLaserIteration` at `0x424920` are
+now exact complete 16-/29-byte owners, each with one global address field.
+Final proofs are `.analysis/laser-iteration-{begin,next}-final-strict-20261202an.json`.
+The positive main block in next recovers its native null-return layout;
+an early null return produces 27 bytes. The cursor header change and new owners
+pass all 48 selected exact functions in nine contexts:
+`.analysis/laser-traversal-header-affected-cold-20261202an.log`.
 
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
@@ -40,8 +46,10 @@ in `.analysis/laser-update-header-affected-cold-20261202w.log`.
 The collision and Update contexts were cold-built independently. Current full
 reports are `.analysis/{laser-player-collision,laser-line-update}-checkpoint-20261202af-full-replay-20261201.json`;
 strict size rejections use the same prefix with `-strict.log`. Both remain
-frontiers. No existing exact unit consumes the changed files, as confirmed by
+frontiers. Their implementation files have no existing exact consumer, as confirmed by
 `.analysis/laser-collision-exact-consumer-selection-20261202af.log`.
+The later cursor header change also cold-rebuilt both frontiers; current reports
+use `cursor-header-20261202an` and retain the same sizes/fields/differences.
 
 C2 traces are `.analysis/compiler-vc9/laser-collision-stacktrace-stack-20261202{ac,ag}.txt`.
 Each debugger link equals its ordinary control over all 6,246 text bytes.
@@ -52,6 +60,10 @@ maximum/difference/center at -12, minimum at -24 and scaled half-size at -36.
 Simple declaration reordering leaves the same 643-byte/481-difference result.
 Other unsuccessful controls and complete target evidence are in
 [LASER](LASER.md#shared-laserplayer-collision-and-the-recovered-point-interface-2026-12-02).
+New controls under `.analysis/laser-collision-{targeted,scale-controls,vectorclass}-20261202*.log`
+also failed to recover the target. Float/reference scale parameters lose the
+aligned frame; `/fp:strict` replaces the native CI intrinsics with ordinary calls.
+Local references, reversed Y sum and vector class forms leave the main gap.
 
 Preserve ordered outside rejection in collision, the positive Update growth
 predicate, and ordered-zero secondary-VM execution. The decompiler's positive

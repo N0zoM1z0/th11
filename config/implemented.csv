@@ -1174,3 +1174,5 @@ LaserLineInf::Unknown40
 LaserLineInf::Draw
 LaserLineInf::Update
 CheckLaserPlayerCollision
+BeginLaserIteration
+NextLaserIteration
