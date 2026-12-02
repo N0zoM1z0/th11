@@ -3922,7 +3922,29 @@ extent. Reusing the displacement vector for both movement and bullet distances
 recovers the 0x28 stack frame and leaves four differences; reference-returning
 in-place scale plus output-pointer addition recover the remaining x87 stores
 and operand order. A value-returning scale gives 466 bytes instead. All 450
-bytes, including the three-byte loop alignment, pass the 12-second cold proof:
+bytes, including the three-byte loop alignment, pass scoped cold proof:
 `.analysis/secondary-host-bullet-reversal-field-strict-20261202.json`.
 See [host bullet effects](SECONDARY_HOST_BULLET_EFFECTS.md) for target review,
 source controls and the separately open polar helper.
+
+## The beam callback's rectangle rejects only ordered outside coordinates
+
+For TH11 v1.00a / VC9 RTM, the 921-byte host callback at 418520 clears matching
+subtypes after rotating host-minus-bullet displacement. Its native rejection
+chain is `x > 295 || y > 8 || x < 0 || y < -8`. Every rejection is ordered, so
+unordered coordinates pass the chain. Replacing it with the decompiler's
+positive inside-bounds conjunction would reject those coordinates. The native
+FNSTSW/TEST/Jcc sequence and all flows are in
+`.analysis/secondary-host-bullet-beam-full-span-20261202.txt`.
+
+The complete owner includes a seven-byte loop alignment outside Ghidra's
+914-byte body ranges. Its callback table cell is 4A3D80. Source now covers the
+endpoint bounds, record-0 emission at remainder 0 or near-player remainders
+3/6, temporary projectile scale and subtype-filtered clearing. The current
+cold primary body remains 875/921 bytes with 30 resolved fields and 717 byte
+differences; native per-branch length/trig stores, the float-184 comparison and
+0x30 stack frame remain open. Ordinary helper/interface variations all produce
+the same code; fp-fast/strict controls give 725/895 bytes. The existing 450-byte
+circular/reversal callback remains exact after this change. See
+[beam callback](SECONDARY_HOST_BULLET_EFFECTS.md#complete-source-for-the-921-byte-beam-callback)
+for complete review, cold proof and failed controls.

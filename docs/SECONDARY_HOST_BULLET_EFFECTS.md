@@ -46,11 +46,52 @@ linked context supplies the actual quantizer, clear routine and VM producers;
 the ECX/two-stack-float polar member at 4197B0 remains declaration-only here.
 Its separate 30-byte body receives no exact credit from this caller proof.
 
-One cold context passed in 12 seconds:
-`.analysis/secondary-host-bullet-field-cold-20261202.log`.
+The current affected cold context passes in 23 seconds:
+`.analysis/secondary-host-bullet-beam-affected-cold-20261202.log`.
 The complete primary owner, PE/MAP/PDB identity and all eight field bindings
 pass strict replay in
 `.analysis/secondary-host-bullet-reversal-field-strict-20261202.json`.
 Private source controls are recorded in
 `.analysis/secondary-host-bullet-field-trials-20261202.log` and
 `.analysis/secondary-host-bullet-field-trials2-20261202.log`.
+
+## Complete source for the 921-byte beam callback
+
+`UpdateSecondaryBulletBeamField` at 418520..4188B8 now has complete natural
+source in the same TU. Its current cold contribution is **875/921 bytes**,
+with all **30 diagnostic fields resolved and 717 differing bytes**:
+`.analysis/secondary-host-bullet-beam-cold-20261202-full-replay-20261201.json`.
+The canonical frontier is `secondary-host-bullet-beam-field`; strict owner
+checking rejects its size gap. The 450-byte reversal callback remains exact
+in the changed cold context.
+
+The reviewed native owner contains 244 instructions. Ghidra's two body ranges
+cover 914 bytes; the full 921-byte span also owns the seven-byte loop alignment
+at 418799. All ten calls to five callees, internal branch targets, callback
+cell 4A3D80 and seven following CC bytes are reviewed. Evidence:
+`.analysis/secondary-host-bullet-beam-review-20261202.txt`,
+`.analysis/secondary-host-bullet-beam-full-span-20261202.txt` and
+`.analysis/secondary-host-bullet-beam-native-review-20261202.json`.
+
+This callback interprets +124 as a signed bullet subtype, +128 as an emission
+period, +134 as angle and +138 as length. It forms a polar endpoint in host
+record 0, tests X against ±184 and Y against 32/432, and selects a replacement
+length through the observed cosine quotients. It emits record 0 whenever the
+frame remainder is zero, and additionally at remainders 3/6 when the endpoint
+is within 24 pixels of the player. The emission temporarily installs the host's
+float at +1590 as the projectile scale, then resets that scale to zero.
+
+Its 2,000-record scan selects active state-1 bullets by signed subtype. It
+rotates host-minus-bullet XY displacement by the float-rounded negation of
+`angle - double(3.1415927f)`, then rejects X >295, Y >8, X <0 or Y <-8 before clearing. These ordered rejection
+tests accept unordered coordinates; the decompiler's positive inside-bounds
+predicate would change that behavior. The earlier circular field instead uses
+an ordered strict distance test.
+
+The open codegen work is concrete: native reserves 0x30 stack bytes versus
+source 0x38, uses a float 184 comparison, and retains per-branch length and
+trigonometric rounding stores. Moving vector declarations and using return
+values, references or output parameters all compile to the same 875-byte body. `/fp:fast` gives
+725 bytes and `/fp:strict` 895; neither closes the owner. Source controls:
+`.analysis/secondary-host-bullet-beam-trials2-20261202.log` through
+`.analysis/secondary-host-bullet-beam-trials5-20261202.log`.

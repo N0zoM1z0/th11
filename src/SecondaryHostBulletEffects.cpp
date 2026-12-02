@@ -1,3 +1,5 @@
+#include <math.h>
+#pragma intrinsic(sin, cos)
 #include "SecondaryHostBulletEffects.hpp"
 #include "BulletCommands.hpp"
 #include "SecondaryClearing.hpp"
@@ -86,6 +88,106 @@ int __fastcall UpdateSecondaryBulletReversalField(SecondaryActorStateView *self)
         float distance = difference.x * difference.x + difference.y * difference.y;
         if (distance < field.diameter * field.diameter * 0.25)
             ClearSceneProjectile(reinterpret_cast<SceneClearProjectileView *>(bullet));
+    }
+    return 0;
+}
+
+namespace
+{
+struct BulletBeamParameters
+{
+    int subtype, period;
+    unsigned char unknown008[8];
+    float angle, length;
+};
+
+inline float BeamPlayerDistanceSquared(const CameraVector &position)
+{
+    const CameraVector &player = reinterpret_cast<SecondaryActorReferencesView *>(g_MeshEffectActor)->position;
+    float distance = (position.x - player.x) * (position.x - player.x) +
+        (position.y - player.y) * (position.y - player.y);
+    return distance;
+}
+
+inline float BeamCosine(float value)
+{
+    float rounded = static_cast<float>(cos(static_cast<double>(value)));
+    return rounded;
+}
+
+inline float BeamSine(float value)
+{
+    float rounded = static_cast<float>(sin(static_cast<double>(value)));
+    return rounded;
+}
+
+inline CameraVector BeamSum(const CameraVector &left, const CameraVector &right)
+{
+    CameraVector result = {left.x + right.x, left.y + right.y, left.z + right.z};
+    return result;
+}
+}
+
+int __fastcall UpdateSecondaryBulletBeamField(SecondaryActorStateView *self)
+{
+    BulletBeamParameters &field = *reinterpret_cast<BulletBeamParameters *>(self->unknown124);
+    CameraVector offset;
+    offset.z = 0.0f;
+    BulletUpdateRecordView *bullet = reinterpret_cast<BulletUpdateRecordView *>(g_BulletManager->bullets);
+    reinterpret_cast<SecondaryHostBulletPolarVector *>(&offset)->SetPolar(field.angle, field.length);
+    CameraVector position = BeamSum(self->world.position, offset);
+    SecondaryHostInstructions::Record(self, 0)->position = position;
+    float length;
+    if (184.0f <= SecondaryHostInstructions::Record(self, 0)->position.x)
+        length = static_cast<float>(184.0 / BeamCosine(field.angle));
+    else if (SecondaryHostInstructions::Record(self, 0)->position.x <= -184.0f)
+    {
+        float reflected = field.angle > 0.0f ?
+            static_cast<float>(static_cast<double>(3.1415927f) - field.angle) :
+            static_cast<float>(static_cast<double>(3.1415927f) + field.angle);
+        length = static_cast<float>(184.0 / BeamCosine(reflected));
+    }
+    else if (SecondaryHostInstructions::Record(self, 0)->position.y <= 32.0f)
+    {
+        float reflected = static_cast<float>(field.angle + static_cast<double>(1.5707964f));
+        length = static_cast<float>(192.0 / BeamCosine(reflected));
+    }
+    else if (432.0 <= SecondaryHostInstructions::Record(self, 0)->position.y)
+    {
+        float reflected = static_cast<float>(field.angle - static_cast<double>(1.5707964f));
+        length = static_cast<float>(208.0 / BeamCosine(reflected));
+    }
+    else goto EndpointReady;
+    reinterpret_cast<SecondaryHostBulletPolarVector *>(&offset)->SetPolar(field.angle, length);
+    position = BeamSum(self->world.position, offset);
+    SecondaryHostInstructions::Record(self, 0)->position = position;
+EndpointReady:
+    int remainder = self->frame.current % field.period;
+    if (!remainder ||
+        (BeamPlayerDistanceSquared(SecondaryHostInstructions::Record(self, 0)->position) < 576.0f &&
+         (remainder == 6 || remainder == 3)))
+    {
+        SecondaryHostInstructions::ProjectileScale() = *reinterpret_cast<float *>(&self->unknown1590);
+        EmitSecondaryHostRecord(SecondaryHostInstructions::Record(self, 0));
+        SecondaryHostInstructions::ProjectileScale() = 0.0f;
+    }
+    for (int remaining = 2000; remaining; ++bullet, --remaining)
+    {
+        if (!(bullet->flags & 1) || bullet->state != 1) continue;
+        short subtype = *reinterpret_cast<short *>(bullet->unknown8bc + 0x52);
+        if (subtype != field.subtype) continue;
+        position.x = self->world.position.x - bullet->position.x;
+        position.y = self->world.position.y - bullet->position.y;
+        float rotation = static_cast<float>(-(field.angle - static_cast<double>(3.1415927f)));
+        float sine = BeamSine(rotation);
+        float cosine = BeamCosine(rotation);
+        SecondaryVector2 rotated = {
+            position.x * cosine - sine * position.y,
+            position.x * sine + position.y * cosine
+        };
+        if (rotated.x > 295.0f || rotated.y > 8.0f ||
+            rotated.x < 0.0f || rotated.y < -8.0f) continue;
+        ClearSceneProjectile(reinterpret_cast<SceneClearProjectileView *>(bullet));
     }
     return 0;
 }

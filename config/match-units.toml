@@ -19694,7 +19694,7 @@ support_profiles = { "src/FormattedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/G
 artifact_kind = "linked-pe"
 source = "src/SecondaryHostBulletEffects.cpp"
 inputs = ["src/SecondaryHostBulletEffects.hpp"]
-support_sources = ["probes/secondary-host-bullet-effects-context.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryClearing.cpp", "probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp"]
+support_sources = ["probes/secondary-host-bullet-effects-context.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryClearing.cpp", "probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/BulletEmission.cpp", "src/SecondaryPlayerControllerHelpers.cpp"]
 output_dir = "build/match-linked/SecondaryHostBulletEffects"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryHostBulletEffectsProbe@0"
@@ -19712,3 +19712,49 @@ linkages = [
   { offset = 408, type = "DIR32", symbol = "__real@3fd0000000000000", target = 0x00498448 },
   { offset = 422, type = "REL32", symbol = "?ClearSceneProjectile@@YGHPAUSceneClearProjectileView@@@Z", target = 0x0040AE90 },
 ]
+
+[units.secondary-host-bullet-beam-field]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostBulletEffects.cpp"
+inputs = ["src/SecondaryHostBulletEffects.hpp"]
+support_sources = ["probes/secondary-host-bullet-effects-context.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryClearing.cpp", "probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/BulletEmission.cpp", "src/SecondaryPlayerControllerHelpers.cpp"]
+output_dir = "build/match-linked/SecondaryHostBulletEffects"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryHostBulletEffectsProbe@0"
+functions = ["UpdateSecondaryBulletBeamField"]
+symbol = "?UpdateSecondaryBulletBeamField@@YIHPAUSecondaryActorStateView@@@Z"
+target_address = 0x00418520
+size = 921
+linkages = [
+  { offset = 19, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletInf@@A", target = 0x004A8D68 },
+  { offset = 57, type = "REL32", symbol = "?SetPolar@SecondaryHostBulletPolarVector@@QAEXMM@Z", target = 0x004197B0 },
+  { offset = 132, type = "DIR32", symbol = "__real@4067000000000000", target = 0x004984A8 },
+  { offset = 140, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x00497E80 },
+  { offset = 158, type = "REL32", symbol = "__CIcos", target = 0x00486BA0 },
+  { offset = 172, type = "DIR32", symbol = "__real@4067000000000000", target = 0x004984A8 },
+  { offset = 183, type = "DIR32", symbol = "__real@c3380000", target = 0x004984A0 },
+  { offset = 238, type = "REL32", symbol = "__CIcos", target = 0x00486BA0 },
+  { offset = 252, type = "DIR32", symbol = "__real@4067000000000000", target = 0x004984A8 },
+  { offset = 262, type = "DIR32", symbol = "__real@42000000", target = 0x00497EF0 },
+  { offset = 287, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x00498278 },
+  { offset = 300, type = "REL32", symbol = "__CIcos", target = 0x00486BA0 },
+  { offset = 314, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 328, type = "DIR32", symbol = "__real@407b000000000000", target = 0x00498498 },
+  { offset = 351, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x00498278 },
+  { offset = 364, type = "REL32", symbol = "__CIcos", target = 0x00486BA0 },
+  { offset = 378, type = "DIR32", symbol = "__real@406a000000000000", target = 0x00498490 },
+  { offset = 411, type = "REL32", symbol = "?SetPolar@SecondaryHostBulletPolarVector@@QAEXMM@Z", target = 0x004197B0 },
+  { offset = 496, type = "DIR32", symbol = "?g_MeshEffectActor@@3PAUMeshEffectActorView@@A", target = 0x004A8EB4 },
+  { offset = 542, type = "DIR32", symbol = "__real@44100000", target = 0x00498488 },
+  { offset = 570, type = "DIR32", symbol = "?g_SceneClearPool@@3PAUSceneClearPoolView@@A", target = 0x004A8D68 },
+  { offset = 584, type = "REL32", symbol = "?EmitSecondaryHostRecord@@YGHPAUSecondaryHostRecord@@@Z", target = 0x0040A1F0 },
+  { offset = 592, type = "DIR32", symbol = "?g_SceneClearPool@@3PAUSceneClearPoolView@@A", target = 0x004A8D68 },
+  { offset = 685, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x00497E80 },
+  { offset = 700, type = "REL32", symbol = "__CIsin", target = 0x00486CF0 },
+  { offset = 713, type = "REL32", symbol = "__CIcos", target = 0x00486BA0 },
+  { offset = 771, type = "DIR32", symbol = "__real@43938000", target = 0x00498484 },
+  { offset = 792, type = "DIR32", symbol = "__real@41000000", target = 0x00497FDC },
+  { offset = 826, type = "DIR32", symbol = "__real@c1000000", target = 0x00498480 },
+  { offset = 840, type = "REL32", symbol = "?ClearSceneProjectile@@YGHPAUSceneClearProjectileView@@@Z", target = 0x0040AE90 },
+]
+frontier = true

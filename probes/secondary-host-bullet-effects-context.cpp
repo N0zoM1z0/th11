@@ -6,3 +6,8 @@ extern "C" SecondaryHostBulletEffectCallback __stdcall SecondaryHostBulletEffect
 {
     return UpdateSecondaryBulletReversalField;
 }
+
+extern "C" SecondaryHostBulletEffectCallback __stdcall SecondaryHostBulletBeamProbe()
+{
+    return UpdateSecondaryBulletBeamField;
+}

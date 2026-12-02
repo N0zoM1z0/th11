@@ -1144,3 +1144,4 @@ EndingSequenceDrawCallback
 LoadEndingAnimationForPlayer
 FinishMenuTransitionOverlay
 UpdateSecondaryBulletReversalField
+UpdateSecondaryBulletBeamField
