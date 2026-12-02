@@ -152,7 +152,11 @@ EHsc variants retain the entry gap; empty `do`, conditional `for`, explicit
 nonzero comparison and a direct backward `goto` also retain all twelve
 differences. Those complete 431-byte/35-field trials are in
 `.analysis/runtime-release-entry-loop-trials-20261202.log`. Duplicating the
-initial sound call grows the body to 447 bytes. Keep this owner as a frontier.
+initial sound call grows the body to 447 bytes. `/Zi` and `/EHa` each also
+retain 431 bytes, all 35 fields and the same twelve differences:
+`.analysis/runtime-release-prologue-profile-trials-20261202.log`. `/Os` gives
+352 bytes and introduces a different deleting-destructor call, while leaving
+register saves below the loop. Retain the established profile and frontier.
 
 The frame-timing destructor at 0x419C90 is complete linked exact: 95 bytes,
 23 instructions and eleven fields under pinned VC9 RTM `/O2 /Ob1 /GL`.

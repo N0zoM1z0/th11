@@ -2,6 +2,17 @@
 
 ## Current checkpoint
 
+The 1,203-byte DestroyRuntimeGameScene frontier now has a complete cold
+primary candidate of 1,203 bytes/120 fields/506 differences, improved from
+the fresh 1,208-byte/1,015-difference baseline. Concrete destructor/free locals
+remove five copies for Stage and the two final owners. Its last 562 bytes
+(152 instructions) agree; transition order, positioned-VM arguments and other
+deletion temporaries remain open. Full receipt-bound comparison:
+`.analysis/runtime-cleanup-explicit-primary-cold-20261202-full-replay-20261201.json`.
+Three exact player consumers pass one affected context:
+`.analysis/runtime-cleanup-explicit-affected-cold-20261202.log`.
+See [scene cleanup](RUNTIME_GAME_CLEANUP.md).
+
 ReadPbgResourceByName (0x4421E0, 218 bytes/eleven fields) and
 GetPbgResourceSizeByName (0x4422C0, 202 bytes/ten fields) are complete primary
 exact. The real inline File constructor fixes EH activation order; inline
@@ -59,6 +70,8 @@ Progress totals are generated from canonical ledgers in [PROGRESS](PROGRESS.md).
   differences because saves move below the sound-drain loop. Every subsequent
   byte agrees. Empty do/for, explicit nonzero comparison and backward goto
   retain this gap: `.analysis/runtime-release-entry-loop-trials-20261202.log`.
+  /Zi and /EHa also leave it unchanged; /Os changes other calls and gives 352 bytes:
+  `.analysis/runtime-release-prologue-profile-trials-20261202.log`.
   Full comparison: `.analysis/runtime-release-owned-stream-20261202-full-replay-20261201.json`.
 - InitializeRuntimeSession, 0x4298C0: full 738 bytes/40 fields, 150 differences
   from nine context stores moving earlier. Context last instead caches the

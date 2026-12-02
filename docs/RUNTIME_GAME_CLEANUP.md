@@ -1,12 +1,14 @@
 # Runtime game scene cleanup
 
-The complete 1,203-byte target owner at 0x41FE10 remains a frontier.
-The latest complete support contribution in the player-lifetime cold family
-has 1,207 bytes and 972 differences after all 120 address fields replay.
-This is support-owner diagnostic evidence; it does not establish a primary
-exact owner. The earlier primary context had 986 differences before the
-player member-lifetime repair. Current report:
-`.analysis/runtime-cleanup-final-player-lifetime-support-full-replay-20261201.json`.
+The complete 1,203-byte target owner at 0x41FE10 remains a frontier. Its
+current cold primary candidate is also **1,203 bytes**, with all **120 address
+fields** replayed and **506 differing byte positions**. Explicit destruction
+of the two Stage owners and the final StageAuxiliary/Spell owners removes five
+extra pointer-copy instructions. The last **562 bytes, 152 instructions**,
+0x420091..0x4202C2, now agree after field replay. The complete owner still
+requires the earlier transition, positioned-VM and other deletion repairs.
+Current receipt-bound full comparison:
+`.analysis/runtime-cleanup-explicit-primary-cold-20261202-full-replay-20261201.json`.
 
 Cleanup saves gameplay statistics, resets the animation scale, clears two
 stage flags and both post-draw callbacks, then handles the next scene.
@@ -52,10 +54,10 @@ source. Evidence:
 
 - Transition calls have a different block order. Both owners contain three
   `StartMenuTransitionOverlay` calls; the earlier merge hypothesis was wrong.
-- Global delete expressions add pointer copies before several destructors.
+- Remaining global delete expressions add pointer copies for record, pause,
+  HUD, bullet and item owners. Stage and the two final owner paths are repaired.
 - Positioned-VM creation has different hidden-result argument order, saved
   registers and temporary slot placement (151/153 bytes in this context).
-- Small late register choices remain different.
 
 Keep the real VM allocator, script binder and publisher: they recover the
 cached bit2 constant. Binding the transition-ID field as a reference preserves
@@ -86,13 +88,37 @@ gave 347 bytes, still with two returns. These were useful failed controls.
 See [player lifetime](SECONDARY_PLAYER_INITIALIZATION.md#complete-player-member-destructor-2026-12-01)
 for the complete owner comparison and source requirements.
 
-The cleanup owner's complete support contribution in the destructor's cold
-family remains 1,207/1,203 bytes. All 120 fields replay with 972 differences,
+The earlier cleanup support contribution in the destructor's cold
+family had 1,207/1,203 bytes. All 120 fields replay with 972 differences,
 down from 986 in its previous primary context; the player call now has the
 native push/RET4 boundary. This is a support-owner diagnostic. Its
 positioned-VM creation, transition blocks and other delete receiver copies
 remain different. Evidence:
 `.analysis/runtime-cleanup-final-player-lifetime-support-full-replay-20261201.json`.
+
+## Concrete owner locals recover ESI through destruction and free
+
+Explicit typed local pointers, member-destructor calls and operator delete
+recover the original ESI loads for the primary/secondary Stage, secondary
+Stage in the reuse branch, final StageAuxiliary and final Spell owners.
+The source keeps real member lifetimes and the native allocation release;
+the only removed instructions are copies from the compiler's delete-expression
+temporary. A common templated destroy helper had retained those temporaries.
+
+The current primary baseline was 1,208 bytes with 1,015 differences. Stage-only
+explicit locals give 1,205/807; adding the final two owners gives 1,203/506.
+Expanding every deletion gives 1,200/1,065, while adding just the replay-record
+local to the retained form gives 1,202/999. Splitting scene4/16 into separate
+branches gives 1,208/864 and nesting the branch retains 1,205/807. These are
+complete 120-field diagnostics, not masked scores. Keep the selective form.
+Evidence: `.analysis/runtime-cleanup-explicit-trials-20261202.log`,
+`.analysis/runtime-cleanup-tail-trials-20261202.log` and
+`.analysis/runtime-cleanup-branch-trials-20261202.log`.
+
+The maintained source passes a fresh primary cold build and full field replay.
+Its three exact player consumers pass one affected cold context:
+`.analysis/runtime-cleanup-explicit-affected-cold-20261202.log`.
+No other exact context consumes this source.
 
 ## Complete target review and private probe inputs
 

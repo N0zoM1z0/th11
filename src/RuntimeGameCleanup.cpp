@@ -118,8 +118,22 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
     {
         if (Runtime().nextScene != 15 && Runtime().nextScene != 16)
             delete reinterpret_cast<TitleMenuRecordView *>(g_SecondaryReplayCurrent);
-        delete g_StagePrimary;
-        delete g_StageSecondary;
+        {
+            StageResourceView *owner = g_StagePrimary;
+            if (owner)
+            {
+                owner->~StageResourceView();
+                ::operator delete(owner);
+            }
+        }
+        {
+            StageResourceView *owner = g_StageSecondary;
+            if (owner)
+            {
+                owner->~StageResourceView();
+                ::operator delete(owner);
+            }
+        }
         delete g_SecondaryPauseSession;
         delete reinterpret_cast<SecondaryDebugHudOwned *>(g_SecondaryActorHud);
         SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
@@ -147,7 +161,14 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
     else
     {
         ClearSecondaryDebugHudResources();
-        delete g_StageSecondary;
+        {
+            StageResourceView *owner = g_StageSecondary;
+            if (owner)
+            {
+                owner->~StageResourceView();
+                ::operator delete(owner);
+            }
+        }
         g_StageSecondary = g_StagePrimary;
         GameChains *pause = reinterpret_cast<GameChains *>(g_SecondaryPauseSession);
         if (pause->update) pause->update->flags &= ~2u;
@@ -176,8 +197,22 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
         DestroySecondaryAuxiliaryOwner(auxiliary);
         ::operator delete(auxiliary);
     }
-    delete reinterpret_cast<StageAuxiliaryView *>(g_MeshEffectEnemy);
-    delete reinterpret_cast<SecondarySpellStageOwned *>(g_MeshEffectSpell);
+    {
+        StageAuxiliaryView *owner = reinterpret_cast<StageAuxiliaryView *>(g_MeshEffectEnemy);
+        if (owner)
+        {
+            owner->~StageAuxiliaryView();
+            ::operator delete(owner);
+        }
+    }
+    {
+        SecondarySpellStageOwned *owner = reinterpret_cast<SecondarySpellStageOwned *>(g_MeshEffectSpell);
+        if (owner)
+        {
+            owner->~SecondarySpellStageOwned();
+            ::operator delete(owner);
+        }
+    }
 
     GameChains *chains = reinterpret_cast<GameChains *>(self);
     RemoveGameChain(chains->update);

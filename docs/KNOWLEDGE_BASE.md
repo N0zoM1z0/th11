@@ -3740,3 +3740,17 @@ Both complete resource APIs now pass primary cold proof: 218 bytes/eleven
 fields and 202 bytes/ten fields, including authenticated owner-named EH
 addresses. See [the resource APIs](PBG_RESOURCE_LOOKUP.md#complete-218-byte-resource-read-and-202-byte-size-apis)
 for target review, complete comparisons and the affected header replay.
+
+## Concrete deletion locals remove five copies in full scene cleanup
+
+For TH11 v1.00a/VC9 RTM `/O2 /Ob1 /EHsc /GL`, explicit typed pointers followed
+by the real member destructor and operator delete recover the native ESI
+loads for both Stage owners, the reused secondary Stage, StageAuxiliary and
+Spell. The former delete expressions and a shared template introduce extra
+EAX-to-ESI copies. Applying concrete locals selectively improves the full
+1,203-byte scene-cleanup target from a fresh 1,208-byte/1,015-difference primary
+candidate to 1,203 bytes/506 differences after all 120 fields replay.
+The final 562 bytes agree; the whole function remains nonexact. Expanding
+all other deletions at once or splitting the scene4/16 branches worsens the
+complete comparison. See [scene cleanup](RUNTIME_GAME_CLEANUP.md#concrete-owner-locals-recover-esi-through-destruction-and-free)
+for cold primary evidence and directly affected player checks.
