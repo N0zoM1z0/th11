@@ -164,3 +164,45 @@ cold-pinned VC9 normal-COFF reconstruction reproduces the full
 **27/27 bytes** with the single DIR32 global pointer bound to
 `g_SecondaryDialogueSession` at `0x4A8E88`. Canonical unit:
 `secondary-dialogue-state-flag2`; original source/TU provenance is open.
+
+## Complete dialogue constructor (2026-12-02)
+
+The previously unmapped `0x41CFE0..0x41D298` owner now has complete natural C++
+in [SecondaryDialogueInitialization.cpp](../src/SecondaryDialogueInitialization.cpp).
+Its 697 bytes contain 218 instructions, 16 calls and 24 independently reviewed
+fields, with one RET4 and seven following CC bytes. There is no table or foreign
+interior entry. The allocating caller at 41D2A0 confirms the 0xAC object size,
+script-pointer argument, private EDI receiver and returned object pointer.
+
+The constructor preserves the three embedded timer constructors before the
+whole-object memset, then resets them and stores the script. It creates file
+scripts0..3 at layer22 and performs two independent ID lookups per VM to set
+bytes41C/41D to16. Three positions start at `(8,0,0)`; colors are F8F08F,
+8088FF and D8D8D8. It clears scene projectiles with filter0, captures each
+object's next pointer before its virtual `Clear(0,0)`, and calls the reviewed
+125-byte actor-cleanup boundary. State1 objects are skipped in the virtual loop.
+
+The complete canonical contribution is 697/697 bytes with 24 diagnostically
+resolved fields and 334 differing bytes. Passing the ID object by reference,
+rather than reconstructing it from the word in the lookup helper, reduces the
+whole comparison from 588 differences. Strict replay rejects the field offsets;
+this remains frontier `secondary-dialogue-initialization`.
+
+A read-only C2 trace explains the extra four-byte frame slot. The script argument
+shares its stack home with the first/third returned IDs; the second/fourth need
+a local slot at -16. The three vector temporaries share a 12-byte home at -12.
+Native reuses the script home for all four ID results and has a 0x0C frame;
+source has 0x10 and moves EBX save/restore inward. The debugger/ordinary control
+reproduces all 6,278 text bytes. Named/scoped IDs and an inline word-returning
+factory worsen the full owner to698/711 bytes; vector constructors and const
+return forms do not improve it. Next reconstruct the real allocating caller
+at 41D2A0 and inspect ID-result lifetimes in that call graph.
+
+Evidence: `.analysis/secondary-dialogue-initialization-review-20261202d.txt`,
+`.analysis/secondary-dialogue-init-caller-and-actors-review-20261202d.txt` and
+`.analysis/secondary-dialogue-init-native-fields-20261202d.json`. Cold build:
+`.analysis/secondary-dialogue-init-checkpoint-cold-20261202d.log`; full diagnostic:
+`.analysis/secondary-dialogue-init-checkpoint-cold-20261202d-full-replay-20261201.json`.
+Stack trace: `.analysis/compiler-vc9/dialogue-initialization-stack-20261202d.txt`.
+Controls: `.analysis/secondary-dialogue-init-{objects,vectors,id-lifetimes}-20261202d.log`.
+The original nominal class and TU ownership remain open.

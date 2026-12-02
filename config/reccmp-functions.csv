@@ -1159,3 +1159,4 @@ SampleSecondaryHostArcCollision,0x00418050,function
 CheckSecondaryOrientedFieldCollision,0x00432520,function
 PlayReplayInputFrame,0x00436190,function
 ReplayPlaybackUpdate,0x00436D30,function
+SecondaryDialogueInstance::SecondaryDialogueInstance,0x0041CFE0,function

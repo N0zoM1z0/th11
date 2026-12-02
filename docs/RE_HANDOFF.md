@@ -2,6 +2,17 @@
 
 ## Current checkpoint
 
+The complete 697-byte dialogue constructor at 41CFE0 now has natural source and
+canonical frontier `secondary-dialogue-initialization`: 697-byte primary owner,
+24 diagnostic fields, 334 differences. An ID-reference lookup restores native
+argument registers. C2 tracing finds an extra ID-return slot at -16; native puts
+all four results in the script argument home. Next reconstruct its actual 181-byte
+allocating caller at 41D2A0 to inspect result lifetimes. Cold build:
+`.analysis/secondary-dialogue-init-checkpoint-cold-20261202d.log`; full diagnostic:
+`.analysis/secondary-dialogue-init-checkpoint-cold-20261202d-full-replay-20261201.json`.
+[Scope and controls](SECONDARY_DIALOGUE.md#complete-dialogue-constructor-2026-12-02).
+
+
 Replay playback is primary exact: `PlayReplayInputFrame` at436190/345 bytes,
 all13 fields, and its actual `ReplayPlaybackUpdate` callback at436D30/10, one
 field. Natural C++ plus the real callback restores the private ESI receiver.

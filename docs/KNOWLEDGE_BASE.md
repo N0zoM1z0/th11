@@ -4141,3 +4141,21 @@ The traced and ordinary links reproduce all 3,209 text bytes identically.
 Evidence: `.analysis/compiler-vc9/replay-recording-immediate-20261202d.txt` and
 `.analysis/compiler-vc9/replay-recording-immediate-run-20261202d.log`. The trace
 only reads compiler state; it does not change IR, flags, weights or decisions.
+
+## Dialogue startup retains timer construction and ID-result lifetimes
+
+For Japanese TH11 v1.00a / VC9 RTM `/O2 /Ob1 /EHsc /GL`, the 697-byte constructor
+at 41CFE0 initializes the existing 0xAC dialogue layout. The real three timer
+members clear their flags before the body memsets the whole object. Preserve
+this C++ lifetime order rather than replacing it with a plain reset function.
+The caller confirms a script stack argument, EDI receiver and returned this.
+
+An ID-reference lookup recovers native argument registers and reduces the full
+697-byte diagnostic from 588 to 334 differences. Read-only C2 tracing shows the
+first/third VM results sharing the script argument home, while the second/fourth
+need a separate four-byte slot; three returned vectors share twelve bytes.
+Native puts all four ID results in the script home. Scoped initialized IDs and
+word-returning factory wrappers worsen the owner to 711 bytes; vector constructor
+and const-return controls retain 334 differences. Source, full field review,
+cold evidence and next caller work are in
+[dialogue initialization](SECONDARY_DIALOGUE.md#complete-dialogue-constructor-2026-12-02).
