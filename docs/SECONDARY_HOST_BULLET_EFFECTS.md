@@ -88,10 +88,11 @@ tests accept unordered coordinates; the decompiler's positive inside-bounds
 predicate would change that behavior. The earlier circular field instead uses
 an ordered strict distance test.
 
-The open codegen work is concrete: native reserves 0x30 stack bytes versus
-source 0x38, uses a float 184 comparison, and retains per-branch length and
-trigonometric rounding stores. Moving vector declarations and using return
-values, references or output parameters all compile to the same 875-byte body. `/fp:fast` gives
+The current source already has the native 0x30-byte frame. Naming only the
+squared-distance result removes the earlier component spills and recovers that
+frame size. Temporary locations still differ, as do the float 184 comparison
+and per-branch length/trigonometric rounding stores. The tested math wrappers
+do not recover those stores. `/fp:fast` gives
 725 bytes and `/fp:strict` 895; neither closes the owner. Source controls:
 `.analysis/secondary-host-bullet-beam-trials2-20261202.log` through
 `.analysis/secondary-host-bullet-beam-trials5-20261202.log`.

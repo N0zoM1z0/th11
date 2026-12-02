@@ -10,9 +10,9 @@ The affected family cold-replays in 23 seconds:
 Beam source is 875/921 bytes, 30 resolved fields and 717 diagnostic differences:
 `.analysis/secondary-host-bullet-beam-cold-20261202-full-replay-20261201.json`.
 Its full owner includes seven alignment bytes omitted by Ghidra's sparse body.
-Next: native per-branch length/trig rounding, float-184 comparison and 0x30
-stack frame (source0x38). Ordinary wrappers all fold to the same code; fp-fast/
-strict controls do not close it. [Details](SECONDARY_HOST_BULLET_EFFECTS.md).
+The current source already has the native 0x30 frame. Next: temporary slots,
+per-branch length/trig rounding and float-184 comparison. Tested math wrappers
+and fp-fast/strict controls do not close those gaps. [Details](SECONDARY_HOST_BULLET_EFFECTS.md).
 
 The complete ending message processor has a cold 1,648-byte owner, including
 its 72-byte/eighteen-entry switch table. Strict replay now accepts all 91 fields

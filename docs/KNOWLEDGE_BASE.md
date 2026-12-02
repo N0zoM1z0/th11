@@ -3942,9 +3942,11 @@ The complete owner includes a seven-byte loop alignment outside Ghidra's
 endpoint bounds, record-0 emission at remainder 0 or near-player remainders
 3/6, temporary projectile scale and subtype-filtered clearing. The current
 cold primary body remains 875/921 bytes with 30 resolved fields and 717 byte
-differences; native per-branch length/trig stores, the float-184 comparison and
-0x30 stack frame remain open. Ordinary helper/interface variations all produce
-the same code; fp-fast/strict controls give 725/895 bytes. The existing 450-byte
+differences. Naming only the squared-distance result, rather than its two
+components, removes the component spills and recovers the native 0x30 frame.
+Temporary locations, native per-branch length/trig stores and the float-184
+comparison remain open. Tested math wrappers do not recover those stores;
+fp-fast/strict controls give 725/895 bytes. The existing 450-byte
 circular/reversal callback remains exact after this change. See
 [beam callback](SECONDARY_HOST_BULLET_EFFECTS.md#complete-source-for-the-921-byte-beam-callback)
 for complete review, cold proof and failed controls.
