@@ -21043,3 +21043,41 @@ linkages = [
   { offset = 273, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
 ]
 frontier = true
+
+[units.laser-line-bounds-query]
+artifact_kind = "linked-pe"
+source = "src/LaserBoundsQuery.cpp"
+inputs = ["src/LaserBoundsQuery.hpp"]
+support_sources = ["probes/laser-bounds-query-context.cpp"]
+normal_support_sources = ["probes/laser-bounds-query-context.cpp"]
+output_dir = "build/match-linked/LaserBoundsQuery"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserBoundsQueryProbe@20"
+functions = ["LaserLineBoundsQueryView::ProbeCircle"]
+symbol = "?ProbeCircle@LaserLineBoundsQueryView@@QAEHPBUCameraVector@@M@Z"
+target_address = 0x00426FD0
+size = 278
+linkages = [
+  { offset = 48, type = "REL32", target = 0x486cf0, symbol = "__CIsin" },
+  { offset = 69, type = "REL32", target = 0x486ba0, symbol = "__CIcos" },
+  { offset = 205, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
+]
+
+[units.laser-infinite-bounds-query]
+artifact_kind = "linked-pe"
+source = "src/LaserBoundsQuery.cpp"
+inputs = ["src/LaserBoundsQuery.hpp"]
+support_sources = ["probes/laser-bounds-query-context.cpp"]
+normal_support_sources = ["probes/laser-bounds-query-context.cpp"]
+output_dir = "build/match-linked/LaserBoundsQuery"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserBoundsQueryProbe@20"
+functions = ["LaserInfiniteBoundsQueryView::ProbeCircle"]
+symbol = "?ProbeCircle@LaserInfiniteBoundsQueryView@@QAEHPBUCameraVector@@M@Z"
+target_address = 0x004284F0
+size = 278
+linkages = [
+  { offset = 48, type = "REL32", target = 0x486cf0, symbol = "__CIsin" },
+  { offset = 69, type = "REL32", target = 0x486ba0, symbol = "__CIcos" },
+  { offset = 205, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
+]

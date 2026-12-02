@@ -4424,3 +4424,16 @@ the rotation; the final 150 instructions agree. Separate scale outputs and
 actual-stage boundary vectors recover the native stack-slot lifetimes. A double
 relative-Y local removes the extra `FXCH` but loads Y too early. The remaining
 work is this rotation scheduling, with no exact credit yet. [Target reviews, controls and current proofs](LASER.md#waiting-infinite-laser-aim-callback-and-geometric-sibling-2026-12-02).
+
+## Laser radius queries preserve product order through accumulation (2026-12-02)
+
+The slot-9 line/infinite queries at `0x426FD0`/`0x4284F0` are complete exact
+278-byte owners with three replayed fields each. They use radius-expanded
+local point bounds, return 0 or 2, and have no damage-state side effects.
+Double-radius vector helpers narrowed before arithmetic recover the aligned
+36-byte frame and float comparisons. After storing rotated X, a double
+`X*sin` product followed by `+= Y*cos` and a final float store preserves the
+native x87 multiplication order. A single sum, reversed sum and reference
+helpers leave four operand bytes different. This offers a concrete control
+for other rotated-vector frontiers, rather than another expression spelling
+change. [Target reviews, controls and strict cold proofs](LASER.md#complete-slot-9-radius-queries-2026-12-02).

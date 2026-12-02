@@ -1182,3 +1182,5 @@ LaserInfiniteInf::Draw,0x00427660,function
 LaserInfiniteInf::Update,0x004272C0,function
 UpdateWaitingInfiniteLaserAim,0x00428610,function
 ProbeLaserPlayerOverlap,0x004322F0,function
+LaserLineBoundsQueryView::ProbeCircle,0x00426FD0,function
+LaserInfiniteBoundsQueryView::ProbeCircle,0x004284F0,function

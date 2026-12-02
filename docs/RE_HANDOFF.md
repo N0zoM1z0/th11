@@ -1,9 +1,9 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. This checkpoint closes line Update and the registered
-waiting-infinite-laser aim callback. The latter exposes a separate geometric
-collision sibling now matching the full extent, fields and vector slots, with
-30 rotation bytes still different.
+Reconstruction is active. The latest checkpoint closes both 278-byte slot-9
+radius queries. Line Update and the registered waiting-laser aim callback are
+also exact; the latter exposes a pure overlap sibling with 30 rotation bytes
+still different.
 
 ## Resume
 
@@ -20,6 +20,15 @@ shared-input consumers only. Commit with `gpt-6.1-sol: ` and push. Counts come
 from [PROGRESS](PROGRESS.md).
 
 ## Current laser work
+
+Both radius queries at `0x426FD0`/`0x4284F0` are exact over all 278 bytes and
+three fields each. Proofs: `.analysis/laser-{line,infinite}-bounds-query-final-strict-20261202dv.json`.
+Their new member views preserve ECX this and stack point/radius without a shared
+header edit; no existing exact consumer was selected. Double-radius vector
+helpers narrowed to float recover the aligned 36-byte frame. Storing X before
+a double `X*sin; += Y*cos` accumulator closes the final four x87 operand bytes.
+Try the corresponding product ordering in the pure overlap sibling next.
+[Details and useful controls](LASER.md#complete-slot-9-radius-queries-2026-12-02).
 
 Line Update at `0x425CC0` is now a complete exact 1,175-byte public primary-TU
 owner with all 34 fields replayed:

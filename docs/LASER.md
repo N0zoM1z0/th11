@@ -96,7 +96,7 @@ Replay: `.analysis/claude-laser/replay-5.log`.
 | 6 | 0x18 | Unknown18(4 args) | return 0 | 0x426230 | 0x427730 | |
 | 7 | 0x1C | ClearInRadius(position, radius, mode, flags) | return 0 | 0x4267E0 | 0x427C00 | `ClearSecondaryObjectsInRadius` |
 | 8 | 0x20 | Unknown20(4 args) | return 0 | base | base | |
-| 9 | 0x24 | Unknown24(2 args) | return 0 | 0x426FD0 | 0x4284F0 | |
+| 9 | 0x24 | ProbeCircle(point, radius) | return 0 | 0x426FD0 | 0x4284F0 | both complete 278-byte owners exact in member views |
 | 10-19 | 0x28-0x4C | Unknown28..Unknown4c | ret | 11: 0x425BD0, 13: 0x425AD0, 16: 0x425850; others base | base | |
 
 ## Manager
@@ -714,3 +714,41 @@ For infinite initialization, clear/sound helpers, shared-zero and literal-zero
 forms keep the existing gap; `/Os` and `/O1` lose the native prefix. Those
 unadopted controls use the `laser-infinite-initialize` prefixes dated
 `20261202cf` through `20261202cj`.
+
+## Complete slot-9 radius queries (2026-12-02)
+
+The line and infinite slot-9 methods at `0x426FD0` and `0x4284F0` now match
+all 278 bytes and three fields each. Their vtable references are `0x494A88`
+and `0x494AE0`; each complete owner has 100 instructions, four conditional
+branches and two `RET 8` paths, with no interior references or owned tables.
+The ten following CC bytes are excluded. Direct Ghidra body/reference reviews:
+`.analysis/laser-tail-virtuals-review-20261202dl.txt`; independent full native
+field/flow reviews: `laser-{line,infinite}-bounds-query-native-review-20261202dr.json`.
+
+Both rotate point-minus-laser position by the negative beam angle, expand the
+point's local XY bounds by a supplied radius, and reject against the beam's
+`X[0,length]` and `Y[-width/2,width/2]`. They return 2 for overlap and 0 outside,
+without changing beam or player state. Keep ordered outside rejection; the
+decompiler's positive overlap gates reject unordered values incorrectly.
+`LaserBoundsQuery.hpp` supplies the observed common prefix and two member
+views; the new source does not change the shared laser class header.
+
+Double-radius output helpers that narrow the radius before vector arithmetic
+recover the native aligned 36-byte frame and float bounds operations.
+Float-radius helpers miss alignment; keeping the arithmetic double gives
+274 bytes with 135 differences. With the narrowed helpers the complete body
+has only four rotation differences. After storing rotated X, compute rotated Y
+as a double product followed by `+=` of the other product, then store to float.
+This preserves native `X*sin` followed by `Y*cos` scheduling. A single sum,
+a reversed sum and reference/dot helpers retain the four wrong x87 operand
+bytes. Controls: `laser-bounds-query-vector-helpers-20261202dq.log`,
+`laser-bounds-query-radius-rounding-20261202dt.log` and
+`laser-bounds-query-y-products-20261202du.log`.
+
+Strict cold proofs are
+`.analysis/laser-line-bounds-query-final-strict-20261202dv.json` and
+`.analysis/laser-infinite-bounds-query-final-strict-20261202dv.json`.
+Both public owners use the same cold primary-TU family and all three native
+fields replay. The normal-COFF caller preserves their observed member ABI.
+The new source/header/probe had no existing exact consumers:
+`laser-bounds-query-existing-exact-consumers-20261202dv.log`.
