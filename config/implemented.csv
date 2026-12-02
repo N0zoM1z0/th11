@@ -1188,3 +1188,4 @@ LaserInfiniteClearView::ClearBeam
 LaserLineRectangleClearView::ClearRectangle
 ReleaseRuntimeSceneOwners
 LaserLineRadiusClearView::ClearRadius
+SecondaryStageProgressView::SetProgress

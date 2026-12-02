@@ -260,3 +260,31 @@ Native fields: `.analysis/secondary-dialogue-lifetime-native-fields-20261202e.js
 Ghidra: `.analysis/secondary-dialogue-init-caller-and-actors-review-20261202d.txt`.
 Controls: `.analysis/secondary-dialogue-lifetime-{first-build,second,shapes,index-trials,size}-20261202e.log`
 and `.analysis/secondary-dialogue-actor-cleanup-{first,loops,stdcall}-20261202e.log`.
+
+## Complete game-state progress setter (2026-12-02)
+
+`SecondaryStageProgressView::SetProgress` at `0x419790..0x41979F` is now exact
+over all sixteen bytes: five instructions, one local conditional branch and
+one RET, with no address fields or owned data. The sole observed call at
+`0x41672E` passes the game-state object `0x4A56E0` in EAX and next progress in
+ECX. Object offsets `0x50` and `0x58` agree with the existing progress and
+dialogue-counter globals at `0x4A5730`/`0x4A5738`. This setter always publishes
+progress and clears the counter only when progress changes.
+
+The natural source writes progress in both branches, allowing VC9 to hoist the
+common store between CMP and JZ. A bool snapshot retains SETNE/TEST and grows
+to 21 bytes; an integer previous-value snapshot takes 18. The generic dynamic
+caller recovers the actual private registers without an ABI annotation.
+The new partial view does not change the shared game-state declarations.
+
+Direct hash-attested review:
+`.analysis/secondary-motion-mode-full-review-20261202ie.txt`;
+independent full PE/branch/return/caller/neighbor review:
+`secondary-stage-progress-native-review-20261202if.json`.
+The following four bytes decode as a getter and lie outside the reviewed setter. Cold pinned
+VC9 RTM `/O2 /Ob1 /EHsc /GL` proof authenticates the unique complete public
+primary-TU PDB contribution, current receipt and PE/MAP/PDB identity:
+`.analysis/secondary-stage-progress-final-{cold-20261202ih.log,strict-20261202ih.json}`.
+The new source/header/probe select no existing exact consumers:
+`secondary-stage-progress-existing-exact-consumers-20261202ih.log`.
+Controls: `secondary-stage-progress-store-controls-20261202ig.{py,log}`.

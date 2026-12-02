@@ -4607,3 +4607,14 @@ parameter, and allocates that parameter separately at -16. This control stays
 private; the canonical source still differs in sixteen bytes. References,
 constructors, debug records and a void-context callback preserve the two-byte
 gap. [Complete comparisons, ordinary/debugger agreement and failed controls](SECONDARY_HOST_BULLET_EFFECTS.md#angular-host-spill-isolated-by-a-traversal-state-control-2026-12-02).
+
+## Both branch stores recover the progress setter's flags (2026-12-02)
+
+For TH11 `0x419790` under pinned VC9 RTM `/GL`, putting the progress assignment
+in both source branches produces the native CMP, unconditional MOV, JZ,
+conditional counter reset and RET. A bool snapshot instead emits SETNE/TEST;
+an integer previous-value snapshot needs a separate load. The complete
+sixteen-byte primary owner now passes strict replay with zero differences.
+The actual caller identifies the shared game-state receiver and progress/counter
+members, while the source keeps the original class identity unknown.
+[Cold proof, boundary review and failed forms](SECONDARY_DIALOGUE.md#complete-game-state-progress-setter-2026-12-02).

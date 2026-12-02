@@ -21367,3 +21367,17 @@ linkages = [
   { offset = 823, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
 ]
 frontier = true
+
+[units.set-secondary-stage-progress]
+artifact_kind = "linked-pe"
+source = "src/SecondaryStageProgress.cpp"
+inputs = ["src/SecondaryStageProgress.hpp"]
+support_sources = ["probes/secondary-stage-progress-context.cpp"]
+output_dir = "build/match-linked/SecondaryStageProgress"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryStageProgressProbe@8"
+functions = ["SecondaryStageProgressView::SetProgress"]
+symbol = "?SetProgress@SecondaryStageProgressView@@QAEXH@Z"
+target_address = 0x00419790
+size = 16
+linkages = []

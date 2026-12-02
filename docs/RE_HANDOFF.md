@@ -1,6 +1,14 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. Line-radius clearing/splitting `0x4267E0` now has
+Reconstruction is active. The game-state progress setter `0x419790` is newly
+exact over all sixteen bytes, with no address fields. Native always publishes
+progress and clears dialogue count only on change; source stores in both
+branches let VC9 hoist the common MOV between CMP and JZ. Cold strict proof:
+`.analysis/secondary-stage-progress-final-strict-20261202ih.json`.
+The new source/header/probe select no existing exact consumers.
+[Details](SECONDARY_DIALOGUE.md#complete-game-state-progress-setter-2026-12-02).
+
+Line-radius clearing/splitting `0x4267E0` now has
 complete source in `LaserRadiusClearing.cpp`: 1,574/1,540 bytes, all 40 fields
 resolved, 1,393 differing positions. Native's ordered greater-than rejection
 retains unordered hits, unlike Ghidra's `<=`. The frame is eight bytes too
@@ -29,7 +37,7 @@ its counter. Next resolve that storage identity without adopting the unused
 member storage as a fix. [Trace and controls](SECONDARY_HOST_BULLET_EFFECTS.md#angular-host-spill-isolated-by-a-traversal-state-control-2026-12-02).
 [Evidence and current caller gaps](SECONDARY_PATTERN.md#complete-spawn-primary-frontier-2026-12-02).
 
-The last new exact owner remains circular damage sampling `0x417EF0`, all
+Circular damage sampling `0x417EF0` remains exact over all
 348 bytes/12 fields. Proof:
 `.analysis/sample-secondary-host-arc-damage-span-final-strict-20261202fn.json`.
 [Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
