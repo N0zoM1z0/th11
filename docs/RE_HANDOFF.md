@@ -1,8 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. This checkpoint closes the complete line initializer,
-infinite Update (including its dispatch table) and infinite Draw. The infinite
-initializer remains a narrow source frontier.
+Reconstruction is active. The complete line-laser Update is now exact. Both line
+and infinite Update/Draw owners are closed; shared collision and the infinite
+initializer remain useful next targets.
 
 ## Resume
 
@@ -20,33 +20,38 @@ from [PROGRESS](PROGRESS.md).
 
 ## Current laser work
 
-New complete exact owners are line Initialize at `0x4250B0` (636 bytes/16 fields),
-infinite Update at `0x4272C0` (920 bytes/36 fields) and infinite Draw at
-`0x427660` (181 bytes/12 fields). Their strict proofs are
-`.analysis/laser-line-initialize-final-strict-20261202aw.json`,
+Line Update at `0x425CC0` is now a complete exact 1,175-byte public primary-TU
+owner with all 34 fields replayed:
+`.analysis/laser-line-update-final-strict-20261202by.json`.
+Only its source, caller probe and canonical context changed. No existing exact
+consumer was selected before promotion:
+`.analysis/laser-line-update-existing-exact-consumers-20261202by.log`.
+The known shared-source collision frontier was cold-rebuilt separately; its
+current report uses `laser-player-collision-line-update-affected-20261202bz`.
+
+Real animation interpreter/factory support and generic factory/sound callers
+recover the frame and private parameter interfaces. Keep the interpreter's
+`/Oy- /Ob2 /GL` profile and its primitive normal supports. A double collision
+half-width, output-reference vector sum and scalar Z add close math scheduling.
+For VM X scale, compute the ratio and mark dirty before binding the cached VM
+pointer; use the reference helper for Y and direct embedded sprite reads.
+Details are in [LASER](LASER.md#complete-line-update-2026-12-02).
+
+Earlier complete exact owners include line Initialize (636 bytes), infinite
+Update (920 including its switch table) and infinite Draw (181). Their proofs
+use `laser-line-initialize-final-strict-20261202aw.json`,
 `laser-infinite-update-final-strict-20261202bp.json` and
-`laser-infinite-draw-final-strict-20261202bg.json`.
-The 920-byte Update includes its native alignment byte and four-entry switch
-at `0x427648`; the old 903-byte inventory excluded this owned data.
-All 51 affected exact units pass cold replay in 11 contexts:
+`laser-infinite-draw-final-strict-20261202bg.json`. The prior shared-header
+checkpoint passed all 51 selected owners in 11 contexts:
 `.analysis/laser-infinite-header-affected-cold-20261202bq.log`.
 
-Real animation interpreter/factory support and independent generic factory/sound
-callers recover the native frame and private parameter interfaces. Keep the
-interpreter's existing `/Oy- /Ob2 /GL` profile and its primitive normal supports.
-Inline position helpers, double scalar intermediates and direct embedded-VM
-sprite reads close Update's remaining scheduling/rounding differences.
-Details and failed controls are in [LASER](LASER.md#complete-infinite-laser-update-and-draw-2026-12-02).
-
-Next, try this real call context in line Update before repeating frame probes.
-Its existing frontier context predates the infinite Update findings. Preserve
-infinite collision's denominator 3 and graze-array offset 20; line uses different
-values. The infinite request fields now name the observed velocity and phases.
+Next, resolve shared collision's vector-slot and FPU schedule, or the infinite
+initializer's narrow ESI-zero tail. Preserve the distinct infinite collision
+formula (denominator 3) and graze-array offset 20 when reusing line knowledge.
 
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
-| Shared collision `0x432070`, 639 bytes | Source 643; 7 fields; 481 differences | Resolve vector-slot permutation, EDI versus ESI player and FPU scheduling. Native 52-byte frame recovered. |
-| Line Update `0x425CC0`, 1,175 bytes | Source 1,174; 34 fields; 955 differences with real collision support | EAX point/RET12 interface recovered; aligned frame and FPU scheduling remain. |
+| Shared collision `0x432070`, 639 bytes | Source 640; 7 fields; 627 differences in reduced context | Restore the callee alignment boundary after the line caller became exact, then resolve vector slots/FPU order. |
 | Infinite initializer `0x4270F0`, 455 bytes | Source 457; 12 fields; 115 differences | Resolve tail ESI zero sharing and one parameter-pointer/FPU load order; first 340 bytes equal. |
 | Reflection `0x425850`, 639 bytes | Source 641; 19 fields; 459 differences | Inspect spawn callee parameter optimization for EDI request/stack kind. |
 | Commands `0x425370`, 1,236 bytes | Source 1,220; 27 fields; 1,007 differences | Constant-one sharing, integer temporaries, tail merging and float stores. |
@@ -55,27 +60,12 @@ The infinite initializer's current full replay is
 `.analysis/laser-infinite-initialize-final-20261202br-full-replay-20261201.json`;
 strict extent rejection is `laser-infinite-initialize-final-strict-20261202br.log`.
 
-The collision and Update contexts were cold-built independently. Current full
-reports are `.analysis/{laser-player-collision,laser-line-update}-checkpoint-20261202af-full-replay-20261201.json`;
-strict size rejections use the same prefix with `-strict.log`. Both remain
-frontiers. Their implementation files have no existing exact consumer, as confirmed by
-`.analysis/laser-collision-exact-consumer-selection-20261202af.log`.
-The later cursor header change also cold-rebuilt both frontiers; current reports
-use `cursor-header-20261202an` and retain the same sizes/fields/differences.
-
-C2 traces are `.analysis/compiler-vc9/laser-collision-stacktrace-stack-20261202{ac,ag}.txt`.
-Each debugger link equals its ordinary control over all 6,246 text bytes.
-Two-dimensional value helpers allocate 28 local bytes. Three-dimensional output
-helpers allocate 48 plus alignment, recovering the native 52-byte frame;
-three-dimensional value returns use 60. The current vector colors place
-maximum/difference/center at -12, minimum at -24 and scaled half-size at -36.
-Simple declaration reordering leaves the same 643-byte/481-difference result.
-Other unsuccessful controls and complete target evidence are in
+The collision target has a 52-byte aligned frame. The reduced collision context
+now emits 640 bytes without that alignment after its line caller changed. Its
+previous 643-byte aligned candidate used three-dimensional output helpers;
+recover the call boundary before revisiting those vector-slot choices. C2
+traces and complete failed controls are linked from
 [LASER](LASER.md#shared-laserplayer-collision-and-the-recovered-point-interface-2026-12-02).
-New controls under `.analysis/laser-collision-{targeted,scale-controls,vectorclass}-20261202*.log`
-also failed to recover the target. Float/reference scale parameters lose the
-aligned frame; `/fp:strict` replaces the native CI intrinsics with ordinary calls.
-Local references, reversed Y sum and vector class forms leave the main gap.
 
 Preserve ordered outside rejection in collision, the positive Update growth
 predicate, and ordered-zero secondary-VM execution. The decompiler's positive

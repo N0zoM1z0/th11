@@ -20787,7 +20787,9 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/LaserLineUpdate.cpp"
 inputs = []
-support_sources = ["probes/laser-line-update-context.cpp", "src/SecondaryActorMotion.cpp", "src/StageTimer.cpp", "src/SecondaryDamageSound.cpp", "src/MeshEffects.cpp", "src/LaserPlayerCollision.cpp", "src/SecondaryCollision.cpp", "probes/secondary-collision-transition-context.cpp"]
+support_sources = ["probes/laser-line-update-context.cpp", "src/SecondaryActorMotion.cpp", "src/StageTimer.cpp", "src/SecondaryDamageSound.cpp", "src/MeshEffects.cpp", "src/LaserPlayerCollision.cpp", "src/SecondaryCollision.cpp", "probes/secondary-collision-transition-context.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp", "probes/secondary-positional-sound-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+support_profiles = { "src/AnimationExecution.cpp" = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/LaserLineUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserLineUpdateProbe@4"
@@ -20831,7 +20833,6 @@ linkages = [
   { offset = 1138, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
   { offset = 1162, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
 ]
-frontier = true
 
 [units.laser-player-collision]
 artifact_kind = "linked-pe"

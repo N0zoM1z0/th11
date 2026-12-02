@@ -4375,5 +4375,26 @@ source is [LaserInfiniteUpdate.cpp](../src/LaserInfiniteUpdate.cpp).
 The wide-beam collision formula divides `(16+width)` by 3, and its graze-value
 array starts 20 bytes beyond the line array. Its four phase durations produce
 intentional growth-to-active-to-fade fallthroughs. Keep these target findings
-when carrying the compiler-context lessons to line Update; its current family
-has not yet adopted them. See [complete infinite lasers](LASER.md#complete-infinite-laser-update-and-draw-2026-12-02).
+when carrying the compiler-context lessons to other owners. The line Update
+closure below applies them with its own scalar/alias requirements. See [complete infinite lasers](LASER.md#complete-infinite-laser-update-and-draw-2026-12-02).
+
+## Real call context and scalar references close line-laser Update (2026-12-02)
+
+The complete line Update at `0x425CC0` is exact over 1,175 bytes and all 34
+fields: `.analysis/laser-line-update-final-strict-20261202by.json`. Real VM
+interpreter/factory support and generic factory/sound callers recover the native
+frame and retain variable-parameter interfaces. Earlier scalar controls in an
+incomplete call graph do not predict this family's code generation.
+
+Direct scale factors, ordered growth/clipping expressions and a double collision
+half-width recover most of the body. An output-reference vector sum restores
+collision X load order. A scalar reference add for movement Z closes the last
+six math bytes; reversing a plain expression or returning a double sum does not.
+For VM X scale, compute the double ratio and mark the embedded VM dirty before
+binding its cached pointer, which keeps LEA after the flag store. The Y scale
+uses a reference helper and direct embedded sprite read. These source forms
+preserve the full native body without changing shared headers.
+
+See [line Update](LASER.md#complete-line-update-2026-12-02) for complete target
+reviews and useful failed controls. Its known shared-source consumer is the
+collision frontier; recheck that family when editing this body.

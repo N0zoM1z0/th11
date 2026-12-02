@@ -16,6 +16,25 @@ struct LaserUpdatePolarVector
 
 namespace
 {
+inline void AddLaserCoordinate(float &coordinate, const float &amount)
+{
+    coordinate = amount + coordinate;
+}
+
+inline void SumLaserPosition(CameraVector &result, const CameraVector &left, const CameraVector &right)
+{
+    result.x = left.x + right.x;
+    result.y = left.y + right.y;
+    result.z = left.z + right.z;
+}
+
+inline void SetLaserScale(float &component, unsigned int &flags, const float &value, const float &divisor)
+{
+    double ratio = static_cast<double>(value) / divisor;
+    flags |= 8;
+    component = static_cast<float>(ratio);
+}
+
 inline void AddLaserPosition(CameraVector &point, const CameraVector &origin)
 {
     point.x = origin.x + point.x;
@@ -48,7 +67,7 @@ int LaserLineInf::Update()
         if (delay) --delay;
     }
 
-    if (params.unknown010 > unknown058)
+    if (unknown058 < params.unknown010)
     {
         unknown058 += speed * g_AnimationTimeScale;
         if (params.unknown010 < unknown058) unknown058 = params.unknown010;
@@ -56,12 +75,12 @@ int LaserLineInf::Update()
     else
     {
         unknown064 += speed * g_AnimationTimeScale;
-        float scale = g_AnimationTimeScale;
-        CameraVector step = {velocity.x * scale, velocity.y * scale, velocity.z * scale};
+        CameraVector step = {velocity.x * g_AnimationTimeScale,
+            velocity.y * g_AnimationTimeScale, g_AnimationTimeScale * velocity.z};
         position.x += step.x;
         position.y = step.y + position.y;
-        position.z = step.z + position.z;
-        if (params.unknown018 > 0.0f && params.unknown018 < unknown058 + unknown064)
+        AddLaserCoordinate(position.z, step.z);
+        if (params.unknown018 > 0.0f && unknown058 + unknown064 > params.unknown018)
         {
             unknown058 = params.unknown018 - unknown064;
             params.unknown010 = unknown058;
@@ -85,8 +104,8 @@ int LaserLineInf::Update()
         CameraVector collisionOrigin;
         reinterpret_cast<LaserUpdatePolarVector *>(&collisionOrigin)->SetPolar(angle,
             static_cast<float>(unknown058 / 10.0));
-        AddLaserPosition(collisionOrigin, position);
-        float width;
+        SumLaserPosition(collisionOrigin, position, collisionOrigin);
+        double width;
         if (unknown05c < 32.0f) width = unknown05c * 0.5;
         else width = unknown05c - (16.0 + unknown05c) * 0.5;
         int result = CheckLaserPlayerCollision(&collisionOrigin, angle, width,
@@ -110,13 +129,13 @@ int LaserLineInf::Update()
         }
     }
 
+    AnimationSpriteView *sprite = reinterpret_cast<AnimationSpriteView *>(reinterpret_cast<AnimationVmView *>(&vm)->unknown3ac);
+    double scaleX = static_cast<double>(unknown05c) / sprite->width;
+    reinterpret_cast<AnimationVmView *>(&vm)->flags.value |= 8;
     AnimationVmView *first = reinterpret_cast<AnimationVmView *>(&vm);
-    AnimationSpriteView *sprite = reinterpret_cast<AnimationSpriteView *>(first->unknown3ac);
-    first->flags.value |= 8;
-    first->scale.x = unknown05c / sprite->width;
-    sprite = reinterpret_cast<AnimationSpriteView *>(first->unknown3ac);
-    first->flags.value |= 8;
-    first->scale.y = unknown058 / sprite->height;
+    first->scale.x = static_cast<float>(scaleX);
+    sprite = reinterpret_cast<AnimationSpriteView *>(reinterpret_cast<AnimationVmView *>(&vm)->unknown3ac);
+    SetLaserScale(first->scale.y, first->flags.value, unknown058, sprite->height);
     ExecuteAnimationVm(first);
     if (unknown064 == 0.0f) ExecuteAnimationVm(reinterpret_cast<AnimationVmView *>(&vm2));
     return 0;

@@ -407,14 +407,30 @@ collision-value/count updates every third graze-timer frame, then advances that
 timer. Finally, the first VM scales against sprite width/height and executes;
 the second executes only on ordered equality of travel offset to zero.
 
-The current complete contribution is 1,174 bytes, with all 34 source fields
-resolved diagnostically and 923 full-owner differences. Strict comparison rejects
-the complete size. Stack alignment, floating scheduling and the external
-`0x432070` collision helper's EAX point interface remain open. A double width
-intermediate produces 1,188 bytes; direct global time-scale expressions produce
-1,166; their combination produces 1,180. None improves the full comparison, so
-the original source is retained. The large `+0x46D674` file member displacement
-is an ordinary struct offset, separate from the 34 address fields.
+The complete 1,175-byte public primary-TU contribution is now exact over all
+34 address fields: `.analysis/laser-line-update-final-strict-20261202by.json`.
+Its family includes the real VM interpreter/factory and independent generic
+positioned-VM/sound callers, preserving the native frame and private interfaces.
+The interpreter retains its established `/Oy- /Ob2 /GL` profile and primitive
+normal-COFF supports. The large `+0x46D674` file member displacement remains an
+ordinary struct offset, separate from the 34 address fields.
+
+Use direct global scale factors and the ordered comparison forms shown in the
+source. Keep the collision half-width in double precision until the float call
+argument. The explicit-output vector sum restores collision X operand order;
+a scalar reference add restores the moving Z order. Plain addition and a
+value-returning scalar sum retain the last six differing bytes. For VM scaling,
+compute the first double ratio and mark the embedded VM dirty before declaring
+its cached pointer; declaring that pointer earlier moves its LEA before the
+flag store. The second scale uses the reference helper and a direct embedded
+sprite read. Useful controls are
+`.analysis/laser-line-update-shape-controls-20261202bt.log`,
+`laser-line-update-two-gaps-20261202bw.log` and
+`laser-line-update-z-controls-20261202bx.log`.
+
+Earlier isolated-context double-width and direct-scale controls did not recover
+the target. Real callees and generic callers change that result, so apply the
+call context before treating a scalar-source experiment as exhausted.
 
 Evidence: `.analysis/laser-line-update-full-span-20261202u.txt`,
 `.analysis/laser-line-update-native-review-20261202u.json`,
@@ -615,3 +631,12 @@ bytes with the real renderer support:
 Its direct Ghidra and independent native reviews use
 `laser-infinite-draw-review-20261202az.txt` and
 `laser-infinite-draw-native-review-20261202be.json`.
+
+The line source edit also changes C2's collision frontier in its reduced family:
+the current contribution is 640 bytes/7 fields/627 differences, with the aligned
+callee prologue removed. The earlier 643-byte candidate retained that frame.
+Current full report:
+`.analysis/laser-player-collision-line-update-affected-20261202bz-full-replay-20261201.json`.
+Restore the collision call boundary before treating the changed stack layout as
+a new vector-math failure. The complete line owner remains independently exact
+in its full VM/factory family.
