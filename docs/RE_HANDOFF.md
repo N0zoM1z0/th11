@@ -6,12 +6,18 @@ EndingTextPlayerConstructor (0x40F1D0) is complete primary exact: 687 bytes,
 220 instructions and eighteen fields, including three owned loop alignments.
 Early-return VM searches, three real timers and ThreadInf construction recover
 the native layout. Strict proof:
-`.analysis/ending-text-player-constructor-strict-20261202.json`; one new cold
-family, no existing exact consumers changed. See [ending](ENDING_SEQUENCE.md).
+`.analysis/ending-text-player-constructor-seven-context-strict-20261202.json`.
+Its changed context passes one affected cold replay. See [ending](ENDING_SEQUENCE.md).
 InitializeEndingSequence (0x40EC90,559 bytes) also has complete source; its
-current cold support contribution is562 bytes/27 fields/299 differences.
-Next: include the real resource/log bodies and resolve the positioned-VM
-contract, then compare its complete primary contribution. No exact credit yet.
+current cold primary contribution is559 bytes/27 fields/seven differences.
+Real resource/log bodies, an early index snapshot, allocation-time argument
+evaluation and the difficulty address escape recover the other sequences.
+Proof: `.analysis/ending-sequence-seven-primary-strict-20261202.json`.
+Next: six positioned-VM argument-preparation bytes and one SIB byte at40EDD2.
+The file-member variant leaves five bytes and its own151/153 factory gap.
+No exact credit yet. Full cleanup reviews also identify the next substantial
+owners: 178-byte text destructor at40EA90 and405-byte scene destructor at40EEC0
+(`.analysis/ending-cleanup-review-20261202.txt`, `.analysis/ending-lifetime-review-20261202.txt`).
 
 DestroyRuntimeGameScene is now a complete cold 1,203-byte primary candidate
 with all 120 fields replayed and only nine differing bytes, at the positioned-

@@ -3793,3 +3793,20 @@ the stack-this/script RET8 call. Cold primary proof covers all 687 bytes and
 eighteen fields, including the owner-qualified EH address. See
 [ending construction](ENDING_SEQUENCE.md) for layout, full target evidence,
 strict report and the separate 559-byte initializer frontier.
+
+## Ending index snapshots and alias visibility restore native scheduling
+
+For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /EHsc /GL`, the complete ending
+initializer improves from 562 bytes/299 differences to 559 bytes/seven
+differences. Real resource/log callees restore their private argument registers.
+An index snapshot before loading the statistics pointer removes an early
+shared address calculation. Computing the script argument inside `new`
+preserves its native evaluation after allocation.
+
+Keeping the difficulty address visible through the real variadic log boundary
+also preserves the statistics store before its comparison. Otherwise VC9
+hoists the comparison and leaves twelve additional differing bytes. This
+compiler observation does not identify the target's original alias source.
+The remaining six argument-preparation bytes and one commuted SIB byte still
+prevent exact acceptance. See [ending initialization](ENDING_SEQUENCE.md#complete-source-for-the-559-byte-ending-initializer)
+for the complete cold primary comparison and useful failed forms.

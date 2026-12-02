@@ -59,24 +59,25 @@ int __stdcall InitializeEndingSequence(EndingSequenceView *self)
 
     self->ending = 3 * g_MeshEffectSelection0 + g_MeshEffectSelection1;
     if (!g_ReplayStageBonus) self->ending += 6;
+    int ending = self->ending;
     unsigned char *statistics = g_SecondaryGameplayStatistics;
-    if (!statistics[0x2ddea + self->ending]) self->stateFlags |= 1;
+    if (!statistics[0x2ddea + ending]) self->stateFlags |= 1;
     if (!statistics[0x2ddf6]) self->stateFlags |= 2;
     statistics[0x2ddea + self->ending] = 1;
     if (g_SecondaryActorDifficulty >= 1)
         statistics[0x2ddea + self->ending] |= 0x10;
     if (self->ending >= 6) statistics[0x2ddf6] = 1;
 
+    const char *filename = g_EndingScriptFilenames[self->ending];
     g_SecondaryProgramFilename[0] = 0;
-    strcat(g_SecondaryProgramFilename, g_EndingScriptFilenames[self->ending]);
+    strcat(g_SecondaryProgramFilename, filename);
     self->data = LoadResourceFile(g_SecondaryProgramFilename, 0, 0);
     if (!self->data)
     {
         AppendLog(&g_RuntimeLog.buffer, g_EndingDataCorruptMessage);
         return -1;
     }
-    const unsigned char *script = self->data +
-        *reinterpret_cast<const unsigned int *>(self->data + 4);
-    self->text = new EndingTextPlayerView(script);
+    self->text = new EndingTextPlayerView(self->data +
+        *reinterpret_cast<const unsigned int *>(self->data + 4));
     return 0;
 }

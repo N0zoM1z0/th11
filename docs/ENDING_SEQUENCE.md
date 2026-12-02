@@ -5,9 +5,10 @@
 `EndingTextPlayerConstructor` at `0x40F1D0..0x40F47E` is primary exact under
 TH11 v1.00a / VC9 RTM `/O2 /Ob1 /EHsc /GL`. The cold linked contribution has
 687 bytes and all eighteen address fields replay with zero differences.
-Canonical unit: `ending-text-player-constructor`; strict report:
-`.analysis/ending-text-player-constructor-strict-20261202.json`; cold build:
-`.analysis/ending-text-primary-cold-20261202.log`.
+Canonical unit: `ending-text-player-constructor`; current strict report:
+`.analysis/ending-text-player-constructor-seven-context-strict-20261202.json`;
+affected cold replay: `.analysis/ending-sequence-seven-affected-cold-20261202.log`.
+The initial primary proof used `.analysis/ending-text-primary-cold-20261202.log`.
 
 The 0xF0-byte object contains three real StageTimer members at +04/+18/+2C,
 five VM IDs at +40, a script pointer at +54 and a real ThreadInf at +D0.
@@ -59,11 +60,37 @@ The containing scene allocation at 40F080 is 0x28 bytes and publishes 4A8D78.
 
 Full target/reference/neighbor evidence is
 `.analysis/runtime-vm-caller-40ec90-review-20261202.txt`.
-In the text-player cold family its complete support contribution is 562/559
-bytes, all 27 fields replayed, 299 differences; first 220 bytes agree:
-`.analysis/ending-sequence-text-family-cold-20261202-full-replay-20261201.json`.
+The complete primary cold contribution now has 559 bytes and all 27 fields
+replayed, with seven differences:
+`.analysis/ending-sequence-seven-primary-strict-20261202.json`.
+The canonical frontier is `initialize-ending-sequence`; its full diagnostic is
+`.analysis/ending-sequence-seven-primary-cold-20261202-full-replay-20261201.json`.
 Reversing the chained callback/link assignments restores the native store
 order. Dynamic priority calls in the producer also prevent LTCG from
-specializing registration to just 28/52. The next gaps are the positioned-VM
-call contract, resource/log callees and scheduling across message allocation.
-This owner remains nonexact.
+specializing registration to just 28/52. The original support candidate was
+562 bytes/299 differences, recorded in
+`.analysis/ending-sequence-text-family-cold-20261202-full-replay-20261201.json`.
+
+Real ResourceFile/LogBuffer bodies restore their native private EAX filename
+and ECX log receiver. Snapshotting the ending index before reading the
+statistics pointer prevents an early shared address calculation. Keep the
+script-address expression inside `new`: a preceding local calculates it before
+allocation, while the target calculates it after allocation. Naming the message
+filename also preserves its load before the shared buffer is cleared.
+
+The difficulty address must remain available to aliases in this compilation
+context. Passing it through the real variadic log boundary restores the native
+statistics store before the difficulty comparison. Without that address escape,
+VC9 moves the comparison earlier, leaving twelve additional differing bytes.
+This is an observed compiler requirement; the target's original aliasing source
+is still unknown. Evidence: `.analysis/ending-alias-trials-20261202.log`.
+
+The remaining bytes are six at 40ED8F..40ED94, where the free positioned-VM
+interface reverses file/hidden-result argument preparation, and one SIB byte
+at 40EDD2: `[ECX+EAX+2DDEA]` versus `[EAX+ECX+2DDEA]`. Both complete ranges
+remain in the comparison. A natural file-member candidate fixes stack roles
+but leaves four temporary-register bytes and the SIB byte; it does not close
+the factory's own 151/153-byte gap. Evidence:
+`.analysis/ending-sequence-member-20261202-full-replay-20261201.json`.
+Pointer spelling, typed statistics, unsigned index and reference-returning byte
+wrappers did not improve the complete comparison. This owner remains nonexact.
