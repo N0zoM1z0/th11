@@ -16,11 +16,11 @@ inline float BeamCosine(float angle)
     float result = static_cast<float>(cos(angle));
     return result;
 }
-inline CameraVector *ScaledHalfSize(CameraVector *output, const SecondaryPlayerControllerView *player, double scale)
+inline CameraVector *ScaledHalfSize(CameraVector *output, const CameraVector &size, double scale)
 {
-    output->x = player->halfSize.x * scale;
-    output->y = player->halfSize.y * scale;
-    output->z = player->halfSize.z * scale;
+    output->x = size.x * scale;
+    output->y = size.y * scale;
+    output->z = size.z * scale;
     return output;
 }
 inline CameraVector *SubtractPair(CameraVector *output, const CameraVector &left, const CameraVector &right)
@@ -48,22 +48,25 @@ int __stdcall CheckLaserPlayerCollision(const CameraVector *position,
     float rotation = -angle;
     float sine = BeamSine(rotation);
     float cosine = BeamCosine(rotation);
-    CameraVector center = {
-        difference.x * cosine - sine * difference.y,
-        difference.x * sine + difference.y * cosine, difference.z
-    };
-    CameraVector scaled, minimum, maximum;
-    SubtractPair(&minimum, center, *ScaledHalfSize(&scaled, player, 16.0));
-    AddPair(&maximum, center, *ScaledHalfSize(&scaled, player, 16.0));
+    double relativeY = difference.y;
+    CameraVector center;
+    center.x = difference.x * cosine - sine * relativeY;
+    double rotatedY = relativeY * cosine;
+    rotatedY += difference.x * sine;
+    center.y = rotatedY;
+    center.z = difference.z;
+    CameraVector scaledMinimum, scaledMaximum, minimum, maximum;
+    SubtractPair(&minimum, center, *ScaledHalfSize(&scaledMinimum, player->halfSize, 16.0));
+    AddPair(&maximum, center, *ScaledHalfSize(&scaledMaximum, player->halfSize, 16.0));
     if (minimum.x > length || minimum.y > width * 0.5 ||
         maximum.x < 0.0f || maximum.y < -width * 0.5) return 0;
 
-    minimum.x = center.x - player->halfSize.x;
-    minimum.y = center.y - player->halfSize.y;
-    maximum.x = center.x + player->halfSize.x;
-    maximum.y = center.y + player->halfSize.y;
-    if (minimum.x > length || minimum.y > width * 0.5 ||
-        maximum.x < 0.0f || maximum.y < -width * 0.5) return 2;
+    CameraVector innerMinimum = {center.x - player->halfSize.x,
+        center.y - player->halfSize.y, center.z - player->halfSize.z};
+    CameraVector innerMaximum = {center.x + player->halfSize.x,
+        center.y + player->halfSize.y, center.z + player->halfSize.z};
+    if (innerMinimum.x > length || innerMinimum.y > width * 0.5 ||
+        innerMaximum.x < 0.0f || innerMaximum.y < -width * 0.5) return 2;
 
     if (g_SecondaryActorHud &&
         reinterpret_cast<SecondaryControllerHudView *>(g_SecondaryActorHud)->blocked) return 0;

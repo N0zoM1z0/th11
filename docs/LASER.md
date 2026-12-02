@@ -506,6 +506,42 @@ Restore the collision call boundary before treating the changed stack layout as
 a new vector-math failure. The complete line owner remains independently exact
 in its full VM/factory family.
 
+### Restored collision boundary and shared vector lifetimes (2026-12-03)
+
+The maintained collision frontier now emits 637 of the native 639 bytes, with
+all seven address fields resolved and 147 differing positions over the complete
+owner. An independent exported forwarding caller restores the eight-byte
+alignment guard and native 52-byte local area. The boundary alone gives the
+older 643-byte/481-difference result; no target ABI declaration changes.
+
+Applying the pure overlap sibling's vector lifetimes recovers the native slots
+and repeated half-size reads: each scale has its own output, scaling receives
+the actual half-size by reference, and the inner bounds have separate objects.
+The ordered double Y accumulation also recovers the broad/inner-test instruction
+positions. Keeping float rotation inputs instead emits 639 bytes with 391
+differences. Separating only the scale outputs does not recover those lifetimes.
+
+Two concrete gaps remain. The widened relative Y still loads too early in the
+rotation, as in the pure overlap sibling. The actual transition body receives
+its owner in EDI, whereas native `432A90` takes EAX and then retains it in EDI.
+Consequently this caller retains the player in EDI instead of ESI and omits
+native `MOV EAX,ESI` at `432279`; its call field is at offset 522 instead of 524.
+The callee entries are in `.analysis/laser-collision-transition-entry-20261203it.txt`.
+An additional exported tail caller for the transition does not change this ABI
+and remains private. Resolve the actual transition's input convention and the
+shared rotation scheduling next.
+
+Cold primary build: `.analysis/laser-collision-sibling-shape-final-cold-20261203it.log`.
+Complete byte/field diagnostic:
+`.analysis/laser-collision-sibling-shape-final-20261203it-full-replay-20261201.json`;
+strict comparison rejects its full extent in the corresponding `-strict.log`.
+Both existing exact consumers, line and infinite Update, pass their two affected
+cold contexts in 35 seconds:
+`.analysis/laser-collision-sibling-shape-affected-cold-20261203is.log`.
+Bounded controls use the `laser-collision` prefixes `tail-boundary-20261203io`,
+`vector-lifetimes-20261203ip`, `sibling-shape-20261203iq` and
+`transition-tail-20261203ir`. The original full target review remains above.
+
 ## Traversal cursor and complete iterator helpers (2026-12-02)
 
 The two previously unlisted functions at `0x424910` and `0x424920` identify

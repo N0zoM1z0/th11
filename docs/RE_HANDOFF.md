@@ -12,7 +12,17 @@ reader's distance/velocity helpers now also match all 52/32 bytes after aligning
 their consumed float-rounding locals; tail callers alone did not fix that
 context. Its sole exact consumer passes a 14-second cold replay, while the
 integer frontier stays 1,188/1,204 bytes with 645 differences.
-[Evidence](SECONDARY_GLOBALS.md). Apply the boundary finding to laser collision next.
+[Evidence](SECONDARY_GLOBALS.md).
+
+Laser/player collision `432070` now has its aligned 52-byte frame and native
+vector lifetimes: 637/639 bytes, seven resolved fields, 147 differences
+(previously 640/639 and 627). Independent tail forwarding restores alignment;
+the pure overlap sibling supplies the scale/inner-bound objects and ordered
+double Y accumulation. Its early Y load remains. The actual transition takes
+EDI instead of native EAX, so the caller uses EDI instead of ESI and omits
+`MOV EAX,ESI`. An independent transition tail root leaves that gap unchanged.
+Both exact Update consumers pass two related cold contexts in 35 seconds.
+[Final cold/strict diagnostics and next action](LASER.md#restored-collision-boundary-and-shared-vector-lifetimes-2026-12-03).
 
 The game-state progress setter `0x419790` is also
 exact over all sixteen bytes, with no address fields. Native always publishes

@@ -4637,3 +4637,14 @@ velocity-angle bodies. Eight-byte alignment on the consumed float-rounding
 locals restores all 52/32 native bytes without adding a caller. The complete
 1,272-byte float reader stays exact and the integer frontier is unchanged.
 [Reader-context comparisons and cold proof](SECONDARY_GLOBALS.md).
+
+For the 639-byte laser/player collision owner at `432070`, an independent
+forwarding tail caller likewise restores the aligned 52-byte frame. Applying
+the pure overlap sibling's distinct scale outputs and inner boundary objects
+then reduces the complete mismatch from 627 positions to 147, with all seven
+fields resolved. The remaining two-byte size gap comes from the actual damage
+transition's private EDI input replacing native EAX; a separate tail caller for
+that transition leaves its convention unchanged. The rotation also retains the
+sibling's early relative-Y load. Both existing exact laser Update consumers
+remain exact after related cold replay.
+[Complete diagnostic and next gaps](LASER.md#restored-collision-boundary-and-shared-vector-lifetimes-2026-12-03).
