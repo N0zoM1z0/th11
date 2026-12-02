@@ -836,3 +836,55 @@ and the known line frontier retains all 469 bytes, 16 replayed fields and
 The allocator update cold-replayed all 16 affected exact owners in seven
 contexts without regression (`drop-allocator-affected-exact-cold-20261202fh.log`).
 Final clear cold build: `laser-line-clear-final-cold-20261202fi.log`.
+
+## Complete line rectangle clearing and splitting source (2026-12-02)
+
+`LaserLineRectangleClearView::ClearRectangle` now covers the full slot-6 method
+at `0x426230`. The reviewed owner contains 1,443 bytes, 447 instructions,
+43 local branches, two RET16 paths and 27 address fields. It has no owned
+table or foreign interior entry; 13 following INT3 bytes end before `0x4267E0`.
+The sole entry reference is the line vtable's slot at `0x494A7C`.
+Direct hash-attested evidence is
+`.analysis/laser-segment-clear-full-review-20261202fr.txt`; independent full PE
+and field review is `.analysis/laser-rectangle-clear-native-owner-20261202fs.json`.
+
+The two pointer arguments are the rectangle center and full XY size. Half-size
+and bounds are float-rounded. Samples start at distance 8 and advance by 16;
+unlike whole-beam clearing, both the initial 16-unit gate and the final
+`distance + 8` test include equality. The point's Z is explicitly zeroed.
+Ordered outside rejection accepts unordered rectangle coordinates; the
+positive containment tests in Ghidra would change that behavior. Each hit
+sets the corresponding byte in the 256-byte mask, optionally spawns a kind-8
+drop after the 32-unit viewport check, and creates its color-derived VM.
+The return is the number of hits, including a zero protected exit.
+
+All-hit removal sets `clearing`, rather than state 1. Otherwise leading hits
+move the original position and shorten its live/request lengths. A resulting
+length not greater than 24 marks clearing and returns; this condition includes
+unordered values. The first surviving run stays in the original object and
+is separately marked when shorter than 24. Later surviving runs longer than
+24 copy the full 0x1E4-byte line request, set both length inputs and spawn
+actual line objects at offsets from the saved original position. The native
+256-object manager limit, ID floor and list append are retained. There is no
+in-function sample-count clamp on the mask.
+
+The canonical frontier is `laser-line-rectangle-clear`, using the real drop,
+animation, laser and embedded-VM constructor sources. Adding `StageLifecycle.cpp`
+is necessary: leaving that constructor as an anchor adds a nonnative EH frame.
+The final source only assigns the bounds' used XY coordinates. Its full PDB
+contribution is 1,406 bytes with 25 fields resolved and 1,344 differing byte
+positions; strict comparison rejects the extent. Cold build and strict result:
+`.analysis/laser-rectangle-clear-xy-final-{cold,strict}-20261202fv.log`.
+Complete diagnostic:
+`.analysis/laser-line-rectangle-clear-xy-final-20261202fv-full-replay-20261201.json`.
+No existing exact consumer includes the three new files:
+`.analysis/laser-rectangle-clear-existing-exact-consumers-20261202ft.log`.
+
+The first codegen gap is the aligned frame: source `SUB ESP,35Ch`, native
+`34Ch`, followed by different guard/zero-register allocation and temporary
+slots. Initial aggregate bounds gave 1,429 bytes; moving the sample counter
+before the guard gave 1,448, and combining that with XY-only bounds gave
+1,404. None closes the complete owner. Controls:
+`.analysis/laser-rectangle-local-shape-controls-20261202fu.{py,log}`.
+Next recover the vector temporary lifetimes and the protected exit placement;
+keep the complete target extent and all 27 native field bindings.

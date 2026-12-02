@@ -1185,3 +1185,4 @@ LaserLineBoundsQueryView::ProbeCircle
 LaserInfiniteBoundsQueryView::ProbeCircle
 LaserLineClearView::ClearBeam
 LaserInfiniteClearView::ClearBeam
+LaserLineRectangleClearView::ClearRectangle

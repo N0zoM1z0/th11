@@ -4493,3 +4493,14 @@ same owner. A returned-reference store helper works too; void reference or
 pointer stores and a reference getter retain the old shape. The sibling
 collision sampler still has six Y-add operand differences.
 [Cold strict proof and useful controls](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
+
+## Rectangle laser clearing keeps unordered coordinates (2026-12-02)
+
+TH11 line slot 6 at `0x426230` uses ordered outside rejection for its rectangle
+samples. Ghidra's positive containment gates reject NaN and change this path.
+Sampling includes equality at both length gates, while whole-beam clearing
+uses strict gates. Hits are masked at 16-unit intervals; partial clearing
+keeps the first surviving run in the original laser and constructs later
+runs longer than 24 from copied line parameters. The leading trim's
+`!(length > 24)` exit also includes unordered values; the later short-run
+test is ordered `< 24`. [Full target review, source and current codegen gap](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).

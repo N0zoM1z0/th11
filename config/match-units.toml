@@ -21189,3 +21189,47 @@ linkages = [
   { offset = 836, type = "DIR32", target = 0x424358, local = true },
 ]
 frontier = true
+
+[units.laser-line-rectangle-clear]
+artifact_kind = "linked-pe"
+source = "src/LaserRectangleClearing.cpp"
+inputs = ["src/LaserRectangleClearing.hpp"]
+support_sources = ["probes/laser-rectangle-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp"]
+normal_support_sources = ["probes/laser-rectangle-clearing-context.cpp"]
+output_dir = "build/match-linked/LaserRectangleClearing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserRectangleClearingProbe@20"
+functions = ["LaserLineRectangleClearView::ClearRectangle"]
+symbol = "?ClearRectangle@LaserLineRectangleClearView@@QAEHPBUCameraVector@@0HH@Z"
+target_address = 0x00426230
+size = 1443
+linkages = [
+  { offset = 13, type = "DIR32", target = 0x4a2088, symbol = "___security_cookie" },
+  { offset = 75, type = "REL32", target = 0x45fc2c, symbol = "@__security_check_cookie@4" },
+  { offset = 90, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
+  { offset = 135, type = "REL32", target = 0x46a720, symbol = "_memset" },
+  { offset = 150, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
+  { offset = 231, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
+  { offset = 246, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserClearPolarVector@@QAEXMM@Z" },
+  { offset = 358, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 382, type = "DIR32", target = 0x497ef0, symbol = "__real@42000000" },
+  { offset = 507, type = "REL32", target = 0x428850, symbol = "?IsOutside@SecondaryViewportPoint428850@@QBEHMM@Z" },
+  { offset = 517, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
+  { offset = 523, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
+  { offset = 538, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
+  { offset = 553, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z" },
+  { offset = 576, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 598, type = "REL32", target = 0x455b10, symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z" },
+  { offset = 604, type = "DIR32", target = 0x497ef0, symbol = "__real@42000000" },
+  { offset = 610, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 693, type = "DIR32", target = 0x4981d0, symbol = "__real@4020000000000000" },
+  { offset = 752, type = "DIR32", target = 0x497f88, symbol = "__real@41c00000" },
+  { offset = 1024, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 1307, type = "REL32", target = 0x45fce4, symbol = "??2@YAPAXI@Z" },
+  { offset = 1319, type = "REL32", target = 0x424ea0, symbol = "??0LaserLineInf@@QAE@XZ" },
+  { offset = 1372, type = "DIR32", target = 0x497f88, symbol = "__real@41c00000" },
+  { offset = 1378, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 1384, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 1433, type = "REL32", target = 0x45fc2c, symbol = "@__security_check_cookie@4" },
+]
+frontier = true

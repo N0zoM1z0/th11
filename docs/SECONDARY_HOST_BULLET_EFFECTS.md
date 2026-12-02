@@ -411,3 +411,11 @@ These remain private controls in `.analysis/secondary-oriented-{vector3,shape3,o
 The player half-size is already a physical three-component vector; native
 12-byte XY slot spacing is useful evidence for the temporary shape, while the
 alignment and FP lifetime gaps remain open.
+
+After closing the damage sampler, local point/world/component references and
+an explicit vector addition leave collision sampling at 15 or 21 differences.
+Changing the existing sum to return a vector reference, a void result or an
+output reference retains six differences. Every diagnostic keeps the complete
+348-byte damage sampler exact. None is adopted. Controls:
+`.analysis/circular-collision-local-reference-controls-20261202fo.{py,log}` and
+`.analysis/circular-vector-reference-controls-20261202fp.{py,log}`.
