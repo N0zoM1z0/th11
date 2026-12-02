@@ -3573,3 +3573,16 @@ loop-break and EHsc forms do not change that scheduling. The associated
 95-byte timing destructor passes complete cold primary replay of eleven fields.
 See [session release](RUNTIME_APPLICATION.md#session-release-and-frame-timing-ownership)
 for the complete target review, failed attempts and proof artifacts.
+
+## Untyped new results restore WinMain's common publication paths
+
+For Japanese TH11 v1.00a with VC9 RTM `/O2 /Ob1 /GL`, storing the real new
+expression in a local `void *` before its typed global publication restores
+the chain-manager and renderer null-result merge. Direct global assignment
+splits those stores; explicit placement new changes the receiver instead.
+The full 2,193-byte WinMain frontier moves from 1,714 to 1,194 differences
+without changing its 2,176-byte candidate extent or 0x12C frame. The real
+session-release callee also recovers its private EBX receiver. All five exact
+consumers pass their four affected cold contexts. See
+[the application findings](RUNTIME_APPLICATION.md#untyped-allocation-results-preserve-publication-and-null-merging)
+for the complete primary comparison and useful constructor/byte-load controls.

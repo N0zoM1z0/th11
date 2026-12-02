@@ -8,12 +8,11 @@ RET16 establish the ordinary four-argument Win32 entry signature; only the
 instance argument is consumed, and the final result is zero.
 
 The current cold VC9 RTM `/O2 /Ob1 /MT /GL` frontier is 2,176 bytes. Its complete
-public primary-TU PDB contribution has all 211 address fields replayed and
-1,714 differences. The 0x12C-byte aligned frame agrees. Explicit countdown
+public primary-TU PDB contribution has all 209 address fields replayed and
+1,194 differences. The 0x12C-byte aligned frame agrees. Explicit countdown
 loops restore the initial critical-section loop; an early error branch and byte-sized flag
 snapshot restore observed session control flow. Remaining gaps include
-allocation/null publication, chain-head store scheduling, display-interval
-selection, the scene-release call boundary and cleanup register choices.
+chain-head store scheduling, window-size registers and cleanup register choices.
 WinMain has no exact credit yet.
 
 ## Log output and the four-argument entry boundary
@@ -118,8 +117,8 @@ Useful controls are `.analysis/runtime-main-flow-trials-20261202.log`
 - Full direct review: `.analysis/runtime-main-driver-full-span-20261202.txt`
   and `.analysis/runtime-main-driver-independent-20261202.txt`.
 - Current WinMain build and complete comparison:
-  `.analysis/runtime-main-flow-log-canonical-cold-20261202.log` and
-  `.analysis/runtime-main-flow-log-canonical-20261202-full-replay-20261201.json`.
+  `.analysis/runtime-main-session-primary-cold-20261202.log` and
+  `.analysis/runtime-main-session-primary-20261202-full-replay-20261201.json`.
 - Useful initial/reference controls:
   `.analysis/runtime-application-initial-20261202-full-replay-20261201.json`
   (2,213 bytes, 0x134 frame) and
@@ -163,3 +162,29 @@ independent PE `.analysis/runtime-session-release-independent-20261202.txt`,
 cold build `.analysis/runtime-session-release-primary-cold-20261202.log`,
 strict `.analysis/runtime-frame-timing-primary-strict-20261202.json` and full
 frontier replay `.analysis/runtime-session-release-primary-20261202-full-replay-20261201.json`.
+
+## Untyped allocation results preserve publication and null merging
+
+WinMain now captures the chain-manager and renderer allocations in `void *`
+locals before publishing their typed views. VC9 retains each allocation's
+common result store and native XOR EAX null path; direct global assignment
+splits the publication into two paths. Explicit placement new keeps a different
+receiver and does not improve the complete owner. Preserve normal new and
+its real constructors. Testing the persisted display-mode byte also recovers
+the native byte-sized AND/store/branch sequence, and unsigned `mode > 0u`
+recovers JBE in the resize helper. A byte view of the reloaded presentation
+flags restores the native CL load. A separate interval local preserves its
+publication after the refresh-rate store.
+
+The application family now includes the real 431-byte release callee and its
+independent sound-command context, recovering the native EBX receiver at the
+WinMain call. All five affected exact owners pass four cold contexts in
+168 seconds: `.analysis/runtime-main-session-affected-cold-20261202.log`.
+Their refreshed strict reports use
+`.analysis/{run-adaptive-frame,run-fixed-rate-frame,run-frame,flush-runtime-log,runtime-frame-timing-destructor}-session-family-strict-20261202.json`.
+The complete WinMain primary contribution remains 2,176 bytes, with 209 fields
+and 1,194 differences. The release frontier still has its twelve entry-byte gap.
+The private flattened chain-owner constructor moves both flag masks ahead of
+the first head's clears and changes second-head addressing; keep the existing
+member constructors. Controls: `.analysis/runtime-main-allocation-trials-20261202.log`
+and `.analysis/runtime-main-owner-trials-20261202.log`.

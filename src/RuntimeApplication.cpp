@@ -1,4 +1,5 @@
 #include "RuntimeApplication.hpp"
+#include "RuntimeSessionRelease.hpp"
 #include "StartupPath.hpp"
 #include "RuntimeConfiguration.hpp"
 #include "WindowInitialization.hpp"
@@ -32,7 +33,6 @@ int __cdecl InitializeLegacyRuntimeJoystick();
 void __cdecl ClearRuntimeKeyboardToggles();
 INT_PTR CALLBACK RuntimeStartupDialog(HWND, UINT, WPARAM, LPARAM);
 int __cdecl InitializeRuntimeSession();
-int __stdcall ReleaseRuntimeSession(MainRuntimeView *self);
 void __stdcall DestroyRuntimeChains(ChainManagerView *self);
 
 namespace
@@ -114,7 +114,7 @@ __forceinline void ResizeRuntimeWindow()
 {
     RuntimeApplicationView &state = Application();
     unsigned int mode = (state.flags >> 2) & 3;
-    if (mode)
+    if (mode > 0u)
     {
         int width, height;
         if (mode == 3)
@@ -186,7 +186,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     ComputeExecutableChecksum();
 
 restart:
-    g_ChainManager = reinterpret_cast<ChainManagerView *>(new RuntimeChainOwner);
+    void *chains = new RuntimeChainOwner;
+    g_ChainManager = reinterpret_cast<ChainManagerView *>(chains);
     InitializeLegacyRuntimeJoystick();
     ClearRuntimeKeyboardToggles();
     g_MainRuntime.flags &= ~0xc00u;
@@ -211,7 +212,8 @@ restart:
     if (InitializeMainWindow(instance)) goto shutdown;
     StartRuntimeSoundLoading(Application().window);
     if (InitializeD3DDevice()) goto shutdown;
-    g_RenderBatch = reinterpret_cast<RenderBatchView *>(new AnimationRenderer);
+    void *renderer = new AnimationRenderer;
+    g_RenderBatch = reinterpret_cast<RenderBatchView *>(renderer);
     if (!Application().presentation.Windowed) HideRuntimeCursor();
     Application().elapsed = 0.0;
     Application().previousStart = Application().frameStart = Application().nextFrame = GetFrameClockSeconds();
@@ -256,8 +258,10 @@ restart:
                 {
                     GetWindowRect(Application().window, &Application().windowRect);
                     Application().savedPresentation = Application().presentation;
-                    Application().presentation.PresentationInterval = Application().flags & 0x10 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+                    unsigned char intervalFlags = *reinterpret_cast<unsigned char *>(&Application().flags);
+                    unsigned int interval = intervalFlags & 0x10 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
                     Application().presentation.FullScreen_RefreshRateInHz = 60;
+                    Application().presentation.PresentationInterval = interval;
                     Application().presentation.Windowed = FALSE;
                     Application().presentation.BackBufferFormat = Application().settings.byte01a ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
                 }
@@ -292,7 +296,7 @@ restart:
     }
 session_end:
     Application().settings.byte01d = static_cast<unsigned char>((Application().flags >> 2) & 3);
-    if ((Application().flags >> 2) & 3)
+    if (Application().settings.byte01d)
     {
         GetWindowRect(Application().window, &Application().windowRect);
         Application().settings.value028 = Application().windowRect.left;
