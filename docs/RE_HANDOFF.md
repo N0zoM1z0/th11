@@ -1,8 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. The complete line-laser Update is now exact. Both line
-and infinite Update/Draw owners are closed; shared collision and the infinite
-initializer remain useful next targets.
+Reconstruction is active. This checkpoint closes line Update and the registered
+waiting-infinite-laser aim callback. The latter exposes a separate geometric
+collision sibling with a recovered aligned frame.
 
 ## Resume
 
@@ -37,24 +37,39 @@ For VM X scale, compute the ratio and mark dirty before binding the cached VM
 pointer; use the reference helper for Y and direct embedded sprite reads.
 Details are in [LASER](LASER.md#complete-line-update-2026-12-02).
 
-Earlier complete exact owners include line Initialize (636 bytes), infinite
-Update (920 including its switch table) and infinite Draw (181). Their proofs
-use `laser-line-initialize-final-strict-20261202aw.json`,
-`laser-infinite-update-final-strict-20261202bp.json` and
-`laser-infinite-draw-final-strict-20261202bg.json`. The prior shared-header
-checkpoint passed all 51 selected owners in 11 contexts:
-`.analysis/laser-infinite-header-affected-cold-20261202bq.log`.
+The waiting-laser aim callback at `0x428610` is now exact over all 390 bytes
+and 11 fields: `.analysis/laser-waiting-aim-final-strict-20261202cq.json`.
+Its ECX input has an angle step at `+0x134`; the original class is unknown.
+It adjusts kind-1/state-3 beams, warns on geometric hit 1 or the final 60 delay
+frames, and otherwise steers by full small delta or 0.1 of larger/unordered delta.
+Keep the float difference and bind its double advance after the comparison;
+early binding adds `FXCH` and widens a short jump. Reference helpers preserve
+angle field stores/reloads. New source/header/probe files have no existing
+exact consumer: `.analysis/laser-aim-existing-exact-consumers-20261202cq.log`.
 
-Next, resolve shared collision's vector-slot and FPU schedule, or the infinite
-initializer's narrow ESI-zero tail. Preserve the distinct infinite collision
+Earlier laser initializer, Update/Draw and traversal proofs are linked from
+[LASER](LASER.md). The last shared-header checkpoint is
+`.analysis/laser-infinite-header-affected-cold-20261202bq.log` (51 selected owners).
+
+Next, use the new pure overlap sibling's aligned context to resolve vector
+slots/FPU order, or pursue the infinite initializer's narrow ESI-zero tail. Preserve the distinct infinite collision
 formula (denominator 3) and graze-array offset 20 when reusing line knowledge.
 
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
 | Shared collision `0x432070`, 639 bytes | Source 640; 7 fields; 627 differences in reduced context | Restore the callee alignment boundary after the line caller became exact, then resolve vector slots/FPU order. |
+| Pure overlap `0x4322F0`, 555 bytes | Source 561; 5 fields; 406 differences | Native 52-byte aligned frame recovered; resolve vector-slot permutation and FPU scheduling. |
 | Infinite initializer `0x4270F0`, 455 bytes | Source 457; 12 fields; 115 differences | Resolve tail ESI zero sharing and one parameter-pointer/FPU load order; first 340 bytes equal. |
 | Reflection `0x425850`, 639 bytes | Source 641; 19 fields; 459 differences | Inspect spawn callee parameter optimization for EDI request/stack kind. |
 | Commands `0x425370`, 1,236 bytes | Source 1,220; 27 fields; 1,007 differences | Constant-one sharing, integer temporaries, tail merging and float stores. |
+
+The new overlap sibling has no damage-state gates. Its current full report is
+`.analysis/laser-player-overlap-checkpoint-20261202cr-full-replay-20261201.json`;
+strict extent rejection is `laser-player-overlap-first-strict-20261202cr.log`.
+Both laser-region `+0x644` writes are now reviewed: initialization and continued
+steering. Neither establishes a stronger field type. New collision boundary/
+vector controls (`20261202ca` through `ce`) and initializer zero/size controls
+(`cf` through `cj`) did not close those frontiers; details are in [LASER](LASER.md#waiting-infinite-laser-aim-callback-and-geometric-sibling-2026-12-02).
 
 The infinite initializer's current full replay is
 `.analysis/laser-infinite-initialize-final-20261202br-full-replay-20261201.json`;

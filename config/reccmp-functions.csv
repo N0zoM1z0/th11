@@ -1180,3 +1180,5 @@ NextLaserIteration,0x00424920,function
 LaserInfiniteInf::Initialize,0x004270F0,function
 LaserInfiniteInf::Draw,0x00427660,function
 LaserInfiniteInf::Update,0x004272C0,function
+UpdateWaitingInfiniteLaserAim,0x00428610,function
+ProbeLaserPlayerOverlap,0x004322F0,function

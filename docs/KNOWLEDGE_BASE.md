@@ -4398,3 +4398,27 @@ preserve the full native body without changing shared headers.
 See [line Update](LASER.md#complete-line-update-2026-12-02) for complete target
 reviews and useful failed controls. Its known shared-source consumer is the
 collision frontier; recheck that family when editing this body.
+
+## Waiting-laser steering exposes a pure collision sibling (2026-12-02)
+
+The registered callback `0x428610` now matches its full 390-byte primary owner
+and all 11 fields: `.analysis/laser-waiting-aim-final-strict-20261202cq.json`.
+It updates kind-1/state-3 lasers through the manager cursor, subtracting object
+field `+0x134` from the stored target angle. Geometric hit 1 or the final 60
+warmup frames enables the red warning tint; otherwise it clears word `+0x644`
+and steers toward the target. The smaller-than-pi/64 test uses float-rounded
+constants widened to double and scales larger or unordered differences by 0.1.
+
+Keep the returned difference float, and select the double advance after its
+absolute-value comparison. Early double binding adds a redundant `FXCH` and
+widens the warning jump, producing 396 bytes; replacing the difference itself
+with double removes a required round trip and gives 388. Reference helpers
+preserve normalized-angle field stores and subsequent reloads. A normal-COFF
+caller retains the observed ECX callback interface without changing the `/GL`
+primary owner.
+
+Its geometric helper at `0x4322F0` is a distinct 555-byte function without the
+HUD/vulnerability/transition tail of `0x432070`. Its complete source currently
+emits 561 bytes, five resolved fields and 406 differences with the native
+52-byte aligned frame. This gives a useful sibling context for the remaining
+vector-slot and FPU work. [Target reviews, controls and current proofs](LASER.md#waiting-infinite-laser-aim-callback-and-geometric-sibling-2026-12-02).

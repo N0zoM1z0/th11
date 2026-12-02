@@ -20994,3 +20994,52 @@ linkages = [
   { offset = 912, type = "DIR32", local = true, target = 0x4273eb },
   { offset = 916, type = "DIR32", local = true, target = 0x427430 },
 ]
+
+[units.laser-waiting-aim-update]
+artifact_kind = "linked-pe"
+source = "src/LaserAimAdjustment.cpp"
+inputs = ["src/LaserAimAdjustment.hpp"]
+support_sources = ["probes/laser-aim-adjustment-context.cpp", "probes/laser-player-overlap-context.cpp", "src/LaserPlayerOverlap.cpp", "src/SecondaryAngleDifference4287A0.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["probes/laser-aim-adjustment-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/LaserAimAdjustment"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserAimAdjustmentProbe@4"
+functions = ["UpdateWaitingInfiniteLaserAim"]
+symbol = "?UpdateWaitingInfiniteLaserAim@@YIHPBULaserAimStepView@@@Z"
+target_address = 0x00428610
+size = 390
+linkages = [
+  { offset = 15, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 64, type = "DIR32", target = 0x497fc8, symbol = "__real@4024000000000000" },
+  { offset = 91, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserAimPolarVector@@QAEXMM@Z" },
+  { offset = 153, type = "REL32", target = 0x458ed0, symbol = "?NormalizeAngle@@YGMM@Z" },
+  { offset = 179, type = "DIR32", target = 0x497fc0, symbol = "__real@40a00000" },
+  { offset = 194, type = "REL32", target = 0x4322f0, symbol = "?ProbeLaserPlayerOverlap@@YGHPBUCameraVector@@MMM@Z" },
+  { offset = 263, type = "REL32", target = 0x4287a0, symbol = "?SecondaryAngleDifference4287A0@@YGMMM@Z" },
+  { offset = 289, type = "DIR32", target = 0x497fb8, symbol = "__real@3fa921fb60000000" },
+  { offset = 302, type = "DIR32", target = 0x497fb0, symbol = "__real@3fb99999a0000000" },
+  { offset = 320, type = "REL32", target = 0x458ed0, symbol = "?NormalizeAngle@@YGMM@Z" },
+  { offset = 351, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+]
+
+[units.laser-player-overlap]
+artifact_kind = "linked-pe"
+source = "src/LaserPlayerOverlap.cpp"
+inputs = ["src/LaserPlayerOverlap.hpp"]
+support_sources = ["probes/laser-player-overlap-context.cpp", "src/LaserAimAdjustment.cpp", "probes/laser-aim-adjustment-context.cpp", "src/SecondaryAngleDifference4287A0.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["probes/laser-aim-adjustment-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/LaserPlayerOverlap"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserPlayerOverlapProbe@16"
+functions = ["ProbeLaserPlayerOverlap"]
+symbol = "?ProbeLaserPlayerOverlap@@YGHPBUCameraVector@@MMM@Z"
+target_address = 0x004322F0
+size = 555
+linkages = [
+  { offset = 12, type = "DIR32", target = 0x4a8eb4, symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A" },
+  { offset = 55, type = "REL32", target = 0x486cf0, symbol = "__CIsin" },
+  { offset = 76, type = "REL32", target = 0x486ba0, symbol = "__CIcos" },
+  { offset = 146, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 273, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
+]
+frontier = true

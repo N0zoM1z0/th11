@@ -462,12 +462,13 @@ would reject unordered coordinates and are not used.
 
 The ordinary `__stdcall` source definition recovers the native private interface:
 point in EAX and three stacked floats, with RET12. Including it in the maintained
-Update family restores that caller setup without changing the declaration or
-embedding registers in source. Update remains 1,174 bytes against 1,175, with
-all 34 fields resolved and 955 complete-owner differences in the real context.
+Update family restored that caller setup without changing the declaration or
+embedding registers in source. At that earlier checkpoint, Update remained
+1,174 bytes against 1,175 with 955 complete-owner differences; its later full
+call-context closure is documented above.
 
-The helper currently emits 643 bytes, with all seven fields resolved and 481
-differences. Three-dimensional output-vector helpers recover the native 52-byte
+That earlier helper candidate emitted 643 bytes, with all seven fields resolved
+and 481 differences. Three-dimensional output-vector helpers recover the native 52-byte
 local area. The initial two-dimensional value helpers emitted the same length
 with 493 differences and a 28-byte local area; three-dimensional value returns
 used 60 bytes. Player register, stack-slot permutation and FPU scheduling remain.
@@ -495,6 +496,15 @@ consume these files, as confirmed by
 `.analysis/laser-collision-exact-consumer-selection-20261202af.log`.
 Relevant compiler controls are retained under
 `.analysis/laser-collision-{shapes,constructors,profile-controls,output3d}-20261202*.log`.
+
+The line source edit also changes C2's collision frontier in its reduced family:
+the current contribution is 640 bytes/7 fields/627 differences, with the aligned
+callee prologue removed. The earlier 643-byte candidate retained that frame.
+Current full report:
+`.analysis/laser-player-collision-line-update-affected-20261202bz-full-replay-20261201.json`.
+Restore the collision call boundary before treating the changed stack layout as
+a new vector-math failure. The complete line owner remains independently exact
+in its full VM/factory family.
 
 ## Traversal cursor and complete iterator helpers (2026-12-02)
 
@@ -632,11 +642,60 @@ Its direct Ghidra and independent native reviews use
 `laser-infinite-draw-review-20261202az.txt` and
 `laser-infinite-draw-native-review-20261202be.json`.
 
-The line source edit also changes C2's collision frontier in its reduced family:
-the current contribution is 640 bytes/7 fields/627 differences, with the aligned
-callee prologue removed. The earlier 643-byte candidate retained that frame.
-Current full report:
-`.analysis/laser-player-collision-line-update-affected-20261202bz-full-replay-20261201.json`.
-Restore the collision call boundary before treating the changed stack layout as
-a new vector-math failure. The complete line owner remains independently exact
-in its full VM/factory family.
+
+## Waiting infinite-laser aim callback and geometric sibling (2026-12-02)
+
+The callback at `0x428610..0x428795` is now complete exact over 390 bytes and
+all 11 fields. Its address appears at table `0x4A3D68`; ECX supplies an object
+prefix with an angle step at `+0x134`. The original enclosing class remains open.
+The normal-COFF caller in its diagnostic family preserves that observed
+callback interface. Strict cold proof:
+`.analysis/laser-waiting-aim-final-strict-20261202cq.json`.
+
+It traverses the manager cursor and selects infinite-kind lasers in state 3.
+Each stored target angle is decremented by the supplied step and normalized.
+Geometric overlap 1 or the final 60 delay frames stops steering, enables VM
+flag `0x8000` and sets its secondary color to `0xFFFF4040`. Otherwise it clears
+that flag and word `+0x644`, then advances the current angle toward the target.
+The full small difference is used below float-rounded pi/64; larger and
+unordered differences use the float-rounded 0.1 factor widened to double.
+The result is normalized again. Word `+0x644` is therefore cleared during
+continued steering as well as initialization; its broader meaning remains open.
+
+Reference helpers for target normalization and current-angle addition preserve
+field stores/reloads instead of extra cached floating temporaries. Bind the
+double advance only after the float absolute-difference comparison. Binding it
+earlier adds a redundant `FXCH`, pushing the warning block beyond a short-jump
+limit and growing the body to 396 bytes. A single double difference instead
+loses a required float round trip and produces 388 bytes. Both explicit branch
+assignment and the equivalent double conditional expression close the body.
+Useful controls are `.analysis/laser-waiting-aim-reference-controls-20261202co.log`
+and `laser-waiting-aim-delta-controls-20261202cp.log`.
+
+The actual test at `0x4322F0..0x43251A` is a separate complete 555-byte owner.
+It shares the broad/actual rotated player bounds with `0x432070`, returning
+0 outside, 2 for broad-only overlap and 1 for actual overlap, but has no HUD,
+vulnerability or damage-transition gate. Its full natural source is
+`LaserPlayerOverlap.cpp`. The current primary contribution is 561 bytes with
+all five fields resolved and 406 differences. Its native 52-byte aligned frame
+is recovered, leaving vector-slot and FPU ordering work. Current full report:
+`.analysis/laser-player-overlap-checkpoint-20261202cr-full-replay-20261201.json`;
+strict extent rejection: `laser-player-overlap-first-strict-20261202cr.log`.
+
+Complete direct Ghidra reviews are
+`.analysis/laser-word-reset-owner-review-20261202cl.txt` and
+`laser-aim-probe-collision-review-20261202cm.txt`; independent full PE/branch/
+field/neighbor reviews are `laser-waiting-aim-update-native-review-20261202cn.json`
+and `laser-player-overlap-native-review-20261202cn.json`. These new files have
+no existing exact input consumer:
+`.analysis/laser-aim-existing-exact-consumers-20261202cq.log`.
+
+The earlier collision's full VM/factory context, exported caller and `/Oy-`
+controls still fail its aligned target prologue; value-return and value-argument
+vector forms do not recover it either. The new pure sibling supplies an aligned
+comparison context without changing those sources. See the bounded controls
+under `.analysis/laser-collision-{real-call-context-20261202ca,boundary-controls-20261202cb,value-boundaries-20261202cc,value-arguments-20261202cd,real-position-20261202ce}.log`.
+For infinite initialization, clear/sound helpers, shared-zero and literal-zero
+forms keep the existing gap; `/Os` and `/O1` lose the native prefix. Those
+unadopted controls use the `laser-infinite-initialize` prefixes dated
+`20261202cf` through `20261202cj`.
