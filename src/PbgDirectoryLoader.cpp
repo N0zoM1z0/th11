@@ -59,14 +59,15 @@ __forceinline void DisposeFailedStream(PbgResourceSessionView *session)
 unsigned char __fastcall LoadPbgSessionDirectory(PbgResourceSessionView *session,
     const char *filename)
 {
-    PbgDirectoryHeaderView header = {0,0,0,0};
+    PbgDirectoryHeaderView header;
+    unsigned char *decoded = 0;
     PbgLowLevelFileView *stream =
         reinterpret_cast<PbgLowLevelFileView *>(session->stream);
     if (!stream) return 0;
 
-    if (!CallStreamOpen(stream,filename,g_PbgFileReadMode))
+    if (!CallStreamOpen(reinterpret_cast<PbgLowLevelFileView *>(session->stream),filename,g_PbgFileReadMode))
         goto failure;
-    if (!CallStreamRead(stream,&header,sizeof(header)))
+    if (!CallStreamRead(reinterpret_cast<PbgLowLevelFileView *>(session->stream),&header,sizeof(header)))
         goto failure;
 
     ScatterXorBlocks(reinterpret_cast<unsigned char *>(&header),16,0x1B,
@@ -79,19 +80,19 @@ unsigned char __fastcall LoadPbgSessionDirectory(PbgResourceSessionView *session
     session->count = header.entryCount + 0xF7E7F8AC;
 
     {
-        const unsigned int endOffset = CallStreamSize(stream);
+        const unsigned int endOffset = CallStreamSize(reinterpret_cast<PbgLowLevelFileView *>(session->stream));
         const unsigned int directoryStart = endOffset - header.compressedLength;
-        CallStreamSeek(stream, directoryStart, 0);
-        unsigned char *packed = static_cast<unsigned char *>(malloc(header.compressedLength));
+        CallStreamSeek(reinterpret_cast<PbgLowLevelFileView *>(session->stream), directoryStart, 0);
+        const unsigned int packedBytes = header.compressedLength;
+        unsigned char *packed = static_cast<unsigned char *>(malloc(packedBytes));
         if (!packed) goto failure;
 
-        unsigned char *decoded = 0;
-        if (CallStreamRead(stream,packed,header.compressedLength))
+        if (CallStreamRead(reinterpret_cast<PbgLowLevelFileView *>(session->stream),packed,packedBytes))
         {
-            ScatterXorBlocks(packed,header.compressedLength,0x3E,
-                             0x9B,0x80,header.compressedLength);
+            ScatterXorBlocks(packed,packedBytes,0x3E,
+                             0x9B,0x80,packedBytes);
             decoded = DecompressArchiveData(header.directoryOffset, packed,
-                                             header.compressedLength,0);
+                                             packedBytes,0);
             if (decoded)
             {
                 PbgResourceEntryView *entries = ParsePbgDirectoryEntries(

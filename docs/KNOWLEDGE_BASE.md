@@ -3665,3 +3665,18 @@ evidence is `.analysis/pbg-load-directory-review-20261113.txt`, especially
 0x441913, 0x441916, 0x44193E, 0x441996, 0x4419A4 and 0x4419C6. The private Pbg
 opener with real path/directory/cipher bodies is only one byte longer than
 its 134-byte target because the directory call still receives different inputs.
+
+## Owned stream reads and a packed-length snapshot close Pbg directory loading
+
+For TH11 v1.00a with VC9 RTM `/O2 /Ob1 /EHsc /GL`, the complete 336-byte,
+126-instruction directory loader is exact after stream rereads, an uninitialized
+header, entry-scoped decoded pointer and a compressed-length snapshot after
+Seek. The snapshot occupies EBX across allocation/Read/cipher/decompression,
+freeing the other registers for the native directory offset and decoded slot.
+The final byte was a parser argument changed to ECX by LTCG. Its observed
+three-stack-argument/RET12 contract is preserved by an ordinary-COFF producer,
+while the actual parser stays /GL. All ten fields then replay with zero
+differences. This also closes the File opener's entire 134-byte/eleven-field
+primary owner. See [directory proof](PBG_DIRECTORY_LOADER.md#complete-336-byte-directory-loader)
+and [File proof](PBG_RESOURCE_SESSION.md#complete-file-opener-with-the-real-directory-loader).
+The ResFile sibling retains just an 18-byte constructor-store-order gap.

@@ -2,6 +2,20 @@
 
 ## Current checkpoint
 
+LoadPbgSessionDirectory at 0x441910 is now complete primary exact:
+336 bytes, 126 instructions, 15 calls and ten fields. Source stream rereads,
+header/decoded lifetimes and a packed-length snapshot restore its full frame
+and register allocation. The ordinary-COFF parser producer preserves the
+observed three-stack-argument boundary; the real parser remains /GL.
+Proof: `.analysis/pbg-directory-owned-primary-strict-20261202.json`.
+
+Its real File-mode caller at 0x4415C0 is also complete primary exact:
+134 bytes, 48 instructions and eleven fields, proved by
+`.analysis/pbg-file-directory-primary-strict-20261202.json`.
+Only these new contexts compile the changed directory source; their complete
+cold proofs cover the affected scope. See [directory](PBG_DIRECTORY_LOADER.md#complete-336-byte-directory-loader)
+and [File](PBG_RESOURCE_SESSION.md#complete-file-opener-with-the-real-directory-loader).
+
 Four initialization/path owners now have complete cold primary exact proofs:
 
 - InitializeRuntimeCameras, 0x42AAE0: 807 bytes, 69 fields;
@@ -49,17 +63,13 @@ Complete affected diagnostics retain these open gaps:
 
 ## Next useful work
 
-1. **Pbg directory loader, 0x441910, 336 bytes.** The target reloads
-   session+0xC before every virtual stream operation; the source caches stream
-   across them. The target clears a decoded-pointer slot at frame entry and
-   reads its uninitialized 16-byte header at frame+4; the source zeroes the
-   header and declares decoded later. These concrete corrections have not
-   been tried yet. Read `.analysis/pbg-load-directory-review-20261113.txt`
-   and [directory notes](PBG_DIRECTORY_LOADER.md). With real directory/cipher/
-   path bodies, the File opener is 135/134 bytes and only its directory-call
-   setup shifts later branches:
-   `.analysis/pbg-open-real-standard-path-20261202-full-replay-20261201.json`.
-   The current release-family opener is still 132/134 bytes, non-exact.
+1. **ResFile sibling, 0x441650, 101 bytes.** The real directory context
+   now has native size/six fields with only 18 differing bytes: the source
+   writes its vtable before three zero slots; native publishes it afterward.
+   `.analysis/pbg-resfile-directory-support-20261202-full-replay-20261201.json`.
+   The complete 363-byte entry parser remains 341 bytes. Its normal producer
+   now preserves all three stack arguments; its EH/name-copy layout is open.
+   See [Pbg](PBG_RESOURCE_SESSION.md) and [directory](PBG_DIRECTORY_LOADER.md).
 2. **Application/session owners above.** Fix chain-head store scheduling and
    window-size registers in WinMain; retain the native EBP flags3 allocation
    while moving the initializer's context stores later. Whole-startup linkage

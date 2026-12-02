@@ -31,22 +31,21 @@ caller does not add defensive checks for archive filename or header bounds;
 the maintained source preserves those boundaries rather than replacing the
 path with an invented no-op.
 
-## Byte-level status and remaining work
+## Initial compiler gaps
 
 The natural VC9 RTM normal-COFF candidate is **370/336 bytes**. Five scoped
 `/GL` producers (`opaque`, real File/ResFile parent, cipher, decoder, and
 all real child owners) generate a complete **380-byte primary code function**
 with all **15 original calls** but different register, header stack-frame
-and private cipher-key AL arrangements. Thus this 336-byte boss is
-**source-present, not strict exact**; the existing exact file and resource
-lookup functions are independently verified and are not credited to it.
+and private cipher-key AL arrangements. These were non-exact candidates; the complete owner now passes the cold
+primary proof described below.
 The reproducer is `.analysis/probe-pbg-directory-loader-ltcg-20261113.py`
 with a checked-in dynamic producer
 `probes/pbg-directory-loader-context.cpp`.
 
 The next substantial downstream owner is the 363-byte `0x441A60` heap
 constructor/decoder for directory entry arrays. Reconstructing that owner
-may also improve the optimizer context of the 336-byte parent.
+remains a separate non-exact owner after the parent's complete proof.
 
 ## Strict exact 9-byte entry constructor (2026-11-13)
 
@@ -90,8 +89,41 @@ and three native calls** in ordinary COFF and genuine `/GL` variants.
 Several more arithmetic and metadata-pointer refactorings produced 343–346
 bytes but moved more native register bytes away from equality, so the
 341-byte source is retained. The remaining mismatch is mainly the private
-EH stack slot and name-copy register scheduling. The parent 336-byte loader
-remains nonexact, while both member functions retain strict exactness.
+EH stack slot and name-copy register scheduling. The parent 336-byte loader is now exact; this parser and both member
+functions retain their separate evidence scopes.
 Scoped diagnostics: `.analysis/probe-pbg-directory-entries-loops-20261113.log`,
 `.analysis/probe-pbg-directory-entries-refine-20261113.log`, and
 `.analysis/probe-pbg-directory-entries-final-20261113.log`.
+
+## Complete 336-byte directory loader
+
+LoadPbgSessionDirectory at 0x441910..0x441A5F now passes complete cold
+primary replay under VC9 RTM `/O2 /Ob1 /EHsc /GL`: 336 bytes, 126 instructions,
+15 calls and ten address fields. Retain a fresh read of session+0xC for each
+virtual stream operation. The first local pointer only supports the initial
+null test. Leave the 16-byte header uninitialized until Read and initialize
+the decoded pointer at function entry. After Seek, snapshot the compressed
+length into a scalar for allocation, Read, the second cipher and decompression.
+That immutable buffer-length snapshot restores EBX, the decoded stack slot
+and the complete native 0x14-byte local frame.
+
+The isolated changes explain the earlier gap: header/decoded lifetime alone
+gives 353 bytes; stream rereads alone give 358; both give 345. The packed-length
+snapshot gives 337 bytes, with only the parser call's data argument different:
+MOV ECX,EBX instead of PUSH EBX. The target visibly pushes tail offset, count
+and data at 0x441A00..0x441A02; its parser returns with RET12. An ordinary-COFF
+caller of the existing stdcall parser preserves that three-stack-argument
+boundary. The real parser remains /GL; this producer makes no assignment of
+an original TU partition. Independent cipher/decompress inputs also retain
+the native downstream arguments. All remaining bytes and fields then agree.
+
+Evidence: `.analysis/pbg-load-directory-review-20261113.txt`,
+`.analysis/pbg-directory-owned-trials-20261202.log`,
+`.analysis/pbg-directory-packed-length-20261202-full-replay-20261201.json`,
+`.analysis/pbg-directory-parser-boundary-20261202-full-replay-20261201.json`,
+`.analysis/pbg-directory-owned-primary-cold-20261202.log` and
+`.analysis/pbg-directory-owned-primary-strict-20261202.json`.
+The unchanged File-mode opener also becomes complete primary exact with this
+real directory body: [File proof](PBG_RESOURCE_SESSION.md#complete-file-opener-with-the-real-directory-loader).
+Only these new owners' contexts changed; no existing exact context previously
+compiled PbgDirectoryLoader.cpp.

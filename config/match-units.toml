@@ -19050,3 +19050,58 @@ linkages = [
   { offset = 0x8e, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x458af0 },
   { offset = 0xa3, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x45fc2c },
 ]
+
+[units.load-pbg-session-directory]
+artifact_kind = "linked-pe"
+source = "src/PbgDirectoryLoader.cpp"
+inputs = []
+support_sources = ["probes/pbg-directory-loader-context.cpp", "src/PbgResourceSessionOps.cpp", "src/PbgResourcePath.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/PbgDirectoryEntries.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-cipher-input-context.cpp", "probes/archive-decompress-context.cpp", "probes/pbg-directory-entries-boundary.cpp"]
+normal_support_sources = ["probes/pbg-directory-entries-boundary.cpp"]
+support_profiles = {}
+output_dir = "build/match-linked/PbgDirectoryLoader"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "PbgDirectoryLoaderProbe@12"
+functions = ["LoadPbgSessionDirectory"]
+symbol = "?LoadPbgSessionDirectory@@YIEPAUPbgResourceSessionView@@PBD@Z"
+target_address = 0x441910
+size = 0x150
+linkages = [
+  { offset = 0x1f, type = "DIR32", symbol = "?g_PbgFileReadMode@@3QBDB", target = 0x496544 },
+  { offset = 0x57, type = "REL32", symbol = "?ScatterXorBlocks@@YGPAEPAEHEEHH@Z", target = 0x4581c0 },
+  { offset = 0xa9, type = "REL32", symbol = "_malloc", target = 0x460192 },
+  { offset = 0xd6, type = "REL32", symbol = "?ScatterXorBlocks@@YGPAEPAEHEEHH@Z", target = 0x4581c0 },
+  { offset = 0xe3, type = "REL32", symbol = "?DecompressArchiveData@@YGPAEIPAEH0@Z", target = 0x4426c0 },
+  { offset = 0xf4, type = "REL32", symbol = "?ParsePbgDirectoryEntries@@YGPAUPbgResourceEntryView@@PBEII@Z", target = 0x441a60 },
+  { offset = 0x100, type = "REL32", symbol = "_free", target = 0x45fc3b },
+  { offset = 0x106, type = "REL32", symbol = "_free", target = 0x45fc3b },
+  { offset = 0x11c, type = "REL32", symbol = "_free", target = 0x45fc3b },
+  { offset = 0x129, type = "REL32", symbol = "_free", target = 0x45fc3b },
+]
+
+[units.open-pbg-file-session]
+artifact_kind = "linked-pe"
+source = "src/PbgResourceSessionOps.cpp"
+inputs = []
+support_sources = ["probes/pbg-directory-loader-context.cpp", "src/PbgDirectoryLoader.cpp", "src/PbgResourcePath.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/PbgDirectoryEntries.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-cipher-input-context.cpp", "probes/archive-decompress-context.cpp", "probes/pbg-directory-entries-boundary.cpp"]
+normal_support_sources = ["probes/pbg-directory-entries-boundary.cpp"]
+support_profiles = {}
+output_dir = "build/match-linked/PbgFileSession"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "PbgDirectoryLoaderProbe@12"
+functions = ["OpenPbgFileSession"]
+symbol = "?OpenPbgFileSession@@YIEPAUPbgResourceSessionView@@PBD@Z"
+target_address = 0x4415c0
+size = 0x86
+linkages = [
+  { offset = 0x7, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x4416c0 },
+  { offset = 0xd, type = "DIR32", symbol = "?g_PbgFileOpenLog@@3QBDB", target = 0x496388 },
+  { offset = 0x12, type = "REL32", symbol = "?TracePbgResourceEvent@@YAXPBDZZ", target = 0x441c80 },
+  { offset = 0x19, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x45fce4 },
+  { offset = 0x26, type = "DIR32", symbol = "?g_PbgFileVtable@@3QBIB", target = 0x4964ec },
+  { offset = 0x46, type = "REL32", symbol = "?LoadPbgSessionDirectory@@YIEPAUPbgResourceSessionView@@PBD@Z", target = 0x441910 },
+  { offset = 0x4f, type = "REL32", symbol = "?DuplicatePbgResourcePath@@YGPADPBD@Z", target = 0x441bd0 },
+  { offset = 0x60, type = "DIR32", symbol = "?g_PbgFileReadMode@@3QBDB", target = 0x496544 },
+  { offset = 0x70, type = "DIR32", symbol = "?g_PbgFileErrorLog@@3QBDB", target = 0x4963c4 },
+  { offset = 0x75, type = "REL32", symbol = "?TracePbgResourceEvent@@YAXPBDZZ", target = 0x441c80 },
+  { offset = 0x7d, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x4416c0 },
+]

@@ -38,7 +38,7 @@ directory through the real `0x441910` helper, duplicates the name using
 `0x441BD0` and calls the stream's virtual open method with mode at `0x496544`.
 Failure traces again and tears down the session. It has eight native calls.
 The initial source emitted 143 bytes in normal COFF and 136 in its scoped
-`/GL` source family. The function is source-present, **not exact**.
+`/GL` source family. The complete owner now has the primary exact proof below.
 
 `OpenPbgResFileSession` (`0x441650..0x4416B4`) is the separate **101-byte**
 ResFile-mode owner. It follows the same release/parse/name-copy sequence,
@@ -79,8 +79,7 @@ destructor callback used by the larger session.
 The adjacent 10-byte session destructor adapter at `0x4415B0` remains
 source-present but **nonexact**: an isolated normal and linked forwarder
 compiles to a five-byte tail jump, not the original ESI-save/CALL/restore
-sequence. It and the two file-opening owners need original `/GL` owner and
-private argument scheduling work. Scoped proof is retained in
+sequence. The destructor adapter and ResFile sibling retain separate codegen gaps. Scoped proof is retained in
 `.analysis/probe-pbg-resource-session-ltcg-20261112.log` and
 `.analysis/probe-pbg-109-store-order-20261112.log`.
 
@@ -146,17 +145,38 @@ form also retains different save/return placement. Failed controls are
 `.analysis/runtime-version-data-member-trial-20261202.log` and
 `.analysis/runtime-version-data-branch-trials-20261202.log`.
 
-The File opener itself remains non-exact. Its complete current release-family
-primary contribution is 132/134 bytes and 11 fields. A private context with real
-path, directory and cipher bodies gives 135/134 bytes: the extra directory-call
-argument setup shifts later branches. Complete comparisons are
+Before the directory fix, the complete release-family contribution was
+132/134 bytes and 11 fields. The real path/directory/cipher context gave
+135/134 bytes: extra directory-call argument setup shifted later branches. Complete comparisons are
 `.analysis/pbg-open-owned-reload-canonical-20261202-full-replay-20261201.json`
 and `.analysis/pbg-open-real-standard-path-20261202-full-replay-20261201.json`.
 The path helper still agrees as a complete support contribution in that real
 parent context: `.analysis/pbg-path-real-parent-20261202-full-replay-20261201.json`.
 
-All seven affected exact owners pass six cold contexts in 163 seconds:
+That owned-stream checkpoint passed seven affected exact owners in six cold
+contexts, 163 seconds:
 `.analysis/pbg-owned-stream-affected-cold-20261202.log`. The newly exact
 version and path owners have their own cold primary proofs. The resource
 callback's canonical context now includes its real version loader. See
 [version loading](RUNTIME_APPLICATION.md#complete-archive-and-version-loading).
+
+## Complete File opener with the real directory loader
+
+OpenPbgFileSession at 0x4415C0..0x441645 is now complete primary exact:
+134 bytes, 48 instructions, eight calls and eleven fields. The source remains
+ordinary fastcall C++; the real directory loader restores its native ESI
+session/EDX pathname input and removes the extra argument setup in this caller.
+The opener's incoming ECX session/EAX pathname and saved ESI/EDI values now
+also agree. Preserve its owned-stream reload before virtual open and the real
+standard path duplicator. The directory, cipher, decoder and entry parser
+are linked from their actual source, with the reviewed parser stack boundary.
+
+Strict proof: `.analysis/pbg-file-directory-primary-strict-20261202.json`;
+cold producer: `.analysis/pbg-file-directory-primary-cold-20261202.log`.
+The directory's separate primary proof is
+`.analysis/pbg-directory-owned-primary-strict-20261202.json`.
+The 101-byte ResFile sibling now has its native size and six fields, with
+only its constructor's vtable publication moved before three zero slots:
+`.analysis/pbg-resfile-directory-support-20261202-full-replay-20261201.json`.
+Its complete 18-byte mismatch remains uncredited. The destructor adapter
+and entry parser are also still separate open owners.
