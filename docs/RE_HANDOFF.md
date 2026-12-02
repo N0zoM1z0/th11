@@ -2,6 +2,18 @@
 
 ## Current checkpoint
 
+ParsePbgDirectoryEntries at 0x441A60 is complete primary exact: 363 bytes,
+130 instructions and all seven fields. A local input cursor, standard string
+operations, stepwise metadata reads and a signed ascending source index
+recover the native stack countdown, EH slots and compiler alignment.
+Strict proof: `.analysis/parse-pbg-directory-entries-standard-loop-strict-20261202.json`.
+The array allocator binding follows pinned new2.obj's transparent tail-forward
+to the common CRT allocator; the owner-named EH address does not prove separate
+handler code. Details: [directory parser](PBG_DIRECTORY_LOADER.md#complete-363-byte-directory-entry-construction-and-parsing-owner).
+All five affected exact units pass three cold contexts in 30 seconds:
+`.analysis/pbg-entry-parser-affected-cold-20261202.log`. Their current reports
+use `.analysis/UNIT-standard-loop-strict-20261202.json`.
+
 OpenPbgResFileSession at 0x441650 and DestroyPbgResourceSession at 0x4415B0
 are now complete primary exact: 101 bytes/six fields and ten bytes/one field.
 Late vtable publication and an ordinary member-call producer close their gaps
@@ -70,21 +82,12 @@ Complete affected diagnostics retain these open gaps:
 
 ## Next useful work
 
-1. **Directory entry parser, 0x441A60, 363 bytes.** Its complete current
-   source is 341 bytes. The native loop uses standard strlen/strcpy-shaped
-   scans/copy and advances input by four after each metadata word. Initial
-   private standard-string variants are prepared in
-   `.analysis/pbg-entry-parser-20261202/`; they have not been compiled yet.
-   The real /GL parser's incoming three-stack-argument boundary is already
-   retained by the ordinary-COFF producer. Its EH/name-copy layout remains
-   open. Read [directory notes](PBG_DIRECTORY_LOADER.md) and
-   `.analysis/pbg-directory-entry-parser-native-20261202.txt`.
-2. **Application/session owners above.** Fix chain-head store scheduling and
+1. **Application/session owners above.** Fix chain-head store scheduling and
    window-size registers in WinMain; retain the native EBP flags3 allocation
    while moving the initializer's context stores later. Whole-startup linkage
    also leaves WinMain unchanged:
    `.analysis/runtime-main-startup-graph-20261202-full-replay-20261201.json`.
-3. Other substantial frontiers remain in [scene cleanup](RUNTIME_GAME_CLEANUP.md),
+2. Other substantial frontiers remain in [scene cleanup](RUNTIME_GAME_CLEANUP.md),
    [bullet value returns](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes)
    and [spell initialization](SECONDARY_SPELL_STAGE.md). Basic PresentFrame's
    stack-alignment gap is in [frame dispatch](FRAME_LOOP.md).

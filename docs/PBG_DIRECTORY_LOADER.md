@@ -82,18 +82,43 @@ The extra sentinel at `entries[count]` stores the physical trailing offset
 in field +4 and clears the uncompressed-size field at +8. The array is
 returned to the 336-byte loader, which takes ownership of it.
 
-A first isolated VC9 RTM source had **295/363 bytes**; restoring the two
-literal name scans, signed alignment, source-pointer countdown loop and
-16-byte entry stride produces **341/363 bytes, 126/130 native instructions
-and three native calls** in ordinary COFF and genuine `/GL` variants.
-Several more arithmetic and metadata-pointer refactorings produced 343–346
-bytes but moved more native register bytes away from equality, so the
-341-byte source is retained. The remaining mismatch is mainly the private
-EH stack slot and name-copy register scheduling. The parent 336-byte loader is now exact; this parser and both member
-functions retain their separate evidence scopes.
-Scoped diagnostics: `.analysis/probe-pbg-directory-entries-loops-20261113.log`,
-`.analysis/probe-pbg-directory-entries-refine-20261113.log`, and
-`.analysis/probe-pbg-directory-entries-final-20261113.log`.
+The complete owner now matches all **363 bytes, 130 instructions and seven
+address fields** under cold VC9 RTM `/O2 /Ob1 /EHsc /GL`, with the real entry
+constructor/destructor and the ordinary-COFF caller preserving its three-stack-
+argument/RET12 boundary. Canonical unit: `parse-pbg-directory-entries`.
+The strict primary proof is
+`.analysis/parse-pbg-directory-entries-standard-loop-strict-20261202.json`.
+The owner-qualified `eh_static` binding authenticates the handler address at
+offset +3; it does not separately compare the handler's machine-code body.
+
+Four ordinary source choices recover the native layout. Use `strlen + 1` for
+both scans and guarded `strcpy` for the copy. Advance the input by four after
+each metadata word. Keep a local input cursor, letting the original data
+argument die before the loop. Finally, use a signed ascending `for` index
+bounded by `static_cast<int>(count)`. VC9 converts that loop to the native
+stack countdown, reloading count through ECX before replacing EBP with the
+record cursor. That reload also restores the compiler's two loop alignments.
+The earlier literal scans emitted 341 bytes; standard scans alone gave 347,
+stepwise metadata gave 351, and the local cursor fixed the array/EH stack
+slots. A source countdown still emitted 351 bytes; the ascending loop closes
+all remaining differences. The complete diagnostic is
+`.analysis/pbg-entry-parser-count-ascending-20261202-full-replay-20261201.json`.
+
+The seven fields are the compiler EH-handler address, security cookie,
+allocation call, real entry destructor/constructor addresses, CRT EH vector
+constructor call and malloc. The allocation binding names the default array
+allocator and targets the common allocation implementation at 0x45FCE4.
+Pinned `libcmt.lib`'s `new2.obj` preserves the cdecl argument and result and
+only tail-forwards `operator new[]` to scalar `operator new`; its frame is
+balanced before the jump and it adds no allocation behavior. The target
+implementation is independently identified as `new.obj`. The archive SHA-256
+is `bd8fe9fa475deb84014af41870182b447bb969c91661d7012ae8d1b26bb6a86c`.
+The original linker layout remains unknown.
+
+Cold replay of the changed parser and its four actual exact consumers passes
+five units in three contexts:
+`.analysis/pbg-entry-parser-affected-cold-20261202.log`. Current strict reports
+use `.analysis/UNIT-standard-loop-strict-20261202.json`.
 
 ## Complete 336-byte directory loader
 

@@ -3691,3 +3691,19 @@ five-byte private-ESI tail-jump specialization. The real /GL owner then matches
 the complete ten-byte save/CALL/restore body. Strict cold replay passes six
 fields for ResFile and the destructor's sole release-call field; all twelve
 actual consumers pass nine affected contexts. See [both proofs](PBG_RESOURCE_SESSION.md#complete-resfile-opening-and-session-destruction).
+
+## An ascending source index recovers the Pbg parser's native countdown
+
+For TH11 v1.00a/VC9 RTM `/O2 /Ob1 /EHsc /GL`, the complete 363-byte entry
+parser at 0x441A60 becomes exact with standard `strlen + 1`/guarded `strcpy`,
+a local input cursor, four-byte input advances after each metadata field,
+and `for (int index = 0; index < static_cast<int>(count); ++index)`.
+VC9 lowers the ascending loop to a stack countdown, including the native ECX
+reload before EBP becomes the record cursor. A handwritten countdown has the
+same useful behavior but omits that reload and changes compiler alignment,
+leaving 351 bytes. The local input cursor separately restores the array and
+EH temporary slots. All 363 bytes and seven fields pass cold primary replay;
+the field list includes the authenticated owner-named EH handler address and
+the default array allocator's verified transparent forwarding to the common
+CRT allocator. See [the complete parser proof](PBG_DIRECTORY_LOADER.md#complete-363-byte-directory-entry-construction-and-parsing-owner)
+for bindings, useful failed forms and affected replay evidence.

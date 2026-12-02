@@ -14,36 +14,28 @@ PbgResourceEntryView *__stdcall ParsePbgDirectoryEntries(
     PbgResourceEntryView *entries = new PbgResourceEntryView[count + 1];
     if (!entries) return 0;
 
-    int remaining = static_cast<int>(count);
+    const unsigned char *cursor = data;
     PbgResourceEntryView *entry = entries;
-    if (remaining > 0)
+    for (int index = 0; index < static_cast<int>(count); ++index)
     {
-        do
+        unsigned int nameBytes = strlen(reinterpret_cast<const char *>(cursor)) + 1;
+        char *copy = static_cast<char *>(malloc(nameBytes));
+        if (copy)
         {
-            const unsigned char *cursor = data;
-            unsigned char ch;
-            do { ch = *cursor; ++cursor; } while (ch);
-            unsigned int nameBytes = static_cast<unsigned int>(cursor - data);
-            char *copy = static_cast<char *>(malloc(nameBytes));
-            if (copy)
-            {
-                const unsigned char *read = data;
-                unsigned char c;
-                do { c = *read; copy[read - data] = static_cast<char>(c); ++read; } while (c);
-            }
-            entry->name = copy;
-            const unsigned char *recheck = data;
-            do { ch = *recheck; ++recheck; } while (ch);
-            int alignedNameBytes = static_cast<int>(recheck - data);
-            int remainder = alignedNameBytes % 4;
-            if (remainder != 0) alignedNameBytes += 4 - remainder;
-            data += alignedNameBytes;
-            entry->unknown004 = *reinterpret_cast<const unsigned int *>(data);
-            entry->unknown008 = *reinterpret_cast<const unsigned int *>(data + 4);
-            entry->unknown00c = *reinterpret_cast<const unsigned int *>(data + 8);
-            data += 12;
-            ++entry;
-        } while (--remaining);
+            strcpy(copy, reinterpret_cast<const char *>(cursor));
+        }
+        entry->name = copy;
+        int alignedNameBytes = static_cast<int>(strlen(reinterpret_cast<const char *>(cursor)) + 1);
+        int remainder = alignedNameBytes % 4;
+        if (remainder != 0) alignedNameBytes += 4 - remainder;
+        cursor += alignedNameBytes;
+        entry->unknown004 = *reinterpret_cast<const unsigned int *>(cursor);
+        cursor += 4;
+        entry->unknown008 = *reinterpret_cast<const unsigned int *>(cursor);
+        cursor += 4;
+        entry->unknown00c = *reinterpret_cast<const unsigned int *>(cursor);
+        cursor += 4;
+        ++entry;
     }
     entries[count].unknown004 = tailOffset;
     entries[count].unknown008 = 0;

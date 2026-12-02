@@ -19146,3 +19146,27 @@ size = 0xa
 linkages = [
   { offset = 0x4, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x4416c0 },
 ]
+
+[units.parse-pbg-directory-entries]
+artifact_kind = "linked-pe"
+source = "src/PbgDirectoryEntries.cpp"
+inputs = []
+support_sources = ["probes/pbg-directory-loader-context.cpp", "src/PbgDirectoryLoader.cpp", "src/PbgResourcePath.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/PbgResourceSessionOps.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-cipher-input-context.cpp", "probes/archive-decompress-context.cpp", "probes/pbg-directory-entries-boundary.cpp", "probes/pbg-resource-session-destructor-boundary.cpp"]
+normal_support_sources = ["probes/pbg-directory-entries-boundary.cpp", "probes/pbg-resource-session-destructor-boundary.cpp"]
+support_profiles = {}
+output_dir = "build/match-linked/PbgDirectoryEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "PbgDirectoryLoaderProbe@12"
+functions = ["ParsePbgDirectoryEntries"]
+symbol = "?ParsePbgDirectoryEntries@@YGPAUPbgResourceEntryView@@PBEII@Z"
+target_address = 0x441a60
+size = 0x16b
+linkages = [
+  { offset = 0x3, type = "DIR32", symbol = "__ehhandler$?ParsePbgDirectoryEntries@@YGPAUPbgResourceEntryView@@PBEII@Z", target = 0x48a1ab, eh_static = true },
+  { offset = 0x15, type = "DIR32", symbol = "___security_cookie", target = 0x4a2088 },
+  { offset = 0x4d, type = "REL32", symbol = "??_U@YAPAXI@Z", target = 0x45fce4 },
+  { offset = 0x65, type = "DIR32", symbol = "??1PbgResourceEntryView@@QAE@XZ", target = 0x441c00 },
+  { offset = 0x6a, type = "DIR32", symbol = "??0PbgResourceEntryView@@QAE@XZ", target = 0x441c70 },
+  { offset = 0x7c, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x45ff91 },
+  { offset = 0xc3, type = "REL32", symbol = "_malloc", target = 0x460192 },
+]
