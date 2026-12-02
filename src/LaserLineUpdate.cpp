@@ -3,11 +3,10 @@
 #include "AnimationVmId.hpp"
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryViewport428850.hpp"
+#include "LaserPlayerCollision.hpp"
 
 int __stdcall OffsetSecondaryTimer(StageTimerView *self, float amount);
 int __stdcall AdvanceStageTimer(StageTimerView *self);
-int __stdcall CheckLaserPlayerCollision(const CameraVector *position,
-    float angle, float width, float length);
 
 struct LaserUpdatePolarVector
 {

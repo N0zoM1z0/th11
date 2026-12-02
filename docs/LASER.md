@@ -419,10 +419,63 @@ scoped cold contexts in `.analysis/laser-update-header-affected-cold-20261202w.l
 This includes the renamed pointer-argument slot 6 symbol's complete normal-COFF
 comparison; its five bytes and RET16 are unchanged.
 
+## Shared laser/player collision and the recovered point interface (2026-12-02)
+
+`CheckLaserPlayerCollision` at `0x432070..0x4322EE` now has complete source in
+`LaserPlayerCollision.cpp`. The 639-byte owner contains 208 instructions,
+15 local branches and six RET12 paths, with seven address fields. Direct
+Ghidra and independent PE review find no tables or foreign interior entry;
+one following CC byte precedes `0x4322F0`. Its two callers are the line and
+infinite laser Updates.
+
+The helper rotates player-relative XY by negative angle and tests a rectangle
+with X range `[0,length]` and Y range `[-width/2,width/2]`. The outer test uses
+16 times the player's half-size; outer-only overlap returns 2 for graze.
+Inner overlap passes the nullable HUD, mode 2/4/3, flag 2 and status timer gates
+before calling the real collision transition and returning 1. All outside
+tests are ordered rejection predicates. Ghidra's positive outer-X/final-Y gates
+would reject unordered coordinates and are not used.
+
+The ordinary `__stdcall` source definition recovers the native private interface:
+point in EAX and three stacked floats, with RET12. Including it in the maintained
+Update family restores that caller setup without changing the declaration or
+embedding registers in source. Update remains 1,174 bytes against 1,175, with
+all 34 fields resolved and 955 complete-owner differences in the real context.
+
+The helper currently emits 643 bytes, with all seven fields resolved and 481
+differences. Three-dimensional output-vector helpers recover the native 52-byte
+local area. The initial two-dimensional value helpers emitted the same length
+with 493 differences and a 28-byte local area; three-dimensional value returns
+used 60 bytes. Player register, stack-slot permutation and FPU scheduling remain.
+
+A read-only C2 trace authenticates the original candidate's seven colors:
+three argument colors and four local colors, merging into a 28-byte local area. Debugger and ordinary
+links have identical 6,246-byte `.text`. The current trace has three 12-byte local vector colors and three four-byte
+scalar colors: 48 allocated bytes plus alignment produce the 52-byte frame.
+The vector group currently coalesces difference/center/maximum at -12, minimum
+at -24 and scaled half-size at -36. Native slot ordering differs. Reordering
+just their declarations retains 643 bytes and 481 differences. Forcing inline, explicit vector
+constructors, `/Zi` and late `/Ob2` inlining do not close the gap. Passing double
+trig inputs removes native float-return rounding and gives 627 bytes.
+
+Target evidence: `.analysis/laser-player-collision-review-20261202x.txt` and
+`.analysis/laser-player-collision-native-review-20261202x.json`. Current cold
+builds and complete diagnostics use the `laser-player-collision` and
+`laser-line-update` prefixes with `checkpoint-20261202af`; their strict logs
+reject the full contribution sizes. The first C2 trace is
+`.analysis/compiler-vc9/laser-collision-stacktrace-stack-20261202ac.txt`;
+its control equality is in `laser-collision-stacktrace-run-20261202ac.log`.
+The current trace/control pair uses `20261202ag` with the same file prefixes.
+The two changed frontier contexts were cold-built; existing exact units do not
+consume these files, as confirmed by
+`.analysis/laser-collision-exact-consumer-selection-20261202af.log`.
+Relevant compiler controls are retained under
+`.analysis/laser-collision-{shapes,constructors,profile-controls,output3d}-20261202*.log`.
+
 ## Next
 
-Resolve the initializer's frame and member-access choices, or reconstruct the
-line collision helper at `0x432070` and the related infinite initializer. Keep the two
+Resolve the collision helper's remaining stack/register/FPU choices or the
+initializer's frame and member accesses. The infinite initializer remains open. Keep the two
 binding functions and the two sound fields distinct.
 
 The unreferenced helpers above need ledger rows before they can be claimed.

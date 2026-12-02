@@ -20784,7 +20784,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/LaserLineUpdate.cpp"
 inputs = []
-support_sources = ["probes/laser-line-update-context.cpp", "src/SecondaryActorMotion.cpp", "src/StageTimer.cpp", "src/SecondaryDamageSound.cpp", "src/MeshEffects.cpp"]
+support_sources = ["probes/laser-line-update-context.cpp", "src/SecondaryActorMotion.cpp", "src/StageTimer.cpp", "src/SecondaryDamageSound.cpp", "src/MeshEffects.cpp", "src/LaserPlayerCollision.cpp", "src/SecondaryCollision.cpp", "probes/secondary-collision-transition-context.cpp"]
 output_dir = "build/match-linked/LaserLineUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserLineUpdateProbe@4"
@@ -20827,5 +20827,28 @@ linkages = [
   { offset = 1082, type = "REL32", target = 0x459270, symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z" },
   { offset = 1138, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
   { offset = 1162, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
+]
+frontier = true
+
+[units.laser-player-collision]
+artifact_kind = "linked-pe"
+source = "src/LaserPlayerCollision.cpp"
+inputs = []
+support_sources = ["probes/laser-player-collision-context.cpp", "src/LaserLineUpdate.cpp", "src/SecondaryActorMotion.cpp", "src/StageTimer.cpp", "src/SecondaryDamageSound.cpp", "src/MeshEffects.cpp", "src/SecondaryCollision.cpp", "probes/secondary-collision-transition-context.cpp"]
+output_dir = "build/match-linked/LaserPlayerCollision"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserPlayerCollisionProbe@20"
+functions = ["CheckLaserPlayerCollision"]
+symbol = "?CheckLaserPlayerCollision@@YGHPBUCameraVector@@MMM@Z"
+target_address = 0x00432070
+size = 639
+linkages = [
+  { offset = 12, type = "DIR32", target = 0x4a8eb4, symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A" },
+  { offset = 55, type = "REL32", target = 0x486cf0, symbol = "__CIsin" },
+  { offset = 76, type = "REL32", target = 0x486ba0, symbol = "__CIcos" },
+  { offset = 146, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 273, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
+  { offset = 453, type = "DIR32", target = 0x4a8d84, symbol = "?g_SecondaryActorHud@@3PAUSecondaryActorHudView@@A" },
+  { offset = 524, type = "REL32", target = 0x432a90, symbol = "?BeginSecondaryCollision@@YGXPAUSecondaryCollisionReferencesView@@@Z" },
 ]
 frontier = true

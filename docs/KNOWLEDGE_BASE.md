@@ -32,6 +32,23 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## The real collision body restores EAX point passing at the laser caller (2026-12-02)
+
+The complete 639-byte helper at `0x432070` now has natural C++ source shared by
+the line and infinite laser callers. Its ordinary `__stdcall` declaration plus
+the real definition lets VC9 choose point in EAX and three stacked floats with
+RET12; no ABI declaration change is needed. The maintained Update context now
+uses that definition. Ordered outside rejection preserves unordered overlap
+through both outer/graze and inner/hit tests.
+
+Three-dimensional output-vector operations recover the helper's 52-byte local
+area; two-dimensional value helpers used 28 bytes and three-dimensional value
+returns used 60. The helper remains 643 bytes against 639, with seven resolved
+fields and 481 differences. A read-only C2 trace exposes the initial candidate's
+stack-color merging, and debugger/ordinary links have identical 6,246-byte text.
+See [shared laser collision](LASER.md#shared-laserplayer-collision-and-the-recovered-point-interface-2026-12-02)
+for target evidence, controls and the remaining stack/register/FPU gap.
+
 ## The line update's positive growth predicate preserves unordered behavior (2026-12-02)
 
 At `0x425DF1`, the target grows length only when request `+0x10` is strictly
