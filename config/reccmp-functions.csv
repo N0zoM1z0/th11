@@ -1144,3 +1144,4 @@ EndingSequenceUpdateCallback,0x0040F1B0,function
 EndingSequenceDrawCallback,0x0040F1C0,function
 LoadEndingAnimationForPlayer,0x0040FB60,function
 FinishMenuTransitionOverlay,0x0040FBC0,function
+UpdateSecondaryBulletReversalField,0x00418290,function

@@ -2,6 +2,15 @@
 
 ## Current checkpoint
 
+UpdateSecondaryBulletReversalField at418290 is now primary exact: complete
+450-byte/119-instruction callback, all eight fields replayed with zero differences.
+It moves the player in mode 1, reverses bullets using script 0x22 and clears
+a diameter-bounded subset. Shared displacement storage and inline scale/add interfaces
+recover the native stack and x87 schedule. Cold scope: one new context, 12 seconds.
+Proof: `.analysis/secondary-host-bullet-reversal-field-strict-20261202.json`;
+[details](SECONDARY_HOST_BULLET_EFFECTS.md). Next: review the adjacent 921-byte
+callback at418520 and the 1,139-byte callback at418D20.
+
 The complete ending message processor has a cold 1,648-byte owner, including
 its 72-byte/eighteen-entry switch table. Strict replay now accepts all 91 fields
 and leaves 22 differing bytes, down from 109:

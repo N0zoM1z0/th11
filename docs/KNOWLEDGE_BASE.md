@@ -3906,3 +3906,23 @@ switch cases and ordinary formatting wrappers. Inlining an indexed formatting
 wrapper changes it to 24 differences; the maintained source remains unchanged.
 Controls: `.analysis/ending-process-focus17b-20261202.log` and
 `.analysis/ending-process-focus18-20261202.log`.
+
+## Shared displacement storage and vector interfaces recover the complete bullet field
+
+For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /EHsc /GL`, the registered host callback
+at 418290 is now complete 450-byte primary exact, with all eight fields replayed.
+It conditionally moves the player along a normalized planar displacement, then
+reverses active bullets in state 1 using script 0x22 and clears those within half the
+configured diameter. The threshold is an ordered strict comparison after the
+squared XY distance is rounded to float.
+
+A separate motion view made VC9 keep an angle-field induction pointer and an
+extra EBX counter. Direct bullet speed/polar operations recover the full native
+extent. Reusing the displacement vector for both movement and bullet distances
+recovers the 0x28 stack frame and leaves four differences; reference-returning
+in-place scale plus output-pointer addition recover the remaining x87 stores
+and operand order. A value-returning scale gives 466 bytes instead. All 450
+bytes, including the three-byte loop alignment, pass the 12-second cold proof:
+`.analysis/secondary-host-bullet-reversal-field-strict-20261202.json`.
+See [host bullet effects](SECONDARY_HOST_BULLET_EFFECTS.md) for target review,
+source controls and the separately open polar helper.
