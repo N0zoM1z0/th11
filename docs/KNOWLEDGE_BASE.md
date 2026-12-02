@@ -4458,3 +4458,11 @@ bytes, 20 resolved fields and 18 differences. A Y-only helper does not recover
 that layout. Its remaining differences cover drop-call setup and two Y-add
 operand bytes; the angle constant field remains one byte off its native slot.
 Keep the six-byte alignment LEA in the line extent. [Target reviews, complete comparisons and useful failed controls](LASER.md#complete-slot-5-clearing-source-2026-12-02).
+
+## Ending processor register gaps survive value/reference wrappers (2026-12-02)
+
+The 1,648-byte processor at `0x40F4A0` still replays all 91 fields with 22 byte
+differences in the first-line, color/index and case-5 register choices. Value-ID,
+renderer-member, VM output-reference and wait-input-reference controls each
+retain those metrics; primary `/Ob2` does too. These are bounded failures, so
+the maintained source/profile stays unchanged. [Current strict comparison and controls](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading).

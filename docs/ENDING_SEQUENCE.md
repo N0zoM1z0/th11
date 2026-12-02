@@ -249,6 +249,16 @@ it is not assigned a target binding. No maintained source change is adopted.
 Controls: `.analysis/ending-process-register-20261202c.log` and
 `.analysis/ending-process-register-inline-20261202c.log`.
 
+The current canonical artifact still replays all 91 fields with the same
+22-byte mismatch: `.analysis/ending-process-current-strict-20261202ev.json`.
+Returning the lookup ID as a value object, routing lookup through a renderer
+member, returning the VM through an output reference, and passing the wait
+duration by reference each retain 1,648 bytes/91 fields/22 differences. Changing
+only the primary's inline policy to `/Ob2` also retains those metrics. No source
+or profile change is adopted. Controls are
+`.analysis/ending-process-value-lifetimes-20261202ew.log` and
+`ending-process-inline-policy-20261202ex.log`.
+
 ## Complete source for the 559-byte ending initializer
 
 `InitializeEndingSequence` at `0x40EC90..0x40EEBE` now has maintained source.
