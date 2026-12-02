@@ -993,3 +993,26 @@ The new source/header/probe select no existing exact consumers:
 `.analysis/laser-line-radius-existing-exact-consumers-20261202he.log`.
 Next inspect the callee's native stack owner/EAX descriptor convention and the
 shared eight-byte frame excess before repeating these source forms.
+
+### Radius frame trace and the real RNG boundary
+
+A read-only pinned C2 trace packs the radius owner's locals through -828. Its
+initial-sum/offset color has eight-byte alignment and a four-byte allocation
+gap. The more consequential lifetime difference is the hit counter: the source
+spills EBX before the projectile call because that callee receives its owner in
+EBX. Native supplies the owner on the stack and keeps hits in EBX through the
+loop, sharing the distance slot at ESP+10 only afterward. Resolving this callee
+boundary comes before further scalar-slot rearrangements. The debugger and
+ordinary links have identical complete 12,822-byte text:
+`.analysis/compiler-vc9/laser-radius-stacktrace-{stack-20261202hh.txt,driver-20261202hh.log}`.
+A coherent member-function implementation/caller control leaves the complete
+parent unchanged: `laser-line-radius-projectile-member-control-20261202hi.log`.
+
+The canonical radius family now includes `Random.cpp` and its independent
+caller. The projectile's RNG calls change from stack arguments to native ESI;
+the complete 153-byte RNG support owner replays all eight fields with zero
+differences. Radius remains 1,574 bytes/40 fields/1,393 differences, with strict
+extent rejection. Current cold and strict logs are
+`.analysis/laser-radius-rng-{family-cold,final-strict}-20261202ho.log`;
+full reports are `laser-radius-rng-{final,support-final}-20261202ho-full-replay-20261201.json`.
+The projectile now has its own [complete primary frontier](SECONDARY_PATTERN.md#complete-spawn-primary-frontier-2026-12-02).

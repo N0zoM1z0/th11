@@ -363,3 +363,35 @@ continues to compile, with 14/14 calls and one native return, but
 The previous diagnostics are retained and no unsupported exactness is claimed.
 Local reports: `.analysis/probe-secondary-replay-init-with-true-cleanup-20261112.log`
 and `.analysis/probe-secondary-replay-load-with-helpers-20261112.log`.
+
+## Complete spawn primary frontier (2026-12-02)
+
+`spawn-secondary-projectile` declares the full 853-byte owner at `0x433F90`,
+with all 26 native address fields. Fresh direct Ghidra review confirms 258
+instructions, 31 branches, two RET8 exits, no owned table or foreign interior
+entry, and eleven following INT3 bytes. Independent PE review finds six direct
+callers; Ghidra's database omits the already reviewed fixed-spawn call at
+`0x4353F7`. Keep that call in the incoming-reference inventory without changing
+the private database. Evidence:
+`.analysis/secondary-projectile-spawn-full-review-20261202hj.txt` and
+`secondary-projectile-spawn-native-review-20261202hk.json`.
+
+The cold primary-TU family retains the radius caller, real VM/laser/drop and RNG
+bodies, and dynamic callee callers. It emits 860 bytes with all 26 fields
+resolved and 825 differing positions. Native receives descriptor in EAX,
+position in ECX and owner/context on the stack; source still uses EBX owner
+and a stack descriptor. Its real RNG callee now receives ESI correctly.
+Cold/strict logs: `.analysis/secondary-projectile-spawn-primary-{cold,strict}-20261202hq.log`;
+full comparison: `secondary-projectile-spawn-primary-20261202hq-full-replay-20261201.json`.
+The older emitter-only context instead leaves an anonymous double 2^32 field
+unresolved; do not bind it to the native float correction constant.
+
+A bounded scan rewrite gives 875 bytes/26 fields/846 differences. Nested angle
+sentinels remove the nonnative redundant upper-bound comparison and give 843
+bytes/26 fields/818 differences; they preserve high-angle/index-zero and
+unordered fallback behavior. Neither changes the radius caller's private
+registers. Controls:
+`.analysis/secondary-projectile-spawn-shape-controls-20261202hl.log` and
+`secondary-projectile-spawn-rng-context-20261202hm.log`.
+The nested sentinel is the next useful source change; scan/register/one sharing
+and the four-byte callee-frame gap remain open.

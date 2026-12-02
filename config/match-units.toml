@@ -21272,7 +21272,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserRadiusClearing.cpp"
 inputs = ["src/LaserRadiusClearing.hpp"]
-support_sources = ["probes/laser-radius-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPattern.cpp", "probes/secondary-pattern-context.cpp"]
+support_sources = ["probes/laser-radius-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPattern.cpp", "probes/secondary-pattern-context.cpp", "src/Random.cpp", "probes/random-context.cpp"]
 normal_support_sources = ["probes/laser-radius-clearing-context.cpp"]
 output_dir = "build/match-linked/LaserRadiusClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -21322,5 +21322,48 @@ linkages = [
   { offset = 1497, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 1503, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
   { offset = 1509, type = "DIR32", target = 0x497f88, symbol = "__real@41c00000" },
+]
+frontier = true
+
+[units.spawn-secondary-projectile]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPattern.cpp"
+inputs = ["src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp"]
+support_sources = ["src/LaserRadiusClearing.cpp", "probes/laser-radius-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "probes/secondary-pattern-context.cpp", "src/Random.cpp", "probes/random-context.cpp"]
+normal_support_sources = ["probes/laser-radius-clearing-context.cpp"]
+output_dir = "build/match-linked/SecondaryProjectileSpawn"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserRadiusClearingProbe@20"
+functions = ["SpawnSecondaryProjectile"]
+symbol = "?SpawnSecondaryProjectile@@YGHPAUSecondaryDamageReferencesView@@PAUSecondaryProjectileParameters@@PBUCameraVector@@I@Z"
+target_address = 0x00433F90
+size = 853
+linkages = [
+  { offset = 112, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 185, type = "DIR32", target = 0x497ed0, symbol = "__real@3f80000000000000" },
+  { offset = 268, type = "DIR32", target = 0x497ea8, symbol = "__real@408f400000000000" },
+  { offset = 294, type = "DIR32", target = 0x4c2f00, symbol = "?g_TextRandomState@@3URandomStateView@@A" },
+  { offset = 299, type = "REL32", target = 0x458c30, symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z" },
+  { offset = 317, type = "DIR32", target = 0x497f98, symbol = "__real@4f800000" },
+  { offset = 323, type = "DIR32", target = 0x498028, symbol = "__real@3e00000000000000" },
+  { offset = 343, type = "DIR32", target = 0x497e48, symbol = "__real@3ff0000000000000" },
+  { offset = 365, type = "DIR32", target = 0x497e80, symbol = "__real@400921fb60000000" },
+  { offset = 371, type = "DIR32", target = 0x498240, symbol = "__real@4028000000000000" },
+  { offset = 389, type = "REL32", target = 0x458ed0, symbol = "?NormalizeAngle@@YGMM@Z" },
+  { offset = 394, type = "DIR32", target = 0x4c2f00, symbol = "?g_TextRandomState@@3URandomStateView@@A" },
+  { offset = 402, type = "REL32", target = 0x458c30, symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z" },
+  { offset = 420, type = "DIR32", target = 0x497f98, symbol = "__real@4f800000" },
+  { offset = 426, type = "DIR32", target = 0x498028, symbol = "__real@3e00000000000000" },
+  { offset = 436, type = "DIR32", target = 0x497e48, symbol = "__real@3ff0000000000000" },
+  { offset = 463, type = "DIR32", target = 0x498270, symbol = "__real@408f180000000000" },
+  { offset = 508, type = "REL32", target = 0x458ed0, symbol = "?NormalizeAngle@@YGMM@Z" },
+  { offset = 540, type = "REL32", target = 0x459aa0, symbol = "?SetPolar@SecondaryVector2@@QAEXMM@Z" },
+  { offset = 579, type = "REL32", target = 0x458ed0, symbol = "?NormalizeAngle@@YGMM@Z" },
+  { offset = 629, type = "REL32", target = 0x455a00, symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z" },
+  { offset = 652, type = "DIR32", target = 0x4c3268, symbol = "?g_RenderBatch@@3PAURenderBatchView@@A" },
+  { offset = 792, type = "REL32", target = 0x44a260, symbol = "?QueueSecondaryActorSound@@YGXHM@Z" },
+  { offset = 802, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+  { offset = 808, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
+  { offset = 823, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
 ]
 frontier = true

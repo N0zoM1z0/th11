@@ -4559,3 +4559,15 @@ Animation creation and hit counting occur outside those visibility gates.
 The complete 1,540-byte owner now has natural source and all 40 fields resolved,
 while its frame, exits and private call registers remain nonexact.
 [Full boundary, cold comparison and useful controls](LASER.md#complete-line-radius-clearing-and-splitting-source-2026-12-02).
+
+## Private call registers extend a laser hit counter's lifetime (2026-12-02)
+
+In TH11 radius clearing `0x4267E0`, native keeps its hit count in EBX through
+sampling and reuses the distance stack word only after the loop. The current
+VC9 `/GL` projectile callee consumes EBX for its owner, forcing a live hit-count
+spill while distance is still needed. A read-only C2 trace also shows a
+four-byte gap at the initial-vector color; ordinary/debugger text is identical.
+A coherent member-function callee does not change those private registers.
+The real RNG body restores ESI at its calls and independently matches all
+153 bytes/eight fields, although the parent remains nonexact.
+[Trace and complete parent evidence](LASER.md#radius-frame-trace-and-the-real-rng-boundary).

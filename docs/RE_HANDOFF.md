@@ -5,8 +5,18 @@ complete source in `LaserRadiusClearing.cpp`: 1,574/1,540 bytes, all 40 fields
 resolved, 1,393 differing positions. Native's ordered greater-than rejection
 retains unordered hits, unlike Ghidra's `<=`. The frame is eight bytes too
 large; protected exit and private callee registers remain. Final cold/strict:
-`.analysis/laser-line-radius-final-{cold,strict}-20261202hg.log`.
+`.analysis/laser-radius-rng-{family-cold,final-strict}-20261202ho.log`.
+The real RNG support body matches all 153 bytes/eight fields and restores ESI
+at its calls. The live hit-counter spill comes from the projectile callee
+using EBX for its owner; native uses a stack owner. Read-only C2 tracing
+shows the initial-vector alignment gap as well.
 [Review, controls and next action](LASER.md#complete-line-radius-clearing-and-splitting-source-2026-12-02).
+
+The complete projectile spawn `0x433F90` now has canonical primary frontier
+`spawn-secondary-projectile`: 860/853 bytes, 26 fields, 825 differences.
+A private nested-sentinel source removes a redundant nonnative comparison
+(843 bytes/818 differences); apply that next, then replay its actual exact
+consumers and both related frontiers. [Evidence](SECONDARY_PATTERN.md#complete-spawn-primary-frontier-2026-12-02).
 
 The last new exact owner remains circular damage sampling `0x417EF0`, all
 348 bytes/12 fields. Proof:
