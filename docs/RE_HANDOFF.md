@@ -2,18 +2,28 @@
 
 ## Current checkpoint
 
+OpenPbgResFileSession at 0x441650 and DestroyPbgResourceSession at 0x4415B0
+are now complete primary exact: 101 bytes/six fields and ten bytes/one field.
+Late vtable publication and an ordinary member-call producer close their gaps
+without changing the /GL owners. Current strict proofs:
+`.analysis/open-pbg-resfile-session-resfile-publication-strict-20261202.json`
+and `.analysis/pbg-resource-session-destructor-resfile-publication-strict-20261202.json`.
+All twelve actual consumers of the changed shared source pass nine cold
+contexts in 209 seconds:
+`.analysis/pbg-resfile-publication-affected-cold-20261202.log`.
+See [Pbg lifetime proofs](PBG_RESOURCE_SESSION.md#complete-resfile-opening-and-session-destruction).
+
 LoadPbgSessionDirectory at 0x441910 is now complete primary exact:
 336 bytes, 126 instructions, 15 calls and ten fields. Source stream rereads,
 header/decoded lifetimes and a packed-length snapshot restore its full frame
 and register allocation. The ordinary-COFF parser producer preserves the
 observed three-stack-argument boundary; the real parser remains /GL.
-Proof: `.analysis/pbg-directory-owned-primary-strict-20261202.json`.
+Proof: `.analysis/load-pbg-session-directory-resfile-publication-strict-20261202.json`.
 
 Its real File-mode caller at 0x4415C0 is also complete primary exact:
 134 bytes, 48 instructions and eleven fields, proved by
-`.analysis/pbg-file-directory-primary-strict-20261202.json`.
-Only these new contexts compile the changed directory source; their complete
-cold proofs cover the affected scope. See [directory](PBG_DIRECTORY_LOADER.md#complete-336-byte-directory-loader)
+`.analysis/open-pbg-file-session-resfile-publication-strict-20261202.json`.
+Their complete cold proofs cover the affected scope. See [directory](PBG_DIRECTORY_LOADER.md#complete-336-byte-directory-loader)
 and [File](PBG_RESOURCE_SESSION.md#complete-file-opener-with-the-real-directory-loader).
 
 Four initialization/path owners now have complete cold primary exact proofs:
@@ -21,9 +31,9 @@ Four initialization/path owners now have complete cold primary exact proofs:
 - InitializeRuntimeCameras, 0x42AAE0: 807 bytes, 69 fields;
   `.analysis/runtime-camera-startup-primary-strict-20261202.json`.
 - InitializeRuntimeSessionResources, 0x429560: 226 bytes, 27 fields;
-  `.analysis/initialize-runtime-session-resources-owned-stream-strict-20261202.json`.
+  `.analysis/initialize-runtime-session-resources-resfile-publication-strict-20261202.json`.
 - LoadRuntimeVersionData, 0x4294B0: 174 bytes, 15 fields;
-  `.analysis/runtime-version-data-primary-strict-20261202.json`.
+  `.analysis/load-runtime-version-data-resfile-publication-strict-20261202.json`.
 - DuplicatePbgResourcePath, 0x441BD0: 47 bytes, one malloc field;
   `.analysis/pbg-path-standard-primary-strict-20261202.json`.
 
@@ -38,11 +48,8 @@ failure branch preserves native error/return placement. See
 [camera startup](RENDER_CAMERA.md#complete-runtime-camera-startup) and
 [Pbg](PBG_RESOURCE_SESSION.md#owned-stream-reload-restores-the-version-loader-boundary).
 
-The changed Pbg source and expanded resource family pass seven affected exact
-owners in six cold contexts, 163 seconds:
-`.analysis/pbg-owned-stream-affected-cold-20261202.log`.
-Current strict reports use
-`.analysis/{pbg-resource-session-release,run-frame,run-adaptive-frame,run-fixed-rate-frame,flush-runtime-log,runtime-frame-timing-destructor,initialize-runtime-session-resources}-owned-stream-strict-20261202.json`.
+Current related strict reports use
+`.analysis/UNIT-resfile-publication-strict-20261202.json`.
 Progress totals come from [PROGRESS](PROGRESS.md).
 
 Complete affected diagnostics retain these open gaps:
@@ -63,13 +70,15 @@ Complete affected diagnostics retain these open gaps:
 
 ## Next useful work
 
-1. **ResFile sibling, 0x441650, 101 bytes.** The real directory context
-   now has native size/six fields with only 18 differing bytes: the source
-   writes its vtable before three zero slots; native publishes it afterward.
-   `.analysis/pbg-resfile-directory-support-20261202-full-replay-20261201.json`.
-   The complete 363-byte entry parser remains 341 bytes. Its normal producer
-   now preserves all three stack arguments; its EH/name-copy layout is open.
-   See [Pbg](PBG_RESOURCE_SESSION.md) and [directory](PBG_DIRECTORY_LOADER.md).
+1. **Directory entry parser, 0x441A60, 363 bytes.** Its complete current
+   source is 341 bytes. The native loop uses standard strlen/strcpy-shaped
+   scans/copy and advances input by four after each metadata word. Initial
+   private standard-string variants are prepared in
+   `.analysis/pbg-entry-parser-20261202/`; they have not been compiled yet.
+   The real /GL parser's incoming three-stack-argument boundary is already
+   retained by the ordinary-COFF producer. Its EH/name-copy layout remains
+   open. Read [directory notes](PBG_DIRECTORY_LOADER.md) and
+   `.analysis/pbg-directory-entry-parser-native-20261202.txt`.
 2. **Application/session owners above.** Fix chain-head store scheduling and
    window-size registers in WinMain; retain the native EBP flags3 allocation
    while moving the initializer's context stores later. Whole-startup linkage

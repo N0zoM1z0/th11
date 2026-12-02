@@ -19082,8 +19082,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/PbgResourceSessionOps.cpp"
 inputs = []
-support_sources = ["probes/pbg-directory-loader-context.cpp", "src/PbgDirectoryLoader.cpp", "src/PbgResourcePath.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/PbgDirectoryEntries.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-cipher-input-context.cpp", "probes/archive-decompress-context.cpp", "probes/pbg-directory-entries-boundary.cpp"]
-normal_support_sources = ["probes/pbg-directory-entries-boundary.cpp"]
+support_sources = ["probes/pbg-directory-loader-context.cpp", "src/PbgDirectoryLoader.cpp", "src/PbgResourcePath.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/PbgDirectoryEntries.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-cipher-input-context.cpp", "probes/archive-decompress-context.cpp", "probes/pbg-directory-entries-boundary.cpp", "probes/pbg-resource-session-destructor-boundary.cpp"]
+normal_support_sources = ["probes/pbg-directory-entries-boundary.cpp", "probes/pbg-resource-session-destructor-boundary.cpp"]
 support_profiles = {}
 output_dir = "build/match-linked/PbgFileSession"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
@@ -19104,4 +19104,45 @@ linkages = [
   { offset = 0x70, type = "DIR32", symbol = "?g_PbgFileErrorLog@@3QBDB", target = 0x4963c4 },
   { offset = 0x75, type = "REL32", symbol = "?TracePbgResourceEvent@@YAXPBDZZ", target = 0x441c80 },
   { offset = 0x7d, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x4416c0 },
+]
+
+[units.open-pbg-resfile-session]
+artifact_kind = "linked-pe"
+source = "src/PbgResourceSessionOps.cpp"
+inputs = []
+support_sources = ["probes/pbg-directory-loader-context.cpp", "src/PbgDirectoryLoader.cpp", "src/PbgResourcePath.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/PbgDirectoryEntries.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-cipher-input-context.cpp", "probes/archive-decompress-context.cpp", "probes/pbg-directory-entries-boundary.cpp", "probes/pbg-resource-session-destructor-boundary.cpp"]
+normal_support_sources = ["probes/pbg-directory-entries-boundary.cpp", "probes/pbg-resource-session-destructor-boundary.cpp"]
+support_profiles = {}
+output_dir = "build/match-linked/PbgFileSession"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "PbgDirectoryLoaderProbe@12"
+functions = ["OpenPbgResFileSession"]
+symbol = "?OpenPbgResFileSession@@YIEPAUPbgResourceSessionView@@PBD@Z"
+target_address = 0x441650
+size = 0x65
+linkages = [
+  { offset = 0x7, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x4416c0 },
+  { offset = 0xe, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x45fce4 },
+  { offset = 0x30, type = "DIR32", symbol = "?g_PbgResFileVtable@@3QBIB", target = 0x496614 },
+  { offset = 0x42, type = "REL32", symbol = "?LoadPbgSessionDirectory@@YIEPAUPbgResourceSessionView@@PBD@Z", target = 0x441910 },
+  { offset = 0x4b, type = "REL32", symbol = "?DuplicatePbgResourcePath@@YGPADPBD@Z", target = 0x441bd0 },
+  { offset = 0x5c, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x4416c0 },
+]
+
+[units.pbg-resource-session-destructor]
+artifact_kind = "linked-pe"
+source = "src/PbgResourceSessionOps.cpp"
+inputs = []
+support_sources = ["probes/pbg-directory-loader-context.cpp", "src/PbgDirectoryLoader.cpp", "src/PbgResourcePath.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/PbgDirectoryEntries.cpp", "src/PbgResourceEntryCtor.cpp", "src/PbgResourceEntry.cpp", "probes/pbg-cipher-input-context.cpp", "probes/archive-decompress-context.cpp", "probes/pbg-directory-entries-boundary.cpp", "probes/pbg-resource-session-destructor-boundary.cpp"]
+normal_support_sources = ["probes/pbg-directory-entries-boundary.cpp", "probes/pbg-resource-session-destructor-boundary.cpp"]
+support_profiles = {}
+output_dir = "build/match-linked/PbgFileSession"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"]
+entry = "PbgDirectoryLoaderProbe@12"
+functions = ["DestroyPbgResourceSession"]
+symbol = "??1PbgResourceSessionView@@QAE@XZ"
+target_address = 0x4415b0
+size = 0xa
+linkages = [
+  { offset = 0x4, type = "REL32", symbol = "?ReleasePbgResourceSession@@YIXPAUPbgResourceSessionView@@@Z", target = 0x4416c0 },
 ]

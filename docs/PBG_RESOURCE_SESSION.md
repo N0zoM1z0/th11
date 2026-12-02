@@ -44,8 +44,8 @@ The initial source emitted 143 bytes in normal COFF and 136 in its scoped
 ResFile-mode owner. It follows the same release/parse/name-copy sequence,
 but allocates a 16-byte Pbg::ResFile object (vtable `0x496614`, remaining
 fields initially zero) and returns success without a virtual file-open call.
-Normal COFF emits 106 bytes; the scoped `/GL` candidate has 99 bytes and all
-five native calls. This is also **nonexact**. These two complete source owners
+Initial normal COFF emitted 106 bytes; the scoped `/GL` candidate had 99
+bytes and all five native calls. The complete owner is now exact, as below. These two complete source owners
 are maintained in `src/PbgResourceSessionOps.cpp` and independently bounded
 rather than represented by stubs or fabricated register moves.
 
@@ -76,10 +76,9 @@ REL32 field calls CRT free at `0x45FC3B`. The natural C++ member destructor
 matches all 26 bytes under pinned normal COFF and serves as the exact element
 destructor callback used by the larger session.
 
-The adjacent 10-byte session destructor adapter at `0x4415B0` remains
-source-present but **nonexact**: an isolated normal and linked forwarder
-compiles to a five-byte tail jump, not the original ESI-save/CALL/restore
-sequence. The destructor adapter and ResFile sibling retain separate codegen gaps. Scoped proof is retained in
+The adjacent 10-byte session destructor at `0x4415B0` initially compiled
+to a five-byte tail jump instead of the ESI-save/CALL/restore sequence. It
+now has the complete primary proof below. Scoped proof is retained in
 `.analysis/probe-pbg-resource-session-ltcg-20261112.log` and
 `.analysis/probe-pbg-109-store-order-20261112.log`.
 
@@ -178,5 +177,34 @@ The directory's separate primary proof is
 The 101-byte ResFile sibling now has its native size and six fields, with
 only its constructor's vtable publication moved before three zero slots:
 `.analysis/pbg-resfile-directory-support-20261202-full-replay-20261201.json`.
-Its complete 18-byte mismatch remains uncredited. The destructor adapter
-and entry parser are also still separate open owners.
+The constructor publication change below now closes those 18 bytes. The
+entry parser remains a separate open owner.
+
+## Complete ResFile opening and session destruction
+
+OpenPbgResFileSession at 0x441650..0x4416B4 is now complete primary exact:
+101 bytes, 36 instructions, five calls and six fields. Initialize its three
+zero slots before publishing the vtable. Putting the pointer first produced
+the same body size with an 18-byte store-order mismatch. The physical proxy
+now reproduces the observed publication without assigning an original class
+hierarchy. The real directory/path/cipher/parser context retains all other
+native fields and private arguments.
+
+DestroyPbgResourceSession at 0x4415B0..0x4415B9 is also complete primary exact:
+ten bytes, five instructions and one release-call field. An ordinary-COFF
+caller preserves the native ECX member input. The actual destructor remains
+/GL and naturally saves ESI, calls its private-ESI release, restores ESI and
+returns. Without that boundary its input could specialize to ESI and its body
+tail-jump directly to release. This preserves observed ABI, not original TU
+partition. Both probes call the maintained interfaces without register
+annotations.
+
+Strict current proofs are
+`.analysis/open-pbg-resfile-session-resfile-publication-strict-20261202.json`
+and `.analysis/pbg-resource-session-destructor-resfile-publication-strict-20261202.json`.
+The unchanged exact File opener and directory loader pass in the same
+checkpoint. All twelve affected exact units pass nine cold contexts in
+209 seconds: `.analysis/pbg-resfile-publication-affected-cold-20261202.log`.
+Their strict reports use `.analysis/UNIT-resfile-publication-strict-20261202.json`.
+Private controls are `.analysis/pbg-resfile-publication-trial-20261202.log`
+and `.analysis/pbg-session-destructor-boundary-20261202-full-replay-20261201.json`.

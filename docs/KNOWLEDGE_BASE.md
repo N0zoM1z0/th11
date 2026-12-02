@@ -3680,3 +3680,14 @@ differences. This also closes the File opener's entire 134-byte/eleven-field
 primary owner. See [directory proof](PBG_DIRECTORY_LOADER.md#complete-336-byte-directory-loader)
 and [File proof](PBG_RESOURCE_SESSION.md#complete-file-opener-with-the-real-directory-loader).
 The ResFile sibling retains just an 18-byte constructor-store-order gap.
+
+## Late ResFile publication and a normal member caller close two Pbg owners
+
+For TH11 v1.00a/VC9 RTM `/O2 /Ob1 /EHsc /GL`, initializing the ResFile's
+three zero words before assigning its vtable closes all 18 differing bytes
+of the complete 101-byte opener. An ordinary-COFF caller of the session's
+member destructor also preserves its observed ECX receiver, preventing the
+five-byte private-ESI tail-jump specialization. The real /GL owner then matches
+the complete ten-byte save/CALL/restore body. Strict cold replay passes six
+fields for ResFile and the destructor's sole release-call field; all twelve
+actual consumers pass nine affected contexts. See [both proofs](PBG_RESOURCE_SESSION.md#complete-resfile-opening-and-session-destruction).

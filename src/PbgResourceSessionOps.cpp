@@ -22,7 +22,8 @@ struct PbgNativeResFileView
 {
     const unsigned int *vtable;
     unsigned int field004, field008, field00c;
-    PbgNativeResFileView() : vtable(g_PbgResFileVtable), field004(0), field008(0), field00c(0) {}
+    PbgNativeResFileView() : field004(0), field008(0), field00c(0)
+    { vtable = g_PbgResFileVtable; }
 };
 
 typedef char PbgNativeFileSize[(sizeof(PbgNativeFileView) == 0xc) ? 1 : -1];
