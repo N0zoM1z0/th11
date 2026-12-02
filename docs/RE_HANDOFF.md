@@ -35,6 +35,9 @@ recover the native load order; self-add doubles the step. Keep the polar callee 
 external boundary until its source matches. Including its current implementation
 adds a stack manager at the drop call. The remaining allocator register mapping
 is also the item-conversion gap; read [ITEM](ITEM.md) before repeating its trials.
+Infinite `for/continue` and shared-advance trials both retain 608 bytes/165
+differences (`laser-infinite-clear-loop-controls-20261202ep.log`); inspect live
+floating values at the calls rather than repeating those loop rewrites.
 
 Both radius queries at `0x426FD0`/`0x4284F0` are exact over all 278 bytes and
 three fields each. Proofs: `.analysis/laser-{line,infinite}-bounds-query-final-strict-20261202dv.json`.

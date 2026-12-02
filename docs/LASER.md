@@ -811,6 +811,12 @@ remain relevant: [ITEM](ITEM.md). Controls are `laser-clearing-step-controls-202
 `laser-clearing-initial-position-20261202el.log` and
 `laser-clearing-drop-contexts-20261202em.log`.
 
+A plain `for` loop with early `continue` and a do/while with a shared advance
+label both retain the infinite candidate at 608 bytes, 20 fields and 165
+differences. Those rewrites do not resolve cleanup placement. Inspect the
+live floating values around the calls and the Y-add operands instead. Control:
+`laser-infinite-clear-loop-controls-20261202ep.log`.
+
 Member views inherit the existing laser layouts without changing the shared
 class header. New source/header/probes selected no existing exact consumers:
 `laser-clearing-existing-exact-consumers-20261202en.log`.
