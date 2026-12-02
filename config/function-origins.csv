@@ -349,7 +349,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00419BB0,unknown,SecondaryActorEffectMath,indeterminate,unknown,secondary-effect-polar-origin-20261112
 0x00419BD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00419C30,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00419C90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00419C90,authored_game,RuntimeSession,authored,high,runtime-session-release-full-pe-20261202
 0x00419CF0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00419D90,unknown,Runtime,indeterminate,unknown,runtime-present-20261130-origin
 0x00419EA0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
@@ -565,7 +565,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00429420,unknown,MainRuntime,indeterminate,unknown,runtime-surface-compositing-20261130-origin
 0x00429470,unknown,MainRuntime,indeterminate,unknown,runtime-surface-compositing-20261130-origin
 0x004294B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00429650,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00429650,authored_game,RuntimeSession,authored,high,runtime-session-release-full-pe-20261202
 0x00429830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004298C0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00429BB0,authored_game,Screenshot,authored,high,shared-file-ghidra-review-20261023

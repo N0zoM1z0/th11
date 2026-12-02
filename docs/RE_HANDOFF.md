@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+The frame-timing destructor at 0x419C90 is now complete linked exact:
+95 bytes, eleven fields, strict primary proof
+`.analysis/runtime-frame-timing-primary-strict-20261202.json`.
+ReleaseRuntimeSession at 0x429650 is newly source-present with its complete
+431-byte body. The cold candidate has 35 fields and twelve differing entry
+bytes: three register saves move below the initial sound-drain loop. All
+subsequent bytes agree. See [session release](RUNTIME_APPLICATION.md#session-release-and-frame-timing-ownership).
+
 FlushRuntimeLog (0x445270, 98 bytes, 13 fields) is now complete linked exact.
 The real variable-length log write restores WriteWholeFile's EDI filename
 and EBX size arguments. Its strict primary proof is
@@ -56,8 +64,9 @@ compiler/analyzer jobs and the existing conservative resource defaults.
    and remaining cleanup registers. Read
    `.analysis/runtime-main-flow-log-canonical-20261202-semantic-diff-20261201.txt`.
    Preserve the real log call and ordinary-COFF CRT boundary. The 431-byte
-   ReleaseRuntimeSession at 0x429650 is still declared-only and is a useful
-   next real-callee target for the native EBX boundary.
+   ReleaseRuntimeSession at 0x429650 now has real source in its separate cold
+   context. Resolve its twelve entry bytes and connect its EBX boundary to
+   the application family; replay only the four affected exact frame/log owners.
 2. **Basic PresentFrame, 0x446790.** The fresh application-family primary
    owner remains 233/226 bytes, 24 fields and 223 positional differences.
    Dynamic eight-byte stack alignment/EBP restore replace PUSH/POP ECX.

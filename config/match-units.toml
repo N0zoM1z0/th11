@@ -18815,3 +18815,49 @@ linkages = [
   { offset = 86, type = "DIR32", symbol = "?g_RuntimeApplicationLogFilename@@3QBDB", target = 0x4966b8 },
   { offset = 91, type = "REL32", symbol = "?WriteWholeFile@@YGHPBDPBXI@Z", target = 0x458670 },
 ]
+
+[units.runtime-frame-timing-destructor]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionRelease.cpp"
+inputs = []
+support_sources = ["src/RuntimeApplication.cpp", "src/RuntimeFrameModes.cpp", "src/RuntimeFramePacing.cpp", "src/FrameLoop.cpp", "src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "probes/runtime-application-context.cpp", "src/StartupPath.cpp", "src/WindowInitialization.cpp", "src/RuntimeConfiguration.cpp", "src/ExecutableChecksum.cpp", "src/DeviceInitialization.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeInputInitialization.cpp", "src/AnimationRendererLifecycle.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/WholeFile.cpp", "src/RuntimeApplicationLog.cpp", "probes/runtime-application-entry-boundary.cpp", "probes/runtime-session-release-context.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "src/TextSurface.cpp", "src/PbgResourceSessionOps.cpp"]
+normal_support_sources = ["probes/runtime-application-entry-boundary.cpp"]
+support_profiles = { "src/RuntimeInputInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SoundQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/MusicStream.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PbgResourceSessionOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/RuntimeSessionRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeSessionReleaseProbe@28"
+functions = ["RuntimeFrameTimingDestructor"]
+symbol = "??1RuntimeFrameTimingOwned@@QAE@XZ"
+target_address = 0x419c90
+size = 0x5f
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x4c3234 },
+  { offset = 0x11, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x590 },
+  { offset = 0x1c, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x810 },
+  { offset = 0x22, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x48b084 },
+  { offset = 0x28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x930 },
+  { offset = 0x31, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x457080 },
+  { offset = 0x37, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x590 },
+  { offset = 0x42, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x810 },
+  { offset = 0x48, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x48b088 },
+  { offset = 0x4e, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x930 },
+  { offset = 0x55, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x4a8d80 },
+]
+
+[units.release-runtime-session]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionRelease.cpp"
+inputs = []
+support_sources = ["src/RuntimeApplication.cpp", "src/RuntimeFrameModes.cpp", "src/RuntimeFramePacing.cpp", "src/FrameLoop.cpp", "src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "probes/runtime-application-context.cpp", "src/StartupPath.cpp", "src/WindowInitialization.cpp", "src/RuntimeConfiguration.cpp", "src/ExecutableChecksum.cpp", "src/DeviceInitialization.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeInputInitialization.cpp", "src/AnimationRendererLifecycle.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/WholeFile.cpp", "src/RuntimeApplicationLog.cpp", "probes/runtime-application-entry-boundary.cpp", "probes/runtime-session-release-context.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "src/TextSurface.cpp", "src/PbgResourceSessionOps.cpp"]
+normal_support_sources = ["probes/runtime-application-entry-boundary.cpp"]
+support_profiles = { "src/RuntimeInputInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SoundQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/MusicStream.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PbgResourceSessionOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/RuntimeSessionRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeSessionReleaseProbe@28"
+functions = ["ReleaseRuntimeSession"]
+symbol = "?ReleaseRuntimeSession@@YGHPAUMainRuntimeView@@@Z"
+target_address = 0x429650
+size = 0x1af
+linkages = [
+]

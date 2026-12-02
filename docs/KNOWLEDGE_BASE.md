@@ -3559,3 +3559,17 @@ The 0x3C frame and 1,202 differences against the full 1,808-byte target remain.
 This type-lifetime control does not solve return-slot reuse; keep the current
 public declaration. The isolated source/header copies differ only at that
 one header. See the [initializer experiment](SECONDARY_SPELL_STAGE.md#real-initialization-callees-restore-the-name-abi-and-record-accesses).
+
+## Independent sound arguments retain the session-cleanup call boundary
+
+For Japanese TH11 v1.00a with VC9 RTM `/O2 /Ob1 /GL`, the 431-byte session
+release needs a variable-input EnqueueSoundCommand caller in its real-callee
+context. A constant-only call removes opcode/value pushes and the EDI text
+argument. Restoring independent arguments recovers the native EBX session
+receiver and those arguments. Explicit timing destruction plus operator delete
+also recovers its saved ESI owner. All bytes after the first twelve then agree;
+VC9 still moves the three register saves below the sound-drain loop. Natural
+loop-break and EHsc forms do not change that scheduling. The associated
+95-byte timing destructor passes complete cold primary replay of eleven fields.
+See [session release](RUNTIME_APPLICATION.md#session-release-and-frame-timing-ownership)
+for the complete target review, failed attempts and proof artifacts.

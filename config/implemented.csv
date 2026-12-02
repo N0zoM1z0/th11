@@ -1122,3 +1122,5 @@ RunAdaptiveFrame
 RunFixedRateFrame
 WinMain
 FlushRuntimeLog
+RuntimeFrameTimingDestructor
+ReleaseRuntimeSession

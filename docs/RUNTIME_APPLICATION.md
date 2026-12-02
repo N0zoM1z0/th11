@@ -127,3 +127,39 @@ Useful controls are `.analysis/runtime-main-flow-trials-20261202.log`
 - Affected existing exact owner after the shared flag-view edit:
   `.analysis/runtime-application-shared-inputs-cold-20261202.log` and
   `.analysis/execute-update-chain-window-state-strict-20261202.json`.
+
+## Session release and frame-timing ownership
+
+ReleaseRuntimeSession at 0x429650 owns a reviewed 431-byte body, with 148
+instructions and no incoming interior references. It drains ProcessSoundQueue,
+sets the sound stop state to two and stops the worker at MainRuntime+0x7F0.
+That worker is distinct from the startup worker at 0x4A58E4. The freed pointer
+at MainRuntime+0x9A4 has an unresolved purpose; it is not the screenshot buffer.
+Scene owners and the frame-timing singleton are then released, followed by
+the renderer's world vertex buffer, a real sound command (4, 0, "dummy"),
+text, four fonts, input devices, the archive session and three embedded VMs.
+Preserve each input-device reread after Unacquire and the VMs' actual optional
+storage destructor before operator delete.
+
+The complete cold primary candidate is 431 bytes with 35 fields and twelve
+entry-byte differences. VC9 places PUSH EBP/ESI/EDI after the sound-drain loop;
+the original saves them before it. Every subsequent byte agrees after complete
+field replay. Explicit timing destruction followed by operator delete retains
+native ESI for the saved owner; a direct delete expression introduces a
+one-byte instruction-selection difference. Independent sound arguments retain
+the two stack arguments that a constant-only caller removes. Loop-break and
+EHsc variants retain the entry gap; duplicating the initial sound call grows
+the body to 447 bytes. Keep this owner as a frontier.
+
+The frame-timing destructor at 0x419C90 is complete linked exact: 95 bytes,
+23 instructions and eleven fields under pinned VC9 RTM `/O2 /Ob1 /GL`.
+It removes its chain element at +0xC under runtime critical section zero and
+clears g_PauseRecordTiming. The maintained type describes only the consumed
+physical prefix. Both owners are in RuntimeSessionRelease.cpp, with actual
+application, sound, VM, text and archive callees in the non-runnable context.
+
+Evidence: direct Ghidra `.analysis/runtime-session-release-review-20261202.txt`,
+independent PE `.analysis/runtime-session-release-independent-20261202.txt`,
+cold build `.analysis/runtime-session-release-primary-cold-20261202.log`,
+strict `.analysis/runtime-frame-timing-primary-strict-20261202.json` and full
+frontier replay `.analysis/runtime-session-release-primary-20261202-full-replay-20261201.json`.
