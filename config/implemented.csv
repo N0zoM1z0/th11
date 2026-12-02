@@ -1167,3 +1167,5 @@ SecondaryActorManagerView::GlobalIntPointer
 SecondaryActorManagerView::GlobalFloatPointer
 MarkSecondaryDialoguePlayerClear
 LaserLineInf::Unknown00
+LaserLineInf::Initialize
+TransformLaserSprite

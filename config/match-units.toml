@@ -20649,3 +20649,52 @@ linkages = [
   { offset = 1216, type = "DIR32", target = 0x4257e6, local = true },
 ]
 frontier = true
+
+[units.laser-line-initialize]
+artifact_kind = "linked-pe"
+source = "src/LaserLineInitialization.cpp"
+inputs = ["src/LaserLineInitialization.hpp"]
+support_sources = ["probes/laser-line-initialization-context.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDamageSound.cpp"]
+output_dir = "build/match-linked/LaserLineInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserLineInitializationProbe@16"
+functions = ["LaserLineInf::Initialize"]
+symbol = "?Initialize@LaserLineInf@@UAEHPAX@Z"
+target_address = 0x004250B0
+size = 636
+linkages = [
+  { offset = 87, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
+  { offset = 100, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 116, type = "DIR32", target = 0x425330, symbol = "?TransformLaserSprite@@YIHPAUAnimationVmView@@H@Z" },
+  { offset = 128, type = "DIR32", target = 0x4a3ec0, symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A" },
+  { offset = 141, type = "REL32", target = 0x44ada0, symbol = "?BindAnimationFileScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 159, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
+  { offset = 205, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 247, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
+  { offset = 274, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 296, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
+  { offset = 385, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 401, type = "DIR32", target = 0x497f9c, symbol = "__real@41f00000" },
+  { offset = 446, type = "REL32", target = 0x44a260, symbol = "?QueueSecondaryActorSound@@YGXHM@Z" },
+  { offset = 478, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 594, type = "DIR32", target = 0x498428, symbol = "__real@3c23d70a" },
+  { offset = 621, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
+]
+frontier = true
+
+[units.laser-sprite-transform]
+artifact_kind = "linked-pe"
+source = "src/LaserLineInitialization.cpp"
+inputs = ["src/LaserLineInitialization.hpp"]
+support_sources = ["probes/laser-line-initialization-context.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDamageSound.cpp"]
+output_dir = "build/match-linked/LaserLineInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserLineInitializationProbe@16"
+functions = ["TransformLaserSprite"]
+symbol = "?TransformLaserSprite@@YIHPAUAnimationVmView@@H@Z"
+target_address = 0x00425330
+size = 59
+linkages = [
+  { offset = 26, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x4a3ec0, addend = 4 },
+  { offset = 53, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x4a3ec0, addend = 4 },
+]

@@ -102,14 +102,27 @@ public:
     unsigned int patternFlags;
     unsigned int unknown420;
     LaserTimer timer424;
-    unsigned char unknown438[0x440 - 0x438];
+    unsigned char unknown438[4];
+    short spriteType, spriteColor;
 };
 
 // Per-kind parameter blocks; each is cleared by its own constructor before
 // the embedded VMs are constructed.
 struct LaserLineParams
 {
-    unsigned char unknown000[0x1e4];
+    union
+    {
+        unsigned char unknown000[0x1e4];
+        struct
+        {
+            CameraVector position;
+            float angle, unknown010, value014, unknown018, value01c, speed;
+            short spriteType, spriteColor;
+            unsigned int flags;
+            unsigned char commands[0x1b0];
+            int spawnSound, commandSound;
+        };
+    };
     LaserLineParams() { memset(this, 0, sizeof(*this)); }
 };
 
@@ -130,6 +143,7 @@ class LaserLineInf : public LaserDataInf
 public:
     LaserLineInf();
     virtual void Unknown00();
+    virtual int Initialize(void *request);
     virtual int Unknown10();
     virtual void Unknown2c();
 
@@ -215,6 +229,9 @@ typedef char LaserDataInfVelocity[(offsetof(LaserDataInf, velocity) == 0x48) ? 1
 typedef char LaserDataInfSpeed[(offsetof(LaserDataInf, speed) == 0x60) ? 1 : -1];
 typedef char LaserDataInfPatternFlags[(offsetof(LaserDataInf, patternFlags) == 0x41c) ? 1 : -1];
 typedef char LaserDataInfTimer424[(offsetof(LaserDataInf, timer424) == 0x424) ? 1 : -1];
+typedef char LaserDataInfSpriteType[(offsetof(LaserDataInf, spriteType) == 0x43c) ? 1 : -1];
+typedef char LaserLineParamsSize[(sizeof(LaserLineParams) == 0x1e4) ? 1 : -1];
+typedef char LaserLineParamsSound[(offsetof(LaserLineParams, spawnSound) == 0x1dc) ? 1 : -1];
 typedef char LaserLineSize[(sizeof(LaserLineInf) == 0xe8c) ? 1 : -1];
 typedef char LaserLineVms[(offsetof(LaserLineInf, vm) == 0x624) ? 1 : -1];
 typedef char LaserInfiniteSize[(sizeof(LaserInfiniteInf) == 0xeb0) ? 1 : -1];

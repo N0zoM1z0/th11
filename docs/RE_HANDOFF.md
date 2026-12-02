@@ -1,8 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is stopped for the operator's handoff to another agent. No compiler,
-Ghidra or debugger job is active. The last reconstruction checkpoint is `e77dc87`;
-this handoff changes documentation and private cache storage only.
+Reconstruction is active. The current checkpoint adds complete line-laser
+initialization source and an exact shared sprite callback. No compiler, Ghidra
+or debugger job is active at this checkpoint.
 
 ## Start here
 
@@ -18,7 +18,29 @@ affinity, nice 10 and the 768 MiB Java heap default. Cold-replay changed exact u
 and actual shared-input consumers only. Documentation edits need diff review.
 Commit with `gpt-6.1-sol: ` and push. Counts come from [PROGRESS](PROGRESS.md).
 
-## Current work: line-laser command processing
+## Current work: line-laser initialization and commands
+
+`TransformLaserSprite` at `0x425330` is now canonical exact: the complete
+59-byte public primary-TU contribution and both `g_BulletTypes + 4` address
+fields pass `.analysis/laser-sprite-transform-strict-20261202i.json`.
+
+`LaserLineInf::Initialize` at `0x4250B0` now has complete source and a reviewed
+636-byte extent. Its current contribution is 600 bytes, with 15 resolved fields
+and 591 full-owner differences. Remaining gaps include aligned frame/saved
+pointers, member addressing, flag-store merging and float selection. Preserve
+the distinct VM binders and spawn/command sound fields. See
+[LASER](LASER.md#line-initialization-and-shared-sprite-callback-2026-12-02).
+
+- New family: `laser-line-initialize` / `laser-sprite-transform`,
+  `src/LaserLineInitialization.cpp`.
+- Cold proof of the callback and all 43 existing exact `Laser.hpp` consumers:
+  `.analysis/laser-initialization-header-affected-cold-20261202i.log`
+  (44/44 in six contexts).
+- Initializer diagnostic: `.analysis/laser-line-initialize-full-replay-20261201.json`;
+  strict extent rejection: `.analysis/laser-line-initialize-strict-20261202i.log`.
+- Next test the initializer's frame and pointer choices or review the complete
+  line update at `0x425850`. A double zero arm adds a double constant and does
+  not recover the native float selection.
 
 `LaserLineInf::Unknown00` at `0x425370` has complete source in
 `src/LaserLineCommands.cpp` and canonical frontier `laser-line-commands`.

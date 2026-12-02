@@ -212,14 +212,63 @@ new-owner cold build `.analysis/laser-line-commands-checkpoint-cold-20261202g.lo
 full diagnostic `.analysis/laser-line-commands-checkpoint-20261202g-full-replay-20261201.json`;
 strict rejection `.analysis/laser-line-commands-checkpoint-strict-20261202g.log`.
 
+## Line initialization and shared sprite callback (2026-12-02)
+
+`LaserLineInf::Initialize` at `0x4250B0..0x42532B` now has complete source in
+`LaserLineInitialization.cpp`. Direct Ghidra and independent PE review agree on
+all 636 bytes, 151 instructions, seven local branches and the final RET4.
+There are no foreign interior references or tables; four following CC bytes
+separate it from the previously unlisted sprite callback.
+
+The initializer copies the 484-byte request, sets state 2, and saves its signed
+16-bit sprite type/color at laser offsets `0x43C/0x43E`. The first VM is reset,
+given a sprite callback and owner pointer, and bound through
+`BindAnimationFileScript` to the type's bullet script. The second is reset and
+bound through `BindAnimationScript` to `color + 47`, with layer bytes 16.
+Both receive event 2 and an explicit execution call. The two binding functions
+are distinct: the latter performs another reset, while the former preserves
+the callback and owner installed before binding.
+
+It sets timer `0x424` to frame 30 and timer `0x28` to previous frame -1. A
+nonnegative request sound at `+0x1DC` is queued at zero pan; command sounds use
+the separate `+0x1E0` field. Position, angle, speed and the two values at request
+`+0x14/+0x1C` are copied before deriving XY velocity. The field at laser `0x64`
+receives `0.01f` only when the copied `+0x14` value is strictly positive;
+zero, negative and unordered values select zero.
+
+`TransformLaserSprite` at `0x425330..0x42536A` is the shared 59-byte callback
+installed by the line initializer at `0x42511E` and infinite initializer at
+`0x42715E`. It uses the VM owner pointer at `+0x430`. If the selected type's
+first sprite is negative, it returns the incoming sprite unchanged; otherwise
+it returns `sprites[sprite + 3 * color]`. All 16 instructions, the shared return,
+two `g_BulletTypes + 4` fields and five following CC bytes were reviewed.
+The complete public primary-TU contribution cold-replays exactly as canonical
+unit `laser-sprite-transform`. The PE/MAP/PDB identity and owner agree, and
+both fields and every byte pass `.analysis/laser-sprite-transform-strict-20261202i.json`.
+All 43 existing exact consumers of `Laser.hpp` also pass, together with this
+new owner, in six scoped cold contexts:
+`.analysis/laser-initialization-header-affected-cold-20261202i.log`.
+
+The initializer is a nonexact frontier: the first cold build produces a complete
+600-byte contribution with 15 resolved fields and 591 full-owner differences.
+The native owner has 16 address fields. Remaining differences include its
+aligned frame and saved pointers, member addressing, combined flag stores and
+float selection. Widening the ternary's zero arm to double adds an eight-byte
+constant rather than recovering the native float load; that trial was not adopted.
+
+Evidence: `.analysis/laser-line-initialize-review-20261202i.txt`,
+`.analysis/laser-sprite-transform-full-span-20261202i.txt` and
+`.analysis/laser-line-initialization-native-review-20261202i.json`.
+Initial cold build: `.analysis/laser-line-initialize-first-cold-20261202i.log`;
+complete diagnostic: `.analysis/laser-line-initialize-full-replay-20261201.json`.
+Strict comparison rejects its complete contribution size in
+`.analysis/laser-line-initialize-strict-20261202i.log`.
+
 ## Next
 
-`LaserLineInf::Initialize` (0x4250B0) starts with `params = *request`, a
-0x79-dword copy of the 0x1E4-byte `LaserLineParams`; 0x4248B0 is that copy
-assignment out of line. It then sets state 2, resets and binds both VMs with
-the bullet sprite table at 0x4A3EC0 (0xD0 bytes per entry, indexed by the
-params' type at +0x464 and color at +0x466) and runs `ExecuteAnimationVm`
-once on each, so it depends on the animation VM frontier.
+Resolve the initializer's frame and member-access choices, then review the
+line update at `0x425850` or the related infinite initializer. Keep the two
+binding functions and the two sound fields distinct.
 
 The unreferenced helpers above need ledger rows before they can be claimed.
 `LaserInf::Remove` is 0x4248E0's inline form; the spawn (0x424DF0) inlines

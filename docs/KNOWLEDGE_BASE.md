@@ -32,6 +32,24 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## Laser initialization uses two different VM binding paths (2026-12-02)
+
+The complete 636-byte line initializer installs the sprite callback and owner
+before calling `BindAnimationFileScript` (`0x44ADA0`), which preserves them.
+Its second VM instead uses `BindAnimationScript` (`0x44ACD0`), which resets the
+VM again. Both then receive event 2 and an explicit execution call. Substituting
+one binder for the other changes the first VM's callback state.
+
+The shared 59-byte callback at `0x425330` reads signed type/color at laser
+`+0x43C/+0x43E`, preserving the incoming sprite if the type's first sprite is
+negative and otherwise indexing `sprite + 3 * color`. The request's spawn sound
+at `+0x1DC` is separate from the command sound at `+0x1E0`. Direct Ghidra and
+independent complete PE review are linked in [LASER](LASER.md#line-initialization-and-shared-sprite-callback-2026-12-02).
+The callback is canonical exact under a complete cold linked proof with both
+table fields replayed; all 43 existing exact header consumers also pass.
+The initializer remains nonexact; its first VC9 RTM `/O2 /Ob1 /GL` contribution
+is 600 bytes against the reviewed 636-byte target.
+
 ## A real log caller preserves whole-file arguments and the CRT boundary (2026-12-02)
 
 With VC9 RTM `/O2 /Ob1 /MT /GL`, configuration-only calls specialize
