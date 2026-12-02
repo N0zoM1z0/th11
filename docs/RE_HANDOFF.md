@@ -56,8 +56,10 @@ Three exact player consumers pass one affected context in 36 seconds:
 See [scene cleanup](RUNTIME_GAME_CLEANUP.md#current-compiler-and-source-requirements).
 Next: restore native file/hidden-result stack roles and temporary registers
 without disturbing the matched body. The file-member factory remains 151/153;
-its missing ECX preservation and register-save placement are open. Real
-allocator/overlay source and a live returned-ID probe leave that gap unchanged.
+its missing ECX stack pair and register-save placement are open. A uniform
+24-TU explicit-ID-copy experiment leaves the 151-byte member body unchanged:
+`.analysis/runtime-vm-id-copy-semantics-20261202.log`. Real allocator/overlay
+source and a live returned-ID probe also leave the gap unchanged.
 
 Recent resource exact owners and their focused proofs are recorded in
 [Pbg resource lookup](PBG_RESOURCE_LOOKUP.md), [low-level file](PBG_LOW_LEVEL_FILE.md),

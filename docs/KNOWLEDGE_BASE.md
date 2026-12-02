@@ -3886,3 +3886,23 @@ support bodies have zero complete diagnostic differences in this context;
 member/pointer line helpers and a pointer countdown leave the gap unchanged.
 Raw opcode/payload views worsen it. The scene update remains 114/116 bytes
 with 48 differences after nested-return, ternary and result-local attempts.
+
+## Explicit ID copying does not recover the positioned factory's missing stack pair
+
+For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /GL`, both positioned factories at
+455A70 and 455B10 begin with PUSH ECX and end with POP ECX. The current
+153-byte factory candidate lacks that pair and moves EBX/ESI saves below the
+entry lock. An explicit `AnimationVmId` copy constructor, defined in the class
+as a word copy, leaves its complete member-model body at 151 bytes. This was
+tested with all 24 TUs rebuilt against one private header tree, avoiding mixed
+value-object definitions. The full cleanup caller also remains 1,202/1,203
+bytes with 505 diagnostic differences, exactly as in the member-model control.
+The original shared source/return convention remains open.
+Evidence: `.analysis/runtime-vm-id-copy-semantics-20261202.log` and
+`.analysis/runtime-vm-member-explicit-copy-factory-20261202-full-replay-20261201.json`.
+
+The ending processor's 22-byte gap likewise survives explicit default/empty
+switch cases and ordinary formatting wrappers. Inlining an indexed formatting
+wrapper changes it to 24 differences; the maintained source remains unchanged.
+Controls: `.analysis/ending-process-focus17b-20261202.log` and
+`.analysis/ending-process-focus18-20261202.log`.
