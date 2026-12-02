@@ -92,7 +92,7 @@ Replay: `.analysis/claude-laser/replay-5.log`.
 | 2 | 0x08 | Update | return 0 | 0x425CC0 | 0x4272C0 | nonzero result deletes the laser (0x424C10) |
 | 3 | 0x0C | Draw | return 0 | 0x426160 | 0x427660 | draws the VMs at +0x624/+0xA58 (line) |
 | 4 | 0x10 | Unknown10 | unlink, return 0 | return 0 | return 0 | called before deletion |
-| 5 | 0x14 | Clear(mode, flags) | return 0 | 0x426DF0 | 0x428270 | `ClearSecondaryObjects` |
+| 5 | 0x14 | Clear(mode, flags) | return 0 | 0x426DF0 | 0x428270 | complete clearing source; codegen frontiers; `ClearSecondaryObjects` |
 | 6 | 0x18 | Unknown18(4 args) | return 0 | 0x426230 | 0x427730 | |
 | 7 | 0x1C | ClearInRadius(position, radius, mode, flags) | return 0 | 0x4267E0 | 0x427C00 | `ClearSecondaryObjectsInRadius` |
 | 8 | 0x20 | Unknown20(4 args) | return 0 | base | base | |
@@ -761,3 +761,56 @@ Both public owners use the same cold primary-TU family and all three native
 fields replay. The normal-COFF caller preserves their observed member ABI.
 The new source/header/probe had no existing exact consumers:
 `laser-bounds-query-existing-exact-consumers-20261202dv.log`.
+
+## Complete slot-5 clearing source (2026-12-02)
+
+The line clear at `0x426DF0..0x426FC4` and infinite clear at
+`0x428270..0x4284E1` now have complete natural source in `LaserClearing.cpp`.
+The line owner is 469 bytes, including its six-byte loop-alignment LEA at
+`0x426EAA`; Ghidra's sparse body alone reports 463. The infinite owner is
+626 bytes. Independent full PE review records 142/192 instructions, 16/20
+address fields and two/three `RET 8` paths. Their only entry references are
+slot-5 cells `0x494A78`/`0x494AD0`; no foreign interior references or owned
+tables were found. Direct reviews are
+`.analysis/laser-clear-virtuals-review-20261202ed.txt` and
+`laser-line-clear-full-span-20261202ef.txt`; full field/flow reviews are
+`laser-{line,infinite}-clear-native-review-20261202eh.json`.
+
+Both sample the beam at distance 8, then advance by 16 while the next sample
+plus 8 remains below its live length. They return the sample count and set
+state 1, even when length is too short to emit anything. A requested protection
+check returns immediately without changing state: line tests word `+0x438`,
+infinite tests parameter flags bit 8. Both input arguments are integer words;
+the decompiler's float second argument is contradicted by the native DWORD
+zero test. Every line sample creates script `2 * signed spriteColor + 2` at
+layer `0x16`. Infinite samples first pass a viewport test expanded by 16;
+offscreen samples still count. Optional kind-8 drops use a separate expansion
+of 32, angle -pi/2 and float speed 0.6. Ordered outside rejection preserves
+unordered-coordinate handling.
+
+The current cold line contribution is 469 bytes with all 16 fields replayed
+and 14 differing bytes, confined to three drop-call setup instructions.
+Native uses EAX position, ECX kind and EDX manager; this context uses EDX
+position, EAX kind and ECX manager. The infinite contribution is 608/626 bytes,
+20 fields and 165 differences, adding branch/cleanup placement and one Y-add
+operand order. Full checkpoint reports are
+`.analysis/laser-{line,infinite}-clear-checkpoint-20261202en-full-replay-20261201.json`.
+Strict line mismatch: `laser-line-clear-checkpoint-strict-20261202eo.json`;
+infinite extent rejection: `laser-infinite-clear-checkpoint-strict-20261202eo.log`.
+
+A value-returning initial vector sum recovers the native load order; equivalent
+output-reference helpers do not. Double the step by adding each coordinate
+to itself. Multiplication by a double literal introduces an extra constant
+field and an aligned frame absent from these targets. The family retains the
+polar helper as its reviewed external member boundary: adding its still
+nonexact source changes drop allocation to two registers plus a stack manager,
+growing the line body to 470 bytes. Adding the real item caller does not repair
+the remaining three-register permutation; a private fastcall trial in the
+full-polar context does not help either. Existing item-conversion ABI trials
+remain relevant: [ITEM](ITEM.md). Controls are `laser-clearing-step-controls-20261202ei.log`,
+`laser-clearing-initial-position-20261202el.log` and
+`laser-clearing-drop-contexts-20261202em.log`.
+
+Member views inherit the existing laser layouts without changing the shared
+class header. New source/header/probes selected no existing exact consumers:
+`laser-clearing-existing-exact-consumers-20261202en.log`.

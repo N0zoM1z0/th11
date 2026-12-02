@@ -1,9 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. The latest checkpoint closes both 278-byte slot-9
-radius queries. Line Update and the registered waiting-laser aim callback are
-also exact; the latter exposes a pure overlap sibling with 27 rotation bytes
-still different.
+Reconstruction is active. The latest work adds complete line/infinite slot-5
+clearing source. The line now has the full 469-byte shape with only 14 drop-call
+argument bytes different; infinite clearing remains 608/626 bytes.
 
 ## Resume
 
@@ -21,6 +20,22 @@ from [PROGRESS](PROGRESS.md).
 
 ## Current laser work
 
+The new clear methods at `0x426DF0`/`0x428270` are complete source frontiers in
+`LaserClearing.cpp`. Line includes its six-byte loop-alignment LEA; do not use
+Ghidra's sparse 463-byte count. Both return sampled-point counts, including
+invisible infinite samples; zero-sample exits still set state 1. Protection
+gates and separate 16-/32-unit viewport predicates are in [LASER](LASER.md#complete-slot-5-clearing-source-2026-12-02).
+
+Cold full reports: `.analysis/laser-{line,infinite}-clear-checkpoint-20261202en-full-replay-20261201.json`.
+Line strict mismatch: `laser-line-clear-checkpoint-strict-20261202eo.json`;
+infinite strict extent rejection: `laser-infinite-clear-checkpoint-strict-20261202eo.log`.
+The new files selected no existing exact consumers. Their member views reuse
+existing layouts without shared-header edits. Value-returning initial sums
+recover the native load order; self-add doubles the step. Keep the polar callee as the reviewed
+external boundary until its source matches. Including its current implementation
+adds a stack manager at the drop call. The remaining allocator register mapping
+is also the item-conversion gap; read [ITEM](ITEM.md) before repeating its trials.
+
 Both radius queries at `0x426FD0`/`0x4284F0` are exact over all 278 bytes and
 three fields each. Proofs: `.analysis/laser-{line,infinite}-bounds-query-final-strict-20261202dv.json`.
 Their new member views preserve ECX this and stack point/radius without a shared
@@ -31,22 +46,9 @@ The corresponding Y-first accumulator narrows the pure overlap sibling to
 27 differences; its early relative-Y load remains the next codegen gap.
 [Details and useful controls](LASER.md#complete-slot-9-radius-queries-2026-12-02).
 
-Line Update at `0x425CC0` is now a complete exact 1,175-byte public primary-TU
-owner with all 34 fields replayed:
-`.analysis/laser-line-update-final-strict-20261202by.json`.
-Only its source, caller probe and canonical context changed. No existing exact
-consumer was selected before promotion:
-`.analysis/laser-line-update-existing-exact-consumers-20261202by.log`.
-The known shared-source collision frontier was cold-rebuilt separately; its
-current report uses `laser-player-collision-line-update-affected-20261202bz`.
-
-Real animation interpreter/factory support and generic factory/sound callers
-recover the frame and private parameter interfaces. Keep the interpreter's
-`/Oy- /Ob2 /GL` profile and its primitive normal supports. A double collision
-half-width, output-reference vector sum and scalar Z add close math scheduling.
-For VM X scale, compute the ratio and mark dirty before binding the cached VM
-pointer; use the reference helper for Y and direct embedded sprite reads.
-Details are in [LASER](LASER.md#complete-line-update-2026-12-02).
+Line Update `0x425CC0` remains exact over all 1,175 bytes/34 fields:
+`.analysis/laser-line-update-final-strict-20261202by.json`. Its interpreter/factory
+context and useful scalar/vector reference patterns are in [LASER](LASER.md#complete-line-update-2026-12-02).
 
 The waiting-laser aim callback at `0x428610` is now exact over all 390 bytes
 and 11 fields: `.analysis/laser-waiting-aim-ordered-accumulation-final-strict-20261202ea.json`.
@@ -62,12 +64,14 @@ Earlier laser initializer, Update/Draw and traversal proofs are linked from
 [LASER](LASER.md). The last shared-header checkpoint is
 `.analysis/laser-infinite-header-affected-cold-20261202bq.log` (51 selected owners).
 
-Next, resolve the pure overlap sibling's early relative-Y load and x87 order,
-or pursue the infinite initializer's narrow ESI-zero tail. Preserve the distinct
-infinite collision formula (denominator 3) and graze-array offset 20 when reusing line knowledge.
+Next, resolve clearing's drop allocator register mapping and infinite cleanup
+placement, or the pure overlap sibling's early relative-Y load. Preserve the
+infinite collision formula (denominator 3) and graze-array offset 20.
 
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
+| Line clear `0x426DF0`, 469 bytes | Source 469; 16 fields; 14 differences | All differences are the three drop-call setup instructions; EAX/ECX/EDX permutation remains. |
+| Infinite clear `0x428270`, 626 bytes | Source 608; 20 fields; 165 differences | Drop ABI, cleanup-block placement and Y-add operand order. |
 | Shared collision `0x432070`, 639 bytes | Source 640; 7 fields; 627 differences in reduced context | Restore the callee alignment boundary after the line caller became exact, then resolve vector slots/FPU order. |
 | Pure overlap `0x4322F0`, 555 bytes | Source 555; 5 fields replayed; 27 differences | Slots agree; differences are rotation offsets 95..127. Resolve early Y load and x87 order; final 152 instructions agree. |
 | Infinite initializer `0x4270F0`, 455 bytes | Source 457; 12 fields; 115 differences | Resolve tail ESI zero sharing and one parameter-pointer/FPU load order; first 340 bytes equal. |

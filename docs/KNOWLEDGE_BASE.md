@@ -4438,3 +4438,20 @@ native x87 multiplication order. A single sum, reversed sum and reference
 helpers leave four operand bytes different. This offers a concrete control
 for other rotated-vector frontiers, rather than another expression spelling
 change. [Target reviews, controls and strict cold proofs](LASER.md#complete-slot-9-radius-queries-2026-12-02).
+
+## Laser clearing counts samples independently of emitted effects (2026-12-02)
+
+The complete 469-byte line and 626-byte infinite slot-5 clear methods sample
+from distance 8 in steps of 16 and return the sample count. Infinite samples
+outside the 16-unit expanded viewport still count; only their effects are
+suppressed. Line samples always create the positioned animation. Both optional
+drop paths use a separate 32-unit viewport expansion. Protected early returns
+preserve state, while every other exit sets state 1, including zero samples.
+The second input is an integer despite Ghidra's float hypothesis.
+
+Under VC9 RTM `/O2 /Ob1 /GL`, a value-returning initial vector sum and coordinate
+self-add recover the native frame, temporary copies and loop alignment. The
+line's complete 469-byte contribution replays all 16 fields, leaving only 14
+bytes at the drop allocator's register setup. The infinite candidate is 608
+bytes with 20 fields and 165 differences. Keep the six-byte alignment LEA in
+the line extent. [Target reviews, complete comparisons and useful failed controls](LASER.md#complete-slot-5-clearing-source-2026-12-02).

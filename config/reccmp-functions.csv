@@ -1184,3 +1184,5 @@ UpdateWaitingInfiniteLaserAim,0x00428610,function
 ProbeLaserPlayerOverlap,0x004322F0,function
 LaserLineBoundsQueryView::ProbeCircle,0x00426FD0,function
 LaserInfiniteBoundsQueryView::ProbeCircle,0x004284F0,function
+LaserLineClearView::ClearBeam,0x00426DF0,function
+LaserInfiniteClearView::ClearBeam,0x00428270,function
