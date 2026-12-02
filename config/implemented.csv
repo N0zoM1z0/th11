@@ -1130,3 +1130,7 @@ InitializeRuntimeSessionResources
 LoadRuntimeVersionData
 InitializeEndingSequence
 EndingTextPlayerConstructor
+EndingTextPlayerDestructor
+EndingSequenceDestructor
+CreateEnding
+DeleteEnding

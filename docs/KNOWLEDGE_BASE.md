@@ -3810,3 +3810,22 @@ compiler observation does not identify the target's original alias source.
 The remaining six argument-preparation bytes and one commuted SIB byte still
 prevent exact acceptance. See [ending initialization](ENDING_SEQUENCE.md#complete-source-for-the-559-byte-ending-initializer)
 for the complete cold primary comparison and useful failed forms.
+
+## Real ending lifetimes close four complete owners
+
+For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /GL`, the 178-byte text destructor,
+405-byte scene destructor, 96-byte factory and 27-byte delete entry now have
+complete primary exact proof. A real ThreadInf member explains the text
+destructor's first explicit stop and final automatic vtable/stop sequence.
+Reusing the early-return VM lookup also recovers both owned loop alignments
+and all five deletion-marking paths.
+
+The scene releases renderer file slots 28..31, not the start of its file
+array: the target's +435130 address is +70 into the array at +4350C0.
+Concrete local destruction/free in DeleteEnding removes the redundant ESI
+copy emitted for direct delete of the global singleton. Its complete length
+falls from 31 to 27 bytes; the scene destructor and factory remain exact.
+The scene TU uses `/EHs` and the genuine nonthrowing free declaration while
+its support TUs retain their previous profiles. See
+[ending lifetime proof](ENDING_SEQUENCE.md#complete-ending-lifetime-owners)
+for full extents, field counts and current cold receipts/reports.

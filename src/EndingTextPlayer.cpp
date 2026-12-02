@@ -64,3 +64,23 @@ EndingTextPlayerView::EndingTextPlayerView(const unsigned char *input)
     flags |= 1;
     color = 0x00ffffff;
 }
+
+// 0x40EA90..0x40EB41: stop the worker before marking all five VM trees;
+// the actual ThreadInf member destructor stops it again on member teardown.
+EndingTextPlayerView::~EndingTextPlayerView()
+{
+    StopRuntimeThread(reinterpret_cast<RuntimeThreadView *>(&worker));
+    AnimationRenderer *renderer = reinterpret_cast<AnimationRenderer *>(g_RenderBatch);
+    for (unsigned int index = 0; index < 5; ++index)
+    {
+        AnimationVmView *vm = LookupEndingVm(renderer, lineIds[index]);
+        if (vm)
+        {
+            vm->flags.value |= 0x04000000;
+            if (!vm->drawNode.previous)
+                for (AnimationVmNode *node = vm->drawNode.next; node; node = node->next)
+                    node->vm->flags.value |= 0x04000000;
+        }
+        lineIds[index].value = 0;
+    }
+}

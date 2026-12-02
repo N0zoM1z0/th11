@@ -8,6 +8,7 @@
 struct EndingTextPlayerView
 {
     explicit EndingTextPlayerView(const unsigned char *script);
+    ~EndingTextPlayerView();
 
     unsigned int unknown000;
     StageTimerView timers[3];
@@ -27,6 +28,9 @@ typedef char EndingTextPlayerWorker[(offsetof(EndingTextPlayerView, worker) == 0
 
 struct EndingSequenceView
 {
+    EndingSequenceView();
+    ~EndingSequenceView();
+
     unsigned int flags, unknown004;
     ChainElement *update, *draw;
     unsigned int unknown010;
@@ -38,6 +42,9 @@ struct EndingSequenceView
 typedef char EndingSequenceSize[(sizeof(EndingSequenceView) == 0x28) ? 1 : -1];
 
 int __stdcall InitializeEndingSequence(EndingSequenceView *self);
+extern EndingSequenceView *g_EndingSequence;
+void *__cdecl CreateEnding();
+void __cdecl DeleteEnding();
 int __fastcall EndingSequenceUpdateCallback(void *context);
 int __fastcall EndingSequenceDrawCallback(void *context);
 extern const char *const g_EndingScriptFilenames[12];

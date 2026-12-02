@@ -2,22 +2,22 @@
 
 ## Current checkpoint
 
-EndingTextPlayerConstructor (0x40F1D0) is complete primary exact: 687 bytes,
-220 instructions and eighteen fields, including three owned loop alignments.
-Early-return VM searches, three real timers and ThreadInf construction recover
-the native layout. Strict proof:
-`.analysis/ending-text-player-constructor-seven-context-strict-20261202.json`.
-Its changed context passes one affected cold replay. See [ending](ENDING_SEQUENCE.md).
-InitializeEndingSequence (0x40EC90,559 bytes) also has complete source; its
-current cold primary contribution is559 bytes/27 fields/seven differences.
-Real resource/log bodies, an early index snapshot, allocation-time argument
-evaluation and the difficulty address escape recover the other sequences.
-Proof: `.analysis/ending-sequence-seven-primary-strict-20261202.json`.
+Ending lifetime now has four new complete primary exact owners: text destructor
+(178 bytes/4 fields), scene destructor (405/36), factory (96/5) and singleton
+delete (27/3). The existing 687-byte/18-field text constructor also remains
+exact in its changed cold family. The scene releases renderer file slots28..31;
+a concrete local removes DeleteEnding's extra ESI copy. Current strict reports
+use `.analysis/UNIT-strict-20261202.json`; the constructor uses
+`.analysis/ending-text-player-constructor-lifetime-strict-20261202.json`.
+Scene cold proof: `.analysis/ending-sequence-lifetime-three-cold-20261202.log`.
+See [ending lifetimes](ENDING_SEQUENCE.md#complete-ending-lifetime-owners).
+
+InitializeEndingSequence (0x40EC90,559 bytes) remains seven bytes different
+with all27 fields replayed after its header-affected cold build:
+`.analysis/ending-sequence-initialize-lifetime-strict-20261202.json`.
 Next: six positioned-VM argument-preparation bytes and one SIB byte at40EDD2.
 The file-member variant leaves five bytes and its own151/153 factory gap.
-No exact credit yet. Full cleanup reviews also identify the next substantial
-owners: 178-byte text destructor at40EA90 and405-byte scene destructor at40EEC0
-(`.analysis/ending-cleanup-review-20261202.txt`, `.analysis/ending-lifetime-review-20261202.txt`).
+See [ending initialization](ENDING_SEQUENCE.md#complete-source-for-the-559-byte-ending-initializer).
 
 DestroyRuntimeGameScene is now a complete cold 1,203-byte primary candidate
 with all 120 fields replayed and only nine differing bytes, at the positioned-
@@ -33,52 +33,11 @@ without disturbing the matched body. The file-member factory remains 151/153;
 its missing ECX preservation and register-save placement are open. Real
 allocator/overlay source and a live returned-ID probe leave that gap unchanged.
 
-ReadPbgResourceByName (0x4421E0, 218 bytes/eleven fields) and
-GetPbgResourceSizeByName (0x4422C0, 202 bytes/ten fields) are complete primary
-exact. The real inline File constructor fixes EH activation order; inline
-cleanup and a common Win32 size operation restore the disk paths. An ordinary-
-COFF ReadWhole caller preserves ECX this/RET4 while the body remains /GL.
-All eighteen actual header consumers pass eight cold contexts in 61 seconds:
-`.analysis/pbg-resource-inline-affected-cold-20261202.log`. Current strict
-reports use `.analysis/UNIT-local-file-inline-strict-20261202.json`.
-See [the resource APIs](PBG_RESOURCE_LOOKUP.md#complete-218-byte-resource-read-and-202-byte-size-apis)
-for complete extents, field meanings and useful failed forms.
-
-OpenPbgLowLevelFile at 0x441D50 is complete primary exact: 238 bytes,
-79 instructions and six fields. Conditional mode scanning retains the native
-post-loop character check. An ordinary-COFF caller preserves the virtual-slot
-ECX this / RET8 boundary while the actual body stays /GL. Direct Ghidra review:
-`.analysis/pbg-lowlevel-open-review-20261202.txt`. Strict proof:
-`.analysis/pbg-low-level-file-open-mode-scan-strict-20261202.json`.
-The two destructors and path resolver also pass: four affected units in three
-cold contexts, 18 seconds, `.analysis/pbg-lowlevel-open-affected-cold-20261202.log`.
-See [Open proof](PBG_LOW_LEVEL_FILE.md#complete-238-byte-open-owner).
-
-The preceding Pbg session/directory owners are also complete primary exact:
-
-| Owner | Address | Bytes / fields |
-| --- | --- | --- |
-| LoadPbgSessionDirectory | 0x441910 | 336 / 10 |
-| ParsePbgDirectoryEntries | 0x441A60 | 363 / 7 |
-| OpenPbgFileSession | 0x4415C0 | 134 / 11 |
-| OpenPbgResFileSession | 0x441650 | 101 / 6 |
-| DestroyPbgResourceSession | 0x4415B0 | 10 / 1 |
-
-Current reports use `.analysis/UNIT-standard-loop-strict-20261202.json`;
-all five pass three affected cold contexts in 30 seconds:
-`.analysis/pbg-entry-parser-affected-cold-20261202.log`.
-The parser's local input cursor, standard string operations, stepwise metadata
-and signed ascending index recover native EH slots/countdown/alignment.
-Its allocator binding follows the pinned default array allocator's transparent
-forwarding to the common CRT allocator. Handler-address evidence and separate
-handler code remain distinct. See [directory](PBG_DIRECTORY_LOADER.md) and
-[session lifetime](PBG_RESOURCE_SESSION.md) for bindings and useful failed forms.
-
-Earlier exact startup owners include the 807-byte camera initializer,
-226-byte resource callback, 174-byte version loader and 47-byte path helper.
-The version marker is th11_0100a.ver; MainRuntime+0x9A0/+0x9A4 hold size/data.
-See [application](RUNTIME_APPLICATION.md) and [camera](RENDER_CAMERA.md).
-Progress totals are generated from canonical ledgers in [PROGRESS](PROGRESS.md).
+Recent resource exact owners and their focused proofs are recorded in
+[Pbg resource lookup](PBG_RESOURCE_LOOKUP.md), [low-level file](PBG_LOW_LEVEL_FILE.md),
+[directory loader](PBG_DIRECTORY_LOADER.md) and [session lifetime](PBG_RESOURCE_SESSION.md).
+Earlier startup work is in [application](RUNTIME_APPLICATION.md) and
+[camera](RENDER_CAMERA.md). Totals come from the canonical ledgers in [PROGRESS](PROGRESS.md).
 
 ## Open gaps and next useful work
 

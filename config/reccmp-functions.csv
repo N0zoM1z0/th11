@@ -1131,3 +1131,7 @@ InitializeRuntimeSessionResources,0x00429560,function
 LoadRuntimeVersionData,0x004294B0,function
 InitializeEndingSequence,0x0040EC90,function
 EndingTextPlayerConstructor,0x0040F1D0,function
+EndingTextPlayerDestructor,0x0040EA90,function
+EndingSequenceDestructor,0x0040EEC0,function
+CreateEnding,0x0040F080,function
+DeleteEnding,0x0040F100,function
