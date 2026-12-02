@@ -4354,3 +4354,26 @@ The complete 636-byte public primary owner and all 16 fields are exact:
 The same real callee restores the first 340 bytes of the 455-byte infinite
 initializer; its remaining zero-register and tail-scheduling gap is separate.
 See [laser initialization](LASER.md#infinite-initialization-and-the-shared-vm-call-context-2026-12-02).
+
+## Infinite laser ownership and scalar helpers close its full Update (2026-12-02)
+
+The infinite laser Update is 920 bytes, including its four-entry dispatch table;
+the initial 903-byte Ghidra body excludes that table. All four table references
+are owned by this function. The full owner and all 36 fields are exact under
+VC9 RTM21022 `/O2 /Ob1 /GL`:
+`.analysis/laser-infinite-update-final-strict-20261202bp.json`.
+
+Real VM interpreter/factory definitions and generic positioned-VM/sound callers
+restore the frame and retain native variable-parameter ABIs. Inline position
+helpers preserve the target state-load schedule and Z operand order. A double
+collision-width temporary avoids an early float spill. For final VM scaling,
+reference parameters and a double ratio let the dirty-bit store precede the
+component store without an extra float round trip. Direct embedded-VM sprite
+reads recover the remaining load schedule and base register. The complete
+source is [LaserInfiniteUpdate.cpp](../src/LaserInfiniteUpdate.cpp).
+
+The wide-beam collision formula divides `(16+width)` by 3, and its graze-value
+array starts 20 bytes beyond the line array. Its four phase durations produce
+intentional growth-to-active-to-fade fallthroughs. Keep these target findings
+when carrying the compiler-context lessons to line Update; its current family
+has not yet adopted them. See [complete infinite lasers](LASER.md#complete-infinite-laser-update-and-draw-2026-12-02).

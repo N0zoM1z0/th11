@@ -562,6 +562,56 @@ Complete target evidence is
 The initial real-callee report is
 `.analysis/laser-infinite-real-vm-20261202ap-full-replay-20261201.json`;
 the final canonical cold report is
-`.analysis/laser-infinite-initialize-checkpoint-20261202ay-full-replay-20261201.json`.
+`.analysis/laser-infinite-initialize-final-20261202br-full-replay-20261201.json`.
 Local controls use `tail-controls-20261202ar` and
 `followup-controls-20261202as`. Keep this initializer as a source frontier.
+
+## Complete infinite-laser Update and Draw (2026-12-02)
+
+The infinite Update owns `0x4272C0..0x427657`: 903 bytes of code, one NOP and
+four absolute dispatch entries at `0x427648..0x427657`. The old 903-byte
+inventory omitted those data. All four apparent external interior references
+come from this owned table; the next eight bytes are padding before Draw.
+The complete 920-byte public primary-TU contribution and all 36 fields are
+exact in `.analysis/laser-infinite-update-final-strict-20261202bp.json`.
+Target reviews are `.analysis/laser-infinite-update-review-20261202ba.txt`,
+`laser-infinite-update-code-full-20261202bc.txt` and
+`laser-infinite-update-native-review-20261202be.json`.
+
+The request velocity is at `+0x0C`, angular velocity at `+0x1C`, length cap at
+`+0x20`, initial length at `+0x24`, target width at `+0x28` and speed at
+`+0x2C`. Four integer durations at `+0x30/+0x34/+0x38/+0x3C` control delay,
+growth, active time and fade. State 3 starts growth on its next update; growth
+completion falls through into state 2, and active completion falls through
+into fade state 5 in the same call. Flag 1 follows actor slot 0's world position
+before adding the scaled request velocity. Collision runs only in states 4/2
+with length strictly above 16. Its origin is length/10 along the beam, its
+length is length*4/5, and wide-beam half-width is `width-(16+width)/3`.
+The graze-value array starts 20 bytes after the line-laser array. Preserve these
+observed differences from line Update.
+
+Real VM interpreter/factory support recovers the native frame and private
+factory interface. Generic factory and sound callers preserve their variable
+parameters; without those callers C2 removes constant arguments. With that
+context, positive growth-completion layout, a double collision-width temporary
+and inline position helpers recover the first 812 bytes. The position helpers
+also prevent an early state load and restore the collision Z addition order.
+
+The final VM scaling helper accepts component/flag/input references, keeps the
+ratio in double precision, marks the scale dirty and writes the float component.
+This avoids premature float-rounding spills and retains both flag updates in
+native order. Read each sprite pointer directly through the embedded VM member;
+a cached VM pointer changes both the first load schedule and the second base
+register. These ordinary source forms close all remaining bytes. Useful control logs are
+`.analysis/laser-infinite-update-real-factory-20261202bi.log`,
+`laser-infinite-update-shape-controls-20261202bl.log`,
+`laser-infinite-update-scale-ref-controls-20261202bn.log` and
+`laser-infinite-update-scale-ratio-controls-20261202bo.log`.
+
+Draw at `0x427660..0x427714` has the same complete 181-byte structure as line
+Draw, with embedded VMs at `+0x648/+0xA7C`. It passes all 12 fields and full
+bytes with the real renderer support:
+`.analysis/laser-infinite-draw-final-strict-20261202bg.json`.
+Its direct Ghidra and independent native reviews use
+`laser-infinite-draw-review-20261202az.txt` and
+`laser-infinite-draw-native-review-20261202be.json`.

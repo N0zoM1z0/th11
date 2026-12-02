@@ -129,16 +129,16 @@ struct LaserLineParams
 struct LaserInfiniteParams
 {
     CameraVector position;
-    unsigned char unknown00c[0x18 - 0xc];
-    float angle, unknown01c, value020, value024, unknown028, value02c;
-    int value030, value034, value038, value03c, spawnSound, unknown044, id;
+    CameraVector velocity;
+    float angle, angularVelocity, lengthCap, initialLength, width, speed;
+    int delayFrames, growFrames, activeFrames, fadeFrames, spawnSound, unknown044, id;
     short spriteType, spriteColor;
     unsigned int flags;
     unsigned char commands[0x1b0];
     LaserInfiniteParams()
     {
         memset(this, 0, sizeof(*this));
-        value02c = 8.0f;
+        speed = 8.0f;
     }
 };
 
@@ -165,6 +165,8 @@ class LaserInfiniteInf : public LaserDataInf
 public:
     LaserInfiniteInf();
     virtual int Initialize(void *request);
+    virtual int Update();
+    virtual int Draw();
     virtual int Unknown10();
 
     LaserInfiniteParams params;
@@ -245,7 +247,7 @@ typedef char LaserLineSize[(sizeof(LaserLineInf) == 0xe8c) ? 1 : -1];
 typedef char LaserLineVms[(offsetof(LaserLineInf, vm) == 0x624) ? 1 : -1];
 typedef char LaserInfiniteSize[(sizeof(LaserInfiniteInf) == 0xeb0) ? 1 : -1];
 typedef char LaserInfiniteParamsSize[(sizeof(LaserInfiniteParams) == 0x204) ? 1 : -1];
-typedef char LaserInfiniteParamsSpeed[(offsetof(LaserInfiniteParams, value02c) == 0x2c) ? 1 : -1];
+typedef char LaserInfiniteParamsSpeed[(offsetof(LaserInfiniteParams, speed) == 0x2c) ? 1 : -1];
 typedef char LaserInfiniteParamsType[(offsetof(LaserInfiniteParams, spriteType) == 0x4c) ? 1 : -1];
 typedef char LaserInfiniteVms[(offsetof(LaserInfiniteInf, vm) == 0x648) ? 1 : -1];
 typedef char LaserInfSize[(sizeof(LaserInf) == 0x47c) ? 1 : -1];

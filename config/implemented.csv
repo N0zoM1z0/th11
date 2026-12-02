@@ -1177,3 +1177,5 @@ CheckLaserPlayerCollision
 BeginLaserIteration
 NextLaserIteration
 LaserInfiniteInf::Initialize
+LaserInfiniteInf::Draw
+LaserInfiniteInf::Update

@@ -1178,3 +1178,5 @@ CheckLaserPlayerCollision,0x00432070,function
 BeginLaserIteration,0x00424910,function
 NextLaserIteration,0x00424920,function
 LaserInfiniteInf::Initialize,0x004270F0,function
+LaserInfiniteInf::Draw,0x00427660,function
+LaserInfiniteInf::Update,0x004272C0,function

@@ -38,10 +38,10 @@ int LaserInfiniteInf::Initialize(void *request)
         (reinterpret_cast<AnimationVmView *>(&vm2)->flags.value & 0xfc7fffffu) | 0x400000u;
 
     if (params.spawnSound >= 0) QueueSecondaryActorSound(params.spawnSound, 0.0f);
-    unknown058 = params.value024;
+    unknown058 = params.initialLength;
     position = params.position;
     unknown05c = 2.0f;
-    speed = params.value02c;
+    speed = params.speed;
     angle = params.angle;
     unknown644 = 0;
     if (params.flags & 4) id = params.id;

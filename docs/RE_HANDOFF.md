@@ -1,8 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. The current checkpoint makes the complete line-laser
-initializer exact and adds full source for infinite initialization. The real VM
-interpreter and visible caller recover the shared aligned-frame gap.
+Reconstruction is active. This checkpoint closes the complete line initializer,
+infinite Update (including its dispatch table) and infinite Draw. The infinite
+initializer remains a narrow source frontier.
 
 ## Resume
 
@@ -20,30 +20,28 @@ from [PROGRESS](PROGRESS.md).
 
 ## Current laser work
 
-Recent complete exact contributions are the shared sprite callback at
-`0x425330` (59 bytes), angular-step slot at `0x425AD0` (248 bytes) and Draw at
-`0x426160` (181 bytes). Final proofs are respectively
-`.analysis/laser-sprite-transform-final-strict-20261202o.json`,
-`.analysis/laser-line-angular-step-final-strict-20261202o.json` and
-`.analysis/laser-line-draw-final-strict-20261202s.json`.
+New complete exact owners are line Initialize at `0x4250B0` (636 bytes/16 fields),
+infinite Update at `0x4272C0` (920 bytes/36 fields) and infinite Draw at
+`0x427660` (181 bytes/12 fields). Their strict proofs are
+`.analysis/laser-line-initialize-final-strict-20261202aw.json`,
+`laser-infinite-update-final-strict-20261202bp.json` and
+`laser-infinite-draw-final-strict-20261202bg.json`.
+The 920-byte Update includes its native alignment byte and four-entry switch
+at `0x427648`; the old 903-byte inventory excluded this owned data.
+All 51 affected exact units pass cold replay in 11 contexts:
+`.analysis/laser-infinite-header-affected-cold-20261202bq.log`.
 
-`BeginLaserIteration` at `0x424910` and `NextLaserIteration` at `0x424920` are
-now exact complete 16-/29-byte owners, each with one global address field.
-Final proofs are `.analysis/laser-iteration-{begin,next}-final-strict-20261202an.json`.
-The positive main block in next recovers its native null-return layout;
-an early null return produces 27 bytes. The cursor header change and new owners
-pass all 48 selected exact functions in nine contexts:
-`.analysis/laser-traversal-header-affected-cold-20261202an.log`.
+Real animation interpreter/factory support and independent generic factory/sound
+callers recover the native frame and private parameter interfaces. Keep the
+interpreter's existing `/Oy- /Ob2 /GL` profile and its primitive normal supports.
+Inline position helpers, double scalar intermediates and direct embedded-VM
+sprite reads close Update's remaining scheduling/rounding differences.
+Details and failed controls are in [LASER](LASER.md#complete-infinite-laser-update-and-draw-2026-12-02).
 
-The line initializer at `0x4250B0` is now a complete exact 636-byte public
-primary-TU owner with all 16 fields replayed. Proof:
-`.analysis/laser-line-initialize-final-strict-20261202aw.json`.
-Its family now includes the real animation interpreter with its existing
-`/Oy- /Ob2 /GL` profile and primitive normal supports. Script/file/VM declaration
-order restores the second-VM saves, explicit positive/fallback assignments avoid
-an extra float spill, and position-before-value assignment recovers stack slot
-`+0x14`. All 49 affected exact owners pass in nine contexts:
-`.analysis/laser-initializers-header-affected-cold-20261202ax.log`.
+Next, try this real call context in line Update before repeating frame probes.
+Its existing frontier context predates the infinite Update findings. Preserve
+infinite collision's denominator 3 and graze-array offset 20; line uses different
+values. The infinite request fields now name the observed velocity and phases.
 
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
@@ -54,8 +52,8 @@ an extra float spill, and position-before-value assignment recovers stack slot
 | Commands `0x425370`, 1,236 bytes | Source 1,220; 27 fields; 1,007 differences | Constant-one sharing, integer temporaries, tail merging and float stores. |
 
 The infinite initializer's current full replay is
-`.analysis/laser-infinite-initialize-checkpoint-20261202ay-full-replay-20261201.json`;
-strict extent rejection is `laser-infinite-initialize-checkpoint-strict-20261202ay.log`.
+`.analysis/laser-infinite-initialize-final-20261202br-full-replay-20261201.json`;
+strict extent rejection is `laser-infinite-initialize-final-strict-20261202br.log`.
 
 The collision and Update contexts were cold-built independently. Current full
 reports are `.analysis/{laser-player-collision,laser-line-update}-checkpoint-20261202af-full-replay-20261201.json`;
@@ -89,8 +87,7 @@ The full ECL caller and same-TU factory/reflection controls did not recover
 spawn's EDI request parameter. Logs are
 `.analysis/laser-spawn-real-ecl-20261202p.log` and
 `.analysis/laser-spawn-same-tu-20261202t.log`; do not repeat those unchanged.
-The infinite initializer has a reviewed complete boundary and full source;
-its Update remains a further substantial target.
+The infinite initializer tail remains open; its Update and Draw are now exact.
 
 ## Other useful frontiers
 
