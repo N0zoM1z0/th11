@@ -21151,3 +21151,42 @@ linkages = [
   { offset = 593, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
 ]
 frontier = true
+
+[units.spawn-secondary-player-drop]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerDrop.cpp"
+inputs = ["src/SecondaryPlayerDrop.hpp"]
+support_sources = ["probes/secondary-player-drop-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp"]
+normal_support_sources = ["probes/laser-clearing-context.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerDrop"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPlayerDropProbe@24"
+functions = ["SpawnSecondaryPlayerDrop"]
+symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z"
+target_address = 0x00424230
+size = 851
+linkages = [
+  { offset = 65, type = "DIR32", target = 0x497f10, symbol = "__real@c3400000" },
+  { offset = 118, type = "DIR32", target = 0x497f00, symbol = "__real@43400000" },
+  { offset = 162, type = "REL32", target = 0x424670, symbol = "?SetPolar@SecondaryDropPolarVector@@QAEXMM@Z" },
+  { offset = 215, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 255, type = "DIR32", target = 0x4a56e8, symbol = "?g_SecondaryPatternPower@@3HA" },
+  { offset = 261, type = "DIR32", target = 0x4a5748, symbol = "?g_SecondaryPatternMaximumPower@@3HA" },
+  { offset = 278, type = "DIR32", target = 0x424578, local = true },
+  { offset = 285, type = "DIR32", target = 0x424570, local = true },
+  { offset = 302, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
+  { offset = 325, type = "REL32", target = 0x455b10, symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z" },
+  { offset = 333, type = "REL32", target = 0x44a1e0, symbol = "?QueueMeshEffectSound@@YGXH@Z" },
+  { offset = 358, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
+  { offset = 379, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
+  { offset = 396, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
+  { offset = 417, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
+  { offset = 430, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
+  { offset = 441, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
+  { offset = 465, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 700, type = "REL32", target = 0x424670, symbol = "?SetPolar@SecondaryDropPolarVector@@QAEXMM@Z" },
+  { offset = 753, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 832, type = "DIR32", target = 0x424351, local = true },
+  { offset = 836, type = "DIR32", target = 0x424358, local = true },
+]
+frontier = true

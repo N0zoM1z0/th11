@@ -56,9 +56,12 @@ Its separate `convert-items-to-drops` frontier now adds the real VM, VM
 factory and emitter publisher TUs to the existing item context. This recovers
 the complete **308-byte** owner, EBX manager, all four independent result
 slots and the native positioned-VM call sequence. All eight fields replay;
-**52 byte positions differ**, confined to the argument setup at four
+**48 byte positions differ**, confined to the argument setup at four
 `SpawnSecondaryPlayerDrop` calls. Native passes position in EAX, kind in ECX
-and manager in EDX; the candidate uses kind/manager/position respectively.
+and manager in EDX; the candidate uses kind/position/manager respectively.
+The ordered-clamp/file-lifetime/history-counter allocator update restores EDX
+manager and saves four differing bytes across these calls. See
+[the allocator finding](SECONDARY_PLAYER_CONTROLLER.md#drop-allocator-ordered-clamps-and-file-lifetime-2026-12-02).
 
 The fields are float 2.2 at 0x498430, float -pi/2 at 0x49842C, four REL32
 calls to 0x424230, the actor-files root at 0x4A8D68 and the positioned file
@@ -66,8 +69,8 @@ member at 0x455B10. Complete extent and incoming-reference review remain
 `item-convert-boundary-2026-11-28`; neither source nor those boundaries changed.
 Canonical artifacts are `build/match-linked/ItemConversion`, separate from
 the accepted item lifetime/draw family. Build and full comparison:
-`.analysis/item-conversion-real-vm-canonical-build-20261201.log` and
-`.analysis/item-conversion-real-vm-canonical-full-replay-20261201.json`.
+`.analysis/item-conversion-final-cold-20261202fi.log` and
+`.analysis/convert-items-to-drops-checkpoint-20261202fi-full-replay-20261201.json`.
 
 Bounded private trials retain this gap with a manager member, a generic
 reset/bind caller, `/EHsc` supports or `/Ob2`. Reversing the allocator's

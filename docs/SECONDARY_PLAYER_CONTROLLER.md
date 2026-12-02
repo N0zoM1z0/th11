@@ -314,6 +314,53 @@ a 56-byte function with two separate cosine/sine calls and thus remains
 non-exact. Its two original callers and complete boundary were checked;
 no inline assembly or patched bytes were introduced.
 
+## Drop allocator ordered clamps and file lifetime (2026-12-02)
+
+The native ordinary-drop clamp preserves NaN. Its lower comparison uses
+`TEST AH,1; JNE` to skip the lower store on unordered input; the upper
+comparison uses `TEST AH,0x41; JP` to skip that store too. Inclusive ordered
+`<= -192` and `>= 192` source checks reproduce those conditions. The former
+negated greater-than guard emitted `TEST AH,5` and wrote the lower bound on
+NaN. Native and historical/current compiler excerpts are retained in
+`.analysis/drop-clamp-codegen-review-20261202fh.txt`. Ghidra's positive
+lower-bound pseudocode loses this distinction.
+
+All three ordinary animation branches capture the file before VM reset,
+matching the native load lifetime. The special branch increments the stored
+history counter before loading its signed value for tier selection; an
+unsigned lvalue increment preserves 32-bit wrapping and the native memory
+increment. These source changes, with the ordinary path first, recover a full
+851-byte primary contribution and all 22 source address fields in the bounded
+allocator context, with 429 differing byte positions after field replay.
+Strict comparison rejects the shifted field inventory. They also restore the
+manager argument to EDX in the clear callers; position/kind allocation remains
+open. The complete line/infinite clear owners now have 13/17 differences,
+and item conversion has 48. No new exact owner is claimed.
+
+The full native review includes 829 code bytes, three alignment bytes, two
+jump-table entries and eleven selector bytes. The independent 22-field owner
+review is `.analysis/drop-allocator-native-owner-20261202fa.json`; direct
+Ghidra evidence is `drop-allocator-full-review-20261202ey.txt` and
+`drop-allocator-decompile-20261202ez.c`. The canonical frontier is
+`spawn-secondary-player-drop`. Useful controls are
+`drop-allocator-file-lifetime-controls-20261202fc.log` and
+`drop-allocator-loop-lifetimes-20261202fd.log`. A bounded `for` search instead
+unrolls and grows to 963 bytes, so it is not adopted.
+
+Final cold builds and strict results are
+`.analysis/{drop-allocator,laser-line-clear,laser-infinite-clear,item-conversion}-final-{cold,strict}-20261202fi.log`
+(the two clear owners share the line build). Full diagnostics are
+`.analysis/{spawn-secondary-player-drop,laser-line-clear,laser-infinite-clear,convert-items-to-drops}-checkpoint-20261202fi-full-replay-20261201.json`.
+All 16 affected existing exact owners pass cold replay in seven contexts:
+`.analysis/drop-allocator-affected-exact-cold-20261202fh.log`.
+
+Double-angle polar code under `/fp:fast` emits 32-byte separate `FCOS`/`FSIN`
+code, rather than the native 30-byte `FSINCOS` body. With either a private or
+normal-caller-preserved receiver interface it does not close the clear-call
+register gap; it is left private. Controls are
+`drop-allocator-polar-preservation-20261202fe.log` and
+`drop-allocator-polar-interface-20261202ff.log`.
+
 ## Complete special-effect initialization/update/draw lifecycle (2026-11-12)
 
 Three additional, previously source-open neighbors now have maintained

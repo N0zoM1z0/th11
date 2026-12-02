@@ -789,16 +789,18 @@ of 32, angle -pi/2 and float speed 0.6. Ordered outside rejection preserves
 unordered-coordinate handling.
 
 The current cold line contribution is 469 bytes with all 16 fields replayed
-and 14 differing bytes, confined to three drop-call setup instructions.
-Native uses EAX position, ECX kind and EDX manager; this context uses EDX
-position, EAX kind and ECX manager. The infinite contribution now covers all
-626 bytes, with 20 fields resolved and 18 differences at the drop-call setup and two
+and 13 differing bytes, confined to three drop-call setup instructions.
+Native uses EAX position, ECX kind and EDX manager; this context uses ECX
+position, EAX kind and EDX manager. The shared allocator source update
+recovers the manager register; its ordered clamps and file/counter lifetimes
+are described in [the allocator finding](SECONDARY_PLAYER_CONTROLLER.md#drop-allocator-ordered-clamps-and-file-lifetime-2026-12-02).
+The infinite contribution now covers all 626 bytes, with 20 fields resolved and 17 differences at the drop-call setup and two
 Y-add operand bytes. The angle constant field is one byte away from its native
 offset, so strict replay rejects the field inventory; keep its target binding.
 Full checkpoint reports are
-`.analysis/laser-{line,infinite}-clear-scalar-20261202et-full-replay-20261201.json`.
-Strict line mismatch: `laser-line-clear-scalar-final-strict-20261202et.json`;
-infinite field-inventory rejection: `laser-infinite-clear-scalar-final-strict-20261202et.log`.
+`.analysis/laser-{line,infinite}-clear-checkpoint-20261202fi-full-replay-20261201.json`.
+Strict line mismatch: `laser-line-clear-final-strict-20261202fi.log`;
+infinite field-inventory rejection: `laser-infinite-clear-final-strict-20261202fi.log`.
 
 A value-returning initial vector sum recovers the native load order; equivalent
 output-reference helpers do not. Double the step by adding each coordinate
@@ -830,3 +832,7 @@ class header. New source/header/probes selected no existing exact consumers:
 selected no exact consumer (`laser-clearing-scalar-affected-exact-20261202et.log`),
 and the known line frontier retains all 469 bytes, 16 replayed fields and
 14 differences in the same cold family.
+
+The allocator update cold-replayed all 16 affected exact owners in seven
+contexts without regression (`drop-allocator-affected-exact-cold-20261202fh.log`).
+Final clear cold build: `laser-line-clear-final-cold-20261202fi.log`.

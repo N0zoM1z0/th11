@@ -1,9 +1,10 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. The latest work adds complete line/infinite slot-5
-clearing source. The line now has the full 469-byte shape with only 14 drop-call
-argument bytes different. Scalar reference accumulation now recovers all
-626 bytes of infinite clearing with 18 differences.
+Reconstruction is active. The latest work corrects the shared drop allocator's
+NaN clamp and native file/counter lifetimes. Its new complete 851-byte frontier
+has 22 resolved fields and 429 differences. Line/infinite clearing now have
+13/17 differences over their full 469/626 bytes; item conversion has 48. All
+16 affected existing exact owners pass related cold replay.
 
 ## Resume
 
@@ -27,9 +28,9 @@ Ghidra's sparse 463-byte count. Both return sampled-point counts, including
 invisible infinite samples; zero-sample exits still set state 1. Protection
 gates and separate 16-/32-unit viewport predicates are in [LASER](LASER.md#complete-slot-5-clearing-source-2026-12-02).
 
-Cold full reports: `.analysis/laser-{line,infinite}-clear-scalar-20261202et-full-replay-20261201.json`.
-Line strict mismatch: `laser-line-clear-scalar-final-strict-20261202et.json`;
-infinite strict field-inventory rejection: `laser-infinite-clear-scalar-final-strict-20261202et.log`.
+Cold full reports: `.analysis/laser-{line,infinite}-clear-checkpoint-20261202fi-full-replay-20261201.json`.
+Line strict mismatch: `laser-line-clear-final-strict-20261202fi.log`;
+infinite strict field-inventory rejection: `laser-infinite-clear-final-strict-20261202fi.log`.
 The new files selected no existing exact consumers. Their member views reuse
 existing layouts without shared-header edits. Value-returning initial sums
 recover the native load order; self-add doubles the step. Keep the polar
@@ -41,8 +42,11 @@ infinite candidate; Y alone retains the old 608-byte layout. Current gap:
 drop-call register setup, its angle constant one byte off the native field
 slot, and two Y-add operand bytes. Do not alter the target field manifest to
 fit that offset. Operand reversals, compound addition and a float Y local do
-not improve it. New source cold replay selected no exact consumer; the line
-frontier remains unchanged. Controls are linked from LASER.
+not improve it. The allocator update restores the manager to EDX; kind and
+position remain swapped. Its full native review, useful failed controls and final replay are
+in [SECONDARY_PLAYER_CONTROLLER](SECONDARY_PLAYER_CONTROLLER.md#drop-allocator-ordered-clamps-and-file-lifetime-2026-12-02).
+Affected exact replay: `.analysis/drop-allocator-affected-exact-cold-20261202fh.log`
+(16 owners, seven contexts). Controls are linked from LASER.
 
 Both radius queries at `0x426FD0`/`0x4284F0` are exact over all 278 bytes and
 three fields each. Proofs: `.analysis/laser-{line,infinite}-bounds-query-final-strict-20261202dv.json`.
@@ -78,8 +82,8 @@ Preserve the infinite collision formula (denominator 3) and graze-array offset 2
 
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
-| Line clear `0x426DF0`, 469 bytes | Source 469; 16 fields; 14 differences | All differences are the three drop-call setup instructions; EAX/ECX/EDX permutation remains. |
-| Infinite clear `0x428270`, 626 bytes | Source 626; 20 fields resolved; 18 differences | Cleanup placement recovered. Drop setup/angle-field position and two Y-add operand bytes remain. |
+| Line clear `0x426DF0`, 469 bytes | Source 469; 16 fields; 13 differences | All differences are the three drop-call setup instructions; EAX/ECX position-kind swap remains. |
+| Infinite clear `0x428270`, 626 bytes | Source 626; 20 fields resolved; 17 differences | Cleanup placement recovered. Drop setup/angle-field position and two Y-add operand bytes remain. |
 | Shared collision `0x432070`, 639 bytes | Source 640; 7 fields; 627 differences in reduced context | Restore the callee alignment boundary after the line caller became exact, then resolve vector slots/FPU order. |
 | Pure overlap `0x4322F0`, 555 bytes | Source 555; 5 fields replayed; 27 differences | Slots agree; differences are rotation offsets 95..127. Resolve early Y load and x87 order; final 152 instructions agree. |
 | Infinite initializer `0x4270F0`, 455 bytes | Source 457; 12 fields; 115 differences | Resolve tail ESI zero sharing and one parameter-pointer/FPU load order; first 340 bytes equal. |

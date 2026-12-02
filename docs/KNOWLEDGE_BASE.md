@@ -4466,3 +4466,18 @@ differences in the first-line, color/index and case-5 register choices. Value-ID
 renderer-member, VM output-reference and wait-input-reference controls each
 retain those metrics; primary `/Ob2` does too. These are bounded failures, so
 the maintained source/profile stays unchanged. [Current strict comparison and controls](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading).
+
+## Ordered item clamps preserve unordered coordinates (2026-12-02)
+
+The original 851-byte drop allocator at `0x424230` keeps NaN X coordinates.
+Its lower `TEST AH,1; JNE` and upper `TEST AH,0x41; JP` skip both stores on
+unordered comparisons. The old negated-greater source instead compiled a
+`TEST AH,5` path that wrote -192. Inclusive ordered `<=` / `>=` conditions
+recover the native comparison sequence. This is a source behavior correction,
+not just a register-selection experiment.
+
+Capturing the animation file before each reset and storing the wrapping
+history increment before reading its signed count also recover native
+address-field occurrences and lifetimes. The complete target includes its
+three-byte alignment, two-entry table and eleven selector bytes.
+[Native/compiler excerpts and bounded controls](SECONDARY_PLAYER_CONTROLLER.md#drop-allocator-ordered-clamps-and-file-lifetime-2026-12-02).
