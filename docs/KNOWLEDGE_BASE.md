@@ -4537,3 +4537,13 @@ lifetimes reproduce the full call sequence in a 139-byte VC9 `/GL` owner;
 native is 141 bytes, with EBX saved at entry and an extra scratch stack word.
 Its 16 fields are resolved, but that register-save layout remains nonexact.
 [Target review and bounded compiler controls](RUNTIME_APPLICATION.md#complete-scene-owner-release-source-2026-12-02).
+
+## A verified viewport body restores caller register knowledge (2026-12-02)
+
+For the VC9 `/GL` rectangle-clearing context, importing `0x428850`'s real
+source exposes its preserved ECX input. The complete support body still
+replays to all 93 native bytes/four fields, and an additional normal caller
+with dynamic extents leaves the result unchanged. This callee knowledge is
+retained even though the complete rectangle owner remains nonexact. The
+nominal kind-first fastcall experiment also confirms that LTCG can choose a
+different private register permutation. [Complete evidence and controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).

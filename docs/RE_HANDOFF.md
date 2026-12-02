@@ -10,7 +10,7 @@ compared in the same cold family. [Details](SECONDARY_HOST_BULLET_EFFECTS.md#com
 Scene-owner release `0x429830` now has complete source in `RuntimeSceneOwners.cpp`:
 139/141 bytes, all 16 fields resolved, 118 differing positions. The call
 sequence agrees; native saves EBX and a scratch word at entry, while source
-shrinks the EBX save/restore around the ending block. Ordinary deletes,
+saves/restores EBX only around the ending block. Ordinary deletes,
 profile/debug controls and actual thread/caller contexts do not close it.
 [Evidence and next compiler question](RUNTIME_APPLICATION.md#complete-scene-owner-release-source-2026-12-02).
 
@@ -36,17 +36,20 @@ from [PROGRESS](PROGRESS.md).
 ## Current laser work
 
 Slot-6 rectangle clearing/splitting at `0x426230` has complete source in
-`LaserRectangleClearing.cpp`. Native: 1,443 bytes/27 fields; source: 1,445
-bytes/27 resolved fields, 1,316 differing positions. The aligned frame is eight
+`LaserRectangleClearing.cpp`. Native: 1,443 bytes/27 fields; source: 1,438
+bytes/27 resolved fields, 1,359 differing positions. The aligned frame is eight
 bytes too large (`354h` versus `34Ch`); guard, scalar slots and FPU lifetimes
 remain. Cold/strict evidence:
-`.analysis/laser-rectangle-clear-output-final-{cold,strict}-20261202gg.log`.
-Keep the real embedded VM constructor and generic drop/VM caller probe. Cache
+`.analysis/laser-rectangle-clear-viewport-final-{cold,strict}-20261202gl.log`.
+Keep the real embedded VM constructor, generic drop/VM caller probe and
+viewport body (its complete 93 bytes/four fields still match). Cache
 the laser manager before fragments and refresh it after child initialization.
 Output-pointer vector helpers remove two temporary gaps; the C2 local endpoint
 moves -864 to -848, while the total emitted frame shrinks only eight bytes.
 Point reuse, returned output pointers and structured postprocessing did not
-close it. Next inspect the remaining scalar groups and protected exit.
+close it. A forced inline global publisher restores the native frame but loses one
+manager field, so it remains private. Kind-first fastcall also fails; do not
+repeat the ABI spelling trial. Next inspect scalar groups and the protected exit.
 [Target review, traces and controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).
 
 The new clear methods at `0x426DF0`/`0x428270` are complete source frontiers in

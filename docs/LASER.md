@@ -872,11 +872,11 @@ The canonical frontier is `laser-line-rectangle-clear`, using the real drop,
 animation, laser and embedded-VM constructor sources. Adding `StageLifecycle.cpp`
 is necessary: leaving that constructor as an anchor adds a nonnative EH frame.
 The final source only assigns the bounds' used XY coordinates. Its full PDB
-contribution is 1,445 bytes with 27 fields resolved and 1,316 differing byte
+contribution is 1,438 bytes with 27 fields resolved and 1,359 differing byte
 positions; strict comparison rejects the extent. Cold build and strict result:
-`.analysis/laser-rectangle-clear-output-final-{cold,strict}-20261202gg.log`.
+`.analysis/laser-rectangle-clear-viewport-final-{cold,strict}-20261202gl.log`.
 Complete diagnostic:
-`.analysis/laser-line-rectangle-clear-output-final-20261202gg-full-replay-20261201.json`.
+`.analysis/laser-line-rectangle-clear-viewport-final-20261202gl-full-replay-20261201.json`.
 No existing exact consumer includes the three new files:
 `.analysis/laser-rectangle-clear-existing-exact-consumers-20261202ft.log`.
 
@@ -930,3 +930,23 @@ request loses the native copy shape; reusing the sampled point or returning
 its output pointer does not improve the copy-preserving form. Keep the 27
 native bindings unchanged. The generic-call and manager-lifetime checkpoint
 remains `.analysis/laser-rectangle-clear-manager-final-cold-20261202gb.log`.
+
+The rectangle context now also includes `SecondaryViewport428850.cpp`. The
+native viewport call preserves ECX, which the following drop setup reuses;
+its former external boundary hid that fact from LTCG. The imported support
+body still matches all 93 native bytes and four fields:
+`.analysis/rectangle-viewport-support-final-20261202gl-full-replay-20261201.json`.
+This verifies the callee observation, without adding a separate linked exact
+owner. An independent normal caller with dynamic extents produces identical
+caller/callee metrics, so only the real body is added. Controls:
+`laser-rectangle-viewport-context-controls-20261202gj.log`. The complete
+rectangle owner is now 1,438 bytes/27 fields with 1,359 differing positions;
+its `354h` frame and drop ABI gap remain. Earlier output-helper evidence above
+belongs to the preceding 1,445-byte context.
+
+A plain inline global factory stays a separate call under this profile.
+With `__forceinline`, the global factory recovers native frame `34Ch` but
+produces 1,416 bytes and loses one manager occurrence. A passed-manager
+publisher and a loop-local drop-flag snapshot retain the previous 1,445-byte
+shape. No publisher-source change is adopted. Evidence:
+`.analysis/laser-rectangle-publisher-{controls-20261202gh,force-controls-20261202gi}.log`.

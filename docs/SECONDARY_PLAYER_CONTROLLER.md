@@ -385,6 +385,14 @@ The native polar helper preserves EDX across the special-drop timer setup;
 the current external boundary cannot express that compiler knowledge. Its
 natural source and private parameter allocation remain useful next targets.
 
+A coherent kind-first `__fastcall` definition and callers do not recover the
+native private registers either. This VC9 `/GL` context assigns kind to EDX,
+manager to EAX and position to ECX, despite the source convention. The full
+allocator is 851 bytes/22 fields/428 differences; clearing becomes 468/625
+bytes with 145/191 differences. The API remains unchanged. Evidence:
+`.analysis/drop-kind-first-fastcall-control-20261202gk.{py,log}`. Fixing the
+nominal convention alone does not establish the required private interface.
+
 ## Complete special-effect initialization/update/draw lifecycle (2026-11-12)
 
 Three additional, previously source-open neighbors now have maintained
