@@ -7,8 +7,12 @@ Independent exported tail callers restore the native eight-byte alignment
 boundaries lost with the combined caller alone. Strict proofs:
 `.analysis/UNIT-final-strict-20261203il.json`; unit names and full target review
 are in [the geometry note](SECONDARY_PAIR_MATH.md#four-complete-aligned-geometry-leaves-2026-12-03).
-New source/header/probe select no existing exact consumers. Apply this concrete
-boundary finding to the older global-reader helpers or laser collision next.
+New source/header/probe select no existing exact consumers. The actual global
+reader's distance/velocity helpers now also match all 52/32 bytes after aligning
+their consumed float-rounding locals; tail callers alone did not fix that
+context. Its sole exact consumer passes a 14-second cold replay, while the
+integer frontier stays 1,188/1,204 bytes with 645 differences.
+[Evidence](SECONDARY_GLOBALS.md). Apply the boundary finding to laser collision next.
 
 The game-state progress setter `0x419790` is also
 exact over all sixteen bytes, with no address fields. Native always publishes

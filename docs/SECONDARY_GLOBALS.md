@@ -33,8 +33,25 @@ The context includes the existing independent random-state argument reader.
 Without it, LTCG specializes both random helpers to the scene global, removes
 receiver setup and changes the float owner's save/restore structure. Restoring
 the real independent input recovers the native ESI convention and the entire
-float owner. The two new motion/distance helper bodies reproduce the observed
-operations and private pointer registers; their own stack frames remain open.
+float owner. The motion/distance helpers also recover their complete native
+32/52-byte bodies in this reader context after giving their float-rounding
+locals eight-byte alignment. Independent tail callers alone leave the older
+20/38-byte bodies unchanged here; the reader family needs no additional probe.
+The float owner remains exact, and the integer diagnostic remains
+1,188 bytes/134 fields/645 differences. These helper bodies cover the same
+native addresses as the [geometry leaves](SECONDARY_PAIR_MATH.md#four-complete-aligned-geometry-leaves-2026-12-03)
+and add no separate exact count.
+
+The changed source's sole existing exact consumer passed a 14-second cold
+replay: `.analysis/secondary-global-aligned-math-affected-cold-20261203in.log`.
+Full helper-field comparisons are
+`.analysis/secondary-global-{distance,velocity}-aligned-math-full-fields-20261203in.json`;
+the float proof is
+`.analysis/secondary-global-float-read-aligned-math-strict-20261203in.json`.
+The complete integer diagnostic and strict extent rejection use
+`secondary-global-int-read-aligned-math-20261203in` and
+`secondary-global-int-read-aligned-math-strict-20261203in` respectively.
+Bounded controls: `.analysis/secondary-global-alignment-context-controls-20261203im.log`.
 
 Evidence from 2026-12-02:
 

@@ -22,14 +22,18 @@ __forceinline int &MasterInteger(unsigned int offset)
 float __stdcall SecondaryMotionAngle(const CameraVector *position)
 {
     const CameraVector *velocity = position + 1;
-    return static_cast<float>(atan2(velocity->y, velocity->x));
+    __declspec(align(8)) float rounded = static_cast<float>(atan2(
+        static_cast<double>(velocity->y), static_cast<double>(velocity->x)));
+    return rounded;
 }
 
 float __stdcall SecondaryPositionDistance(const CameraVector *left, const CameraVector *right)
 {
-    float square = static_cast<float>((left->x - right->x) * (left->x - right->x) +
+    __declspec(align(8)) float square = static_cast<float>(
+        (left->x - right->x) * (left->x - right->x) +
         (left->y - right->y) * (left->y - right->y));
-    return static_cast<float>(sqrt(square));
+    __declspec(align(8)) float rounded = static_cast<float>(sqrt(static_cast<double>(square)));
+    return rounded;
 }
 
 int SecondaryActorManagerView::ReadGlobalInt(int reference)

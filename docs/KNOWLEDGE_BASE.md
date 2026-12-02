@@ -4630,3 +4630,10 @@ absolute value. All three call fields replay and every owner passes cold strict
 acceptance. An additional absolute-function address root is unnecessary.
 This is useful context evidence when a caller change removes another helper's
 alignment guard. [Complete proofs and bounded controls](SECONDARY_PAIR_MATH.md#four-complete-aligned-geometry-leaves-2026-12-03).
+
+The actual global-reader family distinguishes local alignment from caller
+alignment: tail callers alone retain its older 38-byte distance and 20-byte
+velocity-angle bodies. Eight-byte alignment on the consumed float-rounding
+locals restores all 52/32 native bytes without adding a caller. The complete
+1,272-byte float reader stays exact and the integer frontier is unchanged.
+[Reader-context comparisons and cold proof](SECONDARY_GLOBALS.md).
