@@ -1124,3 +1124,4 @@ WinMain
 FlushRuntimeLog
 RuntimeFrameTimingDestructor
 ReleaseRuntimeSession
+InitializeRuntimeSession

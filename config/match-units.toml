@@ -18861,3 +18861,18 @@ target_address = 0x429650
 size = 0x1af
 linkages = [
 ]
+
+[units.initialize-runtime-session]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionInitialization.cpp"
+inputs = []
+support_sources = ["src/ChainRegistration.cpp", "probes/runtime-session-initialize-context.cpp"]
+output_dir = "build/match-linked/RuntimeSessionInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeSessionInitializeProbe@12"
+functions = ["InitializeRuntimeSession"]
+symbol = "?InitializeRuntimeSession@@YAHXZ"
+target_address = 0x004298C0
+size = 738
+linkages = []

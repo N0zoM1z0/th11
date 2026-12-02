@@ -2,6 +2,16 @@
 
 ## Current checkpoint
 
+InitializeRuntimeSession at 0x4298C0 is newly source-present. Its full cold
+primary candidate is 738 bytes with 40 fields and 150 differences, confined
+to nine context-pointer stores before callback fields. Writing context last
+instead caches MainRuntime in EBP and shrinks the owner to 713 bytes. See
+[registration](RUNTIME_APPLICATION.md#complete-session-callback-registration) and
+`.analysis/runtime-session-initialize-primary-20261202-semantic-diff-20261201.txt`.
+Its 226-byte resource initializer at 0x429560 was missing from the inventory;
+explicit Ghidra span review establishes its complete boundary, but no body
+source is claimed.
+
 The frame-timing destructor at 0x419C90 is now complete linked exact:
 95 bytes, eleven fields, strict primary proof
 `.analysis/runtime-frame-timing-primary-strict-20261202.json`.
@@ -67,8 +77,9 @@ compiler/analyzer jobs and the existing conservative resource defaults.
    Preserve the real log call and ordinary-COFF CRT boundary. The 431-byte
    ReleaseRuntimeSession at 0x429650 now has real source connected to the
    application family. Resolve its twelve entry bytes. The 738-byte InitializeRuntimeSession
-   at 0x4298C0 is the next substantial real dependency; an initial private
-   source is `.analysis/runtime-session-initialize-20261202/RuntimeSessionInitialization.cpp`.
+   at 0x4298C0 is now a separate canonical frontier. Recover its nine context
+   store positions while retaining EBP flags3. Then connect its actual caller
+   and resource-initializer dependency; replay only consumers actually changed.
 2. **Basic PresentFrame, 0x446790.** The fresh application-family primary
    owner remains 233/226 bytes, 24 fields and 223 positional differences.
    Dynamic eight-byte stack alignment/EBP restore replace PUSH/POP ECX.

@@ -3586,3 +3586,18 @@ session-release callee also recovers its private EBX receiver. All five exact
 consumers pass their four affected cold contexts. See
 [the application findings](RUNTIME_APPLICATION.md#untyped-allocation-results-preserve-publication-and-null-merging)
 for the complete primary comparison and useful constructor/byte-load controls.
+
+## Callback context-store order changes the session initializer's constant register
+
+For TH11 v1.00a and VC9 RTM `/O2 /Ob1 /GL`, moving a new chain element's
+context assignment before its flag/callback setup restores EBP as the constant
+three in the complete session initializer. The candidate grows from 713 bytes
+and 32 fields to the native 738 bytes and 40 fields. Nine context stores still
+precede the native positions, leaving 150 byte differences. Direct expansion,
+a receiver specialized from the singleton, bitfields, SetCallback and EHsc
+retain the shorter code when context is assigned last. This narrows the problem
+to retaining the native constant allocation while moving those stores later.
+The first registration also exposes a missed 226-byte resource-initializer
+callback at 0x429560, now fully reviewed but unimplemented. See
+[session registration](RUNTIME_APPLICATION.md#complete-session-callback-registration)
+for complete comparisons, explicit Ghidra span review and failed controls.

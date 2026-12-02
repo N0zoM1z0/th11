@@ -188,3 +188,43 @@ The private flattened chain-owner constructor moves both flag masks ahead of
 the first head's clears and changes second-head addressing; keep the existing
 member constructors. Controls: `.analysis/runtime-main-allocation-trials-20261202.log`
 and `.analysis/runtime-main-owner-trials-20261202.log`.
+
+## Complete session callback registration
+
+InitializeRuntimeSession at 0x4298C0..0x429BA1 owns 738 bytes and 224
+instructions. Its sole entry call is WinMain; there are no foreign interior
+references or owned tables. It sets current scene to -2, next scene to zero
+and clears the field at +0x560. The update element uses priority one and
+InitializeRuntimeSessionResources as its initialization callback; a nonzero
+registration result exits immediately. Eight draw callbacks follow, with
+priorities 1, 11, 13, 35, 37, 46, 47 and 68. Their registration results are
+ignored. Every allocated element retains the observed constructor, low flag
+bits set to three, callback fields and MainRuntime context.
+
+The cold primary candidate now has the complete native 738-byte extent and
+all 40 address fields. Its 150 differing bytes belong to nine reordered
+context stores: the candidate writes context before callback fields, while
+the target writes it after them. All other instructions agree. Moving the
+context assignment to the beginning retains EBP for flags three; placing it
+last instead caches MainRuntime in EBP, giving 713 bytes and 32 fields.
+Explicitly unfolding registrations, passing a logical runtime receiver,
+passing context through the helper, using SetCallback/bitfields and adding
+EHsc do not restore both requirements together. Keep the natural helper and
+the complete frontier; no exact credit is assigned.
+
+The update initializer at 0x429560 is a missed 226-byte function, independently
+reviewed through direct Ghidra `review_span` without changing the database.
+The only incoming reference is the initializer address stored at 0x429924.
+It resets speed/color and clock/RNG state, starts RuntimeSoundReadThread,
+invokes the frame-timing factory, initializes the renderer buffer and text,
+and constructs three 0x434-byte VMs. Calls at 0x429561 and 0x42957D remain
+unimplemented setup dependencies. The callback's full body remains source-open.
+
+Evidence: `.analysis/runtime-session-initialize-review-20261202.txt`,
+`.analysis/runtime-session-initialize-independent-20261202.txt`,
+`.analysis/runtime-session-resources-span-20261202.txt`,
+`.analysis/runtime-session-initialize-primary-cold-20261202.log` and
+`.analysis/runtime-session-initialize-primary-20261202-full-replay-20261201.json`.
+Private compiler controls use `.analysis/runtime-session-initialize-{trials,last-trials,order-trials,context-position}-20261202.log`
+and `.analysis/runtime-session-initialize-self-20261202-full-replay-20261201.json`.
+This new isolated frontier changes no existing exact unit's compilation inputs.
