@@ -144,13 +144,14 @@ The radial callback is now **primary exact: 800 bytes, 34 fields and zero
 differences**, including both switch tables. Strict proof authenticates the
 complete public primary-TU PDB contribution and every code/data field:
 `.analysis/secondary-host-bullet-radial-exact-strict-20261202.json`.
-The seven-support family cold-replays in13 seconds:
-`.analysis/secondary-host-bullet-radial-exact-cold-20261202.log`.
-The angular callback remains **1,216/1,220 bytes**, 60 resolved diagnostic
-fields and1,078 differences in that cold artifact:
-`.analysis/secondary-host-bullet-angular-radial-exact-cold-20261202-full-replay-20261201.json`.
-Its canonical unit retains the complete native extent and reviewed native
-field/table bindings; strict comparison rejects its contribution size.
+The current seven-support family cold-replays the radial and event3 owners in
+16 seconds: `.analysis/secondary-host-bullet-angular-vm-affected-cold-20261202.log`.
+The radial strict report for this changed source is
+`.analysis/secondary-host-bullet-radial-angular-vm-strict-20261202.json`.
+The angular callback now has a complete **1,220-byte** primary contribution.
+All **60 fields**, including every switch-table field, pass strict replay;
+**sixteen byte differences** remain solely in stack-slot displacements:
+`.analysis/secondary-host-bullet-angular-complete-strict-20261202.json`.
 
 The initial context only called positional sound with constant24, letting
 LTCG specialize away its integer argument. Including the existing dynamic
@@ -164,8 +165,45 @@ load and VM-argument scheduling, closing the owner. Evidence:
 `.analysis/secondary-host-bullet-radial-vector-20261202.log` and
 `.analysis/secondary-host-bullet-radial-close-20261202.log`.
 Naming a double radius adds an unwanted aligned frame; keeping its expression
-in the comparison preserves the radial prologue. The angular frontier next
-needs its aligned frame, classification stores, temporary slots and scheduling.
+in the comparison preserves the radial prologue.
+
+The angular source's explicit double `fabs` expression restores the native
+aligned0x10 frame. Capturing the unsigned subtype and retaining classification
+in an unsigned integer, narrowed for its stores and zero tests, recovers the
+native classification instructions. Early collision-size snapshots fix both
+flag/VM preparation blocks. Assigning type28 before subtype0 recovers the
+native zero/type registers. The remaining difference is a three-way stack-slot
+permutation: at the loop's ESP, native scalar/host/count slots are14/18/1C;
+source slots are1C/14/18. Ordinary while/do loops, signedness/long counters,
+named or output-pointer magnitude helpers, scalar value classes and predicate
+wrappers leave this gap. Private controls:
+`.analysis/secondary-host-bullet-angular-word-20261202.log`,
+`.analysis/secondary-host-bullet-angular-layout-20261202.log`,
+`.analysis/secondary-host-bullet-angular-final-shape-20261202.log` and
+`.analysis/secondary-host-bullet-angular-stack-20261202.log`.
+
+## Adjacent VM event callbacks
+
+Two callbacks omitted by the original inventory now have reviewed complete
+source in the conversion TU. `QueueSecondaryBulletFieldVmEvent3` at
+4189B0..4189C4 is **primary exact: 21 bytes, one field, zero differences**.
+It writes event3 to the global VM and returns0. Its five instructions, callback
+cell4A3D88, eleven following CC bytes and lack of interior entries/tables agree
+between direct Ghidra and independent PE review. Strict proof:
+`.analysis/secondary-host-bullet-vm-event3-strict-20261202.json`.
+
+`ExecuteSecondaryBulletFieldVmEvent2` at418CF0..418D10 owns33 bytes and eight
+instructions, with callback cell4A3D90 and fifteen following CC bytes. It writes
+event2, reloads the global pointer, executes the VM and returns0. The complete
+cold source is **26/33 bytes**, two resolved diagnostic fields and25 differences:
+`.analysis/secondary-host-bullet-vm-event2-final-cold-20261202-full-replay-20261201.json`.
+VC9 reuses the VM pointer across the event store; direct, reference, pointer
+and existing actor-view forms all retain this gap. The canonical unit keeps
+the full33-byte owner and three native fields.
+
+Boundary evidence: `.analysis/secondary-host-bullet-vm-stop-review-20261202.txt`,
+`.analysis/secondary-host-bullet-conversion-next-owner-20261202.txt` and
+`.analysis/secondary-host-bullet-vm-native-review-20261202.json`.
 
 ## Exact 227-byte bullet relay callback
 

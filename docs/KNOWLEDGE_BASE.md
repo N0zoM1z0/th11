@@ -4004,3 +4004,22 @@ ordinary expression commutation leaves the796-byte body unchanged. Full proof,
 source and private controls are recorded in
 [host conversion](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).
 The angular callback benefits from the same dynamic producer but remains open.
+
+## Complete angular conversion differs only in three stack-slot roles
+
+For TH11 v1.00a / VC9 RTM /GL, the full1,220-byte angular callback at418D20 now
+passes all60 strict fields, including all four switch tables, and differs in
+only16 stack-displacement bytes. Explicit double fabs restores the aligned0x10
+frame. An unsigned subtype snapshot and unsigned integer classification,
+narrowed for its stores/tests, restore native classification. Early collision
+snapshots and type28-before-subtype0 assignment restore the flag and argument
+register sequences.
+
+At loop ESP, native scalar/host/count slots are14/18/1C; current slots are
+1C/14/18. While/do spelling, counter types and named/output/value/predicate
+magnitude controls do not change this permutation. Preserve this source while
+resolving temporary allocation. The800-byte radial callback remains exact in
+its changed16-second cold family. The adjacent21-byte event3 setter is also
+exact; the33-byte event2/execute callback remains26 bytes because its second
+VM pointer load is eliminated. Full current proofs and boundary reviews are in
+[host bullet effects](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).

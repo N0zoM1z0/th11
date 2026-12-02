@@ -4,9 +4,10 @@
 
 UpdateSecondaryBulletRadialConversion at4189D0 is primary exact: **800 bytes**,
 including both five-entry switch tables,34 fields and zero differences.
-Its new seven-support family cold-replays in13 seconds:
-`.analysis/secondary-host-bullet-radial-exact-cold-20261202.log`;
-strict proof: `.analysis/secondary-host-bullet-radial-exact-strict-20261202.json`.
+It remains exact after the angular source and two missed callbacks are added.
+The affected family cold-replays in16 seconds:
+`.analysis/secondary-host-bullet-angular-vm-affected-cold-20261202.log`;
+strict proof: `.analysis/secondary-host-bullet-radial-angular-vm-strict-20261202.json`.
 The existing dynamic sound probe prevents LTCG's constant24 specialization and
 restores native registers. A float distance helper and early size snapshot
 close the remaining product/flag/VM-argument scheduling.
@@ -22,14 +23,19 @@ The beam remains875/921 bytes,30 fields/717 differences after this change:
 The host record/scale view fixes load scheduling; a bullet Z/state/type tail
 view restores the second pointer and counter initialization order.
 
-The complete angular conversion owner at418D20 includes four five-entry tables
-omitted by Ghidra's initial1,139-byte body. Current cold contribution is
-1,216/1,220 bytes,60 diagnostic fields and1,078 differences:
-`.analysis/secondary-host-bullet-angular-radial-exact-cold-20261202-full-replay-20261201.json`.
-Private double-abs/combined-classification controls reach1,220 bytes but remain
-nonexact. Next: frame alignment, classification stores, temporary slots and
-flag/argument scheduling. The conversion uses double(1.6f); ordered outside
-rejection preserves the native unordered conversion path.
+The complete angular owner at418D20 is now **1,220 bytes**, including four
+five-entry tables omitted by Ghidra's initial1,139-byte body. All60 fields pass
+strict replay; only16 stack-displacement bytes differ:
+`.analysis/secondary-host-bullet-angular-complete-strict-20261202.json`.
+Native scalar/host/count slots at loop ESP are14/18/1C; source slots are1C/14/18.
+Frame, classification, flags, argument registers and all tables otherwise agree.
+Loop/count variants and magnitude value/reference/output/predicate controls
+leave this permutation. Preserve the unsigned subtype/integer classification,
+explicit double fabs, collision snapshots and type28-before-subtype0 stores.
+The21-byte event3 callback at4189B0 is also primary exact:
+`.analysis/secondary-host-bullet-vm-event3-strict-20261202.json`.
+The33-byte event2/execute callback at418CF0 remains26/33 bytes because its VM
+pointer reload is eliminated. These two missed owners are now in the ledgers.
 [Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).
 
 UpdateSecondaryBulletReversalField at418290 is primary exact: complete

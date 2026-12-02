@@ -19902,3 +19902,38 @@ linkages = [
   { offset = 179, type = "REL32", symbol = "?EmitSecondaryHostRecord@@YGHPAUSecondaryHostRecord@@@Z", target = 0x0040A1F0 },
   { offset = 187, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletInf@@A", target = 0x004A8D68 },
 ]
+
+[units.secondary-host-bullet-vm-event3]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostBulletConversion.cpp"
+inputs = ["src/SecondaryHostBulletConversion.hpp"]
+support_sources = ["probes/secondary-host-bullet-conversion-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryWrappedAngle.cpp", "probes/secondary-positional-sound-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostBulletConversion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryBulletConversionProbe@0"
+functions = ["QueueSecondaryBulletFieldVmEvent3"]
+symbol = "?QueueSecondaryBulletFieldVmEvent3@@YIHPAUSecondaryActorStateView@@@Z"
+target_address = 0x004189B0
+size = 21
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryBulletFieldVm@@3PAUAnimationVmView@@A", target = 0x004C343C },
+]
+
+[units.secondary-host-bullet-vm-event2]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostBulletConversion.cpp"
+inputs = ["src/SecondaryHostBulletConversion.hpp"]
+support_sources = ["probes/secondary-host-bullet-conversion-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryWrappedAngle.cpp", "probes/secondary-positional-sound-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostBulletConversion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryBulletConversionProbe@0"
+functions = ["ExecuteSecondaryBulletFieldVmEvent2"]
+symbol = "?ExecuteSecondaryBulletFieldVmEvent2@@YIHPAUSecondaryActorStateView@@@Z"
+target_address = 0x00418CF0
+size = 33
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryBulletFieldVm@@3PAUAnimationVmView@@A", target = 0x004C343C },
+  { offset = 20, type = "DIR32", symbol = "?g_SecondaryBulletFieldVm@@3PAUAnimationVmView@@A", target = 0x004C343C },
+  { offset = 26, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
+]
+frontier = true
