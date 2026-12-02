@@ -1128,3 +1128,5 @@ InitializeRuntimeSession
 InitializeRuntimeCameras
 InitializeRuntimeSessionResources
 LoadRuntimeVersionData
+InitializeEndingSequence
+EndingTextPlayerConstructor

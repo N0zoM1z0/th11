@@ -3775,3 +3775,21 @@ ID producer and ordinary overlay caller do not close the factory's missing ECX
 save/restore and its early register-save placement. See
 [scene cleanup](RUNTIME_GAME_CLEANUP.md#current-compiler-and-source-requirements)
 for complete cold proof, focused controls and affected player replay.
+
+## Early-return VM lookup recovers the complete ending text constructor
+
+For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /EHsc /GL`, returning immediately from
+each matching renderer list recovers the full 687-byte EndingTextPlayer
+constructor. An accumulated nullable result with a guarded second search
+produced 727 bytes instead. A separate wrapper clears a missing ID. Three
+calls remain inline and recover the target registers and owned alignments.
+The last one-byte mismatch was a real field error: the native flag write is
+at VM+408, not +404.
+
+Three actual StageTimer members and ThreadInf construction before memset
+recover the native initialization and EH layout. The ThreadInf support TU
+uses `/Ob2`; other inputs remain `/Ob1`. A real ending initializer supplies
+the stack-this/script RET8 call. Cold primary proof covers all 687 bytes and
+eighteen fields, including the owner-qualified EH address. See
+[ending construction](ENDING_SEQUENCE.md) for layout, full target evidence,
+strict report and the separate 559-byte initializer frontier.

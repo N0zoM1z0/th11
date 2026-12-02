@@ -1129,3 +1129,5 @@ InitializeRuntimeSession,0x004298C0,function
 InitializeRuntimeCameras,0x0042AAE0,function
 InitializeRuntimeSessionResources,0x00429560,function
 LoadRuntimeVersionData,0x004294B0,function
+InitializeEndingSequence,0x0040EC90,function
+EndingTextPlayerConstructor,0x0040F1D0,function

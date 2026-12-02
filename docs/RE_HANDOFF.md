@@ -2,6 +2,17 @@
 
 ## Current checkpoint
 
+EndingTextPlayerConstructor (0x40F1D0) is complete primary exact: 687 bytes,
+220 instructions and eighteen fields, including three owned loop alignments.
+Early-return VM searches, three real timers and ThreadInf construction recover
+the native layout. Strict proof:
+`.analysis/ending-text-player-constructor-strict-20261202.json`; one new cold
+family, no existing exact consumers changed. See [ending](ENDING_SEQUENCE.md).
+InitializeEndingSequence (0x40EC90,559 bytes) also has complete source; its
+current cold support contribution is562 bytes/27 fields/299 differences.
+Next: include the real resource/log bodies and resolve the positioned-VM
+contract, then compare its complete primary contribution. No exact credit yet.
+
 DestroyRuntimeGameScene is now a complete cold 1,203-byte primary candidate
 with all 120 fields replayed and only nine differing bytes, at the positioned-
 VM call/result setup (0x41FF35..0x41FF51). Its first 294 and final 881 bytes agree. The
