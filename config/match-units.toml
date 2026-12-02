@@ -19937,3 +19937,51 @@ linkages = [
   { offset = 26, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
 ]
 frontier = true
+
+[units.secondary-marked-host-damage]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostMarkedActions.cpp"
+inputs = ["src/SecondaryHostMarkedActions.hpp"]
+support_sources = ["probes/secondary-host-marked-actions-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostMarkedActions"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMarkedHostDamageProbe@0"
+functions = ["DamageSecondaryMarkedHosts"]
+symbol = "?DamageSecondaryMarkedHosts@@YIHPAUSecondaryActorStateView@@@Z"
+target_address = 0x00418170
+size = 132
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]
+
+[units.secondary-marked-host-activation]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostMarkedActions.cpp"
+inputs = ["src/SecondaryHostMarkedActions.hpp"]
+support_sources = ["probes/secondary-host-marked-actions-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostMarkedActions"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMarkedHostDamageProbe@0"
+functions = ["ActivateSecondaryMarkedHosts"]
+symbol = "?ActivateSecondaryMarkedHosts@@YIHPAUSecondaryActorStateView@@@Z"
+target_address = 0x00418200
+size = 54
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]
+
+[units.secondary-marked-host-release]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostMarkedActions.cpp"
+inputs = ["src/SecondaryHostMarkedActions.hpp"]
+support_sources = ["probes/secondary-host-marked-actions-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostMarkedActions"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMarkedHostDamageProbe@0"
+functions = ["ReleaseSecondaryMarkedHosts"]
+symbol = "?ReleaseSecondaryMarkedHosts@@YIHPAUSecondaryActorStateView@@@Z"
+target_address = 0x00418240
+size = 67
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]

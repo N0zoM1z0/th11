@@ -242,3 +242,38 @@ Their strict reports are `.analysis/secondary-host-bullet-relay-field-strict-202
 and `.analysis/secondary-host-bullet-reversal-relay-strict-20261202.json`.
 The beam remains875 bytes/30 fields/717 differences in that same cold artifact:
 `.analysis/secondary-host-bullet-beam-relay-family-cold-20261202-full-replay-20261201.json`.
+
+## Exact marked-host master-list actions
+
+Three callbacks omitted by the initial inventory now pass complete cold strict
+comparison in one new context:
+
+| Callback | Native owner | Bytes | Fields |
+| --- | --- | ---: | ---: |
+| DamageSecondaryMarkedHosts | 418170..4181F3 | 132 | 1 |
+| ActivateSecondaryMarkedHosts | 418200..418235 | 54 | 1 |
+| ReleaseSecondaryMarkedHosts | 418240..418282 | 67 | 1 |
+
+Each returns0 and traverses `g_SecondaryMaster->first` at4A8D7C/+68, caching
+`node->next` before modifying the actor state. Only states marked0x400 are
+changed. Damage subtracts99999 with 32-bit wrapping. When counter flag1 is set,
+it also preserves the scaled-counter formula with baseline and signed division
+by7. Activation writes1 to parameter+128. Release replaces flag0x400 with0x100.
+The natural source reuses the existing physical host/node/counter layouts in
+[SecondaryHostMarkedActions.cpp](../src/SecondaryHostMarkedActions.cpp).
+
+Independent PE decoding agrees with all43/16/19 Ghidra instructions and every
+branch. The release owner includes its four-byte loop alignment at41824C.
+Callback cells are4A3D6C/70/74; twelve/ten/thirteen following CC bytes separate
+the owners. Ghidra's combined span has two interior references, both to the
+reviewed starts of the second and third callbacks. Individual owners have no
+foreign interior entry or table. Evidence:
+`.analysis/secondary-host-marked-actions-span-20261202.txt` and
+`.analysis/secondary-marked-host-native-review-20261202.json`.
+
+The one-support family cold build is recorded in
+`.analysis/secondary-marked-host-first-cold-20261202.log`.
+Strict reports are `.analysis/secondary-marked-host-{damage,activation,release}-strict-20261202.json`.
+All three complete public primary-TU PDB contributions and their sole DIR32
+binding to the master global have zero differences. Existing exact contexts
+have unchanged inputs.

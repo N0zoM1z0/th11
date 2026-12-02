@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+Three missed master-list callbacks are primary exact: marked-host damage at
+418170/132 bytes, activation at418200/54 and release at418240/67. Each has one
+DIR32 field; all complete owners pass one cold context. The release body owns
+four loop-alignment bytes. Reports:
+`.analysis/secondary-marked-host-{damage,activation,release}-strict-20261202.json`;
+build: `.analysis/secondary-marked-host-first-cold-20261202.log`.
+[Details](SECONDARY_HOST_BULLET_EFFECTS.md#exact-marked-host-master-list-actions).
+
 UpdateSecondaryBulletRadialConversion at4189D0 is primary exact: **800 bytes**,
 including both five-entry switch tables,34 fields and zero differences.
 It remains exact after the angular source and two missed callbacks are added.

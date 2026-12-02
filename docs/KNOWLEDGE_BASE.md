@@ -4023,3 +4023,19 @@ its changed16-second cold family. The adjacent21-byte event3 setter is also
 exact; the33-byte event2/execute callback remains26 bytes because its second
 VM pointer load is eliminated. Full current proofs and boundary reviews are in
 [host bullet effects](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).
+
+## Three marked-host actions occupy the apparent circular-field gap
+
+For TH11 v1.00a / VC9 RTM /GL, the interval after the284-byte owner at418050
+contains three distinct callbacks:418170/132,418200/54 and418240/67. They share
+the master list and host marker0x400, respectively applying wrapped99999 damage,
+writing1 to parameter+128 and replacing0x400 with0x100. The damage path preserves
+the scaled-counter baseline formula and signed division by7. Callback cells
+4A3D6C/70/74 and the separating CC bytes establish their individual extents;
+the67-byte body owns four loop-alignment bytes. All three natural sources pass
+complete cold strict replay with one DIR32 each. See
+[marked-host actions](SECONDARY_HOST_BULLET_EFFECTS.md#exact-marked-host-master-list-actions).
+
+The1,220-byte angular frontier's remaining16 stack-displacement bytes are also
+unchanged by typed parameter-pointer/reference views, including entry-hoisted
+forms. Evidence: `.analysis/secondary-host-bullet-angular-parameter-views-20261202.log`.
