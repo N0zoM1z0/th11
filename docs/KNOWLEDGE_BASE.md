@@ -4452,6 +4452,9 @@ The second input is an integer despite Ghidra's float hypothesis.
 Under VC9 RTM `/O2 /Ob1 /GL`, a value-returning initial vector sum and coordinate
 self-add recover the native frame, temporary copies and loop alignment. The
 line's complete 469-byte contribution replays all 16 fields, leaving only 14
-bytes at the drop allocator's register setup. The infinite candidate is 608
-bytes with 20 fields and 165 differences. Keep the six-byte alignment LEA in
-the line extent. [Target reviews, complete comparisons and useful failed controls](LASER.md#complete-slot-5-clearing-source-2026-12-02).
+bytes at the drop allocator's register setup. Scalar reference accumulation
+for all three point coordinates restores the infinite cleanup blocks after its epilogues: the candidate now has all 626
+bytes, 20 resolved fields and 18 differences. A Y-only helper does not recover
+that layout. Its remaining differences cover drop-call setup and two Y-add
+operand bytes; the angle constant field remains one byte off its native slot.
+Keep the six-byte alignment LEA in the line extent. [Target reviews, complete comparisons and useful failed controls](LASER.md#complete-slot-5-clearing-source-2026-12-02).

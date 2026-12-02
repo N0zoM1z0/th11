@@ -2,7 +2,8 @@
 
 Reconstruction is active. The latest work adds complete line/infinite slot-5
 clearing source. The line now has the full 469-byte shape with only 14 drop-call
-argument bytes different; infinite clearing remains 608/626 bytes.
+argument bytes different. Scalar reference accumulation now recovers all
+626 bytes of infinite clearing with 18 differences.
 
 ## Resume
 
@@ -26,18 +27,22 @@ Ghidra's sparse 463-byte count. Both return sampled-point counts, including
 invisible infinite samples; zero-sample exits still set state 1. Protection
 gates and separate 16-/32-unit viewport predicates are in [LASER](LASER.md#complete-slot-5-clearing-source-2026-12-02).
 
-Cold full reports: `.analysis/laser-{line,infinite}-clear-checkpoint-20261202en-full-replay-20261201.json`.
-Line strict mismatch: `laser-line-clear-checkpoint-strict-20261202eo.json`;
-infinite strict extent rejection: `laser-infinite-clear-checkpoint-strict-20261202eo.log`.
+Cold full reports: `.analysis/laser-{line,infinite}-clear-scalar-20261202et-full-replay-20261201.json`.
+Line strict mismatch: `laser-line-clear-scalar-final-strict-20261202et.json`;
+infinite strict field-inventory rejection: `laser-infinite-clear-scalar-final-strict-20261202et.log`.
 The new files selected no existing exact consumers. Their member views reuse
 existing layouts without shared-header edits. Value-returning initial sums
-recover the native load order; self-add doubles the step. Keep the polar callee as the reviewed
-external boundary until its source matches. Including its current implementation
+recover the native load order; self-add doubles the step. Keep the polar
+callee as the reviewed external boundary until its source matches. Including its current implementation
 adds a stack manager at the drop call. The remaining allocator register mapping
 is also the item-conversion gap; read [ITEM](ITEM.md) before repeating its trials.
-Infinite `for/continue` and shared-advance trials both retain 608 bytes/165
-differences (`laser-infinite-clear-loop-controls-20261202ep.log`); inspect live
-floating values at the calls rather than repeating those loop rewrites.
+All three point coordinates must use the scalar reference add in the current
+infinite candidate; Y alone retains the old 608-byte layout. Current gap:
+drop-call register setup, its angle constant one byte off the native field
+slot, and two Y-add operand bytes. Do not alter the target field manifest to
+fit that offset. Operand reversals, compound addition and a float Y local do
+not improve it. New source cold replay selected no exact consumer; the line
+frontier remains unchanged. Controls are linked from LASER.
 
 Both radius queries at `0x426FD0`/`0x4284F0` are exact over all 278 bytes and
 three fields each. Proofs: `.analysis/laser-{line,infinite}-bounds-query-final-strict-20261202dv.json`.
@@ -67,14 +72,14 @@ Earlier laser initializer, Update/Draw and traversal proofs are linked from
 [LASER](LASER.md). The last shared-header checkpoint is
 `.analysis/laser-infinite-header-affected-cold-20261202bq.log` (51 selected owners).
 
-Next, resolve clearing's drop allocator register mapping and infinite cleanup
-placement, or the pure overlap sibling's early relative-Y load. Preserve the
-infinite collision formula (denominator 3) and graze-array offset 20.
+Next, resolve clearing's shared drop allocator register mapping and the
+infinite Y-add operand order, or the pure overlap sibling's early Y load.
+Preserve the infinite collision formula (denominator 3) and graze-array offset 20.
 
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
 | Line clear `0x426DF0`, 469 bytes | Source 469; 16 fields; 14 differences | All differences are the three drop-call setup instructions; EAX/ECX/EDX permutation remains. |
-| Infinite clear `0x428270`, 626 bytes | Source 608; 20 fields; 165 differences | Drop ABI, cleanup-block placement and Y-add operand order. |
+| Infinite clear `0x428270`, 626 bytes | Source 626; 20 fields resolved; 18 differences | Cleanup placement recovered. Drop setup/angle-field position and two Y-add operand bytes remain. |
 | Shared collision `0x432070`, 639 bytes | Source 640; 7 fields; 627 differences in reduced context | Restore the callee alignment boundary after the line caller became exact, then resolve vector slots/FPU order. |
 | Pure overlap `0x4322F0`, 555 bytes | Source 555; 5 fields replayed; 27 differences | Slots agree; differences are rotation offsets 95..127. Resolve early Y load and x87 order; final 152 instructions agree. |
 | Infinite initializer `0x4270F0`, 455 bytes | Source 457; 12 fields; 115 differences | Resolve tail ESI zero sharing and one parameter-pointer/FPU load order; first 340 bytes equal. |

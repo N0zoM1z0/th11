@@ -11,6 +11,9 @@ struct LaserClearPolarVector
 
 namespace
 {
+inline void AddClearCoordinate(float &point, const float &step)
+{ point = step + point; }
+
 inline CameraVector SumClearPosition(const CameraVector &left, const CameraVector &right)
 {
     CameraVector result = {left.x + right.x, left.y + right.y, left.z + right.z};
@@ -89,7 +92,9 @@ int LaserInfiniteClearView::ClearBeam(int generateDrops, int respectProtection)
                     SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &point,
                         8, 0xffffffff, -1.5707964f, 0.6f);
             }
-            AddClearPosition(&point, point, step);
+            AddClearCoordinate(point.x, step.x);
+            AddClearCoordinate(point.y, step.y);
+            AddClearCoordinate(point.z, step.z);
             distance = distance + 16.0;
         } while (distance + 8.0 < unknown058);
     }

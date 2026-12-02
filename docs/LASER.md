@@ -791,12 +791,14 @@ unordered-coordinate handling.
 The current cold line contribution is 469 bytes with all 16 fields replayed
 and 14 differing bytes, confined to three drop-call setup instructions.
 Native uses EAX position, ECX kind and EDX manager; this context uses EDX
-position, EAX kind and ECX manager. The infinite contribution is 608/626 bytes,
-20 fields and 165 differences, adding branch/cleanup placement and one Y-add
-operand order. Full checkpoint reports are
-`.analysis/laser-{line,infinite}-clear-checkpoint-20261202en-full-replay-20261201.json`.
-Strict line mismatch: `laser-line-clear-checkpoint-strict-20261202eo.json`;
-infinite extent rejection: `laser-infinite-clear-checkpoint-strict-20261202eo.log`.
+position, EAX kind and ECX manager. The infinite contribution now covers all
+626 bytes, with 20 fields resolved and 18 differences at the drop-call setup and two
+Y-add operand bytes. The angle constant field is one byte away from its native
+offset, so strict replay rejects the field inventory; keep its target binding.
+Full checkpoint reports are
+`.analysis/laser-{line,infinite}-clear-scalar-20261202et-full-replay-20261201.json`.
+Strict line mismatch: `laser-line-clear-scalar-final-strict-20261202et.json`;
+infinite field-inventory rejection: `laser-infinite-clear-scalar-final-strict-20261202et.log`.
 
 A value-returning initial vector sum recovers the native load order; equivalent
 output-reference helpers do not. Double the step by adding each coordinate
@@ -811,12 +813,20 @@ remain relevant: [ITEM](ITEM.md). Controls are `laser-clearing-step-controls-202
 `laser-clearing-initial-position-20261202el.log` and
 `laser-clearing-drop-contexts-20261202em.log`.
 
-A plain `for` loop with early `continue` and a do/while with a shared advance
-label both retain the infinite candidate at 608 bytes, 20 fields and 165
-differences. Those rewrites do not resolve cleanup placement. Inspect the
-live floating values around the calls and the Y-add operands instead. Control:
-`laser-infinite-clear-loop-controls-20261202ep.log`.
+Before scalar reference accumulation, a `for/continue` loop and a do/while
+with a shared advance label both retained 608 bytes and 165 differences
+(`laser-infinite-clear-loop-controls-20261202ep.log`). Passing all three point
+coordinates through a scalar reference add restores the native cleanup blocks
+after the epilogues and the full 626-byte contribution. Passing only Y does
+not recover that layout. Reversing operands, compound addition, a float Y
+local and a double sum leave 18 differences. Double locals/increments add
+alignment and lose the native frame. Controls: `laser-clearing-live-coordinate-controls-20261202eq.log`,
+`laser-clearing-y-order-controls-20261202er.log` and
+`laser-clearing-coordinate-precision-20261202es.log`.
 
 Member views inherit the existing laser layouts without changing the shared
 class header. New source/header/probes selected no existing exact consumers:
-`laser-clearing-existing-exact-consumers-20261202en.log`.
+`laser-clearing-existing-exact-consumers-20261202en.log`. The scalar update
+selected no exact consumer (`laser-clearing-scalar-affected-exact-20261202et.log`),
+and the known line frontier retains all 469 bytes, 16 replayed fields and
+14 differences in the same cold family.
