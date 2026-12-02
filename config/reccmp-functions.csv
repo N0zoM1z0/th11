@@ -1194,3 +1194,4 @@ SecondaryPointGeometryView::DistanceTo,0x00419700,function
 SecondaryPointGeometryView::Angle,0x00419750,function
 SecondaryMotionGeometryView::VelocityAngle,0x00419770,function
 SecondaryFloatAbsolute,0x004199E0,function
+DrawRuntimeFrameRate,0x00419EA0,function

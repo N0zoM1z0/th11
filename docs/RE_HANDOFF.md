@@ -1,5 +1,14 @@
 # TH11 reconstruction handoff — 2026-12-03
 
+The frame-rate display `419EA0` is newly exact over all 168 bytes/ten fields.
+Natural source retains the double `fps+0.05` formatting argument and the
+double-30/float-40 color thresholds. The new isolated source selects no prior
+exact consumers. Cold strict proof:
+`.analysis/runtime-frame-rate-final-strict-20261203iy.json`.
+Next reconstruct the already reviewed timing-chain registration `419C30`/86
+bytes and factory `419CF0`/90, including the registered adapter at `419F50`.
+[Full review and evidence](RUNTIME_PRESENT.md#complete-frame-rate-display-2026-12-03).
+
 Reconstruction is active. Four geometry leaves are newly exact: distance
 `419700`/52 bytes, point angle `419750`/31, velocity angle `419770`/32 and
 absolute `4199E0`/26. All three fields and all 141 bytes pass one cold family.

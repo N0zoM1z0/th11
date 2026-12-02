@@ -1193,3 +1193,4 @@ SecondaryPointGeometryView::DistanceTo
 SecondaryPointGeometryView::Angle
 SecondaryMotionGeometryView::VelocityAngle
 SecondaryFloatAbsolute
+DrawRuntimeFrameRate

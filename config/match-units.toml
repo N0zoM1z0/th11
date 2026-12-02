@@ -21444,3 +21444,28 @@ target_address = 0x4199e0
 size = 26
 linkages = [
 ]
+
+[units.draw-runtime-frame-rate]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrameRate.cpp"
+inputs = ["src/RuntimeFrameRate.hpp"]
+support_sources = ["probes/runtime-frame-rate-context.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp"]
+output_dir = "build/match-linked/RuntimeFrameRate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeFrameRateProbe@24"
+functions = ["DrawRuntimeFrameRate"]
+symbol = "?DrawRuntimeFrameRate@@YGHPBURuntimeFrameRateView@@@Z"
+target_address = 0x419ea0
+size = 168
+linkages = [
+  { offset = 5, type = "DIR32", target = 0x4c3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x558 },
+  { offset = 18, type = "DIR32", target = 0x4a8d58, symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A" },
+  { offset = 37, type = "DIR32", target = 0x498110, symbol = "__real@403e000000000000" },
+  { offset = 57, type = "DIR32", target = 0x4981a0, symbol = "__real@42200000" },
+  { offset = 82, type = "DIR32", target = 0x49819c, symbol = "__real@44130000" },
+  { offset = 96, type = "DIR32", target = 0x498198, symbol = "__real@43eb0000" },
+  { offset = 122, type = "DIR32", target = 0x498190, symbol = "?g_RuntimeFrameRateFormatBias@@3NB" },
+  { offset = 130, type = "DIR32", target = 0x4940e4, symbol = "??_C@_08BOAAIGCD@?$CF2?41ffps?$AA@" },
+  { offset = 135, type = "REL32", target = 0x401600, symbol = "?AsciiManagerPrintSmall@@YAXPAUAsciiManagerView@@PBMPBDZZ" },
+  { offset = 141, type = "DIR32", target = 0x4a8d58, symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A" },
+]

@@ -4648,3 +4648,15 @@ that transition leaves its convention unchanged. The rotation also retains the
 sibling's early relative-Y load. Both existing exact laser Update consumers
 remain exact after related cold replay.
 [Complete diagnostic and next gaps](LASER.md#restored-collision-boundary-and-shared-vector-lifetimes-2026-12-03).
+
+## The timing display keeps a double formatting bias (2026-12-03)
+
+TH11 `419EA0` displays the float FPS member at `34` using `%2.1ffps` and a
+double `+0.05` bias. Its first color threshold is double 30, while the second
+is float 40; unordered values select white. Natural C++ with those precisions,
+the actual ASCII formatting body and an independent forwarding boundary
+matches all 168 bytes and ten fields after cold VC9 RTM `/GL` compilation.
+The singleton must be reloaded before restoring white after the formatter.
+The adjacent timing factory allocates `8C` bytes and its registration installs
+the display adapter at priority 59; their complete source remains next work.
+[Complete target review and exact proof](RUNTIME_PRESENT.md#complete-frame-rate-display-2026-12-03).

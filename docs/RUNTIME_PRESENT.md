@@ -40,3 +40,42 @@ fields. Evidence is in `.analysis/runtime-present-review-20261130.txt`,
 `.analysis/runtime-frame-timing-review-20261130.txt`,
 `.analysis/runtime-present-extents-20261130.txt` and
 `.analysis/runtime-present-cold-20261130.log`.
+
+## Complete frame-rate display (2026-12-03)
+
+`DrawRuntimeFrameRate` at `419EA0..419F47` is now exact over all 168 bytes
+and ten address fields under pinned VC9 RTM `/GL`. The complete owner has
+44 instructions, six local branches and one plain return. Its registered
+adapter at `419F50` bridges ECX to the private EAX receiver; Ghidra's initial
+no-argument prototype misses that input. There are no tables or foreign
+interior entries, and eight following CC bytes separate the adapter.
+
+The display is suppressed in runtime mode 15 or without the ASCII manager.
+It samples float FPS at timing offset `34`, chooses `FF5050FF` below double
+30, `FFA0A0FF` below float 40 and white otherwise, then prints at `(588,470,0)`
+through the existing small ASCII formatter. The format is `%2.1ffps`, with
+the double argument `fps + 0.05`. Unordered FPS falls through to white.
+After printing it reloads the manager and restores white, then returns 1.
+The bias is a named read-only view of `498190`; the spell-state owner uses a
+distinct `0.05` pool entry at `4982F8`. Binding both through the same compiler
+literal name would conflate those two native storage locations.
+The isolated source uses the existing physical runtime and ASCII layouts;
+its timing view describes only the prefix consumed here.
+
+The small context includes the real formatting/append bodies, an independent
+formatting input and a forwarding tail boundary. The first natural candidate
+already matches the complete instruction stream. No existing exact unit
+consumes the new source/header/probe, so no other cold family was needed.
+Direct full Ghidra review:
+`.analysis/runtime-timing-neighbors-review-20261203iu.txt`.
+Independent instruction, branch, field, constant and format inventory:
+`.analysis/runtime-frame-rate-native-review-20261203ix.json`.
+Cold build: `.analysis/runtime-frame-rate-final-cold-20261203iy.log`.
+Strict proof: `.analysis/runtime-frame-rate-final-strict-20261203iy.json`.
+
+The same Ghidra review also covers the complete 86-byte chain registration at
+`419C30` and 90-byte timing factory at `419CF0`. Registration installs the draw
+adapter at priority 59 and stores the chain at owner `0C`; the factory allocates
+`8C` bytes, zeroes them, sets flag 2 and publishes the singleton before
+registration. Those two bodies and the adapter are useful next reconstruction
+targets. Their source and exact comparisons remain open.
