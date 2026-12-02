@@ -20752,3 +20752,30 @@ linkages = [
   { offset = 628, type = "REL32", target = 0x44a1e0, symbol = "?QueueMeshEffectSound@@YGXH@Z" },
 ]
 frontier = true
+
+[units.laser-line-draw]
+artifact_kind = "linked-pe"
+source = "src/LaserLineDraw.cpp"
+inputs = []
+support_sources = ["probes/laser-line-draw-context.cpp", "src/AnimationVmRendererOwner.cpp"]
+output_dir = "build/match-linked/LaserLineDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
+entry = "LaserLineDrawProbe@4"
+functions = ["LaserLineInf::Draw"]
+symbol = "?Draw@LaserLineInf@@UAEHXZ"
+target_address = 0x00426160
+size = 181
+linkages = [
+  { offset = 9, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+  { offset = 24, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
+  { offset = 39, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 60, type = "DIR32", target = 0x497f90, symbol = "__real@3fc90fdb" },
+  { offset = 75, type = "REL32", target = 0x458e30, symbol = "?AddAngles@@YGMMM@Z" },
+  { offset = 81, type = "DIR32", target = 0x4c3268, symbol = "?g_RenderBatch@@3PAURenderBatchView@@A" },
+  { offset = 98, type = "REL32", target = 0x451ef0, symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z" },
+  { offset = 119, type = "DIR32", target = 0x4c3268, symbol = "?g_RenderBatch@@3PAURenderBatchView@@A" },
+  { offset = 125, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+  { offset = 137, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
+  { offset = 152, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 172, type = "REL32", target = 0x451ef0, symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z" },
+]

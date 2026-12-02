@@ -29,6 +29,13 @@ Two complete public primary-TU contributions are newly exact:
   angular-step owner uses the real timer/sound bodies to recover their ESI
   interfaces. Proof: `.analysis/laser-line-angular-step-final-strict-20261202o.json`.
 
+The latest checkpoint also makes `LaserLineInf::Draw` at `0x426160` exact:
+181 bytes and all 12 fields pass `.analysis/laser-line-draw-first-strict-20261202s.json`.
+Its real renderer-owner body needs an independent dynamic renderer caller;
+otherwise LTCG removes the two native ECX renderer loads and emits 169 bytes.
+The draw and all 45 earlier exact header consumers pass
+`.analysis/laser-draw-header-affected-cold-20261202s.log` (46 units, eight contexts).
+
 Both new owners and all 43 earlier exact `Laser.hpp` consumers pass the final
 scoped cold replay: `.analysis/laser-pattern-header-affected-cold-20261202o.log`
 (45 units in seven contexts). No full-cohort replay was run.
@@ -54,6 +61,12 @@ private; their failures are recorded there. The real embedded-VM constructor
 removes the spawn's extra EH frame but leaves its parameter gap. No laser C2
 trace has been run; existing read-only recipes are under `.analysis/compiler-vc9/`.
 The actual line update at `0x425CC0` and infinite initializer are further work.
+Adding the complete real ECL instruction caller did not change spawn's RET8
+interface. Putting factory and reflection in one TU, in either definition order,
+also leaves reflection at 641 bytes/19 fields/459 differences. Controls are in
+`.analysis/laser-spawn-real-ecl-20261202p.log` and
+`.analysis/laser-spawn-same-tu-20261202t.log`. Next inspect callee parameter
+optimization rather than repeating these caller/partition controls.
 
 ## Recent accepted work
 

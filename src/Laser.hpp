@@ -144,6 +144,7 @@ public:
     LaserLineInf();
     virtual void Unknown00();
     virtual int Initialize(void *request);
+    virtual int Draw();
     virtual int Unknown10();
     virtual void Unknown2c();
     virtual void Unknown34();

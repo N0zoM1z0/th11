@@ -327,6 +327,44 @@ interior entry. Evidence: `.analysis/laser-line-pattern-review-20261202l.txt`,
 Strict complete-size rejection is recorded in
 `.analysis/laser-line-reflection-final-strict-20261202o.log`.
 
+## Complete line draw and the renderer input (2026-12-02)
+
+`LaserLineInf::Draw` at `0x426160..0x426214` is a complete 181-byte slot 3
+owner: 45 instructions, one conditional branch, one return and 12 address
+fields. Direct Ghidra and independent PE review find no tables or foreign
+interior entry; eleven following CC bytes precede the next slot body.
+
+It stores VM position as `(x + 32.0 + 192.0, y + 16.0, z)`. The first VM
+receives `AddAngles(angle, float(pi/2))` and flag 4 before drawing by mode.
+The second VM receives the same position and draws only when laser field
+`+0x64` compares equal to zero. Either signed zero draws; unordered skips.
+
+The complete source and real renderer-owner support reproduce all bytes and
+12 fields. A generic renderer caller is necessary: with only the laser caller,
+LTCG specializes the renderer to `g_RenderBatch` and removes both native ECX
+loads, producing 169 bytes. The independent caller restores the 181-byte owner
+without changing the member declaration.
+
+Evidence: `.analysis/laser-line-draw-review-20261202q.txt`,
+`.analysis/laser-line-draw-native-review-20261202q.json`,
+`.analysis/laser-line-draw-generic-renderer-cold-20261202s.log` and
+`.analysis/laser-line-draw-first-strict-20261202s.json`.
+The final cold replay passes the draw and all 45 earlier exact header consumers:
+`.analysis/laser-draw-header-affected-cold-20261202s.log` (46 units, eight contexts).
+
+Adding the complete existing ECL instruction processor to the private reflection
+family does not recover spawn's EDI request parameter. The source spawn remains
+175 bytes with RET8 and reflection remains 641 bytes. The diagnostic cannot
+resolve two merged pi-constant labels in that larger context, so no full-field
+claim is made for it. This rules out that caller addition as the immediate fix;
+next inspect the callee's parameter optimization. Retained build and log:
+`build/probe-ltcg/LaserRealEcl-20261202p` and
+`.analysis/laser-spawn-real-ecl-20261202p.log`.
+Compiling the real factory and reflection in one TU, with either definition
+order, also retains the 641-byte reflection contribution, all 19 resolved fields
+and 459 differences. Simple TU co-location is therefore insufficient.
+Controls: `.analysis/laser-spawn-same-tu-20261202t.log`.
+
 ## Next
 
 Resolve the initializer's frame and member-access choices, then review the

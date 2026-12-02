@@ -32,6 +32,23 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## An independent renderer caller restores the laser draw interface (2026-12-02)
+
+The 181-byte line draw at `0x426160` needs both its real renderer-owner body
+and a caller with a dynamic renderer. With only the laser's global renderer,
+VC9 RTM `/O2 /Ob1 /GL` specializes that input away and emits 169 bytes. A
+generic caller restores both native ECX loads and complete 181-byte/12-field
+equality. The second VM draws on ordered equality to zero, including either
+signed zero; NaN skips. See [line draw](LASER.md#complete-line-draw-and-the-renderer-input-2026-12-02).
+
+The separate spawn gap survives adding the complete real ECL instruction
+processor: its request remains on the stack and the source callee retains
+RET8. Inspect callee parameter optimization next; another generic/local request
+caller has not helped.
+Putting factory and reflection into one TU in either definition order also
+retains the same 641-byte/19-field/459-difference reflection result. These
+bounded controls leave source signatures unchanged; see the topic note for logs.
+
 ## Laser initialization uses two different VM binding paths (2026-12-02)
 
 The complete 636-byte line initializer installs the sprite callback and owner

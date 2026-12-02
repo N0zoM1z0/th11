@@ -536,7 +536,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00425AD0,unknown,Laser,indeterminate,unknown,laser-line-pattern-origin-20261202l
 0x00425BD0,authored_game,Laser,authored,high,laser-rtti-origin-2026-11-28
 0x00425CC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00426160,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00426160,unknown,Laser,indeterminate,unknown,laser-line-draw-origin-20261202q
 0x00426220,authored_game,Laser,authored,high,laser-rtti-origin-2026-11-28
 0x00426230,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004267E0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
