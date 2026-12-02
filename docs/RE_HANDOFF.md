@@ -28,18 +28,19 @@ from [PROGRESS](PROGRESS.md).
 
 ## Current laser work
 
-Slot-6 rectangle clearing/splitting at `0x426230` now has complete source in
-`LaserRectangleClearing.cpp`. Native: 1,443 bytes/27 fields; current source:
-1,459 bytes/27 resolved fields, 1,318 differences. The aligned frame is 16
-bytes too large (`35Ch` versus `34Ch`), then guard/zero-register and vector
-slots differ. Cold/strict evidence:
-`.analysis/laser-rectangle-clear-manager-final-{cold,strict}-20261202gb.log`.
-The three new files select no existing exact consumer. Keep the real embedded
-VM constructor to avoid a nonnative EH frame. The generic callee probe preserves the drop
-manager argument; cache the laser manager before fragments and refresh it after
-child initialization. C2 identifies two aggregate-return regions with eight
-extra bytes each; next replace the implicit vector-return temporaries. [Algorithm, ordered NaN gates
-and failed controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).
+Slot-6 rectangle clearing/splitting at `0x426230` has complete source in
+`LaserRectangleClearing.cpp`. Native: 1,443 bytes/27 fields; source: 1,445
+bytes/27 resolved fields, 1,316 differing positions. The aligned frame is eight
+bytes too large (`354h` versus `34Ch`); guard, scalar slots and FPU lifetimes
+remain. Cold/strict evidence:
+`.analysis/laser-rectangle-clear-output-final-{cold,strict}-20261202gg.log`.
+Keep the real embedded VM constructor and generic drop/VM caller probe. Cache
+the laser manager before fragments and refresh it after child initialization.
+Output-pointer vector helpers remove two temporary gaps; the C2 local endpoint
+moves -864 to -848, while the total emitted frame shrinks only eight bytes.
+Point reuse, returned output pointers and structured postprocessing did not
+close it. Next inspect the remaining scalar groups and protected exit.
+[Target review, traces and controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).
 
 The new clear methods at `0x426DF0`/`0x428270` are complete source frontiers in
 `LaserClearing.cpp`. Line includes its six-byte loop-alignment LEA; do not use

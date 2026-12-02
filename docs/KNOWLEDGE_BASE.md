@@ -4515,3 +4515,14 @@ other missing occurrence, giving all 27 reviewed fields. Full byte equality
 is still open. A read-only C2 trace locates the 16-byte frame excess in two
 aggregate temporary regions; ordinary and debugger links have identical text.
 [Source lifetime evidence, trace and failed controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).
+
+## Explicit vector outputs narrow the rectangle frame (2026-12-02)
+
+For the TH11 `0x426230` VC9 `/GL` owner, by-value vector results create two
+12-byte temporary groups with eight-byte allocation gaps. Output-pointer
+sum/scale helpers and named copy vectors remove those gaps: the observed C2
+local endpoint moves from -864 to -848. The emitted frame shrinks by eight
+bytes to `354h`, leaving eight above native. All 27 fields remain resolved in
+the complete 1,445-byte candidate; byte equality is still open. Direct child
+outputs lose copy instructions, while point reuse and returned pointers do
+not improve the copy-preserving form. [Trace, cold proof and controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).

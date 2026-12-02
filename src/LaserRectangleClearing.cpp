@@ -13,16 +13,21 @@ struct LaserClearPolarVector
 
 namespace
 {
-inline CameraVector RectangleSum(const CameraVector &left, const CameraVector &right)
+inline CameraVector *RectangleSum(CameraVector *out,
+    const CameraVector &left, const CameraVector &right)
 {
-    CameraVector result = {left.x + right.x, left.y + right.y, left.z + right.z};
-    return result;
+    out->x = left.x + right.x;
+    out->y = left.y + right.y;
+    out->z = left.z + right.z;
+    return out;
 }
 
-inline CameraVector RectangleScale(const CameraVector &value, float scale)
+inline CameraVector *RectangleScale(CameraVector *out, const CameraVector &value, float scale)
 {
-    CameraVector result = {value.x * scale, value.y * scale, value.z * scale};
-    return result;
+    out->x = value.x * scale;
+    out->y = value.y * scale;
+    out->z = value.z * scale;
+    return out;
 }
 
 inline void RectangleAdd(CameraVector &value, const CameraVector &offset)
@@ -52,7 +57,9 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
     CameraVector step;
     step.z = 0.0f;
     reinterpret_cast<LaserClearPolarVector *>(&step)->SetPolar(angle, 8.0f);
-    CameraVector point = RectangleSum(position, step);
+    CameraVector initial;
+    RectangleSum(&initial, position, step);
+    CameraVector point = initial;
     point.z = 0.0f;
     step.x = step.x + step.x;
     step.y = step.y + step.y;
@@ -90,7 +97,8 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
     if (cursor)
     {
         float leading = static_cast<float>(cursor);
-        CameraVector offset = RectangleScale(step, leading);
+        CameraVector offset;
+        RectangleScale(&offset, step, leading);
         RectangleAdd(position, offset);
         float length = static_cast<float>(unknown058 - leading * 16.0);
         unknown058 = length;
@@ -131,8 +139,11 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
         request.value014 = runLength;
         if (runLength > 24.0f)
         {
-            CameraVector offset = RectangleScale(step, static_cast<float>(first));
-            request.position = RectangleSum(origin, offset);
+            CameraVector offset;
+            RectangleScale(&offset, step, static_cast<float>(first));
+            CameraVector result;
+            RectangleSum(&result, origin, offset);
+            request.position = result;
             if (manager->count < 0x100)
             {
                 ++manager->nextId;

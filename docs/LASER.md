@@ -872,15 +872,15 @@ The canonical frontier is `laser-line-rectangle-clear`, using the real drop,
 animation, laser and embedded-VM constructor sources. Adding `StageLifecycle.cpp`
 is necessary: leaving that constructor as an anchor adds a nonnative EH frame.
 The final source only assigns the bounds' used XY coordinates. Its full PDB
-contribution is 1,459 bytes with 27 fields resolved and 1,318 differing byte
+contribution is 1,445 bytes with 27 fields resolved and 1,316 differing byte
 positions; strict comparison rejects the extent. Cold build and strict result:
-`.analysis/laser-rectangle-clear-manager-final-{cold,strict}-20261202gb.log`.
+`.analysis/laser-rectangle-clear-output-final-{cold,strict}-20261202gg.log`.
 Complete diagnostic:
-`.analysis/laser-line-rectangle-clear-manager-final-20261202gb-full-replay-20261201.json`.
+`.analysis/laser-line-rectangle-clear-output-final-20261202gg-full-replay-20261201.json`.
 No existing exact consumer includes the three new files:
 `.analysis/laser-rectangle-clear-existing-exact-consumers-20261202ft.log`.
 
-The first codegen gap is the aligned frame: source `SUB ESP,35Ch`, native
+The first codegen gap is the aligned frame: source `SUB ESP,354h`, native
 `34Ch`, followed by different guard/zero-register allocation and temporary
 slots. Initial aggregate bounds gave 1,429 bytes; moving the sample counter
 before the guard gave 1,448, and combining that with XY-only bounds gave
@@ -912,3 +912,21 @@ complete-field context. Moving it inside the sampling gate does not improve
 it; two-component bounds retain gaps. Controls:
 `laser-rectangle-manager-lifetime-controls-20261202fz.log` and
 `laser-rectangle-loop-scope-controls-20261202ga.log`.
+
+Replacing every by-value sum/scale result with an output-pointer helper removes
+the two 8-byte temporary gaps. Named initial/result vectors retain the native
+integer copies into the sampled point and child request. C2's packed-local
+endpoint moves from -864 to -848; the emitted frame drops by eight bytes to
+`354h`, still eight above native `34Ch`. The complete cold owner is 1,445 bytes,
+not a two-byte mismatch claim: 1,316 positions still differ after field replay.
+The remaining scalar groups, guard placement and FPU lifetimes need work.
+
+Read-only before/after trace:
+`.analysis/compiler-vc9/laser-rectangle-stacktrace-stack-20261202ge.txt`.
+Debugger and normal links agree over all 11,574 text bytes. Vector controls:
+`laser-rectangle-vector-output-controls-20261202gd.log` and
+`laser-rectangle-output-reuse-controls-20261202gf.log`. Direct output to the child
+request loses the native copy shape; reusing the sampled point or returning
+its output pointer does not improve the copy-preserving form. Keep the 27
+native bindings unchanged. The generic-call and manager-lifetime checkpoint
+remains `.analysis/laser-rectangle-clear-manager-final-cold-20261202gb.log`.
