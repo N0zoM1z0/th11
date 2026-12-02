@@ -146,6 +146,8 @@ public:
     virtual int Initialize(void *request);
     virtual int Unknown10();
     virtual void Unknown2c();
+    virtual void Unknown34();
+    virtual void Unknown40();
 
     LaserLineParams params;
     StageEmbeddedVm vm;

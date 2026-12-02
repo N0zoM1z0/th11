@@ -1,7 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
 Reconstruction is active. The current checkpoint adds complete line-laser
-initialization source and an exact shared sprite callback. No compiler, Ghidra
+initialization/pattern source, an exact shared sprite callback and an exact
+angular-step owner. No compiler, Ghidra
 or debugger job is active at this checkpoint.
 
 ## Start here
@@ -18,54 +19,41 @@ affinity, nice 10 and the 768 MiB Java heap default. Cold-replay changed exact u
 and actual shared-input consumers only. Documentation edits need diff review.
 Commit with `gpt-6.1-sol: ` and push. Counts come from [PROGRESS](PROGRESS.md).
 
-## Current work: line-laser initialization and commands
+## Current work: line-laser initialization and patterns
 
-`TransformLaserSprite` at `0x425330` is now canonical exact: the complete
-59-byte public primary-TU contribution and both `g_BulletTypes + 4` address
-fields pass `.analysis/laser-sprite-transform-strict-20261202i.json`.
+Two complete public primary-TU contributions are newly exact:
 
-`LaserLineInf::Initialize` at `0x4250B0` now has complete source and a reviewed
-636-byte extent. Its current contribution is 600 bytes, with 15 resolved fields
-and 591 full-owner differences. Remaining gaps include aligned frame/saved
-pointers, member addressing, flag-store merging and float selection. Preserve
-the distinct VM binders and spawn/command sound fields. See
+- `TransformLaserSprite`, `0x425330`, 59 bytes and two table fields; checkpoint
+  `11eddcf`. Final proof: `.analysis/laser-sprite-transform-final-strict-20261202o.json`.
+- `LaserLineInf::Unknown34`, `0x425AD0`, 248 bytes and four fields. This slot 13
+  angular-step owner uses the real timer/sound bodies to recover their ESI
+  interfaces. Proof: `.analysis/laser-line-angular-step-final-strict-20261202o.json`.
+
+Both new owners and all 43 earlier exact `Laser.hpp` consumers pass the final
+scoped cold replay: `.analysis/laser-pattern-header-affected-cold-20261202o.log`
+(45 units in seven contexts). No full-cohort replay was run.
+
+| Complete source frontier | Current gap | Next useful action |
+| --- | --- | --- |
+| Line initializer `0x4250B0`, 636 bytes | Source 618; 15 resolved fields; 587 differences | Trace aligned-frame/saved-pointer and float-selection choices. Direct embedded-VM members now preserve separate flag stores. |
+| Reflection slot 16 `0x425850`, 639 bytes | Source 641; 19 resolved fields; 459 differences | Recover spawn's EDI request/stack-kind interface through the real caller. The source callee still uses two stack arguments. |
+| Command slot 0 `0x425370`, 1,236 bytes | Source 1,220; 27 resolved fields; 1,007 differences | Constant-one sharing, temporary registers, tail merging and float stores. |
+
+For the first two rows, complete final diagnostics are
+`.analysis/laser-line-{initialize,reflection}-final-20261202o-full-replay-20261201.json`;
+strict extent rejections are `.analysis/laser-line-{initialize,reflection}-final-strict-20261202o.log`.
+The command proof remains at `.analysis/laser-line-commands-checkpoint-20261202g-full-replay-20261201.json`.
+
+Preserve the two distinct VM binders and spawn/command sound fields. Command
+speed tag `0x100` accepts zero; tags `0x10/0x20/0x40` require `>-999.0`, with
+NaN fallback. Reflection tests are strict and independent after an inclusive
+outer field test. Source, controls and target evidence are in
 [LASER](LASER.md#line-initialization-and-shared-sprite-callback-2026-12-02).
-
-- New family: `laser-line-initialize` / `laser-sprite-transform`,
-  `src/LaserLineInitialization.cpp`.
-- Cold proof of the callback and all 43 existing exact `Laser.hpp` consumers:
-  `.analysis/laser-initialization-header-affected-cold-20261202i.log`
-  (44/44 in six contexts).
-- Initializer diagnostic: `.analysis/laser-line-initialize-full-replay-20261201.json`;
-  strict extent rejection: `.analysis/laser-line-initialize-strict-20261202i.log`.
-- Next test the initializer's frame and pointer choices or review the complete
-  line update at `0x425850`. A double zero arm adds a double constant and does
-  not recover the native float selection.
-
-`LaserLineInf::Unknown00` at `0x425370` has complete source in
-`src/LaserLineCommands.cpp` and canonical frontier `laser-line-commands`.
-The reviewed owner is 1,236 bytes: 1,197 code, three alignment, five jump cells
-and 16 selector bytes. Current source is 1,220 bytes; all 27 source fields resolve
-diagnostically, with 1,007 complete-owner byte differences. It is not exact.
-
-Preserve the ordered speed predicates: tag `0x100` accepts zero; tags `0x10/0x20/0x40` use
-`>-999.0` with NaN fallback. The command-tag reference restores the direct ECX
-prefix. Remaining differences concern constant-one sharing, integer temporary
-registers, tail merging and selected float stores. Next inspect these compiler
-choices or the related initialization/update bodies; avoid repeating the failed
-spelling/type controls listed in [LASER](LASER.md#complete-line-command-processor-2026-12-02).
-
-Latest private controls changed no maintained source: signed tag and first-flag
-bitfield did not help; a signed counter view made the body larger. No laser C2
-trace has been run. Existing read-only compiler tracing recipes are under
-`.analysis/compiler-vc9/`.
-
-- Cold build: `.analysis/laser-line-commands-checkpoint-cold-20261202g.log`.
-- Full diagnostic: `.analysis/laser-line-commands-checkpoint-20261202g-full-replay-20261201.json`.
-- Strict extent rejection: `.analysis/laser-line-commands-checkpoint-strict-20261202g.log`.
-- Adding the slot 0 declaration changed `Laser.hpp`; all 43 existing exact
-  consumers passed five scoped cold contexts:
-  `.analysis/laser-header-affected-exact-replay-20261202g.log`.
+The initializer's `/Oy-`, `/fp:fast`, reference and double-value controls remain
+private; their failures are recorded there. The real embedded-VM constructor
+removes the spawn's extra EH frame but leaves its parameter gap. No laser C2
+trace has been run; existing read-only recipes are under `.analysis/compiler-vc9/`.
+The actual line update at `0x425CC0` and infinite initializer are further work.
 
 ## Recent accepted work
 

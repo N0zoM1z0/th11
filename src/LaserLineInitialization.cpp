@@ -47,14 +47,14 @@ int LaserLineInf::Initialize(void *request)
 
     AnimationVmView *first = reinterpret_cast<AnimationVmView *>(&vm);
     ResetAnimationVm(first);
-    first->spriteTransform = TransformLaserSprite;
-    first->unknown430 = reinterpret_cast<unsigned int>(this);
+    reinterpret_cast<AnimationVmView *>(&vm)->spriteTransform = TransformLaserSprite;
+    reinterpret_cast<AnimationVmView *>(&vm)->unknown430 = reinterpret_cast<unsigned int>(this);
     BindAnimationFileScript(reinterpret_cast<AnimationFileView *>(g_LaserManager->document),
         g_BulletTypes[spriteType].script, first);
-    first->event = 2;
+    reinterpret_cast<AnimationVmView *>(&vm)->event = 2;
     ExecuteAnimationVm(first);
     if (params.flags & 1) first->flags.value = (first->flags.value & ~0x60u) | 0x10u;
-    first->flags.value = (first->flags.value & 0xfc63ffffu) | 0x600000u;
+    reinterpret_cast<AnimationVmView *>(&vm)->flags.value = (reinterpret_cast<AnimationVmView *>(&vm)->flags.value & 0xfc63ffffu) | 0x600000u;
 
     AnimationVmView *second = reinterpret_cast<AnimationVmView *>(&vm2);
     int script = params.spriteColor + 0x2f;
@@ -63,10 +63,10 @@ int LaserLineInf::Initialize(void *request)
     reinterpret_cast<unsigned char *>(second)[0x41d] = 16;
     reinterpret_cast<unsigned char *>(second)[0x41c] = 16;
     BindAnimationScript(file, script, second);
-    second->event = 2;
+    reinterpret_cast<AnimationVmView *>(&vm2)->event = 2;
     ExecuteAnimationVm(second);
     second->flags.value = (second->flags.value & ~0x60u) | 0x10u;
-    second->flags.value = (second->flags.value & 0xfc7fffffu) | 0x400000u;
+    reinterpret_cast<AnimationVmView *>(&vm2)->flags.value = (reinterpret_cast<AnimationVmView *>(&vm2)->flags.value & 0xfc7fffffu) | 0x400000u;
 
     SetInitialTimer(&timer424, 30);
     if (params.spawnSound >= 0) QueueSecondaryActorSound(params.spawnSound, 0.0f);

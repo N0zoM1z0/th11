@@ -20698,3 +20698,57 @@ linkages = [
   { offset = 26, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x4a3ec0, addend = 4 },
   { offset = 53, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x4a3ec0, addend = 4 },
 ]
+
+[units.laser-line-angular-step]
+artifact_kind = "linked-pe"
+source = "src/LaserLinePatterns.cpp"
+inputs = []
+support_sources = ["probes/laser-line-patterns-context.cpp", "src/StageTimer.cpp", "src/MeshEffects.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/LaserLinePatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserLinePatternsProbe@4"
+functions = ["LaserLineInf::Unknown34"]
+symbol = "?Unknown34@LaserLineInf@@UAEXXZ"
+target_address = 0x00425AD0
+size = 248
+linkages = [
+  { offset = 38, type = "REL32", target = 0x44a1e0, symbol = "?QueueMeshEffectSound@@YGXH@Z" },
+  { offset = 149, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 229, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserPatternPolarVector@@QAEXMM@Z" },
+  { offset = 240, type = "REL32", target = 0x459270, symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z" },
+]
+
+[units.laser-line-reflection]
+artifact_kind = "linked-pe"
+source = "src/LaserLinePatterns.cpp"
+inputs = []
+support_sources = ["probes/laser-line-patterns-context.cpp", "src/StageTimer.cpp", "src/MeshEffects.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/LaserLinePatterns"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserLinePatternsProbe@4"
+functions = ["LaserLineInf::Unknown40"]
+symbol = "?Unknown40@LaserLineInf@@UAEXXZ"
+target_address = 0x00425850
+size = 639
+linkages = [
+  { offset = 27, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserPatternPolarVector@@QAEXMM@Z" },
+  { offset = 73, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
+  { offset = 94, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
+  { offset = 122, type = "DIR32", target = 0x497eb8, symbol = "__real@407c000000000000" },
+  { offset = 247, type = "REL32", target = 0x424df0, symbol = "?CreateSecondaryHostObject@@YGHPBXH@Z" },
+  { offset = 270, type = "DIR32", target = 0x497eb8, symbol = "__real@407c000000000000" },
+  { offset = 315, type = "DIR32", target = 0x4982b0, symbol = "__real@408c000000000000" },
+  { offset = 356, type = "REL32", target = 0x424df0, symbol = "?CreateSecondaryHostObject@@YGHPBXH@Z" },
+  { offset = 375, type = "DIR32", target = 0x497f10, symbol = "__real@c3400000" },
+  { offset = 423, type = "DIR32", target = 0x497ef8, symbol = "__real@4078000000000000" },
+  { offset = 436, type = "DIR32", target = 0x497e80, symbol = "__real@400921fb60000000" },
+  { offset = 452, type = "REL32", target = 0x458ed0, symbol = "?NormalizeAngle@@YGMM@Z" },
+  { offset = 482, type = "REL32", target = 0x424df0, symbol = "?CreateSecondaryHostObject@@YGHPBXH@Z" },
+  { offset = 497, type = "DIR32", target = 0x497f00, symbol = "__real@43400000" },
+  { offset = 542, type = "DIR32", target = 0x497ef8, symbol = "__real@4078000000000000" },
+  { offset = 556, type = "DIR32", target = 0x497e80, symbol = "__real@400921fb60000000" },
+  { offset = 572, type = "REL32", target = 0x458ed0, symbol = "?NormalizeAngle@@YGMM@Z" },
+  { offset = 597, type = "REL32", target = 0x424df0, symbol = "?CreateSecondaryHostObject@@YGHPBXH@Z" },
+  { offset = 628, type = "REL32", target = 0x44a1e0, symbol = "?QueueMeshEffectSound@@YGXH@Z" },
+]
+frontier = true

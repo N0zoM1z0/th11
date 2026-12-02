@@ -48,7 +48,27 @@ independent complete PE review are linked in [LASER](LASER.md#line-initializatio
 The callback is canonical exact under a complete cold linked proof with both
 table fields replayed; all 43 existing exact header consumers also pass.
 The initializer remains nonexact; its first VC9 RTM `/O2 /Ob1 /GL` contribution
-is 600 bytes against the reviewed 636-byte target.
+is 600 bytes against the reviewed 636-byte target. Direct embedded-VM member
+accesses advance it to 618 bytes and preserve the native separate flag stores;
+a cached VM pointer combines them. Frame/register and float-selection gaps remain.
+
+## Real timer and sound bodies recover the laser angular-step interfaces (2026-12-02)
+
+The complete 248-byte line-laser slot at `0x425AD0` reproduces every byte and
+all four fields with direct pattern accesses, a local duration, and the real
+`StageTimer.cpp` / `MeshEffects.cpp` supports. Their natural declarations let
+VC9 RTM `/O2 /Ob1 /GL` choose the observed ESI timer/sound inputs. Ghidra's
+apparent integer return belongs to the final timer call; the vtable slot is void.
+The canonical complete-owner proof and all 45 affected exact replays pass;
+see the linked topic note for the final proofs.
+
+The neighboring 639-byte reflection owner is a separate gap. Its spawn needs
+EDI request plus stack kind, while the current source callee retains two stack
+arguments. A real `StageEmbeddedVm` constructor removes the extra spawn EH frame
+but does not recover that interface. The outer test includes the field boundary;
+the four reflection tests are strict and independent. See
+[angular stepping and reflection](LASER.md#angular-stepping-and-boundary-reflection-2026-12-02)
+for complete target review, compiler controls and the next action.
 
 ## A real log caller preserves whole-file arguments and the CRT boundary (2026-12-02)
 

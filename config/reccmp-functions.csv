@@ -1170,3 +1170,5 @@ MarkSecondaryDialoguePlayerClear,0x0041A0F0,function
 LaserLineInf::Unknown00,0x00425370,function
 LaserLineInf::Initialize,0x004250B0,function
 TransformLaserSprite,0x00425330,function
+LaserLineInf::Unknown34,0x00425AD0,function
+LaserLineInf::Unknown40,0x00425850,function

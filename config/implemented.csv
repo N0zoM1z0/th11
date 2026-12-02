@@ -1169,3 +1169,5 @@ MarkSecondaryDialoguePlayerClear
 LaserLineInf::Unknown00
 LaserLineInf::Initialize
 TransformLaserSprite
+LaserLineInf::Unknown34
+LaserLineInf::Unknown40

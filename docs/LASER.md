@@ -249,12 +249,21 @@ All 43 existing exact consumers of `Laser.hpp` also pass, together with this
 new owner, in six scoped cold contexts:
 `.analysis/laser-initialization-header-affected-cold-20261202i.log`.
 
-The initializer is a nonexact frontier: the first cold build produces a complete
-600-byte contribution with 15 resolved fields and 591 full-owner differences.
-The native owner has 16 address fields. Remaining differences include its
-aligned frame and saved pointers, member addressing, combined flag stores and
-float selection. Widening the ternary's zero arm to double adds an eight-byte
-constant rather than recovering the native float load; that trial was not adopted.
+The initializer remains a nonexact frontier. Accessing callback, event and final
+flag fields through the embedded VM member recovers the native member addressing
+and keeps the two second-VM flag updates separate. A cached VM pointer lets VC9
+combine those updates. This advances the complete contribution from 600 to
+618 bytes, with 15 resolved fields and 587 full-owner differences; the native
+owner has 16 address fields. Its aligned frame, saved pointers, register choices
+and float selection remain open.
+
+Reference VMs, a parameter reference and double comparison/timer inputs do not
+recover that frame. Widening the ternary's zero arm adds a double constant.
+`/Oy-` recovers saved pointers and both time-scale fields but gives a 621-byte
+unaligned frame; `/fp:fast` removes native float rounding. These controls were
+not adopted. Results are in
+`.analysis/laser-initialization-controls-20261202j.log` and
+`.analysis/laser-initialization-frame-controls-20261202k.log`.
 
 Evidence: `.analysis/laser-line-initialize-review-20261202i.txt`,
 `.analysis/laser-sprite-transform-full-span-20261202i.txt` and
@@ -262,12 +271,66 @@ Evidence: `.analysis/laser-line-initialize-review-20261202i.txt`,
 Initial cold build: `.analysis/laser-line-initialize-first-cold-20261202i.log`;
 complete diagnostic: `.analysis/laser-line-initialize-full-replay-20261201.json`.
 Strict comparison rejects its complete contribution size in
-`.analysis/laser-line-initialize-strict-20261202i.log`.
+`.analysis/laser-line-initialize-final-strict-20261202o.log`. The current cold
+diagnostic is `.analysis/laser-line-initialize-final-20261202o-full-replay-20261201.json`.
+
+## Angular stepping and boundary reflection (2026-12-02)
+
+`LaserLineInf::Unknown34` at `0x425AD0` is the complete 248-byte slot 13
+angular-step body. At timer expiry it queues the command sound, increments the
+repeat counter, clears flag `0x10` when the limit is reached, adds the requested
+angle step, restores the requested speed and resets the timer to previous -1.
+Before expiry its polar magnitude is `speed - fraction * speed / duration`.
+Both paths set XY velocity and then advance the timer. The final advance's
+apparent integer return caused Ghidra to infer a value-returning free function;
+the vtable identifies this as a void member slot.
+
+Direct pattern fields and a local duration reproduce all 248 bytes and four
+fields under VC9 RTM `/O2 /Ob1 /GL`. The real `StageTimer.cpp` and
+`MeshEffects.cpp` definitions recover the ESI timer/sound interfaces without
+changing their ordinary source declarations.
+Canonical unit `laser-line-angular-step` passes the complete strict proof in
+`.analysis/laser-line-angular-step-final-strict-20261202o.json`. The new owner,
+sprite callback and 43 earlier exact header consumers all pass the final scoped
+cold replay: `.analysis/laser-pattern-header-affected-cold-20261202o.log`
+(45 units in seven contexts).
+
+`LaserLineInf::Unknown40` at `0x425850` is the complete 639-byte slot 16
+reflection body. It computes tip XY from the current angle and length and
+explicitly initializes Z to zero. The outer field test includes the boundary,
+while individual reflections require the tip to be strictly beyond it. Mask
+bits 1/2/4/8 select top/bottom/left/right independently. Each branch copies the
+original tip to the stored request and reflects one coordinate: `-y`, `896-y`,
+`-x-384` or `384-x`. Vertical reflections negate the angle; horizontal ones use
+`NormalizeAngle(-angle - double(float(pi)))`. Children use pattern 4's speed
+and kind 0. Any reflection attempt clears flag `0x100` and queues the command
+sound, without testing the spawn result.
+
+The reflection source produces a complete 641-byte contribution with all 19
+fields resolved and 459 differences. Its initial field-test sequence reproduces
+the target; remaining differences start with the reflection flag and spawn
+interface. The current spawn still takes request and kind on the stack, while
+the native call uses EDI request plus stack kind. Supplying the real
+`StageEmbeddedVm` constructor removes the spawn's extra EH frame but retains
+that argument difference. A local-request caller and an integer reflection flag
+also leave the gap. Retain the real constructor in this context; next investigate
+the actual spawn caller/interface rather than changing the declaration to force
+registers.
+
+Both complete extents, local branches, returns, vtable references and adjacent
+padding were reviewed: 58 instructions/five branches at `0x425AD0` and
+187 instructions/18 branches at `0x425850`. Neither owns tables or has a foreign
+interior entry. Evidence: `.analysis/laser-line-pattern-review-20261202l.txt`,
+`.analysis/laser-line-pattern-native-review-20261202l.json`,
+`.analysis/laser-line-pattern-real-vm-constructor-cold-20261202n.log` and
+`.analysis/laser-line-reflection-final-20261202o-full-replay-20261201.json`.
+Strict complete-size rejection is recorded in
+`.analysis/laser-line-reflection-final-strict-20261202o.log`.
 
 ## Next
 
 Resolve the initializer's frame and member-access choices, then review the
-line update at `0x425850` or the related infinite initializer. Keep the two
+line update at `0x425CC0` or the related infinite initializer. Keep the two
 binding functions and the two sound fields distinct.
 
 The unreferenced helpers above need ledger rows before they can be claimed.
