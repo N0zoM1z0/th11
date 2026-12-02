@@ -530,7 +530,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00424FE0,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-controller-callee-origin-2026-10-29
 0x00425040,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-controller-callee-origin-2026-10-29
 0x004250B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00425370,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00425370,unknown,Laser,indeterminate,unknown,laser-line-commands-scope-20261202g
 0x00425850,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425AD0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00425BD0,authored_game,Laser,authored,high,laser-rtti-origin-2026-11-28

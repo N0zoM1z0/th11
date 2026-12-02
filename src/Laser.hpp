@@ -129,6 +129,7 @@ class LaserLineInf : public LaserDataInf
 {
 public:
     LaserLineInf();
+    virtual void Unknown00();
     virtual int Unknown10();
     virtual void Unknown2c();
 

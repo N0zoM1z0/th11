@@ -2,6 +2,17 @@
 
 ## Current checkpoint
 
+LaserLineInf slot0 command processing425370 now has complete source and a
+reviewed1,236-byte extent (1,197 code, alignment and dispatch/selector data).
+Canonical frontier `laser-line-commands`: source1,220/all27 diagnostic fields,
+1,007 differences. Direct pattern fields/per-case advancement/tag reference
+recover the prefix; remaining gaps are constant-one sharing, temporary registers,
+tail merging and float store scheduling. Preserve the ordered speed predicates:
+100 accepts zero;10/20/40 use >-999 with NaN fallback. All43 existing exact
+Laser.hpp consumers pass five scoped cold contexts. Evidence and next work:
+[laser command processor](LASER.md#complete-line-command-processor-2026-12-02).
+
+
 Dialogue-side animation pause41A0F0 is primary exact over287 bytes/all2 fields.
 Its implementation fills the existing `MarkSecondaryDialoguePlayerClear`
 declaration called by opcode21 at41EB1C; signals event3 across eight ID pairs,

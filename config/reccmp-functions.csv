@@ -1167,3 +1167,4 @@ SecondaryActorManagerView::ReadGlobalFloat,0x004174B0,function
 SecondaryActorManagerView::GlobalIntPointer,0x004173A0,function
 SecondaryActorManagerView::GlobalFloatPointer,0x004179B0,function
 MarkSecondaryDialoguePlayerClear,0x0041A0F0,function
+LaserLineInf::Unknown00,0x00425370,function

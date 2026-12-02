@@ -94,3 +94,8 @@ explicit double widening all retain1,188 bytes/645 differences. Moving the
 constant-one arm near the gauge retains1,188 bytes but gives717 differences.
 These controls do not resolve the integer reader's pointer allocation; avoid
 repeating them. Results: `.analysis/secondary-global-int-layout-controls-20261202g.log`.
+
+
+Inlining the complete integer reader through either an actor-pointer helper or
+a state-pointer helper also retains1,188 bytes/645 differences. These controls
+are in `.analysis/secondary-global-int-inline-controls-fixed-20261202g.log`.

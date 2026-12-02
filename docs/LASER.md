@@ -151,6 +151,59 @@ time-scale local adds a spill. Slot 13 (0x425AD0) is the matching pattern 3
 The functions marked unreferenced are absent from `config/functions.csv`
 (0x424BD0 is listed); see KNOWLEDGE_BASE, "Unreferenced functions survive".
 
+## Complete line-command processor (2026-12-02)
+
+`LaserLineInf::Unknown00` at425370 now has complete natural source in
+`LaserLineCommands.cpp`. RTTI/vtable494A64 selects this slot0 override. Its
+reviewed full extent is **1,236 bytes**, not the initial1,197-byte instruction
+span: three alignment bytes, five DWORD jump cells and a16-byte selector also
+belong to the owner. All287 instructions, branches, five table-origin interior
+references, selector values and following12 CC bytes were independently checked.
+
+The interpreter walks18 command records of24 bytes at object+46C. Each has four
+raw integer/float argument words, a tag and a concurrent flag. Tag0 stops;
+nonconcurrent commands wait while patternFlags is nonzero. Eighteen observed
+tags cover timer/parameter activation, audio, VM reset/rebind, an ID store,
+an explicit command-index jump and the80000000 advance sentinel. The signed
+index bound and the mutable command argument used by100 are preserved.
+
+Two x87 predicates change the actual source semantics:
+
+- Tag100 accepts an argument speed **greater than or equal to zero**, including
+  either signed zero; negative/unordered values select the current speed.
+- Tags10/20/40 accept the requested speed only when it is **greater than -999.0**.
+  Unordered values select the current speed. An inverse `<=` ternary instead
+  selects the NaN, so it is not equivalent. Their first argument is copied as
+  float through x87 into word124, rather than copied as an integer word.
+
+Tag4 keeps the current angle at or below-990.0, aims at the player at or
+above990.0, and otherwise retains the supplied angle. Its polar helper4288B0
+writes only X/Y; no Z initialization is added. Tag800 captures the bullet file,
+resets the first VM, writes both layer bytes16 and binds the selected script.
+Only tags4/8 play the stored sound, and only after the first command and with
+a nonnegative sound ID.
+
+The canonical frontier `laser-line-commands` currently emits1,220 bytes, with all
+27 source fields resolved diagnostically and1,007 full-owner byte differences.
+A command-tag reference restores the native prefix's direct ECX load. Direct
+pattern fields avoid the extra cached pattern address, and per-case increments
+restore the individual command blocks. Remaining gaps include constant-one
+register sharing instead of native INC/immediate forms, integer temporary
+rotation, branch tail merging and float selection/store scheduling. A value tag
+and a command reference retain more prefix differences. This owner is not exact.
+
+Adding the derived override changes a shared header. All43 existing exact
+consumers pass cold replay in five contexts (normal-COFF slots, laser manager,
+player storage and runtime owners):
+`.analysis/laser-header-affected-exact-replay-20261202g.log`.
+
+Evidence: direct Ghidra `.analysis/laser-line-command-review-20261202g.txt` and
+`.analysis/laser-line-command-full-code-20261202g.txt`; independent complete
+native fields `.analysis/laser-line-command-native-fields-20261202g.json`;
+new-owner cold build `.analysis/laser-line-commands-checkpoint-cold-20261202g.log`;
+full diagnostic `.analysis/laser-line-commands-checkpoint-20261202g-full-replay-20261201.json`;
+strict rejection `.analysis/laser-line-commands-checkpoint-strict-20261202g.log`.
+
 ## Next
 
 `LaserLineInf::Initialize` (0x4250B0) starts with `params = *request`, a

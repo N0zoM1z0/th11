@@ -4215,3 +4215,21 @@ children when marker018 is null, then clears8BC8. The renderer and player are
 captured once; missing IDs are not cleared. Its eleven internal alignment bytes
 belong to the complete98-instruction owner. The existing event2/flags-clear
 reset42F580 is a separate286-byte owner. [Full cold/strict evidence and role](SECONDARY_PLAYER_ANIMATION_RESET.md#exact-dialogue-side-animation-pause-2026-12-02).
+
+
+## Line-laser commands have ordered float gates and owned selector data (2026-12-02)
+
+The complete TH11 line-laser slot0 at425370 owns1,236 bytes:1,197 code,
+three alignment, five pointer cells and16 selector bytes. The18-record command
+array begins at46C, uses24-byte records and retains integer/float argument views.
+Native x87 status tests distinguish source predicates: tag100 uses requested
+speed >=0 (signed zero included), falling back for negative/NaN;10/20/40 use
+requested speed >-999.0 and fall back on NaN. Their argument0 transfer into124
+is an x87 float copy. The helper4288B0 writes XY only.
+
+A command-tag reference restores the direct ECX prefix; direct pattern fields
+and per-case index updates restore the larger block structure. The complete
+current VC9 /GL source remains1,220/1,236,27 diagnostic fields/1,007 differences;
+constant-one sharing, integer registers, tail merges and selected float stores
+remain open. All43 existing exact consumers of the added override declaration
+pass five scoped cold contexts. [Full native review, controls and receipts](LASER.md#complete-line-command-processor-2026-12-02).
