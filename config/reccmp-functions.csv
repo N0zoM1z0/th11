@@ -1162,3 +1162,5 @@ ReplayPlaybackUpdate,0x00436D30,function
 SecondaryDialogueInstance::SecondaryDialogueInstance,0x0041CFE0,function
 StartSecondaryDialogue,0x0041D2A0,function
 ClearSecondaryDialogueActors,0x00412880,function
+SecondaryActorManagerView::ReadGlobalInt,0x00416EE0,function
+SecondaryActorManagerView::ReadGlobalFloat,0x004174B0,function

@@ -4177,3 +4177,21 @@ caller/callee graph leaves the 697-byte constructor's 334 differences unchanged,
 while the existing 101-byte destroy body remains byte-identical as support.
 The source, complete native fields and scoped cold evidence are linked from
 [dialogue lifetime](SECONDARY_DIALOGUE.md#complete-replacement-and-actor-cleanup-paths-2026-12-02).
+
+
+## Actor global-reference readers and random-state specialization (2026-12-02)
+
+The VC9 RTM `/GL` actor float reader at4174B0 is exact over1,272 bytes and117
+fields, including69 table cells. Its integer peer's reviewed extent is1,204,
+not the initial927-byte Ghidra code span. Both use native ECX/stack thiscall
+and RET4; slots494078/494080 select the integer/float methods.
+
+A context containing only global-state random calls lets LTCG specialize the
+random helpers and removes their ESI input setup. Including the existing
+independent argument reader restores the real convention and complete float
+match. Native float difficulty predicates compare converted floats; unsigned
+flag conversion preserves FILD and 2^32 correction even when the high-bit path
+is unreachable. Integer source remains1,188/1,204: ECX allocation permits a
+world-X/first-actor tail merge absent in native, and master loads rotate registers
+differently. Numeric case order worsens the result. Full observations, failed
+control and cold/strict references: [secondary globals](SECONDARY_GLOBALS.md).

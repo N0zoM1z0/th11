@@ -1161,3 +1161,5 @@ ReplayPlaybackUpdate
 SecondaryDialogueInstance::SecondaryDialogueInstance
 StartSecondaryDialogue
 ClearSecondaryDialogueActors
+SecondaryActorManagerView::ReadGlobalInt
+SecondaryActorManagerView::ReadGlobalFloat

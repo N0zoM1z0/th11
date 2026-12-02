@@ -2,6 +2,19 @@
 
 ## Current checkpoint
 
+The complete global float reader at4174B0 is primary exact: **1,272 bytes**,
+117 fields, including its69-entry dispatch table. Integer reader416EE0 now has
+complete source and a reviewed1,204-byte extent; source1,188,134 diagnostic fields,
+645 differences. Its world-X arm merges into the first-actor conversion because
+pointer registers differ. Numeric case sorting worsens ordering. Preserve the
+independent random-state caller: without it LTCG specializes the helpers and
+changes the float owner's ESI saves. Next: integer pointer allocation/tail merging
+and destination methods4173A0/4179B0. Cold:
+`.analysis/secondary-global-reads-checkpoint-cold-20261202f.log`; exact proof:
+`.analysis/secondary-global-float-read-checkpoint-strict-20261202f.json`.
+[Reference semantics and complete evidence](SECONDARY_GLOBALS.md).
+
+
 Dialogue replacement/cleanup now have complete source and canonical frontiers:
 `start-secondary-dialogue` at 41D2A0,188/181 bytes, 10 diagnostic fields/149 diffs;
 `clear-secondary-dialogue-actors` at 412880,121/125 bytes, 4 fields/120 diffs.
