@@ -414,3 +414,12 @@ fixed spawn is 29/31 bytes, four fields, 22 differences; frame dispatch is
 In the fixed-only context, LTCG also specializes away constant context zero;
 the generic and frame contexts keep that actual argument. No fixed private
 register signature is assumed across these families.
+
+Real frame/fixed/scene caller controls after the sentinel edit leave the spawn
+and radius owners at 843/26/818 and 1,574/40/1,393 respectively, both with and
+without the generic spawn probe. The real frame body keeps context dynamic,
+so removing that probe does not remove an input. Fixed/frame complete diagnostics
+are 33 bytes/four fields/25 differences and 144 bytes/five fields/143 differences.
+These additional bodies remain private; the maintained family is unchanged.
+Recipe and full comparisons:
+`.analysis/secondary-projectile-real-callers-control-20261202hv.{py,log}`.

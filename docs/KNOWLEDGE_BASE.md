@@ -4596,3 +4596,14 @@ while the candidate keeps it in EBX. Preserve these actual data lifetimes
 when investigating the private interface.
 Evidence: `.analysis/secondary-projectile-spawn-argument-slot-review-20261202ht.txt`
 and the [complete native review](SECONDARY_PATTERN.md#complete-spawn-primary-frontier-2026-12-02).
+
+## Traversal-state storage isolates the angular host spill (2026-12-02)
+
+For the pinned VC9 `/GL` angular converter at `0x418D20`, a host/counter record
+moves the counter and floating temporaries into their native slots, leaving
+only two host-spill displacement bytes in the full 1,220-byte owner. C2 retains
+the eight-byte record for its counter, propagates the host member to the input
+parameter, and allocates that parameter separately at -16. This control stays
+private; the canonical source still differs in sixteen bytes. References,
+constructors, debug records and a void-context callback preserve the two-byte
+gap. [Complete comparisons, ordinary/debugger agreement and failed controls](SECONDARY_HOST_BULLET_EFFECTS.md#angular-host-spill-isolated-by-a-traversal-state-control-2026-12-02).

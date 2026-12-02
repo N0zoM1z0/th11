@@ -419,3 +419,32 @@ output reference retains six differences. Every diagnostic keeps the complete
 348-byte damage sampler exact. None is adopted. Controls:
 `.analysis/circular-collision-local-reference-controls-20261202fo.{py,log}` and
 `.analysis/circular-vector-reference-controls-20261202fp.{py,log}`.
+
+## Angular host spill isolated by a traversal-state control (2026-12-02)
+
+A local `{host pointer, remaining count}` record reduces the complete angular
+owner from sixteen differing bytes to two, with all 60 fields resolved. The
+only remaining differences are its host save at `0x418D3B` and reload at
+`0x419168`. The private candidate uses the original parameter's slot eight
+bytes below native; all loop-counter and floating slots now agree. Its complete
+800-byte radial sibling remains equal over all 34 fields.
+
+The read-only C2 trace explains the result: it keeps the eight-byte record
+for the counter but propagates its host member back to the input parameter.
+The record is allocated at -8, floating temporaries at -12, and the separate
+parameter spill at -16. Keep this source private while that storage identity
+remains unresolved. Debugger and ordinary links have identical complete
+5,254-byte text. Evidence:
+`.analysis/compiler-vc9/angular-conversion-stack-20261202hx.txt` and
+`angular-conversion-walk-stack-run-20261202hx.log`.
+
+Host references/getters, a constructor, initializer reference, const host,
+compiler debug records and a coherent void-context callback do not remove those
+two differences. Adding a scalar field instead leaves seventeen differences.
+Size optimization outlines helpers; forcing them inline still changes the
+complete owner to 812 bytes/25 fields. The canonical source/profile stays at
+1,220 bytes/60 fields/sixteen differences. Controls are
+`.analysis/angular-conversion-{walk-state-controls-20261202hw,host-field-controls-20261202hy,host-qualifier-debug-controls-20261202hz,generic-context-controls-20261202ia,size-sort-controls-20261202ic,size-inline-controls-20261202id}.log`.
+The backend sort gate compares an accumulated measure with `0x80`, then tests
+context/function flags; it does not always sort small functions by color weight.
+Read-only gate disassembly: `compiler-vc9/stack-color-sort-gate-20261202ib.txt`.

@@ -20,8 +20,13 @@ All 29 actual exact consumers pass thirteen cold contexts in 1,046 seconds:
 Both related frontiers are cold-rechecked under `*-sentinel-final-20261202hu`.
 The descriptor's consumed stack word is reused as RNG scratch, explaining the
 four-byte callee-frame reduction; native's EAX descriptor needs a local word.
-Next inspect actual frame/fixed/scene caller contexts with the dynamic frame
-body retaining all inputs. Keep the bounded scan and ABI-spelling trials closed.
+Real frame/fixed/scene bodies with or without the generic spawn probe preserve
+both owner diagnostics; keep those controls closed.
+The angular converter remains canonical 1,220 bytes/60 fields/sixteen differences.
+A private host/count record narrows it to two host-spill displacements; C2
+propagates its host member to the input parameter and retains the record for
+its counter. Next resolve that storage identity without adopting the unused
+member storage as a fix. [Trace and controls](SECONDARY_HOST_BULLET_EFFECTS.md#angular-host-spill-isolated-by-a-traversal-state-control-2026-12-02).
 [Evidence and current caller gaps](SECONDARY_PATTERN.md#complete-spawn-primary-frontier-2026-12-02).
 
 The last new exact owner remains circular damage sampling `0x417EF0`, all
