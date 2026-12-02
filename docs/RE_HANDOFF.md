@@ -50,7 +50,11 @@ strict replay; only16 stack-displacement bytes differ:
 Native scalar/host/count slots at loop ESP are14/18/1C; source slots are1C/14/18.
 Frame, classification, flags, argument registers and all tables otherwise agree.
 Loop/count variants and magnitude value/reference/output/predicate controls
-leave this permutation. Preserve the unsigned subtype/integer classification,
+leave this permutation. C2 tracing shows three unsorted colors allocated in
+reverse creation order; a natural member-entry control retains all 16 differences.
+Next investigate stack-home creation, not color weights. Evidence:
+`.analysis/compiler-vc9/angular-conversion-stack-20261202.txt`.
+Preserve the unsigned subtype/integer classification,
 explicit double fabs, collision snapshots and type28-before-subtype0 stores.
 The21-byte event3 callback at4189B0 is also primary exact:
 `.analysis/secondary-host-bullet-vm-event3-strict-20261202.json`.

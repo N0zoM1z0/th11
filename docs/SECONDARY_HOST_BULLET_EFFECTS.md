@@ -367,3 +367,24 @@ Evidence: `.analysis/compiler-vc9/circular-collision-stack-20261202.txt`,
 Extent controls are in `.analysis/secondary-circular-extent-20261202b.log`.
 Float/double Y sums, component helpers and precise-mode controls retain the
 six-byte operand-order gap; value-return/copy sums add unwanted copies.
+
+The angular conversion owner also skips `QSortColors`. Its three four-byte
+colors contain the host pointer, loop count and a shared group of six floating
+temporaries. Reverse creation order puts the shared group at -4, count at -8 and
+host at -12; native needs count/host/shared at -4/-8/-12. An ordinary member-function
+entry with an address-taken member callback retains all 16 displacement differences,
+so that interface change is not adopted. The read-only debugger/ordinary control
+reproduces all 5,254 text bytes. Evidence:
+`.analysis/compiler-vc9/angular-conversion-stack-20261202.txt`,
+`.analysis/compiler-vc9/angular-conversion-stack-run-20261202.log` and
+`.analysis/secondary-angular-member-20261202b.log`.
+
+For the 680-byte oriented helper, three-component displacement, scaled half-size
+and bounds temporaries recover the native `SUB ESP,34h` allocation, but retain
+an unaligned prologue, overwrite the incoming angle and add float-rounding
+stores. In-place rotation, implicit narrowing, vector constructors, float scale
+parameters and output-pointer operations do not close the complete comparison.
+These remain private controls in `.analysis/secondary-oriented-{vector3,shape3,outputs}-20261202b.log`.
+The player half-size is already a physical three-component vector; native
+12-byte XY slot spacing is useful evidence for the temporary shape, while the
+alignment and FP lifetime gaps remain open.

@@ -4007,7 +4007,7 @@ The angular callback benefits from the same dynamic producer but remains open.
 
 ## Complete angular conversion differs only in three stack-slot roles
 
-For TH11 v1.00a / VC9 RTM /GL, the full1,220-byte angular callback at418D20 now
+For TH11 v1.00a / VC9 RTM /GL, the full1,220-byte angular callback at 418D20 now
 passes all60 strict fields, including all four switch tables, and differs in
 only16 stack-displacement bytes. Explicit double fabs restores the aligned0x10
 frame. An unsigned subtype snapshot and unsigned integer classification,
@@ -4077,3 +4077,22 @@ creation order. Do not apply weight-ratio explanations until the sort actually
 runs. Both debugger and ordinary controls have identical 8,982-byte text.
 Evidence and rejected sum/precision controls are in
 [circular sampling](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
+
+## Angular conversion also bypasses weighted stack-color sorting (2026-12-02)
+
+For TH11 v1.00a's complete 1,220-byte owner at 418D20 under VC9 RTM /GL, the
+read-only C2 trace shows three four-byte colors: host pointer, loop count and
+six shared floating temporaries. The sort call is skipped. Reverse creation
+order gives shared/count/host offsets -4/-8/-12, while native needs
+count/host/shared at -4/-8/-12. A natural member-function entry and address-taken
+member callback leave the same 16 differences. The debugger/ordinary links
+have identical 5,254-byte text. This narrows the next investigation to stack-home
+creation rather than color weights or a free-function/member spelling change.
+Trace and rejected controls are linked from
+[bullet effects](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
+
+The related 680-byte collision helper has 12-byte spacing between its XY
+displacement, scaled-size and bounds slots. Three-component source temporaries
+recover its `0x34` allocation but do not recover dynamic alignment or the native
+FP rounding/lifetimes. Keep that as a source-shape clue; those controls are not
+adopted into the current frontier.
