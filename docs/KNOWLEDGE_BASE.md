@@ -4195,3 +4195,11 @@ is unreachable. Integer source remains1,188/1,204: ECX allocation permits a
 world-X/first-actor tail merge absent in native, and master loads rotate registers
 differently. Numeric case order worsens the result. Full observations, failed
 control and cold/strict references: [secondary globals](SECONDARY_GLOBALS.md).
+
+
+The paired destination methods are now complete primary exact as well:
+4173A0/270 bytes/21 fields and4179B0/278/19, including both dispatch and selector
+data. Their physical script-variable view fills state124..153 with four integers
+and eight floats; the remote float path exposes only its first four floats.
+Local grouping and typed master counter/actor fields do not change the integer
+reader's tail merge. [Cold/strict proofs and controls](SECONDARY_GLOBALS.md#exact-destination-methods).

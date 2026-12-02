@@ -50,6 +50,40 @@ Evidence from 2026-12-02:
   strict rejection: `.analysis/secondary-global-int-read-strict-20261202f.log`.
 
 Next resolve the integer reader's pointer-register allocation and tail merging.
-Its adjacent integer/float destination methods at `4173A0` and `4179B0` are also
-reviewed in Ghidra and are useful remaining work. Original class names and TU
-partition remain unknown.
+Original class names and TU partition remain unknown.
+
+
+## Exact destination methods
+
+Both write-address methods now pass complete cold linked proofs, including their
+jump tables and byte selectors:
+
+| Method | Address | Code | Alignment | Pointer table | Selector | Complete | Fields |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `GlobalIntPointer` | `4173A0` | 173 | 3 | 48 | 46 | 270 | 21 |
+| `GlobalFloatPointer` | `4179B0` | 176 | 0 | 52 | 50 | 278 | 19 |
+
+The integer method exposes the actor's four script integers, three master
+counters and the first actor's four integers. The float method exposes eight
+local script floats and the first actor's first four floats. Unsupported
+references return null. Both preserve the native thiscall contract and RET4;
+virtual cells `49407C` and `494084` select them. All apparent external interior
+references are their owned table cells, and all selector values stay in range.
+The script storage occupies the existing 48-byte state interval `124..153`,
+which contains four integer words followed by eight floats.
+
+The source is isolated in `SecondaryGlobalDestinations.cpp`; the exact float
+reader's source and context are unchanged. Cold family:
+`.analysis/secondary-global-destinations-cold-20261202f.log`. Exact reports:
+`.analysis/secondary-global-{int,float}-destination-strict-20261202f.json`.
+Independent native inventory:
+`.analysis/secondary-global-destinations-native-fields-20261202f.json`;
+every instruction also agrees with the full Ghidra review above.
+
+Further integer-reader controls leave the 1,188-byte result unchanged: grouping
+all local integer/float variables together, named master-counter fields and a
+named first-actor field. Moving remote variables after the local motion cases
+produces 1,192 bytes and more reordered instructions. Private trial summaries:
+`.analysis/secondary-global-int-grouping-20261202f.log`,
+`.analysis/secondary-global-int-views-20261202f.log` and
+`.analysis/secondary-global-int-actor-view-20261202f.log`.

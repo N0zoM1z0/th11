@@ -9,7 +9,13 @@ complete source and a reviewed1,204-byte extent; source1,188,134 diagnostic fiel
 pointer registers differ. Numeric case sorting worsens ordering. Preserve the
 independent random-state caller: without it LTCG specializes the helpers and
 changes the float owner's ESI saves. Next: integer pointer allocation/tail merging
-and destination methods4173A0/4179B0. Cold:
+and the remaining motion/distance helper frames. The destination methods are
+now also primary exact:4173A0/270 bytes/all21 fields and4179B0/278/all19, with
+complete dispatch/selector data. Their isolated cold family:
+`.analysis/secondary-global-destinations-cold-20261202f.log`; strict reports:
+`.analysis/secondary-global-{int,float}-destination-strict-20261202f.json`.
+Local variable grouping and named master counter/actor fields leave the integer
+reader unchanged. Reader cold:
 `.analysis/secondary-global-reads-checkpoint-cold-20261202f.log`; exact proof:
 `.analysis/secondary-global-float-read-checkpoint-strict-20261202f.json`.
 [Reference semantics and complete evidence](SECONDARY_GLOBALS.md).

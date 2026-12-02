@@ -1164,3 +1164,5 @@ StartSecondaryDialogue,0x0041D2A0,function
 ClearSecondaryDialogueActors,0x00412880,function
 SecondaryActorManagerView::ReadGlobalInt,0x00416EE0,function
 SecondaryActorManagerView::ReadGlobalFloat,0x004174B0,function
+SecondaryActorManagerView::GlobalIntPointer,0x004173A0,function
+SecondaryActorManagerView::GlobalFloatPointer,0x004179B0,function
