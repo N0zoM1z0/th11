@@ -1160,3 +1160,5 @@ CheckSecondaryOrientedFieldCollision,0x00432520,function
 PlayReplayInputFrame,0x00436190,function
 ReplayPlaybackUpdate,0x00436D30,function
 SecondaryDialogueInstance::SecondaryDialogueInstance,0x0041CFE0,function
+StartSecondaryDialogue,0x0041D2A0,function
+ClearSecondaryDialogueActors,0x00412880,function

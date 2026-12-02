@@ -4159,3 +4159,21 @@ word-returning factory wrappers worsen the owner to 711 bytes; vector constructo
 and const-return controls retain 334 differences. Source, full field review,
 cold evidence and next caller work are in
 [dialogue initialization](SECONDARY_DIALOGUE.md#complete-dialogue-constructor-2026-12-02).
+
+## Dialogue allocation order and cleanup are now explicit (2026-12-02)
+
+For Japanese TH11 v1.00a / VC9 RTM /GL, startup at 41D2A0 destroys/frees the old
+HUD dialogue, allocates 0xAC bytes, then reads the script table and constructs the
+replacement. Keep the script lookup inside `new`; capturing its base earlier
+moves a native post-allocation read before the allocation. A direct progress
+comparison avoids the SETNE/TEST introduced by a boolean snapshot. An address-
+returning producer preserves the stack index/RET4 contract; a call-only producer
+lets LTCG specialize it into EBX. The complete current frontier is 188/181 bytes.
+
+The 125-byte 412880 helper captures next before optional VM creation, applies the
+A0/C0400 exclusion with 100 override, sets 200000 through the live flag word and
+advances the captured master timer at+50. Its source has 121 bytes. The real
+caller/callee graph leaves the 697-byte constructor's 334 differences unchanged,
+while the existing 101-byte destroy body remains byte-identical as support.
+The source, complete native fields and scoped cold evidence are linked from
+[dialogue lifetime](SECONDARY_DIALOGUE.md#complete-replacement-and-actor-cleanup-paths-2026-12-02).

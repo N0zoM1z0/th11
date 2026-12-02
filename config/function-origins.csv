@@ -296,7 +296,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00411610,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x00411750,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
 0x004127E0,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
-0x00412880,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00412880,unknown,SecondaryDialogueLifetime,indeterminate,unknown,clear-secondary-dialogue-actors-scope-20261202e
 0x00412900,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00412990,unknown,SecondaryClearing,indeterminate,unknown,secondary-clearing-origin-2026-11-05
 0x00412B10,unknown,SecondaryClearing,review,unknown,secondary-horizontal-band-ghidra-20261117
@@ -382,7 +382,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041CFC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0041CFD0,unknown,SecondaryHud,indeterminate,unknown,secondary-hud-draw-origin-2026-11-06
 0x0041CFE0,unknown,SecondaryDialogueInitialization,indeterminate,unknown,secondary-dialogue-constructor-scope-20261202d
-0x0041D2A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0041D2A0,unknown,SecondaryDialogueLifetime,indeterminate,unknown,start-secondary-dialogue-scope-20261202e
 0x0041D380,unknown,SecondaryDialogue,indeterminate,unknown,secondary-dialogue-origin-2026-11-06
 0x0041EED0,unknown,SecondaryDialogue,indeterminate,unknown,secondary-dialogue-origin-2026-11-06
 0x0041EF00,unknown,RuntimeHudScore,indeterminate,unknown,runtime-hud-score-20261130-origin

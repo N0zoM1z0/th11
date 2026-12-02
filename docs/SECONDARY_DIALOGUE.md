@@ -195,8 +195,8 @@ Native reuses the script home for all four ID results and has a 0x0C frame;
 source has 0x10 and moves EBX save/restore inward. The debugger/ordinary control
 reproduces all 6,278 text bytes. Named/scoped IDs and an inline word-returning
 factory worsen the full owner to698/711 bytes; vector constructors and const
-return forms do not improve it. Next reconstruct the real allocating caller
-at 41D2A0 and inspect ID-result lifetimes in that call graph.
+return forms do not improve it. The real allocating caller is now reconstructed below; the ID-result gap
+persists in that call graph.
 
 Evidence: `.analysis/secondary-dialogue-initialization-review-20261202d.txt`,
 `.analysis/secondary-dialogue-init-caller-and-actors-review-20261202d.txt` and
@@ -206,3 +206,57 @@ Evidence: `.analysis/secondary-dialogue-initialization-review-20261202d.txt`,
 Stack trace: `.analysis/compiler-vc9/dialogue-initialization-stack-20261202d.txt`.
 Controls: `.analysis/secondary-dialogue-init-{objects,vectors,id-lifetimes}-20261202d.log`.
 The original nominal class and TU ownership remain open.
+
+## Complete replacement and actor cleanup paths (2026-12-02)
+
+[SecondaryDialogueLifetime.cpp](../src/SecondaryDialogueLifetime.cpp) now covers
+all 181 bytes at 41D2A0. It captures the HUD and old dialogue, calls the existing
+101-byte destroy body, frees the allocation and clears the field. A new 0xAC
+instance receives a script address from the eight-byte table at HUD+443C:
+`base + words[index*2+1]`. The lookup stays inside the new expression so its
+loads follow allocation. The function publishes the instance, writes its mode,
+publishes `index+1` at 4A5730 and clears 4A5738 when that value changes. Source
+retains the observed unchecked null-result path.
+
+[SecondaryDialogueActorCleanup.cpp](../src/SecondaryDialogueActorCleanup.cpp)
+covers the separate 125-byte owner at 412880. It captures the master and each
+next node before calling the VM factory. Actors matching A0/C0400 are skipped
+unless 100 overrides the exclusion. Script/file settings at manager+2584/+2588
+control a positioned VM at world position+1070, layer 3. The actor's live flags
+then receive 200000, and the captured master's timer at+50 advances after the
+loop. The file lookup deliberately re-reads the global master.
+
+| Contribution in the focused cold producers | Native bytes | Current bytes | Diagnostic fields | Differences |
+| --- | ---: | ---: | ---: | ---: |
+| StartSecondaryDialogue | 181 | 188 | 10 | 149 |
+| ClearSecondaryDialogueActors | 125 | 121 | 4 | 120 |
+| Constructor, as a support contribution | 697 | 697 | 24 | 334 |
+| Existing destroy body, as a support contribution | 101 | 101 | 8 | 0 |
+
+Both new canonical units remain frontiers; strict replay rejects their complete
+contribution sizes. The startup owner's ten fields include its owner-named EH
+pointer; this is an address-field binding, not a separate handler-code claim.
+Native review finds 56/41 instructions, one return each, no tables or foreign
+interior entries and 11/3 following CC bytes outside the spans.
+
+An address-returning producer retains startup's stack index and RET4. A
+call-only producer specializes the index into EBX. Member, unsigned-index and
+register-hint controls retain the 188-byte frontier; boolean/int progress
+snapshots add unwanted instructions. `/Os` introduces external EH prolog/epilog
+calls absent from native and is rejected. For cleanup, while/do loops yield 119
+bytes; a script snapshot and no-argument stdcall control retain 121. Keep the
+original traversal. Current startup gaps are the early EBP index, argument-slot
+reuse and shared EDI zero; cleanup needs its 8-byte frame, EDI save extent and
+script argument register. Adding the real caller and cleanup leaves the
+constructor's 334-byte gap unchanged, so caller presence alone does not solve
+its returned-ID lifetimes.
+
+Build: `.analysis/secondary-dialogue-lifetime-two-contexts-cold-20261202e.log`.
+Full diagnostics: `.analysis/UNIT-cold-20261202e-full-replay-20261201.json` for
+`start-secondary-dialogue` and `clear-secondary-dialogue-actors`.
+Support reports: `.analysis/secondary-dialogue-{init,destruction}-lifetime-cold-20261202e-full-replay-20261201.json`
+and `.analysis/secondary-dialogue-actor-cleanup-real-caller-cold-20261202e-full-replay-20261201.json`.
+Native fields: `.analysis/secondary-dialogue-lifetime-native-fields-20261202e.json`;
+Ghidra: `.analysis/secondary-dialogue-init-caller-and-actors-review-20261202d.txt`.
+Controls: `.analysis/secondary-dialogue-lifetime-{first-build,second,shapes,index-trials,size}-20261202e.log`
+and `.analysis/secondary-dialogue-actor-cleanup-{first,loops,stdcall}-20261202e.log`.

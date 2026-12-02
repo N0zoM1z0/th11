@@ -2,12 +2,24 @@
 
 ## Current checkpoint
 
+Dialogue replacement/cleanup now have complete source and canonical frontiers:
+`start-secondary-dialogue` at 41D2A0,188/181 bytes, 10 diagnostic fields/149 diffs;
+`clear-secondary-dialogue-actors` at 412880,121/125 bytes, 4 fields/120 diffs.
+The real caller/callee graph leaves the 697-byte constructor at 334 differences;
+the existing 101-byte destroy body still matches completely as support. Next:
+startup's early EBP index/argument-slot reuse/shared EDI zero, cleanup's 8-byte
+frame and EDI save extent, and constructor ID-result interference. Cold build:
+`.analysis/secondary-dialogue-lifetime-two-contexts-cold-20261202e.log`;
+full diagnostics: `.analysis/UNIT-cold-20261202e-full-replay-20261201.json`.
+[Details and controls](SECONDARY_DIALOGUE.md#complete-replacement-and-actor-cleanup-paths-2026-12-02).
+
+
 The complete 697-byte dialogue constructor at 41CFE0 now has natural source and
 canonical frontier `secondary-dialogue-initialization`: 697-byte primary owner,
 24 diagnostic fields, 334 differences. An ID-reference lookup restores native
 argument registers. C2 tracing finds an extra ID-return slot at -16; native puts
-all four results in the script argument home. Next reconstruct its actual 181-byte
-allocating caller at 41D2A0 to inspect result lifetimes. Cold build:
+all four results in the script argument home. The actual allocating caller is
+now present; the ID-slot gap persists. Constructor cold build:
 `.analysis/secondary-dialogue-init-checkpoint-cold-20261202d.log`; full diagnostic:
 `.analysis/secondary-dialogue-init-checkpoint-cold-20261202d-full-replay-20261201.json`.
 [Scope and controls](SECONDARY_DIALOGUE.md#complete-dialogue-constructor-2026-12-02).

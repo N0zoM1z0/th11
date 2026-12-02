@@ -1159,3 +1159,5 @@ CheckSecondaryOrientedFieldCollision
 PlayReplayInputFrame
 ReplayPlaybackUpdate
 SecondaryDialogueInstance::SecondaryDialogueInstance
+StartSecondaryDialogue
+ClearSecondaryDialogueActors
