@@ -1,8 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. The current checkpoint makes the 16-/29-byte laser
-traversal helpers exact and identifies manager +0x478 as the cursor. Collision
-controls retain the current source; no heavy job is active at this checkpoint.
+Reconstruction is active. The current checkpoint makes the complete line-laser
+initializer exact and adds full source for infinite initialization. The real VM
+interpreter and visible caller recover the shared aligned-frame gap.
 
 ## Resume
 
@@ -35,13 +35,27 @@ an early null return produces 27 bytes. The cursor header change and new owners
 pass all 48 selected exact functions in nine contexts:
 `.analysis/laser-traversal-header-affected-cold-20261202an.log`.
 
+The line initializer at `0x4250B0` is now a complete exact 636-byte public
+primary-TU owner with all 16 fields replayed. Proof:
+`.analysis/laser-line-initialize-final-strict-20261202aw.json`.
+Its family now includes the real animation interpreter with its existing
+`/Oy- /Ob2 /GL` profile and primitive normal supports. Script/file/VM declaration
+order restores the second-VM saves, explicit positive/fallback assignments avoid
+an extra float spill, and position-before-value assignment recovers stack slot
+`+0x14`. All 49 affected exact owners pass in nine contexts:
+`.analysis/laser-initializers-header-affected-cold-20261202ax.log`.
+
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
 | Shared collision `0x432070`, 639 bytes | Source 643; 7 fields; 481 differences | Resolve vector-slot permutation, EDI versus ESI player and FPU scheduling. Native 52-byte frame recovered. |
 | Line Update `0x425CC0`, 1,175 bytes | Source 1,174; 34 fields; 955 differences with real collision support | EAX point/RET12 interface recovered; aligned frame and FPU scheduling remain. |
-| Line initializer `0x4250B0`, 636 bytes | Source 618; 15 fields; 587 differences | Trace frame/saved-pointer and float-selection choices. Direct VM members preserve separate flag stores. |
+| Infinite initializer `0x4270F0`, 455 bytes | Source 457; 12 fields; 115 differences | Resolve tail ESI zero sharing and one parameter-pointer/FPU load order; first 340 bytes equal. |
 | Reflection `0x425850`, 639 bytes | Source 641; 19 fields; 459 differences | Inspect spawn callee parameter optimization for EDI request/stack kind. |
 | Commands `0x425370`, 1,236 bytes | Source 1,220; 27 fields; 1,007 differences | Constant-one sharing, integer temporaries, tail merging and float stores. |
+
+The infinite initializer's current full replay is
+`.analysis/laser-infinite-initialize-checkpoint-20261202ay-full-replay-20261201.json`;
+strict extent rejection is `laser-infinite-initialize-checkpoint-strict-20261202ay.log`.
 
 The collision and Update contexts were cold-built independently. Current full
 reports are `.analysis/{laser-player-collision,laser-line-update}-checkpoint-20261202af-full-replay-20261201.json`;
@@ -75,7 +89,8 @@ The full ECL caller and same-TU factory/reflection controls did not recover
 spawn's EDI request parameter. Logs are
 `.analysis/laser-spawn-real-ecl-20261202p.log` and
 `.analysis/laser-spawn-same-tu-20261202t.log`; do not repeat those unchanged.
-The infinite initializer and Update are further substantial targets.
+The infinite initializer has a reviewed complete boundary and full source;
+its Update remains a further substantial target.
 
 ## Other useful frontiers
 

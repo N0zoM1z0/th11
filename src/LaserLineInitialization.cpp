@@ -56,9 +56,9 @@ int LaserLineInf::Initialize(void *request)
     if (params.flags & 1) first->flags.value = (first->flags.value & ~0x60u) | 0x10u;
     reinterpret_cast<AnimationVmView *>(&vm)->flags.value = (reinterpret_cast<AnimationVmView *>(&vm)->flags.value & 0xfc63ffffu) | 0x600000u;
 
-    AnimationVmView *second = reinterpret_cast<AnimationVmView *>(&vm2);
     int script = params.spriteColor + 0x2f;
     AnimationFileView *file = reinterpret_cast<AnimationFileView *>(g_LaserManager->document);
+    AnimationVmView *second = reinterpret_cast<AnimationVmView *>(&vm2);
     ResetAnimationVm(second);
     reinterpret_cast<unsigned char *>(second)[0x41d] = 16;
     reinterpret_cast<unsigned char *>(second)[0x41c] = 16;
@@ -71,12 +71,13 @@ int LaserLineInf::Initialize(void *request)
     SetInitialTimer(&timer424, 30);
     if (params.spawnSound >= 0) QueueSecondaryActorSound(params.spawnSound, 0.0f);
     timer028.SetFrame(-1);
-    unknown058 = params.value014;
     position = params.position;
+    unknown058 = params.value014;
     unknown05c = params.value01c;
     speed = params.speed;
     angle = params.angle;
-    unknown064 = unknown058 > 0.0f ? 0.01f : 0.0f;
+    if (unknown058 > 0.0f) unknown064 = 0.01f;
+    else unknown064 = 0.0f;
     reinterpret_cast<LaserInitialPolarVector *>(&velocity)->SetPolar(angle, speed);
     return 0;
 }

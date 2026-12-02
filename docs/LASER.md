@@ -249,13 +249,21 @@ All 43 existing exact consumers of `Laser.hpp` also pass, together with this
 new owner, in six scoped cold contexts:
 `.analysis/laser-initialization-header-affected-cold-20261202i.log`.
 
-The initializer remains a nonexact frontier. Accessing callback, event and final
-flag fields through the embedded VM member recovers the native member addressing
-and keeps the two second-VM flag updates separate. A cached VM pointer lets VC9
-combine those updates. This advances the complete contribution from 600 to
-618 bytes, with 15 resolved fields and 587 full-owner differences; the native
-owner has 16 address fields. Its aligned frame, saved pointers, register choices
-and float selection remain open.
+The complete initializer is now exact with real `AnimationExecution.cpp` support
+and its visible `/GL` caller. Keep the interpreter's existing `/Oy- /Ob2 /GL`
+profile and its three normal-COFF primitive supports. This restores the aligned
+frame and saved pointers. Declare the second script and file before the second
+VM pointer to recover the native register/spill order. Use explicit positive
+and fallback assignments for `unknown064`: the float ternary adds a rounding
+spill. Copy position before assigning `unknown058`; otherwise only the first
+float temporary uses stack offset `+0x10` instead of native `+0x14`.
+
+The complete 636-byte public primary-TU PDB contribution and all 16 address
+fields pass strict cold replay in
+`.analysis/laser-line-initialize-final-strict-20261202aw.json`.
+The interpreter remains a separate frontier; its real body supplies the call
+context needed for this owner. Earlier cached-context controls below explain
+why source-only frame experiments were insufficient.
 
 Reference VMs, a parameter reference and double comparison/timer inputs do not
 recover that frame. Widening the ternary's zero arm adds a double constant.
@@ -528,3 +536,32 @@ The unreferenced helpers above need ledger rows before they can be claimed.
 the 0x4248C0 append. 0x425070 (unlisted) sums slot 9 over all lasers.
 The derived slot bodies (181-1,644 bytes) are the bulk of the TU. TH10's
 `EnemyLaser*` sources are a structural reference only.
+
+## Infinite initialization and the shared VM call context (2026-12-02)
+
+`LaserInfiniteInf::Initialize` is the complete 455-byte owner at
+`0x4270F0..0x4272B6`, followed by nine padding bytes. It copies the 516-byte
+request, sets state 3 and base field `+0x10` to 1, and uses VMs at `+0x648`
+and `+0xA7C`. Its request stores angle at `+0x18`, speed at `+0x2C`, spawn
+sound at `+0x40`, optional ID at `+0x48`, signed type/color at `+0x4C/+0x4E`
+and flags at `+0x50`. Flag 2 selects the first VM mode; flag 4 copies the ID.
+The live width becomes 2.0, and the separate field at `+0x644` is cleared.
+
+Real animation interpreter support changes the initial 434-byte candidate to
+457 bytes and restores the first 340 target bytes, including the aligned frame,
+saved pointers and both VM flag sequences. The remaining gap is tail zero-value
+sharing: native ESI supplies both the sound comparison and `+0x644` store,
+while the candidate uses TEST and an immediate store. One load also schedules
+on the opposite side of the parameter-pointer reload. Signed field, assignment
+order, local-zero and `/Ob2` controls did not recover this. A float-field view
+changes the store to x87 and is not adopted.
+
+Complete target evidence is
+`.analysis/laser-infinite-initialize-review-20261202ao.txt` and
+`.analysis/laser-infinite-initialize-native-review-20261202ax.json`.
+The initial real-callee report is
+`.analysis/laser-infinite-real-vm-20261202ap-full-replay-20261201.json`;
+the final canonical cold report is
+`.analysis/laser-infinite-initialize-checkpoint-20261202ay-full-replay-20261201.json`.
+Local controls use `tail-controls-20261202ar` and
+`followup-controls-20261202as`. Keep this initializer as a source frontier.

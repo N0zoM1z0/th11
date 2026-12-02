@@ -20654,7 +20654,9 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserLineInitialization.cpp"
 inputs = ["src/LaserLineInitialization.hpp"]
-support_sources = ["probes/laser-line-initialization-context.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDamageSound.cpp"]
+support_sources = ["probes/laser-line-initialization-context.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDamageSound.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+support_profiles = { "src/AnimationExecution.cpp" = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/LaserLineInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserLineInitializationProbe@16"
@@ -20680,13 +20682,14 @@ linkages = [
   { offset = 594, type = "DIR32", target = 0x498428, symbol = "__real@3c23d70a" },
   { offset = 621, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
 ]
-frontier = true
 
 [units.laser-sprite-transform]
 artifact_kind = "linked-pe"
 source = "src/LaserLineInitialization.cpp"
 inputs = ["src/LaserLineInitialization.hpp"]
-support_sources = ["probes/laser-line-initialization-context.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDamageSound.cpp"]
+support_sources = ["probes/laser-line-initialization-context.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDamageSound.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+support_profiles = { "src/AnimationExecution.cpp" = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 output_dir = "build/match-linked/LaserLineInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserLineInitializationProbe@16"
@@ -20880,3 +20883,33 @@ size = 29
 relocations = [
   { offset = 2, type = "DIR32", symbol = "?g_LaserManager@@3PAVLaserInf@@A", target = 0x004A8E94 },
 ]
+
+[units.laser-infinite-initialize]
+artifact_kind = "linked-pe"
+source = "src/LaserInfiniteInitialization.cpp"
+inputs = []
+support_sources = ["probes/laser-infinite-initialization-context.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDamageSound.cpp", "src/LaserLineInitialization.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+support_profiles = { "src/AnimationExecution.cpp" = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/LaserInfiniteInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserInfiniteInitializationProbe@8"
+functions = ["LaserInfiniteInf::Initialize"]
+symbol = "?Initialize@LaserInfiniteInf@@UAEHPAX@Z"
+target_address = 0x004270F0
+size = 455
+linkages = [
+  { offset = 87, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
+  { offset = 100, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 116, type = "DIR32", target = 0x425330, symbol = "?TransformLaserSprite@@YIHPAUAnimationVmView@@H@Z" },
+  { offset = 128, type = "DIR32", target = 0x4a3ec0, symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A" },
+  { offset = 141, type = "REL32", target = 0x44ada0, symbol = "?BindAnimationFileScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 159, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
+  { offset = 205, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 247, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
+  { offset = 274, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 296, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
+  { offset = 359, type = "REL32", target = 0x44a260, symbol = "?QueueSecondaryActorSound@@YGXHM@Z" },
+  { offset = 383, type = "DIR32", target = 0x4981a8, symbol = "__real@40000000" },
+]
+frontier = true

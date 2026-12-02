@@ -4333,3 +4333,24 @@ current VC9 /GL source remains1,220/1,236,27 diagnostic fields/1,007 differences
 constant-one sharing, integer registers, tail merges and selected float stores
 remain open. All43 existing exact consumers of the added override declaration
 pass five scoped cold contexts. [Full native review, controls and receipts](LASER.md#complete-line-command-processor-2026-12-02).
+
+## Real VM callee and visible caller recover laser initialization frames (2026-12-02)
+
+VC9 RTM21022 `/GL` laser initialization needs the real animation interpreter
+and a visible direct caller to recover its aligned frame and saved pointers.
+Linking only the VM reset/bind functions leaves line initialization at 618
+bytes against 636. Real interpreter support without a line caller still leaves
+that gap; adding the caller recovers the frame. Keep the interpreter's established
+`/Oy- /Ob2 /GL` profile and its normal-COFF primitive supports.
+
+With that context, ordinary source order closes the remaining line differences.
+Declare the second script/file before its VM pointer. Assign the positive and
+fallback `unknown064` values in explicit branches; a float ternary introduces
+an extra store/reload. Copy position before assigning `unknown058` to let its
+first float-rounding temporary reuse stack `+0x14` rather than `+0x10`.
+The complete 636-byte public primary owner and all 16 fields are exact:
+`.analysis/laser-line-initialize-final-strict-20261202aw.json`.
+
+The same real callee restores the first 340 bytes of the 455-byte infinite
+initializer; its remaining zero-register and tail-scheduling gap is separate.
+See [laser initialization](LASER.md#infinite-initialization-and-the-shared-vm-call-context-2026-12-02).
