@@ -343,4 +343,10 @@ controls are `.analysis/runtime-scene-owners-{delete,eh,debug,save-placement}-co
 `runtime-scene-owners-thread-context-20261202gq.log` and
 `runtime-scene-owners-caller-context-20261202gu.log`. The three new files select
 no existing exact consumer: `runtime-scene-owners-existing-exact-consumers-20261202gv.log`.
-Next inspect the compiler's EBX save deferral and scratch-word reservation.
+A bounded `/Oy-` control also retains 139 bytes/16 fields/118 differences:
+`.analysis/runtime-scene-owners-frame-policy-control-20261202gy.log`.
+Read-only inspection of pinned C2 finds an `HCO Shrink Wrap` phase and its
+eligibility gate, but does not establish which decision produced this owner.
+Private disassembly is under `.analysis/compiler-vc9/c2-shrink-wrap-*-20261202gx.txt`.
+A useful next compiler step is to observe that gate on this function before
+trying further options or source lifetimes.
