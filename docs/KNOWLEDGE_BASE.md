@@ -31,6 +31,22 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## A real log caller preserves whole-file arguments and the CRT boundary (2026-12-02)
+
+With VC9 RTM `/O2 /Ob1 /MT /GL`, configuration-only calls specialize
+WriteWholeFile's filename and constant length away. The real 98-byte log
+flush supplies `./log.txt` and `strlen`, restoring native EDI filename/EBX
+length and WinMain's final loop registers. The complete log owner and all
+13 fields cold-replay exactly; its generic utility role leaves origin
+indeterminate. An ordinary-COFF probe also preserves the CRT's four-argument
+WinMain call: a direct `/GL` probe had allowed RET4 despite the correct
+four-argument declaration. See [application boundaries](RUNTIME_APPLICATION.md#log-output-and-the-four-argument-entry-boundary).
+
+The log end/error fields at +0x2000/+0x2004 exceed the diagnostic anchor's
+four-KiB storage and can coincide with unrelated anchor names. Resolve the
+observed source member rather than treating that public label as data
+ownership evidence. The strict log unit explicitly binds both member addends.
+
 ## The real application caller closes all three frame bodies (2026-12-02)
 
 Under VC9 RTM `/O2 /Ob1 /MT /GL`, the actual WinMain call graph restores

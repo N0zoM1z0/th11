@@ -34,7 +34,6 @@ INT_PTR CALLBACK RuntimeStartupDialog(HWND, UINT, WPARAM, LPARAM);
 int __cdecl InitializeRuntimeSession();
 int __stdcall ReleaseRuntimeSession(MainRuntimeView *self);
 void __stdcall DestroyRuntimeChains(ChainManagerView *self);
-void __cdecl FlushRuntimeLog();
 
 namespace
 {
@@ -163,8 +162,11 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     unsigned int *token = new unsigned int(0);
     g_MainRuntime.flags |= 0x8000;
     g_RuntimeProcessToken = token;
-    for (int i = 0; i != 12; ++i)
-        InitializeCriticalSection(&g_MainRuntime.criticalSections[i]);
+    {
+        CRITICAL_SECTION *section = g_MainRuntime.criticalSections;
+        int count = 12;
+        do { InitializeCriticalSection(section); ++section; } while (--count);
+    }
     AppendLog(&g_RuntimeLog.buffer, g_RuntimeApplicationStartLog);
     g_RuntimeApplicationMutex = CreateMutexA(0, TRUE, g_RuntimeApplicationMutexName);
     if (GetLastError() == ERROR_ALREADY_EXISTS)
@@ -216,7 +218,11 @@ restart:
     Application().lastPresent = Application().beforePresent = GetFrameClockSeconds();
     SetForegroundWindow(Application().window);
     status = InitializeRuntimeSession();
-    if (status == 0)
+    if (status != 0)
+    {
+        if (status != -1) status = 2;
+        goto session_end;
+    }
     {
         Application().flags |= 1;
         status = 0;
@@ -230,10 +236,11 @@ restart:
                 continue;
             }
             HRESULT cooperative = Application().device->TestCooperativeLevel();
-            if (cooperative == D3D_OK && !(Application().flags & 2))
+            unsigned char presentationFlags = static_cast<unsigned char>(Application().flags);
+            if (cooperative == D3D_OK && !(presentationFlags & 2))
             {
                 RuntimeFrameScheduleView *frame = reinterpret_cast<RuntimeFrameScheduleView *>(&Application().window);
-                if (Application().flags & 0x10) status = RunAdaptiveFrame(frame);
+                if (presentationFlags & 0x10) status = RunAdaptiveFrame(frame);
                 else if (Application().presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE && !Application().settings.byte01e)
                     status = RunFrame(reinterpret_cast<FrameLoopView *>(frame));
                 else status = RunFixedRateFrame(frame);
@@ -243,9 +250,9 @@ restart:
             }
             if (cooperative != D3D_OK && cooperative != D3DERR_DEVICENOTRESET) continue;
             Application().resetCountdown = 10;
-            if (Application().flags & 2)
+            if (presentationFlags & 2)
             {
-                if (!(Application().flags & 0xc))
+                if (!(presentationFlags & 0xc))
                 {
                     GetWindowRect(Application().window, &Application().windowRect);
                     Application().savedPresentation = Application().presentation;
@@ -258,8 +265,11 @@ restart:
                 {
                     Application().presentation.BackBufferFormat = Application().desktopFormat;
                     Application().presentation.FullScreen_RefreshRateInHz = 0;
-                    Application().presentation.PresentationInterval = (Application().flags & 0x10) || Application().desktopRefresh != 60
-                        ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+                    if (presentationFlags & 0x10)
+                        Application().presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+                    else
+                        Application().presentation.PresentationInterval = Application().desktopRefresh != 60
+                            ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
                     Application().presentation.Windowed = TRUE;
                 }
             }
@@ -280,7 +290,7 @@ restart:
             Application().flags &= ~2u;
         }
     }
-    else if (status != -1) status = 2;
+session_end:
     Application().settings.byte01d = static_cast<unsigned char>((Application().flags >> 2) & 3);
     if ((Application().flags >> 2) & 3)
     {
@@ -339,8 +349,11 @@ shutdown:
     timeEndPeriod(1);
     FlushRuntimeLog();
     g_MainRuntime.flags &= ~0x8000u;
-    for (int i = 0; i != 12; ++i)
-        DeleteCriticalSection(&g_MainRuntime.criticalSections[i]);
+    {
+        CRITICAL_SECTION *section = g_MainRuntime.criticalSections;
+        int count = 12;
+        do { DeleteCriticalSection(section); ++section; } while (--count);
+    }
     SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, Application().screenSaver, 0, SPIF_SENDCHANGE);
     SystemParametersInfoA(SPI_SETLOWPOWERACTIVE, Application().lowPower, 0, SPIF_SENDCHANGE);
     SystemParametersInfoA(SPI_SETPOWEROFFACTIVE, Application().powerOff, 0, SPIF_SENDCHANGE);

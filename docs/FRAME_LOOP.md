@@ -32,21 +32,22 @@ See [the application findings](RUNTIME_APPLICATION.md) for state ownership.
 
 Cold VC9 RTM `/O2 /Ob1 /MT /GL` acceptance uses complete public primary-TU
 PDB contributions and current source/tool/producer/PE/MAP/PDB identities.
-All 91 address fields replay with zero byte differences. Two cold contexts
-pass the three owners in 50 seconds:
-`.analysis/frame-application-primary-cold-20261202.log`.
+All 91 address fields replay with zero byte differences. The latest affected
+replay passes the three frames and the new 98-byte log owner in three cold
+contexts, 93 seconds:
+`.analysis/runtime-main-flow-log-affected-cold-20261202.log`.
 Individual strict reports are:
 
-- `.analysis/run-adaptive-frame-application-strict-20261202.json`
-- `.analysis/run-fixed-rate-frame-application-strict-20261202.json`
-- `.analysis/run-frame-application-strict-20261202.json`
+- `.analysis/run-adaptive-frame-main-log-strict-20261202.json`
+- `.analysis/run-fixed-rate-frame-main-log-strict-20261202.json`
+- `.analysis/run-frame-main-log-strict-20261202.json`
 
 The shared flag-view edit replays its one existing exact consumer in ten
 seconds: `.analysis/runtime-application-shared-inputs-cold-20261202.log`.
 The fresh dispatcher proof is
 `.analysis/execute-update-chain-window-state-strict-20261202.json`.
 Original nominal class and TU partition remain open; WinMain itself is still
-a separate 2,150/2,193-byte frontier.
+a separate 2,176/2,193-byte frontier.
 
 ## Update admission and drawing
 

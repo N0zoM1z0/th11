@@ -2,14 +2,23 @@
 
 ## Current checkpoint
 
+FlushRuntimeLog (0x445270, 98 bytes, 13 fields) is now complete linked exact.
+The real variable-length log write restores WriteWholeFile's EDI filename
+and EBX size arguments. Its strict primary proof is
+`.analysis/flush-runtime-log-primary-strict-20261202.json`.
+Its generic utility role leaves origin indeterminate. See
+[application entry](RUNTIME_APPLICATION.md).
+
 All three frame dispatch owners are now complete linked exact:
 RunAdaptiveFrame (0x446080, 358 bytes, 30 fields),
 RunFixedRateFrame (0x446420, 418 bytes, 33 fields) and
 RunFrame (0x446650, 307 bytes, 28 fields). The actual WinMain call graph restores
 native EBP receiver storage, EBX zero reuse and early-return scheduling.
-Two primary-TU cold contexts pass all three in 50 seconds:
-`.analysis/frame-application-primary-cold-20261202.log`.
-Individual proofs are `.analysis/{run-adaptive-frame,run-fixed-rate-frame,run-frame}-application-strict-20261202.json`.
+The latest affected replay passes these three and the new log owner in three
+cold contexts, 93 seconds:
+`.analysis/runtime-main-flow-log-affected-cold-20261202.log`.
+Individual current frame proofs use
+`.analysis/{run-adaptive-frame,run-fixed-rate-frame,run-frame}-main-log-strict-20261202.json`.
 See [frame dispatch](FRAME_LOOP.md); current totals come from [PROGRESS](PROGRESS.md).
 
 The shared presentation flags now use the MainRuntime window view instead
@@ -21,9 +30,13 @@ Its complete 352-byte/26-field proof includes the nine-entry switch table.
 See [callback chains](CALLBACK_CHAIN.md).
 
 The full WinMain at 0x445510 is newly source-present with a reviewed 2,193-byte
-extent. Its current primary contribution is 2,150 bytes, 212 fields and 1,771
-differences after full replay. Direct field receivers restore the native 0x12C
-frame. Its four-argument Win32 boundary and RET16 are independently reviewed;
+extent. Its current cold primary contribution is 2,176 bytes, 211 fields and
+1,714 differences after full replay. Explicit critical-section countdowns
+restore the first 50 native instructions; early status handling and captured
+flag reads preserve observed local order. The 0x12C frame agrees. An ordinary
+COFF entry probe now preserves native RET16: the old direct `/GL` probe had
+specialized away three unused WinMain arguments. The CRT's four pushes and
+the target RET16 are independently reviewed;
 0x4C9898 is the CreateMutexA HANDLE, now shared with CheckStartupPath as
 `g_RuntimeApplicationMutex`. See [application entry](RUNTIME_APPLICATION.md).
 
@@ -38,11 +51,13 @@ compiler/analyzer jobs and the existing conservative resource defaults.
 
 ## Next useful work
 
-1. **WinMain, 0x445510.** Fix critical-section loop induction, new/null
-   publication, chain-head store scheduling, session-result block order,
-   display interval selection and cleanup register choices. Read
-   `.analysis/runtime-application-canonical-20261202-semantic-diff-20261201.txt`.
-   Preserve the real application contexts that now close the three frames.
+1. **WinMain, 0x445510.** Fix new/null publication, chain-head store
+   scheduling, display interval selection, the scene-release call boundary
+   and remaining cleanup registers. Read
+   `.analysis/runtime-main-flow-log-canonical-20261202-semantic-diff-20261201.txt`.
+   Preserve the real log call and ordinary-COFF CRT boundary. The 431-byte
+   ReleaseRuntimeSession at 0x429650 is still declared-only and is a useful
+   next real-callee target for the native EBX boundary.
 2. **Basic PresentFrame, 0x446790.** The fresh application-family primary
    owner remains 233/226 bytes, 24 fields and 223 positional differences.
    Dynamic eight-byte stack alignment/EBP restore replace PUSH/POP ECX.

@@ -877,7 +877,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00445050,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00445130,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x004451B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x00445270,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00445270,unknown,RuntimeApplicationLog,indeterminate,unknown,runtime-application-log-origin-20261202
 0x00445320,authored_game,RendererTextures,authored,high,render-state-texture-reset-origin-review-20261023
 0x004453B0,authored_game,RendererTextures,authored,high,render-state-texture-reset-origin-review-20261023
 0x00445460,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

@@ -7,12 +7,45 @@ CC padding and no foreign interior entry or owned table. The CRT call and
 RET16 establish the ordinary four-argument Win32 entry signature; only the
 instance argument is consumed, and the final result is zero.
 
-The current cold VC9 RTM `/O2 /Ob1 /MT /GL` frontier is 2,150 bytes. Its complete
-public primary-TU PDB contribution has all 212 address fields replayed and
-1,771 differences. The 0x12C-byte aligned frame agrees. Remaining gaps include
-critical-section loop induction, allocation/null publication, chain-head
-construction scheduling, session-result block placement, display-interval
-selection and cleanup register choices. WinMain has no exact credit yet.
+The current cold VC9 RTM `/O2 /Ob1 /MT /GL` frontier is 2,176 bytes. Its complete
+public primary-TU PDB contribution has all 211 address fields replayed and
+1,714 differences. The 0x12C-byte aligned frame agrees. Explicit countdown
+loops restore the initial critical-section loop; an early error branch and byte-sized flag
+snapshot restore observed session control flow. Remaining gaps include
+allocation/null publication, chain-head store scheduling, display-interval
+selection, the scene-release call boundary and cleanup register choices.
+WinMain has no exact credit yet.
+
+## Log output and the four-argument entry boundary
+
+The 98-byte FlushRuntimeLog owner at 0x445270..0x4452D1 is now complete
+linked exact. It appends the separator only when the accumulated log is
+nonempty, displays flagged errors through MessageBoxA, then writes the exact
+string length to `./log.txt`. Direct Ghidra and independent PE review cover
+all 29 instructions, the sole WinMain caller, one shared RET and following CC
+padding. All 13 independently reviewed fields replay with zero differences
+in the cold public primary-TU proof:
+`.analysis/flush-runtime-log-primary-strict-20261202.json`.
+Its generic logging role leaves authorship indeterminate.
+
+This real variable-length call preserves WriteWholeFile's filename and size
+arguments. With only configuration callers, LTCG could specialize both away;
+the log restores native EDI filename/EBX size and WinMain's final loop registers.
+The three existing exact frame owners and the new log owner pass three cold
+contexts in 93 seconds:
+`.analysis/runtime-main-flow-log-affected-cold-20261202.log`.
+
+The old direct `/GL` probe also allowed WinMain's three unused arguments to
+disappear, emitting RET4. The native CRT caller pushes four arguments at
+0x461AA5..0x461AA8 before its call at 0x461AAD. The ordinary-COFF entry probe
+now preserves that actual stack-call boundary and candidate RET16 while
+WinMain itself remains `/GL`.
+
+Private field replay also needs the log's full member offsets. Its end pointer
+and error byte are at +0x2000/+0x2004, beyond the four-KiB diagnostic anchor.
+An unrelated anchor can have the same candidate address. Current comparisons
+bind the observed log member from its source operation, rather than adopting
+the nearest public symbol; the strict log unit declares both addends explicitly.
 
 ## Startup and session lifetime
 
@@ -75,13 +108,18 @@ all three complete frame owners, including RunFrame's previously misplaced
 early return assignments. Their primary-TU acceptance is recorded in
 [FRAME_LOOP](FRAME_LOOP.md).
 
+Useful controls are `.analysis/runtime-main-flow-trials-20261202.log`
+(individual early-error, captured-flag/interval and countdown forms),
+`.analysis/runtime-main-combined-flow-trial-20261202.log` and
+`.analysis/runtime-main-log-trial-20261202.log`.
+
 ## Evidence
 
 - Full direct review: `.analysis/runtime-main-driver-full-span-20261202.txt`
   and `.analysis/runtime-main-driver-independent-20261202.txt`.
 - Current WinMain build and complete comparison:
-  `.analysis/runtime-application-canonical-cold-20261202.log` and
-  `.analysis/runtime-application-canonical-20261202-full-replay-20261201.json`.
+  `.analysis/runtime-main-flow-log-canonical-cold-20261202.log` and
+  `.analysis/runtime-main-flow-log-canonical-20261202-full-replay-20261201.json`.
 - Useful initial/reference controls:
   `.analysis/runtime-application-initial-20261202-full-replay-20261201.json`
   (2,213 bytes, 0x134 frame) and
