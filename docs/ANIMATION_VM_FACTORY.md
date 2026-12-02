@@ -1,73 +1,84 @@
 # Animation VM factory and ID values
 
-Four complete functions now have source in `src/AnimationVmFactory.cpp`.
+Four complete functions in `src/AnimationVmFactory.cpp` are canonical exact.
+The pool allocator has its own exact primary owner in
+`src/AnimationRendererDispatch.cpp`.
 
-| Function | Address | Target bytes | Current source | State |
-| --- | --- | ---: | ---: | --- |
-| PublishSceneAnimationVm | 4556E0 | 123 | 116 | Non-exact |
-| CreateAnimationVmId | 455A00 | 112 | 112 | Exact |
-| InitializeSceneAnimationVm | 456910 | 171 | 171 | Exact |
-| BindAnimationFileScript | 44ADA0 | 191 | 191 | Exact |
+| Function | Address | Complete bytes | State |
+| --- | --- | ---: | --- |
+| PublishSceneAnimationVm | `0x4556E0` | 123 | Exact |
+| CreateAnimationVmId | `0x455A00` | 112 | Exact |
+| InitializeSceneAnimationVm | `0x456910` | 171 | Exact |
+| BindAnimationFileScript | `0x44ADA0` | 191 | Exact |
+| AllocateSceneAnimationVm | `0x4569C0` | 177 | Exact |
 
-Direct hash-attested Ghidra reviews cover each complete contiguous body, calls,
-returns, neighbors and references. No embedded tables or external interior
-references occur. These are reconstructed names and partial type views;
-original authorship remains indeterminate.
+Direct hash-attested Ghidra reviews cover the complete bodies, calls, returns,
+neighbors and references. None owns a table or has a foreign interior entry.
+The reconstructed type names do not establish original TU ownership or authorship.
 
 ## ID representation and caller context
 
-The ID is modeled as a four-byte C++ value object with an unsigned member and
-an unsigned-value constructor. Natural VC9 /GL compilation then reproduces
-both the observed stack-by-value lookup argument and the hidden-result return
-convention. Raw unsigned IDs and explicit output-pointer prototypes did not
-recover that caller context. No dummy parameter or forced register ABI is used.
-This supports the representation and calling behavior, not original type names.
+The ID is a four-byte C++ value object with an unsigned member and an
+unsigned-value constructor. Natural VC9 `/GL` compilation reproduces both the
+observed stack-by-value lookup argument and hidden-result return convention.
+Raw unsigned IDs and explicit output-pointer prototypes did not recover that
+caller context. No dummy parameter or forced register ABI is used.
 
-The complete79-byte `FindAnimationVmById` in StageMesh.cpp now has a strict
-primary-TU cold proof. Row factories return the same ID object; the mesh ID
-array contains these four-byte values. Runtime+588 holds an AnimationFileView pointer.
+The complete 79-byte `FindAnimationVmById` in `StageMesh.cpp` has a strict
+primary-TU cold proof. Row factories return the same ID object, and the mesh
+ID array contains these four-byte values. Runtime `+0x588` holds an
+`AnimationFileView` pointer.
 
 ## Factory chain
 
-Creation conditionally locks critical section9 when runtime flags contain8000,
-increments depth9, allocates a VM, sets flag40000000 and stores the requested
-layer at+20. It initializes the VM, publishes it, then re-reads the shared flag
-before leaving the critical section and decrementing depth9. Native addresses
-are runtime base4C3280 plus flags590, critical section8E8 and depth939.
+Creation conditionally locks critical section 9 when runtime flags contain
+`0x8000`, increments depth 9, allocates a VM, sets flag `0x40000000` and stores
+the requested layer at `+0x20`. It initializes and publishes the VM, then rereads
+the shared flag before leaving the critical section and decrementing depth 9.
+The runtime base is `0x4C3280`; flags, section and depth are at offsets
+`0x590`, `0x8E8` and `0x939` respectively.
 
 Initialization preserves the full signed script argument for binding while
-storing its low16 bits at VM+3A2. It sets flag40000000, clears three separate
-12-byte vectors at+3E8/+3DC/+3F4 and sets bytes+41D/+41C to10. Three fresh
-zero-vector return values recover171 bytes; reusing one local produces133.
+storing its low 16 bits at VM `+0x3A2`. It sets flag `0x40000000`, clears three
+separate 12-byte vectors at `+0x3E8`, `+0x3DC` and `+0x3F4`, then sets bytes
+`+0x41D` and `+0x41C` to `0x10`. Three fresh zero-vector return values recover
+171 bytes; reusing one local produces 133.
 
-Binding checks the selected file script and bindingDisabled. On the valid path
-it writes script/file IDs, clears flags600, stores file and script pointers,
-sets the timer to-1, clears flag1, executes the VM and increments renderer+A0.
-Unlike the existing44ACD0 binding routine, it does not call ResetAnimationVm.
-Assigning fileId before the flags expression recovers the native load/store
-schedule. The invalid path clears all434 bytes.
+Binding checks the selected file script and `bindingDisabled`. On the valid
+path it writes script/file IDs, clears flags `0x600`, stores file and script
+pointers, sets the timer to -1, clears flag 1, executes the VM and increments
+renderer `+0xA0`. Unlike `BindAnimationScript` at `0x44ACD0`, it does not call
+`ResetAnimationVm`. Assigning `fileId` before the flags expression recovers the
+native load/store schedule. The invalid path clears all `0x434` bytes.
 
-The member execution boundary405D60 and pool allocator4569C0 remain external.
-The former receives renderer in ECX and VM on the stack, aligns the stack,
-calls the44B4B0 interpreter and returns with RET4. Their declarations grant no
-source or exact credit to those callees.
+The member execution boundary at `0x405D60` remains external to this TU. The
+allocator at `0x4569C0` is implemented and exact: it tries the current pool slot
+and at most one next slot, using signed remainder 4096, then falls back to a
+real `StageEmbeddedVm` allocation and reset if both are occupied. It advances
+the slot again on every outcome, rather than scanning the entire pool.
 
-Publication links VM+4 into the renderer's first update list, updates its tail,
-increments the ID counter while skipping zero, and writes/returns the ID. Its
-116-byte candidate still differs from the complete123-byte target; counter and
-return scheduling remain open. The current model uses ordinary unsigned data.
+Publication links VM `+4` into the renderer's first update list, updates its
+tail, increments the ID counter while skipping zero, then writes and returns
+the ID. Its complete 123-byte contribution is exact. The counter is an
+`AnimationVmId` object with the operators in `AnimationVmIdCounter.hpp`.
+This preserves the native add/compare/add wrap; the earlier unsigned counter
+folded the second increment into a constant store. See
+[the counter finding](KNOWLEDGE_BASE.md#the-renderer-next-id-counter-is-an-id-object-2026-11-27).
 
 ## Complete byte proofs
 
-The three exact factory units share primary `src/AnimationVmFactory.cpp`, support
+The four factory units share primary `src/AnimationVmFactory.cpp`, support
 `probes/stage-mesh-context.cpp` and `src/StageMesh.cpp`, entry `StageMeshProbe@40`,
 and output `build/match-linked/AnimationVmFactory`. Profile:
 `/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc /GL`.
 
-Canonical units are `create-animation-vm-id`, `initialize-scene-animation-vm`
-and `bind-animation-file-script`. Their exhaustive reviewed fields are11,1
-and5 respectively: runtime-member references, lock IATs, real factory callees,
-animation time scale, renderer, execution and memset. Cold pinned VC9 /GL
-compilation, current receipts, complete public primary-TU PDB ownership,
-PE/MAP/PDB identity and every field/byte agree with zero differences.
-The three factory functions add474 exact bytes; lookup adds79 more.
+Canonical units are `publish-scene-animation-vm`, `create-animation-vm-id`,
+`initialize-scene-animation-vm` and `bind-animation-file-script`. Their reviewed
+field counts are 1, 11, 1 and 5 respectively. Cold pinned compilation, current
+receipts, complete primary-TU PDB ownership, PE/MAP/PDB identity and exhaustive
+field replay establish zero differences for every complete owner.
+
+The separate `allocate-scene-animation-vm` unit owns 177 bytes and five fields
+in `build/match-linked/AnimationRendererDispatch`. The lookup proof belongs to
+its own StageMesh primary context. Current exact claims are recorded in
+`config/matches.csv`; aggregate progress is generated in [PROGRESS](PROGRESS.md).

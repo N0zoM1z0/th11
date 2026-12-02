@@ -6,7 +6,7 @@ The target's RTTI names the laser classes: base `LaserDataInf` (vtable
 `laser.cpp:235 LaserLineInf` and `laser.cpp:244 LaserInfiniteInf` sit just
 before the vtables. The code lies in 0x4246E0..about 0x428600, after the item
 code (`SpawnSecondaryPlayerDrop`, 0x424230) and before loading.cpp.
-Source: `src/Laser.hpp`, `src/Laser.cpp`.
+Source: `src/Laser.hpp`, `src/Laser.cpp` and `src/LaserLineCommands.cpp`.
 
 ## Exact
 
@@ -87,7 +87,7 @@ Replay: `.analysis/claude-laser/replay-5.log`.
 
 | Slot | Offset | Name | Base | LaserLine | LaserInfinite | Evidence |
 | ---: | ---: | --- | --- | --- | --- | --- |
-| 0 | 0x00 | Unknown00 | ret | 0x425370 | base | |
+| 0 | 0x00 | Unknown00 | ret | 0x425370 | base | complete line-command source; frontier |
 | 1 | 0x04 | Initialize(request) | return 0 | 0x4250B0 | 0x4270F0 | called with the request after allocation in 0x424DF0 |
 | 2 | 0x08 | Update | return 0 | 0x425CC0 | 0x4272C0 | nonzero result deletes the laser (0x424C10) |
 | 3 | 0x0C | Draw | return 0 | 0x426160 | 0x427660 | draws the VMs at +0x624/+0xA58 (line) |
@@ -191,6 +191,14 @@ restore the individual command blocks. Remaining gaps include constant-one
 register sharing instead of native INC/immediate forms, integer temporary
 rotation, branch tail merging and float selection/store scheduling. A value tag
 and a command reference retain more prefix differences. This owner is not exact.
+
+The final private type controls did not close the gap. A signed tag gives
+1,220 bytes and 1,009 differences; a first-flag bitfield retains 1,220 bytes and
+1,007 differences. Accessing the counter through a signed view gives 1,260 bytes
+and 1,061 differences with either signed or unsigned
+index snapshots. Retain the current storage and signed bound until new evidence
+explains the compiler choice. These variants were not adopted. Reports are
+`.analysis/laser-line-commands-{signed-tag,first-flag-bitfield,signed-counter,signed-counter-unsigned-snapshot}-20261202h.log`.
 
 Adding the derived override changes a shared header. All43 existing exact
 consumers pass cold replay in five contexts (normal-COFF slots, laser manager,

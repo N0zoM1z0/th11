@@ -44,7 +44,7 @@ Local evidence: `.analysis/pause-next-big-20261111-review.txt`,
 The existing dialogue declaration `MarkSecondaryDialoguePlayerClear` now has a
 complete implementation at `41A0F0..41A20E`: **287 bytes, all two DIR32 fields,
 zero differences** after cold VC9 RTM `/GL` compilation. Its actual role is to
-pause the player's animation pairs: set flags bit8, signal event3 to both IDs in
+pause the player's animation pairs: set flag `0x8`, signal event3 to both IDs in
 each of eight E4-byte records and clear8BC8. Resolved VMs propagate the event to
 related nodes only when marker018 is null. Missing/zero IDs leave their stored
 values unchanged. Renderer4C3268 and player4A8EB4 are captured once.

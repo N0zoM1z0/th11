@@ -7,10 +7,10 @@ Agent workflow: follow the highest-priority requirements in [AGENTS.md](AGENTS.m
 </p>
 
 This project reconstructs the original Japanese TH11 version 1.00a executable.
-It follows the [TH10 reconstruction](https://github.com/N0zoM1z0/th10) workflow:
-target identity, reviewed boundaries and origins, maintained source, exact
-historical code generation, native product closure, and runtime validation are
-tracked separately.
+Target identity, reviewed boundaries and origins, maintained source, exact
+historical code generation, native product closure and runtime validation are
+tracked separately. Target and compiler facts come from TH11-local evidence;
+TH10 material is a structural reference only.
 
 ## Exact target
 
@@ -57,6 +57,7 @@ The Windows i386 production build, full runtime and portability are open.
 | Secondary script interpreter, stack and threads | [script evidence](docs/SECONDARY_SCRIPT.md) |
 | Secondary program installation and context selection | [program evidence](docs/SECONDARY_PROGRAM.md) |
 | Secondary extension parser and trace context | [extension evidence](docs/SECONDARY_EXTENSION.md) |
+| Actor global references and laser commands | [global readers/destinations](docs/SECONDARY_GLOBALS.md), [lasers](docs/LASER.md) |
 | Secondary lifetime, counters and large actor owners | [lifetime evidence](docs/SECONDARY_LIFETIME.md) |
 | Secondary actor state, damage and projectiles | [state](docs/SECONDARY_ACTOR_STATE.md), [damage](docs/SECONDARY_DAMAGE.md), [projectiles](docs/SECONDARY_PROJECTILES.md) |
 | Player controller, lifetime and emitter reset | [controller](docs/SECONDARY_PLAYER_CONTROLLER.md), [lifetime](docs/SECONDARY_PLAYER_INITIALIZATION.md), [reset](docs/SECONDARY_EMITTER_RESET.md), [pattern callbacks](docs/SECONDARY_PATTERN_CALLBACKS.md) |
