@@ -15,7 +15,10 @@ The adjacent 417-byte recorder now has a focused canonical frontier,
 Only paired hold-count checks select different instructions: native loads the
 first count into ECX; source shares constant 5, adding one byte. Other instructions,
 x87 byte conversion and append ABI agree. Snapshots/getters/predicates leave it;
-`/Os` introduces `__ftol2`. Next inspect constant materialization. Cold build:
+`/Os` introduces `__ftol2`. Read-only C2 tracing locates constant sharing in
+`Globregs`/`GrgRewriteImmedAsReg` (RVA 0x74530); both operands receive the same
+temporary. Next inspect immediate-register eligibility/cost. Trace:
+`.analysis/compiler-vc9/replay-recording-immediate-20261202d.txt`. Cold build:
 `.analysis/replay-frame-recording-focused-cold-20261202c.log`; full diagnostic:
 `.analysis/replay-frame-recording-focused-cold-20261202c-full-replay-20261201.json`.
 

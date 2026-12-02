@@ -4126,3 +4126,18 @@ already-correct inline x87 byte conversion. Snapshots/getters/predicate/conditio
 controls retain this gap; `/Os` introduces `__ftol2` and is unsuitable. Current
 cold producer and full diagnostic are linked from
 [the recording frontier](REPLAY_INPUT_RECORDING.md#current-complete-recording-frontier-2026-12-02).
+
+## Recorder constant sharing is introduced in Globregs (2026-12-02)
+
+A read-only trace of pinned VC9 RTM `c2.dll` shows both hold-limit constants
+passing through `GrgRewriteImmedAsReg` at RVA 0x74530, called from `Globregs`.
+The two distinct constant operands have value 5 and identical type flags; both
+rewrites return operands referring to the same temporary symbol. The unwanted
+shared register therefore exists before final instruction scheduling. Inspect
+immediate-register eligibility and cost decisions in this phase rather than
+changing local variable names or the final encoder.
+
+The traced and ordinary links reproduce all 3,209 text bytes identically.
+Evidence: `.analysis/compiler-vc9/replay-recording-immediate-20261202d.txt` and
+`.analysis/compiler-vc9/replay-recording-immediate-run-20261202d.log`. The trace
+only reads compiler state; it does not change IR, flags, weights or decisions.

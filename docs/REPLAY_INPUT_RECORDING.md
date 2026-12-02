@@ -115,7 +115,12 @@ Local snapshots, an age getter, a short-hold predicate, nested conditions,
 reversed comparisons and unsigned-long literals preserve this gap. An inclusive
 `<=4` expression changes the comparisons instead. Primary `/Os` replaces the
 native inline conversion with an external `__ftol2` call and is rejected.
-Next inspect VC9's constant-materialization choice for the paired checks.
+Read-only tracing now places the sharing in `Globregs`: two constant 5 operands
+pass through `GrgRewriteImmedAsReg` (C2 RVA 0x74530) and receive the same temporary
+symbol. Debugger and ordinary links have identical 3,209-byte text. Next inspect
+immediate-register eligibility/cost in this phase. Evidence:
+`.analysis/compiler-vc9/replay-recording-immediate-20261202d.txt` and
+`.analysis/compiler-vc9/replay-recording-immediate-run-20261202d.log`.
 
 Cold build: `.analysis/replay-frame-recording-focused-cold-20261202c.log`.
 Complete diagnostic: `.analysis/replay-frame-recording-focused-cold-20261202c-full-replay-20261201.json`.
