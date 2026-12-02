@@ -275,3 +275,43 @@ the complete single PDB owner and the sole independently reviewed `REL32`
 call to `__CIcos` at +0x0D: **zero differences**. Evidence:
 `.analysis/secondary-unary-cosine-strict-20261119.log`. The original
 class/translation-unit attribution is still unknown.
+
+## Four complete aligned geometry leaves (2026-12-03)
+
+`SecondaryGeometryLeaves.cpp` now reproduces four complete native owners:
+
+| Owner | Address | Bytes | Replayed fields |
+| --- | --- | ---: | ---: |
+| `SecondaryPointGeometryView::DistanceTo` | `419700` | 52 | 1 |
+| `SecondaryPointGeometryView::Angle` | `419750` | 31 | 1 |
+| `SecondaryMotionGeometryView::VelocityAngle` | `419770` | 32 | 1 |
+| `SecondaryFloatAbsolute` | `4199E0` | 26 | 0 |
+
+All four pass cold linked exact acceptance, including every byte and call field.
+Distance stores its squared XY sum to float before `__CIsqrt`, then rounds the
+result to float. The point/motion wrappers round `__CIatan2` results; motion
+uses velocity at offsets `0x0C`/`0x10`. Absolute value uses one cdecl float
+stack argument. Each native frame aligns ESP to eight. Distance and velocity
+inputs are witnessed in the integer/float global readers; the other two have
+no incoming references in the current Ghidra database.
+
+A combined-only caller allowed LTCG to remove those leaf alignment guards and
+reuse smaller temporaries, producing 43/24/25/16 bytes. Independent exported
+tail callers restore an unknown incoming stack boundary and all four native
+frames. Additionally exposing the absolute function's address has no further
+effect, so that extra probe is not retained. The source uses the observed float
+rounding and aligned locals; the point/motion views add no object storage.
+
+Direct hash-attested full review:
+`.analysis/secondary-geometry-leaves-full-review-20261202ii.txt`;
+independent complete instruction/call/return/neighbor inventories:
+`secondary-geometry-leaves-native-review-20261202ij.json`.
+There are no branches, owned tables or foreign interior entries. Cold family:
+`.analysis/secondary-geometry-leaves-final-cold-20261203il.log`.
+Strict proofs: `.analysis/{secondary-point-distance,secondary-point-angle,secondary-motion-velocity-angle,secondary-float-absolute}-final-strict-20261203il.json`.
+Every owner is one complete public primary-TU PDB contribution with a current
+receipt and PE/MAP/PDB identity. The new source/header/probe select no existing
+exact consumers: `secondary-geometry-leaves-existing-exact-consumers-20261203il.log`.
+Private controls: `secondary-geometry-tail-context-controls-20261202ik.{py,log}`.
+The global-reader family's older helper implementations remain a useful next
+place to apply the recovered stack-boundary context.

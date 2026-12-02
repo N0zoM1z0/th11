@@ -4618,3 +4618,15 @@ sixteen-byte primary owner now passes strict replay with zero differences.
 The actual caller identifies the shared game-state receiver and progress/counter
 members, while the source keeps the original class identity unknown.
 [Cold proof, boundary review and failed forms](SECONDARY_DIALOGUE.md#complete-game-state-progress-setter-2026-12-02).
+
+## An independent tail caller preserves VC9 leaf stack alignment (2026-12-03)
+
+In the TH11 VC9 `/GL` geometry family, a combined caller lets the compiler
+remove the helpers' eight-byte stack-alignment guards. Their mathematical
+instructions still agree, but complete extents shrink. Independent exported
+tail callers with dynamic inputs retain an unknown incoming stack boundary,
+restoring all 52/31/32/26 native bytes across distance, two atan2 wrappers and
+absolute value. All three call fields replay and every owner passes cold strict
+acceptance. An additional absolute-function address root is unnecessary.
+This is useful context evidence when a caller change removes another helper's
+alignment guard. [Complete proofs and bounded controls](SECONDARY_PAIR_MATH.md#four-complete-aligned-geometry-leaves-2026-12-03).

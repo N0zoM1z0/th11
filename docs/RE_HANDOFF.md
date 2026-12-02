@@ -1,6 +1,16 @@
-# TH11 reconstruction handoff — 2026-12-02
+# TH11 reconstruction handoff — 2026-12-03
 
-Reconstruction is active. The game-state progress setter `0x419790` is newly
+Reconstruction is active. Four geometry leaves are newly exact: distance
+`419700`/52 bytes, point angle `419750`/31, velocity angle `419770`/32 and
+absolute `4199E0`/26. All three fields and all 141 bytes pass one cold family.
+Independent exported tail callers restore the native eight-byte alignment
+boundaries lost with the combined caller alone. Strict proofs:
+`.analysis/UNIT-final-strict-20261203il.json`; unit names and full target review
+are in [the geometry note](SECONDARY_PAIR_MATH.md#four-complete-aligned-geometry-leaves-2026-12-03).
+New source/header/probe select no existing exact consumers. Apply this concrete
+boundary finding to the older global-reader helpers or laser collision next.
+
+The game-state progress setter `0x419790` is also
 exact over all sixteen bytes, with no address fields. Native always publishes
 progress and clears dialogue count only on change; source stores in both
 branches let VC9 hoist the common MOV between CMP and JZ. Cold strict proof:

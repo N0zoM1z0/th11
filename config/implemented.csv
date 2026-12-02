@@ -1189,3 +1189,7 @@ LaserLineRectangleClearView::ClearRectangle
 ReleaseRuntimeSceneOwners
 LaserLineRadiusClearView::ClearRadius
 SecondaryStageProgressView::SetProgress
+SecondaryPointGeometryView::DistanceTo
+SecondaryPointGeometryView::Angle
+SecondaryMotionGeometryView::VelocityAngle
+SecondaryFloatAbsolute

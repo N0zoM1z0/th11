@@ -1190,3 +1190,7 @@ LaserLineRectangleClearView::ClearRectangle,0x00426230,function
 ReleaseRuntimeSceneOwners,0x00429830,function
 LaserLineRadiusClearView::ClearRadius,0x004267E0,function
 SecondaryStageProgressView::SetProgress,0x00419790,function
+SecondaryPointGeometryView::DistanceTo,0x00419700,function
+SecondaryPointGeometryView::Angle,0x00419750,function
+SecondaryMotionGeometryView::VelocityAngle,0x00419770,function
+SecondaryFloatAbsolute,0x004199E0,function

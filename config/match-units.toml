@@ -21381,3 +21381,66 @@ symbol = "?SetProgress@SecondaryStageProgressView@@QAEXH@Z"
 target_address = 0x00419790
 size = 16
 linkages = []
+
+[units.secondary-point-distance]
+artifact_kind = "linked-pe"
+source = "src/SecondaryGeometryLeaves.cpp"
+inputs = ["src/SecondaryGeometryLeaves.hpp"]
+support_sources = ["probes/secondary-geometry-leaves-context.cpp"]
+output_dir = "build/match-linked/SecondaryGeometryLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryGeometryLeavesProbe@20"
+functions = ["SecondaryPointGeometryView::DistanceTo"]
+symbol = "?DistanceTo@SecondaryPointGeometryView@@QBEMPBUSecondaryVector2@@@Z"
+target_address = 0x419700
+size = 52
+linkages = [
+  { offset = 36, type = "REL32", target = 0x486aa0, symbol = "__CIsqrt" },
+]
+
+[units.secondary-point-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryGeometryLeaves.cpp"
+inputs = ["src/SecondaryGeometryLeaves.hpp"]
+support_sources = ["probes/secondary-geometry-leaves-context.cpp"]
+output_dir = "build/match-linked/SecondaryGeometryLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryGeometryLeavesProbe@20"
+functions = ["SecondaryPointGeometryView::Angle"]
+symbol = "?Angle@SecondaryPointGeometryView@@QBEMXZ"
+target_address = 0x419750
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", target = 0x486c9a, symbol = "__CIatan2" },
+]
+
+[units.secondary-motion-velocity-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryGeometryLeaves.cpp"
+inputs = ["src/SecondaryGeometryLeaves.hpp"]
+support_sources = ["probes/secondary-geometry-leaves-context.cpp"]
+output_dir = "build/match-linked/SecondaryGeometryLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryGeometryLeavesProbe@20"
+functions = ["SecondaryMotionGeometryView::VelocityAngle"]
+symbol = "?VelocityAngle@SecondaryMotionGeometryView@@QBEMXZ"
+target_address = 0x419770
+size = 32
+linkages = [
+  { offset = 16, type = "REL32", target = 0x486c9a, symbol = "__CIatan2" },
+]
+
+[units.secondary-float-absolute]
+artifact_kind = "linked-pe"
+source = "src/SecondaryGeometryLeaves.cpp"
+inputs = ["src/SecondaryGeometryLeaves.hpp"]
+support_sources = ["probes/secondary-geometry-leaves-context.cpp"]
+output_dir = "build/match-linked/SecondaryGeometryLeaves"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryGeometryLeavesProbe@20"
+functions = ["SecondaryFloatAbsolute"]
+symbol = "?SecondaryFloatAbsolute@@YAMM@Z"
+target_address = 0x4199e0
+size = 26
+linkages = [
+]
