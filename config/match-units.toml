@@ -18960,3 +18960,46 @@ linkages = [
   { offset = 0x31a, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x508 },
   { offset = 0x31f, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x50c },
 ]
+
+[units.initialize-runtime-session-resources]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSessionResources.cpp"
+inputs = []
+support_sources = ["src/RuntimeCameraStartup.cpp", "probes/runtime-camera-startup-context.cpp", "src/StageLifecycle.cpp", "src/AnimationRendererLifecycle.cpp", "src/TextResources.cpp", "probes/runtime-session-resources-context.cpp"]
+support_profiles = { "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/RuntimeSessionResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeSessionResourcesProbe@0"
+functions = ["InitializeRuntimeSessionResources"]
+symbol = "?InitializeRuntimeSessionResources@@YAHXZ"
+target_address = 0x429560
+size = 0xe2
+linkages = [
+  { offset = 0x2, type = "REL32", symbol = "?LoadRuntimeVersionData@@YAHXZ", target = 0x4294b0 },
+  { offset = 0x9, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280 },
+  { offset = 0xf, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4a7948 },
+  { offset = 0x15, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x9c0 },
+  { offset = 0x1e, type = "REL32", symbol = "?InitializeCameras@RuntimeCameraStartupView@@QAEXXZ", target = 0x42aae0 },
+  { offset = 0x24, type = "DIR32", symbol = "__imp__timeGetTime@0", target = 0x48b298 },
+  { offset = 0x29, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x594 },
+  { offset = 0x2f, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x4c2f00 },
+  { offset = 0x35, type = "DIR32", symbol = "?g_AnimationSceneRandomState@@3URandomStateView@@A", target = 0x4c2ef8 },
+  { offset = 0x40, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x4c3e80 },
+  { offset = 0x45, type = "DIR32", symbol = "?RuntimeSoundReadThread@@YAXXZ", target = 0x449480 },
+  { offset = 0x4f, type = "DIR32", symbol = "__imp__CreateThread@24", target = 0x48b0ec },
+  { offset = 0x54, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x4c3e80, addend = 0x521c },
+  { offset = 0x59, type = "REL32", symbol = "?CreateRuntimeFrameTiming@@YAPAURuntimeFrameTimingOwned@@XZ", target = 0x419cf0 },
+  { offset = 0x5e, type = "REL32", symbol = "?InitializeAnimationWorldBuffer@@YAXXZ", target = 0x453220 },
+  { offset = 0x63, type = "REL32", symbol = "?InitializeTextResources@@YAXXZ", target = 0x444480 },
+  { offset = 0x6d, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x45fce4 },
+  { offset = 0x7b, type = "REL32", symbol = "??0StageEmbeddedVm@@QAE@XZ", target = 0x402270 },
+  { offset = 0x89, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x1bc },
+  { offset = 0x8e, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x45fce4 },
+  { offset = 0x9c, type = "REL32", symbol = "??0StageEmbeddedVm@@QAE@XZ", target = 0x402270 },
+  { offset = 0xaa, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x1c0 },
+  { offset = 0xaf, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x45fce4 },
+  { offset = 0xbd, type = "REL32", symbol = "??0StageEmbeddedVm@@QAE@XZ", target = 0x402270 },
+  { offset = 0xc6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x1c4 },
+  { offset = 0xcc, type = "DIR32", symbol = "?g_RuntimePrimaryPostDraw@@3P6AXXZA", target = 0x4a8eac },
+  { offset = 0xd6, type = "DIR32", symbol = "?g_RuntimeSecondaryPostDraw@@3P6AXXZA", target = 0x4a8ea8 },
+]

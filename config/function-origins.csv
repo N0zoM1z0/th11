@@ -564,7 +564,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004293D0,unknown,MainRuntime,indeterminate,unknown,runtime-surface-compositing-20261130-origin
 0x00429420,unknown,MainRuntime,indeterminate,unknown,runtime-surface-compositing-20261130-origin
 0x00429470,unknown,MainRuntime,indeterminate,unknown,runtime-surface-compositing-20261130-origin
-0x004294B0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x004294B0,authored_game,RuntimeSession,authored,high,runtime-version-data-complete-pe-20261202
 0x00429560,authored_game,RuntimeSession,authored,high,runtime-session-resources-explicit-span-20261202
 0x00429650,authored_game,RuntimeSession,authored,high,runtime-session-release-full-pe-20261202
 0x00429830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory

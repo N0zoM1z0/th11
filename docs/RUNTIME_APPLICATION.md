@@ -218,9 +218,10 @@ reviewed through direct Ghidra `review_span` without changing the database.
 The only incoming reference is the initializer address stored at 0x429924.
 It resets speed/color and clock/RNG state, starts RuntimeSoundReadThread,
 invokes the frame-timing factory, initializes the renderer buffer and text,
-and constructs three 0x434-byte VMs. The call at 0x429561 loads archive/version data; the call at 0x42957D now
-has the complete exact [camera-startup body](RENDER_CAMERA.md#complete-runtime-camera-startup).
-The callback's full body remains source-open.
+and constructs three 0x434-byte VMs. The call at 0x429561 loads archive/version
+data; the call at 0x42957D uses the complete exact
+[camera-startup body](RENDER_CAMERA.md#complete-runtime-camera-startup).
+The complete callback now also passes primary exact acceptance, as below.
 
 Evidence: `.analysis/runtime-session-initialize-review-20261202.txt`,
 `.analysis/runtime-session-initialize-independent-20261202.txt`,
@@ -230,3 +231,34 @@ Evidence: `.analysis/runtime-session-initialize-review-20261202.txt`,
 Private compiler controls use `.analysis/runtime-session-initialize-{trials,last-trials,order-trials,context-position}-20261202.log`
 and `.analysis/runtime-session-initialize-self-20261202-full-replay-20261201.json`.
 This new isolated frontier changes no existing exact unit's compilation inputs.
+
+## Complete resource-initialization callback
+
+InitializeRuntimeSessionResources at 0x429560..0x429641 is complete linked
+exact: 226 bytes, 58 instructions and 27 fields. The cold primary family
+includes the real camera startup, VM constructor, renderer-buffer initializer
+and text initializer. The three VM allocations use untyped result snapshots
+before publication, preserving the native shared null-result paths. Other
+reviewed boundaries retain the archive/version loader, timing factory and
+sound-reading thread. The callback ignores the version loader's status and
+returns zero after clearing both post-draw callbacks, as the original does.
+
+The sound worker handle store uses g_SoundManagerQueue+0x521C (0x4C909C).
+A four-KiB diagnostic anchor for that large sound owner can overlap the log
+anchor, initially suggesting a three-byte mismatch at an unrelated log field.
+The actual source member and native store identify the correct root/addend;
+the canonical unit declares it explicitly and strict replay agrees. Never
+bind a large-owner member solely through the nearest candidate public symbol.
+
+Evidence: `.analysis/runtime-session-resources-span-20261202.txt`,
+`.analysis/runtime-session-resources-correct-member-20261202-full-replay-20261201.json`,
+`.analysis/runtime-session-resources-primary-cold-20261202.log` and
+`.analysis/runtime-session-resources-primary-strict-20261202.json`.
+The unchanged complete camera contribution also agrees in this family:
+`.analysis/runtime-camera-resources-support-20261202-full-replay-20261201.json`.
+The corresponding 738-byte parent diagnostic with both real bodies still
+has the same nine context-store moves and 150 differences:
+`.analysis/runtime-session-initialize-real-resources-20261202-full-replay-20261201.json`.
+A volatile flag reference and an inline context setter also retain the shorter
+713-byte context-last form; a volatile context reference gives 716 bytes.
+Controls: `.analysis/runtime-session-initialize-qualified-trials-20261202.log`.

@@ -1126,3 +1126,4 @@ RuntimeFrameTimingDestructor
 ReleaseRuntimeSession
 InitializeRuntimeSession
 InitializeRuntimeCameras
+InitializeRuntimeSessionResources

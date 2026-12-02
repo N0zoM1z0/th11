@@ -3625,3 +3625,15 @@ Direct Ghidra and independent PE review are in
 private candidate is 177/174 bytes, with an additional EBX save caused by
 OpenPbgFileSession's remaining call-boundary gap:
 `.analysis/runtime-version-data-initial-20261202-full-replay-20261201.json`.
+
+## The resource callback's worker handle is a large sound-owner member
+
+Japanese TH11's complete resource initializer at 0x429560 is now cold primary
+exact under VC9 RTM `/O2 /Ob1 /GL`: 226 bytes, 58 instructions and 27 fields.
+Untyped allocation snapshots preserve the three real VM constructor/null-result
+publications. The worker handle is g_SoundManagerQueue+0x521C, not a nearby
+log-anchor field. Four-KiB diagnostic anchors can overlap this large member;
+source-field and target-address review resolve its binding. The real callback
+and exact 807-byte camera body leave the 738-byte parent's nine context-store
+moves unchanged. See [the resource callback](RUNTIME_APPLICATION.md#complete-resource-initialization-callback)
+for strict proofs, complete support comparison and failed qualifier controls.

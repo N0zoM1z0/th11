@@ -2,6 +2,13 @@
 
 ## Current checkpoint
 
+InitializeRuntimeSessionResources at 0x429560 is now complete linked exact:
+226 bytes, 58 instructions and 27 fields. Strict cold primary proof:
+`.analysis/runtime-session-resources-primary-strict-20261202.json`.
+The real callback includes camera, VM, renderer-buffer and text bodies; the
+complete camera support contribution also agrees in this new family. See
+[resource callback](RUNTIME_APPLICATION.md#complete-resource-initialization-callback).
+
 InitializeRuntimeCameras at 0x42AAE0 is now complete linked exact: 807 bytes,
 173 instructions and 69 fields. Strict cold primary proof:
 `.analysis/runtime-camera-startup-primary-strict-20261202.json`.
@@ -17,9 +24,10 @@ to nine context-pointer stores before callback fields. Writing context last
 instead caches MainRuntime in EBP and shrinks the owner to 713 bytes. See
 [registration](RUNTIME_APPLICATION.md#complete-session-callback-registration) and
 `.analysis/runtime-session-initialize-primary-20261202-semantic-diff-20261201.txt`.
-Its 226-byte resource initializer at 0x429560 was missing from the inventory;
-explicit Ghidra span review establishes its complete boundary. Its actual
-camera callee is now exact; no callback body source is claimed yet.
+Its formerly missed 226-byte resource initializer and the 807-byte camera
+callee are now exact. A private parent context containing both real bodies
+retains the same 150 differences:
+`.analysis/runtime-session-initialize-real-resources-20261202-full-replay-20261201.json`.
 
 The frame-timing destructor at 0x419C90 is now complete linked exact:
 95 bytes, eleven fields, strict primary proof
@@ -88,8 +96,7 @@ compiler/analyzer jobs and the existing conservative resource defaults.
    application family. Resolve its twelve entry bytes. The 738-byte InitializeRuntimeSession
    at 0x4298C0 is now a separate canonical frontier. Recover its nine context
    store positions while retaining EBP flags3. Then connect its actual caller
-   and resource-initializer dependency, reusing the exact 807-byte camera
-   startup. The 174-byte loader/private source is
+   and exact resource-initializer/camera dependencies. The 174-byte loader/private source is
    `.analysis/runtime-version-data-20261202/RuntimeVersionData.cpp`. Replay
    only consumers actually changed.
 2. **Basic PresentFrame, 0x446790.** The fresh application-family primary
