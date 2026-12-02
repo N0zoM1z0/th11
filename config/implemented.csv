@@ -1153,3 +1153,6 @@ ExecuteSecondaryBulletFieldVmEvent2
 DamageSecondaryMarkedHosts
 ActivateSecondaryMarkedHosts
 ReleaseSecondaryMarkedHosts
+SampleSecondaryHostArcDamage
+SampleSecondaryHostArcCollision
+CheckSecondaryOrientedFieldCollision

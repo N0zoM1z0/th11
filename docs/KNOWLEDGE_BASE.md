@@ -4039,3 +4039,23 @@ complete cold strict replay with one DIR32 each. See
 The1,220-byte angular frontier's remaining16 stack-displacement bytes are also
 unchanged by typed parameter-pointer/reference views, including entry-hoisted
 forms. Evidence: `.analysis/secondary-host-bullet-angular-parameter-views-20261202.log`.
+
+## Circular host sampling uses a private oriented-collision interface
+
+For TH11 v1.00a / VC9 RTM /GL, complete sources now cover the348-byte arc-damage
+callback at417EF0,284-byte arc-collision callback at418050 and680-byte oriented
+collision helper at432520. The last takes its point in EAX and three float stack
+arguments, with seven RET12 paths. Including its real ordinary-stdcall body
+restores this interface in the caller. The VM lookup also needs a dynamic
+renderer producer to preserve its observed EDX renderer input.
+
+The284-byte caller owns three alignment bytes omitted by the sparse Ghidra body.
+Its complete cold contribution now passes all12 strict fields and leaves17 byte
+differences in stack displacements and Y-add operand order. The680-byte helper
+uses ordered outer rejection for both axes; Ghidra's positive final outer-Y
+predicate changes unordered behavior. Both arc callbacks leave the polar
+position's Z uninitialized because the helper only fills XY. The348-byte path
+uses31 samples and nonlinear damage caps; the284-byte path uses32 samples and
+counter-dependent rectangle height. Full scopes, controls and current cold
+proofs are in
+[circular sampling](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).

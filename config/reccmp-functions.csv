@@ -1154,3 +1154,6 @@ ExecuteSecondaryBulletFieldVmEvent2,0x00418CF0,function
 DamageSecondaryMarkedHosts,0x00418170,function
 ActivateSecondaryMarkedHosts,0x00418200,function
 ReleaseSecondaryMarkedHosts,0x00418240,function
+SampleSecondaryHostArcDamage,0x00417EF0,function
+SampleSecondaryHostArcCollision,0x00418050,function
+CheckSecondaryOrientedFieldCollision,0x00432520,function

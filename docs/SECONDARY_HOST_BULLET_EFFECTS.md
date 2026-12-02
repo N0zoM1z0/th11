@@ -277,3 +277,71 @@ Strict reports are `.analysis/secondary-marked-host-{damage,activation,release}-
 All three complete public primary-TU PDB contributions and their sole DIR32
 binding to the master global have zero differences. Existing exact contexts
 have unchanged inputs.
+
+## Complete circular sampling and oriented collision source
+
+Three more complete owners have natural source in
+[SecondaryHostCircularSampling.cpp](../src/SecondaryHostCircularSampling.cpp).
+The new nine-support family cold-builds independently of existing exact units:
+`.analysis/secondary-host-circular-three-checkpoint-cold-20261202.log`.
+
+| Owner | Native bytes | Current bytes | Resolved fields | Differences |
+| --- | ---: | ---: | ---: | ---: |
+| SampleSecondaryHostArcDamage,417EF0 | 348 | 362 | 12 | 260 |
+| SampleSecondaryHostArcCollision,418050 | 284 | 284 | 12 | 17 |
+| CheckSecondaryOrientedFieldCollision,432520 | 680 | 683 | 7 | 668 |
+
+The284-byte owner passes all12 fields in strict complete-owner replay; remaining
+bytes are stack displacements and one XY-add operand-order pair:
+`.analysis/sample-secondary-host-arc-collision-checkpoint-strict-20261202.json`.
+The other strict comparisons reject their complete contribution sizes. Full
+field-resolved diagnostics use `.analysis/UNIT-full-replay-20261201.json` for
+the three canonical names `sample-secondary-host-arc-damage`,
+`sample-secondary-host-arc-collision` and `check-secondary-oriented-field-collision`.
+
+The348-byte callback sets VM flag4 and derives its arc span from the host counter
+ratio using double representations of float-rounded15π/8 andπ/8. It samples31
+polar points, applies16-by16 actor damage extents and folds the accumulated
+32-bit damage through the observed30/70/80 caps. The284-byte callback samples32
+points over the same arc, with counter-derived height `value*16.0/maximum+4.0`
+and fixed width12. Both use VM rotation-Z as the center angle, rotation-X as
+span, scale-Y as radius, a1/64-span initial inset and1/32-span angle steps.
+The native polar helper only writes XY; neither callback initializes the local
+position's Z before adding the world position. Source retains this behavior.
+
+The680-byte helper takes the point in EAX and three float stack arguments,
+with seven RET12 paths. Including its real ordinary-stdcall source restores
+this private interface at the284-byte caller. Ghidra's inferred thiscall
+signature has an unused ECX input and misses the actual EAX point input.
+The helper rotates player-relative XY displacement by negative angle. It first
+tests bounds expanded by16 times the player's half-size, then normal half-size.
+Outer rejection returns0; outer-only overlap returns2. Inner overlap passes
+nullable HUD, player mode2/4/3, flag2 and positive status-timer gates before
+calling the real collision transition and returning1. Ordered outside rejection
+accepts unordered coordinates. The decompiler's positive final outer-Y test
+would reject those values and is not used.
+
+Direct Ghidra and independent PE review agree on all112/82/221 instructions,
+branches, calls, returns and actual neighbors. The284-byte span owns three
+loop-alignment bytes at4180CD omitted by Ghidra's sparse281-byte body. None
+owns a table or has a foreign interior entry. Evidence:
+`.analysis/secondary-host-neighbor-fields-review-20261202.txt`,
+`.analysis/secondary-host-arc-collision-full-span-20261202.txt`,
+`.analysis/secondary-circular-region-review-20261202.txt` and
+`.analysis/secondary-host-circular-native-review-20261202.json`.
+
+The renderer lookup needs the existing dynamic renderer probe: otherwise LTCG
+specializes its renderer input to the global and removes the native EDX setup.
+An output-pointer vector sum removes the value-returning sum's integer copies.
+A double span intermediate restores the348-byte owner's aligned frame and
+flag scheduling; a separate result scope restores its clamp registers/returns.
+Remaining gaps include its float span store/reloads and resulting loop entry,
+and the collision helper's stack alignment, trig/bounds rounding and FPU stack
+lifetimes. Float trig overloads recover extra native rounding stores. Vector
+parameter/return forms leave the284-byte slot gap; `/Oy-` and `/fp:strict` do
+not recover the native shapes. Controls are in
+`.analysis/secondary-host-circular-trials-20261202.log`,
+`.analysis/secondary-host-circular-shapes-20261202.log`,
+`.analysis/secondary-host-circular-flow-20261202.log`,
+`.analysis/secondary-host-circular-add-forms-20261202.log` and
+`.analysis/secondary-oriented-scalar-types-20261202.log`.

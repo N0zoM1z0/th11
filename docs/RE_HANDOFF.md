@@ -2,6 +2,16 @@
 
 ## Current checkpoint
 
+Complete circular sampling/collision source covers417EF0/348,418050/284 and
+432520/680. Current cold contributions are362/284/683 bytes. The284-byte owner
+passes all12 strict fields and differs in17 bytes (stack slots and Y-add order):
+`.analysis/sample-secondary-host-arc-collision-checkpoint-strict-20261202.json`.
+Other complete diagnostics: `.analysis/UNIT-full-replay-20261201.json` with
+canonical names in [circular sampling](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
+The real680-byte dependency restores its EAX-point/three-stack-float ABI.
+Next: source float store/reload behavior, scalar slots and FPU lifetimes.
+Build: `.analysis/secondary-host-circular-three-checkpoint-cold-20261202.log`.
+
 Three missed master-list callbacks are primary exact: marked-host damage at
 418170/132 bytes, activation at418200/54 and release at418240/67. Each has one
 DIR32 field; all complete owners pass one cold context. The release body owns
