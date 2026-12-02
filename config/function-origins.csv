@@ -216,14 +216,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040EA10,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
 0x0040EA30,unknown,hint loading,indeterminate,unknown,append-hint-record-link-20261201-origin
 0x0040EA90,unknown,EndingSequence,indeterminate,unknown,ending-lifetime-origin-20261202
-0x0040EB70,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040EB70,unknown,EndingSequence,indeterminate,unknown,ending-script-origin-20261202
 0x0040EC90,authored_game,EndingSequence,authored,high,ending-sequence-origin-20261202
 0x0040EEC0,unknown,EndingSequence,indeterminate,unknown,ending-lifetime-origin-20261202
 0x0040F080,unknown,EndingSequence,indeterminate,unknown,ending-lifetime-origin-20261202
 0x0040F100,unknown,EndingSequence,indeterminate,unknown,ending-lifetime-origin-20261202
-0x0040F120,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040F120,unknown,EndingSequence,indeterminate,unknown,ending-script-origin-20261202
 0x0040F1D0,unknown,EndingSequence,indeterminate,unknown,ending-sequence-origin-20261202
-0x0040F4A0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040F4A0,authored_game,EndingSequence,authored,high,ending-script-origin-20261202
+0x0040FB10,unknown,EndingSequence,indeterminate,unknown,ending-script-origin-20261202
 0x0040FB60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FBC0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040FBE0,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29

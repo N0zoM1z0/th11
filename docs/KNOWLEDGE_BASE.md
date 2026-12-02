@@ -3829,3 +3829,27 @@ The scene TU uses `/EHs` and the genuine nonthrowing free declaration while
 its support TUs retain their previous profiles. See
 [ending lifetime proof](ENDING_SEQUENCE.md#complete-ending-lifetime-owners)
 for full extents, field counts and current cold receipts/reports.
+
+## Ending records need typed cursor accesses and an out-of-line timer setter
+
+For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /GL`, the ending message processor owns
+1,648 bytes, including a 72-byte/eighteen-entry table omitted by the original
+auto boundary. Its complete maintained source now cold-compiles to the same
+extent with 91 resolved diagnostic fields and 109 differing bytes. Case 3's
+local entry remains three bytes early, so strict replay rejects it.
+
+A consistent typed record cursor preserves argument reloads after VM creation
+and keeps all four factory sites. The old ID slot is captured before release;
+the new destination index is read after creation. Inline accessor calls changed
+that evaluation order and allowed three conditional sites to merge. Named ID
+locals retained four sites but introduced stack loads instead of native EAX
+return-pointer loads.
+
+LTCG can inline StageTween.cpp's inline SetStageTimer definition across a plain
+caller declaration. Its three expansions after memset enlarged this processor.
+The ordinary `/GL` StageTimerSet.cpp definition preserves the native calls;
+its complete 59-byte support body also matches. Supplying the real RET-only
+TraceAnimationLoad additionally restores Acquire's ECX input and makes the
+74-byte ending loading worker primary exact. The 105-byte message replacement
+helper is primary exact too. See [ending messages](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading)
+for full cold evidence and the open processor/update gaps.

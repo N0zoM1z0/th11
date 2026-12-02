@@ -19435,3 +19435,170 @@ linkages = [
   { offset = 163, type = "DIR32", symbol = "??_7ThreadInfView@@6B@", target = 0x004978D0 },
   { offset = 168, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x00459430 },
 ]
+
+[units.process-ending-text-instructions]
+artifact_kind = "linked-pe"
+source = "src/EndingTextInstructions.cpp"
+inputs = []
+support_sources = ["probes/ending-script-context.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageTimerSet.cpp", "src/StageTimer.cpp", "src/SecondaryActorMotion.cpp", "src/FormattedTextureText.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/SecondaryDebugThread.cpp", "src/FrameRuntime.cpp", "src/ResourceFile.cpp", "src/MenuPracticeStageSupport.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/MeshEffects.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp", "src/EndingSequenceInitialization.cpp", "src/EndingSequenceLifetime.cpp", "src/EndingTextPlayer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ThreadInfLifecycle.cpp", "src/LogBuffer.cpp", "probes/ending-sequence-context.cpp", "probes/ending-lifetime-context.cpp", "src/AnimationTrace.cpp"]
+output_dir = "build/match-linked/EndingTextInstructions"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "EndingScriptProbe@36"
+functions = ["ProcessEndingTextInstructions"]
+symbol = "?ProcessEndingTextInstructions@@YGHPAUEndingTextPlayerView@@@Z"
+target_address = 0x0040F4A0
+size = 1648
+linkages = [
+  { offset = 26, type = "DIR32", symbol = "?g_EndingSequence@@3PAUEndingSequenceView@@A", target = 0x004A8D78 },
+  { offset = 42, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8 },
+  { offset = 67, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 112, type = "DIR32", local = true, target = 0x0040FAC8 },
+  { offset = 149, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 154, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 165, type = "DIR32", symbol = "?g_EndingBlankText@@3QBDB", target = 0x00493F5C },
+  { offset = 185, type = "REL32", symbol = "?FormatTextureText@@YAXPAUFormattedTextVmView@@KKHHHPBDZZ", target = 0x00454C60 },
+  { offset = 195, type = "REL32", symbol = "?ClearSecondaryProjectileHit@@YGXPAI@Z", target = 0x0040FC30 },
+  { offset = 214, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 223, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 242, type = "REL32", symbol = "?DecodeSecondaryDialogueText@@YGPADPBE@Z", target = 0x0041EED0 },
+  { offset = 260, type = "REL32", symbol = "?FormatTextureText@@YAXPAUFormattedTextVmView@@KKHHHPBDZZ", target = 0x00454C60 },
+  { offset = 270, type = "REL32", symbol = "?SignalSecondaryProjectileHit@@YGXPAI@Z", target = 0x0040FBE0 },
+  { offset = 286, type = "REL32", symbol = "?DecodeSecondaryDialogueText@@YGPADPBE@Z", target = 0x0041EED0 },
+  { offset = 309, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x00456520 },
+  { offset = 318, type = "REL32", symbol = "?FormatTextureText@@YAXPAUFormattedTextVmView@@KKHHHPBDZZ", target = 0x00454C60 },
+  { offset = 333, type = "REL32", symbol = "?SignalSecondaryProjectileHit@@YGXPAI@Z", target = 0x0040FBE0 },
+  { offset = 371, type = "REL32", symbol = "?ClearSecondaryProjectileHit@@YGXPAI@Z", target = 0x0040FC30 },
+  { offset = 402, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 408, type = "DIR32", symbol = "__real@bf800000", target = 0x00497F20 },
+  { offset = 422, type = "REL32", symbol = "?OffsetSecondaryTimer@@YGHPAUStageTimerView@@M@Z", target = 0x00459210 },
+  { offset = 443, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 449, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 468, type = "DIR32", symbol = "?g_EndingSequence@@3PAUEndingSequenceView@@A", target = 0x004A8D78 },
+  { offset = 484, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8 },
+  { offset = 518, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 530, type = "REL32", symbol = "?QueueMeshEffectSound@@YGXH@Z", target = 0x0044A1E0 },
+  { offset = 538, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 562, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 568, type = "DIR32", symbol = "__real@bf800000", target = 0x00497F20 },
+  { offset = 582, type = "REL32", symbol = "?OffsetSecondaryTimer@@YGHPAUStageTimerView@@M@Z", target = 0x00459210 },
+  { offset = 588, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 607, type = "DIR32", symbol = "?g_EndingSequence@@3PAUEndingSequenceView@@A", target = 0x004A8D78 },
+  { offset = 623, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8 },
+  { offset = 658, type = "REL32", symbol = "?QueueMeshEffectSound@@YGXH@Z", target = 0x0044A1E0 },
+  { offset = 666, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 675, type = "DIR32", symbol = "?g_TitleMenuInitializationState@@3HA", target = 0x004C2EF4 },
+  { offset = 703, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 738, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 764, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 794, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 829, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 855, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 885, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 920, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 946, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 976, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 1011, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 1053, type = "REL32", symbol = "?QueueMusicWaveRequest@@YGHHPBD@Z", target = 0x0042A0D0 },
+  { offset = 1061, type = "DIR32", symbol = "?g_EndingTrack18Filename@@3QBDB", target = 0x00493F60 },
+  { offset = 1117, type = "REL32", symbol = "?StartSecondaryGameplayAudio@@YGHHH@Z", target = 0x0042A150 },
+  { offset = 1131, type = "REL32", symbol = "?StartSecondaryGameplayAudio@@YGHHH@Z", target = 0x0042A150 },
+  { offset = 1142, type = "DIR32", symbol = "__real@40400000", target = 0x004981A4 },
+  { offset = 1151, type = "REL32", symbol = "?EnqueueMenuMusicFade@@YGHM@Z", target = 0x0042A270 },
+  { offset = 1176, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 1201, type = "REL32", symbol = "?ReplaceEndingMessage@@YGPAEPBD@Z", target = 0x0040EB70 },
+  { offset = 1223, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 1243, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 1252, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 1261, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 1305, type = "REL32", symbol = "?CreateSecondaryHudScreenEffect@@YGPAUSecondaryHudScreenEffect@@HHHHH@Z", target = 0x004489E0 },
+  { offset = 1351, type = "DIR32", symbol = "__real@3fefae1480000000", target = 0x00497F28 },
+  { offset = 1368, type = "DIR32", symbol = "__real@3f8147ae", target = 0x00497F24 },
+  { offset = 1391, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x00497E48 },
+  { offset = 1415, type = "DIR32", symbol = "__real@43c40000", target = 0x00498450 },
+  { offset = 1428, type = "DIR32", symbol = "__real@43f00000", target = 0x00498040 },
+  { offset = 1436, type = "REL32", symbol = "?StartMenuTransitionOverlay@@YGXMM@Z", target = 0x0040FCA0 },
+  { offset = 1453, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 1458, type = "REL32", symbol = "?FreeAnimationDocumentSlot@@YGXPAURenderBatchView@@I@Z", target = 0x004549A0 },
+  { offset = 1486, type = "DIR32", symbol = "?LoadEndingAnimationFile@@YAIXZ", target = 0x0040FB10 },
+  { offset = 1497, type = "REL32", symbol = "?StartSecondaryDebugThread@@YGXPAURuntimeThreadView@@P6AIXZPAX@Z", target = 0x004594A0 },
+  { offset = 1557, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 1576, type = "DIR32", local = true, target = 0x0040FA97 },
+  { offset = 1580, type = "DIR32", local = true, target = 0x0040F9BD },
+  { offset = 1584, type = "DIR32", local = true, target = 0x0040F9BD },
+  { offset = 1588, type = "DIR32", local = true, target = 0x0040F517 },
+  { offset = 1592, type = "DIR32", local = true, target = 0x0040F606 },
+  { offset = 1596, type = "DIR32", local = true, target = 0x0040F624 },
+  { offset = 1600, type = "DIR32", local = true, target = 0x0040F6C3 },
+  { offset = 1604, type = "DIR32", local = true, target = 0x0040FA25 },
+  { offset = 1608, type = "DIR32", local = true, target = 0x0040F74C },
+  { offset = 1612, type = "DIR32", local = true, target = 0x0040F8AB },
+  { offset = 1616, type = "DIR32", local = true, target = 0x0040F8B6 },
+  { offset = 1620, type = "DIR32", local = true, target = 0x0040F914 },
+  { offset = 1624, type = "DIR32", local = true, target = 0x0040F92C },
+  { offset = 1628, type = "DIR32", local = true, target = 0x0040F99E },
+  { offset = 1632, type = "DIR32", local = true, target = 0x0040F9AC },
+  { offset = 1636, type = "DIR32", local = true, target = 0x0040F79A },
+  { offset = 1640, type = "DIR32", local = true, target = 0x0040F7F5 },
+  { offset = 1644, type = "DIR32", local = true, target = 0x0040F850 },
+]
+support_profiles = { "src/FormattedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/OutlinedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextTextureDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextProcessing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/formatted-text-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+frontier = true
+
+[units.replace-ending-message]
+artifact_kind = "linked-pe"
+source = "src/EndingTextInstructions.cpp"
+inputs = []
+support_sources = ["probes/ending-script-context.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageTimerSet.cpp", "src/StageTimer.cpp", "src/SecondaryActorMotion.cpp", "src/FormattedTextureText.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/SecondaryDebugThread.cpp", "src/FrameRuntime.cpp", "src/ResourceFile.cpp", "src/MenuPracticeStageSupport.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/MeshEffects.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp", "src/EndingSequenceInitialization.cpp", "src/EndingSequenceLifetime.cpp", "src/EndingTextPlayer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ThreadInfLifecycle.cpp", "src/LogBuffer.cpp", "probes/ending-sequence-context.cpp", "probes/ending-lifetime-context.cpp", "src/AnimationTrace.cpp"]
+output_dir = "build/match-linked/EndingTextInstructions"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "EndingScriptProbe@36"
+functions = ["ReplaceEndingMessage"]
+symbol = "?ReplaceEndingMessage@@YGPAEPBD@Z"
+target_address = 0x0040EB70
+size = 105
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_EndingSequence@@3PAUEndingSequenceView@@A", target = 0x004A8D78 },
+  { offset = 10, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004C9928 },
+  { offset = 26, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004C9928 },
+  { offset = 60, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004C9928 },
+  { offset = 67, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00458400 },
+  { offset = 83, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+]
+support_profiles = { "src/FormattedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/OutlinedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextTextureDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextProcessing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/formatted-text-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+
+[units.load-ending-animation-file]
+artifact_kind = "linked-pe"
+source = "src/EndingTextInstructions.cpp"
+inputs = []
+support_sources = ["probes/ending-script-context.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageTimerSet.cpp", "src/StageTimer.cpp", "src/SecondaryActorMotion.cpp", "src/FormattedTextureText.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/SecondaryDebugThread.cpp", "src/FrameRuntime.cpp", "src/ResourceFile.cpp", "src/MenuPracticeStageSupport.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/MeshEffects.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp", "src/EndingSequenceInitialization.cpp", "src/EndingSequenceLifetime.cpp", "src/EndingTextPlayer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ThreadInfLifecycle.cpp", "src/LogBuffer.cpp", "probes/ending-sequence-context.cpp", "probes/ending-lifetime-context.cpp", "src/AnimationTrace.cpp"]
+output_dir = "build/match-linked/EndingTextInstructions"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "EndingScriptProbe@36"
+functions = ["LoadEndingAnimationFile"]
+symbol = "?LoadEndingAnimationFile@@YAIXZ"
+target_address = 0x0040FB10
+size = 74
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_EndingSequence@@3PAUEndingSequenceView@@A", target = 0x004A8D78 },
+  { offset = 23, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x00454360 },
+  { offset = 46, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 59, type = "REL32", symbol = "?SignalSecondaryAnimation@@YGXPAI@Z", target = 0x004070E0 },
+]
+support_profiles = { "src/FormattedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/OutlinedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextTextureDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextProcessing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/formatted-text-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+
+[units.update-ending-sequence]
+artifact_kind = "linked-pe"
+source = "src/EndingTextInstructions.cpp"
+inputs = []
+support_sources = ["probes/ending-script-context.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageTimerSet.cpp", "src/StageTimer.cpp", "src/SecondaryActorMotion.cpp", "src/FormattedTextureText.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/SecondaryDebugThread.cpp", "src/FrameRuntime.cpp", "src/ResourceFile.cpp", "src/MenuPracticeStageSupport.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/MeshEffects.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp", "src/EndingSequenceInitialization.cpp", "src/EndingSequenceLifetime.cpp", "src/EndingTextPlayer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/ThreadInfLifecycle.cpp", "src/LogBuffer.cpp", "probes/ending-sequence-context.cpp", "probes/ending-lifetime-context.cpp", "src/AnimationTrace.cpp"]
+output_dir = "build/match-linked/EndingTextInstructions"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "EndingScriptProbe@36"
+functions = ["UpdateEndingSequence"]
+symbol = "?UpdateEndingSequence@@YGHPAUEndingSequenceView@@@Z"
+target_address = 0x0040F120
+size = 116
+linkages = [
+]
+support_profiles = { "src/FormattedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/OutlinedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextTextureDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextProcessing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/formatted-text-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+frontier = true

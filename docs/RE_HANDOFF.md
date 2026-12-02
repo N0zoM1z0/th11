@@ -2,6 +2,26 @@
 
 ## Current checkpoint
 
+The complete ending message processor now has maintained source and a reviewed
+1,648-byte owner, including its 72-byte/eighteen-entry switch table. Cold source
+also has 1,648 bytes; all 91 diagnostic fields resolve and 109 bytes differ.
+`.analysis/process-ending-text-instructions-full-replay-20261201.json`.
+Strict replay rejects case 3's local entry (+0x74 versus native +0x77). Next: initial
+deadline-test registers/script reload, text argument scheduling and page-wait
+block order. Keep the typed cursor, four independent VM creations and ordinary
+out-of-line `/GL` StageTimerSet.cpp; the inline StageTween.cpp setter expanded
+three reset calls. See [message processing](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading).
+
+ReplaceEndingMessage (105 bytes/6 fields) and LoadEndingAnimationFile (74/4)
+are complete primary exact. Actual TraceAnimationLoad source recovers the
+worker's ECX slot input. Strict reports: `.analysis/UNIT-strict-20261202.json`;
+current family cold proof: `.analysis/ending-script-timer-boundary-two-cold-20261202.log`.
+All seven header consumers pass three cold contexts in 78 seconds:
+`.analysis/ending-script-header-affected-cold-20261202.log`.
+UpdateEndingSequence has complete source but remains 114/116 bytes with 48
+diagnostic differences in its return block and scene-selection register:
+`.analysis/update-ending-sequence-full-replay-20261201.json`.
+
 Ending lifetime now has four new complete primary exact owners: text destructor
 (178 bytes/4 fields), scene destructor (405/36), factory (96/5) and singleton
 delete (27/3). The existing 687-byte/18-field text constructor also remains
@@ -14,7 +34,7 @@ See [ending lifetimes](ENDING_SEQUENCE.md#complete-ending-lifetime-owners).
 
 InitializeEndingSequence (0x40EC90,559 bytes) remains seven bytes different
 with all27 fields replayed after its header-affected cold build:
-`.analysis/ending-sequence-initialize-lifetime-strict-20261202.json`.
+`.analysis/ending-script-initialize-affected-strict-20261202.json`.
 Next: six positioned-VM argument-preparation bytes and one SIB byte at40EDD2.
 The file-member variant leaves five bytes and its own151/153 factory gap.
 See [ending initialization](ENDING_SEQUENCE.md#complete-source-for-the-559-byte-ending-initializer).
@@ -69,7 +89,7 @@ once on resume. Use only original Japanese TH11 v1.00a, resources/th11.exe,
 SHA-256 `2978b17f6184d100d249d4311348dd30c5c32ec75c014b667a525b797d3d8813`.
 Use scripts/repo-python and direct scripts/ghidra.py, without REA. Keep VC9
 RTM21022 and established /GL owners. Serialize Wine/compiler and Ghidra jobs;
-retain CPU9, nice10 and 768 MiB Java heap. No jobs remain.
+retain one CPU affinity, nice 10 and 768 MiB Java heap. No jobs remain.
 
 Replay changed exact units and actual consumers only. Prose needs diff review,
 not compilation or receipt refresh. Commit with `gpt-6.1-sol: ` and push.

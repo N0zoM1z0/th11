@@ -94,6 +94,87 @@ is `.analysis/ending-lifetime-native-extents-20261202.json`: 64/106/38/10
 instructions respectively, complete returns, reviewed neighbors and no foreign
 interior entry points. All four source bodies use genuine C++ lifetimes.
 
+## Complete message processor, replacement and async loading
+
+The processor at 40F4A0 owns **1,648 bytes**: 465 instructions occupying
+1,576 bytes, followed by its eighteen-entry jump table at 40FAC8..40FB0F.
+All eighteen table pointers land on reviewed instruction starts. Its two
+entry calls are 40F125 and the missed adapter at 40F484. The next distinct
+function starts immediately at 40FB10. Evidence:
+`.analysis/ending-script-full-code-review-20261202.txt` and
+`.analysis/ending-script-owned-table-20261202.json`.
+
+The complete source now has a cold 1,648-byte primary contribution, with all
+91 diagnostic fields resolved and 109 differing bytes:
+`.analysis/process-ending-text-instructions-full-replay-20261201.json`.
+The canonical frontier is `process-ending-text-instructions`. Its declared
+table bindings retain the actual native destinations; strict replay rejects
+the case-3 entry at source offset +0x74 instead of native +0x77. No exact credit
+is assigned. Remaining work includes initial deadline-test registers, text
+argument scheduling and the page-wait block order.
+
+Each variable record has uint16 frame, uint8 opcode and uint8 payload length.
+The cursor advances by four plus that byte length, independently of the
+three-word payload view used for fixed arguments.
+
+| Opcodes | Observed operations |
+| --- | --- |
+| 0; 1/2/default | Return -1; advance without another operation |
+| 3/4 | Decode and format five text lines; send VM events 2/3 |
+| 5/6 | Wait, accept input/eligible skipping, finish a text page |
+| 7 | Load an animation document asynchronously in renderer slot 28+index |
+| 8; 15/16/17 | Replace a VM; gate the latter cases on difficulties 1/2/3 |
+| 9/10/11 | Set text color, queue music/mark track 15 or 16, fade for 3.0 |
+| 12 | Replace the message, clear the player and reset three timers |
+| 13/14 | Create screen effects 0/5 at draw priority 67 |
+
+Keeping one typed cursor throughout the processor restores the native
+evaluation order around VM replacement. Capture the old ID slot before
+release, then evaluate the returned ID before re-reading the destination
+index. Four independent factory sites and result buffers must survive.
+The earlier accessor-based assignment captured an old destination index and
+merged three conditional creation blocks. Named ID locals recovered four
+sites but loaded their values from stack slots; the direct typed-record
+expression recovers the native return-pointer loads.
+
+This family uses the ordinary `/GL` definition in StageTimerSet.cpp rather
+than the inline definition in StageTween.cpp. Under LTCG, the latter expands
+the three reset calls after memset even when the caller sees a plain header
+declaration. The standalone body preserves the observed calls and itself
+matches all 59 bytes/one field in the cold support diagnostic:
+`.analysis/ending-script-set-timer-cold-20261202-full-replay-20261201.json`.
+The timer already has a canonical exact owner; this adds no duplicate credit.
+
+Two new helpers are complete primary exact in this same cold family:
+
+| Unit | Target | Bytes / fields |
+| --- | --- | --- |
+| replace-ending-message | 40EB70..40EBD8 | 105 / 6 |
+| load-ending-animation-file | 40FB10..40FB59 | 74 / 4 |
+
+Reports are `.analysis/UNIT-strict-20261202.json`; current cold proof is
+`.analysis/ending-script-timer-boundary-two-cold-20261202.log` (44 seconds).
+The replacement routine releases the previous bytes even if the new load
+fails. The worker uses the current ending player, publishes the selected
+document, clears loading bit 4, signals the ASCII transition VM and clears
+the same captured ID reference. Its 74-byte extent was missing from the
+auto inventory; direct review is
+`.analysis/ending-animation-loader-review-20261202.txt`.
+
+The actual RET-only TraceAnimationLoad implementation restores Acquire's
+private ECX slot input and closes the loader's final two register bytes.
+An unresolved logging anchor instead selected EAX. This does not close the
+separate AcquireAnimationDocument body frontier.
+
+UpdateEndingSequence at 40F120 has complete source in the same TU. Its full
+primary candidate is 114/116 bytes, five fields and 48 diagnostic differences:
+`.analysis/update-ending-sequence-full-replay-20261201.json`. The shared return
+block and scene-selection temporary register still differ.
+
+The changed header's seven exact consumers pass three cold contexts in 78
+seconds: `.analysis/ending-script-header-affected-cold-20261202.log`.
+The later timer-boundary change affects only the two new exact helpers above.
+
 ## Complete source for the 559-byte ending initializer
 
 `InitializeEndingSequence` at `0x40EC90..0x40EEBE` now has maintained source.

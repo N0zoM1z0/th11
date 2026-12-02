@@ -14,17 +14,27 @@ struct EndingTextPlayerView
     StageTimerView timers[3];
     AnimationVmId lineIds[5];
     const unsigned char *script;
-    unsigned char unknown058[0x74 - 0x58];
+    unsigned char unknown058[0x70 - 0x58];
+    const char *loadingFilename;
     unsigned int flags;
-    unsigned int unknown078;
+    int nextLine;
     unsigned int color;
-    unsigned char unknown080[0xd0 - 0x80];
+    AnimationDocumentView *files[4];
+    unsigned char animationIdStorage[0xd0 - 0x90];
     ThreadInfView worker;
-    unsigned int unknown0ec;
+    int loadingSlot;
+
+    AnimationVmId &AnimationAt(int index)
+    {
+        return reinterpret_cast<AnimationVmId *>(animationIdStorage)[index];
+    }
 };
 typedef char EndingTextPlayerSize[(sizeof(EndingTextPlayerView) == 0xf0) ? 1 : -1];
 typedef char EndingTextPlayerIds[(offsetof(EndingTextPlayerView, lineIds) == 0x40) ? 1 : -1];
 typedef char EndingTextPlayerWorker[(offsetof(EndingTextPlayerView, worker) == 0xd0) ? 1 : -1];
+typedef char EndingTextPlayerFilename[(offsetof(EndingTextPlayerView, loadingFilename) == 0x70) ? 1 : -1];
+typedef char EndingTextPlayerFiles[(offsetof(EndingTextPlayerView, files) == 0x80) ? 1 : -1];
+typedef char EndingTextPlayerSlot[(offsetof(EndingTextPlayerView, loadingSlot) == 0xec) ? 1 : -1];
 
 struct EndingSequenceView
 {
@@ -37,11 +47,16 @@ struct EndingSequenceView
     unsigned char *data;
     EndingTextPlayerView *text;
     int ending;
-    unsigned int stateFlags, unknown024;
+    unsigned int stateFlags;
+    int frame;
 };
 typedef char EndingSequenceSize[(sizeof(EndingSequenceView) == 0x28) ? 1 : -1];
 
 int __stdcall InitializeEndingSequence(EndingSequenceView *self);
+int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self);
+int __stdcall UpdateEndingSequence(EndingSequenceView *self);
+unsigned char *__stdcall ReplaceEndingMessage(const char *filename);
+unsigned int __cdecl LoadEndingAnimationFile();
 extern EndingSequenceView *g_EndingSequence;
 void *__cdecl CreateEnding();
 void __cdecl DeleteEnding();

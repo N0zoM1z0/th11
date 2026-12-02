@@ -1135,3 +1135,7 @@ EndingTextPlayerDestructor,0x0040EA90,function
 EndingSequenceDestructor,0x0040EEC0,function
 CreateEnding,0x0040F080,function
 DeleteEnding,0x0040F100,function
+ReplaceEndingMessage,0x0040EB70,function
+UpdateEndingSequence,0x0040F120,function
+ProcessEndingTextInstructions,0x0040F4A0,function
+LoadEndingAnimationFile,0x0040FB10,function

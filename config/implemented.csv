@@ -1134,3 +1134,7 @@ EndingTextPlayerDestructor
 EndingSequenceDestructor
 CreateEnding
 DeleteEnding
+ReplaceEndingMessage
+UpdateEndingSequence
+ProcessEndingTextInstructions
+LoadEndingAnimationFile
