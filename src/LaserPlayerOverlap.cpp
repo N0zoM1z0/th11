@@ -16,11 +16,11 @@ inline float BeamCosine(float angle)
     float result = static_cast<float>(cos(angle));
     return result;
 }
-inline CameraVector *ScaledHalfSize(CameraVector *output, const SecondaryPlayerControllerView *player, double scale)
+inline CameraVector *ScaledHalfSize(CameraVector *output, const CameraVector &size, double scale)
 {
-    output->x = player->halfSize.x * scale;
-    output->y = player->halfSize.y * scale;
-    output->z = player->halfSize.z * scale;
+    output->x = size.x * scale;
+    output->y = size.y * scale;
+    output->z = size.z * scale;
     return output;
 }
 inline CameraVector *SubtractPair(CameraVector *output, const CameraVector &left, const CameraVector &right)
@@ -44,26 +44,30 @@ int __stdcall ProbeLaserPlayerOverlap(const CameraVector *position,
 {
     SecondaryPlayerControllerView *player =
         reinterpret_cast<SecondaryPlayerControllerView *>(g_SecondaryActorReferences);
-    CameraVector difference = {player->position.x - position->x, player->position.y - position->y, player->position.z - position->z};
+    CameraVector difference = {
+        player->position.x - position->x, player->position.y - position->y,
+        player->position.z - position->z
+    };
     float rotation = -angle;
     float sine = BeamSine(rotation);
     float cosine = BeamCosine(rotation);
+    double relativeY = difference.y;
     CameraVector center = {
-        difference.x * cosine - sine * difference.y,
-        difference.x * sine + difference.y * cosine, difference.z
+        difference.x * cosine - sine * relativeY,
+        difference.x * sine + relativeY * cosine, difference.z
     };
-    CameraVector scaled, minimum, maximum;
-    SubtractPair(&minimum, center, *ScaledHalfSize(&scaled, player, 16.0));
-    AddPair(&maximum, center, *ScaledHalfSize(&scaled, player, 16.0));
+    CameraVector scaledMinimum, scaledMaximum, minimum, maximum;
+    SubtractPair(&minimum, center, *ScaledHalfSize(&scaledMinimum, player->halfSize, 16.0));
+    AddPair(&maximum, center, *ScaledHalfSize(&scaledMaximum, player->halfSize, 16.0));
     if (minimum.x > length || minimum.y > width * 0.5 ||
         maximum.x < 0.0f || maximum.y < -width * 0.5) return 0;
 
-    minimum.x = center.x - player->halfSize.x;
-    minimum.y = center.y - player->halfSize.y;
-    maximum.x = center.x + player->halfSize.x;
-    maximum.y = center.y + player->halfSize.y;
-    if (minimum.x > length || minimum.y > width * 0.5 ||
-        maximum.x < 0.0f || maximum.y < -width * 0.5) return 2;
+    CameraVector innerMinimum = {center.x - player->halfSize.x,
+        center.y - player->halfSize.y, center.z - player->halfSize.z};
+    CameraVector innerMaximum = {center.x + player->halfSize.x,
+        center.y + player->halfSize.y, center.z + player->halfSize.z};
+    if (innerMinimum.x > length || innerMinimum.y > width * 0.5 ||
+        innerMaximum.x < 0.0f || innerMaximum.y < -width * 0.5) return 2;
 
     return 1;
 }

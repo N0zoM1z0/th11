@@ -650,7 +650,7 @@ all 11 fields. Its address appears at table `0x4A3D68`; ECX supplies an object
 prefix with an angle step at `+0x134`. The original enclosing class remains open.
 The normal-COFF caller in its diagnostic family preserves that observed
 callback interface. Strict cold proof:
-`.analysis/laser-waiting-aim-final-strict-20261202cq.json`.
+`.analysis/laser-waiting-aim-vector-lifetimes-final-strict-20261202di.json`.
 
 It traverses the manager cursor and selects infinite-kind lasers in state 3.
 Each stored target angle is decremented by the supplied step and normalized.
@@ -676,18 +676,33 @@ The actual test at `0x4322F0..0x43251A` is a separate complete 555-byte owner.
 It shares the broad/actual rotated player bounds with `0x432070`, returning
 0 outside, 2 for broad-only overlap and 1 for actual overlap, but has no HUD,
 vulnerability or damage-transition gate. Its full natural source is
-`LaserPlayerOverlap.cpp`. The current primary contribution is 561 bytes with
-all five fields resolved and 406 differences. Its native 52-byte aligned frame
-is recovered, leaving vector-slot and FPU ordering work. Current full report:
-`.analysis/laser-player-overlap-checkpoint-20261202cr-full-replay-20261201.json`;
-strict extent rejection: `laser-player-overlap-first-strict-20261202cr.log`.
+`LaserPlayerOverlap.cpp`. The current cold primary contribution is 555 bytes;
+all five fields replay, with 30 byte differences confined to offsets 95..131
+in the rotation. The final 150 instructions agree. Full report:
+`.analysis/laser-player-overlap-vector-lifetimes-20261202dj-full-replay-20261201.json`;
+strict byte mismatch: `laser-player-overlap-vector-lifetimes-final-strict-20261202dj.log`.
+The affected exact callback passed its sole selected context:
+`laser-overlap-vector-lifetimes-affected-cold-20261202di.log`.
+
+The native aligned 52-byte frame uses XY slots `ESP+0x14/+0x18` for the initial
+relative point, rotated center and broad maximum; `+0x20/+0x24` for scaled half-size
+and the actual maximum; `+0x2C/+0x30` for both minima. Separate outputs for the two
+scale calls and distinct actual-stage boundary vectors reproduce these slots.
+A size-reference scale helper also preserves the repeated half-size reads.
+With float rotation inputs this emits 557 bytes, including an extra `FXCH`;
+a double local for relative Y reduces it to 555 but loads Y too early.
+Resolve that load and the intervening x87 operations before promotion.
+Useful controls are `laser-overlap-temporary-ownership-20261202db.log`,
+`laser-overlap-rotation-coordinate-precision-20261202de.log` and
+`laser-overlap-rotation-double-order-20261202df.log`. Reversing products,
+staging double results and changing vector constructors did not close it.
 
 Complete direct Ghidra reviews are
 `.analysis/laser-word-reset-owner-review-20261202cl.txt` and
 `laser-aim-probe-collision-review-20261202cm.txt`; independent full PE/branch/
 field/neighbor reviews are `laser-waiting-aim-update-native-review-20261202cn.json`
-and `laser-player-overlap-native-review-20261202cn.json`. These new files have
-no existing exact input consumer:
+and `laser-player-overlap-native-review-20261202cn.json`. The initial source
+introduction had no existing exact input consumer:
 `.analysis/laser-aim-existing-exact-consumers-20261202cq.log`.
 
 The earlier collision's full VM/factory context, exported caller and `/Oy-`
