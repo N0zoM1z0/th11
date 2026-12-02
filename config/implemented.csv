@@ -1156,3 +1156,5 @@ ReleaseSecondaryMarkedHosts
 SampleSecondaryHostArcDamage
 SampleSecondaryHostArcCollision
 CheckSecondaryOrientedFieldCollision
+PlayReplayInputFrame
+ReplayPlaybackUpdate

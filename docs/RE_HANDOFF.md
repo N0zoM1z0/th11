@@ -2,6 +2,14 @@
 
 ## Current checkpoint
 
+Replay playback is primary exact: `PlayReplayInputFrame` at436190/345 bytes,
+all13 fields, and its actual `ReplayPlaybackUpdate` callback at436D30/10, one
+field. Natural C++ plus the real callback restores the private ESI receiver.
+One cold family: `.analysis/replay-frame-playback-two-owners-cold-20261202c.log`;
+proofs: `.analysis/{replay-frame-playback,replay-playback-update-callback}-strict-20261202c.json`.
+[Playback semantics and field roles](REPLAY_INPUT_RECORDING.md#exact-complete-playback-and-its-chain-callback-2026-12-02).
+
+
 Complete circular sampling/collision source covers417EF0/348,418050/284 and
 432520/680. Current cold contributions are362/284/683 bytes. The284-byte owner
 passes all12 strict fields and differs in six bytes (Y-add operand order):

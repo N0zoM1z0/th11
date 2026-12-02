@@ -20064,3 +20064,47 @@ linkages = [
   { offset = 544, type = "REL32", symbol = "?BeginSecondaryCollision@@YGXPAUSecondaryCollisionReferencesView@@@Z", target = 0x00432A90 },
 ]
 frontier = true
+
+[units.replay-frame-playback]
+artifact_kind = "linked-pe"
+source = "src/ReplayFramePlayback.cpp"
+inputs = ["src/ReplayFramePlayback.hpp"]
+support_sources = ["probes/replay-frame-playback-context.cpp"]
+output_dir = "build/match-linked/ReplayFramePlayback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayPlaybackProbe@0"
+functions = ["PlayReplayInputFrame"]
+symbol = "?PlayReplayInputFrame@@YGHPAUReplayStateView@@@Z"
+target_address = 0x00436190
+size = 345
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_ReplayRecordingGate@@3PAXA", target = 0x004A8E88 },
+  { offset = 27, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 32, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 284 },
+  { offset = 104, type = "REL32", symbol = "?EnterSecondaryContinueMenu@@YGXXZ", target = 0x0042C760 },
+  { offset = 129, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 155, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 292 },
+  { offset = 181, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 296 },
+  { offset = 264, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 270, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 292 },
+  { offset = 276, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 296 },
+  { offset = 317, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 323, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 292 },
+  { offset = 329, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 296 },
+]
+
+[units.replay-playback-update-callback]
+artifact_kind = "linked-pe"
+source = "src/ReplayFramePlayback.cpp"
+inputs = ["src/ReplayFramePlayback.hpp"]
+support_sources = ["probes/replay-frame-playback-context.cpp"]
+output_dir = "build/match-linked/ReplayFramePlayback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayPlaybackProbe@0"
+functions = ["ReplayPlaybackUpdate"]
+symbol = "?ReplayPlaybackUpdate@@YIHPAX@Z"
+target_address = 0x00436D30
+size = 10
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?PlayReplayInputFrame@@YGHPAUReplayStateView@@@Z", target = 0x00436190 },
+]

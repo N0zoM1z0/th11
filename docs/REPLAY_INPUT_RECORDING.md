@@ -53,3 +53,43 @@ calls remain and neither outcome is byte-exact. Open issues include private
 EAX register ABI and x87 float-to-int control-word codegen; no bytes are
 cropped or counted as exact. Retained diagnostic:
 `.analysis/probe-replay-frame-recording-ltcg-20261112.log`.
+
+## Exact complete playback and its chain callback (2026-12-02)
+
+`PlayReplayInputFrame` at `0x436190..0x4362E8` is now exact as natural C++ in
+[ReplayFramePlayback.cpp](../src/ReplayFramePlayback.cpp): all 345 bytes,
+76 instructions and 13 independently reviewed fields pass strict cold replay.
+Its actual chain callback `ReplayPlaybackUpdate` at `0x436D30..0x436D39` also
+matches all 10 bytes and its one call field. Both are complete public primary-TU
+PDB contributions in the new one-support `ReplayFramePlayback` context.
+
+The callback receives ECX context, preserves ESI and calls playback with the
+state in ESI. A normal fastcall callback calling an ordinary stdcall C++ body
+lets VC9 derive this private interface without register declarations. Direct
+Ghidra observes the callback address at435B4C and its call at436D33. Neither
+owner has a table or an external interior reference; seven/six following CC
+bytes belong to neither owner.
+
+Playback uses the existing shared replay-state layout. Within the selected
+0x24-byte stage link, +4 is the six-byte key-event cursor, +0x0C is the byte
+sample cursor, +0x10 points to the stage header and +0x14 is the stage frame
+count. The header's signed frame limit is at+4. Each active frame copies the
+previous mask, reads current/pressed/released as unsigned16 words and stores
+one sampled byte at state+1C8, preserving the upper three bytes. It advances
+the key cursor by six, the sample cursor every30 frames, and both frame counts.
+The all-FFFF event calls the real continue-menu entry, then still reads the
+current event and sample through fresh stage/cursor loads.
+
+An absent game gate returns1 without advancing. A negative selected stage
+clears the three current masks and advances only the overall frame. An exhausted
+stage clears those masks and advances both frame counts. These paths leave the
+other input fields as observed. All accesses retain the native aliasing/reload
+behavior; the source does not cache the stage across input stores.
+
+Evidence: `.analysis/secondary-replay-input-full-review-20261202c.txt`,
+`.analysis/secondary-replay-playback-callback-review-20261202c.txt` and
+`.analysis/replay-frame-playback-native-review-20261202c.json`. Canonical units
+`replay-frame-playback` and `replay-playback-update-callback` share the cold build
+`.analysis/replay-frame-playback-two-owners-cold-20261202c.log`; strict reports
+are `.analysis/UNIT-strict-20261202c.json`. The nominal original class and TU
+partition remain unknown.

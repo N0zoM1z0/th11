@@ -4096,3 +4096,19 @@ displacement, scaled-size and bounds slots. Three-component source temporaries
 recover its `0x34` allocation but do not recover dynamic alignment or the native
 FP rounding/lifetimes. Keep that as a source-shape clue; those controls are not
 adopted into the current frontier.
+
+## Replay input playback closes as a complete 345-byte owner (2026-12-02)
+
+For Japanese TH11 v1.00a under VC9 RTM `/O2 /Ob1 /EHsc /GL`, the existing replay
+stage-link layout is sufficient for exact playback at436190. The +4/+0C/+10/+14
+link fields are the key cursor, sample cursor, stage-header pointer and current
+stage frame. The three input masks are unsigned16 words; the frame limit at
+header+4 is signed. The source retains fresh stage/cursor loads after the
+continue sentinel and each input store, plus the byte-only write at state+1C8.
+
+The actual ten-byte fastcall chain callback at436D30 calls a normal stdcall
+source body; VC9 naturally assigns its long-lived receiver to ESI and moves the
+save/restore into the callback. The first complete candidate reproduces all
+345/10 bytes. Canonical cold replay verifies all13/1 fields with zero differences.
+Full boundaries, references, inputs and reports are linked from
+[replay input](REPLAY_INPUT_RECORDING.md#exact-complete-playback-and-its-chain-callback-2026-12-02).

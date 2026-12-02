@@ -1157,3 +1157,5 @@ ReleaseSecondaryMarkedHosts,0x00418240,function
 SampleSecondaryHostArcDamage,0x00417EF0,function
 SampleSecondaryHostArcCollision,0x00418050,function
 CheckSecondaryOrientedFieldCollision,0x00432520,function
+PlayReplayInputFrame,0x00436190,function
+ReplayPlaybackUpdate,0x00436D30,function
