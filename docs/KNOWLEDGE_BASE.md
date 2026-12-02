@@ -4112,3 +4112,17 @@ save/restore into the callback. The first complete candidate reproduces all
 345/10 bytes. Canonical cold replay verifies all13/1 fields with zero differences.
 Full boundaries, references, inputs and reports are linked from
 [replay input](REPLAY_INPUT_RECORDING.md#exact-complete-playback-and-its-chain-callback-2026-12-02).
+
+## Replay recording is one constant-materialization choice from its full shape
+
+For Japanese TH11 v1.00a at 435FE0 under VC9 RTM /GL, the actual fastcall chain
+callback and real writer restore the private EAX recorder and EBX/EDI append
+interfaces. Keeping the input repeater in its established normal-COFF producer
+also preserves the native call. The complete 417-byte target now has a 418-byte
+candidate with all 23 fields diagnostically resolved. Native loads the first
+hold count into ECX; source shares constant 5 across the two `<5` comparisons.
+This adds one byte and shifts the otherwise matching suffix, including the
+already-correct inline x87 byte conversion. Snapshots/getters/predicate/condition
+controls retain this gap; `/Os` introduces `__ftol2` and is unsuitable. Current
+cold producer and full diagnostic are linked from
+[the recording frontier](REPLAY_INPUT_RECORDING.md#current-complete-recording-frontier-2026-12-02).

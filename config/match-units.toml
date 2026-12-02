@@ -20108,3 +20108,43 @@ size = 10
 linkages = [
   { offset = 4, type = "REL32", symbol = "?PlayReplayInputFrame@@YGHPAUReplayStateView@@@Z", target = 0x00436190 },
 ]
+
+[units.replay-frame-recording]
+artifact_kind = "linked-pe"
+source = "src/ReplayFrameRecording.cpp"
+inputs = ["src/ReplayFrameRecording.hpp"]
+support_sources = ["probes/replay-frame-recording-context.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayWriter.cpp", "probes/replay-append-write-segment-context.cpp"]
+normal_support_sources = ["src/ReplayInputRepeat.cpp"]
+output_dir = "build/match-linked/ReplayFrameRecording"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRecordingProbe@0"
+functions = ["RecordReplayInputFrame"]
+symbol = "?RecordReplayInputFrame@@YIHPAUReplayFrameRecordingView@@@Z"
+target_address = 0x00435FE0
+size = 417
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_ReplayRecordingGate@@3PAXA", target = 0x004A8E88 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 512 },
+  { offset = 36, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 41, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 284 },
+  { offset = 48, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8 },
+  { offset = 53, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 69, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 79, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 276 },
+  { offset = 86, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 276 },
+  { offset = 100, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 276 },
+  { offset = 112, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 276 },
+  { offset = 128, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 148 },
+  { offset = 143, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 160 },
+  { offset = 156, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 161, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8 },
+  { offset = 166, type = "REL32", symbol = "?UpdateReplayInputRepeatState@@YIXPAUReplayInputRepeatView@@@Z", target = 0x0040DE10 },
+  { offset = 190, type = "DIR32", symbol = "?g_ReplayFramePlayerSample@@3PAUReplayFramePlayerSampleView@@A", target = 0x004A8D80 },
+  { offset = 199, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 205, type = "DIR32", symbol = "__real@4070000000000000", target = 0x00498120 },
+  { offset = 297, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 296 },
+  { offset = 304, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 292 },
+  { offset = 319, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 280 },
+  { offset = 389, type = "REL32", symbol = "?AppendReplayWriteSegment@@YGPAUReplayWriteSegmentNode@@PAUReplayStateView@@H@Z", target = 0x00437300 },
+]
+frontier = true

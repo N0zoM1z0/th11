@@ -76,11 +76,11 @@ sample cursor, +0x10 points to the stage header and +0x14 is the stage frame
 count. The header's signed frame limit is at+4. Each active frame copies the
 previous mask, reads current/pressed/released as unsigned16 words and stores
 one sampled byte at state+1C8, preserving the upper three bytes. It advances
-the key cursor by six, the sample cursor every30 frames, and both frame counts.
+the key cursor by six, the sample cursor every 30 frames, and both frame counts.
 The all-FFFF event calls the real continue-menu entry, then still reads the
 current event and sample through fresh stage/cursor loads.
 
-An absent game gate returns1 without advancing. A negative selected stage
+An absent game gate returns 1 without advancing. A negative selected stage
 clears the three current masks and advances only the overall frame. An exhausted
 stage clears those masks and advances both frame counts. These paths leave the
 other input fields as observed. All accesses retain the native aliasing/reload
@@ -93,3 +93,31 @@ Evidence: `.analysis/secondary-replay-input-full-review-20261202c.txt`,
 `.analysis/replay-frame-playback-two-owners-cold-20261202c.log`; strict reports
 are `.analysis/UNIT-strict-20261202c.json`. The nominal original class and TU
 partition remain unknown.
+
+## Current complete recording frontier (2026-12-02)
+
+Canonical frontier `replay-frame-recording` now reproduces the focused recording
+link with the actual fastcall chain callback, real writer and append producer.
+The input repeater keeps its established normal-COFF producer; recording and
+writer retain /GL. No existing source or header was changed for this context.
+The complete candidate has 418/417 bytes and all 23 independently reviewed fields
+resolved diagnostically. The strict comparator rejects the complete contribution
+size; the function remains nonexact.
+
+Only the paired `<5` hold checks differ in instruction selection. Native loads
+the first counter into ECX, compares it with immediate 5, then compares the second
+counter with immediate 5. VC9 instead loads ECX with 5 and uses it in both memory
+comparisons. That costs one byte and shifts the otherwise matching suffix.
+The native x87 control-word byte conversion and the EBX/EDI segment append now
+agree in this context.
+
+Local snapshots, an age getter, a short-hold predicate, nested conditions,
+reversed comparisons and unsigned-long literals preserve this gap. An inclusive
+`<=4` expression changes the comparisons instead. Primary `/Os` replaces the
+native inline conversion with an external `__ftol2` call and is rejected.
+Next inspect VC9's constant-materialization choice for the paired checks.
+
+Cold build: `.analysis/replay-frame-recording-focused-cold-20261202c.log`.
+Complete diagnostic: `.analysis/replay-frame-recording-focused-cold-20261202c-full-replay-20261201.json`.
+Native fields: `.analysis/replay-frame-recording-native-fields-20261202c.json`.
+Controls: `.analysis/replay-frame-recording-{hold,limit,opt}-trials-20261202c.log`.

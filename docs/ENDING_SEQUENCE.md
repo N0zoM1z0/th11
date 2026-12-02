@@ -241,6 +241,14 @@ leaves the 22-byte gap; raw payload/opcode accesses make the body worse.
 Scene-update ternary/nested-return/result-local variants also leave its return
 layout open.
 
+A typed wait-payload union and DWORD color access retain the processor's same
+22 differences. A forced-inline line formatter with a referenced index also
+retains 22; passing the index by value gives 24 differences. Without forced
+inlining the formatter becomes an extra call with no native counterpart, so
+it is not assigned a target binding. No maintained source change is adopted.
+Controls: `.analysis/ending-process-register-20261202c.log` and
+`.analysis/ending-process-register-inline-20261202c.log`.
+
 ## Complete source for the 559-byte ending initializer
 
 `InitializeEndingSequence` at `0x40EC90..0x40EEBE` now has maintained source.

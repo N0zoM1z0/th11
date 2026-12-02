@@ -10,6 +10,15 @@ proofs: `.analysis/{replay-frame-playback,replay-playback-update-callback}-stric
 [Playback semantics and field roles](REPLAY_INPUT_RECORDING.md#exact-complete-playback-and-its-chain-callback-2026-12-02).
 
 
+The adjacent 417-byte recorder now has a focused canonical frontier,
+`replay-frame-recording`: full 418 bytes, all 23 fields diagnostically resolved.
+Only paired hold-count checks select different instructions: native loads the
+first count into ECX; source shares constant 5, adding one byte. Other instructions,
+x87 byte conversion and append ABI agree. Snapshots/getters/predicates leave it;
+`/Os` introduces `__ftol2`. Next inspect constant materialization. Cold build:
+`.analysis/replay-frame-recording-focused-cold-20261202c.log`; full diagnostic:
+`.analysis/replay-frame-recording-focused-cold-20261202c-full-replay-20261201.json`.
+
 Complete circular sampling/collision source covers417EF0/348,418050/284 and
 432520/680. Current cold contributions are362/284/683 bytes. The284-byte owner
 passes all12 strict fields and differs in six bytes (Y-add operand order):
