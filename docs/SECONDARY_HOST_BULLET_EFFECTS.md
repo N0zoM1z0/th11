@@ -140,21 +140,32 @@ subtype6/2. The other path installs type28, subtype1/0 and collision multiplier
 reset and rebind the embedded VM, restore its sprite callback/closure, select
 the clear script through the type's five-way rule and publish VM event2.
 
-The new six-support context cold-builds independently of existing exact
-families: `.analysis/secondary-host-bullet-conversion-checkpoint-cold-20261202.log`.
-The complete primary contributions remain nonexact:
+The radial callback is now **primary exact: 800 bytes, 34 fields and zero
+differences**, including both switch tables. Strict proof authenticates the
+complete public primary-TU PDB contribution and every code/data field:
+`.analysis/secondary-host-bullet-radial-exact-strict-20261202.json`.
+The seven-support family cold-replays in13 seconds:
+`.analysis/secondary-host-bullet-radial-exact-cold-20261202.log`.
+The angular callback remains **1,216/1,220 bytes**, 60 resolved diagnostic
+fields and1,078 differences in that cold artifact:
+`.analysis/secondary-host-bullet-angular-radial-exact-cold-20261202-full-replay-20261201.json`.
+Its canonical unit retains the complete native extent and reviewed native
+field/table bindings; strict comparison rejects its contribution size.
 
-- Radial: **708/800 bytes**, 32 resolved diagnostic fields, 672 differences.
-- Angular: **1,100/1,220 bytes**, 59 resolved diagnostic fields, 1,138 differences.
-
-Full reports are `.analysis/secondary-host-bullet-radial-conversion-full-replay-20261201.json`
-and `.analysis/secondary-host-bullet-angular-conversion-full-replay-20261201.json`.
-The canonical units retain the complete native extents and independently
-reviewed native field/table bindings. Strict comparison rejects the contribution
-sizes. Next: radial host/bullet registers, float product scheduling and merged
-switch exits; angular frame alignment, subtype classification and shared
-switch handlers. Naming a double radius adds an unwanted aligned frame;
-keeping its expression in the comparison restores the native radial prologue.
+The initial context only called positional sound with constant24, letting
+LTCG specialize away its integer argument. Including the existing dynamic
+sound probe restores the native EDI sound input, EDI host/EBP bullet allocation
+and separate switch exits. The radial body then becomes796/800 bytes.
+An inline float-returning squared-distance helper restores the native x87
+product order and complete800-byte extent, leaving29 differences. Capturing
+the type1 collision size before clearing the flag restores the native float
+load and VM-argument scheduling, closing the owner. Evidence:
+`.analysis/secondary-host-bullet-conversion-dynamic-sound-20261202.log`,
+`.analysis/secondary-host-bullet-radial-vector-20261202.log` and
+`.analysis/secondary-host-bullet-radial-close-20261202.log`.
+Naming a double radius adds an unwanted aligned frame; keeping its expression
+in the comparison preserves the radial prologue. The angular frontier next
+needs its aligned frame, classification stores, temporary slots and scheduling.
 
 ## Exact 227-byte bullet relay callback
 

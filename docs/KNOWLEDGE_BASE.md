@@ -3986,3 +3986,21 @@ the450-byte reversal owner remains exact in the changed family. Loop spelling
 and position-only cursor controls did not close those differences. See
 [relay callback](SECONDARY_HOST_BULLET_EFFECTS.md#exact-227-byte-bullet-relay-callback)
 for complete boundaries, source and focused proofs.
+
+## Dynamic sound input and float boundaries close the 800-byte radial owner
+
+For TH11 v1.00a / VC9 RTM /GL, `UpdateSecondaryBulletRadialConversion` at4189D0
+now passes cold strict comparison over its full800 bytes and34 fields,
+including both switch tables. The original six-support context only called
+sound24, so LTCG specialized away the positional sound's integer input. Adding
+the existing dynamic sound probe restores its EDI argument, the caller's EDI
+host/EBP bullet allocation and separate switch exits, giving796 bytes.
+
+A float-returning inline squared-distance helper restores the native x87
+product order and800-byte extent. Capturing type1's collision size before the
+flag clear then fixes the remaining float-load and VM-argument scheduling.
+Named component floats/vector constructors instead add rounding stores;
+ordinary expression commutation leaves the796-byte body unchanged. Full proof,
+source and private controls are recorded in
+[host conversion](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).
+The angular callback benefits from the same dynamic producer but remains open.

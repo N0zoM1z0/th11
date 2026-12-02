@@ -19763,7 +19763,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryHostBulletConversion.cpp"
 inputs = ["src/SecondaryHostBulletConversion.hpp"]
-support_sources = ["probes/secondary-host-bullet-conversion-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryWrappedAngle.cpp"]
+support_sources = ["probes/secondary-host-bullet-conversion-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryWrappedAngle.cpp", "probes/secondary-positional-sound-context.cpp"]
 output_dir = "build/match-linked/SecondaryHostBulletConversion"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryBulletConversionProbe@0"
@@ -19807,13 +19807,12 @@ linkages = [
   { offset = 792, type = "DIR32", local = true, target = 0x00418C85 },
   { offset = 796, type = "DIR32", local = true, target = 0x00418C91 },
 ]
-frontier = true
 
 [units.secondary-host-bullet-angular-conversion]
 artifact_kind = "linked-pe"
 source = "src/SecondaryHostBulletConversion.cpp"
 inputs = ["src/SecondaryHostBulletConversion.hpp"]
-support_sources = ["probes/secondary-host-bullet-conversion-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryWrappedAngle.cpp"]
+support_sources = ["probes/secondary-host-bullet-conversion-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryWrappedAngle.cpp", "probes/secondary-positional-sound-context.cpp"]
 output_dir = "build/match-linked/SecondaryHostBulletConversion"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryBulletConversionProbe@0"

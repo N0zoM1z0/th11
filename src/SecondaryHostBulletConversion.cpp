@@ -8,6 +8,14 @@
 
 extern AnimationVmView *g_SecondaryBulletFieldVm;
 
+namespace {
+inline float ConversionDistanceSquared(const CameraVector &a, const CameraVector &b)
+{
+    float result = (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);
+    return result;
+}
+}
+
 namespace
 {
 inline short &BulletType(BulletUpdateRecordView *bullet)
@@ -67,10 +75,7 @@ int __fastcall UpdateSecondaryBulletRadialConversion(SecondaryActorStateView *se
     for (int remaining = 2000; remaining; ++bullet, --remaining)
     {
         if (!(bullet->flags & 1) || bullet->state != 1) continue;
-        float distance = (bullet->position.x - self->world.position.x) *
-                (bullet->position.x - self->world.position.x) +
-            (bullet->position.y - self->world.position.y) *
-                (bullet->position.y - self->world.position.y);
+        float distance = ConversionDistanceSquared(bullet->position, self->world.position);
         if (distance >= (self->meshProgress - 32.0) * (self->meshProgress - 32.0))
         {
             if (!ConversionState(bullet)) continue;
@@ -79,8 +84,9 @@ int __fastcall UpdateSecondaryBulletRadialConversion(SecondaryActorStateView *se
             short subtype = BulletSubtype(bullet);
             BulletType(bullet) = 1;
             BulletSubtype(bullet) = subtype == 1 ? 6 : subtype == 3 ? 13 : 2;
+            float size = g_BulletTypes[1].collisionSize;
             bullet->flags &= ~0x10u;
-            BindConversionAnimation(bullet, 1, g_BulletTypes[1].collisionSize);
+            BindConversionAnimation(bullet, 1, size);
             FinishConversion(bullet);
         }
         else

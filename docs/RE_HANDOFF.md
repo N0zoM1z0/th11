@@ -2,6 +2,15 @@
 
 ## Current checkpoint
 
+UpdateSecondaryBulletRadialConversion at4189D0 is primary exact: **800 bytes**,
+including both five-entry switch tables,34 fields and zero differences.
+Its new seven-support family cold-replays in13 seconds:
+`.analysis/secondary-host-bullet-radial-exact-cold-20261202.log`;
+strict proof: `.analysis/secondary-host-bullet-radial-exact-strict-20261202.json`.
+The existing dynamic sound probe prevents LTCG's constant24 specialization and
+restores native registers. A float distance helper and early size snapshot
+close the remaining product/flag/VM-argument scheduling.
+
 UpdateSecondaryBulletRelayField at4188C0 is primary exact: complete227-byte,
 56-instruction owner with all four fields and zero differences. The450-byte
 reversal callback remains exact in the same affected cold family (18 seconds):
@@ -13,15 +22,15 @@ The beam remains875/921 bytes,30 fields/717 differences after this change:
 The host record/scale view fixes load scheduling; a bullet Z/state/type tail
 view restores the second pointer and counter initialization order.
 
-Complete radial/angular bullet conversion source covers **800/1,220-byte**
-owners at4189D0/418D20, including two/four five-entry switch tables omitted
-by the initial Ghidra inventory. Cold primary contributions are708/800 bytes
-(32 fields,672 differences) and1,100/1,220 (59 fields,1,138 differences).
-Proofs: `.analysis/secondary-host-bullet-{radial,angular}-conversion-full-replay-20261201.json`;
-cold build: `.analysis/secondary-host-bullet-conversion-checkpoint-cold-20261202.log`.
-Next: radial registers/merged switch exits and angular frame/classification.
-The conversion uses double(1.2f)/double(1.6f); ordered angular outside rejection
-preserves the native unordered conversion path. [Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).
+The complete angular conversion owner at418D20 includes four five-entry tables
+omitted by Ghidra's initial1,139-byte body. Current cold contribution is
+1,216/1,220 bytes,60 diagnostic fields and1,078 differences:
+`.analysis/secondary-host-bullet-angular-radial-exact-cold-20261202-full-replay-20261201.json`.
+Private double-abs/combined-classification controls reach1,220 bytes but remain
+nonexact. Next: frame alignment, classification stores, temporary slots and
+flag/argument scheduling. The conversion uses double(1.6f); ordered outside
+rejection preserves the native unordered conversion path.
+[Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).
 
 UpdateSecondaryBulletReversalField at418290 is primary exact: complete
 450-byte/119-instruction callback, all eight fields replayed with zero differences.
