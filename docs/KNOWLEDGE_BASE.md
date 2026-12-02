@@ -3601,3 +3601,27 @@ The first registration also exposes a missed 226-byte resource-initializer
 callback at 0x429560, now fully reviewed but unimplemented. See
 [session registration](RUNTIME_APPLICATION.md#complete-session-callback-registration)
 for complete comparisons, explicit Ghidra span review and failed controls.
+
+## Complete viewport branches recover camera startup's final stores
+
+For Japanese TH11 v1.00a and VC9 RTM `/O2 /Ob1 /GL`, ordinary three-float
+value constructors recover the startup camera routine's temporary copies and
+x87 stack scheduling. Assign eye offset after viewport depth/mode. Keep equal
+X/Y and width/height values as separate assignments. Put camera two's Y zero
+in both complete viewport branches: VC9 merges it after the native flag test,
+where an outside assignment remains earlier. These changes close the complete
+807-byte, 173-instruction owner with all 69 fields replayed in a cold primary
+proof. See [camera startup](RENDER_CAMERA.md#complete-runtime-camera-startup).
+
+## The session cleanup's opaque buffer holds the version marker
+
+The complete 174-byte loader at 0x4294B0 opens th11.dat, formats
+`th11_%.4x%c.ver` with 0x100 and 'a', and loads that resource through
+LoadResourceFile. It publishes size at MainRuntime+0x9A0 and data at +0x9A4.
+Thus the buffer freed by ReleaseRuntimeSession is the version-marker data.
+The file-open failure and missing version marker use different error strings.
+Direct Ghidra and independent PE review are in
+`.analysis/runtime-resource-helpers-next-20261202.txt`; a complete natural
+private candidate is 177/174 bytes, with an additional EBX save caused by
+OpenPbgFileSession's remaining call-boundary gap:
+`.analysis/runtime-version-data-initial-20261202-full-replay-20261201.json`.

@@ -1,7 +1,7 @@
 # Camera setup and batch submission
 
-Direct Ghidra12.1.3 review covers three complete bodies in the attested original
-Japanese TH11 v1.00a. All three have complete cold exact proofs.
+Direct Ghidra12.1.3 review covers the complete bodies below in the attested
+original Japanese TH11 v1.00a. All have complete cold exact proofs.
 All are contiguous, have reviewed entry/return paths, no embedded tables or
 external interior references, and adjacent CC padding.
 
@@ -10,6 +10,7 @@ external interior references, and adjacent CC padding.
 | `ApplyCamera` | 0x0042A810..0x0042A967 | 344 | Exact |
 | `ApplyPerspectiveCamera` | 0x0042A970..0x0042AAD8 | 361 | Exact |
 | `FlushRenderBatch` | 0x0044FD10..0x0044FD9E | 143 | Exact |
+| `InitializeRuntimeCameras` | 0x0042AAE0..0x0042AE06 | 807 | Exact |
 
 Camera setup has four caller functions, including three frame paths and
 camera selection at0x00405E80. The complete 62-byte camera selector now has
@@ -144,3 +145,41 @@ complete-game runtime validation remain open.
 Canonical families are `build/match-linked/Camera` and
 `build/match-linked/RenderBatch`; the perspective owner uses
 `build/match-linked/PerspectiveCamera`.
+
+## Complete runtime camera startup
+
+InitializeRuntimeCameras at 0x42AAE0..0x42AE06 is complete linked exact:
+807 bytes, 173 instructions and 69 address fields under pinned VC9 RTM
+`/O2 /Ob1 /GL`. Its sole caller is the resource initializer at 0x429560.
+Direct Ghidra and independent PE review cover both viewport branches, both
+returns, all global/constant operands and following padding; there are no
+foreign interior entries or owned tables.
+
+The routine configures cameras at MainRuntime+0x204/+0x31C/+0x434, using the
+already observed 0x118 stride. It initializes camera one first, then zero,
+then two. All three get target offset and eye offset zero, up (0,1,0), field
+of view 0.5235987901687622f and viewport depth [0,1]. Camera one starts at
+(0,0,0), uses 640x480 and mode one. Cameras zero and two start at (0,0,1000)
+and use mode zero. With runtime flag0x4000, camera zero gets (32,16,384,448)
+and camera two gets (13,0,422,480); otherwise their viewports are (0,0,640,480)
+and (0,0,512,512). Matrices, the right-vector scratch and other unknown fields
+retain their previous contents.
+
+Natural three-float value constructors preserve the native temporary copies
+and three local float slots. Put eye-offset assignment after the camera's
+viewport depth and mode fields. Placing it before field of view instead gives
+808 bytes and different x87 scheduling. Separate X/Y and width/height stores
+preserve native ordering; chained assignment reverses equal-valued stores.
+Camera two's Y assignment belongs in both complete viewport branches. VC9
+merges that common store into the native position after the flag test; an
+assignment outside the branches remains earlier. The complete final owner
+agrees after replay of every field. The physical view and local value type
+make no claim about original class names or TU partition.
+
+Evidence: `.analysis/runtime-resource-helpers-next-20261202.txt`,
+`.analysis/runtime-resource-helpers-decompile-next-20261202.c`,
+`.analysis/runtime-camera-startup-order-trials-20261202.log`,
+`.analysis/runtime-camera-startup-complete-viewports-20261202-full-replay-20261201.json`,
+`.analysis/runtime-camera-startup-primary-cold-20261202.log` and
+`.analysis/runtime-camera-startup-primary-strict-20261202.json`.
+The new isolated owner changes no existing exact compilation inputs.

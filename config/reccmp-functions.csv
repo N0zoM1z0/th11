@@ -1126,3 +1126,4 @@ FlushRuntimeLog,0x00445270,function
 RuntimeFrameTimingDestructor,0x00419C90,function
 ReleaseRuntimeSession,0x00429650,function
 InitializeRuntimeSession,0x004298C0,function
+InitializeRuntimeCameras,0x0042AAE0,function

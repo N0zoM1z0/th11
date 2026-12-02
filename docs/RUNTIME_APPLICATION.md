@@ -133,7 +133,8 @@ ReleaseRuntimeSession at 0x429650 owns a reviewed 431-byte body, with 148
 instructions and no incoming interior references. It drains ProcessSoundQueue,
 sets the sound stop state to two and stops the worker at MainRuntime+0x7F0.
 That worker is distinct from the startup worker at 0x4A58E4. The freed pointer
-at MainRuntime+0x9A4 has an unresolved purpose; it is not the screenshot buffer.
+at MainRuntime+0x9A4 holds the th11_0100a.ver version-marker data, published by
+the loader at 0x4294B0 with its size at +0x9A0. It is not the screenshot buffer.
 Scene owners and the frame-timing singleton are then released, followed by
 the renderer's world vertex buffer, a real sound command (4, 0, "dummy"),
 text, four fonts, input devices, the archive session and three embedded VMs.
@@ -217,8 +218,9 @@ reviewed through direct Ghidra `review_span` without changing the database.
 The only incoming reference is the initializer address stored at 0x429924.
 It resets speed/color and clock/RNG state, starts RuntimeSoundReadThread,
 invokes the frame-timing factory, initializes the renderer buffer and text,
-and constructs three 0x434-byte VMs. Calls at 0x429561 and 0x42957D remain
-unimplemented setup dependencies. The callback's full body remains source-open.
+and constructs three 0x434-byte VMs. The call at 0x429561 loads archive/version data; the call at 0x42957D now
+has the complete exact [camera-startup body](RENDER_CAMERA.md#complete-runtime-camera-startup).
+The callback's full body remains source-open.
 
 Evidence: `.analysis/runtime-session-initialize-review-20261202.txt`,
 `.analysis/runtime-session-initialize-independent-20261202.txt`,

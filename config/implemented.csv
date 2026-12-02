@@ -1125,3 +1125,4 @@ FlushRuntimeLog
 RuntimeFrameTimingDestructor
 ReleaseRuntimeSession
 InitializeRuntimeSession
+InitializeRuntimeCameras
