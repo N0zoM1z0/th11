@@ -4050,7 +4050,7 @@ restores this interface in the caller. The VM lookup also needs a dynamic
 renderer producer to preserve its observed EDX renderer input.
 
 The284-byte caller owns three alignment bytes omitted by the sparse Ghidra body.
-Its complete cold contribution now passes all12 strict fields and leaves17 byte
+Its complete cold contribution now passes all 12 strict fields and leaves17 byte
 differences in stack displacements and Y-add operand order. The680-byte helper
 uses ordered outer rejection for both axes; Ghidra's positive final outer-Y
 predicate changes unordered behavior. Both arc callbacks leave the polar
@@ -4058,4 +4058,22 @@ position's Z uninitialized because the helper only fills XY. The348-byte path
 uses31 samples and nonlinear damage caps; the284-byte path uses32 samples and
 counter-dependent rectangle height. Full scopes, controls and current cold
 proofs are in
+[circular sampling](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
+
+## A collision-size pair recovers the arc caller's scalar slots (2026-12-02)
+
+For Japanese TH11 v1.00a's284-byte arc-collision callback at418050 under VC9 RTM
+`/O2 /Ob1 /EHsc /GL`, represent the collision extent as `{height, 12.0f}` rather
+than a scalar height. VC9 retains the full eight-byte pair even though the fixed
+width becomes an immediate argument. This restores all 11 stack-displacement
+bytes, leaving six Y-add operand-order bytes with all 12 fields strictly replayed.
+The complete348/680-byte neighbors retain their previous codegen.
+
+Read-only C2 tracing shows position, extent, next-angle and angle at offsets
+-12/-20/-24/-28. The earlier scalar-height frame placed these at -12/-20/-16/-24
+and left its four-byte hole at the bottom. The small function skips the color
+sort at C2 RVA 108F07 and reaches 108F0C directly; allocations follow reverse
+creation order. Do not apply weight-ratio explanations until the sort actually
+runs. Both debugger and ordinary controls have identical 8,982-byte text.
+Evidence and rejected sum/precision controls are in
 [circular sampling](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).

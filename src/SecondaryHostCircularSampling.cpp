@@ -72,13 +72,15 @@ int __fastcall SampleSecondaryHostArcCollision(SecondaryActorStateView *self)
     if (!vm) id.value = 0;
     float angle = NormalizeAngle(static_cast<float>(vm->rotation.z - vm->rotation.x * 0.5 +
         vm->rotation.x * 0.015625));
-    float height = static_cast<float>(self->counter.value * 16.0 / self->counter.unknown004 + 4.0);
+    SecondaryVector2 extent = {
+        static_cast<float>(self->counter.value * 16.0 / self->counter.unknown004 + 4.0), 12.0f
+    };
     CameraVector position;
     for (int remaining = 32; remaining; --remaining)
     {
         reinterpret_cast<SecondaryHostBulletPolarVector *>(&position)->SetPolar(angle, vm->scale.y);
         CircularSum(&position, self->world.position, position);
-        CheckSecondaryOrientedFieldCollision(&position, angle, height, 12.0f);
+        CheckSecondaryOrientedFieldCollision(&position, angle, extent.x, extent.y);
         float step = static_cast<float>(vm->rotation.x * 0.03125);
         float nextAngle = angle + step;
         angle = NormalizeAngle(nextAngle);
