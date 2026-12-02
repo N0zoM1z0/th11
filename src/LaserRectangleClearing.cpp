@@ -113,6 +113,7 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
     params.unknown010 = params.unknown010 - (unknown058 - retained * 16.0);
     unknown058 = length;
     if (length < 24.0f) clearing = 1;
+    LaserInf *manager = g_LaserManager;
     while (cursor < samples)
     {
         while (cursor < samples && removed[cursor]) ++cursor;
@@ -132,7 +133,6 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
         {
             CameraVector offset = RectangleScale(step, static_cast<float>(first));
             request.position = RectangleSum(origin, offset);
-            LaserInf *manager = g_LaserManager;
             if (manager->count < 0x100)
             {
                 ++manager->nextId;
@@ -141,6 +141,7 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
                 laser->id = manager->nextId;
                 manager->Append(laser);
                 laser->Initialize(&request);
+                manager = g_LaserManager;
             }
         }
     }

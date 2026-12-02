@@ -30,12 +30,15 @@ from [PROGRESS](PROGRESS.md).
 
 Slot-6 rectangle clearing/splitting at `0x426230` now has complete source in
 `LaserRectangleClearing.cpp`. Native: 1,443 bytes/27 fields; current source:
-1,406 bytes/25 resolved fields, 1,344 differences. The aligned frame is 16
+1,459 bytes/27 resolved fields, 1,318 differences. The aligned frame is 16
 bytes too large (`35Ch` versus `34Ch`), then guard/zero-register and vector
 slots differ. Cold/strict evidence:
-`.analysis/laser-rectangle-clear-xy-final-{cold,strict}-20261202fv.log`.
+`.analysis/laser-rectangle-clear-manager-final-{cold,strict}-20261202gb.log`.
 The three new files select no existing exact consumer. Keep the real embedded
-VM constructor to avoid a nonnative EH frame. [Algorithm, ordered NaN gates
+VM constructor to avoid a nonnative EH frame. The generic callee probe preserves the drop
+manager argument; cache the laser manager before fragments and refresh it after
+child initialization. C2 identifies two aggregate-return regions with eight
+extra bytes each; next replace the implicit vector-return temporaries. [Algorithm, ordered NaN gates
 and failed controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).
 
 The new clear methods at `0x426DF0`/`0x428270` are complete source frontiers in

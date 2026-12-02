@@ -4504,3 +4504,14 @@ keeps the first surviving run in the original laser and constructs later
 runs longer than 24 from copied line parameters. The leading trim's
 `!(length > 24)` exit also includes unordered values; the later short-run
 test is ordered `< 24`. [Full target review, source and current codegen gap](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).
+
+## Field inventories expose specialized drop callers (2026-12-02)
+
+In the pinned VC9 `/GL` rectangle-clearing context, one fixed drop-manager
+caller removes the manager argument and its native DIR32 load. The existing
+generic callee probe restores that field. A laser-manager local retained across
+fragment processing and refreshed after child initialization restores the
+other missing occurrence, giving all 27 reviewed fields. Full byte equality
+is still open. A read-only C2 trace locates the 16-byte frame excess in two
+aggregate temporary regions; ordinary and debugger links have identical text.
+[Source lifetime evidence, trace and failed controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).

@@ -872,11 +872,11 @@ The canonical frontier is `laser-line-rectangle-clear`, using the real drop,
 animation, laser and embedded-VM constructor sources. Adding `StageLifecycle.cpp`
 is necessary: leaving that constructor as an anchor adds a nonnative EH frame.
 The final source only assigns the bounds' used XY coordinates. Its full PDB
-contribution is 1,406 bytes with 25 fields resolved and 1,344 differing byte
+contribution is 1,459 bytes with 27 fields resolved and 1,318 differing byte
 positions; strict comparison rejects the extent. Cold build and strict result:
-`.analysis/laser-rectangle-clear-xy-final-{cold,strict}-20261202fv.log`.
+`.analysis/laser-rectangle-clear-manager-final-{cold,strict}-20261202gb.log`.
 Complete diagnostic:
-`.analysis/laser-line-rectangle-clear-xy-final-20261202fv-full-replay-20261201.json`.
+`.analysis/laser-line-rectangle-clear-manager-final-20261202gb-full-replay-20261201.json`.
 No existing exact consumer includes the three new files:
 `.analysis/laser-rectangle-clear-existing-exact-consumers-20261202ft.log`.
 
@@ -888,3 +888,27 @@ before the guard gave 1,448, and combining that with XY-only bounds gave
 `.analysis/laser-rectangle-local-shape-controls-20261202fu.{py,log}`.
 Next recover the vector temporary lifetimes and the protected exit placement;
 keep the complete target extent and all 27 native field bindings.
+
+The rectangle context now includes the existing generic drop and positioned-VM
+caller probe. Without it, LTCG specializes the drop manager to its one global
+caller and removes that argument's DIR32 occurrence. The generic caller
+restores 26 fields. Caching the laser manager before the fragment loop and
+refreshing it after each successful child initialization recovers its native
+three-load lifetime and the 27th field. Source evidence is the native load at
+`0x42662E` and post-initialization reload at `0x426796`. The source change selects
+no exact consumer (`laser-rectangle-clear-manager-affected-exact-20261202gb.log`).
+
+A read-only C2 trace identifies two 12-byte temporary-vector regions whose
+allocations each skip eight bytes: offsets -800 after -780 and -856 after
+-836. Both contain unnamed aggregate-return temporaries. This accounts for the
+16-byte frame excess. The debugger and normal links agree over all 11,590
+text bytes. Evidence:
+`.analysis/compiler-vc9/laser-rectangle-stacktrace-stack-20261202gc.txt` and
+`laser-rectangle-stack-run-20261202gc.log`. Output-vector and scratch-reuse
+controls are in `laser-rectangle-temporary-flow-controls-20261202fw.log` and
+`laser-rectangle-scratch-reuse-controls-20261202fx.log`. Structured postprocessing
+restores the protected epilogue's early placement but leaves 1,490 bytes in the
+complete-field context. Moving it inside the sampling gate does not improve
+it; two-component bounds retain gaps. Controls:
+`laser-rectangle-manager-lifetime-controls-20261202fz.log` and
+`laser-rectangle-loop-scope-controls-20261202ga.log`.
