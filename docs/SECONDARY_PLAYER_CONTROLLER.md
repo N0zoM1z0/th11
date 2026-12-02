@@ -361,6 +361,30 @@ register gap; it is left private. Controls are
 `drop-allocator-polar-preservation-20261202fe.log` and
 `drop-allocator-polar-interface-20261202ff.log`.
 
+## Drop search and argument-order controls (2026-12-02)
+
+With the corrected clamp/file/counter source, moving the special branch first
+produces 855 bytes, combining search conditions produces 855, and a post-test
+search produces 859. Testing the bounded index with equality instead of
+`>=` retains 851 bytes and 429 differences. All four controls leave clearing
+at 13/17 differences. The maintained loop stays unchanged. Results and recipes:
+`.analysis/drop-allocator-search-shape-20261202fj.{log,py}`.
+
+All five permutations of the first three arguments were then compiled with
+the same bodies and consistently reordered declarations and callers. The
+`manager, kind, position` order preserves the full 851/469/626-byte owners and
+reduces the clear callers to 2/4 differences. It fixes scheduling, but still
+passes kind in EAX and position in ECX, opposite to native. The line differences
+are precisely the LEA register byte at offset343 and MOV register byte at350;
+infinite also retains the two Y-add operand bytes. Its allocator remains at
+429 differences. Other orders give 13/17 differences or shrink the callers to
+468/625 bytes. No public interface change is adopted. Evidence:
+`.analysis/drop-allocator-argument-order-20261202fk.{log,py}` and
+`.analysis/laser-{line,infinite}-clear-argument-order-acb-20261202fk-full-replay-20261201.json`.
+The native polar helper preserves EDX across the special-drop timer setup;
+the current external boundary cannot express that compiler knowledge. Its
+natural source and private parameter allocation remain useful next targets.
+
 ## Complete special-effect initialization/update/draw lifecycle (2026-11-12)
 
 Three additional, previously source-open neighbors now have maintained

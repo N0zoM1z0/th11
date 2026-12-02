@@ -78,6 +78,10 @@ Earlier laser initializer, Update/Draw and traversal proofs are linked from
 
 Next, resolve clearing's shared drop allocator register mapping and the
 infinite Y-add operand order, or the pure overlap sibling's early Y load.
+A private `manager, kind, position` argument order reduces clearing to 2/4
+differences by fixing scheduling, while EAX/ECX stay swapped; do not repeat
+that permutation sweep. Search-shape controls also fail. [Evidence and next
+callee boundary](SECONDARY_PLAYER_CONTROLLER.md#drop-search-and-argument-order-controls-2026-12-02).
 Preserve the infinite collision formula (denominator 3) and graze-array offset 20.
 
 | Complete source frontier | Current gap | Next useful action |
