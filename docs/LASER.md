@@ -650,7 +650,7 @@ all 11 fields. Its address appears at table `0x4A3D68`; ECX supplies an object
 prefix with an angle step at `+0x134`. The original enclosing class remains open.
 The normal-COFF caller in its diagnostic family preserves that observed
 callback interface. Strict cold proof:
-`.analysis/laser-waiting-aim-vector-lifetimes-final-strict-20261202di.json`.
+`.analysis/laser-waiting-aim-ordered-accumulation-final-strict-20261202ea.json`.
 
 It traverses the manager cursor and selects infinite-kind lasers in state 3.
 Each stored target angle is decremented by the supplied step and normalized.
@@ -677,12 +677,12 @@ It shares the broad/actual rotated player bounds with `0x432070`, returning
 0 outside, 2 for broad-only overlap and 1 for actual overlap, but has no HUD,
 vulnerability or damage-transition gate. Its full natural source is
 `LaserPlayerOverlap.cpp`. The current cold primary contribution is 555 bytes;
-all five fields replay, with 30 byte differences confined to offsets 95..131
-in the rotation. The final 150 instructions agree. Full report:
-`.analysis/laser-player-overlap-vector-lifetimes-20261202dj-full-replay-20261201.json`;
-strict byte mismatch: `laser-player-overlap-vector-lifetimes-final-strict-20261202dj.log`.
+all five fields replay, with 27 byte differences confined to offsets 95..127
+in the rotation. The final 152 instructions agree. Full report:
+`.analysis/laser-player-overlap-ordered-accumulation-20261202eb-full-replay-20261201.json`;
+strict byte mismatch: `laser-player-overlap-ordered-accumulation-final-strict-20261202eb.log`.
 The affected exact callback passed its sole selected context:
-`laser-overlap-vector-lifetimes-affected-cold-20261202di.log`.
+`laser-overlap-ordered-accumulation-affected-cold-20261202ea.log`.
 
 The native aligned 52-byte frame uses XY slots `ESP+0x14/+0x18` for the initial
 relative point, rotated center and broad maximum; `+0x20/+0x24` for scaled half-size
@@ -696,6 +696,15 @@ Useful controls are `laser-overlap-temporary-ownership-20261202db.log`,
 `laser-overlap-rotation-coordinate-precision-20261202de.log` and
 `laser-overlap-rotation-double-order-20261202df.log`. Reversing products,
 staging double results and changing vector constructors did not close it.
+
+After storing X, initialize a double accumulator with `Y*cos`, then use
+`+= X*sin` and store Y. This narrows the full mismatch from 30 to 27 bytes
+and leaves the final 152 instructions equal; the relative-Y load is still
+too early. The opposite product order does not improve the 30-byte candidate.
+Float-coordinate arrays and coefficient aggregates do not recover the native
+float-input scheduling. Controls: `laser-overlap-ordered-accumulation-20261202dx.log`,
+`laser-overlap-array-coordinates-20261202dy.log` and
+`laser-overlap-rotation-coefficients-20261202dz.log`.
 
 Complete direct Ghidra reviews are
 `.analysis/laser-word-reset-owner-review-20261202cl.txt` and

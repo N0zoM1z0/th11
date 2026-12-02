@@ -4402,7 +4402,7 @@ collision frontier; recheck that family when editing this body.
 ## Waiting-laser steering exposes a pure collision sibling (2026-12-02)
 
 The registered callback `0x428610` now matches its full 390-byte primary owner
-and all 11 fields: `.analysis/laser-waiting-aim-vector-lifetimes-final-strict-20261202di.json`.
+and all 11 fields: `.analysis/laser-waiting-aim-ordered-accumulation-final-strict-20261202ea.json`.
 It updates kind-1/state-3 lasers through the manager cursor, subtracting object
 field `+0x134` from the stored target angle. Geometric hit 1 or the final 60
 warmup frames enables the red warning tint; otherwise it clears word `+0x644`
@@ -4419,11 +4419,12 @@ primary owner.
 
 Its geometric helper at `0x4322F0` is a distinct 555-byte function without the
 HUD/vulnerability/transition tail of `0x432070`. Its complete source currently
-emits 555 bytes with all five fields replayed and 30 differences confined to
-the rotation; the final 150 instructions agree. Separate scale outputs and
-actual-stage boundary vectors recover the native stack-slot lifetimes. A double
-relative-Y local removes the extra `FXCH` but loads Y too early. The remaining
-work is this rotation scheduling, with no exact credit yet. [Target reviews, controls and current proofs](LASER.md#waiting-infinite-laser-aim-callback-and-geometric-sibling-2026-12-02).
+emits 555 bytes with all five fields replayed and 27 differences confined to
+the rotation; the final 152 instructions agree. Separate scale outputs and
+actual-stage boundary vectors recover the native stack-slot lifetimes. After
+storing X, a `Y*cos; += X*sin` double accumulator narrows the former 30-byte
+gap to 27. The widened relative Y still loads too early; resolve that load and
+X rotation scheduling next. [Target reviews, controls and current proofs](LASER.md#waiting-infinite-laser-aim-callback-and-geometric-sibling-2026-12-02).
 
 ## Laser radius queries preserve product order through accumulation (2026-12-02)
 

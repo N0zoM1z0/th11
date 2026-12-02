@@ -52,10 +52,12 @@ int __stdcall ProbeLaserPlayerOverlap(const CameraVector *position,
     float sine = BeamSine(rotation);
     float cosine = BeamCosine(rotation);
     double relativeY = difference.y;
-    CameraVector center = {
-        difference.x * cosine - sine * relativeY,
-        difference.x * sine + relativeY * cosine, difference.z
-    };
+    CameraVector center;
+    center.x = difference.x * cosine - sine * relativeY;
+    double rotatedY = relativeY * cosine;
+    rotatedY += difference.x * sine;
+    center.y = rotatedY;
+    center.z = difference.z;
     CameraVector scaledMinimum, scaledMaximum, minimum, maximum;
     SubtractPair(&minimum, center, *ScaledHalfSize(&scaledMinimum, player->halfSize, 16.0));
     AddPair(&maximum, center, *ScaledHalfSize(&scaledMaximum, player->halfSize, 16.0));
