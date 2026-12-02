@@ -1,3 +1,5 @@
+// The CRT allocator release does not throw C++ exceptions.
+extern "C" __declspec(nothrow) void __cdecl free(void *);
 #include "RuntimeGameLifetime.hpp"
 #include "MainRuntime.hpp"
 #include "AsciiLifecycle.hpp"
@@ -86,7 +88,14 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
     g_RuntimePrimaryPostDraw = 0;
     g_RuntimeSecondaryPostDraw = 0;
     int scene = Runtime().nextScene;
-    if (scene == 10 || scene == 11)
+    if (scene == 10 || scene == 11) goto AsciiTransition;
+    if (scene == 12) goto ReuseTransition;
+    if (scene == 4) goto PlainTransition;
+    if (scene == 16) goto PlainTransition;
+    if (scene == 14) goto BonusTransition;
+    goto CleanupOwners;
+
+AsciiTransition:
     {
         unsigned int &transition = g_AsciiManager->unknown184b4;
         CameraVector position = {480.0f, 392.0f, 0.0f};
@@ -95,14 +104,19 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
                 reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), &position, 16, 22).value;
         if (g_MenuPreviousVariant == g_StageVariant) g_StageResourceFlags |= 1;
     }
-    else if (scene == 12)
+    goto CleanupOwners;
+
+ReuseTransition:
     {
         StartMenuTransitionOverlay(480.0f, 392.0f);
         g_StageResourceFlags |= 2;
     }
-    else if (scene == 4 || scene == 16)
-        StartMenuTransitionOverlay(480.0f, 392.0f);
-    else if (scene == 14)
+    goto CleanupOwners;
+
+PlainTransition:
+    StartMenuTransitionOverlay(480.0f, 392.0f);
+    goto CleanupOwners;
+BonusTransition:
     {
         StartMenuTransitionOverlay(480.0f, 392.0f);
         if (g_MenuPreviousVariant != g_StageVariant)
@@ -114,10 +128,18 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
         g_StageResourceFlags |= 1;
     }
 
+CleanupOwners:
     if (!(g_StageResourceFlags & 2))
     {
         if (Runtime().nextScene != 15 && Runtime().nextScene != 16)
-            delete reinterpret_cast<TitleMenuRecordView *>(g_SecondaryReplayCurrent);
+        {
+            TitleMenuRecordView *owner = reinterpret_cast<TitleMenuRecordView *>(g_SecondaryReplayCurrent);
+            if (owner)
+            {
+                owner->~TitleMenuRecordView();
+                ::operator delete(owner);
+            }
+        }
         {
             StageResourceView *owner = g_StagePrimary;
             if (owner)
@@ -134,17 +156,52 @@ void __stdcall DestroyRuntimeGameScene(GameInf *self)
                 ::operator delete(owner);
             }
         }
-        delete g_SecondaryPauseSession;
-        delete reinterpret_cast<SecondaryDebugHudOwned *>(g_SecondaryActorHud);
+        {
+            PauseContinueMenuView *owner = g_SecondaryPauseSession;
+            if (owner)
+            {
+                owner->~PauseContinueMenuView();
+                ::operator delete(owner);
+            }
+        }
+        {
+            SecondaryDebugHudOwned *owner = reinterpret_cast<SecondaryDebugHudOwned *>(g_SecondaryActorHud);
+            if (owner)
+            {
+                owner->~SecondaryDebugHudOwned();
+                ::operator delete(owner);
+            }
+        }
         SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
         if (player)
         {
             reinterpret_cast<SecondaryPlayerVmOwner *>(player)->~SecondaryPlayerVmOwner();
             ::operator delete(player);
         }
-        delete g_BulletManager;
-        delete g_ItemManager;
-        delete g_LaserManager;
+        {
+            BulletInf *owner = g_BulletManager;
+            if (owner)
+            {
+                owner->~BulletInf();
+                ::operator delete(owner);
+            }
+        }
+        {
+            ItemInf *owner = g_ItemManager;
+            if (owner)
+            {
+                owner->~ItemInf();
+                ::operator delete(owner);
+            }
+        }
+        {
+            LaserInf *owner = g_LaserManager;
+            if (owner)
+            {
+                owner->~LaserInf();
+                ::operator delete(owner);
+            }
+        }
         HintInf *hint = g_HintManager;
         if (hint)
         {

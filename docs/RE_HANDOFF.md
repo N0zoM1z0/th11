@@ -2,16 +2,19 @@
 
 ## Current checkpoint
 
-The 1,203-byte DestroyRuntimeGameScene frontier now has a complete cold
-primary candidate of 1,203 bytes/120 fields/506 differences, improved from
-the fresh 1,208-byte/1,015-difference baseline. Concrete destructor/free locals
-remove five copies for Stage and the two final owners. Its last 562 bytes
-(152 instructions) agree; transition order, positioned-VM arguments and other
-deletion temporaries remain open. Full receipt-bound comparison:
-`.analysis/runtime-cleanup-explicit-primary-cold-20261202-full-replay-20261201.json`.
-Three exact player consumers pass one affected context:
-`.analysis/runtime-cleanup-explicit-affected-cold-20261202.log`.
-See [scene cleanup](RUNTIME_GAME_CLEANUP.md).
+DestroyRuntimeGameScene is now a complete cold 1,203-byte primary candidate
+with all 120 fields replayed and only nine differing bytes, at the positioned-
+VM call/result setup (0x41FF35..0x41FF51). Its first 294 and final 881 bytes agree. The
+primary /EHs/free contract, concrete destruction locals and separate scene4/16
+tests to one label restore its other control flow and deletion sequences.
+Proof: `.analysis/runtime-cleanup-nine-primary-cold-20261202-full-replay-20261201.json`.
+Three exact player consumers pass one affected context in 36 seconds:
+`.analysis/runtime-cleanup-nine-affected-cold-20261202.log`.
+See [scene cleanup](RUNTIME_GAME_CLEANUP.md#current-compiler-and-source-requirements).
+Next: restore native file/hidden-result stack roles and temporary registers
+without disturbing the matched body. The file-member factory remains 151/153;
+its missing ECX preservation and register-save placement are open. Real
+allocator/overlay source and a live returned-ID probe leave that gap unchanged.
 
 ReadPbgResourceByName (0x4421E0, 218 bytes/eleven fields) and
 GetPbgResourceSizeByName (0x4422C0, 202 bytes/ten fields) are complete primary

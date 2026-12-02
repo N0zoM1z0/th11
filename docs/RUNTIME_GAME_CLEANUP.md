@@ -1,14 +1,11 @@
 # Runtime game scene cleanup
 
 The complete 1,203-byte target owner at 0x41FE10 remains a frontier. Its
-current cold primary candidate is also **1,203 bytes**, with all **120 address
-fields** replayed and **506 differing byte positions**. Explicit destruction
-of the two Stage owners and the final StageAuxiliary/Spell owners removes five
-extra pointer-copy instructions. The last **562 bytes, 152 instructions**,
-0x420091..0x4202C2, now agree after field replay. The complete owner still
-requires the earlier transition, positioned-VM and other deletion repairs.
-Current receipt-bound full comparison:
-`.analysis/runtime-cleanup-explicit-primary-cold-20261202-full-replay-20261201.json`.
+current cold primary candidate has **1,203 bytes, all 120 address fields and
+nine differing bytes**. The first 294 bytes and final 881 bytes agree after
+field replay. All differences are inside the positioned-VM call/result setup
+at 0x41FF35..0x41FF51. Complete receipt-bound comparison:
+`.analysis/runtime-cleanup-nine-primary-cold-20261202-full-replay-20261201.json`.
 
 Cleanup saves gameplay statistics, resets the animation scale, clears two
 stage flags and both post-draw callbacks, then handles the next scene.
@@ -43,39 +40,64 @@ region agrees with native 0x4200BC..0x420123.
 
 The prior helper body was 1,201/1,203 bytes with 975 differences. Later byte
 and branch shifts increase that count after the local repair. Preserve the
-restored reads while fixing the other blocks. Only this isolated context
-needed cold compilation; no existing exact context consumes the changed
-source. Evidence:
+restored reads while fixing the other blocks. That earlier isolated context needed cold compilation; the later player
+lifetime context now consumes this source. Evidence:
 `.analysis/runtime-cleanup-direct-resume-canonical-cold-20261201.log`,
 `.analysis/runtime-cleanup-direct-resume-canonical-full-replay-20261201.json` and
 `.analysis/runtime-cleanup-direct-resume-local-observation-20261201.txt`.
 
-## Remaining code generation differences
+## Current compiler and source requirements
 
-- Transition calls have a different block order. Both owners contain three
-  `StartMenuTransitionOverlay` calls; the earlier merge hypothesis was wrong.
-- Remaining global delete expressions add pointer copies for record, pause,
-  HUD, bullet and item owners. Stage and the two final owner paths are repaired.
-- Positioned-VM creation has different hidden-result argument order, saved
-  registers and temporary slot placement (151/153 bytes in this context).
+Compile the primary cleanup TU under `/EHs` with the true nonthrowing CRT
+free contract declared before its headers. Keep the other support profiles
+fixed; Item uses its established `/EHs` profile, and the browser lifetime
+already uses `/EHs`. This restores the native Item/browser stack receivers.
+Under the former `/EHsc` primary, the browser body lost its EH frame and used
+EBX. The common inline-member/type context affects this decision even when
+the browser support TU itself already says `/EHs`.
 
-Keep the real VM allocator, script binder and publisher: they recover the
-cached bit2 constant. Binding the transition-ID field as a reference preserves
-its address in ESI across creation. The target positioned factory receives
-position in EAX, file in stack argument one and hidden result in argument two;
-the transition caller reuses its incoming X argument slot for that result.
-A normal-COFF control has RET20, unlike native RET16, and cannot replace it.
+Use concrete local pointers, actual member-destructor calls and scalar
+operator delete for the scene owners. A delete expression introduces extra
+pointer temporaries in this compiler context. Applying the concrete form
+only to Stage and the two final owners gave the former 1,203-byte/506-difference
+checkpoint. Expanding all owners looked worse at 1,200 bytes/1,065 differences
+because an earlier three-byte displacement shifted the remainder. With the
+correct EH model, their instruction sequences agree with the target.
 
-Explicit signed bonus comparison against ten, separate sound-command branches
-and signed-byte clear-color extraction recover their native operations.
-Typed and void-address destructor/free templates retain the old pointer
-copies. A semantically equivalent switch adds dispatch tables absent from the
-target: 1,221 bytes, 123 fields and 1,121 differences. Keep the if form.
-A file-member factory model changes caller allocation and leaves the factory
-at 151/153 bytes. Relevant controls:
-`.analysis/runtime-cleanup-dataflow-trials-20261201.py`,
-`.analysis/runtime-cleanup-transition-switch-20261201.py` and
-`.analysis/runtime-game-cleanup-positioned-member-diff-20261130.txt`.
+The scene4 and scene16 tests need separate branches to the same live plain-
+transition label. Combining them into a short-circuit OR lets VC9 move that
+call after the bonus transition. Splitting the two calls restores the length
+but leaves 52 byte differences. Separate tests with a common destination
+recover the original order without duplicating the call, reducing the complete
+comparison to nine differences. All three transition calls and the shared
+cleanup join are preserved. Full diagnostics:
+`.analysis/runtime-cleanup-eh-profile-trials-20261202.log` and
+`.analysis/runtime-cleanup-eh-split-trials-20261202.log`.
+
+Only the positioned-VM call remains different. Native passes position in EAX,
+file in stack argument one and hidden result in argument two, then copies
+through EDX. The current free-function interface swaps the two stack roles.
+A normal file-member interface fixes those roles but changes temporary
+register choices and later allocation; the complete caller remains nonexact.
+The 153-byte factory itself currently emits 151 bytes: native saves/restores
+ECX and saves EBX/ESI before the optional entry lock, while the candidate
+clobbers ECX and moves EBX/ESI saves inside the lock branches.
+
+The allocator call was a diagnostic anchor in the old cleanup context.
+Adding actual AnimationRendererDispatch.cpp leaves both the factory and
+cleanup comparisons unchanged. Consuming the returned ID in a dynamic probe
+also leaves them unchanged. Default construction then assignment emits a
+158-byte factory; entry value initialization emits 165. The real overlay
+caller with a file-member factory gives 81 bytes but thirteen differences;
+its 0xC-byte frame differs from native 0x10. These controls are in
+`.analysis/runtime-vm-real-allocator-trials-20261202.log`,
+`.analysis/runtime-vm-result-lifetime-trials-20261202.log` and
+`.analysis/runtime-vm-overlay-trials-20261202.log`.
+
+Direct Ghidra review of both complete VM helpers, their callers, returns and
+neighbors: `.analysis/runtime-cleanup-vm-boundaries-review-20261202.txt`.
+The caller/callee stack roles and register preservation remain the next
+interface question.
 
 ## Player member lifetime restores the native argument boundary
 
@@ -110,15 +132,16 @@ explicit locals give 1,205/807; adding the final two owners gives 1,203/506.
 Expanding every deletion gives 1,200/1,065, while adding just the replay-record
 local to the retained form gives 1,202/999. Splitting scene4/16 into separate
 branches gives 1,208/864 and nesting the branch retains 1,205/807. These are
-complete 120-field diagnostics, not masked scores. Keep the selective form.
+complete 120-field diagnostics. That selective checkpoint is superseded by
+the combined ownership/EH/control-flow repair above.
 Evidence: `.analysis/runtime-cleanup-explicit-trials-20261202.log`,
 `.analysis/runtime-cleanup-tail-trials-20261202.log` and
 `.analysis/runtime-cleanup-branch-trials-20261202.log`.
 
 The maintained source passes a fresh primary cold build and full field replay.
 Its three exact player consumers pass one affected cold context:
-`.analysis/runtime-cleanup-explicit-affected-cold-20261202.log`.
-No other exact context consumes this source.
+`.analysis/runtime-cleanup-nine-affected-cold-20261202.log` (three units, one
+context, 36 seconds). No other exact context consumes this source.
 
 ## Complete target review and private probe inputs
 

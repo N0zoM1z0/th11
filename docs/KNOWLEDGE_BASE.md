@@ -3754,3 +3754,24 @@ The final 562 bytes agree; the whole function remains nonexact. Expanding
 all other deletions at once or splitting the scene4/16 branches worsens the
 complete comparison. See [scene cleanup](RUNTIME_GAME_CLEANUP.md#concrete-owner-locals-recover-esi-through-destruction-and-free)
 for cold primary evidence and directly affected player checks.
+
+## Matching cleanup EH and shared branch destinations leaves nine bytes
+
+For TH11 v1.00a/VC9 RTM `/O2 /Ob1 /GL`, the scene-cleanup primary TU needs
+`/EHs` and the true nonthrowing CRT free declaration before its headers.
+Keep support profiles fixed, with Item and browser lifetime under `/EHs`.
+This recovers their native stack receivers; the primary TU's inline/type
+context had let the browser lose EH and switch to EBX despite its support
+profile. Concrete destructor/free locals then recover all deletion sequences.
+
+Separate scene4 and scene16 tests targeting one plain-transition label recover
+the native block order. An OR moved that call later; duplicated calls restored
+length but retained 52 differences. The combined repair gives the complete
+1,203-byte primary contribution with all 120 fields replayed and nine differing
+bytes, confined to the positioned-VM call/result setup. The first 294 and final 881 bytes
+agree. This supersedes the earlier selective-delete checkpoint without granting
+exact credit to the remaining frontier. Actual allocator source, a live returned-
+ID producer and ordinary overlay caller do not close the factory's missing ECX
+save/restore and its early register-save placement. See
+[scene cleanup](RUNTIME_GAME_CLEANUP.md#current-compiler-and-source-requirements)
+for complete cold proof, focused controls and affected player replay.
