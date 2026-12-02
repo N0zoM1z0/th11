@@ -32,6 +32,22 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## The line update's positive growth predicate preserves unordered behavior (2026-12-02)
+
+At `0x425DF1`, the target grows length only when request `+0x10` is strictly
+greater than current length. Unordered inputs take the moving path. Ghidra's
+inverted `<=` hypothesis would instead grow on unordered inputs; retain the
+positive source condition. The complete 1,175-byte update also confirms that
+the viewport return needs both endpoints outside, collision starts at one tenth
+of the line with tested length `4/5`, and second-VM execution requires ordered
+equality of travel offset to zero.
+
+The full source currently generates 1,174 bytes with 34 resolved fields; stack
+and helper-interface differences remain. The external collision helper receives
+its point in EAX, while slot 6 takes two real pointer arguments plus two flags.
+See [complete line update](LASER.md#complete-line-update-2026-12-02) for full
+target evidence, predicates and bounded compiler controls.
+
 ## An independent renderer caller restores the laser draw interface (2026-12-02)
 
 The 181-byte line draw at `0x426160` needs both its real renderer-owner body

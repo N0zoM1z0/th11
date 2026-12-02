@@ -79,7 +79,7 @@ int LaserDataInf::Unknown10()
     return 0;
 }
 int LaserDataInf::ClearInRadius(const CameraVector *, float, int, int) { return 0; }
-int LaserDataInf::Unknown18(int, int, int, int) { return 0; }
+int LaserDataInf::Unknown18(const CameraVector *, const CameraVector *, int, int) { return 0; }
 int LaserDataInf::Unknown20(int, int, int, int) { return 0; }
 int LaserDataInf::Clear(int, int) { return 0; }
 int LaserDataInf::Unknown24(int, int) { return 0; }

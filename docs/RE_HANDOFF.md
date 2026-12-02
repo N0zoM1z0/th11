@@ -1,9 +1,8 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. The current checkpoint adds complete line-laser
-initialization/pattern source, an exact shared sprite callback and an exact
-angular-step owner. No compiler, Ghidra
-or debugger job is active at this checkpoint.
+Reconstruction is active. The current checkpoint adds complete 1,175-byte
+line-laser Update source and reviews its full boundary. The latest exact
+addition remains the 181-byte Draw owner. No heavy job is active at this checkpoint.
 
 ## Start here
 
@@ -42,8 +41,9 @@ scoped cold replay: `.analysis/laser-pattern-header-affected-cold-20261202o.log`
 
 | Complete source frontier | Current gap | Next useful action |
 | --- | --- | --- |
+| Line Update `0x425CC0`, 1,175 bytes | Source 1,174; 34 resolved fields; 923 differences | Reconstruct collision helper `0x432070` to recover its EAX point interface; investigate aligned frame and FPU scheduling. |
 | Line initializer `0x4250B0`, 636 bytes | Source 618; 15 resolved fields; 587 differences | Trace aligned-frame/saved-pointer and float-selection choices. Direct embedded-VM members now preserve separate flag stores. |
-| Reflection slot 16 `0x425850`, 639 bytes | Source 641; 19 resolved fields; 459 differences | Recover spawn's EDI request/stack-kind interface through the real caller. The source callee still uses two stack arguments. |
+| Reflection slot 16 `0x425850`, 639 bytes | Source 641; 19 resolved fields; 459 differences | Inspect spawn callee parameter optimization for its EDI request/stack-kind interface. The source callee still uses two stack arguments. |
 | Command slot 0 `0x425370`, 1,236 bytes | Source 1,220; 27 resolved fields; 1,007 differences | Constant-one sharing, temporary registers, tail merging and float stores. |
 
 For the first two rows, complete final diagnostics are
@@ -60,7 +60,18 @@ The initializer's `/Oy-`, `/fp:fast`, reference and double-value controls remain
 private; their failures are recorded there. The real embedded-VM constructor
 removes the spawn's extra EH frame but leaves its parameter gap. No laser C2
 trace has been run; existing read-only recipes are under `.analysis/compiler-vc9/`.
-The actual line update at `0x425CC0` and infinite initializer are further work.
+Update now has complete source in `src/LaserLineUpdate.cpp`. The full target
+review covers 348 instructions, 33 branches and three returns with no interior
+entry or table. Preserve the positive growth predicate and ordered-zero
+secondary-VM execution; the decompiler's inverted growth condition mishandles NaN.
+Full diagnostic: `.analysis/laser-line-update-full-replay-20261201.json`;
+strict complete-size rejection: `.analysis/laser-line-update-strict-20261202u.log`.
+Double-width/direct-scale controls did not help and remain private. Slot 6's
+first two arguments now use pointer types, confirmed by the collision call;
+its four-word physical ABI is unchanged. The infinite initializer remains open.
+All 46 existing exact header/base-source consumers pass eight scoped contexts:
+`.analysis/laser-update-header-affected-cold-20261202w.log`. Update remains a
+frontier; exact totals are unchanged.
 Adding the complete real ECL instruction caller did not change spawn's RET8
 interface. Putting factory and reflection in one TU, in either definition order,
 also leaves reflection at 641 bytes/19 fields/459 differences. Controls are in

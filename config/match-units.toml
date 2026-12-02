@@ -11797,7 +11797,7 @@ inputs = ["src/Laser.hpp", "src/Camera.hpp"]
 object = "build/match/Laser.obj"
 profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
 functions = ["LaserDataInf::Unknown18"]
-symbol = "?Unknown18@LaserDataInf@@UAEHHHHH@Z"
+symbol = "?Unknown18@LaserDataInf@@UAEHPBUCameraVector@@0HH@Z"
 target_address = 0x00424750
 size = 5
 relocations = []
@@ -20779,3 +20779,53 @@ linkages = [
   { offset = 152, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 172, type = "REL32", target = 0x451ef0, symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z" },
 ]
+
+[units.laser-line-update]
+artifact_kind = "linked-pe"
+source = "src/LaserLineUpdate.cpp"
+inputs = []
+support_sources = ["probes/laser-line-update-context.cpp", "src/SecondaryActorMotion.cpp", "src/StageTimer.cpp", "src/SecondaryDamageSound.cpp", "src/MeshEffects.cpp"]
+output_dir = "build/match-linked/LaserLineUpdate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserLineUpdateProbe@4"
+functions = ["LaserLineInf::Update"]
+symbol = "?Update@LaserLineInf@@UAEHXZ"
+target_address = 0x00425CC0
+size = 1175
+linkages = [
+  { offset = 269, type = "DIR32", target = 0x497f20, symbol = "__real@bf800000" },
+  { offset = 284, type = "REL32", target = 0x459210, symbol = "?OffsetSecondaryTimer@@YGHPAUStageTimerView@@M@Z" },
+  { offset = 332, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 388, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 403, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
+  { offset = 577, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserUpdatePolarVector@@QAEXMM@Z" },
+  { offset = 634, type = "REL32", target = 0x428850, symbol = "?IsOutside@SecondaryViewportPoint428850@@QBEHMM@Z" },
+  { offset = 663, type = "REL32", target = 0x428850, symbol = "?IsOutside@SecondaryViewportPoint428850@@QBEHMM@Z" },
+  { offset = 685, type = "DIR32", target = 0x497f20, symbol = "__real@bf800000" },
+  { offset = 700, type = "REL32", target = 0x459210, symbol = "?OffsetSecondaryTimer@@YGHPAUStageTimerView@@M@Z" },
+  { offset = 706, type = "DIR32", target = 0x497ff0, symbol = "__real@41800000" },
+  { offset = 726, type = "DIR32", target = 0x4981a4, symbol = "__real@40400000" },
+  { offset = 752, type = "DIR32", target = 0x497fc8, symbol = "__real@4024000000000000" },
+  { offset = 779, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserUpdatePolarVector@@QAEXMM@Z" },
+  { offset = 818, type = "DIR32", target = 0x497ef0, symbol = "__real@42000000" },
+  { offset = 837, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
+  { offset = 848, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 856, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
+  { offset = 870, type = "DIR32", target = 0x498230, symbol = "__real@4010000000000000" },
+  { offset = 880, type = "DIR32", target = 0x498160, symbol = "__real@4014000000000000" },
+  { offset = 915, type = "REL32", target = 0x432070, symbol = "?CheckLaserPlayerCollision@@YGHPBUCameraVector@@MMM@Z" },
+  { offset = 926, type = "DIR32", target = 0x497ef0, symbol = "__real@42000000" },
+  { offset = 932, type = "DIR32", target = 0x4a8eb4, symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A" },
+  { offset = 1000, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
+  { offset = 1005, type = "DIR32", target = 0x4a8eb4, symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A" },
+  { offset = 1034, type = "REL32", target = 0x455b10, symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z" },
+  { offset = 1051, type = "REL32", target = 0x44a260, symbol = "?QueueSecondaryActorSound@@YGXHM@Z" },
+  { offset = 1056, type = "DIR32", target = 0x4a5720, symbol = "?g_SecondaryActorDifficulty@@3HA" },
+  { offset = 1063, type = "DIR32", target = 0x4a7a68, symbol = "?g_SecondaryActorCollisionValues@@3PAHA" },
+  { offset = 1069, type = "REL32", target = 0x40baa0, symbol = "?AddSecondaryCollisionValue@@YGXH@Z" },
+  { offset = 1074, type = "REL32", target = 0x40bb10, symbol = "?IncrementSecondaryCollisionCount@@YGXXZ" },
+  { offset = 1082, type = "REL32", target = 0x459270, symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z" },
+  { offset = 1138, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
+  { offset = 1162, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
+]
+frontier = true

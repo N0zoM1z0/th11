@@ -365,10 +365,64 @@ order, also retains the 641-byte reflection contribution, all 19 resolved fields
 and 459 differences. Simple TU co-location is therefore insufficient.
 Controls: `.analysis/laser-spawn-same-tu-20261202t.log`.
 
+## Complete line update (2026-12-02)
+
+`LaserLineInf::Update` at `0x425CC0..0x426156` now has complete natural source
+in `LaserLineUpdate.cpp`. Full-span direct Ghidra and independent PE review
+cover 1,175 bytes, 348 instructions, 33 local branches and three returns.
+There are no owned tables or foreign interior entries. Nine following CC bytes
+separate it from Draw. Vtable `0x494A6C` selects this slot 2 owner.
+
+It runs slot 0, then conditionally dispatches pattern slots in the native order
+`1,4,8,10,40,20,100,20000,40000,800000`. Each flag is re-read after the previous
+virtual call. Flag `0x1000` counts down pattern 5's timer; the extra delay word
+at `+0x438` decreases inside the same initial nonzero-pattern block.
+
+Length grows while request `+0x10` is strictly greater than the current length.
+Otherwise the travel offset and world position advance. This positive predicate
+also puts unordered comparisons on the moving path; the decompiler's inverted
+`<=` form would put them on the growth path. A positive request `+0x18` clips the
+sum of length and travel, and a clipped nonpositive length returns 1.
+
+After the 30-frame viewport delay, both endpoints must be outside the expanded
+field before returning 1. Polar helpers write only XY; this path retains the
+native uninitialized local Z before adding world Z. Collision requires length
+`>16` and width `>3`. Its origin is one tenth along the line, its tested length
+is `length * 4.0 / 5.0`, and its width is `width * 0.5` below 32, otherwise
+`width - (16.0 + width) * 0.5`. These expressions preserve native rounding order.
+
+Collision result 1 invokes virtual slot 6 with player position, a `{32,32,0}`
+extent and flags 0/1. The slot's first two arguments are therefore pointer views;
+the base declaration replaces its earlier integer placeholders without changing
+the physical four-word ABI. Result 2 emits script 156/layer 22, sound 28 and
+collision-value/count updates every third graze-timer frame, then advances that
+timer. Finally, the first VM scales against sprite width/height and executes;
+the second executes only on ordered equality of travel offset to zero.
+
+The current complete contribution is 1,174 bytes, with all 34 source fields
+resolved diagnostically and 923 full-owner differences. Strict comparison rejects
+the complete size. Stack alignment, floating scheduling and the external
+`0x432070` collision helper's EAX point interface remain open. A double width
+intermediate produces 1,188 bytes; direct global time-scale expressions produce
+1,166; their combination produces 1,180. None improves the full comparison, so
+the original source is retained. The large `+0x46D674` file member displacement
+is an ordinary struct offset, separate from the 34 address fields.
+
+Evidence: `.analysis/laser-line-update-full-span-20261202u.txt`,
+`.analysis/laser-line-update-native-review-20261202u.json`,
+`.analysis/laser-line-update-first-cold-20261202u.log`,
+`.analysis/laser-line-update-full-replay-20261201.json`,
+`.analysis/laser-line-update-strict-20261202u.log` and
+`.analysis/laser-line-update-controls-20261202v.log`.
+All 46 existing exact consumers of the changed header/base source pass eight
+scoped cold contexts in `.analysis/laser-update-header-affected-cold-20261202w.log`.
+This includes the renamed pointer-argument slot 6 symbol's complete normal-COFF
+comparison; its five bytes and RET16 are unchanged.
+
 ## Next
 
-Resolve the initializer's frame and member-access choices, then review the
-line update at `0x425CC0` or the related infinite initializer. Keep the two
+Resolve the initializer's frame and member-access choices, or reconstruct the
+line collision helper at `0x432070` and the related infinite initializer. Keep the two
 binding functions and the two sound fields distinct.
 
 The unreferenced helpers above need ledger rows before they can be claimed.

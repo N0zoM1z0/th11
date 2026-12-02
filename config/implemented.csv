@@ -1172,3 +1172,4 @@ TransformLaserSprite
 LaserLineInf::Unknown34
 LaserLineInf::Unknown40
 LaserLineInf::Draw
+LaserLineInf::Update

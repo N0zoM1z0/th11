@@ -66,7 +66,7 @@ public:
     virtual int Draw();
     virtual int Unknown10();
     virtual int Clear(int mode, int flags);
-    virtual int Unknown18(int, int, int, int);
+    virtual int Unknown18(const CameraVector *, const CameraVector *, int, int);
     virtual int ClearInRadius(const CameraVector *position, float radius, int mode, int flags);
     virtual int Unknown20(int, int, int, int);
     virtual int Unknown24(int, int);
@@ -144,6 +144,7 @@ public:
     LaserLineInf();
     virtual void Unknown00();
     virtual int Initialize(void *request);
+    virtual int Update();
     virtual int Draw();
     virtual int Unknown10();
     virtual void Unknown2c();
