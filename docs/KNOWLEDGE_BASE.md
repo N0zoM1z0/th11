@@ -4526,3 +4526,14 @@ bytes to `354h`, leaving eight above native. All 27 fields remain resolved in
 the complete 1,445-byte candidate; byte equality is still open. Direct child
 outputs lose copy instructions, while point reuse and returned pointers do
 not improve the copy-preserving form. [Trace, cold proof and controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).
+
+## Scene cleanup frees the saved allocation (2026-12-02)
+
+TH11 `0x429830` resets title/menu thread state, then destroys and frees five
+scene owners. Each destructor may clear its published singleton; the following
+scalar `operator delete` still receives the pointer captured before that cleanup. The
+game pointer is captured before the thread-state store. Natural explicit
+lifetimes reproduce the full call sequence in a 139-byte VC9 `/GL` owner;
+native is 141 bytes, with EBX saved at entry and an extra scratch stack word.
+Its 16 fields are resolved, but that register-save layout remains nonexact.
+[Target review and bounded compiler controls](RUNTIME_APPLICATION.md#complete-scene-owner-release-source-2026-12-02).

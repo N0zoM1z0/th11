@@ -300,3 +300,47 @@ The complete camera support contribution remains equal:
 `.analysis/runtime-camera-owned-stream-20261202-full-replay-20261201.json`.
 A private whole-startup graph also leaves WinMain unchanged:
 `.analysis/runtime-main-startup-graph-20261202-full-replay-20261201.json`.
+
+## Complete scene-owner release source (2026-12-02)
+
+`RuntimeSceneOwners.cpp` reconstructs `ReleaseRuntimeSceneOwners` at
+`0x429830`. It captures the game pointer before clearing the title/menu thread
+state at `0x4C3E00`, then destroys and frees the saved game, title/menu, Front
+HUD, ending and replay-record allocations in that order. Each later pointer
+is loaded immediately before its own null-guarded cleanup. The destructors
+own their global resets, so the allocation pointer must survive each call.
+The thread-state word is distinct from title initialization state.
+
+The complete native owner has 141 bytes, 47 instructions, five conditional
+branches, one plain RET and 16 address fields. Three direct callers occur in
+session release and scene dispatch. Direct hash-attested review:
+`.analysis/runtime-scene-owners-full-review-20261202gm.txt`; independent full
+PE/field review: `.analysis/runtime-scene-owners-native-review-20261202go.json`.
+There is no owned table or foreign interior entry; three trailing INT3 bytes
+precede `0x4298C0`. Ghidra's unused ECX argument comes from its ending-destructor
+hypothesis; native passes that object's receiver in EBX, and the three call
+sites provide no ECX argument.
+
+The canonical `release-runtime-scene-owners` frontier includes the actual four
+member-destructor sources, retaining the ending owner's established `/EHs`
+profile. Its cold complete primary-TU contribution is 139 bytes with all 16
+fields resolved and 118 differing byte positions. The structural gap is two
+bytes: native saves EBX and reserves a scratch word at entry, restoring both
+at exit; source saves/restores EBX only around the ending block. The other
+instructions and call sequence agree after accounting for those shifts.
+Cold build: `.analysis/runtime-scene-owners-initial-cold-20261202go.log`;
+strict extent rejection: `runtime-scene-owners-initial-strict-20261202go.log`;
+complete diagnostic and instruction comparison:
+`.analysis/release-runtime-scene-owners-initial-20261202go-full-replay-20261201.json`
+and `release-runtime-scene-owners-initial-20261202go-semantic-diff-20261201.txt`.
+
+Ordinary delete expressions, early pointer declarations, `/EHs`, the explicit
+CRT free contract, debug records, real thread bodies and both actual caller
+TUs leave the same 139-byte shape. Size optimization instead calls scalar
+deleting-destructor thunks, and disabling global optimization grows the owner
+to 275 bytes. Keep the maintained profile and explicit lifetimes. Bounded
+controls are `.analysis/runtime-scene-owners-{delete,eh,debug,save-placement}-controls-20261202g*.log`,
+`runtime-scene-owners-thread-context-20261202gq.log` and
+`runtime-scene-owners-caller-context-20261202gu.log`. The three new files select
+no existing exact consumer: `runtime-scene-owners-existing-exact-consumers-20261202gv.log`.
+Next inspect the compiler's EBX save deferral and scratch-word reservation.

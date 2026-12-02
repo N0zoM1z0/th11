@@ -579,7 +579,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004294B0,authored_game,RuntimeSession,authored,high,runtime-version-data-complete-pe-20261202
 0x00429560,authored_game,RuntimeSession,authored,high,runtime-session-resources-explicit-span-20261202
 0x00429650,authored_game,RuntimeSession,authored,high,runtime-session-release-full-pe-20261202
-0x00429830,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x00429830,unknown,RuntimeSceneOwners,indeterminate,unknown,runtime-scene-owners-origin-20261202go
 0x004298C0,authored_game,RuntimeSession,authored,high,runtime-session-initialize-full-pe-20261202
 0x00429BB0,authored_game,Screenshot,authored,high,shared-file-ghidra-review-20261023
 0x00429CA0,authored_game,Screenshot,authored,high,screenshot-ghidra-review-20261023

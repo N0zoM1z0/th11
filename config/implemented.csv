@@ -1186,3 +1186,4 @@ LaserInfiniteBoundsQueryView::ProbeCircle
 LaserLineClearView::ClearBeam
 LaserInfiniteClearView::ClearBeam
 LaserLineRectangleClearView::ClearRectangle
+ReleaseRuntimeSceneOwners

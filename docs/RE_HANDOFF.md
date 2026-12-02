@@ -7,6 +7,13 @@ reloads and loop layout. Proof:
 The source selected no existing exact consumers; both nonexact siblings were
 compared in the same cold family. [Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
 
+Scene-owner release `0x429830` now has complete source in `RuntimeSceneOwners.cpp`:
+139/141 bytes, all 16 fields resolved, 118 differing positions. The call
+sequence agrees; native saves EBX and a scratch word at entry, while source
+shrinks the EBX save/restore around the ending block. Ordinary deletes,
+profile/debug controls and actual thread/caller contexts do not close it.
+[Evidence and next compiler question](RUNTIME_APPLICATION.md#complete-scene-owner-release-source-2026-12-02).
+
 The shared drop allocator's NaN clamp and native file/counter lifetimes are
 corrected. Its complete 851-byte frontier has 22 fields/429 differences.
 Line/infinite clearing retain 13/17 differences over 469/626 bytes, and item

@@ -21233,3 +21233,37 @@ linkages = [
   { offset = 1433, type = "REL32", target = 0x45fc2c, symbol = "@__security_check_cookie@4" },
 ]
 frontier = true
+
+[units.release-runtime-scene-owners]
+artifact_kind = "linked-pe"
+source = "src/RuntimeSceneOwners.cpp"
+inputs = ["src/RuntimeSceneOwners.hpp"]
+support_sources = ["probes/runtime-scene-owners-context.cpp", "src/TitleMenuLifecycle.cpp", "src/FrontLifetime.cpp", "src/EndingSequenceLifetime.cpp", "src/TitleMenuRecord.cpp"]
+normal_support_sources = ["probes/runtime-scene-owners-context.cpp"]
+support_profiles = { "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+output_dir = "build/match-linked/RuntimeSceneOwners"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeSceneOwnersProbe"
+functions = ["ReleaseRuntimeSceneOwners"]
+symbol = "?ReleaseRuntimeSceneOwners@@YAXXZ"
+target_address = 0x00429830
+size = 141
+linkages = [
+  { offset = 5, type = "DIR32", target = 0x4a8e88, symbol = "?g_Game@@3PAUGameInf@@A" },
+  { offset = 11, type = "DIR32", target = 0x4c3e00, symbol = "?g_TitleMenuThreadState@@3HA" },
+  { offset = 25, type = "REL32", target = 0x41fe10, symbol = "?DestroyRuntimeGameScene@@YGXPAUGameInf@@@Z" },
+  { offset = 31, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
+  { offset = 40, type = "DIR32", target = 0x4a8ecc, symbol = "?g_TitleMenu@@3PAUTitleMenuView@@A" },
+  { offset = 50, type = "REL32", target = 0x4396c0, symbol = "??1TitleMenuView@@QAE@XZ" },
+  { offset = 56, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
+  { offset = 65, type = "DIR32", target = 0x4a8e98, symbol = "?g_Front@@3PAUFrontInf@@A" },
+  { offset = 75, type = "REL32", target = 0x428c30, symbol = "??1FrontInf@@QAE@XZ" },
+  { offset = 81, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
+  { offset = 90, type = "DIR32", target = 0x4a8d78, symbol = "?g_EndingSequence@@3PAUEndingSequenceView@@A" },
+  { offset = 99, type = "REL32", target = 0x40eec0, symbol = "??1EndingSequenceView@@QAE@XZ" },
+  { offset = 105, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
+  { offset = 114, type = "DIR32", target = 0x4a8eb8, symbol = "?g_SecondaryReplayCurrent@@3PAUReplayStateView@@A" },
+  { offset = 124, type = "REL32", target = 0x435c50, symbol = "??1TitleMenuRecordView@@QAE@XZ" },
+  { offset = 130, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
+]
+frontier = true
