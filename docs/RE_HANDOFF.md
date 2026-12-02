@@ -2,6 +2,17 @@
 
 ## Current checkpoint
 
+UpdateSecondaryBulletRelayField at4188C0 is primary exact: complete227-byte,
+56-instruction owner with all four fields and zero differences. The450-byte
+reversal callback remains exact in the same affected cold family (18 seconds):
+`.analysis/secondary-host-bullet-relay-affected-cold-20261202.log`.
+Strict reports: `.analysis/secondary-host-bullet-relay-field-strict-20261202.json`
+and `.analysis/secondary-host-bullet-reversal-relay-strict-20261202.json`.
+The beam remains875/921 bytes,30 fields/717 differences after this change:
+`.analysis/secondary-host-bullet-beam-relay-family-cold-20261202-full-replay-20261201.json`.
+The host record/scale view fixes load scheduling; a bullet Z/state/type tail
+view restores the second pointer and counter initialization order.
+
 Complete radial/angular bullet conversion source covers **800/1,220-byte**
 owners at4189D0/418D20, including two/four five-entry switch tables omitted
 by the initial Ghidra inventory. Cold primary contributions are708/800 bytes

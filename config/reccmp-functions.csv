@@ -1148,3 +1148,4 @@ UpdateSecondaryBulletReversalField,0x00418290,function
 UpdateSecondaryBulletBeamField,0x00418520,function
 UpdateSecondaryBulletRadialConversion,0x004189D0,function
 UpdateSecondaryBulletAngularConversion,0x00418D20,function
+UpdateSecondaryBulletRelayField,0x004188C0,function

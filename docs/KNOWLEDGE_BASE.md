@@ -3973,3 +3973,16 @@ rounding: a length wrapper leaves875/717 differences, vector constructors give
 923/794 and a trig coefficient class gives875/721. These controls are private
 in `.analysis/secondary-host-bullet-beam-types-20261202.log`; preserve the
 875-byte maintained source while investigating the native temporary stores.
+
+## Physical tail and host views recover the bullet relay's scheduling
+
+For TH11 v1.00a / VC9 RTM /GL, the227-byte callback at4188C0 is now primary
+exact. Its initial same-sized source differed at two instruction-order pairs.
+A concrete host record/scale view recovers the scale load before the final Z
+store. A bullet tail view beginning at position-Z (+444), with state/type at
+relative6E/4C8, recovers the native pointer base and its initialization before
+the loop counter. All227 bytes and four fields then pass cold strict replay;
+the450-byte reversal owner remains exact in the changed family. Loop spelling
+and position-only cursor controls did not close those differences. See
+[relay callback](SECONDARY_HOST_BULLET_EFFECTS.md#exact-227-byte-bullet-relay-callback)
+for complete boundaries, source and focused proofs.

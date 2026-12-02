@@ -155,3 +155,41 @@ sizes. Next: radial host/bullet registers, float product scheduling and merged
 switch exits; angular frame alignment, subtype classification and shared
 switch handlers. Naming a double radius adds an unwanted aligned frame;
 keeping its expression in the comparison restores the native radial prologue.
+
+## Exact 227-byte bullet relay callback
+
+`UpdateSecondaryBulletRelayField` at **4188C0..4189A2** is complete primary
+exact: **227 bytes, 56 instructions, four fields and zero differences**.
+The callback cell is 4A3D84. All five branches and the sole emission call are
+reviewed; there are no tables or foreign interior entries, and thirteen CC
+bytes separate the following callback. Independent PE review agrees with
+all exported Ghidra instruction bytes:
+`.analysis/secondary-host-bullet-beam-review-20261202.txt` and
+`.analysis/secondary-host-bullet-relay-native-review-20261202.json`.
+
+On frame multiples of the period at host+128, it scans 2,000 active state-1
+bullets whose signed type selects script0xBF. Each bullet's position plus the
+host's local record1 offset becomes host record1's position at58C. It emits
+that record with the host's float at1590 temporarily installed as projectile
+scale, then resets scale to zero.
+
+The first same-sized source had20 differing bytes. A concrete host view places
+the record at588 and scale at1590, allowing the scale load before the final
+record-Z store and leaving12 differences. A second physical view begins at
+bullet position-Z (+444) and includes state/type at relative6E/4C8. Advancing
+that view with the bullet pointer restores the native EBP base and puts its
+initialization before the stack counter store, closing the complete owner.
+Ordinary do/while/count placement and vector wrappers did not close it;
+explicit position-only cursors changed the pointer allocation. Private controls:
+`.analysis/secondary-host-bullet-relay-views-20261202.log`,
+`.analysis/secondary-host-bullet-relay-order-20261202.log`,
+`.analysis/secondary-host-bullet-relay-local-20261202.log` and
+`.analysis/secondary-host-bullet-relay-tail-z-20261202.log`.
+
+Canonical unit: `secondary-host-bullet-relay-field`. The affected family cold
+replays both this owner and the existing450-byte reversal callback in18 seconds:
+`.analysis/secondary-host-bullet-relay-affected-cold-20261202.log`.
+Their strict reports are `.analysis/secondary-host-bullet-relay-field-strict-20261202.json`
+and `.analysis/secondary-host-bullet-reversal-relay-strict-20261202.json`.
+The beam remains875 bytes/30 fields/717 differences in that same cold artifact:
+`.analysis/secondary-host-bullet-beam-relay-family-cold-20261202-full-replay-20261201.json`.

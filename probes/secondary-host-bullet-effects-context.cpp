@@ -11,3 +11,8 @@ extern "C" SecondaryHostBulletEffectCallback __stdcall SecondaryHostBulletBeamPr
 {
     return UpdateSecondaryBulletBeamField;
 }
+
+extern "C" SecondaryHostBulletEffectCallback __stdcall SecondaryHostBulletRelayProbe()
+{
+    return UpdateSecondaryBulletRelayField;
+}

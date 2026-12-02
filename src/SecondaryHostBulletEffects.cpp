@@ -191,3 +191,55 @@ EndpointReady:
     }
     return 0;
 }
+
+namespace
+{
+// Slice beginning at bullet+444; its position vector starts eight bytes earlier.
+struct RelayBulletZView
+{
+    float z;
+    unsigned char unknown004[0x4b2 - 0x448];
+    unsigned short state;
+    unsigned char unknown070[0x90c - 0x4b4];
+    short type;
+};
+typedef char RelayZState[(offsetof(RelayBulletZView, state) == 0x6e) ? 1 : -1];
+typedef char RelayZType[(offsetof(RelayBulletZView, type) == 0x4c8) ? 1 : -1];
+
+struct BulletRelayHostView
+{
+    unsigned char unknown000[0x588];
+    SecondaryHostRecord record;
+    unsigned char unknown79c[0x1590 - 0x79c];
+    float projectileScale;
+};
+typedef char RelayHostRecord[(offsetof(BulletRelayHostView, record) == 0x588) ? 1 : -1];
+typedef char RelayHostScale[(offsetof(BulletRelayHostView, projectileScale) == 0x1590) ? 1 : -1];
+}
+
+int __fastcall UpdateSecondaryBulletRelayField(SecondaryActorStateView *self)
+{
+    BulletRelayHostView *view = reinterpret_cast<BulletRelayHostView *>(self);
+    BulletUpdateRecordView *bullet = reinterpret_cast<BulletUpdateRecordView *>(g_BulletManager->bullets);
+    int period = *reinterpret_cast<int *>(self->unknown124 + 4);
+    if (!(self->frame.current % period))
+    {
+        RelayBulletZView *tail = reinterpret_cast<RelayBulletZView *>(&bullet->position.z);
+        for (int remaining = 2000; remaining; ++bullet,
+            tail = reinterpret_cast<RelayBulletZView *>(reinterpret_cast<unsigned char *>(tail) + sizeof(BulletUpdateRecordView)), --remaining)
+        {
+            if (!(bullet->flags & 1) || tail->state != 1) continue;
+            short type = tail->type;
+            if (g_BulletTypes[type].script != 0xbf) continue;
+            CameraVector position = BeamSum(*reinterpret_cast<CameraVector *>(
+                reinterpret_cast<unsigned char *>(tail) - offsetof(CameraVector, z)),
+                SecondaryHostInstructions::RecordLocal(self, 1));
+            view->record.position = position;
+            *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(g_BulletManager) + 0x60) =
+                view->projectileScale;
+            EmitSecondaryHostRecord(&view->record);
+            *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(g_BulletManager) + 0x60) = 0.0f;
+        }
+    }
+    return 0;
+}
