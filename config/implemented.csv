@@ -1138,3 +1138,8 @@ ReplaceEndingMessage
 UpdateEndingSequence
 ProcessEndingTextInstructions
 LoadEndingAnimationFile
+UpdateEndingTextPlayer
+EndingSequenceUpdateCallback
+EndingSequenceDrawCallback
+LoadEndingAnimationForPlayer
+FinishMenuTransitionOverlay

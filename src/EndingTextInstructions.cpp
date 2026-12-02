@@ -280,9 +280,15 @@ unsigned char *__stdcall ReplaceEndingMessage(const char *filename)
     return data;
 }
 
-unsigned int __cdecl LoadEndingAnimationFile()
+void __cdecl FinishMenuTransitionOverlay()
 {
-    EndingTextPlayerView *self = g_EndingSequence->text;
+    AsciiManagerObject *manager = g_AsciiManager;
+    SignalSecondaryAnimation(&manager->unknown184b4);
+    manager->unknown184b4 = 0;
+}
+
+inline unsigned int __stdcall LoadEndingAnimationForPlayer(EndingTextPlayerView *self)
+{
     AnimationDocumentView *file = AcquireAnimationDocument(
         self->loadingSlot + 28, self->loadingFilename);
     self->files[self->loadingSlot] = file;
@@ -293,12 +299,23 @@ unsigned int __cdecl LoadEndingAnimationFile()
     return 0;
 }
 
+unsigned int __cdecl LoadEndingAnimationFile()
+{
+    return LoadEndingAnimationForPlayer(g_EndingSequence->text);
+}
+
+inline int __stdcall UpdateEndingTextPlayer(EndingTextPlayerView *self)
+{
+    if (ProcessEndingTextInstructions(self)) return 1;
+    AdvanceStageTimer(&self->timers[0]);
+    return 0;
+}
+
 int __stdcall UpdateEndingSequence(EndingSequenceView *self)
 {
     EndingTextPlayerView *text = self->text;
-    if (!ProcessEndingTextInstructions(text))
+    if (!UpdateEndingTextPlayer(text))
     {
-        AdvanceStageTimer(&text->timers[0]);
         ++self->frame;
         unsigned int flags = self->text->flags;
         if (!(flags & 4) && !(self->stateFlags & 2) && (flags & 2) &&
@@ -308,5 +325,15 @@ int __stdcall UpdateEndingSequence(EndingSequenceView *self)
     }
     reinterpret_cast<EndingRuntimeSceneView *>(&g_MainRuntime)->next =
         (g_MainRuntime.flags & 0x2000) ? 2 : 16;
+    return 1;
+}
+
+int __fastcall EndingSequenceUpdateCallback(void *context)
+{
+    return UpdateEndingSequence(static_cast<EndingSequenceView *>(context));
+}
+
+int __fastcall EndingSequenceDrawCallback(void *)
+{
     return 1;
 }

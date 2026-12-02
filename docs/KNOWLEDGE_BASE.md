@@ -3860,3 +3860,29 @@ TraceAnimationLoad additionally restores Acquire's ECX input and makes the
 74-byte ending loading worker primary exact. The 105-byte message replacement
 helper is primary exact too. See [ending messages](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading)
 for full cold evidence and the open processor/update gaps.
+
+## Ending wrappers retain full bodies while sharing inline loading and update logic
+
+For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /GL`, the ending text update wrapper is a
+complete 32-byte owner at 40F480, missed by auto-analysis. Its inline natural
+source returns 1 on processor termination, otherwise advances the first timer
+and returns 0; the scene update inlines that logic. The registered update/draw
+callbacks at 40F1B0/40F1C0 have separate 10/6-byte owners with six CC bytes
+between them. Both callbacks and the wrapper are cold primary exact.
+
+A receiver-based loader has a complete 68-byte retained body at 40FB60; the
+same inline source supplies the exact 74-byte global callback at 40FB10.
+The standalone transition completion at 40FBC0 matches all 27 bytes when its
+source captures the ASCII manager pointer before addressing the transition ID.
+A direct field reference gives 28 bytes. Inlining the manager form into the
+loading bodies instead makes them 67/73 bytes, so those bodies keep a captured
+ID reference. All five new owners and the two existing helpers pass complete
+strict comparisons against one cold family:
+`.analysis/ending-five-owners-seven-strict-20261202.log`.
+See [ending wrapper evidence](ENDING_SEQUENCE.md#ending-update-wrappers-and-loading-completion).
+
+The processor remains 22 bytes different. Its five relevant lookup/text/event
+support bodies have zero complete diagnostic differences in this context;
+member/pointer line helpers and a pointer countdown leave the gap unchanged.
+Raw opcode/payload views worsen it. The scene update remains 114/116 bytes
+with 48 differences after nested-return, ternary and result-local attempts.

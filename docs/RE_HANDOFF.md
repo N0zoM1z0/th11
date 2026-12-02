@@ -5,7 +5,7 @@
 The complete ending message processor has a cold 1,648-byte owner, including
 its 72-byte/eighteen-entry switch table. Strict replay now accepts all 91 fields
 and leaves 22 differing bytes, down from 109:
-`.analysis/ending-script-cursor-page-strict-20261202.json`.
+`.analysis/ending-script-five-owners-processor-strict-20261202.json`.
 Reading the initial frame through the script header preserves the loop's pointer
 reload and fixes the case-3 entry; duplicated page-wait exits restore native
 block order. Remaining differences are text-line/color/index registers and the
@@ -13,16 +13,20 @@ case-5 timer argument/skip registers (40F571..40F679). Keep the typed cursor,
 four VM creation sites and out-of-line `/GL` StageTimerSet.cpp.
 See [message processing](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading).
 
-ReplaceEndingMessage (105 bytes/6 fields) and LoadEndingAnimationFile (74/4)
-are complete primary exact. Actual TraceAnimationLoad source recovers the
-worker's ECX slot input. Strict reports: `.analysis/UNIT-strict-20261202.json`;
-current family cold proof: `.analysis/ending-script-cursor-page-affected-cold-20261202.log`
-(two exact units, one context, 46 seconds).
+Five more complete owners are primary exact: update callback 10 bytes/1 field,
+draw callback 6/0, text update wrapper 32/2, receiver-based loader 68/3 and
+transition completion 27/2. The inline load/update helpers retain native bodies.
+ReplaceEndingMessage (105/6) and LoadEndingAnimationFile (74/4) remain exact.
+Seven strict comparisons share one cold family:
+`.analysis/ending-five-owners-seven-strict-20261202.log`;
+individual reports: `.analysis/UNIT-strict-20261202.json`.
+See [wrappers and loading completion](ENDING_SEQUENCE.md#ending-update-wrappers-and-loading-completion).
+
 All seven header consumers pass three cold contexts in 78 seconds:
 `.analysis/ending-script-header-affected-cold-20261202.log`.
 UpdateEndingSequence has complete source but remains 114/116 bytes with 48
 diagnostic differences in its return block and scene-selection register:
-`.analysis/update-ending-sequence-full-replay-20261201.json`.
+`.analysis/ending-script-five-owners-update-cold-20261202-full-replay-20261201.json`.
 
 Ending lifetime now has four new complete primary exact owners: text destructor
 (178 bytes/4 fields), scene destructor (405/36), factory (96/5) and singleton

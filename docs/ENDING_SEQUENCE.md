@@ -107,7 +107,7 @@ function starts immediately at 40FB10. Evidence:
 The complete source has a cold 1,648-byte primary contribution. Strict replay
 accepts all 91 fields, including the complete switch table, and reports 22
 byte differences, down from 109:
-`.analysis/ending-script-cursor-page-strict-20261202.json`.
+`.analysis/ending-script-five-owners-processor-strict-20261202.json`.
 The canonical frontier is `process-ending-text-instructions`. The remaining
 40F571..40F679 differences concern first-line lookup, color/index argument
 scheduling and case-5 timer/skip registers. All later bytes agree.
@@ -163,8 +163,8 @@ Two new helpers are complete primary exact in this same cold family:
 | replace-ending-message | 40EB70..40EBD8 | 105 / 6 |
 | load-ending-animation-file | 40FB10..40FB59 | 74 / 4 |
 
-Reports are `.analysis/UNIT-strict-20261202.json`; current cold proof is
-`.analysis/ending-script-cursor-page-affected-cold-20261202.log` (46 seconds).
+Reports are `.analysis/UNIT-strict-20261202.json`. Both helpers remain exact
+in the current seven-unit cold family described below.
 The replacement routine releases the previous bytes even if the new load
 fails. The worker uses the current ending player, publishes the selected
 document, clears loading bit 4, signals the ASCII transition VM and clears
@@ -179,12 +179,67 @@ separate AcquireAnimationDocument body frontier.
 
 UpdateEndingSequence at 40F120 has complete source in the same TU. Its full
 primary candidate is 114/116 bytes, five fields and 48 diagnostic differences:
-`.analysis/update-ending-sequence-full-replay-20261201.json`. The shared return
+`.analysis/ending-script-five-owners-update-cold-20261202-full-replay-20261201.json`. The shared return
 block and scene-selection temporary register still differ.
 
 The changed header's seven exact consumers pass three cold contexts in 78
 seconds: `.analysis/ending-script-header-affected-cold-20261202.log`.
-The later timer-boundary change affects only the two new exact helpers above.
+The later message-processing changes affect only this TU's linked family.
+
+## Ending update wrappers and loading completion
+
+Five more complete public primary-TU owners are exact in the same VC9 RTM
+`/O2 /Ob1 /GL` cold family:
+
+| Unit | Target | Bytes / fields |
+| --- | --- | --- |
+| ending-sequence-update-callback | 40F1B0..40F1B9 | 10 / 1 |
+| ending-sequence-draw-callback | 40F1C0..40F1C5 | 6 / 0 |
+| update-ending-text-player | 40F480..40F49F | 32 / 2 |
+| load-ending-animation-for-player | 40FB60..40FBA3 | 68 / 3 |
+| finish-menu-transition-overlay | 40FBC0..40FBDA | 27 / 2 |
+
+Direct Ghidra review recovered the three missed entries without changing the
+private database. The update and draw callbacks have six CC bytes between
+them; those bytes belong to neither function. The text update wrapper ends
+immediately before the processor. Evidence:
+`.analysis/ending-player-adapters-review-20261202.txt`,
+`.analysis/ending-player-step-span-20261202.txt`,
+`.analysis/ending-chain-callbacks-span-20261202.txt` and the independent full PE
+decode `.analysis/ending-five-owners-native-fields-20261202.json`.
+
+The text wrapper converts processor termination to 1, otherwise advances the
+first timer and returns 0. Its natural inline definition also supplies the
+scene update's existing logic. The inline receiver-based loader supplies both
+its retained 68-byte body and the global thread callback's exact 74-byte body.
+These additions leave the processor at 22 differing bytes and the scene update
+at 114/116 bytes with 48 differences.
+
+For the standalone transition completion, capture the ASCII manager pointer
+before taking the field address. VC9 then loads it into EAX before saving ESI
+and forms the ID address with LEA, matching all 27 bytes. A direct field
+reference gives 28 bytes with MOV ESI/ADD. Conversely, the loading bodies need
+that captured field reference: inlining the manager-pointer form shrinks them
+to 67/73 bytes and changes their registers. They retain their own completion
+sequence.
+
+Seven complete strict comparisons, including the two earlier helpers, pass
+against one cold build:
+`.analysis/ending-five-owners-seven-strict-20261202.log` and
+`.analysis/UNIT-strict-20261202.json`.
+The 83-second build is recorded in
+`.analysis/ending-five-owners-seven-cold-20261202.log`; its initial comparisons
+rejected missing ledger entries. The strict reports use those same cold
+artifacts after the reviewed boundaries were registered.
+
+The remaining processor differences are local: its clear-event, VM lookup,
+formatted-text, text-decoder and missing-ID support bodies each have complete
+zero-difference diagnostics in this context:
+`.analysis/ending-script-support-register-diagnostics-20261202.log`.
+Changing the line helper to a member/pointer form or a counted pointer loop
+leaves the 22-byte gap; raw payload/opcode accesses make the body worse.
+Scene-update ternary/nested-return/result-local variants also leave its return
+layout open.
 
 ## Complete source for the 559-byte ending initializer
 
