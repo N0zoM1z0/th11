@@ -36,7 +36,8 @@ int __fastcall SampleSecondaryHostArcDamage(SecondaryActorStateView *self)
     if (!vm) id.value = 0;
     double span = self->counter.value * static_cast<double>(5.8904862f) / self->counter.unknown004;
     vm->flags.value |= 4;
-    vm->rotation.x = span + static_cast<double>(0.3926991f);
+    float &arcSpan = vm->rotation.x;
+    arcSpan = span + static_cast<double>(0.3926991f);
     float angle = NormalizeAngle(static_cast<float>(vm->rotation.z - vm->rotation.x * 0.5 +
         vm->rotation.x * 0.015625));
     CameraVector position;

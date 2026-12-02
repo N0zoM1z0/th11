@@ -1,10 +1,16 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. The latest work corrects the shared drop allocator's
-NaN clamp and native file/counter lifetimes. Its new complete 851-byte frontier
-has 22 resolved fields and 429 differences. Line/infinite clearing now have
-13/17 differences over their full 469/626 bytes; item conversion has 48. All
-16 affected existing exact owners pass related cold replay.
+Reconstruction is active. Circular damage sampling `0x417EF0` is newly exact
+over all 348 bytes/12 fields: a local VM-span field reference restores its store,
+reloads and loop layout. Proof:
+`.analysis/sample-secondary-host-arc-damage-span-final-strict-20261202fn.json`.
+The source selected no existing exact consumers; both nonexact siblings were
+compared in the same cold family. [Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
+
+The shared drop allocator's NaN clamp and native file/counter lifetimes are
+corrected. Its complete 851-byte frontier has 22 fields/429 differences.
+Line/infinite clearing retain 13/17 differences over 469/626 bytes, and item
+conversion has 48. Its 16 affected exact owners passed related cold replay.
 
 ## Resume
 

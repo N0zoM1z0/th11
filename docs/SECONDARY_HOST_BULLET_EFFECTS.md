@@ -287,16 +287,39 @@ The new nine-support family cold-builds independently of existing exact units:
 
 | Owner | Native bytes | Current bytes | Resolved fields | Differences |
 | --- | ---: | ---: | ---: | ---: |
-| SampleSecondaryHostArcDamage,417EF0 | 348 | 362 | 12 | 260 |
+| SampleSecondaryHostArcDamage,417EF0 | 348 | 348 | 12 | 0 (exact) |
 | SampleSecondaryHostArcCollision,418050 | 284 | 284 | 12 | 6 |
 | CheckSecondaryOrientedFieldCollision,432520 | 680 | 683 | 7 | 668 |
+
+The damage sampler is now exact over its complete 348-byte primary-TU
+contribution and all 12 fields. A local `float &arcSpan = vm->rotation.x`
+followed by the existing double-to-float assignment recovers the native direct
+VM store and subsequent reloads. It removes the extra stack rounding slot,
+recovers the loop entry and also fixes this owner's Y-add operand order.
+Strict proof: `.analysis/sample-secondary-host-arc-damage-span-final-strict-20261202fn.json`;
+cold family build: `.analysis/circular-span-final-cold-20261202fn.log`.
+The same cold family leaves collision sampling at 284 bytes/six differences
+and the oriented helper at 683 bytes/668 differences. Complete diagnostics:
+`.analysis/{sample-secondary-host-arc-collision,check-secondary-oriented-field-collision}-span-final-20261202fn-full-replay-20261201.json`.
+The changed source selects no pre-existing exact consumer:
+`.analysis/circular-span-existing-exact-consumers-20261202fn.log`.
+
+A returned `float&` store helper also reaches full 348-byte equality in a
+private diagnostic; void stores through a reference/pointer, a float parameter
+and a reference getter retain 362 bytes/260 differences. The local reference
+is the smallest source change. These are pinned VC9 RTM `/O2 /Ob1 /GL`
+observations, not an assertion about the original C++ spelling. Recipes and
+results: `.analysis/circular-span-store-controls-20261202fm.{py,log}`.
+Separate scalar Y-store/reference controls leave the 284-byte sibling at six
+differences, or reverse Z too and leave twelve:
+`.analysis/circular-scalar-store-controls-20261202fl.{py,log}`.
 
 The284-byte owner passes all 12 fields in strict complete-owner replay; six bytes
 remain in the Y-add operand order at4180FD..418102:
 `.analysis/sample-secondary-host-arc-collision-extent-strict-20261202b.json`.
-The affected family cold-build is
+The earlier affected family cold-build is
 `.analysis/secondary-circular-extent-affected-cold-20261202b.log`; the348/680-byte
-owners retain their362/683-byte complete contributions and260/668 differences
+owners then retained their362/683-byte complete contributions and260/668 differences
 in `.analysis/UNIT-extent-cold-20261202b-full-replay-20261201.json`.
 The other strict comparisons reject their complete contribution sizes. Full
 field-resolved diagnostics use `.analysis/UNIT-full-replay-20261201.json` for
@@ -339,9 +362,9 @@ specializes its renderer input to the global and removes the native EDX setup.
 An output-pointer vector sum removes the value-returning sum's integer copies.
 A double span intermediate restores the348-byte owner's aligned frame and
 flag scheduling; a separate result scope restores its clamp registers/returns.
-Remaining gaps include its float span store/reloads and resulting loop entry,
-and the collision helper's stack alignment, trig/bounds rounding and FPU stack
-lifetimes. Float trig overloads recover extra native rounding stores. Vector
+The VM-span reference above closes the damage sampler's former store/reload
+and loop-entry gaps. The collision helper still has stack-alignment,
+trig/bounds-rounding and FPU-stack-lifetime gaps. Float trig overloads recover extra native rounding stores. Vector
 parameter/return forms alone leave the earlier284-byte slot gap; `/Oy-` and `/fp:strict` do
 not recover the native shapes. Controls are in
 `.analysis/secondary-host-circular-trials-20261202.log`,

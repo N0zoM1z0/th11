@@ -4481,3 +4481,15 @@ history increment before reading its signed count also recover native
 address-field occurrences and lifetimes. The complete target includes its
 three-byte alignment, two-entry table and eleven selector bytes.
 [Native/compiler excerpts and bounded controls](SECONDARY_PLAYER_CONTROLLER.md#drop-allocator-ordered-clamps-and-file-lifetime-2026-12-02).
+
+## A VM field reference closes circular damage sampling (2026-12-02)
+
+For TH11 `0x417EF0` under pinned VC9 RTM `/O2 /Ob1 /GL`, binding the VM arc
+span to a local `float&` before its double-to-float assignment restores the
+direct field store and reloads. The complete contribution shrinks from 362 to
+348 bytes and all 12 address fields replay with zero differences. The changed
+expression also recovers loop alignment and Y-add operand order later in the
+same owner. A returned-reference store helper works too; void reference or
+pointer stores and a reference getter retain the old shape. The sibling
+collision sampler still has six Y-add operand differences.
+[Cold strict proof and useful controls](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).

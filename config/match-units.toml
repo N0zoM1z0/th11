@@ -20012,7 +20012,6 @@ linkages = [
   { offset = 226, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x00498280 },
   { offset = 256, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
 ]
-frontier = true
 
 [units.sample-secondary-host-arc-collision]
 artifact_kind = "linked-pe"
