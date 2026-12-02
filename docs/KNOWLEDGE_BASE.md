@@ -3835,8 +3835,15 @@ for full extents, field counts and current cold receipts/reports.
 For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /GL`, the ending message processor owns
 1,648 bytes, including a 72-byte/eighteen-entry table omitted by the original
 auto boundary. Its complete maintained source now cold-compiles to the same
-extent with 91 resolved diagnostic fields and 109 differing bytes. Case 3's
-local entry remains three bytes early, so strict replay rejects it.
+extent; strict replay accepts all 91 fields and leaves 22 differing bytes.
+Reading the initial deadline directly through the script header, while using
+the typed cursor for dispatch, preserves the native loop-header pointer reload
+and case-3 entry. Snapshot/getter/negative-guard forms did not restore it.
+Spelling out both case-6 completion paths lets VC9 merge their tail and place
+the optional sound call afterward; an explicit backward goto chose the opposite
+block order. Constructing a lookup ID from its word restores the clearing loop's
+argument registers. Remaining differences are in text formatting and case-5
+registers. `.analysis/ending-script-cursor-page-strict-20261202.json`.
 
 A consistent typed record cursor preserves argument reloads after VM creation
 and keeps all four factory sites. The old ID slot is captured before release;

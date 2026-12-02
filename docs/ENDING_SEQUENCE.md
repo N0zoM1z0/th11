@@ -104,14 +104,25 @@ function starts immediately at 40FB10. Evidence:
 `.analysis/ending-script-full-code-review-20261202.txt` and
 `.analysis/ending-script-owned-table-20261202.json`.
 
-The complete source now has a cold 1,648-byte primary contribution, with all
-91 diagnostic fields resolved and 109 differing bytes:
-`.analysis/process-ending-text-instructions-full-replay-20261201.json`.
-The canonical frontier is `process-ending-text-instructions`. Its declared
-table bindings retain the actual native destinations; strict replay rejects
-the case-3 entry at source offset +0x74 instead of native +0x77. No exact credit
-is assigned. Remaining work includes initial deadline-test registers, text
-argument scheduling and the page-wait block order.
+The complete source has a cold 1,648-byte primary contribution. Strict replay
+accepts all 91 fields, including the complete switch table, and reports 22
+byte differences, down from 109:
+`.analysis/ending-script-cursor-page-strict-20261202.json`.
+The canonical frontier is `process-ending-text-instructions`. The remaining
+40F571..40F679 differences concern first-line lookup, color/index argument
+scheduling and case-5 timer/skip registers. All later bytes agree.
+
+The initial deadline comparison reads the frame directly through the script
+header; dispatch and subsequent argument accesses use the typed cursor.
+Reading both through the cursor let VC9 remove the loop-header pointer reload,
+putting case 3 three bytes early. A local frame snapshot, inline getter and
+negative guard did not restore it. Explicitly constructing the lookup ID from
+its word also restores the blank-line loop's native argument registers.
+
+Case 6 spells out both completion paths: optional sound, timer reset, line reset
+and menu-state reset. VC9 merges the common tail and places the sound call after
+it, matching the native backward jump. An explicit backward goto to a shared
+source label put the sound call before that tail instead.
 
 Each variable record has uint16 frame, uint8 opcode and uint8 payload length.
 The cursor advances by four plus that byte length, independently of the
@@ -153,7 +164,7 @@ Two new helpers are complete primary exact in this same cold family:
 | load-ending-animation-file | 40FB10..40FB59 | 74 / 4 |
 
 Reports are `.analysis/UNIT-strict-20261202.json`; current cold proof is
-`.analysis/ending-script-timer-boundary-two-cold-20261202.log` (44 seconds).
+`.analysis/ending-script-cursor-page-affected-cold-20261202.log` (46 seconds).
 The replacement routine releases the previous bytes even if the new load
 fails. The worker uses the current ending player, publishes the selected
 document, clears loading bit 4, signals the ASCII transition VM and clears

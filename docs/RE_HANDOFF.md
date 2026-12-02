@@ -2,20 +2,22 @@
 
 ## Current checkpoint
 
-The complete ending message processor now has maintained source and a reviewed
-1,648-byte owner, including its 72-byte/eighteen-entry switch table. Cold source
-also has 1,648 bytes; all 91 diagnostic fields resolve and 109 bytes differ.
-`.analysis/process-ending-text-instructions-full-replay-20261201.json`.
-Strict replay rejects case 3's local entry (+0x74 versus native +0x77). Next: initial
-deadline-test registers/script reload, text argument scheduling and page-wait
-block order. Keep the typed cursor, four independent VM creations and ordinary
-out-of-line `/GL` StageTimerSet.cpp; the inline StageTween.cpp setter expanded
-three reset calls. See [message processing](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading).
+The complete ending message processor has a cold 1,648-byte owner, including
+its 72-byte/eighteen-entry switch table. Strict replay now accepts all 91 fields
+and leaves 22 differing bytes, down from 109:
+`.analysis/ending-script-cursor-page-strict-20261202.json`.
+Reading the initial frame through the script header preserves the loop's pointer
+reload and fixes the case-3 entry; duplicated page-wait exits restore native
+block order. Remaining differences are text-line/color/index registers and the
+case-5 timer argument/skip registers (40F571..40F679). Keep the typed cursor,
+four VM creation sites and out-of-line `/GL` StageTimerSet.cpp.
+See [message processing](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading).
 
 ReplaceEndingMessage (105 bytes/6 fields) and LoadEndingAnimationFile (74/4)
 are complete primary exact. Actual TraceAnimationLoad source recovers the
 worker's ECX slot input. Strict reports: `.analysis/UNIT-strict-20261202.json`;
-current family cold proof: `.analysis/ending-script-timer-boundary-two-cold-20261202.log`.
+current family cold proof: `.analysis/ending-script-cursor-page-affected-cold-20261202.log`
+(two exact units, one context, 46 seconds).
 All seven header consumers pass three cold contexts in 78 seconds:
 `.analysis/ending-script-header-affected-cold-20261202.log`.
 UpdateEndingSequence has complete source but remains 114/116 bytes with 48

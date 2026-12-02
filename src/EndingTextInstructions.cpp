@@ -44,7 +44,7 @@ struct EndingMessageRecord
 
 inline AnimationVmView *RequiredLine(AnimationVmId &id)
 {
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(id.value));
     if (!vm) id.value = 0;
     return vm;
 }
@@ -80,7 +80,8 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
         (g_InputState.current & 0x200) && (self->flags & 1))
         SetStageTimer(&self->timers[1], instruction->frame);
 
-    if (self->timers[1].current >= instruction->frame)
+    if (self->timers[1].current >=
+        *reinterpret_cast<const unsigned short *>(self->script))
     {
         do
         {
@@ -147,14 +148,16 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
                     if (g_EndingSequence->stateFlags & 1) return 0;
                     if (!(g_InputState.current & 0x200)) return 0;
                     if (self->timers[2].current % 6) return 0;
-    FinishPageWait:
                     SetStageTimer(&self->timers[2], 0);
                     self->nextLine = 0;
                     g_TitleMenuInitializationState = 0;
                     break;
                 }
                 QueueMeshEffectSound(0);
-                goto FinishPageWait;
+                SetStageTimer(&self->timers[2], 0);
+                self->nextLine = 0;
+                g_TitleMenuInitializationState = 0;
+                break;
             case 7:
             {
                 StartMenuTransitionOverlay(480.0f, 392.0f);
