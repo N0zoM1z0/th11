@@ -45,10 +45,9 @@ unsigned char PbgLowLevelFileView::Open(const char *filename, const char *mode)
     typedef void (__thiscall *Close)(PbgLowLevelFileView *);
     reinterpret_cast<Close>(vtable[1])(this);
     const char *cursor = mode;
-    for (;;)
+    for (; *cursor; ++cursor)
     {
         char ch = *cursor;
-        if (!ch) return 0;
         if (ch == 'r')
         {
             access = GENERIC_READ;
@@ -69,8 +68,8 @@ unsigned char PbgLowLevelFileView::Open(const char *filename, const char *mode)
             creation = OPEN_ALWAYS;
             break;
         }
-        ++cursor;
     }
+    if (!*cursor) return 0;
     ResolvePbgDiskPath(resolvedPath, filename);
     handle = CreateFileA(resolvedPath, access, FILE_SHARE_READ, 0,
         creation, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN, 0);

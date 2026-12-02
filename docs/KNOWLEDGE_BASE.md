@@ -3707,3 +3707,16 @@ the field list includes the authenticated owner-named EH handler address and
 the default array allocator's verified transparent forwarding to the common
 CRT allocator. See [the complete parser proof](PBG_DIRECTORY_LOADER.md#complete-363-byte-directory-entry-construction-and-parsing-owner)
 for bindings, useful failed forms and affected replay evidence.
+
+## Pbg Open needs the post-scan character test and its virtual-slot boundary
+
+For TH11 v1.00a/VC9 RTM `/O2 /Ob1 /EHsc /GL`, the complete 238-byte file
+Open method becomes exact when the mode loop tests `*cursor` and retains a
+fresh character check after the loop. Returning from inside an unconditional
+loop removes that check and changes the shared failure epilogue. The native
+virtual slot also requires ECX this, two stack arguments, AL status and RET8;
+an ordinary-COFF caller preserves this contract while the body remains /GL.
+Together these recover all 79 instructions, the 0x10C-byte cookie frame and
+six address fields. Either change alone remains nonexact. See
+[the full Open proof](PBG_LOW_LEVEL_FILE.md#complete-238-byte-open-owner)
+for direct Ghidra review, independent decode and affected cold replay.

@@ -29,13 +29,11 @@ codegen does not establish original nominal source names.
 
 ## Larger file operation and disk resolver
 
-`PbgLowLevelFileView::Open` covers the **238-byte** original
-`0x441D50..0x441E3D`. It closes the current stream, parses `'r'`, `'w'` or
-`'a'` mode, resolves a 260-byte path, calls Win32 `CreateFileA`, and
-optionally seeks to EOF for append mode. The native uses a security-cookie
-frame. Maintained source compiles under VC9 as 219 bytes in the initial
-ordinary COFF context, but remains **non-exact** due to stack/cookie/ABI
-codegen and some private mode-loop details.
+`PbgLowLevelFileView::Open` now reproduces the complete **238-byte** owner
+`0x441D50..0x441E3D`, including all 79 instructions, six address fields and
+the security-cookie frame. It closes the current stream, parses `'r'`, `'w'`
+or `'a'`, resolves a 260-byte path, calls `CreateFileA` and optionally seeks
+to EOF. See [the complete proof](#complete-238-byte-open-owner).
 
 `ResolvePbgDiskPath` covers original **121-byte** `0x442000..0x442078`:
 absolute drive paths are copied, while relative names are resolved against
@@ -153,3 +151,36 @@ original bytes**. The sole decoded native field is a DIR32 import at +0x14
 for `SetFilePointer` `0x48B09C`. No other bytes are ignored, and this new
 canonical `pbg-file-tell` unit is cold-replayed with the six existing exact
 I/O functions affected by its shared header.
+
+## Complete 238-byte Open owner
+
+The native mode scan tests `*cursor` in its loop condition and checks that
+same current character after leaving the loop. The former source returned
+from inside an unconditional loop when it encountered NUL, losing the native
+post-scan check and changing failure/epilogue placement. A normal conditional
+`for` followed by `if (!*cursor) return 0` restores this control flow.
+
+The method is also a real virtual-slot target: native callers pass this in
+ECX and two stack arguments, and it returns status in AL with RET8. The
+original dynamic `/GL` producer alone specialized it to private registers and
+plain RET, giving 224 bytes before the loop repair and 226 after it. An
+ordinary-COFF caller in `probes/pbg-lowlevel-open-boundary.cpp` preserves the
+reviewed thiscall interface while the real source remains `/GL`. With the
+original loop the caller gives 223 bytes; both changes together reproduce
+all 238 bytes and the native 0x10C-byte frame.
+
+Canonical `pbg-low-level-file-open` binds the security-cookie load, DeleteFileA
+import, actual ResolvePbgDiskPath call, CreateFileA import, SetFilePointer
+import and final cookie check. Strict cold primary proof:
+`.analysis/pbg-low-level-file-open-mode-scan-strict-20261202.json`.
+The same source change passes the two existing complete destructors and the
+121-byte resolver: four units in three cold contexts,
+`.analysis/pbg-lowlevel-open-affected-cold-20261202.log`. Current strict reports
+use `.analysis/UNIT-mode-scan-strict-20261202.json`.
+
+The direct Ghidra review covers the complete contiguous 238-byte body,
+no external interior entry, virtual-table/direct callers and the two following
+CC bytes: `.analysis/pbg-lowlevel-open-review-20261202.txt`.
+Independent full PE decode: `.analysis/pbg-lowlevel-open-native-20261202.txt`.
+The complete zero-difference diagnostic is
+`.analysis/pbg-lowlevel-open-boundary-condition-20261202-full-replay-20261201.json`.

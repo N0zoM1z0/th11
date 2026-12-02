@@ -19170,3 +19170,25 @@ linkages = [
   { offset = 0x7c, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x45ff91 },
   { offset = 0xc3, type = "REL32", symbol = "_malloc", target = 0x460192 },
 ]
+
+[units.pbg-low-level-file-open]
+artifact_kind = "linked-pe"
+source = "src/PbgLowLevelFile.cpp"
+inputs = ["src/PbgLowLevelFile.hpp"]
+support_sources = ["probes/pbg-lowlevel-open-context.cpp", "src/PbgDiskPath.cpp", "probes/pbg-lowlevel-open-boundary.cpp"]
+normal_support_sources = ["probes/pbg-lowlevel-open-boundary.cpp"]
+output_dir = "build/match-linked/PbgLowLevelOpen"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PbgLowLevelOpenProbe@20"
+functions = ["OpenPbgLowLevelFile"]
+symbol = "?Open@PbgLowLevelFileView@@QAEEPBD0@Z"
+target_address = 0x441d50
+size = 0xee
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x4a2088 },
+  { offset = 0x67, type = "DIR32", symbol = "__imp__DeleteFileA@4", target = 0x48b094 },
+  { offset = 0x96, type = "REL32", symbol = "?ResolvePbgDiskPath@@YIXPADPBD@Z", target = 0x442000 },
+  { offset = 0xb1, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x48b098 },
+  { offset = 0xcd, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x48b09c },
+  { offset = 0xe1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x45fc2c },
+]

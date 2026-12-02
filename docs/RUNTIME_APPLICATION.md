@@ -148,8 +148,11 @@ field replay. Explicit timing destruction followed by operator delete retains
 native ESI for the saved owner; a direct delete expression introduces a
 one-byte instruction-selection difference. Independent sound arguments retain
 the two stack arguments that a constant-only caller removes. Loop-break and
-EHsc variants retain the entry gap; duplicating the initial sound call grows
-the body to 447 bytes. Keep this owner as a frontier.
+EHsc variants retain the entry gap; empty `do`, conditional `for`, explicit
+nonzero comparison and a direct backward `goto` also retain all twelve
+differences. Those complete 431-byte/35-field trials are in
+`.analysis/runtime-release-entry-loop-trials-20261202.log`. Duplicating the
+initial sound call grows the body to 447 bytes. Keep this owner as a frontier.
 
 The frame-timing destructor at 0x419C90 is complete linked exact: 95 bytes,
 23 instructions and eleven fields under pinned VC9 RTM `/O2 /Ob1 /GL`.
