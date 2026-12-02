@@ -1120,3 +1120,4 @@ UpdateAnimationTextureRegion
 LoadAnimationTextureFile
 RunAdaptiveFrame
 RunFixedRateFrame
+WinMain

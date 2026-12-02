@@ -1121,3 +1121,4 @@ UpdateAnimationTextureRegion,0x00453C50,function
 LoadAnimationTextureFile,0x00453A60,function
 RunAdaptiveFrame,0x00446080,function
 RunFixedRateFrame,0x00446420,function
+WinMain,0x00445510,function

@@ -1,6 +1,7 @@
 #include "RuntimeFrameModes.hpp"
 #include "FrameLoop.hpp"
 #include "RuntimeFramePacing.hpp"
+#include "WindowInitialization.hpp"
 #include "FrameClock.hpp"
 #include "RenderBatch.hpp"
 #include "Chain.hpp"
@@ -9,7 +10,7 @@
 // 0x446080: advance the optional schedule, then update/draw and present adaptively.
 int __stdcall RunAdaptiveFrame(RuntimeFrameScheduleView *self)
 {
-    if (g_FrameScheduleFlags & 0x10)
+    if (reinterpret_cast<WindowInitializationView *>(&g_MainRuntime)->flags.value & 0x10)
         while (self->nextFrame < self->frameStart) self->nextFrame += 1.0 / 60.0;
     FrameRuntimeView &runtime = FrameRuntime();
     FlushRenderBatch(g_RenderBatch);

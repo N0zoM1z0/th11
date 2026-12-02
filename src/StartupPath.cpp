@@ -65,5 +65,5 @@ int __cdecl CheckStartupPath()
     }
     else
         g_MainRuntime.flags |= 0x40;
-    return g_StartupReturnGate ? 0 : -1;
+    return g_RuntimeApplicationMutex ? 0 : -1;
 }

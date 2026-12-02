@@ -31,6 +31,23 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## The real application caller closes all three frame bodies (2026-12-02)
+
+Under VC9 RTM `/O2 /Ob1 /MT /GL`, the actual WinMain call graph restores
+the complete 358/418/307-byte frame owners. RunFrame's fourteen remaining
+differences were early status assignments moving across three register pops;
+arithmetic/assigned returns and `/EHsc` did not change them. Connecting the
+real application, logs, input, renderer and whole-file boundaries closes all
+three public primary-TU contributions and their 91 address fields. Keep an
+independent chain receiver in the probe: singleton-only calls erase its
+argument. Two cold contexts pass in 50 seconds. See [the frame proofs](FRAME_LOOP.md#complete-frame-closure-through-winmain-2026-12-02).
+
+The application also establishes the shared frame root at MainRuntime+0xB08,
+its flag field at +0xB40 and the CreateMutexA HANDLE at 0x4C9898. Direct
+application-field receivers remove a cached root pointer and restore the
+0x12C WinMain frame, while the complete application owner remains nonexact.
+See [application state](RUNTIME_APPLICATION.md#shared-frame-state-and-compiler-findings).
+
 ## Observed dispatcher locals restore register allocation (2026-12-02)
 
 In TH11's 352-byte update-chain owner, the count and next-node snapshot are

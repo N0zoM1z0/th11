@@ -2,7 +2,7 @@
 
 #include "MainRuntime.hpp"
 
-extern int g_StartupReturnGate;
+extern HANDLE g_RuntimeApplicationMutex;
 extern const char g_ShortcutExtension[];
 
 int __stdcall ReadShortcutTarget(const char *filename, char *destination);

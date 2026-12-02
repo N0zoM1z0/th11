@@ -14679,19 +14679,48 @@ linkages = [
 ]
 
 [units.run-frame]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/FrameLoop.cpp"
 inputs = []
-support_sources = ["src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/frame-loop-context.cpp", "probes/render-camera-context.cpp"]
-output_dir = "build/match-linked/FrameLoop"
+support_sources = ["src/RuntimeApplication.cpp", "src/RuntimeFrameModes.cpp", "src/RuntimeFramePacing.cpp", "src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "probes/runtime-application-context.cpp", "src/StartupPath.cpp", "src/WindowInitialization.cpp", "src/RuntimeConfiguration.cpp", "src/ExecutableChecksum.cpp", "src/DeviceInitialization.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeInputInitialization.cpp", "src/AnimationRendererLifecycle.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/WholeFile.cpp"]
+support_profiles = { "src/RuntimeInputInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/FrameLoopApplication"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "FrameLoopProbe@20"
+entry = "RuntimeApplicationProbe@20"
 functions = ["RunFrame"]
 symbol = "?RunFrame@@YGHPAUFrameLoopView@@@Z"
-target_address = 0x00446650
+target_address = 0x446650
 size = 307
-linkages = []
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 15, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10 },
+  { offset = 20, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x31c },
+  { offset = 26, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x54c },
+  { offset = 31, type = "REL32", symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z", target = 0x42a810 },
+  { offset = 37, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x54c },
+  { offset = 42, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 66, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x4c3234 },
+  { offset = 72, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x550 },
+  { offset = 81, type = "REL32", symbol = "?ExecuteUpdateChain@ChainManagerView@@QAEHXZ", target = 0x456cb0 },
+  { offset = 92, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x7f0 },
+  { offset = 97, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x459430 },
+  { offset = 117, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x7f0 },
+  { offset = 122, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x459430 },
+  { offset = 147, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x1e6 },
+  { offset = 160, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 176, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 205, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280 },
+  { offset = 211, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x990 },
+  { offset = 220, type = "REL32", symbol = "?DisableRuntimeFog@@YGJPAUMainRuntimeView@@@Z", target = 0x42a300 },
+  { offset = 225, type = "REL32", symbol = "?ExecuteDrawChain@@YAHXZ", target = 0x456e10 },
+  { offset = 231, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 236, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10 },
+  { offset = 241, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 259, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 280, type = "REL32", symbol = "?PresentFrame@FrameLoopView@@QAEXXZ", target = 0x446790 },
+  { offset = 285, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x446920 },
+  { offset = 297, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x9b8 },
+]
 
 [units.present-frame]
 frontier = true
@@ -18602,34 +18631,99 @@ linkages = [
 ]
 
 [units.run-adaptive-frame]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeFrameModes.cpp"
 inputs = []
-support_sources = ["src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "src/RuntimeFramePacing.cpp", "probes/runtime-frame-modes-context.cpp"]
-output_dir = "build/match-linked/RuntimeFrameModes"
+support_sources = ["src/RuntimeApplication.cpp", "src/RuntimeFramePacing.cpp", "src/FrameLoop.cpp", "src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "probes/runtime-application-context.cpp", "src/StartupPath.cpp", "src/WindowInitialization.cpp", "src/RuntimeConfiguration.cpp", "src/ExecutableChecksum.cpp", "src/DeviceInitialization.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeInputInitialization.cpp", "src/AnimationRendererLifecycle.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/WholeFile.cpp"]
+support_profiles = { "src/RuntimeInputInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/RuntimeFrameModesApplication"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "RuntimeFrameModesProbe@16"
+entry = "RuntimeApplicationProbe@20"
 functions = ["RunAdaptiveFrame"]
 symbol = "?RunAdaptiveFrame@@YGHPAURuntimeFrameScheduleView@@@Z"
 target_address = 0x446080
 size = 358
-linkages = []
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0xb40 },
+  { offset = 32, type = "DIR32", symbol = "__real@3f91111111111111", target = 0x497f68 },
+  { offset = 61, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 66, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10 },
+  { offset = 71, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x31c },
+  { offset = 77, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x54c },
+  { offset = 82, type = "REL32", symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z", target = 0x42a810 },
+  { offset = 88, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x54c },
+  { offset = 93, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 117, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x4c3234 },
+  { offset = 123, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x550 },
+  { offset = 132, type = "REL32", symbol = "?ExecuteUpdateChain@ChainManagerView@@QAEHXZ", target = 0x456cb0 },
+  { offset = 143, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x7f0 },
+  { offset = 148, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x459430 },
+  { offset = 168, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x7f0 },
+  { offset = 173, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x459430 },
+  { offset = 198, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x1e6 },
+  { offset = 211, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 227, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 256, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280 },
+  { offset = 262, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x990 },
+  { offset = 271, type = "REL32", symbol = "?DisableRuntimeFog@@YGJPAUMainRuntimeView@@@Z", target = 0x42a300 },
+  { offset = 276, type = "REL32", symbol = "?ExecuteDrawChain@@YAHXZ", target = 0x456e10 },
+  { offset = 282, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 287, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10 },
+  { offset = 292, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 310, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 331, type = "REL32", symbol = "?PresentAdaptive@RuntimeFramePacingView@@QAEXXZ", target = 0x4461f0 },
+  { offset = 336, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x446920 },
+  { offset = 348, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x9b8 },
+]
 
 [units.run-fixed-rate-frame]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeFrameModes.cpp"
 inputs = []
-support_sources = ["src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "src/RuntimeFramePacing.cpp", "probes/runtime-frame-modes-context.cpp"]
-output_dir = "build/match-linked/RuntimeFrameModes"
+support_sources = ["src/RuntimeApplication.cpp", "src/RuntimeFramePacing.cpp", "src/FrameLoop.cpp", "src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "probes/runtime-application-context.cpp", "src/StartupPath.cpp", "src/WindowInitialization.cpp", "src/RuntimeConfiguration.cpp", "src/ExecutableChecksum.cpp", "src/DeviceInitialization.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeInputInitialization.cpp", "src/AnimationRendererLifecycle.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/WholeFile.cpp"]
+support_profiles = { "src/RuntimeInputInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/RuntimeFrameModesApplication"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "RuntimeFrameModesProbe@16"
+entry = "RuntimeApplicationProbe@20"
 functions = ["RunFixedRateFrame"]
 symbol = "?RunFixedRateFrame@@YGHPAURuntimeFrameScheduleView@@@Z"
 target_address = 0x446420
 size = 418
-linkages = []
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x446920 },
+  { offset = 37, type = "DIR32", symbol = "__real@408f400000000000", target = 0x497ea8 },
+  { offset = 43, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x498400 },
+  { offset = 58, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x48b080 },
+  { offset = 94, type = "DIR32", symbol = "__real@3f91111111111111", target = 0x497f68 },
+  { offset = 123, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 128, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10 },
+  { offset = 133, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x31c },
+  { offset = 139, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x54c },
+  { offset = 144, type = "REL32", symbol = "?ApplyCamera@@YGXPAUCameraView@@@Z", target = 0x42a810 },
+  { offset = 150, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x54c },
+  { offset = 155, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 179, type = "DIR32", symbol = "?g_ChainManager@@3PAUChainManagerView@@A", target = 0x4c3234 },
+  { offset = 185, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x550 },
+  { offset = 194, type = "REL32", symbol = "?ExecuteUpdateChain@ChainManagerView@@QAEHXZ", target = 0x456cb0 },
+  { offset = 205, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x7f0 },
+  { offset = 210, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x459430 },
+  { offset = 230, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x7f0 },
+  { offset = 235, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x459430 },
+  { offset = 260, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x1e6 },
+  { offset = 273, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 289, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 318, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280 },
+  { offset = 324, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x990 },
+  { offset = 333, type = "REL32", symbol = "?DisableRuntimeFog@@YGJPAUMainRuntimeView@@@Z", target = 0x42a300 },
+  { offset = 338, type = "REL32", symbol = "?ExecuteDrawChain@@YAHXZ", target = 0x456e10 },
+  { offset = 344, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
+  { offset = 349, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10 },
+  { offset = 354, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 372, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
+  { offset = 391, type = "REL32", symbol = "?PresentRuntimeDevice@@YAXXZ", target = 0x4465d0 },
+  { offset = 396, type = "REL32", symbol = "?GetFrameClockSeconds@@YANXZ", target = 0x446920 },
+  { offset = 405, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x9b8 },
+]
 
 [units.execute-update-chain]
 artifact_kind = "linked-pe"
@@ -18671,3 +18765,19 @@ linkages = [
   { offset = 344, type = "DIR32", local = true, target = 0x456d90 },
   { offset = 348, type = "DIR32", local = true, target = 0x456da9 },
 ]
+
+[units.runtime-application-entry]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeApplication.cpp"
+inputs = []
+support_sources = ["src/RuntimeFrameModes.cpp", "src/RuntimeFramePacing.cpp", "src/FrameLoop.cpp", "src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "probes/runtime-application-context.cpp", "src/StartupPath.cpp", "src/WindowInitialization.cpp", "src/RuntimeConfiguration.cpp", "src/ExecutableChecksum.cpp", "src/DeviceInitialization.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeInputInitialization.cpp", "src/AnimationRendererLifecycle.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/WholeFile.cpp"]
+support_profiles = { "src/RuntimeInputInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/RuntimeApplication"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeApplicationProbe@20"
+functions = ["WinMain"]
+symbol = "_WinMain@16"
+target_address = 0x00445510
+size = 2193
+linkages = []

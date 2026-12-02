@@ -11,16 +11,18 @@ contiguous, have no embedded tables and have zero external interior entries.
 | `CheckStartupPath` | 0x00447580..0x004476D7 | 344 | 353 | No |
 | `ReadShortcutTarget` | 0x004477F0..0x00447901 | 274 | 243 | No |
 
-No new canonical exact unit or byte credit is declared. Previous35 canonical
-source/header inputs are unchanged and their units were not replayed.
+These three functions remain source-present frontiers. The December 2
+application review resolves the shared mutex cell described below.
 
 ## Startup title and path handling
 
 The initial void decompiler hypothesis omitted an actual EAX result.
 The native caller at0x004455CC tests EAX against-1 immediately after the call.
-CheckStartupPath returns0 when an opaque integer at0x004C9898 is nonzero,
-otherwise-1. That cell is written earlier by startup at0x004455A3; its broader
-meaning remains open. The path mismatch flag does not determine this result.
+CheckStartupPath returns zero when the application mutex HANDLE at
+0x004C9898 is nonnull, otherwise minus one. The complete WinMain review identifies its write at
+0x004455A3 as the CreateMutexA result for `Touhou 11 App`. The declaration is
+now `g_RuntimeApplicationMutex`; the path mismatch flag does not determine
+this result. See [the application entry](RUNTIME_APPLICATION.md).
 
 The function initializes STARTUPINFOA's size and zeroes its remaining64 bytes,
 queries its module filename and console title into separate261-byte buffers,
@@ -38,7 +40,7 @@ extensions copy the startup title into the buffer. A case-sensitive difference
 from the module filename sets the byte at MainRuntime+0xB30(0x004C3DB0) to1.
 No additional suffix, copy-length or shortcut-chain checks were inserted.
 
-The module path and console query return values are ignored. The opaque return
+The module path and console query return values are ignored. The mutex return
 gate and missing-title flag remain independent from file existence and mismatch.
 The complete353-byte candidate has265 unequal unrelocated positions against
 the344-byte target; calling context, frame alignment and branch placement remain
