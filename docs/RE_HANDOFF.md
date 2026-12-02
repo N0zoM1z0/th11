@@ -2,6 +2,16 @@
 
 ## Current checkpoint
 
+Complete radial/angular bullet conversion source covers **800/1,220-byte**
+owners at4189D0/418D20, including two/four five-entry switch tables omitted
+by the initial Ghidra inventory. Cold primary contributions are708/800 bytes
+(32 fields,672 differences) and1,100/1,220 (59 fields,1,138 differences).
+Proofs: `.analysis/secondary-host-bullet-{radial,angular}-conversion-full-replay-20261201.json`;
+cold build: `.analysis/secondary-host-bullet-conversion-checkpoint-cold-20261202.log`.
+Next: radial registers/merged switch exits and angular frame/classification.
+The conversion uses double(1.2f)/double(1.6f); ordered angular outside rejection
+preserves the native unordered conversion path. [Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).
+
 UpdateSecondaryBulletReversalField at418290 is primary exact: complete
 450-byte/119-instruction callback, all eight fields replayed with zero differences.
 It remains exact after adding the complete 921-byte beam callback at418520.

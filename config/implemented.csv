@@ -1145,3 +1145,5 @@ LoadEndingAnimationForPlayer
 FinishMenuTransitionOverlay
 UpdateSecondaryBulletReversalField
 UpdateSecondaryBulletBeamField
+UpdateSecondaryBulletRadialConversion
+UpdateSecondaryBulletAngularConversion

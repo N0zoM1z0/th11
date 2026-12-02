@@ -1146,3 +1146,5 @@ LoadEndingAnimationForPlayer,0x0040FB60,function
 FinishMenuTransitionOverlay,0x0040FBC0,function
 UpdateSecondaryBulletReversalField,0x00418290,function
 UpdateSecondaryBulletBeamField,0x00418520,function
+UpdateSecondaryBulletRadialConversion,0x004189D0,function
+UpdateSecondaryBulletAngularConversion,0x00418D20,function

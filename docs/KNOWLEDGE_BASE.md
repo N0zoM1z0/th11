@@ -3950,3 +3950,26 @@ fp-fast/strict controls give 725/895 bytes. The existing 450-byte
 circular/reversal callback remains exact after this change. See
 [beam callback](SECONDARY_HOST_BULLET_EFFECTS.md#complete-source-for-the-921-byte-beam-callback)
 for complete review, cold proof and failed controls.
+
+## Host bullet conversion owners include their switch tables
+
+For TH11 v1.00a / VC9 RTM, the host callbacks at4189D0 and418D20 own 800 and
+1,220 bytes, including two/four five-entry tables after their code. The initial
+757/1,139-byte Ghidra bodies omit those tables. All apparent foreign interior
+references originate in the tables themselves. Independent decoding covers
+all167/234 code instructions and every table destination; the neighboring
+33-byte callback starts immediately at418CF0. Keep these full extents for
+comparison. Evidence and current natural-source frontiers are in
+[host bullet conversion](SECONDARY_HOST_BULLET_EFFECTS.md#complete-radial-and-angular-conversion-callbacks).
+
+The radial test uses host+1620 (meshProgress), a float-rounded squared distance
+and an unrounded double radius expression. A named double radius adds an
+unwanted aligned frame in VC9. The angular conversion tests ordered outside
+rejection, accepting unordered values on its conversion path. The collision sizes
+use double(1.2f)/double(1.6f), as confirmed from the target constants.
+
+The neighboring beam's value-class controls do not recover its missing x87
+rounding: a length wrapper leaves875/717 differences, vector constructors give
+923/794 and a trig coefficient class gives875/721. These controls are private
+in `.analysis/secondary-host-bullet-beam-types-20261202.log`; preserve the
+875-byte maintained source while investigating the native temporary stores.

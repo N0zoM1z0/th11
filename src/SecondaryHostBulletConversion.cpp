@@ -1,0 +1,172 @@
+#include <math.h>
+#pragma intrinsic(fabs)
+#include "SecondaryHostBulletConversion.hpp"
+#include "BulletCommands.hpp"
+#include "AnimationVmFactory.hpp"
+#include "SecondaryActorRuntime.hpp"
+#include "SecondaryWrappedAngle.hpp"
+
+extern AnimationVmView *g_SecondaryBulletFieldVm;
+
+namespace
+{
+inline short &BulletType(BulletUpdateRecordView *bullet)
+{ return *reinterpret_cast<short *>(bullet->unknown8bc + 0x50); }
+
+inline short &BulletSubtype(BulletUpdateRecordView *bullet)
+{ return *reinterpret_cast<short *>(bullet->unknown8bc + 0x52); }
+
+inline int &ConversionState(BulletUpdateRecordView *bullet)
+{ return *reinterpret_cast<int *>(bullet->unknown4bc + 4); }
+
+__forceinline void SelectClearScript(BulletUpdateRecordView *bullet)
+{
+    switch (g_BulletTypes[BulletType(bullet)].clearKind)
+    {
+    case 0: bullet->clearScript = BulletSubtype(bullet) * 2 + 2; break;
+    case 1: bullet->clearScript = g_BulletClearScripts[BulletSubtype(bullet)]; break;
+    case 2: bullet->clearScript = -1; bullet->flags |= 0x10; break;
+    case 3: bullet->clearScript = 14; break;
+    case 4: bullet->clearScript = 4; break;
+    }
+}
+
+inline void ResetConversionAnimation(BulletUpdateRecordView *bullet)
+{
+    ResetAnimationVm(&bullet->animation);
+    bullet->animation.spriteTransform = TransformBulletSprite;
+    bullet->animation.unknown430 = reinterpret_cast<unsigned int>(bullet);
+}
+
+inline void BindConversionAnimation(BulletUpdateRecordView *bullet, int type, float scale)
+{
+    float rounded = scale;
+    bullet->width = bullet->height = rounded;
+    BindAnimationFileScript(reinterpret_cast<AnimationFileView *>(g_BulletManager->document),
+        g_BulletTypes[type].script, &bullet->animation);
+}
+
+__forceinline void FinishConversion(BulletUpdateRecordView *bullet)
+{
+    SelectClearScript(bullet);
+    bullet->animation.event = 2;
+}
+
+inline float AngularDistance(float angle, float reference)
+{
+    float rounded = static_cast<float>(fabs(SecondaryWrappedAngleDifference(angle, reference)));
+    return rounded;
+}
+}
+
+// Complete native owner: 757 code bytes, three alignment bytes and two tables.
+int __fastcall UpdateSecondaryBulletRadialConversion(SecondaryActorStateView *self)
+{
+    BulletUpdateRecordView *bullet = reinterpret_cast<BulletUpdateRecordView *>(g_BulletManager->bullets);
+    ExecuteAnimationVm(g_SecondaryBulletFieldVm);
+    for (int remaining = 2000; remaining; ++bullet, --remaining)
+    {
+        if (!(bullet->flags & 1) || bullet->state != 1) continue;
+        float distance = (bullet->position.x - self->world.position.x) *
+                (bullet->position.x - self->world.position.x) +
+            (bullet->position.y - self->world.position.y) *
+                (bullet->position.y - self->world.position.y);
+        if (distance >= (self->meshProgress - 32.0) * (self->meshProgress - 32.0))
+        {
+            if (!ConversionState(bullet)) continue;
+            ConversionState(bullet) = 0;
+            ResetConversionAnimation(bullet);
+            short subtype = BulletSubtype(bullet);
+            BulletType(bullet) = 1;
+            BulletSubtype(bullet) = subtype == 1 ? 6 : subtype == 3 ? 13 : 2;
+            bullet->flags &= ~0x10u;
+            BindConversionAnimation(bullet, 1, g_BulletTypes[1].collisionSize);
+            FinishConversion(bullet);
+        }
+        else
+        {
+            if (ConversionState(bullet)) continue;
+            QueueSecondaryActorSound(0x18, bullet->position.x);
+            ConversionState(bullet) = 1;
+            ResetConversionAnimation(bullet);
+            short subtype = BulletSubtype(bullet);
+            BulletType(bullet) = 0x1c;
+            BulletSubtype(bullet) = subtype == 6 ? 1 : subtype == 13 ? 3 : 0;
+            BindConversionAnimation(bullet, 0x1c,
+                static_cast<float>(g_BulletTypes[0x1c].collisionSize * static_cast<double>(1.2f)));
+            bullet->flags &= ~0x10u;
+            FinishConversion(bullet);
+        }
+    }
+    return 0;
+}
+
+// Complete native owner: 1139 code bytes, one alignment byte and four tables.
+int __fastcall UpdateSecondaryBulletAngularConversion(SecondaryActorStateView *self)
+{
+    BulletUpdateRecordView *bullet = reinterpret_cast<BulletUpdateRecordView *>(g_BulletManager->bullets);
+    ExecuteAnimationVm(g_SecondaryBulletFieldVm);
+    for (int remaining = 2000; remaining; ++bullet, --remaining)
+    {
+        if (!(bullet->flags & 1) || bullet->state != 1) continue;
+        BulletType(bullet) = BulletSubtype(bullet) == 6;
+        if (!BulletType(bullet))
+            BulletType(bullet) = BulletSubtype(bullet) == 1;
+        float *parameters = reinterpret_cast<float *>(self->unknown124);
+        if (!BulletType(bullet))
+        {
+            if (AngularDistance(bullet->angle, parameters[5]) > parameters[6])
+            {
+                if (!ConversionState(bullet)) continue;
+                ConversionState(bullet) = 0;
+                ResetConversionAnimation(bullet);
+                BulletType(bullet) = 1;
+                BulletSubtype(bullet) = 2;
+                bullet->flags &= ~0x10u;
+                BindConversionAnimation(bullet, 1, g_BulletTypes[1].collisionSize);
+                FinishConversion(bullet);
+            }
+            else
+            {
+                if (ConversionState(bullet)) continue;
+                QueueSecondaryActorSound(0x18, bullet->position.x);
+                ConversionState(bullet) = 1;
+                ResetConversionAnimation(bullet);
+                BulletSubtype(bullet) = 0;
+                BulletType(bullet) = 0x1c;
+                BindConversionAnimation(bullet, 0x1c,
+                    static_cast<float>(g_BulletTypes[0x1c].collisionSize * static_cast<double>(1.6f)));
+                bullet->flags &= ~0x10u;
+                FinishConversion(bullet);
+            }
+        }
+        else
+        {
+            if (AngularDistance(bullet->angle, parameters[4]) > parameters[6])
+            {
+                if (!ConversionState(bullet)) continue;
+                ConversionState(bullet) = 0;
+                ResetConversionAnimation(bullet);
+                BulletType(bullet) = 1;
+                BulletSubtype(bullet) = 6;
+                bullet->flags &= ~0x10u;
+                BindConversionAnimation(bullet, 1, g_BulletTypes[1].collisionSize);
+                FinishConversion(bullet);
+            }
+            else
+            {
+                if (ConversionState(bullet)) continue;
+                QueueSecondaryActorSound(0x18, bullet->position.x);
+                ConversionState(bullet) = 1;
+                ResetConversionAnimation(bullet);
+                BulletType(bullet) = 0x1c;
+                BulletSubtype(bullet) = 1;
+                BindConversionAnimation(bullet, 0x1c,
+                    static_cast<float>(g_BulletTypes[0x1c].collisionSize * static_cast<double>(1.6f)));
+                bullet->flags &= ~0x10u;
+                FinishConversion(bullet);
+            }
+        }
+    }
+    return 0;
+}

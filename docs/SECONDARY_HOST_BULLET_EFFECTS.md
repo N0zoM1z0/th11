@@ -96,3 +96,62 @@ do not recover those stores. `/fp:fast` gives
 725 bytes and `/fp:strict` 895; neither closes the owner. Source controls:
 `.analysis/secondary-host-bullet-beam-trials2-20261202.log` through
 `.analysis/secondary-host-bullet-beam-trials5-20261202.log`.
+
+Value-class controls also leave the missing rounding unresolved. A length
+wrapper retains 875 bytes/717 differences; vector addition through constructors
+gives 923/794, and a sine/cosine coefficient class gives 875/721. Evidence:
+`.analysis/secondary-host-bullet-beam-types-20261202.log`.
+
+## Complete radial and angular conversion callbacks
+
+`UpdateSecondaryBulletRadialConversion` at **4189D0..418CEF** owns **800 bytes**:
+757 code bytes, three alignment bytes and two five-entry switch tables.
+`UpdateSecondaryBulletAngularConversion` at **418D20..4191E3** owns **1,220 bytes**:
+1,139 code bytes, one alignment byte and four five-entry tables. The initial
+Ghidra inventory omitted every trailing table. All ten/twenty apparent external
+interior references originate in these owned tables. Independent PE decoding
+agrees with all 167/234 Ghidra instructions, every branch and table destination.
+Callback cells are 4A3D8C/4A3D94. A separate 33-byte callback begins immediately
+following the radial tables at 418CF0; twelve CC bytes follow the angular tables.
+
+Review evidence:
+`.analysis/secondary-host-bullet-conversion-review-20261202.txt`,
+`.analysis/secondary-host-bullet-conversion-native-review-20261202.json` and
+`.analysis/secondary-host-bullet-conversion-next-owner-20261202.txt`.
+Complete natural source is in
+[SecondaryHostBulletConversion.cpp](../src/SecondaryHostBulletConversion.cpp).
+Both callbacks first execute the VM pointer read from 4C343C, then scan 2,000
+active state-1 bullets. The conversion state is the integer at bullet+4C0.
+
+The radial callback compares float-rounded squared XY distance with the square
+of `double(meshProgress) - 32.0`, where meshProgress is host+1620. Outside or on
+the radius, a converted bullet changes to type1 and maps subtypes 1→6, 3→13,
+otherwise 2. Inside, an unconverted bullet plays positional sound24, changes to
+type28 and maps subtypes 6→1, 13→3, otherwise 0. Its collision size multiplier
+is `double(1.2f)`.
+
+The angular callback first overwrites the bullet type with the subtype6/1
+classification. It selects reference angle host+134 for that group and +138
+otherwise, then compares the float-rounded absolute wrapped angle difference
+against +13C. Ordered differences above the threshold restore type1 with
+subtype6/2. The other path installs type28, subtype1/0 and collision multiplier
+`double(1.6f)`. Unordered comparisons take this conversion path too; a positive
+`distance <= threshold` predicate would lose that behavior. Both callbacks
+reset and rebind the embedded VM, restore its sprite callback/closure, select
+the clear script through the type's five-way rule and publish VM event2.
+
+The new six-support context cold-builds independently of existing exact
+families: `.analysis/secondary-host-bullet-conversion-checkpoint-cold-20261202.log`.
+The complete primary contributions remain nonexact:
+
+- Radial: **708/800 bytes**, 32 resolved diagnostic fields, 672 differences.
+- Angular: **1,100/1,220 bytes**, 59 resolved diagnostic fields, 1,138 differences.
+
+Full reports are `.analysis/secondary-host-bullet-radial-conversion-full-replay-20261201.json`
+and `.analysis/secondary-host-bullet-angular-conversion-full-replay-20261201.json`.
+The canonical units retain the complete native extents and independently
+reviewed native field/table bindings. Strict comparison rejects the contribution
+sizes. Next: radial host/bullet registers, float product scheduling and merged
+switch exits; angular frame alignment, subtype classification and shared
+switch handlers. Naming a double radius adds an unwanted aligned frame;
+keeping its expression in the comparison restores the native radial prologue.
