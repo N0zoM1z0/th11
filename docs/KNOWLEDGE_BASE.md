@@ -4547,3 +4547,15 @@ with dynamic extents leaves the result unchanged. This callee knowledge is
 retained even though the complete rectangle owner remains nonexact. The
 nominal kind-first fastcall experiment also confirms that LTCG can choose a
 different private register permutation. [Complete evidence and controls](LASER.md#complete-line-rectangle-clearing-and-splitting-source-2026-12-02).
+
+## Radius laser clearing rejects only ordered greater distances (2026-12-02)
+
+TH11 line slot 7 at `0x4267E0` stores both the radius square and sampled squared
+XY distance to float, then rejects only ordered greater-than. The native x87
+`TEST AH,5`/`JNP` sequence retains unordered hits; Ghidra's `<=` expression
+would remove them. Effect bits 1 and 2 independently control kind-8 drops and
+reverse-angle retaliation projectiles within a 32-unit expanded viewport.
+Animation creation and hit counting occur outside those visibility gates.
+The complete 1,540-byte owner now has natural source and all 40 fields resolved,
+while its frame, exits and private call registers remain nonexact.
+[Full boundary, cold comparison and useful controls](LASER.md#complete-line-radius-clearing-and-splitting-source-2026-12-02).

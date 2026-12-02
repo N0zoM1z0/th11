@@ -1,11 +1,17 @@
 # TH11 reconstruction handoff — 2026-12-02
 
-Reconstruction is active. Circular damage sampling `0x417EF0` is newly exact
-over all 348 bytes/12 fields: a local VM-span field reference restores its store,
-reloads and loop layout. Proof:
+Reconstruction is active. Line-radius clearing/splitting `0x4267E0` now has
+complete source in `LaserRadiusClearing.cpp`: 1,574/1,540 bytes, all 40 fields
+resolved, 1,393 differing positions. Native's ordered greater-than rejection
+retains unordered hits, unlike Ghidra's `<=`. The frame is eight bytes too
+large; protected exit and private callee registers remain. Final cold/strict:
+`.analysis/laser-line-radius-final-{cold,strict}-20261202hg.log`.
+[Review, controls and next action](LASER.md#complete-line-radius-clearing-and-splitting-source-2026-12-02).
+
+The last new exact owner remains circular damage sampling `0x417EF0`, all
+348 bytes/12 fields. Proof:
 `.analysis/sample-secondary-host-arc-damage-span-final-strict-20261202fn.json`.
-The source selected no existing exact consumers; both nonexact siblings were
-compared in the same cold family. [Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
+[Details](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source).
 
 Scene-owner release `0x429830` now has complete source in `RuntimeSceneOwners.cpp`:
 139/141 bytes, all 16 fields resolved, 118 differing positions. The call

@@ -94,7 +94,7 @@ Replay: `.analysis/claude-laser/replay-5.log`.
 | 4 | 0x10 | Unknown10 | unlink, return 0 | return 0 | return 0 | called before deletion |
 | 5 | 0x14 | Clear(mode, flags) | return 0 | 0x426DF0 | 0x428270 | complete clearing source; codegen frontiers; `ClearSecondaryObjects` |
 | 6 | 0x18 | Unknown18(4 args) | return 0 | 0x426230 | 0x427730 | |
-| 7 | 0x1C | ClearInRadius(position, radius, mode, flags) | return 0 | 0x4267E0 | 0x427C00 | `ClearSecondaryObjectsInRadius` |
+| 7 | 0x1C | ClearInRadius(position, radius, mode, flags) | return 0 | 0x4267E0 | 0x427C00 | complete line source; frontier; `ClearSecondaryObjectsInRadius` |
 | 8 | 0x20 | Unknown20(4 args) | return 0 | base | base | |
 | 9 | 0x24 | ProbeCircle(point, radius) | return 0 | 0x426FD0 | 0x4284F0 | both complete 278-byte owners exact in member views |
 | 10-19 | 0x28-0x4C | Unknown28..Unknown4c | ret | 11: 0x425BD0, 13: 0x425AD0, 16: 0x425850; others base | base | |
@@ -950,3 +950,46 @@ produces 1,416 bytes and loses one manager occurrence. A passed-manager
 publisher and a loop-local drop-flag snapshot retain the previous 1,445-byte
 shape. No publisher-source change is adopted. Evidence:
 `.analysis/laser-rectangle-publisher-{controls-20261202gh,force-controls-20261202gi}.log`.
+
+## Complete line-radius clearing and splitting source (2026-12-02)
+
+`LaserRadiusClearing.cpp` reconstructs slot 7 at `0x4267E0..0x426DE3`.
+The complete native owner has 1,540 bytes, 479 instructions, 47 branches,
+two RET16 exits and 40 address fields. It includes the two-byte loop alignment
+at `0x42690E`. There is no foreign interior entry or owned table; twelve INT3
+bytes precede the next owner. Direct hash-attested review and decompiler
+hypothesis are `.analysis/laser-line-radius-{full-review-20261202gz.txt,decompile-20261202gz.c}`;
+independent full PE/flow/field review is
+`.analysis/laser-line-radius-native-owner-20261202ha.json`.
+
+It samples at distance 8 and then every 16 units, including equality at both
+length gates, and records hits in a 256-byte mask. The radius square is stored
+to float before sampling; each squared XY distance is also stored to float.
+Native rejects only ordered `distanceSquared > radiusSquared`, so unordered
+values hit. Ghidra's `<=` hypothesis changes that path. Effect bit 1 generates
+a kind-8 drop; bit 2 independently normalizes `angle + pi` into the shared
+retaliation descriptor and spawns a secondary projectile. Both effects use
+separate double-precision viewport tests expanded by 32. Every hit creates
+a positioned animation, even outside that viewport. Protection, full removal,
+leading trim and retained/spawned runs follow the rectangle owner's rules;
+the original position is saved for later fragment origins.
+
+The canonical `laser-line-radius-clear` family keeps the real drop allocator,
+positioned VM factory, laser/embedded VM constructors and secondary-projectile
+body, with independent dynamic callee callers. Its final cold primary-TU
+contribution is 1,574 bytes with all 40 fields resolved and 1,393 differing
+positions. The frame is `33Ch`, eight bytes above native `334h`; native's
+separate protected exit and private projectile/drop argument registers also
+remain open. Cold build and strict extent rejection:
+`.analysis/laser-line-radius-final-{cold,strict}-20261202hg.log`.
+Complete diagnostic: `.analysis/laser-line-radius-final-20261202hg-full-replay-20261201.json`.
+
+Value-returning initial sums and an earlier sample-counter declaration narrow
+the diagnostic from 1,407 to 1,393 differences without changing size. Importing
+actual fixed/frame projectile callers leaves that result unchanged; those
+extra bodies remain private. Controls are
+`.analysis/laser-line-radius-{hit-control-20261202hb,vector-control-20261202hc,pattern-callers-control-20261202hd,local-order-controls-20261202hf}.log`.
+The new source/header/probe select no existing exact consumers:
+`.analysis/laser-line-radius-existing-exact-consumers-20261202he.log`.
+Next inspect the callee's native stack owner/EAX descriptor convention and the
+shared eight-byte frame excess before repeating these source forms.
