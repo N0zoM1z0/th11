@@ -73,9 +73,43 @@ Independent instruction, branch, field, constant and format inventory:
 Cold build: `.analysis/runtime-frame-rate-final-cold-20261203iy.log`.
 Strict proof: `.analysis/runtime-frame-rate-final-strict-20261203iy.json`.
 
-The same Ghidra review also covers the complete 86-byte chain registration at
-`419C30` and 90-byte timing factory at `419CF0`. Registration installs the draw
-adapter at priority 59 and stores the chain at owner `0C`; the factory allocates
+## Exact timing factory, chain registration and adapter (2026-12-03)
+
+All three complete owners now pass one cold linked family in
+`RuntimeFrameTimingLifecycle.cpp`:
+
+| Owner | Address | Bytes | Instructions | Fields |
+| --- | --- | ---: | ---: | ---: |
+| `RegisterRuntimeFrameTiming` | `419C30` | 86 | 31 | 3 |
+| `CreateRuntimeFrameTiming` | `419CF0` | 90 | 35 | 6 |
+| `RuntimeFrameTimingDrawCallback` | `419F50` | 7 | 2 | 1 |
+
+Registration constructs a 0x24-byte chain element, sets flags 3,
+installs the draw callback and owner context, calls the real draw-chain
+registration at priority 59 and stores the element at owner `0C`. Its ordinary
+source declaration naturally receives the owner in EDI. The factory allocates
 `8C` bytes, zeroes them, sets flag 2 and publishes the singleton before
-registration. Those two bodies and the adapter are useful next reconstruction
-targets. Their source and exact comparisons remain open.
+registration. A nonzero registration result destroys/deletes the object and
+returns null; otherwise it returns the allocation. An empty derived physical
+state extends the existing destructor's consumed prefix to the observed full
+allocation size. Ordinary construction and deletion reproduce the complete
+factory without extra exception machinery.
+
+The callback's fastcall context arrives in ECX and the display's private
+receiver is EAX, producing the complete MOV/JMP adapter from natural forwarding
+source. This registered entry was a Ghidra label rather than a function;
+explicit span review plus independent decoding establishes its seven-byte
+extent. All local branches, returns and following CC runs are reviewed, with
+no owned tables or foreign interior references.
+
+Direct body review remains `.analysis/runtime-timing-neighbors-review-20261203iu.txt`;
+the explicit adapter review is
+`.analysis/runtime-frame-rate-adapter-review-20261203iz.txt`.
+Independent complete PE inventory:
+`.analysis/runtime-frame-timing-lifecycle-native-review-20261203ja.json`.
+Cold build: `.analysis/runtime-frame-timing-lifecycle-final-cold-20261203ja.log`.
+Strict proofs: `.analysis/UNIT-final-strict-20261203ja.json`, using the three
+canonical names `register-runtime-frame-timing`, `create-runtime-frame-timing`
+and `runtime-frame-timing-draw-callback`. Only these new owners select the new
+source/header/probe; existing exact contexts need no replay. The actual chain,
+timing destructor and display bodies are included in this linked context.

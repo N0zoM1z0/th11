@@ -5,8 +5,12 @@ Natural source retains the double `fps+0.05` formatting argument and the
 double-30/float-40 color thresholds. The new isolated source selects no prior
 exact consumers. Cold strict proof:
 `.analysis/runtime-frame-rate-final-strict-20261203iy.json`.
-Next reconstruct the already reviewed timing-chain registration `419C30`/86
-bytes and factory `419CF0`/90, including the registered adapter at `419F50`.
+Timing-chain registration `419C30`/86 bytes, factory `419CF0`/90 and the
+registered adapter `419F50`/7 are now also exact, with all ten fields passing
+one cold family. The full `8C`-byte allocation reuses the existing destructor
+prefix. Strict proofs use `.analysis/UNIT-final-strict-20261203ja.json`;
+the three canonical names and complete reviews are linked below. Their new
+source/header/probe select no existing exact consumers.
 [Full review and evidence](RUNTIME_PRESENT.md#complete-frame-rate-display-2026-12-03).
 
 Reconstruction is active. Four geometry leaves are newly exact: distance

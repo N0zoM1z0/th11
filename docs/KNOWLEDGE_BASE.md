@@ -4658,5 +4658,11 @@ the actual ASCII formatting body and an independent forwarding boundary
 matches all 168 bytes and ten fields after cold VC9 RTM `/GL` compilation.
 The singleton must be reloaded before restoring white after the formatter.
 The adjacent timing factory allocates `8C` bytes and its registration installs
-the display adapter at priority 59; their complete source remains next work.
+the display adapter at priority 59. Their natural source now also matches the
+complete 90-byte factory, 86-byte registration and seven-byte adapter, including
+all ten fields in one cold VC9 `/GL` family. Reusing the existing destructor
+prefix as the base of the full physical allocation preserves normal construction
+and deletion. Registration receives its owner in EDI; the callback bridges ECX
+to the display's private EAX input. Explicit Ghidra span review recovers that
+registered entry despite its missing auto-analysis function.
 [Complete target review and exact proof](RUNTIME_PRESENT.md#complete-frame-rate-display-2026-12-03).

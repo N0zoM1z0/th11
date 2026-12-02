@@ -21469,3 +21469,58 @@ linkages = [
   { offset = 135, type = "REL32", target = 0x401600, symbol = "?AsciiManagerPrintSmall@@YAXPAUAsciiManagerView@@PBMPBDZZ" },
   { offset = 141, type = "DIR32", target = 0x4a8d58, symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A" },
 ]
+
+[units.register-runtime-frame-timing]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrameTimingLifecycle.cpp"
+inputs = ["src/RuntimeFrameTimingLifecycle.hpp"]
+support_sources = ["probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+output_dir = "build/match-linked/RuntimeFrameTimingLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeFrameTimingLifecycleProbe@12"
+functions = ["RegisterRuntimeFrameTiming"]
+symbol = "?RegisterRuntimeFrameTiming@@YGHPAURuntimeFrameTimingOwned@@@Z"
+target_address = 0x419c30
+size = 86
+linkages = [
+  { offset = 5, type = "REL32", target = 0x45fce4, symbol = "??2@YAPAXI@Z" },
+  { offset = 60, type = "DIR32", target = 0x419f50, symbol = "?RuntimeFrameTimingDrawCallback@@YIHPAX@Z" },
+  { offset = 74, type = "REL32", target = 0x456c10, symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z" },
+]
+
+[units.create-runtime-frame-timing]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrameTimingLifecycle.cpp"
+inputs = ["src/RuntimeFrameTimingLifecycle.hpp"]
+support_sources = ["probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+output_dir = "build/match-linked/RuntimeFrameTimingLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeFrameTimingLifecycleProbe@12"
+functions = ["CreateRuntimeFrameTiming"]
+symbol = "?CreateRuntimeFrameTiming@@YAPAURuntimeFrameTimingOwned@@XZ"
+target_address = 0x419cf0
+size = 90
+linkages = [
+  { offset = 7, type = "REL32", target = 0x45fce4, symbol = "??2@YAPAXI@Z" },
+  { offset = 29, type = "REL32", target = 0x46a720, symbol = "_memset" },
+  { offset = 41, type = "DIR32", target = 0x4a8d80, symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A" },
+  { offset = 53, type = "REL32", target = 0x419c30, symbol = "?RegisterRuntimeFrameTiming@@YGHPAURuntimeFrameTimingOwned@@@Z" },
+  { offset = 69, type = "REL32", target = 0x419c90, symbol = "??1RuntimeFrameTimingOwned@@QAE@XZ" },
+  { offset = 75, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
+]
+
+[units.runtime-frame-timing-draw-callback]
+artifact_kind = "linked-pe"
+source = "src/RuntimeFrameTimingLifecycle.cpp"
+inputs = ["src/RuntimeFrameTimingLifecycle.hpp"]
+support_sources = ["probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+output_dir = "build/match-linked/RuntimeFrameTimingLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeFrameTimingLifecycleProbe@12"
+functions = ["RuntimeFrameTimingDrawCallback"]
+symbol = "?RuntimeFrameTimingDrawCallback@@YIHPAX@Z"
+target_address = 0x419f50
+size = 7
+linkages = [
+  { offset = 3, type = "REL32", target = 0x419ea0, symbol = "?DrawRuntimeFrameRate@@YGHPBURuntimeFrameRateView@@@Z" },
+]

@@ -1195,3 +1195,6 @@ SecondaryPointGeometryView::Angle,0x00419750,function
 SecondaryMotionGeometryView::VelocityAngle,0x00419770,function
 SecondaryFloatAbsolute,0x004199E0,function
 DrawRuntimeFrameRate,0x00419EA0,function
+RegisterRuntimeFrameTiming,0x00419C30,function
+CreateRuntimeFrameTiming,0x00419CF0,function
+RuntimeFrameTimingDrawCallback,0x00419F50,function

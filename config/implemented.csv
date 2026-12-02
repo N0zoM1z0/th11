@@ -1194,3 +1194,6 @@ SecondaryPointGeometryView::Angle
 SecondaryMotionGeometryView::VelocityAngle
 SecondaryFloatAbsolute
 DrawRuntimeFrameRate
+RegisterRuntimeFrameTiming
+CreateRuntimeFrameTiming
+RuntimeFrameTimingDrawCallback
