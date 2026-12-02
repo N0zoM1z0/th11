@@ -3637,3 +3637,31 @@ source-field and target-address review resolve its binding. The real callback
 and exact 807-byte camera body leave the 738-byte parent's nine context-store
 moves unchanged. See [the resource callback](RUNTIME_APPLICATION.md#complete-resource-initialization-callback)
 for strict proofs, complete support comparison and failed qualifier controls.
+
+## Standard string operations recover the complete Pbg path helper
+
+For TH11 v1.00a with VC9 RTM `/O2 /Ob1 /GL`, ordinary `strlen + 1` and
+guarded `strcpy` recover the full 47-byte, 24-instruction path duplicator,
+including its private EDI pathname and sole malloc field. The hand-written
+NUL-count/copy loops were shorter and used a different parameter lifetime.
+The standard helper also restores the version loader's Pbg call boundary
+when the opener reloads its owned stream after directory/path calls. The
+full 174-byte version loader is now cold primary exact after an explicit
+negative missing-version branch preserves error-block placement. Its cookie
+and both checks are among the 15 replayed fields. A member-method prototype
+and a single shared error-pointer form do not fix the old code. See
+[Pbg findings](PBG_RESOURCE_SESSION.md#owned-stream-reload-restores-the-version-loader-boundary)
+and [version proof](RUNTIME_APPLICATION.md#complete-archive-and-version-loading).
+
+## Directory loading still caches a stream that the target reloads
+
+The reviewed 336-byte native loader at 0x441910 reads session+0xC before each
+virtual open/read/size/seek operation. The current source keeps the first
+stream pointer across those calls. The native frame also clears one decoded
+pointer slot at entry; the 16-byte header read at frame+4 is not pre-cleared.
+The source instead zero-initializes the header and declares decoded later.
+These are concrete next source corrections, not tested changes yet. Relevant
+evidence is `.analysis/pbg-load-directory-review-20261113.txt`, especially
+0x441913, 0x441916, 0x44193E, 0x441996, 0x4419A4 and 0x4419C6. The private Pbg
+opener with real path/directory/cipher bodies is only one byte longer than
+its 134-byte target because the directory call still receives different inputs.

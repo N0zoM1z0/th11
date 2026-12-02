@@ -1,16 +1,9 @@
 #include <stdlib.h>
-
-// Native 0x441BD0 directory/path duplication helper. The original forwards
-// its pathname in a private EDI register; ordinary source ABI remains open.
+#include <string.h>
+// Complete 47-byte pathname copy; VC9 inlines both standard string operations.
 char *__stdcall DuplicatePbgResourcePath(const char *source)
 {
-    const char *end = source;
-    do ++end; while (end[-1]);
-    char *copy = static_cast<char *>(malloc(end - source));
-    if (copy)
-    {
-        char *dest = copy;
-        while ((*dest++ = *source++) != 0) {}
-    }
+    char *copy = static_cast<char *>(malloc(strlen(source) + 1));
+    if (copy) strcpy(copy, source);
     return copy;
 }

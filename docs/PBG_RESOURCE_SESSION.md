@@ -37,7 +37,7 @@ Pbg::File object (vtable `0x4964EC`), stores it in session `+0xC`, loads the
 directory through the real `0x441910` helper, duplicates the name using
 `0x441BD0` and calls the stream's virtual open method with mode at `0x496544`.
 Failure traces again and tears down the session. It has eight native calls.
-Natural C++ emits 143 bytes in normal COFF and 136 in the genuine scoped
+The initial source emitted 143 bytes in normal COFF and 136 in its scoped
 `/GL` source family. The function is source-present, **not exact**.
 
 `OpenPbgResFileSession` (`0x441650..0x4416B4`) is the separate **101-byte**
@@ -86,15 +86,16 @@ private argument scheduling work. Scoped proof is retained in
 
 ## Path duplication and original no-op trace hook
 
-The native `0x441BD0..0x441BFE` contains a **47-byte** path duplication
-owner called by both open modes. It computes length including the NUL byte,
-allocates an independent buffer with CRT malloc, and copies forward through
-the terminating NUL only when allocation succeeds. A maintainable natural
-implementation is in `src/PbgResourcePath.cpp`. Plain VC9 normal-COFF emits
-46 bytes and an actual `/GL` producer with the File/ResFile open sources emits
-44 bytes. Its original filename arrives in a private EDI register that the
-current C++ partition has not yet restored. This remains source-present,
-**nonexact**; no match percentage is promoted for size-only similarity.
+The path duplicator at 0x441BD0 is now complete linked exact. Standard
+`malloc(strlen(source) + 1)` followed by guarded `strcpy` emits the native
+47-byte, 24-instruction owner under VC9 RTM `/O2 /Ob1 /GL`. It preserves the
+pathname in private EDI, uses the native scan/subtract/increment length
+sequence and copies forward through a separate cursor. The prior manual
+loops gave 44 bytes in their scoped linked context. The ordinary stdcall
+source and corrected independent stdcall probe require no register annotation.
+The sole REL32 field at +17 resolves to malloc at 0x460192. The strict cold primary
+proof is `.analysis/pbg-path-standard-primary-strict-20261202.json`; its generic
+string-copy role leaves origin indeterminate.
 
 The traced `0x441C80..0x441C80` entry is independently reviewed as a genuine
 **one-byte `RET`** with no reads/writes or side effects, not an imagined
@@ -126,3 +127,36 @@ experimental dynamic caller is preserved as
 `probes/pbg-resource-path-context.cpp`, with supporting diagnostic evidence
 in `.analysis/probe-pbg-path-private-abi-20261113.log` and
 `.analysis/probe-pbg-path-real-caller-20261113.log`.
+
+## Owned stream reload restores the version-loader boundary
+
+OpenPbgFileSession must reread `self->stream` after directory loading and
+pathname duplication before calling the virtual open method. The native
+0x44161A load establishes this ownership behavior. Keeping the allocation
+in a local across both calls instead holds a stream pointer in EDI, displaces
+the pathname and changes the caller's private register boundary. The native
+incoming session is ECX and pathname EAX, saved internally in ESI and EDI.
+
+With this reload and the real standard path helper, the 174-byte archive/version
+caller now passes complete cold primary replay of 15 fields. Its negative
+missing-version branch preserves native error/return placement. A member-method
+prototype alone leaves the old Pbg code size unchanged; retain the ordinary
+source interface and correct its actual memory accesses. A shared error-pointer
+form also retains different save/return placement. Failed controls are
+`.analysis/runtime-version-data-member-trial-20261202.log` and
+`.analysis/runtime-version-data-branch-trials-20261202.log`.
+
+The File opener itself remains non-exact. Its complete current release-family
+primary contribution is 132/134 bytes and 11 fields. A private context with real
+path, directory and cipher bodies gives 135/134 bytes: the extra directory-call
+argument setup shifts later branches. Complete comparisons are
+`.analysis/pbg-open-owned-reload-canonical-20261202-full-replay-20261201.json`
+and `.analysis/pbg-open-real-standard-path-20261202-full-replay-20261201.json`.
+The path helper still agrees as a complete support contribution in that real
+parent context: `.analysis/pbg-path-real-parent-20261202-full-replay-20261201.json`.
+
+All seven affected exact owners pass six cold contexts in 163 seconds:
+`.analysis/pbg-owned-stream-affected-cold-20261202.log`. The newly exact
+version and path owners have their own cold primary proofs. The resource
+callback's canonical context now includes its real version loader. See
+[version loading](RUNTIME_APPLICATION.md#complete-archive-and-version-loading).

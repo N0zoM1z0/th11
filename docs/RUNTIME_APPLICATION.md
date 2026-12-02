@@ -238,9 +238,8 @@ InitializeRuntimeSessionResources at 0x429560..0x429641 is complete linked
 exact: 226 bytes, 58 instructions and 27 fields. The cold primary family
 includes the real camera startup, VM constructor, renderer-buffer initializer
 and text initializer. The three VM allocations use untyped result snapshots
-before publication, preserving the native shared null-result paths. Other
-reviewed boundaries retain the archive/version loader, timing factory and
-sound-reading thread. The callback ignores the version loader's status and
+before publication, preserving the native shared null-result paths. The current family also includes the real version loader; the timing factory
+and sound-reading thread retain their reviewed call boundaries. The callback ignores the version loader's status and
 returns zero after clearing both post-draw callbacks, as the original does.
 
 The sound worker handle store uses g_SoundManagerQueue+0x521C (0x4C909C).
@@ -262,3 +261,35 @@ has the same nine context-store moves and 150 differences:
 A volatile flag reference and an inline context setter also retain the shorter
 713-byte context-last form; a volatile context reference gives 716 bytes.
 Controls: `.analysis/runtime-session-initialize-qualified-trials-20261202.log`.
+
+## Complete archive and version loading
+
+LoadRuntimeVersionData at 0x4294B0..0x42955D is complete linked exact:
+174 bytes, 47 instructions and 15 fields, including the security cookie and
+both compiler cookie-check calls. It opens th11.dat, formats th11_0100a.ver,
+loads that marker and publishes size/data at MainRuntime+0x9A0/+0x9A4. It
+returns zero on success and -1 after distinct archive/version errors. The
+resource callback deliberately ignores that result.
+
+The Pbg opener's owned-stream reload and the real standard path duplicator
+restore its native ECX session/EAX pathname arguments. An explicit negative
+missing-version branch recovers the native error block before the success
+return; the positive early-return form places it afterward. All bytes then
+agree in the cold primary proof:
+`.analysis/runtime-version-data-primary-strict-20261202.json`, built by
+`.analysis/runtime-version-data-primary-cold-20261202.log`. The pathname
+helper's independent proof is `.analysis/pbg-path-standard-primary-strict-20261202.json`.
+
+The caller's canonical resource family now includes this real version loader.
+The changed Pbg source and that expanded family pass seven exact owners in
+six cold contexts, 163 seconds:
+`.analysis/pbg-owned-stream-affected-cold-20261202.log`.
+Current strict reports use `.analysis/{pbg-resource-session-release,run-frame,run-adaptive-frame,run-fixed-rate-frame,flush-runtime-log,runtime-frame-timing-destructor,initialize-runtime-session-resources}-owned-stream-strict-20261202.json`.
+Complete affected diagnostics retain WinMain's 2,176/2,193 bytes, 209 fields
+and 1,194 differences, and release's 431 bytes, 35 fields/twelve entry-byte gap:
+`.analysis/runtime-main-owned-stream-20261202-full-replay-20261201.json` and
+`.analysis/runtime-release-owned-stream-20261202-full-replay-20261201.json`.
+The complete camera support contribution remains equal:
+`.analysis/runtime-camera-owned-stream-20261202-full-replay-20261201.json`.
+A private whole-startup graph also leaves WinMain unchanged:
+`.analysis/runtime-main-startup-graph-20261202-full-replay-20261201.json`.

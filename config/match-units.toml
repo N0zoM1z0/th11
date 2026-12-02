@@ -18965,8 +18965,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/RuntimeSessionResources.cpp"
 inputs = []
-support_sources = ["src/RuntimeCameraStartup.cpp", "probes/runtime-camera-startup-context.cpp", "src/StageLifecycle.cpp", "src/AnimationRendererLifecycle.cpp", "src/TextResources.cpp", "probes/runtime-session-resources-context.cpp"]
-support_profiles = { "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+support_sources = ["src/RuntimeCameraStartup.cpp", "probes/runtime-camera-startup-context.cpp", "src/StageLifecycle.cpp", "src/AnimationRendererLifecycle.cpp", "src/TextResources.cpp", "probes/runtime-session-resources-context.cpp", "src/RuntimeVersionData.cpp", "src/PbgResourceSessionOps.cpp", "src/ResourceFile.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "probes/runtime-version-data-context.cpp", "src/PbgResourcePath.cpp"]
+support_profiles = { "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PbgResourceSessionOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PbgResourcePath.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
 output_dir = "build/match-linked/RuntimeSessionResources"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "RuntimeSessionResourcesProbe@0"
@@ -19002,4 +19002,51 @@ linkages = [
   { offset = 0xc6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x1c4 },
   { offset = 0xcc, type = "DIR32", symbol = "?g_RuntimePrimaryPostDraw@@3P6AXXZA", target = 0x4a8eac },
   { offset = 0xd6, type = "DIR32", symbol = "?g_RuntimeSecondaryPostDraw@@3P6AXXZA", target = 0x4a8ea8 },
+]
+
+[units.duplicate-pbg-resource-path]
+artifact_kind = "linked-pe"
+source = "src/PbgResourcePath.cpp"
+inputs = []
+support_sources = ["probes/pbg-resource-path-context.cpp"]
+output_dir = "build/match-linked/PbgResourcePath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PbgPathProbe@4"
+functions = ["DuplicatePbgResourcePath"]
+symbol = "?DuplicatePbgResourcePath@@YGPADPBD@Z"
+target_address = 0x00441BD0
+size = 47
+linkages = [
+  { offset = 0x11, type = "REL32", symbol = "_malloc", target = 0x460192 },
+]
+
+[units.load-runtime-version-data]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVersionData.cpp"
+inputs = []
+support_sources = ["src/PbgResourceSessionOps.cpp", "src/ResourceFile.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "probes/runtime-version-data-context.cpp", "src/PbgResourcePath.cpp"]
+support_profiles = { "src/PbgResourceSessionOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PbgResourcePath.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"] }
+output_dir = "build/match-linked/RuntimeVersionData"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeVersionDataProbe@20"
+functions = ["LoadRuntimeVersionData"]
+symbol = "?LoadRuntimeVersionData@@YAHXZ"
+target_address = 0x4294b0
+size = 0xae
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x4a2088 },
+  { offset = 0x16, type = "DIR32", symbol = "?g_RuntimeArchiveFilename@@3QBDB", target = 0x494cc4 },
+  { offset = 0x1b, type = "DIR32", symbol = "?g_GameArchive@@3UArchiveStateView@@A", target = 0x4c9680 },
+  { offset = 0x20, type = "REL32", symbol = "?OpenPbgFileSession@@YIEPAUPbgResourceSessionView@@PBD@Z", target = 0x4415c0 },
+  { offset = 0x34, type = "DIR32", symbol = "?g_RuntimeVersionFilenameFormat@@3QBDB", target = 0x494cd0 },
+  { offset = 0x3a, type = "REL32", symbol = "_sprintf", target = 0x46025c },
+  { offset = 0x4d, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x458400 },
+  { offset = 0x56, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x9a4 },
+  { offset = 0x5c, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x9a0 },
+  { offset = 0x65, type = "DIR32", symbol = "?g_RuntimeVersionMismatchError@@3QBDB", target = 0x494ce0 },
+  { offset = 0x78, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x45fc2c },
+  { offset = 0x84, type = "DIR32", symbol = "?g_RuntimeArchiveMissingError@@3QBDB", target = 0x494d08 },
+  { offset = 0x89, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x4a5940 },
+  { offset = 0x8e, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x458af0 },
+  { offset = 0xa3, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x45fc2c },
 ]

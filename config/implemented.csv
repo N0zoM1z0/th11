@@ -1127,3 +1127,4 @@ ReleaseRuntimeSession
 InitializeRuntimeSession
 InitializeRuntimeCameras
 InitializeRuntimeSessionResources
+LoadRuntimeVersionData

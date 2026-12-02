@@ -107,7 +107,7 @@ unsigned char __fastcall OpenPbgFileSession(PbgResourceSessionView *self,
             self->temporary = reinterpret_cast<unsigned int>(copied);
             if (copied)
             {
-                OpenFileStream(stream, copied, g_PbgFileReadMode);
+                OpenFileStream(reinterpret_cast<PbgNativeFileView *>(self->stream), copied, g_PbgFileReadMode);
                 return 1;
             }
         }

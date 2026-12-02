@@ -2,136 +2,86 @@
 
 ## Current checkpoint
 
-InitializeRuntimeSessionResources at 0x429560 is now complete linked exact:
-226 bytes, 58 instructions and 27 fields. Strict cold primary proof:
-`.analysis/runtime-session-resources-primary-strict-20261202.json`.
-The real callback includes camera, VM, renderer-buffer and text bodies; the
-complete camera support contribution also agrees in this new family. See
-[resource callback](RUNTIME_APPLICATION.md#complete-resource-initialization-callback).
+Four initialization/path owners now have complete cold primary exact proofs:
 
-InitializeRuntimeCameras at 0x42AAE0 is now complete linked exact: 807 bytes,
-173 instructions and 69 fields. Strict cold primary proof:
-`.analysis/runtime-camera-startup-primary-strict-20261202.json`.
-Natural vector temporaries, late eye-offset assignments and complete viewport
-branches restore every byte. See [camera startup](RENDER_CAMERA.md#complete-runtime-camera-startup).
-The 174-byte dependency at 0x4294B0 is also now understood: it loads the
-th11_0100a.ver marker into MainRuntime+0x9A4. Its private candidate is
-177 bytes; OpenPbgFileSession's register boundary adds an EBX save.
+- InitializeRuntimeCameras, 0x42AAE0: 807 bytes, 69 fields;
+  `.analysis/runtime-camera-startup-primary-strict-20261202.json`.
+- InitializeRuntimeSessionResources, 0x429560: 226 bytes, 27 fields;
+  `.analysis/initialize-runtime-session-resources-owned-stream-strict-20261202.json`.
+- LoadRuntimeVersionData, 0x4294B0: 174 bytes, 15 fields;
+  `.analysis/runtime-version-data-primary-strict-20261202.json`.
+- DuplicatePbgResourcePath, 0x441BD0: 47 bytes, one malloc field;
+  `.analysis/pbg-path-standard-primary-strict-20261202.json`.
 
-InitializeRuntimeSession at 0x4298C0 is newly source-present. Its full cold
-primary candidate is 738 bytes with 40 fields and 150 differences, confined
-to nine context-pointer stores before callback fields. Writing context last
-instead caches MainRuntime in EBP and shrinks the owner to 713 bytes. See
-[registration](RUNTIME_APPLICATION.md#complete-session-callback-registration) and
-`.analysis/runtime-session-initialize-primary-20261202-semantic-diff-20261201.txt`.
-Its formerly missed 226-byte resource initializer and the 807-byte camera
-callee are now exact. A private parent context containing both real bodies
-retains the same 150 differences:
-`.analysis/runtime-session-initialize-real-resources-20261202-full-replay-20261201.json`.
+The resource callback's canonical family now includes its real version loader,
+camera, VM, renderer-buffer and text bodies. The version data is th11_0100a.ver:
+MainRuntime+0x9A0 holds size and +0x9A4 holds the pointer freed at session exit.
+The Pbg opener must reread its owned stream after directory/path preparation.
+Standard strlen+1/strcpy recovers the path helper's EDI lifetime and the
+version loader's ECX session/EAX filename call boundary. A negative version
+failure branch preserves native error/return placement. See
+[application](RUNTIME_APPLICATION.md#complete-archive-and-version-loading),
+[camera startup](RENDER_CAMERA.md#complete-runtime-camera-startup) and
+[Pbg](PBG_RESOURCE_SESSION.md#owned-stream-reload-restores-the-version-loader-boundary).
 
-The frame-timing destructor at 0x419C90 is now complete linked exact:
-95 bytes, eleven fields, strict primary proof
-`.analysis/runtime-frame-timing-primary-strict-20261202.json`.
-ReleaseRuntimeSession at 0x429650 is newly source-present with its complete
-431-byte body. The cold candidate has 35 fields and twelve differing entry
-bytes: three register saves move below the initial sound-drain loop. All
-subsequent bytes agree. See [session release](RUNTIME_APPLICATION.md#session-release-and-frame-timing-ownership).
+The changed Pbg source and expanded resource family pass seven affected exact
+owners in six cold contexts, 163 seconds:
+`.analysis/pbg-owned-stream-affected-cold-20261202.log`.
+Current strict reports use
+`.analysis/{pbg-resource-session-release,run-frame,run-adaptive-frame,run-fixed-rate-frame,flush-runtime-log,runtime-frame-timing-destructor,initialize-runtime-session-resources}-owned-stream-strict-20261202.json`.
+Progress totals come from [PROGRESS](PROGRESS.md).
 
-FlushRuntimeLog (0x445270, 98 bytes, 13 fields) is now complete linked exact.
-The real variable-length log write restores WriteWholeFile's EDI filename
-and EBX size arguments. Its strict primary proof is
-`.analysis/flush-runtime-log-primary-strict-20261202.json`.
-Its generic utility role leaves origin indeterminate. See
-[application entry](RUNTIME_APPLICATION.md).
+Complete affected diagnostics retain these open gaps:
 
-All three frame dispatch owners are now complete linked exact:
-RunAdaptiveFrame (0x446080, 358 bytes, 30 fields),
-RunFixedRateFrame (0x446420, 418 bytes, 33 fields) and
-RunFrame (0x446650, 307 bytes, 28 fields). The actual WinMain call graph restores
-native EBP receiver storage, EBX zero reuse and early-return scheduling.
-The latest affected replay passes these three, the log and timing destructor
-in four cold contexts, 168 seconds:
-`.analysis/runtime-main-session-affected-cold-20261202.log`.
-Current strict proofs use
-`.analysis/{run-adaptive-frame,run-fixed-rate-frame,run-frame,flush-runtime-log,runtime-frame-timing-destructor}-session-family-strict-20261202.json`.
-See [frame dispatch](FRAME_LOOP.md); current totals come from [PROGRESS](PROGRESS.md).
-
-The shared presentation flags now use the MainRuntime window view instead
-of an independent scalar. The affected exact update dispatcher passes its
-single cold context in 10 seconds:
-`.analysis/runtime-application-shared-inputs-cold-20261202.log` and
-`.analysis/execute-update-chain-window-state-strict-20261202.json`.
-Its complete 352-byte/26-field proof includes the nine-entry switch table.
-See [callback chains](CALLBACK_CHAIN.md).
-
-The full WinMain at 0x445510 is newly source-present with a reviewed 2,193-byte
-extent. Its current cold primary contribution is 2,176 bytes and
-1,194 differences after all 209 fields are replayed. Explicit critical-section
-countdowns restore the first 50 native instructions; early status handling and
-captured flag reads preserve observed local order. Untyped new-result snapshots
-restore null merging and single publication; the real session-release callee
-now restores native EBX at its call. The 0x12C frame agrees. An ordinary COFF
-entry probe now preserves native RET16: the old direct `/GL` probe had
-specialized away three unused WinMain arguments. The CRT's four pushes and
-the target RET16 are independently reviewed;
-0x4C9898 is the CreateMutexA HANDLE, now shared with CheckStartupPath as
-`g_RuntimeApplicationMutex`. See [application entry](RUNTIME_APPLICATION.md).
-
-Earlier player storage lifetime proofs remain complete linked exact:
-constructor 0x42F760/272 bytes, destructor 0x430010/415 bytes and generated
-iterator 0x4021A0/33 bytes. Their complete member lifetimes, normal-COFF pair
-support and affected replay evidence are in [player lifetime](SECONDARY_PLAYER_INITIALIZATION.md).
-The 1,292-byte gameplay initializer is also already exact.
-
-No compiler or Ghidra jobs remain. Work used one CPU (CPU9), serialized
-compiler/analyzer jobs and the existing conservative resource defaults.
+- WinMain, 0x445510: target 2,193 bytes; candidate 2,176 bytes, 209 fields,
+  1,194 differences. Its 0x12C frame and RET16 agree. Preserve the ordinary
+  COFF CRT-entry probe, untyped allocation snapshots and real log body.
+  `.analysis/runtime-main-owned-stream-20261202-full-replay-20261201.json`.
+- ReleaseRuntimeSession, 0x429650: complete 431 bytes, 35 fields; twelve
+  entry bytes differ because register saves move below the sound-drain loop.
+  All subsequent bytes agree.
+  `.analysis/runtime-release-owned-stream-20261202-full-replay-20261201.json`.
+- InitializeRuntimeSession, 0x4298C0: complete 738 bytes, 40 fields; nine
+  context-pointer stores move earlier, leaving 150 differences. Context last
+  instead caches MainRuntime in EBP and gives 713 bytes. Real resource/camera
+  bodies do not change the gap:
+  `.analysis/runtime-session-initialize-real-resources-20261202-full-replay-20261201.json`.
 
 ## Next useful work
 
-1. **WinMain, 0x445510.** Fix chain-head store scheduling, window-size registers
-   and remaining cleanup choices. Read
-   `.analysis/runtime-main-session-primary-20261202-semantic-diff-20261201.txt`.
-   Preserve the real log call and ordinary-COFF CRT boundary. The 431-byte
-   ReleaseRuntimeSession at 0x429650 now has real source connected to the
-   application family. Resolve its twelve entry bytes. The 738-byte InitializeRuntimeSession
-   at 0x4298C0 is now a separate canonical frontier. Recover its nine context
-   store positions while retaining EBP flags3. Then connect its actual caller
-   and exact resource-initializer/camera dependencies. The 174-byte loader/private source is
-   `.analysis/runtime-version-data-20261202/RuntimeVersionData.cpp`. Replay
-   only consumers actually changed.
-2. **Basic PresentFrame, 0x446790.** The fresh application-family primary
-   owner remains 233/226 bytes, 24 fields and 223 positional differences.
-   Dynamic eight-byte stack alignment/EBP restore replace PUSH/POP ECX.
-   Evidence: `.analysis/present-frame-application-20261202-full-replay-20261201.json`.
-   Natural status-return forms and `/EHsc` did not fix the earlier RunFrame
-   epilogues; its actual caller did. See [frame dispatch](FRAME_LOOP.md).
-3. **Factory, 0x4301B0.** Direct new/delete still gives 150/152 bytes with a
-   four-byte local frame versus native eight. Value-initialization and the
-   actual initializer do not fix it. See [player lifetime](SECONDARY_PLAYER_INITIALIZATION.md)
-   and `.analysis/player-factory-value-init-20261202.log`.
-4. **Large existing frontiers.** Scene cleanup remains 1,207/1,203 bytes with
-   120 fields and 972 differences; transition ordering, positioned-VM result
-   layout and delete receiver copies remain open. See [scene cleanup](RUNTIME_GAME_CLEANUP.md).
-   The paired bullet caller is privately exact at 352 bytes; its 883-byte callee
-   has either four operand differences or six temporary-slot differences.
-   See [bullet findings](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes).
-   Spell initialization owns 1,808 bytes including its table; candidate 1,828
-   still has a 0x3C frame versus native four. See [spell stage](SECONDARY_SPELL_STAGE.md).
+1. **Pbg directory loader, 0x441910, 336 bytes.** The target reloads
+   session+0xC before every virtual stream operation; the source caches stream
+   across them. The target clears a decoded-pointer slot at frame entry and
+   reads its uninitialized 16-byte header at frame+4; the source zeroes the
+   header and declares decoded later. These concrete corrections have not
+   been tried yet. Read `.analysis/pbg-load-directory-review-20261113.txt`
+   and [directory notes](PBG_DIRECTORY_LOADER.md). With real directory/cipher/
+   path bodies, the File opener is 135/134 bytes and only its directory-call
+   setup shifts later branches:
+   `.analysis/pbg-open-real-standard-path-20261202-full-replay-20261201.json`.
+   The current release-family opener is still 132/134 bytes, non-exact.
+2. **Application/session owners above.** Fix chain-head store scheduling and
+   window-size registers in WinMain; retain the native EBP flags3 allocation
+   while moving the initializer's context stores later. Whole-startup linkage
+   also leaves WinMain unchanged:
+   `.analysis/runtime-main-startup-graph-20261202-full-replay-20261201.json`.
+3. Other substantial frontiers remain in [scene cleanup](RUNTIME_GAME_CLEANUP.md),
+   [bullet value returns](BULLET.md#paired-value-return-boundaries-and-the-remaining-four-callee-bytes)
+   and [spell initialization](SECONDARY_SPELL_STAGE.md). Basic PresentFrame's
+   stack-alignment gap is in [frame dispatch](FRAME_LOOP.md).
 
-## Resume rules and retained artifacts
+## Resume rules
 
-Read [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md),
-[ORACLES](ORACLES.md) and [SHARED_TOOLS](SHARED_TOOLS.md). Inspect status/diff,
-then verify target/toolchain identity once on resume. Use only ignored
-`resources/th11.exe`, original Japanese TH11 v1.00a, SHA-256
-`2978b17f6184d100d249d4311348dd30c5c32ec75c014b667a525b797d3d8813`.
-Keep pinned VC9 RTM 21022 and established `/GL` owners. Use
-`scripts/repo-python` and direct `scripts/ghidra.py`, without REA. Serialize
-compiler/Wine and Ghidra jobs; keep one CPU and the 768 MiB Ghidra heap.
+Read [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md), [ORACLES](ORACLES.md)
+and [SHARED_TOOLS](SHARED_TOOLS.md). Inspect status/diff; verify target/toolchain
+once on resume. Use only original Japanese TH11 v1.00a, ignored resources/th11.exe,
+SHA-256 `2978b17f6184d100d249d4311348dd30c5c32ec75c014b667a525b797d3d8813`.
+Keep VC9 RTM21022 and established /GL owners. Use scripts/repo-python and direct
+scripts/ghidra.py, without REA. Serialize compiler/Wine and Ghidra; retain CPU9,
+nice10 and the 768 MiB Java heap. No compiler/analyzer jobs remain.
 
 Replay only changed exact units and actual consumers. Prose needs diff review,
-not compiler/analyzer/receipt refreshes. Commit with `gpt-6.1-sol: ` and push
-meaningful checkpoints. Native product closure/runtime/portability remain
-later phases. Private target, compiler, prefixes, analyzer project, sources,
-logs and configured output families remain available; consult [ARTIFACTS](ARTIFACTS.md)
-before selectively restoring an older archived experimental family.
+not cold compilation or receipt refreshes. Commit with `gpt-6.1-sol: ` and push.
+Private artifacts remain in their existing ignored locations; consult
+[ARTIFACTS](ARTIFACTS.md) before restoring archived experiments. Native product
+closure, broad runtime testing and portability remain later work.
