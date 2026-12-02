@@ -2,6 +2,15 @@
 
 ## Current checkpoint
 
+Dialogue-side animation pause41A0F0 is primary exact over287 bytes/all2 fields.
+Its implementation fills the existing `MarkSecondaryDialoguePlayerClear`
+declaration called by opcode21 at41EB1C; signals event3 across eight ID pairs,
+sets player flags8 and clears8BC8. No shared exact inputs changed. Cold:
+`.analysis/secondary-player-animation-pause-caller-cold-20261202g.log`; proof:
+`.analysis/secondary-player-animation-pause-caller-strict-20261202g.json`.
+[Native role and evidence](SECONDARY_PLAYER_ANIMATION_RESET.md#exact-dialogue-side-animation-pause-2026-12-02).
+
+
 The complete global float reader at4174B0 is primary exact: **1,272 bytes**,
 117 fields, including its69-entry dispatch table. Integer reader416EE0 now has
 complete source and a reviewed1,204-byte extent; source1,188,134 diagnostic fields,
@@ -14,8 +23,8 @@ now also primary exact:4173A0/270 bytes/all21 fields and4179B0/278/all19, with
 complete dispatch/selector data. Their isolated cold family:
 `.analysis/secondary-global-destinations-cold-20261202f.log`; strict reports:
 `.analysis/secondary-global-{int,float}-destination-strict-20261202f.json`.
-Local variable grouping and named master counter/actor fields leave the integer
-reader unchanged. Reader cold:
+Local variable grouping, named master counter/actor fields, default-first and
+local/widened float conversion leave the integer reader unchanged. Reader cold:
 `.analysis/secondary-global-reads-checkpoint-cold-20261202f.log`; exact proof:
 `.analysis/secondary-global-float-read-checkpoint-strict-20261202f.json`.
 [Reference semantics and complete evidence](SECONDARY_GLOBALS.md).

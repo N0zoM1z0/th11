@@ -1165,3 +1165,4 @@ SecondaryActorManagerView::ReadGlobalInt
 SecondaryActorManagerView::ReadGlobalFloat
 SecondaryActorManagerView::GlobalIntPointer
 SecondaryActorManagerView::GlobalFloatPointer
+MarkSecondaryDialoguePlayerClear

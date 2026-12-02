@@ -87,3 +87,10 @@ produces 1,192 bytes and more reordered instructions. Private trial summaries:
 `.analysis/secondary-global-int-grouping-20261202f.log`,
 `.analysis/secondary-global-int-views-20261202f.log` and
 `.analysis/secondary-global-int-actor-view-20261202f.log`.
+
+
+Default-first placement, a local float for the remote world-X conversion and an
+explicit double widening all retain1,188 bytes/645 differences. Moving the
+constant-one arm near the gauge retains1,188 bytes but gives717 differences.
+These controls do not resolve the integer reader's pointer allocation; avoid
+repeating them. Results: `.analysis/secondary-global-int-layout-controls-20261202g.log`.

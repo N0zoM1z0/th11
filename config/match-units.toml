@@ -20589,3 +20589,20 @@ linkages = [
   { offset = 220, type = "DIR32", local = true, target = 0x417a0f },
   { offset = 224, type = "DIR32", local = true, target = 0x417a5b },
 ]
+
+[units.secondary-player-animation-pairs-pause]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerAnimationPause.cpp"
+inputs = []
+support_sources = ["probes/secondary-player-animation-pause-context.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerAnimationPause"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPlayerAnimationPauseProbe@0"
+functions = ["MarkSecondaryDialoguePlayerClear"]
+symbol = "?MarkSecondaryDialoguePlayerClear@@YAXXZ"
+target_address = 0x0041A0F0
+size = 287
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 12, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+]

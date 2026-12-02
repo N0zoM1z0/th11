@@ -4203,3 +4203,15 @@ data. Their physical script-variable view fills state124..153 with four integers
 and eight floats; the remote float path exposes only its first four floats.
 Local grouping and typed master counter/actor fields do not change the integer
 reader's tail merge. [Cold/strict proofs and controls](SECONDARY_GLOBALS.md#exact-destination-methods).
+
+
+## Dialogue clear marks pause player animations (2026-12-02)
+
+The existing `MarkSecondaryDialoguePlayerClear` declaration denotes41A0F0,
+now complete linked exact over287 bytes/all2 fields. Native opcode21 calls it
+at41EB1C immediately after the preparation call41F2B0. It sets player flags8,
+signals event3 to both IDs in eight E4-byte emitter records and their bound
+children when marker018 is null, then clears8BC8. The renderer and player are
+captured once; missing IDs are not cleared. Its eleven internal alignment bytes
+belong to the complete98-instruction owner. The existing event2/flags-clear
+reset42F580 is a separate286-byte owner. [Full cold/strict evidence and role](SECONDARY_PLAYER_ANIMATION_RESET.md#exact-dialogue-side-animation-pause-2026-12-02).
