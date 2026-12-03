@@ -18,8 +18,11 @@ Exact (2026-11-28), all from the shared manager template:
 | 0x42BF10 | `DeletePauseSession` | No direct caller |
 | 0x42C610 | `PauseSessionDrawCallback` | Forwards to `DrawPauseSession` at 0x42C150 |
 
-0x42BEF0 is the compiler's scalar deleting destructor for this class
-(dtor, delete, return this; no caller).
+The compiler-generated scalar deleting destructor at `42BEF0` is also
+exact. It takes the session in ESI, calls the destructor and `operator
+delete`, and returns the released address. No incoming reference is known.
+The existing pause-session `/GL` context emits the complete 19-byte entry:
+`.analysis/pause-session-deleting-dtor-strict-cold-20261204.log`.
 
 The constructor needs `AnimationVmId` to be default-constructible without
 writing anything: the native constructor stores nothing at `root`/`backdrop`

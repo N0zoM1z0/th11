@@ -649,6 +649,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042BD90,authored_game,SecondaryGameplay,authored,high,game-pause-chains-eb0-2026-11-28-origin
 0x0042BDC0,authored_game,PauseMenu,authored,high,pause-session-destructor-2026-11-28-origin
 0x0042BEA0,authored_game,PauseMenu,authored,high,create-pause-session-2026-11-28-origin
+0x0042BEF0,unknown,PauseSession,indeterminate,unknown,pause-session-deleting-destructor-20261204
 0x0042BF10,authored_game,PauseMenu,authored,high,delete-pause-session-2026-11-28-origin
 0x0042BF30,authored_game,PauseSession,authored,high,pause-session-update-20261204
 0x0042BFE0,unknown,PauseSession,indeterminate,unknown,pause-session-name-draw-20261204

@@ -13532,6 +13532,23 @@ linkages = [
   { offset = 55, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
 
+[units.pause-session-scalar-deleting-destructor]
+artifact_kind = "linked-pe"
+source = "src/PauseSession.cpp"
+inputs = []
+support_sources = ["probes/pause-session-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageTimer.cpp", "src/TitleMenuRecord.cpp"]
+output_dir = "build/match-linked/PauseSession"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "PauseSessionProbe@16"
+functions = ["PauseContinueMenuView::ScalarDeletingDestructor"]
+symbol = "??_GPauseContinueMenuView@@QAEPAXI@Z"
+target_address = 0x0042BEF0
+size = 19
+linkages = [
+  { offset = 3, type = "REL32", symbol = "??1PauseContinueMenuView@@QAE@XZ", target = 0x0042BDC0 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
 [units.delete-pause-session]
 artifact_kind = "linked-pe"
 source = "src/PauseSession.cpp"

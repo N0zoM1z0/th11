@@ -943,6 +943,7 @@ PauseContinueMenuView::PauseContinueMenuView
 InitializePauseSession
 PauseContinueMenuView::~PauseContinueMenuView
 CreatePauseSession
+PauseContinueMenuView::ScalarDeletingDestructor
 DeletePauseSession
 PauseSessionDrawCallback
 PauseContinueMenuView::Update
