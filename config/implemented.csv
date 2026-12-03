@@ -948,6 +948,9 @@ UpdateFront
 DrawFront
 FrontUpdateCallback
 FrontDrawCallback
+PauseFrontAsciiChains
+SetFrontRuntimeMode
+ReadFrontRuntimeOption4
 ~FrontInf
 DeleteFront
 CreateFront

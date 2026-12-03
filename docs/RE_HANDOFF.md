@@ -5,6 +5,10 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+The standalone front helpers at `428FC0`, `428FE0`, and `428FF0` are exact:
+ASCII chain suspension, runtime mode store, and option-bit read. All three
+passed one cold context. [Review](FRONT.md#exact-standalone-runtime-helpers).
+
 Replay playback construction `435EF0` (198 bytes) and deletion `435FC0`
 (18 bytes) are exact with the replay-save page in the linked contexts.
 [Review and replay](REPLAY_RECORD_LIFECYCLE.md#factories).

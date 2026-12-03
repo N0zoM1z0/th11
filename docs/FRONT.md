@@ -44,6 +44,17 @@ floating-point data (70.0 and 100.0), rather than identifying an interior code
 entry. Ghidra missed the draw adapter as a function, so its full ten-byte row
 was added independently of the auto-inventory.
 
+## Exact standalone runtime helpers
+
+Three separately bounded entries following the front callbacks match in one
+cold context: `PauseFrontAsciiChains` (`428FC0`, 32 bytes),
+`SetFrontRuntimeMode` (`428FE0`, seven bytes), and `ReadFrontRuntimeOption4`
+(`428FF0`, 13 bytes). They set flag 2 on the three ASCII chains, store the
+runtime mode at `+558h`, and extract bit 4 of the input options at `+200h`.
+The two runtime helpers use EAX for the receiver; the setter takes the mode
+in ECX. No incoming references are known. Cold replay:
+`.analysis/front-runtime-helpers-strict-cold-20261204.log`.
+
 ## Owner cleanup and creation
 
 `FrontLifetime.cpp` uses actual `StageEmbeddedVm` and `ThreadInfView` members.

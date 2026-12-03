@@ -578,6 +578,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00428F30,unknown,Front,indeterminate,unknown,front-runtime-20261130-origin
 0x00428FA0,unknown,Front,indeterminate,unknown,front-runtime-20261130-origin
 0x00428FB0,unknown,Front,indeterminate,unknown,front-runtime-20261130-origin
+0x00428FC0,unknown,Front,indeterminate,unknown,front-runtime-helper-owners-20261204
+0x00428FE0,unknown,Front,indeterminate,unknown,front-runtime-helper-owners-20261204
+0x00428FF0,unknown,Front,indeterminate,unknown,front-runtime-helper-owners-20261204
 0x00429030,unknown,Runtime,indeterminate,unknown,runtime-update-20261130-origin
 0x004290E0,unknown,MainRuntime,indeterminate,unknown,runtime-frame-draw-20261130-origin
 0x00429220,unknown,MainRuntime,indeterminate,unknown,runtime-render-targets-20261130-origin
