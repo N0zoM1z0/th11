@@ -57,8 +57,9 @@ __forceinline void PrintReplaySaveRow(const float *position, int number, const c
         g_ReplayDifficultyNames[header->difficulty], stage, static_cast<double>(header->slowRate));
 }
 
-__forceinline void DrawReplaySaveKeyboard(const SecondaryDebugSelectionView &keyboard, float *position)
+__forceinline void DrawReplaySaveKeyboard(const SecondaryDebugSelectionView &keyboard)
 {
+    float position[3];
     AsciiManagerObject *ascii = g_AsciiManager;
     position[0] = 212.0f;
     position[1] = 360.0f;
@@ -133,27 +134,27 @@ int __stdcall DrawMenuPage0F(MenuControllerView *self)
         const tm *local = _localtime64(&header->timestamp);
         PrintReplaySaveRow(position, ++row, "        ", header, local, g_MenuReplayStageAbbreviations[8]);
 
-        if (self->page.time.current < 10)
+        if (self->page.time.current >= 10)
         {
-            g_AsciiManager->color = 0xffffffffu;
-            goto finish;
+            float namePosition[3];
+            AsciiManagerObject *ascii = g_AsciiManager;
+            ascii->color = 0xffffffffu;
+            namePosition[0] = 112.0f;
+            namePosition[1] = 240.0f;
+            namePosition[2] = 0.0f;
+            AsciiManagerPrint(ReplaySaveText(ascii), namePosition, "%s", save.name);
+
+            int cursor = save.cursor;
+            namePosition[0] = static_cast<float>(cursor * 9 + 112.0);
+            if (cursor == 8) namePosition[0] = static_cast<float>(namePosition[0] - 9.0);
+            ascii = g_AsciiManager;
+            ascii->color = 0xffffff00u;
+            AsciiManagerPrint(ReplaySaveText(ascii), namePosition, "_");
+            DrawReplaySaveKeyboard(title.replaySelection);
+            break;
         }
-
-        AsciiManagerObject *ascii = g_AsciiManager;
-        ascii->color = 0xffffffffu;
-        position[0] = 112.0f;
-        position[1] = 240.0f;
-        position[2] = 0.0f;
-        AsciiManagerPrint(ReplaySaveText(ascii), position, "%s", save.name);
-
-        int cursor = save.cursor;
-        position[0] = static_cast<float>(cursor * 9 + 112.0);
-        if (cursor == 8) position[0] = static_cast<float>(position[0] - 9.0);
-        ascii = g_AsciiManager;
-        ascii->color = 0xffffff00u;
-        AsciiManagerPrint(ReplaySaveText(ascii), position, "_");
-        DrawReplaySaveKeyboard(title.replaySelection, position);
-        break;
+        g_AsciiManager->color = 0xffffffffu;
+        goto finish;
     }
     default:
         return 1;

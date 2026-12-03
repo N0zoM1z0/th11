@@ -358,15 +358,23 @@ interpolates the selected row toward y=240 for ten frames, then draws the name,
 cursor, and keyboard. The replay row retains the promoted `double` slow rate.
 Both draw modes restore white text and clear the ASCII draw flag.
 
-The cold `draw-menu-page0f` candidate keeps the stack receiver, `10h` frame,
-eight calls and all 50 address fields. Giving the interpolation-only path its
-own color reset restores two missing manager loads. The candidate is 951 bytes
-with 671 diagnostic differences; the keyboard's reset stores and branch
-placement still differ. Review and compare:
-`.analysis/menu-page0f-draw-owner-20261204.txt` and
-`.analysis/menu-page0f-draw-final-20261204-full-replay-20261201.json`.
-All seven exact units affected by the dispatcher declaration change passed:
-`.analysis/menu-page0f-draw-affected-cold-20261204.log`.
+The cold `draw-menu-page0f` candidate is now 963 of 964 bytes. All eight
+calls and 50 independently reviewed field identities remain present; full
+field replay leaves 114 differing positions, down from 671. Open the editor
+on `current >= 10`, retaining separate position lifetimes for the preview
+row, name/cursor, and keyboard. This puts the preview-only branch after the
+active editor and recovers the position-address reload at the name draw.
+VC9 reuses the same stack slots for the three positions.
+
+The remaining gaps are the ECX/EAX choice for the keyboard column, final
+color stores and their join paths, and the slot-loop setup. Native writes
+white twice at the end of the keyboard block, at `440795` and `44079B`, using
+the same manager pointer; the candidate merges the second store into the
+slot-list exit. Forcing the manager pointer through a shared exit instead
+removed a target field. Keep the separate natural position lifetimes.
+Review: `.analysis/menu-page0f-active-editor-span-20261204.txt`. Cold comparison:
+`.analysis/menu-page0f-draw-position-lifetimes-full-20261204.log`. The source
+is not linked by an existing exact unit.
 
 ## Complete 670-byte replay records menu draw (2026-11-12)
 
