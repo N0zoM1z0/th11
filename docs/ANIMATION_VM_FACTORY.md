@@ -74,7 +74,13 @@ mirroring, resets the main timer and seven tween durations, installs the
 new instruction pointer, and runs one interpreter step. It keeps other VM
 storage rather than calling the full reset.
 
-The complete extent is 289 bytes. The current VC9 candidate has 280 bytes
+Its caller `ChangeSecondaryAnimationScript` (`456770`) now targets this
+in-place operation rather than the binder at `44ADA0`. Copying the typed
+`AnimationVmId` from the observed slot restores ECX for the ID passed to
+lookup. The complete 36-byte caller and its three fields match in
+`.analysis/secondary-animation-script-switch-strict-cold-20261204.log`.
+
+The switch's complete extent is 289 bytes. The current VC9 candidate has 280 bytes
 and all four reviewed address fields, but lacks the native aligned frame
 and uses different register and store scheduling. The flip constant is the
 same double −1.0 at `4982A0`. Rounded scale snapshots, an external constant,

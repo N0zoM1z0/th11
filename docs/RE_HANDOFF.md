@@ -5,6 +5,15 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+Both secondary player deletion entries `430250`/`430270` and both player
+script override entries `430DE0`/`430E20` are exact. The in-place VM script
+switch `44AE60` has complete source (280/289 bytes, all four fields). Its
+caller `456770` matches all 36 bytes with the corrected target. All seven
+affected exact units passed in six cold contexts:
+`.analysis/secondary-animation-script-switch-affected-cold-20261204.log`.
+[Deletion](SECONDARY_PLAYER_INITIALIZATION.md#exact-controller-deletion-entries) ·
+[Script switch](ANIMATION_VM_FACTORY.md#in-place-script-switch).
+
 The pause slow-rate reader `42BA50`, game-over close `42E650`, and pause
 session scalar deleting entry `42BEF0` are exact. Eight nearby time, ASCII
 and player movement helpers also match. The pause update dispatcher `42BF30`
