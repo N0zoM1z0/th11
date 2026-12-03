@@ -876,9 +876,13 @@ LaserInfiniteInf::Unknown10
 AddSecondaryPlayerValue
 MarkSecondaryHostEffects
 LaserDataInf::LaserDataInf
+LaserInf::Append
+LaserInf::Remove
+LaserInf::LaserInf
 InitializeLaserManager
 LaserInf::~LaserInf
 CreateLaserManager
+LaserInf::ScalarDeletingDestructor
 LaserInf::Update
 LaserInf::Draw
 LaserManagerUpdateCallback

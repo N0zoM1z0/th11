@@ -101,6 +101,16 @@ Replay: `.analysis/claude-laser/replay-5.log`.
 
 ## Manager
 
+Four standalone manager entries match in the existing `LaserManager` build.
+`Append` (`4248C0`, 25 bytes) uses EAX for the manager and ECX for the laser;
+`Remove` (`4248E0`, 48 bytes) uses the opposite assignments. The constructor
+at `424940` (45 bytes) uses EDI and binds head construction, `memset`, and
+singleton publication. The compiler-emitted scalar deleting destructor at
+`424BD0` (21 bytes) calls the real destructor and `operator delete`, returning
+the released address. All four have separate native extents and no observed
+incoming references. Cold replay:
+`.analysis/laser-manager-standalone-strict-cold-20261204.log`.
+
 `g_SecondaryClearManager` (0x4A8E94) is the laser manager, a 0x47C-byte
 object. Its embedded `LaserDataInf` at +0x10 is the list head, so the first
 laser is at +0x18 (`head.next`). Further fields: +0x450 tail, +0x454 count
