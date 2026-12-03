@@ -640,6 +640,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042B7F0,unknown,Input,indeterminate,unknown,runtime-input-20261130-origin
 0x0042B8D0,unknown,RuntimeUpdate,indeterminate,unknown,runtime-scene-trace-20261204
 0x0042B8E0,unknown,MainRuntime,indeterminate,unknown,runtime-music-fade-20261130-origin
+0x0042B9F0,unknown,MainRuntime,indeterminate,unknown,runtime-defaults-20261204
 0x0042BA20,unknown,PauseMenu,indeterminate,unknown,pause-continue-menu-origin-2026-11-06
 0x0042BA80,unknown,PauseMenu,indeterminate,unknown,pause-record-insertion-origin-2026-11-11
 0x0042BBF0,authored_game,PauseMenu,authored,high,pause-session-constructor-2026-11-28-origin

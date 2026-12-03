@@ -31,6 +31,11 @@ Useful failed attempts:
   leaving mode 1 as a call and producing 176 bytes. It also uses memory
   decrements, unlike the target's load/decrement/store sequence.
 
+Passing the mode field separately or using it as an inline helper's receiver
+also leaves the 228-byte body unchanged. Hoisting the buffer-table read and
+inverting the countdown branch do not change scheduling. See
+`.analysis/runtime-music-fade-mode-pointer-20261204.log`.
+
 Direct Ghidra review confirms a contiguous 0x42B8E0..0x42B9DE body, both
 returns, the final tail call, no jump table or foreign interior reference,
 and one INT3 byte before the next entry. The raw apparent pointer at 0x43C33B

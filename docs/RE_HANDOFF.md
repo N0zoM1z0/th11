@@ -5,6 +5,10 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+The runtime defaults reset at `42B9F0` is exact (41 bytes and five fields).
+Separate flag assignments recover the native combined load/OR/store.
+[Review](RUNTIME_APPLICATION.md#standalone-runtime-defaults-reset).
+
 The runtime helper block now includes exact texture lookup `42B650`,
 stage-selection restore `42B660`, cross product `42B680`, critical-section
 exit/acquire `42B700`/`42B730`, six input-option reads, the windowed flag

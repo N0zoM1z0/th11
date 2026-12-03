@@ -14014,6 +14014,26 @@ target_address = 0x0042B8D0
 size = 1
 relocations = []
 
+[units.reset-runtime-defaults]
+artifact_kind = "linked-pe"
+source = "src/RuntimeDefaults.cpp"
+inputs = []
+support_sources = ["probes/runtime-defaults-context.cpp"]
+output_dir = "build/match-linked/RuntimeDefaults"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeDefaultsProbe"
+functions = ["ResetRuntimeDefaults"]
+symbol = "?ResetRuntimeDefaults@@YAPAUMainRuntimeView@@XZ"
+target_address = 0x0042B9F0
+size = 41
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280 },
+  { offset = 13, type = "REL32", symbol = "_memset", target = 0x46a720 },
+  { offset = 18, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x590 },
+  { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x590 },
+  { offset = 36, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280 },
+]
+
 [units.advance-runtime-music-fade]
 frontier = true # 228 vs 255: state addressing and cached zero register differ
 artifact_kind = "linked-pe"

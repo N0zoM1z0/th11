@@ -79,6 +79,15 @@ attempts, clears flags0x180 and starts another session. Other statuses write
 configuration, end the timer period, flush the log, delete all twelve critical
 sections, restore power-saving settings/IME and release the process token.
 
+## Standalone runtime defaults reset
+
+`ResetRuntimeDefaults` (`42B9F0`, 41 bytes) clears the `9C4h`-byte prefix
+at the runtime root, enables flags `40h`, `200h`, and `4000h`, and returns
+the root. Writing the three flags separately lets VC9 combine them into
+one load, register OR, and store. A single compound OR instead emits a
+36-byte body with a memory OR. The complete function and all five fields
+passed `.analysis/runtime-defaults-strict-cold-20261204.log`.
+
 ## Exact startup dialog callback
 
 `RuntimeStartupDialog` at `0x447910..0x447AAF` handles dialog 203. WinMain
