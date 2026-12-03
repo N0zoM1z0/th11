@@ -5829,7 +5829,6 @@ linkages = [
 ]
 
 [units.reset-secondary-player-controller-state]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryPlayerAnimationReset.cpp"
 inputs = []

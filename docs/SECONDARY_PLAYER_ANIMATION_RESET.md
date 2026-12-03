@@ -26,15 +26,15 @@ emitters. The pattern timer initializes its zero fields only if needed;
 its final values are −1.0, −1, and −2. Expressing that directly removes
 stores introduced by calling `SetFrame` and overwriting its results.
 
-The current linked build has all 304 bytes and ten reviewed fields. With
-real emitter dependencies and a typed focused ID, it differs only in how
-VC9 schedules the HUD load, ID clear, and life arguments at `42FFC4`:
-17 bytes after replay. The complete animation-pair reset at `42F580`
-remains independently exact, and all seven exact consumers passed the six
-cold contexts after the timer and focused-ID changes. Evidence:
-`.analysis/player-state-reset-maintained-fields-20261204.log`,
-`.analysis/player-state-reset-tail-order-20261204.log`, and the final replay
-in `.analysis/ending-clock-and-reset-cold-20261204.log`.
+The parent is exact in `reset-secondary-player-controller-state`: all 304
+bytes and ten address fields match, including all four calls. The last gap
+was the HUD sequence at `42FFC4`. Qualifying the focused-ID clear and the
+fragment read preserves the native order: HUD load, ID clear, fragments,
+then lives. The independent animation-pair reset at `42F580` is unchanged.
+
+All eight affected units passed in seven cold contexts. Evidence:
+`.analysis/secondary-player-state-reset-exact-strict-20261204.json` and
+`.analysis/secondary-player-state-reset-ordered-affected-cold-20261204.log`.
 
 Local evidence: `.analysis/pause-next-big-20261111-review.txt`,
 `.analysis/secondary-player-pairs-shifted-compare.json`, and

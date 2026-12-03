@@ -106,10 +106,10 @@ void __cdecl ResetSecondaryPlayerControllerState()
         reinterpret_cast<unsigned char *>(owner) + 0x756c);
     ReleaseSecondaryAnimation(animationId);
     SecondaryActorHudView *hud = g_SecondaryActorHud;
-    animationId = AnimationVmId(0);
-    const int fragments = g_SecondaryLifeFragments;
-    const int lives = g_SecondaryPlayerLives;
-    UpdateSecondaryLivesDisplay(hud, lives, fragments);
+    // Clear the focused ID before sampling fragments for the HUD refresh.
+    static_cast<volatile unsigned int &>(animationId.value) = 0;
+    UpdateSecondaryLivesDisplay(hud, g_SecondaryPlayerLives,
+        static_cast<const volatile int &>(g_SecondaryLifeFragments));
     ResetSecondaryPlayerAnimationPairs(owner);
     ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(owner));
 }
