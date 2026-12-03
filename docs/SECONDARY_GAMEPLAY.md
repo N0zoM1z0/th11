@@ -12,6 +12,14 @@ LTCG ownership, native product closure and runtime behavior remain separate.
 | SecondaryGameplayUpdateCallback | 420840/7 | Normal callback has7-byte shape | Source; no leaf acceptance unit |
 | LoadSecondaryDebugScript entry | 40D4F0/10 | Prototype only | Reviewed boundary; source still open |
 
+## Standalone previous-variant restore
+
+`RestoreRuntimeStageSelection` (`42B660`, 24 bytes) copies the previous
+menu variant into the active variant, then selects the corresponding
+64-byte entry in the runtime stage-selection table. This is the same table
+and publication cell used by the replay-selection page. No caller is known.
+All four fields match in `.analysis/runtime-late-helpers-strict-cold-20261204.log`.
+
 ## Reconnected primary/secondary stage handoff calls (2026-11-16)
 
 The 1,149-byte `UpdateSecondaryGameplay` owner at `0x00420390` now uses

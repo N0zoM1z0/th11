@@ -11553,6 +11553,53 @@ linkages = [
 ]
 
 # Native animation opcode 44 tangent wrapper; preserve its float stack ABI.
+[units.read-animation-file-texture]
+artifact_kind = "linked-pe"
+source = "src/AnimationFileTexture.cpp"
+inputs = []
+support_sources = ["probes/animation-file-texture-context.cpp"]
+output_dir = "build/match-linked/AnimationFileTexture"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnimationFileTextureProbe@8"
+functions = ["ReadAnimationFileTexture"]
+symbol = "?ReadAnimationFileTexture@@YGPAUIDirect3DTexture9@@PBUAnimationFileView@@H@Z"
+target_address = 0x0042B650
+size = 13
+linkages = []
+
+[units.restore-runtime-stage-selection]
+artifact_kind = "linked-pe"
+source = "src/RuntimeStageSelectionDefaults.cpp"
+inputs = []
+support_sources = ["probes/runtime-stage-selection-defaults-context.cpp"]
+output_dir = "build/match-linked/RuntimeStageSelectionDefaults"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RestoreRuntimeStageSelectionProbe"
+functions = ["RestoreRuntimeStageSelection"]
+symbol = "?RestoreRuntimeStageSelection@@YAXXZ"
+target_address = 0x0042B660
+size = 24
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MenuPreviousVariant@@3HA", target = 0x4a572c },
+  { offset = 6, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x4a5728 },
+  { offset = 14, type = "DIR32", symbol = "?g_RuntimeStageSelections@@3PAEA", target = 0x4a3828 },
+  { offset = 19, type = "DIR32", symbol = "?g_SecondaryGameplaySelectionEC8@@3PAUSecondaryGameplaySelectionView@@A", target = 0x4a8ec8 },
+]
+
+[units.cross-camera-vectors]
+artifact_kind = "linked-pe"
+source = "src/CameraVectorCross.cpp"
+inputs = []
+support_sources = ["probes/camera-vector-cross-context.cpp"]
+output_dir = "build/match-linked/CameraVectorCross"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CrossCameraVectorsProbe@12"
+functions = ["CrossCameraVectors"]
+symbol = "?CrossCameraVectors@@YGPAUCameraVector@@PAU1@PBU1@1@Z"
+target_address = 0x0042B680
+size = 75
+linkages = []
+
 [units.animation-unary-tangent]
 artifact_kind = "linked-pe"
 source = "src/AnimationUnaryTangent.cpp"

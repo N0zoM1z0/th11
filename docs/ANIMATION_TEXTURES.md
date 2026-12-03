@@ -13,6 +13,14 @@ ABI-correct SDK declarations take precedence.
 | CreateAnimationEmptyTexture | 0x004540A0..0x004540E2, 67 bytes | 67 | canonical linked-PE exact, 5 bindings |
 | CreateAnimationRenderTarget | 0x004540F0..0x00454134, 69 bytes | 69 | canonical linked-PE exact, 5 bindings |
 
+## Standalone texture lookup
+
+`ReadAnimationFileTexture` (`42B650`, 13 bytes) returns the texture pointer
+at the start of the indexed 20-byte entry in the animation file's `+120h`
+table. The file and index arrive in ECX and EAX. The entry has no known
+caller and matches all four instructions with no address fields.
+Cold replay: `.analysis/runtime-late-texture-strict-cold-20261204.log`.
+
 ## Format and creation behavior
 
 Independently reviewed target tables at0x00496548/0x00496560 map six indices to

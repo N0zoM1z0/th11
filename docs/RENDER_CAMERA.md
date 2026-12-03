@@ -147,6 +147,16 @@ Canonical families are `build/match-linked/Camera` and
 `build/match-linked/RenderBatch`; the perspective owner uses
 `build/match-linked/PerspectiveCamera`.
 
+## Standalone vector cross product
+
+`CrossCameraVectors` (`42B680`, 75 bytes) computes a cross product into a
+three-float temporary before writing the output, so either input may alias
+it. The native entry takes output in EAX, left in EDX, and right in ECX.
+Using the right operand first in the two Z multiplications preserves native
+x87 operand order. The only return and the full body match with no address
+fields. No incoming reference is known. Cold comparison:
+`.analysis/runtime-late-helpers-strict-cold-20261204.log`.
+
 ## Complete runtime camera startup
 
 InitializeRuntimeCameras at 0x42AAE0..0x42AE06 is complete linked exact:

@@ -5,6 +5,10 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+Three standalone helpers after surface release are exact: texture lookup
+`42B650`, stage-selection restore `42B660`, and vector cross product
+`42B680`. Each passed a scoped cold comparison.
+
 The standalone full-screen camera default setter at `42AE10` is exact:
 705 bytes and 62 fields. Unlike runtime camera startup, it never consults
 viewport configuration flags. [Review](RENDER_CAMERA.md#standalone-full-screen-camera-defaults).

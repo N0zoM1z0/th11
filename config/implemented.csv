@@ -861,6 +861,9 @@ AnimationRandomSignedRange
 AnimationRandomUnit
 AnimationRandomSignedUnit
 AnimationExecutionPolarPoint::Set
+ReadAnimationFileTexture
+RestoreRuntimeStageSelection
+CrossCameraVectors
 AnimationUnaryMathC
 LaserDataInf::Unknown00
 LaserDataInf::Initialize
