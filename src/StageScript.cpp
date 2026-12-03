@@ -10,12 +10,6 @@ static __forceinline StageScriptStateView &ScriptState(StageResourceView *self)
     return *reinterpret_cast<StageScriptStateView *>(self);
 }
 
-static inline CameraVector operator-(const CameraVector &left, const CameraVector &right)
-{
-    CameraVector result = { left.x - right.x, left.y - right.y, left.z - right.z };
-    return result;
-}
-
 // Byte view of StageFogView's packed D3DCOLOR (+0x18), read as fields of the
 // same object rather than through a separate byte pointer.
 struct StageFogColorView
@@ -36,6 +30,12 @@ static __forceinline void ScriptVector(CameraVector &output, const float *values
     output.x = values[0];
     output.y = values[1];
     output.z = values[2];
+}
+
+static inline CameraVector ReadScriptVector(const float *values)
+{
+    CameraVector result = { values[0], values[1], values[2] };
+    return result;
 }
 
 static __forceinline void ScriptTweenFrame(StageTimerView &timer, int frame)
@@ -80,7 +80,8 @@ static __forceinline float OscillatorSine(float time, double inversePeriod)
 int __stdcall ExecuteStageScript(StageResourceView *self)
 {
     StageScriptStateView &state = ScriptState(self);
-    CameraVector bezierA, bezierB;
+    CameraVector bezierB;
+    StageFogView fog;
     for (;;)
     {
         int currentFrame = state.scriptTime.current;
@@ -102,7 +103,11 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
         {
             self->camera.updateOffset = self->camera.view.position;
             ScriptVector(self->camera.view.position, values);
-            self->camera.updateOffset = self->camera.view.position - self->camera.updateOffset;
+            const CameraVector &position = self->camera.view.position;
+            const CameraVector &previous = self->camera.updateOffset;
+            const CameraVector delta = { position.x - previous.x,
+                position.y - previous.y, position.z - previous.z };
+            self->camera.updateOffset = delta;
             break;
         }
         case 3:
@@ -149,7 +154,6 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
         }
         case 9:
         {
-            StageFogView fog;
             fog.start = values[3];
             fog.end = values[4];
             const unsigned char *color = reinterpret_cast<const unsigned char *>(&words[2]);
@@ -167,12 +171,12 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
         }
         case 10:
         {
-            ScriptVector(bezierA, values + 2);
+            const CameraVector control1 = ReadScriptVector(values + 2);
             ScriptVector(bezierB, values + 5);
             CameraVector control2 = { values[8], values[9], values[10] };
             state.positionTween.duration = words[0];
             state.positionTween.initial = self->camera.view.position;
-            state.positionTween.control1 = bezierA;
+            state.positionTween.control1 = control1;
             state.positionTween.target = bezierB;
             state.positionTween.mode = 8;
             state.positionTween.control2 = control2;
@@ -181,12 +185,12 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
         }
         case 11:
         {
-            ScriptVector(bezierA, values + 2);
+            const CameraVector control1 = { values[2], values[3], values[4] };
             ScriptVector(bezierB, values + 5);
             CameraVector control2 = { values[8], values[9], values[10] };
             state.targetTween.duration = words[0];
             state.targetTween.initial = self->camera.view.targetOffset;
-            state.targetTween.control1 = bezierA;
+            state.targetTween.control1 = control1;
             state.targetTween.target = bezierB;
             state.targetTween.mode = 8;
             state.targetTween.control2 = control2;
@@ -267,7 +271,6 @@ ApplyTweens:
         self->camera.view.position = StepStageVectorTween(&state.positionTween);
     if (state.fogTween.duration)
     {
-        StageFogView fog;
         StageFogView *result = StepStageFogTweenInto(&state.fogTween, &fog);
         CameraFog(self) = *result;
     }

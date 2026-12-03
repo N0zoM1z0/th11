@@ -6,7 +6,7 @@ section and reconciled its full extent, instruction flow, callers and tables.
 
 | Function | Full target owner | Source contribution | State |
 | --- | ---: | ---: | --- |
-| ExecuteStageScript,0x00404470 | 2,736 bytes through0x00404F1F | 2,724 bytes | Non-exact; 603/662 aligned; frame 0x90 vs 0x98 (see below) |
+| `ExecuteStageScript` (`0x00404470`) | 2,736 bytes through `0x00404F1F` | 2,736 bytes | Nonexact; 1,026 diagnostic differences |
 | SeekStageScriptMarker,0x00404F20 | 113 bytes through0x00404F90 | 113 bytes | Exact normal-COFF, 2 relocations |
 | BeginSecondaryStageTransition,0x00405130 | 159 bytes through0x004051CE | 159 bytes | Exact normal-COFF, 6 relocations |
 | BeginPrimaryStageTransition,0x004051D0 | 103 bytes through0x00405236 | 103 bytes | Exact normal-COFF, 3 relocations |
@@ -62,9 +62,16 @@ load/store in native but load-first in ours, as if native did not know that the
 returned pointer is the temporary. (3) Case 17 reloads the cursor after the
 phase stores; without the old barrier ours reloads it right after the call.
 
-## Stack-slot comparison of the split Bézier results
+## Current stack-slot comparison
 
-The 2,736-byte scratch candidate lines up the postpass and all seven
+Separate first-control temporaries, a named component delta and one shared
+fog scratch restore the native `0x98` frame and the complete 2,736-byte
+contribution, down from 1,483 to 1,026 diagnostic differences after replaying
+all 78 fields. Strict comparison rejects the shifted fields and the fog
+adapter. Eight exact StageTween units and both wide consumers passed cold
+replay. Evidence: `.analysis/stage-script-local-scratch-{diagnostic,affected,wide}-20261205.log`.
+
+The scratch candidate lines up the postpass and all seven
 oscillator targets, but it spends 12 instruction bytes on the wrong vector.
 Its opcode-2 delta starts at `esp+0x7c`, so four accesses to Y/Z need long
 displacements. Native places the delta at `esp+0x4c` and spends those bytes
@@ -78,11 +85,12 @@ is therefore not a replacement for the matched-extent candidate. See the
 native/candidate slot maps in `.analysis/stage-script-slot-map-20261205.txt`
 and `.analysis/stage-script-split-slot-map-20261205.txt`.
 
-A constructed `StepStageVectorTween` result already removed eight-byte return
-alignment and recovered the interleaved component copies in another interpreter
-context. [That control](KNOWLEDGE_BASE.md#tween-result-types-account-for-the-remaining-frame-alignment-2026-11-26)
-is the next test here; it must also preserve the existing exact tween body
-before it can replace the shared return declaration.
+The [constructed vector result](KNOWLEDGE_BASE.md#tween-result-types-account-for-the-remaining-frame-alignment-2026-11-26)
+and separate Bezier locals reduce this owner's remaining gap to 50 bytes in an
+isolated link. A constructed fog result lets it call the actual
+`StepStageFogTween` directly and leaves 59 differences. The control alters the
+linked tween implementations; retain the shared declarations until their exact
+contexts are checked. See `.analysis/stage-script-constructed-result-20261205.log`.
 
 ## Adjacent exact marker-seek helper
 
