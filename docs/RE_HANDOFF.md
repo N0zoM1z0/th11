@@ -67,10 +67,10 @@ private position/receiver registers and both full extents.
   serialization-loop reload scheduling is the first gap. Its 795-byte LZSS
   compressor now differs at 169 positions rather than 404 after all 27
   fields replay. [Replay notes](REPLAY_WRITING.md)
-- Replay-save drawing (`440520`) is 963/964 bytes with all 50 fields and
-  114 differences, down from 671. Separate preview, name and keyboard
-  positions recover the active editor block. The color exits and slot setup
-  are still open. [Menu notes](MENU_CONTROLLER.md#complete-replay-save-page-draw)
+- Replay-save drawing (`440520`) now has the complete 964-byte extent and all
+  50 fields. Only three operand bytes remain: the keyboard column uses EAX
+  instead of ECX. The color exits and slot setup match.
+  [Menu notes](MENU_CONTROLLER.md#complete-replay-save-page-draw)
 - `WinMain` is still non-exact. The recovered startup input and chain
   teardown leaves are individually exact; connecting them to the real
   application link is separate work. [Application notes](RUNTIME_APPLICATION.md)

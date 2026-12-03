@@ -358,23 +358,23 @@ interpolates the selected row toward y=240 for ten frames, then draws the name,
 cursor, and keyboard. The replay row retains the promoted `double` slow rate.
 Both draw modes restore white text and clear the ASCII draw flag.
 
-The cold `draw-menu-page0f` candidate is now 963 of 964 bytes. All eight
-calls and 50 independently reviewed field identities remain present; full
-field replay leaves 114 differing positions, down from 671. Open the editor
-on `current >= 10`, retaining separate position lifetimes for the preview
-row, name/cursor, and keyboard. This puts the preview-only branch after the
-active editor and recovers the position-address reload at the name draw.
-VC9 reuses the same stack slots for the three positions.
+The cold `draw-menu-page0f` candidate now has the complete 964-byte extent.
+All eight calls and 50 fields match their native identities; strict replay
+leaves three operand bytes at `440753`, `440755`, and `44075A`. The original
+uses ECX for the keyboard column after unsigned division by 13; VC9 picks
+EAX. Equivalent division expressions, signed/unsigned 32-bit column locals,
+and compiling the adjacent menu owners in the same TU retained this gap.
 
-The remaining gaps are the ECX/EAX choice for the keyboard column, final
-color stores and their join paths, and the slot-loop setup. Native writes
-white twice at the end of the keyboard block, at `440795` and `44079B`, using
-the same manager pointer; the candidate merges the second store into the
-slot-list exit. Forcing the manager pointer through a shared exit instead
-removed a target field. Keep the separate natural position lifetimes.
-Review: `.analysis/menu-page0f-active-editor-span-20261204.txt`. Cold comparison:
-`.analysis/menu-page0f-draw-position-lifetimes-full-20261204.log`. The source
-is not linked by an existing exact unit.
+Keep separate positions for the preview row, name/cursor, and keyboard. The
+name editor's `current >= 10` guard and one shared color reset after that
+guard recover both state-3 exits, including the active keyboard's two writes
+of white at `440795` and `44079B`. Starting the slot counter before Y setup and
+selecting the slot pointer before Z setup restores the slot loop entry. These
+changes reduce the complete difference count from 671 to 114 to 3.
+
+Review: `.analysis/menu-page0f-active-editor-span-20261204.txt`. Cold strict
+report: `.analysis/menu-page0f-three-strict-20261204.json`. This source is not
+linked by an existing exact unit.
 
 ## Complete 670-byte replay records menu draw (2026-11-12)
 

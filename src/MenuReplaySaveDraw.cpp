@@ -99,10 +99,11 @@ int __stdcall DrawMenuPage0F(MenuControllerView *self)
         position[0] = 58.0f;
         AsciiManagerObject *ascii = g_AsciiManager;
         ascii->unknown18494 = 1;
+        int row = 0;
         position[1] = 80.0f;
-        position[2] = 0.0f;
         TitleMenuRecordView *const *slot = title.records;
-        for (int row = 0; row < 25; ++slot)
+        position[2] = 0.0f;
+        for (; row < 25; ++slot)
         {
             ascii = g_AsciiManager;
             ascii->color = ReplaySaveRowColor(self->page.selection.current == row);
@@ -151,7 +152,6 @@ int __stdcall DrawMenuPage0F(MenuControllerView *self)
             ascii->color = 0xffffff00u;
             AsciiManagerPrint(ReplaySaveText(ascii), namePosition, "_");
             DrawReplaySaveKeyboard(title.replaySelection);
-            break;
         }
         g_AsciiManager->color = 0xffffffffu;
         goto finish;
