@@ -46,6 +46,15 @@ gap; the abbreviated link was not the cause. See
 `.analysis/cull-stage-z-lifetimes-20261204.log` and
 `.analysis/cull-stage-after-layer-strict-20261205.json`.
 
+Read-only VC9 traces of the baseline and the late-lower control show a
+separate load for the center-Z operand feeding the first corner's add at
+`Lower` exit, before x87 stack mapping. Moving lower Z later does not remove
+that load. Constructors for the first two corners enlarge the owner to 1,723
+bytes. Keep the direct stores and investigate why the center-Z operand is
+materialized separately. Each traced link matches its ordinary link across
+all 2,629 `.text` bytes. See `.analysis/cull-stage-corner-lowering-20261206.log`
+and `.analysis/cull-stage-corner-context-20261206.log`.
+
 ## DrawStageLayer: exact linked owner
 
 The dispatcher publishes the embedded perspective camera and applies it, then

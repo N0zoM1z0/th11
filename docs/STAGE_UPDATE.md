@@ -219,6 +219,12 @@ object. An initially terminated stream clears the flag without a VM call.
 Object count and table are reloaded while advancing the outer loop. Negative
 indices/strides and null payloads are not sanitized.
 
+Writing the traversal as guarded `do/while` or `for` loops leaves the linked
+helper at 148 bytes and does not recover the native eight-byte stack alignment.
+The older links with the full VM interpreter also lack that alignment in both
+functions. Those links cannot test whether an aligned interpreter would
+influence its caller. See `.analysis/update-stage-object-rotation-20261206.log`.
+
 ## Code generation and remaining work
 
 The anchor-only `update-stage` frontier builds `StageUpdate.cpp` as a primary
