@@ -19,8 +19,9 @@ c/d and the rounded scale/add chain are unchanged.
 Modes7/17 capture the previous initial vector before arithmetic, then publish
 initial/output components in the observed order. Completion has distinct target
 and initial returns. These natural changes recover the native EDI receiver,
-frame28, six returns and full673-byte size. Current complete source673 has352
-masked diagnostic differences, versus the former632/627. Equal size/registers
+frame28, six returns and full673-byte size. The current reader of the verified
+family receipt gives 673 bytes, four resolved fields and 360 complete-owner
+differences; the earlier context gave 352, versus the former632/627. Equal size/registers
 are not an exact claim. The output-buffer/returned-pointer contract is observed;
 nominal vector-return ABI and original member ownership remain open.
 
@@ -36,9 +37,16 @@ It emits4161/3261; independent review again confirms all64 direct-call target
 multiplicities, three callbacks and five returns. This is source/flow evidence,
 not an exact or runtime claim.
 
-The shared StageTween correction leaves complete vector883 at source785/824
-and fog737 at536/643. These remain open; an accurate arithmetic tree does not
-imply improvement in every whole-function byte diagnostic.
+That earlier shared StageTween correction left vector883 at source785/824
+and fog737 at536/643 in its then-current context. Both now have separate exact
+proofs documented in [STAGE_TWEEN](STAGE_TWEEN.md); those later contexts do not
+close the pair owner.
+
+The 2026-12-03 bounded pair controls keep the current source: an aggregate
+result snapshot gives 673 bytes/364 differences, a local timer setter gives
+669/510, and combining them gives 669/542. Current full comparison:
+`.analysis/secondary-pair-tween-current-20261203jb-full-replay-20261201.json`;
+controls: `.analysis/secondary-pair-tween-storage-controls-20261203jc.log`.
 
 ## Independently reviewed small owners
 

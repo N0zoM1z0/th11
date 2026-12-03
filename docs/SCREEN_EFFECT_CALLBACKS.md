@@ -83,6 +83,13 @@ and a named two-step finish value did not fix it; the latter also moved the
 terminal return. It receives no exact credit. Evidence and cold replay of the
 five exact functions: `.analysis/screen-effect-shake-cold-20261130.log`.
 
+The verified current family still gives 362 bytes, 14 resolved fields and 244
+complete-owner differences for mode 8; the one-byte insertion shifts the tail.
+An inline unsigned phase-boundary helper gives 363/256. Signed helper arguments
+and a mixed signed boundary retain 362/244. None was adopted. Current comparison:
+`.analysis/screen-effect-update8-current-20261203jd-full-replay-20261201.json`;
+bounded controls: `.analysis/screen-effect-update8-boundary-controls-20261203je.log`.
+
 ## Rectangle drawing callbacks
 
 All five draw callbacks are complete linked exact in the separate

@@ -1059,3 +1059,66 @@ and remains 1,574 bytes/40 fields/1,393 differences. RNG support remains
 `.analysis/laser-radius-sentinel-final-20261202hu-full-replay-20261201.json` and
 `laser-radius-sentinel-rng-support-final-20261202hu-full-replay-20261201.json`;
 cold/strict logs: `laser-radius-sentinel-final-20261202hu-{cold,strict}.log`.
+
+## Complete infinite rectangle clearing and splitting source (2026-12-03)
+
+Infinite-laser slot 6 at `427730..427BF9` now has complete natural source in
+`LaserInfiniteRectangleClearing.cpp`. The native owner contains 1,226 bytes,
+351 instructions, 38 local branches, ten direct call sites to eight targets,
+one virtual Initialize call and one RET16. Vtable cell `494AD4` selects it.
+There is no owned table or foreign interior entry; six following CC bytes are
+excluded. The actual return is the rectangle-hit count, despite Ghidra's void
+hypothesis. The receiver arrives in ECX and all four arguments are stacked.
+
+Protection checks infinite parameters flag 8. The function snapshots the original
+position, samples from distance 8 in 16-unit steps while the next endpoint is
+strictly below current length, and records ordered rectangle hits in a 256-byte
+bitmap. Ordered outside rejection retains unordered coordinates. Both optional
+drops and clear animations use the 32-unit viewport predicate; animation has
+its own second check even when drops are disabled. Sampling projects the point
+Z to zero, while fragment positions retain the original Z.
+
+The split differs from the line-laser method. If any leading sample is removed,
+current length becomes zero. Otherwise the initial retained run determines the
+new current length. Every later retained run becomes a line laser, including
+one-sample, 16-unit runs: there is no line variant's 24-unit fragment threshold.
+The infinite owner keeps its position, state and clearing flag. Each fragment
+starts with a freshly zeroed `0x1E4`-byte line request:
+
+| Request field | Native value |
+| --- | --- |
+| position | original position + doubled polar step * first sample index |
+| angle | original beam angle |
+| `unknown010`, `value014` | float-rounded run count * 16 |
+| `unknown018` | infinite length cap - float-rounded first index * 16 |
+| `value01c` | current beam width at owner `5C` |
+| speed | 8 |
+| sprite type/color | infinite parameters' two short fields |
+
+Manager capacity is 256 and its ID is raised to at least `10000h` after
+incrementing. The real line constructor, append and virtual initialization
+follow the existing allocation path. No extra fragment filter or allocation
+fallback is added.
+
+The maintained primary contribution is 1,212 bytes with all 26 fields resolved
+and 1,000 differing positions over the complete owner. A common return recovers
+the sole GS check and native `340h` local area; the early-return draft instead
+emits 1,252 bytes, 27 fields and 1,135 differences. A value-return initial sum
+and a correctly declared virtual slot-6 override leave those respective results
+unchanged. The source keeps the simpler physical view. Remaining gaps include
+register saves delayed past the protection test, EBP receiver/EDI hit count
+versus native EDI/stack hit count, vector slots, FPU ordering and the shared
+allocator's point/kind register swap. Resolve those specific lifetimes next.
+
+Direct full Ghidra review:
+`.analysis/laser-infinite-neighbor-review-20261203jf.txt` and
+`.analysis/laser-infinite-rectangle-full-code-20261203jh.txt`.
+Independent instruction/branch/field/return/vtable inventory:
+`.analysis/laser-infinite-rectangle-native-review-20261203jk.json`.
+Cold family: `.analysis/laser-infinite-rectangle-final-cold-20261203jm.log`.
+Full comparison:
+`.analysis/laser-infinite-rectangle-final-20261203jm-full-replay-20261201.json`;
+strict extent rejection: `.analysis/laser-infinite-rectangle-final-strict-20261203jm.log`.
+Only the new frontier consumes these new files, so no existing exact context
+needs replay. Bounded controls use the `laser-infinite-rectangle` prefixes
+`build-20261203ji`, `return-controls-20261203jl` and `virtual-controls-20261203jn`.

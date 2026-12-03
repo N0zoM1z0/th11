@@ -1,5 +1,16 @@
 # TH11 reconstruction handoff — 2026-12-03
 
+Infinite-laser slot-6 rectangle clearing/splitting `427730` now has complete
+source in `LaserInfiniteRectangleClearing.cpp`. Native: 1,226 bytes/26 fields;
+current: 1,212 bytes/all 26 resolved/1,000 differences. A common return recovers
+the single GS exit and native `340h` frame. Entry saves, EBP/EDI owner/hit
+allocation, vector slots and the drop point/kind convention remain. Unlike the
+line variant, leading removal sets length to zero, every later retained run
+becomes a line fragment, and state/clearing/origin stay unchanged. Cold full
+comparison and strict rejection use `laser-infinite-rectangle-final-20261203jm`.
+New source/header/probe select no existing exact consumers.
+[Full review, packet fields and next action](LASER.md#complete-infinite-rectangle-clearing-and-splitting-source-2026-12-03).
+
 The frame-rate display `419EA0` is newly exact over all 168 bytes/ten fields.
 Natural source retains the double `fps+0.05` formatting argument and the
 double-30/float-40 color thresholds. The new isolated source selects no prior

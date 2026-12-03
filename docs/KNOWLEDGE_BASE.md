@@ -4666,3 +4666,16 @@ and deletion. Registration receives its owner in EDI; the callback bridges ECX
 to the display's private EAX input. Explicit Ghidra span review recovers that
 registered entry despite its missing auto-analysis function.
 [Complete target review and exact proof](RUNTIME_PRESENT.md#complete-frame-rate-display-2026-12-03).
+
+## Infinite rectangle cuts produce line fragments (2026-12-03)
+
+TH11's 1,226-byte infinite-laser slot 6 at `427730` truncates its current length
+to zero when leading samples are hit; otherwise it retains the first unhit run.
+Every later retained run becomes a fresh line-laser request, even a single
+16-unit sample. The 24-unit line-split threshold does not apply. Its position,
+state and clearing flag stay unchanged. Fragment width comes from current width,
+and the line request's `18` word receives infinite length cap minus the first
+sample distance. Both animation and optional drops have separate viewport checks.
+The complete VC9 `/GL` source remains a 1,212-byte frontier with 26 resolved
+fields and 1,000 differences; a common return restores the single GS exit and
+native `340h` frame. [Full native review and cold comparison](LASER.md#complete-infinite-rectangle-clearing-and-splitting-source-2026-12-03).

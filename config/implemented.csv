@@ -1197,3 +1197,4 @@ DrawRuntimeFrameRate
 RegisterRuntimeFrameTiming
 CreateRuntimeFrameTiming
 RuntimeFrameTimingDrawCallback
+LaserInfiniteRectangleClearView::ClearRectangle
