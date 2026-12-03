@@ -9,6 +9,7 @@
 #include "MainRuntime.hpp"
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 AnimationVmView *__stdcall ClearMissingAnimationId(unsigned int *id);
 int __stdcall OffsetSecondaryTimer(StageTimerView *self, float amount);
@@ -168,8 +169,8 @@ __forceinline void Tick(StageTimerView *timer)
 }
 __forceinline void ZeroControls(StageVectorTween &tween)
 {
-    tween.control1 = g_AnimationExecutionZero;
-    tween.control2 = g_AnimationExecutionZero;
+    memcpy(&tween.control1, &g_AnimationExecutionZero, sizeof(tween.control1));
+    memcpy(&tween.control2, &g_AnimationExecutionZero, sizeof(tween.control2));
 }
 __forceinline void InlineUv(AnimationFloatPair *output, const CameraVector *point)
 {

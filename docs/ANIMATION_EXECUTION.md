@@ -14,7 +14,41 @@ reconstructed as natural C++ and its exactness is accepted. Helper implementatio
 may be changed only as dependencies of this locked function; that does not open
 a second function track.
 
-## Current status (2026-11-26)
+## Zero-vector copies (2026-12-06)
+
+Copying the 12-byte zero vector into each tween control with `memcpy`
+restores the separate X/Y/Z reads in opcodes 56 and 59. The cold
+`animation-execution-tween-context` candidate decodes all 415 address fields
+(was 409): 156 `DIR32` and 259 `REL32`, with four reads per zero-vector
+component. The 51 external `DIR32` references agree by global and offset or
+by literal bits and width; the 259 direct-call destinations agree by symbol
+and multiplicity. Field offsets still differ. The candidate owns 12,128 bytes
+versus the target's 12,056 and keeps the `0xE4` frame, so strict comparison
+rejects its extent. Keeping the copies in
+`ZeroControls` avoids another 32 bytes compared with placing them in the
+individual opcode bodies. Both 104-entry dispatch tables have 102 distinct
+destinations, with the same shared entries for `-1/1` and `0/64`.
+
+The child paths diverge at the translation copy at `44BC80`. Native opcodes
+88/91, 90/92, 96 and 97 share that block. Opcode 95 instead copies through the
+lookup's EAX result in its own body. The candidate keeps separate blocks for
+88/91, 90/92, 96 and 97. The seven paths from dispatch to loop reentry are in
+`.analysis/animation-execution-child-translation-flow-20261206.log`.
+The four factory contributions and `InsertAnimationRelatedNode` already
+match in this link. `ClearMissingAnimationId` is 15 bytes instead of 21:
+VC9 specializes the renderer argument to the lookup and removes the load
+into EDX. Test an independent renderer caller before changing the helper.
+See `.analysis/animation-execution-child-support-comparisons-20261206.log`.
+
+The draft native field list is
+`.analysis/animation-execution-native-field-contract-20261206.toml`. It records
+all 415 native offsets, including the dispatch base and 104 cells. All 27
+affected exact units passed cold replay in 24 contexts. Evidence:
+`.analysis/animation-execution-field-identities-20261206.log`,
+`.analysis/animation-execution-field-replay-20261206.log` and
+`.analysis/animation-execution-zero-copy-cold-and-consumers-20261206.log`.
+
+## Conditional-return checkpoint (2026-11-26)
 
 The update path now calls the same out-of-line quad-mode helper as opcode 98.
 Direct Ghidra review confirms both native calls (`0x44CCF9`, `0x44D9BB`) target
@@ -61,11 +95,9 @@ matching multiplicities. The complete field inventory is 409 versus native
 reads. All candidate fields are decoded. The complete interpreter remains
 non-exact.
 
-This source epoch is awaiting its affected exact-consumer replay before a
-source commit. The prior 74-unit checkpoint covers the earlier two-return
-reader. Current evidence and the running process are in
-[RE_HANDOFF](RE_HANDOFF.md); the compiler finding is in
-[KNOWLEDGE_BASE](KNOWLEDGE_BASE.md#a-conditional-return-preserves-both-opcode-97-readers-2026-11-26).
+The conditional-return checkpoint (`9130dd3`) passed 24 affected exact
+units in 23 contexts. See the
+[compiler finding](KNOWLEDGE_BASE.md#a-conditional-return-preserves-both-opcode-97-readers-2026-11-26).
 
 The twelve integer/float relation handlers now branch explicitly to a shared
 instruction-advance label or the timed-jump path. Their operand-read order was

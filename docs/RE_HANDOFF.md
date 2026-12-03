@@ -49,6 +49,11 @@ private position/receiver registers and both full extents.
 
 ## Useful next exact comparisons
 
+- `ExecuteAnimationVm` (`44B4B0`): separate zero-vector copies recover the
+  missing six address fields. Cold comparison covers 12,128 candidate bytes
+  vs. 12,056 native and all 415 field slots. The next local target is the common
+  child-translation tail at `44BC80`, shared by opcodes 88/91, 90/92, 96 and 97.
+  [Interpreter notes](ANIMATION_EXECUTION.md#zero-vector-copies-2026-12-06)
 - `StepAnimationFloatPairTween` (`44E910`) differs by two operand bytes in
   the complete 673-byte comparison; all four fields replay. Qualifying the
   Y read fixes operand order but changes the hidden result copy and spills.
