@@ -456,6 +456,7 @@ PlayMusicStream
 PlayerEmitterOffsetPair::PlayerEmitterOffsetPair
 PlayerEmitterPolarPair::PlayerEmitterPolarPair
 PollInputButtons
+InitializeLegacyRuntimeJoystick
 PollJoystickButtons
 PollKeyboardInput
 PollKeyboardInputForSlot

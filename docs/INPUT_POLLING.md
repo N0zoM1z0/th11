@@ -33,6 +33,19 @@ keys, and Acquire on DirectInput keyboard errors. It then always merges
 joystick input, publishes previous/current masks, calls the exact repeat/edge
 routine, and returns the merged mask. The gate does not suppress that merge.
 
+## Legacy joystick initialization
+
+`InitializeLegacyRuntimeJoystick` at `4571A0` polls WinMM device 0 and tries
+1 only if the first request fails. Either success leads to a capabilities
+query for device **0** into the 0x194-byte `JOYCAPSA` at `4C2F08`, whose
+axis limits start at `4C2F2C`. Two failures log the no-pad message and
+return 1. The runtime startup loop is the sole caller.
+
+The complete 105-byte body and all six address fields match in the cold
+VC9 `/GL` context with the real log writer. Ghidra's full span and the
+independent PE decode agree on 33 instructions, two returns, and no
+interior entry or table. Proof: `.analysis/legacy-joystick-initialization-strict-20261204.json`.
+
 ## Joystick path
 
 Shared flag bit 0x800 selects DirectInput; the other path uses joyGetPosEx with
