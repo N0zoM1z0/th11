@@ -966,6 +966,7 @@ ResetRuntimeCameraOffset,0x004293A0,function
 CompositeRuntimePrimarySurface,0x004293D0,function
 CompositeRuntimeSecondarySurface,0x00429420,function
 CompositeRuntimeOverlay,0x00429470,function
+TraceRuntimeScene,0x0042B8D0,function
 AdvanceRuntimeMusicFade,0x0042B8E0,function
 StopRuntimeSoundThreads,0x00449050,function
 PrepareRuntimeMusicArchive,0x00449B30,function

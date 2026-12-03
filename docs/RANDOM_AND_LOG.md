@@ -19,6 +19,13 @@ scripts/repo-python scripts/ghidra.py query .analysis/screenshot-dependencies-re
   0x00458A10 0x0042B8D0 0x00429BB0
 ```
 
+## Disabled release trace
+
+`TraceRuntimeScene` at `42B8D0` is a variadic sink whose entire body is one
+`RET`. The runtime scene update and screenshot callers still pass their
+format arguments. Cold normal-COFF comparison matches the complete entry
+with no relocations: `.analysis/runtime-scene-trace-strict-cold-20261204.log`.
+
 ## Random state and results
 
 The receiver has a16-bit seed at+0 and32-bit call count at+4. Bytes+2/+3

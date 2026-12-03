@@ -965,6 +965,7 @@ ResetRuntimeCameraOffset
 CompositeRuntimePrimarySurface
 CompositeRuntimeSecondarySurface
 CompositeRuntimeOverlay
+TraceRuntimeScene
 AdvanceRuntimeMusicFade
 StopRuntimeSoundThreads
 PrepareRuntimeMusicArchive

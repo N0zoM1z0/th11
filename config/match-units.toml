@@ -14002,6 +14002,18 @@ linkages = [
   { offset = 48, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
 ]
 
+[units.trace-runtime-scene]
+artifact_kind = "coff"
+source = "src/RuntimeSceneTrace.cpp"
+inputs = []
+object = "build/match/RuntimeSceneTrace.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["TraceRuntimeScene"]
+symbol = "?TraceRuntimeScene@@YAXPBDZZ"
+target_address = 0x0042B8D0
+size = 1
+relocations = []
+
 [units.advance-runtime-music-fade]
 frontier = true # 228 vs 255: state addressing and cached zero register differ
 artifact_kind = "linked-pe"
