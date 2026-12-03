@@ -239,6 +239,8 @@ DestroyStageAuxiliary
 DestroyThreadInfVirtual
 DestroyTitleMenuStorage
 DestructSecondaryPlayerStorage
+SecondaryPlayerVmOwner::ScalarDeletingDestructor
+DeleteSecondaryPlayerController
 DetachSecondaryActor
 DetachSecondaryProjectileTargets
 DisableRuntimeFog

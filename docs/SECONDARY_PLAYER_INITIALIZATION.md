@@ -8,6 +8,8 @@
 | Allocation factory, 0x4301B0 | 152 | Frontier; current 150 bytes, local frame 4 versus native 8 |
 | Storage constructor, 0x42F760 | 272 | Complete linked exact; ten fields |
 | Storage destructor, 0x430010 | 415 | Complete linked exact; 32 fields |
+| Scalar deleting destructor, 0x430250 | 18 | Complete linked exact; two fields |
+| Global delete, 0x430270 | 28 | Complete linked exact; three fields |
 | Generated vector constructor iterator, 0x4021A0 | 33 | Complete linked exact; no fields |
 | Polar/offset constructors, 0x4021D0 and 0x433F00 | 3 each | Complete normal-COFF exact; no fields |
 
@@ -144,6 +146,16 @@ Useful failed control and timer comparison:
 `.analysis/player-storage-typed-real-pairs-trial-20261201.log`,
 `.analysis/player-storage-typed-emitter-timer-trial-20261201.log` and
 `.analysis/player-storage-typed-all-timers-trial-20261201.log`.
+
+## Exact controller deletion entries
+
+The global delete at `430270` snapshots the published player pointer and
+checks it before ordinary C++ `delete`. That explicit guard makes VC9 load
+the pointer directly into ESI. Unguarded `delete` instead loads through EAX
+and produces 29 bytes. With the real factory and storage destructor linked,
+the same primary TU also emits the 18-byte scalar deleting entry at `430250`,
+which returns the released address. Both passed scoped cold replay:
+`.analysis/secondary-player-deletion-strict-cold-20261204.log`.
 
 ## Direct factory ownership and remaining frame gap (2026-12-01)
 

@@ -245,6 +245,8 @@ DestroyStageAuxiliary,0x004064F0,function
 DestroyThreadInfVirtual,0x00459410,function
 DestroyTitleMenuStorage,0x004396C0,function
 DestructSecondaryPlayerStorage,0x00430010,function
+SecondaryPlayerVmOwner::ScalarDeletingDestructor,0x00430250,function
+DeleteSecondaryPlayerController,0x00430270,function
 DetachSecondaryActor,0x00410B60,function
 DetachSecondaryProjectileTargets,0x004353A0,function
 DisableRuntimeFog,0x0042A300,function
