@@ -306,6 +306,30 @@ the native entry registers without fixing the frame. See
 `.analysis/menu-score-name-draw-review-20261204.txt` and
 `.analysis/menu-score-name-draw-final-20261204-full-replay-20261201.json`.
 
+## Complete replay-save page update
+
+`src/MenuReplaySave.cpp` covers `UpdateMenuPage0F` at `43FFA0..44051F`.
+The 1,408-byte owner includes 380 instructions and five switch cells after the
+return at `44050B`. The dispatcher calls it at `439DB2` with the menu in ECX;
+its draw partner begins at `440520`.
+
+The page loads 25 numbered replay slots, waits for the opening animation,
+then opens the name editor for a selected slot. Confirming a name releases
+that slot's old record, writes the replay, reloads the slot, and remembers
+the name. Closing destroys the live record and the 25 listed records before
+zeroing the entire 100-pointer array. The opening and closing timer gates
+are distinct (`> 6` and `>= 6`, respectively).
+
+The cold `update-menu-page0f` candidate retains ECX and the `48h` local frame.
+Reading the low input bytes restores all 77 address fields; the complete
+1,392-byte candidate has all 41 call sites and all five table cells, with
+1,149 diagnostic byte differences. Native uses memory-byte tests directly;
+VC9 still reuses a pressed-word register and rearranges the shared exit and
+several editor blocks. Strict comparison rejects the extent mismatch.
+Review: `.analysis/menu-page0f-update-owner-20261204.txt` and
+`.analysis/menu-page0f-update-native-fields-20261204.json`. Cold comparison:
+`.analysis/menu-page0f-update-final-20261204-full-replay-20261201.json`.
+
 ## Complete 670-byte replay records menu draw (2026-11-12)
 
 `src/MenuReplayRecordsDraw.cpp` now maintains the entire Japanese v1.00a

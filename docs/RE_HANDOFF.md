@@ -5,6 +5,10 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+Replay-save update `43FFA0` now has complete source and all five switch cells.
+The cold candidate is 1,392/1,408 bytes with all 77 fields and 41 calls, but
+remains non-exact. [Review](MENU_CONTROLLER.md#complete-replay-save-page-update).
+
 The laser manager's standalone append `4248C0`, remove `4248E0`, constructor
 `424940`, and scalar deleting destructor `424BD0` are exact. All four passed
 one scoped cold build. The adjacent 16-byte line-request copy `4248B0` also

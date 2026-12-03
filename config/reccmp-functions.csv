@@ -790,6 +790,7 @@ UpdateMenuPage0A,0x0043E790,function
 UpdateMenuPage0B,0x0043DD90,function
 UpdateMenuPage0D,0x004408F0,function
 UpdateMenuPage0E,0x0043F6B0,function
+UpdateMenuPage0F,0x0043FFA0,function
 UpdateMeshEffectSpellState,0x004068C0,function
 UpdateMusicStream,0x0045AEE0,function
 UpdateOtherAnimationRenderer,0x00455560,function
