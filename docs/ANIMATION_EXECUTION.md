@@ -1,18 +1,42 @@
 # Complete animation interpreter and update
 
-ExecuteAnimationVm at44B4B0 now has complete natural C++ source, including the
-instruction interpreter, events, all nine tween updates and both generated-strip
-paths. Its full12056-byte owner remains non-exact. Physical views and compiler
-observations do not establish original class identities, authorship or TU layout.
+`ExecuteAnimationVm` at `0x0044B4B0` has natural C++ source for the instruction
+interpreter, events, all nine tween updates and both generated-strip paths.
+Its 12,056-byte owner ends at `0x0044E3C7` and includes a 104-entry dispatch
+table. It remains non-exact. Original class identities and TU layout are unknown.
 
-## Active focus lock (2026-11-24)
+## Shared child translation (2026-12-06)
 
-The sole active function is `ExecuteAnimationVm` at `0x0044B4B0`, with the
-complete 12,056-byte physical owner ending at `0x0044E3C7`. No other function
-becomes the focus until this owner, including its 104-cell dispatch table, is
-reconstructed as natural C++ and its exactness is accepted. Helper implementations
-may be changed only as dependencies of this locked function; that does not open
-a second function track.
+This is the handoff worktree checkpoint; see [RE_HANDOFF](RE_HANDOFF.md#open-worktree-executeanimationvm-44b4b0)
+for the affected replay and source-commit status.
+
+Opcodes 88/91, 90/92, 96 and 97 now reach one translation-copy block, as in
+native `44BC80`. Opcode 95 keeps its separate copy. Publish the front child's
+position before translation, and capture the draw child's parent position as
+one vector before storing it. With direct position assignments in both paths,
+VC9 merges a lookup and node insertion that are distinct in native. The
+snapshot preserves both calls and all 78 float-reader sites.
+
+The cold comparison shrinks the complete candidate from 12,128 to 11,984
+bytes. All 415 fields replay in the diagnostic, with 11,288 differing byte
+positions versus 11,325 before. Native is still 12,056 bytes, with a different
+frame and case layout. See
+`.analysis/animation-execution-child-tail-canonical-full-20261206.log` and
+`.analysis/animation-execution-child-tail-cold-and-consumers-20261206.log`.
+
+Both quad sites share one slot at `esp+0xC0` in this build versus `esp+0xA8`
+native. The five vector and color results share `esp+0x20` versus `esp+0x24`;
+the scale pair uses `esp+0xB0` versus `esp+0x88`. The quad shift follows the
+frame size, but the tween shifts do not. The strip pairs retain both XYZ
+rounding steps. Compare the call and rounding windows in
+`.analysis/animation-execution-frame-windows-20261206.txt` and
+`.analysis/animation-execution-strip-rounding-20261206.txt`.
+
+An independent renderer lookup caller recovers the 21-byte
+`ClearMissingAnimationId` support contribution without changing the
+12,128-byte pre-sharing interpreter. This isolates renderer specialization
+from the repeated child copies. See
+`.analysis/animation-execution-dynamic-lookup-20261206.log`.
 
 ## Zero-vector copies (2026-12-06)
 
@@ -29,16 +53,11 @@ rejects its extent. Keeping the copies in
 individual opcode bodies. Both 104-entry dispatch tables have 102 distinct
 destinations, with the same shared entries for `-1/1` and `0/64`.
 
-The child paths diverge at the translation copy at `44BC80`. Native opcodes
-88/91, 90/92, 96 and 97 share that block. Opcode 95 instead copies through the
-lookup's EAX result in its own body. The candidate keeps separate blocks for
-88/91, 90/92, 96 and 97. The seven paths from dispatch to loop reentry are in
-`.analysis/animation-execution-child-translation-flow-20261206.log`.
-The four factory contributions and `InsertAnimationRelatedNode` already
-match in this link. `ClearMissingAnimationId` is 15 bytes instead of 21:
-VC9 specializes the renderer argument to the lookup and removes the load
-into EDX. Test an independent renderer caller before changing the helper.
-See `.analysis/animation-execution-child-support-comparisons-20261206.log`.
+This checkpoint preceded the shared child tail. The four factory contributions
+and `InsertAnimationRelatedNode` matched in that link. VC9 specialized the
+renderer argument and reduced `ClearMissingAnimationId` to 15 bytes; the
+independent lookup control above restores the native 21 bytes. See
+`.analysis/animation-execution-child-support-comparisons-20261206.log`.
 
 The draft native field list is
 `.analysis/animation-execution-native-field-contract-20261206.toml`. It records
@@ -60,10 +79,10 @@ child factory results through local `AnimationVmId` objects then removes the
 scalar copies through `scratch.childId`, leaving an 11,816-byte owner at that
 stage. The later strip-coordinate correction restores two float-rounded vector
 additions per vertex: position plus offset, then translation. Flattening these
-into scalar expressions had removed the first rounding. The current frozen
-conditional-return source owns 12,096 bytes, with 11,680 code/alignment bytes
-followed by exactly 104 four-byte dispatch entries; native has 11,640 bytes before its 416-byte
-table. See the [rounding evidence](KNOWLEDGE_BASE.md#strip-coordinate-sums-require-two-float-rounding-stages-2026-11-26).
+into scalar expressions had removed the first rounding. At the conditional-return
+checkpoint, the owner was 12,096 bytes, with 11,680 bytes of code and alignment
+before the 416-byte dispatch table. Native has 11,640 bytes before its table.
+See the [rounding evidence](KNOWLEDGE_BASE.md#strip-coordinate-sums-require-two-float-rounding-stages-2026-11-26).
 Compare code instructions separately from these data tables:
 the older whole-extent instruction counts decoded table bytes as instructions.
 
@@ -284,9 +303,8 @@ complete dispatch-table recovery and canonical ownership remain open.
 
 ## Historical status (2026-11-24)
 
-The current reproducible boss diagnostic is
-`animation-execution-tween-context`. The full linked candidate owns 11,972 bytes at
-`0x00401870`: 11,556 bytes of executable code followed by the 416-byte,
+The 2026-11-24 `animation-execution-tween-context` snapshot had 11,972 bytes at
+`0x00401870`: 11,556 bytes of code and alignment followed by the 416-byte,
 104-entry dispatch table. The native owner has 11,640 executable bytes plus
 the same table. The code-only decoder sees 3,183 candidate instructions versus
 3,203 native instructions; 1,324 native instruction keys align under the
@@ -386,8 +404,9 @@ pair owner with 219 normalized byte differences and 219/221 instruction keys
 aligned, worse than the committed 673/33 baseline; maintained source is restored
 to HEAD `1cc8b50`.
 
-Older dated tables below are historical snapshots. Use this section and the
-current linked receipt before treating any old size or alignment count as live.
+The size and alignment counts in this section and the older snapshots below
+are historical. Use the latest checkpoint at the top and verify its linked
+receipt before quoting current measurements.
 
 ## Complete owner and ABI
 
@@ -485,9 +504,8 @@ signature reports `__fastcall`; as expected for a floating-point parameter on
 this x86 ABI, the value is still stack-passed and callee-cleaned. Natural C++
 `tan(double)` with an aligned float local emits the complete 31-byte owner and
 the single `__CItan` REL32 at offset `+13`. Three native callers are reviewed;
-there are no external interior references. The source is wired into the
-interpreter diagnostic frontier, but exactness remains pending the targeted
-linked comparison.
+there are no external interior references. The canonical
+`animation-unary-tangent` linked comparison accepts all 31 bytes.
 
 `AnimationExecutionPolarPoint::Set` at `0x0044EF80` is now maintained as
 natural C++ in `AnimationExecutionPolarPoint.cpp`. The complete 30-byte target
@@ -549,16 +567,15 @@ the target's two rounds versus3C400001 with one. The complete dependency's50
 bytes and three reviewed call/literal fields replay with zero diagnostic
 differences; its support-TU ownership supplies no independent exact acceptance.
 
-Existing tween, angle, random, sprite, fan, ID creation and rendering bodies are
-used in the cold family. Polar44EF80, front-draw factory456020 and the other
-reviewed random/unary wrappers still have source-open bodies. Their declarations do not
-grant source or exact credit. HUD now calls existing ExecuteAnimationVm rather
-than the older void prototype name for the same target.
+The linked family uses the maintained tween, angle, random, sprite, fan, ID
+creation and rendering bodies. The front-draw factory at `456020` has a
+canonical 112-byte exact proof (`create-front-secondary-draw-animation-vm-id`).
+The polar helper at `44EF80` has maintained source but remains non-exact.
 
-## Complete comparison and remaining gaps
+## Earlier full-graph comparison
 
-The maintained full cold /GL primary contribution is12296 bytes with frameE0 and
-stack VM input, but lacks native8-byte stack alignment and uses EBP for VM versus
+This historical `/GL` contribution had 12,296 bytes, frame `0xE0` and stack
+VM input, but lacked native eight-byte stack alignment and used EBP for VM versus
 EDI. All104 table cells and407 independently reviewed address/table fields
 replay;11741 bytes differ over the complete owner, including length differences.
 The source has3278 reachable instructions/11878 code bytes+2 alignment+416 table.
@@ -566,8 +583,8 @@ Native/source calls are262/260: integer RNG4/3 and float destination15/14 remain
 Lookup5/5, related insertion3/3, malloc2/2 and float read78/78 now agree physically.
 These counts grant neither semantic nor exact credit.
 
-The current IntVectorValueOwners family retains all47 public support
-sources, the real HUD/factory callers and /GL. Replacing the range-RNG declaration
+The historical `IntVectorValueOwners` family retained 47 support sources,
+the real HUD/factory callers and `/GL`. Replacing the range-RNG declaration
 with its actual support body removes a passed state-pointer stack word: ESI
 carries that pointer and only maximum occupies the outgoing stack slot. A
 bounded static ABI check follows scene/text and literal/decoded maximum paths;
@@ -775,9 +792,8 @@ The following figures are the earlier /Oy- baseline checkpoint, before the
 random conversion leaves below were restored as real C++ functions. They are
 kept as a comparison point rather than current build metrics.
 
-The `update-stage-real-interpreter-graph` diagnostic frontier now links the
-complete natural C++ `ExecuteAnimationVm` implementation and its actual source
-dependencies into the same image as `UpdateStage`. It includes
+The `update-stage-real-interpreter-graph` frontier links `ExecuteAnimationVm`
+with `UpdateStage`. The baseline below used
 `AnimationExecution.cpp`, `AnimationExecutionArguments.cpp`,
 `AnimationTween.cpp`, and the real VM drawing, fan, projected-quad, mesh,
 renderer and secondary-animation support sources. Remaining external helper
@@ -792,16 +808,11 @@ assembly adapter, target-byte stub or padding is used.
 | RandomNext32 | 153 B | 153 B | 37/39 instruction keys; two import-thunk address differences |
 | ResetStageMesh | 325 B | 325 B | 100/104 instruction keys |
 
-The interpreter candidate has264 call instructions versus262 native and380
-conditional branches versus406. The native prologue uses an EBP frame, aligns
-ESP to eight bytes and reserves0xCC bytes; the current candidate reserves0xE0
-bytes without the explicit alignment and keeps the VM pointer in EBX instead of
-EDI. Scalar component sums in `EmitStripPair` preserve both native operand
-orders while avoiding two materialized 12-byte temporary vectors; this reduced
-the candidate by84 bytes, reduced its frame by8 bytes and added one aligned
-instruction key. The full owner is present and callable from the stage-update
-candidate, but its control-flow and code-generation differences remain large.
-The byte-size reduction is not exactness evidence.
+This baseline had 264 calls versus 262 native. It reserved `0xE0` bytes
+without the native eight-byte stack alignment and kept the VM in EBX instead
+of EDI. Its scalar sums avoided two 12-byte temporaries, but that expression
+shape lost the first float rounding and was superseded by the two vector
+sums described above.
 
 The 153-byte `RandomNext32` candidate uses the real generic `RandomStateView *`
 caller in the interpreter's argument readers. Its dedicated canonical
@@ -900,7 +911,7 @@ execution or original-TU authorship claim; exactness comes from the complete
 
 The argument-reader leaf also improved:
 
-| Function | Native extent | Current candidate | Aligned instruction keys |
+| Function | Native extent | Candidate in that snapshot | Aligned instruction keys |
 | --- | ---: | ---: | ---: |
 | ReadAnimationFloat | 540 B / 132 code ins | 540 B / 132 code ins | 128/132 |
 | ReadAnimationInteger | 219 B / 33 code ins | 219 B / 33 code ins | 32/33 |
@@ -930,8 +941,8 @@ For each of these three leaves, the only unmatched code key is the absolute
 jump-table base; all case bodies and default returns align after relocation
 normalization. Their full function extents and trailing data remain intact.
 
-A source-only event-scan comparison-order simplification now produces a
-12,372-byte full interpreter owner, with 1,114/3,308 whole-extent instruction
+A historical event-scan comparison-order trial produced a 12,372-byte
+full interpreter owner, with 1,114/3,308 whole-extent instruction
 keys aligned (the full owner disassembly contains 3,475 candidate keys). The
 candidate has 262 call mnemonics, equal to the target, and 384 branch mnemonics
 versus 406. This improves the diagnostic key alignment over the earlier
@@ -940,17 +951,15 @@ experiment, not an unconditional size improvement or an exactness claim. The
 event scan still reloads the event field during the loop and uses different
 registers from the native sequence.
 
-The main owner remains open. The current full-graph candidate establishes
-EBP as its frame pointer, reserves 0xE0 bytes without the native eight-byte
-ESP alignment, and keeps the VM pointer in EBX. The native owner aligns ESP
-to eight bytes, reserves 0xCC bytes and keeps the VM pointer in EDI.
+That full-graph candidate used an EBP frame, reserved `0xE0` bytes without
+aligning ESP and kept the VM in EBX. Do not use those frame measurements for
+the current narrow frontier.
 
 ### Two-float tween result lifetime
 
-ExecuteAnimationVm now gives the scale-tween result an explicit natural C++
-lifetime in the caller. The named AnimationFloatPair scaleResult is passed
-through the compiler's ordinary hidden structure-return parameter, then copied
-into self.scale; it is not an ABI shim or byte patch.
+An earlier trial named the scale result `AnimationFloatPair scaleResult`
+before assigning `self->scale`. The current source assigns the return value
+directly; VC9 still uses the ordinary hidden result buffer.
 
 The 2026-11-22 full Stage-linked snapshot showed the StepAnimationFloatPairTween
 call using the native private register roles: EDI addresses scaleTween, EBX
@@ -961,7 +970,7 @@ copies the two float members and sets the scale flag. The native call at
 now stale after AnimationTween.cpp changed. Treat this as historical ABI
 evidence, not a current call-site address or full-owner match.
 
-### Full tween-context diagnostic
+### Earlier tween-context diagnostic
 
 The dedicated `animation-execution-tween-context` frontier compiles the
 interpreter together with the maintained `AnimationTween.cpp`, `StageTween.cpp`
@@ -978,7 +987,7 @@ replaying those fields leaves 33 differing bytes; 215/221 instruction keys
 align. The remaining differences include the mode-17 component-add order and
 mode-8 x87 operand scheduling. This leaf is still non-exact.
 
-In this same linked context the complete PDB-owned interpreter is 11,636 bytes
+In that snapshot the complete PDB-owned interpreter was 11,636 bytes
 with 3,423 candidate instructions, 1,139/3,308 native instruction keys aligned,
 258/262 calls and 375/406 conditional branches. Its prologue aligns ESP to
 eight bytes and reserves `0xD4`, but keeps the VM argument in ESI; native uses

@@ -7,7 +7,7 @@ text section and checked the full owners, branches, callers and neighbors.
 | Function | Reviewed target owner | Current primary contribution | State |
 | --- | ---: | ---: | --- |
 | `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 87 diagnostic differences |
-| UpdateStageObjects,0x004040F0 | 153 bytes through0x00404188 | 148 bytes | Natural C++ owner-pointer traversal; non-exact (33/51 instruction keys aligned) |
+| `UpdateStageObjects` (`0x004040F0`) | 153 bytes through `0x00404188` | 148 bytes in the update link | Nonexact; missing stack alignment and a different loop entry |
 
 ## Current linked frontier
 
@@ -48,7 +48,8 @@ Earlier distortion-mesh work recovered the mode-1 loop:
   separate block-local `offset`, copied into `displacement`.
 - Mode 1's column loop has the same `column = 0; if (column < columns) {
   ...; do { } while (column < columns); }` shape as mode 2; native has no
-  second guard after the sine call. Mode 1 now aligns completely.
+  second guard after the sine call. The current wave entry and row latch still
+  differ as noted above.
 
 Both target bodies are contiguous, include internal alignment and have no
 embedded tables or external code-interior references. The native `UpdateStage`
@@ -61,14 +62,8 @@ the final private ABI from the source-level `__fastcall` decoration alone.
 
 The seven-byte callback at403900 moves ECX to EAX and tail-jumps into the
 native entry. Maintained `StageUpdateCallback` is an ordinary C++ forwarding
-call rather than a naked adapter, so its separate pinned VC9 candidate is10
-bytes and remains non-exact. The narrow real-script/mesh/tween frontier produced
-a1679-byte boss candidate with336/443 instruction keys aligned. The expanded
-`update-stage-real-interpreter-graph` adds the actual `ExecuteAnimationVm`
-implementation and all of its natural source dependencies; that complete
-context produces a1684-byte `UpdateStage` candidate with327/443 keys aligned.
-The expanded graph is preferred for semantic coverage even though the narrower
-context is five bytes smaller. Both remain diagnostic, not exact proofs.
+call rather than a naked adapter, so its separate pinned VC9 candidate is 10
+bytes and remains non-exact.
 
 The two wave phase locals are copied with `memcpy` so VC9 preserves their raw
 float bit patterns through the native integer-register loads instead of
@@ -77,12 +72,9 @@ separate local from the mesh displacement vector; preserving both lifetimes
 moves the candidate's camera scratch to the native stack slots and improves
 instruction alignment. Wave mode overwrites displacement X/Y before use;
 radial mode initializes and preserves its Z scratch across every vertex. The
-radial inner loop is expressed as the native guarded do/while, so its
-squared-radius value is computed only for nonempty rows and its signed column
-count is tested at the same loop boundary. These source-level lifetime and
-loop-shape changes preserve the observed rounding and update order. The
-remaining differences are in local stack layout, color conversion register
-allocation, mesh-loop scheduling and final float scheduling.
+radial inner loop is a guarded `do/while`: its squared-radius value is
+computed only for nonempty rows, and it tests the signed column count at the
+same boundary as native.
 
 The native `UpdateStageObjects` owner receives its stage through private EBX,
 returns zero in EAX and uses RET. Maintained source now expresses the complete
@@ -108,9 +100,9 @@ The narrow real-script frontier also links `ExecuteStageScript`,
 `AdvanceStageTimer`, both stage tween implementations, `ResetAnimationVm`,
 `ReleaseVmBindingBlock`, `RandomNext32` and other actual support owners.
 
-The full interpreter frontier adds `AnimationExecution.cpp`,
+An older full-interpreter snapshot added `AnimationExecution.cpp`,
 `AnimationExecutionArguments.cpp` and the actual tween, drawing, fan, mesh,
-renderer and secondary-animation support sources. It links the complete
+renderer and secondary-animation support sources. It linked an
 11,620-byte `ExecuteAnimationVm` contribution from its natural C++ source,
 along with `ReadAnimationFloat` (544 bytes),
 `ReadAnimationInteger` (219 bytes), `RandomNext32` (153 bytes),
@@ -123,13 +115,11 @@ exactness claims. `RandomNext32` in this graph has the same153-byte extent and
 its two remaining instruction-key differences are the linked import-thunk
 addresses; its dedicated canonical unit remains cold-replayed exact.
 
-The full graph's `UpdateStage` candidate is1684 bytes with327/443 instruction
-keys aligned; the narrower real-script frontier is1679 bytes with336/443.
-The expanded graph is retained because it contains the real interpreter call
-chain rather than a target-address substitute. The candidate's final extra
-angle-wrap call lies beyond the native owner end and is intentionally not
-replayed as a target field. The D3DX import thunk and CRT routine retain their
-separately recorded provenance and acceptance limits.
+In that snapshot the full graph's `UpdateStage` candidate had 1,684 bytes;
+the narrower graph was then 1,679 bytes. Those measurements predate the
+current stage and interpreter edits. Rebuild the full graph only if testing
+its real interpreter call context; the current narrow build is described at
+the top.
 
 ## Update order
 
@@ -225,51 +215,17 @@ The older links with the full VM interpreter also lack that alignment in both
 functions. Those links cannot test whether an aligned interpreter would
 influence its caller. See `.analysis/update-stage-object-rotation-20261206.log`.
 
-## Code generation and remaining work
+## Rebuild and next comparison
 
-The anchor-only `update-stage` frontier builds `StageUpdate.cpp` as a primary
-VC9 RTM `/O2 /Oy- /Ob1 /Gy /MT /EHsc /GL` contribution. Its linked image
-contains the 1,683-byte `UpdateStage` candidate and the 148-byte natural C++
-`UpdateStageObjects` candidate (native153; 33/51 instruction keys aligned).
-The `update-stage-real-script-mesh-callees` frontier adds the real stage script,
-tween, timer, mesh, VM and binding source graph; its boss candidate is1679 bytes
-with336/443 keys aligned. The full
-`update-stage-real-interpreter-graph` frontier links the complete
-`ExecuteAnimationVm` C++ source and its argument-reader/rendering dependencies;
-its boss is1684 bytes with327/443 keys aligned and its interpreter is11620 bytes
-versus12056 native (704/3308 instruction keys aligned). The 325-byte `ResetStageMesh` and 2,560-byte
-`ExecuteStageScript` bodies are linked from their real C++ owners, not
-hand-written adapters or target-byte stubs.
-
-The former exact units for the object walker and update callback were retired
-when their maintained source was converted from private-register/naked
-implementations to ordinary C++. The object walk is ordinary signed C++ with
-an explicit stage pointer; LTCG naturally keeps the stage in EBX in the
-selected context. The boss source remains ordinary C++ with no private-register
-entry or inline assembly. The native boss receives EAX; the selected LTCG
-candidate also receives EAX even though the source declaration is
-`__fastcall`. A separate callback frontier shows the natural forwarding
-callback is still10 bytes versus the native seven-byte adapter.
-
-The next work is to improve the interpreter's native frame/alignment and
-EDI VM lifetime, recover its missing call/branch structure, and close the
-seven-byte `UpdateStage` gap. The smaller leaf target remains
-`ResetStageMesh`: its 325-byte candidate still has four x87 instruction-key
-differences in the two coordinate increments. `RandomNext32` is already exact
-in its dedicated canonical unit. Do not mark `UpdateStage` or
-`ExecuteAnimationVm` exact from size or partial instruction alignment alone.
-
-Rebuild the diagnostic contexts selectively with:
+The old exact rows for the walker and callback were retired when the source
+changed to ordinary C++. The current narrow frontier is the starting point:
 
 ```bash
-scripts/repo-python scripts/build-match-unit.py --unit update-stage
-scripts/repo-python scripts/build-match-unit.py --unit update-stage-real-mesh-callee
-scripts/repo-python scripts/build-match-unit.py --unit update-stage-real-script-mesh-callees
-scripts/repo-python scripts/build-match-unit.py --unit update-stage-real-interpreter-graph
-scripts/repo-python scripts/build-match-unit.py --unit reset-stage-mesh
+./scripts/repo-python scripts/build-match-unit.py --unit update-stage-real-script-mesh-callees
+./scripts/repo-python scripts/compare-linked-function.py --unit update-stage-real-script-mesh-callees
 ```
 
-ExecuteStageScript404470 has complete non-exact source and a reviewed2,736-byte
-owner; see [STAGE_SCRIPT.md](STAGE_SCRIPT.md). ResetStageMesh40E6C0 and its
-publisher now have source; the publisher is exact. See [STAGE_MESH.md](STAGE_MESH.md).
-Continue with byte/codegen differences; broad caller regressions are not required.
+Work on the wave mesh reload, row slot and row latches without disturbing the
+matching radial vertex body. `ResetStageMesh` is a separate non-exact owner;
+its publisher and `RandomNext32` have exact units. See [mesh notes](STAGE_MESH.md),
+[stage script](STAGE_SCRIPT.md) and [interpreter notes](ANIMATION_EXECUTION.md).
