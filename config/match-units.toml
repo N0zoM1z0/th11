@@ -11080,7 +11080,19 @@ functions = ["CullStageObject"]
 symbol = "?CullStageObject@@YIHPBUStageObjectDrawView@@PBUCameraVector@@MPBUPerspectiveCameraView@@@Z"
 target_address = 0x00403950
 size = 1643
-linkages = []
+linkages = [
+  { offset = 0x0bf, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497e60 },
+  { offset = 0x2c2, type = "REL32", symbol = "_D3DXMatrixTranslation@16", target = 0x0045f9c2 },
+  { offset = 0x2f4, type = "REL32", symbol = "_D3DXVec3ProjectArray@36", target = 0x0045f9c8 },
+  { offset = 0x2fa, type = "DIR32", symbol = "__real@43d40000", target = 0x0049801c },
+  { offset = 0x30b, type = "DIR32", symbol = "__real@43ec0000", target = 0x00498018 },
+  { offset = 0x31a, type = "DIR32", symbol = "__real@41c00000", target = 0x00497f88 },
+  { offset = 0x324, type = "DIR32", symbol = "__real@41000000", target = 0x00497fdc },
+  { offset = 0x60e, type = "DIR32", symbol = "__real@42000000", target = 0x00497ef0 },
+  { offset = 0x623, type = "DIR32", symbol = "__real@407a000000000000", target = 0x00498010 },
+  { offset = 0x630, type = "DIR32", symbol = "__real@41800000", target = 0x00497ff0 },
+  { offset = 0x645, type = "DIR32", symbol = "__real@407d000000000000", target = 0x00498008 },
+]
 
 # Second owner in the same call graph, compiled as the primary TU.
 [units.draw-stage-layer-frontier]

@@ -6,16 +6,24 @@ frontier results are:
 
 | Native owner | Native size | Candidate PDB contribution | Aligned native instructions | State |
 | --- | ---: | ---: | ---: | --- |
-| CullStageObject (0x403950) | 1,643 B | 1,646 B | 492/504 (2026-11-27) | Nonexact |
+| CullStageObject (0x403950) | 1,643 B | 1,642 B | 493/504 (2026-12-04) | Nonexact |
 | DrawStageLayer (0x404190) | 727 B | 722 B | 155/191 (2026-11-27) | Nonexact |
 
 These are diagnostic frontiers, not strict replay results. The original
 translation-unit ownership and remaining byte/relocation differences are
 still open. The native bodies and their callers were reviewed in Ghidra.
 
-## CullStageObject: 2026-11-27 natural-source progress
+## CullStageObject: current code generation
 
-Alignment rose from 362 to 492/504 (mnemonics 0.98) with plainer source:
+Direct member reads of the object position and rounded half-extents recover
+native's memory `fadd` for the first upper Y corner. The cold candidate is
+1,642 bytes, down from 1,646; the complete diagnostic reports 1,546 differing
+positions (was 1,569) after replaying all 11 fields. The one-byte extent gap
+shifts a long otherwise matching bounds loop. The strict comparator still
+rejects the contribution size. `DrawStageLayer` rebuilt at its previous
+722 bytes and 155/191 aligned instructions.
+
+Earlier natural-source work raised alignment from 362 to 492/504:
 
 - Projected bounds use the symmetric `if (x < smallest) smallest = x; else if
   (x > largest) largest = x;` form for both axes, and the depth test is
@@ -33,12 +41,14 @@ Alignment rose from 362 to 492/504 (mnemonics 0.98) with plainer source:
   reference to a helper made VC9 base the loop pointer at `.y` (`[ecx-4]` for
   x); inline field access restores the native `[ecx]` base.
 
-Remaining: the start still copies `*offset` to the stack, and `eye.x`'s operand
-order and native's dead copy of the difference vector into a named `delta`
-(`esp+0x78`, later reused by `corners`) are missing. Rewriting the start with
-D3DX-style member operators fixes `center` and eye.y/z but perturbs the corner
-schedule (459), so it is not kept; see the KNOWLEDGE_BASE note on x87 operand
-order.
+Remaining: the candidate copies `*offset` to the stack, reverses the eye X
+operands and omits the integer copy of the difference vector into `esp+0x78`
+(the slot later reused by `corners`). Direct offset reads remove the extra
+snapshot but disturb the stack slots and the projection setup. Constructor
+and vector subtraction forms also failed to reproduce the difference copy.
+The upper Z addition still uses an extra x87 load and exchange.
+Target and cold diagnostics: `.analysis/cull-stage-complete-span-20261204.txt`,
+`.analysis/cull-stage-corners-{cold,full}-20261204.log`.
 
 ## DrawStageLayer: 2026-11-27
 
@@ -70,15 +80,11 @@ claim that the native decorated public signature has a fourth stack argument:
 the fourth source parameter models the private LTCG live-in. It is carried in
 EAX without assembly or a fabricated stack argument.
 
-The focused candidate is now 1,644 bytes with 362/504 aligned instructions,
-up from the previous 1,648-byte / 361-key global-camera version. The remaining
-projection/local schedule and the one-byte contribution gap are still open.
-
-It first computes the object center in world space using the layer offset,
-then adds the camera eye offset to the camera position. The squared distance
-is evaluated in the native Z, X, Y order, rounded through a float local, and
-compared with a strict greater-than test. A distance above the maximum rejects
-the object. The ordered comparison preserves the native unordered/NaN result.
+The culler first adds the layer offset to the object center and the eye
+offset to the camera position. The native loads the squared-distance inputs
+in Y, X, Z order, sums X² + Y² before adding Z², and rounds the result through
+a float local. It rejects only when the distance exceeds the maximum;
+unordered values survive this test.
 
 The object bounds use three independently float-rounded half-extents. The
 twelve projected positions are the eight AABB corners plus four samples on
@@ -86,25 +92,13 @@ the middle X plane. A real identity-valued D3DMATRIX is initialized before
 D3DXMatrixTranslation; D3DXVec3ProjectArray then projects all twelve points
 using 12-byte source and destination strides.
 
-Projected depth is strictly positive and at most one: 0 < z <= 1. The
-native Ghidra body explicitly tests positive depth; a sample exactly on the
-near plane is excluded. For accepted depths, X and Y extrema use the native
-asymmetric branch sequence: X compares `minimum <= point` before checking
-`maximum < point`, while Y compares `minimum < point` before checking
-`maximum < point`. A failed first comparison writes the point into the
-minimum, including the x87 unordered/NaN case. The final screen-space
-intersection test
-includes the four viewport edges: maximum X >= 32, minimum X <= 416,
-maximum Y >= 16, and minimum Y <= 464. Intersecting bounds accept the object.
-The four middle-plane samples are part of the native algorithm and must not
-be dropped. The natural C++ source spells the equivalent extrema comparisons
-point-first on both axes: `point.x >= smallestX`, `point.x > largestX`,
-`point.y > smallestY`, and `point.y > largestY`. These preserve the native
-X `minimum <= point` / `maximum < point` and Y `minimum < point` /
-`maximum < point` ordered and unordered behavior, including writing NaN into
-the minimum when the first comparison is false. The point-first spelling
-improves focused VC9 `/GL` alignment from 328/504 to **361/504** without
-changing clipping or dropping samples.
+Projected depth is inclusive: `0 <= z && z <= 1`. The lower x87 test is
+`test ah,0x41; jp` after comparing zero to Z. It rejects negative and unordered
+inputs, but equality sets C3 alone and does not jump. For both axes, a point
+strictly below the minimum replaces it; otherwise a point strictly above the
+maximum replaces the maximum. Unordered coordinates update neither extremum.
+The final rectangle intersection also includes all four edges: maximum X >= 32,
+minimum X <= 416, maximum Y >= 16 and minimum Y <= 464.
 
 ## DrawStageLayer: native algorithm
 

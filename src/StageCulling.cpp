@@ -15,8 +15,7 @@ int __fastcall CullStageObject(const StageObjectDrawView *object,
     const CameraVector *offset, float maxDistanceSquared,
     const PerspectiveCameraView *camera)
 {
-    // Retain the layer's three-float displacement value for the center
-    // calculation; the original also rereads its Y/Z values from the caller.
+    // Form the world-space center using the layer displacement.
     const CameraVector displacement = *offset;
     CameraVector worldCenter = {
         object->position.x + displacement.x,
@@ -38,7 +37,7 @@ int __fastcall CullStageObject(const StageObjectDrawView *object,
     // The source comparison uses a rounded float distance, and only a
     // strictly greater distance is culled (unordered coordinates survive).
     const float distanceSquared = static_cast<float>(
-        delta.z * delta.z + delta.x * delta.x + delta.y * delta.y);
+        delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
     if (distanceSquared > maxDistanceSquared)
         return 1;
 
@@ -50,21 +49,39 @@ int __fastcall CullStageObject(const StageObjectDrawView *object,
         static_cast<float>(object->extents.y * half),
         static_cast<float>(object->extents.z * half)
     };
-    const CameraVector &p = object->position;
-    const CameraVector h = halfExtents;
     CameraVector corners[12] = {
-        {static_cast<float>(p.x + h.x), static_cast<float>(p.y + h.y), static_cast<float>(p.z + h.z)},
-        {static_cast<float>(p.x + h.x), static_cast<float>(p.y + h.y), static_cast<float>(p.z - h.z)},
-        {static_cast<float>(p.x + h.x), static_cast<float>(p.y - h.y), static_cast<float>(p.z + h.z)},
-        {static_cast<float>(p.x + h.x), static_cast<float>(p.y - h.y), static_cast<float>(p.z - h.z)},
-        {static_cast<float>(p.x - h.x), static_cast<float>(p.y + h.y), static_cast<float>(p.z + h.z)},
-        {static_cast<float>(p.x - h.x), static_cast<float>(p.y + h.y), static_cast<float>(p.z - h.z)},
-        {static_cast<float>(p.x - h.x), static_cast<float>(p.y - h.y), static_cast<float>(p.z + h.z)},
-        {static_cast<float>(p.x - h.x), static_cast<float>(p.y - h.y), static_cast<float>(p.z - h.z)},
-        {p.x, static_cast<float>(p.y - h.y), static_cast<float>(p.z - h.z)},
-        {p.x, static_cast<float>(p.y + h.y), static_cast<float>(p.z - h.z)},
-        {p.x, static_cast<float>(p.y - h.y), static_cast<float>(p.z + h.z)},
-        {p.x, static_cast<float>(p.y + h.y), static_cast<float>(p.z + h.z)}
+        {static_cast<float>(object->position.x + halfExtents.x),
+         static_cast<float>(object->position.y + halfExtents.y),
+         static_cast<float>(object->position.z + halfExtents.z)},
+        {static_cast<float>(object->position.x + halfExtents.x),
+         static_cast<float>(object->position.y + halfExtents.y),
+         static_cast<float>(object->position.z - halfExtents.z)},
+        {static_cast<float>(object->position.x + halfExtents.x),
+         static_cast<float>(object->position.y - halfExtents.y),
+         static_cast<float>(object->position.z + halfExtents.z)},
+        {static_cast<float>(object->position.x + halfExtents.x),
+         static_cast<float>(object->position.y - halfExtents.y),
+         static_cast<float>(object->position.z - halfExtents.z)},
+        {static_cast<float>(object->position.x - halfExtents.x),
+         static_cast<float>(object->position.y + halfExtents.y),
+         static_cast<float>(object->position.z + halfExtents.z)},
+        {static_cast<float>(object->position.x - halfExtents.x),
+         static_cast<float>(object->position.y + halfExtents.y),
+         static_cast<float>(object->position.z - halfExtents.z)},
+        {static_cast<float>(object->position.x - halfExtents.x),
+         static_cast<float>(object->position.y - halfExtents.y),
+         static_cast<float>(object->position.z + halfExtents.z)},
+        {static_cast<float>(object->position.x - halfExtents.x),
+         static_cast<float>(object->position.y - halfExtents.y),
+         static_cast<float>(object->position.z - halfExtents.z)},
+        {object->position.x, static_cast<float>(object->position.y - halfExtents.y),
+         static_cast<float>(object->position.z - halfExtents.z)},
+        {object->position.x, static_cast<float>(object->position.y + halfExtents.y),
+         static_cast<float>(object->position.z - halfExtents.z)},
+        {object->position.x, static_cast<float>(object->position.y - halfExtents.y),
+         static_cast<float>(object->position.z + halfExtents.z)},
+        {object->position.x, static_cast<float>(object->position.y + halfExtents.y),
+         static_cast<float>(object->position.z + halfExtents.z)}
     };
     // The original constructs an identity-valued matrix before applying
     // the translation through D3DX. Preserve the real sixteen float stores.

@@ -71,6 +71,10 @@ private position/receiver registers and both full extents.
   50 fields. Only three operand bytes remain: the keyboard column uses EAX
   instead of ECX. The color exits and slot setup match.
   [Menu notes](MENU_CONTROLLER.md#complete-replay-save-page-draw)
+- Stage culling (`403950`) now matches the upper Y corner's x87 addition.
+  The cold contribution is 1,642 of 1,643 bytes with all 11 fields replayed.
+  The offset snapshot, difference-vector copy and upper Z addition remain.
+  [Culling notes](STAGE_CULLING.md#cullstageobject-current-code-generation)
 - `WinMain` is still non-exact. The recovered startup input and chain
   teardown leaves are individually exact; connecting them to the real
   application link is separate work. [Application notes](RUNTIME_APPLICATION.md)
