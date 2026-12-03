@@ -20,9 +20,15 @@ Three alignment bytes follow. Its18-entry instruction table occupies
 bytes. All25 apparent external interior references originate in these owned
 tables and resolve inside the primary code body. The next function starts at
 404F20 without intervening padding. The initial2,633-byte inventory extent was
-incomplete; the ledger now includes both tables. Separate EH handler/cleanup
-ownership remains outside the exact lane. No target bytes or tables are embedded
-in the source; ordinary switches generate the compiler's tables.
+incomplete; the ledger includes both tables. `execute-stage-script-frontier`
+now declares all 78 native fields: 51 external fields and 27 local fields
+(the two switch bases and 25 cells). The registration instruction at
+`0x404478` supplies the owner-named handler address `0x48A84C`. Handler and
+cleanup code are separate owners. The native fog call targets
+`StepStageFogTween`; the current return-buffer adapter is not that callee.
+The complete code and reference review is in
+`.analysis/stage-script-code-review-20261205.txt` and
+`.analysis/stage-script-eh-review-20261205.txt`.
 
 ## 2026-11-27: barrier-free source and remaining stack layout
 
