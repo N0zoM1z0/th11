@@ -62,6 +62,28 @@ load/store in native but load-first in ours, as if native did not know that the
 returned pointer is the temporary. (3) Case 17 reloads the cursor after the
 phase stores; without the old barrier ours reloads it right after the call.
 
+## Stack-slot comparison of the split Bézier results
+
+The 2,736-byte scratch candidate lines up the postpass and all seven
+oscillator targets, but it spends 12 instruction bytes on the wrong vector.
+Its opcode-2 delta starts at `esp+0x7c`, so four accesses to Y/Z need long
+displacements. Native places the delta at `esp+0x4c` and spends those bytes
+on opcode 10's target vector instead. Sharing a single target vector between
+opcodes 10 and 11 puts that candidate target in a low, frequently used slot.
+
+Giving each Bézier opcode its own target puts all nine vector slots in the
+native order and puts both vector returns back at `esp+0x1c`. The split control
+still has eight extra frame bytes around opcode 10's first control point. It
+is therefore not a replacement for the matched-extent candidate. See the
+native/candidate slot maps in `.analysis/stage-script-slot-map-20261205.txt`
+and `.analysis/stage-script-split-slot-map-20261205.txt`.
+
+A constructed `StepStageVectorTween` result already removed eight-byte return
+alignment and recovered the interleaved component copies in another interpreter
+context. [That control](KNOWLEDGE_BASE.md#tween-result-types-account-for-the-remaining-frame-alignment-2026-11-26)
+is the next test here; it must also preserve the existing exact tween body
+before it can replace the shared return declaration.
+
 ## Adjacent exact marker-seek helper
 
 The native `0x00404F20..0x00404F90` function is a separate 113-byte owner,

@@ -72,6 +72,11 @@ private position/receiver registers and both full extents.
   50 fields. Only three operand bytes remain: the keyboard column uses EAX
   instead of ECX. The color exits and slot setup match.
   [Menu notes](MENU_CONTROLLER.md#complete-replay-save-page-draw)
+- Stage script (`404470`) has a 2,736-byte scratch candidate with the native
+  `0x98` frame. Its two large affected cold links are still needed before a
+  source checkpoint. The split Bézier control recovers slot order, not frame
+  size. Test constructed vector returns next.
+  [Slot comparison](STAGE_SCRIPT.md#stack-slot-comparison-of-the-split-bézier-results)
 - Stage culling (`403950`) reuses the first corner slot to recover the
   distance-vector copy. Strict replay covers 1,643 bytes and all 11 fields;
   46 differences remain around the first two Z writes (`403A5A..403A91`).
