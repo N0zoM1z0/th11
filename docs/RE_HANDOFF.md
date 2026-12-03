@@ -5,6 +5,12 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+Eight standalone menu helpers are exact, including event 2, child lookup,
+preview document release, and the clear-count reader. All eight passed one
+cold build. The title scalar deleting entry `439990` is also exact.
+[Menu helpers](MENU_CONTROLLER.md#exact-standalone-menu-helpers) ·
+[Title deletion](TITLE_MENU_LIFECYCLE.md#exact-scalar-deleting-destructor).
+
 Replay-save update `43FFA0` now has complete source and all five switch cells.
 The cold candidate is 1,392/1,408 bytes with all 77 fields and 41 calls, but
 remains non-exact. [Review](MENU_CONTROLLER.md#complete-replay-save-page-update).

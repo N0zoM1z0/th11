@@ -781,9 +781,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00439140,unknown,ConfigurationMenu,indeterminate,unknown,configuration-audio-menu-origin-2026-11-06
 0x004391A0,unknown,ConfigurationMenu,indeterminate,unknown,menu-primary-origin-2026-11-06
 0x004391C0,unknown,ConfigurationMenu,indeterminate,unknown,menu-primary-origin-2026-11-06
+0x00439210,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
 0x00439230,unknown,ConfigurationMenu,indeterminate,unknown,menu-difficulty-selection-origin-2026-11-06
+0x00439250,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
 0x00439260,unknown,ConfigurationMenu,indeterminate,unknown,menu-primary-origin-2026-11-06
+0x004392C0,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
+0x004392E0,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
+0x00439300,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
+0x00439330,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
+0x00439340,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
 0x00439350,unknown,ConfigurationMenu,indeterminate,unknown,menu-primary-origin-2026-11-06
+0x00439390,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
 0x004393B0,unknown,ConfigurationMenu,indeterminate,unknown,menu-player-data-origin-2026-11-06
 0x00439420,unknown,TitleMenu,indeterminate,unknown,title-menu-lifecycle-origin-2026-11-12
 0x004394F0,unknown,TitleMenu,indeterminate,unknown,title-menu-record-thread-origin-2026-11-12

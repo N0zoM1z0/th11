@@ -385,6 +385,14 @@ InstallSecondaryProgram,0x0045D900,function
 InvertTextAlpha,0x00443BD0,function
 IsAnimationVmActive,0x00452080,function
 IsAnyMusicBufferPlaying,0x0045AD10,function
+ExecuteMenuAnimationEvent2,0x00439210,function
+SignalMenuAnimationEvent,0x00439250,function
+FindMenuAnimationChild,0x004392C0,function
+HasMenuAnimation,0x004392E0,function
+ReleaseMenuPreviewAnimationDocument,0x00439300,function
+ReadMenuFrontFrame,0x00439330,function
+ReadMenuPlayerUnlockFlag,0x00439340,function
+ReadMenuCharacterClearCount,0x00439390,function
 IsMenuExtraUnlocked,0x00439350,function
 IsSecondaryDialogueStateFlag2Set,0x0042F540,function
 LaunchPbgChildProcess,0x00442E40,function

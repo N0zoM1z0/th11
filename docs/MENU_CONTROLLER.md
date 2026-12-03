@@ -306,6 +306,22 @@ the native entry registers without fixing the frame. See
 `.analysis/menu-score-name-draw-review-20261204.txt` and
 `.analysis/menu-score-name-draw-final-20261204-full-replay-20261201.json`.
 
+## Exact standalone menu helpers
+
+`src/MenuAuxiliary.cpp` closes eight previously unlisted owners. The indexed
+animation helpers at `439210`, `439250`, `4392C0`, and `4392E0` execute event 2,
+forward an event, find a scripted child, and test whether an ID is live.
+Taking the script index before the receiver in the C++ calls lets VC9 choose
+the native ECX index/EAX receiver. The probe also passes a dynamic event to
+the real executor, retaining the event-2 register setup at `439210`.
+
+`439300` destroys document slot 1, rereads that slot for `operator delete`,
+then clears it. The small readers at `439330`, `439340`, and `439390` return
+the front frame, character unlock bit, and per-difficulty clear count.
+All eight bodies end in a plain or stack-adjusting `RET` and have no known
+incoming references. One cold build passed all eight:
+`.analysis/menu-auxiliary-strict-cold-20261204.log`.
+
 ## Complete replay-save page update
 
 `src/MenuReplaySave.cpp` covers `UpdateMenuPage0F` at `43FFA0..44051F`.

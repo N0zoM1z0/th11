@@ -382,6 +382,14 @@ InstallSecondaryProgram
 InvertTextAlpha
 IsAnimationVmActive
 IsAnyMusicBufferPlaying
+ExecuteMenuAnimationEvent2
+SignalMenuAnimationEvent
+FindMenuAnimationChild
+HasMenuAnimation
+ReleaseMenuPreviewAnimationDocument
+ReadMenuFrontFrame
+ReadMenuPlayerUnlockFlag
+ReadMenuCharacterClearCount
 IsMenuExtraUnlocked
 IsSecondaryDialogueStateFlag2Set
 LaunchPbgChildProcess
