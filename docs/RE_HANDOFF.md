@@ -27,7 +27,9 @@ Raw input polling `457DC0` (825 bytes/eight fields) and indexed polling
 `457A50` (867 bytes/ten fields) are exact. Neither maps F10; the original
 888-byte poller still does. Computing the byte offset before initializing the
 mask and forming the state address restores the indexed prologue. All three
-passed one cold object replay. [Proof and controls](INPUT_POLLING.md#additional-input-polling-owners).
+passed one cold object replay. The adjacent publisher `457A30` is now exact
+as well (27 bytes, two fields); `/GL` recovers ECX slot and ESI mask from an
+ordinary dynamic caller. [Proof and controls](INPUT_POLLING.md#additional-input-polling-owners).
 
 The missed menu intro page `439F30` is exact: 356 bytes and twenty fields,
 including its five-entry switch table. An unsigned range guard restores the

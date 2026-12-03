@@ -430,6 +430,7 @@ PollInputButtons,0x00457DC0,function
 PollJoystickButtons,0x004575A0,function
 PollKeyboardInput,0x004576B0,function
 PollKeyboardInputForSlot,0x00457A50,function
+PublishInputForSlot,0x00457A30,function
 PopConfigurationSelection,0x00459130,function
 PopSecondaryValue,0x0045DC80,function
 PositionSecondaryAnimation,0x004563A0,function

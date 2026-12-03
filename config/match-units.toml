@@ -132,6 +132,24 @@ relocations = [
   { offset = 877, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x45fc2c },
 ]
 
+[units.publish-input-for-slot]
+artifact_kind = "linked-pe"
+source = "src/InputSlotPublication.cpp"
+inputs = []
+support_sources = ["probes/input-slot-publication-context.cpp", "src/InputState.cpp"]
+normal_support_sources = ["src/InputState.cpp"]
+output_dir = "build/match-linked/InputSlotPublication"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PublishInputForSlotProbe@8"
+functions = ["PublishInputForSlot"]
+symbol = "?PublishInputForSlot@@YGIII@Z"
+target_address = 0x00457A30
+size = 27
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8 },
+  { offset = 20, type = "REL32", symbol = "?UpdateInputRepeatState@@YIXPAUInputStateView@@@Z", target = 0x00459B50 },
+]
+
 [units.poll-keyboard-input-for-slot]
 artifact_kind = "coff"
 source = "src/KeyboardInput.cpp"

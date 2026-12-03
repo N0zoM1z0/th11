@@ -427,6 +427,7 @@ PollInputButtons
 PollJoystickButtons
 PollKeyboardInput
 PollKeyboardInputForSlot
+PublishInputForSlot
 PopConfigurationSelection
 PopSecondaryValue
 PositionSecondaryAnimation

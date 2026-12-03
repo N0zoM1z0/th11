@@ -85,9 +85,13 @@ across all 867 bytes and ten relocations. Computing the byte offset first and
 initializing the caller-owned mask before forming the state address restores
 the native zeroing before the state-base ADD. Expressing the Win32 X key
 before Z restores the order and width of the two mask operations. Both earlier
-polling owners still pass the same cold replay. The separate 27-byte publisher
-at `0x457A30` takes the slot in ECX and precomputed bits in ESI; its source
-remains open.
+polling owners still pass the same cold replay.
+
+The 27-byte `PublishInputForSlot` at `0x457A30` is independently exact. An
+ordinary dynamic caller and the real repeat updater let VC9 `/GL` assign the
+native ECX slot and ESI mask. The state-base load and repeat-update call both
+replay across the complete owner. Proof:
+`.analysis/input-slot-publication-final-strict-20261204.json`.
 
 Review: `.analysis/input-backend-gap-20261204.txt` and
 `.analysis/input-gap-native-fields-20261204.txt`. Replay:
