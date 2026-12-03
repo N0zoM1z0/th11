@@ -20,19 +20,21 @@ access, naturally emits the original byte ordering. Its only
 absolute-address field points to the render-batch singleton at
 `0x004C3268`.
 
-The 304-byte parent resets its three timers and flags, clears firing
-state, releases the focused animation, updates the lives display,
-then invokes the animation pair reset and emitter reset in native
-order. The parent is **source-present but non-exact**: an initial
-pinned scoped VC9 `/GL` build emits 319 bytes versus native 304.
-The child in that same naturally linked context emits 286 bytes and
-differs only at the singleton address field before rebinding.
-The cold-pinned linked Oracle `secondary-player-animation-pairs-reset`
-has now replayed that reviewed DIR32 field at offset 9 against
-`g_RenderBatch` (target `0x004C3268`). The complete **286/286 bytes are
-exact**, with one unique public primary-TU PDB code owner and full
-source/support/toolchain/PE/MAP/PDB receipt. The 304-byte caller still
-does not match and remains open.
+The 304-byte parent resets three timers and the firing state, releases the
+focused VM, updates the lives display, then resets the animation pairs and
+emitters. The pattern timer initializes its zero fields only if needed;
+its final values are −1.0, −1, and −2. Expressing that directly removes
+stores introduced by calling `SetFrame` and overwriting its results.
+
+The current linked build has all 304 bytes and ten reviewed fields. With
+real emitter dependencies and a typed focused ID, it differs only in how
+VC9 schedules the HUD load, ID clear, and life arguments at `42FFC4`:
+17 bytes after replay. The complete animation-pair reset at `42F580`
+remains independently exact, and all seven exact consumers passed the six
+cold contexts after the timer and focused-ID changes. Evidence:
+`.analysis/player-state-reset-maintained-fields-20261204.log`,
+`.analysis/player-state-reset-tail-order-20261204.log`, and the final replay
+in `.analysis/ending-clock-and-reset-cold-20261204.log`.
 
 Local evidence: `.analysis/pause-next-big-20261111-review.txt`,
 `.analysis/secondary-player-pairs-shifted-compare.json`, and

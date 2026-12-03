@@ -83,9 +83,18 @@ void __cdecl ResetSecondaryPlayerControllerState()
     SecondaryPlayerControllerView *owner = g_SecondaryPlayerControllerInstance;
     owner->mode = 1;
 
-    owner->patternTime.SetFrame(-2);
-    owner->patternTime.current = -1;
-    owner->patternTime.fraction = -1.0f;
+    StageTimerView &pattern = owner->patternTime;
+    if (!(pattern.flags & 1))
+    {
+        pattern.fraction = 0.0f;
+        pattern.current = 0;
+        pattern.previous = -999999;
+        pattern.scale = &g_AnimationTimeScale;
+        pattern.flags |= 1;
+    }
+    pattern.fraction = -1.0f;
+    pattern.current = -1;
+    pattern.previous = -2;
 
     owner->stateTime.SetFrame(-1);
     owner->auxiliaryTime.SetFrame(-1);
@@ -93,13 +102,14 @@ void __cdecl ResetSecondaryPlayerControllerState()
     owner->flags &= ~7u;
     owner->fireCount = 0;
     owner->unknown924 = 0;
-    unsigned int *animationId = reinterpret_cast<unsigned int *>(
+    AnimationVmId &animationId = *reinterpret_cast<AnimationVmId *>(
         reinterpret_cast<unsigned char *>(owner) + 0x756c);
-    ReleaseSecondaryAnimation(AnimationVmId(*animationId));
-    *animationId = 0;
-
-    UpdateSecondaryLivesDisplay(g_SecondaryActorHud,
-                                g_SecondaryPlayerLives, g_SecondaryLifeFragments);
+    ReleaseSecondaryAnimation(animationId);
+    SecondaryActorHudView *hud = g_SecondaryActorHud;
+    animationId = AnimationVmId(0);
+    const int fragments = g_SecondaryLifeFragments;
+    const int lives = g_SecondaryPlayerLives;
+    UpdateSecondaryLivesDisplay(hud, lives, fragments);
     ResetSecondaryPlayerAnimationPairs(owner);
     ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(owner));
 }
