@@ -1,204 +1,83 @@
 # Stage object culling and layer drawing
 
-The original Japanese TH11 v1.00a executable has two adjacent stage-rendering
-owners with complete maintained C++ source. Their current pinned VC9 /GL
-frontier results are:
+| Native owner | Full extent | Cold VC9 RTM `/GL` comparison |
+| --- | ---: | --- |
+| `CullStageObject` (`0x403950`) | 1,643 bytes | 11 fields replay, 46 byte differences |
+| `DrawStageLayer` (`0x404190`) | 727 bytes | 29 fields replay, zero byte differences |
 
-| Native owner | Native size | Candidate PDB contribution | Aligned native instructions | State |
-| --- | ---: | ---: | ---: | --- |
-| CullStageObject (0x403950) | 1,643 B | 1,643 B | 496/504 (2026-12-04) | 46 differing bytes |
-| DrawStageLayer (0x404190) | 727 B | 722 B | 155/191 (2026-11-27) | Nonexact |
-
-The culler result is from strict replay of its entire primary PDB contribution
-and all 11 fields. The layer result is diagnostic. The native bodies and their
-callers were reviewed in Ghidra.
+The reviewed ranges end at `0x403FBA` and `0x404466`, respectively (inclusive).
+Neither body has an incoming reference to its interior. Direct Ghidra reviews:
+`.analysis/cull-stage-complete-span-20261204.txt` and
+`.analysis/draw-stage-layer-complete-span-20261205.txt`.
 
 ## CullStageObject: current code generation
 
-Reusing `corners[0]` for the by-value center-minus-eye difference before
-writing the corners recovers the native integer copy into `esp+0x78`.
-Giving the subtraction result its own vector left out that copy. The new
-source reads the layer offset directly and the camera's X operands now match.
-Keeping the rounded upper and lower Z values named makes the complete
-contribution 1,643 bytes. Strict replay leaves 46 differing bytes, all in
-`0x403A5A..0x403A91`; the following 1,321 bytes agree. The layer caller
-rebuilt at its previous 722 bytes and 155/191 aligned instructions.
+The culler takes an object in ECX, the layer offset in EDX and a squared
+distance limit on the stack. Its only caller also passes the perspective
+camera in EAX at `0x404241`; the callee moves it to ESI. The fourth source
+argument models that private LTCG live-in, not another stack argument.
 
-Earlier natural-source work raised alignment from 362 to 492/504:
+The culler adds the layer offset to the object position and the eye offset to
+the camera position. The native distance calculation loads the difference
+components in Y, X, Z order, sums X² + Y² before adding Z², and rounds through
+a float local. Only a strictly larger distance rejects; unordered distances
+survive. Reusing `corners[0]` for the by-value difference recovers the native
+integer copy into `esp+0x78`. A separate vector local lost that copy after
+optimization. Direct layer-offset reads eliminate the extra snapshot.
 
-- Projected bounds use the symmetric `if (x < smallest) smallest = x; else if
-  (x > largest) largest = x;` form for both axes, and the depth test is
-  `z >= 0 && z <= 1` (decoded from the native `test ah,0x41; jp`).
-- The twelve points are a simple 12-iteration loop; VC9 itself produces the
-  native two-by-six unrolled loop (identical output to the old hand-unrolled
-  groups).
-- Corners are written as twelve aggregate entries of in-place sums
-  (`p.x + h.x`, ...); VC9's CSE then computes each value on first use, as
-  native does. Separate `maxX`/`minX` locals computed everything first.
-- The bound locals are declared smallestX, smallestY, largestX, largestY,
-  the native initialization order.
+The projection uses eight cuboid corners and four middle-X samples, with
+three individually float-rounded half-extents. `D3DXMatrixTranslation`
+receives a matrix initialized to identity, and `D3DXVec3ProjectArray` uses
+12-byte strides. A sample participates at `0 <= z <= 1`: the lower x87 test
+compares zero to Z and uses `test ah,0x41; jp`, so equality does not jump.
+Unordered X or Y values update neither bound. The final intersection accepts
+all four edges (X 32..416, Y 16..464). VC9 unrolls the simple 12-iteration
+bounds loop into the native two groups of six.
 
-- The bounds test is written directly in the loop. Passing each point by
-  reference to a helper made VC9 base the loop pointer at `.y` (`[ecx-4]` for
-  x); inline field access restores the native `[ecx]` base.
+The remaining differences are confined to `0x403A5A..0x403A91`. Native folds
+the center Z read into `fadd` and computes lower Z after storing the second
+corner's X and Y, reusing the upper calculation's rounding slot. The retained
+candidate reads center Z early and spills the lower value into another slot.
+Moving the lower expression to its first use recovers its schedule but
+leaves four extra bytes in the upper calculation. See
+`.analysis/cull-stage-z-lifetimes-20261204.log` and
+`.analysis/cull-stage-after-layer-strict-20261205.json`.
 
-The remaining gap is in the first two Z writes. Native folds the center Z
-read into `fadd` and computes lower Z only after storing the second corner's
-X and Y, reusing the upper calculation's rounding slot. The candidate
-instead loads center Z early and spills lower Z to a separate slot. Moving
-lower Z to its first use reproduces the lower sequence but leaves the upper
-addition four bytes longer. See `.analysis/cull-stage-z-lifetimes-20261204.log`,
-`.analysis/cull-stage-complete-span-20261204.txt` and
-`.analysis/cull-stage-scratch-strict-20261204.json`.
+## DrawStageLayer: exact linked owner
 
-## DrawStageLayer: 2026-11-27
+The dispatcher publishes the embedded perspective camera and applies it, then
+reloads the published active camera for the viewport. It sets the renderer's
+stage-mode flag and scans 16-byte records until a negative signed object
+index. A matching record supplies a copy of its three offsets to the culler.
+Rejections clear the record's active bit and increment a counter. Accepted
+objects are marked visible, and the loop advances by each primitive's signed
+size until a negative type.
 
-The `volatile` object pointer and the `register` flags local are gone. Native
-keeps the object in EBX across the culling call, so no forced reload is
-needed, and it updates `vm->flags` directly (a memory `or` in the second scale
-branch, then a reload for the fog test). With direct field code the candidate
-is 722 bytes (was 747; native 727) and 155/191 aligned. Native does not keep
-the stage pointer in a register: it reloads `[ebp+8]` for each use and gives
-EBX to the object, while ours holds the stage in EBX. The first scale branch
-still differs (native `or ecx, 8` on the cached flags).
+The routine draws only type-zero primitives. In VM modes at least 4, they
+also update position and apply optional X/Y scale ratios. The first scale update uses the cached flags; the
+second ORs the memory field. Each sprite pointer is read only in its nonzero
+scale branch. Keeping each quotient in `double` until the float store lets
+x87 hold it across the flag update. Fog and Z transitions flush the batch
+before setting D3D state. The enabling branch reads the VM's depth bit again
+before testing the cached bit against the current state; reusing the first
+test alone collapses the native `test`/`cmp` pair. The routine restores Z
+writes after the record stream if they were disabled.
 
-## CullStageObject: native algorithm
+The previous link had a data anchor for `ImmediateVmView::DrawByMode` after
+that implementation moved into `AnimationVmRendererOwner.cpp`. Including the
+real owner gives it the VM in EAX, but with only `DrawStageLayer` calling it,
+VC9 specializes the renderer to `g_RenderBatch`. Keeping the original
+`DrawAnimationRendererLayer` caller live restores its ECX renderer input.
+The same link passes the camera in EDI to `ApplyPerspectiveCamera` and the
+renderer in ESI to `FlushRenderBatch`.
 
-The native function has three formal `__fastcall` parameters: the stage
-object, layer offset and maximum squared distance. The original body also
-consumes the active perspective camera through a private EAX input. Its only
-caller loads EAX with `0x004C36B4` (`g_MainRuntime + 0x434`) at
-`0x00404222`, then calls the culler at `0x00404241`. The callee copies EAX into
-ESI and reads the camera position and eye offset through it.
-The caller also publishes that camera in `FrameRuntime().activeCamera`.
-
-The natural C++ source models the three public fastcall arguments plus a
-fourth source-level parameter for the private camera input. The sole caller
-passes the embedded camera pointer used by `ApplyPerspectiveCamera`; the
-focused VC9 `/GL` call graph assigns that parameter to EAX, and the candidate
-callee begins by copying EAX to ESI, matching the native entry. This does not
-claim that the native decorated public signature has a fourth stack argument:
-the fourth source parameter models the private LTCG live-in. It is carried in
-EAX without assembly or a fabricated stack argument.
-
-The culler first adds the layer offset to the object center and the eye
-offset to the camera position. The native loads the squared-distance inputs
-in Y, X, Z order, sums X² + Y² before adding Z², and rounds the result through
-a float local. It rejects only when the distance exceeds the maximum;
-unordered values survive this test.
-
-The object bounds use three independently float-rounded half-extents. The
-twelve projected positions are the eight AABB corners plus four samples on
-the middle X plane. A real identity-valued D3DMATRIX is initialized before
-D3DXMatrixTranslation; D3DXVec3ProjectArray then projects all twelve points
-using 12-byte source and destination strides.
-
-Projected depth is inclusive: `0 <= z && z <= 1`. The lower x87 test is
-`test ah,0x41; jp` after comparing zero to Z. It rejects negative and unordered
-inputs, but equality sets C3 alone and does not jump. For both axes, a point
-strictly below the minimum replaces it; otherwise a point strictly above the
-maximum replaces the maximum. Unordered coordinates update neither extremum.
-The final rectangle intersection also includes all four edges: maximum X >= 32,
-minimum X <= 416, maximum Y >= 16 and minimum Y <= 464.
-
-## DrawStageLayer: native algorithm
-
-The dispatcher selects and publishes the runtime camera, applies perspective,
-then reloads the published active camera before setting the D3D viewport. The
-culler separately receives the embedded camera pointer used for perspective
-application through its private EAX input.
-It sets the renderer's stage-mode flag and scans the 16-byte records at
-stage->section004 until a negative signed-16 object index.
-
-For matching objects, the record's three float offsets are passed to
-CullStageObject. Rejection increments the stage rejection counter and
-clears the record's active flag. Acceptance sets the object-visible flag and
-walks the signed-stride primitive stream at object +0x1C until a negative
-signed-16 type.
-
-Only primitive type zero has rendering side effects. Its offsets are combined
-with the record offset and stored at VM +0x3E8/+0x3EC/+0x3F0. Optional
-nonzero X/Y dimensions set scale ratios and VM flag 8. The native loads
-each command scale and sprite dimension, performs the floating divide, then
-publishes flag 8 before storing the quotient. The source keeps `vmFlags` live in a register across both optional scale
-updates, mirrors the resulting flag value back to the VM, and reuses that
-local for the subsequent fog and Z-mode tests. Each sprite-dimension pointer
-is now loaded inside its own nonzero-scale branch, after the native zero test;
-this recovers the native pointer-load placement for both X and Y. The focused
-At the earlier anchor-only checkpoint the candidate was 731 bytes and
-alignment improved from 112/191 to **127/191**. Linking the real camera,
-render-batch and VM-draw callees raised that checkpoint to 742 bytes and
-134/191. Modelling the private culler camera input in EAX then moved it to
-754 bytes / 134-of-191. The X/Y scale locals are now `double`, with an explicit
-conversion to float only at the VM store. This keeps the x87 quotient in ST(0)
-across the integer flag update and removes the prior stack spill/reload,
-reducing the complete candidate to **738 bytes** while retaining 134/191
-aligned instructions. The owner remains nonexact: stage/section pointer
-register lifetimes, command/object traversal, register allocation and the
-11-byte contribution gap remain open. VM mode bits 0x03C00000 select fog;
-bit 0x800 controls Z writing. State changes flush the renderer before D3D9
-state updates. Drawing calls the maintained DrawAnimationVmByMode owner.
-Accepted objects and drawn primitives update their respective stage
-counters. Disabled Z writing is restored after the record stream ends.
-
-## Code-generation findings retained
-
-The following checkpoints record successive source experiments. Their
-instruction-alignment counts are diagnostics and are not additive.
-
-| Finding | Focused result | Why it matters |
-| --- | ---: | --- |
-| Explicit float rounding for the distance and strict greater-than rejection | Earlier culler checkpoint: 1,476 B / 294 of 504 aligned | Recreates the x87 store/reload boundary and unordered comparison behavior |
-| Separate float half-extents, then grouped CameraVector | 1,506 B / 299, then 315 of 504 aligned | Preserves native half-extent rounding before corner construction |
-| Layer-offset snapshot | 1,530 B / 334 of 504 aligned | Models the caller-provided three-float displacement lifetime |
-| Pointer-cursor traversal of two six-point groups | 1,525 B / 383 of 504 aligned | Tested but superseded by indexed traversal |
-| Identity matrix initialization before D3DX translation | 1,641 B / 402 of 504 aligned | Restores the sixteen observable float stores (twelve zeros, four ones) |
-| Axis-specific offset reads and inclusive depth lower bound (rejected) | 1,639 B / 411 of 504 aligned | Earlier hypothesis; native Ghidra confirms the lower bound is strict |
-| Indexed two-group traversal, six points per group | 1,644 B / 442 of 504 aligned | Emits the native pointer advance and two-group loop |
-| Inclusive viewport-edge intersection tests with inclusive depth (superseded) | 1,644 B / 446 of 504 aligned | Four viewport edges are inclusive; the depth lower bound is not |
-| Strict positive depth plus asymmetric X/Y extrema branches | 1,648 B / 328 of 504 aligned | Matches 0 < z <= 1 and native unordered-coordinate updates to minima |
-| Reverse the equivalent Y extrema comparisons (`point.y > min/max`) | 1,648 B / 352 of 504 aligned | Same ordered and unordered behavior, with a better VC9 x87 branch schedule |
-| Reverse the equivalent X extrema comparisons (`point.x >= min`, `point.x > max`) | 1,648 B / 361 of 504 aligned | Preserves the asymmetric X predicates while improving the same x87 branch schedule |
-| Keep `vmFlags` live and load sprite dimensions inside each scale branch | 731 B / 127 of 191 aligned in the anchor-only context | Recovers native branch-local pointer loads and 11 more instruction keys; x87 quotient spill remains open |
-| Hold X/Y scale quotients in `double` and cast only at the VM store | 738 B / 134 of 191 in the real-callee/private-camera context | Keeps the x87 quotient live across flag updates and removes both stack spill/reloads |
-| Keep the per-iteration object pointer as a volatile local pointer | 740 B / 156 of 191 | Recovers 22 instruction keys across object/VM traversal by preserving the pointer reload lifetime; 13-byte extent gap remains |
-
-The current indexed loop visits projected[group * 6 + 0..5] for two groups.
-It preserves all twelve samples and their order. Earlier pointer-cursor and
-fully unrolled variants were worse and are not selected.
-
-### Real callee context added (2026-11-20)
-
-The focused `DrawStageLayer` link now includes the maintained implementations
-of `ApplyPerspectiveCamera`, `FlushRenderBatch`, and `DrawAnimationVmByMode`,
-plus their projected-quad, VM-draw, quad and render-batch dependencies. This
-replaces generic external call anchors with the real VC9 `/GL` call context.
-The target's private inputs are EDI for `ApplyPerspectiveCamera`, ESI for
-`FlushRenderBatch`, EAX/ECX for `DrawAnimationVmByMode` (VM/renderer), and EAX
-for the culler camera pointer. The layer's fourth source-level culler argument
-models this last private live-in; the linked caller passes the embedded camera
-pointer in EAX and the callee copies it to ESI at entry.
-
-With these callees present, the earlier complete candidate was 742 bytes
-with 134/191 aligned instructions. Modelling the culler's private camera input
-as a fourth source parameter, passed by the linked caller in EAX, moved the
-layer candidate to 754 bytes. The `double` X/Y ratio locals then removed the
-x87 spill/reloads and reduced it to **738 bytes** with 134/191 aligned
-instructions. Keeping the per-iteration object pointer as a volatile local
-pointer moves the candidate to **740 bytes** with **156/191** aligned
-instructions, recovering 22 more native instruction keys through the object
-and VM traversal. This remains diagnostic and non-exact: stage/section pointer
-placement, the remaining object/command register schedule and the 13-byte
-contribution-size gap remain open. The unit declaration in
-`config/match-units.toml` records the support-source closure.
+`draw-stage-layer` is exact across 727 bytes and 29 fields, including eight
+direct calls. The cold PE/MAP/PDB proof is
+`.analysis/stage-layer-exact-strict-20261205.json`; the four affected exact
+consumers also passed (`.analysis/stage-layer-exact-consumers-20261205.log`).
 
 ## Focused build and comparison
 
+    scripts/repo-python scripts/replay-exact-units.py --unit draw-stage-layer
     scripts/repo-python scripts/build-match-unit.py --unit cull-stage-object-frontier
-    scripts/repo-python .analysis/compare-cull-stage-object-20261118.py
-    scripts/repo-python scripts/build-match-unit.py --unit draw-stage-layer-frontier
-    scripts/repo-python .analysis/compare-draw-stage-layer-20261118.py
-
-Rebuild the layer owner when shared headers or its source change. Cold-replay
-only affected canonical exact units and direct dependencies; do not run the
-full replay for these diagnostic frontiers.
+    scripts/repo-python scripts/compare-linked-function.py --unit cull-stage-object-frontier

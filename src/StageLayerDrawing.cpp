@@ -86,7 +86,8 @@ int __stdcall DrawStageLayer(StageResourceView *stage, int layer)
                 command->vmIndex * static_cast<int>(sizeof(AnimationVmView)));
             if (command->type == 0)
             {
-                if ((vm->flags.value & 0x03c00000) >= 0x01000000)
+                const unsigned int vmFlags = vm->flags.value;
+                if ((vmFlags & 0x03c00000) >= 0x01000000)
                 {
                     float *position = reinterpret_cast<float *>(&vm->persistent3e8);
                     position[0] = static_cast<float>(command->offsetX + entry->offset.x);
@@ -97,15 +98,17 @@ int __stdcall DrawStageLayer(StageResourceView *stage, int layer)
                     {
                         StageSpriteDimensions *sprite =
                             reinterpret_cast<StageSpriteDimensions *>(vm->unknown3ac);
-                        vm->scale.x = static_cast<float>(static_cast<double>(command->scaleX) / sprite->width);
-                        vm->flags.value |= 8;
+                        const double scaleX = static_cast<double>(command->scaleX) / sprite->width;
+                        vm->flags.value = vmFlags | 8;
+                        vm->scale.x = static_cast<float>(scaleX);
                     }
                     if (command->scaleY != 0.0f)
                     {
                         StageSpriteDimensions *sprite =
                             reinterpret_cast<StageSpriteDimensions *>(vm->unknown3ac);
-                        vm->scale.y = static_cast<float>(static_cast<double>(command->scaleY) / sprite->height);
+                        const double scaleY = static_cast<double>(command->scaleY) / sprite->height;
                         vm->flags.value |= 8;
+                        vm->scale.y = static_cast<float>(scaleY);
                     }
                 }
 
@@ -132,7 +135,7 @@ int __stdcall DrawStageLayer(StageResourceView *stage, int layer)
                     SetLayerRenderState(D3DRS_ZWRITEENABLE, FALSE);
                     zWritesEnabled = 0;
                 }
-                else if (!disableZ && !zWritesEnabled)
+                else if (!((vm->flags.value >> 11) & 1u) && zWritesEnabled == disableZ)
                 {
                     SetLayerRenderState(D3DRS_ZWRITEENABLE, TRUE);
                     zWritesEnabled = 1;

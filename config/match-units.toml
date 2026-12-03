@@ -11065,8 +11065,7 @@ linkages = [
   { offset = 0x0b, type = "REL32", symbol = "?OffsetSecondaryTimer@@YGHPAUStageTimerView@@M@Z", target = 0x00459210 },
 ]
 
-# Focused real-caller /GL diagnostics for the 1643-byte stage projection boss.
-# Neither unit is exact. Include the full primary source PDB contribution.
+# Focused real-caller /GL diagnostic for the 1643-byte stage culler.
 [units.cull-stage-object-frontier]
 frontier = true
 artifact_kind = "linked-pe"
@@ -11094,21 +11093,51 @@ linkages = [
   { offset = 0x645, type = "DIR32", symbol = "__real@407d000000000000", target = 0x00498008 },
 ]
 
-# Second owner in the same call graph, compiled as the primary TU.
-[units.draw-stage-layer-frontier]
-frontier = true
+# Stage layer with the real VM dispatcher and its dynamic-renderer caller.
+[units.draw-stage-layer]
 artifact_kind = "linked-pe"
 source = "src/StageLayerDrawing.cpp"
-inputs = ["src/StageLayerDrawing.hpp", "src/StageResource.hpp", "src/AnimationVm.hpp", "src/StageDrawing.hpp", "src/FrameLoop.hpp", "src/PerspectiveCamera.hpp", "src/PerspectiveCamera.cpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDraw.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.hpp", "src/RenderBatch.cpp", "probes/stage-layer-culling-context.cpp", "src/StageCulling.cpp"]
-support_sources = ["src/StageCulling.cpp", "src/PerspectiveCamera.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "probes/stage-layer-culling-context.cpp"]
+inputs = ["src/StageLayerDrawing.hpp", "src/StageResource.hpp", "src/AnimationVm.hpp", "src/StageDrawing.hpp", "src/FrameLoop.hpp", "src/PerspectiveCamera.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationVmDraw.hpp", "src/AnimationQuad.hpp", "src/RenderBatch.hpp"]
+support_sources = ["src/StageCulling.cpp", "src/PerspectiveCamera.cpp", "src/AnimationVmRendererOwner.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/AnimationExtentMagnitude.cpp", "src/RenderBatch.cpp", "src/AnimationRendererDispatch.cpp", "probes/stage-layer-culling-context.cpp"]
+normal_support_sources = ["src/AnimationExtentMagnitude.cpp"]
 output_dir = "build/match-linked/StageLayerFrontier"
-profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
 entry = "StageLayerProbe@8"
 functions = ["DrawStageLayer"]
 symbol = "?DrawStageLayer@@YGHPAUStageResourceView@@H@Z"
 target_address = 0x00404190
 size = 727
-linkages = []
+linkages = [
+  { offset = 0x013, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x434 },
+  { offset = 0x025, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x54c },
+  { offset = 0x02a, type = "REL32", symbol = "?ApplyPerspectiveCamera@@YGXPAUPerspectiveCameraView@@@Z", target = 0x0042a970 },
+  { offset = 0x030, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x54c },
+  { offset = 0x035, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x8 },
+  { offset = 0x04d, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004c3268 },
+  { offset = 0x053, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x550 },
+  { offset = 0x093, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x434 },
+  { offset = 0x0b2, type = "REL32", symbol = "?CullStageObject@@YIHPBUStageObjectDrawView@@PBUCameraVector@@MPBUPerspectiveCameraView@@@Z", target = 0x00403950 },
+  { offset = 0x192, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x990 },
+  { offset = 0x19b, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004c3268 },
+  { offset = 0x1a0, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044fd10 },
+  { offset = 0x1a6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x990 },
+  { offset = 0x1b4, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x990 },
+  { offset = 0x1bd, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004c3268 },
+  { offset = 0x1c2, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044fd10 },
+  { offset = 0x1c8, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x990 },
+  { offset = 0x1d3, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x8 },
+  { offset = 0x1ff, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004c3268 },
+  { offset = 0x204, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044fd10 },
+  { offset = 0x209, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x8 },
+  { offset = 0x232, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004c3268 },
+  { offset = 0x237, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044fd10 },
+  { offset = 0x23c, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x8 },
+  { offset = 0x25d, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004c3268 },
+  { offset = 0x264, type = "REL32", symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z", target = 0x00451ef0 },
+  { offset = 0x2af, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004c3268 },
+  { offset = 0x2b4, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044fd10 },
+  { offset = 0x2b9, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004c3280, addend = 0x8 },
+]
 
 # Complete 93-byte native thiscall viewport predicate. Four float-pool
 # relocations are individually reviewed against the original Japanese PE.

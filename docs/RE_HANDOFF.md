@@ -39,6 +39,7 @@ private position/receiver registers and both full extents.
 
 | Owner | Evidence |
 | --- | --- |
+| Stage layer draw `404190` | Exact 727-byte owner and 29 fields. The real VM draw caller mix restores EAX/ECX; scale and depth-state code matches. All four affected exact units passed. [Review](STAGE_CULLING.md#drawstagelayer-exact-linked-owner) |
 | Player state reset `42FEC0` | Exact 304-byte owner and ten fields. The ID clear precedes fragment sampling. All eight affected units passed in seven contexts. [Review](SECONDARY_PLAYER_ANIMATION_RESET.md) |
 | Ending text processor `40F4A0` | Exact 1,648-byte owner and all 91 fields, including 18 dispatch cells. A fresh scale read in the slow timer update fixes the last x87 operand pair. All eight affected units passed. [Review](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading) |
 | Startup input `4571A0` / `458170` | Exact legacy joystick probe and keyboard pressed-bit reset. The reset preserves the toggle bits despite its source name. [Review](INPUT_POLLING.md#legacy-joystick-initialization) |
