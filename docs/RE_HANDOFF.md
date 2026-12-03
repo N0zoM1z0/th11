@@ -5,6 +5,9 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+Runtime critical-section exit `42B700` is exact. Computing the depth-byte
+offset separately fixes the remaining SIB byte. [Review](RESOURCE_FILES.md#independent-bindings-and-cold-proof).
+
 Three standalone helpers after surface release are exact: texture lookup
 `42B650`, stage-selection restore `42B660`, and vector cross product
 `42B680`. Each passed a scoped cold comparison.

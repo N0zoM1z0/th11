@@ -14774,6 +14774,23 @@ linkages = [
   { offset = 720, type = "DIR32", local = true, target = 0x0042B1B1 },
 ]
 
+[units.leave-runtime-critical-section]
+artifact_kind = "linked-pe"
+source = "src/RuntimeCritical.cpp"
+inputs = []
+support_sources = ["src/RuntimeUpdate.cpp", "probes/runtime-update-context.cpp", "src/RuntimeSceneTrace.cpp"]
+normal_support_sources = ["src/RuntimeSceneTrace.cpp"]
+output_dir = "build/match-linked/RuntimeCriticalLeave"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeUpdateProbe@12"
+functions = ["LeaveRuntimeCriticalSection"]
+symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z"
+target_address = 0x0042B700
+size = 37
+linkages = [
+  { offset = 25, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+]
+
 [units.initialize-runtime-input]
 artifact_kind = "linked-pe"
 source = "src/RuntimeInputInitialization.cpp"

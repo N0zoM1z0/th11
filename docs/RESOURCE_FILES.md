@@ -11,7 +11,7 @@ references to its interior.
 | `LoadResourceFile` | 0x00458400..0x004585D1 | 466 | Exact |
 | `WriteWholeFile` | 0x00458670..0x00458798 | 297 | Exact |
 | `ReadArchivedFile` | 0x00441760..0x0044188B | 300 | **Exact 300/300** |
-| `LeaveRuntimeCriticalSection` | 0x0042B700..0x0042B724 | 37 | Source present; one SIB-byte difference |
+| `LeaveRuntimeCriticalSection` | 0x0042B700..0x0042B724 | 37 | Exact |
 
 The loader's16 reviewed callers include animation, gameplay, UI and replay
 paths. Its custom archive state, cipher-table integration, trace messages and
@@ -106,10 +106,14 @@ archive decompression. The strict linked PE/MAP/PDB primary-TU replay reports
 **zero byte differences**. No target instructions, manual register moves or
 field exceptions are patched into source.
 
-The generic unlock source uses the runtime/index private convention generated
-naturally from ordinary stdcall. Its37-byte candidate has one different SIB
-byte at offset31, commuting EDI and ESI in the same effective address. It has
-no exact credit. No runtime header or previous canonical source was changed.
+The generic unlock matches all 37 bytes with the real runtime-update caller.
+An explicit byte offset into the runtime combines `offsetof(criticalDepth)`
+with the index before applying it to the object pointer. VC9 then uses the
+native SIB byte at offset 31; indexing `criticalDepth` directly reverses
+base and index in the same effective address. A reference local and `-=`
+do not change that encoding. No shared header changed. Cold replay of the
+unlock and its affected consumers is in
+`.analysis/runtime-critical-leave-affected-cold-20261204.log`.
 
 ## Independent bindings and cold proof
 
