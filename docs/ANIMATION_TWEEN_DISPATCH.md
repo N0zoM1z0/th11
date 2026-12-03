@@ -22,9 +22,8 @@ operator body; `initial = initial + control2` (drops the native `previous`
 stack copy, 661 bytes); `previous + control2` in the first statement; and
 `Add()` in the second. In every form VC9 loads the right operand first for X
 and the left operand first for Y, so one component is always reversed;
-native loads `control2` first for both. The choice is inside the x87 code
-generator; the next step is a c2.dll trace of the commutative-operand
-selection, not more spellings. `LfFPCanonicalForm` (RVA 0x1F43E0) only
+native loads `control2` first for both. Trace commutative-operand selection
+in VC9's x87 code generator before trying more operand spellings. `LfFPCanonicalForm` (RVA 0x1F43E0) only
 rewrites binary FP tuples into the ST0 form; the swap itself is more likely in
 a caller of `LoFinalTupIsCommutative` or `TupIsCommutative`. The same rule
 decides the two `ResetStageMesh` add operand orders.
@@ -38,9 +37,15 @@ mismatch. The current receipt still verifies the two differences at +282 and
 +285. A dedicated inline addition with mixed operand order, Y promotion to
 double, or explicit `/fp:precise` reproduces the same bytes. Volatile field
 reads add 21 bytes and disturb the initial/result copy; naming that result
-removes only five of the added bytes. The next useful comparison is where
-VC9 chooses those memory operands, not more operand spellings.
-Controls: `.analysis/animation-float-pair-{helpers,x87,result-lifetime}-20261204.log`.
+removes only five of the added bytes. See
+`.analysis/animation-float-pair-{helpers,x87,result-lifetime}-20261204.log`.
+
+Qualifying only the Y control read in the addition does restore native Y
+operand order, but VC9 then delays the hidden result copy and spills both
+sums. The direct constructor grows to 694 bytes; the explicit component
+form with a retained return value reaches 673 bytes but has 95 differences.
+The existing two-byte frontier remains the best candidate. Controls:
+`.analysis/animation-float-pair-live-y{,-components}-20261204.log`.
 
 The current linked context is `animation-execution-tween-context`; rebuild it
 with `scripts/repo-python scripts/build-match-unit.py --unit
