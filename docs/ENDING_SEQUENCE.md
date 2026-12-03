@@ -274,16 +274,18 @@ Source controls: `.analysis/ending-text-local-arguments-20261204.log` and
 
 ### Last four bytes in the timer update
 
-A diagnostic using the typed lookup ID and passing the decoded text directly
-as the formatter's last argument closes the remaining case-3 differences.
-VC9 evaluates the decode before the line lookup, as the native owner does.
-The complete 1,648-byte candidate has all 91 fields and differs by four bytes
-at `40FAA4`: VC9 loads the timer fraction and then adds the scale, while the
-native code loads the scale first. Reversing the expression, naming either
-operand by value, or explicitly promoting the sum to double does not change
-that ordering. The trial is not yet adopted. Evidence:
-`.analysis/ending-case3-argument-lifetimes-20261204.log` and
-`.analysis/ending-clock-and-reset-cold-20261204.log`.
+Passing the typed lookup ID and decoding text in the formatter's last
+argument closes the remaining case-3 differences. VC9 evaluates the decode
+before the line lookup, as the native owner does. All seven exact units in
+the shared cold context passed.
+
+The current strict comparison replays all 91 fields in the 1,648-byte owner
+and differs by four bytes at `40FAA4`: VC9 loads the timer fraction and then
+adds the scale, while native code loads the scale first. Reversing the
+expression, naming either operand by value, or promoting the sum to double
+leaves the same instruction pair. Evidence:
+`.analysis/ending-text-four-bytes-strict-20261204.json` and
+`.analysis/ending-text-four-bytes-affected-cold-20261204.log`.
 
 ## Complete source for the 559-byte ending initializer
 

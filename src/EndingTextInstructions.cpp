@@ -44,7 +44,7 @@ struct EndingMessageRecord
 
 inline AnimationVmView *RequiredLine(AnimationVmId &id)
 {
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(id.value));
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
     if (!vm) id.value = 0;
     return vm;
 }
@@ -108,12 +108,11 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
                 }
                 else
                 {
-                    const char *text = DecodeSecondaryDialogueText(
-                        reinterpret_cast<const unsigned char *>(instruction) + 4);
-                    AnimationVmId &line = self->lineIds[self->nextLine];
-                    const unsigned int color = self->color;
                     FormatTextureText(reinterpret_cast<FormattedTextVmView *>(
-                        ClearMissingAnimationId(&line.value)), color, 0, 0, 0, 0, text);
+                        ClearMissingAnimationId(&self->lineIds[self->nextLine].value)),
+                        self->color, 0, 0, 0, 0,
+                        DecodeSecondaryDialogueText(
+                            reinterpret_cast<const unsigned char *>(instruction) + 4));
                     SignalSecondaryProjectileHit(&self->lineIds[self->nextLine].value);
                     ++self->nextLine;
                     if (self->nextLine >= 5) self->nextLine = 0;
