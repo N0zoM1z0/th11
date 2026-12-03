@@ -5,6 +5,10 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+The replay record destructor `435C50` is exact: all 429 bytes and 38 address
+fields match, including its owner-named EH address.
+[Review](REPLAY_RECORD_LIFECYCLE.md#record-destructor-435c50).
+
 Both secondary player deletion entries `430250`/`430270` and both player
 script override entries `430DE0`/`430E20` are exact. The in-place VM script
 switch `44AE60` has complete source (280/289 bytes, all four fields). Its

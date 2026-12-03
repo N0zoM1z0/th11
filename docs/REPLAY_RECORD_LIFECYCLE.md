@@ -9,7 +9,7 @@ The 0x2DC-byte replay record (`TitleMenuRecordView`) embeds eight 0x24-byte
 | `ReplayRecordStageLink` constructor | 437490 | 51 | Exact (`replay-record-stage-link-constructor`) |
 | `ReplayRecordStageLink` destructor | 4374D0 | 37 | Exact (`replay-record-stage-link-destructor`) |
 | `SumPayloadBytes` | 437500 | 79 | Exact (`replay-payload-checksum`) |
-| `TitleMenuRecordView` destructor | 435C50 | 429 | Complete source; non-exact |
+| `TitleMenuRecordView` destructor | 435C50 | 429 | Exact (`title-menu-record-destructor`) |
 | `CreateReplayRecording` | 435E00 | 199 | Complete source; non-exact |
 | `CreateReplayPlayback` | 435EF0 | 198 | Exact (`title-replay-playback-factory`) |
 | `DeletePauseMenuReplay` | 435FC0 | 18 | Exact (`delete-pause-menu-replay`) |
@@ -28,9 +28,11 @@ segment lists, frees the buffers, removes the update, secondary and draw chain
 elements under critical section 0, clears `g_SecondaryReplayCurrent` if it
 points here, and the compiler destroys the stage links. Buffers are released
 with typed `delete`, and the chain manager is loaded after the null check.
-The complete destructor is not yet a strict match. Its address is bound by
-the exact 18-byte deleting entry at `435FC0`. Calling through the actual
-replay-save page preserves that entry's private ESI receiver.
+The complete destructor matches when built as the primary TU with the real
+stage cleanup, stage-link destructor and chain unregister worker. All 38
+fields replay, including the owner-named EH-handler address at `48A348`;
+the handler's body is a separate owner. Cold proof:
+`.analysis/title-menu-record-destructor-strict-cold-20261204.log`.
 
 ## Factories
 
