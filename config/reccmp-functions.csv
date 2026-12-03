@@ -757,6 +757,7 @@ UpdateFanAnimationVm,0x00452420,function
 UpdateInputRepeatState,0x00459B50,function
 UpdateItemManager,0x00423550,function
 UpdateMenuController,0x004399B0,function
+UpdateMenuIntroPage,0x00439F30,function
 UpdateMenuPage01,0x0043A0A0,function
 UpdateMenuPage04,0x0043B9D0,function
 UpdateMenuPage05,0x0043C7C0,function

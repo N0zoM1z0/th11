@@ -754,6 +754,7 @@ UpdateFanAnimationVm
 UpdateInputRepeatState
 UpdateItemManager
 UpdateMenuController
+UpdateMenuIntroPage
 UpdateMenuPage01
 UpdateMenuPage04
 UpdateMenuPage05

@@ -23,6 +23,10 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 
 ## Current checkpoint
 
+The missed menu intro page `439F30` is exact: 356 bytes and twenty fields,
+including its five-entry switch table. An unsigned range guard restores the
+native ESI save and exit layout. [Proof and replay](MENU_PRIMARY.md#exact-preceding-intro-page).
+
 The angular converter `418D20` is exact: 1,220 bytes, 60 fields and four
 switch tables. Reusing one float for both the angular comparison and the
 collision-size snapshots restores all three native stack slots. The radial

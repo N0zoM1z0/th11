@@ -785,6 +785,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00439E80,unknown,ConfigurationMenu,indeterminate,unknown,menu-controller-origin-2026-11-06
 0x00439F10,unknown,ConfigurationMenu,indeterminate,unknown,menu-controller-origin-2026-11-06
 0x00439F20,unknown,ConfigurationMenu,indeterminate,unknown,title-menu-record-thread-origin-2026-11-12
+0x00439F30,unknown,ConfigurationMenu,indeterminate,unknown,menu-intro-page-span-20261204
 0x0043A0A0,unknown,ConfigurationMenu,indeterminate,unknown,menu-primary-origin-2026-11-06
 0x0043A6F0,unknown,ConfigurationMenu,indeterminate,unknown,configuration-audio-menu-origin-2026-11-06
 0x0043AAD0,unknown,ConfigurationMenu,indeterminate,unknown,configuration-audio-menu-origin-2026-11-06

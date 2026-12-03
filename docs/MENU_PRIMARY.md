@@ -5,6 +5,25 @@ It is the primary page reached by the full menu controller4399B0. The owner
 includes all three dispatch tables, not just the initial Ghidra code extent.
 Its shared general selector now has a dedicated complete-function exact acceptance unit; the 1608-byte primary page itself remains nonexact.
 
+## Exact preceding intro page
+
+`UpdateMenuIntroPage` at `0x439F30..0x43A093` starts the intro animations, waits
+for the opening timer and input, signals the closing animations, then selects
+page 1. This owner was missing from the inventory; no known entry reference
+identifies its original integration. Its five-entry switch table follows three
+alignment bytes after the last return.
+
+An explicit unsigned state range check before the switch lets VC9 defer saving
+ESI until after the check. It also restores the immediate return value in the
+closing branch. Without it the complete contribution is 352 instead of 356 bytes.
+The cold linked comparison covers all 356 bytes and twenty fields with zero
+differences, including all five table entries.
+
+Private evidence: `.analysis/menu-controller-next-owner-gap-20261204.txt`,
+`.analysis/menu-intro-page-pe-review-20261204.txt` and
+`.analysis/menu-intro-page-final-strict-20261204.json`. Replay with
+`scripts/repo-python scripts/replay-exact-units.py --unit menu-intro-page`.
+
 ## Complete target owner
 
 Mapped-text-attested direct Ghidra body/reference/caller/neighbor review and an
