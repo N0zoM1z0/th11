@@ -26,7 +26,11 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 Replay selection's loader `43DC50` (301 bytes) and worker entry `43DD80`
 (eight bytes) are exact. Counting numbered files from 1 restores the native
 loop; both owners passed one cold replay with the actual replay factory.
-[Review and replay](MENU_CONTROLLER.md#exact-replay-selection-loader-and-worker-entry-2026-12-04).
+The parent page `43DD90` now has complete source, including six owned switch
+cells: 1,352/1,372 bytes, 80 fields, still non-exact. Recover its private
+receiver and two pressed-input reloads next.
+[Loader](MENU_CONTROLLER.md#exact-replay-selection-loader-and-worker-entry-2026-12-04) ·
+[Page update](MENU_CONTROLLER.md#complete-replay-selection-page-update-2026-12-04).
 
 Debug-session factory `40D570` (68 bytes, five fields), registration
 `40D250` (195 bytes) and update callback `40DDD0` (five bytes) are exact.

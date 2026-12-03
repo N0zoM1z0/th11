@@ -203,6 +203,38 @@ cookie, Win32 import cells and all four string addresses.
 Review: `.analysis/menu-page0b-replay-loader-20261204.txt`. Strict replay:
 `.analysis/menu-replay-loader-strict-cold-20261204.log`.
 
+## Complete replay-selection page update (2026-12-04)
+
+`src/MenuReplaySelection.cpp` implements `UpdateMenuPage0B` at
+`43DD90..43E2EB`. The original inventory stopped at the final RET; the full
+1,372-byte owner also includes three alignment bytes and six jump fields at
+`43E2D4`. The caller at `439D48` supplies the menu in EAX. Each table entry
+lands on an instruction inside this owner, and the draw page starts after
+four CC bytes at `43E2F0`.
+
+The page restores the previous slot, starts the exact replay-loader callback
+and lets the user choose a replay and then a stage. The second selector
+excludes stages whose header is missing, then normalizes its position with
+backward and forward moves. Playback waits for both the transition delay and
+worker completion before copying the path and publishing the chosen options.
+Cancel waits for the same worker completion bit before deleting the record
+array's contents, stopping the animations and restoring the selection stack.
+The stage table starts at `4A3828`, not the later subset used by practice mode.
+
+The cold `/GL` comparison covers the full 1,352-byte candidate, including
+all six switch cells and its 42 external calls. It resolves all 80 candidate
+fields and has 1,176 byte differences; two native reads of pressed input are
+coalesced. Writing the seven-stage count through the page and then reading
+it through the saved selection reference restores the native reload and
+branch structure. The candidate still uses a stack receiver and four-byte
+frame instead of the private EAX receiver and eight-byte frame. An independent
+root calling the updater did not change the ABI.
+
+Original extent and fields: `.analysis/menu-page0b-update-review-20261204.txt`,
+`.analysis/menu-replay-selection-table-refs-20261204.txt` and
+`.analysis/menu-replay-page0b-native-fields-20261204.json`. Complete diagnostic:
+`.analysis/menu-page0b-final-20261204-full-replay-20261201.json`.
+
 ## Complete 670-byte replay records menu draw (2026-11-12)
 
 `src/MenuReplayRecordsDraw.cpp` now maintains the entire Japanese v1.00a

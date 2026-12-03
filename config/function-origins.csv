@@ -803,7 +803,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043DAA0,unknown,ConfigurationMenu,indeterminate,unknown,practice-page-draw-origin-20261112
 0x0043DC50,unknown,ConfigurationMenu,indeterminate,unknown,menu-replay-loader-complete-20261204
 0x0043DD80,unknown,ConfigurationMenu,indeterminate,unknown,menu-replay-loader-complete-20261204
-0x0043DD90,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0043DD90,unknown,ConfigurationMenu,indeterminate,unknown,menu-page0b-extent-20261204
 0x0043E2F0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0043E790,unknown,ConfigurationMenu,indeterminate,unknown,menu-player-data-origin-2026-11-06
 0x0043F120,unknown,ConfigurationMenu,indeterminate,unknown,menu-player-data-origin-2026-11-06
