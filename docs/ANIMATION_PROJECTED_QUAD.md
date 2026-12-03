@@ -3,15 +3,14 @@
 The projected draw paths have natural source in `AnimationProjectedQuad.cpp`,
 `AnimationBillboardQuad.cpp`, `AnimationVmRendererOwner.cpp` and the interpreter's
 mode helper. The 792-byte projected-coordinate builder and 794-byte software-fog
-submission remain non-exact. The distance root and mode helper have canonical
-exact proofs, as listed below.
+submission remain non-exact. The mode helper has a canonical exact proof.
 Fourteen additional boundary/origin reviews cover nine engine/math owners and
 five independently identified D3DX import thunks. The nine engine/math origins
 remain indeterminate; the five import thunks are exclusions.
 
 | Owner | Address | Target bytes | State |
 | --- | --- | ---: | --- |
-| AnimationDistanceRoot | 4196E0 | 31 | Exact (`animation-distance-root`) |
+| AnimationDistanceRoot | 4196E0 | 31 | Complete source; aligned variant blocked by shared LTCG contexts |
 | DrawAdaptiveUnroundedAnimationVm | 450690 | 111 | Complete source; non-exact |
 | BuildBillboardAnimationVmQuad | 450700 | 976 | Complete source; non-exact |
 | DrawBillboardAnimationVm | 450AD0 | 33 | Complete source; non-exact |
@@ -123,10 +122,15 @@ distance and flag inputs. A baseline, inline tint, dynamic-flag context,
 frame-pointer profile and distance-lifetime variants were compared over full
 PDB contributions. No diagnostic comparison grants exact credit.
 
-The /Oy- experiment does not recover native alignment or allocation and is
-not adopted. That earlier projected-context sqrt body lacked the native
-eight-byte-aligned frame; the selected `animation-distance-root` unit now has
-its own exact proof.
+A live eight-byte-aligned float result reproduces the entire 31-byte
+`AnimationDistanceRoot` body and its one `__CIsqrt` call. The maintained
+return expression instead emits 20 bytes. The aligned variant is not adopted:
+it changes the private chain-registration ABI seen by the screen-effect
+initializer (1,304 instead of 1,168 bytes) and grows the stage fog tween from
+737 to 748 bytes. Splitting the aligned helper into its own `/GL` object
+leaves both regressions; relinking with the original projected-quad object
+restores both matches. See `.analysis/screen-effect-chain-context-controls-20261204.log`
+and `.analysis/wide-fog-context-isolation-20261204.log`.
 Projected construction differs in frame allocation and cached-register use;
 fog retains billboard private-ABI, distance-expression and scheduling gaps.
 Remaining wrappers also depend on the opaque rotated/billboard callees.
