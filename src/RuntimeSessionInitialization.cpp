@@ -33,19 +33,17 @@ struct RuntimeSessionChainElement : ChainElement
         link.previous = link.next = 0;
     }
 };
-__forceinline RuntimeSessionChainElement *CreateSessionElement(ChainCallback callback)
+__forceinline void ConfigureSessionElement(ChainElement *element, ChainCallback callback)
 {
-    RuntimeSessionChainElement *element = new RuntimeSessionChainElement;
-    element->context = &g_MainRuntime;
     element->flags |= 3;
-    element->callback = callback;
-    element->unknown0c = 0;
-    element->auxiliaryCallback = 0;
-    return element;
+    element->SetCallback(callback);
 }
 __forceinline void AddSessionDrawing(ChainCallback callback, int priority)
 {
-    AddToDrawChain(CreateSessionElement(callback), priority);
+    RuntimeSessionChainElement *element = new RuntimeSessionChainElement;
+    ConfigureSessionElement(element, callback);
+    element->context = &g_MainRuntime;
+    AddToDrawChain(element, priority);
 }
 }
 
@@ -55,7 +53,9 @@ int __cdecl InitializeRuntimeSession()
     scene.current = -2;
     scene.next = 0;
     scene.unknown560 = 0;
-    RuntimeSessionChainElement *update = CreateSessionElement(reinterpret_cast<ChainCallback>(UpdateRuntimeFrame));
+    RuntimeSessionChainElement *update = new RuntimeSessionChainElement;
+    update->context = &g_MainRuntime;
+    ConfigureSessionElement(update, reinterpret_cast<ChainCallback>(UpdateRuntimeFrame));
     update->unknown0c = reinterpret_cast<ChainCallback>(InitializeRuntimeSessionResources);
     int result = AddToUpdateChain(update, 1);
     if (result) return result;

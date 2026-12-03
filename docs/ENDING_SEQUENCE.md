@@ -257,7 +257,10 @@ duration by reference each retain 1,648 bytes/91 fields/22 differences. Changing
 only the primary's inline policy to `/Ob2` also retains those metrics. No source
 or profile change is adopted. Controls are
 `.analysis/ending-process-value-lifetimes-20261202ew.log` and
-`ending-process-inline-policy-20261202ex.log`.
+`ending-process-inline-policy-20261202ex.log`. Regular and stdcall member
+forms of the entire processor reproduce the same remaining 22 differences.
+Naming the wait-timer reference makes the address appear too early, shifting
+later case bodies. Controls: `.analysis/ending-processor-scheduling-20261204.log`.
 
 ## Complete source for the 559-byte ending initializer
 

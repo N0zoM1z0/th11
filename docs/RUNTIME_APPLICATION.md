@@ -209,16 +209,19 @@ priorities 1, 11, 13, 35, 37, 46, 47 and 68. Their registration results are
 ignored. Every allocated element retains the observed constructor, low flag
 bits set to three, callback fields and MainRuntime context.
 
-The cold primary candidate now has the complete native 738-byte extent and
-all 40 address fields. Its 150 differing bytes belong to nine reordered
-context stores: the candidate writes context before callback fields, while
-the target writes it after them. All other instructions agree. Moving the
-context assignment to the beginning retains EBP for flags three; placing it
-last instead caches MainRuntime in EBP, giving 713 bytes and 32 fields.
-Explicitly unfolding registrations, passing a logical runtime receiver,
-passing context through the helper, using SetCallback/bitfields and adding
-EHsc do not restore both requirements together. Keep the natural helper and
-the complete frontier; no exact credit is assigned.
+The cold primary candidate has the complete native 738-byte extent and all
+40 address fields. Separating update setup from draw setup fixes eight of the
+nine context stores and reduces the difference from 150 to 14 bytes. Configure
+the draw callbacks before storing their context, but retain the early context
+assignment on the update element; this keeps the flags value 3 in EBP rather
+than caching MainRuntime there. The sole remaining difference is the update
+context store: native places it after the callback and auxiliary writes, while
+the candidate puts it before both. Moving the update assignment past its flag
+write instead yields 713 bytes and 32 fields. The initializer still has no
+exact credit.
+
+Cold diagnostic: `.analysis/runtime-session-binding-final-20261204-full-replay-20261201.json`.
+Controls: `.analysis/runtime-session-binding-order-20261204.log`.
 
 The update initializer at 0x429560 is a missed 226-byte function, independently
 reviewed through direct Ghidra `review_span` without changing the database.
@@ -262,8 +265,8 @@ Evidence: `.analysis/runtime-session-resources-span-20261202.txt`,
 `.analysis/runtime-session-resources-primary-strict-20261202.json`.
 The unchanged complete camera contribution also agrees in this family:
 `.analysis/runtime-camera-resources-support-20261202-full-replay-20261201.json`.
-The corresponding 738-byte parent diagnostic with both real bodies still
-has the same nine context-store moves and 150 differences:
+Before separating update and draw setup, linking both real bodies in the
+738-byte parent still gave nine context-store moves and 150 differences:
 `.analysis/runtime-session-initialize-real-resources-20261202-full-replay-20261201.json`.
 A volatile flag reference and an inline context setter also retain the shorter
 713-byte context-last form; a volatile context reference gives 716 bytes.

@@ -71,6 +71,9 @@ call. An explicit output buffer fixes argument order but not the register or
 later block differences; keep that control private. Ending text processor
 `40F4A0` has 1,648 bytes, 91 fields and 22 differences in its text and wait-case
 register scheduling. [Scene cleanup](RUNTIME_GAME_CLEANUP.md) · [Ending processor](ENDING_SEQUENCE.md).
+Session initialization `4298C0` is now 738 bytes, 40 fields and 14 differences:
+all eight draw registrations match, leaving only the update context-store
+position. [Session diagnostic](RUNTIME_APPLICATION.md#complete-session-callback-registration).
 
 Laser/player collision `432070` is now 637/639 bytes, seven fields and 147
 differences. Independent tail forwarding restores its aligned 52-byte frame;
