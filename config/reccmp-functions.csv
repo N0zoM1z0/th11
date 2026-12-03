@@ -1233,3 +1233,7 @@ std::basic_string<char>::_Tidy,0x00444BB0,function
 std::basic_string<char>::basic_string,0x00444A20,function
 std::char_traits<char>::_Copy_s,0x004432C0,function
 std::char_traits<char>::assign,0x00443290,function
+std::char_traits<char>::length,0x004432A0,function
+std::char_traits<char>::_Move_s,0x004432F0,function
+std::basic_string<char>::~basic_string,0x00444A30,function
+std::basic_string<char>::assign(const char *),0x00444A60,function

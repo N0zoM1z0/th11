@@ -96,6 +96,22 @@ and caller reviews are `.analysis/vc9-string-traits-owners-20261204.txt`,
 `.analysis/vc9-string-members-owners-20261204.txt` and
 `.analysis/vc9-string-members-xrefs-20261204.txt`.
 
+### Four additional header owners
+
+`char_traits<char>::length` (`4432A0`, 17 bytes) and `_Move_s` (`4432F0`,
+33 bytes) match when a table exposes the actual VC9 functions by address.
+In the font-operation context VC9 instead gives `length` a private EAX input;
+the resulting 13-byte body matches only the suffix of the native function.
+`_Move_s` binds to the archive-identified `memmove_s` at `46158D`.
+
+The native `basic_string<char>` destructor (`444A30`, 38 bytes) is called by
+EH cleanup code. A normal-COFF caller referencing the actual destructor
+keeps its ECX receiver and ESI prologue. The font operation TU also emits the
+30-byte `assign(const char *)` at `444A60`, binding its call to the length-taking
+assignment at `444C30`. Both match their complete extents. Cold replay of the
+four new units and the three existing font operations passed in three contexts:
+`.analysis/vc9-string-abi-strict-cold-20261204.log`.
+
 ## DIB surface outline
 
 The surface routine receives the physical view in EAX, text in EDI and five

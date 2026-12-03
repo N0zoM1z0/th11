@@ -1232,3 +1232,7 @@ std::basic_string<char>::_Tidy
 std::basic_string<char>::basic_string
 std::char_traits<char>::_Copy_s
 std::char_traits<char>::assign
+std::char_traits<char>::length
+std::char_traits<char>::_Move_s
+std::basic_string<char>::~basic_string
+std::basic_string<char>::assign(const char *)

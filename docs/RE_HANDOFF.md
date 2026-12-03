@@ -13,7 +13,9 @@ the editor is 344/360 bytes. Both remain non-exact.
 Default font constructor `4433D0` (111 bytes), destructor `443440` (56 bytes),
 and temporary-font draw `443D20` (222 bytes) are exact in one cold build.
 The standalone destructor uses ESI even though the wrapper inlines it.
-The same scoped build also matches five VC9 string and character-traits helpers.
+Nine VC9 string and character-traits helpers also match. The latest four
+include the string destructor with its public ECX ABI and the full stack-input
+`char_traits<char>::length`.
 The font face setter `443480`, handle creation `4434B0`, and release `443500`
 are exact as well; all eleven affected font units passed cold replay.
 [Font](OUTLINED_TEXT.md#exact-temporary-font-constructor-and-drawing-wrapper) ·

@@ -21968,6 +21968,70 @@ linkages = [
   { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
 
+[units.vc9-char-traits-length]
+artifact_kind = "linked-pe"
+source = "probes/vc9-character-traits-context.cpp"
+inputs = []
+support_sources = []
+output_dir = "build/match-linked/Vc9CharacterTraits"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "Vc9CharacterTraitsProbe"
+functions = ["std::char_traits<char>::length"]
+symbol = "?length@?$char_traits@D@std@@SAIPBD@Z"
+target_address = 0x004432A0
+size = 17
+linkages = []
+
+[units.vc9-char-traits-move-secure]
+artifact_kind = "linked-pe"
+source = "probes/vc9-character-traits-context.cpp"
+inputs = []
+support_sources = []
+output_dir = "build/match-linked/Vc9CharacterTraits"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "Vc9CharacterTraitsProbe"
+functions = ["std::char_traits<char>::_Move_s"]
+symbol = "?_Move_s@?$char_traits@D@std@@SAPADPADIPBDI@Z"
+target_address = 0x004432F0
+size = 33
+linkages = [
+  { offset = 22, type = "REL32", symbol = "_memmove_s", target = 0x0046158D },
+]
+
+[units.vc9-basic-string-destructor]
+artifact_kind = "linked-pe"
+source = "src/TextFontSettings.cpp"
+inputs = []
+support_sources = ["probes/text-font-settings-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp", "probes/vc9-basic-string-destructor-context.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp", "probes/vc9-basic-string-destructor-context.cpp"]
+output_dir = "build/match-linked/Vc9BasicStringDestructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["std::basic_string<char>::~basic_string"]
+symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+target_address = 0x00444A30
+size = 38
+linkages = [
+  { offset = 14, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.vc9-basic-string-assign-c-string]
+artifact_kind = "linked-pe"
+source = "src/TextFontOperations.cpp"
+inputs = []
+support_sources = ["probes/text-font-operations-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontOperationsProbe@20"
+functions = ["std::basic_string<char>::assign(const char *)"]
+symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z"
+target_address = 0x00444A60
+size = 30
+linkages = [
+  { offset = 22, type = "REL32", symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z", target = 0x00444C30 },
+]
+
 [units.vc9-char-traits-assign]
 artifact_kind = "linked-pe"
 source = "src/TextFontSettings.cpp"
