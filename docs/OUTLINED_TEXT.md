@@ -44,6 +44,16 @@ Reviews: `.analysis/text-font-state-review-20261203ju.txt` and
 `.analysis/text-raster-neighbors-review-20261203js.txt`. Strict replay:
 `.analysis/text-font-settings-strict-cold-20261204.log`.
 
+The same primary TU emits the standalone destructor at `443440`, even though
+it is inlined into the draw wrapper. Its private receiver is ESI. It deletes a
+non-null GDI font, releases a heap-backed VC9 string, and resets the string's
+inline buffer. Ghidra and PE decoding agree on all 16 instructions through
+`443477`; padding separates both neighbors, and no entry reference is known.
+`destroy-default-text-font-settings` matches all 56 bytes, binding the
+`DeleteObject` IAT slot and the call to `operator delete`. Replay all three
+owners together with `scripts/repo-python scripts/replay-exact-units.py
+--source src/TextFontSettings.cpp`.
+
 ## DIB surface outline
 
 The surface routine receives the physical view in EAX, text in EDI and five

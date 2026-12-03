@@ -21949,6 +21949,24 @@ linkages = [
   { offset = 86, type = "REL32", symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z", target = 0x00444C30 },
 ]
 
+[units.destroy-default-text-font-settings]
+artifact_kind = "linked-pe"
+source = "src/TextFontSettings.cpp"
+inputs = []
+support_sources = ["probes/text-font-settings-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontSettings"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["TextFontSettings::~TextFontSettings"]
+symbol = "??1TextFontSettings@@QAE@XZ"
+target_address = 0x00443440
+size = 56
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x0048B030 },
+  { offset = 30, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
 [units.draw-default-font-surface-text]
 artifact_kind = "linked-pe"
 source = "src/TextFontSettings.cpp"

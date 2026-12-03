@@ -5,9 +5,9 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
-Default font construction `4433D0` (111 bytes) and temporary-font drawing
-`443D20` (222 bytes) are exact in one cold build. Direct construction and
-an out-of-line VC9 string assignment retain the real C++ lifetime.
+Default font constructor `4433D0` (111 bytes), destructor `443440` (56 bytes),
+and temporary-font draw `443D20` (222 bytes) are exact in one cold build.
+The standalone destructor uses ESI even though the wrapper inlines it.
 [Review and replay](OUTLINED_TEXT.md#exact-temporary-font-constructor-and-drawing-wrapper).
 
 High-score name entry `43F6B0` now has complete source over its 1,440-byte

@@ -744,6 +744,7 @@ SumReplayPayloadBytes
 TellPbgLowLevelFile
 TellPbgMemoryFile
 TextFontSettings::TextFontSettings
+TextFontSettings::~TextFontSettings
 TitleMenuRecordView::~TitleMenuRecordView
 TitleMenuThread
 TraceAnimationLoad

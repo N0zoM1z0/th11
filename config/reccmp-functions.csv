@@ -747,6 +747,7 @@ SumReplayPayloadBytes,0x00437500,function
 TellPbgLowLevelFile,0x00441EF0,function
 TellPbgMemoryFile,0x00442DA0,function
 TextFontSettings::TextFontSettings,0x004433D0,function
+TextFontSettings::~TextFontSettings,0x00443440,function
 TitleMenuRecordView::~TitleMenuRecordView,0x00435C50,function
 TitleMenuThread,0x004394F0,function
 TraceAnimationLoad,0x00456AD0,function
