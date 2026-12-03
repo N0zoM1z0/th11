@@ -6,6 +6,15 @@ The original Japanese TH11v1.00a game-over menu is maintained in
 This function is **source-present, non-exact**. It is distinct from the
 normal pause owner at 42C8D0/3212 and continue owner at 42D9D0/3192.
 
+## Standalone close routine
+
+`ClosePauseGameOverMenu` (`42E650`, 92 bytes) sets state 26, resets the main
+menu timer to −1, signals the backdrop and root, and restores the saved time
+scale. It differs from the exact continue-menu close routine only in the
+state constant. No incoming reference is known. A cold VC9 link with the
+real animation signal worker matches all 92 bytes and four fields:
+`.analysis/pause-game-over-close-strict-cold-20261204.log`.
+
 ## Complete native boundary
 
 An original-image-hash-attested Ghidra review and independent PE/Capstone

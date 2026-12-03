@@ -132,6 +132,7 @@ ClearSecondaryProgramBrowserFiles
 ClearSecondaryProjectileHit
 ClearStageAuxiliaryHorizontalBand
 CloseMusicDecoder
+ClosePauseGameOverMenu
 ClosePauseContinueMenu
 ClosePbgLowLevelFile
 ClosePreparedMusic
