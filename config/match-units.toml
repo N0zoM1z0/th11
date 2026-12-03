@@ -260,6 +260,30 @@ linkages = [
   { offset = 280, type = "DIR32", local = true, target = 0x00456EE3 },
 ]
 
+[units.drain-runtime-chain]
+artifact_kind = "linked-pe"
+source = "src/RuntimeChainDrain.cpp"
+inputs = ["src/Chain.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/runtime-chain-drain-context.cpp", "src/ChainRemove.cpp"]
+output_dir = "build/match-linked/RuntimeChainDrain"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeChainDrainProbe@8"
+functions = ["DrainRuntimeChain"]
+symbol = "?DrainRuntimeChain@@YGXPAUChainElement@@PAUChainManagerView@@@Z"
+target_address = 0x00456F30
+size = 106
+linkages = [
+  { offset = 0x0A, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 0x11, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 0x22, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 0x2D, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x810 },
+  { offset = 0x35, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x930 },
+  { offset = 0x40, type = "REL32", symbol = "?UnregisterChainElement@@YGXPAUChainManagerView@@PAUChainElement@@@Z", target = 0x00457080 },
+  { offset = 0x46, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 0x51, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x810 },
+  { offset = 0x59, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x930 },
+]
+
 [units.unregister-chain-element]
 artifact_kind = "linked-pe"
 source = "src/ChainRemove.cpp"

@@ -8,6 +8,8 @@ Native product closure, broad runtime comparisons and portability remain later w
 Two startup input owners are exact: the legacy joystick probe `4571A0`
 (105 bytes, six fields) and keyboard pressed-bit reset `458170` (75 bytes,
 four fields). [Review](INPUT_POLLING.md#legacy-joystick-initialization).
+The shutdown chain drain `456F30` is also exact: 106 bytes and nine fields.
+[Review](CALLBACK_CHAIN.md#shutdown-list-drain).
 
 Three [dialogue animation helpers](SECONDARY_DIALOGUE.md#exact-child-and-sprite-helpers)
 remain exact in one smaller cold context. The aligned `AnimationDistanceRoot`

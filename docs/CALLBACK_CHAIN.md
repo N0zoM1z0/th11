@@ -98,6 +98,19 @@ the main callback. Ownership bit0 additionally clears all three callbacks and
 calls operator delete. The independently reviewed delete entry at0x0045FD49
 is a cdecl tail jump to CRT free at0x0045FC3B.
 
+## Shutdown list drain
+
+The runtime chain destructor calls `456F30` once for each list. The drain
+starts after the sentinel and saves `next` before unregistering the current
+element because unregistering can unlink or delete it. Null elements are
+skipped. Each unregister operation tests the runtime lock flag separately
+on entry and exit and updates depth byte zero when the lock is active.
+
+The full 106-byte owner matches in a cold `/GL` context with the real
+unregister routine and both list heads. VC9 recovers the head in EAX, the
+manager on the stack, and the cached lock import pointers. All nine
+address fields are checked in `.analysis/runtime-chain-drain-strict-20261204.json`.
+
 ## Complete exact extents
 
 Draw's initial259-byte instruction range ends at0x00456F12. Its owned COMDAT
