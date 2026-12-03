@@ -114,5 +114,16 @@ repeating them. Results: `.analysis/secondary-global-int-layout-controls-2026120
 
 
 Inlining the complete integer reader through either an actor-pointer helper or
-a state-pointer helper also retains1,188 bytes/645 differences. These controls
+a state-pointer helper also retains 1,188 bytes/645 differences. These controls
 are in `.analysis/secondary-global-int-inline-controls-fixed-20261202g.log`.
+
+A private direct volatile read of the first actor's X coordinate prevents the
+conversion tail merge, restoring all 135 fields and the 1,204-byte extent.
+The first-actor arm still loads the master through EAX (`A1`) rather than EDX;
+that one-byte length difference shifts the following instructions, and the
+assembler uses two padding bytes instead of one before the table. A volatile
+reference to just the float adds an address calculation; snapshotting the
+whole position grows the owner substantially. Keep the ordinary reads in the
+maintained source. Next isolate what assigns the master load to EDX without
+introducing a new observation. Private controls:
+`.analysis/secondary-global-int-world-x-20261204.log`.
