@@ -264,6 +264,8 @@ DrawMenuPage0A
 DrawMenuPage0B
 DrawMenuPage0E
 DrawOutlinedSurfaceText
+DrawPauseNameEntry
+DrawPauseSession
 DrawOutlinedTextToTexture
 DrawPlacedTextureText
 DrawProjectedAnimationVm

@@ -5,6 +5,11 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+The pause draw `42C150` and name editor `42BFE0` now have complete source.
+The draw is 1,177/1,193 bytes with all 70 fields and the native selector map;
+the editor is 344/360 bytes. Both remain non-exact.
+[Review](PAUSE_SESSION.md#complete-draw-owners).
+
 Default font constructor `4433D0` (111 bytes), destructor `443440` (56 bytes),
 and temporary-font draw `443D20` (222 bytes) are exact in one cold build.
 The standalone destructor uses ESI even though the wrapper inlines it.

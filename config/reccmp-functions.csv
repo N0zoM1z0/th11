@@ -267,6 +267,8 @@ DrawMenuPage0A,0x0043F410,function
 DrawMenuPage0B,0x0043E2F0,function
 DrawMenuPage0E,0x0043FC50,function
 DrawOutlinedSurfaceText,0x00443E00,function
+DrawPauseNameEntry,0x0042BFE0,function
+DrawPauseSession,0x0042C150,function
 DrawOutlinedTextToTexture,0x00444610,function
 DrawPlacedTextureText,0x00454BB0,function
 DrawProjectedAnimationVm,0x00451140,function

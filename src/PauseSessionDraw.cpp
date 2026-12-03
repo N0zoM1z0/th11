@@ -1,0 +1,219 @@
+#include "PauseContinueMenu.hpp"
+#include "AsciiFormatting.hpp"
+#include "RuntimeSurfaces.hpp"
+#include "SecondaryReplayState.hpp"
+#include "StageMesh.hpp"
+#include <time.h>
+
+extern const char g_MenuScoreNameKeys[];
+extern const char *g_ReplayCharacterNames[];
+extern const char *g_MenuReplayDifficultyAbbreviations[];
+extern const char *g_MenuReplayStageAbbreviations[];
+extern const char *g_MenuReplayStageNames[];
+
+namespace
+{
+#pragma pack(push, 4)
+struct PauseReplayDisplayHeader
+{
+    char name[8];
+    unsigned char unknown008[4];
+    __time64_t timestamp;
+    unsigned char unknown014[0x5c - 0x14];
+    int character, shot, difficulty, stage;
+};
+
+struct PauseRankingRow
+{
+    long score;
+    signed char stage, digit;
+    char name[9];
+    unsigned char unknown00f;
+    __time64_t timestamp;
+    float completion;
+};
+#pragma pack(pop)
+typedef char PauseRankingRowStride[(sizeof(PauseRankingRow) == 0x1c) ? 1 : -1];
+
+__forceinline AsciiManagerView *TextView(AsciiManagerObject *ascii)
+{
+    return reinterpret_cast<AsciiManagerView *>(ascii);
+}
+
+__forceinline unsigned int RowColor(bool selected)
+{
+    return selected ? 0xffffff00u : 0xff808080u;
+}
+
+__forceinline const PauseRankingRow &RankingRow(int row)
+{
+    return *reinterpret_cast<const PauseRankingRow *>(g_SecondaryGameplayStatistics +
+        (g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1) * 0x68d4 +
+        (g_SecondaryActorDifficulty * 10 + row) * 0x1c + 0x18);
+}
+}
+
+// 0x42BFE0: draw the editable name at the supplied position and the 13-column
+// keyboard at its fixed screen position.
+void __stdcall DrawPauseNameEntry(PauseContinueMenuView *self, CameraVector position)
+{
+    AsciiManagerPrint(TextView(g_AsciiManager), &position.x, "%s", self->pause.name);
+
+    const int cursor = self->pause.namePosition;
+    position.x += cursor * 9;
+    if (cursor == 8)
+        position.x = static_cast<float>(position.x - 9.0);
+    AsciiManagerObject *ascii = g_AsciiManager;
+    ascii->color = 0xffffff00u;
+    AsciiManagerPrint(TextView(ascii), &position.x, "_");
+
+    const float leftMargin = 48.0f;
+    ascii = g_AsciiManager;
+    ascii->color = 0xffffffffu;
+    position.x = leftMargin;
+    CameraVector keyPosition = {leftMargin + 64.0f, 320.0f, 0.0f};
+    for (int key = 0; key < 91; ++key)
+    {
+        ascii->color = RowColor(self->pause.keyboard.current == key);
+        int glyph;
+        if (key < 88) glyph = static_cast<signed char>(g_MenuScoreNameKeys[key]);
+        else if (key == 88) glyph = 0x81;
+        else glyph = key == 89 ? 0x7f : 0x80;
+        AsciiManagerPrint(TextView(ascii), &keyPosition.x, "%c", glyph);
+        if (static_cast<unsigned int>(key) % 13 == 12)
+        {
+            keyPosition.x = leftMargin + 64.0f;
+            keyPosition.y = static_cast<float>(keyPosition.y + 16.0);
+        }
+        else
+            keyPosition.x = static_cast<float>(keyPosition.x + 18.0);
+        ascii = g_AsciiManager;
+    }
+    ascii->color = 0xffffffffu;
+}
+
+// 0x42C150: pause, continue, and game-over share the replay and ranking views.
+int __stdcall DrawPauseSession(PauseContinueMenuView *self)
+{
+    AsciiManagerObject *ascii = g_AsciiManager;
+    RenderBatchView *renderer = g_RenderBatch;
+    PauseMenuView &pause = self->pause;
+    ascii->unknown18494 = 1;
+    if (!FindAnimationVmById(renderer, pause.backdrop))
+        pause.backdrop.value = 0;
+    else
+    {
+        AnimationVmView *vm = FindAnimationVmById(renderer, pause.backdrop);
+        if (!vm)
+            pause.backdrop.value = 0;
+        AnimationVmView *child = 0;
+        for (AnimationVmNode *node = &vm->drawNode; node; node = node->next)
+        {
+            if (node->vm->scriptId == 79)
+            {
+                child = node->vm;
+                break;
+            }
+        }
+        if (child)
+        {
+            RuntimeSurfaceOwnerView &surface = *reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime);
+            surface.overlayVm->color = child->color | 0xff000000u;
+        }
+    }
+
+    switch (pause.state)
+    {
+    case 9: case 16: case 23:
+    {
+        CameraVector position = {48.0f, 64.0f, 0.0f};
+        TitleMenuRecordView **slot = pause.replays;
+        for (int row = 0; row < 25; ++slot)
+        {
+            ascii->color = RowColor(pause.selection.current == row);
+            if (*slot)
+            {
+                const PauseReplayDisplayHeader *header = static_cast<const PauseReplayDisplayHeader *>((*slot)->buffer018);
+                const tm *local = _localtime64(&header->timestamp);
+                AsciiManagerPrint(TextView(g_AsciiManager), &position.x,
+                    "No.%.2d %s %.2d/%.2d/%.2d %s %s %s", ++row, header->name,
+                    local->tm_year % 100, local->tm_mon + 1, local->tm_mday,
+                    g_ReplayCharacterNames[header->character * 3 + header->shot],
+                    g_MenuReplayDifficultyAbbreviations[header->difficulty],
+                    g_MenuReplayStageAbbreviations[header->stage]);
+            }
+            else
+                AsciiManagerPrint(TextView(ascii), &position.x,
+                    "No.%.2d -------- --/--/-- ------- - St-", ++row);
+            position.y = static_cast<float>(position.y + 15.0);
+            ascii = g_AsciiManager;
+        }
+        ascii->color = 0xffffffffu;
+        break;
+    }
+    case 10: case 17: case 24:
+    {
+        const int time = pause.time.current;
+        const int selected = pause.selection.current;
+        CameraVector position;
+        position.z = 0.0f;
+        if (time < 10)
+        {
+            const double start = selected * 15.0 + 64.0;
+            position.y = static_cast<float>(start + (224.0 - start) * time / 10.0);
+        }
+        else position.y = 224.0f;
+        position.x = 102.0f;
+        DrawPauseNameEntry(self, position);
+
+        position.x = 48.0f;
+        const PauseReplayDisplayHeader *header = static_cast<const PauseReplayDisplayHeader *>(g_SecondaryReplayCurrent->header);
+        const tm *local = _localtime64(&header->timestamp);
+        AsciiManagerPrint(TextView(g_AsciiManager), &position.x,
+            "No.%.2d          %.2d/%.2d/%.2d %s %s %s", selected + 1,
+            local->tm_year % 100, local->tm_mon + 1, local->tm_mday,
+            g_ReplayCharacterNames[header->character * 3 + header->shot],
+            g_MenuReplayDifficultyAbbreviations[header->difficulty],
+            g_MenuReplayStageAbbreviations[g_StageVariant]);
+        ascii = g_AsciiManager;
+        break;
+    }
+    case 18: case 25:
+    {
+        CameraVector position = {48.0f, 64.0f, 0.0f};
+        int selected = pause.selection.current;
+        AsciiManagerPrint(TextView(ascii), &position.x, "            Score Ranking!!");
+        position.y = static_cast<float>(selected * 18.0 + 96.0);
+        position.x = 75.0f;
+        if (!pause.unknown1f8) DrawPauseNameEntry(self, position);
+        else selected = -1;
+
+        position.x = 48.0f;
+        position.y = 96.0f;
+        for (int row = 0; row < 10;)
+        {
+            ascii = g_AsciiManager;
+            ascii->color = RowColor(row == selected);
+            const PauseRankingRow &record = RankingRow(row);
+            if (record.timestamp)
+            {
+                const tm *local = _localtime64(&record.timestamp);
+                const PauseRankingRow &display = RankingRow(row);
+                AsciiManagerPrint(TextView(g_AsciiManager), &position.x,
+                    "%2d %s %.9ld%d %.2d/%.2d/%.2d %s", ++row,
+                    display.name, display.score, display.digit, local->tm_year % 100,
+                    local->tm_mon + 1, local->tm_mday, g_MenuReplayStageNames[display.stage]);
+            }
+            else
+                AsciiManagerPrint(TextView(ascii), &position.x,
+                    "%2d %s %.9ld%d --/--/-- Stage -", ++row, record.name, record.score, record.digit);
+            position.y = static_cast<float>(position.y + 18.0);
+        }
+        ascii = g_AsciiManager;
+        ascii->color = 0xffffffffu;
+        break;
+    }
+    }
+    ascii->unknown18494 = 0;
+    return 1;
+}
