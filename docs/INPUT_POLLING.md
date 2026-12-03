@@ -70,6 +70,30 @@ was independently parsed at IAT slot 0x0048B244. The previous-mask store uses
 the InputState relocation plus its original COFF addend 4. The receipt binds
 source, both local headers, profile, target, tool lock, and object.
 
+## Additional input polling owners
+
+The native gap between `PollKeyboardInput` and `ReadMenuKeyboardSnapshot`
+contains three separate owners. The 825-byte `PollInputButtons` at `0x457DC0`
+is exact, with all eight normal-COFF relocations verified. It merges keyboard
+and joystick buttons without writing input history or repeat state. Both this
+owner and the 867-byte indexed poller at `0x457A50` omit F10 in both keyboard
+backends. The original 888-byte poller still includes it and passes the same
+cold object replay.
+
+The indexed poller uses state records at a `0x148` stride. Multiplying the
+slot before forming the pointer matches the entire body after its prologue.
+The remaining gap is the order of `XOR ESI,ESI` and the state-base `ADD EAX`:
+the candidate's base relocation is at +35, native at +37. Exposing a result
+reference restores that prologue but changes the keyboard code. The smaller
+27-byte publisher at `0x457A30` takes the slot in ECX and precomputed bits in
+ESI; its source remains open.
+
+Review: `.analysis/input-backend-gap-20261204.txt` and
+`.analysis/input-gap-native-fields-20261204.txt`. Replay:
+`scripts/repo-python scripts/replay-exact-units.py --file src/KeyboardInput.cpp`.
+Strict proof: `.analysis/poll-input-buttons-strict-20261204.json`.
+Indexed controls: `.analysis/input-slot-prologue-20261204.log`.
+
 ## Remaining exact work
 
 The joystick candidate is 815 versus 812 target bytes, with substantial

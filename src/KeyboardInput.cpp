@@ -2,6 +2,7 @@
 
 namespace
 {
+template <bool IncludeF10>
 __forceinline unsigned int VirtualKeyButtons(const BYTE *keys)
 {
     return ((keys['Z'] & 0x80) >> 7) |
@@ -19,13 +20,14 @@ __forceinline unsigned int VirtualKeyButtons(const BYTE *keys)
         ((keys[VK_RETURN] & 0x80) << 12) |
         ((keys['D'] & 0x80) << 13) |
         ((keys['R'] & 0x80) << 14) |
-        ((keys[VK_F10] & 0x80) << 16) |
+        (IncludeF10 ? ((keys[VK_F10] & 0x80) << 16) : 0) |
         ((keys[VK_NUMPAD3] & 0x80) ? 0xa0 : 0) |
         ((keys[VK_NUMPAD9] & 0x80) ? 0x90 : 0) |
         ((keys[VK_NUMPAD1] & 0x80) ? 0x60 : 0) |
         ((keys[VK_NUMPAD7] & 0x80) ? 0x50 : 0);
 }
 
+template <bool IncludeF10>
 __forceinline unsigned int ScanCodeButtons(const BYTE *keys)
 {
     return ((keys[0x2c] & 0x80) >> 7) |
@@ -43,18 +45,15 @@ __forceinline unsigned int ScanCodeButtons(const BYTE *keys)
         ((keys[0x1c] & 0x80) << 12) |
         ((keys[0x20] & 0x80) << 13) |
         ((keys[0x13] & 0x80) << 14) |
-        ((keys[0x44] & 0x80) << 16) |
+        (IncludeF10 ? ((keys[0x44] & 0x80) << 16) : 0) |
         ((keys[0x49] & 0x80) ? 0x90 : 0) |
         ((keys[0x4f] & 0x80) ? 0x60 : 0) |
         ((keys[0x47] & 0x80) ? 0x50 : 0) |
         ((keys[0x51] & 0x80) ? 0xa0 : 0);
 }
 
-}
-
-// TH11 0x004576B0..0x00457A27. Keyboard state is followed by joystick merge,
-// publication of previous/current bits, then the shared repeat/edge update.
-unsigned int PollKeyboardInput()
+template <bool IncludeF10>
+__forceinline unsigned int ReadKeyboardButtons()
 {
     BYTE keys[256];
     unsigned int buttons = 0;
@@ -63,7 +62,7 @@ unsigned int PollKeyboardInput()
         if ((g_InputRuntimeFlags & 0x400) == 0)
         {
             GetKeyboardState(keys);
-            buttons = VirtualKeyButtons(keys);
+            buttons = VirtualKeyButtons<IncludeF10>(keys);
         }
         else
         {
@@ -74,12 +73,39 @@ unsigned int PollKeyboardInput()
             else if (result != 0)
                 g_KeyboardDevice->vtable->Acquire(g_KeyboardDevice);
             else
-                buttons = ScanCodeButtons(keys);
+                buttons = ScanCodeButtons<IncludeF10>(keys);
         }
     }
-    buttons = MergeJoystickInput(buttons);
+    return buttons;
+}
+}
+
+// TH11 0x004576B0..0x00457A27. Keyboard state is followed by joystick merge,
+// publication of previous/current bits, then the shared repeat/edge update.
+unsigned int PollKeyboardInput()
+{
+    unsigned int buttons = MergeJoystickInput(ReadKeyboardButtons<true>());
     g_InputState.previous = g_InputState.current;
     g_InputState.current = buttons;
     UpdateInputRepeatState(&g_InputState);
     return buttons;
+}
+
+// 0x457A50 uses the selected 0x148-byte state record and does not map F10.
+unsigned int __stdcall PollKeyboardInputForSlot(unsigned int slot)
+{
+    slot *= 0x148u;
+    InputStateView *state = reinterpret_cast<InputStateView *>(
+        reinterpret_cast<unsigned char *>(&g_InputState) + slot);
+    unsigned int buttons = MergeJoystickInput(ReadKeyboardButtons<false>());
+    state->previous = state->current;
+    state->current = buttons;
+    UpdateInputRepeatState(state);
+    return buttons;
+}
+
+// 0x457DC0 returns the combined input without publishing state or repeats.
+unsigned int PollInputButtons()
+{
+    return MergeJoystickInput(ReadKeyboardButtons<false>());
 }

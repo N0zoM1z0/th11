@@ -423,8 +423,10 @@ PauseSelectionComparisonView::IsSmaller
 PlayMusicStream
 PlayerEmitterOffsetPair::PlayerEmitterOffsetPair
 PlayerEmitterPolarPair::PlayerEmitterPolarPair
+PollInputButtons
 PollJoystickButtons
 PollKeyboardInput
+PollKeyboardInputForSlot
 PopConfigurationSelection
 PopSecondaryValue
 PositionSecondaryAnimation

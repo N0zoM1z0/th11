@@ -23,6 +23,12 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 
 ## Current checkpoint
 
+Raw input polling `457DC0` is exact: 825 bytes and eight fields. Its shared
+keyboard decoder keeps F10 only in the original 888-byte poller, which also
+passes the same cold object replay. Indexed polling `457A50` has its full 867
+bytes; the sole codegen gap is a state-address ADD reordered with a zeroing
+instruction. [Proof and controls](INPUT_POLLING.md#additional-input-polling-owners).
+
 The missed menu intro page `439F30` is exact: 356 bytes and twenty fields,
 including its five-entry switch table. An unsigned range guard restores the
 native ESI save and exit layout. [Proof and replay](MENU_PRIMARY.md#exact-preceding-intro-page).

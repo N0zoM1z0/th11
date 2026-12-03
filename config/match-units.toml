@@ -132,6 +132,51 @@ relocations = [
   { offset = 877, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x45fc2c },
 ]
 
+[units.poll-keyboard-input-for-slot]
+frontier = true
+artifact_kind = "coff"
+source = "src/KeyboardInput.cpp"
+inputs = ["src/InputBackend.hpp", "src/InputState.hpp"]
+object = "build/match/KeyboardInput.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["PollKeyboardInputForSlot"]
+symbol = "?PollKeyboardInputForSlot@@YGII@Z"
+target_address = 0x00457A50
+size = 867
+relocations = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4a2088 },
+  { offset = 37, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x4c92a8 },
+  { offset = 46, type = "DIR32", symbol = "?g_KeyboardPollingEnabled@@3HA", target = 0x4c3d94 },
+  { offset = 58, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x4c3810 },
+  { offset = 79, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x48b244 },
+  { offset = 419, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x4c32a0 },
+  { offset = 455, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x4c32a0 },
+  { offset = 820, type = "REL32", symbol = "?MergeJoystickInput@@YIII@Z", target = 0x457270 },
+  { offset = 836, type = "REL32", symbol = "?UpdateInputRepeatState@@YIXPAUInputStateView@@@Z", target = 0x459b50 },
+  { offset = 854, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x45fc2c },
+]
+
+[units.poll-input-buttons]
+artifact_kind = "coff"
+source = "src/KeyboardInput.cpp"
+inputs = ["src/InputBackend.hpp", "src/InputState.hpp"]
+object = "build/match/KeyboardInput.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["PollInputButtons"]
+symbol = "?PollInputButtons@@YAIXZ"
+target_address = 0x00457DC0
+size = 825
+relocations = [
+  { offset = 7, type = "DIR32", symbol = "___security_cookie", target = 0x4a2088 },
+  { offset = 25, type = "DIR32", symbol = "?g_KeyboardPollingEnabled@@3HA", target = 0x4c3d94 },
+  { offset = 37, type = "DIR32", symbol = "?g_InputRuntimeFlags@@3IA", target = 0x4c3810 },
+  { offset = 58, type = "DIR32", symbol = "__imp__GetKeyboardState@4", target = 0x48b244 },
+  { offset = 398, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x4c32a0 },
+  { offset = 434, type = "DIR32", symbol = "?g_KeyboardDevice@@3PAUDirectInputDeviceView@@A", target = 0x4c32a0 },
+  { offset = 799, type = "REL32", symbol = "?MergeJoystickInput@@YIII@Z", target = 0x457270 },
+  { offset = 814, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x45fc2c },
+]
+
 [units.file-exists]
 artifact_kind = "coff"
 source = "src/FileSystem.cpp"
