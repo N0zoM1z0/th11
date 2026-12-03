@@ -112,6 +112,22 @@ assignment at `444C30`. Both match their complete extents. Cold replay of the
 four new units and the three existing font operations passed in three contexts:
 `.analysis/vc9-string-abi-strict-cold-20261204.log`.
 
+### Exact counted assignments and erase
+
+The 218-byte substring assignment (`444AA0`) and 214-byte pointer/count
+assignment (`444C30`) now pass strict normal-COFF replay with all six and four
+calls bound. In the matching `/GL` experiment VC9 keeps `_Grow` out of line,
+producing 154 and 152 bytes; changing `/Ob1` to `/Ob2` did not alter this.
+The 131-byte `erase` (`444D10`) matches as a primary-TU `/GL` contribution.
+
+The exception bindings follow the native messages and thrown RTTI, not the
+masked archive labels: `484987` throws `std::length_error` (“string too long”),
+and `4849E6` throws `std::out_of_range` (“invalid string position”). The shared
+growth branch calls `_Copy` at `444EC0`; the copy and erase operations bind
+`memcpy_s` and `memmove_s`, respectively. The C++ source explicitly instantiates
+the VC9 members. All three passed two scoped cold contexts in
+`.analysis/vc9-string-member-family-strict-cold-20261204.log`.
+
 ## DIB surface outline
 
 The surface routine receives the physical view in EAX, text in EDI and five

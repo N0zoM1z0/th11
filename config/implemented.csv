@@ -1236,3 +1236,6 @@ std::char_traits<char>::length
 std::char_traits<char>::_Move_s
 std::basic_string<char>::~basic_string
 std::basic_string<char>::assign(const char *)
+"std::basic_string<char>::assign(const std::string &, size_t, size_t)"
+"std::basic_string<char>::assign(const char *, size_t)"
+std::basic_string<char>::erase

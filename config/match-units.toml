@@ -22032,6 +22032,60 @@ linkages = [
   { offset = 22, type = "REL32", symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z", target = 0x00444C30 },
 ]
 
+[units.vc9-basic-string-assign-substring]
+artifact_kind = "coff"
+source = "probes/vc9-string-member-instantiation.cpp"
+inputs = []
+object = "build/match/Vc9StringMembers.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["std::basic_string<char>::assign(const std::string &, size_t, size_t)"]
+symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z"
+target_address = 0x00444AA0
+size = 218
+relocations = [
+  { offset = 20, type = "REL32", symbol = "?_Xran@_String_base@std@@SAXXZ", target = 0x004849E6 },
+  { offset = 51, type = "REL32", symbol = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z", target = 0x00444D10 },
+  { offset = 61, type = "REL32", symbol = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z", target = 0x00444D10 },
+  { offset = 80, type = "REL32", symbol = "?_Xlen@_String_base@std@@SAXXZ", target = 0x00484987 },
+  { offset = 99, type = "REL32", symbol = "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z", target = 0x00444EC0 },
+  { offset = 187, type = "REL32", symbol = "_memcpy_s", target = 0x00461510 },
+]
+
+[units.vc9-basic-string-assign-byte-count]
+artifact_kind = "coff"
+source = "probes/vc9-string-member-instantiation.cpp"
+inputs = []
+object = "build/match/Vc9StringMembers.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["std::basic_string<char>::assign(const char *, size_t)"]
+symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z"
+target_address = 0x00444C30
+size = 214
+relocations = [
+  { offset = 73, type = "REL32", symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z", target = 0x00444AA0 },
+  { offset = 93, type = "REL32", symbol = "?_Xlen@_String_base@std@@SAXXZ", target = 0x00484987 },
+  { offset = 112, type = "REL32", symbol = "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z", target = 0x00444EC0 },
+  { offset = 183, type = "REL32", symbol = "_memcpy_s", target = 0x00461510 },
+]
+
+[units.vc9-basic-string-erase]
+artifact_kind = "linked-pe"
+source = "probes/vc9-string-member-instantiation.cpp"
+inputs = []
+support_sources = ["probes/vc9-string-member-context.cpp"]
+normal_support_sources = ["probes/vc9-string-member-context.cpp"]
+output_dir = "build/match-linked/Vc9StringMembers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "Vc9StringOperationsProbe@20"
+functions = ["std::basic_string<char>::erase"]
+symbol = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z"
+target_address = 0x00444D10
+size = 131
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?_Xran@_String_base@std@@SAXXZ", target = 0x004849E6 },
+  { offset = 94, type = "REL32", symbol = "_memmove_s", target = 0x0046158D },
+]
+
 [units.vc9-char-traits-assign]
 artifact_kind = "linked-pe"
 source = "src/TextFontSettings.cpp"

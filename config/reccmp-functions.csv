@@ -1237,3 +1237,6 @@ std::char_traits<char>::length,0x004432A0,function
 std::char_traits<char>::_Move_s,0x004432F0,function
 std::basic_string<char>::~basic_string,0x00444A30,function
 std::basic_string<char>::assign(const char *),0x00444A60,function
+"std::basic_string<char>::assign(const std::string &, size_t, size_t)",0x00444AA0,function
+"std::basic_string<char>::assign(const char *, size_t)",0x00444C30,function
+std::basic_string<char>::erase,0x00444D10,function
