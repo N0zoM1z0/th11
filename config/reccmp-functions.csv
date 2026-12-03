@@ -267,6 +267,7 @@ DrawMenuPage08,0x0043DAA0,function
 DrawMenuPage0A,0x0043F410,function
 DrawMenuPage0B,0x0043E2F0,function
 DrawMenuPage0E,0x0043FC50,function
+DrawMenuPage0F,0x00440520,function
 DrawOutlinedSurfaceText,0x00443E00,function
 DrawPauseNameEntry,0x0042BFE0,function
 DrawPauseSession,0x0042C150,function

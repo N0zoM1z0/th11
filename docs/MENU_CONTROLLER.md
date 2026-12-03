@@ -346,6 +346,28 @@ Review: `.analysis/menu-page0f-update-owner-20261204.txt` and
 `.analysis/menu-page0f-update-native-fields-20261204.json`. Cold comparison:
 `.analysis/menu-page0f-update-final-20261204-full-replay-20261201.json`.
 
+## Complete replay-save page draw
+
+`src/MenuReplaySaveDraw.cpp` covers `DrawMenuPage0F` at `440520..4408E3`.
+The dispatcher passes the menu on the stack. Direct Ghidra and PE review
+cover all 964 bytes, 265 instructions, eight calls and 50 address fields, with
+no owned table or foreign interior entry.
+
+State 2 draws the 25 numbered slots and highlights the current one. State 3
+interpolates the selected row toward y=240 for ten frames, then draws the name,
+cursor, and keyboard. The replay row retains the promoted `double` slow rate.
+Both draw modes restore white text and clear the ASCII draw flag.
+
+The cold `draw-menu-page0f` candidate keeps the stack receiver, `10h` frame,
+eight calls and all 50 address fields. Giving the interpolation-only path its
+own color reset restores two missing manager loads. The candidate is 951 bytes
+with 671 diagnostic differences; the keyboard's reset stores and branch
+placement still differ. Review and compare:
+`.analysis/menu-page0f-draw-owner-20261204.txt` and
+`.analysis/menu-page0f-draw-final-20261204-full-replay-20261201.json`.
+All seven exact units affected by the dispatcher declaration change passed:
+`.analysis/menu-page0f-draw-affected-cold-20261204.log`.
+
 ## Complete 670-byte replay records menu draw (2026-11-12)
 
 `src/MenuReplayRecordsDraw.cpp` now maintains the entire Japanese v1.00a

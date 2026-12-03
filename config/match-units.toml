@@ -22172,6 +22172,72 @@ linkages = [
   { offset = 2, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
 ]
 
+[units.draw-menu-page0f]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuReplaySaveDraw.cpp"
+inputs = []
+support_sources = ["src/MenuControllerDraw.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuReplayRecordsDraw.cpp", "src/MenuReplaySelectionDraw.cpp", "src/MenuScoreNameDraw.cpp", "src/MenuScoreNameEntry.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/AsciiDrawing.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp"]
+output_dir = "build/match-linked/MenuReplaySaveDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawMenuController@@YIHPAUMenuControllerView@@@Z"
+functions = ["DrawMenuPage0F"]
+symbol = "?DrawMenuPage0F@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x440520
+size = 964
+linkages = [
+  { offset = 34, type = "DIR32", symbol = "__real@42680000", target = 0x4980b0 },
+  { offset = 61, type = "DIR32", symbol = "__real@43700000", target = 0x4980ac },
+  { offset = 87, type = "DIR32", symbol = "__real@4024000000000000", target = 0x497fc8 },
+  { offset = 113, type = "DIR32", symbol = "__real@406e000000000000", target = 0x498060 },
+  { offset = 133, type = "DIR32", symbol = "?g_SecondaryReplayCurrent@@3PAUReplayStateView@@A", target = 0x4a8eb8 },
+  { offset = 145, type = "REL32", symbol = "__localtime64", target = 0x460be4 },
+  { offset = 158, type = "DIR32", symbol = "?g_MenuReplayStageAbbreviations@@3PAPBDA", target = 0x4a3af0, addend = 0x20 },
+  { offset = 169, type = "DIR32", symbol = "?g_ReplayDifficultyNames@@3PAPBDA", target = 0x4a3aa0 },
+  { offset = 187, type = "DIR32", symbol = "?g_ReplayCharacterNames@@3PAPBDA", target = 0x4a3a88 },
+  { offset = 222, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 232, type = "DIR32", symbol = "??_C@_08GGFKNFHG@?5?5?5?5?5?5?5?5?$AA@", target = 0x495244 },
+  { offset = 238, type = "DIR32", symbol = "??_C@_0DF@HIIJNJLG@No?4?$CF?42d?5?$CFs?5?$CF?42d?1?$CF?42d?1?$CF?42d?5?$CF?42d?3?$CF@", target = 0x496128 },
+  { offset = 243, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x4015a0 },
+  { offset = 268, type = "DIR32", symbol = "__real@42e00000", target = 0x4980a8 },
+  { offset = 274, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 290, type = "DIR32", symbol = "__real@43700000", target = 0x4980ac },
+  { offset = 305, type = "DIR32", symbol = "??_C@_02DKCKIIND@?$CFs?$AA@", target = 0x4952a0 },
+  { offset = 324, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x4015a0 },
+  { offset = 350, type = "DIR32", symbol = "__real@405c000000000000", target = 0x4980a0 },
+  { offset = 369, type = "DIR32", symbol = "__real@4022000000000000", target = 0x498098 },
+  { offset = 379, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 384, type = "DIR32", symbol = "??_C@_01IDAFKMJL@_?$AA@", target = 0x4952a4 },
+  { offset = 403, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x4015a0 },
+  { offset = 409, type = "DIR32", symbol = "__real@43540000", target = 0x498094 },
+  { offset = 415, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 425, type = "DIR32", symbol = "__real@43b40000", target = 0x498090 },
+  { offset = 466, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 508, type = "DIR32", symbol = "?g_MenuScoreNameKeys@@3QBDB", target = 0x4951e8 },
+  { offset = 536, type = "DIR32", symbol = "??_C@_02HAOIJKIC@?$CFc?$AA@", target = 0x4952a8 },
+  { offset = 545, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x4015a0 },
+  { offset = 576, type = "DIR32", symbol = "__real@43540000", target = 0x498094 },
+  { offset = 590, type = "DIR32", symbol = "__real@4030000000000000", target = 0x497ee0 },
+  { offset = 606, type = "DIR32", symbol = "__real@4032000000000000", target = 0x498088 },
+  { offset = 625, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 647, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 667, type = "DIR32", symbol = "__real@42680000", target = 0x4980b0 },
+  { offset = 673, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 693, type = "DIR32", symbol = "__real@42a00000", target = 0x498080 },
+  { offset = 722, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 768, type = "REL32", symbol = "__localtime64", target = 0x460be4 },
+  { offset = 785, type = "DIR32", symbol = "?g_MenuReplayStageAbbreviations@@3PAPBDA", target = 0x4a3af0 },
+  { offset = 796, type = "DIR32", symbol = "?g_ReplayDifficultyNames@@3PAPBDA", target = 0x4a3aa0 },
+  { offset = 814, type = "DIR32", symbol = "?g_ReplayCharacterNames@@3PAPBDA", target = 0x4a3a88 },
+  { offset = 849, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+  { offset = 861, type = "DIR32", symbol = "??_C@_0DF@HIIJNJLG@No?4?$CF?42d?5?$CFs?5?$CF?42d?1?$CF?42d?1?$CF?42d?5?$CF?42d?3?$CF@", target = 0x496128 },
+  { offset = 866, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x4015a0 },
+  { offset = 882, type = "DIR32", symbol = "??_C@_0DK@OAGCHDAP@No?4?$CF?42d?5?9?9?9?9?9?9?9?9?5?9?9?1?9?9?1?9?9?5?9?9?3?9?9?5@", target = 0x4960ec },
+  { offset = 891, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x4015a0 },
+  { offset = 910, type = "DIR32", symbol = "__real@402e000000000000", target = 0x498078 },
+  { offset = 925, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4a8d58 },
+]
+
 [units.update-menu-page0f]
 frontier = true
 artifact_kind = "linked-pe"
