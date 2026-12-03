@@ -42,12 +42,21 @@ unsigned int __fastcall MergeJoystickInput(unsigned int buttons)
                 buttons |= (info.dwButtons & (1u << g_JoystickBindings.slow)) ? 8 : 0;
             if (g_JoystickBindings.skip >= 0)
                 buttons |= (info.dwButtons & (1u << g_JoystickBindings.skip)) ? 0x200 : 0;
-            const unsigned int bandX = (g_JoystickAxisLimits.xMax - g_JoystickAxisLimits.xMin) >> 2;
-            buttons |= info.dwXpos > ((g_JoystickAxisLimits.xMin + g_JoystickAxisLimits.xMax) >> 1) + bandX ? 0x80 : 0;
-            buttons |= info.dwXpos < ((g_JoystickAxisLimits.xMin + g_JoystickAxisLimits.xMax) >> 1) - bandX ? 0x40 : 0;
-            const unsigned int bandY = (g_JoystickAxisLimits.yMax - g_JoystickAxisLimits.yMin) >> 2;
-            buttons |= info.dwYpos > ((g_JoystickAxisLimits.yMin + g_JoystickAxisLimits.yMax) >> 1) + bandY ? 0x20 : 0;
-            buttons |= info.dwYpos < ((g_JoystickAxisLimits.yMin + g_JoystickAxisLimits.yMax) >> 1) - bandY ? 0x10 : 0;
+            unsigned int maximum = g_JoystickAxisLimits.xMax;
+            unsigned int minimum = g_JoystickAxisLimits.xMin;
+            unsigned int band = (maximum - minimum) >> 2;
+            unsigned int center = (maximum + minimum) >> 1;
+            unsigned int position = info.dwXpos;
+            buttons |= (position > center + band ? 0x80u : 0) |
+                (position < center - band ? 0x40u : 0);
+
+            minimum = g_JoystickAxisLimits.yMin;
+            maximum = g_JoystickAxisLimits.yMax;
+            band = (maximum - minimum) >> 2;
+            center = (maximum + minimum) >> 1;
+            position = info.dwYpos;
+            buttons |= (position > center + band ? 0x20u : 0) |
+                (position < center - band ? 0x10u : 0);
         }
         return buttons;
     }

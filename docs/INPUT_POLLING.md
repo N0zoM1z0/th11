@@ -4,7 +4,7 @@ Maintained source covers these medium input functions:
 
 | Function | Complete target extent | Source/codegen state |
 | --- | --- | --- |
-| MergeJoystickInput | `0x00457270..0x0045759B`, 812 bytes | maintained source; normal VC9 candidate 815 bytes; non-exact |
+| MergeJoystickInput | `0x00457270..0x0045759B`, 812 bytes | maintained source; normal VC9 candidate 816 bytes; non-exact |
 | PollJoystickButtons | `0x004575A0..0x004576AA`, 267 bytes | canonical linked-PE exact; cold receipt and complete PDB-owned extent |
 | PollKeyboardInput | `0x004576B0..0x00457A27`, 888 bytes | canonical normal-COFF exact; cold replay covers all 888 bytes |
 
@@ -98,11 +98,18 @@ Indexed controls: `.analysis/input-slot-{prologue,address-order}-20261204.log`.
 
 ## Remaining exact work
 
-The joystick candidate is 815 versus 812 target bytes, with substantial
-instruction/register differences. Early returns reproduce the observed WinMM
-failure layout; the retained trace call still needs its actual optimizer and
-callee context. A private same-TU empty-sink experiment removed that call and
-was discarded. No joystick exact credit is claimed.
+Reuse one set of WinMM bounds, center, band and position locals across the
+two axes. This removes the second X-minimum load and restores native ESI for
+the input mask, EDI for the retry counter and the Poll call's register setup.
+The complete cold candidate has 816 bytes and all 32 fields; 247 of 269 native
+instructions align after field replay. WinMM arithmetic scheduling and the
+skip binding's word rather than DWORD load remain different.
+
+The retry loop still saves the Acquire result in EBX instead of comparing it
+in EAX after the trace call. A real empty trace body linked through a separate
+`/GL` TU lets VC9 remove the call, even with `noinline`; that candidate is
+798 bytes. The maintained source keeps the real trace boundary.
+Private evidence: `.analysis/joystick-merge-{complete,native-fields,axis-final-diff,axis-controls,ltcg}-20261204.*`.
 
 Partial COM/global views do not close production data ownership, platform
 initialization, or native runtime behavior. Original TU partition and /GL

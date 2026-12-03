@@ -78,6 +78,12 @@ operands retain or worsen it; keep those controls closed.
 
 ## Concrete next codegen work
 
+Joystick merge `457270` is 816/812 bytes with all 32 fields and 247 of 269
+native instructions aligned. A shared axis workspace restores ESI mask and
+EDI retry registers. WinMM scheduling, skip load width and preserving the
+Acquire result across the trace call remain open.
+[Compiler controls](INPUT_POLLING.md#remaining-exact-work).
+
 Prioritize large complete owners. Scene cleanup `41FE10` reproduces the full
 1,203-byte layout and all 120 fields, with nine differences at one positioned-VM
 call. An explicit output buffer fixes argument order but not the register or
