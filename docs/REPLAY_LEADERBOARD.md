@@ -69,7 +69,7 @@ seed archive at +0x2DDD4**. All three offsets and total size are asserted.
 | Owner | Native length | Scoped VC9 /GL candidate | Function |
 | --- | ---: | ---: | --- |
 | `0x437740` | 138 | 151 | Construct full storage, load file, fill seed and seven score defaults, parse input |
-| `0x437800` | 96 | **96/96 full codegen**, private EH-table field unproven | Allocate the record and publish its singleton |
+| `0x437800` | 96 | **Exact**, all five fields | Allocate the record and publish its singleton |
 | `0x4378F0` | 381 | 355 | Decode and validate persisted score/seed records; fall back to fresh header |
 
 The 138-byte constructor's source preserves the native *pointer-difference*
@@ -82,15 +82,12 @@ it checks the `TH11` container header, `CR`/`ST` record signatures, version,
 size and payload checksums, and copies valid records to their correct slots.
 On missing or invalid data it allocates a new 0x18-byte header.
 
-All three functions compile under pinned VC9 and have genuine primary-TU
-PDB/MAP contributions. None has a strict full-byte match yet: the constructor
-needs original private EBX receiver/quotient scheduling; the 96-byte allocator
-has native EH register/handler differences; the 381-byte loader has different
-allocation, decompression and loop ordering. The four bounded producer
-variants and pointer-subtraction variants are recorded in
+All three functions compile under pinned VC9 and have primary-TU PDB/MAP
+contributions. Only the allocator is exact. The constructor still differs in
+resource-call setup and quotient scheduling; the loader differs in allocation,
+decompression and loop ordering. Historical producer variants are recorded in
 `.analysis/probe-replay-leaderboard-runtime-20261112.log` and
-`.analysis/probe-leaderboard-ctor-pointer-20261112.log`. No full-game replay
-was run, and no unproven exact credit was added.
+`.analysis/probe-leaderboard-ctor-pointer-20261112.log`.
 
 ## Scoped leaderboard producer follow-up (2026-11-12)
 

@@ -96,8 +96,17 @@ its 0xC-byte frame differs from native 0x10. These controls are in
 
 Direct Ghidra review of both complete VM helpers, their callers, returns and
 neighbors: `.analysis/runtime-cleanup-vm-boundaries-review-20261202.txt`.
-The caller/callee stack roles and register preservation remain the next
-interface question.
+A fresh build reproduced the nine-byte baseline. An explicit result parameter
+restores the native file/result stack order but still uses EDX for the buffer
+address and ECX for the ID copy; it also shifts the later reuse path. Placement
+construction and moving the result declaration do not change that result
+(1,202 bytes, 120 fields, 505 differing positions). Compiling the member factory
+with `/Ob2` or `/EHs` leaves the same result; `/Os` gives 1,204 bytes and 867
+positions. The maintained source and profiles are unchanged. Evidence:
+`.analysis/runtime-cleanup-resume-20261204-full-replay-20261201.json` and
+`.analysis/runtime-cleanup-position-{result,member-profile}-20261204.log`.
+Next isolate the factory's live-register effects, rather than reordering its
+result argument again.
 
 ## Player member lifetime restores the native argument boundary
 
