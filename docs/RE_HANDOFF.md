@@ -5,6 +5,11 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+Infinite-laser radius clearing `427C00` now has complete source. The native
+owner is 1,644 bytes including the split-run path after the main return.
+The cold candidate is 1,629 bytes with 49/50 fields; it still merges the
+protected exit. [Review](LASER.md#complete-infinite-radius-clearing-and-splitting-source).
+
 The pause draw `42C150` and name editor `42BFE0` now have complete source.
 The draw is 1,177/1,193 bytes with all 70 fields and the native selector map;
 the editor is 344/360 bytes. Both remain non-exact.

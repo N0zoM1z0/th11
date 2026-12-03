@@ -1227,6 +1227,7 @@ CreateRuntimeFrameTiming,0x00419CF0,function
 RuntimeFrameTimingDrawCallback,0x00419F50,function
 RuntimeStartupDialog,0x00447910,function
 LaserInfiniteRectangleClearView::ClearRectangle,0x00427730,function
+LaserInfiniteRadiusClearView::ClearRadius,0x00427C00,function
 SecondaryHostRandomAngle,0x00419BD0,function
 std::basic_string<char>::_Eos,0x00444DA0,function
 std::basic_string<char>::_Tidy,0x00444BB0,function

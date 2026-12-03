@@ -1226,6 +1226,7 @@ CreateRuntimeFrameTiming
 RuntimeFrameTimingDrawCallback
 RuntimeStartupDialog
 LaserInfiniteRectangleClearView::ClearRectangle
+LaserInfiniteRadiusClearView::ClearRadius
 SecondaryHostRandomAngle
 std::basic_string<char>::_Eos
 std::basic_string<char>::_Tidy

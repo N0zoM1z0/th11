@@ -94,7 +94,7 @@ Replay: `.analysis/claude-laser/replay-5.log`.
 | 4 | 0x10 | Unknown10 | unlink, return 0 | return 0 | return 0 | called before deletion |
 | 5 | 0x14 | Clear(mode, flags) | return 0 | 0x426DF0 | 0x428270 | complete clearing source; codegen frontiers; `ClearSecondaryObjects` |
 | 6 | 0x18 | Unknown18(4 args) | return 0 | 0x426230 | 0x427730 | |
-| 7 | 0x1C | ClearInRadius(position, radius, mode, flags) | return 0 | 0x4267E0 | 0x427C00 | complete line source; frontier; `ClearSecondaryObjectsInRadius` |
+| 7 | 0x1C | ClearInRadius(position, radius, mode, flags) | return 0 | 0x4267E0 | 0x427C00 | complete line and infinite sources; `ClearSecondaryObjectsInRadius` |
 | 8 | 0x20 | Unknown20(4 args) | return 0 | base | base | |
 | 9 | 0x24 | ProbeCircle(point, radius) | return 0 | 0x426FD0 | 0x4284F0 | both complete 278-byte owners exact in member views |
 | 10-19 | 0x28-0x4C | Unknown28..Unknown4c | ret | 11: 0x425BD0, 13: 0x425AD0, 16: 0x425850; others base | base | |
@@ -1125,3 +1125,29 @@ strict extent rejection: `.analysis/laser-infinite-rectangle-final-strict-202612
 Only the new frontier consumes these new files, so no existing exact context
 needs replay. Bounded controls use the `laser-infinite-rectangle` prefixes
 `build-20261203ji`, `return-controls-20261203jl` and `virtual-controls-20261203jn`.
+
+## Complete infinite radius clearing and splitting source
+
+`src/LaserInfiniteRadiusClearing.cpp` covers slot 7 from `427C00` through
+`42826B`. The vtable entry at `494AD8` is the sole incoming reference. The
+1,644-byte owner includes 476 instructions and 12 calls, including the virtual
+fragment initializer. Its split-run path lies after the main `RET 16` and
+jumps back into the return block. No table or foreign entry belongs to it.
+
+The infinite beam uses strict length gates, unlike the inclusive line-radius
+variant. It records an unordered squared-distance comparison as a hit, but
+requires an ordered `<=` comparison before generating a drop. Retaliation and
+the positioned animation each test the viewport independently. A leading hit
+zeros current length; otherwise the retained prefix becomes the new length.
+Later runs make line fragments only if their start is inside the expanded
+viewport. A single retained sample can still make a 16-unit fragment.
+
+The `laser-infinite-radius-clear` cold context reproduces the `32Ch` local
+area and 49 of 50 address fields, but is 1,629 bytes with 1,543 diagnostic byte
+differences. Sharing the 32-unit viewport margin restores one x87 reload.
+The compiler still combines the two GS exits and saves registers earlier.
+The strict comparison rejects the size mismatch. Review and replay:
+`.analysis/infinite-radius-owner-20261204.txt`,
+`.analysis/infinite-radius-native-fields-20261204.json`,
+`.analysis/infinite-radius-final-20261204-full-replay-20261201.json`, and
+`.analysis/infinite-radius-final-{cold,strict}-20261204.log`.

@@ -21740,6 +21740,73 @@ linkages = [
 ]
 frontier = true
 
+[units.laser-infinite-radius-clear]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserInfiniteRadiusClearing.cpp"
+inputs = ["src/LaserInfiniteRadiusClearing.hpp"]
+support_sources = ["probes/laser-infinite-radius-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPattern.cpp", "probes/secondary-pattern-context.cpp", "src/Random.cpp", "probes/random-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["probes/laser-infinite-radius-clearing-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/LaserInfiniteRadiusClearing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserInfiniteRadiusClearingProbe@20"
+functions = ["LaserInfiniteRadiusClearView::ClearRadius"]
+symbol = "?ClearRadius@LaserInfiniteRadiusClearView@@QAEHPBUCameraVector@@MHH@Z"
+target_address = 0x427c00
+size = 1644
+linkages = [
+  { offset = 7, type = "DIR32", target = 0x4a2088, symbol = "___security_cookie" },
+  { offset = 55, type = "REL32", target = 0x45fc2c, symbol = "@__security_check_cookie@4" },
+  { offset = 73, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
+  { offset = 120, type = "REL32", target = 0x46a720, symbol = "_memset" },
+  { offset = 135, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
+  { offset = 154, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserClearPolarVector@@QAEXMM@Z" },
+  { offset = 282, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 314, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+  { offset = 416, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
+  { offset = 437, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
+  { offset = 458, type = "DIR32", target = 0x497ec0, symbol = "__real@0000000000000000" },
+  { offset = 479, type = "DIR32", target = 0x497eb8, symbol = "__real@407c000000000000" },
+  { offset = 524, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
+  { offset = 543, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
+  { offset = 558, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
+  { offset = 568, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z" },
+  { offset = 574, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+  { offset = 605, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
+  { offset = 626, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
+  { offset = 643, type = "DIR32", target = 0x497ec0, symbol = "__real@0000000000000000" },
+  { offset = 660, type = "DIR32", target = 0x497eb8, symbol = "__real@407c000000000000" },
+  { offset = 683, type = "DIR32", target = 0x497e80, symbol = "__real@400921fb60000000" },
+  { offset = 699, type = "REL32", target = 0x458ed0, symbol = "?NormalizeAngle@@YGMM@Z" },
+  { offset = 705, type = "DIR32", target = 0x4a8eb4, symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A" },
+  { offset = 711, type = "DIR32", target = 0x4a3a50, symbol = "?g_SecondarySceneRetaliationProjectile@@3USecondaryProjectileParameters@@A", addend = 0x14 },
+  { offset = 723, type = "DIR32", target = 0x4a3a50, symbol = "?g_SecondarySceneRetaliationProjectile@@3USecondaryProjectileParameters@@A" },
+  { offset = 728, type = "REL32", target = 0x433f90, symbol = "?SpawnSecondaryProjectile@@YGHPAUSecondaryDamageReferencesView@@PAUSecondaryProjectileParameters@@PBUCameraVector@@I@Z" },
+  { offset = 734, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+  { offset = 756, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
+  { offset = 773, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
+  { offset = 790, type = "DIR32", target = 0x497ec0, symbol = "__real@0000000000000000" },
+  { offset = 807, type = "DIR32", target = 0x497eb8, symbol = "__real@407c000000000000" },
+  { offset = 839, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 861, type = "REL32", target = 0x455b10, symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z" },
+  { offset = 867, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+  { offset = 922, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 940, type = "DIR32", target = 0x4981d0, symbol = "__real@4020000000000000" },
+  { offset = 1071, type = "REL32", target = 0x45fc2c, symbol = "@__security_check_cookie@4" },
+  { offset = 1252, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
+  { offset = 1271, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
+  { offset = 1296, type = "DIR32", target = 0x497ec0, symbol = "__real@0000000000000000" },
+  { offset = 1315, type = "DIR32", target = 0x497eb8, symbol = "__real@407c000000000000" },
+  { offset = 1345, type = "REL32", target = 0x46a720, symbol = "_memset" },
+  { offset = 1355, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
+  { offset = 1403, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
+  { offset = 1417, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
+  { offset = 1531, type = "REL32", target = 0x45fce4, symbol = "??2@YAPAXI@Z" },
+  { offset = 1543, type = "REL32", target = 0x424ea0, symbol = "??0LaserLineInf@@QAE@XZ" },
+  { offset = 1596, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+  { offset = 1608, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
+]
+
 [units.secondary-host-random-angle]
 artifact_kind = "linked-pe"
 source = "src/SecondaryHostRandomAngle.cpp"
