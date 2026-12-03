@@ -5676,6 +5676,40 @@ relocations = [
 
 # Complete 286-byte controller animation reset, including the three-byte
 # loop alignment. Its real 304-byte source caller supplies EBX naturally.
+[units.enable-secondary-player-script-override]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerScriptOverride.cpp"
+inputs = []
+support_sources = ["probes/secondary-player-script-override-context.cpp", "src/AnimationVm.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerScriptOverride"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPlayerScriptOverrideProbe@12"
+functions = ["EnableSecondaryPlayerScriptOverride"]
+symbol = "?EnableSecondaryPlayerScriptOverride@@YAXXZ"
+target_address = 0x00430DE0
+size = 50
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
+  { offset = 21, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+]
+
+[units.disable-secondary-player-script-override]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerScriptOverride.cpp"
+inputs = []
+support_sources = ["probes/secondary-player-script-override-context.cpp", "src/AnimationVm.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerScriptOverride"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPlayerScriptOverrideProbe@12"
+functions = ["DisableSecondaryPlayerScriptOverride"]
+symbol = "?DisableSecondaryPlayerScriptOverride@@YAXXZ"
+target_address = 0x00430E20
+size = 47
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
+  { offset = 18, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+]
+
 [units.secondary-player-animation-pairs-reset]
 artifact_kind = "linked-pe"
 source = "src/SecondaryPlayerAnimationReset.cpp"

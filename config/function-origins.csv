@@ -691,6 +691,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00430250,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-player-delete-owners-20261204
 0x00430270,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-player-delete-owners-20261204
 0x00430290,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-controller-callee-origin-2026-10-29
+0x00430DE0,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-player-script-override-20261204
+0x00430E20,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-player-script-override-20261204
 0x00430E50,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-wrap-items-origin-2026-11-05
 0x00431070,unknown,SecondaryPattern,indeterminate,unknown,secondary-pattern-origin-2026-10-29
 0x00431BC0,unknown,SecondaryPatternCallbacks,indeterminate,unknown,secondary-pattern-caller-origin-2026-10-29

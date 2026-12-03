@@ -19,6 +19,16 @@ new value in ECX. A one-bit field assignment reproduces its XOR/AND update
 of bit 1 at `+8BC4h`, preserving the other bits. All four bodies matched in
 `.analysis/pause-secondary-accessors-strict-cold-20261204.log`.
 
+## Standalone script override
+
+`430DE0` enables the alternate movement scripts by binding script `1Ah` and
+setting bit 1; `430E20` binds script 0 and clears that bit. Both zero previous
+X/Y movement after binding. A dynamic file/script/VM caller plus the real
+`BindAnimationScript` body preserves the target's EDI/EBX/EAX arguments.
+Including the still-non-exact interpreter changes the script argument to
+ECX and loses the match. Both standalone owners passed scoped cold replay:
+`.analysis/secondary-player-script-override-strict-cold-20261204.log`.
+
 ## Full controller and real inputs
 
 The controller takes one actual owner on the stack and returns1 with RET4.
