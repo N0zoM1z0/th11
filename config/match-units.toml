@@ -133,7 +133,6 @@ relocations = [
 ]
 
 [units.poll-keyboard-input-for-slot]
-frontier = true
 artifact_kind = "coff"
 source = "src/KeyboardInput.cpp"
 inputs = ["src/InputBackend.hpp", "src/InputState.hpp"]

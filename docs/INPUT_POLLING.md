@@ -80,19 +80,21 @@ owner and the 867-byte indexed poller at `0x457A50` omit F10 in both keyboard
 backends. The original 888-byte poller still includes it and passes the same
 cold object replay.
 
-The indexed poller uses state records at a `0x148` stride. Multiplying the
-slot before forming the pointer matches the entire body after its prologue.
-The remaining gap is the order of `XOR ESI,ESI` and the state-base `ADD EAX`:
-the candidate's base relocation is at +35, native at +37. Exposing a result
-reference restores that prologue but changes the keyboard code. The smaller
-27-byte publisher at `0x457A30` takes the slot in ECX and precomputed bits in
-ESI; its source remains open.
+The indexed poller uses state records at a `0x148` stride and is also exact
+across all 867 bytes and ten relocations. Computing the byte offset first and
+initializing the caller-owned mask before forming the state address restores
+the native zeroing before the state-base ADD. Expressing the Win32 X key
+before Z restores the order and width of the two mask operations. Both earlier
+polling owners still pass the same cold replay. The separate 27-byte publisher
+at `0x457A30` takes the slot in ECX and precomputed bits in ESI; its source
+remains open.
 
 Review: `.analysis/input-backend-gap-20261204.txt` and
 `.analysis/input-gap-native-fields-20261204.txt`. Replay:
 `scripts/repo-python scripts/replay-exact-units.py --file src/KeyboardInput.cpp`.
-Strict proof: `.analysis/poll-input-buttons-strict-20261204.json`.
-Indexed controls: `.analysis/input-slot-prologue-20261204.log`.
+Strict proofs: `.analysis/poll-input-buttons-strict-20261204.json` and
+`.analysis/poll-keyboard-input-for-slot-final-strict-20261204.json`.
+Indexed controls: `.analysis/input-slot-{prologue,address-order}-20261204.log`.
 
 ## Remaining exact work
 

@@ -5,8 +5,8 @@ namespace
 template <bool IncludeF10>
 __forceinline unsigned int VirtualKeyButtons(const BYTE *keys)
 {
-    return ((keys['Z'] & 0x80) >> 7) |
-        ((keys['X'] & 0x80) >> 6) |
+    return ((keys['X'] & 0x80) >> 6) |
+        ((keys['Z'] & 0x80) >> 7) |
         ((keys[VK_SHIFT] & 0x80) >> 4) |
         (((keys[VK_NUMPAD8] | keys[VK_UP]) & 0x80) >> 3) |
         (((keys[VK_NUMPAD2] | keys[VK_DOWN]) & 0x80) >> 2) |
@@ -53,10 +53,8 @@ __forceinline unsigned int ScanCodeButtons(const BYTE *keys)
 }
 
 template <bool IncludeF10>
-__forceinline unsigned int ReadKeyboardButtons()
+__forceinline void ReadKeyboardButtonsInto(BYTE *keys, unsigned int &buttons)
 {
-    BYTE keys[256];
-    unsigned int buttons = 0;
     if (g_KeyboardPollingEnabled)
     {
         if ((g_InputRuntimeFlags & 0x400) == 0)
@@ -76,6 +74,14 @@ __forceinline unsigned int ReadKeyboardButtons()
                 buttons = ScanCodeButtons<IncludeF10>(keys);
         }
     }
+}
+
+template <bool IncludeF10>
+__forceinline unsigned int ReadKeyboardButtons()
+{
+    BYTE keys[256];
+    unsigned int buttons = 0;
+    ReadKeyboardButtonsInto<IncludeF10>(keys, buttons);
     return buttons;
 }
 }
@@ -94,10 +100,13 @@ unsigned int PollKeyboardInput()
 // 0x457A50 uses the selected 0x148-byte state record and does not map F10.
 unsigned int __stdcall PollKeyboardInputForSlot(unsigned int slot)
 {
+    BYTE keys[256];
     slot *= 0x148u;
+    unsigned int buttons = 0;
     InputStateView *state = reinterpret_cast<InputStateView *>(
         reinterpret_cast<unsigned char *>(&g_InputState) + slot);
-    unsigned int buttons = MergeJoystickInput(ReadKeyboardButtons<false>());
+    ReadKeyboardButtonsInto<false>(keys, buttons);
+    buttons = MergeJoystickInput(buttons);
     state->previous = state->current;
     state->current = buttons;
     UpdateInputRepeatState(state);
