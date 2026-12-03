@@ -113,9 +113,17 @@ PDB/MAP producer checks are retained in
 `.analysis/probe-leaderboard-constructor-loops-20261112.log` and
 `.analysis/probe-leaderboard-ctor-initial-byte-diff-20261112.log`.
 
-That public-symbol restriction describes the historical Oracle. The current
-[linked Oracle](LINKED_ORACLE.md) can authenticate an owner-named EH-handler
-address through the MAP Static symbols section with `eh_static = true`.
-This allocator remains unregistered and nonexact in the ledger; revisit a cold
-producer's complete owner and static-handler identity before changing source
-merely to obtain a public handler symbol.
+## Exact leaderboard factory (2026-12-04)
+
+`CreateReplayLeaderboardRuntime` (`0x437800`) is now exact without changing
+its source. The scoped `/GL` caller retains the constructor's EBX input. The
+current [linked Oracle](LINKED_ORACLE.md) authenticates the factory's own
+compiler-generated EH address in the MAP Static symbols section. All five
+fields (EH handler `0x48A30B`, cookie, `operator new`, constructor, singleton)
+replay across the complete 96-byte PDB contribution with zero differences.
+The constructor and the separate EH handler body are not part of this match.
+
+The hash-attested Ghidra review and strict proof are retained in
+`.analysis/replay-leaderboard-factory-review-20261204.txt` and
+`.analysis/replay-leaderboard-factory-strict-20261204.json`. Replay with
+`scripts/repo-python scripts/replay-exact-units.py --unit create-replay-leaderboard-runtime`.

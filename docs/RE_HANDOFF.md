@@ -1,10 +1,7 @@
-# TH11 reconstruction handoff — 2026-12-03
+# TH11 reconstruction handoff — 2026-12-04
 
-The checkout is prepared for another agent; reconstruction is incomplete.
-The last reconstruction commit is `4f99a20`. Canonical totals come from
-[PROGRESS](PROGRESS.md). Only complete strict byte/field comparisons confer
-exact credit. Native product closure, broad runtime comparisons and portability
-remain later work. No TH11 compiler, Ghidra or debugger job is running.
+Reconstruction is incomplete. Canonical totals come from [PROGRESS](PROGRESS.md).
+Native product closure, broad runtime comparisons and portability remain later work.
 
 ## Unfinished private font investigation
 
@@ -25,6 +22,11 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 [Artifact retention and restore commands](ARTIFACTS.md).
 
 ## Current checkpoint
+
+The leaderboard factory `437800` is exact: 96 bytes, five fields, no source
+change. The linked Oracle now resolves its owner-named EH address. The factory
+calls the constructor through the native EBX receiver; the constructor itself
+still differs (151/138 bytes). [Proof and replay](REPLAY_LEADERBOARD.md#exact-leaderboard-factory-2026-12-04).
 
 The interpreter's random-angle helper `419BD0` is newly exact over all 63 bytes
 and six fields. Its unsigned RNG sample must pass through a float conversion:
@@ -85,7 +87,7 @@ rotation scheduling next.
 | Drop allocator `424230` and clearing | Allocator 851 bytes/22 fields/429 differences; line/infinite clearing retain 13/17 differences. Argument permutations and search-shape controls are closed. | [SECONDARY_PLAYER_CONTROLLER](SECONDARY_PLAYER_CONTROLLER.md#drop-search-and-argument-order-controls-2026-12-02) |
 | Integer global reader `416EE0` | 1,188/1,204 bytes, 134 fields, 645 differences; world-X arm merges through ECX. Float reader remains exact. | [SECONDARY_GLOBALS](SECONDARY_GLOBALS.md) |
 | Arc collision `418050` | Complete 284 bytes/12 fields/six Y-add operand differences; scalar/reference/returned-vector controls are closed. | [Circular sampling](SECONDARY_HOST_BULLET_EFFECTS.md#complete-circular-sampling-and-oriented-collision-source) |
-| Leaderboard factory `437800` | Historical complete 96-byte diagnostic; revisit its owner-named EH static field with the current Oracle before changing source. No canonical exact unit yet. | [REPLAY_LEADERBOARD](REPLAY_LEADERBOARD.md#scoped-leaderboard-producer-follow-up-2026-11-12) |
+| Leaderboard constructor `437740` | 151/138 bytes; compare the loop quotient and the location of the loop test in the now-exact factory context. | [REPLAY_LEADERBOARD](REPLAY_LEADERBOARD.md#scoped-leaderboard-producer-follow-up-2026-11-12) |
 | Scene-owner release `429830` | 139/141 bytes, 16 fields, 118 differences; EBX save/restore delayed to ending block. Ordinary delete/profile/real-context controls are closed. | [RUNTIME_APPLICATION](RUNTIME_APPLICATION.md#complete-scene-owner-release-source-2026-12-02) |
 
 Dialogue, replay recording, ending and game cleanup frontiers remain in their
