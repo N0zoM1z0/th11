@@ -47,6 +47,23 @@ form with a retained return value reaches 673 bytes but has 95 differences.
 The existing two-byte frontier remains the best candidate. Controls:
 `.analysis/animation-float-pair-live-y{,-components}-20261204.log`.
 
+A plain `float` snapshot of either Y input changes both loads without adding
+volatile access. It keeps 673 bytes and all four fields, but leaves 13 byte
+differences: Y now starts at `control2`, X starts at `target`, and two integer
+stores move across the x87 instructions. Reversing just the X expression or
+moving the declaration past the initial-pair update gives the same body.
+The snapshot does not replace the two-byte baseline.
+
+Read-only traces of the pinned C2 backend put the differing operand orders
+at `Lower` exit, before general register allocation or x87 stack mapping.
+Both links already have their final order on entry to
+`PerformPreMappingPeepholes`. `LfFPCanonicalForm` is therefore too late to
+explain why these forms differ. Each debugger link matched its ordinary
+control over all 6,748 `.text` bytes. The next useful comparison is the
+argument loads entering `LowerFloat`, not another reversal of `operator+`.
+Evidence: `.analysis/pair-tween-mode17-source-{use,order}-20261204.log` and
+`.analysis/compiler-vc9/pair-x87-{base,snapshot-control-y}-20261204.txt`.
+
 The current linked context is `animation-execution-tween-context`; rebuild it
 with `scripts/repo-python scripts/build-match-unit.py --unit
 animation-execution-tween-context`. Its PDB-owned interpreter is 11,976 bytes /
