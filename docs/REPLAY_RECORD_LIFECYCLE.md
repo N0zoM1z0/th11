@@ -9,9 +9,10 @@ The 0x2DC-byte replay record (`TitleMenuRecordView`) embeds eight 0x24-byte
 | `ReplayRecordStageLink` constructor | 437490 | 51 | Exact (`replay-record-stage-link-constructor`) |
 | `ReplayRecordStageLink` destructor | 4374D0 | 37 | Exact (`replay-record-stage-link-destructor`) |
 | `SumPayloadBytes` | 437500 | 79 | Exact (`replay-payload-checksum`) |
-| `TitleMenuRecordView` destructor | 435C50 | 429 | Byte-identical apart from fields; SEH-framed, not claimed |
-| `CreateReplayRecording` | 435E00 | 199 | C++ in `ReplayRecordFactories.cpp`; SEH-framed |
-| `CreateReplayPlayback` | 435EF0 | 198 | C++ in `ReplayRecordFactories.cpp`; SEH-framed |
+| `TitleMenuRecordView` destructor | 435C50 | 429 | Complete source; non-exact |
+| `CreateReplayRecording` | 435E00 | 199 | Complete source; non-exact |
+| `CreateReplayPlayback` | 435EF0 | 198 | Exact (`title-replay-playback-factory`) |
+| `DeletePauseMenuReplay` | 435FC0 | 18 | Exact (`delete-pause-menu-replay`) |
 
 ## Stage link
 
@@ -27,18 +28,19 @@ segment lists, frees the buffers, removes the update, secondary and draw chain
 elements under critical section 0, clears `g_SecondaryReplayCurrent` if it
 points here, and the compiler destroys the stage links. Buffers are released
 with typed `delete`, and the chain manager is loaded after the null check.
-With `UnregisterChainElement(manager, element)` and the chain remover linked,
-all 429 bytes match apart from relocated fields. The SEH handler field
-(`__ehhandler$`, FuncInfo at 0x49F8C0) is outside what the linked oracle
-compares, so the unit is not claimed.
+The complete destructor is not yet a strict match. Its address is bound by
+the exact 18-byte deleting entry at `435FC0`. Calling through the actual
+replay-save page preserves that entry's private ESI receiver.
 
 ## Factories
 
 `new TitleMenuRecordView` (the member array makes the constructor
 EH-protected), then `g_ReplayRecordRegistry.InitializeRecord(record, mode)`
-or `LoadReplayStageData`, destroying the record on failure. In the C++
-initializer's link context the playback factory matches 60/60 instructions;
-both stay unclaimed for the same EH reason.
+or `LoadReplayStageData`, destroying the record on failure. The playback
+factory matches all 198 bytes and ten fields with the real save-page caller,
+including the owner-named EH address at `48A87B`. The recording factory still
+differs. Both exact playback and deletion units passed scoped cold replay:
+`.analysis/menu-replay-lifetime-primary-strict-20261204.log`.
 
 ## Payload checksum 437500
 

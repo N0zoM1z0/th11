@@ -5,6 +5,10 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+Replay playback construction `435EF0` (198 bytes) and deletion `435FC0`
+(18 bytes) are exact with the replay-save page in the linked contexts.
+[Review and replay](REPLAY_RECORD_LIFECYCLE.md#factories).
+
 Eight standalone menu helpers are exact, including event 2, child lookup,
 preview document release, and the clear-count reader. All eight passed one
 cold build. The title scalar deleting entry `439990` is also exact.
