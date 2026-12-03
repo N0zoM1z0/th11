@@ -109,7 +109,25 @@ Adding the real overlay and ending initializer callers together with the
 allocator leaves the free-function cleanup at 1,203 bytes and nine differences.
 The member form still shifts the caller and neither form changes the
 151-byte factory. Evidence: `.analysis/runtime-cleanup-real-position-callers-20261204.log`.
-Inspect the factory's live-register effects before trying more argument reorders.
+The four native callers do not use the incoming ECX after the positioning
+call: cleanup and ending initialization overwrite it, the overlay returns,
+and the actor instruction jumps to the common exit. Both positioned factories
+(`455A70` and `455B10`) nevertheless save and restore ECX. The adjacent
+unpositioned factory (`455A00`) does not. See the target spans in
+`.analysis/factory-neighbor-span-20261204.txt` and
+`.analysis/positioned-{actor,ending}-live-registers-20261204.txt`.
+
+Replacing the synthetic positioning call with all four real call sites tests
+the caller-set hypothesis. VC9 still emits the 151-byte file-member factory
+and the same 1,202-byte cleanup with all 120 fields. Without the actor caller,
+VC9 specializes script/layer to 16/22 and reduces the stack pop to eight
+bytes; the real actor call restores both arguments but not ECX preservation.
+The `__stdcall` member, document receiver, const-reference position and
+reordered source formals all produce the same file-member comparison.
+Scope-lock destruction adds a native-absent EH frame. Evidence:
+`.analysis/runtime-cleanup-vm-{actual-callers,calling-form,guard-and-file}-20261204.log`.
+Keep the nine-byte baseline; a different caller mix or source spelling alone
+has not reproduced the register contract.
 
 ## Player member lifetime restores the native argument boundary
 

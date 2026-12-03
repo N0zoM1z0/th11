@@ -58,8 +58,9 @@ private position/receiver registers and both full extents.
   stage fog tween. It was not adopted. [Controls](ANIMATION_PROJECTED_QUAD.md#compiler-investigations-and-remaining-work)
 - For larger owners, the scene cleanup `41FE10` had nine differing bytes in
   a 1,203-byte standalone comparison, and session initialization `4298C0`
-  had 14 in 738 bytes. The former needs positioned-VM register recovery; the
-  latter needs update-registration context-store scheduling. See
+  had 14 in 738 bytes. All four real callers restore the positioned factory's
+  dynamic arguments but not its ECX preservation. Session initialization
+  still needs update-registration context-store scheduling. See
   [scene cleanup](RUNTIME_GAME_CLEANUP.md) and
   [session initialization](RUNTIME_APPLICATION.md#complete-session-callback-registration).
 - `WinMain` is still non-exact. The recovered startup input and chain
