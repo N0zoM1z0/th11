@@ -122,7 +122,10 @@ cleanup with receivers at offset zero and `+0x24`.
 The complete destructor matches 127 bytes with its real stop, update and
 drain callees. The linked proof binds seven fields, including the
 owner-named handler at `48A163`; the handler and unwind thunks are separate
-owners. Evidence: `.analysis/runtime-chain-owner-strict-20261204.json`.
+owners. The sentinel destructor that both thunks call at `456B20` also
+matches as a separate 12-byte contribution with no address fields in the
+same cold family. Proofs: `.analysis/runtime-chain-owner-strict-20261204.json`
+and `.analysis/runtime-chain-head-strict-20261204.json`.
 
 ## Complete exact extents
 

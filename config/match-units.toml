@@ -282,6 +282,20 @@ linkages = [
   { offset = 0x53, type = "REL32", symbol = "?DrainRuntimeChain@@YGXPAUChainElement@@PAUChainManagerView@@@Z", target = 0x00456F30 },
 ]
 
+[units.destroy-runtime-chain-head]
+artifact_kind = "linked-pe"
+source = "src/RuntimeChainOwner.cpp"
+inputs = ["src/RuntimeChainOwner.hpp", "src/Chain.hpp", "src/FrameLoop.hpp"]
+support_sources = ["probes/runtime-chain-owner-context.cpp", "src/FrameRuntime.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "src/RuntimeChainDrain.cpp"]
+output_dir = "build/match-linked/RuntimeChainOwner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeChainOwnerProbe@16"
+functions = ["RuntimeChainHead::~RuntimeChainHead"]
+symbol = "??1RuntimeChainHead@@QAE@XZ"
+target_address = 0x00456B20
+size = 12
+linkages = []
+
 [units.drain-runtime-chain]
 artifact_kind = "linked-pe"
 source = "src/RuntimeChainDrain.cpp"

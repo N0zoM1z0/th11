@@ -791,6 +791,7 @@ TrackSecondaryProjectileTarget
 TweenMenuMusicPosition
 UnlockMenuPlayerDataEntries
 RuntimeChainOwner::~RuntimeChainOwner
+RuntimeChainHead::~RuntimeChainHead
 DrainRuntimeChain
 UnregisterChainElement
 UnresolvedIdentity4526C0

@@ -9,7 +9,8 @@ Two startup input owners are exact: the legacy joystick probe `4571A0`
 (105 bytes, six fields) and keyboard pressed-bit reset `458170` (75 bytes,
 four fields). [Review](INPUT_POLLING.md#legacy-joystick-initialization).
 The shutdown chain drain `456F30` (106 bytes) and its caller, the chain
-owner destructor `4451B0` (127 bytes), are also exact.
+owner destructor `4451B0` (127 bytes), are also exact. Both unwind paths
+use the separately exact 12-byte sentinel destructor `456B20`.
 [Review](CALLBACK_CHAIN.md#runtime-chain-owner-destructor).
 
 Three [dialogue animation helpers](SECONDARY_DIALOGUE.md#exact-child-and-sprite-helpers)
