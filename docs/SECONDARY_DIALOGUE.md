@@ -32,6 +32,16 @@ state in EAX as native does; the frontier also links the game-state address
 probe. Result: 1,313 aligned, 1,805 of 1,848 register-normalized. The helper
 itself still differs: native computes `% 10` with `idiv`.
 
+## Exact child and sprite helpers
+
+`456870`, `456740`, and `4566D0` now share one linked context with the real
+interpreter, VM lookup and sprite binder. Independent script, sprite and file
+inputs preserve the native child lookup's EBX script argument and the sprite
+binder's private register convention. All three full extents (70, 34, and 36
+bytes) and their eight address fields match. The previous HUD-wide context
+changed those conventions when the unrelated distance-root helper acquired
+an aligned result; the smaller context does not link projected rendering.
+
 ## Complete boundary and physical entry
 
 The initial6794-byte bounding extent omitted its tables. Direct mapped-text-
