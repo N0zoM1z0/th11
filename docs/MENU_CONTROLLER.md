@@ -365,6 +365,18 @@ uses ECX for the keyboard column after unsigned division by 13; VC9 picks
 EAX. Equivalent division expressions, signed/unsigned 32-bit column locals,
 and compiling the adjacent menu owners in the same TU retained this gap.
 
+Read-only C2 tracing locates the choice in local allocation, not in division
+lowering or `ChoosePhysReg`. The remainder has no physical register after
+`Color`. In `RegAssign`, its affinity points to the key counter in ESI,
+which must survive the loop. The preceding rotating integer choice assigns
+EDX to the selected-key load at `self+0x58EC`; the multiply and quotient
+operations then use fixed registers or affinity without advancing the cursor.
+The remainder takes EAX via the next-position path (`RegAssign` RVA
+`0xF7EA8`). Rewriting the glyph cases as separate print calls changes the
+call-preparation blocks but does not recover ECX. Debugger and ordinary
+links agree over all 9,758 `.text` bytes. Trace:
+`.analysis/compiler-vc9/menu-page0f-column-base-20261204.txt`.
+
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that
 guard recover both state-3 exits, including the active keyboard's two writes
