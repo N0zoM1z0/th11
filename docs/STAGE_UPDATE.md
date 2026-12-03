@@ -6,7 +6,7 @@ text section and checked the full owners, branches, callers and neighbors.
 
 | Function | Reviewed target owner | Current primary contribution | State |
 | --- | ---: | ---: | --- |
-| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 244 diagnostic differences |
+| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 87 diagnostic differences |
 | UpdateStageObjects,0x004040F0 | 153 bytes through0x00404188 | 148 bytes | Natural C++ owner-pointer traversal; non-exact (33/51 instruction keys aligned) |
 
 ## Current linked frontier
@@ -21,11 +21,22 @@ explicit float RNG conversion and a rounded phase step retained as `double`
 recover the final phase update. Ordinary camera field stores give the same
 output as the previous volatile writes.
 
-The cold diagnostic now reports 244 differences, starting at the radial
-radius slot. Strict comparison rejects the Y-center constant field at `+0x3AD`
-rather than native `+0x3A9`; the candidate loads scratch X early. The other
-52 field positions match. Evidence: `.analysis/update-stage-full-span-20261205.txt`
-and `.analysis/update-stage-radial-scratch-{full,strict}-20261205.log`.
+Separate row counters and a guarded `do/while` wave loop recover the radial
+scratch slots and the complete displacement/color arithmetic. The diagnostic
+falls from 244 to 87 differences across the full 1,677 bytes. Strict comparison
+still rejects the wave row's sine call and scale fields: both are six bytes early
+because the expected mesh reload is absent. The other 51 field positions match.
+The remaining code differences are at the loop heads, the wave row slot and
+the row-latch registers. All 586 bytes of the radial vertex body
+(`0x402E34..0x40307D`) match after field replay. Evidence:
+`.analysis/update-stage-full-span-20261205.txt`
+and `.analysis/update-stage-guarded-wave-{full,strict}-20261205.log`.
+
+The read-only stack trace explains why merely splitting the counters was not
+sufficient: VC9 merges the wave row into the color-conversion scratch at
+`esp+0x10` while assigning the radial row to its native `esp+0x28`. The native
+wave row uses `esp+0x20`. The traced and ordinary links have identical `.text`
+sections. See `.analysis/compiler-vc9/stage-update-stack-{baseline,independent-row}-20261205.txt`.
 
 Earlier distortion-mesh work recovered the mode-1 loop:
 
@@ -38,11 +49,6 @@ Earlier distortion-mesh work recovered the mode-1 loop:
 - Mode 1's column loop has the same `column = 0; if (column < columns) {
   ...; do { } while (column < columns); }` shape as mode 2; native has no
   second guard after the sine call. Mode 1 now aligns completely.
-
-Remaining: in mode 2 native reloads the mesh pointer for the column guard of
-each row, the `offset` to `displacement` copy is scheduled differently, the
-three color-channel computations are ordered differently, and several stack
-slots differ (frame layout).
 
 Both target bodies are contiguous, include internal alignment and have no
 embedded tables or external code-interior references. The native `UpdateStage`

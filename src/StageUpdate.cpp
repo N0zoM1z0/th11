@@ -100,7 +100,6 @@ int __fastcall UpdateStage(StageResourceView *self)
         CameraVector displacement;
         CameraVector *position = StageMesh(self)->positions;
         RenderVertex *vertex = 0;
-        int row = 0;
         int column = 0;
         float phaseX;
         float phaseY;
@@ -109,33 +108,37 @@ int __fastcall UpdateStage(StageResourceView *self)
         if (self->distortionMode == 1)
         {
             ResetStageMesh(StageMesh(self), -192.0f, 0.0f, 384.0f, 448.0f);
-            row = 0;
+            int row = 0;
             vertex = StageMesh(self)->vertices;
-            for (; row < StageMesh(self)->rows; ++row)
+            if (row < StageMesh(self)->rows)
             {
-                column = 0;
-                if (column < StageMesh(self)->columns)
+                do
                 {
-                    float offsetY = static_cast<float>(StageSine(phaseY) * 12.0);
-                    do
+                    column = 0;
+                    if (column < StageMesh(self)->columns)
                     {
-                        reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0xc0;
-                        displacement.x = static_cast<float>(StageSine(phaseX) * 12.0);
-                        displacement.y = offsetY;
-                        if (row && column && row != StageMesh(self)->rows - 1 && column != StageMesh(self)->columns - 1)
+                        float offsetY = static_cast<float>(StageSine(phaseY) * 12.0);
+                        do
                         {
-                            vertex->x += displacement.x;
-                            vertex->y += displacement.y;
-                            vertex->z = 0.0f;
-                            position->z = 0.0f;
-                        }
-                        phaseX = NormalizeAngle(static_cast<float>(phaseX + ColumnWaveStep()));
-                        ++position;
-                        ++vertex;
-                        ++column;
-                    } while (column < StageMesh(self)->columns);
-                }
-                phaseY = NormalizeAngle(static_cast<float>(phaseY - RowWaveStep()));
+                            reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0xc0;
+                            displacement.x = static_cast<float>(StageSine(phaseX) * 12.0);
+                            displacement.y = offsetY;
+                            if (row && column && row != StageMesh(self)->rows - 1 && column != StageMesh(self)->columns - 1)
+                            {
+                                vertex->x += displacement.x;
+                                vertex->y += displacement.y;
+                                vertex->z = 0.0f;
+                                position->z = 0.0f;
+                            }
+                            phaseX = NormalizeAngle(static_cast<float>(phaseX + ColumnWaveStep()));
+                            ++position;
+                            ++vertex;
+                            ++column;
+                        } while (column < StageMesh(self)->columns);
+                    }
+                    phaseY = NormalizeAngle(static_cast<float>(phaseY - RowWaveStep()));
+                    ++row;
+                } while (row < StageMesh(self)->rows);
             }
             self->phaseX = NormalizeAngle(static_cast<float>(self->phaseX + PhaseXStep()));
             self->phaseY = NormalizeAngle(static_cast<float>(self->phaseY + PhaseYStep()));
@@ -147,7 +150,7 @@ int __fastcall UpdateStage(StageResourceView *self)
                 self->radius = static_cast<float>(self->radius - 2.0);
             float diameter = static_cast<float>(radius * 2.0);
             ResetStageMesh(StageMesh(self), -radius, static_cast<float>(224.0 - radius), diameter, diameter);
-            row = 0;
+            int row = 0;
             vertex = StageMesh(self)->vertices;
             for (; row < StageMesh(self)->rows; ++row)
             {

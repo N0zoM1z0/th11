@@ -77,10 +77,10 @@ private position/receiver registers and both full extents.
   and scoped sine values leave 39 differences in the caller but change both
   exact tween helpers. Keep the shared declarations while closing those gaps.
   [Slot comparison](STAGE_SCRIPT.md#current-stack-slot-comparison)
-- Stage update (`402AA0`) has the complete 1,677-byte extent and all 53 field
-  identities after restoring the RNG receiver. The Z recurrence now uses
-  initialized scratch; 244 diagnostic differences remain in the radial loop,
-  starting with the stack-slot order. [Update notes](STAGE_UPDATE.md#current-linked-frontier)
+- Stage update (`402AA0`) covers 1,677 bytes and all 53 field identities.
+  Separate row lifetimes and the wave loop guard recover the radial vertex
+  body; 87 differences remain around the loop heads and row latches.
+  [Update notes](STAGE_UPDATE.md#current-linked-frontier)
 - Stage culling (`403950`) reuses the first corner slot to recover the
   distance-vector copy. Strict replay covers 1,643 bytes and all 11 fields;
   46 differences remain around the first two Z writes (`403A5A..403A91`).
