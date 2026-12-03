@@ -258,6 +258,31 @@ Review: `.analysis/menu-page0b-draw-complete-20261204.txt` and
 `.analysis/menu-page0b-draw-native-fields-20261204.json`. Full diagnostic:
 `.analysis/menu-page0b-draw-final-20261204-full-replay-20261201.json`.
 
+## Complete high-score name-entry update (2026-12-04)
+
+`src/MenuScoreNameEntry.cpp` implements `UpdateMenuPage0E` at
+`43F6B0..43FC4F`. The full 1,440-byte owner includes four table cells that the
+initial inventory omitted. The sole call at `439C02` passes the menu on the
+stack. `43FC50` begins the separate draw owner.
+
+The page opens the score animations, calls the existing score insertion
+routine with temporary stage variant 8 and restores variant 0 afterward.
+A qualifying score opens the 13-column keyboard; a non-qualifying score
+skips name editing. Space, backspace and accept are separate keys. Accept
+copies the eight-character name to both the selected score and the saved name,
+then exits to page 0F after the closing delay.
+
+Accessing name fields through the menu base restores the stack receiver,
+four-byte local frame and conditional register saves. The full cold candidate
+is 1,372 bytes, with all 31 calls and four switch cells. It resolves 71 fields
+against 76 native fields and differs at 1,105 byte positions. The compiler
+coalesces repeat-input and character-table reads; exact code generation is
+still open.
+
+Reviews: `.analysis/menu-page0e-update-review-20261204.txt` and
+`.analysis/menu-page0e-native-fields-20261204.json`. Complete comparison:
+`.analysis/menu-page0e-update-final-20261204-full-replay-20261201.json`.
+
 ## Complete 670-byte replay records menu draw (2026-11-12)
 
 `src/MenuReplayRecordsDraw.cpp` now maintains the entire Japanese v1.00a

@@ -10,6 +10,11 @@ Default font construction `4433D0` (111 bytes) and temporary-font drawing
 an out-of-line VC9 string assignment retain the real C++ lifetime.
 [Review and replay](OUTLINED_TEXT.md#exact-temporary-font-constructor-and-drawing-wrapper).
 
+High-score name entry `43F6B0` now has complete source over its 1,440-byte
+extent, including four switch cells. The candidate is 1,372 bytes with the
+native stack receiver and four-byte frame, but remains non-exact.
+[Review](MENU_CONTROLLER.md#complete-high-score-name-entry-update-2026-12-04).
+
 Replay selection's loader `43DC50` (301 bytes) and worker entry `43DD80`
 (eight bytes) are exact. Counting numbered files from 1 restores the native
 loop; both owners passed one cold replay with the actual replay factory.
