@@ -14,10 +14,12 @@ table. Its natural default-member source lives in
 `AnimationVmRendererOwner.cpp`; LTCG privately assigns the VM `this` pointer
 to EAX and renderer to ECX at the observed callers. The `/O2 /Ob1` linked
 candidate is 260 bytes (203 code bytes, one alignment byte and the full table).
-The target saves EBX/ESI/EDI at entry and restores all three on every exit; the
-candidate saves ESI/EDI at entry but shrink-wraps EBX around the world branch,
-leaving a 16-byte codegen gap. This is a register-allocation difference, not
-missing switch cases or table data.
+The target saves EBX/ESI/EDI before the visibility checks and restores all
+three on each exit. The candidate moves the ESI/EDI saves past those checks
+and saves EBX only around the world call. The cold link with the now-exact
+stage-layer caller still gives 260 bytes and all 26 fields. Merging the
+visibility checks reaches 272 bytes but moves the rejection exit and does not
+recover the native saves (`.analysis/draw-mode-save-placement-20261205.log`).
 
 Nine additional boundary/origin reviews cover eight engine/math owners and
 one verified D3DX import thunk. Engine/math origins remain indeterminate;
@@ -49,17 +51,10 @@ The complete dispatcher bound451EF0..452003 includes its three-byte no-op LEA
 and fourteen owned table cells. All14 apparent foreign DATA refs come from
 that table; twelve CC precede452010. Independent full PE CFG/table/neighbor
 review supplements the mapped-text-attested Ghidra code/table references.
-The natural-C++ dispatcher lives in `AnimationVmRendererOwner.cpp` beside
-`ImmediateVmView::DrawWorld`; the strip/fan submitters remain in
-`AnimationImmediateDraw.cpp`. Its `/O2 /Ob1` cold candidate contribution is260
-bytes:203 code bytes, one alignment byte and the complete 56-byte table. All14
-mode slots select the reviewed helper paths in the original order. The target
-saves EBX/ESI/EDI at entry and restores all three on every return; the candidate
-saves ESI/EDI at entry but shrink-wraps EBX around the world branch. The
-remaining16-byte gap is a callee-save placement difference. The complete276-
-byte owner remains non-exact; no byte credit is claimed. Earlier272/115
-code-only diagnostics do not establish full-owner equality. See
-[HUD drawing](SECONDARY_HUD_DRAW.md) for the caller/context evidence.
+All 14 mode slots select the reviewed helper paths in the original order.
+See [HUD drawing](SECONDARY_HUD_DRAW.md) and
+[stage layer drawing](STAGE_CULLING.md#drawstagelayer-exact-linked-owner)
+for the caller evidence.
 
 ## Physical immediate-VM view
 

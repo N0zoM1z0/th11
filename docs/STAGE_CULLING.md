@@ -39,7 +39,10 @@ the center Z read into `fadd` and computes lower Z after storing the second
 corner's X and Y, reusing the upper calculation's rounding slot. The retained
 candidate reads center Z early and spills the lower value into another slot.
 Moving the lower expression to its first use recovers its schedule but
-leaves four extra bytes in the upper calculation. See
+leaves four extra bytes in the upper calculation. Relinking the same culler
+object with the exact layer's full renderer closure leaves the same 46-byte
+gap; the abbreviated link was not the cause. See
+`.analysis/cull-stage-real-renderer-20261205-full-replay-20261201.json`,
 `.analysis/cull-stage-z-lifetimes-20261204.log` and
 `.analysis/cull-stage-after-layer-strict-20261205.json`.
 
