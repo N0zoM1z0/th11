@@ -4604,9 +4604,14 @@ moves the counter and floating temporaries into their native slots, leaving
 only two host-spill displacement bytes in the full 1,220-byte owner. C2 retains
 the eight-byte record for its counter, propagates the host member to the input
 parameter, and allocates that parameter separately at -16. This control stays
-private; the canonical source still differs in sixteen bytes. References,
-constructors, debug records and a void-context callback preserve the two-byte
-gap. [Complete comparisons, ordinary/debugger agreement and failed controls](SECONDARY_HOST_BULLET_EFFECTS.md#angular-host-spill-isolated-by-a-traversal-state-control-2026-12-02).
+private. References, constructors, debug records and a void-context callback
+preserve the two-byte gap. [Compiler trace and controls](SECONDARY_HOST_BULLET_EFFECTS.md#angular-host-spill-isolated-by-a-traversal-state-control-2026-12-02).
+
+The exact fix is simpler: one float serves both the rounded angular-distance
+results and the per-branch collision-size snapshots. Naming only the magnitude
+did not work. Sharing the float across all six disjoint lifetimes restores
+all three scalar/host/count stack slots and leaves the traversal unchanged.
+[Full cold proof](SECONDARY_HOST_BULLET_EFFECTS.md#exact-angular-conversion-through-one-float-workspace-2026-12-04).
 
 ## Both branch stores recover the progress setter's flags (2026-12-02)
 

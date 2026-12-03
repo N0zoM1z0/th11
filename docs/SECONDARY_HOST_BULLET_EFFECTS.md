@@ -148,10 +148,8 @@ The current seven-support family cold-replays the radial and event3 owners in
 16 seconds: `.analysis/secondary-host-bullet-angular-vm-affected-cold-20261202.log`.
 The radial strict report for this changed source is
 `.analysis/secondary-host-bullet-radial-angular-vm-strict-20261202.json`.
-The angular callback now has a complete **1,220-byte** primary contribution.
-All **60 fields**, including every switch-table field, pass strict replay;
-**sixteen byte differences** remain solely in stack-slot displacements:
-`.analysis/secondary-host-bullet-angular-complete-strict-20261202.json`.
+The angular callback is also **exact over 1,220 bytes and 60 fields**,
+including all four switch tables. [Final proof](#exact-angular-conversion-through-one-float-workspace-2026-12-04).
 
 The initial context only called positional sound with constant24, letting
 LTCG specialize away its integer argument. Including the existing dynamic
@@ -172,11 +170,11 @@ aligned0x10 frame. Capturing the unsigned subtype and retaining classification
 in an unsigned integer, narrowed for its stores and zero tests, recovers the
 native classification instructions. Early collision-size snapshots fix both
 flag/VM preparation blocks. Assigning type28 before subtype0 recovers the
-native zero/type registers. The remaining difference is a three-way stack-slot
-permutation: at the loop's ESP, native scalar/host/count slots are14/18/1C;
-source slots are1C/14/18. Ordinary while/do loops, signedness/long counters,
-named or output-pointer magnitude helpers, scalar value classes and predicate
-wrappers leave this gap. Private controls:
+native zero/type registers. The resulting diagnostic had a three-way stack-slot
+permutation: at the loop's ESP, native scalar/host/count slots are 14/18/1C,
+versus 1C/14/18 in that candidate. Ordinary while/do loops, counter types,
+named or output-pointer magnitude helpers, scalar classes and predicate wrappers
+did not fix it. Private controls:
 `.analysis/secondary-host-bullet-angular-word-20261202.log`,
 `.analysis/secondary-host-bullet-angular-layout-20261202.log`,
 `.analysis/secondary-host-bullet-angular-final-shape-20261202.log` and
@@ -442,9 +440,23 @@ Host references/getters, a constructor, initializer reference, const host,
 compiler debug records and a coherent void-context callback do not remove those
 two differences. Adding a scalar field instead leaves seventeen differences.
 Size optimization outlines helpers; forcing them inline still changes the
-complete owner to 812 bytes/25 fields. The canonical source/profile stays at
-1,220 bytes/60 fields/sixteen differences. Controls are
+complete owner to 812 bytes/25 fields. At this stage the maintained source still differed in sixteen bytes. Controls are
 `.analysis/angular-conversion-{walk-state-controls-20261202hw,host-field-controls-20261202hy,host-qualifier-debug-controls-20261202hz,generic-context-controls-20261202ia,size-sort-controls-20261202ic,size-inline-controls-20261202id}.log`.
 The backend sort gate compares an accumulated measure with `0x80`, then tests
 context/function flags; it does not always sort small functions by color weight.
 Read-only gate disassembly: `compiler-vc9/stack-color-sort-gate-20261202ib.txt`.
+
+## Exact angular conversion through one float workspace (2026-12-04)
+
+Use one local float for both angular-distance results and all four collision-size
+snapshots in `UpdateSecondaryBulletAngularConversion` (`0x418D20`). The values
+have disjoint lifetimes. Naming only the magnitude had left the stack layout
+wrong; sharing the local across both roles restores native scalar/host/count
+slots at ESP+14h/18h/1Ch without changing the loop or adding a traversal record.
+Declaring the counter before the VM call leaves sixteen differences; an inline
+adapter changes the body size. See `.analysis/angular-conversion-slots-20261204.log`.
+
+Cold VC9 RTM `/GL` matched all 1,220 bytes and 60 fields, including twenty
+switch-table entries. The same build preserved the exact radial and event-3
+owners. Proof: `.analysis/secondary-host-bullet-angular-exact-strict-20261204.json`.
+Replay with `scripts/repo-python scripts/replay-exact-units.py --file src/SecondaryHostBulletConversion.cpp`.

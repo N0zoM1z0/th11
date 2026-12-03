@@ -23,6 +23,12 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 
 ## Current checkpoint
 
+The angular converter `418D20` is exact: 1,220 bytes, 60 fields and four
+switch tables. Reusing one float for both the angular comparison and the
+collision-size snapshots restores all three native stack slots. The radial
+converter and VM event 3 also passed the same cold build.
+[Proof and replay](SECONDARY_HOST_BULLET_EFFECTS.md#exact-angular-conversion-through-one-float-workspace-2026-12-04).
+
 The leaderboard factory `437800` is exact: 96 bytes, five fields, no source
 change. The linked Oracle now resolves its owner-named EH address. The factory
 calls the constructor through the native EBX receiver; the constructor itself
@@ -58,14 +64,6 @@ operands retain or worsen it; keep those controls closed.
 [screen-effect controls](SCREEN_EFFECT_CALLBACKS.md).
 
 ## Concrete next codegen work
-
-The angular converter `418D20` remains canonical 1,220 bytes/60 fields/sixteen
-stack-displacement differences. A private `{host,count}` record narrows this to
-two host save/reload displacements, but C2 forwards its host member to the formal
-parameter and retains the record only for its counter. Keep it private while
-that unused storage remains. Resolve the host spill's storage identity; getters,
-constructors, qualifiers, generic context and size-profile controls are closed.
-[Read-only trace and controls](SECONDARY_HOST_BULLET_EFFECTS.md#angular-host-spill-isolated-by-a-traversal-state-control-2026-12-02).
 
 Laser/player collision `432070` is now 637/639 bytes, seven fields and 147
 differences. Independent tail forwarding restores its aligned 52-byte frame;
