@@ -5,6 +5,13 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+The pause slow-rate reader `42BA50`, game-over close `42E650`, and pause
+session scalar deleting entry `42BEF0` are exact. Eight nearby time, ASCII
+and player movement helpers also match. The pause update dispatcher `42BF30`
+is now bounded through both owned tables (175 bytes); the 171-byte candidate
+still uses EDI instead of the native EAX-to-EBX receiver.
+[Review](PAUSE_SESSION.md#update-dispatcher-and-callback-frontier).
+
 The runtime defaults reset at `42B9F0` is exact (41 bytes and five fields).
 Separate flag assignments recover the native combined load/OR/store.
 [Review](RUNTIME_APPLICATION.md#standalone-runtime-defaults-reset).

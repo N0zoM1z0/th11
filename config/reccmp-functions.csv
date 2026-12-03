@@ -401,7 +401,11 @@ ReadMenuFrontFrame,0x00439330,function
 ReadMenuPlayerUnlockFlag,0x00439340,function
 ReadMenuCharacterClearCount,0x00439390,function
 IsMenuExtraUnlocked,0x00439350,function
+PauseLocalTime,0x0042F4F0,function
+SetAsciiSetting18494,0x0042F510,function
+ReadPauseGameTime,0x0042F530,function
 IsSecondaryDialogueStateFlag2Set,0x0042F540,function
+ReadPauseSystemTime,0x0042F570,function
 LaunchPbgChildProcess,0x00442E40,function
 LeaveRuntimeCriticalSection,0x0042B700,function
 LoadAnimationChunkSource,0x004543E0,function
@@ -558,6 +562,10 @@ ResetSecondaryPairControl2,0x004194F0,function
 ResetSecondaryPairTimer,0x00419520,function
 ResetSecondaryPatternSlot,0x004355F0,function
 ResetSecondaryPlayerAnimationPairs,0x0042F580,function
+GetSecondaryPlayerFixedPosition,0x0042F6A0,function
+GetSecondaryPlayerMovement,0x0042F6B0,function
+GetSecondaryPlayerRememberedMovement,0x0042F6C0,function
+SetSecondaryMovementFlag1,0x0042F6D0,function
 ResetSecondaryPlayerControllerState,0x0042FEC0,function
 ResetSecondaryPlayerEmitters,0x00432CC0,function
 ResetSecondaryStateWithEffect,0x00410190,function

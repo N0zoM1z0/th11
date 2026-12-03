@@ -395,7 +395,11 @@ ReadMenuFrontFrame
 ReadMenuPlayerUnlockFlag
 ReadMenuCharacterClearCount
 IsMenuExtraUnlocked
+PauseLocalTime
+SetAsciiSetting18494
+ReadPauseGameTime
 IsSecondaryDialogueStateFlag2Set
+ReadPauseSystemTime
 LaunchPbgChildProcess
 LeaveRuntimeCriticalSection
 LoadAnimationChunkSource
@@ -552,6 +556,10 @@ ResetSecondaryPairControl2
 ResetSecondaryPairTimer
 ResetSecondaryPatternSlot
 ResetSecondaryPlayerAnimationPairs
+GetSecondaryPlayerFixedPosition
+GetSecondaryPlayerMovement
+GetSecondaryPlayerRememberedMovement
+SetSecondaryMovementFlag1
 ResetSecondaryPlayerControllerState
 ResetSecondaryPlayerEmitters
 ResetSecondaryStateWithEffect

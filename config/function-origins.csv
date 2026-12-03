@@ -672,8 +672,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042F380,unknown,PauseMenu,indeterminate,unknown,pause-menu-origin-2026-11-06
 0x0042F400,unknown,PauseOverlay,review,unknown,pause-overlay-origin-open-2026-11-11
 0x0042F480,unknown,PauseOverlay,review,unknown,pause-overlay-origin-open-2026-11-11
+0x0042F4F0,unknown,PauseMenu,indeterminate,unknown,pause-secondary-neighbor-owners-20261204
+0x0042F510,unknown,AsciiManager,indeterminate,unknown,pause-secondary-neighbor-owners-20261204
+0x0042F530,unknown,PauseMenu,indeterminate,unknown,pause-secondary-neighbor-owners-20261204
 0x0042F540,unknown,SecondaryDialogue,review,unknown,secondary-dialogue-state-flag2-origin-open-2026-11-11
+0x0042F570,unknown,PauseMenu,indeterminate,unknown,pause-secondary-neighbor-owners-20261204
 0x0042F580,unknown,SecondaryPlayerController,review,unknown,secondary-controller-animation-reset-origin-open-2026-11-11
+0x0042F6A0,unknown,SecondaryPlayerController,indeterminate,unknown,pause-secondary-neighbor-owners-20261204
+0x0042F6B0,unknown,SecondaryPlayerController,indeterminate,unknown,pause-secondary-neighbor-owners-20261204
+0x0042F6C0,unknown,SecondaryPlayerController,indeterminate,unknown,pause-secondary-neighbor-owners-20261204
+0x0042F6D0,unknown,SecondaryPlayerController,indeterminate,unknown,pause-secondary-neighbor-owners-20261204
 0x0042F6F0,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-emitter-motion-death-origin-2026-11-05
 0x0042F760,unknown,SecondaryPlayerController,review,unknown,secondary-player-storage-constructor-origin-open-2026-11-11
 0x0042F8A0,unknown,SecondaryPlayerController,review,unknown,secondary-player-initialize-main-origin-open-2026-11-11

@@ -50,6 +50,15 @@ Evidence: `.analysis/pause-continue-outer-owner-20261204.txt`,
 `.analysis/pause-update-switch-fields-20261204.txt`, and
 `.analysis/pause-update-full-extent-20261204.log`.
 
+## Standalone time and ASCII helpers
+
+The neighbors of the pause overlay also include exact adapters to VC9
+`_localtime64` (`42F4F0`) and `_time64` (`42F570`), the game frame getter
+`42F530`, and the ASCII setter `42F510`. The setter writes `+18494h` in the
+active manager; the setting's role is not yet identified. None of these
+entries has a known caller. See
+`.analysis/pause-secondary-accessors-strict-cold-20261204.log`.
+
 ## Complete draw owners
 
 `src/PauseSessionDraw.cpp` reconstructs the 360-byte name editor at `42BFE0`

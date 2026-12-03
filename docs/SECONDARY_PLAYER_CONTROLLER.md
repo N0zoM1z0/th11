@@ -10,6 +10,15 @@ one NOP and five switch entries through431BB7. Current complete source produces
 2800 bytes with2285 normalized diagnostic differences. It remains non-exact;
 its table and late projectile paths are not cropped.
 
+## Standalone movement accessors
+
+`42F6A0`, `42F6B0`, and `42F6C0` return pointers to the active player's
+fixed-point position, movement vector and remembered movement vector at
+`+888h`, `+8A0h`, and `+8ACh`. `42F6D0` takes the receiver in EAX and the
+new value in ECX. A one-bit field assignment reproduces its XOR/AND update
+of bit 1 at `+8BC4h`, preserving the other bits. All four bodies matched in
+`.analysis/pause-secondary-accessors-strict-cold-20261204.log`.
+
 ## Full controller and real inputs
 
 The controller takes one actual owner on the stack and returns1 with RET4.

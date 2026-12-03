@@ -5453,6 +5453,132 @@ linkages = []
 
 # Full native 27-byte phase-state query, one independently reviewed absolute
 # global pointer field. The member offsets +8/+4 are source structure fields.
+[units.pause-local-time]
+artifact_kind = "linked-pe"
+source = "src/PauseTimeAccessors.cpp"
+inputs = []
+support_sources = ["probes/pause-time-accessors-context.cpp"]
+output_dir = "build/match-linked/PauseTimeAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PauseTimeAccessorsProbe@8"
+functions = ["PauseLocalTime"]
+symbol = "?PauseLocalTime@@YGPAUtm@@PB_J@Z"
+target_address = 0x0042F4F0
+size = 10
+linkages = [
+  { offset = 2, type = "REL32", symbol = "__localtime64", target = 0x460BE4 },
+]
+
+[units.set-ascii-setting-18494]
+artifact_kind = "linked-pe"
+source = "src/AsciiDrawSetting.cpp"
+inputs = []
+support_sources = ["probes/ascii-draw-setting-context.cpp"]
+output_dir = "build/match-linked/AsciiDrawSetting"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AsciiDrawSettingProbe@4"
+functions = ["SetAsciiSetting18494"]
+symbol = "?SetAsciiSetting18494@@YGXI@Z"
+target_address = 0x0042F510
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x4A8D58 },
+]
+
+[units.read-pause-game-time]
+artifact_kind = "linked-pe"
+source = "src/PauseTimeAccessors.cpp"
+inputs = []
+support_sources = ["probes/pause-time-accessors-context.cpp"]
+output_dir = "build/match-linked/PauseTimeAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PauseTimeAccessorsProbe@8"
+functions = ["ReadPauseGameTime"]
+symbol = "?ReadPauseGameTime@@YAHXZ"
+target_address = 0x0042F530
+size = 9
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x4A8E88 },
+]
+
+[units.read-pause-system-time]
+artifact_kind = "linked-pe"
+source = "src/PauseTimeAccessors.cpp"
+inputs = []
+support_sources = ["probes/pause-time-accessors-context.cpp"]
+output_dir = "build/match-linked/PauseTimeAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "PauseTimeAccessorsProbe@8"
+functions = ["ReadPauseSystemTime"]
+symbol = "?ReadPauseSystemTime@@YG_JPA_J@Z"
+target_address = 0x0042F570
+size = 10
+linkages = [
+  { offset = 2, type = "REL32", symbol = "__time64", target = 0x4608B7 },
+]
+
+[units.get-secondary-player-fixed-position]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerAccessors.cpp"
+inputs = []
+support_sources = ["probes/secondary-player-accessors-context.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SecondaryPlayerAccessorsProbe@12"
+functions = ["GetSecondaryPlayerFixedPosition"]
+symbol = "?GetSecondaryPlayerFixedPosition@@YAPAUSecondaryIntegerPair@@XZ"
+target_address = 0x0042F6A0
+size = 11
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryControllerMode@@3PAUSecondaryControllerModeView@@A", target = 0x4A8EB4 },
+]
+
+[units.get-secondary-player-movement]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerAccessors.cpp"
+inputs = []
+support_sources = ["probes/secondary-player-accessors-context.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SecondaryPlayerAccessorsProbe@12"
+functions = ["GetSecondaryPlayerMovement"]
+symbol = "?GetSecondaryPlayerMovement@@YAPAUCameraVector@@XZ"
+target_address = 0x0042F6B0
+size = 11
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryControllerMode@@3PAUSecondaryControllerModeView@@A", target = 0x4A8EB4 },
+]
+
+[units.get-secondary-player-remembered-movement]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerAccessors.cpp"
+inputs = []
+support_sources = ["probes/secondary-player-accessors-context.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SecondaryPlayerAccessorsProbe@12"
+functions = ["GetSecondaryPlayerRememberedMovement"]
+symbol = "?GetSecondaryPlayerRememberedMovement@@YAPAUCameraVector@@XZ"
+target_address = 0x0042F6C0
+size = 11
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryControllerMode@@3PAUSecondaryControllerModeView@@A", target = 0x4A8EB4 },
+]
+
+[units.set-secondary-movement-flag1]
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerAccessors.cpp"
+inputs = []
+support_sources = ["probes/secondary-player-accessors-context.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "SecondaryPlayerAccessorsProbe@12"
+functions = ["SetSecondaryMovementFlag1"]
+symbol = "?SetSecondaryMovementFlag1@@YGXPAUSecondaryPlayerMovementView@@I@Z"
+target_address = 0x0042F6D0
+size = 19
+linkages = []
+
 [units.secondary-dialogue-state-flag2]
 artifact_kind = "coff"
 source = "src/SecondaryDialogueStateQuery.cpp"
