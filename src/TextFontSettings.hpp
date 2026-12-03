@@ -11,6 +11,9 @@ struct TextFontSettings
     int weight;
 
     TextFontSettings();
+    void AssignFace(const char *name);
+    void CreateHandle();
+    void ReleaseHandle();
     ~TextFontSettings()
     {
         if (handle)

@@ -746,6 +746,9 @@ SubtractStageFog
 SumReplayPayloadBytes
 TellPbgLowLevelFile
 TellPbgMemoryFile
+TextFontSettings::AssignFace
+TextFontSettings::CreateHandle
+TextFontSettings::ReleaseHandle
 TextFontSettings::TextFontSettings
 TextFontSettings::~TextFontSettings
 TitleMenuRecordView::~TitleMenuRecordView

@@ -22086,6 +22086,58 @@ linkages = [
   { offset = 30, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
 
+[units.assign-text-font-face]
+artifact_kind = "linked-pe"
+source = "src/TextFontOperations.cpp"
+inputs = []
+support_sources = ["probes/text-font-operations-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontOperationsProbe@20"
+functions = ["TextFontSettings::AssignFace"]
+symbol = "?AssignFace@TextFontSettings@@QAEXPBD@Z"
+target_address = 0x00443480
+size = 33
+linkages = [
+  { offset = 25, type = "REL32", symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z", target = 0x00444C30 },
+]
+
+[units.create-text-font-handle]
+artifact_kind = "linked-pe"
+source = "src/TextFontOperations.cpp"
+inputs = []
+support_sources = ["probes/text-font-operations-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontOperationsProbe@20"
+functions = ["TextFontSettings::CreateHandle"]
+symbol = "?CreateHandle@TextFontSettings@@QAEXXZ"
+target_address = 0x004434B0
+size = 75
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x0048B030 },
+  { offset = 68, type = "DIR32", symbol = "__imp__CreateFontA@56", target = 0x0048B034 },
+]
+
+[units.release-text-font-handle]
+artifact_kind = "linked-pe"
+source = "src/TextFontOperations.cpp"
+inputs = []
+support_sources = ["probes/text-font-operations-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontOperationsProbe@20"
+functions = ["TextFontSettings::ReleaseHandle"]
+symbol = "?ReleaseHandle@TextFontSettings@@QAEXXZ"
+target_address = 0x00443500
+size = 20
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x0048B030 },
+]
+
 [units.draw-default-font-surface-text]
 artifact_kind = "linked-pe"
 source = "src/TextFontSettings.cpp"

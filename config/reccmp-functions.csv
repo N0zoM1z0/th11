@@ -749,6 +749,9 @@ SubtractStageFog,0x004059D0,function
 SumReplayPayloadBytes,0x00437500,function
 TellPbgLowLevelFile,0x00441EF0,function
 TellPbgMemoryFile,0x00442DA0,function
+TextFontSettings::AssignFace,0x00443480,function
+TextFontSettings::CreateHandle,0x004434B0,function
+TextFontSettings::ReleaseHandle,0x00443500,function
 TextFontSettings::TextFontSettings,0x004433D0,function
 TextFontSettings::~TextFontSettings,0x00443440,function
 TitleMenuRecordView::~TitleMenuRecordView,0x00435C50,function

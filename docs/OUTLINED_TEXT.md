@@ -54,6 +54,23 @@ inline buffer. Ghidra and PE decoding agree on all 16 instructions through
 owners together with `scripts/repo-python scripts/replay-exact-units.py
 --source src/TextFontSettings.cpp`.
 
+## Exact font descriptor operations
+
+Three further entries are exact in `src/TextFontOperations.cpp`: `AssignFace`
+(`443480`, 33 bytes), `CreateHandle` (`4434B0`, 75 bytes), and `ReleaseHandle`
+(`443500`, 20 bytes). The setter passes the C-string length to the actual VC9
+string assignment. Creation deletes an old handle before calling `CreateFontA`
+with the stored face and dimensions. Release clears the handle without
+changing the string.
+
+The setter uses EDX for the name and a stack receiver. Both GDI operations
+use ESI for the receiver. Ordinary C++ member calls through the shared probe
+recover those private conventions. All eleven exact units that include
+`TextFontSettings.hpp` passed cold replay in two contexts, including all four
+address fields in the three new owners. Evidence:
+`.analysis/text-font-operations-owners-20261204.txt` and
+`.analysis/text-font-operations-affected-cold-20261204.log`.
+
 ## Exact VC9 string helpers emitted by the font TU
 
 The pinned VC9 headers emit five more matching owners in `TextFontSettings`:
