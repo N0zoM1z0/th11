@@ -243,7 +243,11 @@ exact credit.
 Cold diagnostic: `.analysis/runtime-session-binding-final-20261204-full-replay-20261201.json`.
 Moving only the address evaluation to an entry local, using the scene view's
 address or binding a small callback record all keep the shorter 713-byte form.
-Controls: `.analysis/runtime-session-binding-order-20261204.log`.
+Adding the real WinMain and all nine registered callbacks to the link leaves
+both layouts unchanged: early store 738 bytes/40 fields, late store 713/32.
+The setup order, not a missing callback body, drives whether VC9 caches the
+MainRuntime address in EBP. Controls: `.analysis/runtime-session-binding-order-20261204.log`
+and `.analysis/runtime-session-init-real-bindings-20261204.log`.
 
 The update initializer at 0x429560 is a missed 226-byte function, independently
 reviewed through direct Ghidra `review_span` without changing the database.

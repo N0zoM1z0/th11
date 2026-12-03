@@ -34,8 +34,13 @@ publics with named call targets.
 A controlled VC9 `/Op` build used a separate output directory and did not solve
 the two-byte gap: with the original aggregate operand order it moved the
 mismatch to X, and combining `/Op` with the swapped expression retained the Y
-mismatch. The formal unit profile remains unchanged. No assembly, padding or
-extent masking is used.
+mismatch. The current receipt still verifies the two differences at +282 and
++285. A dedicated inline addition with mixed operand order, Y promotion to
+double, or explicit `/fp:precise` reproduces the same bytes. Volatile field
+reads add 21 bytes and disturb the initial/result copy; naming that result
+removes only five of the added bytes. The next useful comparison is where
+VC9 chooses those memory operands, not more operand spellings.
+Controls: `.analysis/animation-float-pair-{helpers,x87,result-lifetime}-20261204.log`.
 
 The current linked context is `animation-execution-tween-context`; rebuild it
 with `scripts/repo-python scripts/build-match-unit.py --unit
