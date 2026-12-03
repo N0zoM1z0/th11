@@ -25,16 +25,27 @@ The constructor needs `AnimationVmId` to be default-constructible without
 writing anything: the native constructor stores nothing at `root`/`backdrop`
 before the memset, so `AnimationVmId() {}` is empty.
 
-Frontier: `PauseContinueMenuView::Update` (0x42BF30) dispatches state 0
-(open the pause menu when the pause key, bit 0x100 of the pressed input, or
-input flag 0x10 is set, the stage flag 0x20 is clear, the dialogue state
-allows it and the game has run 30 frames), 1..11 (`UpdatePauseMenu`), 12..19
-(`UpdatePauseContinueMenu`) and 20..26 (`UpdatePauseGameOverMenu`), then
-advances both timers. The body matches except the session register: native
-receives it in EAX and keeps it in EBX (so the update callback 0x42C600 is a
-`mov eax, ecx; jmp`), VC9 here passes and keeps it in EDI. Making it a member
-function, linking `SecondaryDialogueStateQuery.cpp`, the pause entry and the
-three menu sources did not change the choice.
+## Update dispatcher and callback frontier
+
+`PauseContinueMenuView::Update` (`42BF30`) handles state 0 by checking the
+stage flag, pause input, dialogue state and minimum game time. States 1–11,
+12–19 and 20–26 dispatch to pause, continue and game-over respectively.
+All paths advance both timers.
+
+The complete owner is 175 bytes, not the 130-byte executable span. It also
+owns two alignment bytes, four jump pointers at `42BFB4`, and 27 selector
+bytes at `42BFC4`. The current build has 171 bytes and all 17 fields. Its
+selector map agrees, but after field replay the full bodies still differ at
+149 positions. Native receives the session in EAX and keeps it in EBX; the
+candidate takes it in EDI. That difference also turns the seven-byte tail
+callback at `42C600` into a ten-byte save/call/restore wrapper.
+
+Indirect callback use, dropping direct probe calls, and free-function forms
+all retain EDI. `/Ob2` changes the receiver to ESI but inlines the timers;
+`/Os` removes the table. Neither alternative improves the complete match.
+Evidence: `.analysis/pause-continue-outer-owner-20261204.txt`,
+`.analysis/pause-update-switch-fields-20261204.txt`, and
+`.analysis/pause-update-full-extent-20261204.log`.
 
 ## Complete draw owners
 

@@ -13562,8 +13562,26 @@ entry = "PauseSessionProbe@16"
 functions = ["PauseContinueMenuView::Update"]
 symbol = "?Update@PauseContinueMenuView@@QAEHXZ"
 target_address = 0x0042BF30
-size = 130
-linkages = []
+size = 175
+linkages = [
+  { offset = 0x0F, type = "DIR32", local = true, target = 0x0042BFC4 },
+  { offset = 0x16, type = "DIR32", local = true, target = 0x0042BFB4 },
+  { offset = 0x1C, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 0x25, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0xC },
+  { offset = 0x31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 0x39, type = "REL32", symbol = "?IsSecondaryDialogueStateFlag2Set@@YAHXZ", target = 0x0042F540 },
+  { offset = 0x43, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 0x4E, type = "REL32", symbol = "?EnterSecondaryPauseMenu@@YGXXZ", target = 0x0042C620 },
+  { offset = 0x56, type = "REL32", symbol = "?UpdatePauseMenu@@YGXPAUPauseMenuView@@@Z", target = 0x0042C8D0 },
+  { offset = 0x5E, type = "REL32", symbol = "?UpdatePauseContinueMenu@@YGXPAUPauseContinueMenuView@@@Z", target = 0x0042D9D0 },
+  { offset = 0x66, type = "REL32", symbol = "?UpdatePauseGameOverMenu@@YGXPAUPauseContinueMenuView@@@Z", target = 0x0042E6B0 },
+  { offset = 0x6E, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
+  { offset = 0x76, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
+  { offset = 0x84, type = "DIR32", local = true, target = 0x0042BF4A },
+  { offset = 0x88, type = "DIR32", local = true, target = 0x0042BF84 },
+  { offset = 0x8C, type = "DIR32", local = true, target = 0x0042BF8C },
+  { offset = 0x90, type = "DIR32", local = true, target = 0x0042BF94 },
+]
 
 [units.pause-session-update-callback]
 frontier = true
@@ -13578,7 +13596,9 @@ functions = ["PauseSessionUpdateCallback"]
 symbol = "?PauseSessionUpdateCallback@@YIHPAUPauseContinueMenuView@@@Z"
 target_address = 0x0042C600
 size = 7
-linkages = []
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?Update@PauseContinueMenuView@@QAEHXZ", target = 0x0042BF30 },
+]
 
 [units.pause-session-draw-callback]
 artifact_kind = "linked-pe"
