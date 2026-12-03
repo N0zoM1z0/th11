@@ -6,7 +6,7 @@
 int __stdcall DrawMenuPage08(MenuControllerView *self); // 0x43DAA0
 int __stdcall DrawMenuPage0A(MenuControllerView *self); // 0x43F410
 int __stdcall DrawMenuPage0B(MenuControllerView *self); // 0x43E2F0
-void __stdcall DrawMenuPage0E(MenuControllerView *self); // 0x43FC50
+int __stdcall DrawMenuPage0E(MenuControllerView *self); // 0x43FC50
 void __stdcall DrawMenuPage0F(MenuControllerView *self); // 0x440520
 
 // 0x439E80..0x439F0B: full five-route draw dispatcher, including the

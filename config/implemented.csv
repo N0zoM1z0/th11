@@ -262,6 +262,7 @@ DrawMenuController
 DrawMenuPage08
 DrawMenuPage0A
 DrawMenuPage0B
+DrawMenuPage0E
 DrawOutlinedSurfaceText
 DrawOutlinedTextToTexture
 DrawPlacedTextureText

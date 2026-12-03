@@ -13,7 +13,11 @@ The standalone destructor uses ESI even though the wrapper inlines it.
 High-score name entry `43F6B0` now has complete source over its 1,440-byte
 extent, including four switch cells. The candidate is 1,372 bytes with the
 native stack receiver and four-byte frame, but remains non-exact.
-[Review](MENU_CONTROLLER.md#complete-high-score-name-entry-update-2026-12-04).
+The matching draw `43FC50` now has complete source too: 806/844 bytes, all
+six calls, 39/40 fields. VC9 still keeps the fade shade in EBP instead of
+the native four-byte slot. Neither menu owner is exact.
+[Update](MENU_CONTROLLER.md#complete-high-score-name-entry-update-2026-12-04) ·
+[Draw](MENU_CONTROLLER.md#complete-high-score-name-entry-draw-2026-12-04).
 
 Replay selection's loader `43DC50` (301 bytes) and worker entry `43DD80`
 (eight bytes) are exact. Counting numbered files from 1 restores the native

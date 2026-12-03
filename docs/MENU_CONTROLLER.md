@@ -283,6 +283,29 @@ Reviews: `.analysis/menu-page0e-update-review-20261204.txt` and
 `.analysis/menu-page0e-native-fields-20261204.json`. Complete comparison:
 `.analysis/menu-page0e-update-final-20261204-full-replay-20261201.json`.
 
+## Complete high-score name-entry draw (2026-12-04)
+
+`src/MenuScoreNameDraw.cpp` covers `DrawMenuPage0E` from `43FC50` through
+`43FF9B`. The dispatcher calls it at `439EBB` with the menu on the stack.
+Direct Ghidra review and PE decoding cover 234 instructions, two `RET 4`
+exits, six calls, and 40 address fields. No jump table belongs to this owner.
+
+State 2 draws ten rows from the current difficulty and character block.
+Dated records reload the record base after `_localtime64` and print the
+stage and completion rate. Undated records still pass the promoted rate to
+`AsciiManagerPrint`, even though the placeholder format does not use it.
+A qualifying score also draws the editable name, cursor and 13-by-7 key grid.
+The cursor backs up one cell after the eighth character.
+
+The cold VC9 `/GL` candidate, compiled with the real draw dispatcher and ASCII
+formatter, has the stack receiver and all six calls. It is 806/844 bytes with
+39 resolved fields and 737 diagnostic byte differences. VC9 keeps the fade
+shade in EBP rather than the native stack slot and merges the initial keyboard
+color reset with the first iteration's manager load. The switch form restores
+the native entry registers without fixing the frame. See
+`.analysis/menu-score-name-draw-review-20261204.txt` and
+`.analysis/menu-score-name-draw-final-20261204-full-replay-20261201.json`.
+
 ## Complete 670-byte replay records menu draw (2026-11-12)
 
 `src/MenuReplayRecordsDraw.cpp` now maintains the entire Japanese v1.00a
