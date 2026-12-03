@@ -27,10 +27,12 @@ Replay selection's loader `43DC50` (301 bytes) and worker entry `43DD80`
 (eight bytes) are exact. Counting numbered files from 1 restores the native
 loop; both owners passed one cold replay with the actual replay factory.
 The parent page `43DD90` now has complete source, including six owned switch
-cells: 1,352/1,372 bytes, 80 fields, still non-exact. Recover its private
-receiver and two pressed-input reloads next.
+cells: 1,352/1,372 bytes, 80 fields, still non-exact. Its draw partner `43E2F0`
+now has complete source too: 1,202/1,183 bytes, 51 fields and the native EDI
+receiver. The promoted slow-rate vararg still makes VC9 align the stack.
 [Loader](MENU_CONTROLLER.md#exact-replay-selection-loader-and-worker-entry-2026-12-04) ·
-[Page update](MENU_CONTROLLER.md#complete-replay-selection-page-update-2026-12-04).
+[Page update](MENU_CONTROLLER.md#complete-replay-selection-page-update-2026-12-04) ·
+[Page draw](MENU_CONTROLLER.md#complete-replay-selection-draw-2026-12-04).
 
 Debug-session factory `40D570` (68 bytes, five fields), registration
 `40D250` (195 bytes) and update callback `40DDD0` (five bytes) are exact.

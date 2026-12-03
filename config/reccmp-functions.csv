@@ -261,6 +261,7 @@ DrawHudSolidRectangle,0x00447F70,function
 DrawMenuController,0x00439E80,function
 DrawMenuPage08,0x0043DAA0,function
 DrawMenuPage0A,0x0043F410,function
+DrawMenuPage0B,0x0043E2F0,function
 DrawOutlinedSurfaceText,0x00443E00,function
 DrawOutlinedTextToTexture,0x00444610,function
 DrawPlacedTextureText,0x00454BB0,function

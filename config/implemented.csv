@@ -258,6 +258,7 @@ DrawHudSolidRectangle
 DrawMenuController
 DrawMenuPage08
 DrawMenuPage0A
+DrawMenuPage0B
 DrawOutlinedSurfaceText
 DrawOutlinedTextToTexture
 DrawPlacedTextureText

@@ -235,6 +235,29 @@ Original extent and fields: `.analysis/menu-page0b-update-review-20261204.txt`,
 `.analysis/menu-replay-page0b-native-fields-20261204.json`. Complete diagnostic:
 `.analysis/menu-page0b-final-20261204-full-replay-20261201.json`.
 
+## Complete replay-selection draw (2026-12-04)
+
+`DrawMenuPage0B` (`43E2F0..43E78E`) draws the 25-slot replay list in state 2
+and the selected replay's stage list in state 4. Numbered replays use their
+slot number; user replays display four characters after `th11_ud`. The
+stage view scrolls the header to Y=80 during the first ten frames and then
+shows seven stage rows. For stages 1–5, a present next-stage header supplies
+the completed score; otherwise the row uses the replay's final score. Both
+paths restore the ASCII manager's white color and clear its draw flag.
+
+The complete 1,183-byte owner has 341 instructions, two returns, seven
+calls and 52 address fields. The cold candidate is 1,202 bytes, seven calls
+and 51 resolved fields, with 1,115 byte differences. The real menu/ASCII
+context recovers the EDI receiver, but VC9 aligns the stack to 64 bytes
+instead of using the native 0x14-byte frame. Keeping the display's slow-rate
+argument as a real promoted `double` is important: removing that promotion
+in a private control removes the alignment but also breaks the call's format
+contract. Sharing one position array or using `CameraVector` does not help.
+
+Review: `.analysis/menu-page0b-draw-complete-20261204.txt` and
+`.analysis/menu-page0b-draw-native-fields-20261204.json`. Full diagnostic:
+`.analysis/menu-page0b-draw-final-20261204-full-replay-20261201.json`.
+
 ## Complete 670-byte replay records menu draw (2026-11-12)
 
 `src/MenuReplayRecordsDraw.cpp` now maintains the entire Japanese v1.00a
