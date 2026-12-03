@@ -257,6 +257,13 @@ invokes the frame-timing factory, initializes the renderer buffer and text,
 and constructs three 0x434-byte VMs. The call at 0x429561 loads archive/version
 data; the call at 0x42957D uses the complete exact
 [camera-startup body](RENDER_CAMERA.md#complete-runtime-camera-startup).
+
+Two standalone state helpers also match. `ReadRuntimeWindowed` (`42B7A0`,
+seven bytes) returns the BOOL at `+114h`, as used by main window code.
+`ResetRuntimeSceneSelection` (`42B7D0`, 21 bytes) writes −2 to the current
+scene and zero to the next scene at runtime `+554h/+558h`, as session
+initialization does. Neither has a known caller. Both passed one cold
+context: `.analysis/runtime-critical-and-state-helpers-strict-cold-20261204.log`.
 The complete callback now also passes primary exact acceptance, as below.
 
 Evidence: `.analysis/runtime-session-initialize-review-20261202.txt`,

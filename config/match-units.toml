@@ -14791,6 +14791,53 @@ linkages = [
   { offset = 25, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
 ]
 
+[units.enter-runtime-critical-section]
+artifact_kind = "linked-pe"
+source = "src/RuntimeCriticalEnter.cpp"
+inputs = []
+support_sources = ["probes/runtime-critical-enter-context.cpp", "src/RuntimeCritical.cpp"]
+output_dir = "build/match-linked/RuntimeCriticalEnter"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeCriticalEnterProbe@12"
+functions = ["EnterRuntimeCriticalSection"]
+symbol = "?EnterRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z"
+target_address = 0x0042B730
+size = 37
+linkages = [
+  { offset = 25, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x48b084 },
+]
+
+[units.read-runtime-windowed]
+artifact_kind = "linked-pe"
+source = "src/RuntimeStartupStateHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-startup-state-helpers-context.cpp"]
+output_dir = "build/match-linked/RuntimeStartupStateHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeStartupStateHelpersProbe@8"
+functions = ["ReadRuntimeWindowed"]
+symbol = "?ReadRuntimeWindowed@@YGHPBUWindowRuntimeView@@@Z"
+target_address = 0x0042B7A0
+size = 7
+linkages = []
+
+[units.reset-runtime-scene-selection]
+artifact_kind = "linked-pe"
+source = "src/RuntimeStartupStateHelpers.cpp"
+inputs = []
+support_sources = ["probes/runtime-startup-state-helpers-context.cpp"]
+output_dir = "build/match-linked/RuntimeStartupStateHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeStartupStateHelpersProbe@8"
+functions = ["ResetRuntimeSceneSelection"]
+symbol = "?ResetRuntimeSceneSelection@@YAXXZ"
+target_address = 0x0042B7D0
+size = 21
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x554 },
+  { offset = 12, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x558 },
+]
+
 [units.read-runtime-input-option6]
 artifact_kind = "linked-pe"
 source = "src/RuntimeInputOptionReads.cpp"

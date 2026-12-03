@@ -5,16 +5,13 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
-Six standalone runtime input-option readers from `42B760` through `42B7CC`
-are exact; the gap at `42B7A0` is a separate getter.
-[Review](INPUT_POLLING.md#standalone-input-option-readers).
-
-Runtime critical-section exit `42B700` is exact. Computing the depth-byte
-offset separately fixes the remaining SIB byte. [Review](RESOURCE_FILES.md#independent-bindings-and-cold-proof).
-
-Three standalone helpers after surface release are exact: texture lookup
-`42B650`, stage-selection restore `42B660`, and vector cross product
-`42B680`. Each passed a scoped cold comparison.
+The runtime helper block now includes exact texture lookup `42B650`,
+stage-selection restore `42B660`, cross product `42B680`, critical-section
+exit/acquire `42B700`/`42B730`, six input-option reads, the windowed flag
+getter `42B7A0`, and scene-selection reset `42B7D0`. Calculating the depth
+byte offset separately fixes the final SIB byte in both lock helpers.
+[Lock review](RESOURCE_FILES.md#independent-bindings-and-cold-proof) ·
+[Option reads](INPUT_POLLING.md#standalone-input-option-readers).
 
 The standalone full-screen camera default setter at `42AE10` is exact:
 705 bytes and 62 fields. Unlike runtime camera startup, it never consults

@@ -1004,6 +1004,9 @@ ReadRuntimeInputOption3
 ReadRuntimeInputOption1
 ReadRuntimeInputOption0
 ReadRuntimeInputOption2
+EnterRuntimeCriticalSection
+ReadRuntimeWindowed
+ResetRuntimeSceneSelection
 ReleaseRuntimeInput
 RefreshRuntimeInput
 EnumerateRuntimeJoystick

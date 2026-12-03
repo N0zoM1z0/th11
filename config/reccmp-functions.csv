@@ -1005,6 +1005,9 @@ ReadRuntimeInputOption3,0x0042B780,function
 ReadRuntimeInputOption1,0x0042B790,function
 ReadRuntimeInputOption0,0x0042B7B0,function
 ReadRuntimeInputOption2,0x0042B7C0,function
+EnterRuntimeCriticalSection,0x0042B730,function
+ReadRuntimeWindowed,0x0042B7A0,function
+ResetRuntimeSceneSelection,0x0042B7D0,function
 ReleaseRuntimeInput,0x0042B7F0,function
 RefreshRuntimeInput,0x00447C60,function
 EnumerateRuntimeJoystick,0x00447CB0,function

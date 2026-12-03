@@ -115,6 +115,13 @@ do not change that encoding. No shared header changed. Cold replay of the
 unlock and its affected consumers is in
 `.analysis/runtime-critical-leave-affected-cold-20261204.log`.
 
+The standalone acquire entry at `42B730` also matches all 37 bytes. It
+checks the same flag and uses the same indexed section and depth slot, but
+calls `EnterCriticalSection` (`48B084`) and increments the depth. No incoming
+reference is known. The paired acquire/work/release probe retains EDI for
+the runtime and ESI for the index. Cold proof:
+`.analysis/runtime-critical-and-state-helpers-strict-cold-20261204.log`.
+
 ## Independent bindings and cold proof
 
 `config/match-units.toml` now records 78 independently reviewed fields across the four exact resource-family units:
