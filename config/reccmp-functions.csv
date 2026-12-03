@@ -796,6 +796,7 @@ TrackSecondaryActor,0x00410660,function
 TrackSecondaryProjectileTarget,0x00435030,function
 TweenMenuMusicPosition,0x00441400,function
 UnlockMenuPlayerDataEntries,0x004393B0,function
+RuntimeChainOwner::~RuntimeChainOwner,0x004451B0,function
 DrainRuntimeChain,0x00456F30,function
 UnregisterChainElement,0x00457080,function
 UnresolvedIdentity4526C0,0x004526C0,function

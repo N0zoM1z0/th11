@@ -790,6 +790,7 @@ TrackSecondaryActor
 TrackSecondaryProjectileTarget
 TweenMenuMusicPosition
 UnlockMenuPlayerDataEntries
+RuntimeChainOwner::~RuntimeChainOwner
 DrainRuntimeChain
 UnregisterChainElement
 UnresolvedIdentity4526C0

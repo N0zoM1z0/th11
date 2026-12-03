@@ -111,6 +111,19 @@ unregister routine and both list heads. VC9 recovers the head in EAX, the
 manager on the stack, and the cached lock import pointers. All nine
 address fields are checked in `.analysis/runtime-chain-drain-strict-20261204.json`.
 
+## Runtime chain owner destructor
+
+`4451B0` stops the frame worker, pauses and executes the update chain, then
+drains both lists. Two actual sentinel members clear the draw and update
+callbacks in reverse order on exit. They also account for the two native
+unwind actions at `48A150` and `48A158`, which dispatch to the same sentinel
+cleanup with receivers at offset zero and `+0x24`.
+
+The complete destructor matches 127 bytes with its real stop, update and
+drain callees. The linked proof binds seven fields, including the
+owner-named handler at `48A163`; the handler and unwind thunks are separate
+owners. Evidence: `.analysis/runtime-chain-owner-strict-20261204.json`.
+
 ## Complete exact extents
 
 Draw's initial259-byte instruction range ends at0x00456F12. Its owned COMDAT
