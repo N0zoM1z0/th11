@@ -173,6 +173,7 @@ CreateMemoryMusicStream
 CreateSecondaryDebugSession
 DeleteSecondaryDebugSession
 DeleteSecondaryDebugSessionStorage
+DrawDefaultFontSurfaceText
 LoadMenuReplaySelection
 LoadMenuReplaySelectionCallback
 RegisterSecondaryDebugSessionChains
@@ -742,6 +743,7 @@ SubtractStageFog
 SumReplayPayloadBytes
 TellPbgLowLevelFile
 TellPbgMemoryFile
+TextFontSettings::TextFontSettings
 TitleMenuRecordView::~TitleMenuRecordView
 TitleMenuThread
 TraceAnimationLoad

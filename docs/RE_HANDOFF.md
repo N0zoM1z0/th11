@@ -3,25 +3,12 @@
 Reconstruction is incomplete. Canonical totals come from [PROGRESS](PROGRESS.md).
 Native product closure, broad runtime comparisons and portability remain later work.
 
-## Unfinished private font investigation
-
-The latest private model concerns default font settings `4433D0`/111 bytes and
-temporary-font drawing `443D20`/222. With independent normal-COFF string/default
-callers, the draw model has a 222-byte/eight-field/zero-difference diagnostic,
-but its default-settings producer is 268 bytes against native 111. Neither has
-a canonical unit or exact credit. Resolve that producer and its C++ lifetime
-before promoting the draw result. The neighboring string assignments have the
-same 218/214-byte extents as the VC9 templates, without a completed full vendor
-comparison or origin reclassification.
-
-Sources and driver: `.analysis/text-font-generic-20261203jw.{hpp,cpp,py}`;
-normal callers: `.analysis/text-font-generic-inputs-20261203jw.cpp`.
-Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
-`build/probe-ltcg/TextFontGeneric-20261203jw` remain unpacked.
-[Native findings and controls](KNOWLEDGE_BASE.md#unpromoted-default-font-model-2026-12-03).
-[Artifact retention and restore commands](ARTIFACTS.md).
-
 ## Current checkpoint
+
+Default font construction `4433D0` (111 bytes) and temporary-font drawing
+`443D20` (222 bytes) are exact in one cold build. Direct construction and
+an out-of-line VC9 string assignment retain the real C++ lifetime.
+[Review and replay](OUTLINED_TEXT.md#exact-temporary-font-constructor-and-drawing-wrapper).
 
 Replay selection's loader `43DC50` (301 bytes) and worker entry `43DD80`
 (eight bytes) are exact. Counting numbered files from 1 restores the native

@@ -176,6 +176,7 @@ CreateMemoryMusicStream,0x0045A1B0,function
 CreateSecondaryDebugSession,0x0040D570,function
 DeleteSecondaryDebugSession,0x0040D5E0,function
 DeleteSecondaryDebugSessionStorage,0x0040D5C0,function
+DrawDefaultFontSurfaceText,0x00443D20,function
 LoadMenuReplaySelection,0x0043DC50,function
 LoadMenuReplaySelectionCallback,0x0043DD80,function
 RegisterSecondaryDebugSessionChains,0x0040D250,function
@@ -745,6 +746,7 @@ SubtractStageFog,0x004059D0,function
 SumReplayPayloadBytes,0x00437500,function
 TellPbgLowLevelFile,0x00441EF0,function
 TellPbgMemoryFile,0x00442DA0,function
+TextFontSettings::TextFontSettings,0x004433D0,function
 TitleMenuRecordView::~TitleMenuRecordView,0x00435C50,function
 TitleMenuThread,0x004394F0,function
 TraceAnimationLoad,0x00456AD0,function

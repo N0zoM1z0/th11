@@ -4697,24 +4697,15 @@ The existing interpreter declaration and four original opcode-124/125 calls
 identify the helper without a new ABI declaration.
 [Native review and strict proof](SECONDARY_PAIR_MATH.md#complete-interpreter-random-angle-helper-2026-12-03).
 
-## Unpromoted default-font model (2026-12-03)
+## Preserve the VC9 string call in temporary-font construction (2026-12-04)
 
-Native `4433D0` initializes a 44-byte font descriptor: handle at 0, width/height
-at 4/8, a 28-byte VC9 string at `0C`, and weight at `28`. Defaults are handle
-zero, width zero, height 16, weight 600 and the existing 13-byte Gothic face.
-`443D20`/222 bytes creates a temporary font with the supplied height, charset 1
-and pitch/family `30h`, calls the existing outlined-surface renderer, deletes
-the font and destroys the string. Full original reviews are
-`.analysis/text-raster-neighbors-review-20261203js.txt` and
-`.analysis/text-font-state-review-20261203ju.txt`.
-
-The first private graph specializes string assignment to count 13. Adding
-independent normal-COFF string/default callers restores generic string-method
-extents of 218/214 bytes and a complete 222-byte draw diagnostic with eight
-fields/zero differences. Its default-settings producer is still 268/111 bytes;
-no canonical acceptance or library-origin exclusion was registered. The earlier
-explicit-constructor model instead has a 19-byte factory forwarding to a
-106-byte constructor. Resume from `.analysis/text-font-generic-20261203jw.py`
-and its log; keep these lifetime alternatives distinct. The operator switched
-to handoff cleanup after this bounded experiment, so no further compiler job
-or source integration is pending.
+In the temporary-font family, a by-value factory reproduced the draw caller
+but generated a 268-byte defaults body instead of the native 111 bytes.
+Constructing in place removes the extra return path. With no independent
+string instantiation, VC9 specializes the assignment to the Gothic face and
+its fixed length; providing a normal-COFF instantiation alone instead lets
+VC9 inline the library body. An `extern template` declaration together with
+that instantiation preserves the original direct call with both arguments.
+An unqualified local pointer to the same member also reproduced the call in
+a private control, but the explicit instantiation records the real boundary
+more clearly. [Exact proof](OUTLINED_TEXT.md#exact-temporary-font-constructor-and-drawing-wrapper).

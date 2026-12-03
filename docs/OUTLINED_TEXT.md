@@ -19,9 +19,30 @@ mappings cover 1,328 native bytes; exact totals remain 38 / 8,514 bytes.
 Full explicit-span decoding covers all native bytes, branches and returns,
 with zero external interior references and no embedded table. The texture
 entry follows an adjacent RET; the surface and placement entries follow
-RET/CC. All three end before CC. The surface caller `0x00443D20` was reviewed
-through its font creation, AL-result forwarding and cleanup, but receives no
-new source mapping or credit here. Its font/string ownership remains open.
+RET/CC. All three end before CC.
+
+## Exact temporary-font constructor and drawing wrapper
+
+The 111-byte constructor at `4433D0` initializes a 44-byte descriptor: null
+font, width 0, height 16, weight 600 and the 13-byte Gothic face. The wrapper
+at `443D20` sets the requested height, creates a temporary font with charset 1
+and pitch/family `0x30`, calls `DrawOutlinedSurfaceText`, and returns its AL
+result after destroying the font and string. The outlined renderer itself
+remains non-exact.
+
+`src/TextFontSettings.cpp` constructs the descriptor directly rather than
+returning a C++ value from a factory. An `extern template` declaration keeps
+VC9 from inlining the length-taking `std::string::assign` into the constructor.
+The normal-COFF support supplies the actual VC9 instantiation; its 214-byte
+body also matched the native assignment in a four-field diagnostic. Direct
+assignment without the declaration inlined the call and grew the constructor
+to 248 bytes in the same generic link context.
+
+One cold build passed the constructor (111 bytes/four fields, including the
+compiler's owner-named EH address) and the wrapper (222 bytes/eight fields).
+Reviews: `.analysis/text-font-state-review-20261203ju.txt` and
+`.analysis/text-raster-neighbors-review-20261203js.txt`. Strict replay:
+`.analysis/text-font-settings-strict-cold-20261204.log`.
 
 ## DIB surface outline
 
