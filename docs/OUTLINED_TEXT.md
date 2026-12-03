@@ -54,6 +54,31 @@ inline buffer. Ghidra and PE decoding agree on all 16 instructions through
 owners together with `scripts/repo-python scripts/replay-exact-units.py
 --source src/TextFontSettings.cpp`.
 
+## Exact VC9 string helpers emitted by the font TU
+
+The pinned VC9 headers emit five more matching owners in `TextFontSettings`:
+
+| Address | Owner | Bytes | Bound fields |
+| --- | --- | ---: | ---: |
+| `443290` | `std::char_traits<char>::assign` | 13 | 0 |
+| `4432C0` | `std::char_traits<char>::_Copy_s` | 33 | 1 |
+| `444A20` | `std::basic_string<char>` default constructor | 16 | 0 |
+| `444BB0` | `std::basic_string<char>::_Tidy` | 74 | 2 |
+| `444DA0` | `std::basic_string<char>::_Eos` | 31 | 0 |
+
+The secure copy and tidy calls bind to the archive-identified `memcpy_s` at
+`461510`; `_Tidy` also calls `operator delete` at `45FD49`. The similar helper at
+`4432F0` calls `memmove_s`, not `memcpy_s`. The default string constructor ends
+at `444A2F`, immediately before the independent destructor. The native CRT
+calls `_Tidy` and `_Eos` at their entries.
+
+All five are public primary-TU PDB contributions, not the normal-COFF string
+assignment support. The same scoped font build passed all eight owners:
+`.analysis/vc9-string-members-strict-cold-20261204.log`. The direct boundary
+and caller reviews are `.analysis/vc9-string-traits-owners-20261204.txt`,
+`.analysis/vc9-string-members-owners-20261204.txt` and
+`.analysis/vc9-string-members-xrefs-20261204.txt`.
+
 ## DIB surface outline
 
 The surface routine receives the physical view in EAX, text in EDI and five

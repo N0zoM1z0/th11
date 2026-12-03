@@ -21968,6 +21968,86 @@ linkages = [
   { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
 
+[units.vc9-char-traits-assign]
+artifact_kind = "linked-pe"
+source = "src/TextFontSettings.cpp"
+inputs = []
+support_sources = ["probes/text-font-settings-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontSettings"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["std::char_traits<char>::assign"]
+symbol = "?assign@?$char_traits@D@std@@SAXAADABD@Z"
+target_address = 0x00443290
+size = 13
+linkages = []
+
+[units.vc9-char-traits-copy-secure]
+artifact_kind = "linked-pe"
+source = "src/TextFontSettings.cpp"
+inputs = []
+support_sources = ["probes/text-font-settings-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontSettings"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["std::char_traits<char>::_Copy_s"]
+symbol = "?_Copy_s@?$char_traits@D@std@@SAPADPADIPBDI@Z"
+target_address = 0x004432C0
+size = 33
+linkages = [
+  { offset = 22, type = "REL32", symbol = "_memcpy_s", target = 0x00461510 },
+]
+
+[units.vc9-basic-string-default-constructor]
+artifact_kind = "linked-pe"
+source = "src/TextFontSettings.cpp"
+inputs = []
+support_sources = ["probes/text-font-settings-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontSettings"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["std::basic_string<char>::basic_string"]
+symbol = "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+target_address = 0x00444A20
+size = 16
+linkages = []
+
+[units.vc9-basic-string-tidy]
+artifact_kind = "linked-pe"
+source = "src/TextFontSettings.cpp"
+inputs = []
+support_sources = ["probes/text-font-settings-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontSettings"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["std::basic_string<char>::_Tidy"]
+symbol = "?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEX_NI@Z"
+target_address = 0x00444BB0
+size = 74
+linkages = [
+  { offset = 37, type = "REL32", symbol = "_memcpy_s", target = 0x00461510 },
+  { offset = 46, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.vc9-basic-string-set-end]
+artifact_kind = "linked-pe"
+source = "src/TextFontSettings.cpp"
+inputs = []
+support_sources = ["probes/text-font-settings-context.cpp", "src/OutlinedSurfaceText.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/TextFontSettings"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["std::basic_string<char>::_Eos"]
+symbol = "?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXI@Z"
+target_address = 0x00444DA0
+size = 31
+linkages = []
+
 [units.construct-default-text-font-settings]
 artifact_kind = "linked-pe"
 source = "src/TextFontSettings.cpp"

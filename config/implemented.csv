@@ -1222,3 +1222,8 @@ RuntimeFrameTimingDrawCallback
 RuntimeStartupDialog
 LaserInfiniteRectangleClearView::ClearRectangle
 SecondaryHostRandomAngle
+std::basic_string<char>::_Eos
+std::basic_string<char>::_Tidy
+std::basic_string<char>::basic_string
+std::char_traits<char>::_Copy_s
+std::char_traits<char>::assign
