@@ -1,13 +1,37 @@
 #include "StageLayerDrawing.hpp"
 
+// D3DX-style vector values used for the rounded intermediate calculations.
+struct ProjectionVector : D3DVECTOR
+{
+    ProjectionVector() {}
+    ProjectionVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+
+    static ProjectionVector __fastcall Sum(const CameraVector &a, const CameraVector &b)
+    {
+        return ProjectionVector(a.x + b.x, a.y + b.y, a.z + b.z);
+    }
+
+    ProjectionVector __fastcall operator-(const ProjectionVector &b) const
+    {
+        return ProjectionVector(x - b.x, y - b.y, z - b.z);
+    }
+};
+
+typedef char ProjectionVectorSize[(sizeof(ProjectionVector) == sizeof(CameraVector)) ? 1 : -1];
+
 extern "C" D3DMATRIX *WINAPI D3DXMatrixTranslation(
     D3DMATRIX *output, float x, float y, float z);
 extern "C" CameraVector *WINAPI D3DXVec3ProjectArray(
     CameraVector *output, unsigned int outputStride,
-    const CameraVector *source, unsigned int sourceStride,
+    const ProjectionVector *source, unsigned int sourceStride,
     const D3DVIEWPORT9 *viewport,
     const D3DMATRIX *projection, const D3DMATRIX *view,
     const D3DMATRIX *world, unsigned int count);
+
+static inline float ProjectedLengthSq(const ProjectionVector *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
 
 // Complete native 0x403950 object-culling algorithm. The 12 input positions
 // are eight cuboid corners plus four samples on the middle X plane.
@@ -15,76 +39,62 @@ int __fastcall CullStageObject(const StageObjectDrawView *object,
     const CameraVector *offset, float maxDistanceSquared,
     const PerspectiveCameraView *camera)
 {
-    // Form the world-space center using the layer displacement.
-    const CameraVector displacement = *offset;
-    CameraVector worldCenter = {
-        object->position.x + displacement.x,
-        object->position.y + offset->y,
-        object->position.z + offset->z
-    };
-    // The original stores all three camera-space eye coordinates as float
-    // before subtracting them from the separately rounded object center.
-    CameraVector eyePosition = {
-        static_cast<float>(camera->position.x + camera->eyeOffset.x),
-        static_cast<float>(camera->eyeOffset.y + camera->position.y),
-        static_cast<float>(camera->eyeOffset.z + camera->position.z)
-    };
-    CameraVector delta = {
-        static_cast<float>(worldCenter.x - eyePosition.x),
-        static_cast<float>(worldCenter.y - eyePosition.y),
-        static_cast<float>(worldCenter.z - eyePosition.z)
-    };
-    // The source comparison uses a rounded float distance, and only a
-    // strictly greater distance is culled (unordered coordinates survive).
-    const float distanceSquared = static_cast<float>(
-        delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+    ProjectionVector corners[12];
+    const ProjectionVector worldCenter = ProjectionVector(object->position.x + offset->x,
+        object->position.y + offset->y, object->position.z + offset->z);
+    const ProjectionVector eyePosition = ProjectionVector::Sum(camera->position, camera->eyeOffset);
+    // Reuse the first corner slot as scratch for the distance test.
+    corners[0] = worldCenter - eyePosition;
+    const float distanceSquared = ProjectedLengthSq(&corners[0]);
     if (distanceSquared > maxDistanceSquared)
         return 1;
 
-    // The three half-extents are individually stored as floats before
-    // either corner endpoint is formed, matching the native x87 rounding.
     const float half = 0.5f;
     const CameraVector halfExtents = {
         static_cast<float>(object->extents.x * half),
         static_cast<float>(object->extents.y * half),
         static_cast<float>(object->extents.z * half)
     };
-    CameraVector corners[12] = {
-        {static_cast<float>(object->position.x + halfExtents.x),
-         static_cast<float>(object->position.y + halfExtents.y),
-         static_cast<float>(object->position.z + halfExtents.z)},
-        {static_cast<float>(object->position.x + halfExtents.x),
-         static_cast<float>(object->position.y + halfExtents.y),
-         static_cast<float>(object->position.z - halfExtents.z)},
-        {static_cast<float>(object->position.x + halfExtents.x),
-         static_cast<float>(object->position.y - halfExtents.y),
-         static_cast<float>(object->position.z + halfExtents.z)},
-        {static_cast<float>(object->position.x + halfExtents.x),
-         static_cast<float>(object->position.y - halfExtents.y),
-         static_cast<float>(object->position.z - halfExtents.z)},
-        {static_cast<float>(object->position.x - halfExtents.x),
-         static_cast<float>(object->position.y + halfExtents.y),
-         static_cast<float>(object->position.z + halfExtents.z)},
-        {static_cast<float>(object->position.x - halfExtents.x),
-         static_cast<float>(object->position.y + halfExtents.y),
-         static_cast<float>(object->position.z - halfExtents.z)},
-        {static_cast<float>(object->position.x - halfExtents.x),
-         static_cast<float>(object->position.y - halfExtents.y),
-         static_cast<float>(object->position.z + halfExtents.z)},
-        {static_cast<float>(object->position.x - halfExtents.x),
-         static_cast<float>(object->position.y - halfExtents.y),
-         static_cast<float>(object->position.z - halfExtents.z)},
-        {object->position.x, static_cast<float>(object->position.y - halfExtents.y),
-         static_cast<float>(object->position.z - halfExtents.z)},
-        {object->position.x, static_cast<float>(object->position.y + halfExtents.y),
-         static_cast<float>(object->position.z - halfExtents.z)},
-        {object->position.x, static_cast<float>(object->position.y - halfExtents.y),
-         static_cast<float>(object->position.z + halfExtents.z)},
-        {object->position.x, static_cast<float>(object->position.y + halfExtents.y),
-         static_cast<float>(object->position.z + halfExtents.z)}
-    };
-    // The original constructs an identity-valued matrix before applying
-    // the translation through D3DX. Preserve the real sixteen float stores.
+
+    corners[0].x = static_cast<float>(object->position.x + halfExtents.x);
+    corners[0].y = static_cast<float>(object->position.y + halfExtents.y);
+    const float upperZ = object->position.z + halfExtents.z;
+    const float lowerZ = object->position.z - halfExtents.z;
+    corners[0].z = upperZ;
+    corners[1].x = static_cast<float>(object->position.x + halfExtents.x);
+    corners[1].y = static_cast<float>(object->position.y + halfExtents.y);
+    corners[1].z = lowerZ;
+    corners[2].x = static_cast<float>(object->position.x + halfExtents.x);
+    corners[2].y = static_cast<float>(object->position.y - halfExtents.y);
+    corners[2].z = upperZ;
+    corners[3].x = static_cast<float>(object->position.x + halfExtents.x);
+    corners[3].y = static_cast<float>(object->position.y - halfExtents.y);
+    corners[3].z = lowerZ;
+    corners[4].x = static_cast<float>(object->position.x - halfExtents.x);
+    corners[4].y = static_cast<float>(object->position.y + halfExtents.y);
+    corners[4].z = upperZ;
+    corners[5].x = static_cast<float>(object->position.x - halfExtents.x);
+    corners[5].y = static_cast<float>(object->position.y + halfExtents.y);
+    corners[5].z = lowerZ;
+    corners[6].x = static_cast<float>(object->position.x - halfExtents.x);
+    corners[6].y = static_cast<float>(object->position.y - halfExtents.y);
+    corners[6].z = upperZ;
+    corners[7].x = static_cast<float>(object->position.x - halfExtents.x);
+    corners[7].y = static_cast<float>(object->position.y - halfExtents.y);
+    corners[7].z = lowerZ;
+    corners[8].x = object->position.x;
+    corners[8].y = static_cast<float>(object->position.y - halfExtents.y);
+    corners[8].z = lowerZ;
+    corners[9].x = object->position.x;
+    corners[9].y = static_cast<float>(object->position.y + halfExtents.y);
+    corners[9].z = lowerZ;
+    corners[10].x = object->position.x;
+    corners[10].y = static_cast<float>(object->position.y - halfExtents.y);
+    corners[10].z = upperZ;
+    corners[11].x = object->position.x;
+    corners[11].y = static_cast<float>(object->position.y + halfExtents.y);
+    corners[11].z = upperZ;
+
     D3DMATRIX translation;
     translation._12 = translation._13 = translation._14 = translation._21 =
     translation._23 = translation._24 = translation._31 = translation._32 =
@@ -93,7 +103,7 @@ int __fastcall CullStageObject(const StageObjectDrawView *object,
     D3DXMatrixTranslation(&translation, offset->x, offset->y, offset->z);
 
     CameraVector projected[12];
-    D3DXVec3ProjectArray(projected, sizeof(CameraVector), corners, sizeof(CameraVector),
+    D3DXVec3ProjectArray(projected, sizeof(CameraVector), corners, sizeof(ProjectionVector),
         &camera->viewport, &camera->projection, &camera->view, &translation, 12);
 
     float smallestX = 424.0f, smallestY = 472.0f;
@@ -112,7 +122,6 @@ int __fastcall CullStageObject(const StageObjectDrawView *object,
                 largestY = projected[i].y;
         }
     }
-    // The native rectangle intersection includes all four viewport edges.
     if (largestX >= 32.0f && smallestX <= 416.0f &&
         largestY >= 16.0f && smallestY <= 464.0f)
         return 0;

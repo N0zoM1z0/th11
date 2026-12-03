@@ -6,22 +6,23 @@ frontier results are:
 
 | Native owner | Native size | Candidate PDB contribution | Aligned native instructions | State |
 | --- | ---: | ---: | ---: | --- |
-| CullStageObject (0x403950) | 1,643 B | 1,642 B | 493/504 (2026-12-04) | Nonexact |
+| CullStageObject (0x403950) | 1,643 B | 1,643 B | 496/504 (2026-12-04) | 46 differing bytes |
 | DrawStageLayer (0x404190) | 727 B | 722 B | 155/191 (2026-11-27) | Nonexact |
 
-These are diagnostic frontiers, not strict replay results. The original
-translation-unit ownership and remaining byte/relocation differences are
-still open. The native bodies and their callers were reviewed in Ghidra.
+The culler result is from strict replay of its entire primary PDB contribution
+and all 11 fields. The layer result is diagnostic. The native bodies and their
+callers were reviewed in Ghidra.
 
 ## CullStageObject: current code generation
 
-Direct member reads of the object position and rounded half-extents recover
-native's memory `fadd` for the first upper Y corner. The cold candidate is
-1,642 bytes, down from 1,646; the complete diagnostic reports 1,546 differing
-positions (was 1,569) after replaying all 11 fields. The one-byte extent gap
-shifts a long otherwise matching bounds loop. The strict comparator still
-rejects the contribution size. `DrawStageLayer` rebuilt at its previous
-722 bytes and 155/191 aligned instructions.
+Reusing `corners[0]` for the by-value center-minus-eye difference before
+writing the corners recovers the native integer copy into `esp+0x78`.
+Giving the subtraction result its own vector left out that copy. The new
+source reads the layer offset directly and the camera's X operands now match.
+Keeping the rounded upper and lower Z values named makes the complete
+contribution 1,643 bytes. Strict replay leaves 46 differing bytes, all in
+`0x403A5A..0x403A91`; the following 1,321 bytes agree. The layer caller
+rebuilt at its previous 722 bytes and 155/191 aligned instructions.
 
 Earlier natural-source work raised alignment from 362 to 492/504:
 
@@ -41,14 +42,14 @@ Earlier natural-source work raised alignment from 362 to 492/504:
   reference to a helper made VC9 base the loop pointer at `.y` (`[ecx-4]` for
   x); inline field access restores the native `[ecx]` base.
 
-Remaining: the candidate copies `*offset` to the stack, reverses the eye X
-operands and omits the integer copy of the difference vector into `esp+0x78`
-(the slot later reused by `corners`). Direct offset reads remove the extra
-snapshot but disturb the stack slots and the projection setup. Constructor
-and vector subtraction forms also failed to reproduce the difference copy.
-The upper Z addition still uses an extra x87 load and exchange.
-Target and cold diagnostics: `.analysis/cull-stage-complete-span-20261204.txt`,
-`.analysis/cull-stage-corners-{cold,full}-20261204.log`.
+The remaining gap is in the first two Z writes. Native folds the center Z
+read into `fadd` and computes lower Z only after storing the second corner's
+X and Y, reusing the upper calculation's rounding slot. The candidate
+instead loads center Z early and spills lower Z to a separate slot. Moving
+lower Z to its first use reproduces the lower sequence but leaves the upper
+addition four bytes longer. See `.analysis/cull-stage-z-lifetimes-20261204.log`,
+`.analysis/cull-stage-complete-span-20261204.txt` and
+`.analysis/cull-stage-scratch-strict-20261204.json`.
 
 ## DrawStageLayer: 2026-11-27
 
