@@ -23,6 +23,11 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 
 ## Current checkpoint
 
+Debug-session registration `40D250` (195 bytes, ten fields) and its update
+callback `40DDD0` (five bytes, one field) are exact in one cold linked build.
+The real chain helpers with dynamic priorities recover the native ESI/EBX
+call convention. [Review and replay](SECONDARY_DEBUG_LIFECYCLE.md#exact-debug-session-registration-and-update-callback-2026-12-04).
+
 Startup dialog `447910` is exact: 416 bytes and 22 fields, including the
 four radio-mode switch cells. WinMain passes this callback to dialog 203;
 its isolated proof retains the native double EndDialog path.

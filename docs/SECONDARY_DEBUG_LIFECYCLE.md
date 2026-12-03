@@ -41,13 +41,24 @@ scheduling: a direct repeated indexed expression instead generated
 padding. The leaf is now canonical exact under unit
 `release-secondary-debug-filenames`.
 
-## Next ownership frontier
+## Exact debug-session registration and update callback (2026-12-04)
 
-The neighboring 462-byte `0x40D320` destructor calls this leaf
-before unregistering the two chains and destroying the subordinate
-debug/session singletons in native order. Reconstruct its complete
-body using existing real component destructors and the embedded
-thread lifetime; never replace it with an ASM or padding shim.
+The factory calls `RegisterSecondaryDebugSessionChains` at `40D590`. The
+195-byte registrar (`40D250..40D312`) selects stage row zero, clears both
+variant fields, and registers separate 36-byte update and draw nodes at
+priorities 5 and 44. It publishes the two node pointers after registration.
+The update callback at `40DDD0..40DDD4` passes ECX through a tail jump to
+`UpdateSecondaryEclDebug` (`40D600`). The draw callback at `40DDE0` and the
+larger update and draw bodies remain non-exact.
+
+Using independent dynamic priorities with the real chain helpers recovers
+the native ESI node and EBX priority convention, as for the replay browser.
+One cold build passed strict replay for the complete registrar (ten fields)
+and update callback (one field). Native reviews are in
+`.analysis/hud-pre-destruction-gap-20261204.txt`,
+`.analysis/debug-session-registration-caller-20261204.txt`, and
+`.analysis/debug-session-registration-callbacks-20261204.txt`;
+scoped replay: `.analysis/debug-session-registration-strict-cold-20261204.log`.
 
 ## Full secondary debug-session destructor (0x40D320, 462 bytes)
 

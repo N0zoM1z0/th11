@@ -194,11 +194,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D040,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-items-cold-coff-20261117
 0x0040D0C0,unknown,SecondaryLifetime,indeterminate,unknown,secondary-master-precleanup-origin-20261112
 0x0040D190,authored_game,SecondaryDebug,authored,high,secondary-debug-pause-ghidra-20261117
+0x0040D250,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-registration-20261204
 0x0040D320,authored_game,SecondaryDebug,authored,high,secondary-debug-lifecycle-ghidra-20261117
 0x0040D4F0,unknown,SecondaryEclDebug,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
 0x0040D500,unknown,SecondaryEclDebug,indeterminate,unknown,secondary-debug-load-body-origin-20261112
 0x0040D600,unknown,SecondaryEclDebug,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
 0x0040DAC0,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-overlay-origin-2026-11-12
+0x0040DDD0,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-registration-20261204
 0x0040DDE0,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-overlay-origin-2026-11-12
 0x0040DE10,unknown,ReplayInput,indeterminate,unknown,replay-input-repeat-origin-2026-11-12
 0x0040DEA0,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-dependencies-origin-2026-11-06
