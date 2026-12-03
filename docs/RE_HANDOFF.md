@@ -5,6 +5,10 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+The standalone full-screen camera default setter at `42AE10` is exact:
+705 bytes and 62 fields. Unlike runtime camera startup, it never consults
+viewport configuration flags. [Review](RENDER_CAMERA.md#standalone-full-screen-camera-defaults).
+
 The standalone front helpers at `428FC0`, `428FE0`, and `428FF0` are exact:
 ASCII chain suspension, runtime mode store, and option-bit read. All three
 passed one cold context. [Review](FRONT.md#exact-standalone-runtime-helpers).

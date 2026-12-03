@@ -11,6 +11,7 @@ external interior references, and adjacent CC padding.
 | `ApplyPerspectiveCamera` | 0x0042A970..0x0042AAD8 | 361 | Exact |
 | `FlushRenderBatch` | 0x0044FD10..0x0044FD9E | 143 | Exact |
 | `InitializeRuntimeCameras` | 0x0042AAE0..0x0042AE06 | 807 | Exact |
+| `SetRuntimeCameraDefaults` | 0x0042AE10..0x0042B0D0 | 705 | Exact |
 
 Camera setup has four caller functions, including three frame paths and
 camera selection at0x00405E80. The complete 62-byte camera selector now has
@@ -183,3 +184,21 @@ Evidence: `.analysis/runtime-resource-helpers-next-20261202.txt`,
 `.analysis/runtime-camera-startup-primary-cold-20261202.log` and
 `.analysis/runtime-camera-startup-primary-strict-20261202.json`.
 The new isolated owner changes no existing exact compilation inputs.
+
+## Standalone full-screen camera defaults
+
+`SetRuntimeCameraDefaults` (`42AE10`) initializes the same three cameras as
+startup, but always uses a 640×480 viewport at (0,0). Camera one has depth
+position zero and mode one; cameras zero and two have depth position 1000
+and mode zero. All three receive the same field of view, up direction and
+zero eye/target offsets seen at startup. This routine does not read the
+configuration flags or touch the matrices. No caller is known.
+
+Using the existing three-float value constructor with eye-offset assignment
+after viewport and mode reproduces the 158-instruction body. In the first
+trial, moving viewport coordinate/size stores after eye offset for cameras
+zero and two produced 706 bytes and reordered the second half. Strict cold
+replay passes all 705 bytes and 62 fields (20 per camera and two constants).
+See `.analysis/pause-owner-42ae10-span-20261204.txt`,
+`.analysis/runtime-camera-defaults-order-20261204.log`, and
+`.analysis/runtime-camera-defaults-strict-cold-20261204.log`.

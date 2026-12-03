@@ -1172,6 +1172,7 @@ RuntimeFrameTimingDestructor
 ReleaseRuntimeSession
 InitializeRuntimeSession
 InitializeRuntimeCameras
+SetRuntimeCameraDefaults
 InitializeRuntimeSessionResources
 LoadRuntimeVersionData
 InitializeEndingSequence
