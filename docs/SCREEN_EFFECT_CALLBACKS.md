@@ -89,6 +89,9 @@ An inline unsigned phase-boundary helper gives 363/256. Signed helper arguments
 and a mixed signed boundary retain 362/244. None was adopted. Current comparison:
 `.analysis/screen-effect-update8-current-20261203jd-full-replay-20261201.json`;
 bounded controls: `.analysis/screen-effect-update8-boundary-controls-20261203je.log`.
+Widening either the partial or complete sum before narrowing, and reversing the
+rise/hold prefix also retain 362/244:
+`.analysis/screen-effect-update8-wrapping-controls-20261203jo.log`.
 
 ## Rectangle drawing callbacks
 

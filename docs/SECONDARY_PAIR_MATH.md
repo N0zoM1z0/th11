@@ -323,3 +323,38 @@ exact consumers: `secondary-geometry-leaves-existing-exact-consumers-20261203il.
 Private controls: `secondary-geometry-tail-context-controls-20261202ik.{py,log}`.
 The global-reader family's older helper implementations remain a useful next
 place to apply the recovered stack-boundary context.
+
+## Complete interpreter random-angle helper (2026-12-03)
+
+`SecondaryHostRandomAngle` at `419BD0..419C0E` now passes a complete cold
+VC9 RTM `/GL` proof: 63 bytes, 19 instructions and six address fields, all
+with zero differences. One local sign-correction branch and one plain return
+cover the whole owner; one following CC byte precedes `419C10`. Direct Ghidra
+finds no table or foreign interior reference. The four original calls at
+`4149EF`, `414A10`, `414A42` and `414A4F` select launch angles in interpreter
+opcodes `124`/`125`. Its source prototype already existed in
+`SecondaryActorInstructions.hpp`; the definition now lives in
+`SecondaryHostRandomAngle.cpp`.
+
+The helper consumes `RandomNext32(&g_TextRandomState)` at `4C2F00`. Casting
+that unsigned sample to float selects the native dword `2^32` correction
+literal. It multiplies by double `2^-31`, subtracts double 1, stores/reloads
+that centered unit as float, then multiplies by the double representation of
+float-rounded pi and stores/reloads the final float. An initial explicit double
+conversion instead emits a qword correction at `497EB0`, leaving exactly three
+byte differences; the other instructions already agree. The maintained context
+uses the real RNG source and its existing independent state probe, preserving
+the native ESI RNG input. No new caller shim or header edit is required.
+
+Direct complete review:
+`.analysis/runtime-timing-neighbors-review-20261203iu.txt`.
+Independent full PE/branch/field/constant review:
+`.analysis/secondary-host-random-angle-native-review-20261203jr.json`.
+Failed double-conversion and successful float-conversion diagnostics use the
+`secondary-host-random-angle` prefixes `20261203jp` and
+`float-correction-20261203jq`. Cold family:
+`.analysis/secondary-host-random-angle-final-cold-20261203jr.log`.
+Strict proof: `.analysis/secondary-host-random-angle-final-strict-20261203jr.json`.
+Only this new unit consumes the new source file; prior exact contexts are
+unchanged. This closes the complete helper, while the interpreter remains its
+separate full-source frontier.

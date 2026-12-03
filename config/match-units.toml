@@ -21567,3 +21567,24 @@ linkages = [
   { offset = 1157, type = "REL32", target = 0x424ea0, symbol = "??0LaserLineInf@@QAE@XZ" },
 ]
 frontier = true
+
+[units.secondary-host-random-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostRandomAngle.cpp"
+inputs = ["src/SecondaryActorInstructions.hpp", "src/Random.hpp"]
+support_sources = ["src/Random.cpp", "probes/random-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostRandomAngle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RandomProbe@12"
+functions = ["SecondaryHostRandomAngle"]
+symbol = "?SecondaryHostRandomAngle@@YGMXZ"
+target_address = 0x419bd0
+size = 63
+linkages = [
+  { offset = 3, type = "DIR32", target = 0x4c2f00, symbol = "?g_TextRandomState@@3URandomStateView@@A" },
+  { offset = 8, type = "REL32", target = 0x458c30, symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z" },
+  { offset = 26, type = "DIR32", target = 0x497f98, symbol = "__real@4f800000" },
+  { offset = 32, type = "DIR32", target = 0x498028, symbol = "__real@3e00000000000000" },
+  { offset = 39, type = "DIR32", target = 0x497e48, symbol = "__real@3ff0000000000000" },
+  { offset = 51, type = "DIR32", target = 0x497e80, symbol = "__real@400921fb60000000" },
+]

@@ -4679,3 +4679,15 @@ sample distance. Both animation and optional drops have separate viewport checks
 The complete VC9 `/GL` source remains a 1,212-byte frontier with 26 resolved
 fields and 1,000 differences; a common return restores the single GS exit and
 native `340h` frame. [Full native review and cold comparison](LASER.md#complete-infinite-rectangle-clearing-and-splitting-source-2026-12-03).
+
+## The random-angle wrapper needs float unsigned conversion (2026-12-03)
+
+For TH11 `419BD0`, converting the RNG sample to float selects the native dword
+`2^32` correction before double `2^-31` scaling. A direct double conversion
+changes only that correction's memory operand and leaves three byte differences.
+The centered unit and final pi-scaled angle each have an explicit float
+store/reload. With the actual shared RNG body and independent state probe, the
+complete 63-byte owner and all six fields now pass cold VC9 RTM `/GL` replay.
+The existing interpreter declaration and four original opcode-124/125 calls
+identify the helper without a new ABI declaration.
+[Native review and strict proof](SECONDARY_PAIR_MATH.md#complete-interpreter-random-angle-helper-2026-12-03).
