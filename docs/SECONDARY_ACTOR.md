@@ -167,7 +167,9 @@ Source retains a state base where native uses the whole-actor base. Constructor
 706/native699 and full bytes remain open; no private ABI declaration is used.
 An earlier equal621 extent still differs503 bytes. These are complete diagnostics,
 not primary-TU acceptance, and add no creator exact credit. Both larger callers
-40D600/1212 and420390/1149 have complete source;418460/189 remains source-open.
+40D600/1212 and420390/1149 have complete source. The `418460` bullet
+callback also has [complete source](SECONDARY_HOST_BULLET_EFFECTS.md#actor-spawning-bullet-callback),
+with the factory's private ABI still open.
 See [SECONDARY_HOST_DISPATCH](SECONDARY_HOST_DISPATCH.md) for whole-host evidence
 and [SECONDARY_GAMEPLAY](SECONDARY_GAMEPLAY.md) for the real caller/helper context.
 

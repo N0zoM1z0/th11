@@ -20776,6 +20776,27 @@ linkages = [
 ]
 support_profiles = { "src/FormattedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/OutlinedTextureText.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextTextureDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/TextProcessing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "probes/formatted-text-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"], "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 
+[units.spawn-secondary-actors-from-bullets]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryBulletActorField.cpp"
+inputs = ["src/SecondaryActorInstructionAnimation.hpp", "src/BulletCommands.hpp"]
+support_sources = ["probes/secondary-bullet-actor-field-context.cpp", "src/SecondaryActorCreation.cpp"]
+output_dir = "build/match-linked/SecondaryBulletActorField"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryBulletActorFieldProbe@8"
+functions = ["SpawnSecondaryActorsFromBullets"]
+symbol = "?SpawnSecondaryActorsFromBullets@@YIHPAUSecondaryActorStateView@@@Z"
+target_address = 0x00418460
+size = 189
+linkages = [
+  { offset = 0x19, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 0x1F, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletInf@@A", target = 0x004A8D68 },
+  { offset = 0x76, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x004A3EC0 },
+  { offset = 0x8F, type = "DIR32", symbol = "?g_SecondaryBulletActorScript@@3QBDB", target = 0x00494038 },
+  { offset = 0xA4, type = "REL32", symbol = "?CreateSecondaryHostActor@@YGPAUSecondaryActorManagerView@@PBDPBUSecondaryHostSpawnArguments@@@Z", target = 0x004108F0 },
+]
+
 [units.secondary-host-bullet-reversal-field]
 artifact_kind = "linked-pe"
 source = "src/SecondaryHostBulletEffects.cpp"

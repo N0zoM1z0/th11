@@ -473,7 +473,9 @@ Current full creation rebasing differs478 bytes, versus prior625/545 with RET8;
 no creator exact credit follows.
 The native factory also has four other caller sites in three owners. The two
 larger owners40D600/1212 and420390/1149 now have full source and a separate mixed
-compiler context;418460/189 remains source-open. See
+compiler context. The `418460` caller now has
+[complete source](SECONDARY_HOST_BULLET_EFFECTS.md#actor-spawning-bullet-callback),
+but the factory call still uses the stack rather than EBX. See
 [SECONDARY_GAMEPLAY](SECONDARY_GAMEPLAY.md). Native TU/caller context is still
 not proved by the partial diagnostic link.
 

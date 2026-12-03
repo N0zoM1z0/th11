@@ -178,8 +178,9 @@ current natural source. Helper registers, field/store scheduling and GS layout
 still differ. Do not add volatile, dummy calls, padding, fabricated constructors
 or false ABI declarations to preserve those bytes.
 
-Factory source covers six native sites across three callers;418460/189 remains
-source-open. Its current full contribution is629/native621 with478 differing
+The two larger factory callers have complete source, and the `418460`
+[bullet callback](SECONDARY_HOST_BULLET_EFFECTS.md#actor-spawning-bullet-callback)
+is now source-present too. The factory's full contribution is629/native621 with478 differing
 replayed bytes, versus prior625/545. Native and source now agree on input/return
 cleanup, but source retains a state base versus native whole-actor base. All
 three host creator sites and all six emitter sites are now physically retained.

@@ -55,6 +55,22 @@ Private source controls are recorded in
 `.analysis/secondary-host-bullet-field-trials-20261202.log` and
 `.analysis/secondary-host-bullet-field-trials2-20261202.log`.
 
+## Actor-spawning bullet callback
+
+The `418460` callback at table cell `4A3D7C` scans the 2,000 ordinary bullet
+slots, excluding the sentinel. It selects active state-1 bullets whose type
+record names sprite script `0x40`. For each, it supplies the bullet position,
+the host's 48-byte parameter block, and fixed spawn values `10, -2, 10` to
+the actor factory for script `MBossCard2_at2`. The aligned 80-byte argument
+packet is zeroed once before the scan.
+
+The complete native owner is 189 bytes with five address fields. The
+current cold candidate is 187 bytes with all five field identities. Passing
+the packet on the stack rather than in EBX shifts the bullet cursor to EBX
+and changes the saved registers and frame. Linking real actor construction,
+state update, and gameplay/debug callers still produces the stack call.
+See `.analysis/secondary-bullet-actor-field-controls-20261204.log`.
+
 ## Complete source for the 921-byte beam callback
 
 `UpdateSecondaryBulletBeamField` at 418520..4188B8 now has complete natural
