@@ -186,6 +186,23 @@ Local reproduction:
 `.analysis/probe-menu-controller-draw-linked-practice-20261112.py` with their
 logs, using only the changed page/dispatcher and direct producers.
 
+## Exact replay-selection loader and worker entry (2026-12-04)
+
+`src/MenuReplayLoader.cpp` reproduces the full loader at `43DC50..43DD7C`
+(301 bytes, 21 fields) and the separate worker entry at `43DD80..43DD87`
+(eight bytes, one field). The worker reads 25 numbered filenames before
+enumerating `th11_ud????.rpy` in `replay/`, filling slots 25 through 74 at
+most. It checks the cancel bit after each read, closes the search handle,
+returns to the parent directory and marks loading complete. The callback
+calls the loader and returns zero.
+
+Counting numbered files from 1 rather than adding one to a zero-based index
+restores the native loop entry and its inclusive bound. Both owners pass one
+cold `/GL` build with the actual replay factory, including the loader's GS
+cookie, Win32 import cells and all four string addresses.
+Review: `.analysis/menu-page0b-replay-loader-20261204.txt`. Strict replay:
+`.analysis/menu-replay-loader-strict-cold-20261204.log`.
+
 ## Complete 670-byte replay records menu draw (2026-11-12)
 
 `src/MenuReplayRecordsDraw.cpp` now maintains the entire Japanese v1.00a

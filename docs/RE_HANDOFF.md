@@ -23,6 +23,11 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 
 ## Current checkpoint
 
+Replay selection's loader `43DC50` (301 bytes) and worker entry `43DD80`
+(eight bytes) are exact. Counting numbered files from 1 restores the native
+loop; both owners passed one cold replay with the actual replay factory.
+[Review and replay](MENU_CONTROLLER.md#exact-replay-selection-loader-and-worker-entry-2026-12-04).
+
 Debug-session factory `40D570` (68 bytes, five fields), registration
 `40D250` (195 bytes) and update callback `40DDD0` (five bytes) are exact.
 The factory's 155-byte constructor uses the real thread and VM members;
