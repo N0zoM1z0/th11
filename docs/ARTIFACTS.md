@@ -4,7 +4,25 @@ Tracked source, probes, ledgers, scripts and notes are the durable project.
 Start at [RE_HANDOFF](RE_HANDOFF.md); totals come from [PROGRESS](PROGRESS.md).
 Original game input, tool payloads and generated artifacts remain private.
 
-## Handoff cleanup — 2026-12-03
+## Handoff cleanup — 2026-12-04
+
+Archived 475 inactive, unconfigured build directories (3,909 files). All
+archived file sizes and SHA-256 digests matched the originals before removing
+the unpacked copies. The single-threaded archive reduced 294,151,706 bytes
+to 6,685,940 bytes, saving 287,465,766 bytes (about 274 MiB).
+
+Archive: `.analysis/archives/inactive-builds-handoff-20261204.tar.xz`.
+SHA-256: `e42892e18c4cbc22ea3d213b70a68330b9569cf949da4b0c25e449185180db5e`.
+See `.analysis/storage-handoff-candidates-20261204.tsv`,
+`.analysis/storage-handoff-verified-files-20261204.tsv` and
+`.analysis/storage-handoff-summary-20261204.json` for the inventory and verification.
+
+No configured family, active replay output, private input, analyzer project,
+compiler, Wine prefix or analysis evidence was removed. All 425 configured
+exact outputs were still present after archival. The trees occupied about
+846 MiB (`build/`) and 332 MiB (`.analysis/`) afterward.
+
+## Earlier cleanup — 2026-12-03
 
 Archived 327 inactive, unconfigured build directories containing 1,804 files.
 Every archived file was checked against its original SHA-256 before the loose
@@ -60,14 +78,15 @@ refer to an archived cache; that does not require keeping every trial unpacked.
 Run from the repository root. List the archive, then extract the selected path:
 
 ```bash
-tar -tJf .analysis/archives/inactive-builds-handoff-20261203.tar.xz
-tar -xJf .analysis/archives/inactive-builds-handoff-20261203.tar.xz build/probe-ltcg/ScreenEffectWrapping-20261203jo
+tar -tJf .analysis/archives/inactive-builds-handoff-20261204.tar.xz
+tar -xJf .analysis/archives/inactive-builds-handoff-20261204.tar.xz build/match-linked/FindSecondaryDialogueChild
 ```
 
 Earlier archives are retained:
 
 | Archive under `.analysis/archives/` | Contents / inventory |
 | --- | --- |
+| `inactive-builds-handoff-20261203.tar.xz` | 327 inactive families; `.analysis/storage-handoff-verified-files-20261203.tsv` |
 | `inactive-builds-agent-handoff-20261202h.tar.xz` | 96 inactive families; `.analysis/storage-handoff-verified-files-20261202h.tsv` |
 | `inactive-builds-handoff-20261202.tar.xz` | 245 inactive families; `.analysis/storage-archive-verified-files-20261202.tsv` |
 | `inactive-probe-builds-agent-handoff-20261201.tar.gz` | 181 inactive families; `.analysis/agent-handoff-archive-files-20261201.json` |

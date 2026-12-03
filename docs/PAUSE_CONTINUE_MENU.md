@@ -91,21 +91,18 @@ sharing, lifetime allocation and the four missing native address-field
 occurrences remain to be investigated. Do not infer exactness from frame/table
 agreement. This draft has not received a runtime-behavior claim.
 
-Support-owner results and full-menu-context diagnostics:
+Historical support-owner results and full-menu-context diagnostics:
 
 | Operation | Native/source bytes | Full differences | Fields |
 | --- | ---: | ---: | ---: |
-| CommitPauseMenuScore42BA20 |33/33|0|4|
+| CommitPauseMenuScore42BA20 (withdrawn asm proof) |33/33|0|4|
 | ClosePauseContinueMenu42D7F0 |92/92|0|4|
 | ShowPauseMenuAnimationTree456610 |64/64|0|2|
 | CreateDefaultSecondaryDrawAnimationVmId455D80 |105/105|0|11|
 
-`CommitPauseMenuScore` now has its own strict canonical unit: 33/33 bytes,
-8/8 instructions and four reviewed fields replay with zero differences. Its
-small inline-assembly body preserves the native sequence (load HUD pointer to
-EAX, current score to ECX, mirror store, copy ECX to EAX, signed high-score
-compare/store) and lets VC9 emit the sole plain RET. The original HUD field
-view remains statically asserted at +0x43E4.
+The historical `CommitPauseMenuScore` match used inline assembly and was
+withdrawn. The maintained C++ is a [31/33-byte frontier](#pause-score-commit-0x42ba20-33-bytes).
+Its HUD score field remains asserted at `+0x43E4`.
 
 The factory preserves the default layer and uses secondary-list append4557E0;
 it must not substitute the primary-list publisher or add a layer20 store. An
@@ -121,10 +118,9 @@ All254 prior frozen inputs were unchanged at the earlier checkpoint; four new
 files extended that snapshot to258. All19 previously inspected menu/support
 contributions remained byte-identical after full field replay. Shared child
 finder remains76/native70/41 with script stack/RET4 versus native EBX/plain RET.
-The score leaf is now independently exact as `commit-pause-menu-score`; the
-close/tree helpers, runtime-mode leaf, event6 child signal, secondary append
-publisher and its explicit/default factories are independently tracked as
-canonical units. The boss itself remains non-exact.
+The close/tree helpers, runtime-mode leaf, event6 child signal, secondary
+append publisher and its explicit/default factories are tracked as exact
+canonical units. The score commit and the continuation menu remain non-exact.
 
 Private recovery: `.analysis/verify-pause-continue-checkpoint.py`,
 `pause-continue-checkpoint-proof.json`, `pause-continue-source-freeze.json`,
@@ -242,18 +238,18 @@ caller at `0x43F802` is not yet part of a full runtime-equivalence proof.
 
 ## Exact record preparer and private ESI caller bridge (2026-11-13)
 
-The record preparer at `0x42D850..0x42D9CB` is now a canonical exact
-normal-COFF unit: **380/380 bytes**, with **17/17 DIR32/REL32 fields** reviewed
-and replayed. The unit is `prepare-pause-continue-records`. Its private ABI has
+The record preparer at `0x42D850..0x42D9CB` is a canonical exact linked
+`/GL` unit, `prepare-pause-continue-records`, covering all 380 bytes and 17
+address fields. Its private ABI has
 no stack menu argument: the menu receiver is ESI and both exits use plain
 `RET`. The exact source retains the conditional stage7/8 score-bank switch,
 score insertion call, selector initialization, remembered-name copy, two-byte
 empty-name comparison, EAX-plus-stack `MoveSecondaryDebugSelection` call, and
 trailing-space trim.
 
-Both source callers now issue the preparer call through inline assembly rather
-than pushing a C++ menu argument. A scoped 63-support VC9 `/GL` integration
-probe that links the exact preparer and insertion leaves now retains
+The historical integration below used an inline-assembly caller bridge.
+Both maintained callers now use the ordinary C++ declaration. The earlier
+63-support VC9 `/GL` probe with the preparer and insertion leaves retained
 **3184/3192** bytes in `UpdatePauseContinueMenu`, with **162/162 fields**,
 **88/88 calls**, **15/15 RET4 paths**, and **2008 non-field differences**.
 The branch-local hidden result slots are passed in ESI. This remains non-exact:
@@ -392,14 +388,14 @@ ECX to EAX before the compare. A score local, a HUD local, an inline helper, an
 
 The pause/continue replay slot type is now TitleMenuRecordView *, matching
 the two native factories that create the 0x2DC-byte record. The replay delete
-helper is private-ESI, not a stack-argument C++ wrapper. Its 18-byte normal-COFF
-owner is now canonical exact: null guard, direct call to the 429-byte
+helper has a private ESI receiver. Its 18-byte linked `/GL` owner is canonical
+exact: null guard, direct call to the 429-byte
 TitleMenuRecordView destructor, call to the 11-byte heap-free wrapper, stack
 cleanup and plain RET. Both REL32 targets are independently bound.
 
-The generic wrapper at 0x45FD49 is separately canonical exact at 11/11
-bytes. It is the hotpatchable _free thunk (mov edi,edi; push ebp; mov
-ebp,esp; pop ebp; jmp _free) and has 80+ original code references. The
+The 11-byte target at `0x45FD49` is the pinned VC9 CRT `operator delete`
+from `delete.obj`, a hotpatchable thunk to `_free`. It is a library exclusion,
+not a reconstructed exact game function. The
 25-slot Continue cleanup loop now follows the native sequence directly:
 load/test each slot, call the record destructor, call FreeHeapBlock, clear
 the slot, advance and repeat. It must not call the replay-delete helper for

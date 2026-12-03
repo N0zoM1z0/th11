@@ -229,8 +229,9 @@ The 83-second build is recorded in
 rejected missing ledger entries. The strict reports use those same cold
 artifacts after the reviewed boundaries were registered.
 
-The remaining processor differences are local: its clear-event, VM lookup,
-formatted-text, text-decoder and missing-ID support bodies each have complete
+In the earlier non-exact processor build, the differences were local: its
+clear-event, VM lookup, formatted-text, text-decoder and missing-ID support
+bodies each had complete
 zero-difference diagnostics in this context:
 `.analysis/ending-script-support-register-diagnostics-20261202.log`.
 Changing the line helper to a member/pointer form or a counted pointer loop
@@ -246,8 +247,8 @@ it is not assigned a target binding. No maintained source change is adopted.
 Controls: `.analysis/ending-process-register-20261202c.log` and
 `.analysis/ending-process-register-inline-20261202c.log`.
 
-The current canonical artifact still replays all 91 fields with the same
-22-byte mismatch: `.analysis/ending-process-current-strict-20261202ev.json`.
+That earlier canonical artifact replayed all 91 fields with a 22-byte
+mismatch: `.analysis/ending-process-current-strict-20261202ev.json`.
 Returning the lookup ID as a value object, routing lookup through a renderer
 member, returning the VM through an output reference, and passing the wait
 duration by reference each retain 1,648 bytes/91 fields/22 differences. Changing

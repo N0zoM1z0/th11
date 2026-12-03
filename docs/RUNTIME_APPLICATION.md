@@ -15,6 +15,11 @@ snapshot restore observed session control flow. Remaining gaps include
 chain-head store scheduling, window-size registers and cleanup register choices.
 WinMain has no exact credit yet.
 
+The startup joystick check and keyboard-state reset now have their own
+[exact proofs](INPUT_POLLING.md#legacy-joystick-initialization), as do the
+[runtime chain owner destructor and list drain](CALLBACK_CHAIN.md#runtime-chain-owner-destructor).
+These standalone proofs do not change the WinMain link result above.
+
 ## Log output and the four-argument entry boundary
 
 The 98-byte FlushRuntimeLog owner at 0x445270..0x4452D1 is now complete
