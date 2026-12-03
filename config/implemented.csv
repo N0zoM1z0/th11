@@ -216,6 +216,7 @@ DestroyPbgResourceSession
 DestroyPbgWinResourceMemoryFile
 DestroyRendererAnimationVm
 NumericPopupStorage::~NumericPopupStorage
+DestroyReplayLeaderboardRuntime
 DestroyReplayRecordStageLink
 DestroySecondaryAuxiliaryOwner
 DestroySecondaryDebugHudSingleton

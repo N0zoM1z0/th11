@@ -124,3 +124,18 @@ The hash-attested Ghidra review and strict proof are retained in
 `.analysis/replay-leaderboard-factory-review-20261204.txt` and
 `.analysis/replay-leaderboard-factory-strict-20261204.json`. Replay with
 `scripts/repo-python scripts/replay-exact-units.py --unit create-replay-leaderboard-runtime`.
+
+## Exact leaderboard release
+
+`DestroyReplayLeaderboardRuntime` (`0x437860..0x4378AB`) frees and clears each
+non-null buffer, deletes the object and always clears the singleton. Ghidra
+had missed the entry. The complete 24-instruction owner and all five bindings
+match the cold VC9 `/GL` contribution with zero byte differences. The adjoining
+56-byte owner at `0x4378B0` takes the object in ESI and returns its prior address
+in EAX after releasing it. It is separately bounded, but no known entry reference
+establishes whether it is a compiler-generated deleting helper.
+
+Private evidence: `.analysis/replay-leaderboard-runtime-gap-20261204.txt`,
+`.analysis/replay-leaderboard-release-pe-review-20261204.txt` and
+`.analysis/replay-leaderboard-release-strict-20261204.json`. Replay with
+`scripts/repo-python scripts/replay-exact-units.py --unit destroy-replay-leaderboard-runtime`.

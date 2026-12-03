@@ -32,7 +32,10 @@ converter and VM event 3 also passed the same cold build.
 The leaderboard factory `437800` is exact: 96 bytes, five fields, no source
 change. The linked Oracle now resolves its owner-named EH address. The factory
 calls the constructor through the native EBX receiver; the constructor itself
-still differs (151/138 bytes). [Proof and replay](REPLAY_LEADERBOARD.md#exact-leaderboard-factory-2026-12-04).
+still differs (151/138 bytes). The newly recovered global release at `437860`
+is also exact: 76 bytes, five fields. Adjacent `4378B0` is a separate 56-byte
+release path with no known entry reference.
+[Proof and replay](REPLAY_LEADERBOARD.md#exact-leaderboard-release).
 
 The interpreter's random-angle helper `419BD0` is newly exact over all 63 bytes
 and six fields. Its unsigned RNG sample must pass through a float conversion:
