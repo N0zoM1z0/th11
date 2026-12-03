@@ -6,13 +6,21 @@ text section and checked the full owners, branches, callers and neighbors.
 
 | Function | Reviewed target owner | Current primary contribution | State |
 | --- | ---: | ---: | --- |
-| UpdateStage,0x00402AA0 | 1,677 bytes through0x0040312C | 1,672 bytes (real-script-mesh frontier) | Non-exact; 395/443 keys aligned (2026-11-27, was 364) |
+| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 255 diagnostic differences |
 | UpdateStageObjects,0x004040F0 | 153 bytes through0x00404188 | 148 bytes | Natural C++ owner-pointer traversal; non-exact (33/51 instruction keys aligned) |
 
-## 2026-11-27 distortion-mesh fixes
+## Current linked frontier
 
-In `update-stage-real-script-mesh-callees` the boss is now 1,672 bytes with
-395/443 instruction keys aligned (was 1,679 / 364):
+Keeping `AnimationRandomUnit` live with a dynamic state prevents VC9 from
+specializing `RandomNext32` to the stage's global text RNG. The stage caller
+now loads ESI at `0x4030B4`, recovering five bytes and the missing RNG field.
+The complete 1,677-byte cold contribution resolves all 53 fields and has 255
+differences in diagnostic replay (was 360 against a 1,672-byte candidate).
+The first difference is the radial radius slot. Evidence:
+`.analysis/update-stage-full-span-20261205.txt` and
+`.analysis/update-stage-real-rng-compare-20261205.log`.
+
+Earlier distortion-mesh work recovered the mode-1 loop:
 
 - Mode 2 compares `radius > minimumRadius`; native loads the radius first.
 - The vector normalized in mode 2 is the same function-scope `displacement`
