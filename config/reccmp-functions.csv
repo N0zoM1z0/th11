@@ -173,6 +173,7 @@ CreateDirectPositionAnimationVmId,0x00455A70,function
 CreateFileMusicStream,0x00459EB0,function
 CreateFrontSecondaryDrawAnimationVmId,0x00456020,function
 CreateMemoryMusicStream,0x0045A1B0,function
+CreateSecondaryDebugSession,0x0040D570,function
 RegisterSecondaryDebugSessionChains,0x0040D250,function
 SecondaryDrawFileView::CreateOffsetSecondaryDrawAnimationVmId,0x00455F00,function
 CreateOffsetSecondaryEmitterAnimationVmId,0x00455CD0,function
@@ -583,6 +584,7 @@ SecondaryDefaultInt,0x0040FE30,function
 SecondaryDefaultIntPointer,0x0040FE40,function
 SecondaryDialogueClearValue,0x0041F510,function
 SecondaryDropPolarVector::SetPolar,0x00424670,function
+SecondaryEclDebugOwner::SecondaryEclDebugOwner,0x0040D1B0,function
 SecondaryEclDebugOwner::~SecondaryEclDebugOwner,0x0040D320,function
 SecondaryEffectPolarVector::SetPolar,0x00419BB0,function
 SecondaryEmitterAimCallback,0x004337A0,function

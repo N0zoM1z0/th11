@@ -170,6 +170,7 @@ CreateDirectPositionAnimationVmId
 CreateFileMusicStream
 CreateFrontSecondaryDrawAnimationVmId
 CreateMemoryMusicStream
+CreateSecondaryDebugSession
 RegisterSecondaryDebugSessionChains
 SecondaryDrawFileView::CreateOffsetSecondaryDrawAnimationVmId
 CreateOffsetSecondaryEmitterAnimationVmId
@@ -580,6 +581,7 @@ SecondaryDefaultInt
 SecondaryDefaultIntPointer
 SecondaryDialogueClearValue
 SecondaryDropPolarVector::SetPolar
+SecondaryEclDebugOwner::SecondaryEclDebugOwner
 SecondaryEclDebugOwner::~SecondaryEclDebugOwner
 SecondaryEffectPolarVector::SetPolar
 SecondaryEmitterAimCallback

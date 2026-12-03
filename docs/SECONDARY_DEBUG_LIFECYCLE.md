@@ -60,6 +60,30 @@ and update callback (one field). Native reviews are in
 `.analysis/debug-session-registration-callbacks-20261204.txt`;
 scoped replay: `.analysis/debug-session-registration-strict-cold-20261204.log`.
 
+## Exact debug-session factory (0x40D570, 68 bytes)
+
+`CreateSecondaryDebugSession` allocates a `0x710`-byte owner, then calls the
+registrar even if allocation returned null. A nonzero registration result
+calls the ordinary destructor and scalar delete for a non-null owner, then
+returns null. The allocator, constructor, registrar, destructor and delete
+are the five reviewed fields. In the cold `/GL` build with the real lifetime
+and registration producers, all 68 bytes match.
+
+The complete 155-byte constructor at `40D1B0` constructs the thread and
+three selection records, then the embedded VM at +2C8. Only afterward does
+it clear the whole object, set bit 2 and publish the global session. The
+physical selection defaults include count 999 and wrap enabled. The current
+constructor emits 155 bytes with all four fields, but its selection stores
+are scheduled differently (46 differing bytes). Using a member initializer
+list made VC9 retain a loop instead (69 bytes).
+
+The direct reviews are `.analysis/hud-pre-destruction-gap-20261204.txt` and
+`.analysis/debug-session-creation-entries-20261204.txt`. The factory ends
+before twelve CC bytes; the separate deleting entries at `40D5C0` and
+`40D5E0` are not part of it. Cold replay of the factory and four exact
+consumers of the changed header passed:
+`.analysis/debug-session-creation-affected-cold-20261204.log`.
+
 ## Full secondary debug-session destructor (0x40D320, 462 bytes)
 
 `src/SecondaryDebugSessionLifecycle.cpp` now owns the complete

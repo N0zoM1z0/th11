@@ -23,10 +23,12 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 
 ## Current checkpoint
 
-Debug-session registration `40D250` (195 bytes, ten fields) and its update
-callback `40DDD0` (five bytes, one field) are exact in one cold linked build.
-The real chain helpers with dynamic priorities recover the native ESI/EBX
-call convention. [Review and replay](SECONDARY_DEBUG_LIFECYCLE.md#exact-debug-session-registration-and-update-callback-2026-12-04).
+Debug-session factory `40D570` (68 bytes, five fields), registration
+`40D250` (195 bytes) and update callback `40DDD0` (five bytes) are exact.
+The factory's 155-byte constructor uses the real thread and VM members;
+46 bytes still differ in the selection-store schedule. The affected factory,
+registration, callback, destructor and filename cleanup passed scoped replay.
+[Review and replay](SECONDARY_DEBUG_LIFECYCLE.md#exact-debug-session-factory-0x40d570-68-bytes).
 
 Startup dialog `447910` is exact: 416 bytes and 22 fields, including the
 four radio-mode switch cells. WinMain passes this callback to dialog 203;
