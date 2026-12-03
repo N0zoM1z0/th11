@@ -23,6 +23,11 @@ Both `build/probe-ltcg/TextFontLifetime-20261203jv` and
 
 ## Current checkpoint
 
+Startup dialog `447910` is exact: 416 bytes and 22 fields, including the
+four radio-mode switch cells. WinMain passes this callback to dialog 203;
+its isolated proof retains the native double EndDialog path.
+[Proof and replay](RUNTIME_APPLICATION.md#exact-startup-dialog-callback).
+
 Raw input polling `457DC0` (825 bytes/eight fields) and indexed polling
 `457A50` (867 bytes/ten fields) are exact. Neither maps F10; the original
 888-byte poller still does. Computing the byte offset before initializing the

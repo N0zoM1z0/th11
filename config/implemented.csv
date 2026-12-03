@@ -1202,5 +1202,6 @@ DrawRuntimeFrameRate
 RegisterRuntimeFrameTiming
 CreateRuntimeFrameTiming
 RuntimeFrameTimingDrawCallback
+RuntimeStartupDialog
 LaserInfiniteRectangleClearView::ClearRectangle
 SecondaryHostRandomAngle

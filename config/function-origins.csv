@@ -917,6 +917,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00447580,authored_game,StartupPath,authored,high,startup-window-origin-20261023
 0x004476F0,authored_game,ExecutableChecksum,authored,high,text-resources-checksum-origin-20261023
 0x004477F0,unknown,StartupPath,indeterminate,unknown,startup-window-origin-20261023
+0x00447910,unknown,RuntimeApplication,indeterminate,unknown,runtime-startup-dialog-span-20261204
 0x00447AB0,unknown,Input,indeterminate,unknown,runtime-input-20261130-origin
 0x00447C60,unknown,Input,indeterminate,unknown,runtime-input-20261130-origin
 0x00447CB0,unknown,Input,indeterminate,unknown,runtime-input-20261130-origin

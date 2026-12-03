@@ -1203,5 +1203,6 @@ DrawRuntimeFrameRate,0x00419EA0,function
 RegisterRuntimeFrameTiming,0x00419C30,function
 CreateRuntimeFrameTiming,0x00419CF0,function
 RuntimeFrameTimingDrawCallback,0x00419F50,function
+RuntimeStartupDialog,0x00447910,function
 LaserInfiniteRectangleClearView::ClearRectangle,0x00427730,function
 SecondaryHostRandomAngle,0x00419BD0,function

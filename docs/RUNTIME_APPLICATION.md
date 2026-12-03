@@ -79,6 +79,26 @@ attempts, clears flags0x180 and starts another session. Other statuses write
 configuration, end the timer period, flush the log, delete all twelve critical
 sections, restore power-saving settings/IME and release the process token.
 
+## Exact startup dialog callback
+
+`RuntimeStartupDialog` at `0x447910..0x447AAF` handles dialog 203. WinMain
+passes it to `DialogBoxParamA` at startup. The callback initializes the
+checkbox and display-mode radio buttons from the runtime settings, then
+saves those selections on command 208. That command calls EndDialog and
+falls through to the shared close path, which calls EndDialog again. The
+source keeps both calls and the distinct initialization/close flag updates.
+
+The complete 416-byte owner includes the four display-mode switch cells at
+`0x447AA0`. Cold VC9 `/GL` replays all 22 fields with zero differences. The
+probe preserves the native four-stack-argument callback by passing its address
+to `DialogBoxParamA`. This new unit does not change the current WinMain link
+context.
+
+Evidence: `.analysis/runtime-input-window-gap-20261204.txt`,
+`.analysis/runtime-startup-dialog-native-fields-20261204.txt` and
+`.analysis/runtime-startup-dialog-final-strict-20261204.json`. Replay with
+`scripts/repo-python scripts/replay-exact-units.py --unit runtime-startup-dialog`.
+
 ## Shared frame state and compiler findings
 
 The frame receiver passed by WinMain is MainRuntime+0xB08 (0x4C3D88):
