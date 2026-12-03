@@ -126,9 +126,14 @@ using the real manager and position. It subtracts60 from lifetime with a floor1,
 sets duration90/colorFFFF8080/delay30. Node Reset/Append members naturally recover
 the allocator's native construction/list instruction sequence through offset96;
 the remaining private position register is EDI versus target EBX, and mode/lifetime
-store scheduling remains open. Current complete diagnostics are228/37 for the
-allocator and102/14 for penalty. An independent manager/position context and the
-real death caller give the same results. No artificial ABI or padding is adopted.
+store scheduling remains open. In the focused cold context rooted at the real
+death caller, the penalty has all 102 bytes and three fields, with 18 byte
+differences from register selection and save placement. The allocator has
+228/229 bytes and eight of nine fields; it reuses the first mode load instead
+of testing the global again. Earlier diagnostics used different contexts.
+Member and reordered-argument controls leave the penalty unchanged. See
+`.analysis/secondary-death-effect-frontiers-cold-20261204.log` and
+`.analysis/secondary-death-effect-caller-controls-20261204.log`.
 
 A 2026-12-01 private follow-up reaches229 bytes/67 instructions by retaining
 `g_SecondaryDeathEffectMode` for the mode store and calling the real

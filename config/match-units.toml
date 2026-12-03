@@ -1316,6 +1316,50 @@ linkages = [
   { offset = 51, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0xfc },
 ]
 
+[units.apply-secondary-player-death-penalty]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDeathEffect.cpp"
+inputs = []
+support_sources = ["probes/secondary-death-effect-context.cpp", "src/SecondaryPlayerDeath.cpp"]
+output_dir = "build/match-linked/SecondaryDeathEffect"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDeathEffectProbe@4"
+functions = ["ApplySecondaryPlayerDeathPenalty"]
+symbol = "?ApplySecondaryPlayerDeathPenalty@@YGXPBUCameraVector@@@Z"
+target_address = 0x0042F6F0
+size = 102
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 9, type = "DIR32", symbol = "?g_SecondaryDeathEffects@@3PAUSecondaryDeathEffectManager@@A", target = 0x004A8E8C },
+  { offset = 52, type = "REL32", symbol = "?AllocateSecondaryDeathEffect@@YGPAUSecondaryDeathEffect@@PAUSecondaryDeathEffectManager@@PBUCameraVector@@@Z", target = 0x00422560 },
+]
+
+[units.allocate-secondary-death-effect]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDeathEffect.cpp"
+inputs = []
+support_sources = ["probes/secondary-death-effect-context.cpp", "src/SecondaryPlayerDeath.cpp"]
+output_dir = "build/match-linked/SecondaryDeathEffect"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDeathEffectProbe@4"
+functions = ["AllocateSecondaryDeathEffect"]
+symbol = "?AllocateSecondaryDeathEffect@@YGPAUSecondaryDeathEffect@@PAUSecondaryDeathEffectManager@@PBUCameraVector@@@Z"
+target_address = 0x00422560
+size = 229
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 29, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 82, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 169, type = "DIR32", symbol = "?g_SecondaryDeathEffectText@@3QBDB", target = 0x00495488 },
+  { offset = 178, type = "REL32", symbol = "_strncpy", target = 0x00460590 },
+  { offset = 191, type = "DIR32", symbol = "?g_SecondaryDeathEffectMode@@3HA", target = 0x004A5730 },
+  { offset = 199, type = "DIR32", symbol = "?g_SecondaryDeathEffectLifetime1@@3HA", target = 0x004A5738 },
+  { offset = 208, type = "DIR32", symbol = "?g_SecondaryDeathEffectMode@@3HA", target = 0x004A5730 },
+  { offset = 216, type = "DIR32", symbol = "?g_SecondaryDeathEffectLifetime0@@3HA", target = 0x004A5734 },
+]
+
 [units.secondary-player-storage-constructor]
 artifact_kind = "linked-pe"
 source = "src/SecondaryPlayerStorageLifecycle.cpp"
