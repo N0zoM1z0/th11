@@ -65,6 +65,23 @@ This preserves the native add/compare/add wrap; the earlier unsigned counter
 folded the second increment into a constant store. See
 [the counter finding](KNOWLEDGE_BASE.md#the-renderer-next-id-counter-is-an-id-object-2026-11-27).
 
+## In-place script switch
+
+`SwitchAnimationVmScript` (`44AE60`) is distinct from both script binders.
+Its sole caller changes the script of an existing animation ID. An invalid
+or disabled script leaves the VM alone. A valid switch normalizes horizontal
+mirroring, resets the main timer and seven tween durations, installs the
+new instruction pointer, and runs one interpreter step. It keeps other VM
+storage rather than calling the full reset.
+
+The complete extent is 289 bytes. The current VC9 candidate has 280 bytes
+and all four reviewed address fields, but lacks the native aligned frame
+and uses different register and store scheduling. The flip constant is the
+same double −1.0 at `4982A0`. Rounded scale snapshots, an external constant,
+and alternate reset ordering do not close the frame. See
+`.analysis/vm-binding-tail-44ae60-owner-20261204.txt` and
+`.analysis/animation-vm-script-switch-frontier-cold-20261204.log`.
+
 ## Complete byte proofs
 
 The four factory units share primary `src/AnimationVmFactory.cpp`, support

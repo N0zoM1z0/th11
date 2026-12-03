@@ -97,6 +97,7 @@ BeginSecondaryPlayerDeath
 BeginSecondaryStackFrame
 BeginSecondaryStageTransition
 BindAnimationFileScript
+SwitchAnimationVmScript
 BindAnimationScript
 BindAnimationSprite
 BindMusicDecoderMemory
