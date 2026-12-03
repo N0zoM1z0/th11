@@ -108,10 +108,12 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
                 }
                 else
                 {
+                    const char *text = DecodeSecondaryDialogueText(
+                        reinterpret_cast<const unsigned char *>(instruction) + 4);
+                    AnimationVmId &line = self->lineIds[self->nextLine];
+                    const unsigned int color = self->color;
                     FormatTextureText(reinterpret_cast<FormattedTextVmView *>(
-                        ClearMissingAnimationId(&self->lineIds[self->nextLine].value)),
-                        self->color, 0, 0, 0, 0,
-                        DecodeSecondaryDialogueText(reinterpret_cast<const unsigned char *>(instruction) + 4));
+                        ClearMissingAnimationId(&line.value)), color, 0, 0, 0, 0, text);
                     SignalSecondaryProjectileHit(&self->lineIds[self->nextLine].value);
                     ++self->nextLine;
                     if (self->nextLine >= 5) self->nextLine = 0;

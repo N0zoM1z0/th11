@@ -100,8 +100,9 @@ Prioritize large complete owners. Scene cleanup `41FE10` reproduces the full
 1,203-byte layout and all 120 fields, with nine differences at one positioned-VM
 call. An explicit output buffer fixes argument order but not the register or
 later block differences; keep that control private. Ending text processor
-`40F4A0` has 1,648 bytes, 91 fields and 22 differences in its text and wait-case
-register scheduling. [Scene cleanup](RUNTIME_GAME_CLEANUP.md) · [Ending processor](ENDING_SEQUENCE.md).
+`40F4A0` has 1,648 bytes, 91 fields and 21 differences. Capturing the line ID
+and color restores the wait-case registers; the remaining differences are in
+text lookup and formatting. [Scene cleanup](RUNTIME_GAME_CLEANUP.md) · [Ending processor](ENDING_SEQUENCE.md).
 Session initialization `4298C0` is now 738 bytes, 40 fields and 14 differences:
 all eight draw registrations match, leaving only the update context-store
 position. [Session diagnostic](RUNTIME_APPLICATION.md#complete-session-callback-registration).

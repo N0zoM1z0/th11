@@ -105,8 +105,11 @@ with `/Ob2` or `/EHs` leaves the same result; `/Os` gives 1,204 bytes and 867
 positions. The maintained source and profiles are unchanged. Evidence:
 `.analysis/runtime-cleanup-resume-20261204-full-replay-20261201.json` and
 `.analysis/runtime-cleanup-position-{result,member-profile}-20261204.log`.
-Next isolate the factory's live-register effects, rather than reordering its
-result argument again.
+Adding the real overlay and ending initializer callers together with the
+allocator leaves the free-function cleanup at 1,203 bytes and nine differences.
+The member form still shifts the caller and neither form changes the
+151-byte factory. Evidence: `.analysis/runtime-cleanup-real-position-callers-20261204.log`.
+Inspect the factory's live-register effects before trying more argument reorders.
 
 ## Player member lifetime restores the native argument boundary
 

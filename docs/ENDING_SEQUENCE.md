@@ -105,12 +105,11 @@ function starts immediately at 40FB10. Evidence:
 `.analysis/ending-script-owned-table-20261202.json`.
 
 The complete source has a cold 1,648-byte primary contribution. Strict replay
-accepts all 91 fields, including the complete switch table, and reports 22
-byte differences, down from 109:
-`.analysis/ending-script-five-owners-processor-strict-20261202.json`.
-The canonical frontier is `process-ending-text-instructions`. The remaining
-40F571..40F679 differences concern first-line lookup, color/index argument
-scheduling and case-5 timer/skip registers. All later bytes agree.
+resolves all 91 fields, including the complete switch table, and reports 21
+byte differences at `40F571..40F5D3`, down from 109. The canonical frontier
+`process-ending-text-instructions` still differs in the first-line lookup
+and formatted-text argument scheduling. The complete wait/skip cases now
+match. Current comparison: `.analysis/ending-text-line-snapshot-current-20261204.json`.
 
 The initial deadline comparison reads the frame directly through the script
 header; dispatch and subsequent argument accesses use the typed cursor.
@@ -261,6 +260,17 @@ or profile change is adopted. Controls are
 forms of the entire processor reproduce the same remaining 22 differences.
 Naming the wait-timer reference makes the address appear too early, shifting
 later case bodies. Controls: `.analysis/ending-processor-scheduling-20261204.log`.
+
+The wait case's remaining register choices were driven by the preceding
+text case, not its own timer expressions. Decode the non-first line's text,
+then capture its ID by reference and its color by value before formatting.
+This restores all six wait-case bytes; the compiler still forms the ID
+address too early in the formatting call. Capturing the line index by value
+instead changes both the wait registers and the final timer's x87 order.
+One cold build verified all seven exact consumers:
+`.analysis/ending-text-line-snapshot-affected-20261204.log`.
+Source controls: `.analysis/ending-text-local-arguments-20261204.log` and
+`.analysis/ending-text-combined-args-20261204.log`.
 
 ## Complete source for the 559-byte ending initializer
 
