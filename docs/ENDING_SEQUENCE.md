@@ -104,19 +104,17 @@ function starts immediately at 40FB10. Evidence:
 `.analysis/ending-script-full-code-review-20261202.txt` and
 `.analysis/ending-script-owned-table-20261202.json`.
 
-The complete source has a cold 1,648-byte primary contribution. Strict replay
-resolves all 91 fields, including the complete switch table, and reports 21
-byte differences at `40F571..40F5D3`, down from 109. The canonical frontier
-`process-ending-text-instructions` still differs in the first-line lookup
-and formatted-text argument scheduling. The complete wait/skip cases now
-match. Current comparison: `.analysis/ending-text-line-snapshot-current-20261204.json`.
+The canonical `process-ending-text-instructions` unit matches the full
+1,648-byte contribution, including the complete switch table. All 91 address
+fields and all bytes pass strict replay. See
+`.analysis/ending-text-exact-strict-20261204.json`.
 
 The initial deadline comparison reads the frame directly through the script
 header; dispatch and subsequent argument accesses use the typed cursor.
 Reading both through the cursor let VC9 remove the loop-header pointer reload,
 putting case 3 three bytes early. A local frame snapshot, inline getter and
-negative guard did not restore it. Explicitly constructing the lookup ID from
-its word also restores the blank-line loop's native argument registers.
+negative guard did not restore it. Passing the typed lookup ID directly helps
+retain the blank-line loop's native argument registers.
 
 Case 6 spells out both completion paths: optional sound, timer reset, line reset
 and menu-state reset. VC9 merges the common tail and places the sound call after
@@ -272,20 +270,19 @@ One cold build verified all seven exact consumers:
 Source controls: `.analysis/ending-text-local-arguments-20261204.log` and
 `.analysis/ending-text-combined-args-20261204.log`.
 
-### Last four bytes in the timer update
+### Formatter arguments and the final timer update
 
 Passing the typed lookup ID and decoding text in the formatter's last
-argument closes the remaining case-3 differences. VC9 evaluates the decode
-before the line lookup, as the native owner does. All seven exact units in
-the shared cold context passed.
+argument closes the case-3 differences. VC9 evaluates the decode before
+the line lookup, as the native owner does.
 
-The current strict comparison replays all 91 fields in the 1,648-byte owner
-and differs by four bytes at `40FAA4`: VC9 loads the timer fraction and then
-adds the scale, while native code loads the scale first. Reversing the
-expression, naming either operand by value, or promoting the sum to double
-leaves the same instruction pair. Evidence:
-`.analysis/ending-text-four-bytes-strict-20261204.json` and
-`.analysis/ending-text-four-bytes-affected-cold-20261204.log`.
+The final four differing bytes were the `FLD`/`FADD` operands at `40FAA4`.
+The native slow path samples the live scale again before adding the timer
+fraction. Qualifying just that read preserves its load order; qualifying the
+range comparisons as well changes their codegen. Reversing the expression
+or promoting the sum to double had not changed the instruction pair.
+All eight units in the affected context passed cold replay:
+`.analysis/ending-text-exact-affected-cold-20261204.log`.
 
 ## Complete source for the 559-byte ending initializer
 

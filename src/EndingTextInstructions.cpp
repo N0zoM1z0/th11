@@ -44,7 +44,7 @@ struct EndingMessageRecord
 
 inline AnimationVmView *RequiredLine(AnimationVmId &id)
 {
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, static_cast<const AnimationVmId &>(id));
     if (!vm) id.value = 0;
     return vm;
 }
@@ -61,7 +61,7 @@ inline void AdvanceScriptTimer(StageTimerView &time)
     }
     else
     {
-        time.fraction = *time.scale + time.fraction;
+        time.fraction = static_cast<const volatile float &>(*time.scale) + time.fraction;
         time.current = static_cast<int>(time.fraction);
     }
 }
@@ -111,8 +111,7 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
                     FormatTextureText(reinterpret_cast<FormattedTextVmView *>(
                         ClearMissingAnimationId(&self->lineIds[self->nextLine].value)),
                         self->color, 0, 0, 0, 0,
-                        DecodeSecondaryDialogueText(
-                            reinterpret_cast<const unsigned char *>(instruction) + 4));
+                        DecodeSecondaryDialogueText(reinterpret_cast<const unsigned char *>(instruction) + 4));
                     SignalSecondaryProjectileHit(&self->lineIds[self->nextLine].value);
                     ++self->nextLine;
                     if (self->nextLine >= 5) self->nextLine = 0;

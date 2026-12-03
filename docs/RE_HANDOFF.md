@@ -19,9 +19,9 @@ trial matches 31 bytes on its own but changes codegen in other exact owners;
 [the trial was not adopted](ANIMATION_PROJECTED_QUAD.md#compiler-investigations-and-remaining-work).
 The player state reset `42FEC0` matches the 304-byte extent and all ten field
 identities; its HUD setup still differs by 17 bytes after rebinding. The
-[ending processor](ENDING_SEQUENCE.md#last-four-bytes-in-the-timer-update)
-now differs by four x87 operand bytes at `40FAA4` in strict replay; all 91
-fields are unchanged and its seven exact neighbors passed cold replay.
+[ending text processor](ENDING_SEQUENCE.md#complete-message-processor-replacement-and-async-loading)
+`40F4A0` is exact: all 1,648 bytes and 91 fields, including its eighteen-cell
+switch table. All eight units in the shared cold context passed.
 
 The replay record destructor `435C50` is exact: all 429 bytes and 38 address
 fields match, including its owner-named EH address.
