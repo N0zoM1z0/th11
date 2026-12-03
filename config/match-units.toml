@@ -7373,6 +7373,23 @@ linkages = [
   { offset = 0x5B, type = "REL32", symbol = "__beginthreadex", target = 0x0046184B },
 ]
 
+[units.title-menu-scalar-deleting-destructor]
+artifact_kind = "linked-pe"
+source = "src/TitleMenuLifecycle.cpp"
+inputs = ["src/TitleMenuLifecycle.hpp", "src/FrameLoop.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/title-menu-lifecycle-context.cpp", "src/FrameRuntime.cpp"]
+output_dir = "build/match-linked/TitleMenuStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TitleMenuResourcesProbe"
+functions = ["TitleMenuView::ScalarDeletingDestructor"]
+symbol = "??_GTitleMenuView@@QAEPAXI@Z"
+target_address = 0x00439990
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1TitleMenuView@@QAE@XZ", target = 0x004396C0 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
 [units.runtime-thread-global-flag-a577c]
 artifact_kind = "coff"
 source = "src/RuntimeThreadFlag.cpp"

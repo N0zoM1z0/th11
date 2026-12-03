@@ -260,6 +260,15 @@ canonical `delete-title-menu` linked Oracle exhaustively replays all fields
 with **zero byte differences**. This claim applies only to the 28-byte
 entry; the 561-byte callee remains source-present and nonexact.
 
+## Exact scalar deleting destructor
+
+The standalone deleting entry at `439990` is an 18-byte owner with no known
+caller. VC9 emits it naturally in the title startup context. It receives the
+menu in ESI, calls the destructor at `4396C0` and `operator delete`, and returns
+the released address. Both call bindings and all 18 bytes match. The main
+561-byte destructor remains non-exact. The entry and the existing startup
+owner passed one cold build: `.analysis/title-menu-deleting-dtor-strict-cold-20261204.log`.
+
 ## Retained large-destructor negative-control trials (2026-11-12)
 
 Additional real producer matrices tested (a) replacing the title owner with

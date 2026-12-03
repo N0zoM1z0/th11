@@ -218,6 +218,7 @@ DeleteReplayFileBrowser,0x00438000,function
 DeleteSecondaryMaster,0x00411100,function
 DeleteThreadInfVirtual,0x004593E0,function
 DeleteTitleMenu,0x00439970,function
+TitleMenuView::ScalarDeletingDestructor,0x00439990,function
 DestroyAnimationDocument,0x004549E0,function
 DestroyPbgLowLevelFile,0x00441D20,function
 DestroyPbgMemoryFile,0x00442CA0,function

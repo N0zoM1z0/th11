@@ -791,6 +791,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004396C0,unknown,TitleMenu,indeterminate,unknown,title-menu-lifecycle-origin-2026-11-12
 0x00439900,unknown,TitleMenu,indeterminate,unknown,title-menu-lifecycle-origin-2026-11-12
 0x00439970,unknown,TitleMenu,indeterminate,unknown,title-menu-lifecycle-origin-2026-11-12
+0x00439990,unknown,TitleMenu,indeterminate,unknown,title-menu-scalar-dtor-20261204
 0x004399B0,unknown,ConfigurationMenu,indeterminate,unknown,menu-controller-origin-2026-11-06
 0x00439E80,unknown,ConfigurationMenu,indeterminate,unknown,menu-controller-origin-2026-11-06
 0x00439F10,unknown,ConfigurationMenu,indeterminate,unknown,menu-controller-origin-2026-11-06

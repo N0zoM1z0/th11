@@ -215,6 +215,7 @@ DeleteReplayFileBrowser
 DeleteSecondaryMaster
 DeleteThreadInfVirtual
 DeleteTitleMenu
+TitleMenuView::ScalarDeletingDestructor
 DestroyAnimationDocument
 DestroyPbgLowLevelFile
 DestroyPbgMemoryFile
