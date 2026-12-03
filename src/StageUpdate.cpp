@@ -6,12 +6,12 @@
 
 namespace
 {
-const double kColumnWaveStep = static_cast<double>(0.6981317400932312f);
-const double kRowWaveStep = static_cast<double>(1.2566370964050293f);
-const double kPhaseXStep = static_cast<double>(0.04908738657832146f);
-const double kPhaseYStep = static_cast<double>(0.039269909262657166f);
-const double kQuarterTurn = static_cast<double>(1.5707963705062866f);
-const double kPi = static_cast<double>(3.1415927410125732f);
+inline double ColumnWaveStep() { return static_cast<double>(0.6981317400932312f); }
+inline double RowWaveStep() { return static_cast<double>(1.2566370964050293f); }
+inline double PhaseXStep() { return static_cast<double>(0.04908738657832146f); }
+inline double PhaseYStep() { return static_cast<double>(0.039269909262657166f); }
+inline double QuarterTurn() { return static_cast<double>(1.5707963705062866f); }
+inline double Pi() { return static_cast<double>(3.1415927410125732f); }
 }
 
 static __forceinline StageMeshView *StageMesh(StageResourceView *self)
@@ -69,8 +69,8 @@ int __fastcall UpdateStage(StageResourceView *self)
             return 1;
     }
 
-    *reinterpret_cast<volatile float *>(&self->camera.view.offsetX) = 0.0f;
-    *reinterpret_cast<volatile float *>(&self->camera.view.offsetY) = 0.0f;
+    self->camera.view.offsetX = 0.0f;
+    self->camera.view.offsetY = 0.0f;
     CameraVector cameraOffset = {0.0f, 0.0f, 0.0f};
     self->camera.updateOffset = cameraOffset;
     D3DXVec3Normalize(reinterpret_cast<CameraVector *>(self->camera.view.unknown024),
@@ -129,16 +129,16 @@ int __fastcall UpdateStage(StageResourceView *self)
                             vertex->z = 0.0f;
                             position->z = 0.0f;
                         }
-                        phaseX = NormalizeAngle(static_cast<float>(phaseX + kColumnWaveStep));
+                        phaseX = NormalizeAngle(static_cast<float>(phaseX + ColumnWaveStep()));
                         ++position;
                         ++vertex;
                         ++column;
                     } while (column < StageMesh(self)->columns);
                 }
-                phaseY = NormalizeAngle(static_cast<float>(phaseY - kRowWaveStep));
+                phaseY = NormalizeAngle(static_cast<float>(phaseY - RowWaveStep()));
             }
-            self->phaseX = NormalizeAngle(static_cast<float>(self->phaseX + kPhaseXStep));
-            self->phaseY = NormalizeAngle(static_cast<float>(self->phaseY + kPhaseYStep));
+            self->phaseX = NormalizeAngle(static_cast<float>(self->phaseX + PhaseXStep()));
+            self->phaseY = NormalizeAngle(static_cast<float>(self->phaseY + PhaseYStep()));
         }
         else if (self->distortionMode == 2)
         {
@@ -157,12 +157,12 @@ int __fastcall UpdateStage(StageResourceView *self)
                     double radiusSquared = radius * radius;
                     do
                     {
-                        CameraVector offset;
-                        offset.x = static_cast<float>(position->x - 224.0);
-                        offset.y = static_cast<float>(position->y - 240.0);
-                        offset.z = position->z - offset.z;
-                        displacement = offset;
-                        float distance = offset.x * offset.x + offset.y * offset.y;
+                        cameraOffset.x = static_cast<float>(position->x - 224.0);
+                        cameraOffset.y = static_cast<float>(position->y - 240.0);
+                        // The unnormalized Z difference carries across vertices and rows.
+                        cameraOffset.z = position->z - cameraOffset.z;
+                        displacement = cameraOffset;
+                        float distance = cameraOffset.x * cameraOffset.x + cameraOffset.y * cameraOffset.y;
                         float remaining = static_cast<float>(radiusSquared - distance);
                         if (remaining >= 0.0f)
                         {
@@ -186,17 +186,18 @@ int __fastcall UpdateStage(StageResourceView *self)
                         }
                         else
                             reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0;
-                        phaseX = NormalizeAngle(static_cast<float>(phaseX + kQuarterTurn));
-                        phaseY = NormalizeAngle(static_cast<float>(phaseY - kColumnWaveStep));
+                        phaseX = NormalizeAngle(static_cast<float>(phaseX + QuarterTurn()));
+                        phaseY = NormalizeAngle(static_cast<float>(phaseY - ColumnWaveStep()));
                         ++position;
                         ++vertex;
                         ++column;
                     } while (column < StageMesh(self)->columns);
                 }
             }
-            self->phaseX = NormalizeAngle(static_cast<float>(self->phaseX + kPhaseXStep));
-            float random = static_cast<float>(RandomNext32(&g_TextRandomState) * (1.0 / 4294967296.0));
-            float step = static_cast<float>(random * kPi / 40.0 + kPhaseYStep);
+            self->phaseX = NormalizeAngle(static_cast<float>(self->phaseX + PhaseXStep()));
+            float random = static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState)) *
+                (1.0 / 4294967296.0));
+            const double step = static_cast<float>(random * Pi() / 40.0 + PhaseYStep());
             self->phaseY = NormalizeAngle(static_cast<float>(step + self->phaseY));
         }
     }

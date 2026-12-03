@@ -6,7 +6,7 @@ text section and checked the full owners, branches, callers and neighbors.
 
 | Function | Reviewed target owner | Current primary contribution | State |
 | --- | ---: | ---: | --- |
-| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 255 diagnostic differences |
+| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 244 diagnostic differences |
 | UpdateStageObjects,0x004040F0 | 153 bytes through0x00404188 | 148 bytes | Natural C++ owner-pointer traversal; non-exact (33/51 instruction keys aligned) |
 
 ## Current linked frontier
@@ -14,11 +14,18 @@ text section and checked the full owners, branches, callers and neighbors.
 Keeping `AnimationRandomUnit` live with a dynamic state prevents VC9 from
 specializing `RandomNext32` to the stage's global text RNG. The stage caller
 now loads ESI at `0x4030B4`, recovering five bytes and the missing RNG field.
-The complete 1,677-byte cold contribution resolves all 53 fields and has 255
-differences in diagnostic replay (was 360 against a 1,672-byte candidate).
-The first difference is the radial radius slot. Evidence:
-`.analysis/update-stage-full-span-20261205.txt` and
-`.analysis/update-stage-real-rng-compare-20261205.log`.
+The real-caller build reaches the complete 1,677-byte extent (up from 1,672)
+and resolves all 53 fields. Reusing the initialized camera scratch makes the
+radial Z recurrence defined without changing its emitted operations. An
+explicit float RNG conversion and a rounded phase step retained as `double`
+recover the final phase update. Ordinary camera field stores give the same
+output as the previous volatile writes.
+
+The cold diagnostic now reports 244 differences, starting at the radial
+radius slot. Strict comparison rejects the Y-center constant field at `+0x3AD`
+rather than native `+0x3A9`; the candidate loads scratch X early. The other
+52 field positions match. Evidence: `.analysis/update-stage-full-span-20261205.txt`
+and `.analysis/update-stage-radial-scratch-{full,strict}-20261205.log`.
 
 Earlier distortion-mesh work recovered the mode-1 loop:
 
@@ -165,10 +172,11 @@ advance independently by float-rounded pi/64 and pi/80.
 Mode2 captures the old radius, decrements the stored radius by2 only when
 minimumRadius is less than current radius, and uses the captured radius for
 the entire update. Reset arguments are `(-r,224-r,2*r,2*r)`. The radial center
-used afterward is `(224,240)`. A scratch displacement Z starts at zero and
-becomes `sourceZ - previousDisplacementZ` for every visited point, including
-points outside the radius. Preserve that traversal dependency; do not reset Z
-per vertex or row. A separate copy is normalized for radial displacement.
+used afterward is `(224,240)`. The initial camera reset writes zero into
+`esp+0x4C` at `0x402AEF`. Mode 2 reads that same slot at `0x402E5C` and writes
+back `sourceZ - previousZ` at `0x402E68`, even for a point outside the radius.
+The radial loop reuses the initialized camera scratch for that recurrence;
+a separate copy is normalized.
 
 The squared XY distance is rounded to float before subtraction from the
 double radius square; the remaining distance is rounded again. The inside
