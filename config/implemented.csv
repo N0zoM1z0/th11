@@ -370,6 +370,7 @@ InitializeSoundDeviceOwner
 InitializeSquareMeshEffect
 InitializeStageResource
 InitializeTextResources
+InitializeTextSurfaceWorkspace
 InitializeTitleMenuResources
 InputNoOpEntry
 InsertAnimationRelatedNode
@@ -512,6 +513,7 @@ ReleaseSecondaryDebugFilenames
 ReleaseSecondaryHostSpellAnimation
 ReleaseSoundDevice
 ReleaseTextSurface
+ReleaseTextSurfaceWorkspace
 ReleaseVmBindingBlock
 RenderSecondaryDebugOverlay
 RenderSecondaryDebugOverlayCallback

@@ -1023,6 +1023,45 @@ linkages = [
   { offset = 379, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x4a57c0, addend = 0x108 },
 ]
 
+[units.initialize-text-surface-workspace]
+artifact_kind = "linked-pe"
+source = "src/TextSurfaceLifetime.cpp"
+inputs = []
+support_sources = ["probes/text-surface-lifetime-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp"]
+output_dir = "build/match-linked/TextSurfaceLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextSurfaceLifetimeProbe@8"
+functions = ["InitializeTextSurfaceWorkspace"]
+symbol = "?InitializeTextSurfaceWorkspace@@YAPAUTextSurfaceView@@XZ"
+target_address = 0x00443520
+size = 48
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x104 },
+  { offset = 8, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x108 },
+  { offset = 13, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x114 },
+  { offset = 18, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x11C },
+  { offset = 23, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x118 },
+  { offset = 28, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x120 },
+  { offset = 34, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x100 },
+  { offset = 43, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0 },
+]
+
+[units.release-text-surface-workspace]
+artifact_kind = "linked-pe"
+source = "src/TextSurfaceLifetime.cpp"
+inputs = []
+support_sources = ["probes/text-surface-lifetime-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp"]
+output_dir = "build/match-linked/TextSurfaceLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextSurfaceLifetimeProbe@8"
+functions = ["ReleaseTextSurfaceWorkspace"]
+symbol = "?ReleaseTextSurfaceWorkspace@@YA_NXZ"
+target_address = 0x00443550
+size = 5
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?ReleaseTextSurface@@YA_NXZ", target = 0x00443560 },
+]
+
 [units.initialize-text-resources]
 artifact_kind = "linked-pe"
 source = "src/TextResources.cpp"

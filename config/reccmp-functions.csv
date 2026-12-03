@@ -373,6 +373,7 @@ InitializeSoundDeviceOwner,0x00459D20,function
 InitializeSquareMeshEffect,0x00407BB0,function
 InitializeStageResource,0x004024C0,function
 InitializeTextResources,0x00444480,function
+InitializeTextSurfaceWorkspace,0x00443520,function
 InitializeTitleMenuResources,0x004395A0,function
 InputNoOpEntry,0x00459BC0,function
 InsertAnimationRelatedNode,0x0040EA10,function
@@ -515,6 +516,7 @@ ReleaseSecondaryDebugFilenames,0x0040CFE0,function
 ReleaseSecondaryHostSpellAnimation,0x004107B0,function
 ReleaseSoundDevice,0x00459D30,function
 ReleaseTextSurface,0x00443560,function
+ReleaseTextSurfaceWorkspace,0x00443550,function
 ReleaseVmBindingBlock,0x00402300,function
 RenderSecondaryDebugOverlay,0x0040DAC0,function
 RenderSecondaryDebugOverlayCallback,0x0040DDE0,function

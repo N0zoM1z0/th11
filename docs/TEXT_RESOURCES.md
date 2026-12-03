@@ -19,6 +19,20 @@ at0x0044361D, skipped by a jump into the format-search loop. A separate
 read-only full-span decode reviewed that instruction and every remaining
 byte. The proof uses all396 bytes, including alignment and the full RET4 tail.
 
+## Exact workspace initializer and release entry
+
+`InitializeTextSurfaceWorkspace` at `443520` clears dimensions, the GDI
+handles and pixel pointer, sets the format to `-1`, and returns `4A57C0`.
+It leaves the noise table, image byte count and pitch unchanged. The adjacent
+five-byte entry at `443550` jumps to `ReleaseTextSurface` at `443560`.
+The initializer's `RET` separates the two owners; padding follows the jump.
+No incoming references to either entry are known.
+
+Both functions in `src/TextSurfaceLifetime.cpp` passed the same cold VC9
+`/GL` build: all 48 bytes and eight workspace address fields for the initializer,
+and all five bytes and the real teardown binding for the jump. Replay with
+`scripts/repo-python scripts/replay-exact-units.py --source src/TextSurfaceLifetime.cpp`.
+
 ## Shared text workspace
 
 The observed global workspace begins at0x004A57C0. Its first256 bytes receive

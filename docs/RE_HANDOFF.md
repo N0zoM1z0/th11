@@ -9,6 +9,9 @@ Default font constructor `4433D0` (111 bytes), destructor `443440` (56 bytes),
 and temporary-font draw `443D20` (222 bytes) are exact in one cold build.
 The standalone destructor uses ESI even though the wrapper inlines it.
 [Review and replay](OUTLINED_TEXT.md#exact-temporary-font-constructor-and-drawing-wrapper).
+The GDI workspace initializer `443520` (48 bytes) and release entry `443550`
+(five bytes) also passed one scoped cold build.
+[Review and replay](TEXT_RESOURCES.md#exact-workspace-initializer-and-release-entry).
 
 High-score name entry `43F6B0` now has complete source over its 1,440-byte
 extent, including four switch cells. The candidate is 1,372 bytes with the
