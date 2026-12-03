@@ -7,7 +7,8 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 The laser manager's standalone append `4248C0`, remove `4248E0`, constructor
 `424940`, and scalar deleting destructor `424BD0` are exact. All four passed
-one scoped cold build. [Review](LASER.md#manager).
+one scoped cold build. The adjacent 16-byte line-request copy `4248B0` also
+matches in its own small context. [Review](LASER.md#manager).
 
 Infinite-laser radius clearing `427C00` now has complete source. The native
 owner is 1,644 bytes including the split-run path after the main return.

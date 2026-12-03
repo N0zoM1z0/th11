@@ -520,6 +520,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00424810,authored_game,Laser,authored,high,laser-rtti-origin-2026-11-28
 0x00424820,authored_game,Laser,authored,high,laser-rtti-origin-2026-11-28
 0x00424830,authored_game,Laser,authored,high,laser-data-constructor-2026-11-28-origin
+0x004248B0,unknown,Laser,indeterminate,unknown,laser-line-params-copy-20261204
 0x004248C0,unknown,Laser,indeterminate,unknown,laser-manager-standalone-20261204
 0x004248E0,unknown,Laser,indeterminate,unknown,laser-manager-standalone-20261204
 0x00424910,unknown,LaserTraversal,indeterminate,unknown,laser-traversal-origin-20261202am

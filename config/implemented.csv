@@ -876,6 +876,7 @@ LaserInfiniteInf::Unknown10
 AddSecondaryPlayerValue
 MarkSecondaryHostEffects
 LaserDataInf::LaserDataInf
+CopyLaserLineParams
 LaserInf::Append
 LaserInf::Remove
 LaserInf::LaserInf

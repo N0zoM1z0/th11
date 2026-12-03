@@ -12179,6 +12179,20 @@ linkages = [
   { offset = 225, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
 ]
 
+[units.copy-laser-line-params]
+artifact_kind = "linked-pe"
+source = "src/LaserLineParamsCopy.cpp"
+inputs = []
+support_sources = ["probes/laser-line-params-copy-context.cpp"]
+output_dir = "build/match-linked/LaserLineParamsCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "LaserLineParamsCopyProbe@8"
+functions = ["CopyLaserLineParams"]
+symbol = "?CopyLaserLineParams@@YGAAULaserLineParams@@AAU1@ABU1@@Z"
+target_address = 0x004248B0
+size = 16
+linkages = []
+
 [units.laser-manager-append]
 artifact_kind = "linked-pe"
 source = "src/Laser.cpp"

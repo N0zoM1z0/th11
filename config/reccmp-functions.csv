@@ -877,6 +877,7 @@ LaserInfiniteInf::Unknown10,0x00427720,function
 AddSecondaryPlayerValue,0x00424640,function
 MarkSecondaryHostEffects,0x00424FB0,function
 LaserDataInf::LaserDataInf,0x00424830,function
+CopyLaserLineParams,0x004248B0,function
 LaserInf::Append,0x004248C0,function
 LaserInf::Remove,0x004248E0,function
 LaserInf::LaserInf,0x00424940,function

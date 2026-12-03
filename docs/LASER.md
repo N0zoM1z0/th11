@@ -111,6 +111,11 @@ the released address. All four have separate native extents and no observed
 incoming references. Cold replay:
 `.analysis/laser-manager-standalone-strict-cold-20261204.log`.
 
+The adjacent request copy at `4248B0` matches with an ordinary C++ assignment
+of `LaserLineParams`. The standalone `/GL` build selects EAX/EDX and the native
+`REP MOVSD`; all 16 bytes match without address fields. No caller is known.
+Cold replay: `.analysis/laser-line-params-copy-strict-cold-20261204.log`.
+
 `g_SecondaryClearManager` (0x4A8E94) is the laser manager, a 0x47C-byte
 object. Its embedded `LaserDataInf` at +0x10 is the list head, so the first
 laser is at +0x18 (`head.next`). Further fields: +0x450 tail, +0x454 count
@@ -121,7 +126,7 @@ laser is at +0x18 (`head.next`). Further fields: +0x450 tail, +0x454 count
 | Address | Role | ABI |
 | --- | --- | --- |
 | 0x424830 | `LaserDataInf::LaserDataInf`: vtable, timer flag clears, `memset(this, 0, 0x440)`, `timer.SetFrame(-1)`; exact | LTCG ESI this |
-| 0x4248B0 | Unreferenced: copies 0x1E4 bytes (0x79 dwords) from EDX to EAX | EAX/EDX |
+| 0x4248B0 | `CopyLaserLineParams`: exact 16-byte request copy (0x79 dwords) | EAX destination, EDX source |
 | 0x4248C0 | Unreferenced: append ECX to the manager (EAX) list tail, count++ | EAX manager, ECX laser |
 | 0x4248E0 | Unreferenced: count--, unlink EAX, move the tail back if it was the tail | ECX manager, EAX laser |
 | 0x424910, 0x424920 | `BeginLaserIteration` / `NextLaserIteration`: reset or advance cursor +0x478 | no arguments |
