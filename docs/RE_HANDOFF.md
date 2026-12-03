@@ -63,6 +63,10 @@ private position/receiver registers and both full extents.
   still needs update-registration context-store scheduling. See
   [scene cleanup](RUNTIME_GAME_CLEANUP.md) and
   [session initialization](RUNTIME_APPLICATION.md#complete-session-callback-registration).
+- Replay writing (`436420`, 1,856 bytes) agrees through the first 633 bytes;
+  serialization-loop reload scheduling is the first gap. Its 795-byte LZSS
+  compressor now differs at 169 positions rather than 404 after all 27
+  fields replay. [Replay notes](REPLAY_WRITING.md)
 - `WinMain` is still non-exact. The recovered startup input and chain
   teardown leaves are individually exact; connecting them to the real
   application link is separate work. [Application notes](RUNTIME_APPLICATION.md)

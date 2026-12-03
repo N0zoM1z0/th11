@@ -1,12 +1,12 @@
 # Replay writing and stream-chunk allocation
 
 The original Japanese TH11 v1.00a replay writer at `00436420..00436B5F`
-now has a complete instruction-level implementation in `src/ReplayWriter.cpp`
-and a strict pinned VC9 RTM `/GL` linked-PE proof. The **1856-byte writer is
-locally exact**: 564/564 instructions, 46/46 calls, 93/93 independently bound
-address fields and zero full-byte differences. Its 150-byte stream allocator
-at `00437300..00437395` is independently exact as well. Original TU/class
-authorship and Factory acceptance remain separate from local codegen exactness.
+has complete C++ in `src/ReplayWriter.cpp`, but is not exact. The cold VC9
+RTM `/GL` candidate has 1,877 bytes and 570 instructions against the target's
+1,856 bytes and 564 instructions. Both have 46 calls. The first 633 bytes
+agree, and replay of all 93 address fields leaves 1,184 differing positions
+over the complete extents. Its separate 150-byte stream allocator
+at `00437300..00437395` has an exact proof.
 
 The shared state view is maintained in `src/SecondaryReplayState.hpp`.
 `WritePauseMenuReplay` reads the replay-state pointer at `0x4A8EB8`
@@ -80,9 +80,8 @@ The writer (436420), segment allocator (437300) and compressor (4423A0) had
 been credited exact from naked `__asm` copies of the target. That is not a
 reconstruction and the credit is withdrawn. All three are natural C++ again.
 
-The writer follows native statement order (446/564 aligned instructions,
-1877/1856 bytes). Native re-reads `state->header`, `state->stages[i]` and
-`node->segment` in the sizing loop, but keeps `chunk` locals in the copy loops.
+Native re-reads `state->header`, `state->stages[i]` and `node->segment` in the
+sizing loop, but keeps `chunk` locals in the copy loops.
 The end marker uses the recorder's three-store event helper. The timing doubles
 sit at +0x24/+0x2C (4-byte packing), the write check is `size != written`, and
 the function returns 0. The allocator gets native's EBX/EDI convention only when
@@ -90,7 +89,7 @@ no inline-asm caller remains in the link; in the writer unit it is 38/40
 aligned instructions, differing only in the segment constructor's store
 schedule.
 
-## LZSS compressor (004423A0..00442C10)
+## LZSS compressor (004423A0..004426BA)
 
 The compressor is Okumura-style LZSS: an 8-KiB ring, an 18-byte lookahead and
 an 8193-node binary tree `{parent, left, right}`. Natural C++ now reproduces
@@ -110,8 +109,20 @@ local `tree` pointer, as the earlier C++ did, changes the addressing and
 register choice in every helper. Separate field-wise copies in Replace give
 23/30 aligned instructions instead of the struct copy's 30/30.
 
-The encoder is natural C++ but not exact yet (795/795 bytes, 166/240
-aligned instructions). Native code shows how the source is shaped:
+The encoder remains non-exact. The cold candidate has the complete 795-byte
+extent and all five calls, with 243 instructions against native 240. Replay
+of all 27 fields now leaves **169 differing positions, down from 404**. Keep
+the search result for the next token distinct from the
+current token's clamped length and initialize the search state after the
+root stores. VC9 keeps the current length in a register instead of spilling
+it throughout token emission. It still chooses EDI instead of native ESI,
+uses different stack slots, and updates the slide loop counter with a
+load/decrement/store rather than a shared constant-one subtraction.
+Evidence: `.analysis/replay-compression-clamped-{cold,full}-20261204.log`.
+All seven affected exact units passed: five tree operators and the two wide
+links for joystick binding and scene clearing.
+
+Native code shows how the source is shaped:
 
 - Input is read through a `getc`-style expression,
   `cursor - input < size ? *cursor++ : -1`, followed by a test against -1.
@@ -127,28 +138,17 @@ aligned instructions). Native code shows how the source is shaped:
   (native copies EAX into ECX and a stack slot); this gives 150/240. The inner
   loop counts down from `matchLength` (`for (i = matchLength; i > 0; --i)`)
   rather than through an `advance` copy, which reaches the native size.
-- Declaration order of the bit state and match variables, a `do`/`while`
-  outer loop, and initialising the match variables after the root setup
-  made no difference.
-
-The remaining encoder gap is register allocation. Native keeps `matchLength`
-in ESI and spills `length` to the stack (it reuses ESI as the constant 1 in
-the inner loop), and the candidate does the opposite.
+- Changing declaration order or the outer loop alone does not recover the
+  native registers. In the split-length form, moving match-state setup after
+  the root stores restores their position without changing the body size.
 
 ## Historical VC9 /GL compressor diagnostic (2026-11-11)
 
-The earlier high-level C++ encoder produced a 760-byte contribution and
-preserved five call sites, but it did not match the original. The current
-`replay-compression-main` frontier compares the complete 795-byte owner and
-all five call fields; it remains nonexact because of the register allocation
-gap described above. Equal contribution size is not a passing strict replay.
-The older 414-byte match-finder and 90-byte delete contributions are superseded
-by the independently exact 416-byte and 79-byte native private-ABI owners.
-The diagnostic PE is not runnable game data and does not establish the
-original production translation-unit partition or class authorship. No
-full-image cold replay was run; only the changed compressor, match finder
-and affected tree owners were rebuilt. Recovery outputs remain under `build/probe-ltcg/` and
-`build/match-linked/`.
+The earlier high-level C++ encoder produced 760 bytes and five call sites,
+but did not match. Its 414-byte match-finder and 90-byte delete contributions
+were superseded by the exact 416-byte and 79-byte owners above. The
+`replay-compression-main` frontier retains the original five call bindings;
+the current complete diagnostic also replays 22 data references.
 
 ## Replay writer codegen corrections (2026-11-11)
 
@@ -167,14 +167,16 @@ Direct original-PE review revealed three source-level gaps, corrected in
   `do/while` loop. The earlier `for` form optimized to an extra
   `memset` call; the revised loop retains only the two native memset sites.
 
-The earlier eight-TU `/GL` diagnostic used the same genuine compressor,
-tree, cipher and shared-file dependencies but an ordinary source wrapper;
-its 1898-byte contribution and 46 calls were **not exact**. That historical
-result is retained only to document the codegen search. The maintained
-instruction-level body now passes the canonical `replay-writer-main` unit:
-1856/1856 bytes, 564/564 instructions, 46/46 calls, 93/93 linkage fields and
-zero byte differences. The exact 150-byte allocator remains independently
-proved by `replay-append-write-segment`.
+In the current `replay-writer-main` frontier, the first divergence is the
+alignment at `436699`: native reloads the raw buffer address at the bottom of
+the outer serialization loop, while VC9 places the reload at the top and
+jumps around it on the first pass. Natural typed stage copies, explicit
+segment advancement and a second real compressor call site do not change
+that layout. The writer still calls the compressor with its input in ECX
+instead of on the stack. Making the compressor opaque restores a stack call
+but disturbs the otherwise matching prefix. The current compressor change
+leaves the writer's complete comparison unchanged.
+Evidence: `.analysis/replay-writer-{after-clamp-full,copy-call,copy-forms}-20261204.log`.
 
 
 ## Segment allocator (`0x437300`)

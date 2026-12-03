@@ -34,16 +34,16 @@ unsigned char *__stdcall CompressReplayData(const void *data, int size, int *com
         g_ReplayCompressionWindow[position + count] = static_cast<unsigned char>(c);
     }
     int length = count;
-    int matchLength = 0;
-    int matchPosition = 0;
     g_ReplayCompressionRoot = 1;
     g_ReplayCompressionNodes[1].parent = 0x2000;
     g_ReplayCompressionNodes[1].right = 0;
     g_ReplayCompressionNodes[1].left = 0;
 
+    int nextMatchLength = 0;
+    int matchPosition = 0;
     while (length > 0)
     {
-        if (matchLength > length) matchLength = length;
+        int matchLength = nextMatchLength < length ? nextMatchLength : length;
         if (matchLength <= 2)
         {
             matchLength = 1;
@@ -72,7 +72,7 @@ unsigned char *__stdcall CompressReplayData(const void *data, int size, int *com
         for (int i = matchLength; i > 0; --i)
         {
             int end = (position + 18) & 0x1fff;
-                    if (g_ReplayCompressionNodes[end].parent)
+            if (g_ReplayCompressionNodes[end].parent)
             {
                 int replacement;
                 if (!g_ReplayCompressionNodes[end].right)
@@ -103,7 +103,7 @@ removed:
                 g_ReplayCompressionWindow[end] = static_cast<unsigned char>(c);
             position = (position + 1) & 0x1fff;
             if (length)
-                matchLength = FindReplayCompressionMatch(position, &matchPosition);
+                nextMatchLength = FindReplayCompressionMatch(position, &matchPosition);
         }
     }
     if (!(mask >>= 1)) { *out++ = static_cast<unsigned char>(bits); bits = 0; mask = 0x80; }
