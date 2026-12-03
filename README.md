@@ -44,6 +44,9 @@ Current reviewed boundaries, source mappings and exact-byte counts are generated
 in [`docs/PROGRESS.md`](docs/PROGRESS.md). Start continuation at
 [`docs/RE_HANDOFF.md`](docs/RE_HANDOFF.md); the
 [`working knowledge`](docs/KNOWLEDGE_BASE.md) links the detailed topic records.
+For an agent handoff, read that resume note before launching builds, and consult
+[`ARTIFACTS`](docs/ARTIFACTS.md) before using an older private cache path. Inactive
+trial builds may be archived; restore only the selected family when needed.
 
 Maintained source covers large actor, damage, projectile, controller and emitter
 routines alongside complete byte-exact helpers. Source coverage and exact codegen

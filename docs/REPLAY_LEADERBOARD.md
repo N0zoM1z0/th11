@@ -112,3 +112,10 @@ not a canonical exact unit. The constructor variant matrix and complete
 PDB/MAP producer checks are retained in
 `.analysis/probe-leaderboard-constructor-loops-20261112.log` and
 `.analysis/probe-leaderboard-ctor-initial-byte-diff-20261112.log`.
+
+That public-symbol restriction describes the historical Oracle. The current
+[linked Oracle](LINKED_ORACLE.md) can authenticate an owner-named EH-handler
+address through the MAP Static symbols section with `eh_static = true`.
+This allocator remains unregistered and nonexact in the ledger; revisit a cold
+producer's complete owner and static-handler identity before changing source
+merely to obtain a public handler symbol.

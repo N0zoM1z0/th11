@@ -497,14 +497,14 @@ consume these files, as confirmed by
 Relevant compiler controls are retained under
 `.analysis/laser-collision-{shapes,constructors,profile-controls,output3d}-20261202*.log`.
 
-The line source edit also changes C2's collision frontier in its reduced family:
-the current contribution is 640 bytes/7 fields/627 differences, with the aligned
+The line source edit changed C2's collision frontier in its reduced family:
+that checkpoint produced 640 bytes/7 fields/627 differences, with the aligned
 callee prologue removed. The earlier 643-byte candidate retained that frame.
-Current full report:
+Historical full report:
 `.analysis/laser-player-collision-line-update-affected-20261202bz-full-replay-20261201.json`.
-Restore the collision call boundary before treating the changed stack layout as
-a new vector-math failure. The complete line owner remains independently exact
-in its full VM/factory family.
+The boundary and lifetime changes below supersede that candidate with
+637 bytes/seven fields/147 differences. The complete line owner remains
+independently exact in its full VM/factory family.
 
 ### Restored collision boundary and shared vector lifetimes (2026-12-03)
 
@@ -584,8 +584,9 @@ native aligned frame; copying half-size before scaling produces 673 bytes.
 Three-component vector classes, including a base-vector form, retain 643 bytes
 and 484 differences. None was adopted. Logs:
 `.analysis/laser-collision-{targeted,scale-controls,vectorclass}-20261202*.log`.
-The retained by-value double scale and three-dimensional output helpers remain
-the closest reviewed frame shape.
+Those controls describe the earlier 643-byte candidate. The later
+[boundary and vector-lifetime correction](#restored-collision-boundary-and-shared-vector-lifetimes-2026-12-03)
+is the maintained 637-byte frontier.
 
 ## Next
 
@@ -750,10 +751,12 @@ and `laser-player-overlap-native-review-20261202cn.json`. The initial source
 introduction had no existing exact input consumer:
 `.analysis/laser-aim-existing-exact-consumers-20261202cq.log`.
 
-The earlier collision's full VM/factory context, exported caller and `/Oy-`
-controls still fail its aligned target prologue; value-return and value-argument
-vector forms do not recover it either. The new pure sibling supplies an aligned
-comparison context without changing those sources. See the bounded controls
+At that checkpoint, the collision's full VM/factory context, exported caller
+and `/Oy-` controls did not recover its aligned prologue; neither did value-return
+or value-argument vectors. The pure sibling then supplied an aligned comparison
+context. The later independent tail boundary restores collision alignment as
+documented [above](#restored-collision-boundary-and-shared-vector-lifetimes-2026-12-03).
+The earlier bounded controls are
 under `.analysis/laser-collision-{real-call-context-20261202ca,boundary-controls-20261202cb,value-boundaries-20261202cc,value-arguments-20261202cd,real-position-20261202ce}.log`.
 For infinite initialization, clear/sound helpers, shared-zero and literal-zero
 forms keep the existing gap; `/Os` and `/O1` lose the native prefix. Those

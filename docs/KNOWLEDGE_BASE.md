@@ -4691,3 +4691,25 @@ complete 63-byte owner and all six fields now pass cold VC9 RTM `/GL` replay.
 The existing interpreter declaration and four original opcode-124/125 calls
 identify the helper without a new ABI declaration.
 [Native review and strict proof](SECONDARY_PAIR_MATH.md#complete-interpreter-random-angle-helper-2026-12-03).
+
+## Unpromoted default-font model (2026-12-03)
+
+Native `4433D0` initializes a 44-byte font descriptor: handle at 0, width/height
+at 4/8, a 28-byte VC9 string at `0C`, and weight at `28`. Defaults are handle
+zero, width zero, height 16, weight 600 and the existing 13-byte Gothic face.
+`443D20`/222 bytes creates a temporary font with the supplied height, charset 1
+and pitch/family `30h`, calls the existing outlined-surface renderer, deletes
+the font and destroys the string. Full original reviews are
+`.analysis/text-raster-neighbors-review-20261203js.txt` and
+`.analysis/text-font-state-review-20261203ju.txt`.
+
+The first private graph specializes string assignment to count 13. Adding
+independent normal-COFF string/default callers restores generic string-method
+extents of 218/214 bytes and a complete 222-byte draw diagnostic with eight
+fields/zero differences. Its default-settings producer is still 268/111 bytes;
+no canonical acceptance or library-origin exclusion was registered. The earlier
+explicit-constructor model instead has a 19-byte factory forwarding to a
+106-byte constructor. Resume from `.analysis/text-font-generic-20261203jw.py`
+and its log; keep these lifetime alternatives distinct. The operator switched
+to handoff cleanup after this bounded experiment, so no further compiler job
+or source integration is pending.

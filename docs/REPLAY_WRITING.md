@@ -138,10 +138,12 @@ the inner loop), and the candidate does the opposite.
 ## Historical VC9 /GL compressor diagnostic (2026-11-11)
 
 The earlier high-level C++ encoder produced a 760-byte contribution and
-preserved five call sites, but it did not match the original. It is superseded
-by `replay-compression-main`, whose canonical strict replay now verifies the
-complete 795-byte owner and all five call fields. The older 414-byte match-finder and 90-byte delete contributions are
-superseded by the complete416-byte and79-byte native private-ABI owners.
+preserved five call sites, but it did not match the original. The current
+`replay-compression-main` frontier compares the complete 795-byte owner and
+all five call fields; it remains nonexact because of the register allocation
+gap described above. Equal contribution size is not a passing strict replay.
+The older 414-byte match-finder and 90-byte delete contributions are superseded
+by the independently exact 416-byte and 79-byte native private-ABI owners.
 The diagnostic PE is not runnable game data and does not establish the
 original production translation-unit partition or class authorship. No
 full-image cold replay was run; only the changed compressor, match finder

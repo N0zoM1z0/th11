@@ -1,50 +1,44 @@
 # TH11 private artifacts and storage hygiene
 
-The durable reconstruction is tracked in `src/`, `probes/`, `config/`,
-`scripts/` and `docs/`. Resume from [RE_HANDOFF](RE_HANDOFF.md); project totals
-come from [PROGRESS](PROGRESS.md).
+Tracked source, probes, ledgers, scripts and notes are the durable project.
+Start at [RE_HANDOFF](RE_HANDOFF.md); totals come from [PROGRESS](PROGRESS.md).
+Original game input, tool payloads and generated artifacts remain private.
 
-## Handoff cleanup — 2026-12-02, pass h
+## Handoff cleanup — 2026-12-03
 
-Archived 96 inactive, unconfigured build directories containing 2,275 files,
-verified every archived file against its original SHA-256, then removed the
-loose directories. Selection protected every configured output path, including
-configured descendants, and the six active private models listed below.
-No repository compiler, Ghidra or debugger job was active.
+Archived 327 inactive, unconfigured build directories containing 1,804 files.
+Every archived file was checked against its original SHA-256 before the loose
+copy was removed. File content shrank from 129,564,441 to 3,513,868 bytes,
+freeing 126,050,573 bytes (about 120 MiB). Compression used one CPU at nice 10.
 
-| Measure | File-content bytes |
-| --- | ---: |
-| Loose files archived | 225,190,614 |
-| Single-threaded xz archive | 9,281,120 |
-| Net storage reduction | 215,909,494 (about 206 MiB) |
+Archive: `.analysis/archives/inactive-builds-handoff-20261203.tar.xz`.
+SHA-256: `6ef245065075329e947f7574744f426482cae301c3268e8e2c5d86532cd6d158`.
+Selection, verified file hashes and result are recorded in:
 
-Archive: `.analysis/archives/inactive-builds-agent-handoff-20261202h.tar.xz`.
-SHA-256: `7d1a73d19b6d10b49c87b8bac178a67f889c71b3c73df2108b1c09ba360818c9`.
-Private selection, verified hashes and summary:
+- `.analysis/storage-handoff-candidates-20261203.tsv`
+- `.analysis/storage-handoff-verified-files-20261203.tsv`
+- `.analysis/storage-handoff-summary-20261203.json`
 
-- `.analysis/storage-handoff-candidates-20261202h.tsv`
-- `.analysis/storage-handoff-verified-files-20261202h.tsv`
-- `.analysis/storage-handoff-summary-20261202h.json`
+All configured build paths, their ancestors/descendants and the private models
+below were protected. All 9,291 protected files retained their sizes and
+modification times. Every configured exact output path remains present.
+Twenty frontier paths were already absent before cleanup; their names are in
+`.analysis/storage-handoff-missing-outputs-20261203.tsv`. Cold-build a missing
+frontier when needed. No TH11 compiler, Ghidra or debugger job was running.
 
-All 8,848 existing protected files retained their sizes and modification times.
-All configured exact output paths are present. Nineteen older frontier output
-paths were already absent and do not intersect this cleanup; their unit names
-are recorded in `.analysis/storage-handoff-missing-outputs-20261202h.tsv`.
-Cold-build a selected missing frontier rather than assuming its cache exists.
-
-Allocated usage after this pass is about 795 MiB for `build/`, 283 MiB for
-`.analysis/` including archives, 764 MiB for `.tools/` and 14 MiB for
-`ghidra-project/`. These are storage snapshots, not build requirements.
+Allocated storage after cleanup: `build/` about 826 MiB, `.analysis/` 305 MiB,
+`.tools/` 764 MiB and `ghidra-project/` 14 MiB. These are storage snapshots,
+not requirements for a new checkout.
 
 ## Retained working state
 
-Keep the original `resources/th11.exe`, pinned compiler and TH11 Wine prefix,
-Ghidra project and isolated `.analysis/factory-runtime/` state. Analysis sources,
-recipes, target reviews, comparisons, compiler traces and earlier archives were
-retained. Configured exact and existing frontier families remain unpacked with
-their objects, PE/MAP/PDB files and receipts.
+The original `resources/th11.exe`, compiler, game-specific Wine prefix,
+Ghidra database and `.analysis/factory-runtime/` were retained. All analysis
+sources, recipes, target reviews, comparisons, traces and prior archives remain.
+Configured exact and existing frontier families stay unpacked, with their
+objects, PE/MAP/PDB files and receipts.
 
-These unconfigured private models also remain unpacked under `build/probe-ltcg/`:
+These unconfigured private models also remain unpacked in `build/probe-ltcg/`:
 
 - `BulletMotion-base-copy-value-return`
 - `BulletMotion-integrated-value`
@@ -52,36 +46,35 @@ These unconfigured private models also remain unpacked under `build/probe-ltcg/`
 - `StageTween-integrated-value`
 - `PlayerFactory-direct-members-20261201`
 - `PlayerFactory-real-initializer-20261201`
+- `AngularConversionWalk-20261202hw-walk-state`
+- `TextFontLifetime-20261203jv`
+- `TextFontGeneric-20261203jw`
 
-Before a future prune, inspect all build paths in `config/match-units.toml`.
-Protect ancestors and descendants as well as the named family itself: an
-unconfigured parent can contain a configured exact child. Preserve active jobs
-and their reused inputs. An old path reference can identify an experiment
-whose generated cache is now archived; it does not require keeping every trial
-unpacked.
+Before another prune, inspect every build path in `config/match-units.toml`.
+An unconfigured parent can contain a configured exact child. Preserve running
+jobs and their reused inputs. A historical path in an analysis recipe may now
+refer to an archived cache; that does not require keeping every trial unpacked.
 
-## Restore only the family needed
+## Restore only the needed family
 
-Run from the repository root. List the archive first, then select one family:
+Run from the repository root. List the archive, then extract the selected path:
 
 ```bash
-tar -tJf .analysis/archives/inactive-builds-agent-handoff-20261202h.tar.xz
-tar -xJf .analysis/archives/inactive-builds-agent-handoff-20261202h.tar.xz build/probe-ltcg/EndingProcess-focus-20261202
+tar -tJf .analysis/archives/inactive-builds-handoff-20261203.tar.xz
+tar -xJf .analysis/archives/inactive-builds-handoff-20261203.tar.xz build/probe-ltcg/ScreenEffectWrapping-20261203jo
 ```
 
-The older archives also remain available:
+Earlier archives are retained:
 
-| Archive under `.analysis/archives/` | Contents |
+| Archive under `.analysis/archives/` | Contents / inventory |
 | --- | --- |
-| `inactive-builds-handoff-20261202.tar.xz` | Earlier 245 inactive build families; verified inventory in `.analysis/storage-archive-verified-files-20261202.tsv` |
-| `inactive-probe-builds-agent-handoff-20261201.tar.gz` | Earlier 181 inactive probe families; inventory in `.analysis/agent-handoff-archive-files-20261201.json` |
+| `inactive-builds-agent-handoff-20261202h.tar.xz` | 96 inactive families; `.analysis/storage-handoff-verified-files-20261202h.tsv` |
+| `inactive-builds-handoff-20261202.tar.xz` | 245 inactive families; `.analysis/storage-archive-verified-files-20261202.tsv` |
+| `inactive-probe-builds-agent-handoff-20261201.tar.gz` | 181 inactive families; `.analysis/agent-handoff-archive-files-20261201.json` |
 | `config-snapshots-20261201-handoff.tar.gz` | 28 historical manifest snapshots |
 
-For gzip archives use `tar -tzf` / `tar -xzf` with the selected path. Full older
-cleanup narratives remain in Git; their sizes and unpacked-path lists describe
-those earlier snapshots.
-
-Restoring an old cache does not make its receipt current. Rebuild that selected
-context before an exact comparison when inputs differ. Never rewrite historical
-receipts to manufacture a pass. Documentation/storage cleanup needs no compiler,
-Ghidra run, broad replay or runtime suite.
+Use `tar -tzf` / `tar -xzf` for gzip archives. Older cleanup narratives and
+storage snapshots remain in Git history. Restoring an old cache does not make
+its receipt current: rebuild only that selected context if its inputs changed.
+Never edit historical receipts to manufacture a pass. Documentation and storage
+cleanup require no compiler, analyzer, broad replay or runtime suite.

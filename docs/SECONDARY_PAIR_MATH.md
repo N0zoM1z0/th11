@@ -128,17 +128,6 @@ this full code contribution, not the unknown original class/TU ownership.
 Evidence: `.analysis/duplicate-angle-and-viewport-review-20261119.txt`
 and `.analysis/secondary-angle-40b830-strict-20261119.log`.
 
-## Independent 0x40B830 wrapped-angle owner (2026-11-19)
-
-The complete 101-byte function at 0x40B830 is byte-identical to the
-separately reviewed 0x4195F0 and 0x435480 signed angle-difference owners,
-but has its own real call at 0x40ABF8. A distinct natural C++ definition
-`SecondaryAngleDifference40B830` reproduces all three float-rounded x87
-return paths without ASM or code padding. The pinned VC9 `/GL` local linked
-primary owner passed *strict cold replay*: 101/101 bytes, 34/34 original
-instructions, and three independently reviewed DIR32 fields for π (+0x10)
-and 2π (+0x23/+0x45) all resolve with zero byte differences.
-
 The adjacent 0x419660 cosine owner is now exact through normal C++ after
 restoring the compiler's eight-byte-aligned live return local, which generates
 the native 31-byte frame and float store/reload without ASM or padding.
@@ -239,36 +228,19 @@ All raw addends are zero. Both procedures are library exclusions, with no
 reconstruction/exact credit. The previously uncertain486590 callee is now the
 real double cdecl floor; this resolves dependency identity, not wrapper codegen.
 
-## Exact proof, reproduction and scope
+## Pair-access proof history
 
-Eight canonical units close130 complete target bytes: mode4, initial11, target12,
-timer52, duration getter4, stop8, subtraction16 and scaling23. The timer leaf's
-native entry receives its pair pointer in EAX; the complete host's `/GL` support
-list includes this real implementation so all five pair-tween reset call sites
-retain the no-push register form. The sole relocation is timer offset31 DIR32
-g_AnimationTimeScale->4A7948 with zero addend. Independent native instruction
-decoding and prior scale ownership establish this binding. Strict cold proof
-requires full unique public primary-TU PDB contributions,
-exhaustive fields and complete zero-byte comparison with current source/header/
-support/tool/producer/PE/MAP/PDB receipts. It passes for all eight owners.
+The initial eight-unit acceptance group covered 130 bytes. Its timer reset
+receives the pair in EAX and binds `g_AnimationTimeScale` at `4A7948`; including
+the real body preserves the complete host's five no-push reset calls. Later
+setters and the addition owner have their separate complete proofs above.
+Current membership comes from the `SecondaryPairAccess.cpp` units in
+`config/match-units.toml`, rather than that historical total.
 
-The actual previous receipts select19 affected old units through StageTween,
-StageScript, AnimationTween, SecondaryPairTween and SecondaryActorMotion. Final
-selected cold replay passes27 units across6 linked families. Source hashes are
-frozen before compilation and unchanged afterward; no full cohort is replayed.
-The historical eight-unit exact total predates the recovered duration setter and add leaf. The large math owners remain non-exact. The current selected pair family has twelve exact functions spanning 188 native bytes; the latest source-scoped 12-unit cold replay passed with zero differences.
-
-This adds14 source mappings/373 target bytes,11 omitted pair candidates and one
-omitted CRT candidate. Fifteen new boundary/origin reviews include13 new
-indeterminate origins and two library exclusions. Already reviewed motion math
-and419660 retain their earlier indeterminate provenance; no origin is inferred
-from successful codegen or proximity.
-
-Private receipts/dumps remain in.analysis and build; no vendor binary, object,
-decompiler dump or instruction bytes are committed. Relevant direct Ghidra
-queries are span-ADDRESS-review.txt, with the existing full pair/state exports.
-Private probes record full contributions and exhaustive decoded fields, never
-prefix acceptance. Broad runtime/product/port work remains later.
+The historical shared-input replay passed 27 units in six families after the
+StageTween arithmetic correction. It is an earlier checkpoint, not a recurring
+replay requirement. The vector/fog tween owners now have their own exact proofs
+in [STAGE_TWEEN](STAGE_TWEEN.md); the pair step itself remains nonexact.
 
 ## Exact natural C++ cosine wrapper (0x419660)
 
