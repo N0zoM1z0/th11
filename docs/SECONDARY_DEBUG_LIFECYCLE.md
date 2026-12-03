@@ -84,6 +84,19 @@ before twelve CC bytes; the separate deleting entries at `40D5C0` and
 consumers of the changed header passed:
 `.analysis/debug-session-creation-affected-cold-20261204.log`.
 
+## Exact debug-session deleting entries
+
+Both 18-byte entries after the factory are distinct owners. `40D5C0` takes a
+non-null session, destroys and frees it, and returns its former address.
+`40D5E0` is the optional deletion path: a null receiver goes directly to RET.
+Neither has a known incoming reference. Their ordinary C++ lifetime forms
+recover the private ESI receiver when linked with the real session destructor.
+
+A single cold build replays both complete bodies and their two call fields
+each (`40D320` destructor, `45FD49` scalar delete) with zero differences.
+Review: `.analysis/debug-session-creation-entries-20261204.txt`. Proof:
+`.analysis/secondary-debug-session-delete-strict-cold-20261204.log`.
+
 ## Full secondary debug-session destructor (0x40D320, 462 bytes)
 
 `src/SecondaryDebugSessionLifecycle.cpp` now owns the complete

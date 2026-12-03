@@ -200,6 +200,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D4F0,unknown,SecondaryEclDebug,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
 0x0040D500,unknown,SecondaryEclDebug,indeterminate,unknown,secondary-debug-load-body-origin-20261112
 0x0040D570,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-session-creation-20261204
+0x0040D5C0,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-session-deleting-entries-20261204
+0x0040D5E0,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-session-deleting-entries-20261204
 0x0040D600,unknown,SecondaryEclDebug,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
 0x0040DAC0,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-overlay-origin-2026-11-12
 0x0040DDD0,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-registration-20261204

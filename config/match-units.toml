@@ -21894,3 +21894,37 @@ size = 8
 linkages = [
   { offset = 1, type = "REL32", symbol = "?LoadMenuReplaySelection@@YAXXZ", target = 0x0043DC50 },
 ]
+
+[units.delete-secondary-debug-session-storage]
+artifact_kind = "linked-pe"
+source = "src/SecondaryDebugSessionDelete.cpp"
+inputs = []
+support_sources = ["src/SecondaryDebugSessionLifecycle.cpp", "src/StageLifecycle.cpp", "src/SecondaryDebugFilenameCleanup.cpp", "src/FrameRuntime.cpp", "src/ChainRemove.cpp", "probes/secondary-debug-session-delete-context.cpp"]
+output_dir = "build/match-linked/SecondaryDebugSessionDelete"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SecondaryDebugSessionDeleteProbe@8"
+functions = ["DeleteSecondaryDebugSessionStorage"]
+symbol = "?DeleteSecondaryDebugSessionStorage@@YGPAUSecondaryEclDebugOwner@@PAU1@@Z"
+target_address = 0x0040D5C0
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1SecondaryEclDebugOwner@@QAE@XZ", target = 0x0040D320 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.delete-secondary-debug-session]
+artifact_kind = "linked-pe"
+source = "src/SecondaryDebugSessionDelete.cpp"
+inputs = []
+support_sources = ["src/SecondaryDebugSessionLifecycle.cpp", "src/StageLifecycle.cpp", "src/SecondaryDebugFilenameCleanup.cpp", "src/FrameRuntime.cpp", "src/ChainRemove.cpp", "probes/secondary-debug-session-delete-context.cpp"]
+output_dir = "build/match-linked/SecondaryDebugSessionDelete"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "SecondaryDebugSessionDeleteProbe@8"
+functions = ["DeleteSecondaryDebugSession"]
+symbol = "?DeleteSecondaryDebugSession@@YGXPAUSecondaryEclDebugOwner@@@Z"
+target_address = 0x0040D5E0
+size = 18
+linkages = [
+  { offset = 6, type = "REL32", symbol = "??1SecondaryEclDebugOwner@@QAE@XZ", target = 0x0040D320 },
+  { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]

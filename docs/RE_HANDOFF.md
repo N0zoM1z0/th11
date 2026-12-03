@@ -34,8 +34,9 @@ receiver. The promoted slow-rate vararg still makes VC9 align the stack.
 [Page update](MENU_CONTROLLER.md#complete-replay-selection-page-update-2026-12-04) ·
 [Page draw](MENU_CONTROLLER.md#complete-replay-selection-draw-2026-12-04).
 
-Debug-session factory `40D570` (68 bytes, five fields), registration
-`40D250` (195 bytes) and update callback `40DDD0` (five bytes) are exact.
+Debug-session factory `40D570` (68 bytes), deleting entries `40D5C0`/`40D5E0`
+(18 bytes each), registration `40D250` (195 bytes) and update callback
+`40DDD0` (five bytes) are exact.
 The factory's 155-byte constructor uses the real thread and VM members;
 46 bytes still differ in the selection-store schedule. The affected factory,
 registration, callback, destructor and filename cleanup passed scoped replay.
