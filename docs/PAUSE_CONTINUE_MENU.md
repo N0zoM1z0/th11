@@ -13,6 +13,15 @@ EBP frame and EBX receiver. The last eight bytes and remaining codegen
 scheduling differences are open. Older 3172/3192, 3128/3192 and narrow
 3192/3196 diagnostics below are historical experiments, not the current best.
 
+## Standalone slow-rate reader
+
+`ReadPauseSlowRate` (`42BA50`) divides the timing record's elapsed and limit
+values, rounds the ratio to float, then returns `100.0 - ratio * 100.0` as
+float. Both roundings emit x87 stores and reloads of the same four-byte slot.
+The formula agrees with score insertion and replay writing; no incoming
+reference to this standalone entry is known. All 36 bytes and both address
+fields passed `.analysis/pause-slow-rate-strict-cold-20261204.log`.
+
 ## Target and source scope
 
 Direct hash-attested Ghidra/full-span/reference/table review plus independent PE

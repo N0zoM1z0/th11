@@ -143,6 +143,7 @@ ClosePbgLowLevelFile,0x00441E40,function
 ClosePreparedMusic,0x00449FE0,function
 CloseSharedReplayReader,0x004589D0,function
 ResetRuntimeDefaults,0x0042B9F0,function
+ReadPauseSlowRate,0x0042BA50,function
 CommitPauseMenuScore,0x0042BA20,function
 ComposeSecondaryMotion,0x00459590,function
 CompressReplayData,0x004423A0,function

@@ -137,6 +137,7 @@ ClosePbgLowLevelFile
 ClosePreparedMusic
 CloseSharedReplayReader
 ResetRuntimeDefaults
+ReadPauseSlowRate
 CommitPauseMenuScore
 ComposeSecondaryMotion
 CompressReplayData
