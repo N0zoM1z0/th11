@@ -38,9 +38,16 @@ replay-save page preserves that entry's private ESI receiver.
 EH-protected), then `g_ReplayRecordRegistry.InitializeRecord(record, mode)`
 or `LoadReplayStageData`, destroying the record on failure. The playback
 factory matches all 198 bytes and ten fields with the real save-page caller,
-including the owner-named EH address at `48A87B`. The recording factory still
-differs. Both exact playback and deletion units passed scoped cold replay:
+including the owner-named EH address at `48A87B`. Both exact playback and
+deletion units passed scoped cold replay:
 `.analysis/menu-replay-lifetime-primary-strict-20261204.log`.
+
+The recording factory still differs around the initializer call. With the
+real initializer but a constant registry receiver, VC9 drops that receiver
+from the call. A dynamic registry restores the address field, but VC9 passes
+the record in EDX and mode on the stack, not the native stack record and EAX
+mode. Four caller-shape controls keep the 201-byte candidate unchanged:
+`.analysis/replay-recording-factory-mode-abi-controls-20261204.log`.
 
 ## Payload checksum 437500
 
