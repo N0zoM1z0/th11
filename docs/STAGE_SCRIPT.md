@@ -86,11 +86,19 @@ native/candidate slot maps in `.analysis/stage-script-slot-map-20261205.txt`
 and `.analysis/stage-script-split-slot-map-20261205.txt`.
 
 The [constructed vector result](KNOWLEDGE_BASE.md#tween-result-types-account-for-the-remaining-frame-alignment-2026-11-26)
-and separate Bezier locals reduce this owner's remaining gap to 50 bytes in an
-isolated link. A constructed fog result lets it call the actual
-`StepStageFogTween` directly and leaves 59 differences. The control alters the
-linked tween implementations; retain the shared declarations until their exact
-contexts are checked. See `.analysis/stage-script-constructed-result-20261205.log`.
+and separate Bézier locals recover the full slot layout in an isolated link.
+A constructed fog result lets it call `StepStageFogTween` directly. Scoped
+sine values recover the oscillator scratch slots, leaving 39 byte differences
+with all 78 fields replayed. The remaining changes are the opcode 17 cursor
+reload and the order of the fog call's `push` and receiver adjustment.
+
+Do not adopt the return types yet. An aggregate base-copy constructor restores
+the 883-byte vector callee, but its best mode-17 source still reverses two
+operand bytes. The constructed fog callee also grows in its existing exact
+context (best control 763 versus 737 bytes). The canonical callee proofs
+remain unchanged. See `.analysis/stage-script-last-shapes-20261205.log`,
+`.analysis/stage-script-constructed-copy-parents-20261205.log` and
+`.analysis/stage-script-constructed-callee-shapes-20261205.log`.
 
 ## Adjacent exact marker-seek helper
 

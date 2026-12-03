@@ -73,9 +73,9 @@ private position/receiver registers and both full extents.
   instead of ECX. The color exits and slot setup match.
   [Menu notes](MENU_CONTROLLER.md#complete-replay-save-page-draw)
 - Stage script (`404470`) matches the full 2,736-byte extent and `0x98`
-  frame; all ten affected exact units passed. A private constructed-return
-  control reduces the gap to 59 bytes with the real fog call. Check the shared
-  tween bodies before adopting the new return types.
+  frame; all ten affected exact units passed. Private constructed returns
+  and scoped sine values leave 39 differences in the caller but change both
+  exact tween helpers. Keep the shared declarations while closing those gaps.
   [Slot comparison](STAGE_SCRIPT.md#current-stack-slot-comparison)
 - Stage culling (`403950`) reuses the first corner slot to recover the
   distance-vector copy. Strict replay covers 1,643 bytes and all 11 fields;
