@@ -999,6 +999,12 @@ DrawHudColoredRectangle,0x00448180,function
 UpdateRuntimeScene,0x0042B0E0,function
 UpdateRuntimeFrame,0x00429030,function
 InitializeRuntimeInput,0x00447AB0,function
+ReadRuntimeInputOption6,0x0042B760,function
+ReadRuntimeInputOption5,0x0042B770,function
+ReadRuntimeInputOption3,0x0042B780,function
+ReadRuntimeInputOption1,0x0042B790,function
+ReadRuntimeInputOption0,0x0042B7B0,function
+ReadRuntimeInputOption2,0x0042B7C0,function
 ReleaseRuntimeInput,0x0042B7F0,function
 RefreshRuntimeInput,0x00447C60,function
 EnumerateRuntimeJoystick,0x00447CB0,function

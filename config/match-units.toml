@@ -14791,6 +14791,90 @@ linkages = [
   { offset = 25, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
 ]
 
+[units.read-runtime-input-option6]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputOptionReads.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-option-reads-context.cpp"]
+output_dir = "build/match-linked/RuntimeInputOptionReads"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeInputOptionReadsProbe@8"
+functions = ["ReadRuntimeInputOption6"]
+symbol = "?ReadRuntimeInputOption6@@YGHPBURuntimeInputOwnerView@@@Z"
+target_address = 0x0042B760
+size = 13
+linkages = []
+
+[units.read-runtime-input-option5]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputOptionReads.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-option-reads-context.cpp"]
+output_dir = "build/match-linked/RuntimeInputOptionReads"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeInputOptionReadsProbe@8"
+functions = ["ReadRuntimeInputOption5"]
+symbol = "?ReadRuntimeInputOption5@@YGHPBURuntimeInputOwnerView@@@Z"
+target_address = 0x0042B770
+size = 13
+linkages = []
+
+[units.read-runtime-input-option3]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputOptionReads.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-option-reads-context.cpp"]
+output_dir = "build/match-linked/RuntimeInputOptionReads"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeInputOptionReadsProbe@8"
+functions = ["ReadRuntimeInputOption3"]
+symbol = "?ReadRuntimeInputOption3@@YGHPBURuntimeInputOwnerView@@@Z"
+target_address = 0x0042B780
+size = 13
+linkages = []
+
+[units.read-runtime-input-option1]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputOptionReads.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-option-reads-context.cpp"]
+output_dir = "build/match-linked/RuntimeInputOptionReads"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeInputOptionReadsProbe@8"
+functions = ["ReadRuntimeInputOption1"]
+symbol = "?ReadRuntimeInputOption1@@YGHPBURuntimeInputOwnerView@@@Z"
+target_address = 0x0042B790
+size = 12
+linkages = []
+
+[units.read-runtime-input-option0]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputOptionReads.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-option-reads-context.cpp"]
+output_dir = "build/match-linked/RuntimeInputOptionReads"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeInputOptionReadsProbe@8"
+functions = ["ReadRuntimeInputOption0"]
+symbol = "?ReadRuntimeInputOption0@@YGHPBURuntimeInputOwnerView@@@Z"
+target_address = 0x0042B7B0
+size = 10
+linkages = []
+
+[units.read-runtime-input-option2]
+artifact_kind = "linked-pe"
+source = "src/RuntimeInputOptionReads.cpp"
+inputs = []
+support_sources = ["probes/runtime-input-option-reads-context.cpp"]
+output_dir = "build/match-linked/RuntimeInputOptionReads"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeInputOptionReadsProbe@8"
+functions = ["ReadRuntimeInputOption2"]
+symbol = "?ReadRuntimeInputOption2@@YGHPBURuntimeInputOwnerView@@@Z"
+target_address = 0x0042B7C0
+size = 13
+linkages = []
+
 [units.initialize-runtime-input]
 artifact_kind = "linked-pe"
 source = "src/RuntimeInputInitialization.cpp"

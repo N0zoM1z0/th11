@@ -5,6 +5,10 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
+Six standalone runtime input-option readers from `42B760` through `42B7CC`
+are exact; the gap at `42B7A0` is a separate getter.
+[Review](INPUT_POLLING.md#standalone-input-option-readers).
+
 Runtime critical-section exit `42B700` is exact. Computing the depth-byte
 offset separately fixes the remaining SIB byte. [Review](RESOURCE_FILES.md#independent-bindings-and-cold-proof).
 

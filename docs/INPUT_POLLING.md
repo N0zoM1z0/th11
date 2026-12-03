@@ -100,6 +100,15 @@ Strict proofs: `.analysis/poll-input-buttons-strict-20261204.json` and
 `.analysis/poll-keyboard-input-for-slot-final-strict-20261204.json`.
 Indexed controls: `.analysis/input-slot-{prologue,address-order}-20261204.log`.
 
+## Standalone input-option readers
+
+Six independent entries near `ReleaseRuntimeInput` read bits 6, 5, 3, 1,
+0, and 2 of the option word at runtime `+200h`. They take the runtime in EAX
+and return 0 or 1 in EAX. They have no known callers. Bit 4 already has a
+separate exact reader at `428FF0`. The six new bodies match all 74 bytes in
+one scoped cold context:
+`.analysis/runtime-input-option-reads-strict-cold-20261204.log`.
+
 ## Remaining exact work
 
 Reuse one set of WinMM bounds, center, band and position locals across the

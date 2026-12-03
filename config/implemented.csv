@@ -998,6 +998,12 @@ DrawHudColoredRectangle
 UpdateRuntimeScene
 UpdateRuntimeFrame
 InitializeRuntimeInput
+ReadRuntimeInputOption6
+ReadRuntimeInputOption5
+ReadRuntimeInputOption3
+ReadRuntimeInputOption1
+ReadRuntimeInputOption0
+ReadRuntimeInputOption2
 ReleaseRuntimeInput
 RefreshRuntimeInput
 EnumerateRuntimeJoystick
