@@ -58,8 +58,12 @@ fields rather than assigned unproved meanings.
 
 The active getter returns full EAX flags&1. The vector adapter rounds the square
 sum to float, calls the actual31-byte AnimationDistanceRoot4196E0 and returns
-its float result. The callback submits VM+400 with33 vertices through global
-g_RenderBatch to the actual224-byte triangle-fan function451E10, then returns0.
+its float result. The callback submits VM+400 with 33 vertices through `g_RenderBatch` to
+`DrawAnimationVertexFan` at `451E10`, then returns 0. The separate draw
+context also calls that worker with independent renderer and count inputs.
+Without that caller, VC9 specializes those arguments away and emits 17
+bytes rather than the native 25. The restored callback passed strict cold
+replay: `.analysis/animation-fan-draw-strict-cold-20261204.log`.
 
 ## Fan storage and initialization
 

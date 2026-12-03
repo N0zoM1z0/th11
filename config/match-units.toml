@@ -2500,14 +2500,13 @@ linkages = [
 ]
 
 [units.draw-fan-animation-vm]
-frontier = true # exact claim withdrawn 2026-11-28; fails after a cold rebuild at HEAD
 artifact_kind = "linked-pe"
 source = "src/AnimationFan.cpp"
 inputs = ["src/AnimationFan.hpp"]
-support_sources = ["probes/animation-fan-context.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/Random.cpp"]
-output_dir = "build/match-linked/AnimationFan"
+support_sources = ["probes/animation-fan-draw-context.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/AnimationImmediateDrawWorldState.cpp"]
+output_dir = "build/match-linked/AnimationFanDrawCallback"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AnimationFanProbe@28"
+entry = "AnimationFanDrawProbe@16"
 functions = ["DrawFanAnimationVm"]
 symbol = "?DrawFanAnimationVm@@YIHPAUAnimationVmView@@@Z"
 target_address = 0x452680
