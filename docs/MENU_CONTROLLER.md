@@ -336,15 +336,19 @@ the name. Closing destroys the live record and the 25 listed records before
 zeroing the entire 100-pointer array. The opening and closing timer gates
 are distinct (`> 6` and `>= 6`, respectively).
 
-The cold `update-menu-page0f` candidate retains ECX and the `48h` local frame.
-Reading the low input bytes restores all 77 address fields; the complete
-1,392-byte candidate has all 41 call sites and all five table cells, with
-1,149 diagnostic byte differences. Native uses memory-byte tests directly;
-VC9 still reuses a pressed-word register and rearranges the shared exit and
-several editor blocks. Strict comparison rejects the extent mismatch.
+The cold `update-menu-page0f` candidate keeps the ECX receiver and `48h`
+local frame. It now owns 1,416 bytes against native 1,408, with all 41 calls,
+five dispatch cells and 77 replayed fields. For horizontal wrapping, derive
+the column from the signed row quotient and branch to the two constant step
+arguments. This reproduces both native `IMUL`-based division sequences and
+their step selection; `% 13` gave `IDIV`, and ternary step arguments changed
+the branches. Full field replay leaves 1,112 differences, down from 1,149.
+The input memory tests and shared opening/editor exits remain different.
+Both exact replay lifetime consumers passed cold replay.
+
 Review: `.analysis/menu-page0f-update-owner-20261204.txt` and
-`.analysis/menu-page0f-update-native-fields-20261204.json`. Cold comparison:
-`.analysis/menu-page0f-update-final-20261204-full-replay-20261201.json`.
+`.analysis/menu-page0f-horizontal-target-20261204.txt`. Cold comparison and
+consumer replay: `.analysis/menu-page0f-horizontal-{full,affected-cold}-20261204.log`.
 
 ## Complete replay-save page draw
 

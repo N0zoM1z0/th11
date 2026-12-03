@@ -49,6 +49,12 @@ __forceinline bool SaveMenuNavigation(unsigned char button)
     return (pressed & button) || (repeat & button);
 }
 
+__forceinline int ReplaySaveKeyColumn(int index)
+{
+    int row = index / 13;
+    return index - row * 13;
+}
+
 __forceinline void ResetReplaySaveSelection(SecondaryDebugSelectionView &selection)
 {
     const int count = selection.count;
@@ -143,9 +149,19 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
         if (SaveMenuNavigation(0x10)) MoveSecondaryDebugSelection(&keyboard, -13);
         if (SaveMenuNavigation(0x20)) MoveSecondaryDebugSelection(&keyboard, 13);
         if (SaveMenuNavigation(0x40))
-            MoveSecondaryDebugSelection(&keyboard, keyboard.current % 13 == 0 ? 12 : -1);
+        {
+            if (ReplaySaveKeyColumn(keyboard.current) != 0)
+                MoveSecondaryDebugSelection(&keyboard, -1);
+            else
+                MoveSecondaryDebugSelection(&keyboard, 12);
+        }
         if (SaveMenuNavigation(0x80))
-            MoveSecondaryDebugSelection(&keyboard, keyboard.current % 13 == 12 ? -12 : 1);
+        {
+            if (ReplaySaveKeyColumn(keyboard.current) != 12)
+                MoveSecondaryDebugSelection(&keyboard, 1);
+            else
+                MoveSecondaryDebugSelection(&keyboard, -12);
+        }
         if (keyboard.previous != keyboard.current) QueueMeshEffectSound(12);
 
         if (g_InputState.pressed & 0x80001)
