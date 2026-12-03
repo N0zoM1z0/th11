@@ -1157,10 +1157,12 @@ zeros current length; otherwise the retained prefix becomes the new length.
 Later runs make line fragments only if their start is inside the expanded
 viewport. A single retained sample can still make a 16-unit fragment.
 
-The `laser-infinite-radius-clear` cold context reproduces the `32Ch` local
-area and 49 of 50 address fields, but is 1,629 bytes with 1,543 diagnostic byte
-differences. Sharing the 32-unit viewport margin restores one x87 reload.
-The compiler still combines the two GS exits and saves registers earlier.
+The `laser-infinite-radius-clear` cold context emits 1,629 bytes with 49 of 50
+address fields and 1,543 diagnostic byte differences. A shared double margin
+restores the two GS exits, but aligns the stack and grows the local area from
+the native `32Ch` to `344h`. Passing the margin by reference has the same
+result; using a float restores the native frame but merges the exits. The
+selected candidate still omits one 32.0 reload and saves registers earlier.
 The strict comparison rejects the size mismatch. Review and replay:
 `.analysis/infinite-radius-owner-20261204.txt`,
 `.analysis/infinite-radius-native-fields-20261204.json`,

@@ -12,8 +12,8 @@ matches in its own small context. [Review](LASER.md#manager).
 
 Infinite-laser radius clearing `427C00` now has complete source. The native
 owner is 1,644 bytes including the split-run path after the main return.
-The cold candidate is 1,629 bytes with 49/50 fields; it still merges the
-protected exit. [Review](LASER.md#complete-infinite-radius-clearing-and-splitting-source).
+The cold candidate is 1,629 bytes with 49/50 fields. It retains a separate
+protected exit, but its aligned frame is `344h` instead of `32Ch`. [Review](LASER.md#complete-infinite-radius-clearing-and-splitting-source).
 
 The pause draw `42C150` and name editor `42BFE0` now have complete source.
 The draw is 1,177/1,193 bytes with all 70 fields and the native selector map;
