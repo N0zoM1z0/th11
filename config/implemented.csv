@@ -457,6 +457,7 @@ PlayerEmitterOffsetPair::PlayerEmitterOffsetPair
 PlayerEmitterPolarPair::PlayerEmitterPolarPair
 PollInputButtons
 InitializeLegacyRuntimeJoystick
+ClearRuntimeKeyboardToggles
 PollJoystickButtons
 PollKeyboardInput
 PollKeyboardInputForSlot

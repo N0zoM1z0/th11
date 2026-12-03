@@ -463,6 +463,7 @@ PlayerEmitterOffsetPair::PlayerEmitterOffsetPair,0x00433F00,function
 PlayerEmitterPolarPair::PlayerEmitterPolarPair,0x004021D0,function
 PollInputButtons,0x00457DC0,function
 InitializeLegacyRuntimeJoystick,0x004571A0,function
+ClearRuntimeKeyboardToggles,0x00458170,function
 PollJoystickButtons,0x004575A0,function
 PollKeyboardInput,0x004576B0,function
 PollKeyboardInputForSlot,0x00457A50,function

@@ -46,6 +46,17 @@ VC9 `/GL` context with the real log writer. Ghidra's full span and the
 independent PE decode agree on 33 instructions, two returns, and no
 interior entry or table. Proof: `.analysis/legacy-joystick-initialization-strict-20261204.json`.
 
+## Startup keyboard-state reset
+
+Immediately after probing the legacy joystick, startup calls `458170` to
+clear bit 7 (pressed) of every byte in the Win32 keyboard-state array. It
+preserves the low toggle bits despite the existing source name,
+`ClearRuntimeKeyboardToggles`. Neither API call's result controls the loop.
+
+VC9 `/GL` reproduces all 75 bytes, including the stack-cookie check and
+both USER32 imports. The complete extent and four address fields replay
+without differences in `.analysis/runtime-keyboard-reset-strict-20261204.json`.
+
 ## Joystick path
 
 Shared flag bit 0x800 selects DirectInput; the other path uses joyGetPosEx with

@@ -5,8 +5,9 @@ Native product closure, broad runtime comparisons and portability remain later w
 
 ## Current checkpoint
 
-The legacy joystick startup probe `4571A0` is exact: 105 bytes and six
-fields. [Review](INPUT_POLLING.md#legacy-joystick-initialization).
+Two startup input owners are exact: the legacy joystick probe `4571A0`
+(105 bytes, six fields) and keyboard pressed-bit reset `458170` (75 bytes,
+four fields). [Review](INPUT_POLLING.md#legacy-joystick-initialization).
 
 Three [dialogue animation helpers](SECONDARY_DIALOGUE.md#exact-child-and-sprite-helpers)
 remain exact in one smaller cold context. The aligned `AnimationDistanceRoot`
