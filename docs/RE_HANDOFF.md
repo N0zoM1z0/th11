@@ -245,3 +245,31 @@ alias and loop-scoped cursor as isolated probes until the descriptor
 mapping and owner bytes improve. The maintained source remains unchanged;
 the selected unit was rebuilt and receipt-verified, with no full cold
 replay.
+
+### 2026-12-04: semantics-preserving animation cursor `for` form
+
+The live `ExecuteAnimationVm` edit now uses a `for` initializer/increment
+to reload `instruction` from `self->instruction`, with the event handler
+outside the loop and an explicit `goto animation_loop`. This preserves the
+original loop-condition recheck after event handling. The earlier
+11,600/11,672-byte loop-scoped probes jumped to `animation_update` instead
+and are semantically different; their allocator results are not candidates
+for promotion.
+
+Targeted build and receipt verification pass. Current contribution: 11,520
+bytes (11,104 code + 416 dispatch), frame `0xE4`, 3,174 instructions, 261
+calls, 143 jumps, 259 conditional branches. Native: 12,056 bytes, frame
+`0xCC`, 3,203 instructions, 262 calls, 147 jumps, 259 conditional branches.
+Not exact yet; 536 bytes smaller and 0x18 more frame.
+
+C2 `Color`/`ChoosePhysReg` on the maintained object: two `Spillcosts` calls
+(both class 1); symbol 472 (`_vmInput`) priority 10 selects `GF1` index
+`0x20`; symbol 479 (`_instruction`) priority 112 selects `EAX` index `0x01`.
+Their candidate sets are GF1-GF7 and EAX/ECX/EDX/ESI respectively, with
+zero costs. These are `tagPHYSREG` descriptors, not yet proven final
+machine-register assignments. The existing menu-page0F local `RegAssign`
+and `TupMakePhysReg` probes did not hit on this function.
+
+Next: find the function-specific lowering path from these two descriptors
+to the final EBX/EDI code, then run `vmTime`/`vmFlags` source-alias
+experiments against this semantics-preserving `for` form only.

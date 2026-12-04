@@ -211,7 +211,7 @@ __forceinline void EmitStripPair(AnimationExecutionView *self, RenderVertex *&ve
 
 int __stdcall ExecuteAnimationVm(AnimationVmView *vmInput)
 {
-    register AnimationExecutionView *self = State(vmInput);
+    AnimationExecutionView *self = State(vmInput);
     register AnimationInstruction *instruction = self->instruction;
     union
     {
@@ -228,7 +228,31 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *vmInput)
         event = self->event;
         goto animation_event;
     }
-    while ((instruction = self->instruction), instruction->frame <= self->time.current)
+    goto animation_loop;
+animation_event:
+    AnimationInstruction *fallback = 0;
+    AnimationInstruction *label = reinterpret_cast<AnimationInstruction *>(self->scriptStart);
+    while ((label->opcode != 64 || event != Words(label)[0]) && label->opcode != -1)
+    {
+        if (label->opcode == 64 && -1 == Words(label)[0]) fallback = label;
+        label = Next(label);
+    }
+    self->flags.value &= ~0x1000u;
+    self->event = 0;
+    if (label->opcode != 64)
+    {
+        if (!fallback) goto animation_pause;
+        label = fallback;
+    }
+    self->savedTime = self->time;
+    self->savedInstruction = self->instruction;
+    SetStageTimer(&self->time, label->frame);
+    self->flags.value |= 1;
+    self->instruction = Next(label);
+animation_loop:
+    for (instruction = self->instruction;
+         instruction->frame <= self->time.current;
+         instruction = self->instruction)
     {
         switch (instruction->opcode)
         {
@@ -243,26 +267,6 @@ animation_jump:
         SetStageTimer(&self->time, Words(instruction)[3]);
         self->instruction = reinterpret_cast<AnimationInstruction *>(self->scriptStart + Words(instruction)[2]);
         continue;
-animation_event:
-        AnimationInstruction *fallback = 0;
-        AnimationInstruction *label = reinterpret_cast<AnimationInstruction *>(self->scriptStart);
-        while ((label->opcode != 64 || event != Words(label)[0]) && label->opcode != -1)
-        {
-            if (label->opcode == 64 && -1 == Words(label)[0]) fallback = label;
-            label = Next(label);
-        }
-        self->flags.value &= ~0x1000u;
-        self->event = 0;
-        if (label->opcode != 64)
-        {
-            if (!fallback) goto animation_pause;
-            label = fallback;
-        }
-        self->savedTime = self->time;
-        self->savedInstruction = self->instruction;
-        SetStageTimer(&self->time, label->frame);
-        self->flags.value |= 1;
-        self->instruction = Next(label);
     }
     goto animation_update;
 animation_pause:

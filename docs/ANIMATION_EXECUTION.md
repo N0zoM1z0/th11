@@ -1307,3 +1307,66 @@ allocator investigation.
 All of these experiments were isolated linked-unit builds and focused
 C2 debugger runs. No full cold replay was run, and no assembly or padding
 was introduced.
+
+## 2026-12-04: semantics-preserving `for` cursor scope
+
+Correction to the earlier loop-scoped probe notes: the saved 11,600-byte
+and 11,672-byte variants moved `animation_event` outside the loop but
+jumped directly to `animation_update` after handling an event. The
+original loop re-evaluates its frame condition after the event handler,
+so those probe variants are not semantically equivalent and must not be
+promoted or used as allocator evidence for the maintained implementation.
+
+The live source now expresses the original loop backedge explicitly:
+
+```cpp
+animation_loop:
+for (instruction = self->instruction;
+     instruction->frame <= self->time.current;
+     instruction = self->instruction)
+{
+    // existing opcode dispatch and next/jump labels
+}
+animation_event:
+    // existing event selection and saved-state handling
+    self->instruction = Next(label);
+    goto animation_loop;
+```
+
+The `for` initializer and increment reproduce the original comma-expression
+assignment at the `while` condition and after each `continue`. The explicit
+`goto animation_loop` preserves the event path's original loop-condition
+recheck. This is a natural C++ control-flow transformation, not an assembly
+or padding workaround.
+
+The maintained `animation-execution-tween-context` unit was rebuilt and its
+receipt verified. Current `ExecuteAnimationVm` contribution is 11,520 bytes
+(11,104 code bytes plus the 416-byte dispatch table), with a `0xE4` frame
+and 3,174 decoded code instructions (261 calls, 143 unconditional jumps,
+259 conditional branches). Native is 12,056 bytes (11,640 code bytes plus
+the same table), `0xCC` frame, and 3,203 instructions (262 calls, 147
+unconditional jumps, 259 conditional branches). This is a meaningful
+compiler-shape change but is not exact: the contribution is 536 bytes
+smaller and the frame is 0x18 bytes larger.
+
+A fresh C2 trace against the rebuilt maintained object shows two
+`Spillcosts` calls in `Color`, both class 1, and two final
+`ChoosePhysReg` candidates:
+
+| Symbol ID | Final priority | Selected descriptor | Available candidates |
+|---|---:|---|---|
+| 472 (`_vmInput`) | 10 | `GF1` (index `0x20`) | `GF1`–`GF7`, all cost 0 |
+| 479 (`_instruction`) | 112 | `EAX` (index `0x01`) | `EAX`, `ECX`, `EDX`, `ESI`, all cost 0 |
+
+The descriptor fields were read from the actual `tagPHYSREG` entries after
+`ChoosePhysReg`, not inferred from the selected indices. The emitted
+prologue still uses EBX for the VM base and EDI for the instruction cursor;
+the global `ChoosePhysReg` selection is therefore not yet a proven mapping
+to those final machine-register assignments. The menu-page0F local
+`RegAssign`/`TupMakePhysReg` breakpoints did not fire for this function, so
+do not claim that lowering path is understood yet.
+
+Next: trace the target function's actual post-`Color` lowering path for
+these two descriptor pointers, then test `vmTime`/`vmFlags` aliases only on
+this semantics-preserving `for` form. Keep the earlier event-to-update
+probes as invalid codegen controls.
