@@ -346,3 +346,22 @@ size. `MdmWillUseEbxConservative` returns zero on all three target calls.
 Therefore the VM pointer's EBX assignment is not an ABI flex-parameter choice
 or conservative EBX reservation; it comes from `Color` / `ChoosePhysReg`.
 Focus next on the singleton candidate masks and block-weighted priority gap.
+
+### 2026-12-04: chooser masks are singleton on the maintained owner
+
+A fresh trace reads `tagSYM+0x20` as a sparse bitvector at the actual
+`ChoosePhysReg` epilogue. Current owner IDs are 461 (`_vmInput`) and 445
+(`_instruction`), not stale 472/479. The masks are singleton `[4]` and `[8]`,
+which select EBX and EDI at priorities 9,163 and 7,076. `tagSYM+0x10` is zero
+at that point and is not the selected descriptor. `State(vmInput)` is an
+identity inline helper and `AnimationExecutionView` is a typedef alias, so
+C2 coalesces `self` back into the parameter symbol.
+
+The hot-block probe observed membership in `tagBLOCK+0x48/+0x50` sparse sets:
+blocks `0x03229608` and `0x0322A308` contain 461 but not 445 in either set;
+block `0x02D54808` contains 461 in both and 445 only in `+0x50`. The field
+roles are not yet proven; do not call them live-in/live-out until their C2
+consumers are traced. Next: trace the `OrderGlobregs` / `UpdateAffectedGlobregs`
+filtering that produces the singleton masks, then test the direct parameter
+spelling as one isolated C++ experiment. Keep `ExecuteAnimationVm` as the
+only source target; no full cold replay.

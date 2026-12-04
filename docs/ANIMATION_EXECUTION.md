@@ -1506,3 +1506,33 @@ The VM parameter's EBX assignment is produced by the global-register
 `Color`/`ChoosePhysReg` path already traced above. Continue investigating the
 singleton candidate masks and the weighted priorities; do not spend more time
 trying to change `MdmAlloRegParams` for this `__stdcall` function.
+
+## 2026-12-04: current-source global-register candidate masks and CFG evidence
+
+A second fresh C2 run against the maintained `AnimationExecutionTweenContext`
+owner re-read the candidate bitvectors at the actual `ChoosePhysReg` selection
+point. This corrects the stale ID 472/479 traces: the current owner uses
+symbol 461 (`_vmInput`) and symbol 445 (`_instruction`). Their
+`tagSYM+0x20` sparse bitvectors are already singleton at selection:
+`_vmInput` has `[4]` (EBX), `_instruction` has `[8]` (EDI). The chooser selects
+those same indices, at priorities 9,163 and 7,076 respectively. The
+`tagSYM+0x10` field is still zero at this point; do not interpret it as the
+selected descriptor. The choice is represented by the selected index and the
+candidate bitvector in this trace.
+
+The current-source `tagBLOCK` probe also read the sparse bitvectors at
+`+0x48` and `+0x50` for the largest priority-delta blocks. In blocks
+`0x03229608` and `0x0322A308`, both sets contain symbol 461 and omit symbol
+445. In block `0x02D54808`, `+0x48` contains 461 only while `+0x50` contains
+both 461 and 445. The roles/direction of these two block sets have not yet
+been proved from the C2 consumers, so these are recorded as raw set-membership
+facts, not labelled live-in/live-out facts.
+
+The source-level alias `State(vmInput)` is explicitly an identity helper
+(`return vm;`), and `AnimationExecutionView` is a typedef of
+`AnimationVmView`. Thus the maintained C++ spelling
+`AnimationExecutionView *self = State(vmInput)` does not introduce a distinct
+runtime object; C2 coalesces the parameter and its alias into the global
+symbol `_vmInput`. A direct-parameter spelling experiment is now warranted,
+but must be measured against the same owner object and chooser trace before
+promotion.
