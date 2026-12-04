@@ -273,3 +273,30 @@ and `TupMakePhysReg` probes did not hit on this function.
 Next: find the function-specific lowering path from these two descriptors
 to the final EBX/EDI code, then run `vmTime`/`vmFlags` source-alias
 experiments against this semantics-preserving `for` form only.
+
+### 2026-12-04: maintained `ExecuteAnimationVm` final-lowering and register ownership
+
+A target-filtered GDB run reached the actual `LoFinalLower` opcode `0x318`
+handler at C2 `0x511FE872` six times. The handler calls `TupMakePhysReg`.
+Its source operands include the `tagPHYSREG` descriptor at runtime
+`0x77ABE5C8`, whose register ID is 1 (`EAX`). A separate chooser trace against
+the same maintained source object correlated the `ChoosePhysReg` candidate
+pointers by identity with the symbol-table objects: `_instruction` ID 479 at `0x029BF5F8` and `_vmInput` ID 472 at
+`0x029BF400`. At the internal chooser point both select EAX, with priorities
+224 and 56 respectively, class 0, from candidate list `[1, 2, 3, 7, 8, 4, 6]`.
+
+Do not interpret that intermediate EAX descriptor as the final C++ local
+register assignment. Direct disassembly of the maintained linked executable
+shows its prologue loads the VM parameter into EBX and the instruction cursor
+into EDI; native TH11 loads the parameter into EDI and the cursor into EBX.
+The maintained frame is `0xE4`, native is `0xCC`. The descriptor has now been
+followed into final-lowering IR, but the post-`LoFinalLower` assignment and
+prologue-generation path still needs tracing. Next inspect
+`RegSimpleAssignBody`, `RegBuildGlobalConflict`, `RegBuildConflict`, and the
+machine-dependent EBX availability path, then test source-level lifetime
+changes only against this semantics-preserving `for` form.
+
+Current source declaration state: `self` is not declared `register`, while
+`instruction` is. The older note saying both were `register` describes the
+prior checkpoint. No source changes or full cold replay were made in this
+trace stage.
