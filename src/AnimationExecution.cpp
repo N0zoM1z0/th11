@@ -209,9 +209,10 @@ __forceinline void EmitStripPair(AnimationExecutionView *self, RenderVertex *&ve
 }
 }
 
-int __stdcall ExecuteAnimationVm(register AnimationExecutionView *self)
+int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
 {
-    register AnimationInstruction *instruction;
+    register AnimationInstruction *instruction = State(vm)->instruction;
+    register AnimationExecutionView *self = State(vm);
     union
     {
         float floatResult;
@@ -268,7 +269,7 @@ animation_pause:
     OffsetSecondaryTimer(&self->time, -1.0f);
 animation_update:
 #include "AnimationExecutionUpdate.inc"
-    if (self->update && self->update(self)) return 1;
+    if (self->update && self->update(vm)) return 1;
     Tick(&self->time);
     g_AnimationTimeScale = savedScale;
     return 0;
