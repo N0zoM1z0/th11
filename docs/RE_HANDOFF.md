@@ -365,3 +365,14 @@ consumers are traced. Next: trace the `OrderGlobregs` / `UpdateAffectedGlobregs`
 filtering that produces the singleton masks, then test the direct parameter
 spelling as one isolated C++ experiment. Keep `ExecuteAnimationVm` as the
 only source target; no full cold replay.
+
+### 2026-12-04: direct parameter spelling was a no-op and reverted
+
+Tested `ExecuteAnimationVm(AnimationExecutionView *self)` with the identity
+`State(vmInput)` alias removed. Focused owner rebuild and fresh C2 trace showed
+no change in the prologue (`EBX = [ebp+8]`), no change in frame size (`0xE4`),
+and no `MdmAlloRegParams` / `LoParameters` calls; `MdmGenProlog` still
+returned `0xE4`. The source experiment was reverted and the maintained owner
+was rebuilt to baseline. Note that symbol ID 445 changed roles in that
+experiment (chooser mask `[31..38]`, GF0..GF7); re-identify symbols on every
+fresh owner rather than reusing IDs blindly.

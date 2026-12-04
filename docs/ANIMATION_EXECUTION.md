@@ -1536,3 +1536,21 @@ runtime object; C2 coalesces the parameter and its alias into the global
 symbol `_vmInput`. A direct-parameter spelling experiment is now warranted,
 but must be measured against the same owner object and chooser trace before
 promotion.
+
+## 2026-12-04: direct parameter spelling experiment rejected
+
+Tested the natural C++ spelling `int __stdcall ExecuteAnimationVm(
+AnimationExecutionView *self)` and removed the identity alias
+`AnimationExecutionView *self = State(vmInput)`. Rebuilt only the
+`animation-execution-tween-context` owner unit and traced the fresh C2 link.
+The candidate prologue remained `mov ebx, [ebp+8]` and the frame remained
+`0xE4`; the target still uses `mov edi, [ebp+8]` and frame `0xCC`. Neither
+`MdmAlloRegParams` nor `LoParameters` ran for the target, and
+`MdmGenProlog` still returned `0xE4`. Therefore the source spelling change is
+not a register-allocation lever and was reverted; the maintained source and
+owner object have been rebuilt back to the baseline state.
+
+The experiment also changed which `tagSYM` ID 445 represented (its chooser
+mask became `[31..38]`, the `GF0..GF7` class), so old symbol-ID assumptions
+must not be carried across source-shape experiments. Always rediscover the
+symbols from the fresh owner before interpreting chooser records.
