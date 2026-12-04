@@ -1243,11 +1243,12 @@ frame, 11,640 code bytes, 3,203 instructions, 262 calls, 147
 unconditional jumps, and 259 conditional branches.
 
 The maintained-object debugger trace reaches `Color` for
-`ExecuteAnimationVm`, calls `Spillcosts` twice (both class 1), and reaches
-`ChoosePhysReg` for `_vmInput` only. The final priority is 3,534 for
-`_vmInput` and zero for `_instruction`; the only final choice is the VM
-pointer. The linked prologue still places the VM pointer in EBX and the
-instruction cursor in EDI.
+`ExecuteAnimationVm` and calls `Spillcosts` 20 times: three class-1 calls
+and 17 class-0 calls. The earlier two-call report was a truncated watch
+trace, not the complete allocator pass. The final priority is 3,534 for
+`_vmInput` and zero for `_instruction`; only `_vmInput` reaches the final
+`ChoosePhysReg` pass. The linked prologue still places the VM pointer in
+EBX and the instruction cursor in EDI.
 
 The hardware-watchpoint history explains why the instruction symbol is
 discarded. Across 1,426 stops there are 1,408 priority transitions:
@@ -1261,6 +1262,17 @@ The instruction cursor is not merely missing from the final chooser: its
 priority is repeatedly reduced by 707 weighted subtract operations, while
 the VM pointer receives hundreds of positive weighted updates. The
 cleanup/reset writes are kept separate from actual weighted benefit.
+
+The call-scoped watchpoint reduction accounts for all 1,408 writes across
+the 20 calls. Call 2 (class 1) performs 43 `_vmInput` and six
+`_instruction` priority writes but has zero net effect on either symbol.
+Call 6 (class 0) is the dominant pass: `_vmInput` changes by +3,534,
+while `_instruction` has 695 weighted subtracts (-2,600), one weighted
+add (+2), and a +2,598 cleanup/reset write, for zero net change in that
+call. The remaining nonzero instruction deltas are -15 in call 8, -61
+in call 16, and +76 in call 18; they cancel exactly. The other calls
+produce no net priority change. This separates the hot block-cost pass
+from the later cleanup and reset paths.
 
 A natural source-shape experiment moved `AnimationInstruction *instruction`
 inside the interpreter loop, made the loop condition read
@@ -1278,10 +1290,13 @@ Adding only `StageTimerView &vmTime = self->time` to that loop-scoped
 variant flips the priorities: `_instruction` 20 and `_vmInput` 13, and
 both symbols still reach `ChoosePhysReg`. The linked owner is 11,672
 bytes with a 0xEC frame and 11,256 code bytes, but its prologue still
-places the VM pointer in EBX and the cursor in EDI. The C2 selected-index
-values (`0x20` for `_vmInput`, `0x07` for `_instruction`) must be mapped
-through the runtime `tagPHYSREG` table before drawing conclusions about
-physical-register assignment.
+places the VM pointer in EBX and the cursor in EDI. The `ChoosePhysReg` result is an index into C2's 96-byte `tagPHYSREG`
+descriptor table, not an x86 register number. `TupMakePhysReg` computes
+`0x5124E568 + index * 96` and stores that descriptor pointer in the
+generated tuple at offsets `+0x18` and `+0x1C`. Thus the selected indices
+(`0x20` / `0x07` in the time-only probe) still need to be followed through
+tuple lowering before they can be mapped to the final EBX / EDI machine
+registers.
 
 The corresponding `vmFlags`-only alias removes `_instruction` from the
 final chooser; combining `vmTime` and `vmFlags` also leaves only

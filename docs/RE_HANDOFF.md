@@ -216,14 +216,16 @@ free, and symbol-table membership before asserting identity.
 
 ### 2026-12-04: maintained `ExecuteAnimationVm` spillcosts and loop-scoped cursor
 
-The current maintained object supersedes the earlier probe-only 20-call
-`Spillcosts` result. Its `Color` pass calls `Spillcosts` twice, both class
-1; only `_vmInput` reaches `ChoosePhysReg`, with priority 3,534, while
-`_instruction` ends at priority zero. A hardware-watchpoint reduction
-shows 707 weighted subtracts (-2,621) against only two weighted adds
-(+8) for `_instruction`; `_vmInput` receives 539 weighted adds (+4,218)
-and 148 subtracts (-608), ending at 3,534. See
-`ANIMATION_EXECUTION.md` for the per-path reconciliation.
+The maintained object's `Color` pass calls `Spillcosts` 20 times
+(three class 1, 17 class 0), correcting the earlier truncated two-call
+watch trace. Only `_vmInput` reaches `ChoosePhysReg`, with priority
+3,534, while `_instruction` ends at zero. A 1,408-write
+hardware-watchpoint reduction shows 707 weighted subtracts (-2,621)
+against two weighted adds (+8) for `_instruction`; `_vmInput` receives
+539 weighted adds (+4,218) and 148 subtracts (-608), ending at 3,534.
+Call 6 is the dominant class-0 pass; the later instruction deltas (-15,
+-61, +76) cancel. See `ANIMATION_EXECUTION.md` for the full call-scoped
+reconciliation.
 
 A loop-scoped `AnimationInstruction *instruction` plus an event label
 outside the loop makes both `_vmInput` and `_instruction` visible to
@@ -233,9 +235,13 @@ Both variants still emit EBX for the VM pointer and EDI for the cursor;
 the time alias also grows the frame to 0xEC. A `vmFlags` alias removes
 the instruction candidate and is rejected.
 
-Next: inspect the runtime `tagPHYSREG` table behind `ChoosePhysReg`
-indices `0x20` and `0x07`, and trace how those entries become EBX / EDI
-in the emitted function. Keep the time-only alias and loop-scoped cursor
-as isolated probes until the physical-register mapping and owner bytes
-improve. The maintained source is clean and the target unit was rebuilt
-and receipt-verified; no full cold replay was run.
+`ChoosePhysReg`'s selected value indexes a 96-byte `tagPHYSREG`
+descriptor: `TupMakePhysReg` computes `0x5124E568 + index * 96` and
+stores the pointer into the tuple at `+0x18` / `+0x1C`. The indices
+`0x20` and `0x07` in the time-only probe are therefore compiler table
+indices, not x86 register numbers. Next, follow those descriptors through
+tuple lowering to the final EBX / EDI assignments. Keep the time-only
+alias and loop-scoped cursor as isolated probes until the descriptor
+mapping and owner bytes improve. The maintained source remains unchanged;
+the selected unit was rebuilt and receipt-verified, with no full cold
+replay.
