@@ -1048,3 +1048,15 @@ side; indices are jump-table indices, i.e. opcode + 1);
 `.analysis/claude-region-lcs.py` gives per-body alignment for two builds;
 `.analysis/claude-mnem-lcs.py` gives the whole-owner operand-normalized
 alignment.
+
+## VC9 C2 allocator evidence (2026-12-04)
+
+The `ExecuteAnimationVm` investigation now uses the same style of compiler-internal evidence that proved useful in TH075, TH09, and TH10: debugger-attached inspection of the actual pinned linker backend, rather than inferring register allocation from disassembly alone. The TH11 backend's relevant routines include `ChoosePhysReg`, `StackPacking`, `StkColorCmp`, and `StkStackAlloc`.
+
+The focused `ChoosePhysReg` trace captured 233 choices for `ExecuteAnimationVm`. The current candidate assigns `_vmInput` (priority 5473) to EBX and `_instruction` (priority 3534) to EDI. The constraint trace shows the VM live range being admitted to EBX before the later instruction range is split to EDI. Native code requires the opposite ownership: EDI for the VM view and EBX for the instruction cursor. The native prologue reserves 0xCC bytes; the candidate reserves 0xE4.
+
+The debugger trace completed its focused allocator capture but the debug-link process later raised SIGABRT and left no valid debug PE. Treat the 233 allocator decisions as provisional state evidence only. The ordinary linked PE confirms the candidate's 0xE4 frame and reversed register ownership; no debug/normal text-equality claim is made.
+
+Native inspection of the child-ID path shows that `AnimationVmId` is returned through a hidden result buffer held in ESI. `CreateAnimationVmId` at `0x00456020` and the cleanup helper at `0x00456520` operate on that same buffer. The candidate retains the same seven factory calls and five cleanup call sites, with the same two shared cleanup tails, so this ABI/call-topology is already substantially aligned.
+
+Directly spelling the function parameter as `register AnimationExecutionView *self` did not alter the prologue or register ownership. Removing `register` from the local `self` was byte-identical. These are negative controls, not candidate fixes. The next source experiments should target the lifetime/split order of the VM and instruction live ranges, and each must be evaluated with the C2 trace before being retained.

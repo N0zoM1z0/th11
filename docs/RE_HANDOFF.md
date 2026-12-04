@@ -63,3 +63,35 @@ The uncompiled replay-frame-rate draft is still in
 `.analysis/replay-owner-436330-span-20261204.txt` and
 `.analysis/replay-frame-rate-callback-span-20261204.txt`. Link the real
 `AsciiManagerPrint` before drawing conclusions about its private ABI.
+
+## 2026-12-04 GPT-Web continuation
+
+This section supersedes the earlier working-tree note about the child-translation tail: that source/ledger checkpoint is now committed as `68044e6` (`gpt-web: share animation child translation tail`). The focused replay completed with status 0: 27 affected exact units passed across 24 contexts. This does not establish exactness for `ExecuteAnimationVm` itself.
+
+### Current `ExecuteAnimationVm` frontier
+
+- Native owner: `0x0044B4B0`, declared extent 12,056 bytes, including the 416-byte dispatch table.
+- Current linked PDB contribution: 11,984 bytes; the complete-owner comparator still rejects it because the declared 12,056-byte contribution is not present as one complete PDB contribution.
+- Native prologue: 0xCC local frame; VM pointer in EDI and instruction cursor in EBX.
+- Current candidate: 0xE4 local frame; VM pointer in EBX and instruction cursor in EDI.
+- The main function remains non-exact. Do not describe the 27 consumer passes as proof of main-function exactness.
+
+### Compiler evidence captured
+
+The pinned VC9 C2 backend was inspected directly, following the debugger-led compiler investigations used in TH075, TH09, and TH10. Relevant backend routines include `ChoosePhysReg`, `StackPacking`, `StkColorCmp`, and `StkStackAlloc`.
+
+A focused `ChoosePhysReg` trace captured 233 allocation choices for `ExecuteAnimationVm`. In the current candidate, `_vmInput` has priority 5473 and is assigned EBX; `_instruction` has priority 3534 and is assigned EDI. The constraint trace shows `_instruction` initially constrained to EBX after frame-pointer constraints, while the split VM live range is admitted to EBX first; the later instruction range is consequently assigned EDI. This is the observed allocator decision, not an inference from the final assembly alone.
+
+The debugger link captured the complete focused allocator trace but terminated with SIGABRT after the trace and did not produce a valid PE image. Therefore the trace is retained as provisional compiler-state evidence; it is not claimed as a successful debug/normal-link equivalence check. The ordinary linked candidate independently confirms the reversed register assignment and 0xE4 frame.
+
+Native factory inspection also confirmed the non-trivial `AnimationVmId` hidden-result path: the native factory at `0x00456020` writes through the ESI-held result buffer, and the cleanup helper at `0x00456520` consumes/clears that same object. The current candidate has the same seven factory calls and five cleanup call sites, including the same two shared cleanup tails. This call-count/tail structure is not the remaining primary mismatch.
+
+Two controlled source probes were negative controls: expressing the parameter directly as `register AnimationExecutionView *self` did not change the prologue, frame, or register assignment; removing `register` from the local `self` was byte-identical to the current candidate. Do not repeat these variants without new evidence.
+
+### Next actions
+
+1. Inspect the already-created `AnimationExecutionSelfReference` probe and record its function size, frame, prologue, and code hash before deciding whether to promote it.
+2. Continue with one natural C++ source-shape experiment at a time, using the C2 constraint trace to measure whether `_instruction` can win EBX before the VM live range.
+3. Compare the candidate against the native 0xCC frame and EDI/EBX ownership after each focused build.
+4. Do not run a full-repository cold replay. After a promising source change, replay only the changed interpreter unit and its affected exact consumers.
+5. Keep using `gpt-web: ...` for commits, and checkpoint each substantive source/ledger or evidence improvement.
