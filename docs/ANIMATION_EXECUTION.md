@@ -1227,3 +1227,68 @@ high-cost probe blocks have not yet been mapped to their live/gen/kill
 sets; inspect the `tagBLOCK` bitvectors and tuple operand chains on the
 maintained source trace before attributing the costs to particular C++
 statements.
+
+## 2026-12-04 maintained-source spillcost correction and loop-scoped cursor
+
+A fresh build of the maintained `animation-execution-tween-context` unit was
+used as the source of truth for the C2 traces. This corrects the earlier
+probe-only `Color` / `Spillcosts` summary above: the old 20-call,
+`_vmInput` 5,473 / `_instruction` 3,534 trace came from
+`AnimationExecutionCurrentInstructionAlias/source.ltcg.obj`, not the
+maintained `source.ltcg.obj`. The maintained candidate is 11,984 bytes
+including the 416-byte dispatch table, with a 0xE4 frame, 11,568 code
+bytes, 3,198 instructions, 262 calls, 142 unconditional jumps, and 258
+conditional branches. The native owner is 12,056 bytes, with a 0xCC
+frame, 11,640 code bytes, 3,203 instructions, 262 calls, 147
+unconditional jumps, and 259 conditional branches.
+
+The maintained-object debugger trace reaches `Color` for
+`ExecuteAnimationVm`, calls `Spillcosts` twice (both class 1), and reaches
+`ChoosePhysReg` for `_vmInput` only. The final priority is 3,534 for
+`_vmInput` and zero for `_instruction`; the only final choice is the VM
+pointer. The linked prologue still places the VM pointer in EBX and the
+instruction cursor in EDI.
+
+The hardware-watchpoint history explains why the instruction symbol is
+discarded. Across 1,426 stops there are 1,408 priority transitions:
+
+| Symbol | `Spillcosts` weighted adds (`0x510634B4`) | weighted subtracts (`0x510634C9`) | `0x5106347B` adds | other / cleanup | final |
+|---|---:|---:|---:|---:|---:|
+| `_vmInput` | 539 writes, +4,218 | 148 writes, -608 | 5 writes, +68 | -144 | 3,534 |
+| `_instruction` | 2 writes, +8 | 707 writes, -2,621 | 1 write, +2 | -61 plus +2,672 cleanup/reset | 0 |
+
+The instruction cursor is not merely missing from the final chooser: its
+priority is repeatedly reduced by 707 weighted subtract operations, while
+the VM pointer receives hundreds of positive weighted updates. The
+cleanup/reset writes are kept separate from actual weighted benefit.
+
+A natural source-shape experiment moved `AnimationInstruction *instruction`
+inside the interpreter loop, made the loop condition read
+`self->instruction->frame`, and moved `animation_event` outside the loop
+so event entry does not jump into the local's scope. Direct instruction
+updates remain field writes, and `animation_next` / `animation_jump`
+continue to update `self->instruction`. This reduced the owner to 11,600
+bytes (11,184 code bytes; 3,195 instructions; 0xE4 frame) and, crucially,
+made both symbols reach `ChoosePhysReg`: `_vmInput` priority 20 and
+`_instruction` priority 16. The emitted prologue still uses EBX for the
+VM pointer and EDI for the cursor, so this is a useful allocator control,
+not an exact candidate.
+
+Adding only `StageTimerView &vmTime = self->time` to that loop-scoped
+variant flips the priorities: `_instruction` 20 and `_vmInput` 13, and
+both symbols still reach `ChoosePhysReg`. The linked owner is 11,672
+bytes with a 0xEC frame and 11,256 code bytes, but its prologue still
+places the VM pointer in EBX and the cursor in EDI. The C2 selected-index
+values (`0x20` for `_vmInput`, `0x07` for `_instruction`) must be mapped
+through the runtime `tagPHYSREG` table before drawing conclusions about
+physical-register assignment.
+
+The corresponding `vmFlags`-only alias removes `_instruction` from the
+final chooser; combining `vmTime` and `vmFlags` also leaves only
+`_vmInput` as a candidate. Do not carry the flags alias forward. The
+time-only alias is the promising branch for further register-table and
+allocator investigation.
+
+All of these experiments were isolated linked-unit builds and focused
+C2 debugger runs. No full cold replay was run, and no assembly or padding
+was introduced.

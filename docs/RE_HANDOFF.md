@@ -213,3 +213,29 @@ the worktree was clean after the focused build. A supposed dirty removal of
 `register` was not confirmed in this checkout. Pointer-address equality is
 also insufficient to prove a single `tagSYM` lifetime; correlate allocation,
 free, and symbol-table membership before asserting identity.
+
+### 2026-12-04: maintained `ExecuteAnimationVm` spillcosts and loop-scoped cursor
+
+The current maintained object supersedes the earlier probe-only 20-call
+`Spillcosts` result. Its `Color` pass calls `Spillcosts` twice, both class
+1; only `_vmInput` reaches `ChoosePhysReg`, with priority 3,534, while
+`_instruction` ends at priority zero. A hardware-watchpoint reduction
+shows 707 weighted subtracts (-2,621) against only two weighted adds
+(+8) for `_instruction`; `_vmInput` receives 539 weighted adds (+4,218)
+and 148 subtracts (-608), ending at 3,534. See
+`ANIMATION_EXECUTION.md` for the per-path reconciliation.
+
+A loop-scoped `AnimationInstruction *instruction` plus an event label
+outside the loop makes both `_vmInput` and `_instruction` visible to
+`ChoosePhysReg` (priorities 20 and 16). Adding only a
+`StageTimerView &vmTime` alias reverses their priority order (13 and 20).
+Both variants still emit EBX for the VM pointer and EDI for the cursor;
+the time alias also grows the frame to 0xEC. A `vmFlags` alias removes
+the instruction candidate and is rejected.
+
+Next: inspect the runtime `tagPHYSREG` table behind `ChoosePhysReg`
+indices `0x20` and `0x07`, and trace how those entries become EBX / EDI
+in the emitted function. Keep the time-only alias and loop-scoped cursor
+as isolated probes until the physical-register mapping and owner bytes
+improve. The maintained source is clean and the target unit was rebuilt
+and receipt-verified; no full cold replay was run.
