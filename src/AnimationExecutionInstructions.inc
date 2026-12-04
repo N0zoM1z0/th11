@@ -126,17 +126,17 @@
         case 88:
         {
             int script = ReadI(self, instruction, 0);
-            const AnimationVmId &childId = CreateAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(const_cast<unsigned int *>(&childId.value));
+            childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            scratch.child = ClearMissingAnimationId(&childId.value);
             goto animation_child_draw;
         }
-        // Keep the factory's hidden-result temporary alive through ID cleanup;
-        // ClearMissingAnimationId may clear this non-const temporary in place.
+        // The shared childId storage is also the factory's hidden-result destination;
+        // ClearMissingAnimationId may clear its value in place.
         case 96:
         {
             int script = ReadI(self, instruction, 0);
-            const AnimationVmId &childId = CreateAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(const_cast<unsigned int *>(&childId.value));
+            childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            scratch.child = ClearMissingAnimationId(&childId.value);
             InsertAnimationRelatedNode(&self->drawNode, &scratch.child->drawNode);
             State(scratch.child)->otherPosition.x = ReadF(self, instruction, 1);
             State(scratch.child)->otherPosition.y = ReadF(self, instruction, 2);
@@ -145,8 +145,8 @@
         case 97:
         {
             int script = ReadI(self, instruction, 0);
-            const AnimationVmId &childId = CreateAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(const_cast<unsigned int *>(&childId.value));
+            childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            scratch.child = ClearMissingAnimationId(&childId.value);
             float x = ReadF(self, instruction, 1);
             AnimationExecutionView *positionedChild = State(scratch.child);
             positionedChild->otherPosition.x = x;
@@ -156,8 +156,8 @@
         case 95:
         {
             int script = ReadI(self, instruction, 0);
-            const AnimationVmId &childId = CreateAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(const_cast<unsigned int *>(&childId.value));
+            childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            scratch.child = ClearMissingAnimationId(&childId.value);
             State(scratch.child)->otherPosition = self->position;
             State(scratch.child)->translation = self->translation;
             break;
@@ -165,8 +165,8 @@
         case 91:
         {
             int script = ReadI(self, instruction, 0);
-            const AnimationVmId &childId = CreateSecondaryEmitterAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(const_cast<unsigned int *>(&childId.value));
+            childId = CreateSecondaryEmitterAnimationVmId(self->file, script, self->persistent020);
+            scratch.child = ClearMissingAnimationId(&childId.value);
             goto animation_child_draw;
         }
         animation_child_draw:
@@ -176,15 +176,15 @@
         case 90:
         {
             int script = ReadI(self, instruction, 0);
-            const AnimationVmId &childId = CreateSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(const_cast<unsigned int *>(&childId.value));
+            childId = CreateSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
+            scratch.child = ClearMissingAnimationId(&childId.value);
             goto animation_child_front;
         }
         case 92:
         {
             int script = ReadI(self, instruction, 0);
-            const AnimationVmId &childId = CreateFrontSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(const_cast<unsigned int *>(&childId.value));
+            childId = CreateFrontSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
+            scratch.child = ClearMissingAnimationId(&childId.value);
             goto animation_child_front;
         }
         animation_child_front:

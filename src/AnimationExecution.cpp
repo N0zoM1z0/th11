@@ -213,6 +213,8 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
 {
     register AnimationInstruction *instruction = State(vm)->instruction;
     register AnimationExecutionView *self = State(vm);
+    // All child-creation opcodes share the native hidden-result storage slot.
+    AnimationVmId childId;
     union
     {
         float floatResult;
