@@ -300,3 +300,11 @@ Current source declaration state: `self` is not declared `register`, while
 `instruction` is. The older note saying both were `register` describes the
 prior checkpoint. No source changes or full cold replay were made in this
 trace stage.
+
+### 2026-12-04: global-register path is separate from local RegAssign
+
+Fresh maintained-source GDB evidence: `MdmWillUseEbxConservative` returned 0 on all four observed target calls, so the current EBX/EDI mismatch is not the conservative-EBX reservation path. `RegSimpleAssignBody` enters `RegBuildGlobalConflict` for this function, then walks the lowered tuple chain. Its ordinary `RegAssignSrcs` / `RegAssignDsts` path is for local symbols (the symbol-index map is bounded by `0x5c`); `_vmInput` / `_instruction` are IDs 472 / 479 with kind/flags `0x0102`. Target-filtered `RegAssign` / `RegAssigned` breakpoints did not fire for either. The four `RegAssigned` hits in the broader trace were unrelated symbols 4394, 2006, 5046, and 5145. Do not mistake the 953 ordinary assignment attempts for assignments of the two target globals.
+
+The target globals still select EAX `tagPHYSREG` descriptors and the `0x318` `LoFinalLower` handler materializes that descriptor in final-lowering IR, while the linked prologue still loads the parameter into EBX and the cursor into EDI. Next trace `Globregs` / `Color` / `InsertNewGlobregs` and the post-final-lowering tuple chain through `MdmGenProlog` / `MdmGenEpilog`, including the function's callee-save and register masks. Keep the descriptor-to-final-variable mapping unproven until then.
+
+Source controls: `register self`, removing `register instruction`, and loop-scoping `instruction` did not change the generated prologue or 11,520-byte contribution relative to the `register self` / function-scope cursor control. A `StageTimerView &vmTime` alias adds 36 bytes and an ESI timer pointer but still leaves the VM base in EBX and cursor in EDI. All source experiments were isolated and have been reverted; the maintained event/loop source is unchanged.

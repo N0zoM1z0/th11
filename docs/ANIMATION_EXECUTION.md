@@ -1399,3 +1399,25 @@ The `0x318` handler's tuple operands include the runtime descriptor pointer `0x7
 This resolves the earlier descriptor question but exposes a separate allocator boundary: the `ChoosePhysReg` / `0x318` descriptor path is not, by itself, the source of the final parameter/cursor register ownership. Continue through the post-`LoFinalLower` register assignment and prologue generation before attributing EBX/EDI to those descriptors. In particular, inspect `RegSimpleAssignBody`, `RegBuildGlobalConflict`, `RegBuildConflict`, and the machine-dependent EBX availability decision; do not infer final register ownership from the intermediate `tagPHYSREG` alone.
 
 The current checkout's source declarations are `AnimationExecutionView *self` (not declared `register`) and `register AnimationInstruction *instruction`. The earlier handoff statement that both locals were declared `register` described an older checkpoint, not this checkout. The semantics-preserving `for` loop remains in place; no ASM, padding, or source change is claimed by this trace.
+
+## 2026-12-04 global-register / postspill assignment boundary
+
+A second maintained-source GDB trace followed `dop2_GlobalRegAlloc` through `MdmFixEbxIntrinsics`, `Color`, and the later `RegSimpleAssignBody` path. `MdmWillUseEbxConservative` returned zero on all four observed calls for `ExecuteAnimationVm`. Therefore the current EBX/EDI mismatch is not explained by the conservative-EBX branch in `MdmFixEbxIntrinsics`; do not add a source workaround based on that theory.
+
+The postspill disassembly establishes the next boundary precisely:
+
+- `RegSimpleAssignBody` initializes its postspill maps, calls `RegBuildGlobalConflict` for the target function (the `NoColoring` global is zero), and then walks the lowered tuple chain.
+- Its ordinary `RegAssignSrcs` / `RegAssignDsts` paths operate on local register-map entries and contain a `< 0x5c` symbol-index bound. The target `_vmInput` / `_instruction` symbols are IDs 472 / 479 and have symbol kind/flags word `0x0102`, so they do not enter the ordinary local-symbol assignment path.
+- A target-filtered run of `RegAssign` and `RegAssigned` observed no calls for IDs 472 or 479. The four `RegAssigned` calls in the unfiltered maintained-source trace belonged to unrelated symbols 4394, 2006, 5046, and 5145. The earlier count of 953 is the ordinary assignment attempt count, not 953 assignments of either target symbol.
+- The same target's `ChoosePhysReg` / `LoFinalLower` evidence remains: both global symbols select the EAX `tagPHYSREG` descriptor, and opcode `0x318` materializes that descriptor in final-lowering IR. The emitted prologue still loads the parameter into EBX and the cursor into EDI.
+
+This places the remaining discrepancy after global-register selection and outside the ordinary local `RegAssign` path. Next trace the global-register lifetime/color rewrite (`Globregs`, `Color`, `InsertNewGlobregs`, and the post-`LoFinalLower` tuple chain) into `MdmGenProlog` / `MdmGenEpilog`. In particular, record the target symbol's `tagSYM+0x10` descriptor and the function's callee-save / register masks at the prologue boundary. Do not equate `RegName[1] == eax` with the final C++ variable home until that path is proven.
+
+Controlled source-shape checks against the semantics-preserving event/loop form also narrowed the source side:
+
+- Adding `register` to `self` alone did not change the generated prologue or `ExecuteAnimationVm` contribution.
+- Removing `register` from `instruction` alone did not change the generated prologue or contribution.
+- Moving the cursor declaration into the `for` initializer while preserving the event path's loop-condition recheck compiled successfully but produced the same 11,520-byte contribution, `0xE4` frame, and code hash (`14ee9c2a…`) as the `register self` / function-scope cursor control.
+- A `StageTimerView &vmTime` alias used throughout the function changed the contribution by +36 bytes and introduced an ESI pointer to `self->time`, but retained EBX for the VM parameter and EDI for the cursor. A condition-only alias did not change the prologue.
+
+These are diagnostic controls, not source promotions. The maintained source remains the committed semantics-preserving loop form. No assembly/padding or full cold replay was used.
