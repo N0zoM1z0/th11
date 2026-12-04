@@ -140,8 +140,7 @@
             InsertAnimationRelatedNode(&self->drawNode, &scratch.child->drawNode);
             State(scratch.child)->otherPosition.x = ReadF(self, instruction, 1);
             State(scratch.child)->otherPosition.y = ReadF(self, instruction, 2);
-            State(scratch.child)->translation = self->translation;
-            break;
+            goto animation_child_translation;
         }
         case 97:
         {
@@ -152,8 +151,7 @@
             AnimationExecutionView *positionedChild = State(scratch.child);
             positionedChild->otherPosition.x = x;
             positionedChild->otherPosition.y = ReadF(self, instruction, 2);
-            positionedChild->translation = self->translation;
-            break;
+            goto animation_child_translation;
         }
         case 95:
         {
@@ -173,9 +171,11 @@
         }
         animation_child_draw:
             InsertAnimationRelatedNode(&self->drawNode, &scratch.child->drawNode);
-            State(scratch.child)->otherPosition = self->position;
-            State(scratch.child)->translation = self->translation;
-            break;
+            {
+                const CameraVector position = self->position;
+                scratch.child->otherPosition = position;
+            }
+            goto animation_child_translation;
         case 90:
         {
             int script = ReadI(self, instruction, 0);
@@ -192,8 +192,9 @@
         }
         animation_child_front:
             InsertAnimationRelatedNode(&self->drawNode, &scratch.child->drawNode);
-            State(scratch.child)->translation = self->translation;
             State(scratch.child)->otherPosition = self->position;
+        animation_child_translation:
+            State(scratch.child)->translation = self->translation;
             break;
         case 3:
         {
