@@ -1468,7 +1468,7 @@ captured 1,432 priority writes. The arithmetic reconciles exactly:
 | Weighted adds at C2 `0x510634b4` | +11,850 | +8,112 |
 | Weighted subtracts at C2 `0x510634c4/0x510634c9` | -2,715 | -1,164 |
 | Other updates at C2 `0x5106347b` | +94 | +192 |
-| Other reset/copy writes | -66 | -64 |
+| Other writes (outside the three main update PCs) | -66 | -64 |
 | Final `tagSYM +0x0c` | **9,163** | **7,076** |
 
 The positive path multiplies the symbol's `+0x18` accumulated use count by
@@ -1481,8 +1481,8 @@ current block weight at `[ebp-0x18]` and iterates the function's block list via
 This fresh trace supersedes the stale-owner EAX results and the old symbol IDs
 472/479 recorded in the later `current-source-choose`, `current-source-lowering`,
 and `LoFinalLower` notes. Those traces used the old owner object and must not
-be used to explain the current maintained prologue. The earlier 21-call,
-1,432-write values in this section are the current-owner authority.
+be used to explain the current maintained prologue. The 21-call,
+1,432-write values above are the current-owner authority.
 
 Next: capture `[ebp-0x10]` (the current `tagBLOCK`), `[ebp-0x18]` (its computed
 weight), the block's PGO counters and first tuple at each priority update. Map
