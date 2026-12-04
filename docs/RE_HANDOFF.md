@@ -336,3 +336,13 @@ Next: group these current-source writes by `tagBLOCK` pointer and weight,
 decode each block's tuple range, and identify which source operations create
 the 2,087-point difference. Only then change `ExecuteAnimationVm`; retain
 `/O2 /GL` and the current semantics-preserving loop. No full cold replay.
+
+### 2026-12-04: parameter-register path ruled out for `ExecuteAnimationVm`
+
+Fresh C2 trace: `MscProcessParams` sees the target, but `MdmAlloRegParams`
+never runs for it. `LoParameters` is called with `EAX=0x10`; `MdmGenProlog`
+and `MdmGenFrameInit` run normally, and `MdmGenProlog` returns `0xE4` frame
+size. `MdmWillUseEbxConservative` returns zero on all three target calls.
+Therefore the VM pointer's EBX assignment is not an ABI flex-parameter choice
+or conservative EBX reservation; it comes from `Color` / `ChoosePhysReg`.
+Focus next on the singleton candidate masks and block-weighted priority gap.

@@ -1490,3 +1490,19 @@ the high-weight blocks back to their tuple/source ranges, then make one
 semantics-preserving source experiment aimed at the 2,087 priority gap. Do not
 switch optimization modes or alter register names as a substitute for this
 block-level analysis.
+
+## 2026-12-04: current-source parameter allocation and prologue path
+
+A focused C2 trace on the freshly rebuilt maintained owner confirms that
+`MscProcessParams` visits `ExecuteAnimationVm`, but `MdmAlloRegParams` is never
+called for this function. `LoParameters` is called with `EAX == 0x10`, and
+`MdmGenProlog` / `MdmGenFrameInit` subsequently process the same `tagFUNC`.
+`MdmGenProlog` returns frame size `0xE4`, matching the fresh linked image.
+`MdmWillUseEbxConservative` is entered three times for the target and returns
+zero each time. Thus neither flexible ABI parameter allocation nor the
+conservative EBX-reservation path explains the current EBX/EDI ownership.
+
+The VM parameter's EBX assignment is produced by the global-register
+`Color`/`ChoosePhysReg` path already traced above. Continue investigating the
+singleton candidate masks and the weighted priorities; do not spend more time
+trying to change `MdmAlloRegParams` for this `__stdcall` function.
