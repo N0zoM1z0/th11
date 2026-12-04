@@ -1370,3 +1370,20 @@ Next: trace the target function's actual post-`Color` lowering path for
 these two descriptor pointers, then test `vmTime`/`vmFlags` aliases only on
 this semantics-preserving `for` form. Keep the earlier event-to-update
 probes as invalid codegen controls.
+
+## 2026-12-04 maintained-source chooser correction
+
+A fresh GDB trace of the maintained `AnimationExecutionTweenContext` unit reached the actual `ChoosePhysReg` selection epilogue at C2 offset `0x36c41` (not the function-entry breakpoint at `0x369a0`). The entry breakpoint is too early to read `[ebp-4]` as a chosen register: that local is assigned during the candidate loop. Any chosen-index interpretation taken at entry is therefore not evidence.
+
+At the internal selection point, the two target symbols were:
+
+- symbol 479 (`_instruction`): priority 224 at selection, class 0, chosen index 1;
+- symbol 472 (`_vmInput`): priority 56 at selection, class 0, chosen index 1.
+
+Both wrote the same `tagPHYSREG` descriptor pointer to `tagSYM+0x10`. The class-0 candidate list read from the compiler is `[1, 2, 3, 7, 8, 4, 6]`; the compiler's `RegName` table maps 1 to EAX, 2 to ECX, 3 to EDX, 7 to ESI, 8 to EDI, 4 to EBX, and 6 to EBP. The selected descriptor has `+0x1c == 1` and `+0x20 == 32`. The latter field is not the `RegName` index; its semantic role remains unclassified. The previous table distinguishing `_vmInput` as GF1 and `_instruction` as EAX is not supported by this selection trace and is superseded pending a trace through the descriptor consumer.
+
+The `10` / `112` priorities in the earlier `current-source-watch` log are values observed at `Color` return, not the values read at the internal `ChoosePhysReg` selection point. They must not be presented as the same phase measurement. The two `Spillcosts` calls were observed with class 1, while the `ChoosePhysReg` calls for these symbols used class 0; those are distinct call arguments/stages.
+
+Static disassembly located `TupMakePhysRegTmpReg` consumers worth tracing next: `LoParameters` calls it at `0x5121487f` with EAX set to 1 and ECX to `0x10`; a `LoMapToMachine` branch calls it at `0x51218c46` with EAX set to 3. These are call-site facts only, not yet proof that either call lowers the two target symbols. `LoFinalLower` separately uses `LoMakePushReg` / `LoMakePopReg` with register index 4 (EBX), which is local save/restore work and must not be confused with the global-symbol assignment.
+
+The first post-`RegSimpleAssignBody` lowering trace armed `Lower`, `LoLowerTuple`, and `LoMapToMachine` too late to observe earlier lowering. Its lack of hits is not evidence that those stages are absent. The next trace must arm `Lower` / `LoParameters` from the beginning, capture `TupMakePhysRegTmpReg`, and correlate the tuple/symbol identity before changing the C++ source. No source or ASM/padding changes are claimed by this analysis note; no full cold replay was run.
