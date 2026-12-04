@@ -1068,3 +1068,47 @@ Additional controlled changes to the single `ExecuteAnimationVm` owner have been
 C2 disassembly identifies the ordering stage more precisely: `Color` calls `OrderGlobregs`; `OrderGlobregs` applies `CmdSetConstraints` and inserts candidates with `InsertInList`; `InsertInList` sorts by the symbol field at `+0x0c` (with `+0x44` as a tie-breaker). The current `_vmInput` value is 5473 and `_instruction` is 3534, which explains why the VM pointer claims EBX before the cursor receives EDI. The next experiments should target the source-level live ranges and spill-cost inputs that feed this field.
 
 The earlier four-child-ID-stack-slot explanation is withdrawn: a by-value-to-const-reference experiment generated exactly the same linked bytes. The frame-size discrepancy remains unresolved.
+
+## Compiler profile and allocator crossover (2026-12-04)
+
+A controlled compile/link matrix on the single `ExecuteAnimationVm` primary TU
+separates the register-allocation crossover from the remaining codegen gap.
+The native owner is 11,640 bytes of code plus its 416-byte dispatch table
+(12,056 bytes total). The maintained `/O2 /Oy- /Ob2 /GL` candidate is
+11,568 bytes of code plus the same 416-byte table: 3,198 decoded code
+instructions versus 3,203 native, exactly 262 calls versus 262, 142
+unconditional jumps versus 147, and 258 conditional branches versus 259.
+Its frame is `0xE4` rather than `0xCC`; its VM parameter is assigned EBX and
+its instruction cursor EDI. The code-size difference is 72 bytes, not a
+large missing body.
+
+`/Os` is a useful allocator control, not a viable candidate. It changes the
+VM parameter to EDI and the instruction cursor to EBX, matching the native
+register ownership, but shrinks the code to 9,856 bytes (2,840 instructions,
+252 calls) and grows the frame to `0xFC`. The focused C2 `ChoosePhysReg`
+trace records `_instruction` priority 3,381 assigned EBX and `_vmInput`
+priority 2,031 assigned EDI. The ordinary `/O2` trace instead records
+`_vmInput` 5,473 assigned EBX and `_instruction` 3,534 assigned EDI. This
+shows that the optimization mode changes the actual spill-cost/priority
+inputs and allocation order; it is not a register-name or declaration-order
+effect. A function-local `#pragma optimize("s", on)` produces the same
+`0xFC`/10,272-byte contribution shape as `/Os`, so the pragma does not give
+a hybrid allocation.
+
+Additional flag controls: `/G5`, `/GB`, and `/Ob3` retain the `/O2` 11,568-byte
+code, 3,198-instruction body, `0xE4` frame, and EBX/EDI assignment. `/Ob0`
+and `/Og-` radically change the body and are rejected. `/Oi-` cannot link
+under the current freestanding support graph because it introduces unresolved
+CRT math/memory calls. The normal-COFF control has a `0xC8` frame but keeps
+the reversed EBX VM assignment and emits only 11,144 code bytes (3,403
+instructions) before its dispatch table; its 11,560-byte PDB contribution
+includes that 416-byte table. It is therefore not an 80-byte near-match: the
+code is 496 bytes short.
+
+The `__restrict` parameter control changes the two symbol priorities to
+5,576 and 3,562 but still assigns VM to EBX and cursor to EDI. A direct
+`self` parameter has the same 5,473/3,534 priorities as `vmInput`. The next
+useful experiment is to identify which source-level liveness/spill-cost
+operations establish the `tagSYM +0x0c` values before `OrderGlobregs` sorts
+them; further parameter renaming, declaration reordering, and global
+optimization-mode switches are now ruled out.

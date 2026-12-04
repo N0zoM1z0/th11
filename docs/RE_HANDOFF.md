@@ -109,3 +109,31 @@ Further focused experiments kept `ExecuteAnimationVm` as the sole target:
 The backend path is now more precisely understood. `Color` invokes `OrderGlobregs`; `OrderGlobregs` applies `CmdSetConstraints` and inserts candidates through `InsertInList`. `InsertInList` sorts by the symbol's `+0x0c` field and uses `+0x44` as a tie-breaker. `ChoosePhysReg` is reached later, after split-point processing. In the current source, `_vmInput` has `+0x0c = 5473` and `_instruction` has `+0x0c = 3534`, so the VM pointer is considered first and receives EBX; the instruction cursor then receives EDI. The next useful experiment must change the live-range/spill-cost inputs that create this ordering, not merely rename or re-alias either pointer.
 
 Do not carry forward the obsolete claim that four child-ID copies account for the extra frame. The current evidence does not establish the cause of the 0x18 frame delta. Continue tracing the stack-color inputs and the source constructs that determine the two global-register priorities.
+
+### 2026-12-04: `/Os` allocator crossover and code-size normalization
+
+The focused profile matrix now establishes a useful but non-promotable
+control. Native `ExecuteAnimationVm` is 11,640 code bytes plus a 416-byte
+dispatch table, with 3,203 instructions / 262 calls / 147 unconditional
+jumps / 259 conditional branches and a `0xCC` frame. Maintained `/O2 /GL`
+is 11,568 code bytes plus the same table, with 3,198 / 262 / 142 / 258 and
+a `0xE4` frame. Its VM/cursor registers are EBX/EDI. `/Os` flips those
+registers to EDI/EBX, but has only 9,856 code bytes, 2,840 instructions,
+252 calls and a `0xFC` frame. The C2 trace confirms the flip is driven by
+changed priority values: `_instruction` 3,381 -> EBX and `_vmInput` 2,031
+-> EDI, versus `/O2` `_vmInput` 5,473 -> EBX and `_instruction` 3,534
+-> EDI. `#pragma optimize("s", on)` does not create a hybrid.
+
+`/G5`, `/GB`, and `/Ob3` are no-op controls for this code shape; `/Ob0` and
+`/Og-` are far from target; `/Oi-` does not link in the current freestanding
+support graph. The normal-COFF control's `0xC8` frame is not a near-match: its
+11,560-byte PDB contribution includes the 416-byte table, leaving only 11,144
+code bytes and 3,403 instructions, with the VM still in EBX. Corrected
+normal-COFF code delta is 496 bytes, not 80; do not compare its full PDB
+contribution directly with the native code-only extent.
+
+The `__restrict` parameter still assigns VM/cursor EBX/EDI despite priorities
+5,576/3,562; renaming the parameter to `self` leaves priorities 5,473/3,534.
+Next step: trace where the C2 `tagSYM +0x0c` priority values are accumulated
+from live ranges and spill costs, then change only the source construct shown
+by that trace. Do not promote `/Os` or the normal-COFF control.
