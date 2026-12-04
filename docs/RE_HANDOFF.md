@@ -190,3 +190,26 @@ Next: fix the earlier self-referential field-reference probes and test
 correct C++ references to `self->instruction`, `self->time`, and
 `self->flags`. Measure the same target function's linked code and final
 allocator priorities; do not change another function.
+
+### 2026-12-04: maintained `ExecuteAnimationVm` trace must supersede probe trace
+
+The maintained unit was rebuilt. It remains a near-match in aggregate shape
+(0xE4 frame; 11,568 code bytes + 416-byte dispatch table; 3,198 code
+instructions / 262 calls / 142 unconditional jumps / 258 conditional
+branches) against native (0xCC; 11,640 + 416; 3,203 / 262 / 147 / 259).
+
+Critical provenance correction: prior 20-call `Spillcosts`, 5,473/3,534
+priority, and 784/672 hot-block observations came from the
+`AnimationExecutionCurrentInstructionAlias` probe object, not the maintained
+`AnimationExecutionTweenContext/source.ltcg.obj`. They are not authoritative
+for the maintained function until reproduced. Use
+`.analysis/compiler-vc9/trace-animation-current-source-watch.py` as the
+current-source trace entry point. First compare exact target-function bytes
+and then record its own `Spillcosts` entries/returns, symbol lifetimes, and
+block liveness. Do not change source based on probe-only allocator costs.
+
+Current checked-out source has `register` on both `self` and `instruction`;
+the worktree was clean after the focused build. A supposed dirty removal of
+`register` was not confirmed in this checkout. Pointer-address equality is
+also insufficient to prove a single `tagSYM` lifetime; correlate allocation,
+free, and symbol-table membership before asserting identity.

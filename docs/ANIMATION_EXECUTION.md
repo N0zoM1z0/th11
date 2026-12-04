@@ -1183,3 +1183,47 @@ and `_instruction` 3,381 in EBX, but it emits only 9,856 code bytes and a
 promote `/Os`. The useful next source experiment is to change the weighted
 use/liveness pattern inside this one function while retaining `/O2` codegen;
 parameter renaming and declaration reordering are already ruled out.
+
+## 2026-12-04: maintained-unit rebuild and compiler-trace provenance correction
+
+The maintained `animation-execution-tween-context` unit was rebuilt with
+`scripts/build-match-unit.py --unit animation-execution-tween-context`.
+Its current `ExecuteAnimationVm` contribution has a `0xE4` frame, 11,568
+code bytes before the 416-byte dispatch table, and 3,198 decoded code
+instructions (262 calls, 142 unconditional jumps, 258 conditional branches).
+The native owner has a `0xCC` frame, 11,640 code bytes plus the same
+416-byte table, and 3,203 instructions (262 calls, 147 unconditional jumps,
+259 conditional branches). The maintained unit is still not exact.
+
+Important provenance correction: the detailed C2 `Spillcosts` watchpoint,
+20-call pass sequence, 5,473/3,534 priorities, and high-cost basic-block
+aggregation previously recorded in `.analysis/compiler-vc9` were produced
+by linking `build/probe-ltcg/AnimationExecutionCurrentInstructionAlias/
+source.ltcg.obj`, not the maintained unit's
+`build/match-linked/AnimationExecutionTweenContext/source.ltcg.obj`.
+Those figures are probe-specific until reproduced against the maintained
+source object. The aggregate code shape is close, but the object files have
+different hashes; equal frame/instruction/call counts do not prove byte or
+compiler-state identity.
+
+The current-source trace runner
+`.analysis/compiler-vc9/trace-animation-current-source-watch.py` now links
+the maintained unit object with the unit's existing support objects. Use its
+trace as the authority for the next source decision. Re-run the pass-by-pass
+and block-liveness investigations against that same object before changing
+the C++ source. In particular, do not carry the probe's 20-call priority
+sequence or its 784/672 block contributions over to the maintained source
+without matching current-source evidence.
+
+The working source currently retains `register` on both `self` and
+`instruction`; the worktree is clean at this checkpoint. A prior observation
+about an uncommitted `register` removal was not established in the current
+checkout and must not be treated as a verified source experiment.
+
+Pointer equality across C2 stages is not, by itself, proof that a `tagSYM`
+object has retained the same lifetime. Track `SymAlloc`/`SymFree` and symbol
+table membership together before making object-identity claims. The
+high-cost probe blocks have not yet been mapped to their live/gen/kill
+sets; inspect the `tagBLOCK` bitvectors and tuple operand chains on the
+maintained source trace before attributing the costs to particular C++
+statements.
