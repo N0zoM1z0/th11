@@ -95,3 +95,17 @@ Two controlled source probes were negative controls: expressing the parameter di
 3. Compare the candidate against the native 0xCC frame and EDI/EBX ownership after each focused build.
 4. Do not run a full-repository cold replay. After a promising source change, replay only the changed interpreter unit and its affected exact consumers.
 5. Keep using `gpt-web: ...` for commits, and checkpoint each substantive source/ledger or evidence improvement.
+
+### 2026-12-04 follow-up: allocator order and rejected source shapes
+
+Further focused experiments kept `ExecuteAnimationVm` as the sole target:
+
+- Binding the four by-value `AnimationVmId` factory results to `const AnimationVmId &` and passing their underlying values to `ClearMissingAnimationId` produced a byte-identical complete linked function. The four stack elements named `childId` are the hidden-result buffers used by the factory ABI; they are not four avoidable copies. The earlier suspicion that these four locals explain the frame delta is rejected.
+- A `const AnimationInstruction * const currentInstruction` alias, a raw `unsigned short *` instruction cursor, and a cursor-first declaration all retained the EBX VM / EDI cursor assignment.
+- Removing the explicit instruction local caused C2 to use a short-lived ECX cursor temporary. This moves away from the native EBX cursor and is rejected.
+- A `do/while` rewrite changed the generated body but retained the 0xE4 frame and reversed EBX/EDI ownership. It is not a candidate fix.
+- A distinct derived `AnimationExecutionView` overlay, a `__restrict` parameter/cursor, `/Ob1`, and pointer/reference/const aliases did not produce the required allocator assignment. These are negative controls.
+
+The backend path is now more precisely understood. `Color` invokes `OrderGlobregs`; `OrderGlobregs` applies `CmdSetConstraints` and inserts candidates through `InsertInList`. `InsertInList` sorts by the symbol's `+0x0c` field and uses `+0x44` as a tie-breaker. `ChoosePhysReg` is reached later, after split-point processing. In the current source, `_vmInput` has `+0x0c = 5473` and `_instruction` has `+0x0c = 3534`, so the VM pointer is considered first and receives EBX; the instruction cursor then receives EDI. The next useful experiment must change the live-range/spill-cost inputs that create this ordering, not merely rename or re-alias either pointer.
+
+Do not carry forward the obsolete claim that four child-ID copies account for the extra frame. The current evidence does not establish the cause of the 0x18 frame delta. Continue tracing the stack-color inputs and the source constructs that determine the two global-register priorities.

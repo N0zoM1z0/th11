@@ -1060,3 +1060,11 @@ The debugger trace completed its focused allocator capture but the debug-link pr
 Native inspection of the child-ID path shows that `AnimationVmId` is returned through a hidden result buffer held in ESI. `CreateAnimationVmId` at `0x00456020` and the cleanup helper at `0x00456520` operate on that same buffer. The candidate retains the same seven factory calls and five cleanup call sites, with the same two shared cleanup tails, so this ABI/call-topology is already substantially aligned.
 
 Directly spelling the function parameter as `register AnimationExecutionView *self` did not alter the prologue or register ownership. Removing `register` from the local `self` was byte-identical. These are negative controls, not candidate fixes. The next source experiments should target the lifetime/split order of the VM and instruction live ranges, and each must be evaluated with the C2 trace before being retained.
+
+## Follow-up allocator experiments (2026-12-04)
+
+Additional controlled changes to the single `ExecuteAnimationVm` owner have been rejected: binding four `AnimationVmId` factory returns to const references is byte-identical; the corresponding `childId` stack elements are hidden-result buffers, not redundant copies. Cursor-first declaration, a const current-instruction alias, a raw 16-bit-word cursor, a distinct derived view type, `__restrict`, and `/Ob1` do not produce the native register ownership. A do/while rewrite changes the body but retains the 0xE4 frame and reversed registers. Removing the cursor local yields a short-lived ECX temporary rather than the native EBX cursor.
+
+C2 disassembly identifies the ordering stage more precisely: `Color` calls `OrderGlobregs`; `OrderGlobregs` applies `CmdSetConstraints` and inserts candidates with `InsertInList`; `InsertInList` sorts by the symbol field at `+0x0c` (with `+0x44` as a tie-breaker). The current `_vmInput` value is 5473 and `_instruction` is 3534, which explains why the VM pointer claims EBX before the cursor receives EDI. The next experiments should target the source-level live ranges and spill-cost inputs that feed this field.
+
+The earlier four-child-ID-stack-slot explanation is withdrawn: a by-value-to-const-reference experiment generated exactly the same linked bytes. The frame-size discrepancy remains unresolved.
