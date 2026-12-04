@@ -1421,3 +1421,72 @@ Controlled source-shape checks against the semantics-preserving event/loop form 
 - A `StageTimerView &vmTime` alias used throughout the function changed the contribution by +36 bytes and introduced an ESI pointer to `self->time`, but retained EBX for the VM parameter and EDI for the cursor. A condition-only alias did not change the prologue.
 
 These are diagnostic controls, not source promotions. The maintained source remains the committed semantics-preserving loop form. No assembly/padding or full cold replay was used.
+
+## 2026-12-04: fresh maintained-owner rebuild and current `Color` priority trace
+
+The maintained owner object and its receipt were stale relative to the checked-out
+`src/AnimationExecution.cpp`: the receipt's owner source hash was `3e55...`, while
+the current source hash was `38680a6646aa89aba226d948b5179cd66d552a720de4abe221ef292501635859`.
+All 22 support-source hashes still matched. Only the owner translation unit was
+recompiled with the unit's pinned `/TP /O2 /Oy- /Ob2 /Gy /MT /Isrc /EHsc /GL`
+profile; the existing support objects were reused, the selected unit was relinked,
+and `linked_receipt.verify_receipt` passed. No full cold replay was run.
+
+Fresh owner object SHA-256:
+`aaa92adac19b962c93eaae551ea781d7f01760f297873443894685306174c5e9`.
+Fresh linked receipt SHA-256:
+`127d4f626e4f615f21a573d264260e672b871c5bcf699281974b6c01f32f8835`.
+The normal linked PE is valid. Its `ExecuteAnimationVm` prologue still loads the
+VM parameter into EBX and the instruction cursor into EDI. Native loads the VM
+parameter into EDI and the cursor into EBX. The fresh candidate remains 11,520
+bytes total (11,104 code + 416 dispatch), frame `0xE4`, 3,174 instructions,
+261 calls, 143 unconditional jumps and 259 conditional branches. Native is
+12,056 bytes total (11,640 code + 416 dispatch), frame `0xCC`, 3,203
+instructions, 262 calls, 147 unconditional jumps and 259 conditional branches.
+
+The fresh `trace-registers.py` / `trace-animation-current-source-spillcosts-v2.py`
+runs complete the target-filtered C2 capture (235 `ChoosePhysReg` decisions).
+The final named candidates are now pointer-correlated in the same fresh object:
+
+| Symbol | C2 symbol ID | Candidate object | Priority | Chosen descriptor | Available set |
+|---|---:|---|---:|---|---|
+| `_vmInput` | 461 | `0x029bf0e8` | 9,163 | EBX (index 4) | EBX only |
+| `_instruction` | 445 | `0x029bec68` | 7,076 | EDI (index 8) | EDI only |
+
+The nested symbol pointers passed to the chooser are `0x02bfa18c` and
+`0x02bfa24c`, respectively. The chooser's `+0x20` candidate bitsets are already
+singletons at selection time; it is not choosing EBX/EDI from an unconstrained
+full integer-register list. This confirms the fresh normal-PE prologue and the
+C2 assignment agree.
+
+The fresh `Color` pass invokes `Spillcosts` 21 times: three class-1 calls and
+18 class-0 calls. Hardware watchpoints on the exact two candidate objects
+captured 1,432 priority writes. The arithmetic reconciles exactly:
+
+| Update path | `_vmInput` | `_instruction` |
+|---|---:|---:|
+| Weighted adds at C2 `0x510634b4` | +11,850 | +8,112 |
+| Weighted subtracts at C2 `0x510634c4/0x510634c9` | -2,715 | -1,164 |
+| Other updates at C2 `0x5106347b` | +94 | +192 |
+| Other reset/copy writes | -66 | -64 |
+| Final `tagSYM +0x0c` | **9,163** | **7,076** |
+
+The positive path multiplies the symbol's `+0x18` accumulated use count by
+`edx` and adds it to `+0x0c`; `edx` is the current block's aggregate weighted
+reference count. The negative path subtracts that weighted count (or the
+unscaled block weight when the PGO mode flag is 2). `Spillcosts` stores the
+current block weight at `[ebp-0x18]` and iterates the function's block list via
+`[ebp-0x10]`. The current priority gap is 2,087 in favour of `_vmInput`.
+
+This fresh trace supersedes the stale-owner EAX results and the old symbol IDs
+472/479 recorded in the later `current-source-choose`, `current-source-lowering`,
+and `LoFinalLower` notes. Those traces used the old owner object and must not
+be used to explain the current maintained prologue. The earlier 21-call,
+1,432-write values in this section are the current-owner authority.
+
+Next: capture `[ebp-0x10]` (the current `tagBLOCK`), `[ebp-0x18]` (its computed
+weight), the block's PGO counters and first tuple at each priority update. Map
+the high-weight blocks back to their tuple/source ranges, then make one
+semantics-preserving source experiment aimed at the 2,087 priority gap. Do not
+switch optimization modes or alter register names as a substitute for this
+block-level analysis.

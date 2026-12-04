@@ -308,3 +308,31 @@ Fresh maintained-source GDB evidence: `MdmWillUseEbxConservative` returned 0 on 
 The target globals still select EAX `tagPHYSREG` descriptors and the `0x318` `LoFinalLower` handler materializes that descriptor in final-lowering IR, while the linked prologue still loads the parameter into EBX and the cursor into EDI. Next trace `Globregs` / `Color` / `InsertNewGlobregs` and the post-final-lowering tuple chain through `MdmGenProlog` / `MdmGenEpilog`, including the function's callee-save and register masks. Keep the descriptor-to-final-variable mapping unproven until then.
 
 Source controls: `register self`, removing `register instruction`, and loop-scoping `instruction` did not change the generated prologue or 11,520-byte contribution relative to the `register self` / function-scope cursor control. A `StageTimerView &vmTime` alias adds 36 bytes and an ESI timer pointer but still leaves the VM base in EBX and cursor in EDI. All source experiments were isolated and have been reverted; the maintained event/loop source is unchanged.
+
+### 2026-12-04: fresh maintained-owner `Color` trace (supersedes stale EAX notes)
+
+The maintained owner's old linked receipt did not match the checked-out source;
+only the owner TU was recompiled and relinked, reusing all 22 verified support
+objects. The fresh receipt verifies. Source SHA-256:
+`38680a6646aa89aba226d948b5179cd66d552a720de4abe221ef292501635859`;
+owner object SHA-256:
+`aaa92adac19b962c93eaae551ea781d7f01760f297873443894685306174c5e9`.
+
+Fresh `ChoosePhysReg` decisions (235 captured) assign `_vmInput` (ID 461,
+priority 9,163) to EBX and `_instruction` (ID 445, priority 7,076) to EDI.
+Their available bitsets are already singleton EBX and singleton EDI. The normal
+linked PE's `ExecuteAnimationVm` prologue confirms this; native uses the reverse
+ownership. Earlier EAX selections for IDs 472/479 were from the stale owner
+object and are withdrawn.
+
+Fresh `Color` has 21 `Spillcosts` calls (3 class 1, 18 class 0) and 1,432
+hardware-watchpoint writes. Final priority arithmetic: `_vmInput` =
+11,850 - 2,715 + 94 - 66 = 9,163; `_instruction` = 8,112 - 1,164 +
+192 - 64 = 7,076. The 2,087-point gap favours the VM pointer. `Spillcosts`
+uses the current block pointer at `[ebp-0x10]`, block weight at `[ebp-0x18]`,
+and weighted reference counts to update `tagSYM +0x0c`.
+
+Next: group these current-source writes by `tagBLOCK` pointer and weight,
+decode each block's tuple range, and identify which source operations create
+the 2,087-point difference. Only then change `ExecuteAnimationVm`; retain
+`/O2 /GL` and the current semantics-preserving loop. No full cold replay.
