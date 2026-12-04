@@ -156,3 +156,37 @@ index alone is insufficient. The next step is pointer-identity tracing
 from the final named `_instruction` / `_vmInput` candidates back through
 the symbol rewrite and spill-cost list. Do not claim the 144 observation
 is the final candidate's initial priority.
+
+### 2026-12-04: exact `Color` / `Spillcosts` accumulation
+
+The focused GDB trace now follows the entire target `Color` pass. The
+watchpoint symbol addresses are confirmed as the exact `ChoosePhysReg`
+candidate objects: `_vmInput` id 472 at `0x02e805e0`, `_instruction` id 479
+at `0x02e807d8`. The pass returns with priorities 5,473 and 3,534, matching
+the final allocator decisions.
+
+Pass inventory: `/O2 /GL` calls `Spillcosts` 20 times (3 class 1, 17 class 0);
+`/Os /GL` calls it 23 times (3 class 1, 20 class 0). The repeated class-0
+site is the looped call site in `Color`.
+
+Exact `/O2` priority deltas: `_vmInput` gets 349 weighted adds totalling
++6,842, 417 subtractions totalling -1,397, five additional adds totalling
++96, and reset/copy deltas of -68, for 5,473. `_instruction` gets 539
+weighted adds totalling +4,218, 148 subtractions totalling -608, five
+additional adds totalling +68, and reset/copy deltas of -144, for 3,534.
+The weighted-add instruction is `mov ecx,[eax+0x18]; imul ecx,edx; add
+[eax+0x0c],ecx`; the subtract branch uses `[ebp-0x18]` when `PogoFlag == 2`
+and `edx` otherwise. There were 1,485 watchpoint stops and 1,467 actual
+priority changes.
+
+This is the decisive compiler evidence: raw add count is not the ranking
+metric. `_instruction` has more add operations, but `_vmInput` accumulates
+2,624 more weighted-add points, and the net final gap is 1,939 in favor of
+`_vmInput`. `/Os` reverses the final assignment (`_vmInput` 2,031 -> EDI,
+`_instruction` 3,381 -> EBX) but still has a 9,856-byte body and `0xFC`
+frame; keep it as a control only.
+
+Next: fix the earlier self-referential field-reference probes and test
+correct C++ references to `self->instruction`, `self->time`, and
+`self->flags`. Measure the same target function's linked code and final
+allocator priorities; do not change another function.

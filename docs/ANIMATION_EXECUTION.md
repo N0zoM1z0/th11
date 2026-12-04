@@ -1138,3 +1138,48 @@ identity through the C2 symbol-cloning/rewrite path into the weighted
 `Spillcosts` lists. Do not attribute the observed 144 or subsequent
 watchpoint values to the final register candidate until that identity
 chain is proven.
+
+## 2026-12-04: Full `Color` / `Spillcosts` trace for `ExecuteAnimationVm`
+
+A target-function-filtered debugger run now follows the complete `Color` call
+for `ExecuteAnimationVm`, not just the final `ChoosePhysReg` snapshot. The
+watched `tagSYM` objects were verified by pointer identity at the later
+`ChoosePhysReg` candidates: `_vmInput` is the same object at `0x02e805e0`
+(symbol 472), and `_instruction` is the same object at `0x02e807d8`
+(symbol 479). `Color` returns with the same final priorities reported by
+`ChoosePhysReg`, so the watchpoint history is not a stale-object sample.
+
+The `/O2 /GL` `Color` pass invokes `Spillcosts` 20 times: three calls with
+register class 1 and 17 calls with class 0. `/Os /GL` invokes it 23 times:
+three class-1 calls and 20 class-0 calls. Both profiles use the same two
+call sites; the repeated class-0 calls are the looped site. This is a
+measured pass-count difference, not an inference from generated code size.
+
+The `/O2` trace recorded 1,485 hardware-watchpoint stops, of which 1,467
+changed one of the two priority fields. The observed deltas partition as
+follows:
+
+| Symbol | Weighted adds at `0x510634b4` | Subtractions at `0x510634c4/0x510634c9` | Adds at `0x5106347b` | Other reset/copy deltas | Final |
+|---|---:|---:|---:|---:|---:|
+| `_vmInput` | 349 writes, +6,842 | 417 writes, -1,397 | 5 writes, +96 | -68 | 5,473 |
+| `_instruction` | 539 writes, +4,218 | 148 writes, -608 | 5 writes, +68 | -144 | 3,534 |
+
+The arithmetic reconciles exactly: `6842 - 1397 + 96 - 68 = 5473`, and
+`4218 - 608 + 68 - 144 = 3534`. The key is weighted cost, not raw hit count:
+`_instruction` receives more positive-add operations (539 versus 349), but
+`_vmInput` receives a much larger accumulated weighted addition (+6,842
+versus +4,218). That is why the `/O2` ordering still favors `_vmInput` by
+1,939 points.
+
+The relevant C2 positive-cost sequence is `mov ecx,[eax+0x18]; imul
+ecx,edx; add [eax+0x0c],ecx`. The subtraction path uses either the local
+block weight (`[ebp-0x18]`) for `PogoFlag == 2`, or `edx` otherwise. The
+two symbol objects then reach `ChoosePhysReg` unchanged at priorities 5,473
+and 3,534: `_vmInput` is assigned EBX and `_instruction` EDI.
+
+The `/Os` control still flips the assignments, with `_vmInput` 2,031 in EDI
+and `_instruction` 3,381 in EBX, but it emits only 9,856 code bytes and a
+`0xFC` frame versus `/O2`'s 11,568 code bytes and `0xE4` frame. Do not
+promote `/Os`. The useful next source experiment is to change the weighted
+use/liveness pattern inside this one function while retaining `/O2` codegen;
+parameter renaming and declaration reordering are already ruled out.
