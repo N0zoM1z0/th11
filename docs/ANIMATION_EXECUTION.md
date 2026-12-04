@@ -1112,3 +1112,29 @@ useful experiment is to identify which source-level liveness/spill-cost
 operations establish the `tagSYM +0x0c` values before `OrderGlobregs` sorts
 them; further parameter renaming, declaration reordering, and global
 optimization-mode switches are now ruled out.
+
+## C2 spill-priority accumulation and symbol identity (2026-12-04)
+
+A hardware watchpoint on the C2 `tagSYM +0x0c` field reached the actual
+priority-update loop in `Spillcosts`. At `0x51063470` and `0x510634b4`,
+the compiler loads the symbol's `+0x18` accumulator, multiplies it by the
+current block weight in EDX, and adds the product to `+0x0c`. The alternate
+path subtracts a weighted amount. The update is conditional on the symbol's
+live-state flags and block state; this is a weighted spill-priority
+calculation, not a name/declaration-order heuristic.
+
+The first `SpillOrDefer` observation for symbol index 479 had `+0x0c = 144`.
+A later watchpoint caught a weighted update at `0x510634b4`. However, C2
+reuses/clones `tagSYM` objects: the object carrying index 479 at that stage
+is not yet proven to be the exact object passed to `ChoosePhysReg`. A
+separate `GoptGenSym` object with the same index also has a different
+address and an initially empty name. Therefore symbol index alone is not
+a sufficient identity key. The `ChoosePhysReg` trace records the final
+named objects and their priorities (`_vmInput` 5,473 and `_instruction`
+3,534 under `/O2`; `_vmInput` 2,031 and `_instruction` 3,381 under `/Os`).
+
+Next investigation: follow the final named `tagSYM` object by pointer
+identity through the C2 symbol-cloning/rewrite path into the weighted
+`Spillcosts` lists. Do not attribute the observed 144 or subsequent
+watchpoint values to the final register candidate until that identity
+chain is proven.

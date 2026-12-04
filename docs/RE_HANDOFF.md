@@ -137,3 +137,22 @@ The `__restrict` parameter still assigns VM/cursor EBX/EDI despite priorities
 Next step: trace where the C2 `tagSYM +0x0c` priority values are accumulated
 from live ranges and spill costs, then change only the source construct shown
 by that trace. Do not promote `/Os` or the normal-COFF control.
+
+### 2026-12-04: C2 `Spillcosts` priority writer identified
+
+A hardware watchpoint reached the priority update loop in VC9 C2 `Spillcosts`.
+At static addresses `0x51063470` and `0x510634b4`, the code multiplies the
+symbol's `+0x18` accumulator by the current block weight in EDX and adds
+the product to `tagSYM+0x0c`; alternate paths subtract a weighted amount.
+This confirms the allocator priority is accumulated from weighted live
+state/block costs. It is not merely a variable-name or declaration-order
+effect.
+
+Important identity caveat: the `tagSYM` observed at `SpillOrDefer` with
+index 479 and initial priority 144, and a separate `GoptGenSym` object
+with index 479, are not yet proven to be the exact named object later used
+by `ChoosePhysReg`. C2 reuses/clones symbols, so matching the numeric
+index alone is insufficient. The next step is pointer-identity tracing
+from the final named `_instruction` / `_vmInput` candidates back through
+the symbol rewrite and spill-cost list. Do not claim the 144 observation
+is the final candidate's initial priority.
