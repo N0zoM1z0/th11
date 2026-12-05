@@ -145,6 +145,41 @@ __forceinline unsigned char &Byte(void *self, unsigned int offset)
 { return reinterpret_cast<unsigned char *>(self)[offset]; }
 __forceinline void ReplaceBits(unsigned int &flags, unsigned int value, unsigned int mask)
 { flags ^= (value ^ flags) & mask; }
+// Packed flag fields written by the interpreter at VM offsets 0x404 and 0x408.
+struct AnimationExecutionFlagBits
+{
+    unsigned int bit00 : 1;
+    unsigned int bits01 : 3;
+    unsigned int bits04 : 3;
+    unsigned int bits07 : 4;
+    unsigned int bit11 : 1;
+    unsigned int bit12 : 1;
+    unsigned int bit13 : 1;
+    unsigned int bit14 : 1;
+    unsigned int bit15 : 1;
+    unsigned int bits16 : 2;
+    unsigned int bits18 : 2;
+    unsigned int bits20 : 2;
+    unsigned int bits22 : 4;
+    unsigned int bit26 : 1;
+    unsigned int bit27 : 1;
+    unsigned int bit28 : 1;
+    unsigned int bit29 : 1;
+    unsigned int bit30 : 1;
+    unsigned int bit31 : 1;
+};
+struct AnimationExecutionFlag2Bits
+{
+    unsigned int bits00 : 2;
+    unsigned int bit02 : 1;
+    unsigned int bits03 : 29;
+};
+typedef char AnimationExecutionFlagBitsSize[(sizeof(AnimationExecutionFlagBits) == sizeof(AnimationVmFlags)) ? 1 : -1];
+typedef char AnimationExecutionFlag2BitsSize[(sizeof(AnimationExecutionFlag2Bits) == sizeof(unsigned int)) ? 1 : -1];
+__forceinline AnimationExecutionFlagBits &FlagBits(AnimationVmView *vm)
+{ return reinterpret_cast<AnimationExecutionFlagBits &>(vm->flags); }
+__forceinline AnimationExecutionFlag2Bits &Flag2Bits(AnimationVmView *vm)
+{ return reinterpret_cast<AnimationExecutionFlag2Bits &>(vm->flags2); }
 __forceinline AnimationInstruction *Next(AnimationInstruction *instruction)
 { return reinterpret_cast<AnimationInstruction *>(reinterpret_cast<unsigned char *>(instruction) + instruction->byteSize); }
 __forceinline CameraVector Sum(const CameraVector &left, const CameraVector &right)
@@ -220,7 +255,7 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
         float floatResult;
         AnimationVmView *child;
     } scratch;
-    if (!self->instruction) return 1;
+    if (!instruction) return 1;
     if (self->flags.value & 0x20000) return 0;
     float savedScale = g_AnimationTimeScale;
     if (self->flags.value & 0x20000000) g_AnimationTimeScale = 1.0f;

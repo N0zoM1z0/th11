@@ -122,7 +122,7 @@
             self->instruction = 0;
             g_AnimationTimeScale = savedScale;
             return 1;
-        case 86: ReplaceBits(self->flags.value, static_cast<unsigned int>(ReadI(self, instruction, 0)) << 29, 0x20000000); break;
+        case 86: FlagBits(self).bit29 = static_cast<unsigned int>(ReadI(self, instruction, 0)); break;
         case 88:
         {
             int script = ReadI(self, instruction, 0);
@@ -271,7 +271,7 @@
             SetAnimationAlphaTween(self, duration, 0, Byte(self, 0x377), static_cast<unsigned char>(Words(instruction)[0]));
             break;
         }
-        case 66: ReplaceBits(self->flags.value, static_cast<unsigned int>(Words(instruction)[0]) << 4, 0x70); break;
+        case 66: FlagBits(self).bits04 = static_cast<unsigned int>(Words(instruction)[0]); break;
         case 48:
             if ((reinterpret_cast<unsigned char *>(&self->flags.value)[1] % 2u))
             {
@@ -289,19 +289,19 @@
             }
             break;
         case 75: RewindSecondaryTimer(&self->time, ReadI(self, instruction, 0)); break;
-        case 72: ReplaceBits(self->flags.value, Words(instruction)[0], 1); break;
+        case 72: FlagBits(self).bit00 = Words(instruction)[0]; break;
         case 65:
         {
             unsigned short *values = reinterpret_cast<unsigned short *>(instruction + 1);
-            ReplaceBits(self->flags.value, static_cast<unsigned int>(values[0]) << 18, 0xc0000);
+            FlagBits(self).bits18 = static_cast<unsigned int>(values[0]);
             ReplaceBits(self->flags.value, static_cast<unsigned int>(values[1]) << 20, 0x300000);
             break;
         }
         case 70: self->uVelocity = ReadF(self, instruction, 0); break;
         case 71: self->vVelocity = ReadF(self, instruction, 0); break;
-        case 73: ReplaceBits(self->flags.value, static_cast<unsigned int>(Words(instruction)[0]) << 11, 0x800); break;
-        case 74: ReplaceBits(self->flags.value, static_cast<unsigned int>(Words(instruction)[0]) << 13, 0x2000); break;
-        case 89: ReplaceBits(self->flags.value, static_cast<unsigned int>(Words(instruction)[0]) << 31, 0x80000000); break;
+        case 73: FlagBits(self).bit11 = static_cast<unsigned int>(Words(instruction)[0]); break;
+        case 74: FlagBits(self).bit13 = static_cast<unsigned int>(Words(instruction)[0]); break;
+        case 89: FlagBits(self).bit31 = static_cast<unsigned int>(Words(instruction)[0]); break;
         case 56:
         {
             self->positionTween.duration = ReadI(self, instruction, 0);
@@ -439,7 +439,7 @@
             break;
         }
         case 67:
-            ReplaceBits(self->flags.value, static_cast<unsigned int>(Words(instruction)[0]) << 22, 0x3c00000);
+            FlagBits(self).bits22 = static_cast<unsigned int>(Words(instruction)[0]);
             if ((self->flags.value & 0x3c00000) == 0x2800000) InitializeFanAnimationVm(self);
             break;
         case 83:
@@ -465,7 +465,7 @@
             SetAnimationUv(&self->uv[3], &quad[3]);
             break;
         }
-        case 99: ReplaceBits(self->flags2, static_cast<unsigned int>(ReadI(self, instruction, 0)) << 2, 4); break;
+        case 99: Flag2Bits(self).bit02 = ReadI(self, instruction, 0); break;
         case 6:
         {
             int right = ReadI(self, instruction, 1);
@@ -710,14 +710,8 @@ animation_float_destination:
             *FloatDestination(self, instruction) = scratch.floatResult;
             break;
 
-        case 85: ReplaceBits(self->flags.value, static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])) << 28, 0x10000000); break;
+        case 85: FlagBits(self).bit28 = static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])); break;
         case 68: self->persistent020 = static_cast<unsigned char>(Words(instruction)[0]); break;
-        case 80: ReplaceBits(self->flags.value, static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])) << 15, 0x8000); break;
-        case 82: ReplaceBits(self->flags.value, static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])) << 27, 0x8000000); break;
-        case 87:
-        {
-            unsigned char *flags = reinterpret_cast<unsigned char *>(&self->flags.value);
-            flags[3] = static_cast<unsigned char>((flags[3] & 0xbf) |
-                ((static_cast<unsigned char>(Words(instruction)[0]) & 1u) << 6));
-            break;
-        }
+        case 80: FlagBits(self).bit15 = static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])); break;
+        case 82: FlagBits(self).bit27 = static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])); break;
+        case 87: FlagBits(self).bit30 = static_cast<unsigned char>(Words(instruction)[0]); break;
