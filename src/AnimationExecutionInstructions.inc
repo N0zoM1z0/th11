@@ -126,29 +126,29 @@
         case 88:
         {
             int script = ReadI(self, instruction, 0);
-            childId = CreateAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(&childId.value);
+            AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            child = ClearMissingAnimationId(&childId.value);
             goto animation_child_draw;
         }
-        // The shared childId storage is also the factory's hidden-result destination;
-        // ClearMissingAnimationId may clear its value in place.
+        // Keep each factory result alive until lookup has consumed its ID.
+        // The local object is the factory's hidden-result destination.
         case 96:
         {
             int script = ReadI(self, instruction, 0);
-            childId = CreateAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(&childId.value);
-            InsertAnimationRelatedNode(&self->drawNode, &scratch.child->drawNode);
-            State(scratch.child)->otherPosition.x = ReadF(self, instruction, 1);
-            State(scratch.child)->otherPosition.y = ReadF(self, instruction, 2);
+            AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            child = ClearMissingAnimationId(&childId.value);
+            InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
+            State(child)->otherPosition.x = ReadF(self, instruction, 1);
+            State(child)->otherPosition.y = ReadF(self, instruction, 2);
             goto animation_child_translation;
         }
         case 97:
         {
             int script = ReadI(self, instruction, 0);
-            childId = CreateAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(&childId.value);
+            AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            child = ClearMissingAnimationId(&childId.value);
             float x = ReadF(self, instruction, 1);
-            AnimationExecutionView *positionedChild = State(scratch.child);
+            AnimationExecutionView *positionedChild = State(child);
             positionedChild->otherPosition.x = x;
             positionedChild->otherPosition.y = ReadF(self, instruction, 2);
             goto animation_child_translation;
@@ -156,42 +156,45 @@
         case 95:
         {
             int script = ReadI(self, instruction, 0);
-            childId = CreateAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(&childId.value);
-            State(scratch.child)->otherPosition = self->position;
-            State(scratch.child)->translation = self->translation;
+            AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            child = ClearMissingAnimationId(&childId.value);
+            State(child)->otherPosition = self->position;
+            State(child)->translation = self->translation;
             break;
         }
         case 91:
         {
             int script = ReadI(self, instruction, 0);
-            childId = CreateSecondaryEmitterAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(&childId.value);
+            AnimationVmId childId = CreateSecondaryEmitterAnimationVmId(self->file, script, self->persistent020);
+            child = ClearMissingAnimationId(&childId.value);
             goto animation_child_draw;
         }
         animation_child_draw:
-            InsertAnimationRelatedNode(&self->drawNode, &scratch.child->drawNode);
-            State(scratch.child)->otherPosition = self->position;
+            InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
+            {
+                const CameraVector position = self->position;
+                child->otherPosition = position;
+            }
             goto animation_child_translation;
         case 90:
         {
             int script = ReadI(self, instruction, 0);
-            childId = CreateSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(&childId.value);
+            AnimationVmId childId = CreateSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
+            child = ClearMissingAnimationId(&childId.value);
             goto animation_child_front;
         }
         case 92:
         {
             int script = ReadI(self, instruction, 0);
-            childId = CreateFrontSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
-            scratch.child = ClearMissingAnimationId(&childId.value);
+            AnimationVmId childId = CreateFrontSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
+            child = ClearMissingAnimationId(&childId.value);
             goto animation_child_front;
         }
         animation_child_front:
-            InsertAnimationRelatedNode(&self->drawNode, &scratch.child->drawNode);
-            State(scratch.child)->otherPosition = self->position;
+            InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
+            State(child)->otherPosition = self->position;
         animation_child_translation:
-            State(scratch.child)->translation = self->translation;
+            State(child)->translation = self->translation;
             break;
         case 3:
         {
@@ -556,7 +559,7 @@
         {
             float right = ReadF(self, instruction, 2);
             float left = ReadF(self, instruction, 1);
-            scratch.floatResult = static_cast<float>(fmod(left, right));
+            floatResult = static_cast<float>(fmod(left, right));
             goto animation_float_destination;
         }
         case 8:
@@ -626,7 +629,7 @@
         {
             float right = ReadF(self, instruction, 1);
             float left = ReadF(self, instruction, 0);
-            scratch.floatResult = static_cast<float>(fmod(left, right));
+            floatResult = static_cast<float>(fmod(left, right));
             goto animation_float_destination;
         }
         case 40:
@@ -689,13 +692,13 @@
         case 45:
         {
             float value = ReadF(self, instruction, 1);
-            scratch.floatResult = static_cast<float>(acos(value));
+            floatResult = static_cast<float>(acos(value));
             goto animation_float_destination;
         }
         case 46:
         {
             float value = ReadF(self, instruction, 1);
-            scratch.floatResult = static_cast<float>(atan(value));
+            floatResult = static_cast<float>(atan(value));
             goto animation_float_destination;
         }
         case 47:
@@ -707,7 +710,7 @@
         }
 
 animation_float_destination:
-            *FloatDestination(self, instruction) = scratch.floatResult;
+            *FloatDestination(self, instruction) = floatResult;
             break;
 
         case 85: FlagBits(self).bit28 = static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])); break;

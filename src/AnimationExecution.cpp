@@ -248,13 +248,8 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
 {
     register AnimationInstruction *instruction = State(vm)->instruction;
     register AnimationExecutionView *self = State(vm);
-    // All child-creation opcodes share the native hidden-result storage slot.
-    AnimationVmId childId;
-    union
-    {
-        float floatResult;
-        AnimationVmView *child;
-    } scratch;
+    float floatResult;
+    AnimationVmView *child;
     if (!instruction) return 1;
     if (self->flags.value & 0x20000) return 0;
     float savedScale = g_AnimationTimeScale;
