@@ -276,19 +276,19 @@
         }
         case 66: FlagBits(self).bits04 = static_cast<unsigned int>(Words(instruction)[0]); break;
         case 48:
-            if ((reinterpret_cast<unsigned char *>(&self->flags.value)[1] % 2u))
+            if (!(self->flags.value & 0x100))
             {
                 float z = ReadF(self, instruction, 2);
                 float y = ReadF(self, instruction, 1);
                 CameraVector value = {ReadF(self, instruction, 0), y, z};
-                self->otherPosition = value;
+                self->position = value;
             }
             else
             {
                 float z = ReadF(self, instruction, 2);
                 float y = ReadF(self, instruction, 1);
                 CameraVector value = {ReadF(self, instruction, 0), y, z};
-                self->position = value;
+                self->otherPosition = value;
             }
             break;
         case 75: RewindSecondaryTimer(&self->time, ReadI(self, instruction, 0)); break;
@@ -310,7 +310,12 @@
             self->positionTween.duration = ReadI(self, instruction, 0);
             ZeroControls(self->positionTween);
             self->positionTween.mode = Words(instruction)[1];
-            self->positionTween.initial = ((reinterpret_cast<unsigned char *>(&self->flags.value)[1] % 2u)) ? self->otherPosition : self->position;
+            CameraVector initial;
+            if (!(self->flags.value & 0x100))
+                initial = self->position;
+            else
+                initial = self->otherPosition;
+            self->positionTween.initial = initial;
             float z = ReadF(self, instruction, 4);
             float y = ReadF(self, instruction, 3);
             float x = ReadF(self, instruction, 2);
