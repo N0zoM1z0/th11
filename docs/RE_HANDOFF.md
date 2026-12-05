@@ -379,7 +379,28 @@ fresh owner rather than reusing IDs blindly.
 
 ## 2026-12-05 — th11 ExecuteAnimationVm
 
-- Active function only: `ExecuteAnimationVm` in `src/AnimationExecution.cpp`.
-- Retained source shape: function-scope `instruction` plus explicit `animation_loop` / `for` backedge. Current targeted unit receipt is verified; linked contribution is 12,008 bytes / 413 address fields. It is not exact: target extent is 12,056 bytes, candidate frame is `0xE4` versus target `0xCC`, and VM/cursor registers remain reversed (`EBX` / `EDI`).
-- Latest focused C2 evidence and the `tagBLOCK+0x48` live-in / `+0x4c` live-out equations are recorded in `docs/ANIMATION_EXECUTION.md` under the 2026-12-05 checkpoint.
-- Next: trace `RegSimpleAssignBody` and `TupMakePhysReg` lowering to connect C2 descriptors to native registers. Do not move to another function until this one is exact. Use only the `animation-execution-tween-context` unit; no full cold replay.
+Active owner: `ExecuteAnimationVm` at `0x0044B4B0`. Do not move to another
+owner until its full contribution is exact.
+
+- Source checkpoints: `c0629cf` (packed opcode flags), `ba81e38`
+  (child ID lifetimes and publication paths), `05963f6` (event cursor
+  publication order).
+- Verified focused cold build: 11,920 bytes, 0xDC frame, 261 calls.
+  Native: 12,056 bytes, 0xCC frame, 262 calls. VM/cursor registers still
+  EBX/EDI instead of EDI/EBX. The strict comparator rejects the extent.
+  Both exact primary owners in AnimationExecution.cpp passed cold replay;
+  other downstream contexts have not been replayed at this checkpoint.
+- The comparison-jump timer call is inlined. An isolated context with
+  the tween-internal timer renamed to a TU-local helper and the existing
+  ordinary StageTimerSet.cpp definition restores four SetStageTimer calls
+  and 262 total calls (11,872 bytes, frame 0xDC). Including both existing
+  definitions without that separation fails LNK2005. Do not promote the
+  experimental graph without a coherent source/TU model.
+- StackPacking evidence: 25 colors, frame allocation to -220, shared
+  48-byte quad color at -48. The debugger link had an invalid MZ header;
+  no debug/normal text-equality assertion. See the focused evidence in
+  `docs/ANIMATION_EXECUTION.md`.
+- Continue investigating the four 12-byte aligned vector-result colors
+  and remaining caller/context constraints. Preserve the actual float
+  rounding, event recheck, and native child call multiplicities. Keep
+  builds and exact replays scoped to the affected contexts.

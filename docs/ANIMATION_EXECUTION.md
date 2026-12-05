@@ -1622,3 +1622,34 @@ alone is not evidence that a symbol was the selected register candidate.
 The remaining work is the same ExecuteAnimationVm: recover the fourth
 timer call through the natural source/compilation context, reduce the
 stack frame by 16 bytes, and resolve the swapped VM/cursor registers.
+
+
+### Follow-up controls and native event publication
+
+The `05963f6` source captures `Next(label)` before setting the active flag.
+At native 44B656 and candidate 403AE4 (in the controlled probe), this
+restores the same MOVZX/ADD/OR/MOV sequence. The cold owner retains 11,920
+bytes, frame 0xDC, and 261 calls. Its contribution SHA-256 is
+`cdd0aef45abfe25929fc7c91e44cb3d7e9edf3cc1424c0bb798ed5dd1b4a0f1c`.
+Both exact primary owners in AnimationExecution.cpp passed the selected
+cold replay. The event-scan rewrite reduced the regional LCS and was
+rejected.
+
+The TH10 exact interpreter's natural positive-comparison and inline child
+attachment forms were tested as controls, not copied into TH11. The
+positive-comparison probe gave 52/102 identical mnemonic-region shapes
+versus 63/102 in the retained version. Inline attachment gave 65/102
+but reduced normalized regional LCS from 2341 to 2328. Neither repaired
+the frame or register ownership. Evidence:
+`.analysis/gpt-web-execution-reference-dec05/results.log`.
+
+The missing timer call is an actual inline expansion, not a merged call:
+native 44B990 calls SetStageTimer; the maintained comparison tail instead
+contains its timer initialization and conversion body. The declaration-side
+noinline and moved-tail controls made no improvement. An isolated
+StageTween TU-local timer helper plus the existing ordinary StageTimerSet.cpp
+definition restores all four timer calls (262 total, 11,872-byte interpreter,
+0xDC frame). Keeping both original global definitions fails LNK2005 in
+either link order. This narrows the issue to compiler visibility and the
+timer definition model; the maintained graph is unchanged.
+Evidence: `.analysis/gpt-web-execution-timer-context-dec05/results.log`.
