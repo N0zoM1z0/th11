@@ -211,7 +211,6 @@ __forceinline void EmitStripPair(AnimationExecutionView *self, RenderVertex *&ve
 
 int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
 {
-    register AnimationInstruction *instruction = State(vm)->instruction;
     register AnimationExecutionView *self = State(vm);
     // All child-creation opcodes share the native hidden-result storage slot.
     AnimationVmId childId;
@@ -230,7 +229,9 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
         event = self->event;
         goto animation_event;
     }
-    while ((instruction = self->instruction), instruction->frame <= self->time.current)
+animation_loop:
+    for (register AnimationInstruction *instruction = self->instruction;
+        instruction->frame <= self->time.current; instruction = self->instruction)
     {
         switch (instruction->opcode)
         {
@@ -245,6 +246,8 @@ animation_jump:
         SetStageTimer(&self->time, Words(instruction)[3]);
         self->instruction = reinterpret_cast<AnimationInstruction *>(self->scriptStart + Words(instruction)[2]);
         continue;
+    }
+    goto animation_update;
 animation_event:
         AnimationInstruction *fallback = 0;
         AnimationInstruction *label = reinterpret_cast<AnimationInstruction *>(self->scriptStart);
@@ -265,8 +268,7 @@ animation_event:
         SetStageTimer(&self->time, label->frame);
         self->flags.value |= 1;
         self->instruction = Next(label);
-    }
-    goto animation_update;
+        goto animation_loop;
 animation_pause:
     OffsetSecondaryTimer(&self->time, -1.0f);
 animation_update:
