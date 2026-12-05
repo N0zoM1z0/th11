@@ -1576,3 +1576,49 @@ The active scope remains `ExecuteAnimationVm`; no second function is opened.
 ### Next experiment
 
 Trace `RegSimpleAssignBody` and the `TupMakePhysReg`/physical-register descriptor lowering for this same function. Determine how the chosen C2 descriptor and local-register assignment become the observed `EBX`/`EDI` pair before changing another source expression. Keep builds scoped to `animation-execution-tween-context`; do not run a full cold replay.
+
+## 2026-12-05 — packed flags and child result lifetimes
+
+The retained source checkpoints are `c0629cf` and `ba81e38`. Local packed
+bit-field views recover the native flag-store instruction patterns without
+changing the shared VM header. The child factories now initialize case-local
+ID objects directly, rather than assigning through a shared ID. Separate
+ordinary child and float result locals replace the scratch union, and the
+draw-child path copies the captured parent position. This preserves the
+native five lookup calls, three related-node insertion calls, and 78 float
+operand reads.
+
+The current focused build has a verified 11,920-byte contribution, a
+0xDC stack frame, and 261 calls. Native requires 12,056 bytes, a 0xCC frame,
+and 262 calls. The switch-region mnemonic comparison improved from 51 to
+63 of 102 regions, and normalized regional LCS from 2306 to 2341. Neither
+metric establishes exactness. The strict comparator still rejects the
+contribution extent. Both canonical exact owners from this translation
+unit (build-animation-vm-mode-quad and animation-integer-destination)
+pass their strict comparisons; this is not a full downstream replay.
+
+All decoded direct callees resolve. The remaining direct-call discrepancy
+is the common comparison-jump tail's SetStageTimer: native has four calls,
+the candidate three, because LTCG inlines the fourth. Moving the common
+tail into the switch, with either the existing gotos or natural breaks,
+did not change the measured extent, frame, region metrics or call count.
+Neither probe was retained.
+
+A fresh read-only C2 StackPacking trace on source object SHA-256
+e0c6f60b55b97cf0e6598cdeff238a1da6be06a871603c6060fd1bca91cc1fbf
+captured 25 colors and completed the focused packing pass. The two quad
+arrays share the 48-byte color at -48; the 12-byte control1/control2
+elements remain at -96/-112. The final allocations reach -220.
+The debugger link itself did not produce a valid MZ image, so its
+debug/normal byte-equivalence check did not pass. Use these observations
+only as compiler diagnostics, not as an exact-replay receipt.
+
+For future chooser tracing, distinguish entry from the final decision
+instruction: at entry the callee has not established EBP, so reading
+[EBP+8] there reads the caller's frame. Decode the incoming stack arguments
+at entry or the established frame at RVA 0x36c41. Conflict-set membership
+alone is not evidence that a symbol was the selected register candidate.
+
+The remaining work is the same ExecuteAnimationVm: recover the fourth
+timer call through the natural source/compilation context, reduce the
+stack frame by 16 bytes, and resolve the swapped VM/cursor registers.
