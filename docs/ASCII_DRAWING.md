@@ -68,11 +68,17 @@ restores normal camera state. Empty/no-selected-record cases also follow this
 restoration path. The overlay function deliberately flushes, draws channel1,
 flushes again, and restores normal state again before returning1.
 
-Both draw functions return1, not a glyph count. Renderer quad construction
-44FE30 and VM draw44F880 remain reviewed external call boundaries. The former
-receives the VM and four independently observed positions in the shared
-four-vertex buffer4C91D8; the latter receives renderer, VM and flag1. Their
-full reconstruction is still open.
+Both draw functions return1, not a glyph count. The renderer calls are not
+ordinary external stack-ABI calls: target BuildAnimationVmQuad (44FE30) uses
+the private LTCG assignment ESI=VM, EBX/EDI=third/fourth vertex, with the
+first two vertex pointers on the stack; DrawAnimationVm (44F880) uses
+ECX=renderer, EAX=VM, with flag1 on the stack. A controlled VC9 /GL
+build that exposed only AnimationVmDraw.cpp still selected a different
+private assignment (EAX=renderer, EDI=VM). Exposing the actual
+AnimationVmRendererOwner.cpp owner graph and calling the member method
+directly reproduced both target call-site assignments. The 632-byte
+BuildAnimationVmQuad owner is already exact; the 1112-byte draw method
+remains a non-exact support body, not an exactness claim.
 
 ## Fonts, whitespace and shadows
 
@@ -123,14 +129,16 @@ The canonical families are `AsciiFormatting`, `AsciiDrawing` and
 three directly affected lifecycle units; the final four-unit cold proof uses
 the signed drawMode conversion. No full-cohort replay was run.
 
-Main glyph drawing remains non-exact. Its final maintained contribution is
-1,208 bytes with1,358 diagnostic differences against the full1,636-byte target.
-Current source calls the public UV setter for all styles; the original
-inlines UV stores in styles0/1 and retains calls on special-font paths. The
-opaque renderer call boundaries also retain different argument scheduling.
-Splitting normal/alternate camera helpers improved the candidate body from
-1,192 to1,228 bytes before correcting the signed advance conversion. No bytes
-were padded, cropped or patched to obtain these diagnostics.
+Main glyph drawing remains non-exact. The original 1,208-byte / 1,358-difference
+diagnostic baseline is superseded: with the original renderer-owner graph
+visible and the member call made directly, the latest PDB contribution is
+1,260 bytes. Both renderer call sites now use the target's private register
+assignments. This is compiler-context progress, not exactness; the full
+1,636-byte owner still has substantial codegen differences. Current source
+still routes all font styles through the public UV setter; the target inlines
+the UV stores for styles0/1 and retains calls on special-font paths. The
+remaining frame, loop, font and inline-store codegen differences still need
+to be resolved. No bytes were padded, cropped or patched.
 
 An explicit cached sprite pointer and a SetSprite member form failed to close
 the existing389-byte binder; it remains388/289. An out-of-line definition

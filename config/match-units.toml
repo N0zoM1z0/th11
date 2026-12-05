@@ -2243,8 +2243,10 @@ linkages = [
 [units.draw-ascii-overlay]
 artifact_kind = "linked-pe"
 source = "src/AsciiDrawing.cpp"
-inputs = ["src/AsciiDrawing.hpp"]
-support_sources = ["src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp"]
+inputs = ["src/AsciiDrawing.hpp", "src/AnimationVmDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationVm.hpp", "src/AnimationExecution.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp", "src/StageDrawing.hpp", "src/FrameLoop.hpp", "src/StageLayerDrawing.hpp", "src/SecondarySpellStage.hpp", "src/SecondaryActorRuntime.hpp", "src/AsciiLifecycle.hpp", "src/AsciiFormatting.hpp", "src/SecondaryHud.hpp", "src/SecondaryActorState.hpp", "src/SecondaryHudDraw.hpp", "src/SecondaryPattern.hpp", "src/ResourceFile.hpp", "src/InputBackend.hpp", "src/AnimationRendererDispatch.hpp", "src/AnimationQuad.hpp", "src/AnimationProjectedQuad.hpp", "src/CrtRounding.hpp"]
+support_sources = ["src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/AnimationVmRendererOwner.cpp", "probes/animation-world-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/AnimationExtentMagnitude.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp"]
+normal_support_sources = ["src/AnimationExtentMagnitude.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"] }
 output_dir = "build/match-linked/AsciiDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AsciiDrawingProbe@20"

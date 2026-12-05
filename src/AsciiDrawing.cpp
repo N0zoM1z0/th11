@@ -1,6 +1,11 @@
 #include "AsciiDrawing.hpp"
 #include "MainRuntime.hpp"
 
+struct AnimationVmDrawRendererView : RenderBatchView
+{
+    int DrawAnimationVm(AnimationVmView *vm, unsigned char flags);
+};
+
 namespace
 {
 struct AsciiDrawingVmView
@@ -64,7 +69,7 @@ __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
         reinterpret_cast<CameraVector *>(&g_AnimationQuad[1].x),
         reinterpret_cast<CameraVector *>(&g_AnimationQuad[2].x),
         reinterpret_cast<CameraVector *>(&g_AnimationQuad[3].x));
-    DrawAnimationVm(g_RenderBatch, vm, 1);
+    reinterpret_cast<AnimationVmDrawRendererView *>(g_RenderBatch)->DrawAnimationVm(vm, 1);
 }
 }
 
