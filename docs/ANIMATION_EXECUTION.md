@@ -1554,3 +1554,25 @@ The experiment also changed which `tagSYM` ID 445 represented (its chooser
 mask became `[31..38]`, the `GF0..GF7` class), so old symbol-ID assumptions
 must not be carried across source-shape experiments. Always rediscover the
 symbols from the fresh owner before interpreting chooser records.
+
+## 2026-12-05 — C2 global liveness and cursor-scope checkpoint
+
+The active scope remains `ExecuteAnimationVm`; no second function is opened.
+
+### Source/build checkpoint
+
+- Retained the function-scope `AnimationInstruction *instruction` with the explicit `animation_loop` / `for` backedge. The loop-scope declaration experiment reduced the linked contribution to 11,520 bytes and was not retained.
+- The retained function-scope-for unit build verifies its linked receipt and produces a 12,008-byte function contribution with 413 decoded address fields. The native prologue is still `EBX = vm`, `EDI = instruction`; the target requires the opposite assignment and a smaller frame (`0xCC` versus the candidate's `0xE4`). This is progress, not exactness.
+- Swapping the declarations to `self` then `instruction` produced the same 12,008-byte / 413-field contribution. That ordering experiment was reverted; the committed declaration order is unchanged.
+- The while-only control experiment built a 11,960-byte / 413-field contribution. Its one-pass probe did not produce a final `ChoosePhysReg` hit, so it is not treated as register-allocation proof.
+
+### C2 evidence
+
+- On the retained function-scope-for object, the focused `ChoosePhysReg` trace records `_vmInput` (symbol 461) at priority `42`, descriptor index `1`; `_instruction` (symbol 445) is not selected at that decision point and its observed priority is `-42`. The linked machine code still maps VM to `EBX` and the instruction cursor to `EDI`. Descriptor index is not itself an x86 register number.
+- The focused `Spillcosts` trace records 20 calls and 34 priority-write events. The larger block contributions include `_vmInput`: `+64` (block `0x0326a338`), `-56` (`0x02d27668`), `+34` (`0x02d63518`); `_instruction`: `+64` (`0x0326b038`), `-72` (`0x0335fad8`), `+70` (`0x031d85f4`), `+66` (`0x032b3d48`). These are compiler observations, not source-line proofs.
+- Static C2 disassembly resolves the backward-propagated block sets: `tagBLOCK+0x48` is live-in, computed as `use(+0x30) ∪ (live-out(+0x4c) − def(+0x34))`; `tagBLOCK+0x4c` is live-out, the union of successor `+0x48` sets. `Spillcosts` compares the previous block's `+0x4c` with the current block's `+0x48` and uses `+0x50` as an early candidate-block filter. `+0x50` is initialized from `+0x48`; its full later meaning remains provisional.
+- `Spillcosts` updates symbol priority at C2 RVA `0x3347b`, `0x334b4`, `0x334c4`, and `0x334c9`; the watchpoints are taken immediately after those writes. `ChoosePhysReg` entry is RVA `0x369a0`, with the final decision site at RVA `0x36c41`.
+
+### Next experiment
+
+Trace `RegSimpleAssignBody` and the `TupMakePhysReg`/physical-register descriptor lowering for this same function. Determine how the chosen C2 descriptor and local-register assignment become the observed `EBX`/`EDI` pair before changing another source expression. Keep builds scoped to `animation-execution-tween-context`; do not run a full cold replay.

@@ -376,3 +376,10 @@ returned `0xE4`. The source experiment was reverted and the maintained owner
 was rebuilt to baseline. Note that symbol ID 445 changed roles in that
 experiment (chooser mask `[31..38]`, GF0..GF7); re-identify symbols on every
 fresh owner rather than reusing IDs blindly.
+
+## 2026-12-05 — th11 ExecuteAnimationVm
+
+- Active function only: `ExecuteAnimationVm` in `src/AnimationExecution.cpp`.
+- Retained source shape: function-scope `instruction` plus explicit `animation_loop` / `for` backedge. Current targeted unit receipt is verified; linked contribution is 12,008 bytes / 413 address fields. It is not exact: target extent is 12,056 bytes, candidate frame is `0xE4` versus target `0xCC`, and VM/cursor registers remain reversed (`EBX` / `EDI`).
+- Latest focused C2 evidence and the `tagBLOCK+0x48` live-in / `+0x4c` live-out equations are recorded in `docs/ANIMATION_EXECUTION.md` under the 2026-12-05 checkpoint.
+- Next: trace `RegSimpleAssignBody` and `TupMakePhysReg` lowering to connect C2 descriptors to native registers. Do not move to another function until this one is exact. Use only the `animation-execution-tween-context` unit; no full cold replay.
