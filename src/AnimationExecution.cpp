@@ -260,9 +260,8 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
         event = self->event;
         goto animation_event;
     }
-animation_loop:
-    for (instruction = self->instruction;
-        instruction->frame <= self->time.current; instruction = self->instruction)
+    while ((instruction = self->instruction),
+           instruction->frame <= self->time.current)
     {
         switch (instruction->opcode)
         {
@@ -282,28 +281,6 @@ animation_jump:
         continue;
     }
     goto animation_update;
-animation_event:
-        AnimationInstruction *fallback = 0;
-        AnimationInstruction *label = reinterpret_cast<AnimationInstruction *>(self->scriptStart);
-        while ((label->opcode != 64 || event != Words(label)[0]) && label->opcode != -1)
-        {
-            if (label->opcode == 64 && -1 == Words(label)[0]) fallback = label;
-            label = Next(label);
-        }
-        self->flags.value &= ~0x1000u;
-        self->event = 0;
-        if (label->opcode != 64)
-        {
-            if (!fallback) goto animation_pause;
-            label = fallback;
-        }
-        self->savedTime = self->time;
-        self->savedInstruction = self->instruction;
-        SetStageTimer(&self->time, label->frame);
-        AnimationInstruction *next = Next(label);
-        self->flags.value |= 1;
-        self->instruction = next;
-        goto animation_loop;
 animation_pause:
     OffsetSecondaryTimer(&self->time, -1.0f);
 animation_update:

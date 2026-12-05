@@ -19,13 +19,37 @@
             self->flags.value &= ~1u;
             // Continue through the same event/pause operation as instruction63.
         case 63:
-            if (self->event)
+            if (!self->event)
             {
-                event = self->event;
-                goto animation_event;
+                self->flags.value |= 0x1000;
+                goto animation_pause;
             }
-            self->flags.value |= 0x1000;
-            goto animation_pause;
+            event = self->event;
+
+        animation_event:
+        {
+            AnimationInstruction *fallback = 0;
+            AnimationInstruction *label = reinterpret_cast<AnimationInstruction *>(self->scriptStart);
+            while ((label->opcode != 64 || event != Words(label)[0]) && label->opcode != -1)
+            {
+                if (label->opcode == 64 && -1 == Words(label)[0]) fallback = label;
+                label = Next(label);
+            }
+            self->flags.value &= ~0x1000u;
+            self->event = 0;
+            if (label->opcode != 64)
+            {
+                if (!fallback) goto animation_pause;
+                label = fallback;
+            }
+            self->savedTime = self->time;
+            self->savedInstruction = self->instruction;
+            SetStageTimer(&self->time, label->frame);
+            AnimationInstruction *next = Next(label);
+            self->flags.value |= 1;
+            self->instruction = next;
+            continue;
+        }
         case 81:
             self->time = self->savedTime;
             self->instruction = self->savedInstruction;
