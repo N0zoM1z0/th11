@@ -33,7 +33,9 @@
     {
         const CameraVector *delta = reinterpret_cast<CameraVector *>(
             reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x524);
-        self->translation = Sum(self->translation, *delta);
+        self->translation.x += delta->x;
+        self->translation.y = delta->y + self->translation.y;
+        self->translation.z += delta->z;
     }
     if (self->flags2 & 4)
     {

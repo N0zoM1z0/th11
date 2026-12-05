@@ -313,7 +313,8 @@
             self->positionTween.initial = ((reinterpret_cast<unsigned char *>(&self->flags.value)[1] % 2u)) ? self->otherPosition : self->position;
             float z = ReadF(self, instruction, 4);
             float y = ReadF(self, instruction, 3);
-            CameraVector target = {ReadF(self, instruction, 2), y, z};
+            float x = ReadF(self, instruction, 2);
+            CameraVector target = {x, y, z};
             self->positionTween.target = target;
             ResetAnimationVectorTweenTime(&self->positionTween);
             break;
@@ -363,10 +364,11 @@
         case 57:
         {
             AnimationColorTriple initial = {Byte(self, 0x374), Byte(self, 0x375), Byte(self, 0x376)};
-            AnimationColorTriple target;
-            target.blue = static_cast<unsigned char>(ReadI(self, instruction, 4));
-            target.green = static_cast<unsigned char>(ReadI(self, instruction, 3));
-            target.red = static_cast<unsigned char>(ReadI(self, instruction, 2));
+            int blue = ReadI(self, instruction, 4);
+            int green = ReadI(self, instruction, 3);
+            int red = ReadI(self, instruction, 2);
+            AnimationColorTriple target = {static_cast<unsigned char>(blue),
+                static_cast<unsigned char>(green), static_cast<unsigned char>(red)};
             int duration = ReadI(self, instruction, 0);
             SetAnimationColorTween(self, &target, &initial, duration, static_cast<unsigned char>(Words(instruction)[1]));
             break;
@@ -381,10 +383,11 @@
         case 78:
         {
             AnimationColorTriple initial = {Byte(self, 0x378), Byte(self, 0x379), Byte(self, 0x37a)};
-            AnimationColorTriple target;
-            target.blue = static_cast<unsigned char>(ReadI(self, instruction, 4));
-            target.green = static_cast<unsigned char>(ReadI(self, instruction, 3));
-            target.red = static_cast<unsigned char>(ReadI(self, instruction, 2));
+            int blue = ReadI(self, instruction, 4);
+            int green = ReadI(self, instruction, 3);
+            int red = ReadI(self, instruction, 2);
+            AnimationColorTriple target = {static_cast<unsigned char>(blue),
+                static_cast<unsigned char>(green), static_cast<unsigned char>(red)};
             int duration = ReadI(self, instruction, 0);
             SetAnimationColor2Tween(self, &target, &initial, duration, static_cast<unsigned char>(Words(instruction)[1]));
             break;
@@ -400,7 +403,8 @@
         {
             float z = ReadF(self, instruction, 4);
             float y = ReadF(self, instruction, 3);
-            CameraVector target = {ReadF(self, instruction, 2), y, z};
+            float x = ReadF(self, instruction, 2);
+            CameraVector target = {x, y, z};
             self->rotationTween.duration = ReadI(self, instruction, 0);
             ZeroControls(self->rotationTween);
             self->rotationTween.mode = Words(instruction)[1];
