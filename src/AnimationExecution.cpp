@@ -274,7 +274,10 @@ animation_next:
         self->instruction = Next(instruction);
         continue;
 animation_jump:
+        // The native conditional jumps share one out-of-line timer call.
+#pragma inline_depth(0)
         SetStageTimer(&self->time, Words(instruction)[3]);
+#pragma inline_depth(16)
         self->instruction = reinterpret_cast<AnimationInstruction *>(self->scriptStart + Words(instruction)[2]);
         continue;
     }
