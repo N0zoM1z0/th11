@@ -297,8 +297,9 @@ animation_event:
         self->savedTime = self->time;
         self->savedInstruction = self->instruction;
         SetStageTimer(&self->time, label->frame);
+        AnimationInstruction *next = Next(label);
         self->flags.value |= 1;
-        self->instruction = Next(label);
+        self->instruction = next;
         goto animation_loop;
 animation_pause:
     OffsetSecondaryTimer(&self->time, -1.0f);
