@@ -131,14 +131,16 @@ the signed drawMode conversion. No full-cohort replay was run.
 
 Main glyph drawing remains non-exact. The original 1,208-byte / 1,358-difference
 diagnostic baseline is superseded: with the original renderer-owner graph
-visible and the member call made directly, the latest PDB contribution is
-1,260 bytes. Both renderer call sites now use the target's private register
-assignments. This is compiler-context progress, not exactness; the full
-1,636-byte owner still has substantial codegen differences. Current source
-still routes all font styles through the public UV setter; the target inlines
-the UV stores for styles0/1 and retains calls on special-font paths. The
-remaining frame, loop, font and inline-store codegen differences still need
-to be resolved. No bytes were padded, cropped or patched.
+visible and the member call made directly, the current PDB contribution is
+1,448 bytes against the complete 1,636-byte target owner. Both renderer call
+sites now use the target's private register assignments. The style0/1 paths
+also inline all eight UV corner stores with the target field offsets and x87
+temporary load/store sequence. The remaining differences are measurable:
+the target keeps two sprite-pointer copies per inline block and uses stack
+scratch at +0x28, while the current candidate keeps one copy and uses +0x18.
+This is compiler-context progress, not exactness; frame, loop, font mapping
+and register/scratch scheduling still differ. No bytes were padded, cropped
+or patched.
 
 An explicit cached sprite pointer and a SetSprite member form failed to close
 the existing389-byte binder; it remains388/289. An out-of-line definition

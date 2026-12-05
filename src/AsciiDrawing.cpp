@@ -14,7 +14,9 @@ struct AsciiDrawingVmView
     float scaleX, scaleY;
     unsigned char unknown044[0x4c - 0x44];
     float width, height;
-    unsigned char unknown054[0x374 - 0x54];
+    unsigned char unknown054[0x70 - 0x54];
+    struct { float u, v; } uv[4];
+    unsigned char unknown090[0x374 - 0x90];
     union
     {
         unsigned int value;
@@ -41,6 +43,7 @@ struct AsciiCameraRuntimeView
 
 typedef char AsciiDrawColorOffset[(offsetof(AsciiDrawingVmView, color) == 0x374) ? 1 : -1];
 typedef char AsciiDrawSpriteOffset[(offsetof(AsciiDrawingVmView, sprite) == 0x3ac) ? 1 : -1];
+typedef char AsciiDrawUvOffset[(offsetof(AsciiDrawingVmView, uv) == 0x70) ? 1 : -1];
 typedef char AsciiDrawPositionOffset[(offsetof(AsciiDrawingVmView, position) == 0x3dc) ? 1 : -1];
 typedef char AsciiDrawFlagsOffset[(offsetof(AsciiDrawingVmView, flags) == 0x404) ? 1 : -1];
 typedef char AsciiCameraCurrentOffset[(offsetof(AsciiCameraRuntimeView, currentCamera) == 0x54c) ? 1 : -1];
@@ -61,6 +64,17 @@ __forceinline void ApplyAlternateAsciiCamera()
     ApplyPerspectiveCamera(&runtime->alternateCamera);
     static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->SetViewport(&runtime->currentCamera->viewport);
     runtime->cameraMode = 0;
+}
+
+__forceinline void SetAsciiGlyphSpriteUvInline(AsciiDrawingVmView *text,
+    AnimationSpriteView *sprite)
+{
+    text->sprite = sprite;
+    AnimationSpriteView *spriteData = text->sprite;
+    text->uv[0].u = text->uv[2].u = text->sprite->u0;
+    text->uv[1].u = text->uv[3].u = spriteData->u1;
+    text->uv[0].v = text->uv[1].v = text->sprite->v0;
+    text->uv[2].v = text->uv[3].v = spriteData->v1;
 }
 
 __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
@@ -144,10 +158,10 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *self, int mode)
             switch (record->unknown120)
             {
             case 0:
-                SetAnimationSpriteUv(vm, &self->animation->sprites[glyph - 0x20]);
+                SetAsciiGlyphSpriteUvInline(text, &self->animation->sprites[glyph - 0x20]);
                 break;
             case 1:
-                SetAnimationSpriteUv(vm, &self->animation->sprites[glyph + 0x42]);
+                SetAsciiGlyphSpriteUvInline(text, &self->animation->sprites[glyph + 0x42]);
                 break;
             case 2:
                 advance = static_cast<float>(record->scale[0] * 7.0);
