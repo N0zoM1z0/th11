@@ -361,6 +361,13 @@ Additional focused controls were measured and should not be repeated unchanged:
 - Register aliases for the text pointer at offset zero, animation pointer,
   animation member slot, sprite base, and mode value either fold away or leave
   the record pointer in EDX.
+- A `CameraVector *` initialized from the position subobject and adjusted back
+  by `0x100` bytes does not preserve the ESI-only candidate mask when it becomes
+  the sole record-base view; C2 again chooses EDX. Keeping a separate record-base
+  alias instead makes that alias take EBX and moves the manager parameter to
+  EDX. A register byte pointer to the first `text` member (offset zero) is
+  coalesced with the record-base value rather than becoming an independent ESI
+  global.
 - Moving the character cursor before the camera switch and removing the local
   glyph copy changes priorities and temporary allocation, but does not occupy
   EDX before record-base selection.
