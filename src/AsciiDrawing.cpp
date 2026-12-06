@@ -89,9 +89,8 @@ __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
 
 int __stdcall DrawAsciiManager(AsciiManagerObject *self, int mode)
 {
-    AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&self->textVm);
-    AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
-    text->flags = (text->flags & ~0x280000u) | 0x140001;
+    reinterpret_cast<AnimationVmView &>(self->textVm).flags.value =
+        (reinterpret_cast<AnimationVmView &>(self->textVm).flags.value & ~0x280000u) | 0x140001;
     int cameraMode = 1;
     AsciiStringRecord *record = self->strings;
     for (int row = 0; row < self->stringCount; ++row, ++record)
@@ -99,7 +98,10 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *self, int mode)
         float advance = 7.0f;
         if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
-        text->position = *reinterpret_cast<CameraVector *>(record->position);
+        reinterpret_cast<AnimationVmView &>(self->textVm).position =
+            *reinterpret_cast<CameraVector *>(record->position);
+        AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&self->textVm);
+        AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
         text->flags |= 8;
         text->scaleX = record->scale[0];
         text->scaleY = record->scale[1];

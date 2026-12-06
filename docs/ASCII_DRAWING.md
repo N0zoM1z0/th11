@@ -146,30 +146,37 @@ or patched.
 
 The pinned C2 backend was traced live during the DrawAsciiManager Color
 pass, using the exact linked primary/support object set and the locked
-c2.dll hash. The initial indexed-loop candidate produced 14 Spillcosts
-calls, 316 priority-cost operations and four ChoosePhysReg decisions:
-_vm$ priority 2,024 to EBP, _glyph$67419 priority 616 to EAX,
-tv1196 priority 277 to EBX, and _self$ priority -14 to EDX. The physical
-register mapping was read from the pinned C2 register-descriptor table
-(tagREG entries at 0x5124E568, field +0x28), not guessed from assembly.
+c2.dll hash. The indexed-loop candidate and the first pointer-induction
+candidate established that the record cursor's source shape changes both
+its global-register identity and the manager's allocation.
 
-A natural C++ pointer-induction loop now starts the record cursor at
-self + 0x87C and increments it by the 0x130-byte record stride. The
-candidate no longer biases that cursor by 0x11C; its loads now use the
-same record-base offsets as retail (+0x128, +0x120, +0x100, and following
-fields). The current live C2 trace has 14 Spillcosts calls, 154
-priority-cost operations and three ChoosePhysReg decisions: _vm$ priority
-2,034 to EBP, _glyph$67419 priority 616 to EAX, and tv1196 priority 60 to
-ECX. _self$ is no longer a global-register candidate in this variant.
+The maintained pointer-induction source now writes the initial VM flags
+and the selected record position through direct AnimationVmView lvalues
+rooted at the manager. It creates the VM/text aliases only after the
+record-channel filter and position copy. The generated prologue now saves
+EBP only after the non-empty-record test, and computes EBP = self + 0x14
+after copying the selected record position. This matches the retail
+function's deferred VM-base setup and its early empty-queue branch.
 
-The register ownership still differs. Retail keeps the manager in EBX and
-the record-array cursor in ESI; the current candidate keeps the manager
-parameter in EDX and the record cursor in EBX. The VM/glyph assignments
-already agree (EBP and EAX). The next source experiment targets the
-manager-parameter lifetime and the local register assignment, not the
-already-correct record offsets, renderer calls or UV field offsets.
+The current live C2 trace observed 14 Spillcosts calls and 32
+ChoosePhysReg decisions. The relevant final global-register assignments
+are:
 
-This is backend-state evidence for the maintained candidates only. It does
+| C2 symbol | Final priority | Physical register |
+| --- | ---: | --- |
+| _vm$67397 | 2,004 | EBP |
+| _glyph$67422 | 616 | EAX |
+| _record$ | 359 | EBX |
+| _self$ | 130 | EDX |
+
+The physical mapping was read from the pinned C2 register-descriptor table
+(tagREG entries at 0x5124E568, field +0x28), not inferred from assembly.
+VM and glyph assignments already agree with retail. The remaining mismatch
+is the manager/record pair: retail keeps the manager in EBX and the
+record-array cursor in ESI, while this candidate keeps the manager in EDX
+and the record cursor in EBX.
+
+This is backend-state evidence for the maintained candidate only. It does
 not establish the retail compiler's exact intermediate priorities and
 grants no exactness credit.
 
