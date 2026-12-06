@@ -448,3 +448,16 @@ reproduction. The active source is restored to the last committed, compilable
 pointer/snapshot version. All of these runs compiled and traced only the
 DrawAsciiManager primary translation unit and its existing support objects;
 no full cold replay was run. The function remains non-exact.
+
+### 2026-12-06 follow-up: register-allocation controls and probe validity
+
+Additional source-level controls were compiled and traced for `DrawAsciiManager`:
+
+- A non-`const` `AsciiStringRecord *` does not change the C2 choice from EDX. `const` and non-`const` record references instead change the candidate set/order enough to move the record reference to EBX and the incoming manager pointer to EDX; neither resembles retail.
+- A value-semantic `CameraVector` copy and a three-word copy do not produce the retail EDX/EAX/ECX position-copy path. The generated components use EAX/ECX/ESI while the record base remains EDX.
+- A color-field pointer alias is restricted to ESI/EDI; it cannot occupy EDX ahead of the record base. A register character cursor likewise does not become the required EDX occupant.
+- A non-LTCG `/O2` COFF control produced a 1532-byte `DrawAsciiManager` with manager/VM/record in EBP/ESI/EDI. That is substantially unlike retail and is not a viable replacement for the LTCG lane.
+
+**Important validation caveat:** the current live C2 probe reports manager/VM/record as EBX/EBP/EDX, but the completed linked PE's PDB-owned `DrawAsciiManager` contribution was 1493 bytes and its observed prologue used EBP/ESI/EDI for manager/VM/record. The probe currently does not establish that it is observing the final register-allocation pass used in the completed linked image. Treat its `ChoosePhysReg` results as intermediate evidence only until the trace is tied to the final link output. Do not claim exact register recovery from the probe alone.
+
+All rejected source variants remain under `.analysis/th11-c2-trace/`; the tracked source is restored to the committed baseline while the next experiment targets the final-link/probe discrepancy.
