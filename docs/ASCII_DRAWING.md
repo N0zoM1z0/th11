@@ -306,3 +306,12 @@ A selected-sprite local pointer was tested across the glyph switch and reused
 for UV binding and dimensions. The focused comparison did not improve the
 committed DrawAsciiManager baseline, so this source variant was discarded and
 preserved under `.analysis/th11-c2-trace/`.
+
+
+### Inline text cursor and ESI reuse
+
+The retail `AsciiStringRecord` is an inline-text record: `text` begins at offset `0x00`, the position vector is at `0x100`, scale at `0x110`, camera mode at `0x11c`, font style at `0x120`, outline state at `0x124`, mode at `0x128`, and the record stride is `0x130`. This matters because the target's ESI value is both the record base and the initial address of the character stream; the character cursor is copied to its own stack home and advanced independently.
+
+The target loop keeps the record base in ESI, stores a copy of that base for the character cursor, and advances the record cursor by `0x130`. Around the camera switch it saves the record base to its stack home, reuses ESI for the LTCG-private `FlushRenderBatch` argument, then restores the record base. The `FlushRenderBatch` target uses the private ESI argument convention, so this is a genuine register-lifetime/ABI interaction rather than a simple preference for a callee-saved register.
+
+The recent C2 experiments have not yet reproduced the target's `manager=EBX, record=ESI` allocation. In particular, using a separate position-subobject pointer has tended to leave the record pointer in EDX or force the manager into another register. A byte-pointer induction variable over the inline text base is now being tested because its value and stride correspond directly to the retail ESI cursor. Treat this as an experiment, not an exactness claim.
