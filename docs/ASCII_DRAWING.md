@@ -315,3 +315,60 @@ The retail `AsciiStringRecord` is an inline-text record: `text` begins at offset
 The target loop keeps the record base in ESI, stores a copy of that base for the character cursor, and advances the record cursor by `0x130`. Around the camera switch it saves the record base to its stack home, reuses ESI for the LTCG-private `FlushRenderBatch` argument, then restores the record base. The `FlushRenderBatch` target uses the private ESI argument convention, so this is a genuine register-lifetime/ABI interaction rather than a simple preference for a callee-saved register.
 
 The recent C2 experiments have not yet reproduced the target's `manager=EBX, record=ESI` allocation. In particular, using a separate position-subobject pointer has tended to leave the record pointer in EDX or force the manager into another register. A byte-pointer induction variable over the inline text base is now being tested because its value and stride correspond directly to the retail ESI cursor. Treat this as an experiment, not an exactness claim.
+
+
+## DrawAsciiManager ChoosePhysReg tie-break and record-base follow-up (2026-12-06)
+
+A fresh pinned-C2 trace of the focused `draw-ascii-overlay` build confirms the
+current checkpoint (`c0104c4`) keeps the manager argument in EBX, but still
+chooses EDX for the record-base pointer. The trace is tied to the current
+`src/AsciiDrawing.cpp` source hash and the focused linked-unit receipt; no full
+cold replay was run.
+
+The allocator's decision is now independently explained from the pinned C2
+machine code, rather than inferred from the `costs_before` array:
+
+- Integer class 0's ordered register list is `[EAX, ECX, EDX, ESI, EDI, EBX,
+  EBP]`, represented by register IDs `[1, 2, 3, 7, 8, 4, 6]`.
+- `ChoosePhysReg` walks the class list at C2 RVA `0x36bb0`, checks each
+  candidate against the symbol's conflict bitset, then reads its cost from
+  `[0x51259730 + register_id * 4]`.
+- At RVA `0x36c22` the candidate cost is compared with the current best. The
+  `jge` at `0x36c29` skips the update when the new cost is greater than or equal
+  to the best, so equal-cost candidates retain the first candidate in class
+  order. This is the exact tie-break.
+- For `_recordBase$67392`, the candidate set is `[3, 4, 7, 8]`, i.e.
+  `[EDX, EBX, ESI, EDI]`. Its cost vector at the decision is
+  `[0, 0, 0, 6900, 0, 0, 0, 0]` for IDs 1 through 8: EDX costs 0, EBX 6900,
+  ESI 0, and EDI 0. EDX and ESI therefore tie, and EDX wins because it occurs
+  first in the candidate list. ESI is not prohibited; EDX is not being chosen
+  because it has a lower cost than ESI.
+
+A useful positive control is a register pointer to the record's `unknown120`
+field: C2 restricts that field pointer to `[ESI, EDI]` and selects ESI. However,
+using the same pointer as a general record-base view broadens its candidate set
+to `[EDX, EBX, ESI, EDI]`, after which the same EDX-first tie-break applies.
+The field pointer's value is `recordBase + 0x120`, so it is not itself a valid
+substitute for the retail record cursor.
+
+Additional focused controls were measured and should not be repeated unchanged:
+
+- A loop-carried `AsciiStringRecord *`, a loop-carried byte cursor, and a
+  loop-carried `CameraVector *` whose value is the record base all still select
+  EDX for the record pointer.
+- Adding `register` to the per-row current-record pointer or directly to the
+  record-base pointer does not change the candidate set or selection.
+- Register aliases for the text pointer at offset zero, animation pointer,
+  animation member slot, sprite base, and mode value either fold away or leave
+  the record pointer in EDX.
+- Moving the character cursor before the camera switch and removing the local
+  glyph copy changes priorities and temporary allocation, but does not occupy
+  EDX before record-base selection.
+
+The maintained checkpoint now has the desired manager/EBX assignment and a
+receipt-verified natural C++ implementation. The record-base/ESI mismatch and
+the remaining body-size/byte differences are still open; `DrawAsciiManager`
+remains non-exact and receives no exactness credit. The next experiment must
+produce a real, higher-priority global-register candidate that occupies EDX
+before `_recordBase$67392` is chosen, or otherwise change its candidate mask
+without disguising progress with assembly or padding.
