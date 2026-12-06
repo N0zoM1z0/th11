@@ -132,48 +132,62 @@ the signed drawMode conversion. No full-cohort replay was run.
 Main glyph drawing remains non-exact. The original 1,208-byte / 1,358-difference
 diagnostic baseline is superseded: with the original renderer-owner graph
 visible and the member call made directly, the current PDB contribution is
-1,428 bytes against the complete 1,636-byte target owner. Both renderer call
+1,476 bytes against the complete 1,636-byte target owner. Both renderer call
 sites now use the target's private register assignments. The style0/1 paths
 also inline all eight UV corner stores with the target field offsets and x87
 temporary load/store sequence.
 
-The fetched glyph is now represented as unsigned char, not unsigned int.
-VC9 consequently emits mov al, byte ptr [...] followed by byte-register
-comparisons, instead of prematurely zero-extending with movzx; this matches
-the target's AL-width character tests. The cursor register and stack slot are
-still different (candidate ECX / target EAX), and the outer manager/record
-registers remain candidate EDX/EBX versus target EBX/ESI. The frame, loop,
-font mapping and register/scratch scheduling still differ. This is
-compiler-context progress, not exactness. No bytes were padded, cropped or
-patched.
+The fetched glyph is represented as unsigned char, not unsigned int. VC9
+therefore emits mov al, byte ptr [...] and byte-register comparisons rather
+than prematurely zero-extending with movzx, matching the target's AL-width
+character tests. The manager now uses EBX, matching retail; the record cursor
+remains EDX instead of ESI, and the character cursor remains ECX instead of
+EAX. The frame, loop, font mapping and register/scratch scheduling still
+differ. This is compiler-context progress, not exactness. No bytes were
+padded, cropped or patched.
 
 ## VC9 C2 register-allocation trace
 
 The pinned C2 backend was traced live during the DrawAsciiManager Color
-pass, using the exact linked primary/support object set and the locked
-c2.dll hash. The indexed-loop candidate and the first pointer-induction
-candidate established that the record cursor's source shape changes both
-its global-register identity and the manager's allocation.
+pass, using the exact linked primary/support object set and locked c2.dll
+hash. The current source keeps the record cursor as a natural pointer
+induction variable (record++, stride 0x130) and saves/restores it through
+a volatile local around the camera-switch calls. This variant preserves
+the retail empty-queue branch and deferred VM base setup.
 
-The maintained pointer-induction source now writes the initial VM flags
-and the selected record position through direct AnimationVmView lvalues
-rooted at the manager. It creates the VM/text aliases only after the
-record-channel filter and position copy. The generated prologue now saves
-EBP only after the non-empty-record test, and computes EBP = self + 0x14
-after copying the selected record position. This matches the retail
-function's deferred VM-base setup and its early empty-queue branch.
+The current linked PDB contribution is 1,476 bytes versus the 1,636-byte
+retail owner. Its prologue now agrees with retail on the manager parameter:
+EBX holds the manager, the stack frame is 0x1c, the empty-record test occurs
+before the VM base is formed, and EBP is established as manager+0x14 only
+after a matching record is found. The record base is also manager+0x87c
+with the correct 0x130 pointer stride. The remaining prologue mismatch is
+the record cursor register: candidate EDX, retail ESI.
 
-The pinned C2 trace observed 14 Spillcosts calls and 32 ChoosePhysReg
-decisions for the pointer-alias experiment. Its final assignments were
-_self$ to EDX, _record$ to EBX, _vm$ to EBP and _glyph$ to EAX. The physical
-mapping came from the pinned C2 register-descriptor table (tagREG entries at
-0x5124E568, field +0x28), not from assembly inference. The maintained source
-no longer carries the experiment's register declarations or manager alias;
-the current linked prologue independently still shows manager EDX and record
-EBX. Retail uses manager EBX and record ESI.
+A live trace of this exact candidate recorded 44 GENSYM and 35
+ChoosePhysReg events. The C2 decisions were:
 
-This is backend-state evidence for the candidate, not the retail compiler's
-exact intermediate state, and grants no exactness credit.
+| C2 symbol | Priority | Chosen register |
+| --- | ---: | --- |
+| _manager$ | 103 | EBX |
+| _record$ | 353 | EDX |
+| _vm$67397 | 2,388 | EBP |
+| _glyph$67423 | 552 | EAX |
+| _character$67418 | 56 | ECX |
+| _cameraMode$ | 24 | EDI |
+| _row$67388 | 32 | EAX |
+
+The record's ChoosePhysReg candidate set is {3, 4, 7, 8}; the pinned
+register-descriptor table maps these to EDX, EBX, ESI and EDI. Thus ESI is
+not excluded by the current candidate's register mask: C2 chooses EDX even
+though ESI is also in the set. This narrows the remaining mismatch to the
+allocator's relative register costs / live-range context, not a hard
+register prohibition. Retail instead keeps the record cursor in ESI and
+uses EAX for the character cursor; the candidate uses EDX and ECX.
+
+The trace is candidate-side compiler evidence only. It does not establish
+the retail compiler's internal priority values and grants no exactness
+credit. The full manager owner remains non-exact; no bytes were padded,
+cropped or patched.
 
 An explicit cached sprite pointer and a SetSprite member form failed to close
 the existing389-byte binder; it remains388/289. An out-of-line definition
