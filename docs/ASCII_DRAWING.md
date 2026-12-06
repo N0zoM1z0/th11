@@ -267,3 +267,36 @@ that occupies EDX before record-base allocation, using the live Spillcosts
 trace. Do not repeat the rejected loop-local alias, direct-index, or explicit
 do-while variants; do not use inline assembly, padding, or byte patching.
 The full DrawAsciiManager owner remains non-exact.
+
+## DrawAsciiManager C2 allocation follow-up (2026-12-06)
+
+The current C2 traces narrow the manager/record register mismatch to the
+allocator's candidate masks and live ranges, rather than a lack of source-level
+`register` hints.
+
+- With the ordinary record induction pointer, C2 can keep `manager` in EBX and
+  chooses EDX for the record pointer. The record pointer's candidate list is
+  `[EDX, EBX, ESI, EDI]`; the measured pre-choice costs make EBX expensive,
+  while EDX and ESI are both zero-cost, so the allocator takes the first
+  candidate, EDX.
+- A loop-carried `CameraVector *position` whose value is the record's position
+  field is restricted to `[ESI, EDI]` and naturally lands in ESI. When a
+  separate record-base alias is introduced, that alias still lands in EDX.
+  This confirms that a loop-carried, call-live pointer can produce the desired
+  callee-saved register, but the pointer's value/use pattern must still be the
+  record base to match retail.
+- Splitting a volatile record induction home from a non-volatile
+  `currentRecord` pointer does not solve the layout: C2 constrains
+  `currentRecord` to EBX, which moves the manager argument to EDX (or to ESI
+  when the manager is explicitly aliased as a register local).
+- Adding a `const float *scale` alias also constrains that alias to EBX. With a
+  register-local manager argument, the manager moves to ESI and the record
+  remains EDX. Recasting the scale alias as a byte pointer does not change that
+  allocation.
+
+Do not repeat these variants as-is. The next useful step is to find a natural
+source-level temporary that C2 assigns to EDX before the record pointer is
+chosen, while leaving the manager argument eligible for EBX. The trace should
+show the record pointer's EDX cost or candidate mask changing before treating
+any new register layout as progress. Continue to verify the resulting linked
+function against retail; none of these allocation experiments is yet exact.
