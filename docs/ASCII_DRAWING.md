@@ -142,6 +142,41 @@ This is compiler-context progress, not exactness; frame, loop, font mapping
 and register/scratch scheduling still differ. No bytes were padded, cropped
 or patched.
 
+## VC9 C2 register-allocation trace
+
+The pinned C2 backend was traced live during the DrawAsciiManager Color
+pass, using the exact linked primary/support object set and the locked
+c2.dll hash. The trace observed 14 Spillcosts calls, 316 priority-cost
+operations and four ChoosePhysReg decisions for the target function.
+The selected global-register symbols and physical assignments are:
+
+| C2 symbol | Final priority | Global-register index | Physical register |
+| --- | ---: | ---: | --- |
+| _vm$ | 2,024 | 6 | EBP |
+| _glyph$67419 | 616 | 1 | EAX |
+| tv1196 | 277 | 4 | EBX |
+| _self$ | -14 | 3 | EDX |
+
+The physical mapping was read from the pinned C2 register-descriptor table
+(tagREG entries at 0x5124E568, field +0x28), not guessed from the
+candidate disassembly. This explains the maintained prologue: EDX holds
+the manager parameter, EBP the VM, and EBX the record cursor. The record
+cursor is biased by 0x11C (self + 0x998), so channel/style are addressed
+at +0x0C/+0x04.
+
+The retail prologue instead keeps the manager in EBX and the record-array
+base in ESI (self + 0x87C), with an independent row counter. Its record
+fields are addressed from the un-biased record base (+0x128, +0x120,
++0x100, and following fields). The VM and glyph assignments already agree
+(EBP and EAX); the live mismatch is the manager/record live-range allocation
+and record-base bias. The next source experiment therefore targets the
+record-array induction shape and the lifetime of the manager pointer, not
+the already-correct renderer calls or UV field offsets.
+
+This is backend-state evidence for the current candidate only. It does not
+establish the retail compiler's exact intermediate priorities and grants no
+exactness credit.
+
 An explicit cached sprite pointer and a SetSprite member form failed to close
 the existing389-byte binder; it remains388/289. An out-of-line definition
 marked inline was not emitted by VC9 and failed linking, so it was rejected.
