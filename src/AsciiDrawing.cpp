@@ -135,7 +135,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *manager, int mode)
         }
         if (cameraMode != static_cast<int>(record->unknown11c))
         {
-            const AsciiStringRecord * volatile savedRecord = record;
+            const AsciiStringRecord *savedRecord = record;
             cameraMode = record->unknown11c;
             FlushRenderBatch(g_RenderBatch);
             if (cameraMode)
@@ -160,37 +160,40 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *manager, int mode)
                 text->position.x += advance;
                 continue;
             }
+            register unsigned int spriteIndex;
             switch (record->unknown120)
             {
             case 0:
-                SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[glyph - 0x20]);
+                spriteIndex = static_cast<unsigned int>(glyph) - 0x20;
+                SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[spriteIndex]);
                 break;
             case 1:
-                SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[glyph + 0x42]);
+                spriteIndex = static_cast<unsigned int>(glyph) + 0x42;
+                SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[spriteIndex]);
                 break;
             case 2:
                 advance = static_cast<float>(record->scale[0] * 7.0);
-                if (glyph == '/') glyph = 237;
-                else if (glyph == '+') glyph = 238;
-                else if (glyph == '-') glyph = 239;
-                else if (glyph == '*') glyph = 240;
-                else if (glyph == '%') glyph = 241;
-                else if (glyph == '$') glyph = 260;
+                if (glyph == '/') spriteIndex = 237;
+                else if (glyph == '+') spriteIndex = 238;
+                else if (glyph == '-') spriteIndex = 239;
+                else if (glyph == '*') spriteIndex = 240;
+                else if (glyph == '%') spriteIndex = 241;
+                else if (glyph == '$') spriteIndex = 260;
                 else if (glyph == '.')
                 {
                     SetAnimationSpriteUv(vm, &manager->animation->sprites[242]);
                     advance = static_cast<float>(record->scale[0] * 4.0);
                     break;
                 }
-                else glyph += 0xb3;
-                SetAnimationSpriteUv(vm, &manager->animation->sprites[glyph]);
+                else spriteIndex = static_cast<unsigned int>(glyph) + 0xb3;
+                SetAnimationSpriteUv(vm, &manager->animation->sprites[spriteIndex]);
                 break;
             case 3:
-                if (glyph == '/') glyph = 253;
-                else if (glyph == '.') glyph = 254;
-                else if (glyph == 's') glyph = 255;
-                else glyph += 0xc3;
-                SetAnimationSpriteUv(vm, &manager->animation->sprites[glyph]);
+                if (glyph == '/') spriteIndex = 253;
+                else if (glyph == '.') spriteIndex = 254;
+                else if (glyph == 's') spriteIndex = 255;
+                else spriteIndex = static_cast<unsigned int>(glyph) + 0xc3;
+                SetAnimationSpriteUv(vm, &manager->animation->sprites[spriteIndex]);
                 break;
             }
             text->flags |= 8;

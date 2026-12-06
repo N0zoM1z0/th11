@@ -132,7 +132,7 @@ the signed drawMode conversion. No full-cohort replay was run.
 Main glyph drawing remains non-exact. The original 1,208-byte / 1,358-difference
 diagnostic baseline is superseded: with the original renderer-owner graph
 visible and the member call made directly, the current PDB contribution is
-1,476 bytes against the complete 1,636-byte target owner. Both renderer call
+1,536 bytes against the complete 1,636-byte target owner. Both renderer call
 sites now use the target's private register assignments. The style0/1 paths
 also inline all eight UV corner stores with the target field offsets and x87
 temporary load/store sequence.
@@ -140,11 +140,14 @@ temporary load/store sequence.
 The fetched glyph is represented as unsigned char, not unsigned int. VC9
 therefore emits mov al, byte ptr [...] and byte-register comparisons rather
 than prematurely zero-extending with movzx, matching the target's AL-width
-character tests. The manager now uses EBX, matching retail; the record cursor
-remains EDX instead of ESI, and the character cursor remains ECX instead of
-EAX. The frame, loop, font mapping and register/scratch scheduling still
-differ. This is compiler-context progress, not exactness. No bytes were
-padded, cropped or patched.
+character tests. Sprite-table indexing is now held in a separate unsigned
+int local: this preserves the '$' mapping to sprite index 260 instead of
+truncating it back to an 8-bit glyph value. C2 allocates that spriteIndex local
+to EAX. The manager now uses EBX, matching retail; the record cursor remains
+EDX instead of ESI, and the character cursor remains ECX instead of EAX. The
+frame, loop, font mapping and register/scratch scheduling still differ. This
+is compiler-context progress, not exactness. No bytes were padded, cropped or
+patched.
 
 ## VC9 C2 register-allocation trace
 
@@ -155,7 +158,7 @@ induction variable (record++, stride 0x130) and saves/restores it through
 a volatile local around the camera-switch calls. This variant preserves
 the retail empty-queue branch and deferred VM base setup.
 
-The current linked PDB contribution is 1,476 bytes versus the 1,636-byte
+The current linked PDB contribution is 1,536 bytes versus the 1,636-byte
 retail owner. Its prologue now agrees with retail on the manager parameter:
 EBX holds the manager, the stack frame is 0x1c, the empty-record test occurs
 before the VM base is formed, and EBP is established as manager+0x14 only
@@ -163,15 +166,16 @@ after a matching record is found. The record base is also manager+0x87c
 with the correct 0x130 pointer stride. The remaining prologue mismatch is
 the record cursor register: candidate EDX, retail ESI.
 
-A live trace of this exact candidate recorded 44 GENSYM and 35
-ChoosePhysReg events. The C2 decisions were:
+A live trace of this exact candidate recorded 43 GENSYM and 35
+ChoosePhysReg events, plus 2 CLRBIT and 3 SBVAND calls. The C2 decisions were:
 
 | C2 symbol | Priority | Chosen register |
 | --- | ---: | --- |
-| _manager$ | 103 | EBX |
+| _manager$ | 79 | EBX |
 | _record$ | 353 | EDX |
-| _vm$67397 | 2,388 | EBP |
-| _glyph$67423 | 552 | EAX |
+| _vm$67397 | 2,364 | EBP |
+| _glyph$67423 | 360 | EAX |
+| _spriteIndex$67426 | 216 / 168 | EAX |
 | _character$67418 | 56 | ECX |
 | _cameraMode$ | 24 | EDI |
 | _row$67388 | 32 | EAX |
