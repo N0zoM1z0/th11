@@ -93,9 +93,9 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *self, int mode)
     AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
     text->flags = (text->flags & ~0x280000u) | 0x140001;
     int cameraMode = 1;
-    for (int row = 0; row < self->stringCount; ++row)
+    AsciiStringRecord *record = self->strings;
+    for (int row = 0; row < self->stringCount; ++row, ++record)
     {
-        AsciiStringRecord *record = &self->strings[row];
         float advance = 7.0f;
         if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
