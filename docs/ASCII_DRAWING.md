@@ -235,3 +235,35 @@ then trace whether C2 can allocate that pointer to ESI while preserving the
 manager in EBX. Do not repeat the already measured plain `register` hint,
 loop-local pointer/reference, direct array indexing, or explicit do-while
 controls; none produced the retail record register.
+
+
+## Follow-up: flush private ABI and ESI record cursor
+
+The retail DrawAsciiManager loop uses ESI as the record-base induction pointer:
+its initial value is manager+0x87c and its row stride is0x130. The text is
+inline at record offset0; ESI is therefore the record base, not a pointer to
+the position subobject. The camera-switch path saves this base to a stack home
+before reusing ESI for the renderer call, then restores the record base.
+
+The renderer call is now independently verified. Retail 0x0044FD10 consumes
+the renderer through implicit ESI (Ghidra reports `unaff_ESI`); the caller loads
+g_RenderBatch into ESI and calls it without a stack argument. The current
+linked FlushRenderBatch support body uses the same private ESI parameter, and
+the linked DrawAsciiManager call site also loads the renderer into ESI. The
+remaining record-register mismatch is therefore not caused by a missing
+renderer owner or an ordinary stack-ABI wrapper.
+
+A focused live VC9 C2 experiment separated a volatile record induction home
+from a non-volatile current-record pointer spanning the camera calls, then
+split the position aggregate copy into its three scalar fields. C2 still
+assigned the record-base pointer to EDX, kept manager in EBX, and assigned a
+position-subobject temporary to ESI. The record-base ChoosePhysReg candidate
+set remains EDX/EBX/ESI/EDI; EDX and ESI have equal zero cost at the decision,
+so the backend's candidate order selects EDX before ESI. This is concrete
+allocator evidence, not a guess about register preference.
+
+The next useful experiment is to identify a natural, high-priority live value
+that occupies EDX before record-base allocation, using the live Spillcosts
+trace. Do not repeat the rejected loop-local alias, direct-index, or explicit
+do-while variants; do not use inline assembly, padding, or byte patching.
+The full DrawAsciiManager owner remains non-exact.
