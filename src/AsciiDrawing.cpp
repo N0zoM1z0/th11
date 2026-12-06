@@ -135,7 +135,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *manager, int mode)
         }
         if (cameraMode != static_cast<int>(record->unknown11c))
         {
-            const AsciiStringRecord *savedRecord = record;
+            const AsciiStringRecord * volatile savedRecord = record;
             cameraMode = record->unknown11c;
             FlushRenderBatch(g_RenderBatch);
             if (cameraMode)
