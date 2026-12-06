@@ -416,3 +416,35 @@ No full cold replay, inline assembly, byte patching, or padding was used. The
 manager remains non-exact. The next experiment is a pointer-to-inline-text
 array view, which keeps the record's actual base address while changing the
 C++ type and loop-induction representation presented to C2.
+
+
+## Follow-up: pointer representation and position-value controls (2026-12-06)
+
+Further focused C2 controls tested the same record-base value using a pointer
+to the inline `text[256]` array, direct position-field reads, and a local
+`CameraVector` value. None changed the selected record register:
+
+- The pointer-to-inline-text-array induction still gives `_recordBase$` the
+  candidate set `{EDX, EBX, ESI, EDI}` and chooses EDX. Its pre-choice costs
+  are EDX=0, EBX=6900, ESI=0, EDI=0. Changing the C++ pointer type while
+  preserving the actual record-base address is therefore insufficient.
+- Removing the separate position-pointer alias and reading the position
+  aggregate directly raises `_recordBase$` priority from248 to280, but the
+  candidate set and EDX/ESI tie remain unchanged; C2 still chooses EDX.
+- Materializing a local `CameraVector` raises record-base priority to360, but
+  C2 still chooses EDX. The three float components are separately allocated
+  to EAX, ECX and ESI. Their candidate masks exclude EDX (the X component's
+  set is `{EAX, ECX, EBP, ESI, EDI}`), so these position temporaries cannot
+  occupy EDX to force the record cursor into ESI.
+- Hoisting `fontStyle` into a local lowers record-base priority to224, but the
+  record cursor remains EDX. The font-style local itself is call-live, has
+  only ESI/EDI candidates, and takes ESI; retail instead reloads the style
+  through ECX. This is a measurable regression, not a candidate to keep.
+
+The mutable-record-pointer control and the no-saved-record reference control
+both reverse the required allocation: the record pointer takes EBX and the
+manager input takes EDX. Their source snapshots remain in `.analysis/` for
+reproduction. The active source is restored to the last committed, compilable
+pointer/snapshot version. All of these runs compiled and traced only the
+DrawAsciiManager primary translation unit and its existing support objects;
+no full cold replay was run. The function remains non-exact.
