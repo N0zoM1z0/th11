@@ -300,3 +300,9 @@ chosen, while leaving the manager argument eligible for EBX. The trace should
 show the record pointer's EDX cost or candidate mask changing before treating
 any new register layout as progress. Continue to verify the resulting linked
 function against retail; none of these allocation experiments is yet exact.
+
+
+A selected-sprite local pointer was tested across the glyph switch and reused
+for UV binding and dimensions. The focused comparison did not improve the
+committed DrawAsciiManager baseline, so this source variant was discarded and
+preserved under `.analysis/th11-c2-trace/`.
