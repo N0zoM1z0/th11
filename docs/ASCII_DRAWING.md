@@ -132,15 +132,20 @@ the signed drawMode conversion. No full-cohort replay was run.
 Main glyph drawing remains non-exact. The original 1,208-byte / 1,358-difference
 diagnostic baseline is superseded: with the original renderer-owner graph
 visible and the member call made directly, the current PDB contribution is
-1,448 bytes against the complete 1,636-byte target owner. Both renderer call
+1,428 bytes against the complete 1,636-byte target owner. Both renderer call
 sites now use the target's private register assignments. The style0/1 paths
 also inline all eight UV corner stores with the target field offsets and x87
-temporary load/store sequence. The remaining differences are measurable:
-the target keeps two sprite-pointer copies per inline block and uses stack
-scratch at +0x28, while the current candidate keeps one copy and uses +0x18.
-This is compiler-context progress, not exactness; frame, loop, font mapping
-and register/scratch scheduling still differ. No bytes were padded, cropped
-or patched.
+temporary load/store sequence.
+
+The fetched glyph is now represented as unsigned char, not unsigned int.
+VC9 consequently emits mov al, byte ptr [...] followed by byte-register
+comparisons, instead of prematurely zero-extending with movzx; this matches
+the target's AL-width character tests. The cursor register and stack slot are
+still different (candidate ECX / target EAX), and the outer manager/record
+registers remain candidate EDX/EBX versus target EBX/ESI. The frame, loop,
+font mapping and register/scratch scheduling still differ. This is
+compiler-context progress, not exactness. No bytes were padded, cropped or
+patched.
 
 ## VC9 C2 register-allocation trace
 
@@ -158,27 +163,17 @@ EBP only after the non-empty-record test, and computes EBP = self + 0x14
 after copying the selected record position. This matches the retail
 function's deferred VM-base setup and its early empty-queue branch.
 
-The current live C2 trace observed 14 Spillcosts calls and 32
-ChoosePhysReg decisions. The relevant final global-register assignments
-are:
+The pinned C2 trace observed 14 Spillcosts calls and 32 ChoosePhysReg
+decisions for the pointer-alias experiment. Its final assignments were
+_self$ to EDX, _record$ to EBX, _vm$ to EBP and _glyph$ to EAX. The physical
+mapping came from the pinned C2 register-descriptor table (tagREG entries at
+0x5124E568, field +0x28), not from assembly inference. The maintained source
+no longer carries the experiment's register declarations or manager alias;
+the current linked prologue independently still shows manager EDX and record
+EBX. Retail uses manager EBX and record ESI.
 
-| C2 symbol | Final priority | Physical register |
-| --- | ---: | --- |
-| _vm$67397 | 2,004 | EBP |
-| _glyph$67422 | 616 | EAX |
-| _record$ | 359 | EBX |
-| _self$ | 130 | EDX |
-
-The physical mapping was read from the pinned C2 register-descriptor table
-(tagREG entries at 0x5124E568, field +0x28), not inferred from assembly.
-VM and glyph assignments already agree with retail. The remaining mismatch
-is the manager/record pair: retail keeps the manager in EBX and the
-record-array cursor in ESI, while this candidate keeps the manager in EDX
-and the record cursor in EBX.
-
-This is backend-state evidence for the maintained candidate only. It does
-not establish the retail compiler's exact intermediate priorities and
-grants no exactness credit.
+This is backend-state evidence for the candidate, not the retail compiler's
+exact intermediate state, and grants no exactness credit.
 
 An explicit cached sprite pointer and a SetSprite member form failed to close
 the existing389-byte binder; it remains388/289. An out-of-line definition
