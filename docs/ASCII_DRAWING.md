@@ -205,3 +205,33 @@ opaque renderer calls; no caller-wide replay is required merely because the
 dependency acquired source.
 
 The main drawing function remains non-exact.
+
+## Character-cursor lifetime across camera changes (2026-12-06)
+
+The retail body initializes its character cursor before the camera-switch
+sequence: the record base is copied to a stack home before the renderer flush
+and camera calls, then EAX reloads that home for the character tests and
+increments. The current source initialized the cursor after those calls.
+Moving the natural `character` pointer initialization above the camera switch
+changes the pinned C2 allocation from ECX to EAX and reduces `_record$`
+priority from353 to339, while `_manager$` remains EBX. This is the first
+source-level change in this investigation that reproduces the retail
+character-cursor register role.
+
+A second control makes the character pointer, row counter and camera mode
+volatile while retaining the pre-camera cursor initialization. C2 then has
+no global register assignment for the character pointer, as expected for a
+stack-backed cursor, and `_record$` priority falls further to287. However,
+its candidate set remains EDX/EBX/ESI/EDI, EDX and ESI both have zero cost,
+and C2 still selects EDX; `_manager$` remains EBX. Removing the volatile
+`savedRecord` snapshot or making that snapshot non-volatile changes the
+allocation in the wrong direction: record takes EBX and manager takes EDX.
+The snapshot's lifetime therefore remains part of the current manager-register
+constraint.
+
+The next useful experiment is to separate the volatile row/record induction
+home from a non-volatile current-record pointer that spans the camera calls,
+then trace whether C2 can allocate that pointer to ESI while preserving the
+manager in EBX. Do not repeat the already measured plain `register` hint,
+loop-local pointer/reference, direct array indexing, or explicit do-while
+controls; none produced the retail record register.
