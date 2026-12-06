@@ -379,3 +379,40 @@ remains non-exact and receives no exactness credit. The next experiment must
 produce a real, higher-priority global-register candidate that occupies EDX
 before `_recordBase$67392` is chosen, or otherwise change its candidate mask
 without disguising progress with assembly or padding.
+
+
+## Follow-up: live C2 Spillcosts and record-reference regression (2026-12-06)
+
+A focused live trace of the position-as-record-base candidate now records both
+`Spillcosts` and the physical-register choice. The pinned C2 backend executes
+nine `Spillcosts` calls and 112 cost-update operations for this function. At
+the `_position$` `ChoosePhysReg` entry, the candidate set is `{EDX, EBX, ESI,
+EDI}` and the global cost table is `[0, 0, 0, 6100, 0, 0, 0, 0]` in physical
+register-id order. Thus EDX and ESI are both zero-cost, while EBX is expensive;
+C2 chooses EDX because it is the first zero-cost candidate. This confirms the
+remaining pointer mismatch is a real allocator tie, not an ESI prohibition.
+The `Spillcosts` symbol accumulator totals (264 for `_position$`, -484 for
+`_input$`) are recorded as diagnostic totals only; they are not themselves a
+per-register cost vector. The `ChoosePhysReg` table is the direct evidence for
+the tie.
+
+Several natural-source controls were also traced against the same locked C2:
+
+- A loop-local `AsciiStringRecord&` without the saved record-base pointer
+  reverses the desired roles: `_record$` has only EBX as a candidate and is
+  assigned EBX, while `_input$` moves to EDX. It is not a replacement for the
+  saved pointer across the private renderer call.
+- A register-local copy of the channel argument is optimized into the existing
+  parameter use and does not create a separately allocated channel symbol. It
+  lowers the record-base priority but leaves the record pointer in EDX.
+- A color-field pointer/scalar alias is allocated to ESI, but that value is the
+  address/value of the color field, not the record base. The record pointer
+  remains EDX, so this does not reproduce the retail ESI induction cursor.
+
+The no-saved-record reference experiment is preserved as
+`.analysis/th11-c2-trace/AsciiDrawing.reference-no-savedrecord.cpp`; the active
+source returns to the last committed, compilable pointer/snapshot candidate.
+No full cold replay, inline assembly, byte patching, or padding was used. The
+manager remains non-exact. The next experiment is a pointer-to-inline-text
+array view, which keeps the record's actual base address while changing the
+C++ type and loop-induction representation presented to C2.
