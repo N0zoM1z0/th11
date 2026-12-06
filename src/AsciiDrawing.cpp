@@ -87,20 +87,20 @@ __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
 }
 }
 
-int __stdcall DrawAsciiManager(AsciiManagerObject *self, int mode)
+int __stdcall DrawAsciiManager(AsciiManagerObject *manager, int mode)
 {
-    reinterpret_cast<AnimationVmView &>(self->textVm).flags.value =
-        (reinterpret_cast<AnimationVmView &>(self->textVm).flags.value & ~0x280000u) | 0x140001;
+    reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value =
+        (reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value & ~0x280000u) | 0x140001;
     int cameraMode = 1;
-    const AsciiStringRecord *record = self->strings;
-    for (int row = 0; row < self->stringCount; ++row, ++record)
+    const AsciiStringRecord *record = manager->strings;
+    for (int row = 0; row < manager->stringCount; ++row, ++record)
     {
         float advance = 7.0f;
         if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
-        reinterpret_cast<AnimationVmView &>(self->textVm).position =
+        reinterpret_cast<AnimationVmView &>(manager->textVm).position =
             *reinterpret_cast<const CameraVector *>(record->position);
-        AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&self->textVm);
+        AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
         text->flags |= 8;
         text->scaleX = record->scale[0];
@@ -130,17 +130,19 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *self, int mode)
                 text->flags &= ~0x80000000u;
             else
                 text->flags |= 0x80000000u;
-            advance = static_cast<float>(static_cast<int>(self->drawMode)) * record->scale[0];
+            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * record->scale[0];
             lineHeight = 14.0f;
         }
         if (cameraMode != static_cast<int>(record->unknown11c))
         {
+            const AsciiStringRecord * volatile savedRecord = record;
             cameraMode = record->unknown11c;
             FlushRenderBatch(g_RenderBatch);
             if (cameraMode)
                 ApplyAlternateAsciiCamera();
             else
                 ApplyNormalAsciiCamera();
+            record = savedRecord;
         }
         for (const unsigned char *character =
                  reinterpret_cast<const unsigned char *>(record->text);
@@ -161,10 +163,10 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *self, int mode)
             switch (record->unknown120)
             {
             case 0:
-                SetAsciiGlyphSpriteUvInline(text, &self->animation->sprites[glyph - 0x20]);
+                SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[glyph - 0x20]);
                 break;
             case 1:
-                SetAsciiGlyphSpriteUvInline(text, &self->animation->sprites[glyph + 0x42]);
+                SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[glyph + 0x42]);
                 break;
             case 2:
                 advance = static_cast<float>(record->scale[0] * 7.0);
@@ -176,19 +178,19 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *self, int mode)
                 else if (glyph == '$') glyph = 260;
                 else if (glyph == '.')
                 {
-                    SetAnimationSpriteUv(vm, &self->animation->sprites[242]);
+                    SetAnimationSpriteUv(vm, &manager->animation->sprites[242]);
                     advance = static_cast<float>(record->scale[0] * 4.0);
                     break;
                 }
                 else glyph += 0xb3;
-                SetAnimationSpriteUv(vm, &self->animation->sprites[glyph]);
+                SetAnimationSpriteUv(vm, &manager->animation->sprites[glyph]);
                 break;
             case 3:
                 if (glyph == '/') glyph = 253;
                 else if (glyph == '.') glyph = 254;
                 else if (glyph == 's') glyph = 255;
                 else glyph += 0xc3;
-                SetAnimationSpriteUv(vm, &self->animation->sprites[glyph]);
+                SetAnimationSpriteUv(vm, &manager->animation->sprites[glyph]);
                 break;
             }
             text->flags |= 8;
