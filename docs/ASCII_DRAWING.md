@@ -860,3 +860,45 @@ is live across the calls; preserve the record cursor in ESI and leave ECX
 available for the mode load. Continue to use the pinned final-link `Spillcosts`
 trace and inspect the exact `ChoosePhysReg` candidate/cost set for each
 variant. No full cold replay was run.
+
+## Character cursor lifetime and shared position/text cursor (2026-12-07)
+
+The retail disassembly establishes the character cursor *before* the camera-mode
+comparison and camera-switch calls. The store of the record pointer into the
+character-cursor home precedes the camera branch; the glyph loop consumes that
+same cursor only after the camera calls. The maintained source had initially
+created the character pointer in the `for` initializer after the camera branch.
+That source ordering was not faithful to the target's live ranges.
+
+Moving the character cursor declaration ahead of the camera branch has two
+different outcomes depending on the position representation:
+
+- With direct `record->position` / `record->scale` field accesses, the frame is
+  `0x1c`, manager remains EBX, and mode is loaded into ECX, but C2 still chooses
+  EDX for the record cursor.
+- With the row-derived position view, the useful register allocation survives:
+  manager EBX, record ESI, position EDX, mode ECX. The frame remains `0x20`,
+  because the row-derived position view still has its own stack home.
+
+A single cursor local was then tested as two sequential views: it first points
+at the row's position data, then is overwritten with the record's text pointer
+before the camera branch, and finally drives the glyph loop. The row-derived
+form retains EDX for the cursor and ESI for the record, but still allocates the
+`0x20` frame. Replacing the row-derived initializer with `record->position`
+returns the frame to `0x1c`, but C2 coalesces the two views and puts the record
+in EDX. A union containing position/text pointer members does not solve this
+coalescing or the extra row-derived stack home.
+
+Additional negative controls on the recomputed-position candidate:
+reversing the channel comparison operands, introducing a local (including a
+`register` local) copy of `mode`, and wrapping the comparison in an inline
+`__fastcall` helper do not change the allocator's choice: position remains in
+ECX and the mode load remains in EAX. These are not productive directions.
+
+The source in `src/AsciiDrawing.cpp` remains unchanged by these experiments.
+The next useful step is to reproduce the target's *single* stack home for the
+position-before-camera / text-after-camera cursor without letting C2 turn the
+row-derived position into a separate loop-carried stack slot. The pinned final-
+link trace remains the evidence source; the exact `ChoosePhysReg` live sets and
+cost arrays must be compared, not just the final register names. No full cold
+replay was run.
