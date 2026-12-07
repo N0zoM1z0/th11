@@ -687,3 +687,46 @@ address base where retail loads the position words directly from ESI. Continue
 from this checkpoint by reducing that cursor's stack lifetime without giving
 EDX back to `_record$`. Do not run the full cold replay for these focused
 compiler experiments.
+
+## 2026-12-07 follow-up: final-link Spillcosts and position-pointer lifetime
+
+A focused final-link `Spillcosts` trace was captured for the maintained
+`1523ffb` source and for the no-position-cursor control. Both traces are tied
+to the pinned C2 hash, the completed VC9 link, and the final PDB contribution;
+neither uses a full cold replay.
+
+The maintained source has a 1,508-byte contribution and selects
+`_positionCursor$ -> EDX`, `_record$ -> ESI`, `_input$ -> EBX`, and
+`_vm$ -> EBP`. At the record allocation, its candidate set is only `{ESI,
+EDI}` because the loop-carried position cursor already owns EDX. The source
+therefore reproduces the retail record register, but it also keeps a distinct
+position cursor alive through the camera-switch calls. The linked prologue
+stores that cursor in an additional stack home and uses a `0x20`-byte frame;
+retail has no such cursor and uses a `0x1c`-byte frame.
+
+The no-position-cursor control confirms the allocator dependency. Removing
+the independent loop-carried pointer restores EDX to `_record$`'s candidate
+set and C2 chooses EDX. A loop-local `const float *position =
+record->position` does not create a distinct global C2 symbol: the optimizer
+folds its uses into the record-base pointer, leaving `_record$` in EDX. A
+copy-only `const float *` control behaves the same. Both controls produce a
+`0x1c` frame and a 1,528-byte contribution, but neither reproduces the ESI
+record cursor.
+
+The first `Spillcosts` mask reduction on the maintained source is the
+independent position cursor's register-class interaction: the cursor's
+candidate set is `{EDX, ESI, EDI}` and C2 selects EDX; the record base is then
+restricted to `{ESI, EDI}`. This is not an unexplained equal-cost tie. In the
+no-cursor control, the record base again has `{EDX, EBX, ESI, EDI}` and the
+measured cost/tie-break chooses EDX. The target's EDX use is a short-lived
+position-word scratch after the record cursor is already established, not a
+second row cursor.
+
+The next experiment is a distinct, call-dead per-record position view (or
+integer component temporary) that occupies EDX during C2 allocation but does
+not need a second loop-carried stack home. It must remain a real value used by
+the position/scale copy, not an unused register hint or artificial padding.
+The early character-cursor source already produces the target `0x1c` frame;
+combine that lifetime with the new position temporary and inspect both the
+C2 mask reductions and final linked instructions. `DrawAsciiManager` remains
+non-exact.
