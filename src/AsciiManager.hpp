@@ -38,6 +38,10 @@ struct AsciiManagerView
 };
 
 typedef char AsciiStringRecordSize[(sizeof(AsciiStringRecord) == 0x130) ? 1 : -1];
+typedef char AsciiStringPositionOffset[(offsetof(AsciiStringRecord, position) == 0x100) ? 1 : -1];
+typedef char AsciiStringColorOffset[(offsetof(AsciiStringRecord, color) == 0x10c) ? 1 : -1];
+typedef char AsciiStringScaleOffset[(offsetof(AsciiStringRecord, scale) == 0x110) ? 1 : -1];
+typedef char AsciiStringCameraModeOffset[(offsetof(AsciiStringRecord, unknown11c) == 0x11c) ? 1 : -1];
 typedef char AsciiManagerViewSize[(sizeof(AsciiManagerView) == 0x184bc) ? 1 : -1];
 
 void __stdcall AsciiManagerExpireStrings(AsciiManagerView *self);

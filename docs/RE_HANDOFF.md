@@ -683,3 +683,26 @@ font-style checkpoint; this type correction did not alter codegen. The two
 affected focused units (`ascii-manager-append-string`, `draw-ascii-overlay`)
 passed 2/2 in 23 seconds, execution not requested. This is type/layout
 recovery only, not a byte-exactness claim. No full cold replay.
+
+### 2026-12-07 continued: retire the position cursor before camera calls
+
+Promoted the channel/record-reference `DrawAsciiManager` candidate with a
+short-lived position cursor. It is used for the position copy and scale setup
+before the camera transition; the glyph loop reads newline scale, newline X,
+and special-font advances from `record` after the transition. This keeps the
+cursor out of the call-spanning live range and recovers the retail-sized frame.
+
+Fresh pinned-C2 final-link: 1,420-byte `DrawAsciiManager`, 347 decoded
+instructions, `0x1c` frame; manager EBX, position cursor ECX, channel ESI,
+record style-field cursor EDX, VM EBP. Normalized alignment: 244/380 retail
+instructions (64.21%; SequenceMatcher ratio 67.125%), compared with 238/380
+(62.63%; 62.22% ratio) on the prior 1,528-byte maintained source. Source SHA:
+`0ad2a6846d5d2e6755427cbfad50eba0aa9ab992196d3affd43fec5439149753`.
+
+The record's `CameraVector` position type remains in place. Layout assertions
+now pin position/color/scale/camera-mode offsets at `0x100/0x10c/0x110/0x11c`.
+Focused exact-unit replay passed `ascii-manager-append-string` and
+`draw-ascii-overlay`, 2/2 in 22 seconds; execution was not requested. This is
+not function-level exactness: the function remains 216 bytes shorter than
+retail. No full cold replay. Continue with the remaining row setup, camera,
+glyph, outline, and draw-tail mismatches in this same function.

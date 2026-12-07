@@ -1453,3 +1453,39 @@ change generated instructions. The two affected exact units passed in
 isolation: `ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in
 23 seconds (execution not requested). This is a semantic/type recovery, not an
 exactness claim or an instruction-alignment gain. No full cold replay.
+
+## 2026-12-07 continued: end the position cursor before camera transition
+
+`DrawAsciiManager` now uses a row-local record reference plus a short-lived
+position cursor. The cursor starts at `&manager->strings[0].position`, advances
+by one `AsciiStringRecord` per row, and is used only for the position copy and
+pre-camera scale setup. After the camera transition, newline positioning and
+special-font advances read the typed record fields directly (`record.scale`
+and `record.position.x`). This is the key lifetime boundary: keeping the
+position cursor live through the camera calls made C2 spill it and expanded
+the frame; ending it before those calls restores the compact allocation.
+
+Fresh pinned-C2 trace of the promoted source:
+
+- source SHA-256: `0ad2a6846d5d2e6755427cbfad50eba0aa9ab992196d3affd43fec5439149753`
+- PDB-owned `DrawAsciiManager`: 1,420 bytes; 347 decoded instructions
+- stack frame: `0x1c`, matching retail
+- register allocation: manager EBX, pre-camera position cursor ECX, channel ESI,
+  record style-field cursor EDX, VM EBP
+- normalized instruction alignment: 244/380 retail instructions (64.21% of
+  retail instruction count; SequenceMatcher ratio 67.125%), up from the
+  maintained 1,528-byte / 385-instruction candidate's 238/380 (62.63%;
+  SequenceMatcher ratio 62.22%)
+
+The candidate's decoded instruction sequence is byte-for-byte identical to the
+older `channel-record-reference` experiment, but the maintained source now
+uses the recovered `CameraVector` record field and direct typed record reads
+after the camera transition. `AsciiManager.hpp` additionally asserts the
+position, color, scale, and camera-mode offsets (`0x100`, `0x10c`, `0x110`, and
+`0x11c`).
+
+The affected exact units passed in isolation: `ascii-manager-append-string`
+and `draw-ascii-overlay`, 2/2 in 22 seconds (execution not requested). This is
+a significant C2/codegen recovery, not byte-exactness: the manager remains
+216 bytes shorter than the 1,636-byte retail owner and has not passed the
+function-level oracle. No full cold replay. Continue on `DrawAsciiManager`.
