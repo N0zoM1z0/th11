@@ -605,3 +605,14 @@ from function-scope `for`, loop-scoped `for`, and prechecked `do/while` cursor
 forms. Current PDB contribution: 1528 bytes; inline helper contributions:
 1; focused Spillcosts calls: 11. This remains a
 non-exact `DrawAsciiManager` checkpoint. Source SHA-256: `5e149e40331a29da5660b5dd0a129dc927fb9e510b6e0be1839734f750ea40f9`.
+
+### 2026-12-07 continued: typed scale view and ESI allocator recovery
+
+The helper-based row-loop checkpoint did not actually allocate `_record$` to
+ESI; its fresh trace chose EDX. The maintained source has been moved to the
+natural typed scale-view candidate with the glyph cursor initialized after the
+camera transition. Focused C2 final-link: 1,516-byte function, `0x1c` frame,
+manager EBX, scale/style view EDX, record ESI, mode ECX, VM EBP. `Spillcosts`
+shows scale view priority 152/candidates EDX-ESI-EDI chosen EDX, then record
+priority 69/candidates ESI-EDI chosen ESI. The candidate remains non-exact
+against the 1,636-byte retail owner; no full cold replay.

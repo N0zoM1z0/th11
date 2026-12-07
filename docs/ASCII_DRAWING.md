@@ -1301,3 +1301,38 @@ This selection is only a compiler/code-shape improvement; the function is
 still non-exact against retail extent 1,636 bytes. Source SHA-256: `5e149e40331a29da5660b5dd0a129dc927fb9e510b6e0be1839734f750ea40f9`.
 Next: work from the remaining unmatched instruction blocks, especially the
 glyph mode dispatch and camera/draw tail. Do not move to another function.
+
+## 2026-12-07 continued: recover ESI record allocation with the typed row view
+
+The helper-based, row-counter checkpoint is superseded as the active C2
+candidate. A fresh trace of that version showed `_record$` priority 273 with
+candidates `[EDX, EBX, ESI, EDI]`, and C2 selected EDX. The earlier note that
+this version had restored ESI was incorrect; its own allocator trace selected
+EDX. The helper's mode argument remained ECX, but it did not reserve EDX for
+the position transfer.
+
+The active source now uses a typed `AsciiStringScaleView` beginning at the
+record's `scale` field, while retaining direct `record->position` access and
+initializing the glyph cursor only after the camera transition. The focused
+pinned-C2 final-link trace completed successfully:
+
+- source SHA-256: `b39a71139b11ea8399fcad349a6abaea70a5ebbcc32665f43b9feb80bb107fc5`
+- PDB-owned `DrawAsciiManager`: 1,516 bytes; 383 decoded instructions
+- stack frame: `0x1c`
+- manager EBX, scale/style view EDX, record ESI, mode ECX, VM EBP
+- 10 `Spillcosts` calls and 200 priority updates
+
+The allocator trace explains the register choice rather than merely observing
+it: `_scaleView$` has priority 152 and candidates `[EDX, ESI, EDI]`, so it is
+assigned EDX first; `_record$` then has priority 69 and candidates `[ESI, EDI]`,
+so it is assigned ESI. This restores the retail record register and the mode
+register while retaining the retail-sized frame.
+
+A separate normalized mnemonic/operand sequence diagnostic (intra-function
+branch targets normalized) matched 138 of the retail 380 instructions (36.3%),
+versus 116/380 (30.5%) for the helper-based row-loop candidate. This is an
+alignment heuristic, not a canonical byte-replay verdict. The candidate is
+still 120 bytes shorter than the retail 1,636-byte extent and still differs
+substantially: EDX is currently a scale/style pointer, whereas retail uses EDX
+as a short-lived coordinate value and reads scale/style through ESI. No full
+cold replay was run. Continue on `DrawAsciiManager` only.
