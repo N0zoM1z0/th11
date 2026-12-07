@@ -1084,3 +1084,30 @@ with a call-dead scalar temporary that still occupies EDX at the record
 cursor's `ChoosePhysReg` decision, allowing the `0x20` frame to collapse to
 `0x1c` without moving mode out of ECX. Continue with focused C2 final-link
 traces; no full cold replay.
+
+## 2026-12-07: correct the active register baseline after the call-dead test
+
+The active maintained source was corrected after comparing the final C2 traces.
+The call-dead `row-position-byte-pre-camera-only` variant does not preserve the
+ESI/EDX/ECX assignment: it moves the position base to ECX, record to EDX, and
+mode to EAX. The same loss occurs with a block scope, const pointer, for-loop
+form, register hints on row/position, and a register mode parameter. A
+register `CameraVector` value and register scalar position locals also fail to
+reserve EDX; C2 instead uses an ECX position base and spills or uses EAX/ESI/EDI
+for the copied values.
+
+The maintained source is now on the earlier `row-position-byte-after-filter`
+shape, which retains the position cursor through the glyph loop. Its fresh
+final-link trace is 1,508 bytes with a `0x20` frame and the desired roles:
+manager EBX, record ESI, position EDX, mode ECX. This is the best register
+allocation baseline, but it is not exact: the position pointer is live across
+the camera calls and requires the extra four-byte stack frame. The previous
+volatile-cursor source checkpoint was also rejected (1,540 bytes, `0x1c`
+frame, record stack-home, mode EAX); its commit remains in history as a tested
+negative control.
+
+The remaining target is now narrowly defined: preserve EDX interference at
+`_record$` allocation without carrying a second pointer through the calls.
+The next source experiment must create a short-lived, C2-visible scalar live
+range in EDX; merely shortening the position pointer or replacing it with a
+by-value vector loses the desired register roles. No full cold replay was run.

@@ -484,3 +484,19 @@ to obtain the ESI record allocation. Next: replace that pointer with a
 call-dead scalar temp that reserves EDX before `_record$` is allocated, then
 verify stack-slot reuse and the complete function body. The maintained source
 is an intermediate baseline, not exact; no cold replay was run.
+
+### 2026-12-07 continued: corrected active register baseline
+
+The call-dead position-cursor variant was a false lead: its final C2 link moves
+position to ECX, record to EDX, and mode to EAX. Block scope, const/register
+pointer, for-loop form, register row, and register mode controls do not restore
+the target roles. Register scalar and `CameraVector` value copies also fail.
+
+The maintained source is restored to the `row-position-byte-after-filter`
+shape. Focused final-link trace: 1,508-byte contribution, `0x20` frame,
+manager EBX, record ESI, position EDX, mode ECX. It is still not exact because
+the position pointer remains live across camera calls and costs the extra four
+bytes. The volatile-cursor checkpoint (1,540 bytes, `0x1c` frame, record in a
+stack home, mode EAX) remains in history as a negative control. Next: create a
+call-dead scalar live range that occupies EDX before `_record$` allocation,
+then recover the retail `0x1c` frame without changing the ESI/ECX roles.
