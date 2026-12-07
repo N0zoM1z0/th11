@@ -902,3 +902,42 @@ row-derived position into a separate loop-carried stack slot. The pinned final-
 link trace remains the evidence source; the exact `ChoosePhysReg` live sets and
 cost arrays must be compared, not just the final register names. No full cold
 replay was run.
+
+## Direct record fields and C2's EDX/ESI tie (2026-12-07)
+
+A further natural-source reduction removes the independent position cursor and
+reads position/scale directly from `record`. The pinned final-link trace for
+`DrawAsciiManager-direct-record-fields-camera-1.cpp` produces a `0x1c` frame,
+keeps the manager in EBX, and keeps the mode argument in ECX. This removes the
+four-byte position-view spill from the earlier ESI/EDX/ECX candidate. It is
+still not exact: C2 assigns the record cursor to EDX, whereas retail keeps that
+loop-carried cursor in ESI. The linked function is 1,528 bytes; size alone is
+not an extent or codegen exactness claim.
+
+The allocator trace is useful here: the record's `ChoosePhysReg` candidate set
+contains EDX, EBX, ESI and EDI, and C2 chooses EDX. Changing the record pointer
+from `const` to non-const, adding `register` to it, and marking the row counter
+volatile do not change that decision. Reordering the scale assignments also
+does not change the record register. Thus the remaining EDX/ESI mismatch is not
+caused by the record's cv-qualification or an explicit `register` hint.
+
+A separate control recovers ESI for the record by deriving the position cursor
+as `manager->strings[row].position` while keeping a separate incrementing
+record cursor. However, that shape emits `imul row, 0x130` and an indexed
+address calculation before loading position. Retail instead reads the fields
+straight from `[esi+0x100]` / `[esi+0x110]` and advances the record cursor by
+`0x130` at the loop tail. Do not keep the indexed form as a candidate merely
+because its register name matches.
+
+Scale-field ordering is another confirmed codegen lever: assigning scale Y
+before scale X makes C2 load `record->scale[1]` before `record->scale[0]`, as
+retail does. Introducing a named saved-scale-Y local adds a stack spill and
+moves the VM scale-Y store after the scale-X store, but its current home is
+`[esp+0x1c]`, not retail's `[esp+0x18]`; it is not yet the target sequence.
+
+Next experiment: retain the `0x1c` direct-field frame and make EDX unavailable
+only during the record cursor's live range, without adding a second row-index
+address calculation or a new stack home. Compare the full C2 `ChoosePhysReg`
+live/cost records and the final-link instruction sequence after each small
+source change. No maintained source was replaced and no full cold replay was
+run.
