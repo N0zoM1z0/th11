@@ -786,3 +786,17 @@ collapsing that row-field/base split and matching the camera save/restore,
 glyph dispatch, and outline/draw tail. Focused exact-unit replay passed
 `ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 21 seconds;
 execution not requested. No full cold replay.
+
+### 2026-12-07 continued: preserve camera helper locals
+
+Preserved explicit `currentCamera` and `device` locals in both inline camera
+helpers. This changed the enclosing `DrawAsciiManager` C2 output despite the
+small helper source edit. Current full-source SHA:
+`5a7ffc51abcba3a713aa638e5a8610c0bfbbdd558103d3635f8ea239ce9d5186`.
+Fresh pinned-C2: `DrawAsciiManager` 1,588 bytes / 377 instructions; 278/380
+retail instructions aligned (73.16%; SequenceMatcher ratio 73.448%). This is
+48 bytes and 3 instructions shorter than retail, but still not exact.
+Focused exact-unit replay passed `ascii-manager-append-string` and
+`draw-ascii-overlay`, 2/2 in 22 seconds; execution not requested. No full cold
+replay. Continue on the same function, especially the row-field/base split and
+outline/draw tail.

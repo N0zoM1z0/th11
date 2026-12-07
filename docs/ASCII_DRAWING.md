@@ -1597,3 +1597,24 @@ row field cursor/base split, camera-transition save/restore, glyph sprite
 selection, and outline/draw tail. Focused exact-unit replay passed
 `ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 21 seconds
 (execution not requested). No full cold replay.
+
+## 2026-12-07 continued: camera helper locals improve inlined C2 shape
+
+Kept the explicit `currentCamera` and `device` locals in both
+`ApplyNormalAsciiCamera` and `ApplyAlternateAsciiCamera`. Although these are
+small helpers, they are force-inlined into `DrawAsciiManager`; making the
+viewport receiver and device explicit changes the enclosing function's C2
+register allocation and instruction scheduling. This was a real dirty source
+change, so it was preserved rather than cleaned away.
+
+Fresh pinned-C2 trace of the complete current source:
+
+- source SHA-256: `5a7ffc51abcba3a713aa638e5a8610c0bfbbdd558103d3635f8ea239ce9d5186`
+- PDB-owned `DrawAsciiManager`: 1,588 bytes; 377 decoded instructions
+- normalized alignment: 278/380 retail instructions (73.16%; SequenceMatcher
+  ratio 73.448%), up from 274/380 before the helper-local change
+- the function is 48 bytes and 3 decoded instructions shorter than retail
+
+Focused exact-unit replay passed `ascii-manager-append-string` and
+`draw-ascii-overlay`, 2/2 in 22 seconds (execution not requested). This remains
+compiler-shape progress, not function-level exactness. No full cold replay.

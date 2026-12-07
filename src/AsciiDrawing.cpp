@@ -53,7 +53,9 @@ __forceinline void ApplyNormalAsciiCamera()
     AsciiCameraRuntimeView *runtime = reinterpret_cast<AsciiCameraRuntimeView *>(&g_MainRuntime);
     runtime->currentCamera = &runtime->normalCamera;
     ApplyPerspectiveCamera(&runtime->normalCamera);
-    static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->SetViewport(&runtime->currentCamera->viewport);
+    PerspectiveCameraView *currentCamera = runtime->currentCamera;
+    IDirect3DDevice9 *device = static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice);
+    device->SetViewport(&currentCamera->viewport);
     runtime->cameraMode = 1;
 }
 
@@ -62,7 +64,9 @@ __forceinline void ApplyAlternateAsciiCamera()
     AsciiCameraRuntimeView *runtime = reinterpret_cast<AsciiCameraRuntimeView *>(&g_MainRuntime);
     runtime->currentCamera = &runtime->alternateCamera;
     ApplyPerspectiveCamera(&runtime->alternateCamera);
-    static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->SetViewport(&runtime->currentCamera->viewport);
+    PerspectiveCameraView *currentCamera = runtime->currentCamera;
+    IDirect3DDevice9 *device = static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice);
+    device->SetViewport(&currentCamera->viewport);
     runtime->cameraMode = 0;
 }
 
