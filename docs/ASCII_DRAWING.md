@@ -767,3 +767,46 @@ final-link contribution is 1,492 bytes versus the target 1,484-byte function
 size reported by the target trace, and the loop body/register sequence still
 differs. The focused trace is tied to the pinned C2 hash and final PDB; no
 full cold replay was run.
+
+## 2026-12-07 follow-up: indexed records and the ESI allocation
+
+A new focused final-link candidate expresses the outer traversal as a row-indexed
+`for` loop and obtains the current record from `manager->strings[row]`. The row
+is a normal signed counter; the per-row record view is local to the iteration.
+A separate position byte cursor is initialized from the first record and
+re-derived from the current indexed record in the loop increment expression.
+Its position/scale reads occur before the camera-switch path; glyph-loop reads
+use the current record view. This avoids carrying the previous position
+pointer value through the camera calls.
+
+The pinned VC9 C2 trace now recovers the two principal target assignments
+without using the old long-lived position cursor:
+
+- `_input$` (manager) -> EBX
+- `_vm$` -> EBP
+- `_record$` -> ESI
+- `_positionCursor$` -> ECX
+- `_cameraMode$` -> EDI
+- `_character$` -> EAX
+
+The `Spillcosts` trace explains why `_record$` selects ESI: before its
+`ChoosePhysReg` event, EDX has already been consumed by a C2-generated
+field-base temporary. Its address is manager+`0x99c`, i.e. record+`0x120`; the
+mode field is read at `+8` from that base, and the camera selector is at its
+base. `_record$` is consequently restricted to `{ESI, EDI}` and C2 selects
+ESI. This is not a guessed register preference or an equal-cost tie.
+
+This candidate is still not exact. Its linked frame is `0x20` rather than the
+retail `0x1c`, the mode argument is not in the retail ECX role, and the EDX
+field-base temporary is not present in the retail instruction sequence. A
+non-const record pointer produced the same layout. Top-level-const pointer and
+reference controls reduced the frame to `0x1c`, but collapsed the record base
+to EAX and retained field-base temporaries, so they are not replacements.
+
+The next step is to remove the synthetic `record+0x120` base while retaining a
+real EDX value that corresponds to the target's short-lived position-word
+copy. Test scalar/object-representation copies and field-access ordering under
+the same final-link `Spillcosts` trace; do not treat this intermediate ESI
+assignment as exactness. All experiments remain isolated under
+`.analysis/th11-c2-trace/`; the maintained source is not replaced by a worse
+candidate.
