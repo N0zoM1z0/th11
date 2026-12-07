@@ -1489,3 +1489,31 @@ and `draw-ascii-overlay`, 2/2 in 22 seconds (execution not requested). This is
 a significant C2/codegen recovery, not byte-exactness: the manager remains
 216 bytes shorter than the 1,636-byte retail owner and has not passed the
 function-level oracle. No full cold replay. Continue on `DrawAsciiManager`.
+
+## 2026-12-07 continued: restore retail row-scale materialization order
+
+The maintained row setup now materializes `scaleY` into a local before writing
+`scaleX`, sets the VM flag between the two scale stores, then writes the saved
+`scaleY` and establishes the character cursor before font-style dispatch. The
+position cursor still dies before camera transition; newline and glyph advance
+reads remain direct typed record accesses after the transition. This preserves
+the previous cursor-lifetime recovery while matching two additional retail
+instructions in the row setup.
+
+Fresh pinned-C2 trace:
+
+- source SHA-256: `bf2edf13562263c2b3dc6ad75f6a0db6576f98f6ad9270f5692a4d4739e06e54`
+- PDB-owned `DrawAsciiManager`: 1,444 bytes; 351 decoded instructions
+- stack frame: `0x1c`
+- normalized alignment: 246/380 retail instructions (64.74%; SequenceMatcher
+  ratio 67.305%), up from 244/380 (64.21%; 67.125%) on the prior checkpoint
+- allocation remains manager EBX, position cursor ECX, channel ESI, record
+  style-field cursor EDX, VM EBP
+
+The extra 24 bytes / four instructions are the natural local-scale materialize
+and restore sequence; this is not padding. The two affected exact units passed
+again in isolation: `ascii-manager-append-string` and `draw-ascii-overlay`,
+2/2 in 24 seconds (execution not requested). This remains non-exact and is
+192 bytes shorter than retail. No full cold replay. Continue on
+`DrawAsciiManager`, focusing on the remaining cursor/mode register conflict and
+camera/glyph tail.

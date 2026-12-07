@@ -706,3 +706,24 @@ Focused exact-unit replay passed `ascii-manager-append-string` and
 not function-level exactness: the function remains 216 bytes shorter than
 retail. No full cold replay. Continue with the remaining row setup, camera,
 glyph, outline, and draw-tail mismatches in this same function.
+
+### 2026-12-07 continued: restore retail row-scale order
+
+Promoted the natural local-`scaleY` row setup: materialize scaleY, write scaleX,
+set the VM flag, restore scaleY, then establish the character cursor before
+font-style dispatch. The position cursor still ends before the camera calls,
+and post-camera newline/advance reads still use typed record fields.
+
+Fresh pinned-C2 final-link: 1,444-byte `DrawAsciiManager`, 351 decoded
+instructions, `0x1c` frame. Normalized alignment increased to 246/380 retail
+instructions (64.74%; SequenceMatcher ratio 67.305%), up from 244/380
+(64.21%; 67.125%). Manager EBX, position cursor ECX, channel ESI, record
+style-field cursor EDX, VM EBP. Source SHA:
+`bf2edf13562263c2b3dc6ad75f6a0db6576f98f6ad9270f5692a4d4739e06e54`.
+
+`ascii-manager-append-string` and `draw-ascii-overlay` passed again in
+isolation, 2/2 in 24 seconds; execution was not requested. This is a measured
+alignment gain, not exactness: 192 bytes remain between the 1,444-byte
+candidate and 1,636-byte retail owner. No full cold replay. Continue on the same
+function, especially the position-cursor/mode register conflict and camera,
+glyph, outline, and draw tail.

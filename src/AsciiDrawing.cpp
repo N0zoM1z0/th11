@@ -108,10 +108,11 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
             *reinterpret_cast<const CameraVector *>(positionCursor);
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
-        text->flags |= 8;
+        float scaleY = reinterpret_cast<const float *>(positionCursor)[5];
         text->scaleX = reinterpret_cast<const float *>(positionCursor)[4];
+        text->flags |= 8;
+        text->scaleY = scaleY;
         const unsigned char *character = reinterpret_cast<const unsigned char *>(&record);
-        text->scaleY = reinterpret_cast<const float *>(positionCursor)[5];
         float lineHeight;
         switch (record.unknown120)
         {
