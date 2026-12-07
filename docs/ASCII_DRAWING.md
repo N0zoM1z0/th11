@@ -550,9 +550,12 @@ controlled variants were linked and then reverted:
 - Hoisting `savedRecord` outside the camera-change branch created two split
   record symbols, allocated to ECX and EDX; it did not select ESI. That variant
   was reverted.
-- Volatile/non-volatile `cameraMode` initialization forms did not remove the
-  early EBP temporary. The target's delayed EBP save therefore still requires
-  a source-lifetime explanation, not another spelling of the initializer.
+- Changing `cameraMode` alone between volatile/non-volatile initialization
+  forms did not remove the early EBP temporary. The combined change that makes
+  both `cameraMode` and `row` ordinary local `int`s does delay EBP saving into
+  the non-empty path and moves the record-pointer stack home to the native
+  offset. It still leaves the record cursor in EDX, and EBP is saved after the
+  first `fld` rather than at the native loop-entry boundary.
 
 The next compiler investigation should attribute each `REG_COST` node back to
 its C2 symbol and capture `Spillcosts` in the completed final link. The key
@@ -621,3 +624,30 @@ Several controls have been measured and should not be repeated unchanged:
 Keep `DrawAsciiManager` as the active focus. Exactness still requires a complete
 final-linked comparison against retail; neither the current size nor the
 intermediate allocator trace earns exactness credit.
+
+
+## 2026-12-07 follow-up: local counter semantics and native stack setup
+
+The maintained `DrawAsciiManager` now uses ordinary local `int` variables for
+`cameraMode` and `row` instead of `volatile int`. Both values are function-local,
+are not address-taken, and have no observable volatile side effects. The
+focused final-link C2 run confirms that this is a semantics-preserving source
+change with a measurable code-generation effect:
+
+- The linked `DrawAsciiManager` contribution is 1,528 bytes / 366 decoded
+  instructions; the final PE, MAP and PDB all validate.
+- EBP is no longer saved in the function-entry prologue. Its save is delayed
+  until the non-empty record path, matching the retail split-prologue shape.
+- The record-pointer stack home moves from `[esp+0x18]` to `[esp+0x14]` after
+  the delayed EBP save, matching the retail local layout. `cameraMode` and `row`
+  are initialized with direct immediate stores.
+- `_input$` remains EBX and `_vm$` remains EBP. `_record$` still selects EDX;
+  its candidates are EDX/EBX/ESI/EDI, with EDX, ESI and EDI tied at zero cost
+  and EBX at 9,600. The allocator still selects EDX by integer-class order.
+
+This is a real stack/prologue recovery, not an exact function. Retail saves EBP
+before the first loop-body `fld`, whereas the current candidate saves it after
+that `fld`; retail also uses ESI for the outer record cursor. The next experiment
+therefore remains focused on the source live range that occupies EDX before
+`_record$` allocation, while preserving the recovered manager/VM roles and
+plain local counter semantics.

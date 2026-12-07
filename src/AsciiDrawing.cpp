@@ -91,10 +91,9 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
     register AsciiManagerObject *manager = input;
     reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value =
         (reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value & ~0x280000u) | 0x140001;
-    volatile int cameraMode;
-    cameraMode = 1;
+    int cameraMode = 1;
     const AsciiStringRecord *record = manager->strings;
-    volatile int row = 0;
+    int row = 0;
     if (manager->stringCount > 0)
     {
         do
