@@ -86,8 +86,10 @@ __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
 }
 }
 
-struct AsciiStringScaleView
+struct AsciiStringPositionView
 {
+    CameraVector position;
+    unsigned int unknown10c;
     float scaleX;
     float scaleY;
     unsigned int unknown118;
@@ -97,7 +99,7 @@ struct AsciiStringScaleView
     unsigned int filterMode;
 };
 
-typedef char AsciiStringScaleViewSize[(sizeof(AsciiStringScaleView) == 0x1c) ? 1 : -1];
+typedef char AsciiStringPositionViewSize[(sizeof(AsciiStringPositionView) == 0x2c) ? 1 : -1];
 
 int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
 {
@@ -107,8 +109,8 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
     volatile int cameraMode;
     cameraMode = 1;
     const AsciiStringRecord *record = manager->strings;
-    const AsciiStringScaleView *scaleView =
-        reinterpret_cast<const AsciiStringScaleView *>(manager->strings[0].scale);
+    const AsciiStringPositionView *positionView =
+        reinterpret_cast<const AsciiStringPositionView *>(manager->strings[0].position);
     const unsigned char *character;
     if (manager->stringCount > 0)
     {
@@ -118,43 +120,43 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
         if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
 reinterpret_cast<AnimationVmView &>(manager->textVm).position =
-            *reinterpret_cast<const CameraVector *>(record->position);
+            positionView->position;
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
         text->flags |= 8;
-        text->scaleX = scaleView->scaleX;
-        text->scaleY = scaleView->scaleY;
+        text->scaleX = positionView->scaleX;
+        text->scaleY = positionView->scaleY;
         float lineHeight;
-        switch (scaleView->fontStyle)
+        switch (positionView->fontStyle)
         {
         case 1:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance *= scaleView->scaleX;
+            advance *= positionView->scaleX;
             lineHeight = 9.0f;
             break;
         case 2:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance *= scaleView->scaleX;
+            advance *= positionView->scaleX;
             lineHeight = 10.0f;
             break;
         case 3:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance = static_cast<float>(scaleView->scaleX * 12.0);
+            advance = static_cast<float>(positionView->scaleX * 12.0);
             lineHeight = 16.0f;
             break;
         default:
-            if (scaleView->scaleX == 1.0f)
+            if (positionView->scaleX == 1.0f)
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             else
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 0x80000000u;
-            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * scaleView->scaleX;
+            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * positionView->scaleX;
             lineHeight = 14.0f;
             break;
         }
-        if (cameraMode != static_cast<int>(scaleView->cameraMode))
+        if (cameraMode != static_cast<int>(positionView->cameraMode))
         {
             const AsciiStringRecord * volatile savedRecord = record;
-            cameraMode = scaleView->cameraMode;
+            cameraMode = positionView->cameraMode;
             FlushRenderBatch(g_RenderBatch);
             if (cameraMode)
                 ApplyAlternateAsciiCamera();
@@ -168,7 +170,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
             unsigned char glyph = *character;
             if (glyph == '\n')
             {
-                text->position.y += scaleView->scaleY * lineHeight;
+                text->position.y += positionView->scaleY * lineHeight;
                 text->position.x = record->position[0];
                 continue;
             }
@@ -189,7 +191,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
                 SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[spriteIndex]);
                 break;
             case 2:
-                advance = static_cast<float>(scaleView->scaleX * 7.0);
+                advance = static_cast<float>(positionView->scaleX * 7.0);
                 if (glyph == '/') spriteIndex = 237;
                 else if (glyph == '+') spriteIndex = 238;
                 else if (glyph == '-') spriteIndex = 239;
@@ -199,7 +201,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
                 else if (glyph == '.')
                 {
                     SetAnimationSpriteUv(vm, &manager->animation->sprites[242]);
-                    advance = static_cast<float>(scaleView->scaleX * 4.0);
+                    advance = static_cast<float>(positionView->scaleX * 4.0);
                     break;
                 }
                 else spriteIndex = static_cast<unsigned int>(glyph) + 0xb3;
@@ -231,8 +233,8 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
             text->position.x += advance;
         }
         } while ((++record,
-            scaleView = reinterpret_cast<const AsciiStringScaleView *>(
-                reinterpret_cast<const unsigned char *>(scaleView) + sizeof(AsciiStringRecord)),
+            positionView = reinterpret_cast<const AsciiStringPositionView *>(
+                reinterpret_cast<const unsigned char *>(positionView) + sizeof(AsciiStringRecord)),
             record != manager->strings + manager->stringCount));
     }
     if (cameraMode)

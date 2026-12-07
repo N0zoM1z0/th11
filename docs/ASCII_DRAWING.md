@@ -1336,3 +1336,35 @@ still 120 bytes shorter than the retail 1,636-byte extent and still differs
 substantially: EDX is currently a scale/style pointer, whereas retail uses EDX
 as a short-lived coordinate value and reads scale/style through ESI. No full
 cold replay was run. Continue on `DrawAsciiManager` only.
+
+## 2026-12-07 continued: position-origin view, corrected field layout
+
+The active `DrawAsciiManager` source now uses a typed view beginning at the
+record's `position` member rather than beginning at `scale`. The layout is
+explicitly checked at `0x2c` bytes and includes the otherwise easy-to-miss
+`unknown10c` word between the three-float position and `scaleX`. Relative to
+the view base (`record + 0x100`), the fields are position `+0x00`, unknown
+`+0x0c`, scale X `+0x10`, scale Y `+0x14`, unknown `+0x18`, camera mode
+`+0x1c`, font style `+0x20`, outline state `+0x24`, and filter mode `+0x28`.
+This preserves the actual record offsets; omitting `unknown10c` would silently
+read the wrong scale/style values and is not an acceptable layout.
+
+A fresh pinned-C2 final-link trace of the maintained source completed with
+source SHA-256 `4797981adff09c61022c0737cd8449f9c279908fe884b99227869b5d01754705`.
+The PDB-owned `DrawAsciiManager` contribution is 1,512 bytes (383 decoded
+instructions), with a `0x1c` frame. The compiler selects manager EBX, record
+ESI, position-origin view EDX, mode ECX, and VM EBP. The allocator trace
+records `_positionView$` priority 200 with candidates `[EDX, ESI, EDI]`,
+choosing EDX; `_record$` then has priority 21 and candidates `[ESI, EDI]`,
+choosing ESI. This is measured C2 allocation evidence, not a register hint.
+
+The diagnostic mnemonic/operand alignment, after normalizing absolute
+addresses, matches 227 of the retail 380 decoded instructions (59.7%). The
+candidate is 124 bytes shorter than the complete 1,636-byte retail owner and
+is not exact. The principal remaining mismatch is now explicit: retail uses
+ESI as the record base and EDX as a short-lived position transfer, whereas
+this source retains a separate EDX view pointer for the position/scale suffix.
+The first position copy consequently loads through `[edx]`, `[edx+4]`, and
+`[edx+8]`, rather than loading through `[esi+0x100]` into EDX/EAX/ECX. The
+camera/glyph transition and outline tail also remain instruction-different.
+No full cold replay was run. Continue only on `DrawAsciiManager`.

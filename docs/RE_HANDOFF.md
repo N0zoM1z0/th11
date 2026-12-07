@@ -616,3 +616,15 @@ manager EBX, scale/style view EDX, record ESI, mode ECX, VM EBP. `Spillcosts`
 shows scale view priority 152/candidates EDX-ESI-EDI chosen EDX, then record
 priority 69/candidates ESI-EDI chosen ESI. The candidate remains non-exact
 against the 1,636-byte retail owner; no full cold replay.
+
+### 2026-12-07 continued: position-origin record view
+
+`src/AsciiDrawing.cpp` now has a `0x2c`-byte `AsciiStringPositionView` rooted
+at `record->position`, including the `unknown10c` word before scale X. Fresh
+pinned-C2 final-link: 1,512-byte `DrawAsciiManager`, `0x1c` frame; manager
+EBX, record ESI, position view EDX, mode ECX, VM EBP. `ChoosePhysReg` evidence:
+position view priority 200 / candidates EDX-ESI-EDI -> EDX; record priority 21 /
+candidates ESI-EDI -> ESI. This is not exact: the EDX view pointer remains a
+separate live value, while retail uses EDX for short-lived coordinate transfer.
+Source SHA-256: `4797981adff09c61022c0737cd8449f9c279908fe884b99227869b5d01754705`.
+No full cold replay.
