@@ -996,3 +996,46 @@ The row-derived position-view control provides the complementary result. In that
 A volatile-row variant with a single cursor can reach a `0x1c` frame and keep the record in `ESI`, but it reuses the cursor for position and text and lowers the row lookup to `imul row, 0x130`; the mode argument also moves to `EDX` while the position view uses `ECX`. The separate-text-cursor volatile-row control retains the desired manager/record/mode/position register roles, but still has the extra position-pointer stack home and a `0x20` frame. These are useful negative controls, not candidates for promotion.
 
 The remaining compiler problem is now narrow: reproduce the retail's short-lived `EDX` pressure during the initial position copy while keeping the record and text cursors independent, without carrying a row-derived position pointer through calls or adding a stack slot. Do not promote any of these experiments to `src/AsciiDrawing.cpp` until the per-function linked bytes and canonical replay agree.
+
+## 2026-12-07: short-lived row-position and scalar-copy controls
+
+Further focused VC9 C2 final-link controls tested whether a position view could
+occupy EDX only during the pre-camera field copy, while the record/text cursors
+remain separate.
+
+- A volatile row counter removes the loop-carried position pointer home and
+  returns the frame to `0x1c`, but C2 computes `row * 0x130` with `imul`, puts
+  the row-derived position pointer in ECX, moves the mode argument to EAX, and
+  leaves the record cursor in EDX. The linked contribution is 1,512 bytes.
+- Moving the row-derived position calculation before the filter comparison
+  does not fix the allocation: the mode is still loaded into EAX and the
+  position pointer is formed in ECX. A register local copy of the mode, both
+  before the pointer calculation and immediately after it, does not reserve
+  ECX; the final instructions remain `imul`/`lea` into ECX followed by the
+  record-vs-mode compare using EAX.
+- Replacing the byte position cursor with a separate `AsciiStringRecord *`
+  view leaves the position base in ECX and record in EDX. With a volatile row
+  and an in-loop mode copy, the linked contribution grows to 1,548 bytes while
+  preserving the same register roles and indexed multiply.
+- Replacing the position pointer with three row-derived scalar locals produces
+  a 1,540-byte contribution and a `0x20` frame. C2 spills several scalar
+  position values into stack homes rather than reproducing the retail EDX/EAX/
+  ECX load-and-store sequence.
+- A volatile position-pointer local also grows the contribution (1,556 bytes)
+  and keeps the extra `0x20` frame. A by-value `CameraVector` local changes the
+  x/y/z temporaries to EAX/ESI/EDI but retains a position base in ECX, record
+  in EDX, and the `0x20` frame (1,516 bytes).
+- The scale-Y-before-flags control still reproduces the order of the first
+  floating-point loads, but C2 stores the temporary at `[esp+0x1c]` rather
+  than retail `[esp+0x18]`; record remains EDX. It is not an exact stack-slot
+  match.
+
+These controls narrow the remaining problem. The normal-row indexed view
+wins EDX early enough to move record to ESI, but its value becomes a loop-carried
+stack home. The volatile-row view kills that induction but is assigned ECX,
+which displaces the mode argument to EAX. Scalar and aggregate copies have not
+yet created a C2 local with the needed EDX interference and a call-dead lifetime.
+The next experiment should target that exact allocation/lifetime pair, not add
+more pointer aliases or force a register with inline assembly. All candidates
+remain isolated under `.analysis/th11-c2-trace/`; `src/AsciiDrawing.cpp` is
+unchanged, and no full cold replay was run.

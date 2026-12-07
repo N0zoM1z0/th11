@@ -441,3 +441,23 @@ owner until its full contribution is exact.
 Fresh maintained-source final-link contribution: 1508 bytes, frame `0x20`; manager `EBX`, record `ESI`, position view `EDX`, filter argument `ECX`. This is not exact. A 1528-byte/`0x1c` byte-cursor experiment gets the frame but allocates the record cursor to `EDX`. Row-derived position-view experiments can force record to `ESI` by occupying `EDX`, but the position pointer remains live into the glyph path and adds a stack home. A call-dead position view loses the `EDX` allocation and lets record take `EDX` again. Reversing filter operands and marking the pointer `register` did not change C2's choice.
 
 Next, identify the exact C2 temporary occupying `EDX` in the row-derived trace and test one natural source-level equivalent with a call-dead lifetime. Preserve independent record/text cursor homes and avoid `imul row, 0x130`. Experiments remain under `.analysis/th11-c2-trace`; no candidate has been promoted and no canonical replay acceptance has been claimed. Use focused function replay only when a candidate is ready; do not run full cold replay. Substantive commits use `gpt-web: ...`.
+
+### 2026-12-07 continued: short-lived position controls
+
+The follow-up C2 controls confirm the remaining trade-off. A volatile row
+counter returns the stack frame to `0x1c`, but emits `imul row, 0x130`, assigns
+the position view to ECX, moves the mode argument to EAX, and leaves the record
+cursor in EDX (1,512-byte contribution). Moving the indexed position setup
+before the filter and adding a register mode copy do not change those roles.
+A separate row-derived record view behaves the same; scalar and by-value
+`CameraVector` copies spill or retain the wrong position base. A volatile
+position pointer grows the function to 1,556 bytes. A saved scale-Y local
+matches the early load order but not the retail stack home (`[esp+0x1c]`
+versus `[esp+0x18]`).
+
+Active target remains `DrawAsciiManager` at `0x00401670`; maintained source
+`src/AsciiDrawing.cpp` is unchanged. No candidate is exact and none is promoted.
+Next: produce the short-lived EDX interference that moves the record to ESI
+without a loop-carried position home or indexed multiply, then compare the
+full final-link bytes. Keep using the pinned VC9 C2 `Spillcosts` /
+`ChoosePhysReg` trace and focused function validation only; no full cold replay.
