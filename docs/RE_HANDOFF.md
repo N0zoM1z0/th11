@@ -433,3 +433,11 @@ owner until its full contribution is exact.
   and remaining caller/context constraints. Preserve the actual float
   rounding, event recheck, and native child call multiplicities. Keep
   builds and exact replays scoped to the affected contexts.
+
+## 2026-12-07 live checkpoint (supersedes earlier active-target summary)
+
+`DrawAsciiManager` at `0x00401670` remains the only active target; do not move to another function until it is exact. Retail extent is 1636 bytes: a 1612-byte instruction body plus a 24-byte jump-table extent. Current HEAD is `fc1da8ab1708fa708e4b997fb4d4f2867a98d98e`; maintained `src/AsciiDrawing.cpp` SHA-256 is `20153cbc26f3f14f995777c7308dac8af3b3896fe7a6a9a534ebe15d3c0ac706`. The pinned VC9 C2 SHA-256 is `215c21b66b7769e65fff3ca6a9af498c5a896695abdf69e2412f3c2cacd73c5b`.
+
+Fresh maintained-source final-link contribution: 1508 bytes, frame `0x20`; manager `EBX`, record `ESI`, position view `EDX`, filter argument `ECX`. This is not exact. A 1528-byte/`0x1c` byte-cursor experiment gets the frame but allocates the record cursor to `EDX`. Row-derived position-view experiments can force record to `ESI` by occupying `EDX`, but the position pointer remains live into the glyph path and adds a stack home. A call-dead position view loses the `EDX` allocation and lets record take `EDX` again. Reversing filter operands and marking the pointer `register` did not change C2's choice.
+
+Next, identify the exact C2 temporary occupying `EDX` in the row-derived trace and test one natural source-level equivalent with a call-dead lifetime. Preserve independent record/text cursor homes and avoid `imul row, 0x130`. Experiments remain under `.analysis/th11-c2-trace`; no candidate has been promoted and no canonical replay acceptance has been claimed. Use focused function replay only when a candidate is ready; do not run full cold replay. Substantive commits use `gpt-web: ...`.

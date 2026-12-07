@@ -982,3 +982,17 @@ introducing an indexed multiply. Continue comparing the C2 `ChoosePhysReg`
 sets and final-link instructions; do not accept a candidate on frame size or
 register names alone. These experiments remain under `.analysis/`; maintained
 `src/AsciiDrawing.cpp` is unchanged and no full cold replay was run.
+
+## 2026-12-07: fresh DrawAsciiManager cursor-allocation controls
+
+A fresh final-link trace was run against the maintained `src/AsciiDrawing.cpp` at HEAD `fc1da8ab1708fa708e4b997fb4d4f2867a98d98e`. The source SHA-256 is `20153cbc26f3f14f995777c7308dac8af3b3896fe7a6a9a534ebe15d3c0ac706`; the pinned VC9 C2 SHA-256 is `215c21b66b7769e65fff3ca6a9af498c5a896695abdf69e2412f3c2cacd73c5b`. The maintained source links a 1508-byte `DrawAsciiManager` contribution with a `0x20` frame. Its principal roles are manager `EBX`, record cursor `ESI`, position view `EDX`, and filter argument `ECX`. This is not exact: the position view is an additional stack-held cursor and the frame is four bytes larger than retail.
+
+The retail Ghidra disassembly independently confirms a 1612-byte instruction body plus a 24-byte jump-table extent (1636 bytes total). The record cursor is `ESI`; the character cursor has its own stack home and is loaded for the glyph loop after the camera transition. The record cursor is restored after the camera calls. These are separate lifetimes, not one pointer reused for both position data and text.
+
+A byte-pointer record/text candidate with a volatile saved-record home and a separate text cursor links at 1528 bytes and uses a `0x1c` frame, but C2 assigns the record cursor to `EDX`, not retail `ESI`. Its record symbol has priority 285 and an equal zero-cost choice between `EDX` and `ESI`; C2 takes the first candidate, `EDX`. Reversing the filter comparison operands did not change this allocation.
+
+The row-derived position-view control provides the complementary result. In that trace, C2 assigns temporary `tv1234` (priority 138) to `EDX`, then restricts the record symbol to `[ESI, EDI]` and chooses `ESI`. However, the row-derived view remains live into the glyph path and occupies an additional stack home, producing a `0x20` frame. Making that view dead before the camera transition removes the `EDX` temporary from the global allocation trace; C2 then gives `EDX` back to the record cursor. Marking the pointer `register` does not change that result.
+
+A volatile-row variant with a single cursor can reach a `0x1c` frame and keep the record in `ESI`, but it reuses the cursor for position and text and lowers the row lookup to `imul row, 0x130`; the mode argument also moves to `EDX` while the position view uses `ECX`. The separate-text-cursor volatile-row control retains the desired manager/record/mode/position register roles, but still has the extra position-pointer stack home and a `0x20` frame. These are useful negative controls, not candidates for promotion.
+
+The remaining compiler problem is now narrow: reproduce the retail's short-lived `EDX` pressure during the initial position copy while keeping the record and text cursors independent, without carrying a row-derived position pointer through calls or adding a stack slot. Do not promote any of these experiments to `src/AsciiDrawing.cpp` until the per-function linked bytes and canonical replay agree.
