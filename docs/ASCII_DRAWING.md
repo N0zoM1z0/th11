@@ -651,3 +651,39 @@ that `fld`; retail also uses ESI for the outer record cursor. The next experimen
 therefore remains focused on the source live range that occupies EDX before
 `_record$` allocation, while preserving the recovered manager/VM roles and
 plain local counter semantics.
+
+
+## 2026-12-07: recover the ESI record cursor in DrawAsciiManager
+
+The maintained `DrawAsciiManager` now carries a byte cursor for the per-record
+position fields alongside the typed `AsciiStringRecord` cursor. It starts at
+`manager->strings[0].position` and advances by `sizeof(AsciiStringRecord)` in
+the `do`/`while` condition. The byte pointer is used only for the position and
+scale fields; the typed record pointer remains responsible for mode, style,
+color, and text fields. Byte-pointer arithmetic keeps the stride operation
+within the record-array object representation.
+
+This is a measured C2 allocation change, not a register-name guess. The focused
+final-link trace now shows:
+
+- `_input$` -> EBX (manager)
+- `_vm$` -> EBP
+- `_glyph$` -> EAX
+- `_positionCursor$` -> EDX
+- `_record$` -> ESI
+
+At `_record$` allocation, EDX is no longer a candidate because the independent
+position cursor owns it. The remaining candidates are ESI and EDI, and the VC9
+class order selects ESI. The same source produces a 1,508-byte PDB contribution
+(370 decoded instructions), down from 1,528 bytes for the previous maintained
+source. The focused final-link trace is saved as
+`DrawAsciiManager-maintained-esi-cursor-final-link-regcost.jsonl` with its
+matching disassembly in `.analysis/th11-c2-trace/`.
+
+This is a source checkpoint, not exactness. Retail owns 1,636 bytes (1,612
+instruction bytes); this candidate still has a 0x20-byte stack frame rather
+than retail's 0x1c frame, and its EDX position cursor is still used as an
+address base where retail loads the position words directly from ESI. Continue
+from this checkpoint by reducing that cursor's stack lifetime without giving
+EDX back to `_record$`. Do not run the full cold replay for these focused
+compiler experiments.
