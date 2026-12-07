@@ -120,12 +120,14 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
         if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
 reinterpret_cast<AnimationVmView &>(manager->textVm).position =
-            positionView->position;
+            *reinterpret_cast<const CameraVector *>(record->position);
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
-        text->flags |= 8;
+        float scaleY = positionView->scaleY;
         text->scaleX = positionView->scaleX;
-        text->scaleY = positionView->scaleY;
+        text->flags |= 8;
+        text->scaleY = scaleY;
+        character = reinterpret_cast<const unsigned char *>(record);
         float lineHeight;
         switch (positionView->fontStyle)
         {
@@ -164,8 +166,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
                 ApplyNormalAsciiCamera();
             record = savedRecord;
         }
-        for (character = reinterpret_cast<const unsigned char *>(record);
-             *character; ++character)
+        for (; *character; ++character)
         {
             unsigned char glyph = *character;
             if (glyph == '\n')

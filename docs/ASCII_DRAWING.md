@@ -1368,3 +1368,40 @@ The first position copy consequently loads through `[edx]`, `[edx+4]`, and
 `[edx+8]`, rather than loading through `[esi+0x100]` into EDX/EAX/ECX. The
 camera/glyph transition and outline tail also remain instruction-different.
 No full cold replay was run. Continue only on `DrawAsciiManager`.
+
+## 2026-12-07 continued: reorder scale setup and establish glyph cursor before camera
+
+The maintained `DrawAsciiManager` now preserves the `0x2c`-byte position-origin
+view (including `unknown10c`) and ESI record induction, but changes the source
+lifetime/order around row setup to better match retail. It copies the three
+position components directly from `record->position`, loads `scaleY` into a
+short-lived local before assigning `scaleX`, sets the VM flags between the two
+scale stores, and establishes the glyph cursor before the font-style and camera
+branches. This matches the retail ordering where the row cursor is saved before
+style dispatch and before a possible camera transition.
+
+Fresh pinned-C2 final-link trace of the promoted source:
+
+- source SHA-256: `2bcbc8da7a0b3f811c6f61761e5c50ad690cd6ec82bedf7dc3606c1393a56ac2`
+- PDB-owned `DrawAsciiManager`: 1,524 bytes; 385 decoded instructions
+- stack frame: `0x1c` (retail frame size)
+- principal allocation: manager EBX, record ESI, position-view cursor EDX,
+  mode ECX, VM EBP
+- normalized mnemonic/operand `SequenceMatcher`: 235 matching instructions
+  out of the 380 retail instructions (61.8% of retail instruction count;
+  sequence ratio 61.44%)
+
+This improves the previous position-origin candidate's 227/380 match count
+(59.7%) and restores the target frame size while retaining ESI for the record
+cursor. It is not exact. The main remaining early mismatch is still the
+coordinate transfer: this candidate uses EAX/ECX/EAX for the three loads,
+whereas retail uses EDX/EAX/ECX. The position-view cursor is already live in
+EDX at that point, which explains the conflict. A volatile-row experiment
+frees EDX and reproduces the retail EDX/EAX/ECX transfer, but expands the frame
+to `0x20`; it is not promoted. Continue investigating that C2 live-range and
+stack-slot tradeoff, then the camera/glyph and outline/draw tail. No full cold
+replay was run.
+
+The affected `draw-ascii-overlay` exact unit was rebuilt and replayed in
+isolation: 1/1 passed. This validates the linked overlay wrapper/build context;
+it is not a byte-exact verdict for the internal `DrawAsciiManager` body.

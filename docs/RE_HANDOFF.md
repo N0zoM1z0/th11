@@ -628,3 +628,25 @@ candidates ESI-EDI -> ESI. This is not exact: the EDX view pointer remains a
 separate live value, while retail uses EDX for short-lived coordinate transfer.
 Source SHA-256: `4797981adff09c61022c0737cd8449f9c279908fe884b99227869b5d01754705`.
 No full cold replay.
+
+### 2026-12-07 continued: scale ordering and pre-camera glyph cursor
+
+The active source is now the position-origin-view candidate with scale setup
+reordered and the glyph cursor established before font-style/camera selection.
+Fresh pinned-C2 trace: source SHA-256
+`2bcbc8da7a0b3f811c6f61761e5c50ad690cd6ec82bedf7dc3606c1393a56ac2`, 1,524-byte
+`DrawAsciiManager`, 385 decoded instructions, `0x1c` stack frame; manager EBX,
+record ESI, position-view cursor EDX, mode ECX, VM EBP. Normalized instruction
+alignment is 235/380 retail instructions (61.8%; SequenceMatcher ratio
+61.44%), up from 227/380 (59.7%) on the previous position-origin candidate.
+
+The row setup now follows retail's ordering more closely: copy position,
+materialize scaleY, assign scaleX, set VM flags, assign scaleY, save the glyph
+cursor, then dispatch font style and camera. The remaining coordinate-transfer
+register mismatch is explicit: current EAX/ECX/EAX versus retail EDX/EAX/ECX.
+A volatile-row variant gets the exact three-register transfer but costs a
+`0x20` frame, so it is not promoted. Next: resolve the EDX live-range/stack
+slot tradeoff without padding or assembly, then continue camera/glyph and
+outline/draw-tail comparison. The isolated `draw-ascii-overlay` unit passed
+1/1; this only validates the wrapper/build context, not `DrawAsciiManager`
+exactness. No full cold replay. Keep `DrawAsciiManager` as the sole target.
