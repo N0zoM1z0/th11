@@ -941,3 +941,44 @@ address calculation or a new stack home. Compare the full C2 `ChoosePhysReg`
 live/cost records and the final-link instruction sequence after each small
 source change. No maintained source was replaced and no full cold replay was
 run.
+
+## Reconstructing the retail record/character cursor handoff (2026-12-07)
+
+The retail final-link disassembly gives a more precise lifetime contract than
+our earlier source-only models. At loop entry ESI is the current record cursor
+and is saved in a stack home. The record's text pointer is separately saved
+before the camera branch. The camera-switch calls may clobber ESI; immediately
+afterward the saved record cursor is restored to ESI while the text cursor is
+loaded from its own home. At the loop tail ESI advances by `0x130`, and the
+updated record cursor is saved back. The `0x1c` frame also holds the camera-mode
+state, row counter, advance, and line-height values; there is no extra
+row-derived position-pointer home.
+
+This explains the current candidate trade-off:
+
+- The direct-field candidate with the retail-sized `0x1c` frame keeps the
+  manager in EBX and the mode argument in ECX, but C2 chooses EDX for the
+  record cursor. A separate volatile saved-record copy does not change that
+  allocation.
+- The row-derived cursor candidate with a normal row counter gets the desired
+  manager=EBX / record=ESI assignment and the natural `add esi, 0x130` loop
+  advance. However, it allocates `0x20` bytes, keeps the row-derived position
+  pointer in a stack home, and moves the mode load to EDX because ECX is
+  occupied by that pointer.
+- Making the row counter volatile reduces the frame to `0x1c` and preserves
+  manager=EBX / record=ESI, but C2 lowers the row access to `imul row, 0x130`.
+  That indexed calculation is not present in retail and is not an acceptable
+  reconstruction.
+- Separating the position pointer from the character cursor, or ending the
+  position pointer's lifetime before the camera calls, returns the direct-field
+  allocation to record=EDX. Merely declaring the character cursor before the
+  branch does not recover ESI.
+
+The next source-level target is therefore the retail's *single record cursor
+home plus separate text-cursor home*: keep the record pointer in ESI through
+field reads, save it across camera calls, and initialize the text cursor before
+those calls, without materializing a second row-derived position pointer or
+introducing an indexed multiply. Continue comparing the C2 `ChoosePhysReg`
+sets and final-link instructions; do not accept a candidate on frame size or
+register names alone. These experiments remain under `.analysis/`; maintained
+`src/AsciiDrawing.cpp` is unchanged and no full cold replay was run.
