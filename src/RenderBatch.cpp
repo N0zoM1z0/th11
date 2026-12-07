@@ -3,7 +3,7 @@
 
 #include <d3d9.h>
 
-void __stdcall FlushRenderBatch(RenderBatchView *self)
+void FlushRenderBatch(register RenderBatchView *self)
 {
     if (self->quadCount != 0)
     {

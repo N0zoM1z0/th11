@@ -33,4 +33,4 @@ typedef char RenderBatchNextOffset[(offsetof(RenderBatchView, nextVertex) == 0x7
 typedef char RenderBatchStartOffset[(offsetof(RenderBatchView, batchStart) == 0x7b5628) ? 1 : -1];
 
 extern RenderBatchView *g_RenderBatch;
-void __stdcall FlushRenderBatch(RenderBatchView *self);
+void FlushRenderBatch(register RenderBatchView *self);
