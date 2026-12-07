@@ -1,0 +1,262 @@
+import gdb, struct, re
+gdb.execute('set debuginfod enabled off')
+gdb.execute('set pagination off')
+gdb.execute('set confirm off')
+gdb.execute('target remote localhost:@PORT@')
+inf = gdb.selected_inferior()
+out = open('@TRACE@', 'w')
+BASE = 0x51030000
+
+def u32(address):
+    return struct.unpack('<I', inf.read_memory(address & 0xffffffff, 4).tobytes())[0]
+
+def text(address):
+    try:
+        raw = inf.read_memory(address, 240).tobytes().split(bytes([0]), 1)[0]
+        return raw.decode('ascii') if raw and all(32 <= x < 127 for x in raw) else ''
+    except Exception:
+        return ''
+
+def reg(name):
+    return int(gdb.parse_and_eval('$' + name)) & 0xffffffff
+
+def symbol_name(sym):
+    names = ('eax','ebx','ecx','edx','esi','edi','ebp','esp','eflags')
+    saved = {name: reg(name) for name in names}
+    retpc = reg('pc')
+    states = [(bp, bp.enabled) for bp in (gdb.breakpoints() or [])]
+    try:
+        for bp, enabled in states:
+            if enabled:
+                bp.enabled = False
+        inf.write_memory(saved['esp'] - 4, struct.pack('<I', retpc))
+        temp = gdb.Breakpoint('*0x%x' % retpc, temporary=True)
+        temp.silent = True
+        gdb.execute('set $esp=0x%x' % (saved['esp'] - 4))
+        gdb.execute('set $eax=0x%x' % sym)
+        gdb.execute('set $eip=0x%x' % (BASE + 0x10e690))
+        gdb.execute('continue')
+        return text(reg('eax'))
+    finally:
+        for name, value in saved.items():
+            try:
+                gdb.execute('set $%s=0x%x' % (name, value))
+            except Exception:
+                pass
+        for bp, enabled in states:
+            try:
+                bp.enabled = enabled
+            except Exception:
+                pass
+
+def bitset(bv, limit=2048):
+    values = []
+    try:
+        node = u32(bv)
+        seen = set()
+        while node and node not in seen and len(seen) < 4096:
+            seen.add(node)
+            base = u32(node)
+            low = u32(node + 4)
+            high = u32(node + 8)
+            for bit in range(32):
+                if low & (1 << bit) and base + bit < limit:
+                    values.append(base + bit)
+                if high & (1 << bit) and base + 32 + bit < limit:
+                    values.append(base + 32 + bit)
+            node = u32(node + 0xc)
+    except Exception:
+        return []
+    return values
+
+gdb.execute('set stop-on-solib-events 1')
+loaded = False
+for event in range(512):
+    for line in gdb.execute('info files', to_string=True).splitlines():
+        if 'c2.dll' not in line.lower() or '.text' not in line:
+            continue
+        addresses = re.findall(r'0x[0-9a-fA-F]+', line)
+        if not addresses:
+            continue
+        candidate = int(addresses[0], 16) - 0x1000
+        try:
+            if inf.read_memory(candidate + 0x1067d0, 5).tobytes() == bytes.fromhex('8bff558bec'):
+                BASE = candidate
+                loaded = True
+        except Exception:
+            pass
+    if loaded:
+        break
+    try:
+        gdb.execute('continue')
+    except gdb.error:
+        break
+if not loaded:
+    raise RuntimeError('Pinned C2 entry not mapped')
+gdb.execute('set stop-on-solib-events 0')
+
+COLOR = BASE + 0x2f2e0
+GRGNEW = BASE + 0x79510
+CHOOSE_ENTRY = BASE + 0x369a0
+CHOOSE = BASE + 0x36c41
+REGCOST_A = BASE + 0x36a69
+REGCOST_B = BASE + 0x36ae9
+CURFUNC = BASE + 0x2262f0
+PHYS = BASE + 0x21e568
+REGNAME = BASE + 0xfd60
+SYMTAB = BASE + 0x2298b0
+
+def find_symbol(symbol_id):
+    for bucket in range(1024):
+        node = u32(SYMTAB + bucket * 4)
+        seen = set()
+        while node and node not in seen and len(seen) < 1024:
+            seen.add(node)
+            if u32(node + 0x1c) == symbol_id:
+                return node
+            node = u32(node + 0x30)
+    return 0
+
+def describe_live(symbol_id):
+    node = find_symbol(symbol_id)
+    if not node:
+        return (symbol_id, 'missing')
+    original = u32(node)
+    try:
+        kind = inf.read_memory(original + 4, 1).tobytes()[0]
+        original_id = u32(original + 0x1c)
+    except Exception:
+        kind, original_id = -1, -1
+    descriptor = u32(node + 0x10)
+    if descriptor:
+        regid = u32(descriptor + 0x1c)
+        regname = text(u32(REGNAME + regid * 4))
+    else:
+        regid, regname = 0, 'unassigned'
+    return (symbol_id, kind, original_id, u32(node + 0xc), regid, regname, hex(node))
+color_bp = gdb.Breakpoint('*0x%x' % COLOR)
+color_bp.silent = True
+target = None
+color_return = None
+grg_bp = None
+choose_entry_bp = None
+choose_bp = None
+grg_pending = {}
+choose_meta = {}
+grg_count = 0
+choose_count = 0
+pass_count = 0
+regcost_a_bp = None
+regcost_b_bp = None
+
+for event in range(100000):
+    try:
+        gdb.execute('continue')
+    except gdb.error:
+        break
+    if not inf.is_valid() or inf.pid == 0 or gdb.selected_thread() is None:
+        break
+    pc = reg('pc')
+    if pc == COLOR:
+        fn = u32(reg('esp') + 4)
+        name = text(u32(u32(fn) + 4)) or text(u32(u32(u32(fn) + 4)))
+        if 'DrawAsciiManager' in name:
+            target = fn
+            color_return = u32(reg('esp'))
+            pass_count += 1
+            grg_count = 0
+            choose_count = 0
+            grg_pending.clear()
+            choose_meta.clear()
+            temp = gdb.Breakpoint('*0x%x' % color_return, temporary=True)
+            temp.silent = True
+            if grg_bp is None:
+                grg_bp = gdb.Breakpoint('*0x%x' % GRGNEW)
+                grg_bp.silent = True
+                choose_entry_bp = gdb.Breakpoint('*0x%x' % CHOOSE_ENTRY)
+                choose_entry_bp.silent = True
+                choose_bp = gdb.Breakpoint('*0x%x' % CHOOSE)
+                choose_bp.silent = True
+                regcost_a_bp = gdb.Breakpoint('*0x%x' % REGCOST_A)
+                regcost_a_bp.silent = True
+                regcost_b_bp = gdb.Breakpoint('*0x%x' % REGCOST_B)
+                regcost_b_bp.silent = True
+            out.write('TARGET pass=%d fn=%08x name=%r\\n' % (pass_count, fn, name))
+            out.flush()
+    elif target and pc == GRGNEW and u32(CURFUNC) == target:
+        source_sym = reg('eax')
+        label = symbol_name(source_sym)
+        retpc = u32(reg('esp'))
+        grg_pending[retpc] = (label, source_sym)
+        temp = gdb.Breakpoint('*0x%x' % retpc, temporary=True)
+        temp.silent = True
+        grg_count += 1
+        out.write('GRG_NEW n=%d name=%r source=%08x\\\\n' % (grg_count, label, source_sym))
+        out.flush()
+    elif target and pc in grg_pending:
+        label, source_sym = grg_pending.pop(pc)
+        new_sym = reg('eax')
+        out.write('GRG_RETURN name=%r new_sym=%08x new_id=%u\\\\n' %
+                  (label, new_sym, u32(new_sym + 0x1c)))
+        out.flush()
+    elif target and pc == CHOOSE_ENTRY and u32(CURFUNC) == target:
+        sym = u32(reg('esp') + 4)
+        orig = u32(sym)
+        label = symbol_name(orig)
+        priority = u32(sym + 0xc)
+        reg_class = u32(reg('esp') + 8)
+        live = bitset(reg('eax'))
+        conflict_symbols = bitset(u32(sym + 0x20))
+        class_list = u32(BASE + 0xa2a4 + reg_class * 4)
+        class_words = [u32(class_list + i * 4) for i in range(12)] if class_list else []
+        live_details = [describe_live(i) for i in live] if label in ('_record$', '_manager$') else []
+        costs_before = [u32(BASE + 0x229730 + i * 4) for i in range(1, 9)]
+        choose_meta[sym] = (label, priority, reg_class, live, conflict_symbols)
+        out.write('CHOOSE_ENTRY name=%r sym=%08x priority=%u class=%u live=%r candidates=%r costs_before=%r class_list=%08x class_words=%r live_details=%r\\\\n' %
+                  (label, sym, priority, reg_class, live, conflict_symbols, costs_before,
+                   class_list, class_words, live_details))
+        out.flush()
+    elif target and pc in (REGCOST_A, REGCOST_B) and u32(CURFUNC) == target:
+        if pc == REGCOST_A:
+            regid, delta, node = reg('eax'), reg('ecx'), reg('esi')
+            source = 'node-cost'
+        else:
+            regid, delta, node = reg('esi'), reg('eax'), reg('edx')
+            source = 'class-cost'
+        sym = u32(reg('ebp') + 8)
+        label = symbol_name(sym)
+        costs = [u32(BASE + 0x229730 + i * 4) for i in range(1, 9)]
+        regname = text(u32(REGNAME + regid * 4)) if 0 < regid < 9 else 'unknown'
+        before = costs[regid - 1] if 0 < regid < 9 else 0
+        out.write('REG_COST source=%s symbol=%r sym=%08x node=%08x regid=%u reg=%s delta=%u before=%u predicted_after=%u costs=%r\\n' %
+                  (source, label, sym, node, regid, regname, delta, before, before + delta, costs))
+        out.flush()
+    elif target and pc == CHOOSE and u32(CURFUNC) == target:
+        bp = reg('ebp')
+        sym = u32(bp + 8)
+        chosen = u32(bp - 4)
+        descriptor = PHYS + chosen * 0x60
+        regid = u32(descriptor + 0x1c)
+        regname = text(u32(REGNAME + regid * 4))
+        label, priority, reg_class, live, conflict_symbols = choose_meta.get(
+            sym, ('unresolved', 0, 0xffffffff, [], []))
+        costs = [u32(BASE + 0x229730 + i * 4) for i in range(1, 9)]
+        choose_count += 1
+        out.write('CHOOSE n=%d name=%r priority=%u class=%u chosen=%u reg=%s live=%r conflict_symbols=%r costs=%r\\\\n' %
+                  (choose_count, label, priority, reg_class, chosen, regname, live, conflict_symbols, costs))
+        out.flush()
+    elif target and pc == color_return:
+        out.write('COLOR_RETURN pass=%d grg=%d choose=%d\\n' % (pass_count, grg_count, choose_count))
+        out.flush()
+        target = None
+        color_return = None
+        grg_pending.clear()
+        choose_meta.clear()
+
+out.write('TRACE passes=%d\\n' % pass_count)
+
+out.close()
+try:
+    gdb.execute('detach')
+except Exception:
+    pass
