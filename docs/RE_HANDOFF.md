@@ -536,3 +536,25 @@ register-forcing tricks, or promote the experimental sources. Keep the scope on
 this one function and use only focused final-link/replay validation; no full
 cold replay. No candidate is exact and no canonical replay acceptance is
 claimed.
+
+
+### 2026-12-07 continued: split-view DrawAsciiManager checkpoint
+
+The maintained source now uses `AsciiStringScaleView` and an end-pointer loop.
+Its focused C2 link is 1,512 bytes with a `0x1c` frame and manager `EBX`,
+record `ESI`, mode `ECX`, VM `EBP`. The scale-view cursor occupies `EDX` and
+remains stack-homed across the outer loop, unlike retail's short-lived EDX
+position transfers. This is a checkpoint, not exactness: retail extent is
+1,636 bytes and the function remains 124 bytes short.
+
+The DrawAsciiManager-specific `Spillcosts` trace found 11 calls in the
+pre-change maintained source (2 class 1, 9 class 0). The long-lived `tv1234`
+position view reached priority 138 versus `_record$` 55; the call-dead
+`tv1244` view reached 102 versus record 123. C2 therefore selected the
+long-lived view for `EDX` before record, while the short-lived view lost the
+register to record. The next task is to generate a high-priority, call-dead
+integer transfer without retaining a loop-carried scale pointer.
+
+Current source SHA-256: `7484a84130b82487d87d1216145cdea74a83b6273685ab0577716fe89a86676b`. Do not move to another function until
+`DrawAsciiManager` is exact. Continue with focused final-link/compiler traces
+and affected-unit validation only; no full cold replay has been run.

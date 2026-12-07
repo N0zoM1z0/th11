@@ -1142,3 +1142,41 @@ natural short-lived integer temporary that is selected before `_record$`,
 without turning the position view into a loop-carried pointer. No experimental
 source was promoted, no canonical replay acceptance is claimed, and no full
 cold replay was run.
+
+
+## 2026-12-07 continued: split scale view and end-pointer checkpoint
+
+The maintained `DrawAsciiManager` source is now a natural C++ end-pointer loop
+with a typed `AsciiStringScaleView` beginning at each record's `scale` field.
+It advances that view by `sizeof(AsciiStringRecord)` alongside the record
+cursor, and obtains the initial `CameraVector` by viewing the 16 bytes before
+the scale pair. The view supplies scale, font-style, and camera-mode fields
+before the camera transition; glyph-loop reads continue through the record
+view. This is a source-level layout view, not inline assembly or padding.
+
+The focused final-link C2 trace for this source reports a 1,512-byte
+`DrawAsciiManager` contribution and a `0x1c` frame. Core assignments are
+manager `EBX`, record `ESI`, mode `ECX`, and VM `EBP`; the scale-view cursor is
+held in `EDX` and has a stack home for the outer loop. The retail extent is
+1,636 bytes (1,612-byte body plus 24-byte jump-table extent), and retail uses
+`EDX` for short-lived position-word transfers rather than a persistent scale
+view. Thus this is a meaningful frame/register checkpoint, not an exact body.
+
+The focused C2 `Spillcosts` trace clarifies the earlier allocation crossover.
+On the maintained pre-change source, `Color` called `Spillcosts` 11 times (2
+class-1 and 9 class-0 calls): the position-view temporary `tv1234` finished at
+priority 138 and `_record$` at 55, so the temporary took `EDX` first and record
+took `ESI`. In the call-dead pointer control, `_record$` finished at 123 while
+`tv1244` finished at 102; record therefore took `EDX` first and the pointer
+was assigned `ECX`. This proves the failure is not merely a tie-break: the
+short-lived view must outrank the record live range, and its candidate order
+must leave `EDX` available.
+
+The new split-view/end-pointer source compiles with the target's manager,
+record, mode, and VM registers and restores the `0x1c` frame, but the
+persistent `EDX` view and 124-byte contribution-size gap remain. The current
+source SHA-256 is `7484a84130b82487d87d1216145cdea74a83b6273685ab0577716fe89a86676b` (checkpoint base HEAD `40aef9bdbac15587b7e6de57b3dfbed265d2d87f`). No canonical replay
+acceptance is claimed; only the focused C2 final-link/allocator trace was run.
+Next: replace the persistent scale-view cursor with a naturally generated
+short-lived transfer while preserving the proven EBX/ESI/ECX/EBP assignments,
+then compare the complete instruction stream against `0x00401670`.
