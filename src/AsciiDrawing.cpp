@@ -92,24 +92,17 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
     reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value =
         (reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value & ~0x280000u) | 0x140001;
     int cameraMode = 1;
-    register unsigned int channel = static_cast<unsigned int>(mode);
-    register const unsigned char *positionCursor =
-        reinterpret_cast<const unsigned char *>(&manager->strings[0].position);
-    for (int row = 0; row < manager->stringCount;
-         positionCursor = reinterpret_cast<const unsigned char *>(&manager->strings[row].position) +
-                              sizeof(AsciiStringRecord),
-         ++row)
+    for (int row = 0; row < manager->stringCount; ++row)
     {
         register const AsciiStringRecord &record = manager->strings[row];
         float advance = 7.0f;
-        if (record.unknown128 != channel)
+        if (record.unknown128 != static_cast<unsigned int>(mode))
             continue;
-        reinterpret_cast<AnimationVmView &>(manager->textVm).position =
-            *reinterpret_cast<const CameraVector *>(positionCursor);
+        reinterpret_cast<AnimationVmView &>(manager->textVm).position = record.position;
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
-        float scaleY = reinterpret_cast<const float *>(positionCursor)[5];
-        text->scaleX = reinterpret_cast<const float *>(positionCursor)[4];
+        float scaleY = record.scale[1];
+        text->scaleX = record.scale[0];
         reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 8;
         text->scaleY = scaleY;
         const unsigned char *character = reinterpret_cast<const unsigned char *>(&record);
@@ -118,17 +111,17 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
         {
         case 1:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance *= reinterpret_cast<const float *>(positionCursor)[4];
+            advance *= record.scale[0];
             lineHeight = 9.0f;
             break;
         case 2:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance *= reinterpret_cast<const float *>(positionCursor)[4];
+            advance *= record.scale[0];
             lineHeight = 10.0f;
             break;
         case 3:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance = static_cast<float>(reinterpret_cast<const float *>(positionCursor)[4] * 12.0);
+            advance = static_cast<float>(record.scale[0] * 12.0);
             lineHeight = 16.0f;
             break;
         default:
@@ -136,7 +129,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             else
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 0x80000000u;
-            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * reinterpret_cast<const float *>(positionCursor)[4];
+            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * record.scale[0];
             lineHeight = 14.0f;
             break;
         }

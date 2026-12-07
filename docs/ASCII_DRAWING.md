@@ -1569,3 +1569,31 @@ matching seven more instructions than the previous candidate. The focused
 2/2 in 24 seconds (execution not requested). This is still not byte-exact.
 No full cold replay. Continue on `DrawAsciiManager`, especially the camera
 transition and outline/draw tail.
+
+## 2026-12-07 continued: remove channel and position cursors
+
+The current `DrawAsciiManager` source now compares the record's channel directly
+with the incoming `mode` and uses the typed `CameraVector position` and `scale`
+fields. The separate `channel` local and `positionCursor` induction variable
+are gone. The loop retains a row index and a record reference, while VM
+position/flags remain manager-relative `AnimationVmView` accesses. Sprite UV
+selection dispatches directly from each glyph branch instead of routing all
+branches through a shared `spriteIndex` temporary.
+
+Fresh pinned-C2 trace of the promoted source:
+
+- source SHA-256: `35124f54f20ede3e93fd71a8deb66fe35c6d6b32a03515113cfbd4d6a4886f79`
+- PDB-owned `DrawAsciiManager`: 1,592 bytes; 379 decoded instructions
+- retail: 1,636 bytes; 380 decoded instructions
+- normalized instruction alignment: 274/380 retail instructions (72.11%;
+  SequenceMatcher ratio 72.20%), up from 269/380 on the previous no-cursor
+  candidate and 244/380 on the earlier channel/cursor candidate
+- allocator: manager EBX, row field cursor EDX (record base is EDX-0x11c),
+  incoming mode ECX, VM EBP
+
+The function is now within 44 bytes and one decoded instruction of retail, but
+is not byte-exact. The main remaining compiler-shape differences include the
+row field cursor/base split, camera-transition save/restore, glyph sprite
+selection, and outline/draw tail. Focused exact-unit replay passed
+`ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 21 seconds
+(execution not requested). No full cold replay.

@@ -767,3 +767,22 @@ focused units (`ascii-manager-append-string`, `draw-ascii-overlay`) passed
 again, 2/2 in 24 seconds; execution was not requested. Not exact; no full cold
 replay. Continue with the camera transition and outline/draw tail in this same
 function.
+
+### 2026-12-07 continued: no channel/position cursor
+
+Promoted the `DrawAsciiManager` variant that removes the independent channel
+and position-cursor locals. It compares `record.unknown128` directly against
+`mode`, copies `record.position`, and reads `record.scale` directly. It retains
+the manager-relative `AnimationVmView` accesses and direct sprite-UV dispatch
+per glyph branch.
+
+Fresh pinned-C2: source SHA
+`35124f54f20ede3e93fd71a8deb66fe35c6d6b32a03515113cfbd4d6a4886f79`, function
+1,592 bytes / 379 instructions versus retail 1,636 bytes / 380 instructions;
+274/380 retail instructions aligned (72.11%; SequenceMatcher 72.20%). C2 maps
+manager EBX, mode ECX, VM EBP, and a row field cursor EDX with the record base
+at EDX-0x11c. The function is close in size but still not exact; next focus is
+collapsing that row-field/base split and matching the camera save/restore,
+glyph dispatch, and outline/draw tail. Focused exact-unit replay passed
+`ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 21 seconds;
+execution not requested. No full cold replay.
