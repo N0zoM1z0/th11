@@ -461,3 +461,20 @@ Additional source-level controls were compiled and traced for `DrawAsciiManager`
 **Important validation caveat:** the current live C2 probe reports manager/VM/record as EBX/EBP/EDX, but the completed linked PE's PDB-owned `DrawAsciiManager` contribution was 1493 bytes and its observed prologue used EBP/ESI/EDI for manager/VM/record. The probe currently does not establish that it is observing the final register-allocation pass used in the completed linked image. Treat its `ChoosePhysReg` results as intermediate evidence only until the trace is tied to the final link output. Do not claim exact register recovery from the probe alone.
 
 All rejected source variants remain under `.analysis/th11-c2-trace/`; the tracked source is restored to the committed baseline while the next experiment targets the final-link/probe discrepancy.
+
+
+## DrawAsciiManager: original register evidence and C2 allocation
+
+The original TH11 function at `0x00401670` has a distinct register layout that must be kept separate from the C2 probe's temporary allocations:
+
+- `EBX` holds the `AsciiManagerObject *` parameter.
+- `ESI` is the current `AsciiStringRecord`/byte-record base. The prologue computes it with `lea esi, [ebx + 0x87c]`; the outer loop advances it by `0x130`.
+- `EBP` is a pointer to the embedded text VM (`lea ebp, [ebx + 0x14]`), not a frame pointer. The function uses ESP-relative locals and preserves EBP before using it as a general register.
+- `ECX` carries the mode argument at the record-mode comparison.
+- The character scan pointer is kept in an ESP-relative local, separate from the outer record pointer.
+
+The pinned VC9 C2 trace for the current manager/VM/raw-record-pointer probe establishes `manager -> EBX` and `vm -> EBP`, but chooses the outer record cursor as `EDX`. At its `CHOOSE_ENTRY`, the cursor's allowed candidates include `EDX`, `EBX`, `ESI`, and `EDI`; the observed cost array gives `EDX=0`, `ESI=0`, and `EBX=5900`. C2 therefore takes the first equal-cost candidate (`EDX`). This is a measured tie-break, not evidence that ESI is unavailable.
+
+A separate position-pointer alias can occupy ESI, but that only moves the wrong variable into the target register. Likewise, adding a redundant record-base alias can produce an ESI allocation while leaving the manager in EDX or EBX. Those variants do not match the oracle and are not accepted as source progress.
+
+The `/Oy-` probe is not representative: the original function does not establish an EBP frame. Its EBP use is the embedded VM pointer. Continue with the unit's default `/O2 /Ob1 /Gy /MT /EHsc /GL` profile, and keep the focus on this function until the manager/VM/record/character roles match the oracle without assembly or padding.
