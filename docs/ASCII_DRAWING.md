@@ -559,3 +559,65 @@ its C2 symbol and capture `Spillcosts` in the completed final link. The key
 question is which live ranges are absent from EDX/ESI at `_record$` allocation,
 not whether another pointer qualifier can be guessed into place. Keep the
 1,528-byte do/while candidate as the rollback point while doing that trace.
+
+
+## 2026-12-07: outer-loop checkpoint and final-link-bound C2 trace
+
+The maintained `DrawAsciiManager` source now expresses the outer record traversal
+as an explicit non-empty guard and a `do`/`while` loop. The source-level
+checkpoint is saved in `gpt-web: reconstruct DrawAsciiManager outer loop`, with
+the follow-up mode-loop work saved in `gpt-web: reconstruct DrawAsciiManager
+mode loop`. These are progress checkpoints, not an exactness claim.
+
+The focused final-link lane now has a reusable trace entry point:
+
+```sh
+./scripts/repo-python scripts/trace-ascii-manager-c2.py \
+  --source src/AsciiDrawing.cpp --tag current
+```
+
+The script compiles only the selected primary translation unit, reuses the
+existing `draw-ascii-overlay` support objects, runs the pinned VC9 linker under
+GDB, observes the live `c2.dll` `Color`, `GENSYM`, `ChoosePhysReg`, and register
+cost updates, then allows the link to finish. It validates the final PE/MAP/PDB
+entry and reads the complete `DrawAsciiManager` PDB contribution. It does not
+run a full cold replay. The tag isolates build and trace outputs under
+`build/probe-ltcg/AsciiManagerC2Trace-*` and `.analysis/th11-c2-trace/`.
+
+The current checkpoint's final PDB contribution is 1,528 bytes (367 decoded
+instructions), against the retail 1,636-byte ownership extent (1,612 bytes of
+instruction body). The manager and VM assignments are already recovered:
+`_input$` selects EBX and `_vm$` selects EBP. `_glyph$` selects EAX. The
+remaining high-impact mismatch is `_record$`, which still selects EDX instead
+of retail ESI.
+
+The final-link C2 trace explains that decision directly. At `_record$`
+`ChoosePhysReg`, the allowed integer candidates are EDX, EBX, ESI and EDI; the
+cost table is zero for those candidates at the decision. The integer register
+class visits EDX before ESI, so the equal-cost tie selects EDX. ESI is not
+forbidden. The next source experiment must make EDX unavailable or more costly
+before `_record$` is selected, without changing the manager/VM assignments or
+misrepresenting a different pointer as the record base.
+
+Several controls have been measured and should not be repeated unchanged:
+
+- Removing the saved-record snapshot makes the record pointer call-live, but
+  reverses the required layout: the record moves to EBX and the manager input
+  moves to ECX. Keep the save/restore semantics while changing the candidate
+  set.
+- A nonvolatile row counter, `&manager->strings[0]`, a pointer-to-one-record
+  array, a row-local record reference, a second `recordBase` alias, and a
+  volatile record pointer do not recover ESI.
+- Re-expressing the position copy with `memcpy` or three integer bit copies,
+  and wrapping the copy in an inline `__fastcall` helper, does not recover the
+  target layout. The position-copy register sequence changes, but `_record$`
+  remains in EDX (or a separate alias is assigned elsewhere).
+- Hoisting row metadata and changing `cameraMode` volatility/initialization
+  does not change the `_record$` selection.
+- The first font-style `switch` and the equivalent `if`/`else if` chain both
+  lower to the same subtract/conditional-branch sequence under this VC9 build;
+  source syntax alone is not a reason to change that region.
+
+Keep `DrawAsciiManager` as the active focus. Exactness still requires a complete
+final-linked comparison against retail; neither the current size nor the
+intermediate allocator trace earns exactness credit.
