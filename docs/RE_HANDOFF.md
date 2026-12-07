@@ -467,3 +467,20 @@ full final-link bytes. Keep using the pinned VC9 C2 `Spillcosts` /
 The current working-source candidate uses `const unsigned char * volatile cursor` for the record traversal and a separate `const char * volatile character` for text. The redundant `savedCursor` copy is gone. Fresh C2 final-link evidence: 1504-byte contribution, frame `0x1c`, manager `EBX`, record `ESI`, VM `EBP`, camera mode `EDI`. The mode parameter is still loaded into `EAX` instead of retail `ECX`, and position-word order is not yet exact. Operand reversal, register-local mode copy, volatile mode parameter, and unsigned mode type did not change the `EAX` allocation.
 
 This candidate has been promoted to `src/AsciiDrawing.cpp`; a focused `draw-ascii-overlay` comparison was invoked, but its receipt/verdict has not yet been inspected. Do not call the function exact or move to another function until the focused replay is accepted. Continue C2 register-allocation experiments on this function only. Commit message format remains `gpt-web: ...`.
+
+### 2026-12-07 continued: active DrawAsciiManager baseline corrected
+
+The separate-volatile-cursor checkpoint (1,540 bytes, `0x1c` frame) was not a
+register match: record was stack-homed and mode was EAX. The active source has
+been restored to the row-derived position-cursor candidate, whose focused
+final-link trace gives manager EBX, record ESI, position EDX, and mode ECX
+(1,508-byte contribution). Its only confirmed prologue-level size mismatch is
+the `0x20` frame instead of `0x1c`.
+
+Important: making the position cursor call-dead, even with an inner scope,
+`const`, `register`, or a for-loop, causes C2 to choose position ECX, record
+EDX, mode EAX. The EDX position-pointer live range currently appears necessary
+to obtain the ESI record allocation. Next: replace that pointer with a
+call-dead scalar temp that reserves EDX before `_record$` is allocated, then
+verify stack-slot reuse and the complete function body. The maintained source
+is an intermediate baseline, not exact; no cold replay was run.

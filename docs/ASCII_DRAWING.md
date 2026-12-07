@@ -1047,3 +1047,40 @@ A new source-level shape removes the separate `savedCursor` copy and makes the r
 The filter argument is still loaded into `EAX`, whereas retail uses `ECX`; the position-word temporary order also remains under investigation. Reversing the filter operands, using a register local copy, making the mode parameter volatile, and changing its type to `unsigned int` did not move the argument out of `EAX`. Changing only the text cursor from `unsigned char *` to `char *` reduced the contribution from 1516 to 1504 bytes; changing the record cursor's character signedness did not further change the result.
 
 This candidate was promoted to `src/AsciiDrawing.cpp` and a focused `draw-ascii-overlay` comparison was invoked. Its receipt/verdict still must be inspected; this checkpoint does not claim exactness. Next, resolve the mode/position register order from C2's final-link trace, then inspect the focused comparison and iterate only on `DrawAsciiManager`.
+
+## 2026-12-07: restore the ESI/EDX/ECX allocation baseline
+
+The `gpt-web: use separate volatile record and text cursors` checkpoint was
+replayed with the pinned final-link C2 trace before further edits. It produces
+a 1,540-byte contribution and a `0x1c` frame, but the record cursor is
+stack-homed and the mode argument moves to EAX. This is not the retail register
+allocation, so it is not the active reconstruction baseline.
+
+The maintained source has been returned to the earlier row-position candidate
+that yields the target's four key roles together:
+
+- manager -> EBX
+- record cursor -> ESI
+- row-derived position cursor -> EDX
+- mode argument -> ECX
+
+Its final-link contribution is 1,508 bytes and its frame is `0x20`, four bytes
+larger than retail. The position cursor remains live through the camera and
+glyph path; C2 gives it an EDX register and consequently moves the record
+cursor to ESI. The additional stack home is the remaining visible mismatch.
+
+A critical correction from the latest lifetime controls: the
+`row-position-byte-pre-camera-only` and inner-scope variants do **not** retain
+this allocation. Once positionCursor is made call-dead, C2 puts the position
+base in ECX, the record cursor in EDX, and the mode argument in EAX. The
+volatile-row and register-hint controls show the same trade-off. Register
+float locals and a by-value `CameraVector` copy spill to stack and do not
+recreate the retail EDX/EAX/ECX coordinate-copy sequence.
+
+The active source is therefore deliberately back on the best register-role
+baseline, not the smaller-frame but worse-register volatile-cursor checkpoint.
+No candidate is exact. Next target: replace the long-lived position pointer
+with a call-dead scalar temporary that still occupies EDX at the record
+cursor's `ChoosePhysReg` decision, allowing the `0x20` frame to collapse to
+`0x1c` without moving mode out of ECX. Continue with focused C2 final-link
+traces; no full cold replay.
