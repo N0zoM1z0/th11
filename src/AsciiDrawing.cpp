@@ -142,7 +142,6 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
             lineHeight = 14.0f;
             break;
         }
-        character = reinterpret_cast<const unsigned char *>(record);
         if (cameraMode != static_cast<int>(record->unknown11c))
         {
             const AsciiStringRecord * volatile savedRecord = record;
@@ -154,7 +153,8 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
                 ApplyNormalAsciiCamera();
             record = savedRecord;
         }
-        for (; *character; ++character)
+        for (character = reinterpret_cast<const unsigned char *>(record);
+             *character; ++character)
         {
             unsigned char glyph = *character;
             if (glyph == '\n')

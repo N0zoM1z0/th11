@@ -1235,3 +1235,29 @@ than the retail extent, and the complete body/jump-table comparison must pass.
 Current source SHA-256: `62e12ba056c5530ee0feb13a80cddb66c8f2e0aee7ac4586acaec5c78f4245a9` (checkpoint base HEAD `67f2ffec736a7dfc33153feec599a7e73843e725`).
 Next: align the remaining glyph-mode switch, camera transition, and final
 cleanup/tail instructions against the original; keep this one function active.
+
+
+## 2026-12-07 continued: initialize the glyph cursor after camera selection
+
+The maintained `DrawAsciiManager` now establishes the character cursor in the
+`for` initializer immediately after the per-record camera transition. This
+matches the native control-flow order: the original first reads the record's
+camera mode, performs any camera flush/setup, and only then initializes the
+glyph cursor from the record base. The cursor is no longer live across the
+camera calls. The change is ordinary C++ and does not alter the inline mode
+predicate or row-count loop.
+
+Focused C2 final-link contribution: 1528 bytes; separate
+`AsciiRecordMatchesMode` PDB contributions: 1. The maintained
+source retains the `0x1c` frame and manager `EBX`, record `ESI`, mode `ECX`,
+VM `EBP` roles. Focused `Spillcosts` calls: 11
+(3 class 1, 8 class 0).
+CHOOSE_ENTRY name='_record$' sym=02943e20 priority=273 class=0 live=[38, 39, 11, 14, 47, 48, 54, 55, 56, 26, 68, 85, 86, 87, 91, 92] candidates=[3, 4, 7, 8] costs_before=[0, 0, 0, 0, 0, 0, 0, 0] class_list=778ac3fc class_words=[1, 2, 3, 7, 8, 4, 6, 0, 2385037, 1233978347, 0, 39821] live_details=[(38, 13, 0, 4294966850, 0, 'unassigned', '0x2944ae0'), (39, 4, 12, 56, 0, 'unassigned', '0x2944b40'), (11, 13, 0, 4294967050, 0, 'unassigned', '0x29440c0'), (14, 13, 0, 4294967239, 0, 'unassigned', '0x29441e0'), (47, 4, 14, 216, 0, 'unassigned', '0x294fc18'), (48, 4, 14, 168, 0, 'unassigned', '0x294fc60'), (54, 4, 6, 4294967225, 0, 'unassigned', '0x294fe10'), (55, 13, 0, 4294967284, 0, 'unassigned', 
+CHOOSE n=17 name='_record$' priority=273 class=0 chosen=3 reg=edx live=[38, 39, 11, 14, 47, 48, 54, 55, 56, 26, 68, 85, 86, 87, 91, 92] conflict_symbols=[3, 4, 7, 8] costs=[0, 0, 0, 9400, 0, 0, 0, 0]
+
+The normalized instruction comparison is retained at
+`.analysis/th11-c2-trace/retail-vs-character-cursor-after-camera.txt`
+(summary: `SOURCE_SHA256=62e12ba056c5530ee0feb13a80cddb66c8f2e0aee7ac4586acaec5c78f4245a9 (active source not candidate)`). This is a source-lifetime correction and a focused
+compiler checkpoint, not an exactness claim. Current source SHA-256: `b5eb353cd788ecdc5f6a0a6e6c43e1c9a64a02807ae696bf17a4d486c7bed88c`
+(checkpoint base HEAD `b2b8dcb5644a6b1abdce49ea73768d37dbfbf9ad`). Continue comparing the glyph dispatch and
+outline/draw tail against the native body before moving to another function.

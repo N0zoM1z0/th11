@@ -575,3 +575,14 @@ The detailed compiler trace and normalized instruction alignment report are
 under `.analysis/th11-c2-trace/`. Current source SHA-256: `62e12ba056c5530ee0feb13a80cddb66c8f2e0aee7ac4586acaec5c78f4245a9`.
 Next: close the remaining glyph-switch/camera/tail byte differences and run
 only the affected `draw-ascii-overlay` validation; no full cold replay.
+
+
+### 2026-12-07 continued: glyph cursor lifetime
+
+The maintained source now initializes the glyph cursor after the camera
+transition, matching the retail control-flow order and shortening the cursor
+lifetime across the camera calls. The inline mode predicate and row-count loop
+remain in place. Focused C2 link: 1528 bytes, `0x1c` frame, manager `EBX`,
+record `ESI`, mode `ECX`, VM `EBP`; helper PDB contributions: 1.
+No exactness is claimed. Source SHA-256: `b5eb353cd788ecdc5f6a0a6e6c43e1c9a64a02807ae696bf17a4d486c7bed88c`. Keep `DrawAsciiManager` as
+the sole active target and continue focused final-link/allocator comparison.
