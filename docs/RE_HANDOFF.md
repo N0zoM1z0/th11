@@ -586,3 +586,13 @@ remain in place. Focused C2 link: 1528 bytes, `0x1c` frame, manager `EBX`,
 record `ESI`, mode `ECX`, VM `EBP`; helper PDB contributions: 1.
 No exactness is claimed. Source SHA-256: `b5eb353cd788ecdc5f6a0a6e6c43e1c9a64a02807ae696bf17a4d486c7bed88c`. Keep `DrawAsciiManager` as
 the sole active target and continue focused final-link/allocator comparison.
+
+
+### 2026-12-07 continued: loop-scoped glyph cursor
+
+The maintained source now declares the character pointer in the glyph-loop
+`for` initializer after camera selection. Focused C2 link: 1528 bytes,
+`0x1c` frame, manager `EBX`, record `ESI`, mode `ECX`, VM `EBP`; helper PDB
+contributions: 1. This narrows the cursor lifetime but does not
+claim exactness. Source SHA-256: `5e149e40331a29da5660b5dd0a129dc927fb9e510b6e0be1839734f750ea40f9`. Continue the single-function byte
+comparison; no full cold replay.

@@ -99,7 +99,6 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
     volatile int cameraMode;
     cameraMode = 1;
     const AsciiStringRecord *record = manager->strings;
-    const unsigned char *character;
     int row = 0;
     if (manager->stringCount > 0)
     {
@@ -153,7 +152,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
                 ApplyNormalAsciiCamera();
             record = savedRecord;
         }
-        for (character = reinterpret_cast<const unsigned char *>(record);
+        for (const unsigned char *character = reinterpret_cast<const unsigned char *>(record);
              *character; ++character)
         {
             unsigned char glyph = *character;

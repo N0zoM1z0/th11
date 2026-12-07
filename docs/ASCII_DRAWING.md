@@ -1261,3 +1261,24 @@ The normalized instruction comparison is retained at
 compiler checkpoint, not an exactness claim. Current source SHA-256: `b5eb353cd788ecdc5f6a0a6e6c43e1c9a64a02807ae696bf17a4d486c7bed88c`
 (checkpoint base HEAD `b2b8dcb5644a6b1abdce49ea73768d37dbfbf9ad`). Continue comparing the glyph dispatch and
 outline/draw tail against the native body before moving to another function.
+
+
+## 2026-12-07 continued: glyph cursor scoped to the character loop
+
+The glyph cursor is now declared in the `for` initializer after the camera
+transition rather than as a function-scope local. This matches the retail
+order and narrows the C++ lifetime to the glyph loop. The inline mode
+predicate, row counter, record cursor, and field accesses remain unchanged.
+
+Focused maintained-source C2 contribution: 1528 bytes; separate
+`AsciiRecordMatchesMode` PDB contributions: 1. The `0x1c` frame
+and manager `EBX`, record `ESI`, mode `ECX`, VM `EBP` roles remain intact.
+Focused `Spillcosts`: 11 calls
+(3 class 1, 8 class 0).
+Instruction alignment summary: `PDB_SIZE=1528 HELPERS=1 TARGET_INSTRUCTIONS=28 CANDIDATE_INSTRUCTIONS=367 MATCHED=9 RATIO=0.0245`; detailed report:
+`.analysis/th11-c2-trace/retail-vs-loop-scoped-character.txt`. The contribution
+remains non-exact against the retail 1,636-byte extent; no exactness is claimed.
+Current source SHA-256: `5e149e40331a29da5660b5dd0a129dc927fb9e510b6e0be1839734f750ea40f9` (checkpoint base HEAD `d92aeb4c9a8382d04fc670b529c4ba609c93cb58`).
+Next: use the first unmatched instruction blocks to focus on glyph UV setup,
+outline drawing, and camera restore without changing the recovered register
+roles.
