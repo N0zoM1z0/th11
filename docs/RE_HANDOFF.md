@@ -500,3 +500,14 @@ bytes. The volatile-cursor checkpoint (1,540 bytes, `0x1c` frame, record in a
 stack home, mode EAX) remains in history as a negative control. Next: create a
 call-dead scalar live range that occupies EDX before `_record$` allocation,
 then recover the retail `0x1c` frame without changing the ESI/ECX roles.
+
+### Ghidra cursor-order correction (2026-12-07)
+
+Correct a prior analysis note: the retail text cursor is initialized **after**
+the camera-mode branch. Ghidra's decompilation at `0x00401670` shows the
+record's position/scale reads, then the camera switch, then `text = (byte *)
+record` immediately before the glyph loop. The record is the pointer saved and
+restored across the calls; the text cursor is not a pre-camera live value.
+The active `row-position-byte-after-filter` source follows this order. The
+`pre-camera-only` variant is rejected because its final C2 link loses the
+ESI/EDX/ECX roles. Use the Ghidra control-flow order for all future variants.
