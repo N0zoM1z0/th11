@@ -730,3 +730,40 @@ The early character-cursor source already produces the target `0x1c` frame;
 combine that lifetime with the new position temporary and inspect both the
 C2 mask reductions and final linked instructions. `DrawAsciiManager` remains
 non-exact.
+
+## 2026-12-07 follow-up: non-call-live position induction value
+
+A new focused final-link experiment replaces the long-lived `positionCursor`
+with a position pointer that is re-established from the next record *after*
+the camera/glyph path:
+
+- `position` is used only for the current record's pre-camera filter, vector
+  copy, scale, and font advance setup.
+- The glyph loop after the camera calls reads the record fields directly.
+- The loop tail increments `record` and then assigns `position =
+  record->position` for the next iteration.
+
+This is a substantive lifetime improvement. The final linked function returns
+to the retail `sub esp, 0x1c` frame and keeps the manager base in EBX, while
+retaining a distinct position-base pointer. C2 assigns the position pointer to
+ECX and the record cursor to EDX; the linked filter correspondingly loads the
+mode argument into EAX and compares it against `[ECX+0x28]`. The target instead
+uses ECX for the mode value, ESI for the record cursor, and EDX for field
+loads. Thus the stack/frame problem is solved, but the register assignment is
+not yet exact.
+
+The key difference from the failed persistent-cursor experiment is that the
+old position value dies before the camera calls; the next position is
+recomputed from the already-advanced record afterward. The C2 dump shows a
+real `_position$` live range (priority 258) and a separate `_record$` live
+range (priority 143). `_position$` currently wins ECX; `_record$` then takes
+EDX. This provides a direct next test: vary only the filter expression's
+operand order / parameter value lifetime to see whether C2 can put the mode
+operand in ECX and the position pointer in EDX, which would remove EDX from
+the record candidate set and naturally move the record cursor to ESI.
+
+The candidate has not been promoted to maintained source. It is not exact:
+final-link contribution is 1,492 bytes versus the target 1,484-byte function
+size reported by the target trace, and the loop body/register sequence still
+differs. The focused trace is tied to the pinned C2 hash and final PDB; no
+full cold replay was run.
