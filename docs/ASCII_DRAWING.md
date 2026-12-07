@@ -1436,3 +1436,20 @@ The isolated `draw-ascii-overlay` unit passed 1/1 after promotion (single-unit
 cold replay, 26 seconds; execution not requested). This checks the affected
 build/link context, not byte-exactness of `DrawAsciiManager`. No full cold
 replay was run.
+
+## 2026-12-07 continued: recover the record position as CameraVector
+
+The `AsciiStringRecord` position member is now typed as `CameraVector` rather
+than an unstructured `float[3]`. Its offset (`0x100`), size (`0x0c`), and the
+record size (`0x130`) remain unchanged and are still guarded by the existing
+layout assertions. `DrawAsciiManager` now copies `record->position` directly
+and uses `record->position.x` for the newline reset. `AsciiManagerAppendString`
+retains the same 12-byte copy using `memcpy(&record->position, ...)`.
+
+The focused C2 trace completed successfully. The `DrawAsciiManager` output
+remains 1,528 bytes / 385 instructions with the same register assignment and
+alignment as the direct font-style checkpoint; this type correction did not
+change generated instructions. The two affected exact units passed in
+isolation: `ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in
+23 seconds (execution not requested). This is a semantic/type recovery, not an
+exactness claim or an instruction-alignment gain. No full cold replay.

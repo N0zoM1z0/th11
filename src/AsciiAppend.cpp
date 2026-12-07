@@ -10,7 +10,7 @@ void __stdcall AsciiManagerAppendString(AsciiManagerView *self,
 
     AsciiStringRecord *record = &self->strings[self->stringCount++];
     strcpy(record->text, text);
-    memcpy(record->position, position, sizeof(record->position));
+    memcpy(&record->position, position, sizeof(record->position));
     record->color = self->color;
     record->scale[0] = self->scale[0];
     record->scale[1] = self->scale[1];

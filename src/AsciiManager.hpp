@@ -1,12 +1,14 @@
 #pragma once
 
+#include "Camera.hpp"
+
 // Partial TH11-local layout view. Unknown owners remain opaque storage.
 // 0x004014E0 appends at most 320 records of 0x130 bytes. Its stores identify
 // text[256], position, color, scale, and the lifetime field at +0x12C.
 struct AsciiStringRecord
 {
     char text[256];
-    float position[3];
+    CameraVector position;
     unsigned int color;
     float scale[2];
     unsigned int unknown118;

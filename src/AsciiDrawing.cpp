@@ -110,7 +110,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
     cameraMode = 1;
     const AsciiStringRecord *record = manager->strings;
     const AsciiStringPositionView *positionView =
-        reinterpret_cast<const AsciiStringPositionView *>(manager->strings[0].position);
+        reinterpret_cast<const AsciiStringPositionView *>(&manager->strings[0].position);
     const unsigned char *character;
     if (manager->stringCount > 0)
     {
@@ -119,8 +119,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
         float advance = 7.0f;
         if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
-reinterpret_cast<AnimationVmView &>(manager->textVm).position =
-            *reinterpret_cast<const CameraVector *>(record->position);
+reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position;
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
         float scaleY = positionView->scaleY;
@@ -172,7 +171,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
             if (glyph == '\n')
             {
                 text->position.y += positionView->scaleY * lineHeight;
-                text->position.x = record->position[0];
+                text->position.x = record->position.x;
                 continue;
             }
             if (glyph == ' ')

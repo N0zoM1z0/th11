@@ -670,3 +670,16 @@ function; investigate the view-pointer live range and camera/newline/glyph tail.
 The isolated `draw-ascii-overlay` unit passed 1/1 in a 26-second single-unit
 cold replay (execution not requested). This is build/link validation, not an
 exactness verdict for the manager body. No full cold replay.
+
+### 2026-12-07 continued: typed ASCII record position
+
+`AsciiStringRecord::position` is now `CameraVector` instead of `float[3]`;
+record offset `0x100`, member size `0x0c`, and record size `0x130` are
+unchanged. `DrawAsciiManager` copies `record->position` directly and uses
+`.x` for the newline reset. `AsciiManagerAppendString` copies to
+`&record->position`. The focused C2 trace still reports the same 1,528-byte /
+385-instruction manager body and same register assignment as the direct
+font-style checkpoint; this type correction did not alter codegen. The two
+affected focused units (`ascii-manager-append-string`, `draw-ascii-overlay`)
+passed 2/2 in 23 seconds, execution not requested. This is type/layout
+recovery only, not a byte-exactness claim. No full cold replay.
