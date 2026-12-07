@@ -129,7 +129,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position =
         text->scaleY = scaleY;
         character = reinterpret_cast<const unsigned char *>(record);
         float lineHeight;
-        switch (positionView->fontStyle)
+        switch (record->unknown120)
         {
         case 1:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;

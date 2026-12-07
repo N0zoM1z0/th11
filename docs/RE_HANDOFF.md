@@ -650,3 +650,23 @@ slot tradeoff without padding or assembly, then continue camera/glyph and
 outline/draw-tail comparison. The isolated `draw-ascii-overlay` unit passed
 1/1; this only validates the wrapper/build context, not `DrawAsciiManager`
 exactness. No full cold replay. Keep `DrawAsciiManager` as the sole target.
+
+### 2026-12-07 continued: direct record font-style dispatch
+
+The maintained font-style switch now reads `record->unknown120` rather than
+`positionView->fontStyle`. This changes the generated dispatch load to
+`[esi+0x120]`, matching the retail record-relative access, while preserving
+manager EBX, record ESI, position-view cursor EDX, mode ECX, VM EBP and the
+`0x1c` stack frame. Fresh pinned-C2 trace: source SHA-256
+`a3c7a7b31358602013e70089f6a87f90e26e4e66cd512d060a7dd7d7f5805cab`, 1,528
+bytes, 385 instructions. Normalized alignment: 238/380 retail instructions
+(62.63%; SequenceMatcher 62.22%), up from 235/380 (61.84%; 61.44%).
+
+Camera-mode direct access and direct glyph-advance/newline scale reads were
+traced but not promoted because C2 changed the record/view register assignment
+or reduced alignment. The main coordinate-transfer mismatch remains
+EAX/ECX/EAX versus retail EDX/EAX/ECX. Continue with the same `DrawAsciiManager`
+function; investigate the view-pointer live range and camera/newline/glyph tail.
+The isolated `draw-ascii-overlay` unit passed 1/1 in a 26-second single-unit
+cold replay (execution not requested). This is build/link validation, not an
+exactness verdict for the manager body. No full cold replay.

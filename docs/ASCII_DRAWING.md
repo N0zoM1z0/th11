@@ -1405,3 +1405,34 @@ replay was run.
 The affected `draw-ascii-overlay` exact unit was rebuilt and replayed in
 isolation: 1/1 passed. This validates the linked overlay wrapper/build context;
 it is not a byte-exact verdict for the internal `DrawAsciiManager` body.
+
+## 2026-12-07 continued: use the record base for font-style dispatch
+
+A one-expression source change improved the maintained C2 instruction alignment:
+the first (font-style) switch now reads `record->unknown120` directly instead
+of `positionView->fontStyle`. The glyph-format switch already used the record
+field, so both dispatches now name the same natural record member. C2 emits
+`mov eax, [esi+0x120]` before the font-style comparisons, matching retail's
+record-relative access while retaining the position-view cursor for scale and
+camera fields.
+
+Fresh pinned-C2 trace of the promoted source:
+
+- source SHA-256: `a3c7a7b31358602013e70089f6a87f90e26e4e66cd512d060a7dd7d7f5805cab`
+- PDB-owned `DrawAsciiManager`: 1,528 bytes; 385 decoded instructions
+- stack frame: `0x1c`
+- manager EBX, record ESI, position-view cursor EDX, mode ECX, VM EBP
+- normalized mnemonic/operand alignment: 238/380 retail instructions (62.63%;
+  SequenceMatcher ratio 62.22%), up from 235/380 (61.84%; 61.44% ratio)
+
+This is a small but measured improvement, not exactness. Attempts to switch the
+camera-mode read or glyph advance/newline scale reads to the record base caused
+C2 to swap the record and view registers (or reduced alignment); those variants
+were not promoted. The coordinate transfer remains EAX/ECX/EAX rather than
+retail EDX/EAX/ECX. Continue debugging that live-range conflict and the camera,
+newline, and glyph/draw tail; keep the same function as the sole target.
+
+The isolated `draw-ascii-overlay` unit passed 1/1 after promotion (single-unit
+cold replay, 26 seconds; execution not requested). This checks the affected
+build/link context, not byte-exactness of `DrawAsciiManager`. No full cold
+replay was run.
