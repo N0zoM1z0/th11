@@ -1545,3 +1545,27 @@ now. The affected focused units passed again: `ascii-manager-append-string`
 and `draw-ascii-overlay`, 2/2 in 26 seconds (execution not requested). This is
 not exactness: the function remains 180 bytes shorter than the 1,636-byte
 retail owner. No full cold replay. Continue on `DrawAsciiManager`.
+
+## 2026-12-07 continued: branch-local glyph sprite UV selection
+
+The glyph-format switch no longer funnels all cases through a shared
+` spriteIndex ` value and common UV call. Cases 0 and 1 set the ASCII glyph
+sprite directly; cases 2 and 3 select and set their special-font sprite within
+the corresponding branch. The dot-width adjustment remains local to the
+case-2 dot branch. This is ordinary C++ control flow and preserves the same
+sprite indices and advances while giving C2 a branch layout closer to retail.
+
+Fresh pinned-C2 trace:
+
+- source SHA-256: `1508e4690798eeef9f0882109387c1c3366c5ced69506c7537535d90edd71446`
+- PDB-owned `DrawAsciiManager`: 1,592 bytes; 378 decoded instructions
+- stack frame: `0x1c`
+- normalized alignment: 270/380 retail instructions (71.05%; SequenceMatcher
+  ratio 71.24%), up from 263/380 (69.21%; 71.177%) on the prior checkpoint
+
+The body is now 44 bytes / two decoded instructions shorter than retail, while
+matching seven more instructions than the previous candidate. The focused
+`ascii-manager-append-string` and `draw-ascii-overlay` units passed again,
+2/2 in 24 seconds (execution not requested). This is still not byte-exact.
+No full cold replay. Continue on `DrawAsciiManager`, especially the camera
+transition and outline/draw tail.

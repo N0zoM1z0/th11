@@ -749,3 +749,21 @@ isolation, 2/2 in 26 seconds; execution was not requested. This is not
 function-level exactness; the candidate remains 180 bytes shorter than retail.
 No full cold replay. Continue with the same function, especially camera/glyph
 and outline/draw tail.
+
+### 2026-12-07 continued: branch-local glyph UV dispatch
+
+Promoted branch-local sprite UV selection in the glyph-format switch. Cases 0
+and 1 set the ASCII sprite directly; cases 2 and 3 set their special-font
+sprites in their own branches. The case-2 dot width adjustment remains in the
+dot branch. This removes the shared `spriteIndex`/common-call path and gives
+C2 a branch layout closer to retail without assembly or padding.
+
+Fresh pinned-C2 final-link: 1,592-byte `DrawAsciiManager`, 378 decoded
+instructions, `0x1c` frame. Normalized alignment is 270/380 retail instructions
+(71.05%; SequenceMatcher ratio 71.24%), up from 263/380 (69.21%; 71.177%).
+Source SHA: `1508e4690798eeef9f0882109387c1c3366c5ced69506c7537535d90edd71446`.
+The function is 44 bytes shorter than the 1,636-byte retail owner. The two
+focused units (`ascii-manager-append-string`, `draw-ascii-overlay`) passed
+again, 2/2 in 24 seconds; execution was not requested. Not exact; no full cold
+replay. Continue with the camera transition and outline/draw tail in this same
+function.

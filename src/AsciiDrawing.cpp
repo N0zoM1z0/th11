@@ -163,40 +163,38 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
                 reinterpret_cast<AnimationVmView &>(manager->textVm).position.x += advance;
                 continue;
             }
-            register unsigned int spriteIndex;
             switch (record.unknown120)
             {
             case 0:
-                spriteIndex = static_cast<unsigned int>(glyph) - 0x20;
-                SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[spriteIndex]);
+                SetAsciiGlyphSpriteUvInline(text,
+                    &manager->animation->sprites[static_cast<unsigned int>(glyph) - 0x20]);
                 break;
             case 1:
-                spriteIndex = static_cast<unsigned int>(glyph) + 0x42;
-                SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[spriteIndex]);
+                SetAsciiGlyphSpriteUvInline(text,
+                    &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0x42]);
                 break;
             case 2:
                 advance = static_cast<float>(record.scale[0] * 7.0);
-                if (glyph == '/') spriteIndex = 237;
-                else if (glyph == '+') spriteIndex = 238;
-                else if (glyph == '-') spriteIndex = 239;
-                else if (glyph == '*') spriteIndex = 240;
-                else if (glyph == '%') spriteIndex = 241;
-                else if (glyph == '$') spriteIndex = 260;
+                if (glyph == '/') SetAnimationSpriteUv(vm, &manager->animation->sprites[237]);
+                else if (glyph == '+') SetAnimationSpriteUv(vm, &manager->animation->sprites[238]);
+                else if (glyph == '-') SetAnimationSpriteUv(vm, &manager->animation->sprites[239]);
+                else if (glyph == '*') SetAnimationSpriteUv(vm, &manager->animation->sprites[240]);
+                else if (glyph == '%') SetAnimationSpriteUv(vm, &manager->animation->sprites[241]);
+                else if (glyph == '$') SetAnimationSpriteUv(vm, &manager->animation->sprites[260]);
                 else if (glyph == '.')
                 {
                     SetAnimationSpriteUv(vm, &manager->animation->sprites[242]);
                     advance = static_cast<float>(record.scale[0] * 4.0);
-                    break;
                 }
-                else spriteIndex = static_cast<unsigned int>(glyph) + 0xb3;
-                SetAnimationSpriteUv(vm, &manager->animation->sprites[spriteIndex]);
+                else SetAnimationSpriteUv(vm,
+                    &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xb3]);
                 break;
             case 3:
-                if (glyph == '/') spriteIndex = 253;
-                else if (glyph == '.') spriteIndex = 254;
-                else if (glyph == 's') spriteIndex = 255;
-                else spriteIndex = static_cast<unsigned int>(glyph) + 0xc3;
-                SetAnimationSpriteUv(vm, &manager->animation->sprites[spriteIndex]);
+                if (glyph == '/') SetAnimationSpriteUv(vm, &manager->animation->sprites[253]);
+                else if (glyph == '.') SetAnimationSpriteUv(vm, &manager->animation->sprites[254]);
+                else if (glyph == 's') SetAnimationSpriteUv(vm, &manager->animation->sprites[255]);
+                else SetAnimationSpriteUv(vm,
+                    &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xc3]);
                 break;
             }
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 8;
