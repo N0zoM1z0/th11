@@ -461,3 +461,9 @@ Next: produce the short-lived EDX interference that moves the record to ESI
 without a loop-carried position home or indexed multiply, then compare the
 full final-link bytes. Keep using the pinned VC9 C2 `Spillcosts` /
 `ChoosePhysReg` trace and focused function validation only; no full cold replay.
+
+## 2026-12-07 source checkpoint: separate volatile cursors
+
+The current working-source candidate uses `const unsigned char * volatile cursor` for the record traversal and a separate `const char * volatile character` for text. The redundant `savedCursor` copy is gone. Fresh C2 final-link evidence: 1504-byte contribution, frame `0x1c`, manager `EBX`, record `ESI`, VM `EBP`, camera mode `EDI`. The mode parameter is still loaded into `EAX` instead of retail `ECX`, and position-word order is not yet exact. Operand reversal, register-local mode copy, volatile mode parameter, and unsigned mode type did not change the `EAX` allocation.
+
+This candidate has been promoted to `src/AsciiDrawing.cpp`; a focused `draw-ascii-overlay` comparison was invoked, but its receipt/verdict has not yet been inspected. Do not call the function exact or move to another function until the focused replay is accepted. Continue C2 register-allocation experiments on this function only. Commit message format remains `gpt-web: ...`.

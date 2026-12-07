@@ -1039,3 +1039,11 @@ The next experiment should target that exact allocation/lifetime pair, not add
 more pointer aliases or force a register with inline assembly. All candidates
 remain isolated under `.analysis/th11-c2-trace/`; `src/AsciiDrawing.cpp` is
 unchanged, and no full cold replay was run.
+
+## 2026-12-07: volatile record cursor breakthrough
+
+A new source-level shape removes the separate `savedCursor` copy and makes the record cursor itself a volatile pointer, while keeping the text cursor independent. With the text cursor typed as `const char *`, the pinned VC9 final-link trace produces a 1504-byte contribution and a `0x1c` frame. The manager remains in `EBX`, the record cursor is in `ESI`, the VM pointer is in `EBP`, and camera mode is in `EDI`. This recovers the retail record-register and frame combination without ASM, padding, or a second record-pointer local.
+
+The filter argument is still loaded into `EAX`, whereas retail uses `ECX`; the position-word temporary order also remains under investigation. Reversing the filter operands, using a register local copy, making the mode parameter volatile, and changing its type to `unsigned int` did not move the argument out of `EAX`. Changing only the text cursor from `unsigned char *` to `char *` reduced the contribution from 1516 to 1504 bytes; changing the record cursor's character signedness did not further change the result.
+
+This candidate was promoted to `src/AsciiDrawing.cpp` and a focused `draw-ascii-overlay` comparison was invoked. Its receipt/verdict still must be inspected; this checkpoint does not claim exactness. Next, resolve the mode/position register order from C2's final-link trace, then inspect the focused comparison and iterate only on `DrawAsciiManager`.
