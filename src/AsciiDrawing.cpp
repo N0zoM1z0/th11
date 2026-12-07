@@ -86,8 +86,9 @@ __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
 }
 }
 
-int __stdcall DrawAsciiManager(AsciiManagerObject *manager, int mode)
+int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
 {
+    register AsciiManagerObject *manager = input;
     reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value =
         (reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value & ~0x280000u) | 0x140001;
     volatile int cameraMode;
@@ -110,32 +111,31 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *manager, int mode)
         text->scaleX = position[4];
         text->scaleY = position[5];
         float lineHeight;
-        if (record->unknown120 == 1)
+        switch (record->unknown120)
         {
+        case 1:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             advance *= position[4];
             lineHeight = 9.0f;
-        }
-        else if (record->unknown120 == 2)
-        {
+            break;
+        case 2:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             advance *= position[4];
             lineHeight = 10.0f;
-        }
-        else if (record->unknown120 == 3)
-        {
+            break;
+        case 3:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             advance = static_cast<float>(position[4] * 12.0);
             lineHeight = 16.0f;
-        }
-        else
-        {
+            break;
+        default:
             if (position[4] == 1.0f)
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             else
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 0x80000000u;
             advance = static_cast<float>(static_cast<int>(manager->drawMode)) * position[4];
             lineHeight = 14.0f;
+            break;
         }
         if (cameraMode != static_cast<int>(record->unknown11c))
         {
