@@ -511,3 +511,28 @@ restored across the calls; the text cursor is not a pre-camera live value.
 The active `row-position-byte-after-filter` source follows this order. The
 `pre-camera-only` variant is rejected because its final C2 link loses the
 ESI/EDX/ECX roles. Use the Ghidra control-flow order for all future variants.
+
+### 2026-12-07 continued: DrawAsciiManager C2 lifetime correction
+
+Current maintained source is still unchanged at HEAD
+`d3b984583b8aaec6ae5355e6833e1e242bdc662f` (source SHA-256
+`343f51f774a7b86315c7f9167ce6a3ab1dfdfe14a8cf0365dc6eb3bcb43ecb13`).
+The target is still only `DrawAsciiManager` at `0x00401670`.
+
+Ghidra confirms the native roles: manager `EBX`, record `ESI`, mode `ECX`, VM
+`EBP`; `EDX` is a short-lived transfer register, not a persistent position
+cursor. The maintained row-derived position view takes `EDX` early enough to
+force record into `ESI`, but remains live through the camera/glyph path and
+costs one extra stack home (`0x20` versus retail `0x1c`). Call-dead row-derived
+views move to `ECX`, mode to `EAX`, and record back to `EDX`. Direct scalar
+component copies change the native integer `MOV` transfer sequence to x87
+loads/stores and are rejected. A reference-to-record loop has the right frame
+but the wrong manager/record/base registers.
+
+Next: extend the focused GDB trace to record DrawAsciiManager's own
+`Spillcosts`/conflict inputs and identify a natural, call-dead integer temporary
+that occupies `EDX` before `_record$` allocation. Do not use ASM, padding,
+register-forcing tricks, or promote the experimental sources. Keep the scope on
+this one function and use only focused final-link/replay validation; no full
+cold replay. No candidate is exact and no canonical replay acceptance is
+claimed.

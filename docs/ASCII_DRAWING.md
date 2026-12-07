@@ -1090,3 +1090,55 @@ The remaining target is now narrowly defined: preserve EDX interference at
 The next source experiment must create a short-lived, C2-visible scalar live
 range in EDX; merely shortening the position pointer or replacing it with a
 by-value vector loses the desired register roles. No full cold replay was run.
+
+## 2026-12-07 continued: target-bound C2 lifetime controls
+
+A fresh run against the maintained `src/AsciiDrawing.cpp` at HEAD
+`d3b984583b8aaec6ae5355e6833e1e242bdc662f` records source SHA-256
+`343f51f774a7b86315c7f9167ce6a3ab1dfdfe14a8cf0365dc6eb3bcb43ecb13` and
+pinned VC9 C2 SHA-256
+`215c21b66b7769e65fff3ca6a9af498c5a896695abdf69e2412f3c2cacd73c5b`.
+The maintained source still links a 1,508-byte contribution with a `0x20`
+frame. Its roles are manager `EBX`, record `ESI`, row-derived position view
+`EDX`, and filter argument `ECX`.
+
+The original Ghidra disassembly at `0x00401670` is the authority for the
+register/lifetime comparison: `EBX` is the manager, `ESI` is the record cursor
+initialized from manager+`0x87c`, `ECX` carries the mode at the record filter,
+and `EBP` is the VM base. `EDX` is not a persistent position pointer. It is
+reused for short-lived word transfers during the initial three-component
+position copy. The record cursor is saved/restored around the camera calls;
+the character cursor has its own stack home and is established for the glyph
+loop after the camera transition.
+
+Additional isolated C2 controls sharpen the allocator/lifetime distinction:
+
+- A row-derived position pointer used only before the camera transition is
+  assigned `ECX`; mode moves to `EAX`, record moves to `EDX`, and the frame
+  remains `0x20`. Moving its initialization before the filter and introducing
+  a `register int` mode copy do not change that allocation.
+- A pointer derived directly from `record->position` is likewise assigned
+  `ECX` while record takes `EDX`. A short-lived camera-mode scalar does not
+  reserve `EDX` for the record/position path.
+- Replacing the persistent position cursor with three direct scalar component
+  assignments changes the first coordinate transfer to x87 `FLD`/`FSTP`
+  instructions, leaves record in `EDX`, and reduces the frame to `0x18`. This
+  is not the retail integer `MOV` sequence and is rejected.
+- A row-indexed scale view in the glyph loop is hoisted into a loop-carried
+  `ESI` pointer and stored in a stack home. Making the row volatile removes
+  that hoisted pointer but leaves record in `EDX`; it does not recover the
+  retail roles.
+- A reference-to-record loop shape links at 1,484 bytes with a `0x1c` frame,
+  but changes the manager to `ECX`, retains record in `EDX`, and introduces a
+  different base pointer in `EBX`. It is a negative control, not a candidate.
+
+The important allocator conclusion is that the persistent row-derived view
+wins `EDX` early enough to force `_record$` into `ESI`; when that view is
+call-dead, C2 gives `EDX` back to `_record$`. A plain scalar copy currently
+fails to become the required early global-register candidate and also changes
+the coordinate-copy instruction class. The next experiment must trace the
+actual `Spillcosts`/conflict inputs for the DrawAsciiManager symbols and find a
+natural short-lived integer temporary that is selected before `_record$`,
+without turning the position view into a loop-carried pointer. No experimental
+source was promoted, no canonical replay acceptance is claimed, and no full
+cold replay was run.
