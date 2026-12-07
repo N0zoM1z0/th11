@@ -40,9 +40,14 @@ commands. Native product closure and runtime/portability work are separate.
   MAP and PDB, and ties the allocator trace to the final PDB contribution.
   It uses the pinned VC9 C2 backend and captures one `Color` pass for this
   function. See [ASCII drawing notes](ASCII_DRAWING.md#2026-12-07-final-link-c2-trace-and-outer-loop-reconstruction).
-- Next: test a volatile Record pointer without a separate saved-record alias;
-  compare C2 candidates/spill costs and the final linked disassembly. Keep
-  experiments focused on this function and do not run a full cold replay.
+- Rejected follow-ups: volatile Record pointer forced stack reloads (1,556
+  bytes); non-const pointee and `register` hint did not change allocation;
+  hoisting `savedRecord` split the cursor into ECX/EDX (1,476 bytes). The
+  1,528-byte do/while candidate remains the rollback point.
+- Next: attribute each `REG_COST` node to its C2 symbol and capture
+  `Spillcosts` in the completed final link. Explain the EDX/ESI tie from live
+  ranges before changing source again. Keep experiments focused on this
+  function and do not run a full cold replay.
 - Commit format for this work: `gpt-web: ...`.
 
 ## Previous frontier: `ExecuteAnimationVm` (`44B4B0`)

@@ -532,3 +532,30 @@ without a separate saved-record alias. Measure its C2 candidates, spill costs,
 and final PDB code before deciding whether to keep it. Continue with this
 single function until its complete native extent and code generation are
 exact; do not run a repository-wide cold replay.
+
+## 2026-12-07 follow-up: record-pointer allocation experiments
+
+The 1,528-byte do/while candidate remains the active baseline. Additional
+controlled variants were linked and then reverted:
+
+- Making the record pointer itself volatile removed it from the global
+  `ChoosePhysReg` candidate set and forced repeated stack reloads; the final
+  PDB contribution grew to 1,556 bytes. This is not the native ESI live range.
+- Removing `const` from the record pointee did not change the generated code:
+  the final contribution remained 1,528 bytes and the record cursor remained
+  EDX.
+- Adding the `register` storage-class hint to the record pointer did not
+  change the saved-record-hoist candidate. The compiler ignored the hint for
+  this allocation decision.
+- Hoisting `savedRecord` outside the camera-change branch created two split
+  record symbols, allocated to ECX and EDX; it did not select ESI. That variant
+  was reverted.
+- Volatile/non-volatile `cameraMode` initialization forms did not remove the
+  early EBP temporary. The target's delayed EBP save therefore still requires
+  a source-lifetime explanation, not another spelling of the initializer.
+
+The next compiler investigation should attribute each `REG_COST` node back to
+its C2 symbol and capture `Spillcosts` in the completed final link. The key
+question is which live ranges are absent from EDX/ESI at `_record$` allocation,
+not whether another pointer qualifier can be guessed into place. Keep the
+1,528-byte do/while candidate as the rollback point while doing that trace.
