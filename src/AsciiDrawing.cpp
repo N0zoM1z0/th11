@@ -93,47 +93,46 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
         (reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value & ~0x280000u) | 0x140001;
     volatile int cameraMode;
     cameraMode = 1;
-    register const unsigned char *positionCursor =
-        reinterpret_cast<const unsigned char *>(manager->strings[0].position);
     const AsciiStringRecord *record = manager->strings;
-    for (volatile int row = 0; row < manager->stringCount;
-         ++row, ++record, positionCursor += sizeof(AsciiStringRecord))
+    volatile int row = 0;
+    if (manager->stringCount > 0)
     {
-        const float *position = reinterpret_cast<const float *>(positionCursor);
+        do
+        {
         float advance = 7.0f;
         if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
         reinterpret_cast<AnimationVmView &>(manager->textVm).position =
-            *reinterpret_cast<const CameraVector *>(positionCursor);
+            *reinterpret_cast<const CameraVector *>(record->position);
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
         text->flags |= 8;
-        text->scaleX = position[4];
-        text->scaleY = position[5];
+        text->scaleX = record->scale[0];
+        text->scaleY = record->scale[1];
         float lineHeight;
         switch (record->unknown120)
         {
         case 1:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance *= position[4];
+            advance *= record->scale[0];
             lineHeight = 9.0f;
             break;
         case 2:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance *= position[4];
+            advance *= record->scale[0];
             lineHeight = 10.0f;
             break;
         case 3:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance = static_cast<float>(position[4] * 12.0);
+            advance = static_cast<float>(record->scale[0] * 12.0);
             lineHeight = 16.0f;
             break;
         default:
-            if (position[4] == 1.0f)
+            if (record->scale[0] == 1.0f)
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             else
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 0x80000000u;
-            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * position[4];
+            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * record->scale[0];
             lineHeight = 14.0f;
             break;
         }
@@ -155,8 +154,8 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
             unsigned char glyph = *character;
             if (glyph == '\n')
             {
-                text->position.y += position[5] * lineHeight;
-                text->position.x = position[0];
+                text->position.y += record->scale[1] * lineHeight;
+                text->position.x = record->position[0];
                 continue;
             }
             if (glyph == ' ')
@@ -176,7 +175,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
                 SetAsciiGlyphSpriteUvInline(text, &manager->animation->sprites[spriteIndex]);
                 break;
             case 2:
-                advance = static_cast<float>(position[4] * 7.0);
+                advance = static_cast<float>(record->scale[0] * 7.0);
                 if (glyph == '/') spriteIndex = 237;
                 else if (glyph == '+') spriteIndex = 238;
                 else if (glyph == '-') spriteIndex = 239;
@@ -186,7 +185,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
                 else if (glyph == '.')
                 {
                     SetAnimationSpriteUv(vm, &manager->animation->sprites[242]);
-                    advance = static_cast<float>(position[4] * 4.0);
+                    advance = static_cast<float>(record->scale[0] * 4.0);
                     break;
                 }
                 else spriteIndex = static_cast<unsigned int>(glyph) + 0xb3;
@@ -217,6 +216,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
             DrawAsciiGlyph(vm);
             text->position.x += advance;
         }
+        } while ((++row, ++record, row < manager->stringCount));
     }
     if (cameraMode)
     {

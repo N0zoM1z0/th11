@@ -21,7 +21,31 @@ replay the changed unit and exact consumers of changed inputs, not the full
 cohort. [ARTIFACTS](ARTIFACTS.md) lists the private state and archive restore
 commands. Native product closure and runtime/portability work are separate.
 
-## Open worktree: `ExecuteAnimationVm` (`44B4B0`)
+## Open worktree: `DrawAsciiManager` (`401670`)
+
+- This is the sole active function target. Do not switch to another function
+  until its complete native ownership extent and generated code are exact.
+- Native owner: `0x00401670`, 1,636 bytes (1,612 instruction bytes plus the
+  switch-table tail). Native roles: Manager EBX, Record ESI, VM base EBP.
+- Best current working-source SHA-256:
+  `6cdb88e37ec9bb6917b6a05805c9c7d6dfb318c0c3e058f9b7e1074d11933219`.
+  Its final linked PDB contribution is 1,528 bytes; it remains non-exact.
+- The positive-count guard plus `do/while` now matches the native outer-loop
+  entry and bottom increments. Removing the register animation alias avoids
+  disturbing the native Manager-based lookup. The remaining primary mismatch
+  is Record EDX versus native ESI; C2 reports EDX/ESI tied at zero cost and
+  chooses EDX by class order. The candidate also uses EBP early for
+  `cameraMode`, unlike the native stack-home initialization.
+- The final-link C2 harness continues through LINK completion, validates PE,
+  MAP and PDB, and ties the allocator trace to the final PDB contribution.
+  It uses the pinned VC9 C2 backend and captures one `Color` pass for this
+  function. See [ASCII drawing notes](ASCII_DRAWING.md#2026-12-07-final-link-c2-trace-and-outer-loop-reconstruction).
+- Next: test a volatile Record pointer without a separate saved-record alias;
+  compare C2 candidates/spill costs and the final linked disassembly. Keep
+  experiments focused on this function and do not run a full cold replay.
+- Commit format for this work: `gpt-web: ...`.
+
+## Previous frontier: `ExecuteAnimationVm` (`44B4B0`)
 
 - `b3be260` is the committed zero-vector checkpoint: all 415 fields decoded;
   all 27 affected exact units passed in 24 contexts.

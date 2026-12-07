@@ -458,9 +458,9 @@ Additional source-level controls were compiled and traced for `DrawAsciiManager`
 - A color-field pointer alias is restricted to ESI/EDI; it cannot occupy EDX ahead of the record base. A register character cursor likewise does not become the required EDX occupant.
 - A non-LTCG `/O2` COFF control produced a 1532-byte `DrawAsciiManager` with manager/VM/record in EBP/ESI/EDI. That is substantially unlike retail and is not a viable replacement for the LTCG lane.
 
-**Important validation caveat:** the current live C2 probe reports manager/VM/record as EBX/EBP/EDX, but the completed linked PE's PDB-owned `DrawAsciiManager` contribution was 1493 bytes and its observed prologue used EBP/ESI/EDI for manager/VM/record. The probe currently does not establish that it is observing the final register-allocation pass used in the completed linked image. Treat its `ChoosePhysReg` results as intermediate evidence only until the trace is tied to the final link output. Do not claim exact register recovery from the probe alone.
+**Historical validation caveat (superseded 2026-12-07):** the earlier one-shot probe stopped after the first `Color` return, so it did not establish equivalence with a completed link. Its 1,493-byte PDB observation and EBP/ESI/EDI prologue belonged to that earlier candidate and must not be mixed with the current source. The 2026-12-07 final-link harness below continues through LINK exit, validates the PE/MAP/PDB, and ties the C2 allocation trace to the final PDB contribution.
 
-All rejected source variants remain under `.analysis/th11-c2-trace/`; the tracked source is restored to the committed baseline while the next experiment targets the final-link/probe discrepancy.
+The earlier source snapshots and traces remain under `.analysis/th11-c2-trace/`. The active source is now a new, measured `DrawAsciiManager` candidate; see the 2026-12-07 section below.
 
 
 ## DrawAsciiManager: original register evidence and C2 allocation
@@ -478,3 +478,57 @@ The pinned VC9 C2 trace for the current manager/VM/raw-record-pointer probe esta
 A separate position-pointer alias can occupy ESI, but that only moves the wrong variable into the target register. Likewise, adding a redundant record-base alias can produce an ESI allocation while leaving the manager in EDX or EBX. Those variants do not match the oracle and are not accepted as source progress.
 
 The `/Oy-` probe is not representative: the original function does not establish an EBP frame. Its EBP use is the embedded VM pointer. Continue with the unit's default `/O2 /Ob1 /Gy /MT /EHsc /GL` profile, and keep the focus on this function until the manager/VM/record/character roles match the oracle without assembly or padding.
+
+## 2026-12-07: final-link C2 trace and outer-loop reconstruction
+
+The active target remains `DrawAsciiManager` at `0x00401670`. Its native
+ownership extent is 1,636 bytes (1,612 bytes of instructions plus the local
+switch-table tail). The native register roles are manager EBX, record cursor
+ESI, and VM base EBP. The native outer loop checks `stringCount <= 0` before
+entering, then increments the row and record cursor at the bottom of the loop.
+
+The final-link trace harness now continues past every `DrawAsciiManager`
+`Color` return and allows LINK to exit normally. It removes stale PE/MAP/PDB
+outputs before each run, validates the resulting entry, and reads the final
+PDB-owned `DrawAsciiManager` contribution. This closes the earlier gap where
+a debugger trace could be mistaken for evidence about a completed linked
+image. The pinned C2 backend hash is
+`215c21b66b7769e65fff3ca6a9af498c5a896695abdf69e2412f3c2cacd73c5b`.
+
+The best current source checkpoint has SHA-256
+`6cdb88e37ec9bb6917b6a05805c9c7d6dfb318c0c3e058f9b7e1074d11933219`.
+Its final linked PDB contribution is 1,528 bytes (362 decoded instructions),
+versus the 1,636-byte native owner. The C2 trace captured one `Color` pass and
+the final PE, MAP, and PDB all validated. This is a useful candidate, not an
+exactness claim.
+
+The outer-loop rewrite from a pre-tested `for` into a positive-count guard
+and `do/while` now matches the native entry guard and bottom-of-loop row and
+record increments. Removing the inner-loop `register AnimationDocumentView *`
+alias keeps the source access expressed through `manager->animation` rather
+than a separate local register alias; the final instruction sequence still
+requires exact comparison. The resulting candidate is
+1,528 bytes. Its remaining major allocation mismatch is `_record$`: C2 gives
+it candidates EDX/EBX/ESI/EDI, with EDX and ESI tied at zero cost and EBX at
+9,400, then selects EDX by class order. The native record cursor is ESI.
+The candidate also materializes `cameraMode` through EBP before the count
+guard, while the native code stores it directly to its stack home and delays
+saving EBP until the VM base is needed.
+
+Controlled negative results retained for comparison:
+
+- Replacing the `CameraVector` aggregate copy with three scalar float
+  assignments emitted `FLD/FSTP`, unlike the native integer-register copy;
+  that edit was reverted.
+- Hoisting the volatile saved-record pointer outside the camera-change branch
+  split the record live range into ECX and EDX and produced a 1,476-byte
+  contribution; it did not reproduce native ESI allocation and was reverted.
+- Adding `register` to the record pointer was byte-identical to the
+  saved-record-hoist variant. Changing `cameraMode` between volatile and
+  non-volatile initialization forms did not remove the early EBP use.
+
+Next, test a volatile record-pointer local (pointer volatile, pointee const)
+without a separate saved-record alias. Measure its C2 candidates, spill costs,
+and final PDB code before deciding whether to keep it. Continue with this
+single function until its complete native extent and code generation are
+exact; do not run a repository-wide cold replay.
