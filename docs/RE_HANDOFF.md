@@ -727,3 +727,25 @@ alignment gain, not exactness: 192 bytes remain between the 1,444-byte
 candidate and 1,636-byte retail owner. No full cold replay. Continue on the same
 function, especially the position-cursor/mode register conflict and camera,
 glyph, outline, and draw tail.
+
+### 2026-12-07 continued: manager-relative VM position and flags
+
+Promoted direct `AnimationVmView` lvalue accesses for VM position and flags
+inside `DrawAsciiManager`, retaining the text view for scale, UV, sprite,
+width/height, and color. The compiler now emits manager-relative position
+stores at `+0x3f0/+0x3f4` and flag updates at `+0x418`, matching retail's base
+register and offsets.
+
+Fresh pinned-C2 final-link: 1,456-byte function, 359 decoded instructions,
+`0x1c` frame; 263/380 retail instructions matched (69.21%; SequenceMatcher
+ratio 71.177%), up from 246/380 (64.74%; 67.305%). Manager EBX, position cursor
+ECX, channel ESI, record style-field cursor EDX, VM EBP. Source SHA:
+`684e1af81b0ae447470d12b27f07eb2d0ce003dc85a3ae325a4bacb5d76b3e01`.
+
+The color-base experiment was not promoted: moving color to the manager-relative
+`AnimationVmView` access changed C2 register allocation and fell to 163/380
+matches. `ascii-manager-append-string` and `draw-ascii-overlay` passed in
+isolation, 2/2 in 26 seconds; execution was not requested. This is not
+function-level exactness; the candidate remains 180 bytes shorter than retail.
+No full cold replay. Continue with the same function, especially camera/glyph
+and outline/draw tail.

@@ -1517,3 +1517,31 @@ again in isolation: `ascii-manager-append-string` and `draw-ascii-overlay`,
 192 bytes shorter than retail. No full cold replay. Continue on
 `DrawAsciiManager`, focusing on the remaining cursor/mode register conflict and
 camera/glyph tail.
+
+## 2026-12-07 continued: use manager-relative VM position and flags
+
+The glyph loop now accesses VM position and flags through the owning
+`manager->textVm` object instead of routing those accesses through the
+`AsciiDrawingVmView *text` alias. The two views describe the same storage, but
+C2's generated addressing differs materially: position updates now use the
+manager-relative `+0x3f0/+0x3f4` locations and flag updates use `+0x418`, matching
+retail's base register and offsets. The text view remains for scale, UV, sprite,
+width/height, and color fields where it continues to produce better codegen.
+
+Fresh pinned-C2 trace:
+
+- source SHA-256: `684e1af81b0ae447470d12b27f07eb2d0ce003dc85a3ae325a4bacb5d76b3e01`
+- PDB-owned `DrawAsciiManager`: 1,456 bytes; 359 decoded instructions
+- stack frame: `0x1c`
+- normalized alignment: 263/380 retail instructions (69.21%; SequenceMatcher
+  ratio 71.177%), up from 246/380 (64.74%; 67.305%) on the previous checkpoint
+- allocation: manager EBX, position cursor ECX, channel ESI, record style-field
+  cursor EDX, VM EBP
+
+A separate experiment changed color accesses to the `AnimationVmView` base as
+well. That caused C2 to reassign the manager base to EBP and sharply reduced
+alignment to 163/380; it was rejected. Keep the text-view color accesses for
+now. The affected focused units passed again: `ascii-manager-append-string`
+and `draw-ascii-overlay`, 2/2 in 26 seconds (execution not requested). This is
+not exactness: the function remains 180 bytes shorter than the 1,636-byte
+retail owner. No full cold replay. Continue on `DrawAsciiManager`.
