@@ -558,3 +558,20 @@ integer transfer without retaining a loop-carried scale pointer.
 Current source SHA-256: `7484a84130b82487d87d1216145cdea74a83b6273685ab0577716fe89a86676b`. Do not move to another function until
 `DrawAsciiManager` is exact. Continue with focused final-link/compiler traces
 and affected-unit validation only; no full cold replay has been run.
+
+
+### 2026-12-07 continued: inline predicate / row-loop checkpoint
+
+The maintained `DrawAsciiManager` now uses a plain `inline` mode predicate
+with `(mode, record)` parameter order. VC9 LTCG inlines it, restoring the
+`0x1c` frame and manager `EBX`, record `ESI`, mode `ECX`, VM `EBP` register
+roles while retaining the natural row-count `do/while` loop. The linked
+contribution is 1532 bytes versus the retail 1,636-byte extent; exactness is
+not claimed. The separate helper contribution count in the PDB is 1.
+
+Focused C2 `Spillcosts` captured 11 calls
+(3 class 1, 8 class 0).
+The detailed compiler trace and normalized instruction alignment report are
+under `.analysis/th11-c2-trace/`. Current source SHA-256: `62e12ba056c5530ee0feb13a80cddb66c8f2e0aee7ac4586acaec5c78f4245a9`.
+Next: close the remaining glyph-switch/camera/tail byte differences and run
+only the affected `draw-ascii-overlay` validation; no full cold replay.

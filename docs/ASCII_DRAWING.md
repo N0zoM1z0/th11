@@ -1200,3 +1200,38 @@ position words from the ESI record base and uses EDX only for short-lived
 transfers. The focused trace is compiler evidence, not an accepted canonical
 replay receipt. Continue on `DrawAsciiManager` only; no full cold replay was
 run.
+
+
+## 2026-12-07 continued: inline mode predicate restores the retail row loop
+
+The maintained source now uses a small ordinary C++ inline predicate:
+`inline bool AsciiRecordMatchesMode(int mode, const AsciiStringRecord *record)`.
+The helper is called with the mode first and record second, then inlined by
+the pinned VC9 LTCG link; the final PDB contains 1 separate
+`AsciiRecordMatchesMode` function contribution(s). The body itself remains a
+plain row-count `do/while` with `++row`, `++record`, and the native record
+stride. No assembly, padding, or binary patching is used.
+
+The focused maintained-source C2 link reports a 1532-byte
+`DrawAsciiManager` contribution (retail extent 1,636 bytes, including its
+24-byte jump-table extent). The prologue retains the retail `0x1c` frame and
+manager `EBX`, record `ESI`, filter mode `ECX`, and VM `EBP` roles. The inline
+predicate is a compiler-visible C++ boundary, not an out-of-line call.
+
+The matching focused `Spillcosts` run recorded 11 calls
+(3 class-1 and 8 class-0).
+The record allocation evidence is:
+
+- `CHOOSE_ENTRY`: CHOOSE_ENTRY name='_record$' sym=02943e20 priority=255 class=0 live=[38, 39, 11, 14, 47, 48, 54, 55, 56, 26, 68, 86, 87, 88, 92, 93] candidates=[3, 4, 7, 8] costs_before=[0, 0, 0, 0, 0, 0, 0, 0] class_list=778ac3fc class_words=[1, 2, 3, 7, 8, 4, 6, 0, 2385037, 1233978347, 0, 39821] live_details=[(38, 13, 0, 4294966848, 0, 'unassigned', '0x2944ae0'), (39, 4, 11, 44, 0, 'unassigned', '0x2944b40'), (11, 13, 0, 4294967048, 0, 'unassigned', '0x29440c0'), (14, 13, 0, 4294967241, 0, 'unassigned', '0x29441e0'), (47, 4, 14, 216, 0, 'unassigned', '0x294fc30'), (48, 4, 14, 168, 0, 'unassigned', '0x294fc78'), (54, 4, 6, 4294967223, 0, 'unassigned', '0x294fe28'), (55, 13, 0, 4294967284, 0, 'unassigned', 
+- `CHOOSE`: CHOOSE n=17 name='_record$' priority=255 class=0 chosen=3 reg=edx live=[38, 39, 11, 14, 47, 48, 54, 55, 56, 26, 68, 86, 87, 88, 92, 93] conflict_symbols=[3, 4, 7, 8] costs=[0, 0, 0, 9800, 0, 0, 0, 0]
+- manager/input `CHOOSE`: CHOOSE n=22 name='_input$' priority=165 class=0 chosen=4 reg=ebx live=[33, 34, 38, 39, 11, 14, 51, 52, 54, 55, 56, 68, 87] conflict_symbols=[4] costs=[0, 0, 0, 400, 0, 4294967295, 0, 0]
+
+Instruction alignment summary: `TARGET_INSTRUCTIONS=28 CANDIDATE_INSTRUCTIONS=370 MATCHED_KEYS=9 RATIO=0.0243`. Full focused comparison is
+retained at `.analysis/th11-c2-trace/retail-vs-plain-inline-row-loop.txt`;
+C2 allocation trace is retained at
+`.analysis/th11-c2-trace/ascii-manager-plain-inline-row-loop-spill-regcost.jsonl`.
+This is still not declared exact: the linked contribution remains shorter
+than the retail extent, and the complete body/jump-table comparison must pass.
+Current source SHA-256: `62e12ba056c5530ee0feb13a80cddb66c8f2e0aee7ac4586acaec5c78f4245a9` (checkpoint base HEAD `67f2ffec736a7dfc33153feec599a7e73843e725`).
+Next: align the remaining glyph-mode switch, camera transition, and final
+cleanup/tail instructions against the original; keep this one function active.
