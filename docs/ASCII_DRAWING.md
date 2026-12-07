@@ -810,3 +810,53 @@ the same final-link `Spillcosts` trace; do not treat this intermediate ESI
 assignment as exactness. All experiments remain isolated under
 `.analysis/th11-c2-trace/`; the maintained source is not replaced by a worse
 candidate.
+
+## 2026-12-07 follow-up: record/position split and the remaining frame slot
+
+The strongest natural-C++ allocator result so far comes from deriving the
+per-row position view from `manager->strings[row].position` while keeping
+`record` as the incrementing record cursor, and keeping the position view live
+through the camera/glyph path. With a normal row counter, the final-link C2
+trace assigns:
+
+- manager (`input`) -> EBX
+- record cursor -> ESI
+- position view -> EDX
+- mode argument -> ECX
+
+This is the first candidate in this exploration to recover all four desired
+register roles together. `register` on the position pointer preserves this
+assignment. `__restrict` also preserves it and reduces the linked function's
+size to 1,484 bytes, but it does not fix the stack frame: the prologue still
+allocates `0x20` bytes rather than the retail `0x1c`.
+
+The final disassembly explains the remaining four bytes. C2 materializes the
+position view in EDX and stores it in a stack slot (`[esp+0x20]`) so it survives
+the camera-switch calls. The record cursor is separately saved/restored around
+those calls. The retail code instead saves only the record cursor; it does not
+carry a second position pointer through the call boundary. A short-lived
+position expression that dies before the camera calls returns the frame to
+`0x1c`, but C2 folds it into the record base and assigns the record cursor to
+EDX, moving the mode argument out of the desired role. Thus the remaining
+problem is specifically a C2 live-range split / stack-slot reuse problem,
+not a lack of a source shape that can produce ESI/EDX/ECX.
+
+Further controls were negative but informative:
+
+- Marking only the function parameter `register` does not change the chosen
+  registers.
+- A local register/volatile copy of the mode does not promote it ahead of the
+  position view; C2 continues to load it into EAX when ECX is occupied.
+- Removing the row counter in favor of an end pointer makes the end pointer
+  occupy ECX, so the mode moves to EAX. That loop shape is not a solution.
+- Recomputing the same position expression after the camera calls is hoisted
+  or merged by C2 unless the two paths become distinct; forcing volatile
+  reads instead changes the register assignment and/or increases the frame.
+
+The best candidate remains experimental only. No maintained source was
+replaced. Next focus: retain the position view in EDX for the pre-camera field
+copy, but split/recompute its value at the camera branch so no position value
+is live across the calls; preserve the record cursor in ESI and leave ECX
+available for the mode load. Continue to use the pinned final-link `Spillcosts`
+trace and inspect the exact `ChoosePhysReg` candidate/cost set for each
+variant. No full cold replay was run.
