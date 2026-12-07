@@ -596,3 +596,12 @@ The maintained source now declares the character pointer in the glyph-loop
 contributions: 1. This narrows the cursor lifetime but does not
 claim exactness. Source SHA-256: `5e149e40331a29da5660b5dd0a129dc927fb9e510b6e0be1839734f750ea40f9`. Continue the single-function byte
 comparison; no full cold replay.
+
+
+### 2026-12-07 continued: glyph-loop variant matrix
+
+A focused normalized instruction comparison selected `active-loop-scoped-for`
+from function-scope `for`, loop-scoped `for`, and prechecked `do/while` cursor
+forms. Current PDB contribution: 1528 bytes; inline helper contributions:
+1; focused Spillcosts calls: 11. This remains a
+non-exact `DrawAsciiManager` checkpoint. Source SHA-256: `5e149e40331a29da5660b5dd0a129dc927fb9e510b6e0be1839734f750ea40f9`.

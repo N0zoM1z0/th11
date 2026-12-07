@@ -1282,3 +1282,22 @@ Current source SHA-256: `5e149e40331a29da5660b5dd0a129dc927fb9e510b6e0be1839734f
 Next: use the first unmatched instruction blocks to focus on glyph UV setup,
 outline drawing, and camera restore without changing the recovered register
 roles.
+
+
+## 2026-12-07 continued: choose glyph-loop form by normalized instruction alignment
+
+Three semantically equivalent glyph-cursor forms were linked and compared
+against the retail `DrawAsciiManager` instruction stream: function-scope
+`for`, loop-scoped `for`, and prechecked `do/while`. The retained source is
+`active-loop-scoped-for` because it ranked highest in the
+normalized mnemonic/operand alignment matrix. Its matrix result: active-loop-scoped-for: PDB 1528 bytes, matched 9/367 normalized instructions, ratio 0.0245.
+The full matrix is `.analysis/th11-c2-trace/character-loop-variant-matrix.json`.
+
+The maintained final-link contribution is 1528 bytes; separate
+`AsciiRecordMatchesMode` PDB contributions: 1. The prologue is
+`00401130: sub      esp, 0x1c | 00401133: push     ebx | 00401134: mov      ebx, dword ptr [esp + 0x24] | 00401138: mov      eax, dword ptr [ebx + 0x418] | 0040113E: and      eax, 0xffd7ffff | 00401143: or       eax, 0x140001 | 00401148: cmp      dword ptr [ebx + 0x1847c], 0 | 0040114F: push     esi | 00401150: lea      edx, [ebx + 0x87c] | 00401156: mov      dword ptr [ebx + 0x418], eax | 0040115C: push     edi | 0040115D: mov      dword ptr [esp + 0x18], 1 | 00401165: mov      dword ptr [esp + 0x10], edx | 00401169: mov      dword ptr [esp + 0x20], 0 | 00401171: jle      0x4016c0 | 00401177: fld      qword ptr [0x406110] | 0040117D: push     ebp | 0040117E: mov      ecx, dword ptr [esp + 0x34]`. Focused `Spillcosts`: 11 calls
+(3 class 1, 8 class 0).
+This selection is only a compiler/code-shape improvement; the function is
+still non-exact against retail extent 1,636 bytes. Source SHA-256: `5e149e40331a29da5660b5dd0a129dc927fb9e510b6e0be1839734f750ea40f9`.
+Next: work from the remaining unmatched instruction blocks, especially the
+glyph mode dispatch and camera/draw tail. Do not move to another function.
