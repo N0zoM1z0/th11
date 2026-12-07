@@ -118,7 +118,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
         if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
 reinterpret_cast<AnimationVmView &>(manager->textVm).position =
-            *reinterpret_cast<const CameraVector *>(positionCursor);
+            *reinterpret_cast<const CameraVector *>(record->position);
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
         text->flags |= 8;

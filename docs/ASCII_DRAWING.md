@@ -1180,3 +1180,23 @@ acceptance is claimed; only the focused C2 final-link/allocator trace was run.
 Next: replace the persistent scale-view cursor with a naturally generated
 short-lived transfer while preserving the proven EBX/ESI/ECX/EBP assignments,
 then compare the complete instruction stream against `0x00401670`.
+
+## 2026-12-07 continued: restore the typed position source and relink
+
+The previous `AsciiStringScaleView` checkpoint retained one stale
+`positionCursor` expression after removing that local. The maintained function
+now sources its three-component camera position from `record->position`, which
+is the actual `AsciiStringRecord` field at `+0x100`; this restores a valid,
+natural C++ expression and avoids reintroducing a second cursor.
+
+A fresh focused final-link trace against `src/AsciiDrawing.cpp` (source SHA-256
+`61763e8832a17885aa88003f7b15bc343e585091f372cc8a83336491c638a208`) completed
+with the pinned C2 backend. The PDB-owned contribution is 1,516 bytes and the
+prologue frame is `0x1c`. The allocator assigns manager EBX, record ESI, the
+scale/style view EDX, mode ECX, and VM EBP. This restores the native manager,
+record, mode, and VM roles and the native frame size, but it is not exact: the
+scale/style view remains a separate EDX pointer, while retail obtains the
+position words from the ESI record base and uses EDX only for short-lived
+transfers. The focused trace is compiler evidence, not an accepted canonical
+replay receipt. Continue on `DrawAsciiManager` only; no full cold replay was
+run.
