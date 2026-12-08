@@ -1641,11 +1641,49 @@ Fresh pinned-C2 trace of the promoted source:
 The non-volatile `cameraMode` is the key delta from the preceding 286/380
 pointer/view candidate. It improves matching by nine retail instructions and
 restores the camera-mode value to a register without losing the ESI record
-pointer. The remaining 38-instruction excess includes twelve calls to
-`SetAnimationSpriteUv` where retail has inline UV setup, plus camera/row setup
-and outline/draw tail differences. This is not yet exact and the larger
-function size is an explicit remaining issue.
+pointer. This remains a useful high-alignment alternative, but its 38-instruction
+excess and 24 total call instructions are structurally farther from retail.
+A later direct disassembly of retail's `0x401e40` helper corrected the earlier
+hypothesis: its body is instruction-identical to the `SetAnimationSpriteUv`
+body produced by the current LTCG build. The mismatch was duplicated call sites,
+not a different or inlined UV operation.
 
 Focused exact-unit replay passed `ascii-manager-append-string` and
 `draw-ascii-overlay`, 2/2 in 25 seconds (execution not requested). No full cold
 replay.
+
+
+## 2026-12-08: coalesce special-font UV binding
+
+Promoted a natural C++ sprite-selection form for font styles 2 and 3. The dot
+special case binds sprite 242 and applies its narrower advance immediately;
+other special glyphs select an `AnimationSpriteView *` in the switch and share
+one `SetAnimationSpriteUv(vm, sprite)` call after the switch. Styles 0 and 1
+retain their inline ASCII UV assignments. The source has no assembly, padding,
+or forced register assignments.
+
+The retail helper at `0x00401e40` was disassembled directly from
+`resources/th11.exe`. Its instruction body matches the C2-linked
+`SetAnimationSpriteUv` helper at `0x00401bc0`: it stores the selected sprite
+pointer and copies the four UV coordinates. This resolves the helper semantic
+question; the important shape is the two glyph-binding call sites (dot and
+shared special-font path), rather than twelve branch-local calls.
+
+Fresh pinned-C2 trace of the promoted source:
+
+- source SHA-256: `663163e5798986b0360559e6b3e9e7ccaa442e909cc0a2d189b3f6f3bfa7a3cf`
+- PDB-owned `DrawAsciiManager`: 1,620 bytes; 393 decoded instructions
+- retail: 1,636 bytes; 380 decoded instructions
+- normalized alignment: 257/380 retail instructions (67.63%; SequenceMatcher
+  ratio 66.4942%)
+- total call instructions: 14, matching retail's 14
+- stack frame: `0x1c`
+- allocator: manager EBX, record ESI, incoming mode ECX, scale view EDX,
+  VM EBP, camera mode EDI, glyph cursor EAX
+
+This candidate trades the previous 295/380 instruction-alignment score for a
+much closer function size and call count. It is not exact: 13 extra decoded
+instructions remain, and the row-loop progression, camera/scale setup, and
+glyph branch layout still differ. Focused exact-unit replay passed
+`ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 22 seconds
+(execution not requested). No full cold replay.

@@ -824,3 +824,32 @@ Outstanding exactness work: reduce the 38 excess instructions (notably twelve
 camera-transition setup plus outline/draw tail. Focused replay passed
 `ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 25 seconds;
 execution not requested. No full cold replay.
+
+
+### 2026-12-08 continued: shared special-font UV binding
+
+Promoted a natural C++ form that selects a special-font sprite in the
+font-style switch and shares a single `SetAnimationSpriteUv(vm, sprite)` call
+for the non-dot style-2/style-3 path. The style-2 dot keeps its separate sprite
+242 call and 4-pixel advance. Styles 0 and 1 keep their inline ASCII UV writes.
+
+Direct retail disassembly resolved the helper question: retail address
+`0x00401e40` has the same instruction body as the C2-linked
+`SetAnimationSpriteUv` at `0x00401bc0` (selected-sprite store plus four UV-corner
+copies). The old hypothesis that retail inlined this operation was wrong; the
+mismatch came from duplicated branch-local call sites.
+
+Promoted source SHA:
+`663163e5798986b0360559e6b3e9e7ccaa442e909cc0a2d189b3f6f3bfa7a3cf`.
+Fresh C2: 1,620 bytes / 393 instructions versus retail 1,636 / 380; 257/380
+retail instructions aligned (67.63%; SequenceMatcher 66.4942%). The function
+has 14 call instructions, same as retail, with frame `0x1c`. Register map is
+manager EBX, record ESI, mode ECX, scale view EDX, VM EBP, camera mode EDI, and
+glyph cursor EAX. This is closer in function size and call count than the
+previous 1,712-byte / 418-instruction / 24-call candidate, though its raw
+instruction-alignment count is lower (257 versus 295). It is not exact; 13
+extra instructions and row/camera/glyph control-flow differences remain.
+
+Focused replay passed `ascii-manager-append-string` and `draw-ascii-overlay`,
+2/2 in 22 seconds; execution not requested. No full cold replay. Continue
+focusing on `DrawAsciiManager`.
