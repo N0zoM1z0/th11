@@ -870,3 +870,24 @@ is record base EDX versus retail ESI.
 Focused replay passed `ascii-manager-append-string` and `draw-ascii-overlay`,
 2/2 in 22 seconds; execution not requested. No full cold replay. Continue on
 `DrawAsciiManager` only.
+
+### 2026-12-08 continued: allocator evidence for the Record ESI mismatch
+
+A fresh C2 trace of the adapted `7155fcd` candidate establishes the exact
+allocator reason for the retail Record register: `_scaleView$` has priority
+152 and is assigned EDX before `_record$` (priority 69), forcing Record to ESI.
+`_character$` then receives ECX. The trace records 10 `Spillcosts` calls and
+200 priority updates. This is a measured allocator result, not an inference
+from assembly appearance.
+
+The current row-counter source has no competing independent scale-view live
+range; `_record$` priority is 296 and C2 chooses EDX from zero-cost candidates.
+A row-indexed scale-view pointer did not help: C2 materialized it through a
+stack slot, kept Record in EDX, and expanded the frame to `0x20`. Cached scale
+scalars made the frame `0x30` and the function 1,652 bytes, still with Record
+in EDX. These candidates remain ignored experiments, not promoted source.
+
+Keep focus on `DrawAsciiManager`. The next attempt must model a natural
+loop-carried value that wins EDX early but does not remain a scale-view pointer
+through glyph drawing. Do not mark the function exact until the focused replay
+receipt accepts its codegen.

@@ -1715,3 +1715,40 @@ register mismatch is the record base (retail ESI, current C2 EDX); row/camera
 setup and glyph dispatch still need exacting. Focused replay passed
 `ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 22 seconds
 (execution not requested). No full cold replay.
+
+## 2026-12-08 continued: C2 record/scale pointer priority experiment
+
+Recompiled the historical `7155fcd` source shape with the current TH11 VC9 C2
+trace harness, then compared it against the current row-counter checkpoint and
+several direct-field variants. This isolates the Record register choice to the
+allocator's real live-range/priority ordering rather than a `register` keyword
+or declaration-order effect.
+
+The decisive C2 trace from the adapted `7155fcd` candidate reports:
+
+- `_scaleView$`: priority 152; candidates EDX/ESI/EDI; `ChoosePhysReg` selects
+  EDX
+- `_record$`: priority 69; EDX is already occupied, so `ChoosePhysReg` selects
+  ESI
+- `_character$`: priority 52; selects ECX
+- allocator pass: 10 `Spillcosts` calls and 200 priority updates
+
+By contrast, the current row-counter checkpoint (`5bb63a0`) has no independent
+scale-view global competing with Record. `_record$` has priority 296, all three
+candidate costs are zero, and C2 selects EDX. A row-indexed scale-view pointer
+also failed to reproduce the allocator shape: the pointer was materialized via
+a stack slot, Record remained EDX, and the function grew to 1,708 bytes with a
+`0x20` frame. Extending that experiment with cached scale scalars grew the
+function to 1,652 bytes and a `0x30` frame, still with Record in EDX.
+
+The `7155fcd` result proves that an independent loop-carried value can force the
+required ESI Record allocation. It is not itself an exact solution: its
+scale-view pointer remains live through the glyph path, unlike the retail
+instruction stream, which reloads position/scale fields from the ESI Record and
+uses EDX for short-lived values. Do not promote this candidate as-is.
+
+Next experiment: retain the useful independent loop-carried C++ value that
+wins EDX during Record allocation, but make the row's scale values available
+as ordinary scalar temporaries so the EDX pointer can be reused for the retail
+position/scale transfer sequence. Continue to compare allocator decisions and
+the complete linked function; function size alone is not an acceptance test.
