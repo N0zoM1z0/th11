@@ -90,69 +90,89 @@ __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
 }
 }
 
+struct AsciiStringScaleView
+{
+    float scaleX;
+    float scaleY;
+    unsigned int unknown118;
+    unsigned int cameraMode;
+    unsigned int fontStyle;
+    unsigned int unknown124;
+    unsigned int filterMode;
+};
+
+typedef char AsciiStringScaleViewSize[(sizeof(AsciiStringScaleView) == 0x1c) ? 1 : -1];
+
 int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
 {
     register AsciiManagerObject *manager = input;
     reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value =
         (reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value & ~0x280000u) | 0x140001;
-    int cameraMode = 1;
-    for (int row = 0; row < manager->stringCount; ++row)
+    int cameraMode;
+    cameraMode = 1;
+    register const AsciiStringRecord *record = manager->strings;
+    const AsciiStringScaleView *scaleView;
+    register const unsigned char *character;
+    if (manager->stringCount > 0)
     {
-        register const AsciiStringRecord &record = manager->strings[row];
+        do
+        {
         float advance = 7.0f;
-        if (record.unknown128 != static_cast<unsigned int>(mode))
+        scaleView = reinterpret_cast<const AsciiStringScaleView *>(record->scale);
+        if (record->unknown128 != static_cast<unsigned int>(mode))
             continue;
-        reinterpret_cast<AnimationVmView &>(manager->textVm).position = record.position;
+reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position;
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
-        float scaleY = record.scale[1];
-        text->scaleX = record.scale[0];
         reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 8;
-        text->scaleY = scaleY;
-        const unsigned char *character = reinterpret_cast<const unsigned char *>(&record);
+        text->scaleX = scaleView->scaleX;
+        text->scaleY = scaleView->scaleY;
         float lineHeight;
-        switch (record.unknown120)
+        switch (scaleView->fontStyle)
         {
         case 1:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance *= record.scale[0];
+            advance *= scaleView->scaleX;
             lineHeight = 9.0f;
             break;
         case 2:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance *= record.scale[0];
+            advance *= scaleView->scaleX;
             lineHeight = 10.0f;
             break;
         case 3:
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            advance = static_cast<float>(record.scale[0] * 12.0);
+            advance = static_cast<float>(scaleView->scaleX * 12.0);
             lineHeight = 16.0f;
             break;
         default:
-            if (record.scale[0] == 1.0f)
+            if (scaleView->scaleX == 1.0f)
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             else
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 0x80000000u;
-            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * record.scale[0];
+            advance = static_cast<float>(static_cast<int>(manager->drawMode)) * scaleView->scaleX;
             lineHeight = 14.0f;
             break;
         }
-        if (cameraMode != static_cast<int>(record.unknown11c))
+        character = reinterpret_cast<const unsigned char *>(record);
+        if (cameraMode != static_cast<int>(scaleView->cameraMode))
         {
-            cameraMode = record.unknown11c;
+            const AsciiStringRecord * volatile savedRecord = record;
+            cameraMode = scaleView->cameraMode;
             FlushRenderBatch(g_RenderBatch);
             if (cameraMode)
                 ApplyAlternateAsciiCamera();
             else
                 ApplyNormalAsciiCamera();
+            record = savedRecord;
         }
         for (; *character; ++character)
         {
             unsigned char glyph = *character;
             if (glyph == '\n')
             {
-                reinterpret_cast<AnimationVmView &>(manager->textVm).position.y += record.scale[1] * lineHeight;
-                reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = record.position.x;
+                reinterpret_cast<AnimationVmView &>(manager->textVm).position.y += scaleView->scaleY * lineHeight;
+                reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = record->position.x;
                 continue;
             }
             if (glyph == ' ')
@@ -160,7 +180,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
                 reinterpret_cast<AnimationVmView &>(manager->textVm).position.x += advance;
                 continue;
             }
-            switch (record.unknown120)
+            switch (record->unknown120)
             {
             case 0:
                 SetAsciiGlyphSpriteUvInline(text,
@@ -171,7 +191,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
                     &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0x42]);
                 break;
             case 2:
-                advance = static_cast<float>(record.scale[0] * 7.0);
+                advance = static_cast<float>(scaleView->scaleX * 7.0);
                 if (glyph == '/') SetAnimationSpriteUv(vm, &manager->animation->sprites[237]);
                 else if (glyph == '+') SetAnimationSpriteUv(vm, &manager->animation->sprites[238]);
                 else if (glyph == '-') SetAnimationSpriteUv(vm, &manager->animation->sprites[239]);
@@ -181,7 +201,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
                 else if (glyph == '.')
                 {
                     SetAnimationSpriteUv(vm, &manager->animation->sprites[242]);
-                    advance = static_cast<float>(record.scale[0] * 4.0);
+                    advance = static_cast<float>(scaleView->scaleX * 4.0);
                 }
                 else SetAnimationSpriteUv(vm,
                     &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xb3]);
@@ -197,20 +217,21 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
             reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 8;
             text->width = text->sprite->width;
             text->height = text->sprite->height;
-            if (record.unknown124)
+            if (record->unknown124)
             {
-                text->color.value = record.color & 0xff000000;
+                text->color.value = record->color & 0xff000000;
                 reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.x + 2.0);
-                text->color.bytes.alpha = static_cast<unsigned char>(record.color >> 25);
+                text->color.bytes.alpha = static_cast<unsigned char>(record->color >> 25);
                 reinterpret_cast<AnimationVmView &>(manager->textVm).position.y = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.y + 2.0);
                 DrawAsciiGlyph(vm);
                 reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.x - 2.0);
                 reinterpret_cast<AnimationVmView &>(manager->textVm).position.y = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.y - 2.0);
             }
-            text->color.value = record.color;
+            text->color.value = record->color;
             DrawAsciiGlyph(vm);
             reinterpret_cast<AnimationVmView &>(manager->textVm).position.x += advance;
         }
+        } while (++record != manager->strings + manager->stringCount);
     }
     if (cameraMode)
     {
@@ -219,6 +240,7 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
     }
     return 1;
 }
+
 
 int __stdcall DrawAsciiOverlay(AsciiManagerObject *self)
 {

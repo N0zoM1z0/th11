@@ -800,3 +800,27 @@ Focused exact-unit replay passed `ascii-manager-append-string` and
 `draw-ascii-overlay`, 2/2 in 22 seconds; execution not requested. No full cold
 replay. Continue on the same function, especially the row-field/base split and
 outline/draw tail.
+
+### 2026-12-08: record/scale-view register lifetime recovery
+
+Promoted a `DrawAsciiManager` source variant using a record pointer plus a
+0x1c-byte `AsciiStringScaleView` over the record's scale/camera/font fields.
+`cameraMode` is an ordinary `int`; the volatile saved record pointer spans the
+camera transition calls. This source-level shape is natural C++ and yields the
+best observed C2 match so far.
+
+Pinned-C2 source SHA:
+`bb3047718106dd65d892eecd54e8ef5db7afdc1da22e663fab305addf46f1eff`.
+The PDB-owned function is 1,712 bytes / 418 instructions versus retail
+1,636 bytes / 380 instructions. Alignment is 295/380 retail instructions
+(77.63%; SequenceMatcher ratio 73.935%), up from 278/380. C2 assignments are
+manager EBX, record ESI, mode ECX, scale view EDX, VM EBP, camera mode EDI,
+and character EAX. The `volatile` camera-mode variant regressed to 286/380;
+removing the saved record pointer lost the ESI record base. Keep the ordinary
+`int` and saved-pointer lifetime together.
+
+Outstanding exactness work: reduce the 38 excess instructions (notably twelve
+`SetAnimationSpriteUv` calls versus retail inline UV setup), and match row and
+camera-transition setup plus outline/draw tail. Focused replay passed
+`ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 25 seconds;
+execution not requested. No full cold replay.

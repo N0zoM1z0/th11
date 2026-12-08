@@ -1618,3 +1618,34 @@ Fresh pinned-C2 trace of the complete current source:
 Focused exact-unit replay passed `ascii-manager-append-string` and
 `draw-ascii-overlay`, 2/2 in 22 seconds (execution not requested). This remains
 compiler-shape progress, not function-level exactness. No full cold replay.
+
+## 2026-12-08: recover record and scale-view register lifetimes
+
+The current `DrawAsciiManager` now walks `AsciiStringRecord` with a pointer and
+uses a typed `AsciiStringScaleView` for the contiguous scale/camera/font fields.
+The view is exactly 0x1c bytes. `cameraMode` is an ordinary local `int` (not
+volatile); a volatile saved record pointer preserves the record base across the
+camera transition calls. This is a natural C++ representation of the record
+layout and the observed lifetime boundaries, not register or assembly forcing.
+
+Fresh pinned-C2 trace of the promoted source:
+
+- source SHA-256: `bb3047718106dd65d892eecd54e8ef5db7afdc1da22e663fab305addf46f1eff`
+- PDB-owned `DrawAsciiManager`: 1,712 bytes; 418 decoded instructions
+- retail: 1,636 bytes; 380 decoded instructions
+- normalized instruction alignment: 295/380 retail instructions (77.63%;
+  SequenceMatcher ratio 73.935%), up from 278/380 on the previous best
+- allocator map: manager EBX, record ESI, incoming mode ECX, scale view EDX,
+  VM EBP, camera mode EDI, glyph cursor EAX
+
+The non-volatile `cameraMode` is the key delta from the preceding 286/380
+pointer/view candidate. It improves matching by nine retail instructions and
+restores the camera-mode value to a register without losing the ESI record
+pointer. The remaining 38-instruction excess includes twelve calls to
+`SetAnimationSpriteUv` where retail has inline UV setup, plus camera/row setup
+and outline/draw tail differences. This is not yet exact and the larger
+function size is an explicit remaining issue.
+
+Focused exact-unit replay passed `ascii-manager-append-string` and
+`draw-ascii-overlay`, 2/2 in 25 seconds (execution not requested). No full cold
+replay.
