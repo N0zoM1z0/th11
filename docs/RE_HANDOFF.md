@@ -853,3 +853,20 @@ extra instructions and row/camera/glyph control-flow differences remain.
 Focused replay passed `ascii-manager-append-string` and `draw-ascii-overlay`,
 2/2 in 22 seconds; execution not requested. No full cold replay. Continue
 focusing on `DrawAsciiManager`.
+
+
+### 2026-12-08 continued: row-counter iteration
+
+Promoted an array traversal with an explicit `row` counter and a record pointer
+that advances once per row. This matches retail's counter-controlled loop more
+closely than comparing against a computed end pointer. The current source SHA
+is `de479aca84f5391385a152d7b95e3d6767cd3823f801e025f611802778164635`. Fresh C2: 1,616 bytes / 373 instructions versus retail
+1,636 / 380; 274/380 instructions aligned
+(72.11%; SequenceMatcher 72.7756%); 14 total calls,
+matching retail. The frame is `0x1c`; manager EBX, record base EDX, VM EBP,
+camera mode EDI, row counter on stack. The remaining key allocator mismatch
+is record base EDX versus retail ESI.
+
+Focused replay passed `ascii-manager-append-string` and `draw-ascii-overlay`,
+2/2 in 22 seconds; execution not requested. No full cold replay. Continue on
+`DrawAsciiManager` only.

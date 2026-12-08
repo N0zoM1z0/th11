@@ -1687,3 +1687,31 @@ instructions remain, and the row-loop progression, camera/scale setup, and
 glyph branch layout still differ. Focused exact-unit replay passed
 `ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 22 seconds
 (execution not requested). No full cold replay.
+
+
+## 2026-12-08: restore row-counter iteration
+
+Promoted a source-level array traversal that keeps an explicit `row` counter
+and increments the current `AsciiStringRecord *` once per iteration. This
+replaces the prior pointer-end comparison and avoids a saved-record temporary
+around camera transitions. The C2 optimizer folds the scale view back into
+record-relative field loads, and coalesces the special-font UV setter into the
+same two glyph-path calls observed in retail. No assembly or padding is used.
+
+Fresh pinned-C2 trace of the promoted source:
+
+- source SHA-256: `de479aca84f5391385a152d7b95e3d6767cd3823f801e025f611802778164635`
+- PDB-owned `DrawAsciiManager`: 1,616 bytes; 373 decoded instructions
+- retail: 1,636 bytes; 380 decoded instructions
+- normalized alignment: 274/380 retail instructions
+  (72.11%; SequenceMatcher ratio 72.7756%)
+- total call instructions: 14, matching retail's 14
+- stack frame: `0x1c`; manager EBX, current record base EDX, VM EBP,
+  camera mode EDI, row counter on stack
+
+This improves the previous 257/380 checkpoint to 274/380 and
+reduces the function from 393 to 373 instructions. The remaining
+register mismatch is the record base (retail ESI, current C2 EDX); row/camera
+setup and glyph dispatch still need exacting. Focused replay passed
+`ascii-manager-append-string` and `draw-ascii-overlay`, 2/2 in 22 seconds
+(execution not requested). No full cold replay.
