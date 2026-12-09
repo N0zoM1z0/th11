@@ -607,6 +607,33 @@ interval error 1102). VC9 still threads the three identical tests into one
 branch here, while native keeps all three compares; the cause is open.
 
 
+## 2026-12-09: shared record-speed paths
+
+The `0x195`, `0x1a6` and `0x1a7` record-speed setters now use the existing
+function-scope `record` and `secondIndex` locals to express the native shared
+paths. `0x195` supplies the common `Real(1)`/second-index-2 path; `0x1a6`
+selects `Real(5)`/6 or `Real(3)`/4 and reuses the `Real(1)` path for its low
+branch; `0x1a7` selects `Real(9)`/10 or `Real(7)`/8 and branches back into the
+`0x1a6` paths for lower ranges. All branches converge on one second-value
+reader. This is ordinary C++ control flow using the real record pointer and
+argument index, not an assembly shim or padding.
+
+In the 40-support-TU split-adapter diagnostic build, this changes the
+`ReadSecondaryFloatArgument` call count from 110 to 107, matching native 107.
+The complete dispatcher has 3,966 instructions, 465 direct plus two indirect
+calls, a `0x310` frame, and 15,472 code bytes plus the 776-byte dispatch table
+(16,248 PDB contribution). Native code is 15,780 bytes, so this diagnostic is
+still 308 bytes short and is not accepted as exact. The canonical selected
+wide-context unit was also rebuilt and remains non-exact; its current receipt
+and measurement are under `build/match-linked/ExecuteSecondaryActorInstructionFrontier/`
+and `.analysis/gpt-web-host-canonical-frontier-metrics-20261209.txt`.
+
+The remaining diagnostic call deltas are `ReadSecondaryHostIntegerValue`
+15 versus native 11 (the two spawn-tail joins) and
+`ReadSecondaryIntArgument` 82 versus native 83 (case `0x1b4`). The speed-tail
+reconstruction is retained; continue with those call sites and the remaining
+stack-home differences.
+
 ## 2026-12-09: opcode lifetime, entry allocation and selected wide replay
 
 The active source keeps the dispatch value as a `short signedOpcode` while

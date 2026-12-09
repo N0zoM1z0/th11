@@ -15,47 +15,45 @@ is not byte-exact credit.
   separate 11-byte manager adapter is already strict-exact; the dispatcher is
   not.
 - Target SHA-256 and VC9 RTM 21022 were reverified on 2026-12-09. The selected
-  wide-context cold build `execute-secondary-actor-instruction-frontier` now
-  emits a 16,192-byte PDB contribution (15,416 code bytes plus the same
-  776-byte table), 3,958 instructions, 464 direct plus two indirect calls,
-  and frame `0x310`. The native has 15,780 code bytes, 4,003 instructions,
-  465 direct plus two indirect calls, and frame `0x310`. The complete-owner
-  comparator rejects this build because its PDB contribution is 364 bytes
-  short; this is not exactness credit.
-- Controlled same-context baseline from the parent source measured 16,172 PDB
-  bytes / 15,396 code bytes / 3,955 instructions / 464 direct plus two
-  indirect calls / frame `0x310`. The current source improves that to
-  16,192 / 15,416 / 3,958 with the same call count and frame. The entry now
-  keeps EBX=self, ESI=owner, EDI=instruction, EAX=zero-extended opcode, and
-  ECX=signed dispatch index. Raw opcode is spilled at `ESP+0x18`, matching the
-  native stack home. The candidate still spills the instruction at
-  `ESP+0x34` instead of native `ESP+0x20`, and does not yet reproduce the
-  native self home at `ESP+0x1c`.
-- The source change is natural C++: `short signedOpcode` is used for the
-  dispatch switch, and 18 case-selection expressions now reread
-  `instruction->opcode` instead of extending the raw local's lifetime. The
-  three `0x1af`/`0x1b0`/`0x1b1` tests retain the local opcode. In the separate
-  40-support-TU diagnostic link with the 11-byte adapter isolated as normal
-  COFF, this yields 16,400 PDB bytes / 15,624 code bytes / 3,979
-  instructions / 469 direct plus two indirect calls / frame `0x310`. That
-  diagnostic context is useful for source experiments, not a canonical replay
+  wide-context unit `execute-secondary-actor-instruction-frontier` was cold
+  rebuilt after the source changes. Its complete-owner comparator still
+  rejects the dispatcher; the current receipt and measurements are retained
+  under `build/match-linked/ExecuteSecondaryActorInstructionFrontier/` and
+  `.analysis/gpt-web-host-canonical-frontier-metrics-20261209.txt`. No exactness
+  credit is claimed.
+- The best controlled 40-support-TU diagnostic build (with the 11-byte
+  adapter isolated as normal COFF) now produces a 16,248-byte PDB contribution
+  (15,472 code bytes plus the 776-byte table), 3,966 instructions, 465 direct
+  plus two indirect calls, and frame `0x310`. Native has 15,780 code bytes,
+  4,003 instructions, 465 direct plus two indirect calls, and frame `0x310`.
+  This candidate is still 308 code bytes short and is not a canonical replay
   receipt.
-- Spawn-tail sharing is still open. Native `0x101` jumps into the `0x100`
-  tail, and native `0x105` jumps backward into the `0x104` mirrored tail. In
-  the current non-shared diagnostic source,
-  `ReadSecondaryHostIntegerValue` is called 15 times versus native 11, and
-  `CreateSecondaryHostActor` four times versus native three; the excess calls
-  are in the `0x101`/`0x105` tails. The explicit shared-label probe lays the
-  tails after the later cases, loses four integer-reader calls and one actor
-  creation call, and was rejected. Do not promote it.
-- The canonical wide-context build preserves the 11-byte manager adapter
-  tail jump. A narrower diagnostic with both methods in one `/GL` TU once
-  produced a different adapter/calling convention; that result is
-  context-specific and is not the current canonical baseline.
-- Next: keep this dispatcher as the sole target; reproduce the two backward
-  spawn-tail joins, then align the remaining instruction/self stack homes and
-  call sites. Compare only this function and directly affected dependencies;
-  never use ASM, byte literals or padding.
+- The source keeps `short signedOpcode` for dispatch and rereads
+  `instruction->opcode` in 18 case-selection expressions. This gives the
+  native entry register roles (EBX=self, ESI=owner, EDI=instruction, EAX=raw
+  opcode, ECX=signed dispatch index) and places the raw opcode spill at
+  `ESP+0x18`, matching native. The instruction spill remains at `ESP+0x34`
+  instead of native `ESP+0x20`; the native self home at `ESP+0x1c` is still
+  absent.
+- A second natural C++ control-flow reconstruction now shares the
+  `0x195`/`0x1a6`/`0x1a7` record-speed paths through the function-scope
+  `record` and `secondIndex` locals. It matches the native
+  `ReadSecondaryFloatArgument` count exactly (107), and the total direct-call
+  count is also 465. The corresponding source labels are
+  `secondary_host_speed_one`, `secondary_host_speed_five`,
+  `secondary_host_speed_three` and `secondary_host_speed_tail`. The selected
+  wide-context replay remains non-exact.
+- Remaining call-site discrepancies in the diagnostic context:
+  `ReadSecondaryHostIntegerValue` is 15 versus native 11, from the unshared
+  `0x100`/`0x101` and `0x104`/`0x105` spawn tails;
+  `ReadSecondaryIntArgument` is 82 versus native 83, with the remaining
+  discrepancy assigned to `0x1b4`. The spawn-tail labels tested so far move the
+  shared code after the later case and are not promoted.
+- Next: recover the two backward spawn-tail joins and the remaining `0x1b4`
+  integer-read site, then align the instruction/self stack homes and the
+  remaining case bodies. Keep this dispatcher as the sole target; compare only
+  this function and directly affected dependencies. Never use ASM, byte
+  literals or padding.
 - Commit format for this work: `gpt-web: ...`.
 
 ## Resume
