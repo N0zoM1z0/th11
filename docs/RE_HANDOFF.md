@@ -998,3 +998,16 @@ that, and volatile/exported ABI experiments were rejected. Remaining
 argument-reader gaps are `ReadSecondaryHostIntegerValue` 10/11 and
 `ReadSecondaryFloatArgument` 106/107; `ReadSecondaryIntArgument` is 83/83.
 Continue only on `SecondaryActorStateView::ExecuteInstruction`.
+
+### 2026-12-09 speed-tail continuation
+
+The `0x195`/`0x1A6`/`0x1A7` shared speed-tail labels now sit immediately after
+`0x195`, matching the native backward-join layout. This moves the candidate's
+two `0x195` reader calls into the corresponding owner region, but the second
+`0x1B3` `ReadSecondaryFloatArgument` call is still merged with the shared tail.
+Volatile C++ variants restore the 107th reader call but expand the frame to
+`0x940`-`0x948`; they are not acceptable. Narrow `secondIndex` and alternate
+ordinary local/evaluation-order forms did not restore the call. Latest
+selected-wide owner: 16,232 bytes (15,456 code + 776 dispatch table), 3,958
+instructions, 464 calls, frame `0x310`; readers float 106/107, host integer
+10/11, direct integer 83/83. Continue on the same dispatcher only.

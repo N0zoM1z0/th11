@@ -855,3 +855,24 @@ natural non-exported C++ implementation and continue with the dispatcher as
 the sole focus. `ApplyPerspectiveCamera` and `D3DXVec3Project` still resolve
 through the selected unit's external anchors; their call relocations are not
 claimed exact.
+
+## 2026-12-09: speed-tail call ownership
+
+The remaining float-reader deficit has been narrowed to the second read in
+opcode `0x1B3`. Native has two distinct calls for that opcode (difficulty
+indices 4 and 8); the selected-wide candidate emits only one. Its second
+`0x1B3` read is folded into the shared speed-tail call used by `0x195`,
+`0x1A6` and `0x1A7`. This is a call-boundary/codegen difference, not a missing
+runtime speed assignment.
+
+Moved the `0x195`/`0x1A6`/`0x1A7` speed-tail labels immediately after `0x195`,
+matching the native backward joins and native case-body layout. The resulting
+candidate has the two `0x195` reader calls in the expected owner region, while
+the shared tail is still merged with the second `0x1B3` read. The owner remains
+16,232 bytes (15,456 code + 776 dispatch table), 3,958 instructions, 464 calls,
+frame `0x310`; the focused reader counts remain float 106/107, host integer
+10/11 and direct integer 83/83. Volatile-value, volatile-field and
+volatile-destination probes can restore float 107/107, but expand the frame to
+`0x940`-`0x948`; these are rejected. Narrow `secondIndex` types and reordering
+`0x1B3`'s ordinary C++ locals do not resolve the merged call. The active target
+remains `SecondaryActorStateView::ExecuteInstruction` only.

@@ -851,6 +851,21 @@ case 0x195:
     record = Record(self, Integer(self, 0));
     goto secondary_host_speed_one;
 }
+secondary_host_speed_one:
+    record->speed = Real(self, 1);
+    secondIndex = 2;
+    goto secondary_host_speed_tail;
+secondary_host_speed_five:
+    record->speed = Real(self, 5);
+    secondIndex = 6;
+    goto secondary_host_speed_tail;
+secondary_host_speed_three:
+    record->speed = Real(self, 3);
+    secondIndex = 4;
+    goto secondary_host_speed_tail;
+secondary_host_speed_tail:
+    record->speed2 = Real(self, secondIndex);
+    break;
 case 0x196:
 {
     SecondaryHostRecord *item = Record(self, Integer(self, 0));
@@ -875,10 +890,6 @@ case 0x1b4:
     counts[1] = static_cast<unsigned short>(Integer(self, DifficultyArgument(5)));
     break;
 }
-secondary_host_speed_one:
-    record->speed = Real(self, 1);
-    secondIndex = 2;
-    goto secondary_host_speed_tail;
 case 0x1a6:
 {
     int index = Integer(self, 0);
@@ -896,17 +907,6 @@ case 0x1a6:
     record = Record(self, index);
     goto secondary_host_speed_one;
 }
-secondary_host_speed_five:
-    record->speed = Real(self, 5);
-    secondIndex = 6;
-    goto secondary_host_speed_tail;
-secondary_host_speed_three:
-    record->speed = Real(self, 3);
-    secondIndex = 4;
-    goto secondary_host_speed_tail;
-secondary_host_speed_tail:
-    record->speed2 = Real(self, secondIndex);
-    break;
 case 0x1a7:
 {
     int index = ReadSecondaryHostInteger(self, 0);
