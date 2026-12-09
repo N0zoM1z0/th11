@@ -1151,3 +1151,13 @@ plus two indirect calls, frame 0x310. Strict extent check still fails
 by 264 bytes. The count branch thresholds remain correct. Continue on
 the same dispatcher only; remaining issues include count tail placement,
 motion/tween staging, ABI and unresolved real dependencies.
+
+### Dialogue wait uses the real delay reader
+
+Opcode 153 calls native 0x410720 at 0x415B09, after the dialogue null
+check. The existing ReadSecondaryHostDialogueDelay implementation is
+already strict-exact in its normal-COFF unit and is now present in the
+dispatcher context. Replace the unresolved SecondaryHostDialogueStatus
+anchor with that function. Keep the blocking return when the delay is
+zero. Selected cold build is still 16,292 bytes with 467 calls and
+frame 0x310; the strict dispatcher extent check remains open.

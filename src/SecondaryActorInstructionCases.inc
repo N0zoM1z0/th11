@@ -1083,7 +1083,7 @@ case 0x159:
     ClearSecondaryHostActors();
     break;
 case 0x153:
-    if (ControlHud()->dialogue && SecondaryHostDialogueStatus() == 0) return -1;
+    if (ControlHud()->dialogue && ReadSecondaryHostDialogueDelay() == 0) return -1;
     break;
 case 0x154:
     if (g_SecondaryMaster->Slot(0)) return -1;
