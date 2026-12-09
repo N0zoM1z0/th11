@@ -1207,3 +1207,10 @@ Current selected owner is 16,428 bytes (15,652 code + 776 table),
 4,011 instructions, frame 0x310 and 470 calls. The 128-byte extent gap
 does not imply 128 differing bytes. The 101 and 111 duplicate tails
 and the 1A9/1AA count layout still need correction.
+
+The shared-tail retry with one normalPayload local and explicit normal-spawn
+and angle publication joins is rejected. It restored the 107 float-reader
+calls but reduced the host-integer reader total to nine instead of eleven.
+The selected owner fell to 16,300 bytes with 465 calls. Its source and
+measurements are preserved in the ignored dispatcher-resume experiment
+directory. Keep the staged vector target source and real dependencies.
