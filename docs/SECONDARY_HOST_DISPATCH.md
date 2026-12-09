@@ -827,3 +827,31 @@ A normal COFF dispatcher object is 15,924 bytes and retains the
 `SelectSecondaryHostCamera` anchor entirely. The native `0x00401EA0` call is a
 real camera-selection/update routine; it remains a direct dependency to
 resolve while keeping the dispatcher as the sole active target.
+
+## 2026-12-09: restore the secondary projection-camera dependency
+
+The native projected-spawn path calls `FUN_00401EA0` at `0x412F7C`. Its
+62-byte body selects a camera slot at renderer+`0x204` with `0x118` stride,
+stores the active camera at `+0x54C`, calls `ApplyPerspectiveCamera`, invokes
+the device's `SetViewport` vtable entry, and stores the active index at
+`+0x550`. The call uses the VC9/LTCG private ESI/EBX argument convention.
+
+`SelectSecondaryHostCamera` is now a real C++ implementation in
+`src/SecondaryActorCreation.cpp`; the renderer view exposes its device,
+active-camera and active-index fields with offset assertions. This replaces
+the unresolved zero-filled function anchor. The selected-wide dispatcher now
+contains a call to the selector and a call to `D3DXVec3Project`; its PDB owner
+is 16,232 bytes (15,456 code + 776 dispatch data), with 3,962 instructions,
+464 calls and frame `0x310`. The owner is still 324 bytes short and is not
+exact. `ReadSecondaryIntArgument` remains 83/83; the host integer and float
+readers remain 10/11 and 106/107.
+
+The current helper's selected-wide body is 52 bytes rather than the native
+62: LTCG propagates the only observed call's constant camera index `0` and
+specializes away the multiply/index store. `__declspec(noinline)` does not
+prevent this specialization; a volatile parameter expands the helper to 71
+bytes and a normal exported ABI, so that experiment is rejected. Keep the
+natural non-exported C++ implementation and continue with the dispatcher as
+the sole focus. `ApplyPerspectiveCamera` and `D3DXVec3Project` still resolve
+through the selected unit's external anchors; their call relocations are not
+claimed exact.

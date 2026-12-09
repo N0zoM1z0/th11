@@ -983,3 +983,18 @@ stores did not fix it; retain the natural direct assignment. The missing
 it, whereas normal COFF preserves a call but still uses the wrong unresolved
 anchor. Continue only on `SecondaryActorStateView::ExecuteInstruction` and
 its directly required callees; do not switch the active function.
+
+### 2026-12-09 secondary-camera dependency
+
+The projected-spawn path's native `FUN_00401EA0` dependency is now implemented
+as natural C++ `SelectSecondaryHostCamera` with renderer layout assertions for
+device `+0x08`, camera base `+0x204`, active camera `+0x54C`, and active index
+`+0x550`. This restores the selector and `D3DXVec3Project` call shapes in the
+selected-wide dispatcher. Current owner is 16,232 bytes (15,456 code + 776
+table), 3,962 instructions, 464 calls, frame `0x310`; it remains 324 bytes
+short and is not exact. The helper itself is 52 bytes versus native 62 because
+LTCG specializes the only observed constant index 0; `noinline` did not stop
+that, and volatile/exported ABI experiments were rejected. Remaining
+argument-reader gaps are `ReadSecondaryHostIntegerValue` 10/11 and
+`ReadSecondaryFloatArgument` 106/107; `ReadSecondaryIntArgument` is 83/83.
+Continue only on `SecondaryActorStateView::ExecuteInstruction`.

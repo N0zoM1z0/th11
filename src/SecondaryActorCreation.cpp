@@ -1,4 +1,15 @@
 #include "SecondaryActorInstructionAnimation.hpp"
+#include "PerspectiveCamera.hpp"
+
+__declspec(noinline) void __stdcall SelectSecondaryHostCamera(SecondaryHostProjectionRenderer *self, int index)
+{
+    PerspectiveCameraView *camera = reinterpret_cast<PerspectiveCameraView *>(
+        reinterpret_cast<unsigned char *>(self) + 0x204 + index * 0x118);
+    self->activeCamera = reinterpret_cast<CameraView *>(camera);
+    ApplyPerspectiveCamera(camera);
+    self->d3dDevice->SetViewport(&camera->viewport);
+    self->activeCameraIndex = index;
+}
 
 __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostActor(const char *script,
     const SecondaryHostSpawnArguments *arguments)
