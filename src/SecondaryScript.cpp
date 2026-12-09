@@ -141,7 +141,7 @@ float __stdcall ReadSecondaryFloatReference(SecondaryVm *self, float reference)
     PopFloat(&self->stack, &reference);
     return reference;
 }
-int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, int index)
+__declspec(noinline) int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, int index)
 {
     if (self->instruction->references & ReferenceMask(index))
     {
@@ -157,7 +157,7 @@ int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, int index)
     }
     return Argument(self, index)->integer;
 }
-float __stdcall ReadSecondaryFloatArgument(SecondaryVm *self, int index)
+__declspec(noinline) float __stdcall ReadSecondaryFloatArgument(SecondaryVm *self, int index)
 {
     if (self->instruction->references & ReferenceMask(index))
     {

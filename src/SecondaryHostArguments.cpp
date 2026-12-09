@@ -28,7 +28,7 @@ float *__stdcall SecondaryHostFloatDestination(SecondaryActorStateView *self)
     return SecondaryFloatDestination(self->owner->current, 0);
 }
 
-int __stdcall ReadSecondaryHostIntegerValue(SecondaryActorStateView *self, int index, int value)
+__declspec(noinline) int __stdcall ReadSecondaryHostIntegerValue(SecondaryActorStateView *self, int index, int value)
 {
     SecondaryVm *vm = self->owner->current;
     if (vm->instruction->references & (1u << index))

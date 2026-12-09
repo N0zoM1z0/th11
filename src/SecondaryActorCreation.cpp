@@ -1,6 +1,6 @@
 #include "SecondaryActorInstructionAnimation.hpp"
 
-SecondaryActorManagerView *__stdcall CreateSecondaryHostActor(const char *script,
+__declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostActor(const char *script,
     const SecondaryHostSpawnArguments *arguments)
 {
     SecondaryMasterView *master = g_SecondaryMaster;

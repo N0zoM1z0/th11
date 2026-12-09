@@ -867,9 +867,12 @@ case 0x1b3:
 }
 case 0x1b4:
 {
-    SecondaryHostRecord *item = Record(self, Integer(self, 0));
-    item->count0 = static_cast<short>(Integer(self, DifficultyArgument(1)));
-    item->count1 = static_cast<short>(Integer(self, DifficultyArgument(5)));
+    int index = Integer(self, 0);
+    unsigned short count0 = static_cast<unsigned short>(Integer(self, DifficultyArgument(1)));
+    unsigned short *counts = reinterpret_cast<unsigned short *>(
+        reinterpret_cast<unsigned char *>(Record(self, index)) + 0x1f8);
+    counts[0] = count0;
+    counts[1] = static_cast<unsigned short>(Integer(self, DifficultyArgument(5)));
     break;
 }
 secondary_host_speed_one:
@@ -878,7 +881,7 @@ secondary_host_speed_one:
     goto secondary_host_speed_tail;
 case 0x1a6:
 {
-    int index = ReadSecondaryHostInteger(self, 0);
+    int index = Integer(self, 0);
     int selection = g_SecondaryHostSelectionValue;
     if (selection >= 512)
     {
@@ -906,7 +909,7 @@ secondary_host_speed_tail:
     break;
 case 0x1a7:
 {
-    int index = Integer(self, 0);
+    int index = ReadSecondaryHostInteger(self, 0);
     int selection = g_SecondaryHostSelectionValue;
     if (selection >= 600)
     {
