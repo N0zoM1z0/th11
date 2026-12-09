@@ -718,6 +718,45 @@ and one actor-creation call. It is rejected. Next, find a natural source shape
 that preserves the backward tail joins without disturbing the current opcode
 lifetime improvement.
 
+## 2026-12-09: combined spawn tails and selected wide-context replay
+
+The active C++ source now expresses both native spawn argument tails explicitly.
+`0x100`/`0x101` share `secondary_host_spawn_normal_tail`;
+`0x104`/`0x105` share `secondary_host_spawn_mirrored_tail`. The later entries
+compute their own position and first two values before joining the appropriate
+tail. The `0x101` and `0x105` bodies use local `const SecondaryValue *payload`
+aliases for their own fallback reads. The mirrored tail calls
+`CreateSecondaryHostActor` using the current instruction's script pointer
+expression (`self->owner->current->instruction + 0x14`) rather than the shared
+`SpawnActor` expression; this keeps the third actor-creation call distinct.
+
+The controlled 40-support-TU diagnostic and selected wide-context unit were
+rebuilt from this combined source, without a full cohort replay:
+
+| Measure | 40-support diagnostic | Selected wide context | Native |
+| --- | ---: | ---: | ---: |
+| PDB owner contribution | 16,224 B | 16,216 B | 16,556 B |
+| Executable code | 15,448 B | 15,440 B | 15,780 B |
+| Dispatch data | 776 B | 776 B | 776 B |
+| Instructions | 3,937 | 3,959 | 4,003 |
+| Direct calls | 459 | 461 | 465 |
+| Indirect calls | 2 | 2 | 2 |
+| Stack frame | `0x310` | `0x310` | `0x310` |
+
+The diagnostic call audit restores all three `CreateSecondaryHostActor`
+callsites (3 versus 3). The remaining argument-reader counts are each one short
+in both contexts: `ReadSecondaryHostIntegerValue` 10 versus 11,
+`ReadSecondaryFloatArgument` 106 versus 107, and
+`ReadSecondaryIntArgument` 82 versus 83. The combined spawn source changes the
+LTCG profile of the earlier record-speed tail: its isolated 107-float-reader
+match no longer holds in the combined build.
+
+The selected complete-owner comparator still rejects the 16,216-byte PDB
+contribution: it is 340 bytes short of the native 16,556-byte owner. No exactness
+is claimed. Continue with the three one-call reader deficits and the remaining
+entry stack-home differences; keep `ExecuteSecondaryActorInstruction` as the
+sole active function.
+
 ## 2026-11-27: native case layout of ExecuteSecondaryActorInstruction
 
 VC9 lays switch case bodies out in lexical order, and the native order of

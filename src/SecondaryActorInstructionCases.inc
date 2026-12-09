@@ -1,8 +1,5 @@
-// Complete host instruction switch body, in the native case-body order
-// (VC9 lays case bodies out lexically). Guarded spawn entries fall into
-// their unguarded entries.
-// The spawn entries are adjacent in the native layout and share one lexical
-// scope and packet, whose stack slot is reused by later opcode families.
+// Complete host instruction switch body, in the native case-body order.
+// Keep the native backward joins into the spawn argument tails.
 {
 SecondaryHostSpawnArguments arguments;
 int words;
@@ -12,30 +9,33 @@ case 0x100:
 {
     words = SpawnWords(instruction);
     memset(&arguments, 0, sizeof(arguments));
-    float x = self->world.position.x;
-    if (!(self->flags & 0x400000))
     {
-        arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
-        float y = self->world.position.y;
-        arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
-    }
-    else
-    {
-        CameraVector position;
-        position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
-        float y = self->world.position.y;
-        position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
-        position.z = self->world.position.z;
-        SelectSecondaryHostCamera(&g_SecondaryHostProjectionRenderer, 0);
-        CameraView &camera = g_SecondaryHostProjectionRenderer.camera;
-        D3DXVec3Project(&arguments.position, &position, &camera.viewport,
-            &camera.projection, &camera.view, &g_SecondaryHostProjectionWorld);
-        arguments.position.x = static_cast<float>(arguments.position.x - 224.0);
-        arguments.position.y = static_cast<float>(arguments.position.y - 16.0);
-        arguments.position.z = 0.0f;
+        float x = self->world.position.x;
+        if (!(self->flags & 0x400000))
+        {
+            arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
+            float y = self->world.position.y;
+            arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
+        }
+        else
+        {
+            CameraVector position;
+            position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
+            float y = self->world.position.y;
+            position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
+            position.z = self->world.position.z;
+            SelectSecondaryHostCamera(&g_SecondaryHostProjectionRenderer, 0);
+            CameraView &camera = g_SecondaryHostProjectionRenderer.camera;
+            D3DXVec3Project(&arguments.position, &position, &camera.viewport,
+                &camera.projection, &camera.view, &g_SecondaryHostProjectionWorld);
+            arguments.position.x = static_cast<float>(arguments.position.x - 224.0);
+            arguments.position.y = static_cast<float>(arguments.position.y - 16.0);
+            arguments.position.z = 0.0f;
+        }
     }
     arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, SpawnPayload(instruction)[words + 2].integer);
     arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
+secondary_host_spawn_normal_tail:
     arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);
     SpawnParameters(self, &arguments);
     SpawnActor(instruction, &arguments);
@@ -46,15 +46,13 @@ case 0x10a:
 case 0x101:
 {
     words = SpawnWords(instruction);
+    const SecondaryValue *payload = SpawnPayload(instruction);
     memset(&arguments, 0, sizeof(arguments));
-    arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real);
-    arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real);
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, SpawnPayload(instruction)[words + 2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);
-    SpawnParameters(self, &arguments);
-    SpawnActor(instruction, &arguments);
-    break;
+    arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real);
+    arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real);
+    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
+    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
+    goto secondary_host_spawn_normal_tail;
 }
 case 0x10f:
     if (g_SecondaryMaster->Slot(0)) break;
@@ -81,16 +79,19 @@ case 0x104:
 {
     words = SpawnWords(instruction);
     memset(&arguments, 0, sizeof(arguments));
-    float x = self->world.position.x;
-    arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
-    float y = self->world.position.y;
-    arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
+    {
+        float x = self->world.position.x;
+        arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
+        float y = self->world.position.y;
+        arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
+    }
+secondary_host_spawn_mirrored_tail:
     arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, SpawnPayload(instruction)[words + 2].integer);
     arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
     arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);
     SpawnParameters(self, &arguments);
     arguments.mirrored = 1;
-    SpawnActor(instruction, &arguments);
+    CreateSecondaryHostActor(reinterpret_cast<const char *>(self->owner->current->instruction) + 0x14, &arguments);
     break;
 }
 case 0x10c:
@@ -98,16 +99,11 @@ case 0x10c:
 case 0x105:
 {
     words = SpawnWords(instruction);
+    const SecondaryValue *payload = SpawnPayload(instruction);
     memset(&arguments, 0, sizeof(arguments));
-    arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real);
-    arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real);
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, SpawnPayload(instruction)[words + 2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);
-    SpawnParameters(self, &arguments);
-    arguments.mirrored = 1;
-    SpawnActor(instruction, &arguments);
-    break;
+    arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real);
+    arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real);
+    goto secondary_host_spawn_mirrored_tail;
 }
 }
 case 0x102:
