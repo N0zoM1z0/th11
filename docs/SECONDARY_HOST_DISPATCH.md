@@ -896,3 +896,21 @@ remaining 1A6/1A7 code layout is not yet native: the candidate emits the four
 first-speed calls in the 1A7 region where native places two in 1A6 and two in
 1A7. Continue on this dispatcher; exact oracle replay still rejects the
 contribution-size mismatch (target 16,556 bytes).
+
+## 2026-12-09: native 1A6/1A7 speed branch ownership
+
+The \`0x1A6\` and \`0x1A7\` cases now spell out their shared 5/3 speed writes as
+ordinary C++ in both case bodies, with one shared speed2 tail. LTCG folds the
+duplicate 5/3 paths into the earlier \`0x1A6\` region: \`0x1A6\` owns the 5 and 3
+reader calls, and \`0x1A7\`'s lower-selection branches jump backward to those
+blocks. This matches the native high-level control-flow layout rather than
+placing all four first-speed calls in the \`0x1A7\` region.
+
+Current selected-wide owner: PDB contribution 16,232 bytes (15,456 code + 776
+dispatch table), 3,964 instructions, 465 direct calls, frame \`0x310\`. Float
+reader calls are 107/107; host integer reader is 10/11; direct integer reader
+is 83/83. The native contribution is 16,556 bytes / 15,780 code bytes and
+contains 4,003 instructions and 467 direct calls. The candidate remains 324
+bytes and 39 instructions short, with two direct calls still unaccounted for.
+Do not switch functions; continue matching the remaining dispatcher body and
+its source-level call boundaries.

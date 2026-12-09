@@ -850,11 +850,11 @@ case 0x194:
 SecondaryHostRecord *record;
 int secondIndex;
 short firstCount;
+int speedIndex;
+int speedSelection;
 case 0x195:
-{
-    record = Record(self, Integer(self, 0));
+    speedIndex = Integer(self, 0);
     goto secondary_host_speed_one;
-}
 case 0x196:
 {
     SecondaryHostRecord *item = Record(self, Integer(self, 0));
@@ -883,68 +883,63 @@ case 0x1b4:
     break;
 }
 secondary_host_speed_one:
+    record = Record(self, speedIndex);
     record->speed = Real(self, 1);
     secondIndex = 2;
     goto secondary_host_speed_tail;
 case 0x1a6:
-{
-    int index = Integer(self, 0);
-    int selection = g_SecondaryHostSelectionValue;
-    if (selection >= 512)
+    speedIndex = Integer(self, 0);
+    speedSelection = g_SecondaryHostSelectionValue;
+    if (speedSelection >= 512)
     {
-        record = Record(self, index);
-        goto secondary_host_speed_five;
+        record = Record(self, speedIndex);
+        record->speed = Real(self, 5);
+        secondIndex = 6;
+        goto secondary_host_speed_tail;
     }
-    if (selection >= -512)
+    if (speedSelection >= -512)
     {
-        record = Record(self, index);
-        goto secondary_host_speed_three;
+        record = Record(self, speedIndex);
+        record->speed = Real(self, 3);
+        secondIndex = 4;
+        goto secondary_host_speed_tail;
     }
-    record = Record(self, index);
     goto secondary_host_speed_one;
-}
-secondary_host_speed_five:
-    record->speed = Real(self, 5);
-    secondIndex = 6;
-    goto secondary_host_speed_tail;
-secondary_host_speed_three:
-    record->speed = Real(self, 3);
-    secondIndex = 4;
-    goto secondary_host_speed_tail;
 secondary_host_speed_tail:
     record->speed2 = Real(self, secondIndex);
     break;
 case 0x1a7:
-{
-    int index = ReadSecondaryHostInteger(self, 0);
-    int selection = g_SecondaryHostSelectionValue;
-    if (selection >= 600)
+    speedIndex = ReadSecondaryHostInteger(self, 0);
+    speedSelection = g_SecondaryHostSelectionValue;
+    if (speedSelection >= 600)
     {
-        record = Record(self, index);
+        record = Record(self, speedIndex);
         record->speed = Real(self, 9);
         secondIndex = 10;
         goto secondary_host_speed_tail;
     }
-    if (selection >= 200)
+    if (speedSelection >= 200)
     {
-        record = Record(self, index);
+        record = Record(self, speedIndex);
         record->speed = Real(self, 7);
         secondIndex = 8;
         goto secondary_host_speed_tail;
     }
-    if (selection >= -200)
+    if (speedSelection >= -200)
     {
-        record = Record(self, index);
-        goto secondary_host_speed_five;
+        record = Record(self, speedIndex);
+        record->speed = Real(self, 5);
+        secondIndex = 6;
+        goto secondary_host_speed_tail;
     }
-    if (selection >= -600)
+    if (speedSelection >= -600)
     {
-        record = Record(self, index);
-        goto secondary_host_speed_three;
+        record = Record(self, speedIndex);
+        record->speed = Real(self, 3);
+        secondIndex = 4;
+        goto secondary_host_speed_tail;
     }
-    record = Record(self, index);
     goto secondary_host_speed_one;
-}
 case 0x1a8:
 {
     int index = ReadSecondaryHostInteger(self, 0);

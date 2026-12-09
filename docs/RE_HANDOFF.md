@@ -1024,3 +1024,17 @@ direct integer reader 83/83. Native places two first-speed reads in `0x1A6`
 and two in `0x1A7`; candidate currently lays all four in the `0x1A7` region.
 Target contribution remains 16,556 bytes, so this is a saved intermediate,
 not exact. Keep `ExecuteInstruction` as the only active function.
+
+### 2026-12-09 native 1A6/1A7 branch layout
+
+Rewrote the \`0x1A6\` and \`0x1A7\` 5/3 speed branches as duplicate natural C++
+assignments feeding a common speed2 tail. LTCG now places the shared 5/3 blocks
+in the \`0x1A6\` region and makes \`0x1A7\` jump backward to them, matching the
+native ownership and branch direction. This corrects the previous checkpoint's
+four-call-in-1A7 layout. Latest selected-wide owner: 16,232 bytes (15,456 code
++ 776 table), 3,964 instructions, 465 direct calls, frame \`0x310\`; float reads
+107/107, host integer reads 10/11, direct integer reads 83/83. Native is 16,556
+bytes (15,780 code + 776 table), 4,003 instructions, 467 direct calls. Remaining
+gap: 324 code bytes, 39 instructions, two direct calls. The selected-wide
+replay still rejects the incomplete PDB contribution. Continue only on
+\`SecondaryActorStateView::ExecuteInstruction\`.
