@@ -24,3 +24,8 @@ void __stdcall RecomposeSecondaryHostMotion(SecondaryMotionView *self)
     }
     QuantizeSecondaryMotionPosition(self);
 }
+
+void __stdcall ResetSecondaryHostVector(CameraVector *self)
+{
+    *self = g_SecondaryHostVectorPreset;
+}

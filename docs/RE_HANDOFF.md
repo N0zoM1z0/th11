@@ -1176,3 +1176,18 @@ and the stack temporary order differs). The real private ABI changes
 the dispatcher frame to 0x318; selected owner is 16,280 bytes, 3,969
 instructions and 467 calls. Restore the native 0x310 frame through real
 local lifetimes, not by removing the newly resolved dependency.
+
+### Resolve motion and angle helper anchors
+
+Restore the native 0x4198C0 vector preset copy as an ordinary assignment
+from the mutable global, without replacing the global with a constant.
+The linked helper is 27 bytes with an EAX receiver; its load/store order
+is still different from native. Include the existing random-angle,
+atan2 and magnitude implementations in this selected link context.
+The corresponding callable anchors disappear, although the shared
+mutable preset and polar-vector member still need real definitions.
+The cold owner becomes 16,372 bytes (15,596 code + 776 table), 3,998
+instructions, frame 0x310. With the real dependencies present the compiler
+duplicates a host-integer read and actor creation at 101 and a float read
+at 111, yielding 470 calls rather than native 467. Retain the actual
+dependencies and recover the original shared tails in the caller.
