@@ -14,9 +14,6 @@ int SecondaryActorStateView::ExecuteInstruction()
     short signedOpcode = static_cast<short>(opcode);
     AnimationVmView *angleVm;
     int angleIndex;
-    SecondaryHostRecord *record;
-    int secondIndex;
-    short firstCount;
     switch (signedOpcode)
     {
 #include "SecondaryActorInstructionCases.inc"

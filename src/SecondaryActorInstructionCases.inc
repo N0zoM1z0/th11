@@ -846,26 +846,15 @@ case 0x194:
     item->angle2 = Real(self, 2);
     break;
 }
+{
+SecondaryHostRecord *record;
+int secondIndex;
+short firstCount;
 case 0x195:
 {
     record = Record(self, Integer(self, 0));
     goto secondary_host_speed_one;
 }
-secondary_host_speed_one:
-    record->speed = Real(self, 1);
-    secondIndex = 2;
-    goto secondary_host_speed_tail;
-secondary_host_speed_five:
-    record->speed = Real(self, 5);
-    secondIndex = 6;
-    goto secondary_host_speed_tail;
-secondary_host_speed_three:
-    record->speed = Real(self, 3);
-    secondIndex = 4;
-    goto secondary_host_speed_tail;
-secondary_host_speed_tail:
-    record->speed2 = Real(self, secondIndex);
-    break;
 case 0x196:
 {
     SecondaryHostRecord *item = Record(self, Integer(self, 0));
@@ -875,9 +864,12 @@ case 0x196:
 }
 case 0x1b3:
 {
-    SecondaryHostRecord *item = Record(self, Integer(self, 0));
-    item->speed = Real(self, DifficultyArgument(1));
-    item->speed2 = Real(self, DifficultyArgument(5));
+    int index = Integer(self, 0);
+    float speed = Real(self, DifficultyArgument(1));
+    SecondaryHostRecord *item = Record(self, index);
+    float speed2 = Real(self, DifficultyArgument(5));
+    item->speed = speed;
+    item->speed2 = speed2;
     break;
 }
 case 0x1b4:
@@ -890,6 +882,10 @@ case 0x1b4:
     counts[1] = static_cast<unsigned short>(Integer(self, DifficultyArgument(5)));
     break;
 }
+secondary_host_speed_one:
+    record->speed = Real(self, 1);
+    secondIndex = 2;
+    goto secondary_host_speed_tail;
 case 0x1a6:
 {
     int index = Integer(self, 0);
@@ -907,6 +903,17 @@ case 0x1a6:
     record = Record(self, index);
     goto secondary_host_speed_one;
 }
+secondary_host_speed_five:
+    record->speed = Real(self, 5);
+    secondIndex = 6;
+    goto secondary_host_speed_tail;
+secondary_host_speed_three:
+    record->speed = Real(self, 3);
+    secondIndex = 4;
+    goto secondary_host_speed_tail;
+secondary_host_speed_tail:
+    record->speed2 = Real(self, secondIndex);
+    break;
 case 0x1a7:
 {
     int index = ReadSecondaryHostInteger(self, 0);
@@ -993,6 +1000,7 @@ secondary_host_record_count_store:
     record->count0 = firstCount;
     record->count1 = static_cast<short>(ReadSecondaryHostInteger(self, secondIndex));
     break;
+}
 case 0x1ab:
 {
     int index = ReadSecondaryHostInteger(self, 0);

@@ -1011,3 +1011,16 @@ ordinary local/evaluation-order forms did not restore the call. Latest
 selected-wide owner: 16,232 bytes (15,456 code + 776 dispatch table), 3,958
 instructions, 464 calls, frame `0x310`; readers float 106/107, host integer
 10/11, direct integer 83/83. Continue on the same dispatcher only.
+
+### 2026-12-09 difficulty-speed read boundary
+
+Scoped `record`, `secondIndex`, and `firstCount` to cases `0x195`-`0x1AA` and
+changed `0x1B3` to evaluate both difficulty-selected speeds into locals before
+storing either field. This keeps the two `0x1B3` reads distinct from the shared
+speed tail without volatile qualifiers. Selected-wide metrics: 107/107 float
+reader calls, frame `0x310`, PDB contribution 16,248 bytes (15,472 code + 776
+table), 3,965 instructions, 465 calls. Host integer reader remains 10/11 and
+direct integer reader 83/83. Native places two first-speed reads in `0x1A6`
+and two in `0x1A7`; candidate currently lays all four in the `0x1A7` region.
+Target contribution remains 16,556 bytes, so this is a saved intermediate,
+not exact. Keep `ExecuteInstruction` as the only active function.

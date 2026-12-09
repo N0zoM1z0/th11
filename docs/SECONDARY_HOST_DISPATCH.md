@@ -876,3 +876,23 @@ volatile-destination probes can restore float 107/107, but expand the frame to
 `0x940`-`0x948`; these are rejected. Narrow `secondIndex` types and reordering
 `0x1B3`'s ordinary C++ locals do not resolve the merged call. The active target
 remains `SecondaryActorStateView::ExecuteInstruction` only.
+
+## 2026-12-09: preserve both difficulty-speed reads
+
+The `0x1B3` source now evaluates the first difficulty-selected speed, resolves
+the record, evaluates the second selected speed into a separate local, and
+then stores both fields. This natural C++ ordering prevents LTCG from folding
+the second `0x1B3` read into the shared `0x195`/`0x1A6`/`0x1A7` speed tail.
+It restores the selected-wide owner to 107 `ReadSecondaryFloatArgument`
+calls while retaining frame `0x310`; the volatile-field version also restored
+the call count but expanded the frame to `0x948` and was discarded.
+
+The `record`, `secondIndex`, and `firstCount` temporaries are scoped to the
+contiguous `0x195` through `0x1AA` case region rather than kept live across the
+whole switch. Latest owner: PDB contribution 16,248 bytes (15,472 code + 776
+dispatch table), 3,965 instructions, 465 calls, frame `0x310`; float readers
+107/107, host integer readers 10/11, direct integer readers 83/83. The
+remaining 1A6/1A7 code layout is not yet native: the candidate emits the four
+first-speed calls in the 1A7 region where native places two in 1A6 and two in
+1A7. Continue on this dispatcher; exact oracle replay still rejects the
+contribution-size mismatch (target 16,556 bytes).
