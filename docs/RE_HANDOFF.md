@@ -1161,3 +1161,18 @@ dispatcher context. Replace the unresolved SecondaryHostDialogueStatus
 anchor with that function. Keep the blocking return when the delay is
 zero. Selected cold build is still 16,292 bytes with 467 calls and
 frame 0x310; the strict dispatcher extent check remains open.
+
+### Motion recomposition dependency
+
+The dispatcher calls 0x459670 five times. Unlike ComposeSecondaryMotion at
+0x459590, this routine does not advance Cartesian position by velocity:
+it recalculates the position only in polar/elliptical mode, then quantizes
+the position unconditionally. Added the natural C++ implementation in
+SecondaryHostMotion.cpp and linked the existing motion math support for
+the selected dispatcher context. VC9 emits a 181-byte helper and all five
+caller sites pass its motion receiver in EBX, as in native. The helper
+itself is not verified exact (the polar-vector leaf remains unresolved
+and the stack temporary order differs). The real private ABI changes
+the dispatcher frame to 0x318; selected owner is 16,280 bytes, 3,969
+instructions and 467 calls. Restore the native 0x310 frame through real
+local lifetimes, not by removing the newly resolved dependency.
