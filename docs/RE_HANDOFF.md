@@ -4,6 +4,36 @@
 incomplete: a source mapping, a matching extent or a diagnostic field replay
 is not byte-exact credit.
 
+## Open worktree: `ExecuteSecondaryActorInstruction` (`412E30`)
+
+- This is the sole active function target. Do not switch to another function
+  until the complete native ownership extent and generated code are exact.
+- Native owner: `0x00412E30`, 16,556 bytes including a 776-byte dispatch-data
+  tail; executable code is 15,780 bytes. The member source is
+  `src/SecondaryActorInstructions.cpp` plus
+  `src/SecondaryActorInstructionCases.inc` (154 handled opcode values). The
+  separate 11-byte manager adapter is already exact; the 16,556-byte
+  dispatcher is not.
+- Target SHA-256 and VC9 RTM 21022 were reverified on 2026-12-09. The
+  diagnostic `/GL` build in `.analysis/probe-secondary-host-with-pair-access-ltcg.py`
+  currently produces a 16,204-byte PDB contribution (15,428 code bytes plus
+  the same 776-byte table), a `0x318` frame and 463 call instructions
+  (461 direct plus two indirect), against native `0x310` and 465 direct plus
+  two indirect. This is a probe link with unresolved support anchors, not an
+  accepted full-owner comparison. The older 16,048/15,272 build recorded in
+  `SECONDARY_HOST_DISPATCH.md` is a historical context and must be rebuilt
+  before being treated as current.
+- Entry allocation remains visibly different: native keeps the instruction
+  pointer in EDI and derives the dispatch index in ECX; the current probe
+  keeps the opcode in EDI and spills the instruction pointer. A signed/unsigned
+  switch-only source probe did not change the frame or allocation and was
+  rejected.
+- Next: establish the complete current linked context, then work the native
+  spawn/animation/reader code paths and full function-wide instruction layout
+  one controlled C++ change at a time. Compare only this function and directly
+  affected dependencies; never use ASM, byte literals or padding.
+- Commit format for this work: `gpt-web: ...`.
+
 ## Resume
 
 Read [AGENTS](../AGENTS.md), [RE_WORKFLOW](RE_WORKFLOW.md), [ORACLES](ORACLES.md)
@@ -21,10 +51,10 @@ replay the changed unit and exact consumers of changed inputs, not the full
 cohort. [ARTIFACTS](ARTIFACTS.md) lists the private state and archive restore
 commands. Native product closure and runtime/portability work are separate.
 
-## Open worktree: `DrawAsciiManager` (`401670`)
+## Previous frontier: `DrawAsciiManager` (`401670`)
 
-- This is the sole active function target. Do not switch to another function
-  until its complete native ownership extent and generated code are exact.
+- This was the active target at the previous handoff. The notes below are
+  historical; the current sole target is `ExecuteSecondaryActorInstruction`.
 - Native owner: `0x00401670`, 1,636 bytes (1,612 instruction bytes plus the
   switch-table tail). Native roles: Manager EBX, Record ESI, VM base EBP.
 - Best current working-source SHA-256:
