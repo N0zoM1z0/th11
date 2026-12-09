@@ -1095,25 +1095,21 @@ Only remaining per-case call-distribution mismatch is 0x1A9/0x1AA. Native:
 16,556 bytes, 4,003 instructions; gap 260 code bytes and 24 instructions.
 Continue only on ExecuteInstruction.
 
-### 2026-12-09 1A9/1AA count branch ownership
+### 2026-12-09 1A9/1AA shared threshold placement
 
-The 1AA final difficulty path now jumps back to the 1A9 -512 threshold test.
-The 1A9 low/lower tails own the argument 1/2 and 3/4 reads; the three 1AA
-bands (9/10, 7/8, 5/6) join the shared count-store tail. Per-case call
-distribution is now exact: 1A9 seven calls, 1AA four. LTCG still lays the
-1AA entry before 1A9, and local blocks remain 120/171 bytes (30/37 ins) vs
-native 118/165 (27/35 ins): +8 bytes, +5 instructions combined. Latest owner
-16,300 bytes (15,524 code + 776 table), 3,980 instructions, 467 calls
-(465 direct, 2 indirect), frame 0x310. Native 16,556 bytes, 4,003
-instructions; remaining gap 256 code bytes, 23 instructions. Focused replay
-still rejects the complete contribution. Continue only on ExecuteInstruction.
+Kept both count cases in the same enclosing C++ switch scope, with source
+order 1AA then 1A9. The 1AA final difficulty bands jump to the 1A9 -512
+threshold test; the 1A9 low (arguments 1/2) and lower (3/4) tails are shared
+with the three upper 1AA bands (9/10, 7/8, 5/6). Per-case call distribution
+now matches native exactly: seven ReadSecondaryHostInteger calls in 1A9 and
+four in 1AA. No duplicate reads or artificial call sites.
 
-### 2026-12-09 count threshold semantic correction
-
-Native 1AA compares against -600 at 0x415823 and joins the conditional
-branch at 0x415764, not the preceding -512 comparison at 0x41575E.
-Restore the distinct -600 comparison before entering the common 1/2 or
-3/4 argument blocks. For selection -600 through -513 inclusive, 1AA reads
-3/4 while 1A9 reads 1/2. Previous layout measurements using the incorrect
-common -512 test are superseded for correctness. No exactness claimed.
-The sole active target remains ExecuteInstruction at 0x00412E30.
+Selected-wide owner: 16,280 bytes (15,504 code + 776 dispatch table), 3,975
+instructions, 467 calls (465 direct, 2 indirect), frame 0x310. Native:
+16,556 bytes (15,780 code + 776 table), 4,003 instructions. Remaining gap:
+276 code bytes and 28 instructions. Local blocks are 1AA 123 bytes/30
+instructions versus native 118/27 (+5 bytes, +3 instructions), and 1A9
+171/37 versus 165/35 (+6 bytes, +2 instructions). Candidate entry order is
+1AA then 1A9; native entry order is 1A9 then 1AA. The selected exact-unit
+replay still rejects the incomplete PDB contribution. Continue only on
+SecondaryActorStateView::ExecuteInstruction.
