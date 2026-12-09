@@ -1264,3 +1264,15 @@ Do not weaken the comparator or claim exactness from equal size; finish
 the actual code and exhaustive field matching. Remaining source priorities
 are normal-spawn tail sharing, physical placement of the shared angle/count
 tails, private reader ABI, and the unresolved callable dependencies.
+
+### Positioned animation factory dependencies
+
+Use the existing SecondaryEmitterPositioned.cpp and AnimationVmPositioned.cpp
+in the selected dispatcher link context. The 107/110/111 call sites now
+resolve the actual three positioned/offset factory implementations rather
+than diagnostic anchors. Native and candidate call counts for these three
+functions remain equal (two, two, one). No callee implementation was changed.
+The resulting dispatcher contribution is 16,544 bytes with 4,030 instructions,
+469 calls and frame 0x308. The previous equal-size checkpoint was not exact;
+the real dependencies take precedence over preserving that coincidental
+length. The strict extent check remains open.
