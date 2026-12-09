@@ -1,6 +1,7 @@
 #include "SecondaryActorInstructionRecords.hpp"
 #include "RuntimeGameHelpers.hpp"
 #include "AnimationExecution.hpp"
+#include "SecondaryHostLookup.hpp"
 using namespace SecondaryHostInstructions;
 
 int SecondaryActorManagerView::ExecuteInstruction()

@@ -1135,3 +1135,19 @@ remain distinct. The current complete dispatcher is 16,284 bytes
 calls and frame 0x310. Strict replay still fails the extent check, with
 272 bytes remaining. The 1A9/1AA physical call distribution remains
 five/six versus native seven/four; keep the correct semantics.
+
+### Native clear-object lookup dependency
+
+All eight dispatcher calls previously named FindSecondaryHostObject
+actually target the already verified FindSecondaryClearObjectByIdentity
+at 0x4108D0. The shared identity field is at 0x6C in both physical views.
+Use the real fastcall function with a view cast, and include its existing
+normal-COFF source only in the selected dispatcher link context. No
+change to the lookup implementation or its exact unit. Both native and
+candidate have eight lookup calls, now with ECX identity setup rather than
+a stack argument to a diagnostic anchor. Selected cold replay gives
+16,292 bytes (15,516 code + 776 table), 3,976 instructions, 465 direct
+plus two indirect calls, frame 0x310. Strict extent check still fails
+by 264 bytes. The count branch thresholds remain correct. Continue on
+the same dispatcher only; remaining issues include count tail placement,
+motion/tween staging, ABI and unresolved real dependencies.

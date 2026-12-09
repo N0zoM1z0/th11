@@ -1236,18 +1236,21 @@ case 0x1b2:
 }
 case 0x1c0:
 {
-    SecondaryHostObjectView *object = FindSecondaryHostObject(ReadSecondaryHostInteger(self, 0));
+    SecondaryHostObjectView *object = reinterpret_cast<SecondaryHostObjectView *>(
+        FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0)));
     while (object)
     {
         object->Clear(1, 0);
         object->id = 0;
-        object = FindSecondaryHostObject(ReadSecondaryHostInteger(self, 0));
+        object = reinterpret_cast<SecondaryHostObjectView *>(
+            FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0)));
     }
     break;
 }
 case 0x19e:
 {
-    SecondaryHostObjectView *object = FindSecondaryHostObject(ReadSecondaryHostInteger(self, 0));
+    SecondaryHostObjectView *object = reinterpret_cast<SecondaryHostObjectView *>(
+        FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0)));
     if (object)
     {
         float y = Real(self, 2);
@@ -1259,7 +1262,8 @@ case 0x19e:
 }
 case 0x19f:
 {
-    SecondaryHostObjectView *object = FindSecondaryHostObject(ReadSecondaryHostInteger(self, 0));
+    SecondaryHostObjectView *object = reinterpret_cast<SecondaryHostObjectView *>(
+        FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0)));
     if (object)
     {
         float y = Real(self, 2);
@@ -1273,25 +1277,29 @@ case 0x19f:
 }
 case 0x1a0:
 {
-    SecondaryHostObjectView *object = FindSecondaryHostObject(ReadSecondaryHostInteger(self, 0));
+    SecondaryHostObjectView *object = reinterpret_cast<SecondaryHostObjectView *>(
+        FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0)));
     if (object) object->value060 = Real(self, 1);
     break;
 }
 case 0x1a1:
 {
-    SecondaryHostObjectView *object = FindSecondaryHostObject(ReadSecondaryHostInteger(self, 0));
+    SecondaryHostObjectView *object = reinterpret_cast<SecondaryHostObjectView *>(
+        FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0)));
     if (object) object->value05c = Real(self, 1);
     break;
 }
 case 0x1a2:
 {
-    SecondaryHostObjectView *object = FindSecondaryHostObject(ReadSecondaryHostInteger(self, 0));
+    SecondaryHostObjectView *object = reinterpret_cast<SecondaryHostObjectView *>(
+        FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0)));
     if (object) object->value054 = Real(self, 1);
     break;
 }
 case 0x1a3:
 {
-    SecondaryHostObjectView *object = FindSecondaryHostObject(ReadSecondaryHostInteger(self, 0));
+    SecondaryHostObjectView *object = reinterpret_cast<SecondaryHostObjectView *>(
+        FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0)));
     if (object) object->value45c = Real(self, 1);
     break;
 }
