@@ -1113,3 +1113,12 @@ instructions versus native 118/27 (+5 bytes, +3 instructions), and 1A9
 1AA then 1A9; native entry order is 1A9 then 1AA. The selected exact-unit
 replay still rejects the incomplete PDB contribution. Continue only on
 SecondaryActorStateView::ExecuteInstruction.
+
+### Count join correctness
+
+Do not merge the threshold comparisons themselves. Native 1AA compares
+against -600 and jumps to the conditional branch at 0x415764, skipping
+1A9's -512 comparison. The same lexical switch scope is retained, but each
+case now selects the shared low or middle argument block using its own
+threshold. This corrects the regression introduced by the previous shared
+threshold experiment. Call placement alone is not a sufficient criterion.

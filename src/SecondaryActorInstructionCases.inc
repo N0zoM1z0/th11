@@ -976,7 +976,8 @@ case 0x1aa:
         firstCount = static_cast<short>(ReadSecondaryHostInteger(self, 5));
         secondIndex = 6;
     }
-    else goto secondary_host_record_count_lower_test;
+    else if (g_SecondaryHostSelectionValue < -600) goto secondary_host_record_count_low;
+    else goto secondary_host_record_count_lower;
     goto secondary_host_record_count_store;
 case 0x1a9:
     record = Record(self, ReadSecondaryHostInteger(self, 0));
@@ -986,7 +987,6 @@ case 0x1a9:
         record->count1 = static_cast<short>(ReadSecondaryHostInteger(self, 6));
         break;
     }
-secondary_host_record_count_lower_test:
     if (g_SecondaryHostSelectionValue < -512) goto secondary_host_record_count_low;
 secondary_host_record_count_lower:
     firstCount = static_cast<short>(ReadSecondaryHostInteger(self, 3));
