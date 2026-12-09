@@ -21,13 +21,15 @@ is not byte-exact credit.
   under `build/match-linked/ExecuteSecondaryActorInstructionFrontier/` and
   `.analysis/gpt-web-host-canonical-frontier-metrics-20261209.txt`. No exactness
   credit is claimed.
-- The best controlled 40-support-TU diagnostic build (with the 11-byte
-  adapter isolated as normal COFF) now produces a 16,248-byte PDB contribution
-  (15,472 code bytes plus the 776-byte table), 3,966 instructions, 465 direct
+- The corrected controlled 40-support-TU diagnostic build (with the 11-byte
+  adapter isolated as normal COFF) produces a 16,384-byte PDB contribution
+  (15,608 code bytes plus the 776-byte table), 3,973 instructions, 465 direct
   plus two indirect calls, and frame `0x310`. Native has 15,780 code bytes,
   4,003 instructions, 465 direct plus two indirect calls, and frame `0x310`.
-  This candidate is still 308 code bytes short and is not a canonical replay
-  receipt.
+  The diagnostic is 172 code bytes short and is not a canonical replay receipt.
+  An earlier 15,472-byte measurement is withdrawn: that intermediate candidate
+  accidentally omitted case bodies `0x196`, `0x1b3` and `0x1b4`; all 157 case
+  labels are now preserved and verified against the parent source.
 - The source keeps `short signedOpcode` for dispatch and rereads
   `instruction->opcode` in 18 case-selection expressions. This gives the
   native entry register roles (EBX=self, ESI=owner, EDI=instruction, EAX=raw
@@ -35,20 +37,24 @@ is not byte-exact credit.
   `ESP+0x18`, matching native. The instruction spill remains at `ESP+0x34`
   instead of native `ESP+0x20`; the native self home at `ESP+0x1c` is still
   absent.
-- A second natural C++ control-flow reconstruction now shares the
+- A natural C++ control-flow reconstruction shares the
   `0x195`/`0x1a6`/`0x1a7` record-speed paths through the function-scope
   `record` and `secondIndex` locals. It matches the native
-  `ReadSecondaryFloatArgument` count exactly (107), and the total direct-call
-  count is also 465. The corresponding source labels are
-  `secondary_host_speed_one`, `secondary_host_speed_five`,
-  `secondary_host_speed_three` and `secondary_host_speed_tail`. The selected
-  wide-context replay remains non-exact.
+  `ReadSecondaryFloatArgument` count exactly (107); the 40-support diagnostic
+  also matches the total direct-call count (465). The corresponding source
+  labels are `secondary_host_speed_one`, `secondary_host_speed_five`,
+  `secondary_host_speed_three` and `secondary_host_speed_tail`. This improves
+  the controlled diagnostic, but the canonical wide-context build is still
+  non-exact: 16,192 PDB bytes / 15,416 code bytes / 3,955 instructions / 460
+  direct plus two indirect calls, versus native 16,556 / 15,780 / 4,003 / 465.
+  Its complete-owner comparator rejects the 364-byte-short contribution.
 - Remaining call-site discrepancies in the diagnostic context:
   `ReadSecondaryHostIntegerValue` is 15 versus native 11, from the unshared
-  `0x100`/`0x101` and `0x104`/`0x105` spawn tails;
-  `ReadSecondaryIntArgument` is 82 versus native 83, with the remaining
-  discrepancy assigned to `0x1b4`. The spawn-tail labels tested so far move the
-  shared code after the later case and are not promoted.
+  `0x100`/`0x101` and `0x104`/`0x105` spawn tails. `ReadSecondaryIntArgument`
+  is 82 versus native 83. Case `0x1b4` has a backward jump into a shared third
+  reader in the candidate, so interval-local counts are not enough to assign
+  the global one-call deficit. The spawn-tail labels tested so far move shared
+  code after the later case and are not promoted.
 - Next: recover the two backward spawn-tail joins and the remaining `0x1b4`
   integer-read site, then align the instruction/self stack homes and the
   remaining case bodies. Keep this dispatcher as the sole target; compare only

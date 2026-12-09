@@ -618,20 +618,26 @@ branch; `0x1a7` selects `Real(9)`/10 or `Real(7)`/8 and branches back into the
 reader. This is ordinary C++ control flow using the real record pointer and
 argument index, not an assembly shim or padding.
 
-In the 40-support-TU split-adapter diagnostic build, this changes the
-`ReadSecondaryFloatArgument` call count from 110 to 107, matching native 107.
-The complete dispatcher has 3,966 instructions, 465 direct plus two indirect
-calls, a `0x310` frame, and 15,472 code bytes plus the 776-byte dispatch table
-(16,248 PDB contribution). Native code is 15,780 bytes, so this diagnostic is
-still 308 bytes short and is not accepted as exact. The canonical selected
-wide-context unit was also rebuilt and remains non-exact; its current receipt
-and measurement are under `build/match-linked/ExecuteSecondaryActorInstructionFrontier/`
-and `.analysis/gpt-web-host-canonical-frontier-metrics-20261209.txt`.
+In the corrected 40-support-TU split-adapter diagnostic build, this changes
+the `ReadSecondaryFloatArgument` call count from 110 to 107, matching native
+107. The complete dispatcher has 3,973 instructions, 465 direct plus two
+indirect calls, a `0x310` frame, and 15,608 code bytes plus the 776-byte dispatch
+table (16,384 PDB contribution). Native code is 15,780 bytes, so this
+diagnostic is still 172 bytes short and is not accepted as exact. An earlier
+15,472-byte result is withdrawn: that intermediate source omitted case bodies
+`0x196`, `0x1b3` and `0x1b4`. All 157 case labels are now present, with the
+same multiset as the parent source. The canonical selected wide-context unit
+was also rebuilt and remains non-exact (15,416 code bytes / 3,955 instructions /
+460 direct plus two indirect calls); its current receipt and measurement are
+under `build/match-linked/ExecuteSecondaryActorInstructionFrontier/` and
+`.analysis/gpt-web-host-canonical-frontier-metrics-20261209.txt`.
 
 The remaining diagnostic call deltas are `ReadSecondaryHostIntegerValue`
 15 versus native 11 (the two spawn-tail joins) and
-`ReadSecondaryIntArgument` 82 versus native 83 (case `0x1b4`). The speed-tail
-reconstruction is retained; continue with those call sites and the remaining
+`ReadSecondaryIntArgument` 82 versus native 83. The candidate's `0x1b4` body
+jumps backward into a shared third-reader block, so the interval-local count
+of that case is not the whole global call count; the one-call global deficit
+is not yet localized. Continue with the spawn-tail joins and the remaining
 stack-home differences.
 
 ## 2026-12-09: opcode lifetime, entry allocation and selected wide replay
