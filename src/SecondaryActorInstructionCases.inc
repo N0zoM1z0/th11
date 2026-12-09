@@ -862,7 +862,8 @@ case 0x1b3:
 {
     SecondaryHostRecord *item = Record(self, Integer(self, 0));
     item->speed = Real(self, DifficultyArgument(1));
-    item->speed2 = Real(self, DifficultyArgument(5));
+    volatile float secondSpeed = Real(self, DifficultyArgument(5));
+    item->speed2 = secondSpeed;
     break;
 }
 case 0x1b4:
