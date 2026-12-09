@@ -30,8 +30,8 @@ is not byte-exact credit.
   two indirect calls, and frame `0x310`; this diagnostic is 332 code bytes
   short and is not a canonical replay receipt.
 - The selected wide-context unit was rebuilt for the same source. Its complete
-  owner is 16,216 bytes (15,440 code bytes plus the 776-byte table), with 3,959
-  instructions, 461 direct plus two indirect calls, and frame `0x310`. Native
+  owner is 16,216 bytes (15,440 code bytes plus the 776-byte table), with 3,960
+  instructions, 462 direct plus two indirect calls, and frame `0x310`. Native
   is 16,556 bytes (15,780 code bytes), 4,003 instructions, 465 direct plus
   two indirect calls. The selected complete-owner comparator still rejects
   the 340-byte-short contribution; no exactness is claimed.
@@ -40,10 +40,10 @@ is not byte-exact credit.
   use shared C++ tails; the `0x101` and `0x105` payload aliases keep their
   first two fallback loads distinct, and the mirrored tail computes the script
   pointer from `self->owner->current->instruction + 0x14` to retain the third
-  actor-creation call. The remaining reader counts are each one short in the
-  controlled diagnostic and selected wide context: `ReadSecondaryHostIntegerValue`
-  10 versus 11, `ReadSecondaryFloatArgument` 106 versus 107, and
-  `ReadSecondaryIntArgument` 82 versus 83.
+  actor-creation call. The selected wide-context reader counts are now
+  `ReadSecondaryIntArgument` 83/83, `ReadSecondaryHostIntegerValue` 10/11,
+  and `ReadSecondaryFloatArgument` 106/107. The direct integer-reader
+  ownership is restored; two reader-call deficits remain.
 - The earlier 15,472-byte measurement remains withdrawn: that intermediate
   candidate omitted case bodies `0x196`, `0x1b3` and `0x1b4`. The current source
   preserves all 157 labels in native order.
@@ -61,23 +61,23 @@ is not byte-exact credit.
   surrounding spawn code changes the LTCG profile: `ReadSecondaryFloatArgument`
   is now 106 versus native 107, so the previous isolated 107-call result is not
   transferable to this combined build.
-- Remaining call-site discrepancies in both the controlled diagnostic and
-  selected wide context are one call each: `ReadSecondaryHostIntegerValue`
-  10 versus native 11, `ReadSecondaryFloatArgument` 106 versus 107, and
-  `ReadSecondaryIntArgument` 82 versus 83. The `0x1b4` case has a backward
-  jump into a shared third integer-reader block in the candidate, so interval-
-  local counts alone do not identify the global `ReadSecondaryIntArgument`
-  deficit. Spawn-tail experiments and rejected layouts are recorded in
-  `SECONDARY_HOST_DISPATCH.md`.
-- The selected wide-context build has 461 direct calls (native 465), unlike
-  the controlled diagnostic's 459 direct calls. Keep both contexts distinct;
+- Two call-site discrepancies remain in the selected wide context:
+  `ReadSecondaryHostIntegerValue` 10 versus native 11 and
+  `ReadSecondaryFloatArgument` 106 versus native 107. The direct
+  `ReadSecondaryIntArgument` calls are now 83/83. Spawn-tail experiments and
+  rejected layouts are recorded in `SECONDARY_HOST_DISPATCH.md`.
+- The selected wide-context build has 462 direct calls plus two indirect
+  calls. Keep both contexts distinct;
   the complete-owner comparison must use the selected wide-context receipt.
   Making `SecondaryHostArguments.cpp` and `SecondaryScript.cpp` normal support
   objects did not restore the native layout; do not promote that build.
-- Next: recover the remaining one-call deficits in the three argument readers,
-  then align the instruction/self stack homes and remaining case bodies. Keep
-  this dispatcher as the sole target; compare only this function and directly
-  affected dependencies. Never use ASM, byte literals or padding.
+- Next: recover the two remaining argument-reader callsites, then align the
+  instruction/self stack homes and remaining case bodies. The `0x1B3` volatile
+  local and volatile-field-pointer experiments are rejected: they either
+  inflate the frame to `0x948` or fail to restore the float callsite. Keep the
+  direct natural assignment and this dispatcher as the sole target; compare
+  only this function and directly affected dependencies. Never use ASM, byte
+  literals or padding.
 - Commit format for this work: `gpt-web: ...`.
 
 ## Resume

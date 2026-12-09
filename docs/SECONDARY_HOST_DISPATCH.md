@@ -793,3 +793,20 @@ The current C++ reconstruction now preserves the native argument-reader ownershi
 - `0x1B4` reads the record index, then its first difficulty count, then obtains an unsigned-16-bit view of the adjacent count fields at record offset `0x1F8`, and finally reads/stores the second difficulty count. This preserves the native zero-extended 16-bit writes and the separate `ReadSecondaryIntArgument` call.
 
 The supporting VM reader and actor-creation definitions are marked `__declspec(noinline)` in source so the LTCG probe retains the observed standalone call boundaries. The focused VC9/LTCG build succeeds with the dispatcher stack frame still `0x310`. The callsite comparison now reports `ReadSecondaryIntArgument` at 83/83. The dispatcher remains provisional: `ReadSecondaryFloatArgument` is 106/107 and `ReadSecondaryHostIntegerValue` is 10/11. The remaining differences are still inside this same function, including the spawn argument tail and the shared record-speed tail; they are not grounds to move focus.
+
+## 2026-12-09: record-speed call-boundary experiments
+
+The `0x1B3` second float read was temporarily staged through a `volatile`
+local. In the selected wide-context build this restored the float-reader
+count to 107/107, but expanded the dispatcher frame from `0x310` to `0x948`
+and reduced executable code from 15,440 to 15,392 bytes. Replacing the local
+with a pointer to a volatile field did not help: the frame remained `0x948`
+and the float-reader count returned to 106/107. Both shapes are rejected;
+keep the direct natural assignment in `0x1B3` until a non-volatile source
+shape preserves the native call boundary.
+
+The active selected-wide baseline remains 16,216 bytes of PDB contribution
+(15,440 code + 776 dispatch data), 3,960 instructions, 464 calls and a
+`0x310` frame. `ReadSecondaryIntArgument` is 83/83; the float reader is
+106/107 and `ReadSecondaryHostIntegerValue` is 10/11. The complete dispatcher
+is still 340 bytes short and is not exact.
