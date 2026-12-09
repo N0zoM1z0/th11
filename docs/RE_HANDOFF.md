@@ -1229,3 +1229,17 @@ Both retain the original reads and stores. The selected owner now has
 16,492 bytes, 4,027 instructions, 470 calls and frame 0x310; the extent
 check still fails by 64 bytes. Register allocation, store scheduling and
 other case layout differences remain, so extent proximity is not exactness.
+
+### Animation angle tail with real screen-position dependency
+
+The 111 branch already names RuntimeGameScreenPosition, but the previous
+selected link still resolved that name to a diagnostic anchor. Include the
+existing RuntimeGameHelpers.cpp implementation in this dispatcher context.
+The two 111 position paths explicitly join the common 115 angle publication
+tail. Float-reader count is again 107/107; the compiler still places the
+shared reader in the 111 region rather than 115. The current owner has
+16,460 bytes, 4,021 instructions, 469 calls and frame 0x310. The ordinary
+spawn raw-fifth-value join trial was discarded: it merged the third and
+fourth reads too, reducing host integer reader sites to nine. Keep that
+failed trial in .analysis/gpt-web-20261209-dispatcher-case-staging.
+Continue only with the dispatcher; no strict exact result yet.

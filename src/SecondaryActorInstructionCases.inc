@@ -165,6 +165,7 @@ case 0x115:
     angleVm = ClearMissingAnimationId(&self->animationIds[slot]);
     if (!angleVm) break;
     angleIndex = 1;
+secondary_host_publish_angle:
     AnimationState(angleVm)->angle = Real(self, angleIndex);
     angleVm->flags.value |= 4;
     break;
@@ -220,15 +221,16 @@ case 0x111:
         id = CreatePositionedSecondaryEmitterAnimationVmId(File(file), &self->world.position, script);
     }
     AnimationVmView *vm = ClearMissingAnimationId(&id.value);
-    if (!(self->flags & 0x400000))
-        AnimationState(vm)->position = *RuntimeGameScreenPosition(&self->world.position);
-    else
-        AnimationState(vm)->position = self->world.position;
     angleVm = vm;
+    if (!(self->flags & 0x400000))
+    {
+        AnimationState(vm)->position = *RuntimeGameScreenPosition(&self->world.position);
+        angleIndex = 2;
+        goto secondary_host_publish_angle;
+    }
+    AnimationState(vm)->position = self->world.position;
     angleIndex = 2;
-    AnimationState(angleVm)->angle = Real(self, angleIndex);
-    angleVm->flags.value |= 4;
-    break;
+    goto secondary_host_publish_angle;
 }
 case 0x106:
 {
