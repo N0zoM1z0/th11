@@ -3,7 +3,22 @@
 {
 SecondaryHostSpawnArguments arguments;
 int words;
+int spawnValue;
 const SecondaryValue *mirroredPayload;
+case 0x10a:
+    if (g_SecondaryMaster->Slot(0)) break;
+case 0x101:
+{
+    int words = SpawnWords(instruction);
+    const SecondaryValue *payload = SpawnPayload(instruction) + words;
+    memset(&arguments, 0, sizeof(arguments));
+    arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[0].real);
+    arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[1].real);
+    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[2].integer);
+    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[3].integer);
+    spawnValue = payload[4].integer;
+    goto secondary_host_normal_spawn_tail;
+}
 case 0x109:
     if (g_SecondaryMaster->Slot(0)) break;
 case 0x100:
@@ -37,23 +52,9 @@ case 0x100:
     }
     arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
     arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[words + 4].integer);
-    SpawnParameters(self, &arguments);
-    SpawnActor(instruction, &arguments);
-    break;
-}
-case 0x10a:
-    if (g_SecondaryMaster->Slot(0)) break;
-case 0x101:
-{
-    words = SpawnWords(instruction);
-    const SecondaryValue *payload = SpawnPayload(instruction);
-    memset(&arguments, 0, sizeof(arguments));
-    arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real);
-    arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real);
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[words + 4].integer);
+    spawnValue = payload[words + 4].integer;
+secondary_host_normal_spawn_tail:
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, spawnValue);
     SpawnParameters(self, &arguments);
     SpawnActor(instruction, &arguments);
     break;

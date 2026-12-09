@@ -1332,3 +1332,21 @@ Do not retain the previous equivalent-width source merely because its
 total size was closer. Keep this native evaluation sequence; next address
 private argument ABI, shared tails and stack allocation. Strict exact
 replay still fails the complete contribution size check.
+
+### Normal spawn tail recovery
+
+Use a per-case argument slice in 101, preserve its first four reads and
+store the fifth raw value before jumping to the shared 100 decode/create
+tail. Put 101's lexical group first. The selected cold result now has
+the native per-case call ownership: 100 has eleven calls and 101 five,
+with respective intervals 389/99 and 129/38 (native 392/99 and 133/38).
+This is a semantic shared tail, with both inputs initialized before
+entering it. Physical entry order is still reversed from native.
+The complete owner is 16,540 bytes (15,764 code plus 776 tables),
+4,032 instructions, 465 direct plus two indirect calls. All three
+reader totals are restored (11/11 host integer-value, 107/107 float,
+83/83 direct integer). Frame remains 0x308 rather than 0x310.
+The extent check fails by 16 bytes; that does not measure full byte
+differences. Keep the real animation dependencies and distinct count
+thresholds. The extra real bullet-spawn caller did not recover the actor
+factory EBX/RET4 ABI and was removed from this context.
