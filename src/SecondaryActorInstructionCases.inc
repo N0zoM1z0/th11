@@ -328,7 +328,12 @@ case 0x11a:
     if (Present(x)) motion->position.x = x;
     if (Present(y)) motion->position.y = y;
     motion->flags &= ~1u;
-    RefreshWorldPosition(self);
+    CameraVector position = {
+        self->offset.position.x + self->local.position.x,
+        self->offset.position.y + self->local.position.y,
+        self->offset.position.z + self->local.position.z
+    };
+    self->world.position = position;
     UpdateSecondaryActorPosition(self);
     break;
 }
@@ -1029,7 +1034,8 @@ case 0x199:
     int slot = ReadSecondaryHostInteger(self, 1);
     SecondaryHostPattern *pattern = &Record(self, index)->patterns.values[slot];
     pattern->value5 = ReadSecondaryHostInteger(self, 2);
-    pattern->value4 = ReadSecondaryHostInteger(self, 3);
+    int value4 = ReadSecondaryHostInteger(self, 3);
+    Record(self, index)->patterns.values[slot].value4 = value4;
     pattern->value2 = ReadSecondaryHostInteger(self, 4);
     pattern->value3 = ReadSecondaryHostInteger(self, 5);
     pattern->real0 = Real(self, 6);

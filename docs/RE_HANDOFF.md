@@ -1214,3 +1214,18 @@ calls but reduced the host-integer reader total to nine instead of eleven.
 The selected owner fell to 16,300 bytes with 465 calls. Its source and
 measurements are preserved in the ignored dispatcher-resume experiment
 directory. Keep the staged vector target source and real dependencies.
+
+### World-vector and pattern-field staging
+
+At 118/11A, native forms the summed position in three float temporaries
+before assigning the world vector. Replaced the direct component helper
+with a local CameraVector and assignment. The case interval now has the
+native 181 bytes and 52 instructions, rather than 157/46. At 199, native
+recomputes the record/slot address for value4 after reading argument 3,
+then returns to the existing pattern pointer for the remaining fields.
+Expressed that same field assignment with the original index and slot.
+The interval becomes 169 bytes and 44 instructions (native 181/44).
+Both retain the original reads and stores. The selected owner now has
+16,492 bytes, 4,027 instructions, 470 calls and frame 0x310; the extent
+check still fails by 64 bytes. Register allocation, store scheduling and
+other case layout differences remain, so extent proximity is not exactness.
