@@ -1288,3 +1288,15 @@ ID storage and all null/flag/slot checks. Link their existing source
 only in the selected dispatcher context. The original exact callee
 contexts remain unchanged. Current owner: 16,544 bytes, 4,029 instructions,
 469 calls, frame 0x308; strict extent comparison remains open.
+
+### Shared switch-entry lifetimes
+
+The mirrored 105 branch previously jumped into the 104 block past its
+separate payload initialization. Both predecessors now initialize one
+common payload pointer before the shared tail. Also end the 115 slot
+local's lifetime before the angle publication label, so 111 can enter
+that label without crossing its initialization. These are source lifetime
+corrections, not claims of byte equality. Selected cold replay gives
+16,544 bytes, 4,028 instructions, 469 calls and frame 0x308; strict extent
+check remains open. The 1A9-before-1AA order trial was rejected (three/eight
+calls instead of native seven/four); both distinct thresholds remain.

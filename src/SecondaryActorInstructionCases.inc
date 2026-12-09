@@ -3,6 +3,7 @@
 {
 SecondaryHostSpawnArguments arguments;
 int words;
+const SecondaryValue *mirroredPayload;
 case 0x109:
     if (g_SecondaryMaster->Slot(0)) break;
 case 0x100:
@@ -81,10 +82,10 @@ case 0x10c:
 case 0x105:
 {
     words = SpawnWords(instruction);
-    const SecondaryValue *payload = SpawnPayload(instruction);
+    mirroredPayload = SpawnPayload(instruction);
     memset(&arguments, 0, sizeof(arguments));
-    arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real);
-    arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real);
+    arguments.position.x = ReadSecondaryHostRealValue(self, 1, mirroredPayload[words + 0].real);
+    arguments.position.y = ReadSecondaryHostRealValue(self, 2, mirroredPayload[words + 1].real);
     goto secondary_host_spawn_mirrored_tail;
 }
 case 0x10b:
@@ -92,18 +93,18 @@ case 0x10b:
 case 0x104:
 {
     words = SpawnWords(instruction);
-    const SecondaryValue *payload = SpawnPayload(instruction);
+    mirroredPayload = SpawnPayload(instruction);
     memset(&arguments, 0, sizeof(arguments));
     {
         float x = self->world.position.x;
-        arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real) + x;
+        arguments.position.x = ReadSecondaryHostRealValue(self, 1, mirroredPayload[words + 0].real) + x;
         float y = self->world.position.y;
-        arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real) + y;
+        arguments.position.y = ReadSecondaryHostRealValue(self, 2, mirroredPayload[words + 1].real) + y;
     }
 secondary_host_spawn_mirrored_tail:
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[words + 4].integer);
+    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, mirroredPayload[words + 2].integer);
+    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, mirroredPayload[words + 3].integer);
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, mirroredPayload[words + 4].integer);
     SpawnParameters(self, &arguments);
     arguments.mirrored = 1;
     CreateSecondaryHostActor(reinterpret_cast<const char *>(self->owner->current->instruction) + 0x14, &arguments);
@@ -161,8 +162,10 @@ case 0x103:
 }
 case 0x115:
 {
-    int slot = Integer(self, 0);
-    angleVm = ClearMissingAnimationId(&self->animationIds[slot]);
+    {
+        int slot = Integer(self, 0);
+        angleVm = ClearMissingAnimationId(&self->animationIds[slot]);
+    }
     if (!angleVm) break;
     angleIndex = 1;
 secondary_host_publish_angle:
