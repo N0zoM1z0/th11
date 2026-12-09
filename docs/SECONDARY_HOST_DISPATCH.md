@@ -953,3 +953,20 @@ integer 83/83. Native remains 16,556 bytes (15,780 code + 776 table), 4,003
 instructions, 467 calls. Remaining gap: 288 code bytes and 31 instructions.
 The focused replay still rejects the complete contribution; continue only on
 SecondaryActorStateView::ExecuteInstruction.
+
+## 2026-12-09: mirrored spawn backward tail
+
+Reordered the source case groups so 0x105 precedes 0x104 while preserving
+the 0x10C/0x105 and 0x10B/0x104 fallthrough pairs. Both cases use the same
+payload pointer form and share the mirrored argument tail in the later
+0x104 body. LTCG now assigns the three integer reads, SpawnParameters and
+CreateSecondaryHostActor call to 0x104; 0x105 contains only its memset and two
+real reads and jumps forward to the common tail. This matches the native
+0x104/0x105 ownership without duplicated calls.
+
+Latest selected-wide owner: 16,280 bytes (15,504 code + 776 dispatch table),
+3,976 instructions, 467 calls (465 direct, 2 indirect), frame 0x310. Reader
+totals remain float 107/107, host integer 11/11 and direct integer 83/83.
+The 0x104/0x105 per-case call distribution now matches. Native is 16,556 bytes,
+4,003 instructions and 467 calls; remaining gap 276 code bytes and 27
+instructions. Exact replay still rejects the incomplete contribution.

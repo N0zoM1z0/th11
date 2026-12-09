@@ -1066,3 +1066,17 @@ exact: float 107/107, host integer 11/11, direct integer 83/83. Native owner is
 16,556 bytes (15,780 code + 776 table), 4,003 instructions, 467 calls. Gap:
 288 code bytes and 31 instructions. Exact replay still rejects the contribution.
 Keep the active focus on ExecuteInstruction only.
+
+### 2026-12-09 mirrored spawn tail ownership
+
+Reordered the mirrored spawn case groups to put 0x105 before 0x104, retaining
+the corresponding 0x10C/0x105 and 0x10B/0x104 fallthrough pairs. Both now use
+the same payload-pointer expression and join the mirrored tail in 0x104.
+LTCG places the three integer reads, SpawnParameters and CreateSecondaryHostActor
+in 0x104; 0x105 has only memset and two real reads before its forward join.
+This restores native per-case call ownership without duplicated calls.
+Latest owner: 16,280 bytes (15,504 code + 776 table), 3,976 instructions,
+467 calls (465 direct, 2 indirect), frame 0x310. Reader totals remain
+107/107 float, 11/11 host integer and 83/83 direct integer. Native: 16,556
+bytes, 4,003 instructions, 467 calls. Remaining gap: 276 code bytes and 27
+instructions. Continue only on ExecuteInstruction.

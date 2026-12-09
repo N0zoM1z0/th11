@@ -76,27 +76,6 @@ case 0x10e:
     SpawnActor(instruction, &arguments);
     break;
 }
-case 0x10b:
-    if (g_SecondaryMaster->Slot(0)) break;
-case 0x104:
-{
-    words = SpawnWords(instruction);
-    memset(&arguments, 0, sizeof(arguments));
-    {
-        float x = self->world.position.x;
-        arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
-        float y = self->world.position.y;
-        arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
-    }
-secondary_host_spawn_mirrored_tail:
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, SpawnPayload(instruction)[words + 2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);
-    SpawnParameters(self, &arguments);
-    arguments.mirrored = 1;
-    CreateSecondaryHostActor(reinterpret_cast<const char *>(self->owner->current->instruction) + 0x14, &arguments);
-    break;
-}
 case 0x10c:
     if (g_SecondaryMaster->Slot(0)) break;
 case 0x105:
@@ -107,6 +86,28 @@ case 0x105:
     arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real);
     arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real);
     goto secondary_host_spawn_mirrored_tail;
+}
+case 0x10b:
+    if (g_SecondaryMaster->Slot(0)) break;
+case 0x104:
+{
+    words = SpawnWords(instruction);
+    const SecondaryValue *payload = SpawnPayload(instruction);
+    memset(&arguments, 0, sizeof(arguments));
+    {
+        float x = self->world.position.x;
+        arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real) + x;
+        float y = self->world.position.y;
+        arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real) + y;
+    }
+secondary_host_spawn_mirrored_tail:
+    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
+    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[words + 4].integer);
+    SpawnParameters(self, &arguments);
+    arguments.mirrored = 1;
+    CreateSecondaryHostActor(reinterpret_cast<const char *>(self->owner->current->instruction) + 0x14, &arguments);
+    break;
 }
 }
 case 0x102:
