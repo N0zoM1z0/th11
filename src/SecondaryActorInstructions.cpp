@@ -2,7 +2,24 @@
 #include "RuntimeGameHelpers.hpp"
 #include "AnimationExecution.hpp"
 #include "SecondaryHostLookup.hpp"
+#include "MenuPartnerSelection.hpp"
+#include "PauseContinueMenu.hpp"
 using namespace SecondaryHostInstructions;
+
+namespace
+{
+__forceinline const AnimationVmId &AnimationId(const unsigned int &value)
+{
+    return reinterpret_cast<const AnimationVmId &>(value);
+}
+
+__forceinline void FinishActorAnimationReplacement(SecondaryActorStateView *self,
+    unsigned int *id, int slot, AnimationVmView *vm)
+{
+    if (slot == 0) HitDimensions(self, vm);
+    if (self->flags & 0x20) HideMenuAnimationTree(AnimationId(*id));
+}
+}
 
 int SecondaryActorManagerView::ExecuteInstruction()
 {

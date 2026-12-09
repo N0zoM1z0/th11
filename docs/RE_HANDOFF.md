@@ -1276,3 +1276,15 @@ The resulting dispatcher contribution is 16,544 bytes with 4,030 instructions,
 469 calls and frame 0x308. The previous equal-size checkpoint was not exact;
 the real dependencies take precedence over preserving that coincidental
 length. The strict extent check remains open.
+
+### Animation tree visibility uses existing owners
+
+The 103/106/10D/112 animation replacement tails and 142 visibility
+loop use 0x456650, the existing HideMenuAnimationTree; 143 uses 0x456610,
+ShowPauseMenuAnimationTree. Both are previously exact owners. Replace the
+unresolved host flag helpers in this dispatcher with the real const
+AnimationVmId reference functions, retaining the existing four-byte
+ID storage and all null/flag/slot checks. Link their existing source
+only in the selected dispatcher context. The original exact callee
+contexts remain unchanged. Current owner: 16,544 bytes, 4,029 instructions,
+469 calls, frame 0x308; strict extent comparison remains open.

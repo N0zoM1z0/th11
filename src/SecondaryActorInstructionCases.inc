@@ -155,7 +155,7 @@ case 0x103:
             Selection(self).savedFile = Selection(self).file;
         }
         AnimationVmView *vm = ClearMissingAnimationId(id);
-        FinishAnimationReplacement(self, id, slot, vm);
+        FinishActorAnimationReplacement(self, id, slot, vm);
     }
     break;
 }
@@ -242,7 +242,7 @@ case 0x106:
     AnimationVmId created = CreateSecondaryEmitterAnimationVmId(File(Selection(self).file), script, 7);
     *id = created.value;
     AnimationVmView *vm = ClearMissingAnimationId(id);
-    FinishAnimationReplacement(self, id, slot, vm);
+    FinishActorAnimationReplacement(self, id, slot, vm);
     if (slot == 0)
     {
         self->flags |= 0x10000;
@@ -275,7 +275,7 @@ case 0x10d:
         File(Selection(self).file), AddInteger(self->scriptBase, 5), 7);
     *id = created.value;
     AnimationVmView *vm = ClearMissingAnimationId(id);
-    FinishAnimationReplacement(self, id, slot, vm);
+    FinishActorAnimationReplacement(self, id, slot, vm);
     break;
 }
 case 0x112:
@@ -289,7 +289,7 @@ case 0x112:
     AnimationVmId created = CreateSecondaryEmitterAnimationVmId(File(Selection(self).file), script, 7);
     *id = created.value;
     AnimationVmView *vm = ClearMissingAnimationId(id);
-    FinishAnimationReplacement(self, id, slot, vm);
+    FinishActorAnimationReplacement(self, id, slot, vm);
     break;
 }
 case 0x113:
@@ -664,14 +664,14 @@ case 0x142:
 {
     self->flags |= Integer(self, 0);
     if (self->flags & 0x20)
-        for (int i = 0; i < 10; ++i) ClearSecondaryHostAnimationFlag2(&self->animationIds[i]);
+        for (int i = 0; i < 10; ++i) HideMenuAnimationTree(AnimationId(self->animationIds[i]));
     break;
 }
 case 0x143:
 {
     self->flags &= ~Integer(self, 0);
     if (!(self->flags & 0x20))
-        for (int i = 0; i < 10; ++i) SetSecondaryHostAnimationFlag2(&self->animationIds[i]);
+        for (int i = 0; i < 10; ++i) ShowPauseMenuAnimationTree(AnimationId(self->animationIds[i]));
     break;
 }
 case 0x146:
