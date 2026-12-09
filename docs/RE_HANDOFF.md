@@ -1107,3 +1107,13 @@ native 118/165 (27/35 ins): +8 bytes, +5 instructions combined. Latest owner
 (465 direct, 2 indirect), frame 0x310. Native 16,556 bytes, 4,003
 instructions; remaining gap 256 code bytes, 23 instructions. Focused replay
 still rejects the complete contribution. Continue only on ExecuteInstruction.
+
+### 2026-12-09 count threshold semantic correction
+
+Native 1AA compares against -600 at 0x415823 and joins the conditional
+branch at 0x415764, not the preceding -512 comparison at 0x41575E.
+Restore the distinct -600 comparison before entering the common 1/2 or
+3/4 argument blocks. For selection -600 through -513 inclusive, 1AA reads
+3/4 while 1A9 reads 1/2. Previous layout measurements using the incorrect
+common -512 test are superseded for correctness. No exactness claimed.
+The sole active target remains ExecuteInstruction at 0x00412E30.
