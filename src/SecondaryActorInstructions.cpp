@@ -11,12 +11,13 @@ int SecondaryActorStateView::ExecuteInstruction()
     SecondaryActorStateView *self = this;
     SecondaryInstruction *instruction = owner->current->instruction;
     unsigned short opcode = instruction->opcode;
+    short signedOpcode = static_cast<short>(opcode);
     AnimationVmView *angleVm;
     int angleIndex;
     SecondaryHostRecord *record;
     int secondIndex;
     short firstCount;
-    switch (static_cast<short>(opcode))
+    switch (signedOpcode)
     {
 #include "SecondaryActorInstructionCases.inc"
     }

@@ -23,15 +23,34 @@ is not byte-exact credit.
   accepted full-owner comparison. The older 16,048/15,272 build recorded in
   `SECONDARY_HOST_DISPATCH.md` is a historical context and must be rebuilt
   before being treated as current.
-- Entry allocation remains visibly different: native keeps the instruction
-  pointer in EDI and derives the dispatch index in ECX; the current probe
-  keeps the opcode in EDI and spills the instruction pointer. A signed/unsigned
-  switch-only source probe did not change the frame or allocation and was
-  rejected.
-- Next: establish the complete current linked context, then work the native
-  spawn/animation/reader code paths and full function-wide instruction layout
-  one controlled C++ change at a time. Compare only this function and directly
-  affected dependencies; never use ASM, byte literals or padding.
+- Best current probe: `.analysis/gpt-web-host-opcode-locals-20261209` uses the
+  64 direct-callee source graph (40 support TUs including the owner probe) and
+  isolates the 11-byte manager adapter as a normal COFF support object. The
+  dispatcher is 15,608 code bytes (172 short), 3,970 instructions, frame
+  `0x310`, and 469 direct plus two indirect calls. The native has 15,780 code
+  bytes, 4,003 instructions, frame `0x310`, and 465 direct plus two indirect
+  calls. This is a targeted diagnostic link, not an accepted replay receipt.
+- A separate `short signedOpcode = static_cast<short>(opcode)` local, used for
+  the switch while retaining raw `opcode` for case tests, now reproduces the
+  native entry register sequence: EBX=self, ESI=owner, EDI=instruction,
+  EAX=raw opcode, ECX=signed dispatch index. The self/instruction spill slots
+  also match; the raw-opcode spill is still at `ESP+0x44` instead of native
+  `ESP+0x18`. This C++ change is now in `src/SecondaryActorInstructions.cpp`.
+- The split-adapter build boundary restores the native thiscall entry and
+  11-byte tail-jump adapter. Keeping both methods in one `/GL` TU changes the
+  dispatcher to a stack-passed internal convention; `noinline` did not fix it.
+  A non-LTCG primary build was also rejected (17,632 code bytes and no native
+  EH prologue). The adapter split is currently a diagnostic boundary, not yet
+  committed as source ownership.
+- Spawn-tail sharing remains a major gap: native 0x101 jumps into the 0x100
+  tail, and native 0x105 jumps backward into the 0x104 mirrored tail. The
+  explicit-goto probe caused VC9 to lay the common tails after the later cases
+  and reduced the owner code to 15,352 bytes; it was rejected. Candidate
+  `ReadSecondaryHostIntegerValue` calls remain 15 versus native 11.
+- Next: keep the dispatcher as the sole target; align its raw-opcode spill and
+  native spawn-tail layout, then address remaining per-case and call-site
+  differences. Compare only this function and directly affected dependencies;
+  never use ASM, byte literals or padding.
 - Commit format for this work: `gpt-web: ...`.
 
 ## Resume
