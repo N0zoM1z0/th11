@@ -971,3 +971,15 @@ receipt accepts its codegen.
 ## Active function lock — 2026-12-09
 
 Continue only on `SecondaryActorStateView::ExecuteInstruction` (native `0x00412E30`). The latest source checkpoint restores the native `0x1A6`/`0x1A7` integer-reader ownership and the `0x1B4` unsigned 16-bit count writes; focused VC9/LTCG validation keeps the `0x310` stack frame and matches all 83 direct `ReadSecondaryIntArgument` callsites. The function is not exact yet: the current focused callsite comparison still has one missing `ReadSecondaryFloatArgument` and one missing `ReadSecondaryHostIntegerValue` call. Keep working on this function only; no full cold replay is needed for these local source experiments.
+
+### 2026-12-09 focused continuation
+
+The normal spawn tail still has one missing `ReadSecondaryHostIntegerValue`
+call: the native `0x100` and `0x101` index-4 reads are separate, while the
+selected-wide candidate shares the block. `this`/`self` aliases, `fallbackWords`,
+raw instruction-word addressing, volatile payload loads, and field-pointer
+stores did not fix it; retain the natural direct assignment. The missing
+`SelectSecondaryHostCamera` anchor is another direct dependency: LTCG removes
+it, whereas normal COFF preserves a call but still uses the wrong unresolved
+anchor. Continue only on `SecondaryActorStateView::ExecuteInstruction` and
+its directly required callees; do not switch the active function.

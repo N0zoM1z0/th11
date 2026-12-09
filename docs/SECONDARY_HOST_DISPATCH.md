@@ -810,3 +810,20 @@ The active selected-wide baseline remains 16,216 bytes of PDB contribution
 `0x310` frame. `ReadSecondaryIntArgument` is 83/83; the float reader is
 106/107 and `ReadSecondaryHostIntegerValue` is 10/11. The complete dispatcher
 is still 340 bytes short and is not exact.
+
+## 2026-12-09: normal-spawn reader tail probes
+
+The remaining `ReadSecondaryHostIntegerValue` deficit is the `0x100`/`0x101`
+index-4 read: native has distinct calls at `0x412FFC` and `0x4130C9`, while the
+selected wide candidate shares the equivalent call block. Changing `self` to
+`this`, introducing `fallbackWords`, using a raw instruction-word alias,
+loading through a volatile payload view, and storing through local/volatile
+field aliases did not restore the missing call in the selected wide build.
+These probes are rejected; retain the direct `arguments.value00c` assignment.
+
+A normal COFF dispatcher object is 15,924 bytes and retains the
+`SelectSecondaryHostCamera` and `D3DXVec3Project` calls, but still has only ten
+`ReadSecondaryHostIntegerValue` call relocations. LTCG removes the unresolved
+`SelectSecondaryHostCamera` anchor entirely. The native `0x00401EA0` call is a
+real camera-selection/update routine; it remains a direct dependency to
+resolve while keeping the dispatcher as the sole active target.
