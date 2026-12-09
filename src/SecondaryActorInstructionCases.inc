@@ -362,7 +362,7 @@ case 0x11b:
         Present(y) ? y : motion->position.y, 0.0f
     };
     tween->target = target;
-    ResetSecondaryHostVectorTimer(tween);
+    ResetAnimationVectorTweenTime(tween);
     motion->flags &= ~1u;
     break;
 }
@@ -385,7 +385,7 @@ case 0x132:
         Present(y) ? y : motion->position.y, 0.0f
     };
     tween->target = target;
-    ResetSecondaryHostVectorTimer(tween);
+    ResetAnimationVectorTweenTime(tween);
     motion->flags &= ~1u;
     break;
 }

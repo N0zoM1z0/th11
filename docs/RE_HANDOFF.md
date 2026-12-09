@@ -1122,3 +1122,16 @@ against -600 and jumps to the conditional branch at 0x415764, skipping
 case now selects the shared low or middle argument block using its own
 threshold. This corrects the regression introduced by the previous shared
 threshold experiment. Call placement alone is not a sufficient criterion.
+
+### Native vector tween timer dependency
+
+Both vector tween groups 119/11B and 131/132 call native 0x405C60
+(at 0x413C7A and 0x413E07). Use the existing
+ResetAnimationVectorTweenTime declaration and implementation instead of the
+unresolved ResetSecondaryHostVectorTimer anchor. The selected cold link
+now resolves the real support function. The corrected count thresholds
+remain distinct. The current complete dispatcher is 16,284 bytes
+(15,508 code + 776 table), 3,976 instructions, 465 direct plus two indirect
+calls and frame 0x310. Strict replay still fails the extent check, with
+272 bytes remaining. The 1A9/1AA physical call distribution remains
+five/six versus native seven/four; keep the correct semantics.
