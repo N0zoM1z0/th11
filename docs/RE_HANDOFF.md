@@ -1050,3 +1050,19 @@ integer 83/83; frame remains 0x310. Latest owner: 16,248 bytes (15,472 code
 0x105 tail placement, 0x1A9/0x1AA integer-read placement, and one call
 in 0x1AD/0x1B2. A mirrored-tail duplication trial raised host-integer
 reads to 14; it was reverted. Continue only on ExecuteInstruction.
+
+### 2026-12-09 advanced-packet call ownership
+
+The 0x19D/0x1B0 and 0x1AD/0x1B2 advanced packet tails were being
+merged by LTCG into the earlier 19D/1B0 region, losing the native 1AD/1B2
+creation call site. Moved only the 1AD/1B2 SecondaryHostIntegerDestination
+lookup to immediately after CreateSecondaryHostObject. The lookup reads
+only the current VM instruction's reference metadata and stack destination;
+the object-creation path does not modify that instruction or stack. This
+keeps both creation calls distinct and restores the call to the 1AD/1B2 region.
+Latest owner: 16,268 bytes (15,492 code + 776 table), 3,972 instructions,
+467 calls (465 direct, 2 indirect), frame 0x310. All three reader totals remain
+exact: float 107/107, host integer 11/11, direct integer 83/83. Native owner is
+16,556 bytes (15,780 code + 776 table), 4,003 instructions, 467 calls. Gap:
+288 code bytes and 31 instructions. Exact replay still rejects the contribution.
+Keep the active focus on ExecuteInstruction only.

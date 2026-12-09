@@ -932,3 +932,24 @@ mismatches include the mirrored 0x104/0x105 tail ownership, the 0x1A9/
 0x1B2 combined case. Keep the current non-volatile normal-spawn implementation;
 a duplicated mirrored-tail experiment raised the integer-reader count to 14
 and was discarded.
+
+## 2026-12-09: keep the advanced-packet creation call in 1AD/1B2
+
+The 0x19D/0x1B0 and 0x1AD/0x1B2 cases have similar advanced-packet
+creation tails. LTCG had merged their CreateSecondaryHostObject(&packet, 1)
+calls into the earlier 0x19D/0x1B0 body, leaving the native 0x1AD/
+0x1B2 owner without its own call site. In the latter case only, resolve
+SecondaryHostIntegerDestination(self) after object creation and then store
+the returned id. This is safe for the current helper: it reads only the
+current instruction's reference metadata and VM stack destination; object
+creation does not modify that VM instruction or stack. The changed ordering
+keeps the two creation tails distinct without adding a helper or a dummy call.
+
+Latest selected-wide owner: PDB contribution 16,268 bytes (15,492 code + 776
+dispatch table), 3,972 instructions, 467 calls (465 direct, 2 indirect), frame
+0x310. This restores the missing direct call and the 0x1AD/0x1B2 call
+ownership. Reader totals remain float 107/107, host integer 11/11, direct
+integer 83/83. Native remains 16,556 bytes (15,780 code + 776 table), 4,003
+instructions, 467 calls. Remaining gap: 288 code bytes and 31 instructions.
+The focused replay still rejects the complete contribution; continue only on
+SecondaryActorStateView::ExecuteInstruction.

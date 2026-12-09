@@ -1211,7 +1211,6 @@ case 0x1b2:
 {
     SecondaryHostAdvancedPacket packet;
     ResetSecondaryHostAdvancedPacket(&packet);
-    int *destination = SecondaryHostIntegerDestination(self);
     if (instruction->opcode == 0x1b2) packet.patterns = Record(self, 0)->patterns;
     StoreRecordPosition(packet.position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
@@ -1230,6 +1229,7 @@ case 0x1b2:
     packet.value48 = Record(self, 0)->value208;
     packet.flags = flags & ~2u;
     int id = CreateSecondaryHostObject(&packet, 1);
+    int *destination = SecondaryHostIntegerDestination(self);
     if (destination) *destination = id;
     break;
 }
