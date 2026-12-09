@@ -1038,3 +1038,15 @@ bytes (15,780 code + 776 table), 4,003 instructions, 467 direct calls. Remaining
 gap: 324 code bytes, 39 instructions, two direct calls. The selected-wide
 replay still rejects the incomplete PDB contribution. Continue only on
 \`SecondaryActorStateView::ExecuteInstruction\`.
+
+### 2026-12-09 normal spawn tail
+
+Changed 0x100/0x101 to duplicate the normal spawn tail in natural C++.
+LTCG now folds the duplicate into the earlier 0x100 region, matching native
+tail ownership. Reader totals are float 107/107, host integer 11/11, direct
+integer 83/83; frame remains 0x310. Latest owner: 16,248 bytes (15,472 code
++ 776 table), 3,967 instructions, 464 direct calls. Native: 16,556 bytes,
+4,003 instructions, 465 direct calls. Still mismatched: mirrored 0x104/
+0x105 tail placement, 0x1A9/0x1AA integer-read placement, and one call
+in 0x1AD/0x1B2. A mirrored-tail duplication trial raised host-integer
+reads to 14; it was reverted. Continue only on ExecuteInstruction.

@@ -914,3 +914,21 @@ contains 4,003 instructions and 467 direct calls. The candidate remains 324
 bytes and 39 instructions short, with two direct calls still unaccounted for.
 Do not switch functions; continue matching the remaining dispatcher body and
 its source-level call boundaries.
+
+## 2026-12-09: normal spawn tail call ownership
+
+The 0x100 and 0x101 normal-spawn cases now duplicate the final argument
+reads and spawn submission in natural C++ instead of using the forward shared
+label. LTCG folds the duplicate into the earlier 0x100 region; the 0x101
+path now joins the native earlier tail. This restores ReadSecondaryHostIntegerValue
+to 11/11 without changing the 0x310 frame. The float and direct integer
+readers remain 107/107 and 83/83.
+
+Latest selected-wide owner: PDB contribution 16,248 bytes (15,472 code + 776
+table), 3,967 instructions, 464 direct calls, frame 0x310. The native owner
+has 16,556 bytes, 4,003 instructions and 465 direct calls. Remaining focused
+mismatches include the mirrored 0x104/0x105 tail ownership, the 0x1A9/
+0x1AA integer-read distribution, and one missing call in the 0x1AD/
+0x1B2 combined case. Keep the current non-volatile normal-spawn implementation;
+a duplicated mirrored-tail experiment raised the integer-reader count to 14
+and was discarded.

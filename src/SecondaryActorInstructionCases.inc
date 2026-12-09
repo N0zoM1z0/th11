@@ -8,21 +8,22 @@ case 0x109:
 case 0x100:
 {
     words = SpawnWords(instruction);
+    const SecondaryValue *payload = SpawnPayload(instruction);
     memset(&arguments, 0, sizeof(arguments));
     {
         float x = self->world.position.x;
         if (!(self->flags & 0x400000))
         {
-            arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
+            arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real) + x;
             float y = self->world.position.y;
-            arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
+            arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real) + y;
         }
         else
         {
             CameraVector position;
-            position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + x;
+            position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real) + x;
             float y = self->world.position.y;
-            position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
+            position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real) + y;
             position.z = self->world.position.z;
             SelectSecondaryHostCamera(&g_SecondaryHostProjectionRenderer, 0);
             CameraView &camera = g_SecondaryHostProjectionRenderer.camera;
@@ -33,10 +34,9 @@ case 0x100:
             arguments.position.z = 0.0f;
         }
     }
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, SpawnPayload(instruction)[words + 2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
-secondary_host_spawn_normal_tail:
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);
+    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
+    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[words + 4].integer);
     SpawnParameters(self, &arguments);
     SpawnActor(instruction, &arguments);
     break;
@@ -52,7 +52,10 @@ case 0x101:
     arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real);
     arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
     arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
-    goto secondary_host_spawn_normal_tail;
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[words + 4].integer);
+    SpawnParameters(self, &arguments);
+    SpawnActor(instruction, &arguments);
+    break;
 }
 case 0x10f:
     if (g_SecondaryMaster->Slot(0)) break;
