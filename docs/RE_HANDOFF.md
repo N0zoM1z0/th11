@@ -12,44 +12,49 @@ is not byte-exact credit.
   tail; executable code is 15,780 bytes. The member source is
   `src/SecondaryActorInstructions.cpp` plus
   `src/SecondaryActorInstructionCases.inc` (154 handled opcode values). The
-  separate 11-byte manager adapter is already exact; the 16,556-byte
-  dispatcher is not.
-- Target SHA-256 and VC9 RTM 21022 were reverified on 2026-12-09. The
-  diagnostic `/GL` build in `.analysis/probe-secondary-host-with-pair-access-ltcg.py`
-  currently produces a 16,204-byte PDB contribution (15,428 code bytes plus
-  the same 776-byte table), a `0x318` frame and 463 call instructions
-  (461 direct plus two indirect), against native `0x310` and 465 direct plus
-  two indirect. This is a probe link with unresolved support anchors, not an
-  accepted full-owner comparison. The older 16,048/15,272 build recorded in
-  `SECONDARY_HOST_DISPATCH.md` is a historical context and must be rebuilt
-  before being treated as current.
-- Best current probe: `.analysis/gpt-web-host-opcode-locals-20261209` uses the
-  64 direct-callee source graph (40 support TUs including the owner probe) and
-  isolates the 11-byte manager adapter as a normal COFF support object. The
-  dispatcher is 15,608 code bytes (172 short), 3,970 instructions, frame
-  `0x310`, and 469 direct plus two indirect calls. The native has 15,780 code
-  bytes, 4,003 instructions, frame `0x310`, and 465 direct plus two indirect
-  calls. This is a targeted diagnostic link, not an accepted replay receipt.
-- A separate `short signedOpcode = static_cast<short>(opcode)` local, used for
-  the switch while retaining raw `opcode` for case tests, now reproduces the
-  native entry register sequence: EBX=self, ESI=owner, EDI=instruction,
-  EAX=raw opcode, ECX=signed dispatch index. The self/instruction spill slots
-  also match; the raw-opcode spill is still at `ESP+0x44` instead of native
-  `ESP+0x18`. This C++ change is now in `src/SecondaryActorInstructions.cpp`.
-- The split-adapter build boundary restores the native thiscall entry and
-  11-byte tail-jump adapter. Keeping both methods in one `/GL` TU changes the
-  dispatcher to a stack-passed internal convention; `noinline` did not fix it.
-  A non-LTCG primary build was also rejected (17,632 code bytes and no native
-  EH prologue). The adapter split is currently a diagnostic boundary, not yet
-  committed as source ownership.
-- Spawn-tail sharing remains a major gap: native 0x101 jumps into the 0x100
-  tail, and native 0x105 jumps backward into the 0x104 mirrored tail. The
-  explicit-goto probe caused VC9 to lay the common tails after the later cases
-  and reduced the owner code to 15,352 bytes; it was rejected. Candidate
-  `ReadSecondaryHostIntegerValue` calls remain 15 versus native 11.
-- Next: keep the dispatcher as the sole target; align its raw-opcode spill and
-  native spawn-tail layout, then address remaining per-case and call-site
-  differences. Compare only this function and directly affected dependencies;
+  separate 11-byte manager adapter is already strict-exact; the dispatcher is
+  not.
+- Target SHA-256 and VC9 RTM 21022 were reverified on 2026-12-09. The selected
+  wide-context cold build `execute-secondary-actor-instruction-frontier` now
+  emits a 16,192-byte PDB contribution (15,416 code bytes plus the same
+  776-byte table), 3,958 instructions, 464 direct plus two indirect calls,
+  and frame `0x310`. The native has 15,780 code bytes, 4,003 instructions,
+  465 direct plus two indirect calls, and frame `0x310`. The complete-owner
+  comparator rejects this build because its PDB contribution is 364 bytes
+  short; this is not exactness credit.
+- Controlled same-context baseline from the parent source measured 16,172 PDB
+  bytes / 15,396 code bytes / 3,955 instructions / 464 direct plus two
+  indirect calls / frame `0x310`. The current source improves that to
+  16,192 / 15,416 / 3,958 with the same call count and frame. The entry now
+  keeps EBX=self, ESI=owner, EDI=instruction, EAX=zero-extended opcode, and
+  ECX=signed dispatch index. Raw opcode is spilled at `ESP+0x18`, matching the
+  native stack home. The candidate still spills the instruction at
+  `ESP+0x34` instead of native `ESP+0x20`, and does not yet reproduce the
+  native self home at `ESP+0x1c`.
+- The source change is natural C++: `short signedOpcode` is used for the
+  dispatch switch, and 18 case-selection expressions now reread
+  `instruction->opcode` instead of extending the raw local's lifetime. The
+  three `0x1af`/`0x1b0`/`0x1b1` tests retain the local opcode. In the separate
+  40-support-TU diagnostic link with the 11-byte adapter isolated as normal
+  COFF, this yields 16,400 PDB bytes / 15,624 code bytes / 3,979
+  instructions / 469 direct plus two indirect calls / frame `0x310`. That
+  diagnostic context is useful for source experiments, not a canonical replay
+  receipt.
+- Spawn-tail sharing is still open. Native `0x101` jumps into the `0x100`
+  tail, and native `0x105` jumps backward into the `0x104` mirrored tail. In
+  the current non-shared diagnostic source,
+  `ReadSecondaryHostIntegerValue` is called 15 times versus native 11, and
+  `CreateSecondaryHostActor` four times versus native three; the excess calls
+  are in the `0x101`/`0x105` tails. The explicit shared-label probe lays the
+  tails after the later cases, loses four integer-reader calls and one actor
+  creation call, and was rejected. Do not promote it.
+- The canonical wide-context build preserves the 11-byte manager adapter
+  tail jump. A narrower diagnostic with both methods in one `/GL` TU once
+  produced a different adapter/calling convention; that result is
+  context-specific and is not the current canonical baseline.
+- Next: keep this dispatcher as the sole target; reproduce the two backward
+  spawn-tail joins, then align the remaining instruction/self stack homes and
+  call sites. Compare only this function and directly affected dependencies;
   never use ASM, byte literals or padding.
 - Commit format for this work: `gpt-web: ...`.
 

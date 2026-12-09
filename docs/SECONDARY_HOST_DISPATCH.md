@@ -607,6 +607,53 @@ interval error 1102). VC9 still threads the three identical tests into one
 branch here, while native keeps all three compares; the cause is open.
 
 
+## 2026-12-09: opcode lifetime, entry allocation and selected wide replay
+
+The active source keeps the dispatch value as a `short signedOpcode` while
+retaining the raw `unsigned short opcode` local for the three native tests in
+`0x1af`, `0x1b0` and `0x1b1`. The 18 other case-selection expressions in the
+`0x118` through `0x125` and `0x12a` through `0x12f` groups now reread
+`instruction->opcode`. This is a source-level lifetime change, not a register
+annotation: the native repeatedly reads the instruction field for these
+independent selections instead of extending one local's live range.
+
+A same-context wide build was made before and after this change using only
+`execute-secondary-actor-instruction-frontier` (no full cohort replay):
+
+| Measure | Parent source | Current source | Native |
+| --- | ---: | ---: | ---: |
+| PDB owner contribution | 16,172 B | 16,192 B | 16,556 B |
+| Executable code | 15,396 B | 15,416 B | 15,780 B |
+| Dispatch data | 776 B | 776 B | 776 B |
+| Instructions | 3,955 | 3,958 | 4,003 |
+| Direct calls | 464 | 464 | 465 |
+| Indirect calls | 2 | 2 | 2 |
+| Stack frame | `0x310` | `0x310` | `0x310` |
+
+The new entry sequence is EBX=self, ESI=owner, EDI=instruction, EAX=
+zero-extended opcode, and ECX=signed dispatch index. The raw opcode spill now
+uses `ESP+0x18`, as in native. The instruction spill remains at `ESP+0x34`
+instead of native `ESP+0x20`, and the native `ESP+0x1c` self home is absent.
+The selected complete-owner replay rejects the current build because the PDB
+contribution is still 364 bytes short. Matching the frame, table and call
+counts is not proof of exactness.
+
+A separate 40-support-TU diagnostic build isolates the manager adapter as a
+normal COFF support object and gives the dispatcher 15,624 code bytes, 3,979
+instructions, 469 direct plus two indirect calls, and the same `0x310` frame.
+This is a controlled source experiment, not the canonical wide-context result
+or an accepted replay.
+
+The spawn tails remain the largest call-count issue in that diagnostic:
+native has 11 `ReadSecondaryHostIntegerValue` calls and three
+`CreateSecondaryHostActor` calls; the non-shared candidate has 15 and four.
+The extra calls come from `0x101` and `0x105`, which should jump backward into
+the tails owned by `0x100` and `0x104`. An explicit shared-label C++ probe
+placed both tails after the later cases instead, losing four reader calls
+and one actor-creation call. It is rejected. Next, find a natural source shape
+that preserves the backward tail joins without disturbing the current opcode
+lifetime improvement.
+
 ## 2026-11-27: native case layout of ExecuteSecondaryActorInstruction
 
 VC9 lays switch case bodies out in lexical order, and the native order of

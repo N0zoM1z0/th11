@@ -321,7 +321,7 @@ case 0x133:
 case 0x118:
 case 0x11a:
 {
-    SecondaryMotionView *motion = opcode == 0x118 ? &self->local : &self->offset;
+    SecondaryMotionView *motion = instruction->opcode == 0x118 ? &self->local : &self->offset;
     float x = Real(self, 0);
     float y = Real(self, 1);
     if (Present(x)) motion->position.x = x;
@@ -334,7 +334,7 @@ case 0x11a:
 case 0x128:
 case 0x129:
 {
-    SecondaryMotionView *motion = opcode == 0x128 ? &self->local : &self->offset;
+    SecondaryMotionView *motion = instruction->opcode == 0x128 ? &self->local : &self->offset;
     float x = Real(self, 0);
     float y = Real(self, 1);
     float z = Real(self, 2);
@@ -347,8 +347,8 @@ case 0x129:
 case 0x119:
 case 0x11b:
 {
-    SecondaryMotionView *motion = opcode == 0x119 ? &self->local : &self->offset;
-    StageVectorTween *tween = opcode == 0x119 ? &self->localTween : &self->offsetTween;
+    SecondaryMotionView *motion = instruction->opcode == 0x119 ? &self->local : &self->offset;
+    StageVectorTween *tween = instruction->opcode == 0x119 ? &self->localTween : &self->offsetTween;
     float x = Real(self, 2);
     float y = Real(self, 3);
     tween->duration = Integer(self, 0);
@@ -368,8 +368,8 @@ case 0x11b:
 case 0x131:
 case 0x132:
 {
-    SecondaryMotionView *motion = opcode == 0x131 ? &self->local : &self->offset;
-    StageVectorTween *tween = opcode == 0x131 ? &self->localTween : &self->offsetTween;
+    SecondaryMotionView *motion = instruction->opcode == 0x131 ? &self->local : &self->offset;
+    StageVectorTween *tween = instruction->opcode == 0x131 ? &self->localTween : &self->offsetTween;
     float x = Real(self, 3);
     float y = Real(self, 4);
     CameraVector control1 = { Real(self, 1), Real(self, 2), 0.0f };
@@ -391,7 +391,7 @@ case 0x132:
 case 0x11c:
 case 0x11e:
 {
-    SecondaryMotionView *motion = opcode == 0x11c ? &self->local : &self->offset;
+    SecondaryMotionView *motion = instruction->opcode == 0x11c ? &self->local : &self->offset;
     float angle = Real(self, 0);
     float speed = Real(self, 1);
     if (Present(angle))
@@ -406,8 +406,8 @@ case 0x11e:
 case 0x11d:
 case 0x11f:
 {
-    SecondaryMotionView *motion = opcode == 0x11d ? &self->local : &self->offset;
-    SecondaryPairTween *tween = &self->pairTweens[opcode == 0x11d ? 0 : 1];
+    SecondaryMotionView *motion = instruction->opcode == 0x11d ? &self->local : &self->offset;
+    SecondaryPairTween *tween = &self->pairTweens[instruction->opcode == 0x11d ? 0 : 1];
     float angle = Real(self, 2);
     float speed = Real(self, 3);
     tween->mode = Integer(self, 1);
@@ -445,7 +445,7 @@ case 0x11f:
 case 0x120:
 case 0x122:
 {
-    SecondaryMotionView *motion = opcode == 0x120 ? &self->local : &self->offset;
+    SecondaryMotionView *motion = instruction->opcode == 0x120 ? &self->local : &self->offset;
     float angle = Real(self, 0);
     float speed = Real(self, 1);
     float radius = Real(self, 2);
@@ -464,9 +464,9 @@ case 0x122:
 case 0x121:
 case 0x123:
 {
-    SecondaryMotionView *motion = opcode == 0x121 ? &self->local : &self->offset;
-    SecondaryPairTween *angularTween = opcode == 0x121 ? &self->pairTweens[0] : &self->pairTweens[1];
-    SecondaryPairTween *radialTween = opcode == 0x121 ? &self->pairTweens[2] : &self->pairTweens[3];
+    SecondaryMotionView *motion = instruction->opcode == 0x121 ? &self->local : &self->offset;
+    SecondaryPairTween *angularTween = instruction->opcode == 0x121 ? &self->pairTweens[0] : &self->pairTweens[1];
+    SecondaryPairTween *radialTween = instruction->opcode == 0x121 ? &self->pairTweens[2] : &self->pairTweens[3];
     float speed = Real(self, 2);
     float radius = Real(self, 3);
     float radialVelocity = Real(self, 4);
@@ -489,7 +489,7 @@ case 0x123:
 case 0x12a:
 case 0x12b:
 {
-    SecondaryMotionView *motion = opcode == 0x12a ? &self->local : &self->offset;
+    SecondaryMotionView *motion = instruction->opcode == 0x12a ? &self->local : &self->offset;
     float x = Real(self, 0);
     float y = Real(self, 1);
     if (Present(x)) motion->velocity.x = x;
@@ -524,11 +524,11 @@ case 0x12e:
 case 0x12d:
 case 0x12f:
 {
-    SecondaryMotionView *motion = opcode == 0x12d ? &self->local : &self->offset;
+    SecondaryMotionView *motion = instruction->opcode == 0x12d ? &self->local : &self->offset;
     // Keep the three tween selections independent. The combined pair-index
     // expression folds these into one branch and loses the native staging.
     SecondaryPairTween *angular = instruction->opcode == 0x12d ? &self->pairTweens[0] : &self->pairTweens[1];
-    SecondaryPairTween *radial = static_cast<short>(opcode) == 0x12d ? &self->pairTweens[2] : &self->pairTweens[3];
+    SecondaryPairTween *radial = static_cast<short>(instruction->opcode) == 0x12d ? &self->pairTweens[2] : &self->pairTweens[3];
     // This case group contains only 12d and 12f; the inverted test preserves
     // the third independent pointer selection in the native branch.
     SecondaryPairTween *ellipse = instruction->opcode != 0x12f ? &self->pairTweens[4] : &self->pairTweens[5];
@@ -586,8 +586,8 @@ case 0x15a:
 case 0x124:
 case 0x125:
 {
-    SecondaryMotionView *motion = opcode == 0x124 ? &self->local : &self->offset;
-    SecondaryPairTween *tween = &self->pairTweens[opcode == 0x124 ? 0 : 1];
+    SecondaryMotionView *motion = instruction->opcode == 0x124 ? &self->local : &self->offset;
+    SecondaryPairTween *tween = &self->pairTweens[instruction->opcode == 0x124 ? 0 : 1];
     float angle;
     // These bound branches include unordered comparisons; the sentinel gates
     // elsewhere in this fragment use ordered greater-than instead.
