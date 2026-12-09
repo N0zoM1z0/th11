@@ -40,7 +40,6 @@ SecondaryActorManagerView *__stdcall CreateSecondaryHostActor(const char *script
 int __stdcall ReadSecondaryHostIntegerValue(SecondaryActorStateView *self, int index, int value);
 float __stdcall ReadSecondaryHostRealValue(SecondaryActorStateView *self, int index, float value);
 __declspec(noinline) void __stdcall SelectSecondaryHostCamera(SecondaryHostProjectionRenderer *self, int index);
-const CameraVector *__stdcall OffsetSecondaryHostPosition(const CameraVector *position);
 void __stdcall ClearSecondaryHostAnimationFlag2(unsigned int *id);
 AnimationVmId __stdcall CreateDirectPositionAnimationVmId(AnimationFileView *file,
     const CameraVector *position, int script, int layer);

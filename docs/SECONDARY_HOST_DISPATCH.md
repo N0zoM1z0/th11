@@ -970,3 +970,21 @@ totals remain float 107/107, host integer 11/11 and direct integer 83/83.
 The 0x104/0x105 per-case call distribution now matches. Native is 16,556 bytes,
 4,003 instructions and 467 calls; remaining gap 276 code bytes and 27
 instructions. Exact replay still rejects the incomplete contribution.
+
+## 2026-12-09: native animation screen-position and angle tail
+
+The 0x111 path now calls the existing RuntimeGameScreenPosition implementation,
+which performs the native persistent screen-space conversion, rather than the
+unimplemented OffsetSecondaryHostPosition anchor. Removed that stale declaration.
+The 0x111 and 0x115 cases now spell out the same angle-publication tail as natural
+C++ assignments instead of using a forward goto. LTCG places the shared
+ReadSecondaryFloatArgument call in the 0x115 region, with 0x111 joining it,
+matching native per-case call ownership. The 0x111/0x115 call distributions
+now match the native handlers.
+
+Latest selected-wide owner: 16,296 bytes (15,520 code + 776 table), 3,979
+instructions, 467 calls (465 direct, 2 indirect), frame 0x310. Reader totals
+remain 107/107 float, 11/11 host integer and 83/83 direct integer. The 0x111
+and 0x115 per-case calls now match; remaining call-placement mismatch is
+0x1A9/0x1AA. Native owner is 16,556 bytes (15,780 code + 776 table), 4,003
+instructions; remaining gap 260 code bytes and 24 instructions.

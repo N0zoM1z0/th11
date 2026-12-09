@@ -1,4 +1,5 @@
 #include "SecondaryActorInstructionRecords.hpp"
+#include "RuntimeGameHelpers.hpp"
 using namespace SecondaryHostInstructions;
 
 int SecondaryActorManagerView::ExecuteInstruction()

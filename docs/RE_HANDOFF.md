@@ -1080,3 +1080,17 @@ Latest owner: 16,280 bytes (15,504 code + 776 table), 3,976 instructions,
 107/107 float, 11/11 host integer and 83/83 direct integer. Native: 16,556
 bytes, 4,003 instructions, 467 calls. Remaining gap: 276 code bytes and 27
 instructions. Continue only on ExecuteInstruction.
+
+### 2026-12-09 animation position and angle tail
+
+Replaced the 0x111 call to the unresolved OffsetSecondaryHostPosition anchor
+with the actual RuntimeGameScreenPosition implementation (x+32+192, y+16,
+preserved z), and removed the stale declaration. Duplicated the natural angle
+publication assignments in 0x111 and 0x115; LTCG now places the shared float
+reader in the 0x115 region and 0x111 joins it, matching native call ownership.
+The 0x111/0x115 per-case call distributions now match. Latest owner: 16,296
+bytes (15,520 code + 776 table), 3,979 instructions, 467 calls (465 direct,
+2 indirect), frame 0x310. Reader totals remain 107/107, 11/11 and 83/83.
+Only remaining per-case call-distribution mismatch is 0x1A9/0x1AA. Native:
+16,556 bytes, 4,003 instructions; gap 260 code bytes and 24 instructions.
+Continue only on ExecuteInstruction.
