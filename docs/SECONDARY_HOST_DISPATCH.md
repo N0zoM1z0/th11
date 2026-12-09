@@ -781,3 +781,15 @@ assignment at entry (native keeps the instruction in EDI and spills self, the
 instruction and the zero-extended opcode to 0x1C/0x20/0x18; ours keeps the
 opcode in DI), argument-read scheduling, and about 45 callees that exist only as declarations
 (`.analysis/claude-anchor-callees.py`).
+
+## 2026-12-09 active source frontier: difficulty count calls
+
+The sole active function remains `SecondaryActorStateView::ExecuteInstruction` (native entry `0x00412E30`). It is not exact; do not switch to another function until the full dispatcher is exact.
+
+The current C++ reconstruction now preserves the native argument-reader ownership for the difficulty record setters:
+
+- `0x1A6` reads its record index directly through `Integer(self, 0)`.
+- `0x1A7` reads its record index through `ReadSecondaryHostInteger(self, 0)`.
+- `0x1B4` reads the record index, then its first difficulty count, then obtains an unsigned-16-bit view of the adjacent count fields at record offset `0x1F8`, and finally reads/stores the second difficulty count. This preserves the native zero-extended 16-bit writes and the separate `ReadSecondaryIntArgument` call.
+
+The supporting VM reader and actor-creation definitions are marked `__declspec(noinline)` in source so the LTCG probe retains the observed standalone call boundaries. The focused VC9/LTCG build succeeds with the dispatcher stack frame still `0x310`. The callsite comparison now reports `ReadSecondaryIntArgument` at 83/83. The dispatcher remains provisional: `ReadSecondaryFloatArgument` is 106/107 and `ReadSecondaryHostIntegerValue` is 10/11. The remaining differences are still inside this same function, including the spawn argument tail and the shared record-speed tail; they are not grounds to move focus.

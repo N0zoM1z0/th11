@@ -967,3 +967,7 @@ Keep focus on `DrawAsciiManager`. The next attempt must model a natural
 loop-carried value that wins EDX early but does not remain a scale-view pointer
 through glyph drawing. Do not mark the function exact until the focused replay
 receipt accepts its codegen.
+
+## Active function lock — 2026-12-09
+
+Continue only on `SecondaryActorStateView::ExecuteInstruction` (native `0x00412E30`). The latest source checkpoint restores the native `0x1A6`/`0x1A7` integer-reader ownership and the `0x1B4` unsigned 16-bit count writes; focused VC9/LTCG validation keeps the `0x310` stack frame and matches all 83 direct `ReadSecondaryIntArgument` callsites. The function is not exact yet: the current focused callsite comparison still has one missing `ReadSecondaryFloatArgument` and one missing `ReadSecondaryHostIntegerValue` call. Keep working on this function only; no full cold replay is needed for these local source experiments.
