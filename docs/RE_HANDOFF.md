@@ -53,8 +53,15 @@ is not byte-exact credit.
   `0x100`/`0x101` and `0x104`/`0x105` spawn tails. `ReadSecondaryIntArgument`
   is 82 versus native 83. Case `0x1b4` has a backward jump into a shared third
   reader in the candidate, so interval-local counts are not enough to assign
-  the global one-call deficit. The spawn-tail labels tested so far move shared
-  code after the later case and are not promoted.
+  the global one-call deficit. Spawn-tail experiments are recorded in
+  `SECONDARY_HOST_DISPATCH.md`; none yet reproduces both native backward joins.
+- The canonical wide context has a different inlining profile from the
+  40-support diagnostic: it has 460 direct calls (native 465),
+  `ReadSecondaryHostIntegerValue` 9 versus 11,
+  `ReadSecondaryFloatArgument` 106 versus 107, and
+  `ReadSecondaryIntArgument` 82 versus 83. Making `SecondaryHostArguments.cpp`
+  and `SecondaryScript.cpp` normal support objects did not restore the native
+  layout (15,088 code bytes, 4,174 instructions); do not promote that build.
 - Next: recover the two backward spawn-tail joins and the remaining `0x1b4`
   integer-read site, then align the instruction/self stack homes and the
   remaining case bodies. Keep this dispatcher as the sole target; compare only

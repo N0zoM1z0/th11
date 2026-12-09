@@ -640,6 +640,37 @@ of that case is not the whole global call count; the one-call global deficit
 is not yet localized. Continue with the spawn-tail joins and the remaining
 stack-home differences.
 
+
+## 2026-12-09: spawn-tail layout experiments
+
+The native spawn control flow has two distinct backward joins: `0x101` joins
+only the final `0x100` reader/spawn tail (its own first two integer reads remain
+separate), while `0x105` joins the `0x104` mirrored reader tail. Several natural
+C++ variants have been built in the same 40-support-TU diagnostic context:
+
+| Variant | Code bytes | Instructions | Direct calls | Notes |
+| --- | ---: | ---: | ---: | --- |
+| Explicit shared tails | 15,352 | 3,911 | 461 | Over-shares the normal spawn pair; two direct calls short |
+| Split tail-value local | 15,432 | 3,937 | 459 | Keeps the arg3/4 reads distinct, but the shared arg5 tail is laid out after `0x101`; six direct calls short |
+| Duplicate tail-value locals | 15,560 | 3,964 | 464 | One direct call short; the normal tail still lays out after `0x101` |
+| Normal-tail stubs | 15,500 | 3,951 | 465 | Correct total call count, but the `0x101`/`0x105` callsite layout is still wrong |
+| Record-speed-tail baseline | 15,608 | 3,973 | 465 | Best current combined source candidate; 172 bytes short of native code |
+
+All rows retain the `0x310` frame and 776-byte dispatch-data tail. They are
+source-only experiments, not accepted replay results. The 40-support diagnostic
+has 180 unresolved link anchors; its call count must not be confused with the
+canonical wide-context replay. The canonical replay remains 15,416 code bytes,
+3,955 instructions and 460 direct calls, with a 16,192-byte owner contribution.
+
+A pointer alias for the spawn payload, a branch-local x/y temporary, an offset
+struct, and a nested-scope tail label did not improve the combined record-speed
+candidate. The normal-tail-stub and duplicate-tail variants also demonstrate
+why total call counts alone are insufficient: the candidate can execute the
+same number of reads on each path while placing the shared block after the
+later case, opposite to the native backward join. Continue seeking a natural
+C++ block/scope arrangement that anchors the common tail before the later case;
+do not keep any variant solely because it reduces code size.
+
 ## 2026-12-09: opcode lifetime, entry allocation and selected wide replay
 
 The active source keeps the dispatch value as a `short signedOpcode` while
