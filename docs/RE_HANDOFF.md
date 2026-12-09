@@ -1316,3 +1316,19 @@ The separate reader index-first ABI experiment left the EAX/ECX assignment
 unchanged and was discarded. Local experiments are in
 .analysis/gpt-web-20261209-tail-layout; only the selected cold replay
 is canonical.
+
+### Ellipse target and initial snapshots
+
+In 12D/12F the native evaluates each Y fallback, then X fallback,
+stages its target vector and only then samples its initial vector.
+Use separate target locals and construct the target before the initial
+snapshot for all three pairs, as in 121/123. The x87 instruction sequence
+between the sixth float reader and the duration reader now matches native
+in opcode, memory operand width and x87 register operands. Stack slots
+and general-register scheduling remain different. The case interval is
+799 bytes/219 instructions versus native 790/216; the full selected
+candidate is 16,592 bytes, 4,041 instructions, 469 calls, frame 0x308.
+Do not retain the previous equivalent-width source merely because its
+total size was closer. Keep this native evaluation sequence; next address
+private argument ABI, shared tails and stack allocation. Strict exact
+replay still fails the complete contribution size check.
