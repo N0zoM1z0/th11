@@ -988,3 +988,23 @@ remain 107/107 float, 11/11 host integer and 83/83 direct integer. The 0x111
 and 0x115 per-case calls now match; remaining call-placement mismatch is
 0x1A9/0x1AA. Native owner is 16,556 bytes (15,780 code + 776 table), 4,003
 instructions; remaining gap 260 code bytes and 24 instructions.
+
+## 2026-12-09: 1A9/1AA difficulty-count ownership
+
+Reworked the count cases so 1AA's final difficulty path jumps back to the
+1A9 threshold test, rather than comparing against -600 and bypassing the
+native -512 split. The low (argument 1/2) and lower (argument 3/4) tails are
+now owned by the 1A9 case; the three 1AA bands (9/10, 7/8, 5/6) join the
+same count-store tail. The native and candidate per-case call distributions
+now match exactly: 1A9 has seven ReadSecondaryHostInteger calls and 1AA has
+four. No call stubs or duplicated reads were added.
+
+LTCG currently lays the 1AA entry block before the 1A9 entry block even though
+the source cases remain in opcode order. The two blocks are 120/171 bytes
+with 30/37 instructions versus native 118/165 bytes with 27/35 instructions;
+the remaining local difference is 8 bytes and 5 instructions, and the block
+order still differs. Latest selected-wide owner: 16,300 bytes (15,524 code +
+776 table), 3,980 instructions, 467 calls (465 direct, 2 indirect), frame
+0x310. Native: 16,556 bytes (15,780 code + 776 table), 4,003 instructions.
+Remaining function gap: 256 code bytes and 23 instructions. Focused replay
+still rejects the complete PDB contribution; keep focus on ExecuteInstruction.

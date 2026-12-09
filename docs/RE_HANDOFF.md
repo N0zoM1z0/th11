@@ -1094,3 +1094,16 @@ bytes (15,520 code + 776 table), 3,979 instructions, 467 calls (465 direct,
 Only remaining per-case call-distribution mismatch is 0x1A9/0x1AA. Native:
 16,556 bytes, 4,003 instructions; gap 260 code bytes and 24 instructions.
 Continue only on ExecuteInstruction.
+
+### 2026-12-09 1A9/1AA count branch ownership
+
+The 1AA final difficulty path now jumps back to the 1A9 -512 threshold test.
+The 1A9 low/lower tails own the argument 1/2 and 3/4 reads; the three 1AA
+bands (9/10, 7/8, 5/6) join the shared count-store tail. Per-case call
+distribution is now exact: 1A9 seven calls, 1AA four. LTCG still lays the
+1AA entry before 1A9, and local blocks remain 120/171 bytes (30/37 ins) vs
+native 118/165 (27/35 ins): +8 bytes, +5 instructions combined. Latest owner
+16,300 bytes (15,524 code + 776 table), 3,980 instructions, 467 calls
+(465 direct, 2 indirect), frame 0x310. Native 16,556 bytes, 4,003
+instructions; remaining gap 256 code bytes, 23 instructions. Focused replay
+still rejects the complete contribution. Continue only on ExecuteInstruction.
