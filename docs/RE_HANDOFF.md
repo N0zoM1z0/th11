@@ -1191,3 +1191,19 @@ instructions, frame 0x310. With the real dependencies present the compiler
 duplicates a host-integer read and actor creation at 101 and a float read
 at 111, yielding 470 calls rather than native 467. Retain the actual
 dependencies and recover the original shared tails in the caller.
+
+### Vector target staging
+
+Native 119/11B and 131/132 resolve the missing-value Y fallback before
+X, then stage the three-component target for assignment. Preserve both
+ordered comparisons and use separately evaluated targetX/targetY locals.
+Native 19E reads argument 2, then argument 1, builds a vector with z=0,
+and assigns that complete vector to the selected object. The new source
+matches that staging instead of storing x immediately. The 131/132
+case interval now matches the native 397 bytes and 107 instructions;
+19E matches 112 bytes and 29 instructions. The final tween assignment
+instruction shapes match but stack slots/registers still differ.
+Current selected owner is 16,428 bytes (15,652 code + 776 table),
+4,011 instructions, frame 0x310 and 470 calls. The 128-byte extent gap
+does not imply 128 differing bytes. The 101 and 111 duplicate tails
+and the 1A9/1AA count layout still need correction.

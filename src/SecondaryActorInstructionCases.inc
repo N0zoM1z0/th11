@@ -357,10 +357,9 @@ case 0x11b:
     tween->control2 = g_SecondaryHostVectorPreset;
     tween->mode = Integer(self, 1);
     tween->initial = motion->position;
-    CameraVector target = {
-        Present(x) ? x : motion->position.x,
-        Present(y) ? y : motion->position.y, 0.0f
-    };
+    float targetY = Present(y) ? y : motion->position.y;
+    float targetX = Present(x) ? x : motion->position.x;
+    CameraVector target = { targetX, targetY, 0.0f };
     tween->target = target;
     ResetAnimationVectorTweenTime(tween);
     motion->flags &= ~1u;
@@ -380,10 +379,9 @@ case 0x132:
     tween->control2 = control2;
     tween->mode = 8;
     tween->initial = motion->position;
-    CameraVector target = {
-        Present(x) ? x : motion->position.x,
-        Present(y) ? y : motion->position.y, 0.0f
-    };
+    float targetY = Present(y) ? y : motion->position.y;
+    float targetX = Present(x) ? x : motion->position.x;
+    CameraVector target = { targetX, targetY, 0.0f };
     tween->target = target;
     ResetAnimationVectorTweenTime(tween);
     motion->flags &= ~1u;
@@ -1254,9 +1252,9 @@ case 0x19e:
     if (object)
     {
         float y = Real(self, 2);
-        object->position.x = Real(self, 1);
-        object->position.y = y;
-        object->position.z = 0.0f;
+        float x = Real(self, 1);
+        CameraVector position = { x, y, 0.0f };
+        object->position = position;
     }
     break;
 }
