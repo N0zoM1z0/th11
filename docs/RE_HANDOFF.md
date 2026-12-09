@@ -1300,3 +1300,19 @@ corrections, not claims of byte equality. Selected cold replay gives
 16,544 bytes, 4,028 instructions, 469 calls and frame 0x308; strict extent
 check remains open. The 1A9-before-1AA order trial was rejected (three/eight
 calls instead of native seven/four); both distinct thresholds remain.
+
+### Mutable vector preset copies
+
+Use the same natural memcpy-style copy already used in animation tween
+initialization for the host vector preset. VC9 now emits independent
+three-word loads for both destination vectors rather than reusing the
+first loaded preset. Native 119/11B and candidate both have 315 bytes,
+87 instructions and five calls. The reset case 133 grows from 177 to
+194 bytes (native 201) with the two independent copies; separate flag
+masks and receiver allocation remain different. The cold owner is
+16,576 bytes, 4,033 instructions, 469 calls, frame 0x308. Do not select
+the scalar-assignment trial merely because it has equal total extent.
+The separate reader index-first ABI experiment left the EAX/ECX assignment
+unchanged and was discarded. Local experiments are in
+.analysis/gpt-web-20261209-tail-layout; only the selected cold replay
+is canonical.
