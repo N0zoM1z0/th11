@@ -1243,3 +1243,24 @@ spawn raw-fifth-value join trial was discarded: it merged the third and
 fourth reads too, reducing host integer reader sites to nine. Keep that
 failed trial in .analysis/gpt-web-20261209-dispatcher-case-staging.
 Continue only with the dispatcher; no strict exact result yet.
+
+### Pair-tween staging and timer binding
+
+For 121/123, native resolves the angular target before its initial vector,
+then resolves radial velocity before radius, followed by the radial target
+and initial vector. The source now follows that order. Include the existing
+SecondaryPairAccess.cpp in the selected dispatcher link, so the seven
+ResetSecondaryPairTimer calls target a real 52-byte LTCG owner rather than
+the diagnostic anchor. The original exact timer unit is unchanged.
+
+The current cold candidate has the native total extent, 16,556 bytes,
+and both native dispatch-data offsets (table +0x3DA4, selector +0x3FC0).
+The executable portion is 15,780 bytes in each, but candidate instruction
+count is 4,036 versus 4,003 and calls 469 versus 467. The 121/123 interval
+is 515 bytes versus 509; 12D/12F is 783 versus 790. Full code/table identity
+is not established. Strict comparison now passes the extent requirement
+but rejects incomplete linked decoding of the mixed code/table contribution.
+Do not weaken the comparator or claim exactness from equal size; finish
+the actual code and exhaustive field matching. Remaining source priorities
+are normal-spawn tail sharing, physical placement of the shared angle/count
+tails, private reader ABI, and the unresolved callable dependencies.

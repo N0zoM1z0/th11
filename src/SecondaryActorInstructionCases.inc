@@ -476,13 +476,13 @@ case 0x123:
     float speed = Real(self, 2);
     float radius = Real(self, 3);
     float radialVelocity = Real(self, 4);
+    float targetSpeed = Present(speed) ? speed : motion->speed;
+    SecondaryVector2 angularTarget = { 0.0f, targetSpeed };
     SecondaryVector2 angularInitial = { motion->angle, motion->speed };
-    SecondaryVector2 angularTarget = { 0.0f, Present(speed) ? speed : motion->speed };
+    float targetRadialVelocity = Present(radialVelocity) ? radialVelocity : motion->radialVelocity;
+    float targetRadius = Present(radius) ? radius : motion->radius;
+    SecondaryVector2 radialTarget = { targetRadius, targetRadialVelocity };
     SecondaryVector2 radialInitial = { motion->radius, motion->radialVelocity };
-    SecondaryVector2 radialTarget = {
-        Present(radius) ? radius : motion->radius,
-        Present(radialVelocity) ? radialVelocity : motion->radialVelocity
-    };
     int duration = Integer(self, 0);
     int mode = Integer(self, 1);
     Pair(angularTween, angularInitial, angularTarget, duration, mode);
