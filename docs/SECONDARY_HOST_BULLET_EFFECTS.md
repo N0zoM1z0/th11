@@ -303,7 +303,7 @@ The new nine-support family cold-builds independently of existing exact units:
 | Owner | Native bytes | Current bytes | Resolved fields | Differences |
 | --- | ---: | ---: | ---: | ---: |
 | SampleSecondaryHostArcDamage,417EF0 | 348 | 348 | 12 | 0 (exact) |
-| SampleSecondaryHostArcCollision,418050 | 284 | 284 | 12 | 6 |
+| SampleSecondaryHostArcCollision,418050 | 284 | 284 | 12 | 0 (exact) |
 | CheckSecondaryOrientedFieldCollision,432520 | 680 | 683 | 7 | 668 |
 
 The damage sampler is now exact over its complete 348-byte primary-TU
@@ -434,6 +434,19 @@ output reference retains six differences. Every diagnostic keeps the complete
 348-byte damage sampler exact. None is adopted. Controls:
 `.analysis/circular-collision-local-reference-controls-20261202fo.{py,log}` and
 `.analysis/circular-vector-reference-controls-20261202fp.{py,log}`.
+
+## 2026-12-11: exact collision sampler read order
+
+The complete 284-byte collision sampler now replays all 12 fields with
+zero differences. The shared sum explicitly reads sample Y into a double
+before reading world Y, through const volatile references to the two
+observed locations. VC9 RTM /GL emits the native FLD sample / FADD world
+sequence; the final float store and all other instructions remain intact.
+A single qualified reference to either operand alone retained six
+differences. The original source qualifiers are unknown. The existing
+348-byte damage sampler remains exact in the same cold family. Evidence:
+.analysis/gpt-web-20261211-web-resume/circular-strict.json,
+circular-damage-strict.json and circular-affected.log.
 
 ## Angular host spill isolated by a traversal-state control (2026-12-02)
 

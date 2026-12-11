@@ -216,6 +216,10 @@ is not byte-exact credit.
   primary-TU proof: the explicitly reloaded global pointer restores both
   DIR32 fields and the animation execution call. All four conversion
   family units passed scoped cold replay.
+- The related arc collision sampler 418050 is now exact (284 bytes,
+  12 fields). Explicit sample-Y then world-Y access reproduces the
+  original x87 ordering. The 348-byte damage sampler also passed the
+  two-unit scoped cold replay in the same family.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

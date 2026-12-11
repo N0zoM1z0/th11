@@ -21328,7 +21328,6 @@ linkages = [
   { offset = 230, type = "DIR32", symbol = "__real@3fa0000000000000", target = 0x00498280 },
   { offset = 258, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
 ]
-frontier = true
 
 [units.check-secondary-oriented-field-collision]
 artifact_kind = "linked-pe"

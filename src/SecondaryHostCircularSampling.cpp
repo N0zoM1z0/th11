@@ -18,7 +18,11 @@ namespace
 inline CameraVector *CircularSum(CameraVector *output, const CameraVector &left, const CameraVector &right)
 {
     output->x = left.x + right.x;
-    output->y = right.y + left.y;
+    // Preserve the observed sample-Y then world-Y read order in the shared sum.
+    const volatile float &sampleY = right.y;
+    const volatile float &worldY = left.y;
+    const double y = sampleY;
+    output->y = static_cast<float>(y + worldY);
     output->z = left.z + right.z;
     return output;
 }
