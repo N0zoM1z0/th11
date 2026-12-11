@@ -149,7 +149,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040B980,unknown,BulletInlineLeaves,indeterminate,unknown,signal-bullet-vm-event2-origin-open-20261201
 0x0040B990,unknown,BulletInlineLeaves,indeterminate,unknown,subtract-bullet-vector-origin-open-20261201
 0x0040B9B0,unknown,BulletInlineLeaves,indeterminate,unknown,bullet-plane-distance-squared-origin-open-20261201
-0x0040B9D0,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040B9D0,unknown,Bullet,indeterminate,unknown,bullet-polar-origin-2026-12-11
 0x0040B9F0,unknown,AnimationExecution,indeterminate,unknown,animation-range-origin-2026-11-06
 0x0040BAA0,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
 0x0040BB10,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29

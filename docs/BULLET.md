@@ -950,3 +950,30 @@ all four bindings and zero byte differences with unique primary-TU
 PE/MAP/PDB ownership. The 2,004-byte individual spawn owner and the
 16,556-byte dispatcher remain separate non-exact frontiers. Evidence:
 .analysis/gpt-web-20261211-dispatch-resume/emission-compare.json.
+
+## 2026-12-11: native cutoff comparison and shared bullet polar helper
+
+The source comparison `cutoff > distance` in 408F20 recovers the
+native x87 distance rejection sequence: load the cutoff before the
+two squared products, round their sum to float, reload, FCOMPP, and
+use the original ordered TEST AH,5 / JP branch. This preserves
+comparison semantics including unordered inputs. The canonical
+primary-TU spawn contribution is now 2,008 bytes versus native 2,004,
+with 59 diagnostically replayed fields and 1,287 differing positions
+(previously 1,549). It remains non-exact.
+
+The direct native helper 40B9D0 writes XY only, with thirteen calls
+across ten owners. BulletPolar.cpp supplies the existing common
+BulletPolarVector member using natural C++ double-argument cos/sin
+and final float stores. Its 38-byte normal-COFF body retains the
+thiscall boundary, but paired FSINCOS remains unmatched. All twenty-one
+configured bullet consumer units include the real producer. All
+fourteen affected exact units pass in six cold contexts.
+
+The selected dispatcher additionally links the actual VM reset and
+bullet sprite transform. Compile the reset support TU as normal COFF
+in this diagnostic context: its LTCG trial duplicated the 111/115
+float-reader tail. The separate exact reset primary unit is unchanged.
+The selected dispatcher retains 16,544 bytes, 4,017 instructions, 467
+calls, 135 entries, and all reader multiplicities. Evidence:
+.analysis/gpt-web-20261211-bullet-spawn/.

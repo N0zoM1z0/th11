@@ -107,7 +107,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
         float distance =
             (bullet->position.x - player->position.x) * (bullet->position.x - player->position.x) +
             (bullet->position.y - player->position.y) * (bullet->position.y - player->position.y);
-        if (distance < cutoff) return -1;
+        if (cutoff > distance) return -1;
     }
     bullet->flags |= 1;
     bullet->state = 1;

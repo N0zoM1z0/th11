@@ -189,6 +189,11 @@ is not byte-exact credit.
   context with no reader or call-count regressions; both existing exact
   line-initialization units pass. The factory ABI and paired FSINCOS
   remain open.
+- Bullet spawn 408F20 restores the native ordered x87 distance rejection
+  with `cutoff > distance`; canonical 2,008/2,004 bytes and 1,287
+  diagnostic differences. The real 40B9D0 polar helper, VM reset and
+  sprite transform are linked; all 14 affected exact units passed. The
+  selected dispatcher retains all 467 calls and native reader counts.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
