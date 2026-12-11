@@ -2040,3 +2040,25 @@ manual instruction substitution are needed. Both retain the mask,
 frame base and negative-reference virtual lookup. Fourteen existing
 scoped units pass; wider dispatcher contexts remain to be replayed.
 See .analysis/gpt-web-20261211-resume10/int-dest-cold.log.
+
+### 2026-12-11: indexed speed pair publication
+
+The shared 195/1A6/1A7 speed branches now retain the original record
+index and use typed indexed fields for both speed stores. VC9
+restores the state-relative 38C/390 displacements, retaining the
+real shared tail and every per-case argument-reader site. The 195
+interval remains native74 bytes; 1A6 contracts from120 to native112,
+while 1A7 is130 versus native136. The selected cold owner remains
+16548 bytes, with4021 instructions rather than4019, 467 calls,
+135 entries and frame0x310. The 156/15C/165/166/167 shared interval
+is now231 versus native221; allocation differences elsewhere remain.
+Both integer destination bodies (45D710/417D90) are byte-identical
+in this actual wide context. Strict whole-owner extent still rejects.
+The adapter, integer reader and both fallback reader exact units
+pass scoped replay; other consumers remain pending. The alternative
+shared-first-value form added a reader and was rejected. The rank
+volatile controls grow the frame to0x950, and shared pop controls
+regress exact owners, so neither is retained. Evidence:
+.analysis/gpt-web-20261211-resume10/speed-address.log,
+speed-cold-diagnostic.txt, speed-cold-metrics.txt, speed-affected.log,
+rank-forms.log and pop-trials.log.

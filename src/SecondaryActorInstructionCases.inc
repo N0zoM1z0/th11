@@ -866,7 +866,6 @@ case 0x194:
     break;
 }
 {
-SecondaryHostRecord *record;
 int secondIndex;
 int speedIndex;
 int speedSelection;
@@ -929,8 +928,7 @@ case 0x1b4:
     break;
 }
 secondary_host_speed_one:
-    record = Record(self, speedIndex);
-    record->speed = Real(self, 1);
+    self->records[speedIndex].parameters.speed = Real(self, 1);
     secondIndex = 2;
     goto secondary_host_speed_tail;
 case 0x1a6:
@@ -938,50 +936,44 @@ case 0x1a6:
     speedSelection = g_SecondaryControllerGauge;
     if (speedSelection >= 512)
     {
-        record = Record(self, speedIndex);
-        record->speed = Real(self, 5);
+        self->records[speedIndex].parameters.speed = Real(self, 5);
         secondIndex = 6;
         goto secondary_host_speed_tail;
     }
     if (speedSelection >= -512)
     {
-        record = Record(self, speedIndex);
-        record->speed = Real(self, 3);
+        self->records[speedIndex].parameters.speed = Real(self, 3);
         secondIndex = 4;
         goto secondary_host_speed_tail;
     }
     goto secondary_host_speed_one;
 secondary_host_speed_tail:
-    record->speed2 = Real(self, secondIndex);
+    self->records[speedIndex].parameters.speed2 = Real(self, secondIndex);
     break;
 case 0x1a7:
     speedIndex = ReadSecondaryHostInteger(self, 0);
     speedSelection = g_SecondaryControllerGauge;
     if (speedSelection >= 600)
     {
-        record = Record(self, speedIndex);
-        record->speed = Real(self, 9);
+        self->records[speedIndex].parameters.speed = Real(self, 9);
         secondIndex = 10;
         goto secondary_host_speed_tail;
     }
     if (speedSelection >= 200)
     {
-        record = Record(self, speedIndex);
-        record->speed = Real(self, 7);
+        self->records[speedIndex].parameters.speed = Real(self, 7);
         secondIndex = 8;
         goto secondary_host_speed_tail;
     }
     if (speedSelection >= -200)
     {
-        record = Record(self, speedIndex);
-        record->speed = Real(self, 5);
+        self->records[speedIndex].parameters.speed = Real(self, 5);
         secondIndex = 6;
         goto secondary_host_speed_tail;
     }
     if (speedSelection >= -600)
     {
-        record = Record(self, speedIndex);
-        record->speed = Real(self, 3);
+        self->records[speedIndex].parameters.speed = Real(self, 3);
         secondIndex = 4;
         goto secondary_host_speed_tail;
     }

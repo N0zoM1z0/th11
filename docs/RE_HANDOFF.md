@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,548 bytes, 4,019 instructions,
+- Current selected VC9 /GL cold owner: 16,548 bytes, 4,021 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -332,6 +332,13 @@ is not byte-exact credit.
   exact (48/61 bytes, zero fields). The actual const operand reference
   restores both native ADD encodings. Fourteen existing scoped
   consumers passed; wider contexts pending.
+- The shared speed cases195/1A6/1A7 use direct indexed fields,
+  recovering native38C/390 state-relative stores and 74/112-byte
+  195/1A6 windows. 1A7 remains130/136; other interval allocation
+  shifts remain. Cold owner16548/4021, all467 calls and readers
+  unchanged. Both integer destinations are byte-identical in the
+  actual dispatcher link; adapter and three reader units pass.
+  Other wider consumers still require scoped replay.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
