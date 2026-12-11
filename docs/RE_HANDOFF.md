@@ -10,8 +10,8 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,480 bytes, 4,004 instructions,
-  466 calls, 135 entries, ECX receiver, frame 0x300. All physical argument-reader
+- Current selected VC9 /GL cold owner: 16,512 bytes, 4,003 instructions,
+  466 calls, 135 entries, ECX receiver, frame 0x308. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
@@ -91,6 +91,12 @@ is not byte-exact credit.
   coordinate arrays at 1414/1474 are named CameraVector members. The
   selected dispatcher code hash is unchanged. The state-constructor and
   two fallback-reader exact units passed the focused replay.
+- The 10D and 112 animation replacements now assign the returned
+  AnimationVmId object directly to the selected slot. This recovers
+  the native hidden-result pointer dereference and the release argument
+  staging, while retaining both separate creation/lookup sites. The
+  full frame becomes 0x308; the creator's private EDI versus native
+  ESI result convention remains open.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

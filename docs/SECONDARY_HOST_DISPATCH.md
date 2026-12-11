@@ -1498,3 +1498,20 @@ differ. Selected owner 16,480 bytes, 4,004 instructions, 466 calls,
 frame 0x300; every native per-case reader multiplicity agrees. Whole
 contribution strict comparison rejects its extent; no exact credit.
 Evidence: .analysis/gpt-web-20261211-manager-selection/selected.txt.
+
+## 2026-12-11: animation replacement result objects
+
+Native 10D and 112 release the selected ID, clear its slot, and consume
+the emitter creator's hidden-result pointer in EAX. Assign the returned
+AnimationVmId object directly to a typed view of the original slot.
+Keeping a named scalar ID result instead had caused VC9 to load the
+result from a local stack slot. Direct scalar assignment merged two
+distinct creator/lookup sites; typed object assignment retains both.
+The selected cold result emits the native return-pointer dereference
+and release argument staging in both cases. The private result register,
+slot receiver register, and remaining scheduling still differ.
+
+The selected owner is 16,512 bytes, 4,003 instructions, 466 calls,
+135 entries, and frame 0x308. All per-case reader multiplicities agree.
+Full strict comparison still rejects the contribution extent. No exact
+credit. Evidence: .analysis/gpt-web-20261211-animation-id-result/selected.txt.
