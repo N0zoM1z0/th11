@@ -6,79 +6,29 @@ is not byte-exact credit.
 
 ## Open worktree: `ExecuteSecondaryActorInstruction` (`412E30`)
 
-- This is the sole active function target. Do not switch to another function
-  until the complete native ownership extent and generated code are exact.
-- Native owner: `0x00412E30`, 16,556 bytes including a 776-byte dispatch-data
-  tail; executable code is 15,780 bytes. The member source is
-  `src/SecondaryActorInstructions.cpp` plus
-  `src/SecondaryActorInstructionCases.inc` (154 handled opcode values). The
-  separate 11-byte manager adapter is already strict-exact; the dispatcher is
-  not.
-- Target SHA-256 and VC9 RTM 21022 were reverified on 2026-12-09. The selected
-  wide-context unit `execute-secondary-actor-instruction-frontier` was cold
-  rebuilt after the source changes. Its complete-owner comparator still
-  rejects the dispatcher; the current receipt and measurements are retained
-  under `build/match-linked/ExecuteSecondaryActorInstructionFrontier/` and
-  `.analysis/gpt-web-host-canonical-frontier-metrics-20261209.txt`. No exactness
-  credit is claimed.
-- The current combined source preserves all 157 case labels and combines the
-  record-speed joins with the two spawn-tail joins. In the controlled
-  40-support-TU diagnostic build (11-byte adapter isolated as normal COFF), it
-  produces a 16,224-byte PDB contribution (15,448 code bytes plus the 776-byte
-  table), 3,937 instructions, 459 direct plus two indirect calls, and frame
-  `0x310`. Native has 15,780 code bytes, 4,003 instructions, 465 direct plus
-  two indirect calls, and frame `0x310`; this diagnostic is 332 code bytes
-  short and is not a canonical replay receipt.
-- The selected wide-context unit was rebuilt for the same source. Its complete
-  owner is 16,216 bytes (15,440 code bytes plus the 776-byte table), with 3,960
-  instructions, 462 direct plus two indirect calls, and frame `0x310`. Native
-  is 16,556 bytes (15,780 code bytes), 4,003 instructions, 465 direct plus
-  two indirect calls. The selected complete-owner comparator still rejects
-  the 340-byte-short contribution; no exactness is claimed.
-- The spawn rewrite restores all three native `CreateSecondaryHostActor`
-  callsites (3 versus 3). The `0x100`/`0x101` and `0x104`/`0x105` pairs now
-  use shared C++ tails; the `0x101` and `0x105` payload aliases keep their
-  first two fallback loads distinct, and the mirrored tail computes the script
-  pointer from `self->owner->current->instruction + 0x14` to retain the third
-  actor-creation call. The selected wide-context reader counts are now
-  `ReadSecondaryIntArgument` 83/83, `ReadSecondaryHostIntegerValue` 10/11,
-  and `ReadSecondaryFloatArgument` 106/107. The direct integer-reader
-  ownership is restored; two reader-call deficits remain.
-- The earlier 15,472-byte measurement remains withdrawn: that intermediate
-  candidate omitted case bodies `0x196`, `0x1b3` and `0x1b4`. The current source
-  preserves all 157 labels in native order.
-- The source keeps `short signedOpcode` for dispatch and rereads
-  `instruction->opcode` in 18 case-selection expressions. This gives the
-  native entry register roles (EBX=self, ESI=owner, EDI=instruction, EAX=raw
-  opcode, ECX=signed dispatch index) and places the raw opcode spill at
-  `ESP+0x18`, matching native. The instruction spill remains at `ESP+0x34`
-  instead of native `ESP+0x20`; the native self home at `ESP+0x1c` is still
-  absent.
-- The `0x195`/`0x1a6`/`0x1a7` record-speed paths still use the shared
-  `secondary_host_speed_one`, `secondary_host_speed_five`,
-  `secondary_host_speed_three` and `secondary_host_speed_tail` labels through
-  the function-scope `record` and `secondIndex` locals. In the combined source,
-  surrounding spawn code changes the LTCG profile: `ReadSecondaryFloatArgument`
-  is now 106 versus native 107, so the previous isolated 107-call result is not
-  transferable to this combined build.
-- Two call-site discrepancies remain in the selected wide context:
-  `ReadSecondaryHostIntegerValue` 10 versus native 11 and
-  `ReadSecondaryFloatArgument` 106 versus native 107. The direct
-  `ReadSecondaryIntArgument` calls are now 83/83. Spawn-tail experiments and
-  rejected layouts are recorded in `SECONDARY_HOST_DISPATCH.md`.
-- The selected wide-context build has 462 direct calls plus two indirect
-  calls. Keep both contexts distinct;
-  the complete-owner comparison must use the selected wide-context receipt.
-  Making `SecondaryHostArguments.cpp` and `SecondaryScript.cpp` normal support
-  objects did not restore the native layout; do not promote that build.
-- Next: recover the two remaining argument-reader callsites, then align the
-  instruction/self stack homes and remaining case bodies. The `0x1B3` volatile
-  local and volatile-field-pointer experiments are rejected: they either
-  inflate the frame to `0x948` or fail to restore the float callsite. Keep the
-  direct natural assignment and this dispatcher as the sole target; compare
-  only this function and directly affected dependencies. Never use ASM, byte
-  literals or padding.
-- Commit format for this work: `gpt-web: ...`.
+- Sole active function: do not switch until its complete native owner is exact.
+- Source: `src/SecondaryActorInstructions.cpp` and
+  `src/SecondaryActorInstructionCases.inc`. Native extent is 16,556 bytes
+  (15,780 code and 776 dispatch-data bytes), 4,003 instructions and 467
+  calls. The adjacent manager adapter is a separate non-exact frontier
+  (see the current tracking ledger).
+- On 2026-12-11 a fresh selected
+  `execute-secondary-actor-instruction-frontier` build of cc74fed gave
+  16,540 bytes, 4,032 instructions and 467 calls; all three argument-reader
+  totals now agree (83 direct integer, 11 fallback integer, 107 float).
+  This supersedes the older 16,216-byte diagnostic in this handoff.
+- Case 163 now selects the actual integer read inside the difficulty switch,
+  instead of selecting an argument index first. VC9 merges the four reads
+  into one call with the native four immediate pushes. The complete case
+  interval is 59 bytes, down from 72, with the native instruction/operand
+  sequence apart from linked addresses. Full owner: 16,528 bytes, 4,030
+  instructions and 467 calls; the strict comparator rejects its extent.
+  See `SECONDARY_HOST_DISPATCH.md` for the focused evidence.
+- Next: restore physical placement of 115/111 and 1A9/1AA shared reader tails,
+  and the record-position operand/receiver layout in 191. The entry stack
+  homes and private callee conventions still need complete-owner proof.
+- Use only natural C/C++, the selected unit and affected exact contexts;
+  commits use `gpt-web: ...`. No exact credit until strict comparison passes.
 
 ## Resume
 

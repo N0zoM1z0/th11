@@ -1007,3 +1007,23 @@ instructions versus native 118/27 (+5 bytes, +3 instructions), and 1A9
 1AA then 1A9; native entry order is 1A9 then 1AA. The selected exact-unit
 replay still rejects the incomplete PDB contribution; keep focus on
 ExecuteInstruction.
+
+## 2026-12-11: difficulty integer read
+
+A fresh selected wide-context cold build of cc74fed gives 16,540 bytes,
+4,032 instructions and 467 calls. The native total is 16,556 bytes, 4,003
+instructions and 467 calls. Reader totals (83 direct integer, 11 fallback
+integer, 107 float) agree; old measurements used a different context.
+
+In case 163, perform the corresponding integer read inside each difficulty
+arm, then publish the result through the common destination. The pinned
+compiler merges the calls into one shared call block preceded by immediate
+pushes 1/2/3/4. The native 59-byte interval at 414F3A now has the same
+instruction and operand sequence as the candidate after accounting for
+linked addresses; the old candidate used four five-byte MOVs and a PUSH EAX
+(72 bytes). The neighboring 164 float dispatch is unchanged. The full
+candidate is 16,528 bytes, 4,030 instructions and 467 calls. Its strict
+complete-owner comparison still rejects the extent; no partial case earns
+exact credit. Private diagnostics:
+`.analysis/gpt-web-host-baseline-20261211.txt` and
+`.analysis/gpt-web-host-difficulty-read-20261211.txt`.

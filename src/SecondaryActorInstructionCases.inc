@@ -748,16 +748,15 @@ case 0x173:
     break;
 case 0x163:
 {
-    int index;
+    int value;
     switch (g_SecondaryActorDifficulty)
     {
-    case 0: index = 1; break;
-    case 1: index = 2; break;
-    case 2: index = 3; break;
-    case 3: case 4: index = 4; break;
+    case 0: value = Integer(self, 1); break;
+    case 1: value = Integer(self, 2); break;
+    case 2: value = Integer(self, 3); break;
+    case 3: case 4: value = Integer(self, 4); break;
     default: goto secondary_host_control_done;
     }
-    int value = Integer(self, index);
     int *destination = SecondaryHostIntegerDestination(self);
     *destination = value;
     break;
