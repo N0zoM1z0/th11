@@ -197,6 +197,8 @@ is not byte-exact credit.
 - Eleven additional retained motion/vector accessors at 419A40..419B0D
   are strictly exact (118 bytes, NormalizeAngle and memset bindings).
   All 25 motion-accessor exact units pass across two cold contexts.
+- The additional eleven retained motion field owners at 419A40..419B0D
+  are exact; all 25 motion accessors pass cold replay in two contexts.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

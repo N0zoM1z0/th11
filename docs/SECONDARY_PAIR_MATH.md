@@ -371,3 +371,15 @@ variable-input diagnostic caller to retain the standalone copies. All
 all 14 previous accessors also pass. Original member class/TU identity
 and authorship remain indeterminate. Evidence:
 .analysis/gpt-web-20261211-motion-accessors2/.
+
+## 2026-12-11: additional retained motion field accessors
+
+The explicit Ghidra span and separate entry-reference reviews identify eleven
+more retained owners at 419A40..419B0D (118 code bytes, no inter-owner padding).
+Typed C++ sets radius, radial velocity, speed and normalized angle, reads
+polar mode, accesses XY, copies the velocity vector and clears the complete
+0x34-byte motion record. The original standalone copies have no observed
+incoming references. Independent variable-input diagnostic contexts preserve
+the native private register allocation. The 11 new owners and 14 previous
+accessors all pass strict cold replay in two contexts, including the angle
+normalization and memset bindings. Evidence: .analysis/gpt-web-20261211-motion-accessors2/.
