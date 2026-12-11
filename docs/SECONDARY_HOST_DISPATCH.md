@@ -1274,3 +1274,16 @@ and frame 0x2F8. The initializer's native EAX name argument remains a
 private ABI mismatch. Decoder byte-key/loop trials did not recover
 native local allocation; retain the existing byte-width algorithm.
 Evidence: .analysis/gpt-web-20261211-spell-decoder/.
+
+## 2026-12-11: difficulty speed publication order
+
+The native 1B3 branch stores its first speed before loading difficulty
+and reading the second speed. The prior source read both values before
+either store. Restore the observed sequencing, with the record's typed
+speed fields accessed independently. The early-store/retained-pointer
+variant lost a reader site elsewhere, whereas the independent record
+accesses preserve all per-case reader multiplicities. The selected cold
+owner is 16,384 bytes, 4,000 instructions and 466 calls. The 1B3 interval
+is 135 bytes versus native 160; the native temporary float spills and
+difficulty-branch register sequence remain open. Evidence:
+.analysis/gpt-web-20261211-speed-store/cold.txt.

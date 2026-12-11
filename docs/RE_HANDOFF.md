@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,400 bytes, 4,006 instructions,
+- Current selected VC9 /GL cold owner: 16,384 bytes, 4,000 instructions,
   466 calls, 135 entries, ECX receiver, frame 0x2F8. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -35,9 +35,15 @@ is not byte-exact credit.
 - The selected dispatcher context now links the real spell-stage
   initializer and its VM-bind dependency. Including AnimationVm.cpp
   as well duplicated a 111 float-reader site and was rejected. The
-  retained context keeps the 16,400-byte owner and all reader counts.
+  retained context kept all reader counts.
   The initializer still receives its name on the stack rather than
   native EAX; decoder register allocation is unresolved.
+- Case 1B3 now publishes the first speed before reading the second
+  difficulty-dependent operand, as native. Independent typed record
+  accesses preserve all reader sites. The x87 spill/reload and register
+  allocation remain different; the selected 135-byte case is still
+  shorter than native 160. The first two scoped replay batches after
+  the preceding checkpoint passed 10 exact consumers (9 contexts).
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

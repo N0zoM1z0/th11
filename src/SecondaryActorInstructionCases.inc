@@ -881,10 +881,9 @@ case 0x1b3:
 {
     int index = Integer(self, 0);
     float speed = Real(self, DifficultyArgument(1));
-    SecondaryHostRecord *item = Record(self, index);
+    Record(self, index)->speed = speed;
     float speed2 = Real(self, DifficultyArgument(5));
-    item->speed = speed;
-    item->speed2 = speed2;
+    Record(self, index)->speed2 = speed2;
     break;
 }
 case 0x1b4:
