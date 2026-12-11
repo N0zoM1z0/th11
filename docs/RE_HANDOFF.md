@@ -265,6 +265,11 @@ is not byte-exact credit.
   setter 417B30 and color2 setter 4199D0, plus the separate next-node
   predicate 419B90. All 15 affected exact units in three cold contexts
   pass. Original class identity and native caller context remain unknown.
+- The 192/196 dispatcher branches now use direct indexed record members,
+  recovering native state-relative store offsets and both 70-byte
+  case intervals. Full cold owner remains 16552/4018 with all reader
+  counts and the 133 interval intact. Adapter and integer-value reader
+  pass; other affected exact contexts remain pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

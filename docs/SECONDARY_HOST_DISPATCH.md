@@ -1900,3 +1900,19 @@ entry review establish its complete retained extent. All 15 affected
 exact units across three cold contexts pass, including the three new
 proofs. Evidence: .analysis/gpt-web-20261211-resume3/setters-final-cold.log
 and the three final strict JSON reports.
+
+## 2026-12-11: native indexed record type and count writes
+
+Cases 192 and 196 now resolve the record by its typed state-array index
+for both decoded values. VC9 produces the native state-relative
+displacements 374/376 and 56C/56E, rather than forming the record
+receiver at +374 and using smaller record-relative offsets. Both case
+intervals are 70 bytes, as native. The candidate still stages VM
+reads differently; these are not exact case claims. Of seven direct
+field trials, the combined 192/196 change retains the previous 133
+interval, frame 310 and all 467 call sites and reader multiplicities.
+Full cold dispatcher remains 16552 bytes/4018 instructions and fails
+strict extent. Adapter and host integer-value reader pass cold replay.
+Other affected exact contexts remain pending. Evidence: .analysis/
+gpt-web-20261211-resume3/dispatcher-cold-diagnostic.txt, record-trials.log,
+record-combine.log and dispatcher-affected.log.

@@ -818,9 +818,9 @@ case 0x191:
 }
 case 0x192:
 {
-    SecondaryHostRecord *item = Record(self, Integer(self, 0));
-    item->type = static_cast<short>(Integer(self, 1));
-    item->subtype = static_cast<short>(Integer(self, 2));
+    int index = Integer(self, 0);
+    self->records[index].parameters.type = static_cast<short>(Integer(self, 1));
+    self->records[index].parameters.subtype = static_cast<short>(Integer(self, 2));
     break;
 }
 case 0x193:
@@ -875,9 +875,9 @@ case 0x195:
     goto secondary_host_speed_one;
 case 0x196:
 {
-    SecondaryHostRecord *item = Record(self, Integer(self, 0));
-    item->count0 = static_cast<short>(Integer(self, 1));
-    item->count1 = static_cast<short>(Integer(self, 2));
+    int index = Integer(self, 0);
+    self->records[index].parameters.count0 = static_cast<short>(Integer(self, 1));
+    self->records[index].parameters.count1 = static_cast<short>(Integer(self, 2));
     break;
 }
 case 0x1b3:
