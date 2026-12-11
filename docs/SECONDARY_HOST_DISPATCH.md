@@ -1955,3 +1955,23 @@ Other consumer contexts remain pending. The same rewrite of the integer
 and float-destination wrappers did not close their private ABI and was
 not retained. See .analysis/gpt-web-20261211-resume7/reader-selective.log,
 real-reader-strict.json and reader-affected.log.
+
+### 2026-12-11: integer reader and dispatcher ABI recovery
+
+The 417D80 wrapper now uses the same separate owner/current pointer
+reads as the float adapter. With the actual dispatcher call graph,
+VC9 assigns EAX state and ECX index, loads EDX VM, pushes the index
+and calls the real integer reader at 45D4B0. The primary-TU cold
+integer-value-reader context reproduces all 16 bytes with one reviewed
+REL32 field. The whole dispatcher cold contribution is 16,564 bytes,
+4,021 instructions, 467 calls, 135 entries and frame 0x310. All per-case
+reader counts agree, including the 85 integer adapter sites. Case 170
+recovers its native 123-byte interval from 110, with native argument
+staging in all four difficulty branches; 1A9 shrinks 175 to 173.
+Stack homes, remaining register scheduling and complete extent/field
+replay are open. The adapter, real reader and both fallback readers
+passed after this change; 16 existing wider consumers remain pending.
+Member and argument-order controls did not close the integer ABI and
+were not retained. Evidence: .analysis/gpt-web-20261211-resume7/
+integer-member.log, integer-strict.json, integer-cold.log,
+integer-adapter-cold.log, boss-cold-diagnostic.txt.

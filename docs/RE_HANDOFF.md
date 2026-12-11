@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,552 bytes, 4,018 instructions,
+- Current selected VC9 /GL cold owner: 16,564 bytes, 4,021 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -297,6 +297,13 @@ is not byte-exact credit.
   transfer field). Separate ordered owner/current reads recover the
   EAX chain. Adapter and both fallback reader consumers pass the
   combined detach/reader changes; remaining wide contexts pending.
+- The integer reader 417D80 now has a strict 16-byte exact proof
+  in its real wide primary-TU context. All 85 dispatcher sites use
+  the restored EAX-state/ECX-index boundary; case 170 is native123
+  bytes instead of110, and 1A9 improves175 to173. All reader counts
+  remain native. Adapter, float reader and both fallback readers pass;
+  16 other affected wide exact consumers are pending. The full
+  dispatcher remains nonexact at16564/4021.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

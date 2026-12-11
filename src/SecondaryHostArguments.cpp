@@ -2,7 +2,11 @@
 
 int __stdcall ReadSecondaryHostInteger(SecondaryActorStateView *self, int index)
 {
-    return ReadSecondaryIntArgument(self->owner->current, index);
+    // Load the manager, then the current VM, at the integer adapter boundary.
+    SecondaryActorManagerView *volatile &owner = self->owner;
+    SecondaryActorManagerView *manager = owner;
+    SecondaryVm *volatile &current = manager->current;
+    return ReadSecondaryIntArgument(current, index);
 }
 
 float __stdcall ReadSecondaryHostReal(SecondaryActorStateView *self, int index)
