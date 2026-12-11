@@ -293,6 +293,10 @@ is not byte-exact credit.
   master DIR32 field. Direct manager-relative head/tail source accesses
   restore EDX actor and EAX node roles. Lifetime's three other exact
   units passed; 19 existing wide consumers remain pending.
+- The current-VM float reader 417DD0 is exact (14 bytes, one tail
+  transfer field). Separate ordered owner/current reads recover the
+  EAX chain. Adapter and both fallback reader consumers pass the
+  combined detach/reader changes; remaining wide contexts pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

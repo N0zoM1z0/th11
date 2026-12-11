@@ -1941,3 +1941,17 @@ one independently bound direct call to ApplyPerspectiveCamera at
 specializes its constant-zero input. Cold proof has zero differences;
 no existing consumer source changed. Evidence:
 .analysis/gpt-web-20261211-resume6/camera-trials.log and camera-strict.json.
+
+### 2026-12-11: exact current-VM float reader
+
+The 417DD0 wrapper now retains the separate owner and current-VM
+loads through ordered pointer references. The dynamic reader context
+with the real SecondaryScript producer emits the native EAX/EAX loads
+and tail transfer to ReadSecondaryFloatArgument (45D550). Cold
+complete 14-byte proof has one reviewed REL32 field and zero
+differences. Adapter and integer/real fallback value readers also
+pass scoped replay, incorporating the preceding actor-detach change.
+Other consumer contexts remain pending. The same rewrite of the integer
+and float-destination wrappers did not close their private ABI and was
+not retained. See .analysis/gpt-web-20261211-resume7/reader-selective.log,
+real-reader-strict.json and reader-affected.log.

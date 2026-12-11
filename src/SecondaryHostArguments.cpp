@@ -7,7 +7,11 @@ int __stdcall ReadSecondaryHostInteger(SecondaryActorStateView *self, int index)
 
 float __stdcall ReadSecondaryHostReal(SecondaryActorStateView *self, int index)
 {
-    return ReadSecondaryFloatArgument(self->owner->current, index);
+    // Preserve the separate owner and current-VM reads of the tail adapter.
+    SecondaryActorManagerView *volatile &owner = self->owner;
+    SecondaryActorManagerView *manager = owner;
+    SecondaryVm *volatile &current = manager->current;
+    return ReadSecondaryFloatArgument(current, index);
 }
 
 int *__stdcall SecondaryHostIntegerDestination(SecondaryActorStateView *self)

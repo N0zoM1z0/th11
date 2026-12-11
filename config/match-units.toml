@@ -24439,3 +24439,19 @@ size = 82
 linkages = [
   { offset = 2, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
 ]
+
+[units.read-secondary-host-real]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostArguments.cpp"
+inputs = ["src/SecondaryActorInstructionControl.hpp"]
+support_sources = ["probes/secondary-host-readers-context.cpp", "src/SecondaryScript.cpp"]
+output_dir = "build/match-linked/SecondaryHostReaders"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryHostReaderProbe@24"
+functions = ["ReadSecondaryHostReal"]
+symbol = "?ReadSecondaryHostReal@@YGMPAUSecondaryActorStateView@@H@Z"
+target_address = 0x00417DD0
+size = 14
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x0045D550 },
+]
