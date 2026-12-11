@@ -1214,3 +1214,11 @@ credit. The full-owner comparator rejects the extent. Observations:
 `.analysis/gpt-web-20261211-control-bindings/callers-diagnostic.txt`;
 cached link and packet-tail trials are in the corresponding private
 analysis directories.
+
+The focused consumer replay caught the screen-effect factory shrinking
+from 80 to 72 bytes: VC9 specialized the mode and priority from the newly
+bound dispatcher call. Adding the existing menu-partner caller to both
+units sharing the ScreenEffectInitialization context restores the full
+native argument interface. Both strict comparisons passed in one cold
+context (57 seconds), and the two fallback-reader comparisons passed
+separately. No comparison fields or callee bodies were changed.

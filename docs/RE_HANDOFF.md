@@ -105,6 +105,13 @@ is not byte-exact credit.
   unresolved context/codegen regressions, not exact progress.
   Five natural advanced-packet tail variants were rejected: they
   produced three or five physical laser creation sites, not four.
+- The affected screen-effect factory initially shrank from its native
+  80-byte extent to 72 bytes because the newly bound dispatcher caller
+  was the only visible call with constant mode and priority. Include
+  the existing MenuPartnerSelection.cpp caller in the two shared
+  ScreenEffectInitialization exact-unit contexts. Both complete strict
+  cold comparisons now pass; the two fallback-reader units also pass.
+  No callee source or comparator changes were needed.
 - Next: correct the remaining case order, record-position operand/receiver
   layout in 191, entry stack homes and private callee conventions.
 - Use only natural C/C++, the selected unit and affected exact contexts;
