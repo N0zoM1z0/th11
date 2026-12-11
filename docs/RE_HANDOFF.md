@@ -103,6 +103,12 @@ is not byte-exact credit.
   instructions and 466 calls, with the native 0x310 frame and ECX
   receiver. Stack-home offsets, private ABIs and the advanced-packet
   tail remain open; matching frame and instruction count is not exact.
+- Both advanced packet branches now use the complete
+  SecondaryHostEffectSnapshot type shared by the actual 410880 reset
+  dependency. No packet type-punning remains at the reset calls; its
+  default float at 2C and full 204-byte clear are unchanged.
+  Selected owner retains 16,512 bytes/4,003 instructions/466 calls,
+  frame 0x310. Both reset and vector-copy exact consumers passed.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

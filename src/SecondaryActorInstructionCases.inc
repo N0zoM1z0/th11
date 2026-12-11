@@ -1201,8 +1201,8 @@ case 0x1af:
 case 0x19d:
 case 0x1b0:
 {
-    SecondaryHostAdvancedPacket packet;
-    ResetSecondaryHostEffectSnapshot(reinterpret_cast<SecondaryHostEffectSnapshot *>(&packet));
+    SecondaryHostEffectSnapshot packet;
+    ResetSecondaryHostEffectSnapshot(&packet);
     int *destination = 0;
     if (opcode == 0x1b0) packet.patterns = Record(self, 0)->patterns;
     StoreRecordPosition(packet.position, self, 0);
@@ -1249,8 +1249,8 @@ case 0x1b1:
 case 0x1ad:
 case 0x1b2:
 {
-    SecondaryHostAdvancedPacket packet;
-    ResetSecondaryHostEffectSnapshot(reinterpret_cast<SecondaryHostEffectSnapshot *>(&packet));
+    SecondaryHostEffectSnapshot packet;
+    ResetSecondaryHostEffectSnapshot(&packet);
     int *destination = SecondaryHostIntegerDestination(self);
     if (instruction->opcode == 0x1b2) packet.patterns = Record(self, 0)->patterns;
     StoreRecordPosition(packet.position, self, 0);

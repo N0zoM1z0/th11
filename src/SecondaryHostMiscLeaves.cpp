@@ -1,5 +1,6 @@
 #include "SecondaryHostMiscLeaves.hpp"
 #include "SecondaryActorRuntime.hpp"
+#include "SecondaryActorInstructionRecords.hpp"
 #include <string.h>
 
 extern const float g_SecondaryHostEffectDefaultAngle;
@@ -18,17 +19,11 @@ void __stdcall ReleaseSecondaryHostSpellAnimation()
 
 // The original 0x410880 owner clears exactly 0x204 bytes, then restores a
 // floating-point value at +0x2C from original readonly data 0x497FDC.
-struct SecondaryHostEffectSnapshot
-{
-    unsigned char unknown000[0x2c];
-    float initialAngle;
-    unsigned char unknown030[0x204 - 0x30];
-};
 SecondaryHostEffectSnapshot *__fastcall ResetSecondaryHostEffectSnapshot(
     SecondaryHostEffectSnapshot *self)
 {
     memset(self, 0, sizeof(*self));
-    self->initialAngle = g_SecondaryHostEffectDefaultAngle;
+    self->value2c = g_SecondaryHostEffectDefaultAngle;
     return self;
 }
 

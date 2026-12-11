@@ -1532,3 +1532,18 @@ The isolated file-first 112 variant merged two call sites and was
 rejected. This is actual result-object recovery, not padding or an
 extent-only match. Strict comparison still rejects the full extent.
 Evidence: .analysis/gpt-web-20261211-animation-id-others/selected.txt.
+
+## 2026-12-11: actual advanced request storage
+
+Unify the dispatcher 19D/1B0 and 1AD/1B2 advanced packet with the
+complete SecondaryHostEffectSnapshot storage used by the native
+410880 reset function. The old code passed a different struct to the
+reset function via reinterpret_cast and declared another unused reset
+anchor. The actual type now contains the recovered 0x204-byte packet
+fields, including the default float at 0x2C, and retains the existing
+exact reset's name, signature and implementation. All original offset
+assertions remain. The selected cold owner is 16,512 bytes, 4,003
+instructions, 466 calls, with frame 0x310 and all native reader
+multiplicities. The reset and copy-vector exact units passed the shared
+128-second cold replay. No byte-match claim for the dispatcher.
+Evidence: .analysis/gpt-web-20261211-advanced-storage/.

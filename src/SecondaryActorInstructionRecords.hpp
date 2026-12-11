@@ -10,7 +10,7 @@ struct SecondaryHostBasicPacket
     SecondaryHostPatterns patterns;
     int value1dc, value1e0;
 };
-struct SecondaryHostAdvancedPacket
+struct SecondaryHostEffectSnapshot
 {
     CameraVector position;
     unsigned char unknown00c[0x18 - 0xc];
@@ -35,7 +35,6 @@ struct SecondaryHostObjectView : SecondaryClearObjectView
 };
 
 int __stdcall EmitSecondaryHostRecord(SecondaryHostRecord *record);
-SecondaryHostAdvancedPacket *__stdcall ResetSecondaryHostAdvancedPacket(SecondaryHostAdvancedPacket *packet);
 int __stdcall CreateSecondaryHostObject(const void *packet, int kind);
 SecondaryHostObjectView *__stdcall FindSecondaryHostObject(int id);
 void __stdcall SetSecondaryHostObjectTarget(SecondaryHostObjectView *self, const CameraVector *position);
@@ -57,9 +56,9 @@ typedef char SecondaryHostRecordFlagsOffset[(offsetof(SecondaryHostRecord, flags
 typedef char SecondaryHostBasicPacketSize[(sizeof(SecondaryHostBasicPacket) == 0x1e4) ? 1 : -1];
 typedef char SecondaryHostBasicPatternsOffset[(offsetof(SecondaryHostBasicPacket, patterns) == 0x2c) ? 1 : -1];
 typedef char SecondaryHostBasicFlagsOffset[(offsetof(SecondaryHostBasicPacket, flags) == 0x28) ? 1 : -1];
-typedef char SecondaryHostAdvancedPacketSize[(sizeof(SecondaryHostAdvancedPacket) == 0x204) ? 1 : -1];
-typedef char SecondaryHostAdvancedPatternsOffset[(offsetof(SecondaryHostAdvancedPacket, patterns) == 0x54) ? 1 : -1];
-typedef char SecondaryHostAdvancedFlagsOffset[(offsetof(SecondaryHostAdvancedPacket, flags) == 0x50) ? 1 : -1];
+typedef char SecondaryHostAdvancedPacketSize[(sizeof(SecondaryHostEffectSnapshot) == 0x204) ? 1 : -1];
+typedef char SecondaryHostAdvancedPatternsOffset[(offsetof(SecondaryHostEffectSnapshot, patterns) == 0x54) ? 1 : -1];
+typedef char SecondaryHostAdvancedFlagsOffset[(offsetof(SecondaryHostEffectSnapshot, flags) == 0x50) ? 1 : -1];
 typedef char SecondaryHostObjectPositionOffset[(offsetof(SecondaryHostObjectView, position) == 0x3c) ? 1 : -1];
 typedef char SecondaryHostObjectIdOffset[(offsetof(SecondaryHostObjectView, id) == 0x6c) ? 1 : -1];
 typedef char SecondaryHostObjectScalarOffset[(offsetof(SecondaryHostObjectView, value45c) == 0x45c) ? 1 : -1];
