@@ -1163,3 +1163,28 @@ did not change the factory hidden-result ABI and was discarded. The
 saved payload version is retained for correct data provenance, not
 because a total byte-count delta establishes exactness. Private trial
 windows: `.analysis/gpt-web-20261211-spawn-origin/`.
+
+## 2026-12-11: native packet reset, vector copy, and destination lifetime
+
+The native advanced-object branches call 410880 before filling the
+0x204-byte request. Bind that call to the existing exact
+ResetSecondaryHostEffectSnapshot, preserving its default speed write
+at +0x2C. For 19F bind 4108A0 to the existing CopySecondaryHostVector:
+the destination is the object view at +0x44C and the source is the
+three-float temporary. Both now use the observed private register
+conventions in the selected linked context. The spell-animation release
+also resolves to its existing source body. Include the real Laser.cpp
+factory and its existing support producers rather than the prior
+address-only factory anchor. A duplicate AdvanceStageTimer owner was
+detected and removed from this context, not from its source.
+
+1AD/1B2 resolves the VM integer destination immediately after the packet
+reset, as at 41624F; the previous late destination lookup was a
+layout workaround. Preserve the original read and result-publication
+order. With the correct lifetime VC9 merges two factory tails, losing
+one physical call site: three versus four. This remains an explicit
+layout defect, not grounds to change the semantic ordering again.
+The complete selected cold owner is 16,392 bytes and 4,013 instructions,
+466 calls, with all per-case reader multiplicities preserved. The
+strict comparator rejects its extent. No exact credit is claimed.
+Evidence: `.analysis/gpt-web-20261211-packet-bindings/laser-diagnostic.txt`.

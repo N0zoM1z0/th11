@@ -5,6 +5,7 @@
 #include "MenuPartnerSelection.hpp"
 #include "PauseContinueMenu.hpp"
 #include "Bullet.hpp"
+#include "SecondaryHostMiscLeaves.hpp"
 using namespace SecondaryHostInstructions;
 
 // The host bullet-effects and circular-sampling owners use this same

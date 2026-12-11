@@ -1172,7 +1172,7 @@ case 0x19d:
 case 0x1b0:
 {
     SecondaryHostAdvancedPacket packet;
-    ResetSecondaryHostAdvancedPacket(&packet);
+    ResetSecondaryHostEffectSnapshot(reinterpret_cast<SecondaryHostEffectSnapshot *>(&packet));
     int *destination = 0;
     if (opcode == 0x1b0) packet.patterns = Record(self, 0)->patterns;
     StoreRecordPosition(packet.position, self, 0);
@@ -1221,7 +1221,8 @@ case 0x1ad:
 case 0x1b2:
 {
     SecondaryHostAdvancedPacket packet;
-    ResetSecondaryHostAdvancedPacket(&packet);
+    ResetSecondaryHostEffectSnapshot(reinterpret_cast<SecondaryHostEffectSnapshot *>(&packet));
+    int *destination = SecondaryHostIntegerDestination(self);
     if (instruction->opcode == 0x1b2) packet.patterns = Record(self, 0)->patterns;
     StoreRecordPosition(packet.position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
@@ -1240,7 +1241,6 @@ case 0x1b2:
     packet.value48 = Record(self, 0)->value208;
     packet.flags = flags & ~2u;
     int id = CreateSecondaryHostObject(&packet, 1);
-    int *destination = SecondaryHostIntegerDestination(self);
     if (destination) *destination = id;
     break;
 }
@@ -1281,7 +1281,7 @@ case 0x19f:
         position.x = Real(self, 1);
         position.y = y;
         position.z = 0.0f;
-        SetSecondaryHostObjectTarget(object, &position);
+        CopySecondaryHostVector(reinterpret_cast<SecondaryHostVectorStorage *>(object), &position);
     }
     break;
 }

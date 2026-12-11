@@ -77,6 +77,20 @@ is not byte-exact credit.
   payload address modes and frame homes still differ. Adding the real
   SecondaryEmitterReset caller to the link context did not recover ESI
   hidden-result ownership and was not retained.
+- Advanced-packet cases 19D/1B0 and 1AD/1B2 now call the existing
+  ResetSecondaryHostEffectSnapshot at 410880, and 19F calls the existing
+  CopySecondaryHostVector at 4108A0. The selected context links their
+  real implementations and the existing laser factory. The reset
+  receiver is in ESI; vector copy uses ECX destination/EAX source, as
+  native. 1AD/1B2 resolves its output destination immediately after
+  reset, before consuming VM operands, matching native. This supersedes
+  the older late-destination workaround: VC9 currently merges its
+  factory tail with 19D/1B0, so only three of four physical factory
+  calls remain. Preserve the native evaluation order while resolving
+  that layout difference. Selected owner 16,392 bytes, 4,013
+  instructions, 466 calls; every per-case argument-reader count agrees.
+  The selected context's duplicate StageTimer producer was removed
+  because StageTween already supplies AdvanceStageTimer. No exact credit.
 - Next: correct the remaining case order, record-position operand/receiver
   layout in 191, entry stack homes and private callee conventions.
 - Use only natural C/C++, the selected unit and affected exact contexts;
