@@ -824,8 +824,8 @@ case 0x1b5:
     int index = Integer(self, 0);
     float angle = Real(self, 1);
     float magnitude = Real(self, 2);
-    SecondaryVector2 position;
-    SecondaryHostPolarVector(&position, angle, magnitude);
+    SecondaryHostBulletPolarVector position;
+    position.SetPolar(angle, magnitude);
     RecordLocal(self, index).x = position.x;
     RecordLocal(self, index).y = position.y;
     break;
@@ -1073,9 +1073,8 @@ case 0x19a:
     break;
 case 0x150:
 {
-    float x = self->world.position.x;
-    int sound = ReadSecondaryHostInteger(self, 0);
-    QueueSecondaryActorSound(sound, x);
+    // VC9 evaluates the position argument before the VM reader here.
+    QueueSecondaryActorSound(ReadSecondaryHostInteger(self, 0), self->world.position.x);
     break;
 }
 case 0x151:

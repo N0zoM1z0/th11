@@ -1093,3 +1093,31 @@ The better physical distribution, not the size alone, selects this
 candidate. Diagnostic variants and full case windows are retained in
 `.analysis/gpt-web-20261211-count/`. Keep the thresholds distinct;
 do not duplicate reader calls or insert padding.
+
+## 2026-12-11: existing polar member and sound argument staging
+
+Case 1B5 calls 4197B0, the same ECX/two-stack-float polar member already
+declared as SecondaryHostBulletPolarVector::SetPolar by the host
+bullet-effects and circular-sampling owners. Use that identical member
+declaration and a local two-float value. The former free-function
+declaration passed an extra stack argument for the receiver. The
+selected build now emits the native member-call shape (LEA ECX of the
+local result and CALL without a receiver push). The separate FSINCOS
+callee remains source-open; neither an assembly body nor a synthetic
+exactness claim is introduced.
+
+Case 150 directly expresses the sound call with the actor X position
+argument. The pinned VC9 evaluates and pushes the position before the
+VM integer reader, as at native 415A7F. The earlier explicit sound
+local caused the float to be spilled and reloaded. Both intervals are
+now 28 bytes, with the same instruction pattern apart from the existing
+integer-reader register assignment and linked addresses.
+
+The selected cold owner is 16,512 bytes, 4,021 instructions and 467
+calls. All per-case reader multiplicities still agree. The complete
+owner fails the strict extent check. The 191 deferred receiver probes
+were not retained: even an equal-sized owner dropped a distinct 1B4
+integer-read call. Motion 133 reference/pointer probes also failed to
+recover the independent native flag masks. Private observations and
+rejected variants: `.analysis/gpt-web-20261211-record/` and
+`.analysis/gpt-web-20261211-motion/`.

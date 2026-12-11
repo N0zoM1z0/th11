@@ -7,6 +7,14 @@
 #include "Bullet.hpp"
 using namespace SecondaryHostInstructions;
 
+// The host bullet-effects and circular-sampling owners use this same
+// two-float member at 0x4197B0, not the separate SecondaryVector2 polar copy.
+struct SecondaryHostBulletPolarVector
+{
+    float x, y;
+    void SetPolar(float angle, float magnitude);
+};
+
 namespace
 {
 // The emitter and its caller use the same bullet-manager singleton.

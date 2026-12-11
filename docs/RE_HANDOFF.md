@@ -54,6 +54,14 @@ is not byte-exact credit.
   rather than 5/6; their intervals are 175/118 bytes versus native 165/118.
   VC9 still places 1AA before 1A9 and materializes a Boolean instead of
   reusing flags directly. Owner 16,512 bytes, 4,022 instructions, 467 calls.
+- Case 1B5 now uses the existing SecondaryHostBulletPolarVector::SetPolar
+  identity for the 4197B0 member, with ECX receiver and two stack floats.
+  The member remains declaration-only; no callee exactness is claimed.
+  Case 150 calls the actual positional sound function with the position
+  expression in its argument list. VC9 pushes that float before reading
+  the sound argument, matching the original 28-byte caller interval.
+  The selected cold contribution is 16,512 bytes, 4,021 instructions and
+  467 calls; all per-case argument-reader counts remain native.
 - Next: correct the remaining case order, record-position operand/receiver
   layout in 191, entry stack homes and private callee conventions.
 - Use only natural C/C++, the selected unit and affected exact contexts;
