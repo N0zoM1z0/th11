@@ -24,7 +24,7 @@ is not byte-exact credit.
   dispatcher context it is normal COFF, while the dispatcher remains /GL.
   This restores ECX and a direct tail transfer at the entry boundary; the
   original TU partition is still unproved. All existing contexts retain both
-  sources. The adapter remains a separate non-exact frontier.
+  sources. The adapter now has a separate strict 11-byte /GL linked proof. Its context uses the real dispatcher as a normal-COFF producer to retain the known ECX entry; the dispatcher frontier itself remains /GL.
 - The first ten affected exact units passed the scoped replay after the
   adapter split and record changes. The remaining consumers, and replay
   after the latest 1B3 change, are still open; no full-cohort replay.

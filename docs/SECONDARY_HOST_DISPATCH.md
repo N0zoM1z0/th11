@@ -1755,3 +1755,16 @@ reference retains the native frame and improves call ownership.
 All 18 affected exact units across 16 contexts passed their scoped
 cold replay. Evidence: .analysis/gpt-web-20261211-dependency-resume/
 (factory-tail-cold.txt and factory-tail-affected.log).
+
+## 2026-12-11: exact manager-to-state adapter
+
+The 11-byte virtual adapter at 412E20 uses a fixed ECX receiver
+adjustment of 0x103C and a direct tail transfer to 412E30. The all-
+LTCG adapter trial changed the dispatcher ABI and produced a 13-byte
+call/return sequence. Keep the actual dispatcher source in the
+adapter's independent link context, but compile that support TU as
+normal COFF so its established ECX entry is visible. The primary
+adapter still uses pinned VC9 /GL; the full dispatcher's own unit and
+profile are unchanged. Cold strict comparison authenticates its
+complete primary-TU PDB extent and single reviewed REL32, with zero
+byte differences. Evidence: .analysis/gpt-web-20261211-adapter-abi/strict.json.
