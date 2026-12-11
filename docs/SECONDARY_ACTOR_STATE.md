@@ -321,3 +321,19 @@ DIR32 fields. The two copy/snapshot exact consumers also pass; the four
 other affected consumers remain pending. Evidence:
 .analysis/gpt-web-20261211-resume12/transition-strict.json,
 transition-cold.log, transition-affected.log and transition-init.log.
+
+### Effect emitter loop initialization and real drop callees (2026-12-11)
+
+The 4101D0 emitter initializes the category index before the count
+pointer, restoring the native order of the two stack writes. Its
+canonical frontier now links the actual drop producer's animation,
+sound and laser caller dependencies. This recovers the three-register
+RET12 drop-call boundary in place of the earlier two-register RET16
+control, although EAX and ECX still carry the opposite operands. The
+whole cold emitter has native457 bytes,122 instructions, seven calls
+and frame0x1C; 116/122 operand-sensitive instruction keys align.
+The 27 candidate address fields still require complete binding replay.
+Copy/snapshot exact consumers pass after both drop and emitter changes;
+four other shared consumers remain pending. Evidence:
+.analysis/gpt-web-20261211-resume15/emitter-context.log,
+emitter-cold-disasm.txt, emitter-strict.txt and emitter-affected.log.

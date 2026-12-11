@@ -33,9 +33,10 @@ void __stdcall EmitSecondaryActorEffects(SecondaryActorEffectView *effect,
     const CameraVector *origin)
 {
     float angle = EffectRandomAngle();
+    int category = 0;
     int *counts = reinterpret_cast<int *>(effect) + 1;
     int *current = counts;
-    for (int category = 0; category < 11; ++category, ++current)
+    for (; category < 11; ++category, ++current)
     {
         for (int count = 0; count < *current; ++count)
         {

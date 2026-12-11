@@ -382,6 +382,11 @@ is not byte-exact credit.
   instructions and three RET12 paths, versus native851/829/218.
   Ten item exact consumers pass; six wider consumers pending.
   Native private register assignment and field layout still open.
+- Emitter4101D0 has native457/122/7/frame1C in the expanded real
+  drop-callee context; category initialization before count pointer
+  restores native stack writes. Drop RET12 recovered in this context,
+  EAX/ECX remain exchanged. Copy/snapshot pass; four other affected
+  wide consumers pending. No exact credit.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
