@@ -12,8 +12,7 @@ void __stdcall SetSecondaryHostLifeSlot(SecondaryActorManagerView *self, int slo
     }
 }
 
-void __stdcall SetSecondaryHostFrameScript(SecondaryActorManagerView *self, int slot,
-    const char *script)
+void RetainedSlotManagerView::SetFrameScript(int slot, const char *script)
 {
-    self->state.slots[slot].frameScript = script;
+    state.slots[slot].frameScript = script;
 }

@@ -1886,3 +1886,17 @@ gpt-web-20261211-continue/scene-independent.log, scene-expression*.log,
 group-trial.log and group-expressions.log. Adding the whole renderer
 producer to the full dispatcher via cached objects failed to resolve
 additional renderer dependencies; that context was not selected.
+
+## 2026-12-11: exact retained member setters and next-link test
+
+Ordinary nonvirtual C++ methods on layout-compatible receiver views
+recover the private registers for 417B30 (11 bytes, EAX slot/ECX
+manager/EDX script) and 4199D0 (7 bytes, EAX VM/ECX color). Eight
+independent free-function call forms left the old swapped registers
+unchanged. The views add no instance storage and do not assert original
+nominal class or TU identity. 419B90 is a separate 9-byte next-link
+predicate (ECX node, EAX 0/1 result); the existing attested span and
+entry review establish its complete retained extent. All 15 affected
+exact units across three cold contexts pass, including the three new
+proofs. Evidence: .analysis/gpt-web-20261211-resume3/setters-final-cold.log
+and the three final strict JSON reports.

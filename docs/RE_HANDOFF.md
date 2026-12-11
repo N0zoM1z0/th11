@@ -261,6 +261,10 @@ is not byte-exact credit.
   division. Cold 534 bytes/145 instructions; extent still differs.
   Both copy/snapshot consumers passed again; fog tween, debug-script
   load, joystick binding and scene clear remain pending.
+- Layout-compatible member receivers now close the retained frame-script
+  setter 417B30 and color2 setter 4199D0, plus the separate next-node
+  predicate 419B90. All 15 affected exact units in three cold contexts
+  pass. Original class identity and native caller context remain unknown.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

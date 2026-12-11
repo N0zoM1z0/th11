@@ -27,9 +27,9 @@ float __stdcall SecondaryVectorLengthSquared(const SecondaryVector2 *vector)
     float squared = vector->x * vector->x + vector->y * vector->y;
     return squared;
 }
-void __stdcall SetSecondaryAnimationColor2(AnimationVmView *vm, unsigned int color)
+void RetainedAnimationColorView::SetColor2(unsigned int color)
 {
-    vm->color2 = color;
+    color2 = color;
 }
 float __stdcall GetSecondaryMotionAngle(const SecondaryMotionView *motion)
 {
@@ -56,4 +56,9 @@ SecondaryActorNode *__stdcall GetSecondaryActorPreviousNode(SecondaryActorNode *
 void __stdcall CopySecondaryRetainedVector(CameraVector *output, const CameraVector *input)
 {
     *output = *input;
+}
+
+int __fastcall HasSecondaryActorNextNode(const SecondaryActorNode *node)
+{
+    return node->next != 0;
 }

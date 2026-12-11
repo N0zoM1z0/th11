@@ -399,6 +399,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00419B30,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
 0x00419B60,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
 0x00419B70,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
+0x00419B90,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-node-next-origin-2026-12-11
 0x00419BB0,unknown,SecondaryActorEffectMath,indeterminate,unknown,secondary-effect-polar-origin-20261112
 0x00419BD0,unknown,SecondaryActorInstructions,indeterminate,unknown,secondary-host-random-angle-origin-20261203jr
 0x00419C30,unknown,RuntimeTiming,indeterminate,unknown,register-runtime-frame-timing-origin-20261203ja

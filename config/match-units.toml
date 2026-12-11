@@ -24174,7 +24174,6 @@ size = 56
 linkages = []
 
 [units.secondary-host-frame-script]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorSlotAccess.cpp"
 inputs = ["src/SecondaryActorSlotAccess.hpp"]
@@ -24182,8 +24181,8 @@ support_sources = ["src/SecondaryActorSlotSetup.cpp", "probes/secondary-actor-sl
 output_dir = "build/match-linked/SecondaryActorSlotAccess"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryActorSlotProbe@24"
-functions = ["SetSecondaryHostFrameScript"]
-symbol = "?SetSecondaryHostFrameScript@@YGXPAUSecondaryActorManagerView@@HPBD@Z"
+functions = ["RetainedSlotManagerView::SetFrameScript"]
+symbol = "?SetFrameScript@RetainedSlotManagerView@@QAEXHPBD@Z"
 target_address = 0x00417B30
 size = 11
 linkages = []
@@ -24259,7 +24258,6 @@ size = 22
 linkages = []
 
 [units.secondary-retained-color2]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryRetainedFields.cpp"
 inputs = ["src/SecondaryRetainedFields.hpp"]
@@ -24267,8 +24265,8 @@ support_sources = ["probes/secondary-retained-fields-context.cpp"]
 output_dir = "build/match-linked/SecondaryRetainedFields"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryRetainedFieldsProbe@36"
-functions = ["SetSecondaryAnimationColor2"]
-symbol = "?SetSecondaryAnimationColor2@@YGXPAUAnimationVmView@@I@Z"
+functions = ["RetainedAnimationColorView::SetColor2"]
+symbol = "?SetColor2@RetainedAnimationColorView@@QAEXI@Z"
 target_address = 0x004199D0
 size = 7
 linkages = []
@@ -24356,4 +24354,18 @@ functions = ["SelectSecondaryActorTransition"]
 symbol = "?SelectSecondaryActorTransition@@YIPBDPAUSecondaryActorManagerView@@@Z"
 target_address = 0x00417B40
 size = 561
+linkages = []
+
+[units.secondary-retained-has-next-node]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["HasSecondaryActorNextNode"]
+symbol = "?HasSecondaryActorNextNode@@YIHPBUSecondaryActorNode@@@Z"
+target_address = 0x00419B90
+size = 9
 linkages = []
