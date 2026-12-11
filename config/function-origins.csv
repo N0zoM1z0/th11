@@ -374,8 +374,16 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004198A0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-accessors-origin-2026-12-11
 0x004198B0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-accessors-origin-2026-12-11
 0x004198C0,unknown,SecondaryHostMotion,indeterminate,unknown,secondary-host-vector-reset-2026-12-11
+0x004198E0,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
+0x004198F0,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
+0x00419900,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
 0x00419920,unknown,SecondaryClearing,indeterminate,unknown,secondary-viewport-ghidra-cold-coff-20261117
+0x00419980,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
+0x004199B0,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
+0x004199D0,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
 0x004199E0,unknown,SecondaryGeometry,indeterminate,unknown,secondary-geometry-origin-20261202ij
+0x00419A00,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
+0x00419A10,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
 0x00419A20,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
 0x00419A40,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
 0x00419A50,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
@@ -388,6 +396,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00419AD0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
 0x00419AE0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
 0x00419B00,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419B30,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
+0x00419B60,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
+0x00419B70,unknown,SecondaryRetainedFields,indeterminate,unknown,secondary-retained-fields-origin-2026-12-11
 0x00419BB0,unknown,SecondaryActorEffectMath,indeterminate,unknown,secondary-effect-polar-origin-20261112
 0x00419BD0,unknown,SecondaryActorInstructions,indeterminate,unknown,secondary-host-random-angle-origin-20261203jr
 0x00419C30,unknown,RuntimeTiming,indeterminate,unknown,register-runtime-frame-timing-origin-20261203ja

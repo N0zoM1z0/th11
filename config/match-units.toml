@@ -24187,3 +24187,158 @@ symbol = "?SetSecondaryHostFrameScript@@YGXPAUSecondaryActorManagerView@@HPBD@Z"
 target_address = 0x00417B30
 size = 11
 linkages = []
+
+[units.secondary-retained-scaled-width]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["SecondaryAnimationScaledWidth"]
+symbol = "?SecondaryAnimationScaledWidth@@YGMPBUAnimationVmView@@@Z"
+target_address = 0x004198E0
+size = 15
+linkages = []
+
+[units.secondary-retained-scaled-height]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["SecondaryAnimationScaledHeight"]
+symbol = "?SecondaryAnimationScaledHeight@@YGMPBUAnimationVmView@@@Z"
+target_address = 0x004198F0
+size = 15
+linkages = []
+
+[units.secondary-retained-vector-z]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["GetSecondaryVectorZ"]
+symbol = "?GetSecondaryVectorZ@@YGMPBUCameraVector@@@Z"
+target_address = 0x00419900
+size = 4
+linkages = []
+
+[units.secondary-retained-normalize-scale]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["NormalizeAndScaleSecondaryVector"]
+symbol = "?NormalizeAndScaleSecondaryVector@@YGXPAUCameraVector@@PBU1@M@Z"
+target_address = 0x00419980
+size = 38
+linkages = [{ offset = 3, type = "REL32", symbol = "_D3DXVec3Normalize@8", target = 0x0045F9BC }]
+
+[units.secondary-retained-length-squared]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["SecondaryVectorLengthSquared"]
+symbol = "?SecondaryVectorLengthSquared@@YGMPBUSecondaryVector2@@@Z"
+target_address = 0x004199B0
+size = 22
+linkages = []
+
+[units.secondary-retained-color2]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["SetSecondaryAnimationColor2"]
+symbol = "?SetSecondaryAnimationColor2@@YGXPAUAnimationVmView@@I@Z"
+target_address = 0x004199D0
+size = 7
+linkages = []
+
+[units.secondary-retained-motion-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["GetSecondaryMotionAngle"]
+symbol = "?GetSecondaryMotionAngle@@YGMPBUSecondaryMotionView@@@Z"
+target_address = 0x00419A00
+size = 4
+linkages = []
+
+[units.secondary-retained-motion-velocity]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["GetSecondaryMotionVelocity"]
+symbol = "?GetSecondaryMotionVelocity@@YGPAUCameraVector@@PAUSecondaryMotionView@@@Z"
+target_address = 0x00419A10
+size = 4
+linkages = []
+
+[units.secondary-retained-unlink-node]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["UnlinkSecondaryActorNode"]
+symbol = "?UnlinkSecondaryActorNode@@YGXPAUSecondaryActorNode@@@Z"
+target_address = 0x00419B30
+size = 37
+linkages = []
+
+[units.secondary-retained-previous-node]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["GetSecondaryActorPreviousNode"]
+symbol = "?GetSecondaryActorPreviousNode@@YGPAUSecondaryActorNode@@PAU1@@Z"
+target_address = 0x00419B60
+size = 4
+linkages = []
+
+[units.secondary-retained-copy-vector]
+artifact_kind = "linked-pe"
+source = "src/SecondaryRetainedFields.cpp"
+inputs = ["src/SecondaryRetainedFields.hpp"]
+support_sources = ["probes/secondary-retained-fields-context.cpp"]
+output_dir = "build/match-linked/SecondaryRetainedFields"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryRetainedFieldsProbe@36"
+functions = ["CopySecondaryRetainedVector"]
+symbol = "?CopySecondaryRetainedVector@@YGXPAUCameraVector@@PBU1@@Z"
+target_address = 0x00419B70
+size = 17
+linkages = []

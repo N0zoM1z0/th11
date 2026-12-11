@@ -1852,3 +1852,19 @@ linked in the dispatcher frontier only. Dispatcher metrics remain
 16,552 bytes, 4,018 instructions, 467 calls with all reader counts
 unchanged. The two exact consumers of the revised source passed cold
 replay. Evidence: .analysis/gpt-web-20261211-next/scene-boss-diagnostic.txt.
+
+## 2026-12-11: retained animation, vector and node operations
+
+Explicit span review of 4198E0..419BA2 revealed additional retained
+operations between the already registered motion helpers. Ten complete
+primary-TU functions reproduce 160 bytes, including scaled VM dimensions,
+float-rounded XY squared length, Z and angle reads, velocity address,
+three-component vector copy, previous-link read and reciprocal node unlink.
+The 38-byte normalize/scale function calls the real D3DXVec3Normalize
+import thunk at 45F9BC; its single REL32 field is independently verified.
+The node unlink uses ordered volatile pointer references for the two
+observed final stores. No original nominal class or incoming caller is
+claimed. The second-color setter at 4199D0 is source-present but differs
+in one ModRM byte (swapped receiver and value). The ten exact units all
+passed one cold context. Evidence: .analysis/gpt-web-20261211-continue/
+accessor-span.txt, accessor-xrefs.txt, retained-cold.log and strict JSON.

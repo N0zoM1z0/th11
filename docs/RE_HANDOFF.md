@@ -236,6 +236,11 @@ is not byte-exact credit.
   versus native 537, 147 instructions/three calls; frame 38 versus 3C
   and private argument placement remain open. Both affected exact units
   passed. Full dispatcher metrics and reader counts remain unchanged.
+- Ten retained animation/vector/node owners at 4198E0..419B80 now
+  have strict exact proofs (160 bytes, including the D3DXVec3Normalize
+  call binding). The adjacent color2 setter 4199D0 is source-present
+  but still differs in its argument registers. All ten selected units
+  passed their independent cold context.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
