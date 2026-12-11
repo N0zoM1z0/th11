@@ -163,6 +163,10 @@ is not byte-exact credit.
 - Slot setter 417AD0 now uses direct manager-relative indexed field
   stores at 25D4/25D8/25DC. The 34-byte candidate retains the stack
   manager instead of EDX; record emission and vector reset replay pass.
+- Camera selector 401EA0 now reloads activeCamera after the linked real
+  perspective-camera call. The EDI camera argument and viewport sequence
+  are recovered; constant index specialization still leaves a 57-byte
+  candidate versus 62 native. All 19 affected exact units passed.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

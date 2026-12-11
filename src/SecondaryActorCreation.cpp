@@ -7,7 +7,7 @@ __declspec(noinline) void __stdcall SelectSecondaryHostCamera(SecondaryHostProje
         reinterpret_cast<unsigned char *>(self) + 0x204 + index * 0x118);
     self->activeCamera = reinterpret_cast<CameraView *>(camera);
     ApplyPerspectiveCamera(camera);
-    self->d3dDevice->SetViewport(&camera->viewport);
+    self->d3dDevice->SetViewport(&self->activeCamera->viewport);
     self->activeCameraIndex = index;
 }
 

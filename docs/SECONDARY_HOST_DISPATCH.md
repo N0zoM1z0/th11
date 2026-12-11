@@ -1768,3 +1768,19 @@ adapter still uses pinned VC9 /GL; the full dispatcher's own unit and
 profile are unchanged. Cold strict comparison authenticates its
 complete primary-TU PDB extent and single reviewed REL32, with zero
 byte differences. Evidence: .analysis/gpt-web-20261211-adapter-abi/strict.json.
+
+## 2026-12-11: real perspective-camera call and active-camera reload
+
+The 62-byte camera selector at 401EA0 calls 42A970 with EDI pointing
+to the selected camera, then reloads the renderer's active-camera
+member before calling SetViewport. Include the existing real
+PerspectiveCamera.cpp implementation in the dispatcher link context;
+the private EDI argument and complete 361-byte perspective-camera
+contribution are recovered there. Use the activeCamera member in the
+viewport expression, rather than the saved local. The selected
+selector is now 57 bytes; the remaining constant-index specialization
+removes the native generic index calculation and EBX parameter. Its
+complete body remains non-exact. The dispatcher retains 16,544 bytes,
+4,017 instructions, 467 calls, 135 entries and every per-case reader
+count. All 19 affected exact units passed in 17 cold contexts.
+Evidence: .analysis/gpt-web-20261211-camera-abi/.

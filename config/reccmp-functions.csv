@@ -109,6 +109,7 @@ BeginSecondaryStageTransition,0x00405130,function
 BindAnimationFileScript,0x0044ADA0,function
 SecondaryHostBulletPolarVector::SetPolar,0x004197B0,function
 SecondaryVector2SetPolar,0x00459AA0,function
+SelectSecondaryHostCamera,0x00401EA0,function
 SetSecondaryHostSlot,0x00417AD0,function
 SwitchAnimationVmScript,0x0044AE60,function
 BindAnimationScript,0x0044ACD0,function

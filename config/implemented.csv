@@ -103,6 +103,7 @@ RecomposeSecondaryHostMotion
 ResetSecondaryHostVector
 SecondaryHostBulletPolarVector::SetPolar
 SecondaryVector2SetPolar
+SelectSecondaryHostCamera
 SetSecondaryHostSlot
 SwitchAnimationVmScript
 BindAnimationScript
