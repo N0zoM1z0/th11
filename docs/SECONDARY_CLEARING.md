@@ -243,3 +243,17 @@ This is not a byte match. The two existing exact consumers, record
 emission and host-vector reset, pass cold replay. Evidence:
 .analysis/gpt-web-20261211-next/scene-cold-disasm.txt, scene-trials*.log,
 scene-affected-emission.log and scene-affected-vector.log.
+
+### Actor radial displacement storage (2026-12-11)
+
+The 412990 actor radius helper now groups the two rounded displacement
+components in a SecondaryVector2. The native X/Y homes at stack+14/+18
+and reused expanded/distance slot at +10 are recovered in the real
+drop-producer context. The complete cold primary owner is 377 bytes,
+110 instructions (native381/111); six more operand-sensitive instruction
+keys align than in the scalar-local control. The actual dispatcher
+link has the same six-key improvement, with unchanged owner metrics.
+The receiver allocation, frame size and drop-call ABI remain open.
+All four exact units in the existing clearing context pass; other
+shared-source consumers remain pending. See .analysis/gpt-web-20261211-resume13/
+radius-cold-disasm.txt, radius-wide.log and radius-affected.log.

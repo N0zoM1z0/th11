@@ -74,10 +74,10 @@ void __stdcall ClearSecondaryActorsInRadius(const CameraVector *position, float 
         next = node->next;
         if (!(actor->state.flags & 0x800)) continue;
         CameraVector *point = &actor->state.world.position;
-        float dx = point->x - position->x;
-        float dy = point->y - position->y;
+        // Keep both rounded displacement components in the same vector.
+        SecondaryVector2 delta = {point->x - position->x, point->y - position->y};
         float expanded = static_cast<float>(radius + 16.0);
-        float distance = dx * dx + dy * dy;
+        float distance = delta.x * delta.x + delta.y * delta.y;
         // This owner accepts only ordered less/equal, unlike the scene-pool loop.
         if (distance <= expanded * expanded)
         {

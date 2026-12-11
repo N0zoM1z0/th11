@@ -359,6 +359,10 @@ is not byte-exact credit.
   384/388 stores recovered. Cold dispatcher16532/4018, all467 calls
   and readers preserved; adapter and three reader units pass. Other
   wide consumers remain pending. Strict whole-owner extent still fails.
+- Actor radius clear412990 now groups rounded XY displacement into
+  one vector, restoring native three float homes. Cold377/110 vs
+  native381/111; wide373/110, six more operand-sensitive keys align
+  in both contexts. Four clearing exact units pass; others pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

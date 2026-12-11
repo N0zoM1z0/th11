@@ -24594,3 +24594,18 @@ linkages = [
   { offset = 65, type = "DIR32", symbol = "__real@bf800000", target = 0x00497F20 },
   { offset = 151, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
 ]
+
+[units.clear-secondary-actors-in-radius]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryClearing.cpp"
+inputs = ["src/SecondaryClearing.hpp"]
+support_sources = ["probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "probes/laser-clearing-callees-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorRadiusClear"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryClearingProbe@36"
+functions = ["ClearSecondaryActorsInRadius"]
+symbol = "?ClearSecondaryActorsInRadius@@YGXPBUCameraVector@@MH@Z"
+target_address = 0x00412990
+size = 381
+linkages = []
