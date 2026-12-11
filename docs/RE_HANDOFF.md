@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,528 bytes, 4,007 instructions,
+- Current selected VC9 /GL cold owner: 16,528 bytes, 4,009 instructions,
   466 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -131,6 +131,12 @@ is not byte-exact credit.
   ID members; retain the 45C parameter view until its concrete
   derived-class meaning is established. The full dispatcher retains
   16,528 bytes/4,007 instructions/466 calls.
+- Both advanced packet groups publish the flags before their paired
+  integer fields, matching the native store ordering. The 1A3 field
+  at object+45C is the infinite laser's params.angularVelocity; the
+  native unchecked access is retained for that instruction family.
+  Selected owner: 16,528 bytes/4,009 instructions/466 calls; all 16
+  affected exact units passed (14 contexts). The merged tail remains.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

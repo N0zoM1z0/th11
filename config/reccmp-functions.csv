@@ -68,6 +68,8 @@ AnimationRendererDrawPriority62,0x004553F0,function
 AnimationRendererDrawPriority63,0x004553A0,function
 AnimationRendererUpdatePriority08,0x00455130,function
 AnimationRendererUpdatePriority26,0x00455120,function
+ClearSecondaryHostActorsByGroup,0x00412900,function
+DestroySecondaryHostMesh,0x004029A0,function
 ReadAnimationFileTexture,0x0042B650,function
 RestoreRuntimeStageSelection,0x0042B660,function
 CrossCameraVectors,0x0042B680,function
@@ -103,6 +105,7 @@ BeginSecondaryPlayerDeath,0x004327D0,function
 BeginSecondaryStackFrame,0x0045DCE0,function
 BeginSecondaryStageTransition,0x00405130,function
 BindAnimationFileScript,0x0044ADA0,function
+SetSecondaryHostSlot,0x00417AD0,function
 SwitchAnimationVmScript,0x0044AE60,function
 BindAnimationScript,0x0044ACD0,function
 BindAnimationSprite,0x0044AB40,function

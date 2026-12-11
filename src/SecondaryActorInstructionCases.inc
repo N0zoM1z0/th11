@@ -1219,10 +1219,9 @@ case 0x1b0:
     packet.value38 = ReadSecondaryHostInteger(self, 8);
     packet.value3c = ReadSecondaryHostInteger(self, 9);
     packet.value28 = Real(self, 10);
-    unsigned int flags = ReadSecondaryHostInteger(self, 11);
+    packet.flags = ReadSecondaryHostInteger(self, 11) | 2;
     packet.value40 = Record(self, 0)->value204;
     packet.value44 = Record(self, 0)->value208;
-    packet.flags = flags | 2;
     if (packet.flags & 4) packet.value48 = ReadSecondaryHostInteger(self, 0);
     else destination = SecondaryHostIntegerDestination(self);
     int id = CreateSecondaryHostObject(&packet, 1);
@@ -1267,11 +1266,10 @@ case 0x1b2:
     packet.value38 = ReadSecondaryHostInteger(self, 8);
     packet.value3c = ReadSecondaryHostInteger(self, 9);
     packet.value28 = Real(self, 10);
-    unsigned int flags = ReadSecondaryHostInteger(self, 11);
+    packet.flags = ReadSecondaryHostInteger(self, 11) & ~2u;
     // These two fields differ by one word from the normalized 19D/1B0 packet.
     packet.value44 = Record(self, 0)->value204;
     packet.value48 = Record(self, 0)->value208;
-    packet.flags = flags & ~2u;
     int id = CreateSecondaryHostObject(&packet, 1);
     if (destination) *destination = id;
     break;
@@ -1334,7 +1332,7 @@ case 0x1a2:
 case 0x1a3:
 {
     LaserDataInf *object = FindSecondaryClearObjectByIdentity(ReadSecondaryHostInteger(self, 0));
-    if (object) reinterpret_cast<SecondaryHostObjectView *>(object)->value45c = Real(self, 1);
+    if (object) static_cast<LaserInfiniteInf *>(object)->params.angularVelocity = Real(self, 1);
     break;
 }
 case 0x1a4:

@@ -1607,3 +1607,21 @@ Selected cold dispatcher: 16,528 bytes, 4,007 instructions, 466 calls,
 135 entries, native frame 0x310 and all per-case reader multiplicities.
 The complete extent check still fails. Evidence:
 .analysis/gpt-web-20261211-real-laser-lookup/.
+
+## 2026-12-11: advanced laser publication order and angular velocity
+
+The native 19D/1B0 and 1AD/1B2 cases write request flags at +0x50
+before the two record-derived integer fields. Express this order
+directly. The selected cold compilation now emits the flag store
+before both stores; 19D still tests the register instead of the memory
+byte, and 1AD still joins the 19D factory tail. Opcode 1A3 writes
+object+0x45C, which is LaserInfiniteInf::params.angularVelocity
+(base extent 0x440 plus parameter offset 0x1C). Its ID-oriented
+family is used with the advanced laser request; the native code does
+not test the derived type. Keep that unchecked contract rather than
+introduce a type test. The generated offset remains 0x45C. The
+selected dispatcher is 16,528 bytes, 4,009 instructions and 466 calls,
+with all 135 switch entries and reader multiplicities retained.
+The strict whole-owner extent comparison fails. All 16 exact
+consumers of the changed cases include pass their cold replay in
+14 contexts. Evidence: .analysis/gpt-web-20261211-boss-leaf/.

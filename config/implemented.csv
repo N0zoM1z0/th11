@@ -97,6 +97,9 @@ BeginSecondaryPlayerDeath
 BeginSecondaryStackFrame
 BeginSecondaryStageTransition
 BindAnimationFileScript
+ClearSecondaryHostActorsByGroup
+DestroySecondaryHostMesh
+SetSecondaryHostSlot
 SwitchAnimationVmScript
 BindAnimationScript
 BindAnimationSprite
