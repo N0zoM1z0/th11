@@ -285,6 +285,10 @@ is not byte-exact credit.
   origin addition. Cold primary owner 457/123/seven calls, native
   0x1C frame and RET4. Drop-call registers and fields remain open.
   Copy/snapshot exact units passed; four other consumers pending.
+- The generic camera selector 401EA0 is independently exact (62
+  bytes, one reviewed ApplyPerspectiveCamera binding). The actual
+  dispatcher call still specializes index zero; retain the generic
+  renderer/index producer context when testing that call boundary.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

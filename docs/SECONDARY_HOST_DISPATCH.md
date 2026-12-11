@@ -1929,3 +1929,15 @@ and is not selected. The 191 branch-scoped vector trials likewise
 regressed its case interval or the full frame size and were rejected.
 See .analysis/gpt-web-20261211-resume5/factory-cold-disasm.txt,
 factory-boss-diagnostic.txt, factory-affected.log and case191-trials.log.
+
+### 2026-12-11: exact generic camera selector
+
+The maintained selector at 401EA0 is exact in an independent generic
+renderer/index context. Including the real perspective, render-batch
+and render-target sources and the existing render-target probe yields
+ESI renderer, EBX index and EDI camera, a complete 62-byte body with
+one independently bound direct call to ApplyPerspectiveCamera at
+42A970. The smaller context swaps ESI/EDI; the full dispatcher still
+specializes its constant-zero input. Cold proof has zero differences;
+no existing consumer source changed. Evidence:
+.analysis/gpt-web-20261211-resume6/camera-trials.log and camera-strict.json.

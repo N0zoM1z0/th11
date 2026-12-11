@@ -24406,3 +24406,20 @@ symbol = "?EmitSecondaryActorEffects@@YGXPAUSecondaryActorEffectView@@PBUCameraV
 target_address = 0x004101D0
 size = 457
 linkages = []
+
+
+[units.select-secondary-host-camera]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorCreation.cpp"
+inputs = ["src/SecondaryActorInstructionAnimation.hpp", "src/PerspectiveCamera.hpp"]
+support_sources = ["probes/secondary-host-camera-context.cpp", "src/PerspectiveCamera.cpp", "src/RenderBatch.cpp", "src/RuntimeRenderTargets.cpp", "probes/runtime-render-target-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostCamera"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryHostCameraProbe@8"
+functions = ["SelectSecondaryHostCamera"]
+symbol = "?SelectSecondaryHostCamera@@YGXPAUSecondaryHostProjectionRenderer@@H@Z"
+target_address = 0x00401EA0
+size = 62
+linkages = [
+  { offset = 23, type = "REL32", symbol = "?ApplyPerspectiveCamera@@YGXPAUPerspectiveCameraView@@@Z", target = 0x0042A970 },
+]
