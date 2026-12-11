@@ -53,9 +53,10 @@ void __stdcall SetAnimationAlphaTween(AnimationVmView *vm, int duration,
 {
     AnimationIntScalarTween *self = &State(vm)->alphaTween;
     self->duration = duration;
+    self->control1 = 0;
+    self->control2 = 0;
     self->mode = mode;
     self->initial = initial;
-    self->control1 = self->control2 = 0;
     self->target = target;
     ResetTime(&self->time);
 }

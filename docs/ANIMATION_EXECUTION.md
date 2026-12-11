@@ -1665,3 +1665,18 @@ field with zero differences. Three existing random-helper units pass;
 wider shared-source consumers and the actual interpreter allocation
 remain to be checked. Evidence: .analysis/gpt-web-20261211-resume17/
 alpha2-fields.log, alpha2-strict.json and alpha2-cold.log.
+
+### 2026-12-11: exact primary alpha tween initialization
+
+The 44F400 setter initializes duration and both zero controls before
+mode/initial/target. VC9 restores all native field stores and the
+EAX VM/ECX duration, three stack-byte, RET12 boundary in the real
+interpreter context. The complete 132-byte primary-TU cold proof
+replays the sole time-scale field with zero differences. Seven existing
+exact units (including the independent alpha2 setter, vector reset,
+related-node insertion and four random helpers) pass. The wider
+alpha2 caller still produces 120 bytes with mode on the stack rather
+than the native DL; its canonical independent proof remains exact.
+Other shared-source consumers are pending. Evidence:
+.analysis/gpt-web-20261211-resume17/alpha-primary-fields.log,
+alpha-primary-strict.json and alpha-primary-affected.log.

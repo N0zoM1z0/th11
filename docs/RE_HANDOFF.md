@@ -406,6 +406,11 @@ is not byte-exact credit.
   time-scale field) in its independent dynamic caller. Duration,
   mode, initial, target initialization recovers EAX/ECX/DL and
   RET8. Three random-helper units pass; wider contexts pending.
+- Primary-alpha setter44F400 is exact (132 bytes, one time-scale
+  field) in the real interpreter primary-TU context. Independent
+  control zero stores before mode/initial/target recover native
+  order and RET12. Seven existing exact units pass; wider contexts
+  pending. Alpha2 wide allocation still differs from canonical proof.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
