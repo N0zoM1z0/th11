@@ -68,6 +68,11 @@ is not byte-exact credit.
   cases retain the native field addressing, but still share the rank
   load rather than reloading it between stores. Selected owner is
   16,400 bytes/3,999 instructions/466 calls, all reader counts intact.
+- Projected and scene-relative spawns now use the real MainRuntime
+  camera storage at 4C3280 and the existing shared matrix at 4A5900.
+  The temporary renderer/matrix globals are removed; the perspective
+  camera selector retains its distinct native identity. Selected cold
+  extent, instruction count and reader multiplicities are unchanged.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

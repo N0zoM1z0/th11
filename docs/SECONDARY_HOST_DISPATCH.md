@@ -1397,3 +1397,18 @@ Selected cold owner: 16,400 bytes, 3,999 instructions, 466 calls,
 all per-case reader multiplicities intact. Complete strict comparison
 still rejects the extent. Diagnostics:
 .analysis/gpt-web-20261211-pattern-publication/selected.txt.
+
+## 2026-12-11: shared projection storage
+
+At 412F6A the projection selector receives the MainRuntime root 4C3280.
+The subsequent projection call uses its first camera's matrix/viewport
+members and the shared sixteen-float matrix at 4A5900. The scene-relative
+10E coordinates read the same runtime camera's leading vector at
+4C3484/4C3488. Reuse g_MainRuntime and g_AudioAdjacentScratchMatrix;
+the latter is independently bound by the existing matrix-writing exact
+unit. The projection view is still partial and SelectSecondaryHostCamera
+remains distinct from the non-perspective selector. The two duplicate
+global identities disappear from the selected link. Complete owner:
+16,400 bytes, 3,999 instructions, 466 calls; all per-case reader counts
+agree. Native private call conventions remain open. Evidence:
+.analysis/gpt-web-20261211-projection-globals/diagnostic.txt.

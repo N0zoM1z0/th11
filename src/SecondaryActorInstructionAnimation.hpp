@@ -4,6 +4,7 @@
 #include "SecondaryEmitterAnimation.hpp"
 #include "AnimationProjectedQuad.hpp"
 #include "MeshEffects.hpp"
+#include "MainRuntime.hpp"
 
 struct SecondaryHostSpawnParameters { int values[12]; };
 struct SecondaryHostSpawnArguments
@@ -32,8 +33,7 @@ struct SecondaryHostProjectionRenderer
     CameraView *activeCamera;
     int activeCameraIndex;
 };
-extern SecondaryHostProjectionRenderer g_SecondaryHostProjectionRenderer;
-extern D3DMATRIX g_SecondaryHostProjectionWorld;
+extern float g_AudioAdjacentScratchMatrix[16];
 
 SecondaryActorManagerView *__stdcall CreateSecondaryHostActor(const char *script,
     const SecondaryHostSpawnArguments *arguments);
@@ -69,8 +69,10 @@ __forceinline AnimationFileView *File(int index)
 { return SecondaryActorFile(0x40u + 4u * static_cast<unsigned int>(index)); }
 __forceinline SecondaryActorAnimationView *AnimationState(AnimationVmView *vm)
 { return reinterpret_cast<SecondaryActorAnimationView *>(vm); }
+__forceinline SecondaryHostProjectionRenderer &ProjectionRenderer()
+{ return reinterpret_cast<SecondaryHostProjectionRenderer &>(g_MainRuntime); }
 __forceinline const CameraVector &SceneOffset()
-{ return *reinterpret_cast<const CameraVector *>(g_SecondaryHostProjectionRenderer.camera.unknown000); }
+{ return *reinterpret_cast<const CameraVector *>(ProjectionRenderer().camera.unknown000); }
 __forceinline const SecondaryValue *SpawnPayload(SecondaryInstruction *instruction)
 { return reinterpret_cast<const SecondaryValue *>(instruction + 1); }
 __forceinline int SpawnWords(SecondaryInstruction *instruction)

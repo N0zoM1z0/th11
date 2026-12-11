@@ -41,10 +41,10 @@ case 0x100:
             float y = self->world.position.y;
             position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real) + y;
             position.z = self->world.position.z;
-            SelectSecondaryHostCamera(&g_SecondaryHostProjectionRenderer, 0);
-            CameraView &camera = g_SecondaryHostProjectionRenderer.camera;
+            SelectSecondaryHostCamera(&ProjectionRenderer(), 0);
+            CameraView &camera = ProjectionRenderer().camera;
             D3DXVec3Project(&arguments.position, &position, &camera.viewport,
-                &camera.projection, &camera.view, &g_SecondaryHostProjectionWorld);
+                &camera.projection, &camera.view, reinterpret_cast<const D3DMATRIX *>(g_AudioAdjacentScratchMatrix));
             arguments.position.x = static_cast<float>(arguments.position.x - 224.0);
             arguments.position.y = static_cast<float>(arguments.position.y - 16.0);
             arguments.position.z = 0.0f;
