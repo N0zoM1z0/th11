@@ -53,6 +53,12 @@ is not byte-exact credit.
   the stack instead of native EDX. This is a caller-context improvement,
   not an exact claim for the helper. The infinite-laser inline constructor
   trial was rejected because it eliminated the two native reset calls.
+- Bind the 14E slot-setup call to the real three-field implementation:
+  frameLimit, lifeScript and frameScript. The selected context resolves
+  the previously declaration-only call. Its remaining ABI gap is owner
+  on the stack rather than EDX; the caller retains all reader sites.
+  The four direct screen-effect and fallback-reader consumers passed
+  at the preceding basic laser type checkpoint.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

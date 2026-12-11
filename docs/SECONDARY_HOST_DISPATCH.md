@@ -1332,3 +1332,19 @@ Keep the existing out-of-line reset binding while resolving the
 factory-tail and stack lifetime differences.
 Evidence: .analysis/gpt-web-20261211-slot-call/case.txt and
 .analysis/gpt-web-20261211-infinite-type/typed.txt.
+
+## 2026-12-11: slot setup dependency in 14E
+
+The incoming slot-setup source writes frameLimit and both script fields
+of the selected manager slot, as observed at 417AD0. Include that real
+implementation in the dispatcher context; the declaration-only target
+is no longer an address anchor. The caller now carries the slot and
+script in registers, but the manager remains a stack argument instead
+of native EDX. No independent exact claim is made for the helper.
+Selected cold dispatcher: 16,384 bytes, 3,999 instructions, 466 calls;
+all argument-reader multiplicities agree. The direct infinite-parameter
+type trial inlined its constructor and lost the two native 410880 calls;
+retain the existing reset boundary. The original constant at 497FDC is
+8.0f, agreeing with the typed constructor. Evidence:
+.analysis/gpt-web-20261211-slot-call/case.txt and
+.analysis/gpt-web-20261211-laser-types/advanced.txt.
