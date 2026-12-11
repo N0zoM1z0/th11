@@ -18464,7 +18464,6 @@ linkages = [
 ]
 
 [units.secondary-dialogue-clear-value]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDialogue.cpp"
 inputs = []

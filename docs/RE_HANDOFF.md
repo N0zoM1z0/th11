@@ -393,6 +393,10 @@ is not byte-exact credit.
   EDI/ESI restore ordering in invalid path. Rectangle/flush exact
   consumers passed after updating stale a8cbdaf symbols; other
   old flush bindings remain pending.
+- Stage-clear value41F510 is exact (37 bytes, no fields). The signed
+  quotient/remainder pair restores native IDIV and remainder removal.
+  Dialogue decoder and both fallback reader units passed; other
+  shared-source consumers pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

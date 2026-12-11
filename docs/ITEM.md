@@ -276,3 +276,15 @@ four more differing positions. Combining those exposed fields with the real
 factories prevents the new gauge hoist but still gives 2,620 bytes and 121
 fields. The narrow context remains the maintained frontier. Evidence:
 `.analysis/item-update-game-state-visibility-trials-20261201.*`.
+
+### Exact dialogue clear-value rounding (2026-12-11)
+
+The 41F510 stage-clear base conversion now uses a signed quotient and
+remainder pair to remove the final decimal digit of the hundreds
+value. The const divisor reference retains native IDIV and the
+remainder subtraction instead of a reciprocal multiplication.
+The complete 37-byte cold primary owner matches without address
+fields. Dialogue text decoder and both fallback reader exact
+consumers pass; other shared-source contexts remain pending.
+Evidence: .analysis/gpt-web-20261211-resume16/clear-value-strict.json,
+clear-value-cold.log and clear-value.log.

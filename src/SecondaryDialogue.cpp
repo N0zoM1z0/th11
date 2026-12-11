@@ -79,14 +79,22 @@ __forceinline SecondaryGameplayHudView *Hud()
 { return reinterpret_cast<SecondaryGameplayHudView *>(g_SecondaryActorHud); }
 __forceinline int &HudInteger(void *hud, unsigned int offset)
 { return *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(hud) + offset); }
+inline void DivideClearValue(div_t &result, int value, const int &divisor)
+{
+    result.quot = value / divisor;
+    result.rem = value % divisor;
 }
 
-// 0x41F510: the stage-clear bonus base is the game-state value at +0x10 in
-// hundreds, rounded down to a multiple of ten.
+}
+
+// 0x41F510: convert the game-state value at +0x10 to hundreds,
+// then discard its signed remainder modulo ten.
 int __stdcall SecondaryDialogueClearValue(SecondaryHostSelectionState *state)
 {
     const int hundreds = reinterpret_cast<const int *>(state)[4] / 100;
-    return hundreds - hundreds % 10;
+    div_t value;
+    DivideClearValue(value, hundreds, 10);
+    return hundreds - value.rem;
 }
 
 int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
