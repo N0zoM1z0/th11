@@ -1443,3 +1443,21 @@ are scheduled differently. The complete cold owner is 16,496 bytes,
 reader count agrees. No exact credit. The analogous explicit integer
 reader branches in 1B4 duplicated sites and were not selected.
 Private evidence: .analysis/gpt-web-20261211-speed-refine/selected.txt.
+
+## 2026-12-11: grouped actor cleanup call
+
+The dispatcher 173 reads the group operand and calls 412900. Its complete
+135-byte native body is the adjacent dialogue-actor list cleanup pattern
+with the additional comparison at manager+1158 (state+11C). Bind the
+existing declaration to the real ordinary C++ implementation in
+SecondaryDialogueActorCleanup.cpp. Preserve the next node before the
+animation creation call, the A0/C0400 masks with 100 override, the group
+comparison, the optional positioned animation and the 200000 flag. The
+captured master's timer advances once after the traversal.
+
+The selected context emits a real 136-byte body for the dependency with
+matching field operations and RET4. The dispatcher itself retains
+16,496 bytes, 4,002 instructions, 466 calls and all native reader
+multiplicities. Neither owner is exact. The complete dispatcher extent
+check still rejects the contribution. Evidence:
+.analysis/gpt-web-20261211-group-cleanup/diagnostic.txt.

@@ -80,6 +80,11 @@ is not byte-exact credit.
   the duplicate dispatcher preset; all reader and owner metrics remain
   unchanged. Real laser initialization context trials did not recover
   the factory ABI or fourth creation call and were not retained.
+- The 173 call now resolves the real grouped actor cleanup at 412900:
+  state flags eligibility, group match at state+0x11C, optional positioned
+  animation, cleanup flag and the captured master timer advance. The
+  dispatcher caller retains its native reader/push/call shape. The
+  dependency itself is not exact (136 versus 135 bytes in this context).
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
