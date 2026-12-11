@@ -1680,3 +1680,20 @@ than the native DL; its canonical independent proof remains exact.
 Other shared-source consumers are pending. Evidence:
 .analysis/gpt-web-20261211-resume17/alpha-primary-fields.log,
 alpha-primary-strict.json and alpha-primary-affected.log.
+
+### 2026-12-11: grouped integer color tween vectors
+
+Both color setters use a shared zero control vector and expand both
+packed RGB inputs to complete integer vectors before publication. In
+the real interpreter primary-TU context their extents grow from200
+bytes/41 instructions to the native216/47, with RET8 and the native
+one-field offset. Operand-sensitive instruction keys improve13 to31
+of47. Strict comparison still reports95/99 differing byte positions:
+the color pointer registers and load/store scheduling remain open.
+The two canonical frontiers are set-animation-color-tween and
+set-animation-color2-tween. The primary alpha setter stays exact;
+seven other scoped exact units also pass. The cold dispatcher remains
+16548/4021/467 with all reader counts. Other shared-source consumers
+remain pending. Evidence: .analysis/gpt-web-20261211-resume17/
+color{,-refine}.log, set-animation-color{,2}-tween-strict.json,
+color-affected.log and color-boss-metrics.txt.

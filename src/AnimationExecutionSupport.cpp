@@ -11,15 +11,15 @@ __forceinline void ConfigureColor(AnimationIntVectorTween *self,
     int duration, unsigned char mode)
 {
     self->duration = duration;
-    self->control1.x = self->control1.y = self->control1.z = 0;
-    self->control2.x = self->control2.y = self->control2.z = 0;
+    AnimationIntVector controls = {0, 0, 0};
+    self->control1 = controls;
+    self->control2 = controls;
     self->mode = mode;
-    self->target.x = target->blue;
-    self->target.y = target->green;
-    self->target.z = target->red;
-    self->initial.x = initial->blue;
-    self->initial.y = initial->green;
-    self->initial.z = initial->red;
+    // Expand both packed RGB inputs before publishing their integer vectors.
+    AnimationIntVector targetColor = {target->blue, target->green, target->red};
+    AnimationIntVector initialColor = {initial->blue, initial->green, initial->red};
+    self->target = targetColor;
+    self->initial = initialColor;
     ResetTime(&self->time);
 }
 }

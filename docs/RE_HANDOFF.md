@@ -411,6 +411,13 @@ is not byte-exact credit.
   control zero stores before mode/initial/target recover native
   order and RET12. Seven existing exact units pass; wider contexts
   pending. Alpha2 wide allocation still differs from canonical proof.
+- Both RGB tween setters44F080/44F270 now publish complete integer
+  color/control vectors. Cold216/47/RET8 (native extent), 31/47
+  operand-sensitive keys from13; strict95/99 differences for
+  primary/secondary, not exact. Alpha primary and seven other
+  selected exact consumers pass. Dispatcher16548/4021/467 unchanged.
+  Global integer remote-load and HUD failure-epilogue controls
+  remain unresolved; no new variant retained for either.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
