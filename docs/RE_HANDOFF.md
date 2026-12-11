@@ -377,6 +377,11 @@ is not byte-exact credit.
 - Scalar tween duration setter44ED70 is exact (4 bytes, no fields).
   Value-first ordinary signature restores EAX view/ECX duration.
   All15 selected same-context units pass; wider shared consumers pending.
+- Drop allocator424230 retains the bounded ordinary scan's independent
+  pool-full return and post-timer power read. Cold851 total/830 code/217
+  instructions and three RET12 paths, versus native851/829/218.
+  Ten item exact consumers pass; six wider consumers pending.
+  Native private register assignment and field layout still open.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

@@ -556,3 +556,20 @@ callback publication at `42F9B7`. Evidence:
 `gpt-6.1-sol-player-draw-frame-pointer-control{.py,.log}`.
 The update callback's separate seven-byte normal-COFF proof remains its own
 accepted lane; it does not establish this draw callback.
+
+### 2026-12-11: ordinary drop scan and power read order
+
+The 424230 allocator now expresses the bounded 150-slot scan with
+an independent full-pool return and a found-slot branch. The power
+read is retained after the position, velocity and timer stores, as
+in the native owner. The real-callee cold build retains the complete
+851-byte extent, with 830 code bytes and 217 instructions (native
+829/218) and all three RET12 paths. The earlier scan merged the
+full-pool return into the history exit. Register allocation and the
+shifted field inventory remain open. Parameter-permutation controls
+did not recover all three private argument registers; a count
+reference delayed the native history count read and was not selected.
+Ten item-manager/constructor exact consumers passed; six wider
+consumers remain pending. Evidence:
+.analysis/gpt-web-20261211-resume15/drop-{trials,refine,abi}.log,
+drop-cold-disasm.txt, drop-strict.txt and drop-affected.log.

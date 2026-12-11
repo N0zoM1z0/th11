@@ -34,12 +34,10 @@ int __stdcall SpawnSecondaryPlayerDrop(SecondaryControllerDropManager *manager,
     {
         SecondaryDropRecord *entry = &manager->records[0];
         int index = 0;
-        while (entry->state != 0)
-        {
-            ++index;
-            ++entry;
-            if (index >= 150) return 0;
-        }
+        for (; index < 150; ++index, ++entry)
+            if (entry->state == 0) goto ordinary_found;
+        return 0;
+ordinary_found:
         entry->state = 1;
         entry->position = *position;
         if (entry->position.x <= -192.0f) entry->position.x = -192.0f;
@@ -51,7 +49,9 @@ int __stdcall SpawnSecondaryPlayerDrop(SecondaryControllerDropManager *manager,
         entry->timer.SetFrame(-1);
         entry->extra44c = 0.0f;
 
-        if (g_SecondaryPatternPower >= g_SecondaryPatternMaximumPower)
+        // Read power after publishing the position, velocity and reset timer.
+        const volatile int &power = g_SecondaryPatternPower;
+        if (power >= g_SecondaryPatternMaximumPower)
         {
             switch (kind)
             {
