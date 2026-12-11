@@ -274,6 +274,12 @@ is not byte-exact credit.
   (four fields). Near-unit-scale fraction-first operand reads restore
   the six differing bytes. The existing motion owner and three timer
   wrappers pass; the other 72 shared-source exact consumers are pending.
+- The 621-byte actor factory 4108F0 now retains its master snapshot
+  in a stack slot, uses EBX for packet fields and writes the observed
+  mirrored/scene bitfields. The native in-place scene XOR/OR stores
+  return; two RET8 exits still differ from native RET4. The full
+  dispatcher cold metrics/readers are unchanged. The adapter and two
+  fallback readers passed; 16 other factory consumers remain pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

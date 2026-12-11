@@ -1,6 +1,24 @@
 #include "SecondaryActorInstructionAnimation.hpp"
 #include "PerspectiveCamera.hpp"
 
+namespace
+{
+// Physical single-bit fields observed in the two factory assignments.
+struct ActorCreationFlags
+{
+    unsigned int low : 15;
+    unsigned int mirrored : 1;
+    unsigned int middle : 6;
+    unsigned int scene : 1;
+    unsigned int high : 9;
+};
+typedef char ActorCreationFlagsSize[sizeof(ActorCreationFlags) == 4 ? 1 : -1];
+inline ActorCreationFlags &CreationFlags(SecondaryActorStateView &state)
+{
+    return *reinterpret_cast<ActorCreationFlags *>(&state.flags);
+}
+}
+
 __declspec(noinline) void __stdcall SelectSecondaryHostCamera(SecondaryHostProjectionRenderer *self, int index)
 {
     PerspectiveCameraView *camera = reinterpret_cast<PerspectiveCameraView *>(
@@ -14,15 +32,15 @@ __declspec(noinline) void __stdcall SelectSecondaryHostCamera(SecondaryHostProje
 __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostActor(const char *script,
     const SecondaryHostSpawnArguments *arguments)
 {
-    SecondaryMasterView *master = g_SecondaryMaster;
+    // Capture the master before allocation and state update, as in the native factory.
+    SecondaryMasterView *volatile savedMaster = g_SecondaryMaster;
     SecondaryActorManagerView *actor = new SecondaryActorManagerView(script);
     actor->state.local.position = arguments->position;
     actor->state.unknown14ec = arguments->value00c;
     actor->state.counter.value = arguments->value014;
     actor->state.counter.unknown004 = arguments->value014;
     actor->state.effect.id = arguments->value010;
-    actor->state.flags = (actor->state.flags & ~0x8000u) |
-        ((static_cast<unsigned int>(arguments->mirrored) << 15) & 0x8000u);
+    CreationFlags(actor->state).mirrored = arguments->mirrored;
     actor->main.difficulty = static_cast<unsigned char>(1u << g_SecondaryActorDifficulty);
     *reinterpret_cast<SecondaryHostSpawnParameters *>(actor->state.unknown124) = arguments->parameters;
     StageTimerView &timer = actor->state.timer1558;
@@ -37,9 +55,9 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
     timer.current = 2;
     timer.fraction = 2.0f;
     timer.previous = 1;
-    unsigned int flags = (actor->state.flags & ~0x400000u) | ((arguments->flags << 22) & 0x400000u);
+    const unsigned int scene = arguments->flags;
     actor->state.unknown11c = 0;
-    actor->state.flags = flags;
+    CreationFlags(actor->state).scene = scene;
     if (arguments->value014 >= 1000) actor->state.flags |= 0x4000000;
     UpdateSecondaryActorState(&actor->state);
     if (actor->state.flags & 0x80000)
@@ -49,6 +67,7 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
         else if (id == 4) id = 11;
         actor->state.effect.id = id;
     }
+    SecondaryMasterView *master = savedMaster;
     int *render = reinterpret_cast<int *>(actor->state.unknown1544);
     render[0] = (master->unknown074 & 1) + 2;
     render[1] = 0x51;

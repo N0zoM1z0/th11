@@ -263,3 +263,20 @@ are now present in the selected dispatcher context, including the
 189-byte bullet-to-actor callback at418460. All 19 affected exact
 units passed scoped cold replay in17 contexts. Evidence:
 .analysis/gpt-web-20261211-actor-creator/.
+
+### Factory master snapshot and flag-field recovery (2026-12-11)
+
+The factory captures the master pointer before allocation, retains it
+in a stack slot across construction and state update, and reloads it
+for list publication. A layout-compatible bitfield view expresses
+the observed bit-15 mirrored and bit-22 scene assignments. VC9 now
+keeps the request in EBX for its field reads, saves the master in a
+stack slot, and emits the native in-place XOR and conditional OR
+updates for the scene flags. The 621-byte cold candidate still uses
+a stack request argument and two RET8 exits (native RET4). Original
+class and type spelling are unproved. Whole-member factory controls
+retained the wrong argument passing and were rejected. All dispatcher
+reader and call counts remain unchanged. The adapter and both fallback
+reader exact units passed scoped cold replay; 16 other consumers remain
+pending. Evidence: .analysis/gpt-web-20261211-resume5/factory-cold-disasm.txt,
+factory-bitfields.log, factory-member.log and factory-affected.log.

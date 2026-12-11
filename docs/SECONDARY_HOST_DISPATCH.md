@@ -1916,3 +1916,16 @@ strict extent. Adapter and host integer-value reader pass cold replay.
 Other affected exact contexts remain pending. Evidence: .analysis/
 gpt-web-20261211-resume3/dispatcher-cold-diagnostic.txt, record-trials.log,
 record-combine.log and dispatcher-affected.log.
+
+### 2026-12-11: factory capture and bitfield publication
+
+The selected 621-byte CreateSecondaryHostActor body now stores the
+captured master in a local stack slot, reads its packet through EBX
+and uses typed one-bit assignments to restore the native in-place
+scene XOR/OR operations. The complete dispatcher retains 16,552 bytes,
+4,018 instructions, 467 calls and all argument reader counts. Changing
+the factory to a packet member failed to restore its private entry ABI
+and is not selected. The 191 branch-scoped vector trials likewise
+regressed its case interval or the full frame size and were rejected.
+See .analysis/gpt-web-20261211-resume5/factory-cold-disasm.txt,
+factory-boss-diagnostic.txt, factory-affected.log and case191-trials.log.
