@@ -142,6 +142,13 @@ is not byte-exact credit.
 - The 4197B0 host polar member now has a real natural C++ body,
   linked as normal COFF to preserve ECX/RET8. All four affected exact
   units pass; paired FSINCOS remains non-exact. Dispatcher metrics unchanged.
+- Motion recomposition 459670 now returns the grouped position sum
+  through an inline natural C++ helper, recovering the native 0x1C
+  local allocation and XY publication order. Its 189-byte contribution
+  still passes the receiver on the stack (native 181/EBX); earlier
+  daac3fc achieved EBX before later caller lifetime changes. The separate
+  459AA0 polar member is now real C++; advance-motion and vector-reset
+  exact units passed. Dispatcher metrics unchanged.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

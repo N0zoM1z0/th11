@@ -1654,3 +1654,30 @@ units and the exact vector-reset unit passed their cold replay.
 The cold dispatcher preserves 16,528 bytes, 4,009 instructions,
 466 calls, 135 entries and its per-case reader multiplicities.
 Evidence: .analysis/gpt-web-20261211-boss-leaf/polar-*.
+
+## 2026-12-11: grouped motion-position return and polar dependency
+
+The five dispatcher calls at 4141C5, 4143C2, 414441, 4145B3 and
+4148C9 resolve to the complete 181-byte recomposition owner at
+459670. It differs from the motion integration owner 459590:
+only polar/elliptical mode recomputes the position, followed by
+unconditional quantization. The existing natural C++ implementation
+now returns the vector sum through an inline helper. In the selected
+VC9 context, this delays the X/Y stores until both coordinates are
+computed and restores the 0x1C local allocation. The original X
+operand order, EBX receiver (candidate stack argument) and RET remain
+open; the full contribution is still 189 bytes. Converting to a
+member, using a branch-local reference, and the two alternative vector
+publication spellings were tested and did not recover the native ABI.
+An earlier daac3fc dispatcher context did recover EBX and 181 bytes;
+trace the context and caller-lifetime changes rather than forcing it.
+
+Provide the real SecondaryVector2::SetPolar implementation for the
+separate 459AA0 copy, with double-argument sin/cos and final float
+rounding. It remains source-present, not exact. The selected
+dispatcher and the projectile-spawn frontier compile with the real
+normal-COFF member; the exact motion-advance and vector-reset units
+pass their scoped cold comparisons. The dispatcher retains 16,528
+bytes, 4,009 instructions, 466 calls and all reader sites. Both large
+frontiers still fail their complete PDB extent comparisons. Evidence:
+.analysis/gpt-web-20261211-motion-owner/.

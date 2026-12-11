@@ -99,8 +99,10 @@ BeginSecondaryStageTransition
 BindAnimationFileScript
 ClearSecondaryHostActorsByGroup
 DestroySecondaryHostMesh
+RecomposeSecondaryHostMotion
 ResetSecondaryHostVector
 SecondaryHostBulletPolarVector::SetPolar
+SecondaryVector2SetPolar
 SetSecondaryHostSlot
 SwitchAnimationVmScript
 BindAnimationScript

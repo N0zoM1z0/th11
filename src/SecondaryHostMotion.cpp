@@ -1,6 +1,16 @@
 #include "SecondaryActorInstructions.hpp"
 #include "SecondaryMotionMath.hpp"
 
+namespace
+{
+inline CameraVector OffsetMotionPosition(const CameraVector &origin, const SecondaryVector2 &offset)
+{
+    CameraVector result = {origin.x + offset.x, origin.y + offset.y,
+        static_cast<float>(origin.z + 0.0)};
+    return result;
+}
+}
+
 void __stdcall RecomposeSecondaryHostMotion(SecondaryMotionView *self)
 {
     if (self->flags & 1)
@@ -15,12 +25,7 @@ void __stdcall RecomposeSecondaryHostMotion(SecondaryMotionView *self)
             local.x = self->ellipseRatio * local.x;
             RotateSecondaryVector(&offset, &local, self->tilt);
         }
-        CameraVector position = {
-            self->velocity.x + offset.x,
-            self->velocity.y + offset.y,
-            static_cast<float>(self->velocity.z + 0.0)
-        };
-        self->position = position;
+        self->position = OffsetMotionPosition(self->velocity, offset);
     }
     QuantizeSecondaryMotionPosition(self);
 }
