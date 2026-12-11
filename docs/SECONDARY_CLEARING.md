@@ -197,8 +197,11 @@ The pool header has scene center at +44/+48 and dimensions at
 +50/+54. Both halves are calculated with the original double 0.5,
 then float-rounded for the rectangle boundaries. Each active
 projectile (state neither zero nor three) supplies its center
-at +43C/+440 and dimensions +45C/+460; their half extents are
-also float-rounded before the intersection test. The whole scan
+at +43C/+440 and dimensions +45C/+460. Unlike the region halves,
+the projectile half extents remain in wide x87 intermediates until
+the final float-rounded minimum/maximum coordinates. The native
+ordered separation tests reject only strict separation, not unordered
+coordinates. The whole scan
 returns immediately during spell phase 0x9E..0xA1 if flag bit0
 is active.
 
@@ -219,3 +222,24 @@ owner (147 native instructions), all three external calls and
 the original return. Pinned VC9 /GL compilation succeeded.
 Its original translation unit, private allocation and strict byte
 equivalence are open, so this adds source coverage but no exact credit.
+
+### 2026-12-11: scene boundary arithmetic and call ownership
+
+The scene pool is captured once before the spell gate and is also the
+source of the animation document at +46D674. Compute both minimum
+coordinates before the maximum coordinates, retaining the unrounded
+projectile half products and the native ordered rejection. Passing the
+positioned VM result directly to the lookup recovers the dereference of
+the hidden result pointer. Advancing the projectile pointer before
+decrementing the count restores the native loop-tail instructions.
+
+The selected cold dispatcher context includes the real player-drop
+implementation and its existing independent variable-input probes.
+The scene scan improves from 552 bytes to 538 (native 537); it has
+147 instructions and three call sites, matching the native counts.
+Stack allocation remains 0x38 versus native 0x3C, and private drop and
+VM argument allocation and sprite-table scheduling remain unresolved.
+This is not a byte match. The two existing exact consumers, record
+emission and host-vector reset, pass cold replay. Evidence:
+.analysis/gpt-web-20261211-next/scene-cold-disasm.txt, scene-trials*.log,
+scene-affected-emission.log and scene-affected-vector.log.

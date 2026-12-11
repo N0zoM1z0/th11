@@ -229,6 +229,13 @@ is not byte-exact credit.
   diagnostic callers. The adjacent 417B30 is source-present, 11 bytes
   with two register-encoding differences. The selected dispatcher ABI
   still needs the generic setter boundary.
+- The 40B3A0 scene-boundary scan now uses the captured pool for VM
+  creation, wide projectile half extents and ordered separation, with
+  native minimum/maximum publication, hidden VM-result read and loop
+  tail. The real generic drop producer is linked. Cold scan 538 bytes
+  versus native 537, 147 instructions/three calls; frame 38 versus 3C
+  and private argument placement remain open. Both affected exact units
+  passed. Full dispatcher metrics and reader counts remain unchanged.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

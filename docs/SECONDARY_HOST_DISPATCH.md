@@ -1836,3 +1836,19 @@ from its swapped manager/script registers. Five call-order and signature
 controls did not close that gap. No additional original call is claimed.
 Evidence: .analysis/gpt-web-20261211-next/slot-span.txt, slot-refs.txt,
 slot-cold.log and the three strict JSON reports.
+
+The isolated exact slot setup does not restore the manager EDX argument
+in the full dispatcher: both a minimal variable-input caller and the
+complete slot-probe family still emit 34 bytes and RET8 there. Neither
+context addition was retained. See slot-wide.log.
+
+The 40B3A0 scene-region scan now uses the captured pool and correct
+ordered overlap predicates, preserves the wide projectile half sizes,
+and consumes the actual positioned-VM result directly. Its selected
+cold contribution is 538 bytes/147 instructions/three calls versus
+native 537/147/three; see SECONDARY_CLEARING.md for residual differences.
+The real player-drop producer and existing variable-input probes are
+linked in the dispatcher frontier only. Dispatcher metrics remain
+16,552 bytes, 4,018 instructions, 467 calls with all reader counts
+unchanged. The two exact consumers of the revised source passed cold
+replay. Evidence: .analysis/gpt-web-20261211-next/scene-boss-diagnostic.txt.
