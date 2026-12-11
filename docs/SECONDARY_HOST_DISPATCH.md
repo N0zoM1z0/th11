@@ -1287,3 +1287,16 @@ owner is 16,384 bytes, 4,000 instructions and 466 calls. The 1B3 interval
 is 135 bytes versus native 160; the native temporary float spills and
 difficulty-branch register sequence remain open. Evidence:
 .analysis/gpt-web-20261211-speed-store/cold.txt.
+
+## 2026-12-11: sequential difficulty-speed publication
+
+Native 1B3 publishes the first speed before reading the second difficulty
+operand. Restore that ordering with two typed record accesses and two
+reader results. Holding a record pointer across both operations can merge
+a reader in the neighboring 1B4; the retained form preserves every native
+per-case reader count. The cold owner is 16,384 bytes, 4,000 instructions
+and 466 calls. The compiler still folds the intermediate float store/load
+and uses a different difficulty-index sequence. The complete owner is
+non-exact. The interrupted build was recovered by checking every source
+hash in the completed linked receipt. Evidence:
+.analysis/gpt-web-20261211-speed-store/selected.txt.

@@ -23,9 +23,9 @@ is not byte-exact credit.
   This restores ECX and a direct tail transfer at the entry boundary; the
   original TU partition is still unproved. All existing contexts retain both
   sources. The adapter remains a separate non-exact frontier.
-- The four directly related screen-effect and fallback-reader exact units
-  passed the scoped replay after the split. Other affected exact consumers
-  still need replay; no full-cohort replay.
+- The first ten affected exact units passed the scoped replay after the
+  adapter split and record changes. The remaining consumers, and replay
+  after the latest 1B3 change, are still open; no full-cohort replay.
 - Case 191 now computes its branch-local position before resolving the
   record receiver, as native. Its interval improves from 214 to 235 bytes
   (native 244), including the final LEA of the record receiver for emission.
@@ -44,6 +44,12 @@ is not byte-exact credit.
   allocation remain different; the selected 135-byte case is still
   shorter than native 160. The first two scoped replay batches after
   the preceding checkpoint passed 10 exact consumers (9 contexts).
+- Case 1B3 now publishes the first speed before consuming the second
+  difficulty argument, as in the native body. Separate typed record
+  accesses retain all three reader sites and do not merge a 1B4 reader.
+  The selected build is 16,384 bytes/4,000 instructions/466 calls.
+  The compiler still eliminates the native float temporary round trips.
+  The cold receipt's source hashes were checked after a tool timeout.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
