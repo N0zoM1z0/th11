@@ -1975,3 +1975,21 @@ Member and argument-order controls did not close the integer ABI and
 were not retained. Evidence: .analysis/gpt-web-20261211-resume7/
 integer-member.log, integer-strict.json, integer-cold.log,
 integer-adapter-cold.log, boss-cold-diagnostic.txt.
+
+### 2026-12-11: exact VM and host float destinations
+
+The real VM destination 45D740 now compares the referenced float
+in place and uses the typed stack base plus combined frame offset.
+Its 89-byte body and both truncation calls are independently exact.
+The host wrapper 417DE0 retains the separate owner/current reads,
+restoring EAX state, EDX VM and ECX zero at the tail boundary. Its
+16-byte primary-TU cold proof replays the sole REL32 field with zero
+differences. The actual dispatcher cold context now reproduces the
+complete VM destination, host destination and both host reader bodies
+under their reviewed bindings. Its total extent and all 467 calls
+and per-case reader counts remain unchanged at 16564/4021. The
+integer adapter, real reader, VM destination, dispatcher adapter and
+both fallback readers passed scoped replay; other wider consumers
+remain pending. Evidence: .analysis/gpt-web-20261211-resume8/
+host-dest-strict.json, host-dest-cold.log, host-dest-affected.log and
+boss-dest-diagnostic.txt.

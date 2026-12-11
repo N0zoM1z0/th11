@@ -24489,3 +24489,19 @@ linkages = [
   { offset = 41, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
   { offset = 69, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
 ]
+
+[units.secondary-host-float-destination]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostArguments.cpp"
+inputs = ["src/SecondaryActorInstructionControl.hpp"]
+support_sources = ["probes/secondary-host-readers-context.cpp", "src/SecondaryScript.cpp"]
+output_dir = "build/match-linked/SecondaryHostReaders"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryHostReaderProbe@24"
+functions = ["SecondaryHostFloatDestination"]
+symbol = "?SecondaryHostFloatDestination@@YGPAMPAUSecondaryActorStateView@@@Z"
+target_address = 0x00417DE0
+size = 16
+linkages = [
+  { offset = 12, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x0045D740 },
+]

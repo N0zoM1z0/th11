@@ -309,6 +309,11 @@ is not byte-exact credit.
   frame-offset expression restore EDX VM/ECX index and all 38 native
   instructions. Eight script/stack units and host real reader pass;
   43 other shared-source consumers pending.
+- The host float destination 417DE0 is exact (16 bytes, one tail
+  field). Its actual VM producer 45D740 and both host readers also
+  match in the cold dispatcher context. Full owner metrics remain
+  16564/4021, 467 calls and all reader counts. The adapter and both
+  fallback readers pass; remaining wide consumers pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

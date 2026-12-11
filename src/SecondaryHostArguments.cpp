@@ -37,7 +37,11 @@ int *__stdcall SecondaryHostIntegerDestination(SecondaryActorStateView *self)
 
 float *__stdcall SecondaryHostFloatDestination(SecondaryActorStateView *self)
 {
-    return SecondaryFloatDestination(self->owner->current, 0);
+    // Retain the owner/current chain at the indexed VM destination boundary.
+    SecondaryActorManagerView *volatile &owner = self->owner;
+    SecondaryActorManagerView *manager = owner;
+    SecondaryVm *volatile &current = manager->current;
+    return SecondaryFloatDestination(current, 0);
 }
 
 __declspec(noinline) int __stdcall ReadSecondaryHostIntegerValue(SecondaryActorStateView *self, int index, int value)
