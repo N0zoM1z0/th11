@@ -1312,3 +1312,23 @@ bytes, 4,000 instructions, 466 calls and native per-case reader counts.
 The basic branch intervals are unchanged; this is type/ownership
 recovery, not an exact byte match. Evidence:
 .analysis/gpt-web-20261211-laser-types/basic-resume.txt.
+
+## 2026-12-11: real slot setup in the 14E call context
+
+The 14E branch invokes the slot setter at 417AD0 only after storing the
+life threshold and checking it is nonnegative. The callee updates
+frameLimit, lifeScript and frameScript on that same slot; both script
+pointers receive the instruction's name. Implement this dependency in
+SecondaryActorSlotSetup.cpp and include it only in the selected
+dispatcher context. The real call now uses EAX for the slot and ECX for
+the script; the manager still uses a stack argument rather than EDX.
+The selected cold dispatcher is 16,384 bytes, 3,999 instructions and
+466 calls, with all per-case argument reader multiplicities intact.
+The helper remains unclassified and is not a separate exact target.
+
+A direct LaserInfiniteParams constructor trial in the advanced cases
+lost both original calls to the already reconstructed packet reset.
+Keep the existing out-of-line reset binding while resolving the
+factory-tail and stack lifetime differences.
+Evidence: .analysis/gpt-web-20261211-slot-call/case.txt and
+.analysis/gpt-web-20261211-infinite-type/typed.txt.

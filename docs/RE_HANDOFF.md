@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,384 bytes, 4,000 instructions,
+- Current selected VC9 /GL cold owner: 16,384 bytes, 3,999 instructions,
   466 calls, 135 entries, ECX receiver, frame 0x2F8. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -47,6 +47,12 @@ is not byte-exact credit.
   retains 16,384 bytes, 4,000 instructions and 466 calls, with all per-case
   reader counts and ECX receiver. The advanced packet reset remains bound
   to the existing exact helper; its factory tail is still merged.
+- The 14E slot-setting call now links its real dependency: set the
+  frame limit and both script pointers on the selected actor slot.
+  VC9 passes the slot in EAX and the script in ECX; manager remains on
+  the stack instead of native EDX. This is a caller-context improvement,
+  not an exact claim for the helper. The infinite-laser inline constructor
+  trial was rejected because it eliminated the two native reset calls.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
