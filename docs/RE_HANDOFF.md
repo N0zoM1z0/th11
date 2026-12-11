@@ -270,6 +270,10 @@ is not byte-exact credit.
   case intervals. Full cold owner remains 16552/4018 with all reader
   counts and the 133 interval intact. Adapter and integer-value reader
   pass; other affected exact contexts remain pending.
+- OffsetSecondaryTimer 459210 now has a strict 96-byte exact proof
+  (four fields). Near-unit-scale fraction-first operand reads restore
+  the six differing bytes. The existing motion owner and three timer
+  wrappers pass; the other 72 shared-source exact consumers are pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

@@ -13,7 +13,7 @@ Thirteen new origin/boundary reviews remain indeterminate. Totals at that state 
 | SelectSecondaryActorTransition | 417B40 | 561 | Source534; non-exact |
 | AdvanceSecondaryMotion | 459540 | 75 | Exact;2 fields |
 | ComposeSecondaryMotion | 459590 | 215 | Source208/180 |
-| OffsetSecondaryTimer | 459210 | 96 | Source96/6 |
+| OffsetSecondaryTimer | 459210 | 96 | Exact;4 fields |
 | ClearMissingAnimationId | 456520 | 21 | Exact;2 fields; returns VM pointer |
 | ValidateSecondaryAnimationId | 419A20 | 30 | Exact;2 fields; returns integer0/1 |
 | SignalSecondaryAnimation | 4070E0 | 70 | Exact;2 fields |
@@ -260,3 +260,17 @@ division sequence. The copy and snapshot exact consumers passed their
 scoped cold replay; four other affected exact units remain pending.
 Evidence: .analysis/gpt-web-20261211-resume3/transition-cold.txt,
 transition-pair*.log and transition-affected-copy.log.
+
+### Exact variable-step timer (459210)
+
+The 96-byte variable-step timer now reproduces the near-unit-scale
+branch's fraction-first x87 load and amount addition. Explicit ordered
+reads through const volatile references preserve this order; the wide
+sum retains the existing final float store, without introducing a
+rounding intermediate. The other branch retains the native float
+rounding of scaled amount. All four native fields (two constants and
+two truncation calls) replay with zero differences. The same cold
+context preserves AdvanceSecondaryMotion and the three timer-offset
+wrapper contexts pass. The other 72 existing shared-source exact units
+remain pending. Evidence: .analysis/gpt-web-20261211-resume5/
+timer-strict.json, timer-cold.log and timer-wrapper-cold.log.
