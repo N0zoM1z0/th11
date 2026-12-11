@@ -291,3 +291,21 @@ replay remain open; equal extent is not exact. The two copy/snapshot
 consumers passed; fog tween, debug-script load, joystick binding and
 scene clear remain pending. Evidence: .analysis/gpt-web-20261211-resume6/
 effect-vector.log, effect-cold-disasm.txt, effect-affected-copy.log.
+
+### Timed slot scan and shared transition miss (2026-12-11)
+
+The 417B40 transition's timed scan now walks the frame-limit word of
+each 16-byte slot, using the enclosing array's object representation
+and the actual field offset. It reindexes the selected life/frame
+fields after HUD publication and reads the selected frame script at
+the final return. Both timed-miss paths share the native failure exit.
+This restores the independent timed scan, native zero-register stores,
+signed quotient/remainder sequence, manager-relative selected-slot
+accesses and the second timer initialization. The complete cold primary
+owner is now 560 bytes and 150 instructions (previous534/145, native
+561/150); 128 of150 instruction keys align, including register and
+base-relative operands. Exact extent, remaining register scheduling
+and full field replay are still open. The copy/snapshot exact consumers
+pass; four other contexts remain pending. Evidence:
+.analysis/gpt-web-20261211-resume11/transition-{safe,final-trials}.log,
+transition-cold-disasm.txt and transition-affected.log.

@@ -339,6 +339,11 @@ is not byte-exact credit.
   unchanged. Both integer destinations are byte-identical in the
   actual dispatcher link; adapter and three reader units pass.
   Other wider consumers still require scoped replay.
+- Actor transition417B40 now cold560/150 (native561/150, previous
+  534/145). Separate frame-limit field scan, reindexed slot fields
+  and common timed miss exit recover the native control/field structure.
+  Copy/snapshot exact consumers pass; four other contexts pending.
+  Strict extent still rejects; no exact credit.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

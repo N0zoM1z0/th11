@@ -35,11 +35,16 @@ life_found:
         }
     }
 frame_scan:
-    // The timed transition has its own scan and selected-slot path.
+    // The timed scan walks the frame-limit word of each physical slot.
     unsigned int frameSlot;
-    SecondaryActorSlot *scanFrame = state.slots;
-    for (frameSlot = 0; frameSlot < 8; ++frameSlot, ++scanFrame)
-        if (scanFrame->lifeThreshold >= 0 && scanFrame->frameLimit > 0) goto frame_found;
+    unsigned char *frameField = reinterpret_cast<unsigned char *>(&state.slots) + offsetof(SecondaryActorSlot, frameLimit);
+    for (frameSlot = 0; frameSlot < 8; ++frameSlot, frameField += sizeof(SecondaryActorSlot))
+    {
+        SecondaryActorSlot *entry = reinterpret_cast<SecondaryActorSlot *>(
+            frameField - offsetof(SecondaryActorSlot, frameLimit));
+        if (entry->lifeThreshold >= 0 && *reinterpret_cast<int *>(frameField) > 0) goto frame_found;
+    }
+frame_miss:
     return 0;
 frame_found:
     {
@@ -51,9 +56,9 @@ frame_found:
         int hundredths = duration.rem * 100 / 60;
         g_SecondaryActorHud->seconds = seconds > 99 ? 99 : seconds;
         g_SecondaryActorHud->hundredths = seconds > 99 ? 99 : hundredths;
-        if (state.frame.current < slot.frameLimit) return 0;
-        state.counter.value = slot.lifeThreshold;
-        slot.lifeThreshold = -1;
+        if (state.frame.current < self->state.slots[frameSlot].frameLimit) goto frame_miss;
+        state.counter.value = self->state.slots[frameSlot].lifeThreshold;
+        self->state.slots[frameSlot].lifeThreshold = -1;
         state.frame.SetFrame(-1);
         state.flags |= 0x100000;
         SecondaryActorSpellView *spell = SecondaryActorSpell();
@@ -74,6 +79,6 @@ frame_found:
             }
             g_SecondaryMaster->value018 = 0;
         }
-        return slot.frameScript;
+        return self->state.slots[frameSlot].frameScript;
     }
 }
