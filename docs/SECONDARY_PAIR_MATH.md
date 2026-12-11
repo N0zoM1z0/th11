@@ -166,7 +166,7 @@ Complete source is added for both math dependencies:
 
 | Owner | Target bytes | Source bytes / masked differences |
 | --- | ---: | --- |
-| QuantizeSecondaryMotionPosition459A30 | 99 | 88 /74 |
+| QuantizeSecondaryMotionPosition459A30 | 99 | Exact (99/99) |
 | RotateSecondaryVector458F70 | 86 | 82 /73 |
 
 Quantization multiplies by double100, rounds the input to float, calls floor,
@@ -383,3 +383,18 @@ incoming references. Independent variable-input diagnostic contexts preserve
 the native private register allocation. The 11 new owners and 14 previous
 accessors all pass strict cold replay in two contexts, including the angle
 normalization and memset bindings. Evidence: .analysis/gpt-web-20261211-motion-accessors2/.
+
+## 2026-12-11: exact motion quantization
+
+Align the actual float intermediate to 64 bytes in the existing quantization
+calculation. Pinned VC9 produces the native 99-byte ESI-receiver owner,
+including the three double-100 constant references and both floor calls.
+The independently reviewed 486590 CRT floor target is unchanged.
+The original combined math TU with this alignment changed thirteen other
+exact owners. Isolate quantization in SecondaryMotionQuantize.cpp; keep
+its independent primary proof /GL and compile it as normal COFF support
+in the existing consumer contexts. This restores all forty affected exact
+units across twenty cold contexts. The full dispatcher frontier keeps the
+real /GL quantizer. The original TU partition is still unknown. Evidence:
+.analysis/gpt-web-20261211-motion-math-resume/split-primary-strict.json
+and split-normal-affected.log.

@@ -199,6 +199,11 @@ is not byte-exact credit.
   All 25 motion-accessor exact units pass across two cold contexts.
 - The additional eleven retained motion field owners at 419A40..419B0D
   are exact; all 25 motion accessors pass cold replay in two contexts.
+- Motion quantizer 459A30 is now exact (99 bytes, five reviewed fields).
+  Its aligned float intermediate reproduces the original stack frame.
+  The split quantizer TU is normal COFF support in existing exact
+  contexts; all 40 affected exact units passed. Its primary proof and
+  the full dispatcher support remain /GL.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
