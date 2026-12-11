@@ -797,10 +797,22 @@ case 0x19b:
 case 0x191:
 {
     int index = Integer(self, 0);
-    SecondaryHostRecord *item = Record(self, index);
-    StoreRecordPosition(item->position, self, index);
+    const CameraVector &local = RecordLocal(self, index);
+    const CameraVector &offset = RecordOffset(self, index);
+    if (offset.z > 0.89999997615814209)
+    {
+        CameraVector position = { offset.x + local.x, offset.y + local.y, offset.z + local.z };
+        Record(self, index)->position = position;
+        Record(self, index)->position.z = 0.0f;
+    }
+    else
+    {
+        CameraVector position = { local.x + self->world.position.x,
+            local.y + self->world.position.y, local.z + self->world.position.z };
+        Record(self, index)->position = position;
+    }
     BulletSpawnCutoff() = *reinterpret_cast<float *>(&self->unknown1590);
-    EmitSecondaryHostRecord(item);
+    EmitSecondaryHostRecord(Record(self, index));
     BulletSpawnCutoff() = 0.0f;
     break;
 }
@@ -879,10 +891,9 @@ case 0x1b4:
 {
     int index = Integer(self, 0);
     unsigned short count0 = static_cast<unsigned short>(Integer(self, DifficultyArgument(1)));
-    unsigned short *counts = reinterpret_cast<unsigned short *>(
-        reinterpret_cast<unsigned char *>(Record(self, index)) + 0x1f8);
-    counts[0] = count0;
-    counts[1] = static_cast<unsigned short>(Integer(self, DifficultyArgument(5)));
+    Record(self, index)->count0 = count0;
+    unsigned short count1 = static_cast<unsigned short>(Integer(self, DifficultyArgument(5)));
+    Record(self, index)->count1 = count1;
     break;
 }
 secondary_host_speed_one:

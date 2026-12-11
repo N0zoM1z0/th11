@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,368 bytes, 4,003 instructions,
+- Current selected VC9 /GL cold owner: 16,400 bytes, 4,006 instructions,
   466 calls, 135 entries, ECX receiver, frame 0x2F8. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -26,9 +26,14 @@ is not byte-exact credit.
 - The four directly related screen-effect and fallback-reader exact units
   passed the scoped replay after the split. Other affected exact consumers
   still need replay; no full-cohort replay.
-- Next: restore 1AD/1B2 factory-tail ownership, native stack homes, 191
-  coordinate calculation and remaining unresolved call identities/private
-  register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
+- Case 191 now computes its branch-local position before resolving the
+  record receiver, as native. Its interval improves from 214 to 235 bytes
+  (native 244), including the final LEA of the record receiver for emission.
+  Case 1B4 uses the named count fields, resolving the record independently
+  for the two reader/store operations. The combination preserves all native
+  reader sites (unlike earlier isolated record-address experiments).
+- Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
+  remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
 
 ## Resume

@@ -1243,3 +1243,20 @@ remain native. The adapter's original TU partition is unknown and its
 separate frontier is not promoted. Four affected screen-effect and
 fallback-reader exact units passed (127 seconds). Full dispatcher extent
 still differs. Diagnostic links: .analysis/gpt-web-20261211-receiver/.
+
+## 2026-12-11: record position and typed count fields
+
+In the restored thiscall context, the deferred record-address variant of
+191 produces the native state-plus-record-stride addressing and computes
+the emitter receiver after the position copies. Its interval is now 235
+bytes instead of 214 (native 244). The operand scheduling still differs.
+Combining this with independent typed count0/count1 assignments in 1B4
+preserves the three native integer reader sites and removes the raw
+unsigned-short pointer into the record. An isolated deferred-address
+variant still merged one reader; explicit read-arm variants duplicated
+reader sites. Preserve the combined source.
+
+Selected cold owner: 16,400 bytes, 4,006 instructions, 466 calls; ECX
+receiver and frame 0x2F8. All per-case reader multiplicities remain native.
+Full extent fails strict comparison. Diagnostic evidence:
+.analysis/gpt-web-20261211-receiver/record/selected-cold.txt.
