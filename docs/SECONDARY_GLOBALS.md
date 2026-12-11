@@ -127,3 +127,20 @@ whole position grows the owner substantially. Keep the ordinary reads in the
 maintained source. Next isolate what assigns the master load to EDX without
 introducing a new observation. Private controls:
 `.analysis/secondary-global-int-world-x-20261204.log`.
+
+### 2026-12-11: separate remote world-X conversion
+
+Retain the first-actor X read as a distinct coordinate observation
+through the actual vector reference. The compiler no longer merges its
+conversion tail into the local world-X arm. Compared with the ordinary
+read control (1188 bytes, 229/253 operand-sensitive keys), the complete
+cold integer reader now has 1204 bytes, the 69-cell table at the native
++928 offset, 66 code address fields and 247/253 aligned instruction
+keys. The table destinations for local and remote X now have their
+native separate offsets. The remote master load still uses EAX rather
+than EDX, shifting later fields and alignment by one byte. The complete
+field inventory does not pass strict replay, so no exact credit.
+The 1272-byte float reader remains exact in the same cold context.
+Both-coordinate volatile controls worsen alignment and are not selected.
+Evidence: .analysis/gpt-web-20261211-resume16/global-reader.log,
+global-cold-disasm.txt, global-strict.txt and global-affected.log.

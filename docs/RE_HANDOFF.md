@@ -397,6 +397,11 @@ is not byte-exact credit.
   quotient/remainder pair restores native IDIV and remainder removal.
   Dialogue decoder and both fallback reader units passed; other
   shared-source consumers pending.
+- Global integer reader416EE0 now has the separate first-actor
+  world-X conversion arm, full1204-byte extent, table+928, all135
+  field count and 247/253 aligned operand-sensitive keys (previous229).
+  EAX/EDX master load and shifted fields remain; strict replay fails.
+  Float reader1272-byte exact proof passes in same context.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

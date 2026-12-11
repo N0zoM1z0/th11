@@ -121,7 +121,9 @@ int SecondaryActorManagerView::ReadGlobalInt(int reference)
     case -9966:
         return static_cast<int>(state.offset.radius);
     case -9963:
-        return static_cast<int>(FirstActor()->state.world.position.x);
+        // The remote actor has a distinct coordinate load and conversion path.
+        return static_cast<int>(static_cast<const volatile CameraVector &>(
+            FirstActor()->state.world.position).x);
     case -9962:
         return static_cast<int>(FirstActor()->state.world.position.y);
     case -9961:
