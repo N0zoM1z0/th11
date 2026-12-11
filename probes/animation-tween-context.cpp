@@ -21,7 +21,7 @@ extern "C" float __stdcall AnimationTweenProbe(int kind, AnimationIntVectorTween
     case 10: return static_cast<float>(AnimationFloatPairTweenDuration(pair));
     case 11: return static_cast<float>(AnimationFloatScalarTweenDuration(scalar));
     case 12: SetAnimationFloatScalarTweenMode(scalar, setting); break;
-    case 13: SetAnimationFloatScalarTweenDuration(scalar, setting); break;
+    case 13: SetAnimationFloatScalarTweenDuration(setting, scalar); break;
     case 14: SetAnimationFloatScalarTweenInitial(scalar, value); break;
     case 15: SetAnimationFloatScalarTweenTarget(scalar, value); break;
     case 16: SetAnimationFloatScalarTweenControl1(scalar, value); break;

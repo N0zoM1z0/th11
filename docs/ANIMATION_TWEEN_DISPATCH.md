@@ -467,3 +467,15 @@ EAX-this/ECX-value convention; it needs its real inlined use in this TU.
 Using it inline only for the scalar step's `duration = 0` makes LTCG
 constant-propagate the zero into the copy (`mov [eax+24],0`), so native must
 also have a use with a variable duration (probably the script setter path).
+
+### Exact scalar duration setter (2026-12-11)
+
+The 44ED70 setter's value-first source signature restores the private
+EAX scalar view and ECX duration at offset 24. The generic tween probe
+uses the same signature; no other maintained caller references it.
+Cold complete four-byte primary-TU proof has no fields and zero
+differences. All 15 units in the existing context pass. The original
+class and parameter declaration order remain unproved independently
+of the observed private ABI. Wider shared-source consumers are pending.
+Evidence: .analysis/gpt-web-20261211-resume14/tween-strict.json,
+tween-cold.log and setter.log.

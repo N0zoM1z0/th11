@@ -374,6 +374,9 @@ is not byte-exact credit.
   1A7 high-band owner staging. Cold16548/4021/467/frame310; all
   reader counts preserved. Four selected consumers pass; others
   pending. Strict whole-owner comparison still fails.
+- Scalar tween duration setter44ED70 is exact (4 bytes, no fields).
+  Value-first ordinary signature restores EAX view/ECX duration.
+  All15 selected same-context units pass; wider shared consumers pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

@@ -24627,3 +24627,17 @@ linkages = [
   { offset = 10, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
   { offset = 21, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
 ]
+
+[units.set-animation-float-scalar-tween-duration]
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = ["src/AnimationTween.hpp"]
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["SetAnimationFloatScalarTweenDuration"]
+symbol = "?SetAnimationFloatScalarTweenDuration@@YGXHPAUAnimationFloatScalarTween@@@Z"
+target_address = 0x44ed70
+size = 4
+linkages = []

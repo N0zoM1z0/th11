@@ -260,7 +260,7 @@ int __stdcall AnimationIntVectorTweenDuration(AnimationIntVectorTween *self) { r
 int __stdcall AnimationFloatPairTweenDuration(AnimationFloatPairTween *self) { return self->duration; }
 int __stdcall AnimationFloatScalarTweenDuration(AnimationFloatScalarTween *self) { return self->duration; }
 void __stdcall SetAnimationFloatScalarTweenMode(AnimationFloatScalarTween *self, int mode) { self->mode = mode; }
-void __stdcall SetAnimationFloatScalarTweenDuration(AnimationFloatScalarTween *self, int duration) { self->duration = duration; }
+void __stdcall SetAnimationFloatScalarTweenDuration(int duration, AnimationFloatScalarTween *self) { self->duration = duration; }
 void __stdcall SetAnimationFloatScalarTweenInitial(AnimationFloatScalarTween *self, const float *value) { self->initial = *value; }
 void __stdcall SetAnimationFloatScalarTweenTarget(AnimationFloatScalarTween *self, const float *value) { self->target = *value; }
 void __stdcall SetAnimationFloatScalarTweenControl1(AnimationFloatScalarTween *self, const float *value) { self->control1 = *value; }

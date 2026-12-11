@@ -18,7 +18,7 @@ int __stdcall AnimationIntVectorTweenDuration(AnimationIntVectorTween *self);
 int __stdcall AnimationFloatPairTweenDuration(AnimationFloatPairTween *self);
 int __stdcall AnimationFloatScalarTweenDuration(AnimationFloatScalarTween *self);
 void __stdcall SetAnimationFloatScalarTweenMode(AnimationFloatScalarTween *self, int mode);
-void __stdcall SetAnimationFloatScalarTweenDuration(AnimationFloatScalarTween *self, int duration);
+void __stdcall SetAnimationFloatScalarTweenDuration(int duration, AnimationFloatScalarTween *self);
 void __stdcall SetAnimationFloatScalarTweenInitial(AnimationFloatScalarTween *self, const float *value);
 void __stdcall SetAnimationFloatScalarTweenTarget(AnimationFloatScalarTween *self, const float *value);
 void __stdcall SetAnimationFloatScalarTweenControl1(AnimationFloatScalarTween *self, const float *value);
