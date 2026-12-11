@@ -24342,3 +24342,18 @@ symbol = "?CopySecondaryRetainedVector@@YGXPAUCameraVector@@PBU1@@Z"
 target_address = 0x00419B70
 size = 17
 linkages = []
+
+[units.select-secondary-actor-transition]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorTransition.cpp"
+inputs = ["src/SecondaryActorRuntime.hpp"]
+support_sources = ["probes/secondary-actor-transition-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorTransition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorTransitionProbe@4"
+functions = ["SelectSecondaryActorTransition"]
+symbol = "?SelectSecondaryActorTransition@@YIPBDPAUSecondaryActorManagerView@@@Z"
+target_address = 0x00417B40
+size = 561
+linkages = []

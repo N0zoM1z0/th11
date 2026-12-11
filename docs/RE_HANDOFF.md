@@ -241,6 +241,16 @@ is not byte-exact credit.
   call binding). The adjacent color2 setter 4199D0 is source-present
   but still differs in its argument registers. All ten selected units
   passed their independent cold context.
+- The adjacent 561-byte transition selector 417B40 now separates
+  the life/time scans from indexed selected-slot paths. Independent
+  cold primary-TU contribution is 554 bytes (previously 521), with
+  native manager-relative address calculation and life-script indexing
+  restored. The two exact copy/snapshot consumers passed; fog tween,
+  debug-script load, joystick binding and scene clear remain pending.
+- Independent scene scan and group-cleanup link controls improve
+  native stack/ABI evidence, but remain nonexact. Keep the selected
+  dispatcher frontier and do not introduce padding or synthetic callers
+  as claimed native call sites.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

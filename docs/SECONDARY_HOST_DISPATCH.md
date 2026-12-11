@@ -1868,3 +1868,21 @@ claimed. The second-color setter at 4199D0 is source-present but differs
 in one ModRM byte (swapped receiver and value). The ten exact units all
 passed one cold context. Evidence: .analysis/gpt-web-20261211-continue/
 accessor-span.txt, accessor-xrefs.txt, retained-cold.log and strict JSON.
+
+## 2026-12-11: independent scene and grouped cleanup controls
+
+An independent scene primary-TU link with real drop, mesh, animation
+factory and renderer-dispatch sources reproduces native 0x3C frame size
+and the principal local stack offsets, including the hidden VM result
+slot and count. Its 549-byte candidate still adds an aligned frame
+prologue; the selected dispatcher-context 538-byte source remains
+unchanged. Repeated half-size expressions remove alignment but lose
+native stack homes. Six expression/selection trials did not close it.
+The isolated grouped cleanup emits 135 bytes and 44 instructions with
+the real positioned VM EAX boundary and timer ESI boundary, but script
+register and EDI save/restore scheduling remain different. No exact
+credit or source changes to these two owners. See .analysis/
+gpt-web-20261211-continue/scene-independent.log, scene-expression*.log,
+group-trial.log and group-expressions.log. Adding the whole renderer
+producer to the full dispatcher via cached objects failed to resolve
+additional renderer dependencies; that context was not selected.

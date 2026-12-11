@@ -10,7 +10,7 @@ Thirteen new origin/boundary reviews remain indeterminate. Totals at that state 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
 | UpdateSecondaryActorState | 411750 | 4230 | Source4161/3261 diagnostic differences |
-| SelectSecondaryActorTransition | 417B40 | 561 | Source521/497 |
+| SelectSecondaryActorTransition | 417B40 | 561 | Source554; non-exact |
 | AdvanceSecondaryMotion | 459540 | 75 | Exact;2 fields |
 | ComposeSecondaryMotion | 459590 | 215 | Source208/180 |
 | OffsetSecondaryTimer | 459210 | 96 | Source96/6 |
@@ -216,3 +216,19 @@ credit is introduced. Its bounded diagnostics are
 local compiler-option probe objects in the ignored `build/probe` tree.
 The full actor interpreter producer for the 58-byte reset owner is also
 available as `probes/secondary-actor-effect-real-parent-context.cpp`.
+
+## 2026-12-11: separate slot discovery and selected transition
+
+The 417B40 life and time scans now retain their own indices and resolve
+the selected slot independently, with an explicit control-flow boundary
+for each successful search. The life return reindexes the script field
+against the manager, as native. The threshold, timer and spell-state
+semantics remain unchanged. Independent VC9 RTM /GL cold compilation
+produces 554 bytes and 153 instructions (previously 521/143, native
+561/150); exact comparison rejects the full extent. The native signed
+division, private register allocation and field replay remain open.
+Five additional scan/remainder forms were compared; none was retained
+merely for its length. Two affected exact units (vector copy and effect
+snapshot reset) passed; the other four are pending. Evidence:
+.analysis/gpt-web-20261211-continue/transition-trials*.log,
+transition-cold-disasm.txt and transition-affected-copy.log.

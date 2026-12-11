@@ -6,10 +6,15 @@ const char *__fastcall SelectSecondaryActorTransition(SecondaryActorManagerView 
     int life = state.counter.value;
     state.counter.unknown008 = life;
     state.counter.baseline = 0;
-    for (unsigned int i = 0; i < 8; ++i)
+    // Locate the first eligible slot, then resolve it again by its index.
+    unsigned int lifeSlot;
+    SecondaryActorSlot *scan = state.slots;
+    for (lifeSlot = 0; lifeSlot < 8; ++lifeSlot, ++scan)
+        if (scan->lifeThreshold >= 0) goto life_found;
+    goto frame_scan;
+life_found:
     {
-        SecondaryActorSlot &slot = state.slots[i];
-        if (slot.lifeThreshold < 0) continue;
+        SecondaryActorSlot &slot = self->state.slots[lifeSlot];
         state.counter.unknown008 = static_cast<int>(static_cast<unsigned int>(life) - slot.lifeThreshold);
         state.counter.baseline = slot.lifeThreshold;
         if (life <= slot.lifeThreshold)
@@ -18,14 +23,19 @@ const char *__fastcall SelectSecondaryActorTransition(SecondaryActorManagerView 
             slot.lifeThreshold = -1;
             state.frame.SetFrame(-1);
             state.flags &= ~0x100000u;
-            return slot.lifeScript;
+            return self->state.slots[lifeSlot].lifeScript;
         }
-        break;
     }
-    for (unsigned int i = 0; i < 8; ++i)
+frame_scan:
+    // The timed transition has its own scan and selected-slot path.
+    unsigned int frameSlot;
+    SecondaryActorSlot *scanFrame = state.slots;
+    for (frameSlot = 0; frameSlot < 8; ++frameSlot, ++scanFrame)
+        if (scanFrame->lifeThreshold >= 0 && scanFrame->frameLimit > 0) goto frame_found;
+    return 0;
+frame_found:
     {
-        SecondaryActorSlot &slot = state.slots[i];
-        if (slot.lifeThreshold < 0 || slot.frameLimit <= 0) continue;
+        SecondaryActorSlot &slot = self->state.slots[frameSlot];
         int remaining = static_cast<int>(static_cast<unsigned int>(slot.frameLimit) - state.frame.current);
         int seconds = remaining / 60;
         int hundredths = (remaining % 60) * 100 / 60;
@@ -56,5 +66,4 @@ const char *__fastcall SelectSecondaryActorTransition(SecondaryActorManagerView 
         }
         return slot.frameScript;
     }
-    return 0;
 }
