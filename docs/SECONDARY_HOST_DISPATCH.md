@@ -1993,3 +1993,22 @@ both fallback readers passed scoped replay; other wider consumers
 remain pending. Evidence: .analysis/gpt-web-20261211-resume8/
 host-dest-strict.json, host-dest-cold.log, host-dest-affected.log and
 boss-dest-diagnostic.txt.
+
+### 2026-12-11: indexed record pair in 198
+
+Use the original integer record index for both value204/value208
+assignments in 198, rather than retaining a pre-offset parameters
+pointer. The cold dispatcher now generates state-plus-stride addressing
+and native 578/57C displacements. The 59-byte case window reproduces
+the native instruction sequence with its three integer-reader calls
+and common exit; previously the candidate was 63 bytes. This is a
+case diagnostic, not a separate exact function. The complete owner
+is 16,548 bytes, 4,019 instructions, 467 calls, 135 entries, frame
+0x310; all per-case reader counts agree. Strict whole-owner extent
+comparison still rejects it. The adapter and both integer-reader
+units pass the selected replay; other exact consumers remain pending.
+The typed194/count-index/rank-reload controls were not selected; the
+last expands the frame to 0x950. Other local interval sizes, including
+133 (201 to 197), shift with global allocation. Evidence:
+.analysis/gpt-web-20261211-resume8/boss-record-trial.log,
+record-cold-diagnostic.txt, record-cold-metrics.txt and record-affected.log.

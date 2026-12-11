@@ -1071,9 +1071,9 @@ case 0x197:
 }
 case 0x198:
 {
-    SecondaryHostRecord *item = Record(self, ReadSecondaryHostInteger(self, 0));
-    item->value204 = ReadSecondaryHostInteger(self, 1);
-    item->value208 = ReadSecondaryHostInteger(self, 2);
+    int index = ReadSecondaryHostInteger(self, 0);
+    self->records[index].parameters.value204 = ReadSecondaryHostInteger(self, 1);
+    self->records[index].parameters.value208 = ReadSecondaryHostInteger(self, 2);
     break;
 }
 case 0x199:
