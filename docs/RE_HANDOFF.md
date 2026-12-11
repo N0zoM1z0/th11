@@ -256,6 +256,11 @@ is not byte-exact credit.
   reciprocal hundredths calculation. Cold owner 534 bytes/145
   instructions; full allocation remains nonexact. Copy/snapshot
   exact consumers pass; the four other wide consumers remain pending.
+- The pending transition source now uses a paired signed quotient and
+  remainder helper, restoring the native IDIV path and second reciprocal
+  division. Cold 534 bytes/145 instructions; extent still differs.
+  Both copy/snapshot consumers passed again; fog tween, debug-script
+  load, joystick binding and scene clear remain pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

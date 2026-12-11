@@ -246,3 +246,17 @@ scan allocation still differ; no exact or size-only improvement claim.
 Two copy/snapshot exact consumers passed scoped replay; four remain.
 Evidence: .analysis/gpt-web-20261211-resume3/transition-pair*.log,
 transition-cold.txt and transition-affected-copy.log.
+
+### Paired signed frame-time division
+
+The native timed transition computes quotient and remainder with one IDIV,
+then scales the remainder by 100 and divides it by 60 using the signed
+reciprocal sequence. A force-inlined ordinary C++ quotient/remainder
+helper taking the divisor by const reference recovers that IDIV and
+removes the candidate's quotient-to-remainder reconstruction. The
+selected cold owner is 534 bytes/145 instructions versus native 561/150.
+The preceding 554-byte form was closer in extent but used the wrong
+division sequence. The copy and snapshot exact consumers passed their
+scoped cold replay; four other affected exact units remain pending.
+Evidence: .analysis/gpt-web-20261211-resume3/transition-cold.txt,
+transition-pair*.log and transition-affected-copy.log.
