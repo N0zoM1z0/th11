@@ -11,7 +11,7 @@ is not byte-exact credit.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
 - Current selected VC9 /GL cold owner: 16,512 bytes, 4,003 instructions,
-  466 calls, 135 entries, ECX receiver, frame 0x308. All physical argument-reader
+  466 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
@@ -97,6 +97,12 @@ is not byte-exact credit.
   staging, while retaining both separate creation/lookup sites. The
   full frame becomes 0x308; the creator's private EDI versus native
   ESI result convention remains open.
+- Apply the same typed ID result assignment to 103/106. Both now
+  consume the creator's returned pointer, retaining every reader and
+  creation site. The selected cold owner is 16,512 bytes, 4,003
+  instructions and 466 calls, with the native 0x310 frame and ECX
+  receiver. Stack-home offsets, private ABIs and the advanced-packet
+  tail remain open; matching frame and instruction count is not exact.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

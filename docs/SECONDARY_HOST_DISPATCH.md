@@ -1515,3 +1515,20 @@ The selected owner is 16,512 bytes, 4,003 instructions, 466 calls,
 135 entries, and frame 0x308. All per-case reader multiplicities agree.
 Full strict comparison still rejects the contribution extent. No exact
 credit. Evidence: .analysis/gpt-web-20261211-animation-id-result/selected.txt.
+
+## 2026-12-11: consistent animation ID object lifetimes
+
+The 103 and 106 replacements also consume their creator's returned
+AnimationVmId through the hidden result pointer. Use the same direct
+typed assignment as 10D/112 rather than copying a separately named
+scalar result. The selected combined source preserves all four
+distinct replacement creation and lookup sites, including the native
+return-pointer dereference in each. The four replacement result slots
+now have distinct stack lifetimes. The compiler allocates the native
+0x310-byte frame (previous 0x308), with 16,512 owner bytes, 4,003
+instructions, 466 calls, all per-case reader counts and ECX entry.
+Native field and private register scheduling are still different.
+The isolated file-first 112 variant merged two call sites and was
+rejected. This is actual result-object recovery, not padding or an
+extent-only match. Strict comparison still rejects the full extent.
+Evidence: .analysis/gpt-web-20261211-animation-id-others/selected.txt.

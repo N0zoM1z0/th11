@@ -141,22 +141,21 @@ case 0x103:
 {
     int slot = Integer(self, 0);
     int script = Integer(self, 1);
-    unsigned int *id = &self->animationIds[slot];
-    ReleaseSecondaryAnimation(AnimationVmId(*id));
-    *id = 0;
+    AnimationVmId *id = reinterpret_cast<AnimationVmId *>(&self->animationIds[slot]);
+    ReleaseSecondaryAnimation(*id);
+    id->value = 0;
     if (script >= 0)
     {
         script = Integer(self, 1);
-        AnimationVmId created = CreateSecondaryEmitterAnimationVmId(
+        *id = CreateSecondaryEmitterAnimationVmId(
             File(Selection(self).file), script, AddInteger(self->enabled, 6));
-        *id = created.value;
         if (slot == 0)
         {
             Selection(self).savedScript = Integer(self, 1);
             Selection(self).savedFile = Selection(self).file;
         }
-        AnimationVmView *vm = ClearMissingAnimationId(id);
-        FinishActorAnimationReplacement(self, id, slot, vm);
+        AnimationVmView *vm = ClearMissingAnimationId(&id->value);
+        FinishActorAnimationReplacement(self, &id->value, slot, vm);
     }
     break;
 }
@@ -231,13 +230,12 @@ case 0x106:
 {
     int slot = Integer(self, 0);
     int script = Integer(self, 1);
-    unsigned int *id = &self->animationIds[slot];
-    ReleaseSecondaryAnimation(AnimationVmId(*id));
-    *id = 0;
-    AnimationVmId created = CreateSecondaryEmitterAnimationVmId(File(Selection(self).file), script, 7);
-    *id = created.value;
-    AnimationVmView *vm = ClearMissingAnimationId(id);
-    FinishActorAnimationReplacement(self, id, slot, vm);
+    AnimationVmId *id = reinterpret_cast<AnimationVmId *>(&self->animationIds[slot]);
+    ReleaseSecondaryAnimation(*id);
+    id->value = 0;
+    *id = CreateSecondaryEmitterAnimationVmId(File(Selection(self).file), script, 7);
+    AnimationVmView *vm = ClearMissingAnimationId(&id->value);
+    FinishActorAnimationReplacement(self, &id->value, slot, vm);
     if (slot == 0)
     {
         self->flags |= 0x10000;
