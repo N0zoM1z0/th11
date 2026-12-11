@@ -880,10 +880,24 @@ case 0x196:
 case 0x1b3:
 {
     int index = Integer(self, 0);
-    float speed = Real(self, DifficultyArgument(1));
-    Record(self, index)->speed = speed;
-    float speed2 = Real(self, DifficultyArgument(5));
-    Record(self, index)->speed2 = speed2;
+    {
+        SecondaryVm *vm = self->owner->current;
+        float value;
+        if (g_SecondaryActorDifficulty == 0) value = ReadSecondaryFloatArgument(vm, 1);
+        else if (g_SecondaryActorDifficulty == 1) value = ReadSecondaryFloatArgument(vm, 2);
+        else if (g_SecondaryActorDifficulty == 2) value = ReadSecondaryFloatArgument(vm, 3);
+        else value = ReadSecondaryFloatArgument(vm, 4);
+        Record(self, index)->speed = value;
+    }
+    {
+        SecondaryVm *vm = self->owner->current;
+        float value;
+        if (g_SecondaryActorDifficulty == 0) value = ReadSecondaryFloatArgument(vm, 5);
+        else if (g_SecondaryActorDifficulty == 1) value = ReadSecondaryFloatArgument(vm, 6);
+        else if (g_SecondaryActorDifficulty == 2) value = ReadSecondaryFloatArgument(vm, 7);
+        else value = ReadSecondaryFloatArgument(vm, 8);
+        Record(self, index)->speed2 = value;
+    }
     break;
 }
 case 0x1b4:

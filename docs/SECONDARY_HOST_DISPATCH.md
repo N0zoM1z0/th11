@@ -1427,3 +1427,19 @@ Including both existing laser Initialize owners in the selected context
 did not change the factory's stack request ABI or recover its merged
 tail; that context trial was discarded. Evidence:
 .analysis/gpt-web-20261211-shared-vector/diagnostic.txt.
+
+## 2026-12-11: difficulty-speed reader result lifetime
+
+The previous 1B3 argument-index expression preserved publication order
+but eliminated both native float round trips. Express the per-difficulty
+reader result as an ordinary float local, with a fresh current VM in
+each of the two read groups. VC9 retains one physical float reader per
+group and emits the original FSTP/FLD/FSTP publication sequence with
+state-relative record addressing. This restores a concrete instruction
+sequence, not merely a larger contribution. The 170-byte branch remains
+10 bytes longer than native because VM fetch and difficulty selection
+are scheduled differently. The complete cold owner is 16,496 bytes,
+4,002 instructions, 466 calls and frame 0x300; every physical argument
+reader count agrees. No exact credit. The analogous explicit integer
+reader branches in 1B4 duplicated sites and were not selected.
+Private evidence: .analysis/gpt-web-20261211-speed-refine/selected.txt.

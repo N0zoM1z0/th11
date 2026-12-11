@@ -10,8 +10,8 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,400 bytes, 3,999 instructions,
-  466 calls, 135 entries, ECX receiver, frame 0x2F8. All physical argument-reader
+- Current selected VC9 /GL cold owner: 16,496 bytes, 4,002 instructions,
+  466 calls, 135 entries, ECX receiver, frame 0x300. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
@@ -38,9 +38,11 @@ is not byte-exact credit.
   retained context kept all reader counts.
   The initializer still receives its name on the stack rather than
   native EAX; decoder register allocation is unresolved.
-- Case 1B3 publishes its first speed before the second difficulty read,
-  as native. Independent typed record accesses preserve all reader sites.
-  Its 135-byte interval still lacks native float spill/reload (160 bytes).
+- Case 1B3 now explicitly selects the difficulty-dependent float reader
+  result in each of its two branches, using a fresh current VM for each
+  read. The native float spill/reload before each record-field write is
+  recovered. Its interval is 170 bytes (native 160, previous 135).
+  VM-load scheduling and index register selection remain different.
 - The two basic laser packet groups (19C/1AF and 1AC/1B1) now use the
   existing LaserLineParams type, constructor and sound/command fields
   instead of a second physical packet view. Selected cold compilation
