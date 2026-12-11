@@ -32,7 +32,7 @@ void __stdcall ClearSecondaryProjectileHit(unsigned int *id)
     }
 }
 
-void __stdcall PositionSecondaryDamageAnimation(CameraVector *output, const CameraVector *position)
+void __stdcall PositionSecondaryDamageAnimation(const CameraVector *position, CameraVector *output)
 {
     output->x = static_cast<float>(position->x + 32.0 + 192.0);
     output->y = static_cast<float>(position->y + 16.0);

@@ -7,7 +7,7 @@ extern "C" int __stdcall SecondaryDamageSupportProbe(SecondaryDamageReferencesVi
     FindAnimationVmById(renderer, lookup);
     SignalSecondaryProjectileHit(id);
     ClearSecondaryProjectileHit(id);
-    PositionSecondaryDamageAnimation(output, position);
+    PositionSecondaryDamageAnimation(position, output);
     SecondaryDamageRegionView *region = AllocateSecondaryDamageRegion(self, position,
         position->x, position->y, period, self->regions[0].damage);
     return self->projectiles[0].time.Elapsed(period) + region->damage +

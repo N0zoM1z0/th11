@@ -24609,3 +24609,21 @@ symbol = "?ClearSecondaryActorsInRadius@@YGXPBUCameraVector@@MH@Z"
 target_address = 0x00412990
 size = 381
 linkages = []
+
+[units.position-secondary-damage-animation]
+artifact_kind = "linked-pe"
+source = "src/SecondaryDamageSupport.cpp"
+inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
+support_sources = ["probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/SecondaryDamageSupport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDamageSupportProbe@28"
+functions = ["PositionSecondaryDamageAnimation"]
+symbol = "?PositionSecondaryDamageAnimation@@YGXPBUCameraVector@@PAU1@@Z"
+target_address = 0x00420880
+size = 35
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
+  { offset = 10, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 21, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+]

@@ -363,6 +363,11 @@ is not byte-exact credit.
   one vector, restoring native three float homes. Cold377/110 vs
   native381/111; wide373/110, six more operand-sensitive keys align
   in both contexts. Four clearing exact units pass; others pending.
+- Damage position conversion420880 is exact (35 bytes, three double
+  constant fields). Input-first signature restores ECX input/EAX
+  output and updates its maintained caller. Four existing
+  damage-support units pass; wider shared-header consumers pending.
+  Cold dispatcher remains16532/4018/467 with all reader counts.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

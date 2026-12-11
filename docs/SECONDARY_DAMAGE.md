@@ -18,7 +18,7 @@ and pinned VC9 RTM21022 compilation. Diagnostic images are never executed.
 | SampleSecondarySpecialDamage2 | 407FC0 | 66 | Source68/62 |
 | SignalSecondaryProjectileHit | 40FBE0 | 70 | Exact;2 fields |
 | ClearSecondaryProjectileHit | 40FC30 | 70 | Exact;2 fields |
-| PositionSecondaryDamageAnimation | 420880 | 35 | Source35/6 |
+| PositionSecondaryDamageAnimation | 420880 | 35 | Exact; three fields |
 | AllocateSecondaryDamageRegion | 433A90 | 192 | Exact;3 fields |
 | SecondaryDamageTimerElapsed | 433D60 | 29 | Exact;0 fields |
 | QueueSecondaryActorSound | 44A260 | 148 | Source145/148; 12 fields, 100 differences |
@@ -194,3 +194,17 @@ before the expanded shared projectile view.
 Later complete546-byte collision-transition source and its current543/257
 diagnostic are recorded in [SECONDARY_COLLISION](SECONDARY_COLLISION.md). The
 earlier source-open collision-transition row has been superseded.
+
+### Exact damage-animation position conversion (2026-12-11)
+
+The 420880 conversion's natural input-first signature recovers
+ECX input and EAX output without changing the coordinate calculations.
+The maintained damage caller and generic probe use the same signature.
+The complete primary-TU 35-byte cold proof replays all three double
+constant fields with zero differences; the actual dispatcher link
+also reproduces the full leaf under those bindings. All five selected
+damage-support units pass, including four existing exact owners. The
+shared header's other consumer contexts remain pending. Evidence:
+.analysis/gpt-web-20261211-resume13/position-simple.log,
+damage-position-strict.json, damage-position-cold.log and
+damage-boss-diagnostic.txt.

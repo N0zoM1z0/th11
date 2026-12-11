@@ -109,7 +109,7 @@ struct SecondaryCollisionHudView
 
 void __stdcall SignalSecondaryProjectileHit(unsigned int *id);
 void __stdcall ClearSecondaryProjectileHit(unsigned int *id);
-void __stdcall PositionSecondaryDamageAnimation(CameraVector *output, const CameraVector *position);
+void __stdcall PositionSecondaryDamageAnimation(const CameraVector *position, CameraVector *output);
 SecondaryDamageRegionView *__stdcall AllocateSecondaryDamageRegion(
     SecondaryDamageReferencesView *self, const CameraVector *position,
     float radius, float growth, int frame, int damage);

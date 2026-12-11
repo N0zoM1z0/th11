@@ -68,8 +68,8 @@ int __stdcall SampleSecondaryActorDamage(const CameraVector *position, const flo
             projectile->motion.position.z = 0.1f;
             projectile->state = 2;
             projectile->motion.speed = static_cast<float>(projectile->motion.speed * 0.125);
-            PositionSecondaryDamageAnimation(&reinterpret_cast<SecondaryActorAnimationView *>(vm)->position,
-                &projectile->motion.position);
+            PositionSecondaryDamageAnimation(&projectile->motion.position,
+                &reinterpret_cast<SecondaryActorAnimationView *>(vm)->position);
         }
         kind = projectile->parameters->kind;
         if (kind == 1)
