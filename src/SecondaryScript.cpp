@@ -165,15 +165,21 @@ __declspec(noinline) int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, i
 }
 __declspec(noinline) float __stdcall ReadSecondaryFloatArgument(SecondaryVm *self, int index)
 {
+    // A failed typed pop retains the incoming index bit pattern.
+    SecondaryValue result;
+    result.integer = index;
     if (self->instruction->references & ReferenceMask(index))
     {
-        float reference = Argument(self, index)->real;
-        if (reference >= 0)
+        // Compare the actual operand in place before converting its value.
+        const float &reference = Argument(self, index)->real;
+        if (reference >= 0.0f)
             return *reinterpret_cast<float *>(self->stack.data + self->stack.frame + static_cast<int>(reference));
-        if (reference != -1.0f) return self->owner->ReadGlobalFloat(static_cast<int>(reference));
-        SecondaryValue result; result.integer = index;
-        PopFloat(&self->stack, &result.real);
-        return result.real;
+        if (reference == -1.0f)
+        {
+            PopFloat(&self->stack, &result.real);
+            return result.real;
+        }
+        return self->owner->ReadGlobalFloat(static_cast<int>(reference));
     }
     return Argument(self, index)->real;
 }

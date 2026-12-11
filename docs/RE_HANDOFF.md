@@ -344,6 +344,12 @@ is not byte-exact credit.
   and common timed miss exit recover the native control/field structure.
   Copy/snapshot exact consumers pass; four other contexts pending.
   Strict extent still rejects; no exact credit.
+- VM float argument45D550 now compares the actual operand in place,
+  handles the -1 typed pop before the virtual lookup and retains the
+  incoming index bits for pop underflow. Cold179/67, all native66
+  mnemonics align; one extra index save remains. Whole dispatcher
+  remains16548/4021/467 with all reader counts. Twenty selected
+  existing exact units pass; other shared consumers pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

@@ -24567,3 +24567,22 @@ symbol = "?SecondaryHostIntegerDestination@@YGPAHPAUSecondaryActorStateView@@@Z"
 target_address = 0x00417D90
 size = 61
 linkages = []
+
+[units.read-secondary-float-argument]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-vm-readers-context.cpp", "src/SecondaryHostArguments.cpp"]
+output_dir = "build/match-linked/SecondaryVmReaders"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "VmReaderProbe@24"
+functions = ["ReadSecondaryFloatArgument"]
+symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z"
+target_address = 0x0045D550
+size = 175
+linkages = [
+  { offset = 45, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 65, type = "DIR32", symbol = "__real@bf800000", target = 0x00497F20 },
+  { offset = 151, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+]

@@ -19,7 +19,7 @@ diagnostics below retain their recorded independent context.
 | EnterSecondaryScriptFrame | 45B610 | 584 | 572 /546 |
 | UpdateSecondaryScripts | 45D420 | 142 | 155 /142 |
 | ReadSecondaryIntArgument | 45D4B0 | 146 | 124 /125 |
-| ReadSecondaryFloatArgument | 45D550 | 175 | 184 /168 |
+| ReadSecondaryFloatArgument | 45D550 | 175 | 179 B /67 instructions; native66; nonexact |
 | ReadSecondaryIntReference | 45D600 | 100 | Exact; one field |
 | ReadSecondaryFloatReference | 45D670 | 145 | Exact; three fields |
 | SecondaryIntDestination | 45D710 | 48 | Exact; no fields |
@@ -312,3 +312,22 @@ other shared-source contexts remain pending. The dynamic two-input
 probe is not an original call site. Evidence:
 .analysis/gpt-web-20261211-resume10/int-dest-cold.log and
 secondary-{int,host-integer}-destination-strict.json.
+
+### Float argument operand and pop lifetime (2026-12-11)
+
+The 45D550 float argument reader retains the actual operand reference
+for native in-place zero/minus-one comparisons and later conversion
+loads. The typed pop is handled before the global virtual lookup,
+with a union initialized to the incoming index bit pattern so
+underflow retains the original bits. The cold primary-TU candidate
+now aligns all 66 native instruction mnemonics, retaining the native
+EAX VM/ECX index convention and all four exits. An extra four-byte
+index save remains (179 bytes/67 instructions versus native175/66),
+so this is not exact. The real dispatcher retains its previous full
+owner metrics and call multiplicities; six already exact host
+reader/destination bodies remain identical under their field bindings.
+Sixteen small-context and four wide-context exact units pass. Other
+shared-source consumers remain pending. Canonical frontier:
+read-secondary-float-argument. Evidence:
+.analysis/gpt-web-20261211-resume11/argument-cold-disasm.txt,
+argument-wide-disasm.txt, float-argument.log and argument-affected-{small,wide}.log.
