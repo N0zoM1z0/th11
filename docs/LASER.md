@@ -1168,3 +1168,25 @@ The strict comparison rejects the size mismatch. Review and replay:
 `.analysis/infinite-radius-native-fields-20261204.json`,
 `.analysis/infinite-radius-final-20261204-full-replay-20261201.json`, and
 `.analysis/infinite-radius-final-{cold,strict}-20261204.log`.
+
+## 2026-12-11: real initial polar vector and dispatcher initialization path
+
+The complete 30-byte helper at 4288B0 has fourteen native call sites in
+thirteen functions, uses ECX and two stack floats, and writes XY only.
+LaserInitialPolar.cpp implements the line initializer's existing vector
+member in natural C++ with double-argument sin/cos and one final float
+store per component. The 38-byte normal-COFF body retains the thiscall
+boundary but not native paired FSINCOS. Other source aliases of this
+laser helper have not yet been consolidated.
+
+The real polar helper replaces the unresolved dependency in the isolated
+line initializer context. Both existing exact owners (line initialization
+and sprite transform) pass scoped cold replay. The selected large host
+dispatcher now links the real line and infinite initializers as well as
+the initial polar member, retaining 16,544 bytes, 4,017 instructions,
+467 calls, 135 entries, and all native per-case reader multiplicities.
+Their contributions in that context are 631 and 452 bytes respectively;
+the factory remains 175 bytes with a stack request. The independent
+infinite initializer strict comparison still rejects its extent. No new
+exact credit for these three non-exact owners. Evidence:
+.analysis/gpt-web-20261211-laser-polar/.

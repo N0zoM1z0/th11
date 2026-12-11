@@ -4,11 +4,7 @@
 #include "BulletCommands.hpp"
 #include "SecondaryPlayerController.hpp"
 
-struct LaserInitialPolarVector
-{
-    float x, y;
-    void SetPolar(float angle, float magnitude);
-};
+#include "LaserInitialPolarVector.hpp"
 
 namespace
 {

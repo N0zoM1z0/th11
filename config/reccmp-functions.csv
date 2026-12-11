@@ -1319,3 +1319,4 @@ SetSecondaryVectorComponents,0x00419880,function
 GetSecondaryMotionSpeed,0x00419890,function
 DisableSecondaryEllipticalMotion,0x004198A0,function
 DisableSecondaryPolarMotion,0x004198B0,function
+LaserInitialPolarVector::SetPolar,0x004288B0,function

@@ -184,6 +184,11 @@ is not byte-exact credit.
   4197D0..4198B4 are now strictly exact (109 code bytes; one linked
   field). Their native source class and TU identity remain unknown.
   The diagnostic context is separate from the full dispatcher.
+- The line initializer's real polar member at 4288B0 is now linked.
+  Both actual laser initializers are included in the selected dispatcher
+  context with no reader or call-count regressions; both existing exact
+  line-initialization units pass. The factory ABI and paired FSINCOS
+  remain open.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
