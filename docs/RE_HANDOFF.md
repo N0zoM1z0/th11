@@ -211,7 +211,11 @@ is not byte-exact credit.
 - Case 1B7 now uses separate conditional Z stores, removing the candidate
   stack float round trip and recovering the native 121-byte case interval.
   The full cold frontier retains 467 calls and every reader count; strict
-  extent still fails. Affected exact-consumer replay is pending.
+  extent still fails. Scoped cold replay passed 14 of 19 exact consumers.
+  Five remain: copy-secondary-host-vector, reset-secondary-host-effect-snapshot,
+  load-secondary-debug-script, apply-menu-joystick-bindings and
+  clear-scene-projectiles. The wide-link command hit a tool timeout;
+  no pass is claimed for those units. See the dispatcher-affected logs.
 - The related VM event callback 418CF0 now has a strict 33-byte exact
   primary-TU proof: the explicitly reloaded global pointer restores both
   DIR32 fields and the animation execution call. All four conversion

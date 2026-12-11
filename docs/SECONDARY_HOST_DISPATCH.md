@@ -1813,4 +1813,9 @@ The full owner is 16,552 bytes, 4,018 instructions, 467 calls, frame
 comparison still rejects the extent. The original-instruction-base
 spawn experiment was rejected because it merged a native call.
 Evidence: .analysis/gpt-web-20261211-web-resume/cold-diagnostic.txt.
-The exact consumers of the modified switch include remain to be replayed.
+Scoped cold replay passed 14 of the 19 exact consumers, including the
+manager adapter, both fallback readers, record emission and vector reset.
+The wide context replay hit a tool timeout. Five consumers remain unchecked:
+copy-secondary-host-vector, reset-secondary-host-effect-snapshot,
+load-secondary-debug-script, apply-menu-joystick-bindings and
+clear-scene-projectiles. See .analysis/gpt-web-20261211-web-resume/dispatcher-affected-*.log.
