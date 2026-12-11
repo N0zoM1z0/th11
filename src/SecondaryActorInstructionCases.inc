@@ -960,10 +960,9 @@ case 0x1a8:
     float lower1 = Real(self, 2);
     float upper0 = Real(self, 3);
     float upper1 = Real(self, 4);
-    SecondaryHostRecord *item = Record(self, index);
-    item->speed = static_cast<float>((static_cast<double>(upper0) - lower0) *
+    Record(self, index)->speed = static_cast<float>((static_cast<double>(upper0) - lower0) *
         (static_cast<double>(g_SecondaryControllerGauge) + 1024.0) * (1.0 / 2048.0) + lower0);
-    item->speed2 = static_cast<float>((static_cast<double>(upper1) - lower1) *
+    Record(self, index)->speed2 = static_cast<float>((static_cast<double>(upper1) - lower1) *
         (static_cast<double>(g_SecondaryControllerGauge) + 1024.0) * (1.0 / 2048.0) + lower1);
     break;
 }
@@ -1027,9 +1026,8 @@ case 0x1ab:
     int lower1 = ReadSecondaryHostInteger(self, 2);
     int upper0 = ReadSecondaryHostInteger(self, 3);
     int upper1 = ReadSecondaryHostInteger(self, 4);
-    SecondaryHostRecord *item = Record(self, index);
-    item->count0 = static_cast<short>(InterpolatedInteger(lower0, upper0));
-    item->count1 = static_cast<short>(InterpolatedInteger(lower1, upper1));
+    Record(self, index)->count0 = static_cast<short>(InterpolatedInteger(lower0, upper0));
+    Record(self, index)->count1 = static_cast<short>(InterpolatedInteger(lower1, upper1));
     break;
 }
 case 0x197:
@@ -1049,14 +1047,12 @@ case 0x199:
 {
     int index = ReadSecondaryHostInteger(self, 0);
     int slot = ReadSecondaryHostInteger(self, 1);
-    SecondaryHostPattern *pattern = &Record(self, index)->patterns.values[slot];
-    pattern->value5 = ReadSecondaryHostInteger(self, 2);
-    int value4 = ReadSecondaryHostInteger(self, 3);
-    Record(self, index)->patterns.values[slot].value4 = value4;
-    pattern->value2 = ReadSecondaryHostInteger(self, 4);
-    pattern->value3 = ReadSecondaryHostInteger(self, 5);
-    pattern->real0 = Real(self, 6);
-    pattern->real1 = Real(self, 7);
+    Record(self, index)->patterns.values[slot].value5 = ReadSecondaryHostInteger(self, 2);
+    Record(self, index)->patterns.values[slot].value4 = ReadSecondaryHostInteger(self, 3);
+    Record(self, index)->patterns.values[slot].value2 = ReadSecondaryHostInteger(self, 4);
+    Record(self, index)->patterns.values[slot].value3 = ReadSecondaryHostInteger(self, 5);
+    Record(self, index)->patterns.values[slot].real0 = Real(self, 6);
+    Record(self, index)->patterns.values[slot].real1 = Real(self, 7);
     break;
 }
 case 0x14e:

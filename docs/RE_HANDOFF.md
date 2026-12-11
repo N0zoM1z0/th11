@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,384 bytes, 3,998 instructions,
+- Current selected VC9 /GL cold owner: 16,400 bytes, 3,999 instructions,
   466 calls, 135 entries, ECX receiver, frame 0x2F8. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -61,6 +61,13 @@ is not byte-exact credit.
   g_SecondaryControllerGauge, the existing signed global at 4A5744.
   This removes a duplicate global alias; the selected cold function
   retains its extent, instruction count and all reader sites.
+- The 199 pattern setter and 1A8/1AB interpolation branches now use
+  direct typed record-field expressions. The 199 interval recovers the
+  native 181 bytes/44 instructions/8 calls instead of 169 bytes; its
+  stores use the native state-relative offsets. The interpolation
+  cases retain the native field addressing, but still share the rank
+  load rather than reloading it between stores. Selected owner is
+  16,400 bytes/3,999 instructions/466 calls, all reader counts intact.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

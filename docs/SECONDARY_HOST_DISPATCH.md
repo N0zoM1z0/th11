@@ -1378,3 +1378,22 @@ expressions still share a loaded rank in the candidate while native
 loads it twice. No complete-byte claim. Six natural packet-tail
 lifetime variants were also rejected because none restored the fourth
 creation site. Evidence: .analysis/gpt-web-20261211-gauge/diagnostic.txt.
+
+## 2026-12-11: direct typed record publication
+
+Use independent typed record-field assignments in 199, 1A8 and 1AB.
+The 199 pattern setter's eight reader calls retain their original
+order; VC9 now uses the state-relative base and the original
+0x3AC/0x3A0/0x3A4/0x398/0x39C offsets rather than pre-adding the
+pattern's full offset to its pointer. The separately calculated
+value4 address is still emitted. The 199 interval is 181 bytes and
+44 instructions, matching native in extent/count; private integer
+reader ABI, stack homes and linked operands still differ. Direct
+interpolation writes similarly recover the 0x38C/0x390 and 0x56C/0x56E
+addressing. Do not retain memcpy variants: they add intermediate
+float stores absent from the original and still coalesce rank reads.
+
+Selected cold owner: 16,400 bytes, 3,999 instructions, 466 calls,
+all per-case reader multiplicities intact. Complete strict comparison
+still rejects the extent. Diagnostics:
+.analysis/gpt-web-20261211-pattern-publication/selected.txt.
