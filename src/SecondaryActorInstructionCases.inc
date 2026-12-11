@@ -860,9 +860,11 @@ case 0x1b7:
 }
 case 0x194:
 {
-    SecondaryHostRecord *item = Record(self, Integer(self, 0));
-    item->angle = Real(self, 1);
-    item->angle2 = Real(self, 2);
+    int index = Integer(self, 0);
+    SecondaryActorManagerView *manager = self->owner;
+    self->records[index].parameters.angle = ReadSecondaryFloatArgument(manager->current, 1);
+    manager = self->owner;
+    self->records[index].parameters.angle2 = ReadSecondaryFloatArgument(manager->current, 2);
     break;
 }
 {

@@ -2062,3 +2062,19 @@ regress exact owners, so neither is retained. Evidence:
 .analysis/gpt-web-20261211-resume10/speed-address.log,
 speed-cold-diagnostic.txt, speed-cold-metrics.txt, speed-affected.log,
 rank-forms.log and pop-trials.log.
+
+### 2026-12-11: indexed angle pair publication
+
+Case 194 retains the record index and explicitly refreshes the actor
+manager between the two float reads. The native state-relative 384/388
+stores, first EDX manager load and final EBX owner reload are recovered.
+The cold 74-byte case window reproduces the native instruction sequence
+under its call/exit bindings. The complete dispatcher is 16532 bytes,
+4018 instructions, 467 calls, 135 entries and frame 0x310. The spell
+name decoder's allocation also changes; full-owner extent and other
+case differences remain open. All physical reader counts agree.
+The adapter and three reader units passed scoped replay. The forced
+decoder local-storage controls enlarge the frame and may lose calls;
+they are not selected. Evidence: .analysis/gpt-web-20261211-resume12/
+angle-cold-diagnostic.txt, angle-cold-metrics.txt, angle-affected.log,
+angle-record.log and decoder.log.

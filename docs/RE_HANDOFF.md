@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,548 bytes, 4,021 instructions,
+- Current selected VC9 /GL cold owner: 16,532 bytes, 4,018 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -354,6 +354,11 @@ is not byte-exact credit.
   eight reviewed global fields. Direct indexed life accesses and
   separate index initialization close the remaining scan/receiver
   differences. Copy/snapshot consumers pass; four others pending.
+- Case194 now retains the record index and refreshes its manager
+  before each float read. Native74-byte sequence and state-relative
+  384/388 stores recovered. Cold dispatcher16532/4018, all467 calls
+  and readers preserved; adapter and three reader units pass. Other
+  wide consumers remain pending. Strict whole-owner extent still fails.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
