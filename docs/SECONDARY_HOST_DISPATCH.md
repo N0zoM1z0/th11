@@ -1638,3 +1638,19 @@ The cold linked Oracle validates unique PE/MAP/PDB ownership and
 all three DIR32 fields (offsets 2, 10, 19; addends 0, 4, 8) with
 zero differences. The original class/TU and data origin remain open.
 Evidence: .analysis/gpt-web-20261211-boss-leaf/vector-compare.json.
+
+## 2026-12-11: real host polar dependency
+
+The six calls to 4197B0 share the ECX two-float member convention.
+Implement the XY operation in natural C++ using double-argument
+cos/sin and one final float store per component; this avoids the
+premature float rounding of VC9's float overload. The native single
+FSINCOS is not reproduced (36-byte normal-COFF candidate, two math
+calls), so this owner is source-present only. Link the real member
+as a normal-COFF support source in the dispatcher and the host
+bullet-effect/circular-sampling contexts, preserving the observed
+ECX/RET8 call boundary. All three affected exact bullet/circular
+units and the exact vector-reset unit passed their cold replay.
+The cold dispatcher preserves 16,528 bytes, 4,009 instructions,
+466 calls, 135 entries and its per-case reader multiplicities.
+Evidence: .analysis/gpt-web-20261211-boss-leaf/polar-*.

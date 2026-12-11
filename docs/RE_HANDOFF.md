@@ -139,6 +139,9 @@ is not byte-exact credit.
   affected exact units passed (14 contexts). The merged tail remains.
 - The 4198C0 vector preset reset now has a standalone 27-byte exact
   linked proof in the real dispatcher context, with three DIR32 fields.
+- The 4197B0 host polar member now has a real natural C++ body,
+  linked as normal COFF to preserve ECX/RET8. All four affected exact
+  units pass; paired FSINCOS remains non-exact. Dispatcher metrics unchanged.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

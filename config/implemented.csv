@@ -100,6 +100,7 @@ BindAnimationFileScript
 ClearSecondaryHostActorsByGroup
 DestroySecondaryHostMesh
 ResetSecondaryHostVector
+SecondaryHostBulletPolarVector::SetPolar
 SetSecondaryHostSlot
 SwitchAnimationVmScript
 BindAnimationScript
