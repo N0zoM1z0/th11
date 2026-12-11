@@ -852,7 +852,10 @@ case 0x1b7:
     int index = Integer(self, 0);
     RecordOffset(self, index).x = Real(self, 1);
     RecordOffset(self, index).y = Real(self, 2);
-    RecordOffset(self, index).z = !(RecordOffset(self, index).x < -990.0) ? 1.0f : 0.0f;
+    if (RecordOffset(self, index).x < -990.0)
+        RecordOffset(self, index).z = 0.0f;
+    else
+        RecordOffset(self, index).z = 1.0f;
     break;
 }
 case 0x194:

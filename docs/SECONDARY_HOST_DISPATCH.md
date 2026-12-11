@@ -1800,3 +1800,17 @@ multiplicities unchanged. The full strict comparison rejects its
 extent. This context is diagnostic; no additional native call site
 is claimed. No existing exact context inputs changed. Evidence:
 .analysis/gpt-web-20261211-stage-progress-wide/cold-diagnostic.txt.
+
+## 2026-12-11: restore branch-local record-offset Z stores
+
+Case 1B7 uses a separate ordinary C++ assignment on each side of the
+ordered comparison. This eliminates the non-native stack float store/load
+and restores the two native conditional indexed Z stores. The native
+case interval is 121 bytes; the selected cold candidate also has 121
+bytes (previously 116), with residual register assignment differences.
+The full owner is 16,552 bytes, 4,018 instructions, 467 calls, frame
+0x310, with all reader multiplicities unchanged. Its complete strict
+comparison still rejects the extent. The original-instruction-base
+spawn experiment was rejected because it merged a native call.
+Evidence: .analysis/gpt-web-20261211-web-resume/cold-diagnostic.txt.
+The exact consumers of the modified switch include remain to be replayed.

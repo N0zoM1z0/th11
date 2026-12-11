@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,552 bytes, 4,019 instructions,
+- Current selected VC9 /GL cold owner: 16,552 bytes, 4,018 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -208,6 +208,10 @@ is not byte-exact credit.
   in the dispatcher link. Its complete 16-byte body and 158's EAX
   object/ECX progress argument staging now agree with native (26-byte
   case instead of 19). The input reader's swapped registers remain open.
+- Case 1B7 now uses separate conditional Z stores, removing the candidate
+  stack float round trip and recovering the native 121-byte case interval.
+  The full cold frontier retains 467 calls and every reader count; strict
+  extent still fails. Affected exact-consumer replay is pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
