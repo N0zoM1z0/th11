@@ -6,116 +6,30 @@ is not byte-exact credit.
 
 ## Open worktree: `ExecuteSecondaryActorInstruction` (`412E30`)
 
-- Sole active function: do not switch until its complete native owner is exact.
-- Source: `src/SecondaryActorInstructions.cpp` and
-  `src/SecondaryActorInstructionCases.inc`. Native extent is 16,556 bytes
-  (15,780 code and 776 dispatch-data bytes), 4,003 instructions and 467
-  calls. The adjacent manager adapter is a separate non-exact frontier
-  (see the current tracking ledger).
-- On 2026-12-11 a fresh selected
-  `execute-secondary-actor-instruction-frontier` build of cc74fed gave
-  16,540 bytes, 4,032 instructions and 467 calls; all three argument-reader
-  totals now agree (83 direct integer, 11 fallback integer, 107 float).
-  This supersedes the older 16,216-byte diagnostic in this handoff.
-- Case 163 now selects the actual integer read inside the difficulty switch,
-  instead of selecting an argument index first. VC9 merges the four reads
-  into one call with the native four immediate pushes. The complete case
-  interval is 59 bytes, down from 72, with the native instruction/operand
-  sequence apart from linked addresses. Full owner: 16,528 bytes, 4,030
-  instructions and 467 calls; the strict comparator rejects its extent.
-  See `SECONDARY_HOST_DISPATCH.md` for the focused evidence.
-- Case 191 now uses the same bullet-manager singleton as the existing
-  emission implementation. Link the real emission, player-aim, sound and
-  bullet-spawn producers in this dispatcher context. The emitter's record
-  arrives in ESI with no synthetic stack argument; all reader totals and
-  all 467 call sites remain present. The selected cold contribution is
-  16,528 bytes, 4,029 instructions. The complete-owner comparator still
-  rejects the size. The separate 191 deferred-address variant and explicit
-  1B4 read-arm variants were not retained because they changed the native
-  reader totals.
-- Case 111 now initializes one by-value animation ID from the two
-  factory expressions, keeping script/file reads ordered. VC9 emits two
-  separate factory calls followed by one shared ID dereference and copy.
-  Ordinary duplicate angle publication expressions let the compiler
-  place the common reader in 115, as native, with both 111 position
-  branches jumping backward to it. Case 115 is 66/66 bytes, case 111
-  is 229/233 bytes; all call counts are preserved. Full cold owner:
-  16,528 bytes, 4,025 instructions, 467 calls, frame 0x308 (native 0x310).
-- The dirty explicit __thiscall declaration was tested against the
-  ordinary member declaration; both selected cold owners had identical
-  SHA-256. Preserve the ordinary declaration rather than change a
-  widely included header for a no-op. The trial patch remains in .analysis.
-- The scoped replay of the preceding three commits passed 16 exact units
-  in 14 contexts (917 seconds). The worktree was clean on resume.
-- Separate the count variables from the speed-case scope. In 1A9/1AA
-  snapshot the rank once, compute the distinct lower-band comparisons
-  (-512/-600), and share the result and count-store tail. The selected
-  cold contribution has all native per-case reader counts: 7/4 in 1A9/1AA,
-  rather than 5/6; their intervals are 175/118 bytes versus native 165/118.
-  VC9 still places 1AA before 1A9 and materializes a Boolean instead of
-  reusing flags directly. Owner 16,512 bytes, 4,022 instructions, 467 calls.
-- Case 1B5 now uses the existing SecondaryHostBulletPolarVector::SetPolar
-  identity for the 4197B0 member, with ECX receiver and two stack floats.
-  The member remains declaration-only; no callee exactness is claimed.
-  Case 150 calls the actual positional sound function with the position
-  expression in its argument list. VC9 pushes that float before reading
-  the sound argument, matching the original 28-byte caller interval.
-  The selected cold contribution is 16,512 bytes, 4,021 instructions and
-  467 calls; all per-case argument-reader counts remain native.
-- Case 10E now adds the scene offset directly to the VM floating
-  return, instead of rounding it through an intermediate float local.
-  Both native FADDs immediately follow the reader calls. The selected
-  interval is 234/233 bytes (formerly 250), and the cold owner is
-  16,496 bytes, 4,017 instructions, all 467 calls and all reader counts.
-  The two fallback-reader exact units passed after the preceding commit;
-  the full set of other affected units is not yet replayed at this head.
-- Mirrored spawn 104/105 now takes the script name from the saved
-  payload, not from a second lookup of the live VM instruction. The
-  native script address is entry instruction +0x14. The selected cold
-  owner is 16,508 bytes, 4,022 instructions and 467 calls, including
-  all three actor creations and all per-case reader counts. The two
-  payload address modes and frame homes still differ. Adding the real
-  SecondaryEmitterReset caller to the link context did not recover ESI
-  hidden-result ownership and was not retained.
-- Advanced-packet cases 19D/1B0 and 1AD/1B2 now call the existing
-  ResetSecondaryHostEffectSnapshot at 410880, and 19F calls the existing
-  CopySecondaryHostVector at 4108A0. The selected context links their
-  real implementations and the existing laser factory. The reset
-  receiver is in ESI; vector copy uses ECX destination/EAX source, as
-  native. 1AD/1B2 resolves its output destination immediately after
-  reset, before consuming VM operands, matching native. This supersedes
-  the older late-destination workaround: VC9 currently merges its
-  factory tail with 19D/1B0, so only three of four physical factory
-  calls remain. Preserve the native evaluation order while resolving
-  that layout difference. Selected owner 16,392 bytes, 4,013
-  instructions, 466 calls; every per-case argument-reader count agrees.
-  The selected context's duplicate StageTimer producer was removed
-  because StageTween already supplies AdvanceStageTimer. No exact credit.
-- Control branches 1C2,151,152,157,158,159,19A,1B9 now use the existing
-  score popup, HUD effect, dialogue start/cleanup, spell finish, stage
-  progress and marker seek implementations. Both boundary-effect calls
-  and object clears also resolve real source producers. Native screen
-  effect argument order is retained by the pinned compiler. Include
-  the existing ItemUpdate, SecondaryPlayerController and menu-partner
-  callers to avoid constant specialization and recover all four physical
-  radius-clear pairs. Selected cold owner 16,372 bytes, 4,002
-  instructions, 466 calls; all per-case reader multiplicities agree.
-  The expanded context currently passes the dispatcher receiver on
-  the stack (native ECX), with frame 0x2F8 (native 0x310). These are
-  unresolved context/codegen regressions, not exact progress.
-  Five natural advanced-packet tail variants were rejected: they
-  produced three or five physical laser creation sites, not four.
-- The affected screen-effect factory initially shrank from its native
-  80-byte extent to 72 bytes because the newly bound dispatcher caller
-  was the only visible call with constant mode and priority. Include
-  the existing MenuPartnerSelection.cpp caller in the two shared
-  ScreenEffectInitialization exact-unit contexts. Both complete strict
-  cold comparisons now pass; the two fallback-reader units also pass.
-  No callee source or comparator changes were needed.
-- Next: correct the remaining case order, record-position operand/receiver
-  layout in 191, entry stack homes and private callee conventions.
-- Use only natural C/C++, the selected unit and affected exact contexts;
-  commits use `gpt-web: ...`. No exact credit until strict comparison passes.
+- Sole active function; do not switch until the complete native owner is exact.
+  Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
+- Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
+  instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
+- Current selected VC9 /GL cold owner: 16,368 bytes, 4,003 instructions,
+  466 calls, 135 entries, ECX receiver, frame 0x2F8. All physical argument-reader
+  counts agree (83 direct integer, 85 host integer, 11 fallback integer,
+  107 float, 12 host real, 13 fallback real). These counts are not exactness.
+- The real packet-reset/vector-copy, laser factory, stage-control and dialogue
+  implementations are linked. The 1AD/1B2 output destination is resolved
+  before operand reads as native. LTCG merges its laser-creation tail with
+  19D/1B0: three creation sites instead of four. Keep native evaluation order.
+- The unchanged manager adapter now resides in its own source file. In this
+  dispatcher context it is normal COFF, while the dispatcher remains /GL.
+  This restores ECX and a direct tail transfer at the entry boundary; the
+  original TU partition is still unproved. All existing contexts retain both
+  sources. The adapter remains a separate non-exact frontier.
+- The four directly related screen-effect and fallback-reader exact units
+  passed the scoped replay after the split. Other affected exact consumers
+  still need replay; no full-cohort replay.
+- Next: restore 1AD/1B2 factory-tail ownership, native stack homes, 191
+  coordinate calculation and remaining unresolved call identities/private
+  register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
+  and evidence. Strict comparator still rejects the full extent.
 
 ## Resume
 

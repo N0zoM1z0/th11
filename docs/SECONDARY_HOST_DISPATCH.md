@@ -1222,3 +1222,24 @@ units sharing the ScreenEffectInitialization context restores the full
 native argument interface. Both strict comparisons passed in one cold
 context (57 seconds), and the two fallback-reader comparisons passed
 separately. No comparison fields or callee bodies were changed.
+
+## 2026-12-11: preserve the state member entry ABI
+
+The expanded real-callee context had specialized the state member to a
+stack receiver and RET4; the actual manager adapter at 412E20 requires an
+ECX state receiver and a direct tail jump. A split-source diagnostic found
+that the existing adapter compiled as normal COFF preserves the state
+member's ordinary thiscall boundary. Compiling the split adapter with /GL,
+or adding the existing manager probe as normal COFF without splitting it,
+does not recover that boundary.
+
+Move the unchanged manager method to SecondaryActorManagerAdapter.cpp;
+keep both source owners in all dependent unit configurations, and use a
+normal-COFF adapter only in the selected dispatcher context. The dispatcher
+itself remains /GL. The selected cold result is 16,368 bytes, 4,003
+instructions, 466 calls and frame 0x2F8. Its receiver is now ECX and its
+adapter is an 11-byte tail jump. All per-case argument-reader multiplicities
+remain native. The adapter's original TU partition is unknown and its
+separate frontier is not promoted. Four affected screen-effect and
+fallback-reader exact units passed (127 seconds). Full dispatcher extent
+still differs. Diagnostic links: .analysis/gpt-web-20261211-receiver/.

@@ -46,11 +46,6 @@ __forceinline void FinishActorAnimationReplacement(SecondaryActorStateView *self
 }
 }
 
-int SecondaryActorManagerView::ExecuteInstruction()
-{
-    return state.ExecuteInstruction();
-}
-
 int __thiscall SecondaryActorStateView::ExecuteInstruction()
 {
     SecondaryActorStateView *self = this;
