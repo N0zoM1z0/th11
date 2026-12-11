@@ -24539,3 +24539,31 @@ linkages = [
   { offset = 41, type = "DIR32", symbol = "__real@bf800000", target = 0x00497F20 },
   { offset = 128, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
 ]
+
+[units.secondary-int-destination]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-int-destinations-context.cpp", "src/SecondaryHostArguments.cpp"]
+output_dir = "build/match-linked/SecondaryVmIntDestination"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "IntDestinationProbe@12"
+functions = ["SecondaryIntDestination"]
+symbol = "?SecondaryIntDestination@@YGPAHPAUSecondaryVm@@@Z"
+target_address = 0x0045D710
+size = 48
+linkages = []
+
+[units.secondary-host-integer-destination]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostArguments.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-int-destinations-context.cpp", "src/SecondaryScript.cpp"]
+output_dir = "build/match-linked/SecondaryHostIntDestination"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "IntDestinationProbe@12"
+functions = ["SecondaryHostIntegerDestination"]
+symbol = "?SecondaryHostIntegerDestination@@YGPAHPAUSecondaryActorStateView@@@Z"
+target_address = 0x00417D90
+size = 61
+linkages = []

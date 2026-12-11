@@ -2030,3 +2030,13 @@ The 194 field and 12A reference controls alter global allocation
 without sufficient improvement; the clear-loop control is identical.
 Evidence: .analysis/gpt-web-20261211-resume9/boss-trials.log,
 count-cold-diagnostic.txt, count-cold-metrics.txt and count-affected.log.
+
+### 2026-12-11: exact integer destination pair
+
+The const operand reference restores the last two ADD ModRM bytes
+in 417D90; the corresponding 48-byte VM owner 45D710 is also exact
+in a separate primary-TU cold context. No relocation fields or
+manual instruction substitution are needed. Both retain the mask,
+frame base and negative-reference virtual lookup. Fourteen existing
+scoped units pass; wider dispatcher contexts remain to be replayed.
+See .analysis/gpt-web-20261211-resume10/int-dest-cold.log.

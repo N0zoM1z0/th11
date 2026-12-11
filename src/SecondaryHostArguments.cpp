@@ -23,7 +23,7 @@ int *__stdcall SecondaryHostIntegerDestination(SecondaryActorStateView *self)
     SecondaryVm *vm = self->owner->current;
     if (vm->instruction->references & 1)
     {
-        int reference = reinterpret_cast<SecondaryValue *>(vm->instruction + 1)->integer;
+        const int &reference = reinterpret_cast<SecondaryValue *>(vm->instruction + 1)->integer;
         if (reference >= 0)
         {
             SecondaryStack *stack = &vm->stack;

@@ -328,6 +328,10 @@ is not byte-exact credit.
   join restored, 1A9 173 -> 168 (native165), 1AA118, readers7/4.
   Full cold metrics unchanged at16548/4019/467/frame310; adapter and
   both integer reader units pass. Remaining wide consumers pending.
+- Integer destination owners 45D710/417D90 are now independently
+  exact (48/61 bytes, zero fields). The actual const operand reference
+  restores both native ADD encodings. Fourteen existing scoped
+  consumers passed; wider contexts pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

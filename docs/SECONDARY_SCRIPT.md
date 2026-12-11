@@ -22,7 +22,7 @@ diagnostics below retain their recorded independent context.
 | ReadSecondaryFloatArgument | 45D550 | 175 | 184 /168 |
 | ReadSecondaryIntReference | 45D600 | 100 | Exact; one field |
 | ReadSecondaryFloatReference | 45D670 | 145 | Exact; three fields |
-| SecondaryIntDestination | 45D710 | 48 | 47 /37 |
+| SecondaryIntDestination | 45D710 | 48 | Exact; no fields |
 | SecondaryFloatDestination | 45D740 | 89 | Exact; two fields |
 | StartSecondaryThread | 45D7A0 | 147 | 154 /61 |
 | FindSecondaryThread | 45D840 | 36 | Exact; no fields |
@@ -299,3 +299,16 @@ units in four contexts pass, including 12 existing exact consumers.
 Other shared-source consumers still require cold replay.
 Evidence: .analysis/gpt-web-20261211-resume9/ref-cold.log and
 read-secondary-{int,float}-reference-strict.json.
+
+### Exact integer destination pair (2026-12-11)
+
+The VM and host integer destinations at 45D710/417D90 now use a
+const reference to the actual operand, plus the typed frame-relative
+address. This restores both native ADD operand encodings without
+changing the negative-reference virtual lookup or null-mask path.
+The complete 48/61-byte primary-TU cold proofs have no address fields
+and zero differences. Fourteen existing scoped exact consumers pass;
+other shared-source contexts remain pending. The dynamic two-input
+probe is not an original call site. Evidence:
+.analysis/gpt-web-20261211-resume10/int-dest-cold.log and
+secondary-{int,host-integer}-destination-strict.json.

@@ -179,11 +179,17 @@ __declspec(noinline) float __stdcall ReadSecondaryFloatArgument(SecondaryVm *sel
 }
 int *__stdcall SecondaryIntDestination(SecondaryVm *self)
 {
-    if (!(self->instruction->references & 1)) return 0;
-    int reference = Argument(self, 0)->integer;
-    if (reference >= 0)
-        return reinterpret_cast<int *>(self->stack.data + self->stack.frame + reference);
-    return self->owner->GlobalIntPointer(reference);
+    if (self->instruction->references & 1)
+    {
+        const int &reference = Argument(self, 0)->integer;
+        if (reference >= 0)
+        {
+            SecondaryStack *stack = &self->stack;
+            return reinterpret_cast<int *>(stack->data + (stack->frame + reference));
+        }
+        return self->owner->GlobalIntPointer(reference);
+    }
+    return 0;
 }
 float *__stdcall SecondaryFloatDestination(SecondaryVm *self, int index)
 {
