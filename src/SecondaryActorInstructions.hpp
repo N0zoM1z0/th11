@@ -3,7 +3,7 @@
 
 // Source building blocks for the complete 412E30 host. These declarations do
 // not claim that its instruction switch or original class/TU is reconstructed.
-extern CameraVector g_SecondaryHostVectorPreset;
+extern CameraVector g_AnimationExecutionZero;
 void __stdcall ResetSecondaryHostVectorTimer(StageVectorTween *self);
 void __stdcall RecomposeSecondaryHostMotion(SecondaryMotionView *self);
 void __stdcall ResetSecondaryHostVector(CameraVector *self);

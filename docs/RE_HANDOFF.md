@@ -73,6 +73,11 @@ is not byte-exact credit.
   The temporary renderer/matrix globals are removed; the perspective
   camera selector retains its distinct native identity. Selected cold
   extent, instruction count and reader multiplicities are unchanged.
+- Motion reset and vector tween control initialization share the
+  animation executor's mutable three-float vector at 4C326C. Remove
+  the duplicate dispatcher preset; all reader and owner metrics remain
+  unchanged. Real laser initialization context trials did not recover
+  the factory ABI or fourth creation call and were not retained.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

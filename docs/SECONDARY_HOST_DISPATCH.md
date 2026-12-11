@@ -1412,3 +1412,18 @@ global identities disappear from the selected link. Complete owner:
 16,400 bytes, 3,999 instructions, 466 calls; all per-case reader counts
 agree. Native private call conventions remain open. Evidence:
 .analysis/gpt-web-20261211-projection-globals/diagnostic.txt.
+
+## 2026-12-11: shared motion and animation vector
+
+Native 133 and 119/11B read the mutable three-float preset at 4C326C;
+the 4198C0 vector reset helper reads the same three words. The animation
+executor's ZeroControls has independently reviewed references to that
+storage. Use the existing g_AnimationExecutionZero symbol in both the
+dispatcher and its reset dependency, rather than inventing a second
+mutable vector. The selected link has one preset identity and retains
+16,400 bytes, 3,999 instructions, 466 calls and every native per-case
+reader multiplicity. The reset flags and stack homes still differ.
+Including both existing laser Initialize owners in the selected context
+did not change the factory's stack request ABI or recover its merged
+tail; that context trial was discarded. Evidence:
+.analysis/gpt-web-20261211-shared-vector/diagnostic.txt.

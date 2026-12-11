@@ -27,5 +27,5 @@ void __stdcall RecomposeSecondaryHostMotion(SecondaryMotionView *self)
 
 void __stdcall ResetSecondaryHostVector(CameraVector *self)
 {
-    *self = g_SecondaryHostVectorPreset;
+    *self = g_AnimationExecutionZero;
 }

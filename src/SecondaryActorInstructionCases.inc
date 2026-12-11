@@ -301,8 +301,8 @@ case 0x133:
     ResetSecondaryHostVector(&self->offset.position);
     self->offset.speed = 0.0f;
     self->local.speed = 0.0f;
-    memcpy(&self->offset.velocity, &g_SecondaryHostVectorPreset, sizeof(CameraVector));
-    memcpy(&self->local.velocity, &g_SecondaryHostVectorPreset, sizeof(CameraVector));
+    memcpy(&self->offset.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
+    memcpy(&self->local.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
     self->offset.flags &= ~1u;
     self->local.flags &= ~1u;
     self->offset.flags &= ~2u;
@@ -355,8 +355,8 @@ case 0x11b:
     float x = Real(self, 2);
     float y = Real(self, 3);
     tween->duration = Integer(self, 0);
-    memcpy(&tween->control1, &g_SecondaryHostVectorPreset, sizeof(CameraVector));
-    memcpy(&tween->control2, &g_SecondaryHostVectorPreset, sizeof(CameraVector));
+    memcpy(&tween->control1, &g_AnimationExecutionZero, sizeof(CameraVector));
+    memcpy(&tween->control2, &g_AnimationExecutionZero, sizeof(CameraVector));
     tween->mode = Integer(self, 1);
     tween->initial = motion->position;
     float targetY = Present(y) ? y : motion->position.y;
