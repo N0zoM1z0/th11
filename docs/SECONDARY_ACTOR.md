@@ -15,7 +15,7 @@ proof/gaps are recorded in [SECONDARY_ACTOR_STATE](SECONDARY_ACTOR_STATE.md).
 | --- | --- | ---: | --- |
 | SecondaryActorStateConstructor | 410440 | 126 | Exact;1 field |
 | SecondaryActorConstructor | 4111C0 | 699 | Source706/442 diagnostic differences |
-| CreateSecondaryHostActor | 4108F0 | 621 | Complete source629; EBX packet/RET4 restored; full bytes open |
+| CreateSecondaryHostActor | 4108F0 | 621 | Complete source621; actor-relative fields recovered; private ABI open |
 | SecondaryActorDestructor | 411480 | 384 | Source390/327; EH acceptance open |
 | SecondaryActorDeletingDestructor | 410420 | 31 | Generated30/20; aliases/ABI open |
 | DetachSecondaryActor | 410B60 | 82 | Source79/74 |
@@ -233,3 +233,17 @@ This is maintained complete source, **not an exact function**. Reproduction:
 `.analysis/probe-secondary-animation-script-switch-20261112.py` and
 `.analysis/probe-secondary-animation-switch-real-parent-20261112.py` with
 their logs. The previously exact VM lookup source was not changed.
+
+## 2026-12-11: native actor-relative creation fields
+
+Direct accesses through the allocated actor recover the native manager-relative
+position, timer, flag, effect and node displacements instead of holding a
+separate state-subobject base. Compute the new scene flag value before
+clearing the group field and then publish it. The selected cold candidate
+shrinks from 637 to 621 bytes (native 621). The stack request/RET8 remains
+different from the native EBX request/RET4, so the owner remains non-exact.
+The real bullet-to-actor callback is now present in the selected dispatcher
+link. A mapped-text-attested review identifies seven native call sites
+across four owners. The dispatcher retains 16,544 bytes, 4,017 instructions,
+467 calls and all reader multiplicities. All 19 affected exact units passed
+across 17 cold contexts. Evidence: .analysis/gpt-web-20261211-actor-creator/.

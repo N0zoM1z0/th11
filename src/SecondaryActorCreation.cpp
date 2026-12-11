@@ -16,17 +16,16 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
 {
     SecondaryMasterView *master = g_SecondaryMaster;
     SecondaryActorManagerView *actor = new SecondaryActorManagerView(script);
-    SecondaryActorStateView &state = actor->state;
-    state.local.position = arguments->position;
-    state.unknown14ec = arguments->value00c;
-    state.counter.value = arguments->value014;
-    state.counter.unknown004 = arguments->value014;
-    state.effect.id = arguments->value010;
-    state.flags = (state.flags & ~0x8000u) |
+    actor->state.local.position = arguments->position;
+    actor->state.unknown14ec = arguments->value00c;
+    actor->state.counter.value = arguments->value014;
+    actor->state.counter.unknown004 = arguments->value014;
+    actor->state.effect.id = arguments->value010;
+    actor->state.flags = (actor->state.flags & ~0x8000u) |
         ((static_cast<unsigned int>(arguments->mirrored) << 15) & 0x8000u);
     actor->main.difficulty = static_cast<unsigned char>(1u << g_SecondaryActorDifficulty);
-    *reinterpret_cast<SecondaryHostSpawnParameters *>(state.unknown124) = arguments->parameters;
-    StageTimerView &timer = state.timer1558;
+    *reinterpret_cast<SecondaryHostSpawnParameters *>(actor->state.unknown124) = arguments->parameters;
+    StageTimerView &timer = actor->state.timer1558;
     if (!(timer.flags & 1))
     {
         timer.fraction = 0.0f;
@@ -38,21 +37,22 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
     timer.current = 2;
     timer.fraction = 2.0f;
     timer.previous = 1;
-    state.unknown11c = 0;
-    state.flags = (state.flags & ~0x400000u) | ((arguments->flags << 22) & 0x400000u);
-    if (arguments->value014 >= 1000) state.flags |= 0x4000000;
-    UpdateSecondaryActorState(&state);
-    if (state.flags & 0x80000)
+    unsigned int flags = (actor->state.flags & ~0x400000u) | ((arguments->flags << 22) & 0x400000u);
+    actor->state.unknown11c = 0;
+    actor->state.flags = flags;
+    if (arguments->value014 >= 1000) actor->state.flags |= 0x4000000;
+    UpdateSecondaryActorState(&actor->state);
+    if (actor->state.flags & 0x80000)
     {
-        int id = state.effect.id;
+        int id = actor->state.effect.id;
         if (id == 1) id = 10;
         else if (id == 4) id = 11;
-        state.effect.id = id;
+        actor->state.effect.id = id;
     }
-    int *render = reinterpret_cast<int *>(state.unknown1544);
+    int *render = reinterpret_cast<int *>(actor->state.unknown1544);
     render[0] = (master->unknown074 & 1) + 2;
     render[1] = 0x51;
-    SecondaryHostAnimationSelection &selection = SecondaryHostInstructions::Selection(&state);
+    SecondaryHostAnimationSelection &selection = SecondaryHostInstructions::Selection(&actor->state);
     if (selection.savedFile == 1)
     {
         switch (selection.savedScript)
@@ -76,7 +76,7 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
         }
     }
     render[2] = 0;
-    SecondaryActorNode *node = &state.node;
+    SecondaryActorNode *node = &actor->state.node;
     if (!master->first)
     {
         master->count = SecondaryHostInstructions::AddInteger(master->count, 1);

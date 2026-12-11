@@ -167,6 +167,10 @@ is not byte-exact credit.
   perspective-camera call. The EDI camera argument and viewport sequence
   are recovered; constant index specialization still leaves a 57-byte
   candidate versus 62 native. All 19 affected exact units passed.
+- Actor creation 4108F0 now uses the whole actor base and native field
+  displacements; its cold contribution is 621 bytes (native 621, formerly
+  637). The real bullet-to-actor caller is included. The stack request/RET8
+  and residual scheduling still differ. All 19 affected exact units passed.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
