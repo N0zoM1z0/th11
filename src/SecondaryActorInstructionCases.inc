@@ -772,20 +772,18 @@ case 0x164:
 case 0x190:
 {
     int index = Integer(self, 0);
-    SecondaryHostRecord *item = Record(self, index);
-    memset(item, 0, sizeof(*item));
-    item->angle = 0.0f;
-    item->count1 = 1;
-    item->count0 = 1;
-    item->speed = 2.0f;
-    item->value204 = 7;
-    item->value208 = 0x18;
-    item->flags = 0x83;
-    RecordLocal(self, index).x = 0.0f;
-    RecordLocal(self, index).y = 0.0f;
-    RecordOffset(self, index).x = 0.0f;
-    RecordOffset(self, index).y = 0.0f;
-    RecordOffset(self, index).z = 0.0f;
+    memset(&self->records[index].parameters, 0, sizeof(SecondaryHostRecord));
+    self->records[index].parameters.angle = 0.0f;
+    self->records[index].parameters.count0 = self->records[index].parameters.count1 = 1;
+    self->records[index].parameters.speed = 2.0f;
+    self->records[index].parameters.value204 = 7;
+    self->records[index].parameters.value208 = 0x18;
+    self->records[index].parameters.flags = 0x83;
+    self->recordLocal[index].x = 0.0f;
+    self->recordLocal[index].y = 0.0f;
+    self->recordOffset[index].x = 0.0f;
+    self->recordOffset[index].y = 0.0f;
+    self->recordOffset[index].z = 0.0f;
     break;
 }
 case 0x19b:

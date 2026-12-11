@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,512 bytes, 4,006 instructions,
+- Current selected VC9 /GL cold owner: 16,528 bytes, 4,007 instructions,
   466 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -117,6 +117,13 @@ is not byte-exact credit.
   differ. Selected frame remains 0x310, with all reader sites intact.
   State constructor, reference, motion and fallback-reader exact
   consumers passed the six-unit scoped replay.
+- The 190 record reset uses the actual indexed parameter and coordinate
+  members rather than a pre-offset record pointer. The native
+  state-relative field offsets and count1-before-count0 publication
+  are recovered. Its interval is 161 bytes/33 instructions (native
+  159/32); the register staging still differs. The nearby 133 interval
+  is now 201 bytes, but not a byte match. Selected frame 0x310 and
+  all reader counts remain native.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

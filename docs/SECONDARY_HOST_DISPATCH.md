@@ -1569,3 +1569,23 @@ advance and both fallback readers. Earlier direct-index count-band
 variants failed to improve the physical call ownership and were
 discarded. Full owner still fails the strict extent comparison.
 Evidence: .analysis/gpt-web-20261211-motion-native-bits/.
+
+## 2026-12-11: direct record reset publication
+
+Native 190 retains the state-plus-record-stride base for the initial
+memset address and all subsequent parameter writes. The previous
+pre-offset record pointer moved 0x374 into that base and reversed the
+two count writes. Use direct indexed members of the now-typed record
+array, with the count pair initialized by ordinary chained assignment.
+The compiler recovers the state-relative offsets 384,56E,56C,38C,
+578,57C,574 and publishes count1 before count0. Preserve the separate
+local x/y and offset x/y/z stores; local z is not cleared by native.
+The selected interval is 161 bytes/33 instructions rather than 153,
+versus native159/32. Initial address staging and x87 scheduling still
+differ. The coordinate-reference and aggregate variants either
+reordered count0 far later or introduced extra stores and were rejected.
+The full owner is 16,528 bytes, 4,007 instructions, 466 calls, native
+frame 0x310, and all per-case reader multiplicities intact. The 133
+interval also becomes 201 bytes; neither interval is claimed exact.
+The strict whole-owner comparator rejects the extent. Evidence:
+.analysis/gpt-web-20261211-record-reset-refine/selected.txt.
