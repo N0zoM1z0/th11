@@ -119,7 +119,7 @@ __forceinline int DifficultyArgument(int first)
 __forceinline int InterpolatedInteger(int lower, int upper)
 {
     int product = static_cast<int>((static_cast<unsigned int>(upper) - lower) *
-        (static_cast<unsigned int>(g_SecondaryHostSelectionValue) + 1024u));
+        (static_cast<unsigned int>(g_SecondaryControllerGauge) + 1024u));
     return AddInteger(product / 2048, lower);
 }
 }

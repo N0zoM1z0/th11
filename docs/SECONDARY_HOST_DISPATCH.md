@@ -1363,3 +1363,18 @@ bytes, now 3,998 instructions, 466 calls; all native per-case reader
 counts agree. The advanced packet tail is still merged. Private
 evidence: .analysis/gpt-web-20261211-mesh-cleanup/diagnostic.txt and
 .analysis/gpt-web-20261211-mesh-cleanup-decompile.txt.
+
+## 2026-12-11: shared controller gauge
+
+The dispatcher's rank thresholds and interpolations read native 4A5744,
+the same signed global used by the player controller and item gauge.
+Existing exact-unit field bindings independently identify
+g_SecondaryControllerGauge at this address. Use that existing identity
+instead of g_SecondaryHostSelectionValue so game-side writes and script
+reads refer to the same storage. The selected cold context has a single
+gauge symbol, preserves all physical argument-reader counts, and retains
+16,384 bytes / 3,998 instructions / 466 calls. The two interpolation
+expressions still share a loaded rank in the candidate while native
+loads it twice. No complete-byte claim. Six natural packet-tail
+lifetime variants were also rejected because none restored the fourth
+creation site. Evidence: .analysis/gpt-web-20261211-gauge/diagnostic.txt.

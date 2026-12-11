@@ -902,7 +902,7 @@ secondary_host_speed_one:
     goto secondary_host_speed_tail;
 case 0x1a6:
     speedIndex = Integer(self, 0);
-    speedSelection = g_SecondaryHostSelectionValue;
+    speedSelection = g_SecondaryControllerGauge;
     if (speedSelection >= 512)
     {
         record = Record(self, speedIndex);
@@ -923,7 +923,7 @@ secondary_host_speed_tail:
     break;
 case 0x1a7:
     speedIndex = ReadSecondaryHostInteger(self, 0);
-    speedSelection = g_SecondaryHostSelectionValue;
+    speedSelection = g_SecondaryControllerGauge;
     if (speedSelection >= 600)
     {
         record = Record(self, speedIndex);
@@ -962,9 +962,9 @@ case 0x1a8:
     float upper1 = Real(self, 4);
     SecondaryHostRecord *item = Record(self, index);
     item->speed = static_cast<float>((static_cast<double>(upper0) - lower0) *
-        (static_cast<double>(g_SecondaryHostSelectionValue) + 1024.0) * (1.0 / 2048.0) + lower0);
+        (static_cast<double>(g_SecondaryControllerGauge) + 1024.0) * (1.0 / 2048.0) + lower0);
     item->speed2 = static_cast<float>((static_cast<double>(upper1) - lower1) *
-        (static_cast<double>(g_SecondaryHostSelectionValue) + 1024.0) * (1.0 / 2048.0) + lower1);
+        (static_cast<double>(g_SecondaryControllerGauge) + 1024.0) * (1.0 / 2048.0) + lower1);
     break;
 }
 }
@@ -974,7 +974,7 @@ int rank, countValue, countNext;
 bool lowerBand;
 case 0x1aa:
     countRecord = Record(self, ReadSecondaryHostInteger(self, 0));
-    rank = g_SecondaryHostSelectionValue;
+    rank = g_SecondaryControllerGauge;
     if (rank >= 600)
     {
         countValue = ReadSecondaryHostInteger(self, 9);
@@ -998,7 +998,7 @@ case 0x1aa:
     goto secondary_host_store_count;
 case 0x1a9:
     countRecord = Record(self, ReadSecondaryHostInteger(self, 0));
-    rank = g_SecondaryHostSelectionValue;
+    rank = g_SecondaryControllerGauge;
     if (rank >= 512)
     {
         countRecord->count0 = static_cast<short>(ReadSecondaryHostInteger(self, 5));
@@ -1357,12 +1357,12 @@ case 0x158:
         SetProgress(ReadSecondaryHostInteger(self, 0));
     break;
 case 0x15d:
-    if (g_SecondaryHostSelectionValue >= 512)
+    if (g_SecondaryControllerGauge >= 512)
     {
         float *destination = SecondaryHostFloatDestination(self);
         *destination = ReadSecondaryHostReal(self, 2);
     }
-    else if (g_SecondaryHostSelectionValue >= -512)
+    else if (g_SecondaryControllerGauge >= -512)
     {
         float *destination = SecondaryHostFloatDestination(self);
         *destination = ReadSecondaryHostReal(self, 0);
@@ -1374,22 +1374,22 @@ case 0x15d:
     }
     break;
 case 0x15e:
-    if (g_SecondaryHostSelectionValue >= 600)
+    if (g_SecondaryControllerGauge >= 600)
     {
         float *destination = SecondaryHostFloatDestination(self);
         *destination = ReadSecondaryHostReal(self, 4);
     }
-    else if (g_SecondaryHostSelectionValue >= 200)
+    else if (g_SecondaryControllerGauge >= 200)
     {
         float *destination = SecondaryHostFloatDestination(self);
         *destination = ReadSecondaryHostReal(self, 3);
     }
-    else if (g_SecondaryHostSelectionValue >= -200)
+    else if (g_SecondaryControllerGauge >= -200)
     {
         float *destination = SecondaryHostFloatDestination(self);
         *destination = ReadSecondaryHostReal(self, 2);
     }
-    else if (g_SecondaryHostSelectionValue >= -400)
+    else if (g_SecondaryControllerGauge >= -400)
     {
         float *destination = SecondaryHostFloatDestination(self);
         *destination = ReadSecondaryHostReal(self, 1);
@@ -1405,18 +1405,18 @@ case 0x15f:
     float lower = ReadSecondaryHostReal(self, 1);
     float upper = ReadSecondaryHostReal(self, 2);
     float result = static_cast<float>((static_cast<double>(upper) - lower) *
-        (static_cast<double>(g_SecondaryHostSelectionValue) + 1024.0) * (1.0 / 2048.0) + lower);
+        (static_cast<double>(g_SecondaryControllerGauge) + 1024.0) * (1.0 / 2048.0) + lower);
     float *destination = SecondaryHostFloatDestination(self);
     *destination = result;
     break;
 }
 case 0x160:
-    if (g_SecondaryHostSelectionValue >= 512)
+    if (g_SecondaryControllerGauge >= 512)
     {
         int *destination = SecondaryHostIntegerDestination(self);
         *destination = ReadSecondaryHostInteger(self, 2);
     }
-    else if (g_SecondaryHostSelectionValue >= -512)
+    else if (g_SecondaryControllerGauge >= -512)
     {
         int *destination = SecondaryHostIntegerDestination(self);
         *destination = ReadSecondaryHostInteger(self, 0);
@@ -1428,22 +1428,22 @@ case 0x160:
     }
     break;
 case 0x161:
-    if (g_SecondaryHostSelectionValue >= 600)
+    if (g_SecondaryControllerGauge >= 600)
     {
         int *destination = SecondaryHostIntegerDestination(self);
         *destination = ReadSecondaryHostInteger(self, 4);
     }
-    else if (g_SecondaryHostSelectionValue >= 200)
+    else if (g_SecondaryControllerGauge >= 200)
     {
         int *destination = SecondaryHostIntegerDestination(self);
         *destination = ReadSecondaryHostInteger(self, 3);
     }
-    else if (g_SecondaryHostSelectionValue >= -200)
+    else if (g_SecondaryControllerGauge >= -200)
     {
         int *destination = SecondaryHostIntegerDestination(self);
         *destination = ReadSecondaryHostInteger(self, 2);
     }
-    else if (g_SecondaryHostSelectionValue >= -400)
+    else if (g_SecondaryControllerGauge >= -400)
     {
         int *destination = SecondaryHostIntegerDestination(self);
         *destination = ReadSecondaryHostInteger(self, 1);
@@ -1459,7 +1459,7 @@ case 0x162:
     int lower = ReadSecondaryHostInteger(self, 1);
     int upper = ReadSecondaryHostInteger(self, 2);
     int product = static_cast<int>((static_cast<unsigned int>(upper) - lower) *
-        (static_cast<unsigned int>(g_SecondaryHostSelectionValue) + 1024u));
+        (static_cast<unsigned int>(g_SecondaryControllerGauge) + 1024u));
     int result = AddInteger(product / 2048, lower);
     int *destination = SecondaryHostIntegerDestination(self);
     *destination = result;

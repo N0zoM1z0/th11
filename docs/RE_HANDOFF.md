@@ -57,6 +57,10 @@ is not byte-exact credit.
   argument. Five packet-position/publication variants were rejected:
   they did not restore the native advanced creation tail. Keep the
   real 410880 initialization boundary rather than inline its constructor.
+- All dispatcher selection bands and interpolation cases now read
+  g_SecondaryControllerGauge, the existing signed global at 4A5744.
+  This removes a duplicate global alias; the selected cold function
+  retains its extent, instruction count and all reader sites.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

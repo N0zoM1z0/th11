@@ -22,7 +22,6 @@ struct SecondaryHostSelectionState
     int selection, unknown054, value058;
 };
 extern SecondaryHostSelectionState g_SecondaryHostSelectionState;
-extern int g_SecondaryHostSelectionValue;
 
 int __stdcall ReadSecondaryHostInteger(SecondaryActorStateView *self, int index);
 float __stdcall ReadSecondaryHostReal(SecondaryActorStateView *self, int index);
