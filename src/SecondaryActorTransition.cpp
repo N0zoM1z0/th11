@@ -15,20 +15,19 @@ const char *__fastcall SelectSecondaryActorTransition(SecondaryActorManagerView 
     state.counter.unknown008 = life;
     state.counter.baseline = 0;
     // Locate the first eligible slot, then resolve it again by its index.
-    unsigned int lifeSlot;
+    unsigned int lifeSlot = 0;
     SecondaryActorSlot *scan = state.slots;
-    for (lifeSlot = 0; lifeSlot < 8; ++lifeSlot, ++scan)
+    for (; lifeSlot < 8; ++lifeSlot, ++scan)
         if (scan->lifeThreshold >= 0) goto life_found;
     goto frame_scan;
 life_found:
     {
-        SecondaryActorSlot &slot = self->state.slots[lifeSlot];
-        state.counter.unknown008 = static_cast<int>(static_cast<unsigned int>(life) - slot.lifeThreshold);
-        state.counter.baseline = slot.lifeThreshold;
-        if (life <= slot.lifeThreshold)
+        state.counter.unknown008 = static_cast<int>(static_cast<unsigned int>(life) - self->state.slots[lifeSlot].lifeThreshold);
+        state.counter.baseline = self->state.slots[lifeSlot].lifeThreshold;
+        if (life <= self->state.slots[lifeSlot].lifeThreshold)
         {
-            state.counter.value = slot.lifeThreshold;
-            slot.lifeThreshold = -1;
+            state.counter.value = self->state.slots[lifeSlot].lifeThreshold;
+            self->state.slots[lifeSlot].lifeThreshold = -1;
             state.frame.SetFrame(-1);
             state.flags &= ~0x100000u;
             return self->state.slots[lifeSlot].lifeScript;
@@ -36,9 +35,9 @@ life_found:
     }
 frame_scan:
     // The timed scan walks the frame-limit word of each physical slot.
-    unsigned int frameSlot;
+    unsigned int frameSlot = 0;
     unsigned char *frameField = reinterpret_cast<unsigned char *>(&state.slots) + offsetof(SecondaryActorSlot, frameLimit);
-    for (frameSlot = 0; frameSlot < 8; ++frameSlot, frameField += sizeof(SecondaryActorSlot))
+    for (; frameSlot < 8; ++frameSlot, frameField += sizeof(SecondaryActorSlot))
     {
         SecondaryActorSlot *entry = reinterpret_cast<SecondaryActorSlot *>(
             frameField - offsetof(SecondaryActorSlot, frameLimit));

@@ -350,6 +350,10 @@ is not byte-exact credit.
   mnemonics align; one extra index save remains. Whole dispatcher
   remains16548/4021/467 with all reader counts. Twenty selected
   existing exact units pass; other shared consumers pending.
+- Actor transition417B40 is now exact:561 bytes/150 instructions,
+  eight reviewed global fields. Direct indexed life accesses and
+  separate index initialization close the remaining scan/receiver
+  differences. Copy/snapshot consumers pass; four others pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

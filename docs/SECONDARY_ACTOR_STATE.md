@@ -309,3 +309,15 @@ and full field replay are still open. The copy/snapshot exact consumers
 pass; four other contexts remain pending. Evidence:
 .analysis/gpt-web-20261211-resume11/transition-{safe,final-trials}.log,
 transition-cold-disasm.txt and transition-affected.log.
+
+### Exact actor life/time transition (2026-12-11)
+
+Direct indexed life-threshold accesses preserve the life index in EAX
+and selected slot in EDX, as in the native 417B40 owner. Initializing
+each scan index before forming the scan pointer recovers both original
+loop-entry instruction sequences. The complete 561-byte / 150-instruction
+cold primary owner now matches with all eight independently reviewed
+DIR32 fields. The two copy/snapshot exact consumers also pass; the four
+other affected consumers remain pending. Evidence:
+.analysis/gpt-web-20261211-resume12/transition-strict.json,
+transition-cold.log, transition-affected.log and transition-init.log.
