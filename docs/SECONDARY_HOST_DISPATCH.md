@@ -1819,3 +1819,20 @@ The wide context replay hit a tool timeout. Five consumers remain unchecked:
 copy-secondary-host-vector, reset-secondary-host-effect-snapshot,
 load-secondary-debug-script, apply-menu-joystick-bindings and
 clear-scene-projectiles. See .analysis/gpt-web-20261211-web-resume/dispatcher-affected-*.log.
+
+## 2026-12-11: retained transition slot accessors
+
+The explicit Ghidra span 417AD0..417B3A contains three complete owners,
+with independent PE decoding and no external interior references. Only
+417AD0 has a known call (dispatcher 415A3E). The retained 417AF0 sets
+the life threshold, then conditionally initializes the time limit and
+two independent script pointers. 417B30 writes the selected frame
+script. Both use the existing manager-relative slot layout.
+
+A variable-input diagnostic caller reproduces the entire 30-byte setup
+helper and the 56-byte life-slot helper in two cold primary-TU contexts.
+The 11-byte frame-script helper retains the two ModRM/SIB differences
+from its swapped manager/script registers. Five call-order and signature
+controls did not close that gap. No additional original call is claimed.
+Evidence: .analysis/gpt-web-20261211-next/slot-span.txt, slot-refs.txt,
+slot-cold.log and the three strict JSON reports.

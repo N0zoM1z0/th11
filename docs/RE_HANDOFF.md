@@ -224,6 +224,11 @@ is not byte-exact credit.
   12 fields). Explicit sample-Y then world-Y access reproduces the
   original x87 ordering. The 348-byte damage sampler also passed the
   two-unit scoped cold replay in the same family.
+- The generic setup helper 417AD0 and retained life-slot helper 417AF0
+  now have complete strict 30/56-byte exact proofs, using variable-input
+  diagnostic callers. The adjacent 417B30 is source-present, 11 bytes
+  with two register-encoding differences. The selected dispatcher ABI
+  still needs the generic setter boundary.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

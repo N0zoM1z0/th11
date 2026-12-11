@@ -314,6 +314,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004174B0,unknown,SecondaryGlobals,indeterminate,unknown,secondary-globals-scope-20261202f
 0x004179B0,unknown,SecondaryGlobals,indeterminate,unknown,secondary-global-destinations-scope-20261202f
 0x00417AD0,unknown,SecondaryActor,indeterminate,unknown,secondary-host-slot-2026-12-11
+0x00417AF0,unknown,SecondaryActor,indeterminate,unknown,secondary-host-slot-origin-2026-12-11
+0x00417B30,unknown,SecondaryActor,indeterminate,unknown,secondary-host-slot-origin-2026-12-11
 0x00417B40,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
 0x00417D80,unknown,SecondaryHostDispatch,indeterminate,unknown,secondary-host-arguments-origin-2026-11-05
 0x00417D90,unknown,SecondaryHostDispatch,indeterminate,unknown,secondary-host-arguments-origin-2026-11-05

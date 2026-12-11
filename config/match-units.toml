@@ -24144,3 +24144,46 @@ linkages = [
   { offset = 71, type = "REL32", symbol = "_floor", target = 0x00486590 },
   { offset = 88, type = "DIR32", symbol = "__real@4059000000000000", target = 0x00497E50 },
 ]
+
+[units.secondary-host-slot-setup]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorSlotSetup.cpp"
+inputs = ["src/SecondaryActorInstructionControl.hpp"]
+support_sources = ["src/SecondaryActorSlotAccess.cpp", "probes/secondary-actor-slot-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorSlotSetup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorSlotProbe@24"
+functions = ["SetSecondaryHostSlot"]
+symbol = "?SetSecondaryHostSlot@@YGXPAUSecondaryActorManagerView@@HPBDH@Z"
+target_address = 0x00417AD0
+size = 30
+linkages = []
+
+[units.secondary-host-life-slot]
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorSlotAccess.cpp"
+inputs = ["src/SecondaryActorSlotAccess.hpp"]
+support_sources = ["src/SecondaryActorSlotSetup.cpp", "probes/secondary-actor-slot-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorSlotAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorSlotProbe@24"
+functions = ["SetSecondaryHostLifeSlot"]
+symbol = "?SetSecondaryHostLifeSlot@@YGXPAUSecondaryActorManagerView@@HHHPBD1@Z"
+target_address = 0x00417AF0
+size = 56
+linkages = []
+
+[units.secondary-host-frame-script]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorSlotAccess.cpp"
+inputs = ["src/SecondaryActorSlotAccess.hpp"]
+support_sources = ["src/SecondaryActorSlotSetup.cpp", "probes/secondary-actor-slot-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorSlotAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorSlotProbe@24"
+functions = ["SetSecondaryHostFrameScript"]
+symbol = "?SetSecondaryHostFrameScript@@YGXPAUSecondaryActorManagerView@@HPBD@Z"
+target_address = 0x00417B30
+size = 11
+linkages = []

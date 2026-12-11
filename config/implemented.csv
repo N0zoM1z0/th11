@@ -1331,3 +1331,5 @@ SetSecondaryVectorX
 GetSecondaryVectorX
 CopySecondaryMotionVelocity
 ResetSecondaryMotion
+SetSecondaryHostLifeSlot
+SetSecondaryHostFrameScript

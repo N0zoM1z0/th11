@@ -1332,3 +1332,5 @@ SetSecondaryVectorX,0x00419AC0,function
 GetSecondaryVectorX,0x00419AD0,function
 CopySecondaryMotionVelocity,0x00419AE0,function
 ResetSecondaryMotion,0x00419B00,function
+SetSecondaryHostLifeSlot,0x00417AF0,function
+SetSecondaryHostFrameScript,0x00417B30,function
