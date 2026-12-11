@@ -158,6 +158,9 @@ is not byte-exact credit.
   exact proof in the actual dispatcher context. The former smaller
   bullet-update context emitted 132 bytes. All four real fields replay
   with zero differences; the individual spawn owner remains open.
+- Slot setter 417AD0 now uses direct manager-relative indexed field
+  stores at 25D4/25D8/25DC. The 34-byte candidate retains the stack
+  manager instead of EDX; record emission and vector reset replay pass.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

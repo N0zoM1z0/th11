@@ -1707,3 +1707,25 @@ instead of the native four. Retain the single factory per opcode
 family rather than duplicating side-effectful calls. All 17 affected
 exact units passed scoped cold replay across 15 contexts. Evidence:
 .analysis/gpt-web-20261211-dispatch-resume/.
+
+## 2026-12-11: native slot setter indexing
+
+417AD0 shifts the slot index by four and adds the manager base before
+writing frameLimit and both script pointers at manager-relative
+25D4/25D8/25DC. The direct indexed C++ member expressions restore
+these three displacements and the index/base sequence. The older
+pre-offset slot reference folded the displacement into the index.
+The selected 34-byte owner still fetches the manager from the stack
+and returns with RET8, rather than native EDX/RET4. Changing parameter
+order or converting the setter to a member did not resolve that ABI.
+The complete dispatcher retains 16,528 bytes, 4,007 instructions,
+466 calls and all native reader multiplicities; its strict extent
+comparison still fails. The two affected exact contexts (record
+emission and vector reset) passed their scoped cold replay.
+Evidence: .analysis/gpt-web-20261211-dependency-resume/.
+
+The related integer-read experiment reduced the 146-byte owner to
+two masked byte differences, but changed the exact 83-byte generic
+pop contribution; it was discarded. Three real-wide /GL adapter
+contexts still emit the 13-byte non-tail form. No new exact claim
+is made for either trial.
