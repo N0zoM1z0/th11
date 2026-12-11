@@ -23947,17 +23947,3 @@ symbol = "?DisableSecondaryPolarMotion@@YGXPAUSecondaryMotionView@@@Z"
 target_address = 0x004198B0
 size = 5
 linkages = []
-
-[units.secondary-motion-set-vector-components]
-artifact_kind = "linked-pe"
-source = "src/SecondaryMotionAccess.cpp"
-inputs = ["src/SecondaryMotionAccess.hpp"]
-support_sources = ["probes/secondary-motion-access-context.cpp", "src/AngleMath.cpp"]
-output_dir = "build/match-linked/SecondaryMotionAccess"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryMotionAccessProbe@20"
-functions = ["SetSecondaryVectorComponents"]
-symbol = "?SetSecondaryVectorComponents@@YGXPAUSecondaryVector2@@MM@Z"
-target_address = 0x00419880
-size = 16
-linkages = []

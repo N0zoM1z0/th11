@@ -352,21 +352,3 @@ in the tilt setter, pass strict cold comparison. The unused standalone
 copies do not establish original C++ class or TU ownership. No new caller
 is claimed to exist in the original binary. Evidence:
 .analysis/gpt-web-20261211-motion-accessors/.
-
-## 2026-12-11: exact motion accessors in the unreferenced code island
-
-Read-only Ghidra explicit-span review and independent PE decoding establish
-fourteen complete owners from 4197D0 through 4198B4, totaling 109 code bytes
-(excluding all intervening CC bytes). No incoming references were observed.
-The recovered C++ reads tilt, ellipse ratio, radius, radial velocity and speed;
-sets/clears the polar and ellipse mode bits; stores individual velocity and
-ellipse fields, normalizes tilt, and writes the two components of a vector.
-The existing SecondaryMotionView and SecondaryVector2 types supply the observed
-physical field offsets. The original member classes, TU partition and origin
-remain indeterminate. A dynamic diagnostic caller is used only to keep these
-otherwise unreferenced owners live; it does not claim a native call site. Pinned
-VC9 /GL naturally assigns the observed private EAX receiver to the direct
-accessors and retains the two stack inputs for the normalized tilt setter.
-All fourteen complete primary-TU PDB contributions, including the single
-NormalizeAngle REL32 in 419810, pass strict cold replay with zero differences.
-Evidence: .analysis/gpt-web-20261211-motion-accessors/span.txt and cold-replay.log.
