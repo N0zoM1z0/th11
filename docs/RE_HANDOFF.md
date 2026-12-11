@@ -387,6 +387,12 @@ is not byte-exact credit.
   restores native stack writes. Drop RET12 recovered in this context,
   EAX/ECX remain exchanged. Copy/snapshot pass; four other affected
   wide consumers pending. No exact credit.
+- HUD best-time decoder41A250 now has complete151-byte extent and
+  all eight native IDIVs, captured spell reload, native output ABI.
+  Strict one-field replay leaves13 byte differences confined to
+  EDI/ESI restore ordering in invalid path. Rectangle/flush exact
+  consumers passed after updating stale a8cbdaf symbols; other
+  old flush bindings remain pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

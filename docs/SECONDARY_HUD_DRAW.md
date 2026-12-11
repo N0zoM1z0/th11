@@ -160,3 +160,21 @@ behavior, null/failure, caller or multiframe suite is used.
 The canonical exact dependency is the499-byte rectangle family. The larger
 HUD score renderer remains non-exact; its public recipe retains the full caller
 context.
+
+### 2026-12-11: best-time quotient/remainder reconstruction
+
+The 41A250 decoder now computes the actual signed quotient/remainder
+pairs, capturing the spell owner and reloading its encoded word only
+on the valid path. In the real HUD draw caller context the whole
+151-byte owner recovers all eight IDIVs, the EBX hundredths output
+and stack seconds output. Strict replay binds its one global field;
+only 13 byte positions differ, all in the invalid-result block where
+VC9 restores EDI/ESI after rather than before the two stores. The
+canonical frontier is decode-secondary-hud-best-time. The unchanged
+rectangle owner's initial replay failed on a stale FlushRenderBatch
+symbol left by a8cbdaf (also present in the unmodified baseline).
+Update the two directly relevant manifest bindings to the actual
+C++ symbol; both rectangle and flush pass complete cold proofs.
+Other old flush bindings and wider shared-source consumers remain
+pending. Evidence: .analysis/gpt-web-20261211-resume16/hud-strict.json,
+hud-wide.log, hud-fail.log and hud-render-binding-cold.log.

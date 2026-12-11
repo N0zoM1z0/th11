@@ -869,7 +869,7 @@ output_dir = "build/match-linked/RenderBatch"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "RenderCameraProbe@12"
 functions = ["FlushRenderBatch"]
-symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z"
+symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z"
 target_address = 0x0044fd10
 size = 143
 linkages = [
@@ -5472,7 +5472,7 @@ target_address = 0x447f70
 size = 499
 linkages = [
   { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268, addend = 0x0 },
-  { offset = 11, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 11, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
   { offset = 162, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 241, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 262, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
@@ -24641,3 +24641,21 @@ symbol = "?SetAnimationFloatScalarTweenDuration@@YGXHPAUAnimationFloatScalarTwee
 target_address = 0x44ed70
 size = 4
 linkages = []
+
+[units.decode-secondary-hud-best-time]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHudDrawSupport.cpp"
+inputs = ["src/SecondaryHudDraw.hpp", "src/SecondaryHud.hpp"]
+support_sources = ["src/SecondaryHudDraw.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/StageMesh.cpp", "src/RenderBatch.cpp", "src/AnimationVmDraw.cpp", "src/AnimationImmediateDraw.cpp", "probes/secondary-hud-draw-context.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVmFactory.cpp", "probes/stage-mesh-context.cpp", "probes/animation-renderer-dispatch-context.cpp"]
+normal_support_sources = ["probes/secondary-hud-draw-context.cpp"]
+output_dir = "build/match-linked/SecondaryHudRectangle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryHudDrawProbe@4"
+functions = ["DecodeSecondaryHudBestTime"]
+symbol = "?DecodeSecondaryHudBestTime@@YGXPAH0@Z"
+target_address = 0x0041A250
+size = 151
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+]
+frontier = true
