@@ -10,14 +10,16 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,528 bytes, 4,007 instructions,
-  466 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
+- Current selected VC9 /GL cold owner: 16,544 bytes, 4,017 instructions,
+  467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
   implementations are linked. The 1AD/1B2 output destination is resolved
-  before operand reads as native. LTCG merges its laser-creation tail with
-  19D/1B0: three creation sites instead of four. Keep native evaluation order.
+  before operand reads as native. Using the reset-return object for the
+  position reference and factory call restores the four distinct laser
+  creation sites, with no duplicated side effects. All 18 affected exact
+  units passed cold replay. Keep native evaluation order.
 - The unchanged manager adapter now resides in its own source file. In this
   dispatcher context it is normal COFF, while the dispatcher remains /GL.
   This restores ECX and a direct tail transfer at the entry boundary; the
@@ -161,7 +163,7 @@ is not byte-exact credit.
 - Slot setter 417AD0 now uses direct manager-relative indexed field
   stores at 25D4/25D8/25DC. The 34-byte candidate retains the stack
   manager instead of EDX; record emission and vector reset replay pass.
-- Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
+- Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
 

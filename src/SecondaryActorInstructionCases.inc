@@ -1253,10 +1253,11 @@ case 0x1ad:
 case 0x1b2:
 {
     SecondaryHostEffectSnapshot packet;
-    ResetSecondaryHostEffectSnapshot(&packet);
+    SecondaryHostEffectSnapshot *request = ResetSecondaryHostEffectSnapshot(&packet);
     int *destination = SecondaryHostIntegerDestination(self);
     if (instruction->opcode == 0x1b2) packet.patterns = Record(self, 0)->patterns;
-    StoreRecordPosition(packet.position, self, 0);
+    CameraVector &position = request->position;
+    StoreRecordPosition(position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 2));
     packet.angle = Real(self, 3);
@@ -1271,7 +1272,7 @@ case 0x1b2:
     // These two fields differ by one word from the normalized 19D/1B0 packet.
     packet.value44 = Record(self, 0)->value204;
     packet.value48 = Record(self, 0)->value208;
-    int id = CreateSecondaryHostObject(&packet, 1);
+    int id = CreateSecondaryHostObject(request, 1);
     if (destination) *destination = id;
     break;
 }

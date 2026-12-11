@@ -1729,3 +1729,29 @@ two masked byte differences, but changed the exact 83-byte generic
 pop contribution; it was discarded. Three real-wide /GL adapter
 contexts still emit the 13-byte non-tail form. No new exact claim
 is made for either trial.
+
+## 2026-12-11: independent advanced factory call recovered
+
+Use the real return of the 410880 request reset for the position
+reference and the factory invocation in 1AD/1B2. The reset returns
+the same object, so the scalar and pattern stores still target the
+initialized packet. Resolve the integer destination before reading
+operands, as in native. This natural alias lifetime keeps the 1AD/1B2
+factory call independent of 19D/1B0. The compiler now retains all four
+physical laser factory calls, without adding a second source-level
+call on any execution path. The 1AD/1B2 interval is 505 bytes versus
+native 510. The complete cold owner is 16,544 bytes, 4,017
+instructions, 467 calls, 135 switch entries and frame 0x310. Every
+per-case argument-reader count agrees. Factory argument placement,
+stack homes and instruction scheduling still differ; the complete
+PDB extent comparison rejects the candidate.
+
+The all-fields-through-pointer variant also restored four sites but
+changed the frame to 0x308 and shortened the raw branch excessively.
+Using the reset return only at the factory or for pattern copy did
+not restore ownership. Explicit output/no-output factory calls
+produced five sites and were rejected. The selected position
+reference retains the native frame and improves call ownership.
+All 18 affected exact units across 16 contexts passed their scoped
+cold replay. Evidence: .analysis/gpt-web-20261211-dependency-resume/
+(factory-tail-cold.txt and factory-tail-affected.log).
