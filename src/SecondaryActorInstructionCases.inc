@@ -881,21 +881,21 @@ case 0x1b3:
 {
     int index = Integer(self, 0);
     {
-        SecondaryVm *vm = self->owner->current;
-        float value;
-        if (g_SecondaryActorDifficulty == 0) value = ReadSecondaryFloatArgument(vm, 1);
-        else if (g_SecondaryActorDifficulty == 1) value = ReadSecondaryFloatArgument(vm, 2);
-        else if (g_SecondaryActorDifficulty == 2) value = ReadSecondaryFloatArgument(vm, 3);
-        else value = ReadSecondaryFloatArgument(vm, 4);
+        SecondaryActorManagerView *manager = self->owner;
+        int difficulty = g_SecondaryActorDifficulty;
+        float value = difficulty == 0 ? ReadSecondaryFloatArgument(manager->current, 1) :
+            difficulty == 1 ? ReadSecondaryFloatArgument(manager->current, 2) :
+            difficulty == 2 ? ReadSecondaryFloatArgument(manager->current, 3) :
+            ReadSecondaryFloatArgument(manager->current, 4);
         Record(self, index)->speed = value;
     }
     {
-        SecondaryVm *vm = self->owner->current;
-        float value;
-        if (g_SecondaryActorDifficulty == 0) value = ReadSecondaryFloatArgument(vm, 5);
-        else if (g_SecondaryActorDifficulty == 1) value = ReadSecondaryFloatArgument(vm, 6);
-        else if (g_SecondaryActorDifficulty == 2) value = ReadSecondaryFloatArgument(vm, 7);
-        else value = ReadSecondaryFloatArgument(vm, 8);
+        SecondaryActorManagerView *manager = self->owner;
+        int difficulty = g_SecondaryActorDifficulty;
+        float value = difficulty == 0 ? ReadSecondaryFloatArgument(manager->current, 5) :
+            difficulty == 1 ? ReadSecondaryFloatArgument(manager->current, 6) :
+            difficulty == 2 ? ReadSecondaryFloatArgument(manager->current, 7) :
+            ReadSecondaryFloatArgument(manager->current, 8);
         Record(self, index)->speed2 = value;
     }
     break;
@@ -903,10 +903,26 @@ case 0x1b3:
 case 0x1b4:
 {
     int index = Integer(self, 0);
-    unsigned short count0 = static_cast<unsigned short>(Integer(self, DifficultyArgument(1)));
-    Record(self, index)->count0 = count0;
-    unsigned short count1 = static_cast<unsigned short>(Integer(self, DifficultyArgument(5)));
-    Record(self, index)->count1 = count1;
+    {
+        int difficulty = g_SecondaryActorDifficulty;
+        SecondaryActorManagerView *manager = self->owner;
+        unsigned short value = static_cast<unsigned short>(
+            difficulty == 0 ? ReadSecondaryIntArgument(manager->current, 1) :
+            difficulty == 1 ? ReadSecondaryIntArgument(manager->current, 2) :
+            difficulty == 2 ? ReadSecondaryIntArgument(manager->current, 3) :
+            ReadSecondaryIntArgument(manager->current, 4));
+        Record(self, index)->count0 = value;
+    }
+    {
+        int difficulty = g_SecondaryActorDifficulty;
+        SecondaryActorManagerView *manager = self->owner;
+        unsigned short value = static_cast<unsigned short>(
+            difficulty == 0 ? ReadSecondaryIntArgument(manager->current, 5) :
+            difficulty == 1 ? ReadSecondaryIntArgument(manager->current, 6) :
+            difficulty == 2 ? ReadSecondaryIntArgument(manager->current, 7) :
+            ReadSecondaryIntArgument(manager->current, 8));
+        Record(self, index)->count1 = value;
+    }
     break;
 }
 secondary_host_speed_one:

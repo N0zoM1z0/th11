@@ -1477,3 +1477,24 @@ layout recovery, not a new byte-match credit. The state-constructor and
 both fallback-reader exact units passed their three-context replay;
 other header consumers remain to be replayed. Evidence:
 .analysis/gpt-web-20261211-record-storage/.
+
+## 2026-12-11: manager-scoped difficulty operand selection
+
+The 1B4 integer reader needs the four stack-argument pushes to join before
+loading the current VM and calling the reader. Selecting a difficulty
+index first generates a register index and omits the native MOVZX
+truncation. Explicitly select the reader result using the captured current
+manager in each of the two groups. VC9 now generates the eight immediate
+push arms, three integer reader sites and both MOVZX instructions.
+The corresponding manager-scoped 1B3 conditional result restores the
+native LEA-based difficulty selections and both FSTP/FLD/FSTP sequences.
+
+The selected cold intervals are 160 bytes/45 instructions for 1B3 and
+139 bytes/45 instructions for 1B4, exactly their native lengths and
+instruction counts. Earlier variants cached the VM itself, duplicated
+integer reader sites, or selected a register index; these were rejected.
+The current manager loads are still earlier than native, and stack homes
+differ. Selected owner 16,480 bytes, 4,004 instructions, 466 calls,
+frame 0x300; every native per-case reader multiplicity agrees. Whole
+contribution strict comparison rejects its extent; no exact credit.
+Evidence: .analysis/gpt-web-20261211-manager-selection/selected.txt.
