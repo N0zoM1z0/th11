@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,528 bytes, 4,009 instructions,
+- Current selected VC9 /GL cold owner: 16,528 bytes, 4,007 instructions,
   466 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -149,6 +149,11 @@ is not byte-exact credit.
   daac3fc achieved EBX before later caller lifetime changes. The separate
   459AA0 polar member is now real C++; advance-motion and vector-reset
   exact units passed. Dispatcher metrics unchanged.
+- 12A/12B now starts with the native default motion receiver and
+  conditionally switches it; its interval shrinks to 139 bytes
+  (native 128), and 133 returns to 201. 417D90 uses the actual stack
+  base and frame-relative offset: 61 bytes with only two swapped ADD
+  ModRM bytes in three cold contexts. All 17 affected exact units pass.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

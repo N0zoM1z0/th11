@@ -17,8 +17,12 @@ int *__stdcall SecondaryHostIntegerDestination(SecondaryActorStateView *self)
     {
         int reference = reinterpret_cast<SecondaryValue *>(vm->instruction + 1)->integer;
         if (reference >= 0)
-            return reinterpret_cast<int *>(vm->stack.data + vm->stack.frame + reference);
-        return vm->owner->GlobalIntPointer(reference);
+        {
+            SecondaryStack *stack = &vm->stack;
+            return reinterpret_cast<int *>(stack->data + (stack->frame + reference));
+        }
+        SecondaryManager *manager = vm->owner;
+        return manager->GlobalIntPointer(reference);
     }
     return 0;
 }

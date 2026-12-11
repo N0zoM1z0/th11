@@ -1681,3 +1681,29 @@ pass their scoped cold comparisons. The dispatcher retains 16,528
 bytes, 4,009 instructions, 466 calls and all reader sites. Both large
 frontiers still fail their complete PDB extent comparisons. Evidence:
 .analysis/gpt-web-20261211-motion-owner/.
+
+## 2026-12-11: motion selection and integer destination stack base
+
+12A/12B starts from the local motion and conditionally selects the
+offset motion, as in the native branch. The selected source recovers
+that default-receiver staging and reduces its interval from 141 to
+139 bytes (native 128). Case 133 also returns to its native 201-byte
+interval. The complete dispatcher retains 16,528 bytes, 4,007
+instructions, 466 calls, frame 0x310 and all reader multiplicities.
+The complete contribution remains non-exact.
+
+417D90 now uses the actual SecondaryStack base, adds the frame
+offset and the nonnegative operand reference, and retains the negative
+reference virtual call on the VM's manager. Its selected linked owner
+recovers 61 bytes (previously 58). The complete native and candidate
+bodies differ only at +0x23 and +0x25: the final two ADD operands
+are swapped. Both the integer-value and real-value primary contexts
+reproduce the same two differences. The leaf remains non-exact.
+
+Six equivalent offset expressions did not alter ADD scheduling.
+The explicit switch for difficulty 170 changed the branch order;
+splitting 19D's output/no-output paths produced five factory calls
+instead of the native four. Retain the single factory per opcode
+family rather than duplicating side-effectful calls. All 17 affected
+exact units passed scoped cold replay across 15 contexts. Evidence:
+.analysis/gpt-web-20261211-dispatch-resume/.

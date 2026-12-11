@@ -491,7 +491,8 @@ case 0x123:
 case 0x12a:
 case 0x12b:
 {
-    SecondaryMotionView *motion = instruction->opcode == 0x12a ? &self->local : &self->offset;
+    SecondaryMotionView *motion = &self->local;
+    if (instruction->opcode != 0x12a) motion = &self->offset;
     float x = Real(self, 0);
     float y = Real(self, 1);
     if (Present(x)) motion->velocity.x = x;
