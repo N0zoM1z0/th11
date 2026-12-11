@@ -45,9 +45,17 @@ is not byte-exact credit.
   ordinary member declaration; both selected cold owners had identical
   SHA-256. Preserve the ordinary declaration rather than change a
   widely included header for a no-op. The trial patch remains in .analysis.
-- Next: restore physical placement of 1A9/1AA shared count-reader tails,
-  record-position operand/receiver layout in 191, the entry stack homes
-  and the remaining private callee conventions.
+- The scoped replay of the preceding three commits passed 16 exact units
+  in 14 contexts (917 seconds). The worktree was clean on resume.
+- Separate the count variables from the speed-case scope. In 1A9/1AA
+  snapshot the rank once, compute the distinct lower-band comparisons
+  (-512/-600), and share the result and count-store tail. The selected
+  cold contribution has all native per-case reader counts: 7/4 in 1A9/1AA,
+  rather than 5/6; their intervals are 175/118 bytes versus native 165/118.
+  VC9 still places 1AA before 1A9 and materializes a Boolean instead of
+  reusing flags directly. Owner 16,512 bytes, 4,022 instructions, 467 calls.
+- Next: correct the remaining case order, record-position operand/receiver
+  layout in 191, entry stack homes and private callee conventions.
 - Use only natural C/C++, the selected unit and affected exact contexts;
   commits use `gpt-web: ...`. No exact credit until strict comparison passes.
 

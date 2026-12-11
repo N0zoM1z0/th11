@@ -1073,3 +1073,23 @@ distribution; 1A9/1AA is still the remaining reader-placement mismatch.
 The full owner fails the strict extent check. The explicit __thiscall
 header trial reproduced the identical owner hash before these changes;
 its redundant header spelling was not retained.
+
+## 2026-12-11: count-band decision and shared publication
+
+The prior three commits passed the 16 affected exact units across 14
+contexts. The 1A9/1AA pair still had the wrong physical reader distribution
+(5/6 instead of 7/4). Separate their local lifetimes from the speed cases;
+snapshot the rank after reading the record index, compare the distinct
+lower thresholds, and express the shared lower-band decision in C++.
+The first count is retained as an integer until its 16-bit store.
+
+In the selected cold build, all 467 calls and all per-case reader counts
+are preserved, including 7/4 in 1A9/1AA. Their intervals change from
+131/171 to 175/118 bytes (native 165/118). The shared second comparison
+still materializes SETL/TEST; the entry order is reversed relative to
+the original. The complete owner is 16,512 bytes and 4,022 instructions,
+versus native 16,556 and 4,003. The strict comparison rejects the extent.
+The better physical distribution, not the size alone, selects this
+candidate. Diagnostic variants and full case windows are retained in
+`.analysis/gpt-web-20261211-count/`. Keep the thresholds distinct;
+do not duplicate reader calls or insert padding.
