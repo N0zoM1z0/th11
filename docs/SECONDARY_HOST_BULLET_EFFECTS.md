@@ -206,14 +206,15 @@ cell4A3D88, eleven following CC bytes and lack of interior entries/tables agree
 between direct Ghidra and independent PE review. Strict proof:
 `.analysis/secondary-host-bullet-vm-event3-strict-20261202.json`.
 
-`ExecuteSecondaryBulletFieldVmEvent2` at418CF0..418D10 owns33 bytes and eight
-instructions, with callback cell4A3D90 and fifteen following CC bytes. It writes
-event2, reloads the global pointer, executes the VM and returns0. The complete
-cold source is **26/33 bytes**, two resolved diagnostic fields and25 differences:
-`.analysis/secondary-host-bullet-vm-event2-final-cold-20261202-full-replay-20261201.json`.
-VC9 reuses the VM pointer across the event store; direct, reference, pointer
-and existing actor-view forms all retain this gap. The canonical unit keeps
-the full33-byte owner and three native fields.
+`ExecuteSecondaryBulletFieldVmEvent2` at418CF0..418D10 is now **exact**:
+33 bytes, eight instructions, two DIR32 reads of the mutable VM pointer
+and one REL32 call. The direct pointer form emitted 26 bytes by reusing
+the first pointer across the event store. An explicit volatile reference
+to the shared pointer slot retains the two observed reads without changing
+the VM object type; the original source declaration remains unknown.
+All four units in the affected family (including the 800-byte radial and
+1,220-byte angular conversions) passed cold replay. Evidence:
+.analysis/gpt-web-20261211-web-resume/event-strict.json and event-affected.log.
 
 Boundary evidence: `.analysis/secondary-host-bullet-vm-stop-review-20261202.txt`,
 `.analysis/secondary-host-bullet-conversion-next-owner-20261202.txt` and

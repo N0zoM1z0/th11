@@ -21224,7 +21224,6 @@ linkages = [
   { offset = 20, type = "DIR32", symbol = "?g_SecondaryBulletFieldVm@@3PAUAnimationVmView@@A", target = 0x004C343C },
   { offset = 26, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
 ]
-frontier = true
 
 [units.secondary-marked-host-damage]
 artifact_kind = "linked-pe"

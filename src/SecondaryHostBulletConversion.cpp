@@ -195,7 +195,9 @@ int __fastcall QueueSecondaryBulletFieldVmEvent3(SecondaryActorStateView *)
 
 int __fastcall ExecuteSecondaryBulletFieldVmEvent2(SecondaryActorStateView *)
 {
-    g_SecondaryBulletFieldVm->event = 2;
-    ExecuteAnimationVm(g_SecondaryBulletFieldVm);
+    // Reload the shared VM slot after publishing the event, as in the native callback.
+    AnimationVmView *volatile &vm = g_SecondaryBulletFieldVm;
+    vm->event = 2;
+    ExecuteAnimationVm(vm);
     return 0;
 }

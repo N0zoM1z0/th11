@@ -212,6 +212,10 @@ is not byte-exact credit.
   stack float round trip and recovering the native 121-byte case interval.
   The full cold frontier retains 467 calls and every reader count; strict
   extent still fails. Affected exact-consumer replay is pending.
+- The related VM event callback 418CF0 now has a strict 33-byte exact
+  primary-TU proof: the explicitly reloaded global pointer restores both
+  DIR32 fields and the animation execution call. All four conversion
+  family units passed scoped cold replay.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
