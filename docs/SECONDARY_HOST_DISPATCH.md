@@ -1348,3 +1348,18 @@ retain the existing reset boundary. The original constant at 497FDC is
 8.0f, agreeing with the typed constructor. Evidence:
 .analysis/gpt-web-20261211-slot-call/case.txt and
 .analysis/gpt-web-20261211-laser-types/advanced.txt.
+
+## 2026-12-11: mesh cleanup call in 1B8
+
+Hash-attested Ghidra decompilation and the independent complete 21-byte
+PE body at 4029A0 confirm ReleaseVmBindingBlock followed by operator
+delete. Implement the existing DestroySecondaryHostMesh declaration
+with these two operations on the known six-word mesh view. Link it and
+the existing VM binding release owner in the selected dispatcher unit.
+The 1B8 caller now loads the mesh into EAX, tests it and calls without
+a receiver push, matching native. The helper's full body is not
+independently claimed exact. Selected cold dispatcher remains 16,384
+bytes, now 3,998 instructions, 466 calls; all native per-case reader
+counts agree. The advanced packet tail is still merged. Private
+evidence: .analysis/gpt-web-20261211-mesh-cleanup/diagnostic.txt and
+.analysis/gpt-web-20261211-mesh-cleanup-decompile.txt.

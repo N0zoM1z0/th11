@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,384 bytes, 3,999 instructions,
+- Current selected VC9 /GL cold owner: 16,384 bytes, 3,998 instructions,
   466 calls, 135 entries, ECX receiver, frame 0x2F8. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -47,18 +47,16 @@ is not byte-exact credit.
   retains 16,384 bytes, 4,000 instructions and 466 calls, with all per-case
   reader counts and ECX receiver. The advanced packet reset remains bound
   to the existing exact helper; its factory tail is still merged.
-- The 14E slot-setting call now links its real dependency: set the
-  frame limit and both script pointers on the selected actor slot.
-  VC9 passes the slot in EAX and the script in ECX; manager remains on
-  the stack instead of native EDX. This is a caller-context improvement,
-  not an exact claim for the helper. The infinite-laser inline constructor
-  trial was rejected because it eliminated the two native reset calls.
-- Bind the 14E slot-setup call to the real three-field implementation:
-  frameLimit, lifeScript and frameScript. The selected context resolves
-  the previously declaration-only call. Its remaining ABI gap is owner
-  on the stack rather than EDX; the caller retains all reader sites.
-  The four direct screen-effect and fallback-reader consumers passed
-  at the preceding basic laser type checkpoint.
+- 14E now links the real slot setup dependency, writing frameLimit and
+  both script pointers. The manager is still on the stack instead of
+  EDX. The basic packet type checkpoint passed all four directly related
+  screen-effect and fallback-reader exact units.
+- 1B8 now links a real mesh cleanup using ReleaseVmBindingBlock followed
+  by delete. Native 4029A0 calls those same operations, and the selected
+  dispatcher passes its mesh in EAX without the former extra stack
+  argument. Five packet-position/publication variants were rejected:
+  they did not restore the native advanced creation tail. Keep the
+  real 410880 initialization boundary rather than inline its constructor.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
