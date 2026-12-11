@@ -1697,3 +1697,17 @@ seven other scoped exact units also pass. The cold dispatcher remains
 remain pending. Evidence: .analysis/gpt-web-20261211-resume17/
 color{,-refine}.log, set-animation-color{,2}-tween-strict.json,
 color-affected.log and color-boss-metrics.txt.
+
+### 2026-12-11: RGB channel expansion order
+
+Construct the two BGR integer vectors with explicit RGB-order channel
+assignments, as observed in the target. Both color setters retain
+216-byte extent and 47 instructions; operand-sensitive alignment rises
+from31 to33 of47. Complete one-field cold comparisons improve from
+95/99 to75/77 differing positions (primary/secondary). Swapping both
+color parameters at the real interpreter callers, forcing volatile
+reads, and interleaving control stores did not improve this version.
+The alpha owners and seven scoped existing units remain exact; other
+shared contexts are pending. Evidence: .analysis/gpt-web-20261211-resume18/
+color-{rgb,order,controls}.log, set-animation-color{,2}-tween-strict.json
+and color-affected.log.

@@ -418,6 +418,10 @@ is not byte-exact credit.
   selected exact consumers pass. Dispatcher16548/4021/467 unchanged.
   Global integer remote-load and HUD failure-epilogue controls
   remain unresolved; no new variant retained for either.
+- RGB tween44F270/44F080 now constructs integer vectors in observed
+  channel order. Strict216-byte comparisons leave75/77 differences
+  (previous95/99), 33/47 operand keys. Alpha and seven scoped units
+  pass; other consumers pending. No exact credit.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
