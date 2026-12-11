@@ -5,6 +5,7 @@
 #include "MenuPartnerSelection.hpp"
 #include "PauseContinueMenu.hpp"
 #include "Bullet.hpp"
+#include "Laser.hpp"
 #include "SecondaryHostMiscLeaves.hpp"
 #include "SecondaryHud.hpp"
 #include "SecondaryDialogueLifetime.hpp"

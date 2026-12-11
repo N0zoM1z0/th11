@@ -1159,20 +1159,19 @@ case 0x16c:
 case 0x19c:
 case 0x1af:
 {
-    SecondaryHostBasicPacket packet;
-    memset(&packet, 0, sizeof(packet));
-    if (opcode == 0x1af) packet.patterns = Record(self, 0)->patterns;
+    LaserLineParams packet;
+    if (opcode == 0x1af) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
     StoreRecordPosition(packet.position, self, 0);
-    packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 0));
-    packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 1));
+    packet.spriteType = static_cast<short>(ReadSecondaryHostInteger(self, 0));
+    packet.spriteColor = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.angle = NormalizeAngle(Real(self, 2));
-    packet.value20 = Real(self, 3);
-    packet.speed0 = Real(self, 4);
-    packet.speed1 = Real(self, 5);
-    packet.angle1 = Real(self, 6);
-    packet.value1c = Real(self, 7);
-    packet.value1dc = Record(self, 0)->value204;
-    packet.value1e0 = Record(self, 0)->value208;
+    packet.speed = Real(self, 3);
+    packet.value014 = Real(self, 4);
+    packet.unknown010 = Real(self, 5);
+    packet.unknown018 = Real(self, 6);
+    packet.value01c = Real(self, 7);
+    packet.spawnSound = Record(self, 0)->value204;
+    packet.commandSound = Record(self, 0)->value208;
     packet.flags |= 1;
     CreateSecondaryHostObject(&packet, 0);
     break;
@@ -1208,20 +1207,19 @@ case 0x1b0:
 case 0x1ac:
 case 0x1b1:
 {
-    SecondaryHostBasicPacket packet;
-    memset(&packet, 0, sizeof(packet));
-    if (opcode == 0x1b1) packet.patterns = Record(self, 0)->patterns;
+    LaserLineParams packet;
+    if (opcode == 0x1b1) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
     StoreRecordPosition(packet.position, self, 0);
-    packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 0));
-    packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 1));
+    packet.spriteType = static_cast<short>(ReadSecondaryHostInteger(self, 0));
+    packet.spriteColor = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.angle = Real(self, 2);
-    packet.value20 = Real(self, 3);
-    packet.speed0 = Real(self, 4);
-    packet.speed1 = Real(self, 5);
-    packet.angle1 = Real(self, 6);
-    packet.value1c = Real(self, 7);
-    packet.value1dc = Record(self, 0)->value204;
-    packet.value1e0 = Record(self, 0)->value208;
+    packet.speed = Real(self, 3);
+    packet.value014 = Real(self, 4);
+    packet.unknown010 = Real(self, 5);
+    packet.unknown018 = Real(self, 6);
+    packet.value01c = Real(self, 7);
+    packet.spawnSound = Record(self, 0)->value204;
+    packet.commandSound = Record(self, 0)->value208;
     packet.flags &= ~1u;
     CreateSecondaryHostObject(&packet, 0);
     break;

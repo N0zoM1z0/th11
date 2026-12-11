@@ -1300,3 +1300,15 @@ and uses a different difficulty-index sequence. The complete owner is
 non-exact. The interrupted build was recovered by checking every source
 hash in the completed linked receipt. Evidence:
 .analysis/gpt-web-20261211-speed-store/selected.txt.
+
+## 2026-12-11: real basic laser request type
+
+Use the existing LaserLineParams in 19C/1AF and 1AC/1B1. Its constructor
+clears the complete 0x1E4-byte request; the command copy covers the same
+0x1B0 bytes as the previous pattern view, and the named sprite, speed and
+sound fields map to the observed offsets. No additional constructor or
+factory call was introduced. The selected cold build retains 16,384
+bytes, 4,000 instructions, 466 calls and native per-case reader counts.
+The basic branch intervals are unchanged; this is type/ownership
+recovery, not an exact byte match. Evidence:
+.analysis/gpt-web-20261211-laser-types/basic-resume.txt.

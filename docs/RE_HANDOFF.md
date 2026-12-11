@@ -38,18 +38,15 @@ is not byte-exact credit.
   retained context kept all reader counts.
   The initializer still receives its name on the stack rather than
   native EAX; decoder register allocation is unresolved.
-- Case 1B3 now publishes the first speed before reading the second
-  difficulty-dependent operand, as native. Independent typed record
-  accesses preserve all reader sites. The x87 spill/reload and register
-  allocation remain different; the selected 135-byte case is still
-  shorter than native 160. The first two scoped replay batches after
-  the preceding checkpoint passed 10 exact consumers (9 contexts).
-- Case 1B3 now publishes the first speed before consuming the second
-  difficulty argument, as in the native body. Separate typed record
-  accesses retain all three reader sites and do not merge a 1B4 reader.
-  The selected build is 16,384 bytes/4,000 instructions/466 calls.
-  The compiler still eliminates the native float temporary round trips.
-  The cold receipt's source hashes were checked after a tool timeout.
+- Case 1B3 publishes its first speed before the second difficulty read,
+  as native. Independent typed record accesses preserve all reader sites.
+  Its 135-byte interval still lacks native float spill/reload (160 bytes).
+- The two basic laser packet groups (19C/1AF and 1AC/1B1) now use the
+  existing LaserLineParams type, constructor and sound/command fields
+  instead of a second physical packet view. Selected cold compilation
+  retains 16,384 bytes, 4,000 instructions and 466 calls, with all per-case
+  reader counts and ECX receiver. The advanced packet reset remains bound
+  to the existing exact helper; its factory tail is still merged.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
