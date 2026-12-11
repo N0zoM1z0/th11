@@ -26,12 +26,28 @@ struct SecondaryPairTween
     int duration, mode;
 };
 
+struct SecondaryHostPattern
+{
+    float real0, real1;
+    int value2, value3, value4, value5;
+};
+struct SecondaryHostPatterns { SecondaryHostPattern values[18]; };
+struct SecondaryHostRecord
+{
+    short type, subtype;
+    CameraVector position;
+    float angle, angle2, speed, speed2, value20;
+    SecondaryHostPatterns patterns;
+    unsigned char unknown1d4[0x1f8 - 0x1d4];
+    short count0, count1, kind, unknown1fe;
+    unsigned int flags;
+    int value204, value208;
+    float unknown20c, unknown210;
+};
 struct SecondaryActorRecord
 {
-    unsigned char unknown000[0x208];
-    int sentinel;
-    unsigned char unknown20c[8];
-    SecondaryActorRecord() { memset(this, 0, sizeof(*this)); sentinel = -1; }
+    SecondaryHostRecord parameters;
+    SecondaryActorRecord() { memset(this, 0, sizeof(*this)); parameters.value208 = -1; }
 };
 
 struct SecondaryActorEffectView
@@ -64,7 +80,7 @@ struct SecondaryActorStateView
     StageVectorTween localTween, offsetTween;
     SecondaryPairTween pairTweens[6];
     SecondaryActorRecord records[8];
-    unsigned char unknown1414[0x14d4 - 0x1414];
+    CameraVector recordLocal[8], recordOffset[8];
     float hitWidth, hitHeight;
     float boundX, boundY, boundWidth, boundHeight;
     unsigned int unknown14ec;
@@ -163,6 +179,8 @@ typedef char SecondaryActorSize[(sizeof(SecondaryActorManagerView) == 0x2678) ? 
 typedef char SecondaryActorFrameOffset[(offsetof(SecondaryActorStateView, frame) == 0x154) ? 1 : -1];
 typedef char SecondaryActorNodeOffset[(offsetof(SecondaryActorStateView, node) == 0x168) ? 1 : -1];
 typedef char SecondaryActorTweenOffset[(offsetof(SecondaryActorStateView, localTween) == 0x174) ? 1 : -1];
+typedef char SecondaryActorRecordLocalOffset[(offsetof(SecondaryActorStateView, recordLocal) == 0x1414) ? 1 : -1];
+typedef char SecondaryActorRecordOffsetOffset[(offsetof(SecondaryActorStateView, recordOffset) == 0x1474) ? 1 : -1];
 typedef char SecondaryActorRecordOffset[(offsetof(SecondaryActorStateView, records) == 0x374) ? 1 : -1];
 typedef char SecondaryActorCounterOffset[(offsetof(SecondaryActorStateView, counter) == 0x14f0) ? 1 : -1];
 typedef char SecondaryActorTimerOffset[(offsetof(SecondaryActorStateView, timer1558) == 0x1558) ? 1 : -1];

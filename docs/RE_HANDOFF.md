@@ -85,6 +85,11 @@ is not byte-exact credit.
   animation, cleanup flag and the captured master timer advance. The
   dispatcher caller retains its native reader/push/call shape. The
   dependency itself is not exact (136 versus 135 bytes in this context).
+- The state record array now contains the recovered typed parameter
+  storage, with the existing initialization of value208 to -1. Its two
+  coordinate arrays at 1414/1474 are named CameraVector members. The
+  selected dispatcher code hash is unchanged. The state-constructor and
+  two fallback-reader exact units passed the focused replay.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

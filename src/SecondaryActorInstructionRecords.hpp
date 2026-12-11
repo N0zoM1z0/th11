@@ -1,24 +1,6 @@
 #pragma once
 #include "SecondaryActorInstructionControl.hpp"
 
-struct SecondaryHostPattern
-{
-    float real0, real1;
-    int value2, value3, value4, value5;
-};
-struct SecondaryHostPatterns { SecondaryHostPattern values[18]; };
-struct SecondaryHostRecord
-{
-    short type, subtype;
-    CameraVector position;
-    float angle, angle2, speed, speed2, value20;
-    SecondaryHostPatterns patterns;
-    unsigned char unknown1d4[0x1f8 - 0x1d4];
-    short count0, count1, kind, unknown1fe;
-    unsigned int flags;
-    int value204, value208;
-    float unknown20c, unknown210;
-};
 struct SecondaryHostBasicPacket
 {
     CameraVector position;
@@ -85,11 +67,11 @@ typedef char SecondaryHostObjectScalarOffset[(offsetof(SecondaryHostObjectView, 
 namespace SecondaryHostInstructions
 {
 __forceinline SecondaryHostRecord *Record(SecondaryActorStateView *self, int index)
-{ return reinterpret_cast<SecondaryHostRecord *>(&self->records[index]); }
+{ return &self->records[index].parameters; }
 __forceinline CameraVector &RecordLocal(SecondaryActorStateView *self, int index)
-{ return reinterpret_cast<CameraVector *>(self->unknown1414)[index]; }
+{ return self->recordLocal[index]; }
 __forceinline CameraVector &RecordOffset(SecondaryActorStateView *self, int index)
-{ return reinterpret_cast<CameraVector *>(self->unknown1414 + 0x60)[index]; }
+{ return self->recordOffset[index]; }
 __forceinline void StoreRecordPosition(CameraVector &output, SecondaryActorStateView *self, int index)
 {
     const CameraVector &local = RecordLocal(self, index);

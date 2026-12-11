@@ -1461,3 +1461,19 @@ matching field operations and RET4. The dispatcher itself retains
 multiplicities. Neither owner is exact. The complete dispatcher extent
 check still rejects the contribution. Evidence:
 .analysis/gpt-web-20261211-group-cleanup/diagnostic.txt.
+
+## 2026-12-11: typed state record storage
+
+The dispatcher record view at state+374 is eight 0x214-byte entries,
+followed by eight local and eight offset vectors (1414 and 1474).
+Replace the byte-only record member with the already recovered physical
+parameter type, retaining the wrapper constructor's full zeroing and
+value208=-1. Keep both coordinate arrays as named CameraVector members
+with offset assertions. Record/RecordLocal/RecordOffset now return
+ordinary member addresses, not type-punned byte arrays. The selected
+cold dispatcher has the same complete contribution hash as before,
+16,496 bytes/4,002 instructions/466 calls. This is a physical source
+layout recovery, not a new byte-match credit. The state-constructor and
+both fallback-reader exact units passed their three-context replay;
+other header consumers remain to be replayed. Evidence:
+.analysis/gpt-web-20261211-record-storage/.
