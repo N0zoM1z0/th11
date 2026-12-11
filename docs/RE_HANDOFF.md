@@ -154,6 +154,10 @@ is not byte-exact credit.
   (native 128), and 133 returns to 201. 417D90 uses the actual stack
   base and frame-relative offset: 61 bytes with only two swapped ADD
   ModRM bytes in three cold contexts. All 17 affected exact units pass.
+- The record-emission dependency 40A1F0 now has a strict 136-byte
+  exact proof in the actual dispatcher context. The former smaller
+  bullet-update context emitted 132 bytes. All four real fields replay
+  with zero differences; the individual spawn owner remains open.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

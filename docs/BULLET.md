@@ -934,3 +934,19 @@ adopted. Retained sources/recipes and reports use the
 `.analysis/bullet-tween-output-add-{aggregate,fields}-callee` prefixes and
 `.analysis/bullet-tween-output-add-trials-20261201.{py,log}`. Their build caches
 are archived as described in [ARTIFACTS](ARTIFACTS.md).
+
+## 2026-12-11: exact record emission in the real dispatcher context
+
+The original `40A1F0` is now exact across its complete 136-byte body.
+Replace the smaller bullet-update diagnostic context, which emitted 132
+bytes, with the actual secondary-instruction dispatcher family. Retain
+`BulletEmission.cpp` as primary /GL source and link the dispatcher as a
+support producer. This restores the private ESI record receiver and
+eight-byte local frame, with no change to the natural nested emission
+loops. Review the four native fields independently: bullet manager
+4A8D68 (+7), player angle 431D90 (+16), record spawn 408F20 (+63),
+and positional sound 44A260 (+123). The cold linked comparator verifies
+all four bindings and zero byte differences with unique primary-TU
+PE/MAP/PDB ownership. The 2,004-byte individual spawn owner and the
+16,556-byte dispatcher remain separate non-exact frontiers. Evidence:
+.analysis/gpt-web-20261211-dispatch-resume/emission-compare.json.
