@@ -32,6 +32,12 @@ is not byte-exact credit.
   Case 1B4 uses the named count fields, resolving the record independently
   for the two reader/store operations. The combination preserves all native
   reader sites (unlike earlier isolated record-address experiments).
+- The selected dispatcher context now links the real spell-stage
+  initializer and its VM-bind dependency. Including AnimationVm.cpp
+  as well duplicated a 111 float-reader site and was rejected. The
+  retained context keeps the 16,400-byte owner and all reader counts.
+  The initializer still receives its name on the stack rather than
+  native EAX; decoder register allocation is unresolved.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

@@ -1260,3 +1260,17 @@ Selected cold owner: 16,400 bytes, 4,006 instructions, 466 calls; ECX
 receiver and frame 0x2F8. All per-case reader multiplicities remain native.
 Full extent fails strict comparison. Diagnostic evidence:
 .analysis/gpt-web-20261211-receiver/record/selected-cold.txt.
+
+## 2026-12-11: real spell-name consumer
+
+The decoded spell name in 156/15C/165/166/167 is passed to the existing
+InitializeSecondarySpellStage owner, not a declaration-only address
+anchor. Add SecondarySpellStageInitialization.cpp and
+StageAnimationVmBind.cpp to the selected dispatcher context. Including
+AnimationVm.cpp duplicated the 111 float-reader site and was not
+retained. The selected owner remains 16,400 bytes, 4,006 instructions,
+466 calls, with all native argument-reader multiplicities, ECX receiver
+and frame 0x2F8. The initializer's native EAX name argument remains a
+private ABI mismatch. Decoder byte-key/loop trials did not recover
+native local allocation; retain the existing byte-width algorithm.
+Evidence: .analysis/gpt-web-20261211-spell-decoder/.
