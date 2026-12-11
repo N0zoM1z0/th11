@@ -402,6 +402,10 @@ is not byte-exact credit.
   field count and 247/253 aligned operand-sensitive keys (previous229).
   EAX/EDX master load and shifted fields remain; strict replay fails.
   Float reader1272-byte exact proof passes in same context.
+- Secondary-alpha tween setter44F000 is exact (118 bytes, one
+  time-scale field) in its independent dynamic caller. Duration,
+  mode, initial, target initialization recovers EAX/ECX/DL and
+  RET8. Three random-helper units pass; wider contexts pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

@@ -24658,3 +24658,19 @@ linkages = [
   { offset = 4, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
 ]
 frontier = true
+
+[units.set-animation-alpha2-tween]
+artifact_kind = "linked-pe"
+source = "src/AnimationExecutionSupport.cpp"
+inputs = ["src/AnimationExecution.hpp"]
+support_sources = ["probes/animation-alpha2-tween-context.cpp"]
+output_dir = "build/match-linked/AnimationAlpha2Tween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "Alpha2TweenProbe@20"
+functions = ["SetAnimationAlpha2Tween"]
+symbol = "?SetAnimationAlpha2Tween@@YGXPAUAnimationVmView@@HEEE@Z"
+target_address = 0x0044F000
+size = 118
+linkages = [
+  { offset = 83, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]

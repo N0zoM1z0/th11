@@ -1653,3 +1653,15 @@ definition restores all four timer calls (262 total, 11,872-byte interpreter,
 either link order. This narrows the issue to compiler visibility and the
 timer definition model; the maintained graph is unchanged.
 Evidence: `.analysis/gpt-web-execution-timer-context-dec05/results.log`.
+
+### 2026-12-11: exact secondary alpha tween initialization
+
+The 44F000 secondary-alpha setter initializes duration, mode, initial
+and target in that order before resetting its timer. The ordinary
+field initialization restores EAX VM, ECX duration, DL mode and the
+two stack byte arguments in the independent dynamic caller. The
+complete 118-byte primary-TU cold proof replays the sole time-scale
+field with zero differences. Three existing random-helper units pass;
+wider shared-source consumers and the actual interpreter allocation
+remain to be checked. Evidence: .analysis/gpt-web-20261211-resume17/
+alpha2-fields.log, alpha2-strict.json and alpha2-cold.log.
