@@ -1320,3 +1320,14 @@ GetSecondaryMotionSpeed
 DisableSecondaryEllipticalMotion
 DisableSecondaryPolarMotion
 LaserInitialPolarVector::SetPolar
+SetSecondaryMotionRadialVelocity
+SetSecondaryMotionRadius
+SetSecondaryMotionSpeed
+SetSecondaryMotionAngle
+GetSecondaryMotionPolarMode
+SetSecondaryVectorY
+GetSecondaryVectorY
+SetSecondaryVectorX
+GetSecondaryVectorX
+CopySecondaryMotionVelocity
+ResetSecondaryMotion

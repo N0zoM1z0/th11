@@ -23949,3 +23949,157 @@ symbol = "?DisableSecondaryPolarMotion@@YGXPAUSecondaryMotionView@@@Z"
 target_address = 0x004198B0
 size = 5
 linkages = []
+
+[units.secondary-motion-set-radial-velocity]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["SetSecondaryMotionRadialVelocity"]
+symbol = "?SetSecondaryMotionRadialVelocity@@YGXPAUSecondaryMotionView@@M@Z"
+target_address = 0x00419A40
+size = 10
+linkages = []
+
+[units.secondary-motion-set-radius]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["SetSecondaryMotionRadius"]
+symbol = "?SetSecondaryMotionRadius@@YGXPAUSecondaryMotionView@@M@Z"
+target_address = 0x00419A50
+size = 10
+linkages = []
+
+[units.secondary-motion-set-speed]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["SetSecondaryMotionSpeed"]
+symbol = "?SetSecondaryMotionSpeed@@YGXPAUSecondaryMotionView@@M@Z"
+target_address = 0x00419A60
+size = 10
+linkages = []
+
+[units.secondary-motion-set-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["SetSecondaryMotionAngle"]
+symbol = "?SetSecondaryMotionAngle@@YGXPAUSecondaryMotionView@@M@Z"
+target_address = 0x00419A70
+size = 23
+linkages = [{ offset = 9, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 }]
+
+[units.secondary-motion-get-polar-mode]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["GetSecondaryMotionPolarMode"]
+symbol = "?GetSecondaryMotionPolarMode@@YGIPBUSecondaryMotionView@@@Z"
+target_address = 0x00419A90
+size = 7
+linkages = []
+
+[units.secondary-motion-vector-set-y]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["SetSecondaryVectorY"]
+symbol = "?SetSecondaryVectorY@@YGXPAUSecondaryVector2@@M@Z"
+target_address = 0x00419AA0
+size = 10
+linkages = []
+
+[units.secondary-motion-vector-get-y]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["GetSecondaryVectorY"]
+symbol = "?GetSecondaryVectorY@@YGMPBUSecondaryVector2@@@Z"
+target_address = 0x00419AB0
+size = 4
+linkages = []
+
+[units.secondary-motion-vector-set-x]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["SetSecondaryVectorX"]
+symbol = "?SetSecondaryVectorX@@YGXPAUSecondaryVector2@@M@Z"
+target_address = 0x00419AC0
+size = 9
+linkages = []
+
+[units.secondary-motion-vector-get-x]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["GetSecondaryVectorX"]
+symbol = "?GetSecondaryVectorX@@YGMPBUSecondaryVector2@@@Z"
+target_address = 0x00419AD0
+size = 3
+linkages = []
+
+[units.secondary-motion-copy-velocity]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["CopySecondaryMotionVelocity"]
+symbol = "?CopySecondaryMotionVelocity@@YGXPAUSecondaryMotionView@@PBUCameraVector@@@Z"
+target_address = 0x00419AE0
+size = 18
+linkages = []
+
+[units.secondary-motion-reset]
+artifact_kind = "linked-pe"
+source = "src/SecondaryMotionAccess.cpp"
+inputs = ["src/SecondaryMotionAccess.hpp"]
+support_sources = ["probes/secondary-motion-field-context.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/SecondaryMotionFieldAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMotionFieldProbe@24"
+functions = ["ResetSecondaryMotion"]
+symbol = "?ResetSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x00419B00
+size = 14
+linkages = [{ offset = 6, type = "REL32", symbol = "_memset", target = 0x0046A720 }]

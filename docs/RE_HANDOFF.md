@@ -194,6 +194,9 @@ is not byte-exact credit.
   diagnostic differences. The real 40B9D0 polar helper, VM reset and
   sprite transform are linked; all 14 affected exact units passed. The
   selected dispatcher retains all 467 calls and native reader counts.
+- Eleven additional retained motion/vector accessors at 419A40..419B0D
+  are strictly exact (118 bytes, NormalizeAngle and memset bindings).
+  All 25 motion-accessor exact units pass across two cold contexts.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

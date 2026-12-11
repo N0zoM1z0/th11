@@ -352,3 +352,22 @@ in the tilt setter, pass strict cold comparison. The unused standalone
 copies do not establish original C++ class or TU ownership. No new caller
 is claimed to exist in the original binary. Evidence:
 .analysis/gpt-web-20261211-motion-accessors/.
+
+## 2026-12-11: exact motion field writes, vector copy and reset
+
+The retained code island at 419A40..419B0D contains eleven complete
+owners totaling 118 code bytes, separated by native CC padding. Direct
+mapped-text-attested explicit span/entry reviews and independent PE
+decode establish all extents; no incoming references were observed.
+The existing physical motion and vector views identify radial velocity,
+radius, speed, normalized angle, polar-mode read, independent XY
+accessors, three-component velocity assignment, and the complete 0x34-byte
+record reset. The setters preserve the native private EAX/stack ABI; the
+velocity copy uses EAX source and ECX destination. NormalizeAngle and
+memset are the two independently reviewed external call fields.
+The ordinary C++ bodies extend SecondaryMotionAccess.cpp, with a separate
+variable-input diagnostic caller to retain the standalone copies. All
+11 complete primary-TU PDB contributions pass strict cold replay, and
+all 14 previous accessors also pass. Original member class/TU identity
+and authorship remain indeterminate. Evidence:
+.analysis/gpt-web-20261211-motion-accessors2/.

@@ -375,6 +375,17 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00419920,unknown,SecondaryClearing,indeterminate,unknown,secondary-viewport-ghidra-cold-coff-20261117
 0x004199E0,unknown,SecondaryGeometry,indeterminate,unknown,secondary-geometry-origin-20261202ij
 0x00419A20,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
+0x00419A40,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419A50,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419A60,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419A70,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419A90,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419AA0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419AB0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419AC0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419AD0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419AE0,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
+0x00419B00,unknown,SecondaryMotionAccess,indeterminate,unknown,secondary-motion-field-origin-2026-12-11
 0x00419BB0,unknown,SecondaryActorEffectMath,indeterminate,unknown,secondary-effect-polar-origin-20261112
 0x00419BD0,unknown,SecondaryActorInstructions,indeterminate,unknown,secondary-host-random-angle-origin-20261203jr
 0x00419C30,unknown,RuntimeTiming,indeterminate,unknown,register-runtime-frame-timing-origin-20261203ja

@@ -16,3 +16,15 @@ void __stdcall SetSecondaryVectorComponents(SecondaryVector2 *vector, float x, f
 float __stdcall GetSecondaryMotionSpeed(const SecondaryMotionView *motion);
 void __stdcall DisableSecondaryEllipticalMotion(SecondaryMotionView *motion);
 void __stdcall DisableSecondaryPolarMotion(SecondaryMotionView *motion);
+
+void __stdcall SetSecondaryMotionRadialVelocity(SecondaryMotionView *motion, float value);
+void __stdcall SetSecondaryMotionRadius(SecondaryMotionView *motion, float value);
+void __stdcall SetSecondaryMotionSpeed(SecondaryMotionView *motion, float value);
+void __stdcall SetSecondaryMotionAngle(SecondaryMotionView *motion, float angle);
+unsigned int __stdcall GetSecondaryMotionPolarMode(const SecondaryMotionView *motion);
+void __stdcall SetSecondaryVectorY(SecondaryVector2 *vector, float value);
+float __stdcall GetSecondaryVectorY(const SecondaryVector2 *vector);
+void __stdcall SetSecondaryVectorX(SecondaryVector2 *vector, float value);
+float __stdcall GetSecondaryVectorX(const SecondaryVector2 *vector);
+void __stdcall CopySecondaryMotionVelocity(SecondaryMotionView *motion, const CameraVector *velocity);
+void __stdcall ResetSecondaryMotion(SecondaryMotionView *motion);

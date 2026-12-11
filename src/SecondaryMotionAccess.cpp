@@ -71,3 +71,59 @@ void __stdcall DisableSecondaryPolarMotion(SecondaryMotionView *motion)
 {
     motion->flags &= ~1u;
 }
+
+// Additional retained copies following the host animation validation leaf.
+void __stdcall SetSecondaryMotionRadialVelocity(SecondaryMotionView *motion, float value)
+{
+    motion->radialVelocity = value;
+}
+
+void __stdcall SetSecondaryMotionRadius(SecondaryMotionView *motion, float value)
+{
+    motion->radius = value;
+}
+
+void __stdcall SetSecondaryMotionSpeed(SecondaryMotionView *motion, float value)
+{
+    motion->speed = value;
+}
+
+void __stdcall SetSecondaryMotionAngle(SecondaryMotionView *motion, float angle)
+{
+    motion->angle = NormalizeAngle(angle);
+}
+
+unsigned int __stdcall GetSecondaryMotionPolarMode(const SecondaryMotionView *motion)
+{
+    return motion->flags & 1u;
+}
+
+void __stdcall SetSecondaryVectorY(SecondaryVector2 *vector, float value)
+{
+    vector->y = value;
+}
+
+float __stdcall GetSecondaryVectorY(const SecondaryVector2 *vector)
+{
+    return vector->y;
+}
+
+void __stdcall SetSecondaryVectorX(SecondaryVector2 *vector, float value)
+{
+    vector->x = value;
+}
+
+float __stdcall GetSecondaryVectorX(const SecondaryVector2 *vector)
+{
+    return vector->x;
+}
+
+void __stdcall CopySecondaryMotionVelocity(SecondaryMotionView *motion, const CameraVector *velocity)
+{
+    motion->velocity = *velocity;
+}
+
+void __stdcall ResetSecondaryMotion(SecondaryMotionView *motion)
+{
+    memset(motion, 0, sizeof(*motion));
+}
