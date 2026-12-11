@@ -5,11 +5,7 @@
 
 int __stdcall AdvanceStageTimer(StageTimerView *self);
 
-struct LaserPatternPolarVector
-{
-    float x, y;
-    void SetPolar(float angle, float magnitude);
-};
+#include "LaserInitialPolarVector.hpp"
 
 namespace
 {
@@ -39,7 +35,7 @@ void LaserLineInf::Unknown34()
     {
         magnitude = speed - patterns[3].timer.fraction * speed / duration;
     }
-    reinterpret_cast<LaserPatternPolarVector *>(&velocity)->SetPolar(angle, magnitude);
+    reinterpret_cast<LaserInitialPolarVector *>(&velocity)->SetPolar(angle, magnitude);
     AdvanceStageTimer(&patterns[3].timer);
 }
 
@@ -47,7 +43,7 @@ void LaserLineInf::Unknown34()
 void LaserLineInf::Unknown40()
 {
     CameraVector tip;
-    reinterpret_cast<LaserPatternPolarVector *>(&tip)->SetPolar(angle, unknown058);
+    reinterpret_cast<LaserInitialPolarVector *>(&tip)->SetPolar(angle, unknown058);
     tip.x = position.x + tip.x;
     tip.y = position.y + tip.y;
     tip.z = 0.0f;

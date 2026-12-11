@@ -1190,3 +1190,15 @@ the factory remains 175 bytes with a stack request. The independent
 infinite initializer strict comparison still rejects its extent. No new
 exact credit for these three non-exact owners. Evidence:
 .analysis/gpt-web-20261211-laser-polar/.
+
+## 2026-12-11: shared initial and pattern polar helper
+
+The direct native callers at 42586A and 425BB4 use the same 4288B0
+XY polar helper as the line initializer. LaserLinePatterns.cpp now
+uses the existing LaserInitialPolarVector type and actual C++ producer
+instead of a separate unresolved nominal type. Its angular-step exact
+proof retains the native call binding. The reflection owner remains
+non-exact. All three affected exact units passed cold replay. The
+selected full dispatcher retains 16,544 bytes, 4,017 instructions, 467
+calls and the native reader counts. Evidence:
+.analysis/gpt-web-20261211-laser-unify/.
