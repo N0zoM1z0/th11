@@ -20,8 +20,8 @@ diagnostics below retain their recorded independent context.
 | UpdateSecondaryScripts | 45D420 | 142 | 155 /142 |
 | ReadSecondaryIntArgument | 45D4B0 | 146 | 124 /125 |
 | ReadSecondaryFloatArgument | 45D550 | 175 | 184 /168 |
-| ReadSecondaryIntReference | 45D600 | 100 | 94 /85 |
-| ReadSecondaryFloatReference | 45D670 | 145 | 147 /85 |
+| ReadSecondaryIntReference | 45D600 | 100 | Exact; one field |
+| ReadSecondaryFloatReference | 45D670 | 145 | Exact; three fields |
 | SecondaryIntDestination | 45D710 | 48 | 47 /37 |
 | SecondaryFloatDestination | 45D740 | 89 | Exact; two fields |
 | StartSecondaryThread | 45D7A0 | 147 | 154 /61 |
@@ -285,3 +285,17 @@ differences. Eight script/stack units and the host real reader pass.
 The remaining 43 existing shared-source consumers are pending. Evidence:
 .analysis/gpt-web-20261211-resume8/vm-dest-strict.json, vm-dest-cold.log
 and dest-trial.log.
+
+### Exact integer and float reference readers (2026-12-11)
+
+The integer reference reader uses the typed stack base before adding
+its frame and operand offsets. The float reference reader explicitly
+handles the equality-to-minus-one typed pop before its global virtual
+lookup. The complete 100/145-byte primary-TU contributions match
+all four independently identified fields, including the -1 constant
+and truncation calls. The new dynamic probe uses the real fallback
+value readers; it is not a claimed original call site. All 14 selected
+units in four contexts pass, including 12 existing exact consumers.
+Other shared-source consumers still require cold replay.
+Evidence: .analysis/gpt-web-20261211-resume9/ref-cold.log and
+read-secondary-{int,float}-reference-strict.json.

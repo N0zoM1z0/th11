@@ -319,6 +319,10 @@ is not byte-exact credit.
   state-relative displacements. Whole cold owner 16548/4019 with all
   467 calls and reader counts; other case intervals also shift. Adapter
   and both integer-reader units passed; remaining consumers pending.
+- The VM integer/float reference readers 45D600/45D670 are exact
+  (100/145 bytes, four total fields). Typed stack-base arithmetic and
+  the explicit minus-one pop branch restore their complete native
+  bodies. Twelve existing exact consumers passed; others pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

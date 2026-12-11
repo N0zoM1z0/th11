@@ -125,7 +125,10 @@ int __stdcall EndSecondaryStackFrame(SecondaryStack *self)
 int __stdcall ReadSecondaryIntReference(SecondaryVm *self, int reference)
 {
     if (reference >= 0)
-        return *reinterpret_cast<int *>(self->stack.data + self->stack.frame + reference);
+    {
+        SecondaryStack *stack = &self->stack;
+        return *reinterpret_cast<int *>((stack->data + stack->frame) + reference);
+    }
     if (reference == -1)
     {
         PopInt(&self->stack, &reference);
@@ -137,9 +140,12 @@ float __stdcall ReadSecondaryFloatReference(SecondaryVm *self, float reference)
 {
     if (reference >= 0)
         return *reinterpret_cast<float *>(self->stack.data + self->stack.frame + static_cast<int>(reference));
-    if (reference != -1.0f) return self->owner->ReadGlobalFloat(static_cast<int>(reference));
-    PopFloat(&self->stack, &reference);
-    return reference;
+    if (reference == -1.0f)
+    {
+        PopFloat(&self->stack, &reference);
+        return reference;
+    }
+    return self->owner->ReadGlobalFloat(static_cast<int>(reference));
 }
 __declspec(noinline) int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, int index)
 {

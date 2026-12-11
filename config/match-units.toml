@@ -24505,3 +24505,37 @@ size = 16
 linkages = [
   { offset = 12, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x0045D740 },
 ]
+
+[units.read-secondary-int-reference]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-vm-readers-context.cpp", "src/SecondaryHostArguments.cpp"]
+output_dir = "build/match-linked/SecondaryVmReaders"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "VmReaderProbe@24"
+functions = ["ReadSecondaryIntReference"]
+symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z"
+target_address = 0x0045D600
+size = 100
+linkages = [
+  { offset = 76, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+]
+
+[units.read-secondary-float-reference]
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-vm-readers-context.cpp", "src/SecondaryHostArguments.cpp"]
+output_dir = "build/match-linked/SecondaryVmReaders"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "VmReaderProbe@24"
+functions = ["ReadSecondaryFloatReference"]
+symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z"
+target_address = 0x0045D670
+size = 145
+linkages = [
+  { offset = 21, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 41, type = "DIR32", symbol = "__real@bf800000", target = 0x00497F20 },
+  { offset = 128, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+]
