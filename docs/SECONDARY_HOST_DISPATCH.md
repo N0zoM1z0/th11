@@ -1048,3 +1048,28 @@ better local offset addressing but merged one of the 1B4 integer reader
 sites; the explicit per-difficulty count-reader trials introduced extra
 sites. Those variants were discarded. The remaining record-position
 arithmetic and register scheduling are open.
+
+## 2026-12-11: animation ID initialization and angle publication
+
+Case 111 initializes the by-value animation ID with a conditional
+expression. The two operand reads are sequenced explicitly because the
+VM reader can pop a value. The old default construction and branch-local
+assignments copied the factory result separately in each arm. VC9 now
+keeps the distinct hidden-result slots and emits one shared dereference
+and copy after the two calls, as at native 413699.
+
+Spell out the angle assignment in 115 and 111 rather than transferring
+control across their lexical scopes. VC9 now merges the expressions with
+the single float-reader site physically in 115; both position-copy
+branches of 111 perform the complete three-word copy and jump backward
+to the earlier angle tail. The 115 interval is 66 bytes/15 instructions
+(native 66/15); the 111 interval is 229 bytes/58 instructions (native
+233 bytes). Linked addresses, stack slots, register allocation and the
+factory private ABIs still differ. A memcpy copy variant produced
+identical code and was not retained. The selected cold owner is
+16,528 bytes, 4,025 instructions and 467 calls; native is 16,556,
+4,003 and 467. Reader totals agree, including the physical 111/115
+distribution; 1A9/1AA is still the remaining reader-placement mismatch.
+The full owner fails the strict extent check. The explicit __thiscall
+header trial reproduced the identical owner hash before these changes;
+its redundant header spelling was not retained.

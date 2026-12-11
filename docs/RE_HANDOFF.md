@@ -33,9 +33,21 @@ is not byte-exact credit.
   rejects the size. The separate 191 deferred-address variant and explicit
   1B4 read-arm variants were not retained because they changed the native
   reader totals.
-- Next: restore physical placement of 115/111 and 1A9/1AA shared reader tails,
-  and the record-position operand/receiver layout in 191. The entry stack
-  homes and private callee conventions still need complete-owner proof.
+- Case 111 now initializes one by-value animation ID from the two
+  factory expressions, keeping script/file reads ordered. VC9 emits two
+  separate factory calls followed by one shared ID dereference and copy.
+  Ordinary duplicate angle publication expressions let the compiler
+  place the common reader in 115, as native, with both 111 position
+  branches jumping backward to it. Case 115 is 66/66 bytes, case 111
+  is 229/233 bytes; all call counts are preserved. Full cold owner:
+  16,528 bytes, 4,025 instructions, 467 calls, frame 0x308 (native 0x310).
+- The dirty explicit __thiscall declaration was tested against the
+  ordinary member declaration; both selected cold owners had identical
+  SHA-256. Preserve the ordinary declaration rather than change a
+  widely included header for a no-op. The trial patch remains in .analysis.
+- Next: restore physical placement of 1A9/1AA shared count-reader tails,
+  record-position operand/receiver layout in 191, the entry stack homes
+  and the remaining private callee conventions.
 - Use only natural C/C++, the selected unit and affected exact contexts;
   commits use `gpt-web: ...`. No exact credit until strict comparison passes.
 
