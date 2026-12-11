@@ -24,6 +24,15 @@ is not byte-exact credit.
   sequence apart from linked addresses. Full owner: 16,528 bytes, 4,030
   instructions and 467 calls; the strict comparator rejects its extent.
   See `SECONDARY_HOST_DISPATCH.md` for the focused evidence.
+- Case 191 now uses the same bullet-manager singleton as the existing
+  emission implementation. Link the real emission, player-aim, sound and
+  bullet-spawn producers in this dispatcher context. The emitter's record
+  arrives in ESI with no synthetic stack argument; all reader totals and
+  all 467 call sites remain present. The selected cold contribution is
+  16,528 bytes, 4,029 instructions. The complete-owner comparator still
+  rejects the size. The separate 191 deferred-address variant and explicit
+  1B4 read-arm variants were not retained because they changed the native
+  reader totals.
 - Next: restore physical placement of 115/111 and 1A9/1AA shared reader tails,
   and the record-position operand/receiver layout in 191. The entry stack
   homes and private callee conventions still need complete-owner proof.

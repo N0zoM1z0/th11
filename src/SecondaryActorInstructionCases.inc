@@ -808,9 +808,9 @@ case 0x191:
     int index = Integer(self, 0);
     SecondaryHostRecord *item = Record(self, index);
     StoreRecordPosition(item->position, self, index);
-    ProjectileScale() = *reinterpret_cast<float *>(&self->unknown1590);
+    BulletSpawnCutoff() = *reinterpret_cast<float *>(&self->unknown1590);
     EmitSecondaryHostRecord(item);
-    ProjectileScale() = 0.0f;
+    BulletSpawnCutoff() = 0.0f;
     break;
 }
 case 0x192:

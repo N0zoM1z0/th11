@@ -1027,3 +1027,24 @@ complete-owner comparison still rejects the extent; no partial case earns
 exact credit. Private diagnostics:
 `.analysis/gpt-web-host-baseline-20261211.txt` and
 `.analysis/gpt-web-host-difficulty-read-20261211.txt`.
+
+## 2026-12-11: real record emission and singleton identity
+
+Case 191 writes the spawn-distance cutoff at bullet-manager +60, emits the
+record and clears that cutoff. The older SceneClearPool view and BulletInf
+are views of the same native global at 4A8D68, but their distinct names
+were resolved as independent diagnostic anchors. Use the BulletInf
+singleton in this case, and include the existing BulletEmission,
+SecondaryPlayerControllerHelpers, SecondaryDamageSound and BulletSpawn
+producers only in the selected dispatcher context. VC9 now passes the
+record to the real emission function in ESI, rather than pushing it for a
+diagnostic anchor. No callee source was changed.
+
+The selected cold owner is 16,528 bytes (15,752 code plus 776 table), 4,029
+instructions and 467 calls. All three reader totals remain native (83, 11,
+107), as do the host integer and real wrapper totals. The strict extent
+comparison remains non-exact. The deferred record-address trial gave
+better local offset addressing but merged one of the 1B4 integer reader
+sites; the explicit per-difficulty count-reader trials introduced extra
+sites. Those variants were discarded. The remaining record-position
+arithmetic and register scheduling are open.

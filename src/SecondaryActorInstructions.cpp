@@ -4,10 +4,17 @@
 #include "SecondaryHostLookup.hpp"
 #include "MenuPartnerSelection.hpp"
 #include "PauseContinueMenu.hpp"
+#include "Bullet.hpp"
 using namespace SecondaryHostInstructions;
 
 namespace
 {
+// The emitter and its caller use the same bullet-manager singleton.
+__forceinline float &BulletSpawnCutoff()
+{
+    return *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(g_BulletManager) + 0x60);
+}
+
 __forceinline const AnimationVmId &AnimationId(const unsigned int &value)
 {
     return reinterpret_cast<const AnimationVmId &>(value);
@@ -26,7 +33,7 @@ int SecondaryActorManagerView::ExecuteInstruction()
     return state.ExecuteInstruction();
 }
 
-int SecondaryActorStateView::ExecuteInstruction()
+int __thiscall SecondaryActorStateView::ExecuteInstruction()
 {
     SecondaryActorStateView *self = this;
     SecondaryInstruction *instruction = owner->current->instruction;
