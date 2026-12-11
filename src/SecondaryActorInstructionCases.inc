@@ -843,8 +843,9 @@ case 0x1b5:
 }
 case 0x1b6:
 {
-    SecondaryHostRecord *item = Record(self, Integer(self, 0));
-    item->value20 = Real(self, 1);
+    int index = Integer(self, 0);
+    SecondaryActorManagerView *manager = self->owner;
+    self->records[index].parameters.value20 = ReadSecondaryFloatArgument(manager->current, 1);
     break;
 }
 case 0x1b7:
@@ -868,6 +869,7 @@ case 0x194:
     break;
 }
 {
+SecondaryActorManagerView *speedOwner;
 int secondIndex;
 int speedIndex;
 int speedSelection;
@@ -930,7 +932,8 @@ case 0x1b4:
     break;
 }
 secondary_host_speed_one:
-    self->records[speedIndex].parameters.speed = Real(self, 1);
+    speedOwner = self->owner;
+    self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 1);
     secondIndex = 2;
     goto secondary_host_speed_tail;
 case 0x1a6:
@@ -938,44 +941,51 @@ case 0x1a6:
     speedSelection = g_SecondaryControllerGauge;
     if (speedSelection >= 512)
     {
-        self->records[speedIndex].parameters.speed = Real(self, 5);
+        speedOwner = self->owner;
+        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 5);
         secondIndex = 6;
         goto secondary_host_speed_tail;
     }
     if (speedSelection >= -512)
     {
-        self->records[speedIndex].parameters.speed = Real(self, 3);
+        speedOwner = self->owner;
+        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 3);
         secondIndex = 4;
         goto secondary_host_speed_tail;
     }
     goto secondary_host_speed_one;
 secondary_host_speed_tail:
-    self->records[speedIndex].parameters.speed2 = Real(self, secondIndex);
+    speedOwner = self->owner;
+    self->records[speedIndex].parameters.speed2 = ReadSecondaryFloatArgument(speedOwner->current, secondIndex);
     break;
 case 0x1a7:
     speedIndex = ReadSecondaryHostInteger(self, 0);
     speedSelection = g_SecondaryControllerGauge;
     if (speedSelection >= 600)
     {
-        self->records[speedIndex].parameters.speed = Real(self, 9);
+        speedOwner = self->owner;
+        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 9);
         secondIndex = 10;
         goto secondary_host_speed_tail;
     }
     if (speedSelection >= 200)
     {
-        self->records[speedIndex].parameters.speed = Real(self, 7);
+        speedOwner = self->owner;
+        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 7);
         secondIndex = 8;
         goto secondary_host_speed_tail;
     }
     if (speedSelection >= -200)
     {
-        self->records[speedIndex].parameters.speed = Real(self, 5);
+        speedOwner = self->owner;
+        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 5);
         secondIndex = 6;
         goto secondary_host_speed_tail;
     }
     if (speedSelection >= -600)
     {
-        self->records[speedIndex].parameters.speed = Real(self, 3);
+        speedOwner = self->owner;
+        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 3);
         secondIndex = 4;
         goto secondary_host_speed_tail;
     }
@@ -1077,8 +1087,10 @@ case 0x199:
     Record(self, index)->patterns.values[slot].value4 = ReadSecondaryHostInteger(self, 3);
     Record(self, index)->patterns.values[slot].value2 = ReadSecondaryHostInteger(self, 4);
     Record(self, index)->patterns.values[slot].value3 = ReadSecondaryHostInteger(self, 5);
-    Record(self, index)->patterns.values[slot].real0 = Real(self, 6);
-    Record(self, index)->patterns.values[slot].real1 = Real(self, 7);
+    SecondaryActorManagerView *manager = self->owner;
+    Record(self, index)->patterns.values[slot].real0 = ReadSecondaryFloatArgument(manager->current, 6);
+    manager = self->owner;
+    Record(self, index)->patterns.values[slot].real1 = ReadSecondaryFloatArgument(manager->current, 7);
     break;
 }
 case 0x14e:

@@ -2078,3 +2078,21 @@ decoder local-storage controls enlarge the frame and may lose calls;
 they are not selected. Evidence: .analysis/gpt-web-20261211-resume12/
 angle-cold-diagnostic.txt, angle-cold-metrics.txt, angle-affected.log,
 angle-record.log and decoder.log.
+
+### 2026-12-11: record operand owner reloads
+
+The 1B6 indexed value20 store now uses the native EAX current-VM
+chain, restoring its complete 49-byte case sequence. Case 199
+refreshes the manager between the real0/real1 reads; both chains
+match the native registers, but the record-stride home is still
++1C instead of +38. The shared speed tail likewise recovers the
+EBX manager reload and the 1A7 second high-band reader now loads
+its owner before computing the record stride. The whole cold
+owner is 16548/4021 versus the previous 16532/4018; the native
+owner is 16556/4003. All 467 calls, reader multiplicities and frame
+0x310 are retained. Four selected exact consumers pass. Explicit
+difficulty-index selection loses the native float temporary and
+alters the global frame; those variants were rejected. Evidence:
+.analysis/gpt-web-20261211-resume14/record-cold-diagnostic.txt,
+record-cold-metrics.txt, record-affected.log, combined.log and
+difficulty-pair{,2}.log.
