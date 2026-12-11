@@ -137,6 +137,8 @@ is not byte-exact credit.
   native unchecked access is retained for that instruction family.
   Selected owner: 16,528 bytes/4,009 instructions/466 calls; all 16
   affected exact units passed (14 contexts). The merged tail remains.
+- The 4198C0 vector preset reset now has a standalone 27-byte exact
+  linked proof in the real dispatcher context, with three DIR32 fields.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

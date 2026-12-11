@@ -23723,3 +23723,22 @@ linkages = [
   { offset = 194, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
   { offset = 212, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0045FC2C },
 ]
+
+[units.reset-secondary-host-vector]
+artifact_kind = "linked-pe"
+source = "src/SecondaryHostMotion.cpp"
+inputs = ["src/SecondaryHud.hpp", "src/ChainRegistration.hpp"]
+support_sources = ["src/SecondaryActorManagerAdapter.cpp", "probes/secondary-script-push-context.cpp", "probes/secondary-game-state-context.cpp", "src/SecondaryGameplay.cpp", "src/ScreenEffectInitialization.cpp", "src/SecondaryEclDebug.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/StageTween.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryGameplaySupport.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp", "src/SecondaryHostLookup.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryHostRandomAngle.cpp", "src/SecondaryAngleMath.cpp", "src/AnimationExtentMagnitude.cpp", "src/RuntimeGameHelpers.cpp", "src/SecondaryPairAccess.cpp", "src/SecondaryEmitterPositioned.cpp", "src/AnimationVmPositioned.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/PauseContinueMenuSupport.cpp", "src/BulletEmission.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryDamageSound.cpp", "src/BulletSpawn.cpp", "src/SecondaryHostMiscLeaves.cpp", "src/Laser.cpp", "src/LaserLinePatterns.cpp", "src/ChainRemove.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "src/SmollScoreRuntime.cpp", "src/SecondarySpellStageFinish.cpp", "src/RuntimeGameRewards.cpp", "src/SceneProjectileBoundaryEffects.cpp", "src/SecondaryClearing.cpp", "src/SecondaryDialogueLifetime.cpp", "src/SecondaryDialogueInitialization.cpp", "src/SecondaryDebugHudDialogue.cpp", "src/SecondaryDialogueActorCleanup.cpp", "src/StageScriptSeek.cpp", "src/SecondaryStageProgress.cpp", "src/ItemUpdate.cpp", "src/SecondaryPlayerController.cpp", "src/MenuPartnerSelection.cpp", "src/SecondarySpellStageInitialization.cpp", "src/StageAnimationVmBind.cpp", "src/SecondaryActorSlotSetup.cpp", "src/SecondaryActorMeshCleanup.cpp", "src/VmBindings.cpp"]
+normal_support_sources = ["src/SecondaryActorManagerAdapter.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHostLookup.cpp", "src/AnimationExtentMagnitude.cpp", "src/StageScriptSeek.cpp"]
+output_dir = "build/match-linked/SecondaryHostVectorReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryHudOwnersProbe@12"
+functions = ["ResetSecondaryHostVector"]
+symbol = "?ResetSecondaryHostVector@@YGXPAUCameraVector@@@Z"
+target_address = 0x004198C0
+size = 27
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x004C326C },
+  { offset = 10, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x004C326C, addend = 4 },
+  { offset = 19, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x004C326C, addend = 8 },
+]

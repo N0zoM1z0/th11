@@ -71,6 +71,7 @@ AnimationRendererUpdatePriority26,0x00455120,function
 ClearSecondaryHostActorsByGroup,0x00412900,function
 DestroySecondaryHostMesh,0x004029A0,function
 ReadAnimationFileTexture,0x0042B650,function
+ResetSecondaryHostVector,0x004198C0,function
 RestoreRuntimeStageSelection,0x0042B660,function
 CrossCameraVectors,0x0042B680,function
 AnimationUnaryMathC,0x0042B6D0,function

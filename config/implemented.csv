@@ -99,6 +99,7 @@ BeginSecondaryStageTransition
 BindAnimationFileScript
 ClearSecondaryHostActorsByGroup
 DestroySecondaryHostMesh
+ResetSecondaryHostVector
 SetSecondaryHostSlot
 SwitchAnimationVmScript
 BindAnimationScript

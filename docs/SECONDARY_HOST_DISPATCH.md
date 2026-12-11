@@ -1625,3 +1625,16 @@ with all 135 switch entries and reader multiplicities retained.
 The strict whole-owner extent comparison fails. All 16 exact
 consumers of the changed cases include pass their cold replay in
 14 contexts. Evidence: .analysis/gpt-web-20261211-boss-leaf/.
+
+## 2026-12-11: exact vector reset dependency
+
+The sole native call to 4198C0 is the dispatcher motion reset at
+41397E. Its complete 27-byte extent copies the three words at
+4C326C into the destination in EAX, with no stack argument. The
+existing natural assignment in SecondaryHostMotion.cpp produces
+the same private ABI in the real dispatcher context. Compile that
+TU as primary while retaining the dispatcher as a support producer.
+The cold linked Oracle validates unique PE/MAP/PDB ownership and
+all three DIR32 fields (offsets 2, 10, 19; addends 0, 4, 8) with
+zero differences. The original class/TU and data origin remain open.
+Evidence: .analysis/gpt-web-20261211-boss-leaf/vector-compare.json.
