@@ -1003,7 +1003,6 @@ case 0x1a8:
 {
 SecondaryHostRecord *countRecord;
 int rank, countValue, countNext;
-bool lowerBand;
 case 0x1aa:
     countRecord = Record(self, ReadSecondaryHostInteger(self, 0));
     rank = g_SecondaryControllerGauge;
@@ -1024,8 +1023,8 @@ case 0x1aa:
     }
     else
     {
-        lowerBand = rank < -600;
-        goto secondary_host_select_lower_count;
+        if (rank < -600) goto secondary_host_lowest_count;
+        goto secondary_host_middle_count;
     }
     goto secondary_host_store_count;
 case 0x1a9:
@@ -1037,10 +1036,9 @@ case 0x1a9:
         countRecord->count1 = static_cast<short>(ReadSecondaryHostInteger(self, 6));
         break;
     }
-    lowerBand = rank < -512;
-secondary_host_select_lower_count:
-    if (!lowerBand)
+    if (rank >= -512)
     {
+secondary_host_middle_count:
         countValue = ReadSecondaryHostInteger(self, 3);
         countNext = 4;
 secondary_host_store_count:
@@ -1048,6 +1046,7 @@ secondary_host_store_count:
         countRecord->count1 = static_cast<short>(ReadSecondaryHostInteger(self, countNext));
         break;
     }
+secondary_host_lowest_count:
     countRecord->count0 = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     countRecord->count1 = static_cast<short>(ReadSecondaryHostInteger(self, 2));
     break;

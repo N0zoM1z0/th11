@@ -2012,3 +2012,21 @@ last expands the frame to 0x950. Other local interval sizes, including
 133 (201 to 197), shift with global allocation. Evidence:
 .analysis/gpt-web-20261211-resume8/boss-record-trial.log,
 record-cold-diagnostic.txt, record-cold-metrics.txt and record-affected.log.
+
+### 2026-12-11: shared lower count branches without materialized boolean
+
+The 1A9/1AA lower-band decision is now expressed as the actual pair
+of middle/lowest branch targets rather than a shared bool. VC9
+merges the condition-code edge and no longer emits SETL/TEST. The
+1A9 interval contracts from 173 bytes/38 instructions to 168/36
+(native165/35); 1AA remains native118 bytes, with the distinct
+-512/-600 thresholds and original seven/four reader sites retained.
+The full cold dispatcher remains 16548 bytes/4019 instructions,
+467 calls, 135 entries and frame 0x310, with no per-case reader
+count differences. Strict full-owner extent still fails. The
+adapter and both integer reader units pass. The opposite branch
+order loses the 7/4 physical call distribution and is not selected.
+The 194 field and 12A reference controls alter global allocation
+without sufficient improvement; the clear-loop control is identical.
+Evidence: .analysis/gpt-web-20261211-resume9/boss-trials.log,
+count-cold-diagnostic.txt, count-cold-metrics.txt and count-affected.log.

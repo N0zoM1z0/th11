@@ -323,6 +323,11 @@ is not byte-exact credit.
   (100/145 bytes, four total fields). Typed stack-base arithmetic and
   the explicit minus-one pop branch restore their complete native
   bodies. Twelve existing exact consumers passed; others pending.
+- The 1A9/1AA lower count branches now share real conditional branch
+  targets rather than a materialized bool. Native condition-code
+  join restored, 1A9 173 -> 168 (native165), 1AA118, readers7/4.
+  Full cold metrics unchanged at16548/4019/467/frame310; adapter and
+  both integer reader units pass. Remaining wide consumers pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.
