@@ -289,6 +289,10 @@ is not byte-exact credit.
   bytes, one reviewed ApplyPerspectiveCamera binding). The actual
   dispatcher call still specializes index zero; retain the generic
   renderer/index producer context when testing that call boundary.
+- Actor detach 410B60 is now exact: 82 bytes/29 instructions, one
+  master DIR32 field. Direct manager-relative head/tail source accesses
+  restore EDX actor and EAX node roles. Lifetime's three other exact
+  units passed; 19 existing wide consumers remain pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

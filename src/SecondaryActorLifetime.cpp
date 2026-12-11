@@ -103,8 +103,8 @@ void __stdcall DetachSecondaryActor(SecondaryActorManagerView *self)
 {
     SecondaryMasterView *master = g_SecondaryMaster;
     SecondaryActorNode *node = &self->state.node;
-    if (master->first == node) master->first = node->next;
-    if (master->last == node) master->last = node->previous;
+    if (master->first == node) master->first = self->state.node.next;
+    if (master->last == node) master->last = self->state.node.previous;
     if (node->next) node->next->previous = node->previous;
     if (node->previous) node->previous->next = node->next;
     node->next = 0;

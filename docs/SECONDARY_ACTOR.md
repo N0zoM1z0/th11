@@ -280,3 +280,16 @@ reader and call counts remain unchanged. The adapter and both fallback
 reader exact units passed scoped cold replay; 16 other consumers remain
 pending. Evidence: .analysis/gpt-web-20261211-resume5/factory-cold-disasm.txt,
 factory-bitfields.log, factory-member.log and factory-affected.log.
+
+### Exact actor detach (2026-12-11)
+
+The master head and tail updates in 410B60 now access the original
+manager-relative node fields directly, rather than through the
+computed node pointer. The subsequent reciprocal links and two clear
+stores retain the node-relative accesses. This restores the EDX actor
+receiver, EAX node pointer, zero-register stores and complete 82-byte
+body. A cold lifetime primary-TU comparison replays the sole master
+DIR32 field with zero differences. All three existing lifetime exact
+units pass. The wide dispatcher diagnostic agrees, but its exact
+consumers still need cold replay. Evidence:
+.analysis/gpt-web-20261211-resume7/detach-strict.json and detach-cold.log.
