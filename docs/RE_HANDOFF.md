@@ -280,6 +280,11 @@ is not byte-exact credit.
   return; two RET8 exits still differ from native RET4. The full
   dispatcher cold metrics/readers are unchanged. The adapter and two
   fallback readers passed; 16 other factory consumers remain pending.
+- The 457-byte actor effect emitter 4101D0 now reuses the position's
+  XY words for the polar result and rounds scaled components before
+  origin addition. Cold primary owner 457/123/seven calls, native
+  0x1C frame and RET4. Drop-call registers and fields remain open.
+  Copy/snapshot exact units passed; four other consumers pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

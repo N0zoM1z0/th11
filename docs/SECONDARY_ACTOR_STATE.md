@@ -274,3 +274,20 @@ context preserves AdvanceSecondaryMotion and the three timer-offset
 wrapper contexts pass. The other 72 existing shared-source exact units
 remain pending. Evidence: .analysis/gpt-web-20261211-resume5/
 timer-strict.json, timer-cold.log and timer-wrapper-cold.log.
+
+### Effect emission coordinate publication (2026-12-11)
+
+Native 4101D0 writes the ellipse to the XY words of the eventual drop
+position, multiplies each component by the random scale and rounds to
+float before adding the world origin. The maintained source now uses
+one real CameraVector with the existing two-float polar view, not two
+independent temporaries or a fused scale/add expression. The pointer
+walk retains the eleven native count buckets and the full 48-byte
+clear. With real generic RNG, normal-COFF polar and drop producers the
+cold primary owner is 457 bytes/123 instructions/seven calls/RET4,
+with native 0x1C frame (previous isolated body 436/122). The drop
+call ABI, first-loop initialization scheduling and complete field
+replay remain open; equal extent is not exact. The two copy/snapshot
+consumers passed; fog tween, debug-script load, joystick binding and
+scene clear remain pending. Evidence: .analysis/gpt-web-20261211-resume6/
+effect-vector.log, effect-cold-disasm.txt, effect-affected-copy.log.

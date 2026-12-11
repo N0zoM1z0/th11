@@ -24389,3 +24389,20 @@ linkages = [
   { offset = 52, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
   { offset = 86, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
 ]
+
+
+[units.emit-secondary-actor-effects]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorEffects.cpp"
+inputs = ["src/SecondaryActorState.hpp", "src/SecondaryEffectPolar.hpp"]
+support_sources = ["probes/secondary-actor-effects-context.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "probes/random-context.cpp", "probes/laser-clearing-callees-context.cpp"]
+normal_support_sources = ["src/SecondaryEffectPolar.cpp"]
+output_dir = "build/match-linked/SecondaryActorEffects"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorEffectsProbe@8"
+functions = ["EmitSecondaryActorEffects"]
+symbol = "?EmitSecondaryActorEffects@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z"
+target_address = 0x004101D0
+size = 457
+linkages = []

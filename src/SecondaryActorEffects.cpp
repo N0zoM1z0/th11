@@ -9,8 +9,9 @@ extern RandomStateView g_TextRandomState;
 
 namespace
 {
-// The input RNG is a full unsigned 32-bit sample. In the native x87 code it
-// is first rounded to single precision, then scaled with 64-bit constants.
+// The input is a full unsigned 32-bit sample. VC9 retains the unsigned
+// conversion in x87 through normalization; the centered/unit values are
+// stored as floats before the following scaling operations.
 __forceinline float EffectRandomAngle()
 {
     float sample = static_cast<float>(RandomNext32(&g_TextRandomState));
@@ -33,16 +34,21 @@ void __stdcall EmitSecondaryActorEffects(SecondaryActorEffectView *effect,
 {
     float angle = EffectRandomAngle();
     int *counts = reinterpret_cast<int *>(effect) + 1;
-    for (int category = 0; category < 11; ++category)
+    int *current = counts;
+    for (int category = 0; category < 11; ++category, ++current)
     {
-        for (int count = 0; count < counts[category]; ++count)
+        for (int count = 0; count < *current; ++count)
         {
-            SecondaryEffectPolarVector ellipse;
+            // The native ellipse output shares the XY words of the drop position.
+            CameraVector position;
+            SecondaryEffectPolarVector &ellipse = *reinterpret_cast<SecondaryEffectPolarVector *>(&position);
             ellipse.SetPolar(angle, effect->width, effect->height);
             float scale = EffectRandomScale();
-            CameraVector position;
-            position.x = static_cast<float>(origin->x + scale * ellipse.x);
-            position.y = static_cast<float>(origin->y + scale * ellipse.y);
+            // Round each scaled component before adding the origin.
+            position.x = static_cast<float>(scale * position.x);
+            position.y = static_cast<float>(scale * position.y);
+            position.x = static_cast<float>(origin->x + position.x);
+            position.y = static_cast<float>(origin->y + position.y);
             position.z = static_cast<float>(origin->z + 0.0);
             SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &position,
                 category + 1, 0xffffffffu, -1.5707963705062866f, 2.200000047683716f);
