@@ -1784,3 +1784,19 @@ complete body remains non-exact. The dispatcher retains 16,544 bytes,
 4,017 instructions, 467 calls, 135 entries and every per-case reader
 count. All 19 affected exact units passed in 17 cold contexts.
 Evidence: .analysis/gpt-web-20261211-camera-abi/.
+
+## 2026-12-11: retain the generic stage-progress boundary
+
+The existing variable-input diagnostic caller for the independently exact
+419790 SetProgress is included in the selected dispatcher link. This
+prevents the single global-address call from specializing away its
+object argument. The callee is again the original 16-byte EAX/ECX
+body, verified byte-for-byte in the cold dispatcher build. Case 158
+recovers the progress-value move, global-object address load, and
+26-byte interval (previously 19). The reader register assignment
+still differs. The complete dispatcher is 16,552 bytes, 4,019
+instructions, 467 calls, frame 0x310, 135 entries, with all reader
+multiplicities unchanged. The full strict comparison rejects its
+extent. This context is diagnostic; no additional native call site
+is claimed. No existing exact context inputs changed. Evidence:
+.analysis/gpt-web-20261211-stage-progress-wide/cold-diagnostic.txt.
