@@ -330,3 +330,43 @@ Strict proof: `.analysis/secondary-host-random-angle-final-strict-20261203jr.jso
 Only this new unit consumes the new source file; prior exact contexts are
 unchanged. This closes the complete helper, while the interpreter remains its
 separate full-source frontier.
+
+## 2026-12-11: fourteen retained motion accessors
+
+The aligned bodies at 4197D0 through 4198B4 are absent from the initial
+Ghidra function inventory. Mapped-text-attested explicit-span review and
+independent PE decoding establish 14 complete bodies, totaling 109 code bytes
+(excluding the intervening native CC bytes). There are no observed direct
+entry calls/jumps or stored addresses, and no external interior references.
+The shared motion layout identifies the tilt, ellipse ratio, radial velocity,
+radius and speed getters, mode bit setters/clearers and XY velocity writes.
+The two-component vector writer stores only offsets 0 and 4; its original
+nominal owner is unknown. The tilt setter at 419810 calls NormalizeAngle
+(458ED0) before publishing +28.
+
+`SecondaryMotionAccess.cpp` uses ordinary typed C++ functions. One independent
+variable-input diagnostic caller produces the observed private EAX/stack
+conventions through VC9 /GL without register annotations. All 14 complete
+public primary-TU contributions, including the sole reviewed REL32 at +9
+in the tilt setter, pass strict cold comparison. The unused standalone
+copies do not establish original C++ class or TU ownership. No new caller
+is claimed to exist in the original binary. Evidence:
+.analysis/gpt-web-20261211-motion-accessors/.
+
+## 2026-12-11: exact motion accessors in the unreferenced code island
+
+Read-only Ghidra explicit-span review and independent PE decoding establish
+fourteen complete owners from 4197D0 through 4198B4, totaling 109 code bytes
+(excluding all intervening CC bytes). No incoming references were observed.
+The recovered C++ reads tilt, ellipse ratio, radius, radial velocity and speed;
+sets/clears the polar and ellipse mode bits; stores individual velocity and
+ellipse fields, normalizes tilt, and writes the two components of a vector.
+The existing SecondaryMotionView and SecondaryVector2 types supply the observed
+physical field offsets. The original member classes, TU partition and origin
+remain indeterminate. A dynamic diagnostic caller is used only to keep these
+otherwise unreferenced owners live; it does not claim a native call site. Pinned
+VC9 /GL naturally assigns the observed private EAX receiver to the direct
+accessors and retains the two stack inputs for the normalized tilt setter.
+All fourteen complete primary-TU PDB contributions, including the single
+NormalizeAngle REL32 in 419810, pass strict cold replay with zero differences.
+Evidence: .analysis/gpt-web-20261211-motion-accessors/span.txt and cold-replay.log.

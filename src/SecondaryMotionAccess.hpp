@@ -1,0 +1,18 @@
+#pragma once
+#include "SecondaryActorState.hpp"
+
+// Physical motion fields shared by the actor's local and offset records.
+float __stdcall GetSecondaryMotionTilt(const SecondaryMotionView *motion);
+float __stdcall GetSecondaryMotionEllipseRatio(const SecondaryMotionView *motion);
+void __stdcall EnableSecondaryEllipticalMotion(SecondaryMotionView *motion);
+void __stdcall SetSecondaryMotionEllipseRatio(SecondaryMotionView *motion, float ratio);
+void __stdcall SetSecondaryMotionTilt(SecondaryMotionView *motion, float tilt);
+void __stdcall SetSecondaryMotionVelocityY(SecondaryMotionView *motion, float y);
+void __stdcall SetSecondaryMotionVelocityX(SecondaryMotionView *motion, float x);
+float __stdcall GetSecondaryMotionRadius(const SecondaryMotionView *motion);
+float __stdcall GetSecondaryMotionRadialVelocity(const SecondaryMotionView *motion);
+void __stdcall EnableSecondaryPolarMotion(SecondaryMotionView *motion);
+void __stdcall SetSecondaryVectorComponents(SecondaryVector2 *vector, float x, float y);
+float __stdcall GetSecondaryMotionSpeed(const SecondaryMotionView *motion);
+void __stdcall DisableSecondaryEllipticalMotion(SecondaryMotionView *motion);
+void __stdcall DisableSecondaryPolarMotion(SecondaryMotionView *motion);

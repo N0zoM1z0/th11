@@ -176,6 +176,14 @@ is not byte-exact credit.
   the stack request/RET8 still differs from native EBX/RET4. The selected
   context links the real bullet-to-actor caller at418460 as well. All 19
   affected exact units pass; dispatcher metrics remain unchanged.
+- Recovered 14 previously unindexed retained motion accessor bodies at
+  4197D0..4198B4: 109 exact C++ code bytes, one shared independent
+  /GL context, and one verified NormalizeAngle call. No original
+  standalone caller/class/TU identity is asserted.
+- The adjacent fourteen unreferenced motion/vector accessors at
+  4197D0..4198B4 are now strictly exact (109 code bytes; one linked
+  field). Their native source class and TU identity remain unknown.
+  The diagnostic context is separate from the full dispatcher.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

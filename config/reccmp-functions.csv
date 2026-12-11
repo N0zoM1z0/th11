@@ -1305,3 +1305,17 @@ std::basic_string<char>::assign(const char *),0x00444A60,function
 "std::basic_string<char>::assign(const std::string &, size_t, size_t)",0x00444AA0,function
 "std::basic_string<char>::assign(const char *, size_t)",0x00444C30,function
 std::basic_string<char>::erase,0x00444D10,function
+GetSecondaryMotionTilt,0x004197D0,function
+GetSecondaryMotionEllipseRatio,0x004197E0,function
+EnableSecondaryEllipticalMotion,0x004197F0,function
+SetSecondaryMotionEllipseRatio,0x00419800,function
+SetSecondaryMotionTilt,0x00419810,function
+SetSecondaryMotionVelocityY,0x00419830,function
+SetSecondaryMotionVelocityX,0x00419840,function
+GetSecondaryMotionRadius,0x00419850,function
+GetSecondaryMotionRadialVelocity,0x00419860,function
+EnableSecondaryPolarMotion,0x00419870,function
+SetSecondaryVectorComponents,0x00419880,function
+GetSecondaryMotionSpeed,0x00419890,function
+DisableSecondaryEllipticalMotion,0x004198A0,function
+DisableSecondaryPolarMotion,0x004198B0,function
