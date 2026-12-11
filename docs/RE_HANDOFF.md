@@ -124,6 +124,13 @@ is not byte-exact credit.
   159/32); the register staging still differs. The nearby 133 interval
   is now 201 bytes, but not a byte match. Selected frame 0x310 and
   all reader counts remain native.
+- Object lookup in 19E/19F/1A0-1A3/1C0 now traverses the real
+  LaserInf head.next and returns LaserDataInf, sharing the factory's
+  global at 4A8E94. Its canonical 31-byte lookup remains exact with
+  the updated symbol binding. Use actual position, speed, angle and
+  ID members; retain the 45C parameter view until its concrete
+  derived-class meaning is established. The full dispatcher retains
+  16,528 bytes/4,007 instructions/466 calls.
 - Next: restore 1AD/1B2 factory-tail ownership, native stack homes, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

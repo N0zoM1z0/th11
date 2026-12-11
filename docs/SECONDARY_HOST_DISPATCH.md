@@ -1589,3 +1589,21 @@ frame 0x310, and all per-case reader multiplicities intact. The 133
 interval also becomes 201 bytes; neither interval is claimed exact.
 The strict whole-owner comparator rejects the extent. Evidence:
 .analysis/gpt-web-20261211-record-reset-refine/selected.txt.
+
+## 2026-12-11: actual laser identity lookup
+
+The native factory and 4108D0 lookup share the manager pointer at
+4A8E94. LaserInf embeds the head node at 0x10 and its first live object
+is head.next at 0x18. LaserDataInf::next and id occupy 0x08 and 0x6C.
+Replace the duplicate lookup node and manager alias with the existing
+LaserInf and LaserDataInf types. The 31-byte lookup's canonical COFF
+comparison passes with the real global symbol at its unchanged native
+relocation target; the lookup is an existing exact dependency, not new
+credit. The dispatcher uses the actual laser virtual Clear slot and
+position/speed/angle/ID members. Keep the 19F copy boundary and the
+1A3 physical 45C parameter view: their concrete derived-class meaning
+is not established. Other legacy clear-manager consumers are unchanged.
+Selected cold dispatcher: 16,528 bytes, 4,007 instructions, 466 calls,
+135 entries, native frame 0x310 and all per-case reader multiplicities.
+The complete extent check still fails. Evidence:
+.analysis/gpt-web-20261211-real-laser-lookup/.

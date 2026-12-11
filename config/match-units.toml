@@ -7598,15 +7598,15 @@ relocations = [
 [units.find-secondary-clear-object-by-identity]
 artifact_kind = "coff"
 source = "src/SecondaryHostLookup.cpp"
-inputs = ["src/SecondaryHud.hpp", "src/SecondaryDialogue.hpp", "src/SecondaryClearing.hpp"]
+inputs = ["src/SecondaryHud.hpp", "src/SecondaryDialogue.hpp", "src/Laser.hpp"]
 object = "build/match/SecondaryHostLookup.obj"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
 functions = ["FindSecondaryClearObjectByIdentity"]
-symbol = "?FindSecondaryClearObjectByIdentity@@YIPAUSecondaryClearIdentityNode@@H@Z"
+symbol = "?FindSecondaryClearObjectByIdentity@@YIPAVLaserDataInf@@H@Z"
 target_address = 0x004108D0
 size = 31
 relocations = [
-  { offset = 1, type = "DIR32", symbol = "?g_SecondaryClearManager@@3PAUSecondaryClearManagerView@@A", target = 0x004A8E94 },
+  { offset = 1, type = "DIR32", symbol = "?g_LaserManager@@3PAVLaserInf@@A", target = 0x004A8E94 },
 ]
 
 [units.replay-record-stage-link-destructor]

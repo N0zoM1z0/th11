@@ -1,7 +1,7 @@
 #include "SecondaryHostLookup.hpp"
 #include "SecondaryHud.hpp"
 #include "SecondaryDialogue.hpp"
-#include "SecondaryClearing.hpp"
+#include "Laser.hpp"
 
 // The 0x410720 native owner reads the current dialogue's frame delay through
 // the HUD, without testing either pointer for null.
@@ -11,29 +11,12 @@ int __cdecl ReadSecondaryHostDialogueDelay()
     return hud->dialogue->delay;
 }
 
-// This overlay deliberately does not assume an original class identity: the
-// observed cleanup chain has its next link at +8 and its identity at +0x6c.
-struct SecondaryClearIdentityNode
+// Native 0x4108D0: the factory and lookup share the same laser manager.
+LaserDataInf *__fastcall FindSecondaryClearObjectByIdentity(int identity)
 {
-    void *vtable;
-    unsigned int flags;
-    SecondaryClearIdentityNode *next;
-    int state;
-    unsigned char unknown010[0x6c - 0x10];
-    int identity;
-};
-typedef char SecondaryClearIdentityNextOffset[
-    (offsetof(SecondaryClearIdentityNode, next) == 8) ? 1 : -1];
-typedef char SecondaryClearIdentityFieldOffset[
-    (offsetof(SecondaryClearIdentityNode, identity) == 0x6c) ? 1 : -1];
-
-// Complete native 0x4108D0..0x4108EE: zero is not a searchable identity.
-SecondaryClearIdentityNode *__fastcall FindSecondaryClearObjectByIdentity(int identity)
-{
-    SecondaryClearIdentityNode *node = reinterpret_cast<SecondaryClearIdentityNode *>(
-        g_SecondaryClearManager->first);
+    LaserDataInf *node = g_LaserManager->head.next;
     if (identity != 0)
         for (; node; node = node->next)
-            if (node->identity == identity) return node;
+            if (node->id == identity) return node;
     return 0;
 }

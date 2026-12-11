@@ -1,6 +1,6 @@
 #pragma once
 
-struct SecondaryClearIdentityNode;
+class LaserDataInf;
 
 int __cdecl ReadSecondaryHostDialogueDelay();
-SecondaryClearIdentityNode *__fastcall FindSecondaryClearObjectByIdentity(int identity);
+LaserDataInf *__fastcall FindSecondaryClearObjectByIdentity(int identity);
