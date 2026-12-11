@@ -1188,3 +1188,29 @@ The complete selected cold owner is 16,392 bytes and 4,013 instructions,
 466 calls, with all per-case reader multiplicities preserved. The
 strict comparator rejects its extent. No exact credit is claimed.
 Evidence: `.analysis/gpt-web-20261211-packet-bindings/laser-diagnostic.txt`.
+
+## 2026-12-11: real control and progress owners
+
+Replace the declaration-only host aliases by the existing implementations
+identified at 438440, 4489E0, 41D2A0, 40B3A0, 412880, 40CD60, 419790,
+and 404F20. These are the native popup, screen effect, dialogue start,
+scene boundary effects, dialogue actor cleanup, spell finish, game-state
+progress setter and stage-script seek. The 151 argument list now
+generates the native right-to-left reader/push sequence under VC9.
+The real clear-object and dialogue helpers are linked in the selected
+dispatcher unit; their source implementations are unchanged.
+
+The extra existing ItemUpdate and menu-partner calls prevent screen
+effect and popup constant specialization. SecondaryPlayerController
+provides the actual mixed clearing calls; the resulting dispatcher
+retains all four native radius-clear pairs. Without it, LTCG merges
+one pair. All per-case reader multiplicities still agree. The selected
+cold owner is 16,372 bytes, 4,002 instructions and 466 calls. One
+advanced-packet factory site remains merged. The entry uses a stack
+receiver instead of native ECX, and its frame is 0x2F8 rather than
+0x310. Excluding the added real callers one at a time did not restore
+ECX. Neither the body size nor the instruction count constitutes exact
+credit. The full-owner comparator rejects the extent. Observations:
+`.analysis/gpt-web-20261211-control-bindings/callers-diagnostic.txt`;
+cached link and packet-tail trials are in the corresponding private
+analysis directories.

@@ -6,6 +6,15 @@
 #include "PauseContinueMenu.hpp"
 #include "Bullet.hpp"
 #include "SecondaryHostMiscLeaves.hpp"
+#include "SecondaryHud.hpp"
+#include "SecondaryDialogueLifetime.hpp"
+#include "SmollScoreRuntime.hpp"
+#include "StageScript.hpp"
+#include "SecondaryStageProgress.hpp"
+
+void __stdcall FinishSecondarySpellStage();
+int __stdcall UpdateSceneProjectileBoundaryEffects(int effects);
+void __cdecl ClearSecondaryDialogueActors();
 using namespace SecondaryHostInstructions;
 
 // The host bullet-effects and circular-sampling owners use this same

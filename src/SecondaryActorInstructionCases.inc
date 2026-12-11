@@ -134,7 +134,7 @@ case 0x1c2:
 {
     int score = Integer(self, 0);
     AddSecondaryActorScore(score);
-    ShowSecondaryHostScore(score, &self->world.position, -1);
+    ShowSmallScorePopup(score, &self->world.position, 0xffffffffu);
     break;
 }
 case 0x103:
@@ -1067,7 +1067,7 @@ case 0x155:
     break;
 }
 case 0x19a:
-    SetSecondaryHostStageMode(1);
+    UpdateSceneProjectileBoundaryEffects(1);
     ClearSecondaryObjects(1, 0);
     break;
 case 0x150:
@@ -1078,19 +1078,18 @@ case 0x150:
 }
 case 0x151:
 {
-    int value2 = ReadSecondaryHostInteger(self, 2);
-    int value1 = ReadSecondaryHostInteger(self, 1);
-    int value0 = ReadSecondaryHostInteger(self, 0);
-    CreateSecondaryHostScreenEffect(1, value0, value1, value2, 0x43);
+    // VC9 evaluates these operands right-to-left, as the native caller does.
+    CreateSecondaryHudScreenEffect(1, ReadSecondaryHostInteger(self, 0),
+        ReadSecondaryHostInteger(self, 1), ReadSecondaryHostInteger(self, 2), 0x43);
     break;
 }
 case 0x152:
-    CreateSecondaryHostTransition(ReadSecondaryHostInteger(self, 0));
-    SetSecondaryHostStageMode(0);
+    StartSecondaryDialogue(ReadSecondaryHostInteger(self, 0));
+    UpdateSceneProjectileBoundaryEffects(0);
     ClearSecondaryObjects(0, 0);
     // Native fallthrough into the same actor-clear call as 159.
 case 0x159:
-    ClearSecondaryHostActors();
+    ClearSecondaryDialogueActors();
     break;
 case 0x153:
     if (ControlHud()->dialogue && ReadSecondaryHostDialogueDelay() == 0) return -1;
@@ -1135,7 +1134,7 @@ secondary_host_reset_frame:
     SetStageTimer(&self->frame, 0);
     break;
 case 0x157:
-    FinishSecondaryHostSpell();
+    FinishSecondarySpellStage();
     self->counter.flags &= ~1u;
     break;
 case 0x16a:
@@ -1346,7 +1345,8 @@ case 0x1bf:
     break;
 }
 case 0x158:
-    SetSecondaryHostSelection(&g_SecondaryHostSelectionState, ReadSecondaryHostInteger(self, 0));
+    reinterpret_cast<SecondaryStageProgressView &>(g_SecondaryHostSelectionState).
+        SetProgress(ReadSecondaryHostInteger(self, 0));
     break;
 case 0x15d:
     if (g_SecondaryHostSelectionValue >= 512)
@@ -1510,7 +1510,7 @@ case 0x1b8:
     break;
 }
 case 0x1b9:
-    SelectSecondaryHostStageLabel(ReadSecondaryHostInteger(self, 0));
+    SeekStageScriptMarker(0, ReadSecondaryHostInteger(self, 0));
     break;
 case 0x171:
     SetFlag(self, ReadSecondaryHostInteger(self, 0), 0x8000000);

@@ -91,6 +91,20 @@ is not byte-exact credit.
   instructions, 466 calls; every per-case argument-reader count agrees.
   The selected context's duplicate StageTimer producer was removed
   because StageTween already supplies AdvanceStageTimer. No exact credit.
+- Control branches 1C2,151,152,157,158,159,19A,1B9 now use the existing
+  score popup, HUD effect, dialogue start/cleanup, spell finish, stage
+  progress and marker seek implementations. Both boundary-effect calls
+  and object clears also resolve real source producers. Native screen
+  effect argument order is retained by the pinned compiler. Include
+  the existing ItemUpdate, SecondaryPlayerController and menu-partner
+  callers to avoid constant specialization and recover all four physical
+  radius-clear pairs. Selected cold owner 16,372 bytes, 4,002
+  instructions, 466 calls; all per-case reader multiplicities agree.
+  The expanded context currently passes the dispatcher receiver on
+  the stack (native ECX), with frame 0x2F8 (native 0x310). These are
+  unresolved context/codegen regressions, not exact progress.
+  Five natural advanced-packet tail variants were rejected: they
+  produced three or five physical laser creation sites, not four.
 - Next: correct the remaining case order, record-position operand/receiver
   layout in 191, entry stack homes and private callee conventions.
 - Use only natural C/C++, the selected unit and affected exact contexts;
