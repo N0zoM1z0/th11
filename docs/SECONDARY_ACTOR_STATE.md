@@ -10,7 +10,7 @@ Thirteen new origin/boundary reviews remain indeterminate. Totals at that state 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
 | UpdateSecondaryActorState | 411750 | 4230 | Source4161/3261 diagnostic differences |
-| SelectSecondaryActorTransition | 417B40 | 561 | Source554; non-exact |
+| SelectSecondaryActorTransition | 417B40 | 561 | Source534; non-exact |
 | AdvanceSecondaryMotion | 459540 | 75 | Exact;2 fields |
 | ComposeSecondaryMotion | 459590 | 215 | Source208/180 |
 | OffsetSecondaryTimer | 459210 | 96 | Source96/6 |
@@ -232,3 +232,17 @@ merely for its length. Two affected exact units (vector copy and effect
 snapshot reset) passed; the other four are pending. Evidence:
 .analysis/gpt-web-20261211-continue/transition-trials*.log,
 transition-cold-disasm.txt and transition-affected-copy.log.
+
+### Shared signed quotient and remainder
+
+The native 417B40 timer path performs one signed IDIV by 60, uses its
+remainder times 100 and computes the final division by reciprocal
+multiplication. Reuse the caller-owned `div_t`/const-reference-divisor
+idiom already proved in SecondarySpellRecordChecksum.cpp. The 534-byte
+independent cold contribution now has one IDIV and the native arithmetic
+sequence (145 instructions versus native 150). The previous 554-byte
+candidate independently synthesized quotient and remainder. Register and
+scan allocation still differ; no exact or size-only improvement claim.
+Two copy/snapshot exact consumers passed scoped replay; four remain.
+Evidence: .analysis/gpt-web-20261211-resume3/transition-pair*.log,
+transition-cold.txt and transition-affected-copy.log.

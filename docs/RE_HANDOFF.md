@@ -251,6 +251,11 @@ is not byte-exact credit.
   native stack/ABI evidence, but remain nonexact. Keep the selected
   dispatcher frontier and do not introduce padding or synthetic callers
   as claimed native call sites.
+- 417B40 uses the existing checksum-style caller-owned quotient/remainder
+  idiom, restoring the original single IDIV by 60 and subsequent
+  reciprocal hundredths calculation. Cold owner 534 bytes/145
+  instructions; full allocation remains nonexact. Copy/snapshot
+  exact consumers pass; the four other wide consumers remain pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

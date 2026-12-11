@@ -1,4 +1,12 @@
 #include "SecondaryActorRuntime.hpp"
+#include <stdlib.h>
+
+// Compute the signed quotient and remainder together, as in the native timer path.
+static __forceinline void DivideFrameTime(div_t &result, int value, const int &divisor)
+{
+    result.quot = value / divisor;
+    result.rem = value % divisor;
+}
 
 const char *__fastcall SelectSecondaryActorTransition(SecondaryActorManagerView *self)
 {
@@ -37,8 +45,10 @@ frame_found:
     {
         SecondaryActorSlot &slot = self->state.slots[frameSlot];
         int remaining = static_cast<int>(static_cast<unsigned int>(slot.frameLimit) - state.frame.current);
-        int seconds = remaining / 60;
-        int hundredths = (remaining % 60) * 100 / 60;
+        div_t duration;
+        DivideFrameTime(duration, remaining, 60);
+        int seconds = duration.quot;
+        int hundredths = duration.rem * 100 / 60;
         g_SecondaryActorHud->seconds = seconds > 99 ? 99 : seconds;
         g_SecondaryActorHud->hundredths = seconds > 99 ? 99 : hundredths;
         if (state.frame.current < slot.frameLimit) return 0;
