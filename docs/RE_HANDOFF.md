@@ -69,6 +69,14 @@ is not byte-exact credit.
   16,496 bytes, 4,017 instructions, all 467 calls and all reader counts.
   The two fallback-reader exact units passed after the preceding commit;
   the full set of other affected units is not yet replayed at this head.
+- Mirrored spawn 104/105 now takes the script name from the saved
+  payload, not from a second lookup of the live VM instruction. The
+  native script address is entry instruction +0x14. The selected cold
+  owner is 16,508 bytes, 4,022 instructions and 467 calls, including
+  all three actor creations and all per-case reader counts. The two
+  payload address modes and frame homes still differ. Adding the real
+  SecondaryEmitterReset caller to the link context did not recover ESI
+  hidden-result ownership and was not retained.
 - Next: correct the remaining case order, record-position operand/receiver
   layout in 191, entry stack homes and private callee conventions.
 - Use only natural C/C++, the selected unit and affected exact contexts;

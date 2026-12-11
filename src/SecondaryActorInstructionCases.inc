@@ -106,7 +106,8 @@ secondary_host_spawn_mirrored_tail:
     arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, mirroredPayload[words + 4].integer);
     SpawnParameters(self, &arguments);
     arguments.mirrored = 1;
-    CreateSecondaryHostActor(reinterpret_cast<const char *>(self->owner->current->instruction) + 0x14, &arguments);
+    // The script name belongs to the instruction whose payload we decoded.
+    CreateSecondaryHostActor(reinterpret_cast<const char *>(mirroredPayload + 1), &arguments);
     break;
 }
 }

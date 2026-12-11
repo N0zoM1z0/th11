@@ -1140,3 +1140,26 @@ while making the overall extent numerically shorter. The integer and
 float rank-expression rewrites produced no substantive improvement and
 were discarded. Diagnostic windows:
 `.analysis/gpt-web-20261211-spawn-rank/`.
+
+## 2026-12-11: mirrored spawn script provenance
+
+Native 104/105 passes the script name at entry instruction +0x14, using
+the instruction pointer saved in its frame before argument decoding.
+The old candidate reread the live VM's current instruction at the
+creation call. Preserve the original instruction's provenance instead:
+derive the script name from the payload shared by the mirrored cases,
+one four-byte word after the payload header. This removes the extra
+current-owner/current-VM/current-instruction lookup while retaining the
+three physical actor creation calls.
+
+A cold selected build gives a 16,508-byte owner, 4,022 instructions,
+467 calls, all per-case reader multiplicities and three actor creation
+sites. The 104 interval is 235 bytes (native 222); the 105 branch still
+joins its tail. The additional saved payload pointer and the factory's
+private ABI prevent an exact match. The direct entry-instruction and
+mirrored-instruction-base alternatives were rejected because the compiler
+merged two distinct factory call sites. The extra emitter-reset caller
+did not change the factory hidden-result ABI and was discarded. The
+saved payload version is retained for correct data provenance, not
+because a total byte-count delta establishes exactness. Private trial
+windows: `.analysis/gpt-web-20261211-spawn-origin/`.
