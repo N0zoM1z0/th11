@@ -1547,3 +1547,25 @@ instructions, 466 calls, with frame 0x310 and all native reader
 multiplicities. The reset and copy-vector exact units passed the shared
 128-second cold replay. No byte-match claim for the dispatcher.
 Evidence: .analysis/gpt-web-20261211-advanced-storage/.
+
+## 2026-12-11: distinct motion-mode field resets
+
+Native 133 clears the low two motion flags in separate passes: the
+polar mode on the offset and local records, then the elliptical mode
+on both records. The raw mask expressions in the candidate had been
+combined to a single ~3 mask and two stores. Use the known individual
+mode fields of the same 32-bit word, retaining its raw view for the
+other motion users. The actual union and field references reproduce
+the two distinct masks and four writes without volatile, additional
+calls or synthetic barriers. The offset reference participates in the
+original position sum, reset and mode accesses. The existing 0x34
+motion record size and the mode word offset 0x30 remain asserted.
+The chosen case interval is 197 bytes/42 instructions (native 201);
+the x87 input order and EAX/ESI allocation remain different. The
+selected owner is 16,512 bytes, 4,006 instructions, 466 calls, with
+native frame 0x310 and all per-case reader multiplicities. Six affected
+exact units passed: constructor, tracking, reference status, motion
+advance and both fallback readers. Earlier direct-index count-band
+variants failed to improve the physical call ownership and were
+discarded. Full owner still fails the strict extent comparison.
+Evidence: .analysis/gpt-web-20261211-motion-native-bits/.

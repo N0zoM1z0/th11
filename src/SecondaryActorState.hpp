@@ -10,13 +10,24 @@ struct SecondaryActorNode
     SecondaryActorNode *next, *previous;
 };
 
+struct SecondaryMotionModeBits
+{
+    unsigned int polar : 1;
+    unsigned int elliptical : 1;
+    unsigned int unknown : 30;
+};
+
 // Physical motion record shared by the four observed state blocks.
 struct SecondaryMotionView
 {
     CameraVector position, velocity;
     // The first scalar is Cartesian speed or angular increment, selected by flags.
     float speed, angle, radius, radialVelocity, tilt, ellipseRatio;
-    unsigned int flags;
+    union
+    {
+        unsigned int flags;
+        SecondaryMotionModeBits modes;
+    };
 };
 
 struct SecondaryPairTween
@@ -171,6 +182,8 @@ float __stdcall SecondaryPairTweenFactor(SecondaryPairTween *self);
 void __stdcall ReleaseSecondaryAuxiliaryThreads(SecondaryManager *self);
 void __stdcall ResetSecondaryMainThread(SecondaryManager *self);
 
+typedef char SecondaryMotionModeSize[(sizeof(SecondaryMotionModeBits) == 4) ? 1 : -1];
+typedef char SecondaryMotionModeOffset[(offsetof(SecondaryMotionView, modes) == 0x30) ? 1 : -1];
 typedef char SecondaryMotionSize[(sizeof(SecondaryMotionView) == 0x34) ? 1 : -1];
 typedef char SecondaryPairTweenSize[(sizeof(SecondaryPairTween) == 0x3c) ? 1 : -1];
 typedef char SecondaryActorRecordSize[(sizeof(SecondaryActorRecord) == 0x214) ? 1 : -1];

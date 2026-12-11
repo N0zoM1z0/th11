@@ -291,18 +291,22 @@ case 0x113:
     break;
 }
 case 0x133:
-    self->local.position.x = self->offset.position.x + self->local.position.x;
-    self->local.position.y = self->offset.position.y + self->local.position.y;
-    self->local.position.z = self->offset.position.z + self->local.position.z;
-    ResetSecondaryHostVector(&self->offset.position);
+{
+    SecondaryMotionView &offset = self->offset;
+    self->local.position.x = offset.position.x + self->local.position.x;
+    self->local.position.y = offset.position.y + self->local.position.y;
+    self->local.position.z = offset.position.z + self->local.position.z;
+    ResetSecondaryHostVector(&offset.position);
     self->offset.speed = 0.0f;
     self->local.speed = 0.0f;
     memcpy(&self->offset.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
     memcpy(&self->local.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
-    self->offset.flags &= ~1u;
-    self->local.flags &= ~1u;
-    self->offset.flags &= ~2u;
-    self->local.flags &= ~2u;
+    SecondaryMotionModeBits &offsetMode = offset.modes;
+    SecondaryMotionModeBits &localMode = self->local.modes;
+    offsetMode.polar = 0;
+    localMode.polar = 0;
+    offsetMode.elliptical = 0;
+    localMode.elliptical = 0;
     self->localTween.duration = 0;
     self->offsetTween.duration = 0;
     self->pairTweens[0].duration = 0;
@@ -312,6 +316,7 @@ case 0x133:
     self->pairTweens[4].duration = 0;
     self->pairTweens[5].duration = 0;
     break;
+}
 case 0x118:
 case 0x11a:
 {
