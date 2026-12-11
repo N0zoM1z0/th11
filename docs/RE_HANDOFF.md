@@ -304,6 +304,11 @@ is not byte-exact credit.
   remain native. Adapter, float reader and both fallback readers pass;
   16 other affected wide exact consumers are pending. The full
   dispatcher remains nonexact at16564/4021.
+- The VM float destination 45D740 is exact (89 bytes, two reviewed
+  conversion calls). The ordinary const operand reference and typed
+  frame-offset expression restore EDX VM/ECX index and all 38 native
+  instructions. Eight script/stack units and host real reader pass;
+  43 other shared-source consumers pending.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

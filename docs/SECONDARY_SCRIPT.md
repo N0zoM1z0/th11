@@ -23,7 +23,7 @@ diagnostics below retain their recorded independent context.
 | ReadSecondaryIntReference | 45D600 | 100 | 94 /85 |
 | ReadSecondaryFloatReference | 45D670 | 145 | 147 /85 |
 | SecondaryIntDestination | 45D710 | 48 | 47 /37 |
-| SecondaryFloatDestination | 45D740 | 89 | 105 /97 |
+| SecondaryFloatDestination | 45D740 | 89 | Exact; two fields |
 | StartSecondaryThread | 45D7A0 | 147 | 154 /61 |
 | FindSecondaryThread | 45D840 | 36 | Exact; no fields |
 | StopSecondaryThreads | 45D870 | 31 | Exact; no fields |
@@ -272,3 +272,16 @@ forms the slot address (`add ecx,eax`) before storing the value, VC9 folds it
 into `mov [eax+ecx],edx`. `memcpy`, a direct `DWORD` store, a slot pointer
 local, reading the value first, `&data[top]` and a `SecondaryValue` union
 assignment all give the folded form.
+
+### Exact VM float destination (2026-12-11)
+
+The 45D740 indexed destination now uses the actual operand reference
+for its ordered comparison and conversion, then the typed stack base
+and combined frame-relative offset. This avoids a copied float local
+and restores the native operand reload, EDX VM/ECX index, three return
+paths and 38 instructions. Both calls to 4864E0 are independently
+bound; the complete 89-byte primary-TU cold comparison has zero
+differences. Eight script/stack units and the host real reader pass.
+The remaining 43 existing shared-source consumers are pending. Evidence:
+.analysis/gpt-web-20261211-resume8/vm-dest-strict.json, vm-dest-cold.log
+and dest-trial.log.

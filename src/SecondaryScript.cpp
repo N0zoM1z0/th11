@@ -181,11 +181,19 @@ int *__stdcall SecondaryIntDestination(SecondaryVm *self)
 }
 float *__stdcall SecondaryFloatDestination(SecondaryVm *self, int index)
 {
-    if (!(self->instruction->references & ReferenceMask(index))) return 0;
-    float reference = Argument(self, index)->real;
-    if (reference >= 0)
-        return reinterpret_cast<float *>(self->stack.data + self->stack.frame + static_cast<int>(reference));
-    return self->owner->GlobalFloatPointer(static_cast<int>(reference));
+    if (self->instruction->references & ReferenceMask(index))
+    {
+        // Compare the operand in place, then convert it to the frame offset.
+        const float &reference = Argument(self, index)->real;
+        if (reference >= 0.0f)
+        {
+            SecondaryStack *stack = &self->stack;
+            int offset = static_cast<int>(reference);
+            return reinterpret_cast<float *>(stack->data + (stack->frame + offset));
+        }
+        return self->owner->GlobalFloatPointer(static_cast<int>(reference));
+    }
+    return 0;
 }
 SecondaryInstruction *__stdcall FindSecondarySubroutine(SecondaryProgramView *self, const char *name)
 {
