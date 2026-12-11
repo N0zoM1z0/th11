@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,548 bytes, 4,021 instructions,
+- Current selected VC9 /GL cold owner: 16,532 bytes, 4,016 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). These counts are not exactness.
@@ -422,6 +422,12 @@ is not byte-exact credit.
   channel order. Strict216-byte comparisons leave75/77 differences
   (previous95/99), 33/47 operand keys. Alpha and seven scoped units
   pass; other consumers pending. No exact credit.
+- Mirrored spawn104/105 now retains a script-name snapshot with
+  original instruction-relative payload reads. Native10/14/18/1C/20
+  operand displacements restored,104 233->227 (native222),105 86/82.
+  Whole cold16532/4016/467/frame310; all reader counts and three factory
+  sites retained. Adapter and three reader units pass; other consumers
+  pending. Strict owner still nonexact.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

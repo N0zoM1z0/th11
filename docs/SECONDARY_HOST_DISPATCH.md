@@ -2096,3 +2096,20 @@ alters the global frame; those variants were rejected. Evidence:
 .analysis/gpt-web-20261211-resume14/record-cold-diagnostic.txt,
 record-cold-metrics.txt, record-affected.log, combined.log and
 difficulty-pair{,2}.log.
+
+### Mirrored spawn operand and name lifetimes (2026-12-11)
+
+Cases 104/105 now retain the script-name pointer independently and read
+the arguments through the original instruction's typed payload. This
+recovers the native instruction-relative 10/14/18/1C/20 operand
+displacements and avoids keeping a pre-offset payload base live across
+the readers. The 104 interval contracts from233 to227 bytes (native222);
+105 is86 versus native82. The cold owner is16532 bytes/4016 instructions
+(previous16548/4021), with 467 calls, all reader multiplicities, three
+factory sites,135 entries and frame0x310 unchanged. Using the original
+instruction for the script name as well merges two factory sites, so
+those controls were not selected. Factory ABI and stack homes still
+differ; strict whole-owner extent rejects. The adapter and three reader
+units pass scoped replay. Other consumers remain pending. Evidence:
+.analysis/gpt-web-20261211-resume18/spawn-{refine,typed}.log,
+spawn-cold-diagnostic.txt, spawn-cold-metrics.txt and spawn-affected.log.
