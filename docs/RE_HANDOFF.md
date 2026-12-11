@@ -171,6 +171,11 @@ is not byte-exact credit.
   displacements; its cold contribution is 621 bytes (native 621, formerly
   637). The real bullet-to-actor caller is included. The stack request/RET8
   and residual scheduling still differ. All 19 affected exact units passed.
+- Creator 4108F0 now uses the full actor base and computes the scene flag
+  before clearing the group. Selected owner 621 bytes versus prior637;
+  the stack request/RET8 still differs from native EBX/RET4. The selected
+  context links the real bullet-to-actor caller at418460 as well. All 19
+  affected exact units pass; dispatcher metrics remain unchanged.
 - Next: restore native stack homes, the factory private EDI request ABI, and
   remaining unresolved call identities/private register conventions. See `SECONDARY_HOST_DISPATCH.md` for earlier trials
   and evidence. Strict comparator still rejects the full extent.

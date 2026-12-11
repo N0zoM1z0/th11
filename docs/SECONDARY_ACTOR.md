@@ -247,3 +247,19 @@ link. A mapped-text-attested review identifies seven native call sites
 across four owners. The dispatcher retains 16,544 bytes, 4,017 instructions,
 467 calls and all reader multiplicities. All 19 affected exact units passed
 across 17 cold contexts. Evidence: .analysis/gpt-web-20261211-actor-creator/.
+
+## 2026-12-11: whole-actor creation receiver
+
+Use the actual actor member chain throughout the creator rather than
+a persistent state-subobject alias. The selected VC9 /GL compilation
+now retains EBP as the full actor base and writes the original
+10A4/10A8/10AC position and 2528/252C/2530/2544 state displacements.
+Compute the updated scene flag before clearing the group, then publish
+the flags. This restores that ordering and the complete 621-byte
+contribution (previously637); matching extent is not matching bytes.
+The packet still arrives on the stack rather than EBX, and RET8 versus
+RET4 remains open. All four directly reviewed native caller owners
+are now present in the selected dispatcher context, including the
+189-byte bullet-to-actor callback at418460. All 19 affected exact
+units passed scoped cold replay in17 contexts. Evidence:
+.analysis/gpt-web-20261211-actor-creator/.
