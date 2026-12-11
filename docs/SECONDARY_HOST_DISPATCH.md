@@ -1121,3 +1121,22 @@ integer-read call. Motion 133 reference/pointer probes also failed to
 recover the independent native flag masks. Private observations and
 rejected variants: `.analysis/gpt-web-20261211-record/` and
 `.analysis/gpt-web-20261211-motion/`.
+
+## 2026-12-11: scene-offset arithmetic in 10E
+
+The 10E branch's X and Y scene-offset additions consume the VM float
+reader's x87 return directly. The two explicit float temporaries caused
+the candidate to round to memory and reload before the additions, which
+is not the native evaluation sequence. Use the reader expressions
+directly in the coordinate assignments. Both FADDs now immediately follow
+the corresponding reader call. The case interval is 234 bytes instead of
+250 (native 233), with four fewer instructions in the whole owner.
+
+Selected cold contribution: 16,496 bytes, 4,017 instructions, 467 calls.
+All physical per-case reader multiplicities still agree. The remaining
+spawn factory argument convention and stack locations are open. Do not
+select by total byte length: this corrects native floating evaluation
+while making the overall extent numerically shorter. The integer and
+float rank-expression rewrites produced no substantive improvement and
+were discarded. Diagnostic windows:
+`.analysis/gpt-web-20261211-spawn-rank/`.

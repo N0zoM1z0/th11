@@ -65,10 +65,8 @@ case 0x10e:
 {
     words = SpawnWords(instruction);
     memset(&arguments, 0, sizeof(arguments));
-    float x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real);
-    arguments.position.x = x + SceneOffset().x;
-    float y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real);
-    arguments.position.y = y + SceneOffset().y;
+    arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real) + SceneOffset().x;
+    arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + SceneOffset().y;
     arguments.position.z = ReadSecondaryHostRealValue(self, 3, SpawnPayload(instruction)[words + 2].real);
     arguments.value014 = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
     arguments.value00c = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);

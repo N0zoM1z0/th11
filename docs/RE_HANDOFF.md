@@ -62,6 +62,13 @@ is not byte-exact credit.
   the sound argument, matching the original 28-byte caller interval.
   The selected cold contribution is 16,512 bytes, 4,021 instructions and
   467 calls; all per-case argument-reader counts remain native.
+- Case 10E now adds the scene offset directly to the VM floating
+  return, instead of rounding it through an intermediate float local.
+  Both native FADDs immediately follow the reader calls. The selected
+  interval is 234/233 bytes (formerly 250), and the cold owner is
+  16,496 bytes, 4,017 instructions, all 467 calls and all reader counts.
+  The two fallback-reader exact units passed after the preceding commit;
+  the full set of other affected units is not yet replayed at this head.
 - Next: correct the remaining case order, record-position operand/receiver
   layout in 191, entry stack homes and private callee conventions.
 - Use only natural C/C++, the selected unit and affected exact contexts;
