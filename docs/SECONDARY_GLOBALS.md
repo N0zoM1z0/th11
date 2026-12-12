@@ -161,3 +161,12 @@ retains the same wrong registers. The float reader passes strict comparison
 across all 1,272 bytes and 117 fields in this cold build. See
 `global35-{cold-review.txt,float-strict.json,reader-addresses.log}` in
 `.analysis/gpt-6.2-sol-dispatch/`.
+
+The pinned C2 trace locates the register choice in `RegAssignDsts`. At the
+remote X arm, `NextIntPos` starts at EAX and the master load consumes that
+slot. The next load, of actor slot zero, already has EAX assigned and does not
+advance the cursor. The remote Y arm then takes ECX for the master and EDX
+for the actor. This explains why merely changing the type or spelling of the
+coordinate conversion does not recover the native EDX/EAX pair. The traced
+link emits the same two complete reader bodies as the cold link. Evidence:
+`global43-local-registers-observations.txt` and `global43-local-registers.log`.
