@@ -1,6 +1,7 @@
 #include "LaserAimAdjustment.hpp"
 #include "SecondaryHostBulletConversion.hpp"
 #include "SecondaryHostBulletEffects.hpp"
+#include "SecondaryHostCircularSampling.hpp"
 #include "SecondaryHostMarkedActions.hpp"
 
 int __fastcall SpawnSecondaryActorsFromBullets(SecondaryActorStateView *self);
@@ -22,4 +23,10 @@ SecondaryHostCallback g_SecondaryHostCallbacks[] = {
     UpdateSecondaryBulletRadialConversion,
     ExecuteSecondaryBulletFieldVmEvent2,
     UpdateSecondaryBulletAngularConversion,
+};
+
+// Opcode 1BC selects the damage sampler through the table at 0x4A3D98.
+SecondaryHostCallback g_SecondaryHostUpdateCallbacks[] = {
+    0,
+    SampleSecondaryHostArcDamage,
 };

@@ -26,7 +26,7 @@ fields. Case operands and field offsets still differ.
   16 paired fields. The exact normal-COFF marker unit did not change.
 - `dbcf6c2` stages the encoded pointer and byte-key state before the length
   read. The decoder is still 220 bytes versus 221 native.
-- The unflagged beam now keeps one X input across the elevation test.
+- `ff70bf0` keeps one X input across the unflagged beam's elevation test.
   `1AD/1B2` is 510 bytes, with X loaded too early and two Y operand bytes
   still different. `1C0` recovers its five alignment bytes without a source
   change. Its full 75-byte window agrees after pairing four calls and four
@@ -35,6 +35,22 @@ fields. Case operands and field offsets still differ.
   `dispatch31-packet-cold-reviewed.txt`, `dispatch31-cold-delta.log` and
   `dispatch31-cold-affected.log` in `.analysis/gpt-6.2-sol-dispatch/`.
 
+### Arc-damage hook
+
+`1BC` now uses the real two-cell table from `0x4A3D98`: null and
+`SampleSecondaryHostArcDamage`. The cold comparison accounts for all 16,556
+bytes with unchanged instructions and field roles. All four affected exact
+units passed in three contexts. The wide sampler differs in the Z-add operands;
+its independent 348-byte unit passed a separate scoped cold replay. See
+`dispatch32-arc-table-xrefs.txt`, `dispatch32-cold-arc-*.log` and
+`dispatch32-arc-sampler-canonical.log`.
+
+The next table at `0x4A3DA0` is null and `SampleSecondaryHostArcCollision`.
+That callback physically returns EAX=0, unlike the current void declaration
+of `hook1638`. Resolve the hook type rather than casting the function pointer
+into the table. The state-header selector reaches 483 exact units in 218
+contexts, so keep that change separate from the update-table checkpoint.
+
 ### Next work
 
 1. Resolve `190`'s stride-to-address lowering. Its extra byte shifts
@@ -42,10 +58,11 @@ fields. Case operands and field offsets still differ.
    have matching type and case-relative offset once the entry shift is
    accounted for. See the [dispatcher evidence](SECONDARY_HOST_DISPATCH.md).
 2. Preserve the recovered `1C0` window while fixing `1AD/1B2`'s X/Y order.
-   Branch-local X, predicate and emitter-result follow-ups are in the
-   `dispatch32-*` private probes. Other hard gaps are `100`'s EDI/ESI and X
-   spill, the coupled tween homes, `133`'s offset register and `114`'s emitter
-   staging.
+   Branch-local X reinstates the duplicate load. The `dispatch32-*` controls
+   on predicate, emitter result and record base did not preserve the good
+   windows while improving their target. Other gaps are `100`'s EDI/ESI and
+   X spill, the coupled tween homes, `133`'s offset register and `114`'s
+   emitter staging.
 3. Separate direct helper questions from caller proof. The actor factory is
    613/621 bytes; the 389-byte mesh trial still has 12 register-operand
    differences; the wide spell initializer is 1,828/1,808; the animation

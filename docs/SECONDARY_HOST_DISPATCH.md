@@ -122,6 +122,16 @@ uses needing manual binding. This avoids the false zero-vector addend mismatch
 caused by pairing loads by destination register. See `dispatch31-call-roles.txt`
 and `dispatch31-absolute-roles.txt`.
 
+Direct Ghidra references identify the bases used by `1BC` and `1BD` at
+`0x4A3D98` and `0x4A3DA0`. The PE words pair slot zero with null in both
+and slot one with the arc-damage and arc-collision callbacks, respectively.
+Linking the real damage table replaces `1BC`'s anchor without changing the
+dispatcher's literal instructions, control edges or field roles. Its sampled
+arc body is 348 bytes in this link; the wide compiler reverses the two Z-add
+operands relative to the independently exact unit. Four affected exact units
+passed in three contexts. See `dispatch32-cold-arc-{comparison,affected}.log`
+and `dispatch32-arc-table-xrefs.txt`.
+
 Two targeted compiler hypotheses preceding this review are rejected. Replacing
 the union-based integer pop wrapper with a typed int-pointer implementation leaves
 the full Run result7,013/5,821, frame120 and both missing call sites unchanged.
