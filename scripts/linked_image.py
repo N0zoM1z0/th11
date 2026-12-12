@@ -651,6 +651,46 @@ def _bounded_tail_selector_bytes(code: bytes, address: int, instructions: list,
     relocations = {int(f['offset']): int(f['candidate_target'])
                    for f in fields if f['type'] == 'DIR32'}
     starts = {i.address for i in instructions}
+
+    def bounded_tables_after(selector_end, code_end, edges):
+        # Some VC9 owners put bounded direct-index tables after the byte selector.
+        start = (selector_end + 3) & ~3
+        if start >= end or any(b != 0x90 for b in code[selector_end - address:start - address]):
+            return None
+        tables = {}
+        for cmp, ja, jmp in zip(instructions, instructions[1:], instructions[2:]):
+            if jmp.address >= code_end:
+                break
+            if (cmp.mnemonic != 'cmp' or len(cmp.operands) != 2
+                    or cmp.operands[0].type != X86_OP_REG or cmp.operands[0].size != 4
+                    or cmp.operands[1].type != X86_OP_IMM or ja.mnemonic != 'ja'
+                    or ja.operands[0].type != X86_OP_IMM or jmp.mnemonic != 'jmp'
+                    or jmp.operands[0].type != X86_OP_MEM or jmp.operands[0].size != 4):
+                continue
+            mem = jmp.operands[0].mem
+            table = mem.disp & 0xffffffff
+            if not start <= table < end:
+                continue
+            count = cmp.operands[1].imm + 1
+            guard = ja.operands[0].imm & 0xffffffff
+            unsafe = range(ja.address, jmp.address + jmp.size)
+            if (table in tables or mem.base or mem.segment or mem.scale != 4 or mem.index != cmp.operands[0].reg
+                    or guard not in starts or guard >= code_end
+                    or not 0 < count <= (end - table) // 4
+                    or relocations.get(jmp.address - address + jmp.disp_offset) != table
+                    or any(a in unsafe for a in [*edges, *relocations.values()])):
+                return None
+            tables[table] = count
+        cursor = start
+        for table, count in sorted(tables.items()):
+            if table != cursor:
+                return None
+            for cell in range(table - address, table - address + count * 4, 4):
+                if relocations.get(cell) not in starts or relocations[cell] >= code_end:
+                    return None
+            cursor += count * 4
+        return start if cursor == end else None
+
     for compare, guard, load, jump in zip(instructions, instructions[1:],
                                          instructions[2:], instructions[3:]):
         if (compare.mnemonic != 'cmp' or len(compare.operands) != 2
@@ -672,18 +712,19 @@ def _bounded_tail_selector_bytes(code: bytes, address: int, instructions: list,
                 or table.index != load.operands[0].reg or table.scale != 4
                 or not jump.address + jump.size <= pointer_table < first < end
                 or pointer_table % 4 or not 0 < count <= len(code)
-                or first + count != end
+                or first + count > end
                 or relocations.get(load.address - address + load.disp_offset) != first
                 or relocations.get(jump.address - address + jump.disp_offset) != pointer_table):
             continue
         # The bounded byte values must index the complete adjacent pointer table.
-        payload = code[first - address:]
+        selector_end = first + count
+        payload = code[first - address:selector_end - address]
         if pointer_table + 4 * (max(payload) + 1) != first:
             continue
         cells = list(range(pointer_table - address, first - address, 4))
         if (any(o not in relocations or relocations[o] not in starts
                 or relocations[o] >= pointer_table for o in cells)
-                or any(first - address <= o < len(code) for o in relocations)):
+                or any(first - address <= o < selector_end - address for o in relocations)):
             continue
         # No direct edge or relocated pointer may bypass the comparison's guard.
         unsafe = range(compare.address + compare.size, jump.address + jump.size)
@@ -692,9 +733,15 @@ def _bounded_tail_selector_bytes(code: bytes, address: int, instructions: list,
                  and i.operands and i.operands[0].type == X86_OP_IMM]
         guard_target = int(guard.operands[0].imm) & 0xffffffff
         if (guard_target not in starts or guard_target >= pointer_table
+                or any(pointer_table <= a < end for a in edges)
                 or any(a in unsafe for a in [*edges, *relocations.values()])):
             continue
-        return set(range(first - address, len(code)))
+        data_end = selector_end
+        if selector_end < end:
+            data_end = bounded_tables_after(selector_end, pointer_table, edges)
+            if data_end is None or any(first - address <= o < data_end - address for o in relocations):
+                continue
+        return set(range(first - address, data_end - address))
     return set()
 
 
@@ -776,6 +823,12 @@ def linked_code_fields(
                 "instruction_end": instruction.address - address + instruction.size,
             }
         )
+    selector_bytes = set()
+    if decoded != len(code) or any(f['instruction_end'] is not None for f in fields):
+        selector_bytes = _bounded_tail_selector_bytes(code, address, instructions, fields)
+    if selector_bytes:
+        fields = [f for f in fields if f['instruction_end'] is None
+                  or f['offset'] not in selector_bytes or f['instruction_end'] - 1 not in selector_bytes]
     fields.sort(key=lambda field: (int(field["offset"]), str(field["type"])))
     occupied: set[int] = set()
     for field in fields:
@@ -795,9 +848,7 @@ def linked_code_fields(
     # those bytes are not an instruction stream. PE base relocations still
     # account for such bytes exactly, so regard the extent as normalized when
     # every undecoded byte belongs to a complete authoritative DIR32 field.
-    normalized_bytes = set(range(decoded)) | base_relocation_bytes
-    if len(normalized_bytes) != len(code):
-        normalized_bytes |= _bounded_tail_selector_bytes(code, address, instructions, fields)
+    normalized_bytes = set(range(decoded)) | base_relocation_bytes | selector_bytes
     return {
         "decoded_bytes": decoded,
         "normalization_complete": len(normalized_bytes) == len(code),

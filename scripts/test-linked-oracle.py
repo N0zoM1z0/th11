@@ -270,6 +270,7 @@ class TailSelectorControls(unittest.TestCase):
                            target=struct.unpack_from('<I', self.code, o)[0] + 0x80)
                       for o in self.offsets])
         self.original = bytes(self.code)
+        self.original_offsets = tuple(self.offsets)
 
     def replay(self):
         self.e.write()
@@ -282,7 +283,7 @@ class TailSelectorControls(unittest.TestCase):
         struct.pack_into('<' + 'H' * len(records), data, 0x408, *records)
         self.e.image.write_bytes(data)
         original = bytearray(self.original)
-        for o in [8, 15, *range(24, 88, 4)]:
+        for o in self.original_offsets:
             struct.pack_into('<I', original, o, struct.unpack_from('<I', original, o)[0] + 0x80)
         data[0x280:0x280 + len(original)] = original
         target = self.e.image.parent / 'target.exe'
@@ -322,6 +323,30 @@ class TailSelectorControls(unittest.TestCase):
             self.offsets = original
         struct.pack_into('<I', self.code, 24, 0x401005)
         with self.assertRaisesRegex(ValueError, 'decoder'):
+            self.replay()
+
+    def test_bounded_selector_before_a_second_pointer_table(self):
+        base = 0x401000
+        # Keep the main guard and add CMP ECX,1; JA default; JMP [ECX*4+table].
+        code = self.code[:21] + b'\x83\xf9\x01\x77\xf9\xff\x24\x8d'
+        code += struct.pack('<I', base + 104) + b'\x90' * 3
+        struct.pack_into('<I', code, 8, base + 100)
+        struct.pack_into('<I', code, 15, base + 36)
+        code += b''.join(struct.pack('<I', base + 20 + i % 2) for i in range(16))
+        code += b'\x00\x0f\x0f\x90' + struct.pack('<II', base + 19, base + 20)
+        self.code = code
+        self.original = bytes(code)
+        self.offsets = [8, 15, 29, *range(36, 100, 4), 104, 108]
+        self.original_offsets = tuple(self.offsets)
+        self.e.contributions = [(0, len(code), CODE, 0)]
+        self.unit['size'] = len(code)
+        self.unit['linkages'] = [dict(offset=o, type='DIR32', local=True,
+            target=struct.unpack_from('<I', code, o)[0] + 0x80) for o in self.offsets]
+        self.assertEqual(self.replay()['result'], 'exact')
+        self.code[100] = 1
+        self.assertEqual(self.replay()['first_differences'], [100])
+        self.offsets.remove(108)
+        with self.assertRaisesRegex(ValueError, 'decoder|exhaustive linked fields'):
             self.replay()
 
     def test_selector_cannot_hide_extra_trailing_bytes(self):
