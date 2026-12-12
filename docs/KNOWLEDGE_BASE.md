@@ -32,6 +32,32 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## Dispatcher ellipse selection and temporary lifetimes (2026-12-12)
+
+In TH11 `412E30`, the `12D/12F` branch independently compares opcode `12D`
+four times: motion, angular tween, radial tween and ellipse tween. In the
+current VC9 RTM `/GL` context, replacing the final inverted `12F` test with
+the native `12D` test retains all four selections and recovers its immediate
+and branch direction. The owner remains 16,532 bytes, with 4,016 instructions,
+467 calls and frame `310`; the complete function is still nonexact.
+
+Keep separate fallback-result scalars before constructing each target vector.
+Assigning the X fallbacks back into angle/radius/tilt changes native `FCOM`
+and explicit pops into `FCOMP/FCOMPP`, reducing the frame to `308`. Updating
+all six arguments also changes the x87 sequence. Changing the entry opcode
+local to a 32-bit integer reduces four instructions elsewhere but changes
+the saved opcode to a signed value; it does not restore the native entry.
+These smaller candidates were rejected.
+
+The native entry saves self at `ESP+1C`; the current candidate has no self
+home and keeps EBX live through the tween resets. In `12D/12F`, native uses
+EBX for mode and reloads self before updating position; the candidate spills
+mode and preserves self. Resolve these lifetimes together with the real
+factory and motion-recomposition ABIs. Evidence: direct Ghidra query
+`.analysis/gpt-6.1-sol-20261212-ellipse-native.txt`, target/current disassembly
+`.analysis/current-12d-resume-20261212.txt`, and bounded compiler controls in
+`.analysis/gpt-6.1-sol-20261212-tweens/` (`trials.log`, `dispatch-type.log`).
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
