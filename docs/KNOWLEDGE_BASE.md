@@ -4383,6 +4383,19 @@ matches after pairing its single reader call. See
 flag clear in both source branches restores `172` but still hoists one
 clear ahead of the speed comparison in `11C/11E`.
 
+## Packet position copies isolate two x87 operands in `1AC/1B1`
+
+In TH11's VC9 `/GL` dispatcher, copying a named packet-position sum with
+`memcpy` and constructing the sum directly in each arm are two ways to
+restore the `1AC/1B1` case to its native 462 bytes and 94 instructions.
+After pairing ten calls, four jumps and the threshold constant, only two
+literal bytes differ: `FLD` and `FADD` take the local and offset Z operands
+in the opposite order. Reversing the C++ addition operands does not change
+that lowering. Keeping the copy shared across the packet cases matters;
+changing only this case to use the existing record-position helper leaves
+more differences. See `.analysis/gpt-6.2-sol-dispatch/packet12-line-reviewed.txt`
+and `packet12-common-control.log` in the same directory.
+
 ## Shared displacement storage and vector interfaces recover the complete bullet field
 
 For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /EHsc /GL`, the registered host callback
