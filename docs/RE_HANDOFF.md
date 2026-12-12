@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current selected VC9 /GL cold owner: 16,532 bytes, 4,016 instructions,
+- Committed VC9 /GL baseline (`c538ca2`): 16,532 bytes, 4,016 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). The complete comparison still
@@ -22,6 +22,16 @@ is not byte-exact credit.
   interface without changing its factory's stack request. The selected
   dispatcher metrics above are unchanged. Evidence: `.analysis/gpt-6.2-sol-dispatch/`
   (`canonical-table-dispatch.txt`, `canonical-table-slots.txt`, `frontier-compare.json`).
+- Pending source checkpoint: the ordered bounds branches and exposed rank
+  address restore the `124/125`, `1A8`, and `1AB` instruction sequences.
+  The complete cold candidate is 16,564 bytes / 4,023 instructions / 467 calls.
+  The scoped 21-unit replay is in `bounds-and-rank-affected.log`.
+- C2 tracing found the common cause of the stack arguments at `4108F0` and
+  `459670`: three aligned locals set the link-wide `FHasMustAlign` flag.
+  A private context restores both EBX inputs and reaches the native total
+  of 4,003 instructions, but its frame and layout still differ. See
+  [the alignment finding](KNOWLEDGE_BASE.md#explicit-alignments-can-disable-ebx-parameter-passing-throughout-a-vc9-link-2026-12-12)
+  for the remaining frame and callee-ABI gaps before selecting that context.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
   implementations are linked. The 1AD/1B2 output destination is resolved
   before operand reads as native. Using the reset-return object for the

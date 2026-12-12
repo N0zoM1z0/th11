@@ -90,6 +90,61 @@ working on physical order. Evidence: `.analysis/gpt-6.2-sol-dispatch/`
 (`124-world-first/cases.txt`, `factory-ghidra.txt`, `factory-callers.txt`,
 `probes*.log`).
 
+## The dispatcher reloads the exposed rank field after the first store (2026-12-12)
+
+The state layout at `4A56E0` exposes the address of the field at `4A5744`.
+The VC9 `/GL` probe had exposed only its replay name, `g_ReplayStageFlags`.
+Exposing the dispatcher's `g_SecondaryControllerGauge` name as well prevents
+C2 from reusing the first load across the first record-field store. `1A8`
+then recovers both `FILD` loads and the native x87 arithmetic sequence;
+`1AB` recovers the second integer load and keeps the fourth operand in ECX.
+Their complete case intervals now have the native 203/171 bytes and 54/46
+instruction mnemonics in order. Stack homes and the first case's VM-reader
+staging still differ. The changed code uses ordinary arithmetic; no volatile
+loads or artificial barriers are needed. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/rank-native-ghidra.txt` and
+`bounds-and-rank-diagnostic.txt`.
+
+The same link's 195 selector bytes are identical to the native dispatcher,
+and all 135 primary table cells select the same opcode groups. Both nested
+tables also preserve their target spacing. The pointer values still depend on
+recovering the code layout, including the ten misplaced groups noted above.
+Evidence: `.analysis/gpt-6.2-sol-dispatch/bounds-and-rank-table.txt`.
+
+## Explicit alignments can disable EBX parameter passing throughout a VC9 link (2026-12-12)
+
+In the dispatcher family, both `4108F0` and `459670` reach C2's
+`MdmFlexParams` with their incoming values already staged in EBX. They
+are eligible for private register arguments. The pass nevertheless rejects
+EBX: `CgBottomUpOrder` sets the link-wide `FHasMustAlign` flag for the
+explicitly aligned locals in the motion quantizer, bullet-to-actor callback,
+and script atan2 helper. The EBX reservation comes from this flag, not from
+`MdmWillUseEbxConservative` or `noinline`. A read-only trace produced the
+same owner bytes as the ordinary link. Evidence: `.analysis/gpt-6.2-sol-dispatch/`
+(`flex-observations.txt`, `flex-align-writers.log`, `c2-must-align-writers.txt`).
+
+Leaving any one of those explicit alignments in the LTCG inputs keeps the
+stack arguments. A control with all three alignment annotations removed
+recovers EBX/RET4 at the factory and EBX/RET at motion recomposition.
+It also exposes why `111` needs to jump back to the shared `115` angle
+publication: without the jump this context duplicates a float reader.
+Removing the alignments from the actual owners is not the fix; the native
+quantizer and atan2 frames are aligned, and those owners already have
+independent exact proofs.
+
+A second control links the real aligned quantizer and atan2 as normal-COFF
+support, leaves both primary proofs `/GL`, and uses ordinary packet storage
+in the `/GL` bullet callback. With the shared angle jump the dispatcher has
+the native 4,003 instructions and all 467 calls. `12A/12B` restores the EDI
+motion pointer and the self reload after the EBX call. `12A/12B`, `12C/12E`,
+and `12D/12F` now match the native 128/369/790-byte intervals and their
+mnemonic sequences; their operands and stack homes still differ. The
+whole dispatcher has a 0x308 frame and is 36 bytes short. Quantization's
+nested receiver is on the stack rather than native ESI, so keep this as
+a diagnostic family while resolving those differences.
+Evidence: `independent-aligned-support/cases.txt` and
+`independent-aligned-entry.txt` in the same private directory.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
