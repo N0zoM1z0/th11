@@ -97,6 +97,20 @@ changing the loop source. Earlier, one extra byte in `190` shifts 29 entries
 through `153`; the decoder puts the layout back in sync at `14D`. See
 `packet28-loop-placement.txt` and `packet29-entry-offset-ranges.txt`.
 
+Neither of the two packet probes that reach 16,556 bytes restores that
+layout. Publishing XY after the branch join (`packet29-xy-join`) leaves
+the duplicated X load and drops the original Z publication before zeroing.
+It produces a 513-byte packet and a 72-byte clear loop, with two bytes of
+loop alignment instead of five. Taking the reset's returned packet address
+(`packet30-reset-alias`) also leaves the duplicate load. That path spills
+the address and replaces native stack-relative stores with indirect stores;
+its packet is 508 bytes and its loop uses a one-byte NOP. Both probes place
+the loop body at native `+0x3630` and retain all 467 call sites, but neither
+recovers the native case entry and alignment jump. Keep the maintained copy
+and fix the X lifetime before
+changing publication or the clear loop. The full case diagnostics and field
+inventories sit in the two probe directories.
+
 Two targeted compiler hypotheses preceding this review are rejected. Replacing
 the union-based integer pop wrapper with a typed int-pointer implementation leaves
 the full Run result7,013/5,821, frame120 and both missing call sites unchanged.

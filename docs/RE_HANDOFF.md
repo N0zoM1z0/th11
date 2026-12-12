@@ -41,19 +41,18 @@ Cold replay passed all 25 affected exact units in 21 contexts.
 
 ### Next work
 
-1. Check `packet29-serial-probes.log` in the same private directory. The
-   queued probes vary the packet position lifetime, split XY publication at
-   the branch join, and test `100`'s indexed payload lifetime. They run one
-   at a time after the affected replay and leave the canonical source alone.
-   Review the whole dispatcher delta before adopting a result. The six-byte
-   excess in `1AD/1B2` and five missing alignment bytes in `1C0` also explain
-   the four-byte owner extent gap; see the
-   [dispatcher evidence](SECONDARY_HOST_DISPATCH.md).
-2. Keep working on this owner. The remaining large gaps include `100`'s
-   EDI/ESI lifetime and X spill, `133`'s offset register, the coupled tween
-   stack slots, `114`'s emitter staging and x87 packet operand order. The
-   `tween26-*`, `spawn28-*` and `emitter27-*` controls did not preserve the
-   good windows. Their sources and logs are in `.analysis/gpt-6.2-sol-dispatch/`.
+1. Keep `1C0` unchanged and fix the common X input in `1AD/1B2`. Named
+   destinations do not remove the duplicated load. Joining XY publication and
+   using the reset's returned address each reach 16,556 bytes but worsen the
+   packet and enter the loop through different alignment bytes. See the
+   [dispatcher evidence](SECONDARY_HOST_DISPATCH.md) and the `packet29-*`
+   and `packet30-*` probe logs.
+2. `100` still needs the EDI/ESI lifetime and X spill. A single indexed
+   payload view does not improve `100` and folds two required `101` readers
+   (`spawn29-one-payload-view/all-cases.txt`). The `tween29-present-or`,
+   `motion30-*` and `emitter30-*` controls do not fix the tween spill homes,
+   the `133` offset register or `114`'s file/result staging. Preserve the
+   current owner while investigating those lifetimes.
 3. Separate direct helper questions from caller proof. The actor factory is
    613/621 bytes; the 389-byte mesh trial still has 12 register-operand
    differences; the wide spell initializer is 1,828/1,808; the animation
