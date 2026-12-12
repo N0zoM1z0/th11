@@ -207,6 +207,25 @@ mnemonics. Its separate lookup ID still uses `ESP+0x14` instead of `0x18`.
 Evidence: `.analysis/gpt-6.2-sol-dispatch/reset114-capture-file-then-result/cases.txt`
 and `reset114-exact-deltas.txt` in the same directory.
 
+## Naming the current owner changes VC9's dispatcher reloads (2026-12-12)
+
+The large switch's flattened `self->owner->current` readers often use an
+extra register to load the manager. Binding the manager to a named pointer,
+then passing `manager->current` to the same VM readers, recovers the native
+register staging in many cases. Naming the VM pointer as an additional local
+instead does not have the same effect. The correct change is local to the
+dispatcher so it need not change shared animation headers.
+
+The combined `dispatch-reader-direct-111` trial keeps frame `0x310`, all
+three entry stack homes, and all per-case reader counts. `124/125` has the
+same 451-byte instruction shape and all 11 internal branch offsets; its
+external calls, constants, and runtime references were also reviewed in
+`next-bounds124-field-review.txt`. `12D/12F` retains the native 790-byte
+wide ellipse body, with its remaining differences restricted to three
+stack homes. The complete owner is still smaller and not exact. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/dispatcher-reader-scope-controls.log` and
+`dispatch-reader-direct-111/case-bytes.txt` in the same directory.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
