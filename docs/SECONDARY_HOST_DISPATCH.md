@@ -76,6 +76,13 @@ reset is still 60 bytes versus 58 native: its drop call takes kind in EAX
 and origin in ECX, while native retains the origin in EDI and takes kind in
 ECX. Both pass the effect record on the stack to the emitter.
 
+`1C0` agrees after pairing four direct calls and three branches, apart from
+five bytes used to align the native loop. The candidate reaches the loop at
+owner offset `+0x3631`; native reaches its alignment jump at `+0x362b`.
+The immediately preceding `1AD/1B2` packet is six bytes too long, accounting
+for the entire pre-alignment offset gap. Fix the packet schedule before
+changing the clear loop (`packet28-loop-placement.txt`).
+
 Two targeted compiler hypotheses preceding this review are rejected. Replacing
 the union-based integer pop wrapper with a typed int-pointer implementation leaves
 the full Run result7,013/5,821, frame120 and both missing call sites unchanged.
