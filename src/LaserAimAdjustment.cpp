@@ -27,8 +27,9 @@ inline void AddLaserAimStep(float &angle, double step)
 }
 }
 
-int __fastcall UpdateWaitingInfiniteLaserAim(const LaserAimStepView *step)
+int __fastcall UpdateWaitingInfiniteLaserAim(SecondaryActorStateView *self)
 {
+    const LaserAimStepView *step = reinterpret_cast<const LaserAimStepView *>(self);
     LaserDataInf *current = g_LaserManager->head.next;
     g_LaserManager->cursor = current;
     while (current)

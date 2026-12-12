@@ -1,7 +1,7 @@
 #include "LaserAimAdjustment.hpp"
 
 // A normal-COFF caller preserves the observed ECX callback interface.
-extern "C" int __stdcall LaserAimAdjustmentProbe(const LaserAimStepView *step)
+extern "C" int __stdcall LaserAimAdjustmentProbe(SecondaryActorStateView *self)
 {
-    return UpdateWaitingInfiniteLaserAim(step);
+    return UpdateWaitingInfiniteLaserAim(self);
 }

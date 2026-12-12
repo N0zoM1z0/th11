@@ -698,11 +698,13 @@ Its direct Ghidra and independent native reviews use
 ## Waiting infinite-laser aim callback and geometric sibling (2026-12-02)
 
 The callback at `0x428610..0x428795` is now complete exact over 390 bytes and
-all 11 fields. Its address appears at table `0x4A3D68`; ECX supplies an object
-prefix with an angle step at `+0x134`. The original enclosing class remains open.
-The normal-COFF caller in its diagnostic family preserves that observed
-callback interface. Strict cold proof:
-`.analysis/laser-waiting-aim-ordered-accumulation-final-strict-20261202ea.json`.
+all 11 fields. `0x4A3D68` is slot 1 of the host instruction callback table
+at `0x4A3D64`. The callback receives the actor state in ECX and reads its
+angle step at `+0x134`. The normal-COFF caller in its exact family preserves
+that interface. The original proof is
+`.analysis/laser-waiting-aim-ordered-accumulation-final-strict-20261202ea.json`;
+the actor-state signature was replayed in
+`.analysis/gpt-6.2-sol-dispatch/laser-aim-affected.log`.
 
 It traverses the manager cursor and selects infinite-kind lasers in state 3.
 Each stored target angle is decremented by the supplied step and normalized.

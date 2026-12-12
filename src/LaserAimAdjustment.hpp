@@ -1,7 +1,7 @@
 #pragma once
 #include <stddef.h>
 
-// Observed prefix of the callback object; its original class remains open.
+// The angle adjustment reads this prefix of the host actor state.
 struct LaserAimStepView
 {
     unsigned char unknown000[0x134];
@@ -9,4 +9,5 @@ struct LaserAimStepView
 };
 typedef char LaserAimStepOffset[(offsetof(LaserAimStepView, angleStep) == 0x134) ? 1 : -1];
 
-int __fastcall UpdateWaitingInfiniteLaserAim(const LaserAimStepView *step);
+struct SecondaryActorStateView;
+int __fastcall UpdateWaitingInfiniteLaserAim(SecondaryActorStateView *self);
