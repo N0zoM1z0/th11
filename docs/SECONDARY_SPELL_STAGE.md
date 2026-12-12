@@ -1033,22 +1033,29 @@ record address. A raw combined integer reference produces a different LEA
 schedule. These observations are local to Japanese TH11 v1.00a and VC9 RTM
 `/O2 /Ob1 /EHsc /GL`.
 
-The complete narrow contribution remains **1,828 bytes against 1,808
-native bytes**, with 101 replayed fields and 1,202 byte differences. The
-current cold dispatcher link also produces 1,828 bytes and preserves the
-native EAX name argument and `RET 8`. At the call, both dispatchers load
-EAX with `lea eax, [esp + 0x29c]` after pushing duration and index.
+The previous narrow and dispatcher links reached 1,828 bytes with `RET 8`,
+but reserved `0x3C` bytes for factory temporaries. The native initializer
+reserves four bytes for the first four IDs, places the `0x95` result in the
+expired duration home, and reuses the spell-index home for the six overlay
+sites. Both links already carried the renderer in ESI across the two
+positioned-VM lookups; the gap was in result storage.
 
-The native initializer reserves one four-byte local for the first four VM
-factory results. After its last use of the duration argument, the script
-`0x95` factory uses that argument's stack home. The six later factory call
-sites reuse the index home once the overlay path has been selected. The
-current dispatcher build instead reserves `0x3c` local bytes and gives each
-of the first four factories a separate slot. Both builds carry the same
-renderer in ESI across the two positioned-VM lookups. This isolates the
-remaining call-frame issue to return-buffer lifetimes, not the name argument
-or renderer reloads. See `.analysis/gpt-6.2-sol-dispatch/spell24-wide-cold-owner-review.txt`
-and `spell24-cold-156-decoder.txt` in the same directory.
+A caller-owned `StageSpellIdSlot` now lets VC9 construct each factory result
+in the same four bytes. Typed placement has no matching deallocator because
+the initializer owns the storage. Standard pointer placement introduced an
+extra exception frame, and distinct scoped slots still needed `0x14` local
+bytes. The selected shape retains the native `PUSH ECX` frame, EAX name
+argument, six `RET 8` exits, eleven creation calls and three lookups.
+
+The complete 1,800-byte narrow contribution replays all 101 fields in the
+diagnostic, with 1,091 differing byte positions against 1,808 native. The
+cold dispatcher link also has 1,800 bytes, with 1,070 differences (previously
+1,204). The first difficulty arm starts at native `+0x383`, but the later
+arms still shift. VC9 reuses ESI over the second
+and third calls instead of rematerializing the address, and it does not yet
+place later results in the native argument homes. See the
+`spell33-cold-primary/init-owner.txt`, `spell33-cold-*.log` and
+`spell33-layout-residuals.txt` files in `.analysis/gpt-6.2-sol-dispatch/`.
 
 Whole-ID assignment leaves the earlier source's 1,463 differences unchanged.
 A scalar-return inline ID wrapper changes register choices (1,114 differences)
@@ -1067,8 +1074,7 @@ families remain available. The affected exact-unit selection is empty:
 
 A named inline ID-output helper and an inline four-byte ID receiver setter
 also retain the 0x3C-byte frame. Both give 1,828 bytes, 101 fields and 1,289
-complete differences. Neither resolves the native return-slot reuse, so the
-public source remains unchanged. Evidence:
+complete differences. Neither resolves the native return-slot reuse. Evidence:
 `.analysis/spell-init-id-store-trials-20261201.py` and its two full replay reports.
 
 An isolated cold type control adds only an inline empty

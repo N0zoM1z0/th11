@@ -51,24 +51,33 @@ of `hook1638`. Resolve the hook type rather than casting the function pointer
 into the table. The state-header selector reaches 483 exact units in 218
 contexts, so keep that change separate from the update-table checkpoint.
 
+### Spell initialization (`0x40C650`)
+
+The selected source reuses a real four-byte `AnimationVmId` result slot, so
+both cold contexts now have the native frame and all eleven factory calls.
+The initializer is 1,800 of 1,808 bytes; the complete dispatcher contribution
+is unchanged after field/edge comparison. All seven affected exact units
+passed in six contexts. See `spell33-cold-*.log`.
+
 ### Next work
 
 1. Resolve `190`'s stride-to-address lowering. Its extra byte shifts
    nearly all subsequent entries through `153`: 110 of 126 displaced fields
    have matching type and case-relative offset once the entry shift is
-   accounted for. See the [dispatcher evidence](SECONDARY_HOST_DISPATCH.md).
+   accounted for. Direct typed clearing recovers the two-input `LEA` before
+   allocation but takes an extra `MOV` into ECX and regresses `191`. See
+   `record33-address-inputs.log` and `record33-lea-regprefs-observations.txt`.
 2. Preserve the recovered `1C0` window while fixing `1AD/1B2`'s X/Y order.
    Branch-local X reinstates the duplicate load. The `dispatch32-*` controls
    on predicate, emitter result and record base did not preserve the good
    windows while improving their target. Other gaps are `100`'s EDI/ESI and
    X spill, the coupled tween homes, `133`'s offset register and `114`'s
    emitter staging.
-3. Separate direct helper questions from caller proof. The actor factory is
-   613/621 bytes; the 389-byte mesh trial still has 12 register-operand
-   differences; the wide spell initializer is 1,828/1,808; the animation
-   binder is 191/204. See [actor creation](SECONDARY_ACTOR.md),
-   [mesh](STAGE_MESH.md), [spell stage](SECONDARY_SPELL_STAGE.md), and
-   [animation binder](RUNTIME_SURFACES.md). None is a strict match.
+3. In spell initialization, recover the late factory results in the dead
+   duration and index homes, and separate the case-1 and shared-overlay tails.
+   See [spell stage](SECONDARY_SPELL_STAGE.md). The actor factory, mesh and
+   animation binder remain open: [actor creation](SECONDARY_ACTOR.md),
+   [mesh](STAGE_MESH.md), [animation binder](RUNTIME_SURFACES.md).
 
 Build and compare the full dispatcher contribution with:
 

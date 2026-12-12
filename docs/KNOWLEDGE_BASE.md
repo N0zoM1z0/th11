@@ -32,6 +32,19 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## An explicitly reused VM ID restores the spell initializer's local frame (2026-12-12)
+
+With TH11's VC9 RTM `/O2 /Ob1 /EHsc /GL`, placement initialization can elide
+`CreateAnimationVmId` into caller-owned storage where assigning its return
+still creates a distinct temporary. Pointer placement through `<new>` added
+exception handling in the spell initializer. A typed placement overload with
+no matching deallocation function keeps the four-byte slot without adding an
+exception frame. The factory still has its real by-value ABI and all eleven
+physical calls. Separate scoped placement objects instead use `0x14` bytes.
+See [spell initialization](SECONDARY_SPELL_STAGE.md#real-initialization-callees-restore-the-name-abi-and-record-accesses)
+and `spell33-{return-slots,typed-placement,named-slot}.log` in
+`.analysis/gpt-6.2-sol-dispatch/`.
+
 ## Dispatcher ellipse selection and temporary lifetimes (2026-12-12)
 
 In TH11 `412E30`, the `12D/12F` branch independently compares opcode `12D`
