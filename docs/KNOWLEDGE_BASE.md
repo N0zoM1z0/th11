@@ -354,6 +354,23 @@ branch displacements already agree. This also preserves the reviewed
 `1A9/1AA` windows. Evidence: `.analysis/gpt-6.2-sol-dispatch/reset10-selected-record-review.txt`
 and `reset10-selected/case-bytes.txt` in the same directory.
 
+## Ranked speeds fold through the unranked speed case (2026-12-12)
+
+The dispatcher places the common speed stores and the lowest argument
+pair inside `195`. `1A6` and `1A7` jump back into that tail, and `1A7`
+also enters `1A6` after setting the flags for its lower threshold. Express
+the two reads as an inline indexed store pair and reload `self->owner`
+between them. Call that helper from all three cases and let VC9 fold the
+tails. With explicit cross-case labels, VC9 put the lower comparison
+before the owner load and omitted the second stride calculation.
+
+The private `speed11-typed-store` link matches the complete 74-, 112- and
+136-byte `195/1A6/1A7` intervals after pairing nine calls, two gauge loads
+and eleven branches. Using a precomputed record pointer or byte stride
+instead changes the physical windows. The earlier ranked count and record
+projection windows still agree. See
+`.analysis/gpt-6.2-sol-dispatch/speed11-selected-review.txt`.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
