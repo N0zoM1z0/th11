@@ -107,6 +107,28 @@ __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorState
     }
 }
 
+// The unflagged beam retains the same X input across the offset test.
+__forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateView *self, int index)
+{
+    const CameraVector &world = self->world.position;
+    const CameraVector &local = RecordLocal(self, index);
+    const CameraVector &offset = RecordOffset(self, index);
+    const double localX = local.x;
+    if (offset.z > 0.89999997615814209)
+    {
+        const CameraVector position = { static_cast<float>(localX + offset.x),
+            local.y + offset.y, local.z + offset.z };
+        memcpy(&output, &position, sizeof(position));
+        output.z = 0.0f;
+    }
+    else
+    {
+        const CameraVector position = { static_cast<float>(localX + world.x),
+            local.y + world.y, local.z + world.z };
+        memcpy(&output, &position, sizeof(position));
+    }
+}
+
 // The emitter and its caller use the same bullet-manager singleton.
 __forceinline float &BulletSpawnCutoff()
 {

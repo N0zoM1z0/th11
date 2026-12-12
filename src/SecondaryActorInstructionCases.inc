@@ -1217,7 +1217,7 @@ case 0x1b2:
     int *destination = SecondaryHostIntegerDestination(self);
     if (instruction->opcode == 0x1b2) packet.patterns = Record(self, 0)->patterns;
     CameraVector &position = packet.position;
-    StorePacketPosition(position, self, 0);
+    StoreBeamPosition(position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 2));
     packet.angle = Real(self, 3);

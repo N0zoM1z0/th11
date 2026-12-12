@@ -6,9 +6,9 @@ control flow and call graph are reviewed. `src/SecondaryActorInstructions.cpp`
 now provides the ordinary state-member dispatcher and manager adapter, with four
 fragments covering all154 handled opcode values. The canonical VC9 `/GL` context
 includes the real VM readers, actor creation/lifetime/animation/update and pair
-access implementations. The current cold link has 15,784 code bytes and the
-native `0x310` frame. The complete owner is four bytes longer than native and
-remains non-exact. The original decoder capacity is still a hypothesis.
+access implementations. The current cold link matches the 16,556-byte extent,
+including 15,780 code bytes, and retains the native `0x310` frame. Code and
+address fields still differ. The original decoder capacity is still a hypothesis.
 `RunSecondaryScript` remains non-exact.
 
 ## Full extent and entry contract
@@ -85,31 +85,42 @@ The effect reset is still 60 bytes versus 58 native: its drop call takes
 kind in EAX and origin in ECX, while native retains the origin in EDI and
 takes kind in ECX. Both pass the effect record on the stack to the emitter.
 
-`1C0` agrees after pairing four direct calls and three branches, apart from
-five bytes used to align the native loop. The candidate reaches the loop at
-owner offset `+0x3631`; native reaches its alignment jump at `+0x362b`.
-The immediately preceding `1AD/1B2` packet starts at the native offset
-`+0x3411` but is six bytes too long, accounting for the entire pre-alignment
-gap. Removing those six bytes and recovering the loop's five alignment bytes
-would also move the return from `+0x3da4` to `+0x3da3` and eliminate the three
-bytes before the primary table. That would recover the complete extent without
-changing the loop source. Earlier, one extra byte in `190` shifts 29 entries
-through `153`; the decoder puts the layout back in sync at `14D`. See
-`packet28-loop-placement.txt` and `packet29-entry-offset-ranges.txt`.
+The unflagged beam packet (`1AD/1B2`) now uses one promoted local X input
+across the elevation test. VC9 keeps X in the x87 stack and removes the
+second six-byte load, while preserving both branch-local position copies
+and the relative Z overwrite. The packet matches the native 510-byte extent
+and entry offset. Pairing its 14 calls, five branches and threshold leaves
+one misplaced X load (case `+0x36` instead of `+0x44`) and two differing Y
+operand bytes. Named boolean staging materializes the predicate and adds
+instructions; using the same X lifetime in the other packet arms changes
+their extents. The selected source is local to the unflagged beam.
 
-Neither of the two packet probes that reach 16,556 bytes restores that
-layout. Publishing XY after the branch join (`packet29-xy-join`) leaves
-the duplicated X load and drops the original Z publication before zeroing.
-It produces a 513-byte packet and a 72-byte clear loop, with two bytes of
-loop alignment instead of five. Taking the reset's returned packet address
-(`packet30-reset-alias`) also leaves the duplicate load. That path spills
-the address and replaces native stack-relative stores with indirect stores;
-its packet is 508 bytes and its loop uses a one-byte NOP. Both probes place
-the loop body at native `+0x3630` and retain all 467 call sites, but neither
-recovers the native case entry and alignment jump. Keep the maintained copy
-and fix the X lifetime before
-changing publication or the clear loop. The full case diagnostics and field
-inventories sit in the two probe directories.
+`1C0` now begins at native `+0x360f` and reaches its loop through the
+five-byte alignment jump and LEA. Its entire 75-byte window agrees after
+pairing four calls and four branches, including the alignment jump. No loop
+source changed. The return moves to `+0x3da3`, allowing the primary table
+at `+0x3da4` with no final padding. The cold delta accounts for every byte
+outside the two changed windows, including the 776 table bytes and their
+updated destinations. For the cold comparisons, see
+`dispatch31-{packet-cold-reviewed.txt,cold-delta.log}` in
+`.analysis/gpt-6.2-sol-dispatch/`.
+
+The complete candidate has 305 `DIR32` and 465 `REL32` fields. A target
+operand and table scan finds the same counts, but 126 candidate field offsets
+have no same-type target operand, and 30 of the 145 local table cells point
+to displaced destinations. A one-byte entry shift accounts for 110 of those
+126 offsets; it starts after `190` and persists until the blocking and spell
+arms recover the layout at `14D`. Focus on `190`'s stride-to-address lowering
+before trying to declare that portion of the linkage manifest. See
+`dispatch31-field-layout-cold.log` and `dispatch31-field-post-shift.txt`.
+
+Ordered per-case comparison pairs the 465 direct calls to 64 targets without
+splits or merges, and checks both indirect call encodings. An independent
+ordered scan of the 160 absolute code operands finds 45 literals with matching
+bits and width, 103 uses of existing bindings, four local targets and eight
+uses needing manual binding. This avoids the false zero-vector addend mismatch
+caused by pairing loads by destination register. See `dispatch31-call-roles.txt`
+and `dispatch31-absolute-roles.txt`.
 
 Two targeted compiler hypotheses preceding this review are rejected. Replacing
 the union-based integer pop wrapper with a typed int-pointer implementation leaves

@@ -12,10 +12,10 @@ private evidence and restore commands.
 `src/SecondaryActorInstructions.cpp` and `src/SecondaryActorInstructionCases.inc`
 cover all 154 handled opcodes. The target owner has 16,556 bytes (15,780 code
 and 776 dispatch data), 4,003 instructions, 467 calls and 135 ordered entries.
-The committed frontier has 16,560 bytes, with the native ECX receiver, `0x310`
-frame, instruction and call totals, primary entry order and 195 selector bytes.
-Strict comparison rejects its extent. Same-size probes and independently paired
-case windows do not establish full-owner equality.
+The cold frontier now matches that extent and retains the native ECX receiver,
+`0x310` frame, instruction and call totals, entry order and 195 selector bytes.
+The strict comparator passes the extent/owner gate but rejects the undeclared
+fields. Case operands and field offsets still differ.
 
 - `9fa16aa` restored the order of two radial-mode stores in `121/123`. All
   four changed bytes are in those stores. The 25 affected exact units passed
@@ -24,35 +24,28 @@ case windows do not establish full-owner equality.
 - `422e9d0` changed only the frontier link. The real effect chain and `/GL`
   marker scanner restore `149`, `1B9`, `14B` and `14C` across 279 bytes with
   16 paired fields. The exact normal-COFF marker unit did not change.
-- `73e59b2` explains `1C0`: four direct calls, three branches and one indirect
-  call agree. Only native loop alignment is missing. The preceding
-  `1AD/1B2` packet duplicates one six-byte X load, moving the loop off its
-  native alignment site.
-
-### Decoder setup
-
-The encoded pointer and byte-key state in `156/15C/165/166/167` now precede
-the length read in source. The complete cold delta changes only 11 bytes,
-placing the length spill after key and step initialization as in native.
-The dispatcher remains 16,560 bytes and its strict extent check still fails.
-The decoder window is 220 bytes versus 221 native. Evidence:
-`.analysis/gpt-6.2-sol-dispatch/spell28-applied-{cold,delta,strict,fields,affected}.log`.
-Cold replay passed all 25 affected exact units in 21 contexts.
+- `dbcf6c2` stages the encoded pointer and byte-key state before the length
+  read. The decoder is still 220 bytes versus 221 native.
+- The unflagged beam now keeps one X input across the elevation test.
+  `1AD/1B2` is 510 bytes, with X loaded too early and two Y operand bytes
+  still different. `1C0` recovers its five alignment bytes without a source
+  change. Its full 75-byte window agrees after pairing four calls and four
+  branches. The new cold owner also removes the three obsolete end-padding
+  bytes. All 25 affected exact units passed in 21 cold contexts. See
+  `dispatch31-packet-cold-reviewed.txt`, `dispatch31-cold-delta.log` and
+  `dispatch31-cold-affected.log` in `.analysis/gpt-6.2-sol-dispatch/`.
 
 ### Next work
 
-1. Keep `1C0` unchanged and fix the common X input in `1AD/1B2`. Named
-   destinations do not remove the duplicated load. Joining XY publication and
-   using the reset's returned address each reach 16,556 bytes but worsen the
-   packet and enter the loop through different alignment bytes. See the
-   [dispatcher evidence](SECONDARY_HOST_DISPATCH.md) and the `packet29-*`
-   and `packet30-*` probe logs.
-2. `100` still needs the EDI/ESI lifetime and X spill. A single indexed
-   payload view does not improve `100` and folds two required `101` readers
-   (`spawn29-one-payload-view/all-cases.txt`). The `tween29-present-or`,
-   `motion30-*` and `emitter30-*` controls do not fix the tween spill homes,
-   the `133` offset register or `114`'s file/result staging. Preserve the
-   current owner while investigating those lifetimes.
+1. Resolve `190`'s stride-to-address lowering. Its extra byte shifts
+   nearly all subsequent entries through `153`: 110 of 126 displaced fields
+   have matching type and case-relative offset once the entry shift is
+   accounted for. See the [dispatcher evidence](SECONDARY_HOST_DISPATCH.md).
+2. Preserve the recovered `1C0` window while fixing `1AD/1B2`'s X/Y order.
+   Branch-local X, predicate and emitter-result follow-ups are in the
+   `dispatch32-*` private probes. Other hard gaps are `100`'s EDI/ESI and X
+   spill, the coupled tween homes, `133`'s offset register and `114`'s emitter
+   staging.
 3. Separate direct helper questions from caller proof. The actor factory is
    613/621 bytes; the 389-byte mesh trial still has 12 register-operand
    differences; the wide spell initializer is 1,828/1,808; the animation
