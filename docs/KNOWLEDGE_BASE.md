@@ -410,6 +410,20 @@ fields paired, without relying on the evaluation order of two reader calls.
 See `.analysis/gpt-6.2-sol-dispatch/rank17-selected-reviewed.txt` and
 `rank17-{arguments,readers}.log` in the same directory.
 
+## Case `133` keeps its reset argument in EAX instead of preserving it in ESI
+
+In the current dispatcher, `ResetSecondaryHostVector` receives its
+position in EAX and leaves EAX unchanged, matching the native 27-byte
+callee. The caller then reuses EAX for the offset motion flags, where
+native keeps the position in ESI and frees EAX for the zero-vector loads
+and masks. A read-only VC9 trace finds the position feeding both the
+call's EAX copy and the later mask address. The allocator has EAX, ESI
+and EDI available and selects EAX. The trace reproduces the ordinary
+link; it rules out an unavailable ESI. Spelling the same reset as a
+vector member keeps the 27-byte callee and the EAX allocation in the
+caller. See `.analysis/gpt-6.2-sol-dispatch/motion18-regprefs-observations.txt`
+and `motion18-member.log`.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
