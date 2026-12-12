@@ -104,9 +104,29 @@ with EDI holding the four-byte offset. In the wide controls, re-reading
 the count through a volatile reference restores the loads but not that
 register split. An explicit byte-relative ID slot restores the split but
 moves the rows argument to the stack, changing the return to `RET 12` and
-regressing the already matched `1B8` call site. The production source is
-unchanged. The target review and controls are in
-`.analysis/gpt-6.2-sol-dispatch/stage-mesh22-{native-review.txt,live-limit.log,stride-live.log}`.
+regressing the already matched `1B8` call site. The constructor source is unchanged. The target review and controls are
+in `.analysis/gpt-6.2-sol-dispatch/stage-mesh22-{native-review.txt,live-limit.log,stride-live.log}`.
+
+## The auxiliary 16×16 mesh caller and its table callback
+
+`AuxiliaryEffectOwnerView::CreateEffect` (`40E320`, 288 bytes) uses the
+two 16-byte descriptors at `4A3DDC`. A nonnegative script creates a
+layer-22 VM and invokes the descriptor callback before storing its two
+VM words. Script `-1` appends a zero-initialized 32-byte node through the
+real list helper at `40EA30`, then constructs a 16×16 mesh. The callback
+at `40E450` copies 0x34 bytes into owned VM storage and copies the first
+three floats to the VM position.
+
+Both descriptor rows point to the same callback. Binding the actual
+table in C++ restores ECX/EDX and a plain `RET`; leaving the table external
+lets VC9 move the arguments to EBX and the stack. The canonical
+`create-auxiliary-effect` and `install-auxiliary-effect-setup` units in
+`src/SecondaryAuxiliaryEffects.cpp` match 288 bytes with 10 fields and
+64 bytes with one field. The creator's EH handler address is bound
+through the owner-qualified MAP static symbol. See the Ghidra reviews
+and `auxiliary-effects-canonical-affected.log` in
+`.analysis/gpt-6.2-sol-dispatch/`. Adding the real stage script and this
+caller to the wide dispatcher link does not recover the mesh constructor.
 
 Reset's scalar coordinate writes produced358 bytes; tuple-prefix copying
 restores325. Separating rounded originY and the two axis-step values reduces

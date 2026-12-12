@@ -90,6 +90,7 @@ AsciiManagerPrintSmall
 AssignMenuJoystickButton
 AssignSecondaryIntegerPair
 AttractSecondaryPlayerItems
+AuxiliaryEffectOwnerView::CreateEffect
 BeginLoadAnimationDocument
 BeginPrimaryStageTransition
 BeginSecondaryCollision
@@ -394,6 +395,7 @@ InitializeTitleMenuResources
 InputNoOpEntry
 InsertAnimationRelatedNode
 InsertPauseContinueScore
+InstallAuxiliaryEffectSetup
 InstallSecondaryProgram
 InvertTextAlpha
 IsAnimationVmActive

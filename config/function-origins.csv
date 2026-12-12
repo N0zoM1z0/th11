@@ -212,8 +212,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040E0A0,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,secondary-aux-owner-origin-2026-11-12
 0x0040E190,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,secondary-aux-owner-origin-2026-11-12
 0x0040E240,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,secondary-aux-owner-origin-2026-11-12
-0x0040E320,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
-0x0040E450,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
+0x0040E320,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,auxiliary-effect-20261212
+0x0040E450,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,auxiliary-effect-20261212
 0x0040E520,unknown,StageMesh,indeterminate,unknown,stage-mesh-origin-20261028
 0x0040E530,unknown,StageMesh,indeterminate,unknown,stage-mesh-origin-20261028
 0x0040E6C0,unknown,StageMesh,indeterminate,unknown,stage-mesh-origin-20261028

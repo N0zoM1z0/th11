@@ -101,6 +101,7 @@ AsciiManagerPrintSmall,0x00401600,function
 AssignMenuJoystickButton,0x0043C6F0,function
 AssignSecondaryIntegerPair,0x00433F10,function
 AttractSecondaryPlayerItems,0x004245E0,function
+AuxiliaryEffectOwnerView::CreateEffect,0x0040E320,function
 BeginLoadAnimationDocument,0x00454190,function
 BeginPrimaryStageTransition,0x004051D0,function
 BeginSecondaryCollision,0x00432A90,function
@@ -400,6 +401,7 @@ InitializeTitleMenuResources,0x004395A0,function
 InputNoOpEntry,0x00459BC0,function
 InsertAnimationRelatedNode,0x0040EA10,function
 InsertPauseContinueScore,0x0042BA80,function
+InstallAuxiliaryEffectSetup,0x0040E450,function
 InstallSecondaryProgram,0x0045D900,function
 InvertTextAlpha,0x00443BD0,function
 IsAnimationVmActive,0x00452080,function
