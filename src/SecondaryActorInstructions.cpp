@@ -43,6 +43,13 @@ __forceinline int Integer(SecondaryActorStateView *self, int index)
 }
 }
 
+__forceinline CameraVector AddPacketPosition(const CameraVector &base,
+    const CameraVector &offset)
+{
+    CameraVector position = {base.x + offset.x, base.y + offset.y, base.z + offset.z};
+    return position;
+}
+
 __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorStateView *self, int index)
 {
     const CameraVector &world = self->world.position;
@@ -50,15 +57,12 @@ __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorState
     const CameraVector &offset = RecordOffset(self, index);
     if (offset.z > 0.89999997615814209)
     {
-        CameraVector position = {local.x + offset.x, local.y + offset.y, local.z + offset.z};
-        output = position;
+        output = AddPacketPosition(local, offset);
         output.z = 0.0f;
     }
     else
     {
-        CameraVector position = {world.x + local.x,
-            local.y + world.y, local.z + world.z};
-        output = position;
+        output = AddPacketPosition(local, world);
     }
 }
 
@@ -85,13 +89,13 @@ int __thiscall SecondaryActorStateView::ExecuteInstruction()
 {
     SecondaryActorStateView *self = this;
     SecondaryInstruction *instruction = owner->current->instruction;
-    unsigned short opcode = instruction->opcode;
-    short signedOpcode = static_cast<short>(opcode);
+    union { unsigned short bits; short selector; } opcode;
+    opcode.bits = instruction->opcode;
     AnimationVmView *angleVm;
     int angleIndex;
     using DispatcherOperands::Integer;
     using DispatcherOperands::Real;
-    switch (signedOpcode)
+    switch (opcode.selector)
     {
 #include "SecondaryActorInstructionCases.inc"
     }

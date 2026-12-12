@@ -64,12 +64,11 @@ the host's 48-byte parameter block, and fixed spawn values `10, -2, 10` to
 the actor factory for script `MBossCard2_at2`. The aligned 80-byte argument
 packet is zeroed once before the scan.
 
-The complete native owner is 189 bytes with five address fields. The
-current cold candidate is 187 bytes with all five field identities. Passing
-the packet on the stack rather than in EBX shifts the bullet cursor to EBX
-and changes the saved registers and frame. Linking real actor construction,
-state update, and gameplay/debug callers still produces the stack call.
-See `.analysis/secondary-bullet-actor-field-controls-20261204.log`.
+The callback is exact: the cold VC9 `/GL` primary contribution matches
+all 189 bytes after replaying five address fields. The loop advances the
+bullet cursor before decrementing the count and passes the spawn packet in
+EBX. See `.analysis/gpt-6.2-sol-dispatch/entry8-selected-callback-strict.json`
+and the scoped `entry8-selected-affected.log`.
 
 ## Complete source for the 921-byte beam callback
 

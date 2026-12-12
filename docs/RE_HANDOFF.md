@@ -10,9 +10,10 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current cold VC9 `/GL` candidate: 16,560 bytes, 4,004 instructions,
-  467 calls, 135 entries, ECX receiver, frame 0x310. All per-case reader
-  counts match, but strict comparison rejects the four-byte extent excess.
+- Current cold VC9 `/GL` candidate: 16,556 bytes, 4,005 instructions,
+  467 calls, 135 entries, ECX receiver, frame 0x310. The extent and
+  per-case reader counts match; the body and ranked count layout still
+  differ. The frontier's exhaustive field manifest is not yet declared.
 - The dispatcher links the real 13-slot general callback table at `4A3D64`.
   The selected link no longer sets C2's `FHasMustAlign` from the three
   support locals. This restores EBX inputs to the actor factory and motion
@@ -43,15 +44,18 @@ is not byte-exact credit.
   (`laser6-selected-affected.log`).
 - `1AD/1B2` now stores the record values at packet `+40/+44`, correcting
   for the kind push. All four factory calls remain, and all 23 affected
-  exact units passed (`packet7-selected-affected.log`). For `1A9/1AA`,
-  entry order is already set before C2's late flow pass; the reversed
-  control still moves two reads.
-- Next verified controls: the signed/unsigned opcode union restores the
-  129-byte entry after diagnostic address pairing. Advancing the bullet
-  cursor first also gives a private zero-difference 189-byte primary proof
-  for `418460` with five fields. Apply both after the pending replay and
-  recheck only their consumers. The combined hot body is 16,556 bytes but
-  remains nonexact (`entry8-selected-prefix-review.txt`, `bullet8-primary-narrow.log`).
+  exact units passed (`packet7-selected-affected.log`).
+- Next source candidate: `reset10-selected` includes the ranked count
+  reconstruction and a relative record base in `190`. It restores all
+  135 entries to native order and agrees throughout the `1A9`, `1AA` and
+  `191` case intervals after address pairing (`reset10-selected-*-review.txt`).
+  `190` still differs in its base calculation. The complete 16,540-byte
+  candidate is not exact.
+- The opcode union restores the 129-byte entry after diagnostic address
+  pairing (`entry8-selected-prefix-review.txt`). The canonical cold
+  `418460` callback is exact: 189 bytes and five fields after advancing
+  the cursor before the counter. All 23 affected exact units passed in
+  19 cold contexts (`entry8-selected-affected.log`).
 
 ### Earlier dispatcher checkpoints
 

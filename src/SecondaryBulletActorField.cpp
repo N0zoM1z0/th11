@@ -15,7 +15,7 @@ int __fastcall SpawnSecondaryActorsFromBullets(SecondaryActorStateView *self)
     arguments.value010 = -2;
     arguments.parameters = *reinterpret_cast<const SecondaryHostSpawnParameters *>(self->unknown124);
 
-    for (int remaining = 2000; remaining; --remaining, ++bullet)
+    for (int remaining = 2000; remaining; ++bullet, --remaining)
     {
         if (!(bullet->flags & 1) || bullet->state != 1)
             continue;

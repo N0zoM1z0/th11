@@ -310,7 +310,8 @@ case 0x113:
 case 0x133:
 {
     SecondaryMotionView &offset = self->offset;
-    self->local.position.x = offset.position.x + self->local.position.x;
+    const float offsetX = offset.position.x;
+    self->local.position.x = offsetX + self->local.position.x;
     self->local.position.y = offset.position.y + self->local.position.y;
     self->local.position.z = offset.position.z + self->local.position.z;
     ResetSecondaryHostVector(&offset.position);
@@ -1213,7 +1214,7 @@ case 0x19c:
 case 0x1af:
 {
     LaserLineParams packet;
-    if (opcode == 0x1af) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
+    if (opcode.bits == 0x1af) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
     StorePacketPosition(packet.position, self, 0);
     packet.spriteType = static_cast<short>(ReadSecondaryHostInteger(self, 0));
     packet.spriteColor = static_cast<short>(ReadSecondaryHostInteger(self, 1));
@@ -1235,7 +1236,7 @@ case 0x1b0:
     SecondaryHostEffectSnapshot packet;
     ResetSecondaryHostEffectSnapshot(&packet);
     int *destination = 0;
-    if (opcode == 0x1b0) packet.patterns = Record(self, 0)->patterns;
+    if (opcode.bits == 0x1b0) packet.patterns = Record(self, 0)->patterns;
     StorePacketPosition(packet.position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 2));
@@ -1260,7 +1261,7 @@ case 0x1ac:
 case 0x1b1:
 {
     LaserLineParams packet;
-    if (opcode == 0x1b1) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
+    if (opcode.bits == 0x1b1) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
     StorePacketPosition(packet.position, self, 0);
     packet.spriteType = static_cast<short>(ReadSecondaryHostInteger(self, 0));
     packet.spriteColor = static_cast<short>(ReadSecondaryHostInteger(self, 1));
