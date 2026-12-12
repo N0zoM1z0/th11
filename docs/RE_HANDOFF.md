@@ -10,9 +10,11 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- The indexed-reader and packet-copy checkpoint cold-builds to 16,564
-  bytes, 4,005 instructions, 467 calls and 135 ordered entries. It recovers
-  six complete case windows; strict replay rejects its extent.
+- The cold candidate is 16,568 bytes, with 4,007 instructions, 467 calls
+  and all 135 entries in native order. `1AE`, `1B3` and `1B4` agree across
+  407 bytes after pairing 40 address fields (`rank17-applied-reviews.log`).
+  Strict comparison rejects the extent. Only consumers of the changed
+  case include are in the current affected replay (`rank17-applied-affected.log`).
 - The dispatcher links the real 13-slot general callback table at `4A3D64`.
   The selected link no longer sets C2's `FHasMustAlign` from the three
   support locals. This restores EBX inputs to the actor factory and motion

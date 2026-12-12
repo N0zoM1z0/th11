@@ -376,6 +376,20 @@ branch displacements already agree. This also preserves the reviewed
 `1A9/1AA` windows. Evidence: `.analysis/gpt-6.2-sol-dispatch/reset10-selected-record-review.txt`
 and `reset10-selected/case-bytes.txt` in the same directory.
 
+A read-only C2 trace of the later ranked-reader build shows that `190`'s
+stride multiply and state addition already share one destructive result
+before register allocation. The allocator ties ESI and EDI for the live
+base and selects ESI, then assigns EDI to the index. Changing register
+preferences alone would not produce the native EAX multiply and separate
+LEA. Signed stride and integer-address controls retain that lowering, and
+binding the pinned `memset.obj` in place of the unresolved alias does not
+change the local shape. See `.analysis/gpt-6.2-sol-dispatch/`:
+`record19-regprefs-observations.txt`, `record19-stride-view.log`, and
+`record19-crt-binding.log`. Passing the indexed record directly to
+`memset` can separate the multiply and LEA, but uses ECX for the stride
+and changes the later stores; it does not recover the native window
+(`record19-initialize-identity.log`).
+
 ## Ranked speeds fold through the unranked speed case (2026-12-12)
 
 The dispatcher places the common speed stores and the lowest argument
