@@ -285,6 +285,22 @@ The ordinary and traced owner bytes agree in both controls. Evidence:
 `laser6-late-rank-common-lower/cases.txt`). Change the count arm structure,
 not the final jump-table emission.
 
+## Advance the bullet cursor before decrementing the callback count (2026-12-12)
+
+`SpawnSecondaryActorsFromBullets` (`418460`, general callback slot 6) advances
+by `0x910` first, then decrements the remaining count and branches on its
+flags. The reversed source iteration emits `DEC; ADD; TEST` instead of
+`ADD; SUB; JNZ`. Swapping the two for-loop increments recovers the complete
+189-byte function. The normal packet local already gives the native 8-byte
+stack alignment in the current caller context; an explicit alignment can
+reserve EBX and break the actor-factory call.
+
+The private cold primary-TU build in the existing callback probe context
+matches five fields with zero differences (`bullet8-primary-narrow.log`).
+The actual dispatcher table also produces the matching support body and
+retains the ECX callback and EBX factory packet (`bullet8-field-check.txt`).
+Both are under `.analysis/gpt-6.2-sol-dispatch/`.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
