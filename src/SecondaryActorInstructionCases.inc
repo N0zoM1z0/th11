@@ -532,9 +532,8 @@ case 0x12f:
     // expression folds these into one branch and loses the native staging.
     SecondaryPairTween *angular = instruction->opcode == 0x12d ? &self->pairTweens[0] : &self->pairTweens[1];
     SecondaryPairTween *radial = static_cast<short>(instruction->opcode) == 0x12d ? &self->pairTweens[2] : &self->pairTweens[3];
-    // This case group contains only 12d and 12f; the inverted test preserves
-    // the third independent pointer selection in the native branch.
-    SecondaryPairTween *ellipse = instruction->opcode != 0x12f ? &self->pairTweens[4] : &self->pairTweens[5];
+    // The last selection repeats the 12d comparison independently as well.
+    SecondaryPairTween *ellipse = instruction->opcode == 0x12d ? &self->pairTweens[4] : &self->pairTweens[5];
     float angle = Real(self, 2);
     float speed = Real(self, 3);
     float radius = Real(self, 4);
