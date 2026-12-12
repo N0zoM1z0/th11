@@ -253,6 +253,38 @@ remain late. Using the same indexed payload in `100` instead changes frame
 allocation throughout the switch. These are diagnostics within `412E30`,
 not separate exact owners.
 
+## The infinite-laser sound fields use the packet base after the push (2026-12-12)
+
+`1AD/1B2` and `19D/1B0` both copy record values `+204/+208` to request
+`+40/+44`. At native `416419/416420`, `push 1` has already moved ESP and
+`lea edi,[esp+90h]` is the request base. The `+D0/+D4` stores therefore
+land at `+40/+44`, not `+44/+48`. The latter would omit the spawn sound and
+overwrite the optional ID. `19D/1B0` stores before the push and uses raw
+`ESP+CC/D0`, the same two fields relative to its request.
+
+Correcting only those members preserves all four factory call sites and
+eliminates the two nonnative displacements in the `1AD/1B2` tail. The
+remaining local instruction differences are in the position calculation.
+Private evidence: `.analysis/gpt-6.2-sol-dispatch/laser7-packet-tail-comparison.txt`
+and `packet7-sound-offsets/case-bytes.txt` in the same directory. Apply and
+cold-replay the change after the in-flight factory bundle is verified.
+
+## Ranked-count entry order is set before C2's final flow pass (2026-12-12)
+
+A read-only trace of the pinned VC9 backend shows `1AA,1A9` already in the
+current source order at `PRE_LOWER`, with +600/−600 before +512/−512. The
+reversed source control reaches the same stage with +512/−512 first and
+keeps that order through `PRE_ENCODE`. In that control C2 places the two
+lowest-band reads with `1AA`, so native order alone does not fix the window.
+Duplicated independent lower arms can instead leave both reads in `1A9`,
+but then the medium branch or the shared second read remains duplicated.
+
+The ordinary and traced owner bytes agree in both controls. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/` (`rank7-{phase,reverse}-observations.txt`,
+`rank7-late-share-store-only/cases.txt`, and
+`laser6-late-rank-common-lower/cases.txt`). Change the count arm structure,
+not the final jump-table emission.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
