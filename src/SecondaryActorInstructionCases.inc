@@ -1296,9 +1296,8 @@ case 0x1b2:
     packet.value3c = ReadSecondaryHostInteger(self, 9);
     packet.value28 = Real(self, 10);
     packet.flags = ReadSecondaryHostInteger(self, 11) & ~2u;
-    // These two fields differ by one word from the normalized 19D/1B0 packet.
-    packet.value44 = Record(self, 0)->value204;
-    packet.value48 = Record(self, 0)->value208;
+    packet.value40 = Record(self, 0)->value204;
+    packet.value44 = Record(self, 0)->value208;
     int id = CreateSecondaryHostObject(&packet, 1);
     if (destination) *destination = id;
     break;

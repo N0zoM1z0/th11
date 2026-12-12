@@ -41,11 +41,17 @@ is not byte-exact credit.
   keeps four direct laser calls, improves `101` and `191`, and preserves
   reader counts. All 66 affected units passed in 23 cold contexts
   (`laser6-selected-affected.log`).
-- Next patch: the native `1AD/1B2` sound stores are at packet `+40/+44`,
-  not `+44/+48`; the old reading missed the preceding kind push. The private
-  `packet7-sound-offsets` build restores the displacements and keeps all four
-  factory calls. For `1A9/1AA`, both entry orders are already established
-  before C2's late flow pass. The reversed control still moves two reads.
+- `1AD/1B2` now stores the record values at packet `+40/+44`, correcting
+  for the kind push. All four factory calls remain, and all 23 affected
+  exact units passed (`packet7-selected-affected.log`). For `1A9/1AA`,
+  entry order is already set before C2's late flow pass; the reversed
+  control still moves two reads.
+- Next verified controls: the signed/unsigned opcode union restores the
+  129-byte entry after diagnostic address pairing. Advancing the bullet
+  cursor first also gives a private zero-difference 189-byte primary proof
+  for `418460` with five fields. Apply both after the pending replay and
+  recheck only their consumers. The combined hot body is 16,556 bytes but
+  remains nonexact (`entry8-selected-prefix-review.txt`, `bullet8-primary-narrow.log`).
 
 ### Earlier dispatcher checkpoints
 
