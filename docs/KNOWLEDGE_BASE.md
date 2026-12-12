@@ -58,6 +58,38 @@ factory and motion-recomposition ABIs. Evidence: direct Ghidra query
 `.analysis/current-12d-resume-20261212.txt`, and bounded compiler controls in
 `.analysis/gpt-6.1-sol-20261212-tweens/` (`trials.log`, `dispatch-type.log`).
 
+## Bounded-angle branches and the actor-factory ABI (2026-12-12)
+
+In dispatcher cases `124/125`, use independent motion and tween pointer
+selections. Lay out each lower-bound test with `world.position` on the
+left of a strict `<`, then test the upper bound in an `else if`. VC9 RTM
+`/GL` emits the native `FSUB ST(2)` and `TEST AH,41` for both axes. The
+separate X branches also reproduce the two float roundings before the
+shared `NormalizeAngle` call. This grows the case interval from 442 to
+451 bytes with the same 123 instruction mnemonics in order; reader staging
+and stack slots still differ. An explicit jump to the normalization join
+instead merges the arithmetic too early and emits 437 bytes.
+
+The current dispatcher family contains all seven native callers of
+`4108F0`. It also emits the unused out-of-line `SpawnActor` inline helper.
+Replacing the two uses with direct calls does not restore EBX/RET4;
+neither does making the factory eligible for inlining. Reintroducing the
+historical state reference in the current family still emits RET8 and
+grows the factory from 621 to 629 bytes. The linked bullet caller keeps
+its loop cursor in EBX across
+the call; the original keeps it in EBP, leaving EBX available for the
+request. Match the real caller lifetimes and callee together rather than
+altering the ABI declaration.
+
+The baseline and target agree on all 135 selector groups. Ten group
+positions differ: four each in normal and mirrored spawn, and the two
+count cases `1A9/1AA`. Reversing spawn source order alone restores those
+positions but moves the trailing value readers into `101/105`; duplicating
+the tails instead adds calls. Keep the original call ownership while
+working on physical order. Evidence: `.analysis/gpt-6.2-sol-dispatch/`
+(`124-world-first/cases.txt`, `factory-ghidra.txt`, `factory-callers.txt`,
+`probes*.log`).
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
