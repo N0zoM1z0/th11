@@ -438,6 +438,19 @@ vector member keeps the 27-byte callee and the EAX allocation in the
 caller. See `.analysis/gpt-6.2-sol-dispatch/motion18-regprefs-observations.txt`
 and `motion18-member.log`.
 
+## Taking the VM reader's index address changes the dispatcher ABI
+
+At `45D550`, the native float reader saves the incoming ECX value with
+`PUSH ECX`, then uses that slot for the typed pop result. Underflow
+returns the original bits. The wide VC9 link currently has a separate
+store of ECX and is 179 bytes against 175. Passing the actual index
+parameter's address to the pop removes eligibility for the private
+register argument: the reader returns with `RET 4`, and all dispatcher
+call sites change. Passing a copy through an inline helper preserves the
+plain `RET` but still materializes an explicit store. Keep the maintained
+reader until a source shape recovers both the slot and the ABI. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/reader19-{fallback-slot,popped-value}.log`.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
