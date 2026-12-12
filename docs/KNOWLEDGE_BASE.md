@@ -337,6 +337,23 @@ operands and 12 branches were paired, including the shared store and
 low-band transfers. The full owner still differs. See
 `.analysis/gpt-6.2-sol-dispatch/rank9-typed-selected-review.txt`.
 
+## The preceding record reset changes projection codegen (2026-12-12)
+
+In the VC9 `/GL` dispatcher, keep `190`'s state-plus-record-stride base
+separate from the member offset. A byte-relative accessor expresses that
+base once, and chaining the two initial count assignments in the opposite
+order restores the native order of the emitted stores. `190` still has a
+nine-byte difference in how it forms the base: a copy, multiply and add
+instead of the native multiply and `LEA`.
+
+With that change in `190`, the unchanged `191` source hoists both stride
+computations before the projection test and uses the native x87 operand
+and address order. Its complete 244-byte interval agrees after pairing
+three absolute operands, two calls and the exit branch; both internal
+branch displacements already agree. This also preserves the reviewed
+`1A9/1AA` windows. Evidence: `.analysis/gpt-6.2-sol-dispatch/reset10-selected-record-review.txt`
+and `reset10-selected/case-bytes.txt` in the same directory.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
