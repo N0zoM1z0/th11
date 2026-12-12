@@ -1033,12 +1033,22 @@ record address. A raw combined integer reference produces a different LEA
 schedule. These observations are local to Japanese TH11 v1.00a and VC9 RTM
 `/O2 /Ob1 /EHsc /GL`.
 
-The complete contribution remains **1,828 bytes against 1,808 target bytes,
-101 replayed fields and 1,202 byte differences**. It still reserves 0x3C
-local bytes instead of the target's one four-byte slot. The first four VM
-return buffers occupy distinct candidate slots; native code reuses one.
-String-copy cursor/register choices and later scheduling also differ.
-Keep the full owner, including alignment and all switch cells, in this comparison.
+The complete narrow contribution remains **1,828 bytes against 1,808
+native bytes**, with 101 replayed fields and 1,202 byte differences. The
+current cold dispatcher link also produces 1,828 bytes and preserves the
+native EAX name argument and `RET 8`. At the call, both dispatchers load
+EAX with `lea eax, [esp + 0x29c]` after pushing duration and index.
+
+The native initializer reserves one four-byte local for the first four VM
+factory results. After its last use of the duration argument, the script
+`0x95` factory uses that argument's stack home. The six later factory call
+sites reuse the index home once the overlay path has been selected. The
+current dispatcher build instead reserves `0x3c` local bytes and gives each
+of the first four factories a separate slot. Both builds carry the same
+renderer in ESI across the two positioned-VM lookups. This isolates the
+remaining call-frame issue to return-buffer lifetimes, not the name argument
+or renderer reloads. See `.analysis/gpt-6.2-sol-dispatch/spell24-wide-cold-owner-review.txt`
+and `spell24-cold-156-decoder.txt` in the same directory.
 
 Whole-ID assignment leaves the earlier source's 1,463 differences unchanged.
 A scalar-return inline ID wrapper changes register choices (1,114 differences)
