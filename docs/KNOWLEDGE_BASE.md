@@ -393,6 +393,23 @@ instead changes the physical windows. The earlier ranked count and record
 projection windows still agree. See
 `.analysis/gpt-6.2-sol-dispatch/speed11-selected-review.txt`.
 
+The difficulty-based `1B3/1B4` pair needs the opposite owner lifetime:
+keep the owner load inside each inlined `Real`/`Integer` arm, rather than
+capture it before the ternary. VC9 still folds each set of four calls into
+one, but now selects the operand before loading the manager, as native.
+Using `self->owner->current` directly instead leaves extra physical calls;
+selecting an operand first and then spelling a single call changes the
+branch shape. With the inline readers, the complete 160- and 139-byte
+windows agree after pairing 34 fields.
+
+In `1AE`, keep X's read and rounding in its own statement, and form Y as
+an argument of the angle call. VC9 writes X to the argument stack before
+reading Y, then writes Y to the next slot. Two named deltas defer both
+argument stores. The former matches the full 108-byte window with all six
+fields paired, without relying on the evaluation order of two reader calls.
+See `.analysis/gpt-6.2-sol-dispatch/rank17-selected-reviewed.txt` and
+`rank17-{arguments,readers}.log` in the same directory.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
