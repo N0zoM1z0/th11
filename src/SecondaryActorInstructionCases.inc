@@ -220,10 +220,14 @@ case 0x111:
     const CameraVector *position;
     int script, file;
     AnimationVmId id = !(self->flags & 0x400000)
-        ? (script = Integer(self, 1), file = Integer(self, 0), position = &self->world.position,
+        ? (script = ReadSecondaryIntArgument(self->owner->current, 1),
+            file = ReadSecondaryIntArgument(self->owner->current, 0),
+            position = &self->world.position,
             reinterpret_cast<SecondaryEmitterFileView *>(File(file))
                 ->CreateOffsetSecondaryEmitterAnimationVmId(position, script))
-        : (script = Integer(self, 1), file = Integer(self, 0), position = &self->world.position,
+        : (script = ReadSecondaryIntArgument(self->owner->current, 1),
+            file = ReadSecondaryIntArgument(self->owner->current, 0),
+            position = &self->world.position,
             reinterpret_cast<SecondaryEmitterFileView *>(File(file))
                 ->CreatePositionedSecondaryEmitterAnimationVmId(position, script));
     AnimationVmView *vm = ClearMissingAnimationId(&id.value);
@@ -548,12 +552,18 @@ case 0x12f:
     SecondaryPairTween *radial = static_cast<short>(instruction->opcode) == 0x12d ? &self->pairTweens[2] : &self->pairTweens[3];
     // The last selection repeats the 12d comparison independently as well.
     SecondaryPairTween *ellipse = instruction->opcode == 0x12d ? &self->pairTweens[4] : &self->pairTweens[5];
-    float angle = Real(self, 2);
-    float speed = Real(self, 3);
-    float radius = Real(self, 4);
-    float radialVelocity = Real(self, 5);
-    float tilt = Real(self, 6);
-    float ellipseRatio = Real(self, 7);
+    SecondaryActorManagerView *manager = self->owner;
+    float angle = ReadSecondaryFloatArgument(manager->current, 2);
+    manager = self->owner;
+    float speed = ReadSecondaryFloatArgument(manager->current, 3);
+    manager = self->owner;
+    float radius = ReadSecondaryFloatArgument(manager->current, 4);
+    manager = self->owner;
+    float radialVelocity = ReadSecondaryFloatArgument(manager->current, 5);
+    manager = self->owner;
+    float tilt = ReadSecondaryFloatArgument(manager->current, 6);
+    manager = self->owner;
+    float ellipseRatio = ReadSecondaryFloatArgument(manager->current, 7);
     float targetSpeed = Present(speed) ? speed : motion->speed;
     float targetAngle = Present(angle) ? angle : motion->angle;
     SecondaryVector2 angularTarget = { targetAngle, targetSpeed };
@@ -566,8 +576,10 @@ case 0x12f:
     float targetTilt = Present(tilt) ? tilt : motion->tilt;
     SecondaryVector2 ellipseTarget = { targetTilt, targetEllipseRatio };
     SecondaryVector2 ellipseInitial = { motion->tilt, motion->ellipseRatio };
-    int duration = Integer(self, 0);
-    int mode = Integer(self, 1);
+    manager = self->owner;
+    int duration = ReadSecondaryIntArgument(manager->current, 0);
+    manager = self->owner;
+    int mode = ReadSecondaryIntArgument(manager->current, 1);
     Pair(angular, angularInitial, angularTarget, duration, mode);
     Pair(radial, radialInitial, radialTarget, duration, mode);
     Pair(ellipse, ellipseInitial, ellipseTarget, duration, mode);
@@ -618,10 +630,13 @@ case 0x125:
         angle = AnimationExtentMagnitude(angle);
     else if (self->world.position.y > self->boundY + self->boundHeight * 0.25)
         angle = -AnimationExtentMagnitude(angle);
-    tween->mode = Integer(self, 1);
+    SecondaryActorManagerView *manager = self->owner;
+    tween->mode = ReadSecondaryIntArgument(manager->current, 1);
     SecondaryVector2 target = { angle, 0.0f };
-    SecondaryVector2 initial = { angle, Real(self, 2) };
-    tween->duration = Integer(self, 0);
+    manager = self->owner;
+    SecondaryVector2 initial = { angle, ReadSecondaryFloatArgument(manager->current, 2) };
+    manager = self->owner;
+    tween->duration = ReadSecondaryIntArgument(manager->current, 0);
     PairControls(tween);
     tween->initial = initial;
     tween->target = target;
@@ -800,18 +815,18 @@ case 0x19b:
 case 0x191:
 {
     int index = Integer(self, 0);
-    const CameraVector &local = RecordLocal(self, index);
-    const CameraVector &offset = RecordOffset(self, index);
-    if (offset.z > 0.89999997615814209)
+    const CameraVector *local = &self->recordLocal[index];
+    if (self->recordOffset[index].z > 0.89999997615814209)
     {
-        CameraVector position = { offset.x + local.x, offset.y + local.y, offset.z + local.z };
+        const CameraVector &offset = self->recordOffset[index];
+        CameraVector position = { offset.x + local->x, offset.y + local->y, offset.z + local->z };
         Record(self, index)->position = position;
         Record(self, index)->position.z = 0.0f;
     }
     else
     {
-        CameraVector position = { local.x + self->world.position.x,
-            local.y + self->world.position.y, local.z + self->world.position.z };
+        CameraVector position = { local->x + self->world.position.x,
+            local->y + self->world.position.y, local->z + self->world.position.z };
         Record(self, index)->position = position;
     }
     BulletSpawnCutoff() = *reinterpret_cast<float *>(&self->unknown1590);
@@ -1198,7 +1213,7 @@ case 0x1af:
 {
     LaserLineParams packet;
     if (opcode == 0x1af) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
-    StoreRecordPosition(packet.position, self, 0);
+    StorePacketPosition(packet.position, self, 0);
     packet.spriteType = static_cast<short>(ReadSecondaryHostInteger(self, 0));
     packet.spriteColor = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.angle = NormalizeAngle(Real(self, 2));
@@ -1220,7 +1235,7 @@ case 0x1b0:
     ResetSecondaryHostEffectSnapshot(&packet);
     int *destination = 0;
     if (opcode == 0x1b0) packet.patterns = Record(self, 0)->patterns;
-    StoreRecordPosition(packet.position, self, 0);
+    StorePacketPosition(packet.position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 2));
     packet.angle = NormalizeAngle(Real(self, 3));
@@ -1245,7 +1260,7 @@ case 0x1b1:
 {
     LaserLineParams packet;
     if (opcode == 0x1b1) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
-    StoreRecordPosition(packet.position, self, 0);
+    StorePacketPosition(packet.position, self, 0);
     packet.spriteType = static_cast<short>(ReadSecondaryHostInteger(self, 0));
     packet.spriteColor = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.angle = Real(self, 2);
@@ -1268,7 +1283,7 @@ case 0x1b2:
     int *destination = SecondaryHostIntegerDestination(self);
     if (instruction->opcode == 0x1b2) packet.patterns = Record(self, 0)->patterns;
     CameraVector &position = request->position;
-    StoreRecordPosition(position, self, 0);
+    StorePacketPosition(position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 2));
     packet.angle = Real(self, 3);

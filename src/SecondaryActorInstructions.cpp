@@ -29,6 +29,39 @@ struct SecondaryHostBulletPolarVector
 
 namespace
 {
+namespace DispatcherOperands
+{
+__forceinline float Real(SecondaryActorStateView *self, int index)
+{
+    SecondaryActorManagerView *manager = self->owner;
+    return ReadSecondaryFloatArgument(manager->current, index);
+}
+__forceinline int Integer(SecondaryActorStateView *self, int index)
+{
+    SecondaryActorManagerView *manager = self->owner;
+    return ReadSecondaryIntArgument(manager->current, index);
+}
+}
+
+__forceinline void StorePacketPosition(CameraVector &output, SecondaryActorStateView *self, int index)
+{
+    const CameraVector &world = self->world.position;
+    const CameraVector &local = RecordLocal(self, index);
+    const CameraVector &offset = RecordOffset(self, index);
+    if (offset.z > 0.89999997615814209)
+    {
+        CameraVector position = {local.x + offset.x, local.y + offset.y, local.z + offset.z};
+        output = position;
+        output.z = 0.0f;
+    }
+    else
+    {
+        CameraVector position = {world.x + local.x,
+            local.y + world.y, local.z + world.z};
+        output = position;
+    }
+}
+
 // The emitter and its caller use the same bullet-manager singleton.
 __forceinline float &BulletSpawnCutoff()
 {
@@ -56,6 +89,8 @@ int __thiscall SecondaryActorStateView::ExecuteInstruction()
     short signedOpcode = static_cast<short>(opcode);
     AnimationVmView *angleVm;
     int angleIndex;
+    using DispatcherOperands::Integer;
+    using DispatcherOperands::Real;
     switch (signedOpcode)
     {
 #include "SecondaryActorInstructionCases.inc"

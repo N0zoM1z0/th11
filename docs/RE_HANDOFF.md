@@ -10,7 +10,7 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current cold VC9 `/GL` candidate: 16,536 bytes, 4,015 instructions,
+- Current cold VC9 `/GL` candidate: 16,536 bytes, 4,012 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All per-case reader
   counts match, but the strict comparison still rejects the extent.
 - The dispatcher links the real 13-slot general callback table at `4A3D64`.
@@ -31,11 +31,17 @@ is not byte-exact credit.
 - Case `114` keeps the factory's result as an unsigned ID word. This restores
   all seven hidden-result stack homes and the radial endpoint slots. All 23
   affected exact units passed (`.analysis/gpt-6.2-sol-dispatch/reset114-affected.log`).
-- Next: keep the named VM-manager reloads, record/packet position sources and
-  motion-selector staging from the `dispatch-reader-direct-111` trial.
-  It preserves frame and reader counts and matches the `124/125` window after
-  address-field diagnostics; the whole owner still differs. The rank cases
-  must retain `1A9`'s shared lower read pair before the `1AA` entry.
+- Named VM-manager reloads, record/packet positions and motion-selector
+  staging now keep the native `124/125` instruction shape and local branch
+  offsets. `12D/12F` still differs in three low spill homes. All 23 affected
+  exact units passed (`named-reader-affected.log` in the evidence directory).
+- The next source checkpoint is ready in `laser6-record-spawn/`: separate
+  kind arms restored the laser factory's EDI request, and its private primary
+  cold proof passed 171 bytes and five fields (`laser6-primary-narrow.log`).
+  The dispatcher uses the direct packet in `1AD/1B2` again and improves
+  `101` and `191`; all reader counts agree. Apply after the current replay,
+  then compare the maintained factory and its affected units. The ranked
+  lower branch still has to move before the `1AA` entry without adding reads.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
   implementations are linked. The 1AD/1B2 output destination is resolved
   before operand reads as native. Using the reset-return object for the
