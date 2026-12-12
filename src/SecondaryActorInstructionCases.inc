@@ -10,6 +10,7 @@ case 0x100:
 {
     words = SpawnWords(instruction);
     const SecondaryValue *payload = SpawnPayload(instruction) + words;
+    SecondaryHostSpawnArguments arguments;
     memset(&arguments, 0, sizeof(arguments));
     {
         float x = self->world.position.x;
@@ -48,6 +49,7 @@ case 0x101:
 {
     int words = SpawnWords(instruction);
     const SecondaryValue *payload = SpawnPayload(instruction);
+    SecondaryHostSpawnArguments arguments;
     memset(&arguments, 0, sizeof(arguments));
     arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real);
     arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real);
