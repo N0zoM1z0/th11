@@ -44,6 +44,12 @@ __forceinline int Integer(SecondaryActorStateView *self, int index)
 }
 }
 
+__forceinline int SpawnInteger(SecondaryActorStateView *self, SecondaryInstruction *instruction,
+    int words, int operand)
+{
+    return ReadSecondaryHostIntegerValue(self, operand, SpawnPayload(instruction)[words + operand - 1].integer);
+}
+
 __forceinline SecondaryHostRecord &RelativeHostRecord(unsigned char *recordBase)
 {
     return reinterpret_cast<SecondaryActorRecord *>(recordBase + offsetof(SecondaryActorStateView, records))->parameters;
@@ -90,12 +96,14 @@ __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorState
     const CameraVector &offset = RecordOffset(self, index);
     if (offset.z > 0.89999997615814209)
     {
-        output = AddPacketPosition(local, offset);
+        const CameraVector position = AddPacketPosition(local, offset);
+        memcpy(&output, &position, sizeof(position));
         output.z = 0.0f;
     }
     else
     {
-        output = AddPacketPosition(local, world);
+        const CameraVector position = AddPacketPosition(local, world);
+        memcpy(&output, &position, sizeof(position));
     }
 }
 

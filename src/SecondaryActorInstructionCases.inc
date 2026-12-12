@@ -35,9 +35,9 @@ case 0x100:
             arguments.position.z = 0.0f;
         }
     }
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[3].integer);
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[4].integer);
+    arguments.value014 = SpawnInteger(self, instruction, words, 3);
+    arguments.value00c = SpawnInteger(self, instruction, words, 4);
+    arguments.value010 = SpawnInteger(self, instruction, words, 5);
     SpawnParameters(self, &arguments);
     SpawnActor(instruction, &arguments);
     break;

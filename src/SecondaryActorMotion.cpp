@@ -46,11 +46,8 @@ int __stdcall OffsetSecondaryTimer(StageTimerView *self, float amount)
     self->previous = self->current;
     if (*self->scale > static_cast<double>(0.99f) && *self->scale < 1.01f)
     {
-        // The near-unit-scale path reads the stored fraction first.
         const volatile float &fraction = self->fraction;
-        const volatile float &offset = amount;
-        const double sum = fraction;
-        self->fraction = static_cast<float>(sum + offset);
+        self->fraction = fraction + amount;
     }
     else
     {
