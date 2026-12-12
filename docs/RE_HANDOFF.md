@@ -13,7 +13,15 @@ is not byte-exact credit.
 - Current selected VC9 /GL cold owner: 16,532 bytes, 4,016 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
-  107 float, 12 host real, 13 fallback real). These counts are not exactness.
+  107 float, 12 host real, 13 fallback real). The complete comparison still
+  rejects the extent. All 21 exact units affected by the `12D/12F` selector
+  correction passed cold replay.
+- The dispatcher now links the real 13-slot general callback table at
+  `4A3D64`; slot 0 is null and all other slots resolve to their recovered
+  implementations. This restores the bullet-to-actor callback's ECX/RET
+  interface without changing its factory's stack request. The selected
+  dispatcher metrics above are unchanged. Evidence: `.analysis/gpt-6.2-sol-dispatch/`
+  (`canonical-table-dispatch.txt`, `canonical-table-slots.txt`, `frontier-compare.json`).
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
   implementations are linked. The 1AD/1B2 output destination is resolved
   before operand reads as native. Using the reset-return object for the
