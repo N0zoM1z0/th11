@@ -1,3 +1,4 @@
+#include "DirectPositionAnimationFileView.hpp"
 #include "EndingSequence.hpp"
 #include "AnimationVmFactory.hpp"
 #include "ChainRegistration.hpp"
@@ -5,8 +6,6 @@
 #include "ResourceFile.hpp"
 #include "LogBuffer.hpp"
 #include "SecondaryActorRuntime.hpp"
-AnimationVmId __stdcall CreateDirectPositionAnimationVmId(AnimationFileView *file,
- const CameraVector *position, int script, int layer);
 
 extern "C" int __stdcall EndingSequenceProbe(EndingSequenceView *self,
     void *memory, const unsigned char *script, AnimationFileView *file,
@@ -18,7 +17,7 @@ extern "C" int __stdcall EndingSequenceProbe(EndingSequenceView *self,
     CreateAnimationVmId(file, command, layer);
     AddToUpdateChain(element, priority);
     AddToDrawChain(element, priority);
-    CreateDirectPositionAnimationVmId(file, position, command, layer);
+    reinterpret_cast<DirectPositionAnimationFileView *>(file)->CreateDirectPositionAnimationVmId(position, command, layer);
     LoadResourceFile(filename, size, command);
     AppendLog(log, format, &g_SecondaryActorDifficulty);
     return InitializeEndingSequence(self);

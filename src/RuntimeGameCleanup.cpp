@@ -1,5 +1,6 @@
 // The CRT allocator release does not throw C++ exceptions.
 extern "C" __declspec(nothrow) void __cdecl free(void *);
+#include "DirectPositionAnimationFileView.hpp"
 #include "RuntimeGameLifetime.hpp"
 #include "MainRuntime.hpp"
 #include "AsciiLifecycle.hpp"
@@ -26,8 +27,6 @@ void __stdcall StartMenuTransitionOverlay(float x, float y);
 void __stdcall DestroyRuntimeHintManager(HintInf *self);
 void __stdcall DestroySecondaryMaster(SecondaryMasterView *self);
 void __stdcall PrepareSecondaryMasterDestruction(SecondaryMasterView *self);
-AnimationVmId __stdcall CreateDirectPositionAnimationVmId(AnimationFileView *file,
-    const CameraVector *position, int script, int layer);
 
 extern int g_MenuPreviousVariant;
 extern unsigned int g_ReplayStageBonus;
@@ -100,8 +99,8 @@ AsciiTransition:
         unsigned int &transition = g_AsciiManager->unknown184b4;
         CameraVector position = {480.0f, 392.0f, 0.0f};
         if (!transition)
-            transition = CreateDirectPositionAnimationVmId(
-                reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), &position, 16, 22).value;
+            transition = reinterpret_cast<DirectPositionAnimationFileView *>(g_AsciiManager->animation)
+                ->CreateDirectPositionAnimationVmId(&position, 16, 22).value;
         if (g_MenuPreviousVariant == g_StageVariant) g_StageResourceFlags |= 1;
     }
     goto CleanupOwners;

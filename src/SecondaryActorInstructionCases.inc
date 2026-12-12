@@ -204,7 +204,7 @@ case 0x110:
     {
         int script = Integer(self, 1);
         int file = Integer(self, 0);
-        CreateDirectPositionAnimationVmId(File(file), &self->world.position, script, 8);
+        reinterpret_cast<DirectPositionAnimationFileView *>(File(file))->CreateDirectPositionAnimationVmId(&self->world.position, script, 8);
     }
     break;
 case 0x108:
@@ -219,18 +219,24 @@ case 0x111:
     // Select the returned ID once, keeping the VM reads in script/file order.
     const CameraVector *position;
     int script, file;
-    AnimationVmId id = !(self->flags & 0x400000)
-        ? (script = ReadSecondaryIntArgument(self->owner->current, 1),
-            file = ReadSecondaryIntArgument(self->owner->current, 0),
-            position = &self->world.position,
-            reinterpret_cast<SecondaryEmitterFileView *>(File(file))
-                ->CreateOffsetSecondaryEmitterAnimationVmId(position, script))
-        : (script = ReadSecondaryIntArgument(self->owner->current, 1),
-            file = ReadSecondaryIntArgument(self->owner->current, 0),
-            position = &self->world.position,
-            reinterpret_cast<SecondaryEmitterFileView *>(File(file))
-                ->CreatePositionedSecondaryEmitterAnimationVmId(position, script));
-    AnimationVmView *vm = ClearMissingAnimationId(&id.value);
+    unsigned int id;
+    if (!(self->flags & 0x400000))
+    {
+        script = Integer(self, 1);
+        file = Integer(self, 0);
+        position = &self->world.position;
+        id = reinterpret_cast<SecondaryEmitterFileView *>(File(file))
+            ->CreateOffsetSecondaryEmitterAnimationVmId(position, script).value;
+    }
+    else
+    {
+        script = Integer(self, 1);
+        file = Integer(self, 0);
+        position = &self->world.position;
+        id = reinterpret_cast<SecondaryEmitterFileView *>(File(file))
+            ->CreatePositionedSecondaryEmitterAnimationVmId(position, script).value;
+    }
+    AnimationVmView *vm = ClearMissingAnimationId(&id);
     if (!(self->flags & 0x400000))
         AnimationState(vm)->position = *RuntimeGameScreenPosition(position);
     else
@@ -419,8 +425,8 @@ case 0x11e:
         if (self->flags & 0x8000) angle = MirroredAngle(angle);
         motion->angle = NormalizeAngle(angle);
     }
-    motion->flags &= ~1u;
     if (Present(speed)) motion->speed = speed;
+    motion->modes.polar = 0;
     break;
 }
 case 0x11d:

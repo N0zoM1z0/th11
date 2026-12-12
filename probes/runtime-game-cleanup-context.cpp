@@ -1,3 +1,4 @@
+#include "DirectPositionAnimationFileView.hpp"
 #include "RuntimeGameLifetime.hpp"
 #include "StageAuxiliary.hpp"
 #include "Bullet.hpp"
@@ -15,8 +16,6 @@
 
 void __stdcall DestroySecondaryMaster(SecondaryMasterView *self);
 void __stdcall PrepareSecondaryMasterDestruction(SecondaryMasterView *self);
-AnimationVmId __stdcall CreateDirectPositionAnimationVmId(AnimationFileView *file,
-    const CameraVector *position, int script, int layer);
 
 // Generic callee consumers preserve real destructor and callback interfaces.
 extern "C" void __stdcall RuntimeGameCleanupProbe(GameInf *self, void **owners,
@@ -41,7 +40,7 @@ extern "C" void __stdcall RuntimeGameCleanupProbe(GameInf *self, void **owners,
     static_cast<SecondarySpellStageOwned *>(owners[13])->~SecondarySpellStageOwned();
     UnregisterChainElement(manager, element);
     EnqueueSoundCommand(sound, script, layer, text);
-    CreateDirectPositionAnimationVmId(file, position, script, layer);
+    reinterpret_cast<DirectPositionAnimationFileView *>(file)->CreateDirectPositionAnimationVmId(position, script, layer);
     BindAnimationScript(file, script, vm);
     PublishSceneAnimationVm(vm);
     AllocateSceneAnimationVm();

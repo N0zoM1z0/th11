@@ -1,3 +1,4 @@
+#include "DirectPositionAnimationFileView.hpp"
 #include "EndingSequence.hpp"
 #include "ChainRegistration.hpp"
 #include "AsciiLifecycle.hpp"
@@ -11,8 +12,6 @@
 
 extern unsigned int g_ReplayStageBonus;
 extern char g_SecondaryProgramFilename[];
-AnimationVmId __stdcall CreateDirectPositionAnimationVmId(AnimationFileView *file,
-    const CameraVector *position, int script, int layer);
 
 namespace
 {
@@ -53,9 +52,8 @@ int __stdcall InitializeEndingSequence(EndingSequenceView *self)
     CameraVector position = {480.0f, 392.0f, 0.0f};
     unsigned int &transition = g_AsciiManager->unknown184b4;
     if (!transition)
-        transition = CreateDirectPositionAnimationVmId(
-            reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation),
-            &position, 16, 22).value;
+        transition = reinterpret_cast<DirectPositionAnimationFileView *>(g_AsciiManager->animation)
+            ->CreateDirectPositionAnimationVmId(&position, 16, 22).value;
 
     self->ending = 3 * g_MeshEffectSelection0 + g_MeshEffectSelection1;
     if (!g_ReplayStageBonus) self->ending += 6;

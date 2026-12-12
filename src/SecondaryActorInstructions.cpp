@@ -1,5 +1,6 @@
 #include "SecondaryActorInstructionRecords.hpp"
 #include "SecondaryEmitterFileView.hpp"
+#include "DirectPositionAnimationFileView.hpp"
 #include "RuntimeGameHelpers.hpp"
 #include "AnimationExecution.hpp"
 #include "SecondaryHostLookup.hpp"

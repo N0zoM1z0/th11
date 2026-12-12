@@ -10,10 +10,9 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current cold VC9 `/GL` candidate: 16,544 bytes, 4,002 instructions,
-  467 calls, 135 entries, ECX receiver, frame 0x310. Entry order and
-  per-case reader counts match. The strict comparator rejects the
-  12-byte shortfall before field replay.
+- The current cold candidate is 16,548 bytes with 4,003 instructions,
+  467 calls and all 135 entries in native order. The strict comparison
+  rejects the eight-byte extent shortfall.
 - The dispatcher links the real 13-slot general callback table at `4A3D64`.
   The selected link no longer sets C2's `FHasMustAlign` from the three
   support locals. This restores EBX inputs to the actor factory and motion
@@ -49,13 +48,18 @@ is not byte-exact credit.
   pairing (`reset10-selected-cold-*-review.txt`). `190` still differs in
   its base calculation. All 23 affected units passed in 19 cold contexts
   (`reset10-selected-affected.log`).
-- `AnimationFileView::CreatePositionedVmId` (`455B10`), called by `110`,
-  matches all 171 bytes and 14 address fields in the cold dispatcher
-  family with `src/MeshEffects.cpp` as primary. A private cold proof
-  also matches the direct factory `455A70` (153 bytes, 11 fields) with
-  a file-view member, a position copy and the real layer-22 menu caller.
-  The candidate reproduces the `108`, `110` and `111` case intervals
-  after address pairing. The direct factory's tracked change is pending.
+- `AnimationFileView::CreatePositionedVmId` (`455B10`) is exact. The
+  direct factory `455A70` now uses a file-view member, a position copy
+  and the real layer-22 menu caller. The cold primary proof matches 153
+  bytes and 11 fields (`positioned12-canonical-strict.json`). The scoped
+  replay passed 44 units. `ProcessEndingTextInstructions` retains a
+  pre-existing 1,664-versus-1,648-byte alignment failure: independent
+  cold builds before and after the migration pair all 91 fields and
+  agree on every other byte (`positioned14-ending-regression-equivalence.txt`).
+  The cold dispatcher link
+  reproduces the full `108`, `110`, `111` and `172` case intervals after
+  address pairing. `11C/11E` still has two
+  speed stack displacements (`+48` instead of `+44`).
 - The applied `speed11-typed-store` candidate lets VC9 fold the indexed
   speed pair in `195/1A6/1A7`. All three case intervals agree after address
   pairing (`speed11-selected-cold-review.txt`), and the count and

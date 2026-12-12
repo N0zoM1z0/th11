@@ -160,6 +160,14 @@ bounded build and PE/MAP/PDB comparison script are retained privately under
 `probes/animation-vm-positioned-context.cpp`. Native boundary and caller
 reviews remain as documented above.
 
+The wide dispatcher family now matches the full 153-byte owner. Case `110`
+passes layer 8 and `StartMenuTransitionOverlay` passes layer 22, preventing
+VC9 from specializing the layer. Making the factory a file-view member
+recovers EAX position and the file/hidden-ID stack order. The position copy
+via `memcpy` restores the native scheduling around the flag write. The cold
+`create-direct-position-animation-vm-id` primary contribution matches all
+11 address fields and every other byte (`.analysis/gpt-6.2-sol-dispatch/positioned12-canonical-strict.json`).
+
 ## Positioned primary prepend factories (2026-11-12)
 
 `src/SecondaryEmitterPositioned.cpp` now implements both formerly source-open
