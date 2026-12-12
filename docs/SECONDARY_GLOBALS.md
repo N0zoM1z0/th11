@@ -144,3 +144,20 @@ The 1272-byte float reader remains exact in the same cold context.
 Both-coordinate volatile controls worsen alignment and are not selected.
 Evidence: .analysis/gpt-web-20261211-resume16/global-reader.log,
 global-cold-disasm.txt, global-strict.txt and global-affected.log.
+
+### Integer reader field bindings (2026-12-12)
+
+The integer arm for `-9945` reads the same character and shot selectors as
+its exact float counterpart, at `0x4A5710` and `0x4A5714`. The manifest now
+names `g_MeshEffectSelection0` and `g_MeshEffectSelection1` instead of the
+obsolete stock aliases. All 135 fields pair by role in the cold diagnostic;
+22 sit at displaced offsets and strict replay still rejects the integer
+reader. The first-actor X arm uses `MOV EAX, [master]` and then
+`MOV EAX, [EAX+0x1C]`, one byte shorter than the native EDX/EAX sequence.
+That shift moves 24 table destinations and changes the final alignment.
+The rest of the code aligns after pairing address and branch operands.
+Moving the volatile qualification to just the master or just the slot
+retains the same wrong registers. The float reader passes strict comparison
+across all 1,272 bytes and 117 fields in this cold build. See
+`global35-{cold-review.txt,float-strict.json,reader-addresses.log}` in
+`.analysis/gpt-6.2-sol-dispatch/`.
