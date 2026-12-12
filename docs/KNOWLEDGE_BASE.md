@@ -226,6 +226,33 @@ stack homes. The complete owner is still smaller and not exact. Evidence:
 `.analysis/gpt-6.2-sol-dispatch/dispatcher-reader-scope-controls.log` and
 `dispatch-reader-direct-111/case-bytes.txt` in the same directory.
 
+## Separate kind arms recover the laser factory's EDI request (2026-12-12)
+
+In `CreateSecondaryHostObject` (`424DF0`), publish, initialize and return
+inside each allocation arm. VC9 merges the duplicated tails but now passes
+only kind on the stack and keeps the request in EDI. Sharing the tail in
+source, reversing the parameters, and changing request constness all retain
+the nonnative stack request. The per-kind source needs no ABI annotation.
+
+The private cold primary-TU build passes all 171 bytes and five fields in
+the existing narrow laser-manager context (`laser6-primary-narrow.log`).
+The same source recovers the four dispatcher call sites' EDI argument and
+`RET 4` in the wide context. There, `1AD/1B2` can use the local packet for
+position stores and creation again without merging away a call site; the
+reset and destination lookup still precede the operand reads. See
+`.analysis/gpt-6.2-sol-dispatch/laser6-next-per-kind-publish/` and
+`laser6-packet-direct-both/`. The maintained source and ledger still need
+scoped cold replay after the current dispatcher replay finishes.
+
+The `laser6-record-spawn` control also indexes case `101`'s payload from its
+original instruction, which restores the full 133-byte window after checking
+its five calls and the shared-tail jump. Keeping the world reference outside
+`191`'s conditional and selecting the record coordinates inside each arm
+restores its float loads and stores; the two scaled address calculations
+remain late. Using the same indexed payload in `100` instead changes frame
+allocation throughout the switch. These are diagnostics within `412E30`,
+not separate exact owners.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
