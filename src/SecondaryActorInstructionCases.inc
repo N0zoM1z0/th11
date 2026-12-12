@@ -47,13 +47,13 @@ case 0x10a:
 case 0x101:
 {
     int words = SpawnWords(instruction);
-    const SecondaryValue *payload = SpawnPayload(instruction) + words;
+    const SecondaryValue *payload = SpawnPayload(instruction);
     memset(&arguments, 0, sizeof(arguments));
-    arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[0].real);
-    arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[1].real);
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[3].integer);
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[4].integer);
+    arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real);
+    arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real);
+    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
+    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[words + 4].integer);
     SpawnParameters(self, &arguments);
     SpawnActor(instruction, &arguments);
     break;
@@ -815,18 +815,19 @@ case 0x19b:
 case 0x191:
 {
     int index = Integer(self, 0);
-    const CameraVector *local = &self->recordLocal[index];
+    const CameraVector &world = self->world.position;
     if (self->recordOffset[index].z > 0.89999997615814209)
     {
+        const CameraVector &local = self->recordLocal[index];
         const CameraVector &offset = self->recordOffset[index];
-        CameraVector position = { offset.x + local->x, offset.y + local->y, offset.z + local->z };
+        CameraVector position = { offset.x + local.x, offset.y + local.y, offset.z + local.z };
         Record(self, index)->position = position;
         Record(self, index)->position.z = 0.0f;
     }
     else
     {
-        CameraVector position = { local->x + self->world.position.x,
-            local->y + self->world.position.y, local->z + self->world.position.z };
+        const CameraVector &local = self->recordLocal[index];
+        CameraVector position = {world.x + local.x, world.y + local.y, world.z + local.z};
         Record(self, index)->position = position;
     }
     BulletSpawnCutoff() = *reinterpret_cast<float *>(&self->unknown1590);
@@ -1279,10 +1280,10 @@ case 0x1ad:
 case 0x1b2:
 {
     SecondaryHostEffectSnapshot packet;
-    SecondaryHostEffectSnapshot *request = ResetSecondaryHostEffectSnapshot(&packet);
+    ResetSecondaryHostEffectSnapshot(&packet);
     int *destination = SecondaryHostIntegerDestination(self);
     if (instruction->opcode == 0x1b2) packet.patterns = Record(self, 0)->patterns;
-    CameraVector &position = request->position;
+    CameraVector &position = packet.position;
     StorePacketPosition(position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 2));
@@ -1298,7 +1299,7 @@ case 0x1b2:
     // These two fields differ by one word from the normalized 19D/1B0 packet.
     packet.value44 = Record(self, 0)->value204;
     packet.value48 = Record(self, 0)->value208;
-    int id = CreateSecondaryHostObject(request, 1);
+    int id = CreateSecondaryHostObject(&packet, 1);
     if (destination) *destination = id;
     break;
 }

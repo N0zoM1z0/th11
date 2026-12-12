@@ -13260,7 +13260,6 @@ linkages = [
 ]
 
 [units.create-laser]
-frontier = true # native passes the request in EDI; this context keeps it on the stack
 artifact_kind = "linked-pe"
 source = "src/Laser.cpp"
 inputs = ["src/Laser.hpp", "src/GameInf.hpp", "src/StageResource.hpp", "src/ChainRegistration.hpp", "src/Chain.hpp", "src/AnimationDocument.hpp", "src/LogBuffer.hpp", "src/ErrorLog.hpp", "src/MainRuntime.hpp"]
@@ -13272,7 +13271,13 @@ functions = ["CreateSecondaryHostObject"]
 symbol = "?CreateSecondaryHostObject@@YGHPBXH@Z"
 target_address = 0x00424DF0
 size = 171
-linkages = []
+linkages = [
+  { offset = 0x03, type = "DIR32", symbol = "?g_LaserManager@@3PAVLaserInf@@A", target = 0x004A8E94 },
+  { offset = 0x4A, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 0x56, type = "REL32", symbol = "??0LaserInfiniteInf@@QAE@XZ", target = 0x00424EE0 },
+  { offset = 0x62, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 0x6E, type = "REL32", symbol = "??0LaserLineInf@@QAE@XZ", target = 0x00424EA0 },
+]
 
 # Canonical-profile context for the sprite binder body (0x44AB40), owned by
 # the AnimationVmView member; the stdcall wrapper becomes a jump thunk.

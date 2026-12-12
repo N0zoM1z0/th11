@@ -10,9 +10,9 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current cold VC9 `/GL` candidate: 16,536 bytes, 4,012 instructions,
+- Current cold VC9 `/GL` candidate: 16,560 bytes, 4,004 instructions,
   467 calls, 135 entries, ECX receiver, frame 0x310. All per-case reader
-  counts match, but the strict comparison still rejects the extent.
+  counts match, but strict comparison rejects the four-byte extent excess.
 - The dispatcher links the real 13-slot general callback table at `4A3D64`.
   The selected link no longer sets C2's `FHasMustAlign` from the three
   support locals. This restores EBX inputs to the actor factory and motion
@@ -35,13 +35,20 @@ is not byte-exact credit.
   staging now keep the native `124/125` instruction shape and local branch
   offsets. `12D/12F` still differs in three low spill homes. All 23 affected
   exact units passed (`named-reader-affected.log` in the evidence directory).
-- The next source checkpoint is ready in `laser6-record-spawn/`: separate
-  kind arms restored the laser factory's EDI request, and its private primary
-  cold proof passed 171 bytes and five fields (`laser6-primary-narrow.log`).
-  The dispatcher uses the direct packet in `1AD/1B2` again and improves
-  `101` and `191`; all reader counts agree. Apply after the current replay,
-  then compare the maintained factory and its affected units. The ranked
-  lower branch still has to move before the `1AA` entry without adding reads.
+- `CreateSecondaryHostObject` (`424DF0`) is exact: separate kind arms
+  restore the EDI request and the cold primary proof matches all 171 bytes
+  and five fields (`laser6-selected-factory-strict.json`). The dispatcher
+  keeps four direct laser calls, improves `101` and `191`, and preserves
+  reader counts. All 66 affected units passed in 23 cold contexts
+  (`laser6-selected-affected.log`).
+- Next patch: the native `1AD/1B2` sound stores are at packet `+40/+44`,
+  not `+44/+48`; the old reading missed the preceding kind push. The private
+  `packet7-sound-offsets` build restores the displacements and keeps all four
+  factory calls. For `1A9/1AA`, both entry orders are already established
+  before C2's late flow pass. The reversed control still moves two reads.
+
+### Earlier dispatcher checkpoints
+
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
   implementations are linked. The 1AD/1B2 output destination is resolved
   before operand reads as native. Using the reset-return object for the

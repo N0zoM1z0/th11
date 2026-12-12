@@ -261,22 +261,27 @@ int __stdcall CreateSecondaryHostObject(const void *packet, int kind)
     if (manager->count >= 0x100) return 0;
     manager->nextId++;
     if (manager->nextId < 0x10000) manager->nextId = 0x10000;
-    LaserDataInf *laser;
     switch (kind)
     {
     case 0:
-        laser = new LaserLineInf;
-        break;
+    {
+        LaserDataInf *laser = new LaserLineInf;
+        laser->id = manager->nextId;
+        manager->Append(laser);
+        laser->Initialize(const_cast<void *>(packet));
+        return manager->nextId;
+    }
     case 1:
-        laser = new LaserInfiniteInf;
-        break;
+    {
+        LaserDataInf *laser = new LaserInfiniteInf;
+        laser->id = manager->nextId;
+        manager->Append(laser);
+        laser->Initialize(const_cast<void *>(packet));
+        return manager->nextId;
+    }
     default:
         return manager->nextId;
     }
-    laser->id = manager->nextId;
-    manager->Append(laser);
-    laser->Initialize(const_cast<void *>(packet));
-    return manager->nextId;
 }
 
 // 0x424B60

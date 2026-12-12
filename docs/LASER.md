@@ -72,16 +72,17 @@ interpreter calls it before `CreateSecondaryHostObject(&packet, 1)`. So the
 parameter types are header-defined with inline constructors, inlined in
 laser.cpp and called out of line from enemy.cpp.
 
-The spawn `CreateSecondaryHostObject` (0x424DF0) is a frontier
-(`create-laser`): the body agrees apart from the request argument, which
-native receives in EDI (`ret 4`) and this context keeps on the stack
-(`ret 8`), and the register choice for the new laser that follows from it.
-Probes with two or eight call sites passing a local request and constant
-kinds, like the native ECL callers, did not change LTCG's choice. The real
-callers are the ECL interpreter and slot 16 of `LaserLineInf` (0x425850).
-`Append` copies the tail into a local first; reading `tail` twice reloads it
-after the `laser->previous` store, as the out-of-line 0x4248C0 does not.
-Replay: `.analysis/claude-laser/replay-5.log`.
+`CreateSecondaryHostObject` (0x424DF0) receives the request in EDI and
+kind on the stack (`RET 4`). Publishing and initializing the new laser
+inside each kind arm lets VC9 merge the tails while retaining that
+interface. The shared-source tail and extra caller probes had kept both
+arguments on the stack. `Append` captures the list tail before writing the
+new laser's previous link. The real callers are the ECL interpreter and
+slot 16 of `LaserLineInf` (0x425850).
+
+The cold `create-laser` context matches the complete 171-byte primary PDB
+contribution after replay of all five address fields. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/laser6-selected-factory-strict.json`.
 
 ## Slots
 
@@ -140,7 +141,7 @@ laser is at +0x18 (`head.next`). Further fields: +0x450 tail, +0x454 count
 | 0x424D40 | `LaserInf::Draw`: Draw slot of every laser not in state 1; exact | LTCG EAX manager |
 | 0x424D70 | `LaserManagerUpdateCallback`: returns early on `GameInf` flag bits 0, 2 or 10; under bit 1 runs with the time scale set to zero; exact | ECX manager |
 | 0x424DD0 | `LaserManagerDrawCallback`: skips under bit 2, else tail-jumps to the draw loop; exact | ECX manager |
-| 0x424DF0 | `CreateSecondaryHostObject` spawn: kind 0 new `LaserLineInf` (0xE8C), kind 1 new `LaserInfiniteInf` (0xEB0), link at tail, Initialize(request); frontier | LTCG EDI request, stack kind |
+| 0x424DF0 | `CreateSecondaryHostObject` spawn: kind 0 new `LaserLineInf` (0xE8C), kind 1 new `LaserInfiniteInf` (0xEB0), link at tail, Initialize(request); exact | LTCG EDI request, stack kind |
 | 0x424EA0 | `LaserLineInf` constructor: base, vtable, `memset` +0x440 (0x1E4), VMs +0x624/+0xA58; exact | LTCG EAX this |
 | 0x424EE0 | `LaserInfiniteInf` constructor: base, vtable, `memset` +0x440 (0x204), float +0x46C, VMs +0x648/+0xA7C; exact | LTCG EAX this |
 | 0x424FB0 | `MarkSecondaryHostEffects`: mark every live laser for clearing (+0x68 = 1); exact | no arguments |
@@ -329,16 +330,11 @@ original tip to the stored request and reflects one coordinate: `-y`, `896-y`,
 and kind 0. Any reflection attempt clears flag `0x100` and queues the command
 sound, without testing the spawn result.
 
-The reflection source produces a complete 641-byte contribution with all 19
-fields resolved and 459 differences. Its initial field-test sequence reproduces
-the target; remaining differences start with the reflection flag and spawn
-interface. The current spawn still takes request and kind on the stack, while
-the native call uses EDI request plus stack kind. Supplying the real
-`StageEmbeddedVm` constructor removes the spawn's extra EH frame but retains
-that argument difference. A local-request caller and an integer reflection flag
-also leave the gap. Retain the real constructor in this context; next investigate
-the actual spawn caller/interface rather than changing the declaration to force
-registers.
+The earlier 641-byte trial resolved all 19 fields but passed both spawn
+arguments on the stack. Splitting the factory kind arms restored the EDI
+request in the wide dispatcher link, where the reflection body is now 637
+bytes instead of the native 639. Its reflection flag and remaining operand
+and layout differences are still open.
 
 Both complete extents, local branches, returns, vtable references and adjacent
 padding were reviewed: 58 instructions/five branches at `0x425AD0` and
