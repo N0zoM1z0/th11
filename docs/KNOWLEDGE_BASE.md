@@ -301,6 +301,42 @@ The actual dispatcher table also produces the matching support body and
 retains the ECX callback and EBX factory packet (`bullet8-field-check.txt`).
 Both are under `.analysis/gpt-6.2-sol-dispatch/`.
 
+## One opcode word serves both switch views (2026-12-12)
+
+The dispatcher captures one 16-bit opcode. The switch indexes with its
+signed view; three packet tests use the same captured bits. In VC9, giving
+one union both views avoids the redundant `MOVZX` and restores the native
+save order and all three low entry homes. Two separately named values, even
+with casts from the same instruction word, do not reproduce the entry.
+
+The `entry8-refine-offset-first-motion` control matches the 129-byte entry
+with five absolute fields and its default branch paired diagnostically. The
+EH operand targets the owner-named MAP handler, the two GS references bind
+the same cookie, and both dispatch tables are present; the 195 selector bytes
+match literally. The overall extent matches, but the body, including the
+ranked count layout, is still different. See
+`.analysis/gpt-6.2-sol-dispatch/entry8-selected-prefix-review.txt`.
+
+## Inlining the low count bands restores dispatcher case order (2026-12-12)
+
+`1A9` and `1AA` select the same two low argument pairs at different
+thresholds. Give each case the same inline low-band branch and store the
+count pair through the common record stride. In the VC9 `/GL` control this
+recovers the physical order of all 135 dispatcher entries, the 7/4 split
+of integer reads, and `1AA`'s backward transfer to the shared `JL` in
+`1A9`. Taking the low branch first preserves the entry order but reverses
+the two low blocks. The earlier cross-case `goto` formulation reversed
+the entries themselves.
+
+Use the record index in the two direct typed member stores rather than
+passing a precomputed byte-stride base to the inline helper. This replaces
+the early `ADD` and register move with the native `LEA ESI, [EAX+EBX]` after
+the first comparison. The complete 165- and 118-byte case intervals now
+agree except for their linked addresses: all 11 reader calls, two gauge
+operands and 12 branches were paired, including the shared store and
+low-band transfers. The full owner still differs. See
+`.analysis/gpt-6.2-sol-dispatch/rank9-typed-selected-review.txt`.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
