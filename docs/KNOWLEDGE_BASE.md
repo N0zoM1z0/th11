@@ -150,12 +150,18 @@ Evidence: `independent-aligned-support/cases.txt` and
 With the native EBX request and `RET4` restored, `4108F0` is 613 of
 621 bytes. After the packet copy, native keeps zero in EDI and one in ESI;
 VC9 assigns the constants the other way round in the current link. In the
-nonempty list path the native `next` pointer then replaces ESI, requiring
-`MOV ESI,1` before the two counter updates. The candidate still has one in
-EDI. Using the real timer's `SetFrame`, giving the render fields a typed
-view, and copying the packet with `memcpy` all leave this allocation intact.
-See `factory-ghidra.txt` and `factory13-publish-controls.log` in
-`.analysis/gpt-6.2-sol-dispatch/`.
+nonempty list path, the native `next` pointer replaces ESI, so native
+reloads one with `MOV ESI,1` before the two counter updates. The candidate
+still has one in EDI. That five-byte instruction accounts for the entire
+code-size gap (545 versus 540 bytes); native also has three alignment
+bytes before the five jump cells. The cell order and all 53 selector
+bytes agree. The current work is to recover the constant lifetimes,
+not to add padding or change the render switch.
+
+Using the real timer's `SetFrame`, giving the render fields a typed
+view, and copying the packet with `memcpy` leave this allocation intact.
+See `factory25-tail-size-proof.txt`, `factory-ghidra.txt`, and
+`factory13-publish-controls.log` in `.analysis/gpt-6.2-sol-dispatch/`.
 
 A read-only trace follows both immediates through `GrgRewriteImmedAsReg`:
 when the one reaches register selection, EDI is its only candidate.
