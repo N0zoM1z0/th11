@@ -4396,6 +4396,18 @@ matches after pairing its single reader call. See
 flag clear in both source branches restores `172` but still hoists one
 clear ahead of the speed comparison in `11C/11E`.
 
+In the later `spawn14` trial, an inline indexed integer reader in `100`
+changes the dispatcher's stack allocation. It restores the speed spill at
+`ESP+44` and completes `11C/11E`, even though `100` itself still differs.
+Together with the packet-copy change below, the same build reproduces all
+1,601 bytes of `11C/11E`, `119/11B`, `131/132`, `120/122`, `12C/12E` and
+`142` after pairing their address fields. It preserves the earlier ranked,
+record and positioned-factory windows. The `121/123` and `12D/12F` spill
+homes still need work, and the compiler drops the alignment branch at
+`1C0` in this layout. See `spawn14-next-adjacent-review.txt`,
+`spawn14-next-tween12-speed-review.txt` and `stack14-observations.txt` in
+`.analysis/gpt-6.2-sol-dispatch/`.
+
 ## Packet position copies isolate two x87 operands in `1AC/1B1`
 
 In TH11's VC9 `/GL` dispatcher, copying a named packet-position sum with
