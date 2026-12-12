@@ -160,6 +160,38 @@ matches `111`'s 60 instruction mnemonics. Its two hidden result addresses use
 `0x88`. This accounts for the entire six-byte size gap in that case, but the
 remaining stack offsets, operands and whole-dispatcher layout still differ.
 
+## Shared spawn tails can keep the native switch order (2026-12-12)
+
+In `spawn-both-native-duplicated`, write the `100/101` and `104/105`
+submission tails in both cases, in native case order. For the normal pair,
+base both argument reads on `SpawnPayload(instruction) + words`, including
+argument 5. For the mirrored pair, keep the shared script-name local and the
+same indexed payload expression in both copies. VC9 folds the submission
+and trailing readers back into `100` and `104` without duplicating calls.
+
+Compared with the linked frontier, this puts eight more switch entries in
+their native physical order. Only the `1A9/1AA` swap remains among the 135
+entry groups, and the combined angle/spawn trial has the native per-case
+reader counts. The primary addresses and full body still differ. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/spawn-both-native-duplicated/table-layout.txt`.
+
+## A retained camera index restores the dispatcher's entry frame (2026-12-12)
+
+The projected `100` path is the only native caller of `401EA0` (Ghidra
+`camera-select-native-xrefs.txt`). It still clears EBX for the zero index
+and reloads the dispatcher receiver after the call. The narrow frontier
+specializes the index out, so EBX can keep the receiver there.
+
+Adding the existing variable-index camera probe to the shared-spawn trial
+restores the selector's 62-byte ESI/EBX body and the projected path's EBX
+use. That one changed input also restores the dispatcher's `0x310` frame and
+all three entry stack homes (`0x18` opcode, `0x1C` self, `0x20` instruction).
+The dispatcher still emits an extra zero-extension and orders the stores
+differently. No extra native xref is implied. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/spawn-dynamic-camera/{entry,cases}.txt`.
+The indexed normal-payload variant gets closer within `100` and `111` but
+moves two entry homes; keep the captured-payload variant as the frame baseline.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
