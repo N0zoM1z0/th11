@@ -4348,8 +4348,21 @@ change. With `src/MeshEffects.cpp` as primary, the cold build restores the
 ECX stack pair and early EBX/ESI saves; all 171 bytes and 14 reviewed fields
 pass strict replay (`.analysis/gpt-6.2-sol-dispatch/positioned11-mesh-wide-proof.log`).
 The narrow mesh, projectile-clearing and real-parent controls remain at 169
-bytes. The sibling direct-position factory `455A70` is still 151/153 bytes
-in the dispatcher link.
+bytes. The sibling direct-position factory `455A70` is 151/153 bytes
+in the maintained dispatcher link.
+
+The layer-22 menu transition caller prevents the direct factory's layer
+argument from folding to 8. A file-view member then puts the file and hidden
+ID in their native stack order. Copying the unadjusted position with
+`memcpy` instead of assigning a `CameraVector` restores the layer load before
+the flag update. A cold private primary-TU proof now matches all 153 bytes,
+including 11 reviewed address fields (`.analysis/gpt-6.2-sol-dispatch/positioned12-direct-wide-proof.log`).
+The matching dispatcher context also reproduces the 131-byte `110` case after
+address pairing. In that context, using the manager-capturing `Integer`
+reader and keeping the raw ID word restores `111`'s full 233-byte interval;
+`108` matches all
+56 bytes apart from linked addresses. See `positioned12-case111-selected-review.txt`
+in the same evidence directory.
 
 The ending processor's 22-byte gap likewise survives explicit default/empty
 switch cases and ordinary formatting wrappers. Inlining an indexed formatting
