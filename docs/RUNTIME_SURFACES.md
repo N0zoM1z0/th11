@@ -92,12 +92,20 @@ versus the target's entry saves. Block versus early-return guard styles and
 `/EHsc`/`/Ob2` probes leave the same result. Its three script-binding calls
 naturally use file-in-EDI, script-in-EBX and VM-in-EAX.
 
-`BindAnimationScript` is191 versus204 with165 unrelocated diagnostic
-differences. Timer/node member operations prevent an earlier flags-cache
-reordering, but the target's aligned EBP frame remains absent. The initial
-scalar form was199; aggregate/timer/node work yields the maintained191.
-No masked comparison, cropped extent or inferred equivalence grants credit.
-Do not repeat these bounded configurations or invent inert stack reservations.
+`BindAnimationScript` is 191 bytes in the cold dispatcher link versus
+204 native. All five address fields and three branches pair. The entire
+size gap is the seven-byte aligned prologue and the three-byte frame
+restore on each return. The rest of the instruction sequence agrees
+except that the candidate clears the VM mask before the script ID store
+and file ID load, rather than after them. The native body never addresses
+the word reserved by `PUSH ECX`; adding an unused local would not recover
+its original alignment decision. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/binder27-field-and-frame.txt`.
+
+The current wide link already contains the real tail caller
+`ResetAndBindStageAnimationVm`. A private wide link with the real stage
+interpreter still gives 191 bytes, so restoring that caller alone is not
+the frame fix. The original binder remains non-exact.
 
 A private item-update context independently exposes the interpreter's stdcall
 address through a probe getter. This restores its stack VM argument and the
