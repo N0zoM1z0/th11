@@ -4370,6 +4370,19 @@ wrapper changes it to 24 differences; the maintained source remains unchanged.
 Controls: `.analysis/ending-process-focus17b-20261202.log` and
 `.analysis/ending-process-focus18-20261202.log`.
 
+## Motion speed assignment restores the shared dispatcher return
+
+In TH11's VC9 `/GL` dispatcher, clearing the polar bit after the optional
+`11C/11E` speed store in C++ makes VC9 emit the clear before the store, in
+both native exit blocks. The 195-byte window matches except for the two
+speed spill operands (`ESP+48` instead of `ESP+44`) after pairing five
+calls, seven branches and four constants. This removes the x87 cleanup at
+the common return: `172` again falls through after its 15-byte body, which
+matches after pairing its single reader call. See
+`.analysis/gpt-6.2-sol-dispatch/tween12-speed-reviewed.txt`. Duplicating the
+flag clear in both source branches restores `172` but still hoists one
+clear ahead of the speed comparison in `11C/11E`.
+
 ## Shared displacement storage and vector interfaces recover the complete bullet field
 
 For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /EHsc /GL`, the registered host callback
