@@ -262,9 +262,10 @@ case 0x114:
 {
     ReleaseSecondaryAnimation(AnimationVmId(self->animationIds[0]));
     self->animationIds[0] = 0;
-    AnimationVmId id = CreateSecondaryEmitterAnimationVmId(File(Selection(self).file), self->scriptBase, 7);
+    unsigned int id = CreateSecondaryEmitterAnimationVmId(
+        File(Selection(self).file), self->scriptBase, 7).value;
     self->flags &= ~0x10000u;
-    self->animationIds[0] = id.value;
+    self->animationIds[0] = id;
     self->direction = 0;
     Selection(self).savedScript = self->scriptBase;
     Selection(self).savedFile = Selection(self).file;

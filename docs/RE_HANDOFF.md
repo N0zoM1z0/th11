@@ -28,11 +28,14 @@ is not byte-exact credit.
   dispatcher's opcode/self/instruction homes at `+0x18/+0x1c/+0x20`.
   All 23 affected exact units passed in 19 cold contexts, including both
   emitter factories (`.analysis/gpt-6.2-sol-dispatch/camera-spawn-motion-affected.log`).
-- Next: retain the native `114` factory result as an unsigned ID word.
-  The private trial restores all seven hidden-result stack homes and shifts
-  radial tween locals into the native slots, but does not close the owner.
-  Then recover `1A9`'s lower read pair and shared store before `1AA` without
-  duplicating reads. See `reset114-exact-deltas.txt` in the evidence directory.
+- Case `114` keeps the factory's result as an unsigned ID word. This restores
+  all seven hidden-result stack homes and the radial endpoint slots. All 23
+  affected exact units passed (`.analysis/gpt-6.2-sol-dispatch/reset114-affected.log`).
+- Next: keep the named VM-manager reloads, record/packet position sources and
+  motion-selector staging from the `dispatch-reader-direct-111` trial.
+  It preserves frame and reader counts and matches the `124/125` window after
+  address-field diagnostics; the whole owner still differs. The rank cases
+  must retain `1A9`'s shared lower read pair before the `1AA` entry.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
   implementations are linked. The 1AD/1B2 output destination is resolved
   before operand reads as native. Using the reset-return object for the
