@@ -43,6 +43,24 @@ __forceinline int Integer(SecondaryActorStateView *self, int index)
 }
 }
 
+__forceinline SecondaryHostRecord &RelativeHostRecord(unsigned char *recordBase)
+{
+    return reinterpret_cast<SecondaryActorRecord *>(recordBase + offsetof(SecondaryActorStateView, records))->parameters;
+}
+
+__forceinline void StoreRankedCount(SecondaryActorStateView *self, int recordIndex, int index)
+{
+    self->records[recordIndex].parameters.count0 = static_cast<short>(ReadSecondaryHostInteger(self, index));
+    self->records[recordIndex].parameters.count1 = static_cast<short>(ReadSecondaryHostInteger(self, index + 1));
+}
+
+__forceinline void StoreLowerRankedCount(SecondaryActorStateView *self, int recordIndex,
+    int rank, int middleThreshold)
+{
+    if (rank >= middleThreshold) StoreRankedCount(self, recordIndex, 3);
+    else StoreRankedCount(self, recordIndex, 1);
+}
+
 __forceinline CameraVector AddPacketPosition(const CameraVector &base,
     const CameraVector &offset)
 {

@@ -14,7 +14,7 @@ There are no embedded tables or external interior references in these owners.
 | InitializeSquareMeshEffect | 407BB0 | 342 | 343 | Non-exact; EH |
 | SquareMeshVmCallback | 408070 | 398 | 398 | Exact |
 | QueueMeshEffectSound | 44A1E0 | 125 | 126 | Non-exact |
-| AnimationFileView::CreatePositionedVmId | 455B10 | 171 | 169 | Non-exact |
+| AnimationFileView::CreatePositionedVmId | 455B10 | 171 | 171 | Exact in the dispatcher family |
 
 These are complete compiler contributions and address-normalized diagnostics,
 not cropped comparisons. The two initializers have real C++ allocation cleanup;
@@ -67,9 +67,11 @@ independent so LTCG does not specialize every call to the one global state.
 Positioned ID creation locks section9 conditionally, allocates/flags the VM,
 stores layer and position at+3E8 (X+32+192, Y+16, unchanged Z), then calls the
 existing44ACD0 reset/bind routine and publishes the ID. Shared lock flags are
-re-read at exit. Its169-byte source differs from the171-byte owner in save/restore
-and hidden-result placement. Modeling it as a file-view member retained the
-same169/101 diagnostic gap and was not kept.
+re-read at exit. With `src/MeshEffects.cpp` as the primary TU, the cold
+VC9 `/GL` dispatcher family restores the ECX stack pair and early EBX/ESI
+saves. All 171 bytes agree after replaying 14 reviewed fields. The narrow
+mesh, clearing and real-dispatcher caller-only controls still produce 169
+bytes. See `.analysis/gpt-6.2-sol-dispatch/positioned11-mesh-wide-proof.log`.
 
 The sound queue preloads a signed16-bit setting from its8-byte record table,
 then searches twelve slots. An existing slot appends a zero frame while its

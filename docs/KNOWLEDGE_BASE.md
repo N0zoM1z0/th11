@@ -4343,6 +4343,14 @@ The original shared source/return convention remains open.
 Evidence: `.analysis/runtime-vm-id-copy-semantics-20261202.log` and
 `.analysis/runtime-vm-member-explicit-copy-factory-20261202-full-replay-20261201.json`.
 
+The wide dispatcher family now reproduces `455B10` without an ID-type
+change. With `src/MeshEffects.cpp` as primary, the cold build restores the
+ECX stack pair and early EBX/ESI saves; all 171 bytes and 14 reviewed fields
+pass strict replay (`.analysis/gpt-6.2-sol-dispatch/positioned11-mesh-wide-proof.log`).
+The narrow mesh, projectile-clearing and real-parent controls remain at 169
+bytes. The sibling direct-position factory `455A70` is still 151/153 bytes
+in the dispatcher link.
+
 The ending processor's 22-byte gap likewise survives explicit default/empty
 switch cases and ordinary formatting wrappers. Inlining an indexed formatting
 wrapper changes it to 24 differences; the maintained source remains unchanged.

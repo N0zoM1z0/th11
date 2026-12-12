@@ -792,13 +792,16 @@ case 0x164:
 case 0x190:
 {
     int index = Integer(self, 0);
-    memset(&self->records[index].parameters, 0, sizeof(SecondaryHostRecord));
-    self->records[index].parameters.angle = 0.0f;
-    self->records[index].parameters.count0 = self->records[index].parameters.count1 = 1;
-    self->records[index].parameters.speed = 2.0f;
-    self->records[index].parameters.value204 = 7;
-    self->records[index].parameters.value208 = 0x18;
-    self->records[index].parameters.flags = 0x83;
+    const size_t recordByteOffset = index * sizeof(SecondaryActorRecord);
+    unsigned char *state = reinterpret_cast<unsigned char *>(self);
+    unsigned char *recordBase = state + recordByteOffset;
+    memset(&RelativeHostRecord(recordBase), 0, sizeof(SecondaryHostRecord));
+    RelativeHostRecord(recordBase).angle = 0.0f;
+    RelativeHostRecord(recordBase).count1 = RelativeHostRecord(recordBase).count0 = 1;
+    RelativeHostRecord(recordBase).speed = 2.0f;
+    RelativeHostRecord(recordBase).value204 = 7;
+    RelativeHostRecord(recordBase).value208 = 0x18;
+    RelativeHostRecord(recordBase).flags = 0x83;
     self->recordLocal[index].x = 0.0f;
     self->recordLocal[index].y = 0.0f;
     self->recordOffset[index].x = 0.0f;
@@ -1024,55 +1027,22 @@ case 0x1a8:
     break;
 }
 }
-{
-SecondaryHostRecord *countRecord;
-int rank, countValue, countNext;
-case 0x1aa:
-    countRecord = Record(self, ReadSecondaryHostInteger(self, 0));
-    rank = g_SecondaryControllerGauge;
-    if (rank >= 600)
-    {
-        countValue = ReadSecondaryHostInteger(self, 9);
-        countNext = 10;
-    }
-    else if (rank >= 200)
-    {
-        countValue = ReadSecondaryHostInteger(self, 7);
-        countNext = 8;
-    }
-    else if (rank >= -200)
-    {
-        countValue = ReadSecondaryHostInteger(self, 5);
-        countNext = 6;
-    }
-    else
-    {
-        if (rank < -600) goto secondary_host_lowest_count;
-        goto secondary_host_middle_count;
-    }
-    goto secondary_host_store_count;
 case 0x1a9:
-    countRecord = Record(self, ReadSecondaryHostInteger(self, 0));
-    rank = g_SecondaryControllerGauge;
-    if (rank >= 512)
-    {
-        countRecord->count0 = static_cast<short>(ReadSecondaryHostInteger(self, 5));
-        countRecord->count1 = static_cast<short>(ReadSecondaryHostInteger(self, 6));
-        break;
-    }
-    if (rank >= -512)
-    {
-secondary_host_middle_count:
-        countValue = ReadSecondaryHostInteger(self, 3);
-        countNext = 4;
-secondary_host_store_count:
-        countRecord->count0 = static_cast<short>(countValue);
-        countRecord->count1 = static_cast<short>(ReadSecondaryHostInteger(self, countNext));
-        break;
-    }
-secondary_host_lowest_count:
-    countRecord->count0 = static_cast<short>(ReadSecondaryHostInteger(self, 1));
-    countRecord->count1 = static_cast<short>(ReadSecondaryHostInteger(self, 2));
+{
+    int index = ReadSecondaryHostInteger(self, 0);
+    int rank = g_SecondaryControllerGauge;
+    if (rank >= 512) StoreRankedCount(self, index, 5);
+    else StoreLowerRankedCount(self, index, rank, -512);
+    break;
+}
+case 0x1aa:
+{
+    int index = ReadSecondaryHostInteger(self, 0);
+    int rank = g_SecondaryControllerGauge;
+    if (rank >= 600) StoreRankedCount(self, index, 9);
+    else if (rank >= 200) StoreRankedCount(self, index, 7);
+    else if (rank >= -200) StoreRankedCount(self, index, 5);
+    else StoreLowerRankedCount(self, index, rank, -600);
     break;
 }
 case 0x1ab:

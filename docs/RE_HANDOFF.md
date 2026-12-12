@@ -10,10 +10,10 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current cold VC9 `/GL` candidate: 16,556 bytes, 4,005 instructions,
-  467 calls, 135 entries, ECX receiver, frame 0x310. The extent and
-  per-case reader counts match; the body and ranked count layout still
-  differ. The frontier's exhaustive field manifest is not yet declared.
+- Current cold VC9 `/GL` candidate: 16,540 bytes, 4,001 instructions,
+  467 calls, 135 entries, ECX receiver, frame 0x310. Entry order and
+  per-case reader counts match. The strict comparator rejects the
+  16-byte shortfall before field replay.
 - The dispatcher links the real 13-slot general callback table at `4A3D64`.
   The selected link no longer sets C2's `FHasMustAlign` from the three
   support locals. This restores EBX inputs to the actor factory and motion
@@ -23,9 +23,8 @@ is not byte-exact credit.
   strictly exact at `455C30` and `455CD0` (151/167 bytes, 11/14 fields) with
   the real LTCG animation binder. The 22 affected exact units passed in 19
   cold contexts (`.analysis/gpt-6.2-sol-dispatch/positioned-affected.log`).
-- The shared spawn and angle tails now have native reader ownership, and
-  only `1A9/1AA` are swapped in the physical entry order. The existing
-  variable-index camera probe restores the selector's EBX input and the
+- The shared spawn and angle tails have native reader ownership. The
+  existing variable-index camera probe restores the selector's EBX input and the
   dispatcher's opcode/self/instruction homes at `+0x18/+0x1c/+0x20`.
   All 23 affected exact units passed in 19 cold contexts, including both
   emitter factories (`.analysis/gpt-6.2-sol-dispatch/camera-spawn-motion-affected.log`).
@@ -45,12 +44,20 @@ is not byte-exact credit.
 - `1AD/1B2` now stores the record values at packet `+40/+44`, correcting
   for the kind push. All four factory calls remain, and all 23 affected
   exact units passed (`packet7-selected-affected.log`).
-- Next source candidate: `reset10-selected` includes the ranked count
-  reconstruction and a relative record base in `190`. It restores all
-  135 entries to native order and agrees throughout the `1A9`, `1AA` and
-  `191` case intervals after address pairing (`reset10-selected-*-review.txt`).
-  `190` still differs in its base calculation. The complete 16,540-byte
-  candidate is not exact.
+- Cold `reset10-selected` confirms the native order of all 135 entries.
+  Its complete `1A9`, `1AA` and `191` case intervals agree after address
+  pairing (`reset10-selected-cold-*-review.txt`). `190` still differs in
+  its base calculation. All 23 affected units passed in 19 cold contexts
+  (`reset10-selected-affected.log`).
+- `AnimationFileView::CreatePositionedVmId` (`455B10`), called by `110`,
+  matches all 171 bytes and 14 address fields in the cold dispatcher
+  family with `src/MeshEffects.cpp` as primary. `455A70`, the direct
+  position path, remains open.
+- Next candidate: `speed11-typed-store` lets VC9 fold the indexed speed
+  pair in `195/1A6/1A7`. All three case intervals agree after address
+  pairing (`speed11-selected-review.txt`), and the count and projection
+  windows still match. Apply after the current replay; the complete
+  16,544-byte candidate is not exact.
 - The opcode union restores the 129-byte entry after diagnostic address
   pairing (`entry8-selected-prefix-review.txt`). The canonical cold
   `418460` callback is exact: 189 bytes and five fields after advancing
