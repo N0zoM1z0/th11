@@ -461,8 +461,16 @@ call's EAX copy and the later mask address. The allocator has EAX, ESI
 and EDI available and selects EAX. The trace reproduces the ordinary
 link; it rules out an unavailable ESI. Spelling the same reset as a
 vector member keeps the 27-byte callee and the EAX allocation in the
-caller. See `.analysis/gpt-6.2-sol-dispatch/motion18-regprefs-observations.txt`
-and `motion18-member.log`.
+caller.
+
+Both copies read the zero vector at addends `0, 4, 8` in the same order.
+The full 201-byte windows pair those six fields, the reset call and the
+shared exit. The earlier apparent addend mismatch came from pairing loads
+by their destination register. The missing two-byte `MOV EAX,ESI` is
+balanced by two longer absolute loads into other registers, so the
+matching extent hides the register-lifetime gap. See
+`.analysis/gpt-6.2-sol-dispatch/motion26-reset-field-reviewed.txt`,
+`motion18-regprefs-observations.txt`, and `motion18-member.log`.
 
 ## Taking the VM reader's index address changes the dispatcher ABI
 
