@@ -145,6 +145,19 @@ a diagnostic family while resolving those differences.
 Evidence: `independent-aligned-support/cases.txt` and
 `independent-aligned-entry.txt` in the same private directory.
 
+## The actor factory assigns zero and one to different registers
+
+With the native EBX request and `RET4` restored, `4108F0` is 613 of
+621 bytes. After the packet copy, native keeps zero in EDI and one in ESI;
+VC9 assigns the constants the other way round in the current link. In the
+nonempty list path the native `next` pointer then replaces ESI, requiring
+`MOV ESI,1` before the two counter updates. The candidate still has one in
+EDI. Using the real timer's `SetFrame`, giving the render fields a typed
+view, and copying the packet with `memcpy` all leave this allocation intact.
+See `factory-ghidra.txt` and `factory13-publish-controls.log` in
+`.analysis/gpt-6.2-sol-dispatch/`. Changing the append alone is unlikely to
+fix a choice made before the timer and render setup.
+
 ## The `111` emitter case shares its angle read with `115` (2026-12-12)
 
 In the real dispatcher family, an explicit jump to the `115` angle update
