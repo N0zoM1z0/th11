@@ -6,9 +6,10 @@ control flow and call graph are reviewed. `src/SecondaryActorInstructions.cpp`
 now provides the ordinary state-member dispatcher and manager adapter, with four
 fragments covering all154 handled opcode values. The canonical VC9 `/GL` context
 includes the real VM readers, actor creation/lifetime/animation/update and pair
-access implementations. Its current code interval is15,272 bytes with a0x328
-frame versus native15,780 bytes and0x310; the host remains non-exact. The original
-decoder capacity is still a hypothesis. `RunSecondaryScript` remains non-exact.
+access implementations. The current cold link has 15,784 code bytes and the
+native `0x310` frame. The complete owner is four bytes longer than native and
+remains non-exact. The original decoder capacity is still a hypothesis.
+`RunSecondaryScript` remains non-exact.
 
 ## Full extent and entry contract
 
@@ -57,8 +58,23 @@ The current canonical context includes the complete host source plus the real
 and pair-access translation units under `/GL`. This restores the actual host-to-
 factory-to-state-update-to-script-update-to-virtual-host cycle in the diagnostic
 link; it does not establish the game's original TU partition or close the native
-product. The interpreter remains a separate non-exact owner (see the current
-measurements below).
+product.
+
+The effect reset, emitter and polar TUs restore `149`'s EAX origin and ESI
+record inputs. Linking the existing marker scanner with `/GL` lets VC9 drop
+its unused ECX argument in `1B9`, while EDX still carries the marker. The
+scanner's 113-byte body and both absolute fields agree independently; its
+normal-COFF exact unit is unchanged. The combined context also restores the
+registers in `14B` and `14C`. All four case windows agree across 279 bytes
+after pairing their 16 calls, data fields and branches
+(`.analysis/gpt-6.2-sol-dispatch/context27-cold-field-review.txt`).
+
+The four removed bytes are offset by two bytes of decoder-loop alignment and
+two bytes of end-of-code alignment; the decoder body still has its previous
+length-load, indexed-byte and counter scheduling differences. The effect
+reset is still 60 bytes versus 58 native: its drop call takes kind in EAX
+and origin in ECX, while native retains the origin in EDI and takes kind in
+ECX. Both pass the effect record on the stack to the emitter.
 
 Two targeted compiler hypotheses preceding this review are rejected. Replacing
 the union-based integer pop wrapper with a typed int-pointer implementation leaves
