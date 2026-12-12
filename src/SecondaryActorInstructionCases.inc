@@ -891,14 +891,9 @@ case 0x194:
     self->records[index].parameters.angle2 = ReadSecondaryFloatArgument(manager->current, 2);
     break;
 }
-{
-SecondaryActorManagerView *speedOwner;
-int secondIndex;
-int speedIndex;
-int speedSelection;
 case 0x195:
-    speedIndex = Integer(self, 0);
-    goto secondary_host_speed_one;
+    StoreRankedSpeed(self, Integer(self, 0), 1);
+    break;
 case 0x196:
 {
     int index = Integer(self, 0);
@@ -954,65 +949,24 @@ case 0x1b4:
     }
     break;
 }
-secondary_host_speed_one:
-    speedOwner = self->owner;
-    self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 1);
-    secondIndex = 2;
-    goto secondary_host_speed_tail;
 case 0x1a6:
-    speedIndex = Integer(self, 0);
-    speedSelection = g_SecondaryControllerGauge;
-    if (speedSelection >= 512)
-    {
-        speedOwner = self->owner;
-        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 5);
-        secondIndex = 6;
-        goto secondary_host_speed_tail;
-    }
-    if (speedSelection >= -512)
-    {
-        speedOwner = self->owner;
-        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 3);
-        secondIndex = 4;
-        goto secondary_host_speed_tail;
-    }
-    goto secondary_host_speed_one;
-secondary_host_speed_tail:
-    speedOwner = self->owner;
-    self->records[speedIndex].parameters.speed2 = ReadSecondaryFloatArgument(speedOwner->current, secondIndex);
+{
+    const int index = Integer(self, 0);
+    const int rank = g_SecondaryControllerGauge;
+    if (rank >= 512) StoreRankedSpeed(self, index, 5);
+    else StoreLowerRankedSpeed(self, index, rank, -512);
     break;
+}
 case 0x1a7:
-    speedIndex = ReadSecondaryHostInteger(self, 0);
-    speedSelection = g_SecondaryControllerGauge;
-    if (speedSelection >= 600)
-    {
-        speedOwner = self->owner;
-        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 9);
-        secondIndex = 10;
-        goto secondary_host_speed_tail;
-    }
-    if (speedSelection >= 200)
-    {
-        speedOwner = self->owner;
-        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 7);
-        secondIndex = 8;
-        goto secondary_host_speed_tail;
-    }
-    if (speedSelection >= -200)
-    {
-        speedOwner = self->owner;
-        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 5);
-        secondIndex = 6;
-        goto secondary_host_speed_tail;
-    }
-    if (speedSelection >= -600)
-    {
-        speedOwner = self->owner;
-        self->records[speedIndex].parameters.speed = ReadSecondaryFloatArgument(speedOwner->current, 3);
-        secondIndex = 4;
-        goto secondary_host_speed_tail;
-    }
-    goto secondary_host_speed_one;
+{
+    const int index = ReadSecondaryHostInteger(self, 0);
+    const int rank = g_SecondaryControllerGauge;
+    if (rank >= 600) StoreRankedSpeed(self, index, 9);
+    else if (rank >= 200) StoreRankedSpeed(self, index, 7);
+    else if (rank >= -200) StoreRankedSpeed(self, index, 5);
+    else StoreLowerRankedSpeed(self, index, rank, -600);
+    break;
+}
 case 0x1a8:
 {
     int index = ReadSecondaryHostInteger(self, 0);
@@ -1025,7 +979,6 @@ case 0x1a8:
     Record(self, index)->speed2 = static_cast<float>((static_cast<double>(upper1) - lower1) *
         (static_cast<double>(g_SecondaryControllerGauge) + 1024.0) * (1.0 / 2048.0) + lower1);
     break;
-}
 }
 case 0x1a9:
 {

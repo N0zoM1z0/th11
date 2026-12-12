@@ -48,6 +48,20 @@ __forceinline SecondaryHostRecord &RelativeHostRecord(unsigned char *recordBase)
     return reinterpret_cast<SecondaryActorRecord *>(recordBase + offsetof(SecondaryActorStateView, records))->parameters;
 }
 
+__forceinline void StoreRankedSpeed(SecondaryActorStateView *self, int index, int first)
+{
+    SecondaryActorManagerView *manager = self->owner;
+    self->records[index].parameters.speed = ReadSecondaryFloatArgument(manager->current, first);
+    manager = self->owner;
+    self->records[index].parameters.speed2 = ReadSecondaryFloatArgument(manager->current, first + 1);
+}
+
+__forceinline void StoreLowerRankedSpeed(SecondaryActorStateView *self, int index, int rank, int threshold)
+{
+    if (rank >= threshold) StoreRankedSpeed(self, index, 3);
+    else StoreRankedSpeed(self, index, 1);
+}
+
 __forceinline void StoreRankedCount(SecondaryActorStateView *self, int recordIndex, int index)
 {
     self->records[recordIndex].parameters.count0 = static_cast<short>(ReadSecondaryHostInteger(self, index));
