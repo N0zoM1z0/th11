@@ -7,16 +7,16 @@ count at +0x38. The existing partial `SecondaryEclDebugView` in
 `src/SecondaryGameplay.hpp` already models those original offsets.
 All source changes use **natural C++** and the pinned VC9 /GL toolchain.
 
-## Current handoff status (2026-11-18)
+## HUD checkpoint (2026-11-18)
 
-The current HUD exact owners include the 208-byte constructor, 150-byte
+By this checkpoint, the HUD exact owners included the 208-byte constructor, 150-byte
 factory, 101-byte dialogue release, 339-byte chain registrar, 336-byte
 visual initializer, 105-byte front draw, 10-byte callback, 129-byte
 resource finalizer and 28-byte global destroy. The remaining large HUD
 owners are the 1,619-byte animation initializer (1,619/403 candidate),
 the 468-byte precleanup (477/130 candidate) and the 729-byte destructor
-(741/195 candidate). The two latter source files are intentionally dirty;
-see RE_HANDOFF.md for their current diffs and dependent replay results.
+(741/195 candidate). Those were the candidate sizes at this checkpoint;
+see the later HUD sections below for subsequent source and compiler evidence.
 
 ## Filename-array leaf (0x40CFE0, 83 bytes)
 

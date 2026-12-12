@@ -486,21 +486,18 @@ checks all53 bytes and five table cells, including0/49,5/50,10/51 and15/52.
 The canonical host family now also supplies the existing real actor lifetime,
 animation and state-update implementations under /GL. This closes the observed
 host -> creation -> state update -> script update/interpreter -> virtual host
-call cycle inside the diagnostic link. It is not native product closure or proof
-of original TU partition. The current creation contribution is629/native621:
-a natural state-subobject reference restores native EBX spawn arguments and stack
-script/RET4; constructor706/native699. Source still uses a state base where native
-keeps the whole-actor base. Earlier opaque state-update support gives621
-bytes but503 differing full rebased bytes. Equal extents do not prove exactness.
-Current full creation rebasing differs478 bytes, versus prior625/545 with RET8;
-no creator exact credit follows.
-The native factory also has four other caller sites in three owners. The two
-larger owners40D600/1212 and420390/1149 now have full source and a separate mixed
-compiler context. The `418460` caller now has
-[complete source](SECONDARY_HOST_BULLET_EFFECTS.md#actor-spawning-bullet-callback),
-but the factory call still uses the stack rather than EBX. See
-[SECONDARY_GAMEPLAY](SECONDARY_GAMEPLAY.md). Native TU/caller context is still
-not proved by the partial diagnostic link.
+call cycle inside the diagnostic link. The current cold factory is 613 bytes
+versus 621 native, with the native EBX request, stacked script name and two
+`RET 4` exits. The five jump cells and 53 selector bytes already have native
+roles. The nonempty path reuses ESI for the next link and lacks the native
+five-byte `MOV ESI,1`; other register and scheduling gaps remain
+(`.analysis/gpt-6.2-sol-dispatch/factory25-tail-size-proof.txt`).
+
+The native factory has four other call sites in three owners. The larger
+`40D600` and `420390` owners have source in a separate mixed compiler context.
+The `418460` [bullet callback](SECONDARY_HOST_BULLET_EFFECTS.md#actor-spawning-bullet-callback)
+is now independently exact; linking it through its real table restores its EBX
+factory request. The factory itself is still non-exact.
 
 ## Earlier host checkpoint (start of 2026-11-14)
 
@@ -524,7 +521,7 @@ leaf definition visible to LTCG, all three `0x12D`/`0x12F` and both
 The timer leaf is independently strict-exact as part of the eight pair-access
 leaves; see [pair math](SECONDARY_PAIR_MATH.md).
 
-Current cold canonical build (`build/match-linked/SecondaryActorInstructions/`):
+Cold build at this November checkpoint (historical `SecondaryActorInstructions` context):
 
 | Measure | Native | Candidate |
 | --- | ---: | ---: |
@@ -541,7 +538,7 @@ strict-exact; a fresh selected cold replay after adding pair-access support
 passed its sole REL32 field with zero byte differences. The complete host is
 not exact.
 
-Largest current entry-interval size differences (native to candidate) are:
+The largest entry-interval differences in that build were:
 
 | Opcode group | Native | Candidate | Delta |
 | --- | ---: | ---: | ---: |
@@ -563,11 +560,11 @@ deltas and compare full instruction/field behavior before changing source.
 The code-size shrink in `0x100`/`0x104` also needs explanation rather than being
 assumed to be an improvement.
 
-The current host still differs in opcode/register preservation, x87 sentinel
-predicates, spawn/name scratch reuse, FP scheduling, pair-field store order and
-stack allocation. The native frame is `0x310`; the canonical candidate remains
-`0x328`. The current `RunSecondaryScript` context is6,989/7,093 bytes with its
-native0x120 frame but uses VM ESI rather than native EDI; it is also non-exact.
+At this checkpoint, the host differed in opcode/register preservation, x87
+sentinel predicates, spawn/name scratch reuse, FP scheduling and pair-field
+stores. The candidate frame was `0x328` versus native `0x310`. The separate
+`RunSecondaryScript` build was 6,989/7,093 bytes, with the native `0x120` frame
+but VM in ESI instead of EDI.
 
 For the next pass, keep the complete member and real `/GL` support context. Do
 not use the deleted scratch aggregates, invent an ABI, force volatile accesses,

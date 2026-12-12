@@ -7,8 +7,9 @@ table. It remains non-exact. Original class identities and TU layout are unknown
 
 ## Shared child translation (2026-12-06)
 
-This is the handoff worktree checkpoint; see [RE_HANDOFF](RE_HANDOFF.md#open-worktree-executeanimationvm-44b4b0)
-for the affected replay and source-commit status.
+This checkpoint landed in `68044e6`; all 27 affected exact units passed in
+24 contexts. The measurements below describe that checkpoint, not the latest
+interpreter build.
 
 Opcodes 88/91, 90/92, 96 and 97 now reach one translation-copy block, as in
 native `44BC80`. Opcode 95 keeps its separate copy. Publish the front child's

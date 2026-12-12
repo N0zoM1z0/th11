@@ -150,9 +150,8 @@ independent acceptance units. The shared child finder remains76/native70 with
 41 differences and script stack/RET4 versus native EBX/plain RET. Two real
 large callers still lack source.
 
-The `signal-pause-menu-child` leaf is now canonical exact and has its own
-selected cold-replay receipt. Use the public pause recipe and the current work
-in [RE_HANDOFF](RE_HANDOFF.md) when resuming.
+The `signal-pause-menu-child` leaf is canonical exact and has its own
+cold-replay receipt. Use the pause-specific recipe above for this owner.
 
 The return-temporary control is concrete: an inline `SignalChild` wrapper reused
 one hidden result slot for all seven calls, producing frame4C/3041 differences.

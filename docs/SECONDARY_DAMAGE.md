@@ -43,8 +43,8 @@ forms are retained in `.analysis/positional-sound-pointer-trials-20261201.*`
 and `.analysis/positional-sound-alias-trials-20261201.*`. The maintained form
 passes all seven affected exact units across six cold contexts in
 `.analysis/bullet-sound-order-affected-cold-20261201.log`. The separate item
-updater was rebuilt too and remains 2,512/2,544 bytes, 111 fields and 2,271
-differences; see [handoff](RE_HANDOFF.md).
+updater was also rebuilt at that checkpoint: 2,512/2,544 bytes with 111 fields
+and 2,271 differences.
 
 ## Complete large owner and physical data
 
