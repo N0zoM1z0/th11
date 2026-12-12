@@ -214,6 +214,17 @@ block-local index and two inline readers do not reverse the assignment.
 `spawn15-regprefs-observations.txt` pairs the lowered `SAR` result with
 C2's register candidate; the read-only trace reproduces the ordinary link.
 
+The later cold `100` window is 392 bytes on both sides, with all 11 calls,
+seven data operands, and three branches paired. The nominal 79-byte
+case diagnostic includes 30 address bytes: the decorated D3DX import
+and five immediate operands rooted in the renderer and scratch matrix.
+After checking those fields, 49 native bytes remain out of alignment,
+principally the index/instruction register roles and the X spill at
+`ESP+14` versus `ESP+18`. Sharing the decoded index with `101`, or giving
+the scene and mirrored cases their own indexes, does not change `100`.
+See `.analysis/gpt-6.2-sol-dispatch/spawn20-field-reviewed.txt` and
+`spawn20-index-ownership.log`.
+
 ## Case `114` needs a temporary factory result, not a directly initialized ID object (2026-12-12)
 
 The native `114` reset extracts a 32-bit ID from the factory's returned pointer.
@@ -450,6 +461,16 @@ call sites change. Passing a copy through an inline helper preserves the
 plain `RET` but still materializes an explicit store. Keep the maintained
 reader until a source shape recovers both the slot and the ABI. Evidence:
 `.analysis/gpt-6.2-sol-dispatch/reader19-{fallback-slot,popped-value}.log`.
+
+## The mesh-start and progress-set cases already match their complete windows
+
+In the ranked-reader cold dispatcher, `1B8` and `158` have no literal
+differences. Their 172- and 26-byte intervals pair all 16 address fields,
+including the mesh constructor and allocation calls and the progress
+receiver address. The ordinary case diagnostic flags the constructor
+and progress method because their native and linked names differ. The
+mesh constructor body itself remains open. See
+`.analysis/gpt-6.2-sol-dispatch/case20-mesh-progress-reviewed.txt`.
 
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
