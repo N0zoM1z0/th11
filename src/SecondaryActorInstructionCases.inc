@@ -509,7 +509,12 @@ case 0x123:
     int duration = Integer(self, 0);
     int mode = Integer(self, 1);
     Pair(angularTween, angularInitial, angularTarget, duration, mode);
-    Pair(radialTween, radialInitial, radialTarget, duration, mode);
+    radialTween->duration = duration;
+    PairControls(radialTween);
+    radialTween->mode = mode;
+    radialTween->initial = radialInitial;
+    radialTween->target = radialTarget;
+    ResetSecondaryPairTimer(radialTween);
     motion->flags |= 1;
     RecomposeSecondaryHostMotion(motion);
     UpdateSecondaryActorPosition(self);

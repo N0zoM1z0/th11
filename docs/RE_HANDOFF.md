@@ -19,6 +19,11 @@ is not byte-exact credit.
   after address pairing. Strict comparison rejects the four-byte extent
   excess; all 25 affected exact units passed in 21 contexts
   (`spawn20-applied-reviews.log`, `spawn20-applied-affected.log`).
+- In `121/123`, publishing the radial mode before the endpoint pair
+  restores two stores. The cold dispatcher changes at exactly four bytes;
+  the `121/123` window has 14 stack-slot bytes left and `12D/12F` has 20.
+  All 25 affected exact units passed in 21 contexts
+  (`tween23-applied-{full-delta,field-review,affected}.log`).
 - All six mesh-constructor call sites now have source. The auxiliary
   caller `40E320` and its table callback `40E450` are exact. An unapplied
   wide probe reproduces the constructor's 389-byte extent and native ABI,
