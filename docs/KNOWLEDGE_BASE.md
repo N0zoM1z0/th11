@@ -145,6 +145,21 @@ a diagnostic family while resolving those differences.
 Evidence: `independent-aligned-support/cases.txt` and
 `independent-aligned-entry.txt` in the same private directory.
 
+## The `111` emitter case shares its angle read with `115` (2026-12-12)
+
+In the real dispatcher family, an explicit jump to the `115` angle update
+places the shared reader in `111` instead. Writing the publication in both
+cases and passing each captured manager's current VM to the float reader lets
+VC9 fold it back into `115`, as the native image does. Capture the world
+position separately in each factory branch: this restores the duplicate LEA
+without inserting extra work on either path.
+
+The `bind-angle-per-arm-world` trial in `.analysis/gpt-6.2-sol-dispatch/`
+matches `111`'s 60 instruction mnemonics. Its two hidden result addresses use
+`ESP+0x7C` and `ESP+0x78` at their call sites rather than native `0x84` and
+`0x88`. This accounts for the entire six-byte size gap in that case, but the
+remaining stack offsets, operands and whole-dispatcher layout still differ.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager
