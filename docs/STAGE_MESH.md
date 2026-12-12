@@ -97,15 +97,24 @@ make the constructor body exact. Two complete real callers now have source in
 [MESH_EFFECTS.md](MESH_EFFECTS.md), including the998-byte column initializer.
 No register ABI or padding is imposed.
 
-In the wide dispatcher link, the constructor still takes its rows in EAX
-and returns with `RET 8`, but uses EDI for the row and EBP for a cached
-limit. Native reloads `rows` at both loop tails and uses EBP for the row,
-with EDI holding the four-byte offset. In the wide controls, re-reading
-the count through a volatile reference restores the loads but not that
-register split. An explicit byte-relative ID slot restores the split but
-moves the rows argument to the stack, changing the return to `RET 12` and
-regressing the already matched `1B8` call site. The constructor source is unchanged. The target review and controls are
-in `.analysis/gpt-6.2-sol-dispatch/stage-mesh22-{native-review.txt,live-limit.log,stride-live.log}`.
+A wide dispatcher probe now matches the constructor's 389-byte extent,
+ESI receiver, EAX row count and `RET 8`. Bulk zeroing restores the disabled
+entry; loading the first row limit before publishing the position buffer
+restores the allocation tail's instruction order. A by-value inline row
+helper stores the new ID, then resolves its typed slot for lookup. The
+loops now reload `rows`, keep the index in EBP and use EDI for the byte
+offset. The hidden result in each loop reuses the dead flags slot. No
+volatile qualification is needed.
+
+After pairing all 13 address fields, 12 bytes differ: the first row limit
+uses ECX rather than EDX, and both ID stores use EAX/EDX for the value/base
+rather than EDX/ECX. The rest of the constructor, including loop branches
+and internal alignment, agrees. Copying the ID through a reference or
+`memcpy` does not recover the native pair. Adding the real stage-script and
+auxiliary callers leaves the same 12 differences. The candidate preserves
+the `1B8` constructor call shape but has not been adopted in `src/StageMesh.cpp`.
+See `stage-mesh23-canonical-shape.log` and `stage-mesh23-fill-variants.log`
+in `.analysis/gpt-6.2-sol-dispatch/` for the full field comparison.
 
 ## The auxiliary 16×16 mesh caller and its table callback
 

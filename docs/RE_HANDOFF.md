@@ -19,10 +19,12 @@ is not byte-exact credit.
   after address pairing. Strict comparison rejects the four-byte extent
   excess; all 25 affected exact units passed in 21 contexts
   (`spawn20-applied-reviews.log`, `spawn20-applied-affected.log`).
-- All six native mesh-constructor callers now have source. The recovered
-  auxiliary caller `40E320` and its table callback `40E450` pass the scoped
-  primary proofs (288/64 bytes, 10/1 fields). The mesh constructor still
-  differs in the wide dispatcher context; see `docs/STAGE_MESH.md`.
+- All six mesh-constructor call sites now have source. The auxiliary
+  caller `40E320` and its table callback `40E450` are exact. An unapplied
+  wide probe reproduces the constructor's 389-byte extent and native ABI,
+  preserving `1B8`. After pairing all 13 fields, 12 register operand bytes
+  differ at the first row guard and the two row-ID stores. See
+  `docs/STAGE_MESH.md`.
 - The dispatcher links the real 13-slot general callback table at `4A3D64`.
   The selected link no longer sets C2's `FHasMustAlign` from the three
   support locals. This restores EBX inputs to the actor factory and motion
