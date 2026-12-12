@@ -192,6 +192,21 @@ differently. No extra native xref is implied. Evidence:
 The indexed normal-payload variant gets closer within `100` and `111` but
 moves two entry homes; keep the captured-payload variant as the frame baseline.
 
+## Case `114` needs a temporary factory result, not a directly initialized ID object (2026-12-12)
+
+The native `114` reset extracts a 32-bit ID from the factory's returned pointer.
+Initializing a named `AnimationVmId` instead lets VC9 construct directly into a
+low reusable slot. Reading `.value` into an unsigned word leaves the actual
+factory result in a seventh high temporary. This restores the frame-relative
+result homes for `103`, `106`, `10D`, `112`, `114`, and both arms of `111`:
+`0x70` through `0x88` in four-byte steps, before caller pushes. It also moves
+the radial tween and spell decoder locals into their native slots.
+
+In the current diagnostic family, `111` now has the native 233 bytes and 60
+mnemonics. Its separate lookup ID still uses `ESP+0x14` instead of `0x18`.
+Evidence: `.analysis/gpt-6.2-sol-dispatch/reset114-capture-file-then-result/cases.txt`
+and `reset114-exact-deltas.txt` in the same directory.
+
 ## The laser manager keeps an explicit traversal cursor (2026-12-02)
 
 The complete 16-/29-byte helpers at `0x424910`/`0x424920` identify manager

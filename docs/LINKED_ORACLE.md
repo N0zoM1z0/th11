@@ -56,11 +56,15 @@ are rejected. A shorter `compare_size` is not supported.
 
 The decoder enumerates every PE HIGHLOW field and every decoded relative
 control transfer leaving the contribution. All bytes must be decoded, covered
-by authoritative PE fields, or belong to a bounded trailing byte selector.
-The latter requires the observed CMP/JA/MOVZX/JMP sequence, matching bound and
-index registers, relocated selector/table addresses, a complete adjacent
-relocated pointer table and no edge bypassing the guard or remap. Its literal
-bytes still compare unchanged. No caller-supplied data span is accepted.
+by authoritative PE fields, or belong to a bounded byte selector near the end
+of the contribution. The selector requires the observed CMP/JA/MOVZX/JMP
+sequence, matching bound and index registers, relocated selector/table
+addresses, a complete adjacent relocated pointer table and no edge bypassing
+the guard or remap. If other tables follow, they must account for the entire
+suffix after NOP alignment, with a bounded indexed jump and relocated local
+cells for each table. Decoded branch operands inside the selector are not
+fields; its literal bytes still compare unchanged. No caller-supplied data
+span is accepted.
 The manifest must declare exactly that
 field set, with no overlap or unsupported selectors. Ordinary external
 bindings must resolve uniquely through the real MAP symbol or its declared
