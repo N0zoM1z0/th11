@@ -4524,6 +4524,15 @@ motion, count, record and animation windows were checked in the same
 candidate (`packet16-chosen-reviewed.txt`). Replacing the aggregate sum
 with a small vector constructor did not fix the Z order.
 
+Giving `100` and `101` separate request locals has the same effect on
+`19D/1B0` in the ranked-reader link, without modifying the packet arms.
+It also brings `19C/1AF` to 471 bytes with only four relative X/Y operand
+bytes different after 16 fields are paired. The earlier `1AE`, `1B3`,
+`1B4`, `191` and positioned factory windows survive. The spawn register
+roles do not change. Declaring only one of the requests locally or
+value-initializing it does not produce that combination. See
+`.analysis/gpt-6.2-sol-dispatch/spawn20-both-local-reviewed.txt`.
+
 ## Shared displacement storage and vector interfaces recover the complete bullet field
 
 For TH11 v1.00a / VC9 RTM `/O2 /Ob1 /EHsc /GL`, the registered host callback
