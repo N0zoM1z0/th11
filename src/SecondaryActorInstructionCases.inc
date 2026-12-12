@@ -589,31 +589,21 @@ case 0x124:
 case 0x125:
 {
     SecondaryMotionView *motion = instruction->opcode == 0x124 ? &self->local : &self->offset;
-    SecondaryPairTween *tween = &self->pairTweens[instruction->opcode == 0x124 ? 0 : 1];
+    SecondaryPairTween *tween = &self->pairTweens[0];
+    if (instruction->opcode != 0x124) tween = &self->pairTweens[1];
     float angle;
-    // These bound branches include unordered comparisons; the sentinel gates
-    // elsewhere in this fragment use ordered greater-than instead.
-    if (!(self->boundX - self->boundWidth * 0.25 > self->world.position.x))
-    {
-        bool center = !(self->world.position.x > self->boundX + self->boundWidth * 0.25);
-        if (center && self->world.position.x < g_SecondaryActorReferences->position.x)
-            angle = static_cast<float>(SecondaryHostRandomAngle() * 0.5);
-        else
-        {
-            if (center)
-                angle = static_cast<float>(SecondaryHostRandomAngle() * 0.5 + Pi);
-            else
-                angle = static_cast<float>(SecondaryHostRandomAngle() / 3.0 + Pi);
-            angle = NormalizeAngle(angle);
-        }
-    }
-    else angle = static_cast<float>(SecondaryHostRandomAngle() / 3.0);
-    if (!(self->boundY - self->boundHeight * 0.25 > self->world.position.y))
-    {
-        if (self->boundY + self->boundHeight * 0.25 < self->world.position.y)
-            angle = -AnimationExtentMagnitude(angle);
-    }
-    else angle = AnimationExtentMagnitude(angle);
+    if (self->world.position.x < self->boundX - self->boundWidth * 0.25)
+        angle = static_cast<float>(SecondaryHostRandomAngle() / 3.0);
+    else if (self->world.position.x > self->boundX + self->boundWidth * 0.25)
+        angle = NormalizeAngle(static_cast<float>(SecondaryHostRandomAngle() / 3.0 + Pi));
+    else if (self->world.position.x < g_SecondaryActorReferences->position.x)
+        angle = static_cast<float>(SecondaryHostRandomAngle() * 0.5);
+    else
+        angle = NormalizeAngle(static_cast<float>(SecondaryHostRandomAngle() * 0.5 + Pi));
+    if (self->world.position.y < self->boundY - self->boundHeight * 0.25)
+        angle = AnimationExtentMagnitude(angle);
+    else if (self->world.position.y > self->boundY + self->boundHeight * 0.25)
+        angle = -AnimationExtentMagnitude(angle);
     tween->mode = Integer(self, 1);
     SecondaryVector2 target = { angle, 0.0f };
     SecondaryVector2 initial = { angle, Real(self, 2) };

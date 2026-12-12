@@ -13,6 +13,8 @@ extern unsigned int g_ReplayStageBombs, g_ReplayStageCharacter, g_StageVariant,
     g_ReplayStageBonus, g_ReplayStageFlags, g_ReplayStageExtraScore,
     g_ReplayStatusMask, g_StageResourceFlags;
 extern unsigned char g_PauseRecordShotType;
+// The dispatcher uses a separate name for the 0x4A5744 replay snapshot field.
+extern int g_SecondaryControllerGauge;
 // 0x4C37E4 is a field of the address-exposed main runtime object.
 extern unsigned int g_ReplayModeFlags;
 
@@ -44,4 +46,5 @@ extern "C" __declspec(dllexport) void __stdcall ExposeSecondaryGameStateFields()
     field[20] = &g_StageResourceFlags;
     field[21] = &g_PauseRecordShotType;
     field[22] = &g_ReplayModeFlags;
+    field[23] = &g_SecondaryControllerGauge;
 }

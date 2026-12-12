@@ -10,22 +10,20 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Committed VC9 /GL baseline (`c538ca2`): 16,532 bytes, 4,016 instructions,
-  467 calls, 135 entries, ECX receiver, frame 0x310. All physical argument-reader
+- Current VC9 `/GL` link: 16,564 bytes, 4,023 instructions, 467 calls,
+  135 entries, ECX receiver, frame 0x310. All physical argument-reader
   counts agree (83 direct integer, 85 host integer, 11 fallback integer,
   107 float, 12 host real, 13 fallback real). The complete comparison still
-  rejects the extent. All 21 exact units affected by the `12D/12F` selector
-  correction passed cold replay.
+  rejects the extent.
 - The dispatcher now links the real 13-slot general callback table at
   `4A3D64`; slot 0 is null and all other slots resolve to their recovered
   implementations. This restores the bullet-to-actor callback's ECX/RET
-  interface without changing its factory's stack request. The selected
-  dispatcher metrics above are unchanged. Evidence: `.analysis/gpt-6.2-sol-dispatch/`
-  (`canonical-table-dispatch.txt`, `canonical-table-slots.txt`, `frontier-compare.json`).
-- Pending source checkpoint: the ordered bounds branches and exposed rank
-  address restore the `124/125`, `1A8`, and `1AB` instruction sequences.
-  The complete cold candidate is 16,564 bytes / 4,023 instructions / 467 calls.
-  The scoped 21-unit replay is in `bounds-and-rank-affected.log`.
+  interface without changing its factory's stack request. Evidence:
+  `.analysis/gpt-6.2-sol-dispatch/canonical-table-slots.txt`.
+- The ordered bounds branches and exposed rank address restore the
+  instruction sequences in `124/125`, `1A8`, and `1AB`, with residual
+  operands and stack homes. All 21 affected exact units passed cold replay
+  (`.analysis/gpt-6.2-sol-dispatch/bounds-and-rank-affected.log`).
 - C2 tracing found the common cause of the stack arguments at `4108F0` and
   `459670`: three aligned locals set the link-wide `FHasMustAlign` flag.
   A private context restores both EBX inputs and reaches the native total
