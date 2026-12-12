@@ -29,34 +29,26 @@ case windows do not establish full-owner equality.
   `1AD/1B2` packet duplicates one six-byte X load, moving the loop off its
   native alignment site.
 
-### Worktree at handoff
+### Decoder setup
 
-The only uncommitted source change stages the encoded pointer and decoder key
-before reading the length in `156/15C/165/166/167`. The cold delta changes only
-11 bytes in the setup, placing the length spill after the key/step setup as in
-native. The dispatcher is still 16,560 bytes; the decoder window is 220 bytes
-versus 221 native. A length copy gave the same local gain but changed other
-packet arms and was rejected.
-
-The scoped replay was started before handoff. Inspect
-`.analysis/gpt-6.2-sol-dispatch/spell28-applied-affected.{log,exit}` and
-`spell28-applied-{cold,delta,strict,fields}.log` in the same directory. The
-cold build and full candidate-to-candidate delta check passed, and the
-field scan is diagnostic. Strict comparison still rejects the extent. Wait
-for the 25 affected exact units in 21 contexts before committing the source
-change. Do not restart an active run. If the worktree diff is absent, check
-whether the change already landed before applying the local patch at
-`.analysis/handoff-drafts/secondary-dispatch-decoder-setup.patch`.
+The encoded pointer and byte-key state in `156/15C/165/166/167` now precede
+the length read in source. The complete cold delta changes only 11 bytes,
+placing the length spill after key and step initialization as in native.
+The dispatcher remains 16,560 bytes and its strict extent check still fails.
+The decoder window is 220 bytes versus 221 native. Evidence:
+`.analysis/gpt-6.2-sol-dispatch/spell28-applied-{cold,delta,strict,fields,affected}.log`.
+Cold replay passed all 25 affected exact units in 21 contexts.
 
 ### Next work
 
-1. After that replay, check the three prepared `packet28-*` private source
-   variants. They were not launched. Use `probe-stage-mesh22.py` in the same
-   directory with one variant path at a time, under `verify.lock`. They test
-   whether eliminating the duplicated X load restores `1C0` loop placement
-   while preserving `191`, ranked readers and both laser packets. See the
-   [dispatcher evidence](SECONDARY_HOST_DISPATCH.md) and the
-   `packet28-loop-placement.txt` / `packet28-effect-prefix.txt` reviews.
+1. Check `packet29-serial-probes.log` in the same private directory. The
+   queued probes vary the packet position lifetime, split XY publication at
+   the branch join, and test `100`'s indexed payload lifetime. They run one
+   at a time after the affected replay and leave the canonical source alone.
+   Review the whole dispatcher delta before adopting a result. The six-byte
+   excess in `1AD/1B2` and five missing alignment bytes in `1C0` also explain
+   the four-byte owner extent gap; see the
+   [dispatcher evidence](SECONDARY_HOST_DISPATCH.md).
 2. Keep working on this owner. The remaining large gaps include `100`'s
    EDI/ESI lifetime and X spill, `133`'s offset register, the coupled tween
    stack slots, `114`'s emitter staging and x87 packet operand order. The

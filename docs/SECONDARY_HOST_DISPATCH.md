@@ -70,18 +70,32 @@ after pairing their 16 calls, data fields and branches
 (`.analysis/gpt-6.2-sol-dispatch/context27-cold-field-review.txt`).
 
 The four removed bytes are offset by two bytes of decoder-loop alignment and
-two bytes of end-of-code alignment; the decoder body still has its previous
-length-load, indexed-byte and counter scheduling differences. The effect
-reset is still 60 bytes versus 58 native: its drop call takes kind in EAX
-and origin in ECX, while native retains the origin in EDI and takes kind in
-ECX. Both pass the effect record on the stack to the emitter.
+two bytes of end-of-code alignment. Staging the encoded pointer and byte-key
+state before reading the length in `156/15C/165/166/167` then moves the length
+spill after the key and step initialization, as in native. Comparing the
+complete cold contributions before and after this source change finds 11
+changed bytes, all in that setup, and no change to the 770 extracted fields
+(`spell28-applied-delta.log`). The decoder window is still 220 bytes versus
+221 native: it reads the length through EDI instead of reloading the saved
+instruction, and the indexed byte load, alignment and counter-load order
+still differ. A `memcpy` length read recovers the setup too but changes other
+packet windows.
+
+The effect reset is still 60 bytes versus 58 native: its drop call takes
+kind in EAX and origin in ECX, while native retains the origin in EDI and
+takes kind in ECX. Both pass the effect record on the stack to the emitter.
 
 `1C0` agrees after pairing four direct calls and three branches, apart from
 five bytes used to align the native loop. The candidate reaches the loop at
 owner offset `+0x3631`; native reaches its alignment jump at `+0x362b`.
-The immediately preceding `1AD/1B2` packet is six bytes too long, accounting
-for the entire pre-alignment offset gap. Fix the packet schedule before
-changing the clear loop (`packet28-loop-placement.txt`).
+The immediately preceding `1AD/1B2` packet starts at the native offset
+`+0x3411` but is six bytes too long, accounting for the entire pre-alignment
+gap. Removing those six bytes and recovering the loop's five alignment bytes
+would also move the return from `+0x3da4` to `+0x3da3` and eliminate the three
+bytes before the primary table. That would recover the complete extent without
+changing the loop source. Earlier, one extra byte in `190` shifts 29 entries
+through `153`; the decoder puts the layout back in sync at `14D`. See
+`packet28-loop-placement.txt` and `packet29-entry-offset-ranges.txt`.
 
 Two targeted compiler hypotheses preceding this review are rejected. Replacing
 the union-based integer pop wrapper with a typed int-pointer implementation leaves
