@@ -1,10 +1,47 @@
-// Complete host instruction switch body, in the native case-body order.
-// Keep the native backward joins into the spawn argument tails.
+// The two spawn pairs have distinct entries. VC9 folds their identical
+// trailing reads and submission into the earlier case in each pair.
 {
 SecondaryHostSpawnArguments arguments;
 int words;
-int spawnValue;
 const char *mirroredName;
+case 0x109:
+    if (g_SecondaryMaster->Slot(0)) break;
+case 0x100:
+{
+    words = SpawnWords(instruction);
+    const SecondaryValue *payload = SpawnPayload(instruction) + words;
+    memset(&arguments, 0, sizeof(arguments));
+    {
+        float x = self->world.position.x;
+        if (!(self->flags & 0x400000))
+        {
+            arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[0].real) + x;
+            float y = self->world.position.y;
+            arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[1].real) + y;
+        }
+        else
+        {
+            CameraVector position;
+            position.x = ReadSecondaryHostRealValue(self, 1, payload[0].real) + x;
+            float y = self->world.position.y;
+            position.y = ReadSecondaryHostRealValue(self, 2, payload[1].real) + y;
+            position.z = self->world.position.z;
+            SelectSecondaryHostCamera(&ProjectionRenderer(), 0);
+            CameraView &camera = ProjectionRenderer().camera;
+            D3DXVec3Project(&arguments.position, &position, &camera.viewport,
+                &camera.projection, &camera.view, reinterpret_cast<const D3DMATRIX *>(g_AudioAdjacentScratchMatrix));
+            arguments.position.x = static_cast<float>(arguments.position.x - 224.0);
+            arguments.position.y = static_cast<float>(arguments.position.y - 16.0);
+            arguments.position.z = 0.0f;
+        }
+    }
+    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[2].integer);
+    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[3].integer);
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[4].integer);
+    SpawnParameters(self, &arguments);
+    SpawnActor(instruction, &arguments);
+    break;
+}
 case 0x10a:
     if (g_SecondaryMaster->Slot(0)) break;
 case 0x101:
@@ -16,45 +53,7 @@ case 0x101:
     arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[1].real);
     arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[2].integer);
     arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[3].integer);
-    spawnValue = payload[4].integer;
-    goto secondary_host_normal_spawn_tail;
-}
-case 0x109:
-    if (g_SecondaryMaster->Slot(0)) break;
-case 0x100:
-{
-    words = SpawnWords(instruction);
-    const SecondaryValue *payload = SpawnPayload(instruction);
-    memset(&arguments, 0, sizeof(arguments));
-    {
-        float x = self->world.position.x;
-        if (!(self->flags & 0x400000))
-        {
-            arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real) + x;
-            float y = self->world.position.y;
-            arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real) + y;
-        }
-        else
-        {
-            CameraVector position;
-            position.x = ReadSecondaryHostRealValue(self, 1, payload[words + 0].real) + x;
-            float y = self->world.position.y;
-            position.y = ReadSecondaryHostRealValue(self, 2, payload[words + 1].real) + y;
-            position.z = self->world.position.z;
-            SelectSecondaryHostCamera(&ProjectionRenderer(), 0);
-            CameraView &camera = ProjectionRenderer().camera;
-            D3DXVec3Project(&arguments.position, &position, &camera.viewport,
-                &camera.projection, &camera.view, reinterpret_cast<const D3DMATRIX *>(g_AudioAdjacentScratchMatrix));
-            arguments.position.x = static_cast<float>(arguments.position.x - 224.0);
-            arguments.position.y = static_cast<float>(arguments.position.y - 16.0);
-            arguments.position.z = 0.0f;
-        }
-    }
-    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, payload[words + 2].integer);
-    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, payload[words + 3].integer);
-    spawnValue = payload[words + 4].integer;
-secondary_host_normal_spawn_tail:
-    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, spawnValue);
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, payload[4].integer);
     SpawnParameters(self, &arguments);
     SpawnActor(instruction, &arguments);
     break;
@@ -76,17 +75,6 @@ case 0x10e:
     SpawnActor(instruction, &arguments);
     break;
 }
-case 0x10c:
-    if (g_SecondaryMaster->Slot(0)) break;
-case 0x105:
-{
-    words = SpawnWords(instruction);
-    mirroredName = reinterpret_cast<const char *>(instruction + 1) + 4;
-    memset(&arguments, 0, sizeof(arguments));
-    arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real);
-    arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real);
-    goto secondary_host_spawn_mirrored_tail;
-}
 case 0x10b:
     if (g_SecondaryMaster->Slot(0)) break;
 case 0x104:
@@ -100,7 +88,24 @@ case 0x104:
         float y = self->world.position.y;
         arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real) + y;
     }
-secondary_host_spawn_mirrored_tail:
+    arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, SpawnPayload(instruction)[words + 2].integer);
+    arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
+    arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);
+    SpawnParameters(self, &arguments);
+    arguments.mirrored = 1;
+    // The script name belongs to the instruction whose payload we decoded.
+    CreateSecondaryHostActor(mirroredName, &arguments);
+    break;
+}
+case 0x10c:
+    if (g_SecondaryMaster->Slot(0)) break;
+case 0x105:
+{
+    words = SpawnWords(instruction);
+    mirroredName = reinterpret_cast<const char *>(instruction + 1) + 4;
+    memset(&arguments, 0, sizeof(arguments));
+    arguments.position.x = ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real);
+    arguments.position.y = ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real);
     arguments.value014 = ReadSecondaryHostIntegerValue(self, 3, SpawnPayload(instruction)[words + 2].integer);
     arguments.value00c = ReadSecondaryHostIntegerValue(self, 4, SpawnPayload(instruction)[words + 3].integer);
     arguments.value010 = ReadSecondaryHostIntegerValue(self, 5, SpawnPayload(instruction)[words + 4].integer);
@@ -167,8 +172,8 @@ case 0x115:
     }
     if (!angleVm) break;
     angleIndex = 1;
-secondary_host_publish_angle:
-    AnimationState(angleVm)->angle = Real(self, angleIndex);
+    SecondaryActorManagerView *manager = self->owner;
+    AnimationState(angleVm)->angle = ReadSecondaryFloatArgument(manager->current, angleIndex);
     angleVm->flags.value |= 4;
     break;
 }
@@ -212,23 +217,26 @@ case 0x108:
 case 0x111:
 {
     // Select the returned ID once, keeping the VM reads in script/file order.
-    const CameraVector &position = self->world.position;
+    const CameraVector *position;
     int script, file;
     AnimationVmId id = !(self->flags & 0x400000)
-        ? (script = Integer(self, 1), file = Integer(self, 0),
+        ? (script = Integer(self, 1), file = Integer(self, 0), position = &self->world.position,
             reinterpret_cast<SecondaryEmitterFileView *>(File(file))
-                ->CreateOffsetSecondaryEmitterAnimationVmId(&position, script))
-        : (script = Integer(self, 1), file = Integer(self, 0),
+                ->CreateOffsetSecondaryEmitterAnimationVmId(position, script))
+        : (script = Integer(self, 1), file = Integer(self, 0), position = &self->world.position,
             reinterpret_cast<SecondaryEmitterFileView *>(File(file))
-                ->CreatePositionedSecondaryEmitterAnimationVmId(&position, script));
+                ->CreatePositionedSecondaryEmitterAnimationVmId(position, script));
     AnimationVmView *vm = ClearMissingAnimationId(&id.value);
     if (!(self->flags & 0x400000))
-        AnimationState(vm)->position = *RuntimeGameScreenPosition(&position);
+        AnimationState(vm)->position = *RuntimeGameScreenPosition(position);
     else
-        AnimationState(vm)->position = position;
+        AnimationState(vm)->position = *position;
     angleVm = vm;
     angleIndex = 2;
-    goto secondary_host_publish_angle;
+    SecondaryActorManagerView *manager = self->owner;
+    AnimationState(angleVm)->angle = ReadSecondaryFloatArgument(manager->current, angleIndex);
+    angleVm->flags.value |= 4;
+    break;
 }
 case 0x106:
 {
@@ -413,17 +421,13 @@ case 0x11d:
 case 0x11f:
 {
     SecondaryMotionView *motion = instruction->opcode == 0x11d ? &self->local : &self->offset;
-    SecondaryPairTween *tween = &self->pairTweens[instruction->opcode == 0x11d ? 0 : 1];
+    SecondaryPairTween *tween = &self->pairTweens[0];
+    if (instruction->opcode != 0x11d) tween = &self->pairTweens[1];
     float angle = Real(self, 2);
     float speed = Real(self, 3);
     tween->mode = Integer(self, 1);
     SecondaryVector2 target;
-    if (tween->mode == 7)
-    {
-        target.x = Present(angle) ? angle : 0.0f;
-        target.y = Present(speed) ? speed : 0.0f;
-    }
-    else
+    if (tween->mode != 7)
     {
         if (Present(angle))
         {
@@ -433,11 +437,16 @@ case 0x11f:
         target.x = angle;
         target.y = Present(speed) ? speed : motion->speed;
     }
+    else
+    {
+        target.x = Present(angle) ? angle : 0.0f;
+        target.y = Present(speed) ? speed : 0.0f;
+    }
     SecondaryVector2 initial = { motion->angle, motion->speed };
     float difference = initial.x - target.x;
     if (Pi <= AnimationExtentMagnitude(difference))
     {
-        if (target.x > initial.x) initial.x = static_cast<float>(initial.x + TwoPi);
+        if (initial.x < target.x) initial.x = static_cast<float>(initial.x + TwoPi);
         else target.x = static_cast<float>(target.x + TwoPi);
     }
     tween->duration = Integer(self, 0);

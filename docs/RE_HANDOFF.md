@@ -10,10 +10,9 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current VC9 `/GL` link: 16,536 bytes, 4,016 instructions, 467 calls,
-  135 entries, ECX receiver, frame 0x308. The total reader counts agree;
-  the shared `115/111` float read is still physically in the wrong case.
-  The complete comparison rejects the extent.
+- Current cold VC9 `/GL` candidate: 16,536 bytes, 4,015 instructions,
+  467 calls, 135 entries, ECX receiver, frame 0x310. All per-case reader
+  counts match, but the strict comparison still rejects the extent.
 - The dispatcher links the real 13-slot general callback table at `4A3D64`.
   The selected link no longer sets C2's `FHasMustAlign` from the three
   support locals. This restores EBX inputs to the actor factory and motion
@@ -23,14 +22,17 @@ is not byte-exact credit.
   strictly exact at `455C30` and `455CD0` (151/167 bytes, 11/14 fields) with
   the real LTCG animation binder. The 22 affected exact units passed in 19
   cold contexts (`.analysis/gpt-6.2-sol-dispatch/positioned-affected.log`).
-- Next candidate: `.analysis/gpt-6.2-sol-dispatch/camera-spawn-motion/`.
-  Spelling out the shared spawn and angle tails restores native per-case
-  reader counts and all but the `1A9/1AA` physical entry order. The existing
+- The shared spawn and angle tails now have native reader ownership, and
+  only `1A9/1AA` are swapped in the physical entry order. The existing
   variable-index camera probe restores the selector's EBX input and the
-  dispatcher's `0x310` frame plus opcode/self/instruction homes at
-  `+0x18/+0x1c/+0x20`. The candidate still differs in size, register
-  scheduling, other stack homes and addresses; recheck both exact factory
-  owners if adopting it.
+  dispatcher's opcode/self/instruction homes at `+0x18/+0x1c/+0x20`.
+  All 23 affected exact units passed in 19 cold contexts, including both
+  emitter factories (`.analysis/gpt-6.2-sol-dispatch/camera-spawn-motion-affected.log`).
+- Next: retain the native `114` factory result as an unsigned ID word.
+  The private trial restores all seven hidden-result stack homes and shifts
+  radial tween locals into the native slots, but does not close the owner.
+  Then recover `1A9`'s lower read pair and shared store before `1AA` without
+  duplicating reads. See `reset114-exact-deltas.txt` in the evidence directory.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
   implementations are linked. The 1AD/1B2 output destination is resolved
   before operand reads as native. Using the reset-return object for the
