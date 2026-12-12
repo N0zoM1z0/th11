@@ -205,6 +205,15 @@ differently. No extra native xref is implied. Evidence:
 The indexed normal-payload variant gets closer within `100` and `111` but
 moves two entry homes; keep the captured-payload variant as the frame baseline.
 
+In the later indexed-reader build, C2 assigns the decoded name-word index
+first. Both ESI and EDI have zero preference weight at that choice, so it
+selects ESI and leaves EDI for the instruction. The camera call needs ESI,
+so the candidate spills and reloads the index. Native keeps the index in
+EDI and reloads the original instruction into ESI instead. A distinct
+block-local index and two inline readers do not reverse the assignment.
+`spawn15-regprefs-observations.txt` pairs the lowered `SAR` result with
+C2's register candidate; the read-only trace reproduces the ordinary link.
+
 ## Case `114` needs a temporary factory result, not a directly initialized ID object (2026-12-12)
 
 The native `114` reset extracts a 32-bit ID from the factory's returned pointer.
@@ -4408,6 +4417,14 @@ homes still need work, and the compiler drops the alignment branch at
 `spawn14-next-tween12-speed-review.txt` and `stack14-observations.txt` in
 `.analysis/gpt-6.2-sol-dispatch/`.
 
+The `118/11A` world sum also matches its complete 181-byte case window if
+it takes a named result from the existing vector-add helper. That source
+changes an unrelated load in `191`: the world X loads first and the record
+X becomes a register-indirect add. This shortens `191` from 244 to 239
+bytes. Retain the applied source until both windows can coexist. The named
+sum and five `191` controls are in `motion15-named-chosen-reviewed.txt` and
+`record15-world-projection.log` in the same evidence directory.
+
 ## Packet position copies isolate two x87 operands in `1AC/1B1`
 
 In TH11's VC9 `/GL` dispatcher, copying a named packet-position sum with
@@ -4420,6 +4437,13 @@ that lowering. Keeping the copy shared across the packet cases matters;
 changing only this case to use the existing record-position helper leaves
 more differences. See `.analysis/gpt-6.2-sol-dispatch/packet12-line-reviewed.txt`
 and `packet12-common-control.log` in the same directory.
+
+Passing `19D/1B0`'s destination as a named position reference, like
+`1AD/1B2`, brings its window to the native 554 bytes. It then has the same
+two Z operand differences as `1AC/1B1`. Both windows and the preceding
+motion, count, record and animation windows were checked in the same
+candidate (`packet16-chosen-reviewed.txt`). Replacing the aggregate sum
+with a small vector constructor did not fix the Z order.
 
 ## Shared displacement storage and vector interfaces recover the complete bullet field
 
