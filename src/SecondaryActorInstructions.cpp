@@ -1,4 +1,5 @@
 #include "SecondaryActorInstructionRecords.hpp"
+#include "SecondaryEmitterFileView.hpp"
 #include "RuntimeGameHelpers.hpp"
 #include "AnimationExecution.hpp"
 #include "SecondaryHostLookup.hpp"

@@ -10,26 +10,27 @@ is not byte-exact credit.
   Source: `src/SecondaryActorInstructions.cpp`, `src/SecondaryActorInstructionCases.inc`.
 - Native extent 16,556 bytes (15,780 code + 776 dispatch data), 4,003
   instructions, 467 calls, 135 entries, ECX receiver, frame 0x310.
-- Current VC9 `/GL` link: 16,564 bytes, 4,023 instructions, 467 calls,
-  135 entries, ECX receiver, frame 0x310. All physical argument-reader
-  counts agree (83 direct integer, 85 host integer, 11 fallback integer,
-  107 float, 12 host real, 13 fallback real). The complete comparison still
-  rejects the extent.
-- The dispatcher now links the real 13-slot general callback table at
-  `4A3D64`; slot 0 is null and all other slots resolve to their recovered
-  implementations. This restores the bullet-to-actor callback's ECX/RET
-  interface without changing its factory's stack request. Evidence:
-  `.analysis/gpt-6.2-sol-dispatch/canonical-table-slots.txt`.
-- The ordered bounds branches and exposed rank address restore the
-  instruction sequences in `124/125`, `1A8`, and `1AB`, with residual
-  operands and stack homes. All 21 affected exact units passed cold replay
-  (`.analysis/gpt-6.2-sol-dispatch/bounds-and-rank-affected.log`).
-- C2 tracing found the common cause of the stack arguments at `4108F0` and
-  `459670`: three aligned locals set the link-wide `FHasMustAlign` flag.
-  A private context restores both EBX inputs and reaches the native total
-  of 4,003 instructions, but its frame and layout still differ. See
-  [the alignment finding](KNOWLEDGE_BASE.md#explicit-alignments-can-disable-ebx-parameter-passing-throughout-a-vc9-link-2026-12-12)
-  for the remaining frame and callee-ABI gaps before selecting that context.
+- Current VC9 `/GL` link: 16,536 bytes, 4,016 instructions, 467 calls,
+  135 entries, ECX receiver, frame 0x308. The total reader counts agree;
+  the shared `115/111` float read is still physically in the wrong case.
+  The complete comparison rejects the extent.
+- The dispatcher links the real 13-slot general callback table at `4A3D64`.
+  The selected link no longer sets C2's `FHasMustAlign` from the three
+  support locals. This restores EBX inputs to the actor factory and motion
+  recomposition. The aligned atan2 and quantizer retain separate `/GL`
+  exact proofs; here they are normal COFF support.
+- The file-owned emitter factories called by `107` and `111` are now
+  strictly exact at `455C30` and `455CD0` (151/167 bytes, 11/14 fields) with
+  the real LTCG animation binder. The 22 affected exact units passed in 19
+  cold contexts (`.analysis/gpt-6.2-sol-dispatch/positioned-affected.log`).
+- Next candidate: `.analysis/gpt-6.2-sol-dispatch/camera-spawn-motion/`.
+  Spelling out the shared spawn and angle tails restores native per-case
+  reader counts and all but the `1A9/1AA` physical entry order. The existing
+  variable-index camera probe restores the selector's EBX input and the
+  dispatcher's `0x310` frame plus opcode/self/instruction homes at
+  `+0x18/+0x1c/+0x20`. The candidate still differs in size, register
+  scheduling, other stack homes and addresses; recheck both exact factory
+  owners if adopting it.
 - The real packet-reset/vector-copy, laser factory, stage-control and dialogue
   implementations are linked. The 1AD/1B2 output destination is resolved
   before operand reads as native. Using the reset-return object for the

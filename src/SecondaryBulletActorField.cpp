@@ -6,7 +6,7 @@ extern const char g_SecondaryBulletActorScript[];
 
 int __fastcall SpawnSecondaryActorsFromBullets(SecondaryActorStateView *self)
 {
-    __declspec(align(8)) SecondaryHostSpawnArguments arguments;
+    SecondaryHostSpawnArguments arguments;
     memset(&arguments, 0, sizeof(arguments));
     BulletUpdateRecordView *bullet =
         reinterpret_cast<BulletUpdateRecordView *>(g_BulletManager->bullets);

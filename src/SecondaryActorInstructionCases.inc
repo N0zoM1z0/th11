@@ -167,6 +167,7 @@ case 0x115:
     }
     if (!angleVm) break;
     angleIndex = 1;
+secondary_host_publish_angle:
     AnimationState(angleVm)->angle = Real(self, angleIndex);
     angleVm->flags.value |= 4;
     break;
@@ -176,13 +177,15 @@ case 0x107:
     {
         int script = Integer(self, 1);
         int file = Integer(self, 0);
-        CreateOffsetSecondaryEmitterAnimationVmId(File(file), &self->world.position, script);
+        reinterpret_cast<SecondaryEmitterFileView *>(File(file))
+            ->CreateOffsetSecondaryEmitterAnimationVmId(&self->world.position, script);
     }
     else
     {
         int script = Integer(self, 1);
         int file = Integer(self, 0);
-        CreatePositionedSecondaryEmitterAnimationVmId(File(file), &self->world.position, script);
+        reinterpret_cast<SecondaryEmitterFileView *>(File(file))
+            ->CreatePositionedSecondaryEmitterAnimationVmId(&self->world.position, script);
     }
     break;
 case 0x110:
@@ -209,22 +212,23 @@ case 0x108:
 case 0x111:
 {
     // Select the returned ID once, keeping the VM reads in script/file order.
+    const CameraVector &position = self->world.position;
     int script, file;
     AnimationVmId id = !(self->flags & 0x400000)
         ? (script = Integer(self, 1), file = Integer(self, 0),
-            CreateOffsetSecondaryEmitterAnimationVmId(File(file), &self->world.position, script))
+            reinterpret_cast<SecondaryEmitterFileView *>(File(file))
+                ->CreateOffsetSecondaryEmitterAnimationVmId(&position, script))
         : (script = Integer(self, 1), file = Integer(self, 0),
-            CreatePositionedSecondaryEmitterAnimationVmId(File(file), &self->world.position, script));
+            reinterpret_cast<SecondaryEmitterFileView *>(File(file))
+                ->CreatePositionedSecondaryEmitterAnimationVmId(&position, script));
     AnimationVmView *vm = ClearMissingAnimationId(&id.value);
     if (!(self->flags & 0x400000))
-        AnimationState(vm)->position = *RuntimeGameScreenPosition(&self->world.position);
+        AnimationState(vm)->position = *RuntimeGameScreenPosition(&position);
     else
-        AnimationState(vm)->position = self->world.position;
+        AnimationState(vm)->position = position;
     angleVm = vm;
     angleIndex = 2;
-    AnimationState(angleVm)->angle = Real(self, angleIndex);
-    angleVm->flags.value |= 4;
-    break;
+    goto secondary_host_publish_angle;
 }
 case 0x106:
 {

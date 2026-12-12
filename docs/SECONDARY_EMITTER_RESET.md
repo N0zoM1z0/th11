@@ -93,9 +93,9 @@ menu. The secondary append publisher at4557E0 is now strict exact at123/123
 bytes. Its private ABI is EBX=VM node and EAX=hidden result slot; it has no
 stack arguments. The explicit-layer append factory at455DF0 is112/112 exact.
 The primary prepend publisher at455760 and secondary prepend publisher at455860
-remain open at111/118 and116/118 respectively. The primary-list positioned
-factories at 455A70/455C30/455CD0 remain source-present but non-exact; no fake register signatures,
-barriers or padding are used.
+remain open at111/118 and116/118 respectively. The primary-list factory at
+455A70 remains non-exact. The file-owned 455C30 and 455CD0 factories now
+have complete exact proofs in the real dispatcher family (see below).
 
 Each factory's eleven fields was reviewed independently: runtime flags base
 4C3280+590, critical section9 at+8E8, Enter/Leave IAT48B084/88, depth byte+939,
@@ -303,19 +303,23 @@ six cold contexts (1,161 seconds):
 Reproduce only the affected scope with
 `scripts/repo-python scripts/replay-exact-units.py --file src/SecondaryDrawPositioned.cpp --keep-going`.
 
-## Primary prepend factories still need entry register saves
+## Exact file-owned primary prepend factories (2026-12-12)
 
-The analogous file-member trial for primary prepend at 0x455C30/0x455CD0
-reproduces the complete 151/167-byte extents and native argument selectors,
-but leaves 54 differing byte positions in each. The remaining instruction
-difference is EBX/ESI save placement: native saves them at entry and restores
-them at the common return; the candidate saves them after the optional entry
-lock and restores them before the optional exit lock. The body between those
-saves, including all five calls, agrees after exhaustive field replay.
+`SecondaryEmitterFileView` owns the 151-byte `455C30` and 167-byte `455CD0`
+factories. Direct Ghidra finds two calls to each, all in dispatcher cases
+`107` and `111`. Both take position in EAX, followed by three stack slots
+for file, hidden result, and script; both return with RET12.
 
-Adding the real emitter-reset/publisher call graph or using `/EHs` in place
-of `/EHsc` leaves that result unchanged under VC9 RTM `/O2 /Ob1 /GL`.
-The maintained source is unchanged. Complete comparisons, including all
-11/14 fields, are `.analysis/secondary-emitter-file-member-{151,167}-full-replay-20261201.json`;
-the wider and exception-profile recipes/results are
-`.analysis/secondary-emitter-positioned-wide-trial-20261201.*`.
+The real dispatcher, with `BindAnimationScript` linked from `AnimationVm.cpp`
+as `/GL`, recovers that argument order and the early EBX/ESI saves. The smaller
+member link reproduced the sizes but delayed those saves, leaving 54 byte
+differences in each owner. The full dispatcher family keeps the aligned
+atan2 and motion-quantizer bodies as normal-COFF support; their independent
+exact owners stay `/GL`. See the [C2 alignment finding](KNOWLEDGE_BASE.md#explicit-alignments-can-disable-ebx-parameter-passing-throughout-a-vc9-link-2026-12-12).
+
+Cold primary-TU comparisons in `build/match-linked/SecondaryEmitterPositionedFileOwners`
+resolve all 11 and 14 address fields with zero differences, including the
+primary publisher at `455760` and the three ordered double constants in
+`455CD0`. Evidence: `.analysis/gpt-6.2-sol-dispatch/positioned-canonical-replay.log`
+and `positioned-factory-native-review.txt`. These proofs do not close the
+caller at `412E30`.

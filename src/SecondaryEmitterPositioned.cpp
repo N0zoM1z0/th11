@@ -1,12 +1,14 @@
+#include "SecondaryEmitterFileView.hpp"
 #include "SecondaryEmitterAnimation.hpp"
 #include "SecondaryActorInstructionAnimation.hpp"
 #include "MainRuntime.hpp"
 #include "Camera.hpp"
 
 // 00455C30..00455CC6: position-preserving primary-list factory with layer 8.
-AnimationVmId __stdcall CreatePositionedSecondaryEmitterAnimationVmId(
-    AnimationFileView *file, const CameraVector *position, int script)
+AnimationVmId SecondaryEmitterFileView::CreatePositionedSecondaryEmitterAnimationVmId(
+    const CameraVector *position, int script)
 {
+    AnimationFileView *file = this;
     if (g_MainRuntime.flags & 0x8000)
     {
         EnterCriticalSection(&g_MainRuntime.criticalSections[9]);
@@ -29,9 +31,10 @@ AnimationVmId __stdcall CreatePositionedSecondaryEmitterAnimationVmId(
 
 // 00455CD0..00455D76: world-to-animation coordinate offset before binding.
 // The native performs x+32+192 and y+16 as separate double additions.
-AnimationVmId __stdcall CreateOffsetSecondaryEmitterAnimationVmId(
-    AnimationFileView *file, const CameraVector *position, int script)
+AnimationVmId SecondaryEmitterFileView::CreateOffsetSecondaryEmitterAnimationVmId(
+    const CameraVector *position, int script)
 {
+    AnimationFileView *file = this;
     if (g_MainRuntime.flags & 0x8000)
     {
         EnterCriticalSection(&g_MainRuntime.criticalSections[9]);

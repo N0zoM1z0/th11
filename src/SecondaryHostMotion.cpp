@@ -21,7 +21,8 @@ void __stdcall RecomposeSecondaryHostMotion(SecondaryMotionView *self)
         else
         {
             SecondaryVector2 local;
-            local.SetPolar(NormalizeAngle(self->angle - self->tilt), self->radius);
+            float delta = self->angle - self->tilt;
+            local.SetPolar(NormalizeAngle(delta), self->radius);
             local.x = self->ellipseRatio * local.x;
             RotateSecondaryVector(&offset, &local, self->tilt);
         }
