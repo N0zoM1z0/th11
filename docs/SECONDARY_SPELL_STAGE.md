@@ -1057,6 +1057,14 @@ place later results in the native argument homes. See the
 `spell33-cold-primary/init-owner.txt`, `spell33-cold-*.log` and
 `spell33-layout-residuals.txt` files in `.analysis/gpt-6.2-sol-dispatch/`.
 
+The follower factories now read the animation document through
+`g_AsciiManager->animation` at `0x4A8D58` and `+0x184AC`. The score formula
+uses the shared difficulty at `0x4A5720`. Those three absolute operands
+no longer refer to initializer-only aliases. The wide cold link preserves
+all 1,800 initializer bytes after replaying the 101 fields, including the
+seven switch cells. The complete dispatcher body and table are unchanged.
+See `spell36-cold-init-binding-delta.log` and `spell36-cold-dispatcher-delta.log`.
+
 Whole-ID assignment leaves the earlier source's 1,463 differences unchanged.
 A scalar-return inline ID wrapper changes register choices (1,114 differences)
 but leaves the same frame and extent. A hand-written first-record copy also

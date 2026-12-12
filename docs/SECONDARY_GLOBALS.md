@@ -151,7 +151,7 @@ The integer arm for `-9945` reads the same character and shot selectors as
 its exact float counterpart, at `0x4A5710` and `0x4A5714`. The manifest now
 names `g_MeshEffectSelection0` and `g_MeshEffectSelection1` instead of the
 obsolete stock aliases. All 135 fields pair by role in the cold diagnostic;
-22 sit at displaced offsets and strict replay still rejects the integer
+24 sit at displaced offsets and strict replay still rejects the integer
 reader. The first-actor X arm uses `MOV EAX, [master]` and then
 `MOV EAX, [EAX+0x1C]`, one byte shorter than the native EDX/EAX sequence.
 That shift moves 24 table destinations and changes the final alignment.

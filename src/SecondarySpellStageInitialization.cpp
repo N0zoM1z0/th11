@@ -5,17 +5,13 @@
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryPlayerController.hpp"
 #include "AnimationVmFactory.hpp"
+#include "AsciiLifecycle.hpp"
 #include "FormattedTextureText.hpp"
 #include "VmBindings.hpp"
 #include "MeshEffects.hpp"
 
 // Physical, independently owned globals. The literal addresses below
 // describe observed data; no second copies are allocated by this TU.
-struct SpellStageRuntimeView
-{
-    unsigned char unknown000[0x184ac];
-    AnimationFileView *file;
-};
 struct SpellStageEventView
 {
     unsigned char unknown000[0x14];
@@ -42,19 +38,16 @@ struct SpellRecordStatusView
     int mode;
 };
 
-extern SpellStageRuntimeView *g_StageSpellRuntime;       // 0x004A8D58
 extern SpellRecordStatusView *g_StageSpellRecordStatus;  // 0x004A8EB8
 extern unsigned char *g_StageSpellRecordData;            // 0x004A8EBC
 extern AnimationFileView *g_StageSpellOverlayFile;       // 0x004C3808
-extern int g_StageSpellLevel, g_StageSpellDifficulty;    // 0x004A5720, 0x004A5728
+extern int g_StageSpellDifficulty;                      // 0x004A5728
 extern int g_StageSpellProgress;                         // 0x004A5730
 struct MeshEffectEventView;
 extern MeshEffectEventView *g_MeshEffectEvent;
 void __stdcall ResetAndBindStageAnimationVm(
     AnimationVmView *vm, AnimationFileView *file, int scriptId);
 
-typedef char StageSpellRuntimeFileOffset[
-    (offsetof(SpellStageRuntimeView, file) == 0x184ac) ? 1 : -1];
 typedef char StageSpellEventActorOffset[
     (offsetof(SpellStageEventView, primaryActor) == 0x1c) ? 1 : -1];
 typedef char StageSpellEventFileOffset[
@@ -187,9 +180,11 @@ void __stdcall InitializeSecondarySpellStage(
     stage->activeFrames = 1;
 
     StageSpellIdSlot created;
-    stage->followerIds[0] = CreateStageSpellId(created, g_StageSpellRuntime->file, 1).value;
+    stage->followerIds[0] = CreateStageSpellId(created,
+        reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 1).value;
     stage->followerIds[1] = CreateStageSpellId(created, g_StageSpellOverlayFile, 0x4a).value;
-    stage->followerIds[2] = CreateStageSpellId(created, g_StageSpellRuntime->file, 2).value;
+    stage->followerIds[2] = CreateStageSpellId(created,
+        reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 2).value;
 
     AnimationVmView *nameVm = FindAnimationVmById(
         g_RenderBatch, AnimationVmId(stage->followerIds[1]));
@@ -218,7 +213,7 @@ void __stdcall InitializeSecondarySpellStage(
     SetStageSpellChildDuration(effectVm, 0x8a, duration);
 
     stage->scoreDuration = duration;
-    stage->score = (g_StageSpellLevel + g_StageSpellDifficulty) * 1000000;
+    stage->score = (g_SecondaryActorDifficulty + g_StageSpellDifficulty) * 1000000;
     stage->scoreInitial = stage->score;
     if (stage->scoreInitial >= 100000000)
         stage->scoreInitial = 99999999;

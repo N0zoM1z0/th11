@@ -57,7 +57,22 @@ The selected source reuses a real four-byte `AnimationVmId` result slot, so
 both cold contexts now have the native frame and all eleven factory calls.
 The initializer is 1,800 of 1,808 bytes; the complete dispatcher contribution
 is unchanged after field/edge comparison. All seven affected exact units
-passed in six contexts. See `spell33-cold-*.log`.
+passed in six contexts. The follow-up binds the follower document and
+score difficulty to shared globals; both whole contributions are unchanged
+after field replay, and the seven affected exact units passed again. See
+`spell36-cold-*.log`. Moving the discarded `0x95`/overlay results into expired
+parameters reproduces those homes but perturbs the prologue or duplicates
+arms. See `spell35-argument-result-homes.log`.
+
+### Integer global reader (`0x416EE0`)
+
+The cold reader has 1,204 bytes and 135 fields. All fields now pair by role,
+but 24 offsets and 24 table destinations differ. The first-actor world-X arm
+loads the master into EAX instead of EDX, one byte shorter than native; the
+following instructions agree after that shift up to the final alignment.
+The 1,272-byte virtual float reader is still exact in this context.
+See `global35-cold-review.txt`, `global35-float-strict.json`, and
+[global reads](SECONDARY_GLOBALS.md).
 
 ### Next work
 
@@ -65,8 +80,10 @@ passed in six contexts. See `spell33-cold-*.log`.
    nearly all subsequent entries through `153`: 110 of 126 displaced fields
    have matching type and case-relative offset once the entry shift is
    accounted for. Direct typed clearing recovers the two-input `LEA` before
-   allocation but takes an extra `MOV` into ECX and regresses `191`. See
-   `record33-address-inputs.log` and `record33-lea-regprefs-observations.txt`.
+   allocation but takes an extra `MOV` into ECX and regresses `191`.
+   Indexing the state as an array of records, byte arrays or word arrays
+   leaves `190` at 160 bytes and changes other arms. See
+   `record33-lea-regprefs-observations.txt` and `record35-array-address.log`.
 2. Preserve the recovered `1C0` window while fixing `1AD/1B2`'s X/Y order.
    Branch-local X reinstates the duplicate load. The `dispatch32-*` controls
    on predicate, emitter result and record base did not preserve the good
