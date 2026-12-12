@@ -97,6 +97,17 @@ make the constructor body exact. Two complete real callers now have source in
 [MESH_EFFECTS.md](MESH_EFFECTS.md), including the998-byte column initializer.
 No register ABI or padding is imposed.
 
+In the wide dispatcher link, the constructor still takes its rows in EAX
+and returns with `RET 8`, but uses EDI for the row and EBP for a cached
+limit. Native reloads `rows` at both loop tails and uses EBP for the row,
+with EDI holding the four-byte offset. In the wide controls, re-reading
+the count through a volatile reference restores the loads but not that
+register split. An explicit byte-relative ID slot restores the split but
+moves the rows argument to the stack, changing the return to `RET 12` and
+regressing the already matched `1B8` call site. The production source is
+unchanged. The target review and controls are in
+`.analysis/gpt-6.2-sol-dispatch/stage-mesh22-{native-review.txt,live-limit.log,stride-live.log}`.
+
 Reset's scalar coordinate writes produced358 bytes; tuple-prefix copying
 restores325. Separating rounded originY and the two axis-step values reduces
 address-normalized diagnostic differences from75 to11 at+243..248 and+279..283.

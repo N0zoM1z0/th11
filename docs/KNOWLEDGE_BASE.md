@@ -155,8 +155,17 @@ nonempty list path the native `next` pointer then replaces ESI, requiring
 EDI. Using the real timer's `SetFrame`, giving the render fields a typed
 view, and copying the packet with `memcpy` all leave this allocation intact.
 See `factory-ghidra.txt` and `factory13-publish-controls.log` in
-`.analysis/gpt-6.2-sol-dispatch/`. Changing the append alone is unlikely to
-fix a choice made before the timer and render setup.
+`.analysis/gpt-6.2-sol-dispatch/`.
+
+A read-only trace follows both immediates through `GrgRewriteImmedAsReg`:
+when the one reaches register selection, EDI is its only candidate.
+Capturing the next node in the branch, using a common return, and moving
+this factory into the dispatcher's or constructor's TU do not change
+that assignment. Publishing the timer flag first reaches 621 bytes by
+splitting the zero into two definitions, not by recovering the native
+list tail. See `factory21-immediates-observations.txt`,
+`factory21-{list-exit,timer-initialization}.log`, and `factory22-partition.log`
+in the same evidence directory.
 
 ## The `111` emitter case shares its angle read with `115` (2026-12-12)
 
