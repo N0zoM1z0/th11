@@ -479,3 +479,24 @@ class and parameter declaration order remain unproved independently
 of the observed private ABI. Wider shared-source consumers are pending.
 Evidence: .analysis/gpt-web-20261211-resume14/tween-strict.json,
 tween-cold.log and setter.log.
+
+## Independent retained tween field and reset entries (2026-12-13)
+
+Six previously unnamed complete owners in the 44F180..44F3F3 area
+are byte-identical to independently reviewed counterparts at 405B50,
+405B30, 419B70, 419AE0, 405C60 and 44ED80, respectively. The surrounding
+integer-vector/scalar tween layout explains their four three-word
+copies and two lazy timer resets. Use the existing physical tween
+views and ordinary assignments / StageTimerView::SetFrame(-1). In
+particular, the +0Ch copy describes the tween's target, not an
+assertion that it is the same nominal motion member as 419AE0.
+
+The separate AnimationTweenCopies.cpp context reproduces all six
+public primary-TU PDB contributions (175 bytes total), including
+the two DIR32 scale-pointer fields at +31 targeting 4A7948. All six
+pass full cold strict replay in one context. There are no artificial
+bytes or padding. Original nominal template/class/TU and authorship
+remain indeterminate; no incoming entry references have been
+established. Evidence: `.analysis/gpt-web-origin3-20261213/
+complete-body-duplicates.json`, `tween-copies-cold.log` and the
+six strict reports.

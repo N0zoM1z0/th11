@@ -26833,3 +26833,91 @@ linkages = [
   { offset = 13, type = "REL32", symbol = "??1AsciiManagerObject@@QAE@XZ", target = 0x00401210 },
   { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.copy-animation-tween-control1]
+artifact_kind = "linked-pe"
+source = "src/AnimationTweenCopies.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-copies-context.cpp"]
+output_dir = "build/match-linked/AnimationTweenCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenCopiesProbe@20"
+functions = ["CopyAnimationTweenControl1"]
+symbol = "?CopyAnimationTweenControl1@@YGXPAUAnimationIntVectorTween@@PBUAnimationIntVector@@@Z"
+target_address = 0x0044F180
+size = 18
+linkages = []
+
+[units.copy-animation-tween-control2]
+artifact_kind = "linked-pe"
+source = "src/AnimationTweenCopies.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-copies-context.cpp"]
+output_dir = "build/match-linked/AnimationTweenCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenCopiesProbe@20"
+functions = ["CopyAnimationTweenControl2"]
+symbol = "?CopyAnimationTweenControl2@@YGXPAUAnimationIntVectorTween@@PBUAnimationIntVector@@@Z"
+target_address = 0x0044F1A0
+size = 18
+linkages = []
+
+[units.copy-animation-tween-vector]
+artifact_kind = "linked-pe"
+source = "src/AnimationTweenCopies.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-copies-context.cpp"]
+output_dir = "build/match-linked/AnimationTweenCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenCopiesProbe@20"
+functions = ["CopyAnimationTweenVector"]
+symbol = "?CopyAnimationTweenVector@@YGXPAUAnimationIntVector@@PBU1@@Z"
+target_address = 0x0044F1F0
+size = 17
+linkages = []
+
+[units.copy-animation-tween-target]
+artifact_kind = "linked-pe"
+source = "src/AnimationTweenCopies.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-copies-context.cpp"]
+output_dir = "build/match-linked/AnimationTweenCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenCopiesProbe@20"
+functions = ["CopyAnimationTweenTarget"]
+symbol = "?CopyAnimationTweenTarget@@YGXPAUAnimationIntVectorTween@@PBUAnimationIntVector@@@Z"
+target_address = 0x0044F210
+size = 18
+linkages = []
+
+[units.reset-animation-int-vector-tween-time-copy]
+artifact_kind = "linked-pe"
+source = "src/AnimationTweenCopies.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-copies-context.cpp"]
+output_dir = "build/match-linked/AnimationTweenCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenCopiesProbe@20"
+functions = ["ResetAnimationIntVectorTweenTimeCopy"]
+symbol = "?ResetAnimationIntVectorTweenTimeCopy@@YGXPAUAnimationIntVectorTween@@@Z"
+target_address = 0x0044F230
+size = 52
+linkages = [
+  { offset = 31, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]
+
+[units.reset-animation-scalar-tween-time-copy]
+artifact_kind = "linked-pe"
+source = "src/AnimationTweenCopies.cpp"
+inputs = []
+support_sources = ["probes/animation-tween-copies-context.cpp"]
+output_dir = "build/match-linked/AnimationTweenCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenCopiesProbe@20"
+functions = ["ResetAnimationScalarTweenTimeCopy"]
+symbol = "?ResetAnimationScalarTweenTimeCopy@@YGXPAUAnimationScalarTweenTimeView@@@Z"
+target_address = 0x0044F3C0
+size = 52
+linkages = [
+  { offset = 31, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]
