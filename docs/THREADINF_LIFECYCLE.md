@@ -76,3 +76,28 @@ ambiguity. The duplicate nominal source was **not** added alongside the
 already maintained `ThreadInfView`. The small experimental files are retained
 under ignored `.analysis/handoff-threadinf-deletingview-20261113/` for local
 reference, and the canonical deleting owner remains **nonexact**.
+
+## D3DThreadInf derived deleting destructor (2026-12-13)
+
+The native RTTI complete-object locator at 0x49E7AC points to the type
+descriptor at 0x4A7E20, named `D3DThreadInf`, with a two-entry hierarchy
+including `ThreadInf` at zero base offset. The derived vtable at 0x496650
+contains 0x4430C0; the base vtable at 0x4978D0 is the one stored during
+destruction. Global construction at 0x443080 initializes the four base
+members and publishes the derived vtable at 0x4A5770. The existing
+FrameTickWorkerView begins at global +0x20 and extends to +0x50.
+
+The complete 36-byte deleting destructor is reconstructed with real C++
+inheritance in D3DThreadInfLifecycle.hpp/.cpp. The implicit derived virtual
+destructor invokes the existing base destructor; VC9 emits the native
+base-vtable store, real StopRuntimeThread call and conditional operator
+delete. No hand-written vtable or destructor instructions are used.
+
+The pinned cold /GL context proves the full primary-TU PDB contribution,
+with three independently reviewed fields (+5 base vtable, +10 worker stop,
++23 operator delete) and zero byte differences. The same-start vector
+deleting compiler alias shares that one contribution; the existing strict
+Oracle checks the unique requested public, full extent and lack of
+interior public entries. Original source-file provenance remains unknown.
+Evidence: `.analysis/gpt-web-20261213c/threadinf-copy-review.txt`
+and `.analysis/gpt-web-20261213c/d3dthread-strict.json`.
