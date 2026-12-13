@@ -1439,7 +1439,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00443200,unknown,RuntimeThread,indeterminate,unknown,d3d-thread-entry-review-20261213
 0x00443220,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00443230,library,MsvcCPPRT,exclude,high,vc9-standard-header-origin-20261213
-0x00443250,library,MsvcCPPRT,exclude,medium,vc9-standard-header-origin-20261213
+0x00443250,library,MsvcCPPRT,exclude,high,vc9-metadata-entry-origin-20261213
 0x00443260,compiler_generated,MsvcCPPRT,exclude,high,vc9-eh-physical-review-20261213
 0x00443290,unknown,MsvcCPPRT,indeterminate,unknown,vc9-string-header-instantiations-20261204
 0x004432A0,unknown,MsvcCPPRT,indeterminate,unknown,vc9-string-abi-20261204
@@ -2420,7 +2420,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00467674,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046767F,library,MsvcCRT,exclude,high,vc9-archive-gap-review-20261213
 0x0046772E,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
-0x00467733,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
+0x00467733,library,MsvcCRT,exclude,high,vc9-metadata-entry-origin-20261213
 0x00467736,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00467776,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046789F,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2826,7 +2826,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00477B96,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00477BBC,library,MsvcCRT,exclude,high,vc9-archive-gap-review-20261213
 0x00477BE2,library,MsvcCRT,exclude,high,vc9-archive-gap-review-20261213
-0x00477C08,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
+0x00477C08,library,MsvcCRT,exclude,high,vc9-metadata-entry-origin-20261213
 0x00477C0B,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00477D0B,library,MsvcCRT,exclude,high,residual-code-review-20261213
 0x00477D14,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -3126,13 +3126,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048485A,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00484879,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0048489A,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x004848B7,unknown,MsvcCPPRT,indeterminate,unknown,residual-code-review-20261213
+0x004848B7,library,MsvcCPPRT,exclude,high,vc9-metadata-entry-origin-20261213
 0x004848C2,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004848E9,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x00484906,unknown,MsvcCPPRT,indeterminate,unknown,residual-code-review-20261213
+0x00484906,library,MsvcCPPRT,exclude,high,vc9-metadata-entry-origin-20261213
 0x00484911,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00484938,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x00484955,unknown,MsvcCPPRT,indeterminate,unknown,residual-code-review-20261213
+0x00484955,library,MsvcCPPRT,exclude,high,vc9-metadata-entry-origin-20261213
 0x00484960,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00484987,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004849BF,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -3245,7 +3245,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00485245,library,MsvcCRT,exclude,high,vc9-archive-gap-review-20261213
 0x00485254,library,MsvcCRT,exclude,high,vc9-archive-gap-review-20261213
 0x00485263,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x00485281,unknown,MsvcCPPRT,indeterminate,unknown,residual-code-review-20261213
+0x00485281,library,MsvcCPPRT,exclude,high,vc9-metadata-entry-origin-20261213
 0x0048528C,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004852B3,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00485312,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14

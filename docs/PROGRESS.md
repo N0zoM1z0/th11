@@ -12,8 +12,8 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Origin review pending | 0 |
 | Confirmed authored functions | 537 |
 | Confirmed authored code bytes | 273,214 |
-| Classified exclusions | 1,502 |
-| Reviewed, origin indeterminate | 1,522 |
+| Classified exclusions | 1,508 |
+| Reviewed, origin indeterminate | 1,516 |
 | Source-present mappings | 1,458 |
 | Source-present with authored origin | 537 |
 | Source-present origin review pending | 0 |

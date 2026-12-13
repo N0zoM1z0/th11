@@ -520,3 +520,21 @@ Shared lifecycle implementations retain medium confidence where appropriate;
 generic list, timer and thread helpers remain open. See
 `.analysis/gpt-web-origin6-20261213/game-lifetime-origin.tsv` and
 `lifetime-refs.txt`.
+
+## Indirect metadata entry evidence
+
+An independent aligned data-pointer scan of medium-confidence owners
+found seven corroborated entry references not represented as ordinary
+Ghidra calls. Five VC9 ThrowInfo unwind-function fields refer to complete
+exception destructors: bad_alloc, length_error, out_of_range,
+invalid_argument and bad_exception. The actual throw-site operands,
+CatchableType TypeDescriptors, installed vtables and base-destructor
+tail calls agree. The two short locale initializers at 467733/477C08
+are actual LC_ALL/LC_COLLATE callbacks in the twelve-byte category
+table indexed by the CRT call at 467F1E. These metadata-backed boundaries
+are now high confidence; six previously indeterminate origins resolve
+to standard-library implementations. The candidate pointer at 4A05A0
+to 430000 is part of imported-name string storage, not a function pointer,
+and supplies no new boundary evidence. Private evidence:
+`.analysis/gpt-web-origin6-20261213/medium-metadata-refs.txt` and
+`review-metadata-entries.py`.
