@@ -206,3 +206,16 @@ confirm the extent; all 50 cross-slice references stay within the owner and
 all table cells target instruction starts. Evidence:
 `archive-gap-repeated-review.txt`, `archive-gap-repeated.json` and
 `memcmp-review-spans.json`.
+
+## Shared x87 archive entry ranges
+
+Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
+original archive symbols, existing reviewed owners or the matched archive
+section ends. This includes the FDIV fallback and its indexed selector:
+all 64 cells at 4A7FEE point to decoded case starts. Many x87 return-path
+symbols intentionally share tails or fall through; they are documented as
+physical entry prefixes, not independent authored routines. The conditional
+entry into 487600 and the two atan2 descriptor cells pointing to 489288 are
+explicitly reviewed interior entries. Trailing alignment is left outside
+these entries. Evidence: `math-gap-selected.json`, `math-gap-span-review.txt`
+and the pinned archive placements.
