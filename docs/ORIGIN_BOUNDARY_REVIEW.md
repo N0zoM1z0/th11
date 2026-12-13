@@ -379,3 +379,27 @@ wrappers were authored by the game developer. Generic renderer/D3D
 operations remain indeterminate. Seventeen individual decisions and
 native entry evidence: `.analysis/gpt-web-origin3-20261213/
 anm-pbg-origin.tsv`, `anm-pbg-refs.txt` and `anm-pbg-summary.txt`.
+
+## Standard header implementation versus instantiation origin
+
+Nineteen standard-library entries now have individual library-source
+identity evidence from the pinned VC9 headers, native string member
+calls, standard exception RTTI or the string growth/EH layout.
+Eleven already have exact proofs from actual std::string/char_traits
+header instances: ten selected units cold-replayed successfully, and
+the conventional c-string assignment's current receipt/full comparison
+also passed. A header instantiation's original TU or archive location
+remains unknown; this does not turn the vendor implementation into
+authored game code. The two generic, unreferenced byte assignment and
+length leaves remain indeterminate.
+
+The actual throw strings distinguish 484987 (_Xlen, "string too long")
+and 4849E6 (_Xran, "invalid string position") from 484A1E (_Xinvarg).
+Correct the old ambiguous masked-archive labels, without changing their
+boundaries or any canonical fields. Tracking permits library exclusion
+alongside exact proof only for the existing canonical VC9 character
+and string template families with matching standard decorated symbols.
+The full source/extent/relocation/match checks remain in effect.
+Positive ledger validation and three negative controls passed.
+Evidence: `.analysis/gpt-web-origin3-20261213/stl-origin.tsv`,
+`stl-refs.txt`, `stl-cold-1.log` and `stl-cold-2.log`.

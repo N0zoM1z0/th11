@@ -108,6 +108,19 @@ def validate() -> dict[str, int]:
         if configured_units.get(row["unit"], {}).get("artifact_kind") == "linked-pe"
         and configured_units.get(row["unit"], {}).get("symbol", "").startswith(("??_G", "??_E"))
     }
+    # Actual pinned VC9 standard-header template instances can be exact
+    # without being authored game code. Restrict the exception to the
+    # existing character/string member proof families and vendor symbols.
+    standard_header_exact_addresses = {
+        int(row["address"], 0)
+        for row in matches
+        if row["unit"].startswith(("vc9-char-traits-", "vc9-basic-string-"))
+        and configured_units.get(row["unit"], {}).get("artifact_kind") in ("coff", "linked-pe")
+        and (
+            "?$char_traits@D@std@@" in configured_units[row["unit"]].get("symbol", "")
+            or "?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@" in configured_units[row["unit"]].get("symbol", "")
+        )
+    }
     starts: list[int] = []
     text_start, text_end = int(pe["text_start"], 0), int(pe["text_end"], 0)
     for row in functions:
@@ -166,7 +179,14 @@ def validate() -> dict[str, int]:
             and row["origin"] == "compiler_generated"
             and row["disposition"] == "exclude"
         )
-        if not (archive_exact or deleting_exact) and (row["disposition"] == "exclude") != (function["status"] == "excluded"):
+        standard_header_exact = (
+            address in standard_header_exact_addresses
+            and function["status"] == "exact"
+            and function["module"] == "MsvcCPPRT"
+            and row["origin"] == "library"
+            and row["disposition"] == "exclude"
+        )
+        if not (archive_exact or deleting_exact or standard_header_exact) and (row["disposition"] == "exclude") != (function["status"] == "excluded"):
             raise ValueError(f"exclusion state differs from function inventory at {row['address']}")
         if row["disposition"] == "indeterminate":
             if (row["origin"] != "unknown" or row["confidence"] != "unknown"
