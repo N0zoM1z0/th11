@@ -1415,3 +1415,7 @@ LoadBulletAnimationResource,0x00408590,function
 ReleaseBulletAnimationResource,0x004085C0,function
 LoadHudAnimationResource,0x0041A670,function
 ReleaseHudAnimationResource,0x0041A6A0,function
+FillTextBackground4444,0x00443780,function
+LookupTextPixelFormat,0x004437D0,function
+AccumulateTextPixel32,0x00443810,function
+AccumulateTextPixel16,0x00443830,function

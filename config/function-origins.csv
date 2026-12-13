@@ -1006,6 +1006,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00443550,unknown,TextSurface,indeterminate,unknown,text-surface-lifetime-20261204
 0x00443560,unknown,TextSurface,indeterminate,unknown,text-resources-checksum-origin-20261023
 0x004435F0,unknown,TextSurface,indeterminate,unknown,text-resources-checksum-origin-20261023
+0x00443780,unknown,TextProcessing,indeterminate,unknown,text-pixel-operations-20261213
+0x004437D0,unknown,TextProcessing,indeterminate,unknown,text-pixel-operations-20261213
+0x00443810,unknown,TextProcessing,indeterminate,unknown,text-pixel-operations-20261213
+0x00443830,unknown,TextProcessing,indeterminate,unknown,text-pixel-operations-20261213
 0x00443860,unknown,TextProcessing,indeterminate,unknown,text-drawing-composite-origin-20261024
 0x00443BD0,unknown,TextProcessing,indeterminate,unknown,text-drawing-composite-origin-20261024
 0x00443C80,unknown,TextResources,indeterminate,unknown,text-surface-alpha-20261213

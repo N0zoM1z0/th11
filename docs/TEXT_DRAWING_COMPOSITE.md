@@ -118,3 +118,18 @@ Do not force volatility, artificial padding or altered return/ABI declarations
 to fit the Oracle. The sibling text path at `0x00444610` (631 bytes) and the
 surface text routine at `0x00443E00` (525 bytes) now have maintained source in
 `OUTLINED_TEXT.md`; formatting callers are tracked in `FORMATTED_TEXTURE_TEXT.md`.
+
+### Independent pixel operations (2026-12-13)
+
+The four omitted functions preceding `FillTransparentTextPixels` now
+have maintained C++ in `TextPixelOperations.cpp`. The format lookup at
+`4437D0` (55 bytes) and alpha-bearing RGB444 accumulation at `443830`
+(45 bytes) are exact in the common VC9 /GL context, including the three
+format-table references. The other two are full source frontiers: the
+RGB444 background fill at `443780` has 66 bytes but caches the size
+instead of reloading it (two of three address fields); the BGRA neighbor
+accumulator at `443810` has 30 bytes and six differing instruction-order
+bytes. The independent span reviews find CC neighbors and no observed
+incoming or foreign interior references. Evidence:
+`.analysis/gpt-web-20261213x/text-pixel-*-review.txt`, `text-pixels-cold.log`
+and the two strict reports.

@@ -26438,3 +26438,69 @@ linkages = [
   { offset = 21, type = "REL32", symbol = "?DestroyAnimationDocument@@YGXPAUAnimationDocumentView@@@Z", target = 0x004549E0 },
   { offset = 29, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.fill-text-background-4444]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextPixelOperations.cpp"
+inputs = []
+support_sources = ["probes/text-pixel-operations-context.cpp"]
+output_dir = "build/match-linked/TextPixelOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextPixelOperationsProbe@24"
+functions = ["FillTextBackground4444"]
+symbol = "?FillTextBackground4444@@YIXK@Z"
+target_address = 0x00443780
+size = 66
+linkages = [
+  { offset = 23, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x120 },
+  { offset = 42, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x10C },
+  { offset = 59, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x10C },
+]
+
+[units.lookup-text-pixel-format]
+artifact_kind = "linked-pe"
+source = "src/TextPixelOperations.cpp"
+inputs = []
+support_sources = ["probes/text-pixel-operations-context.cpp"]
+output_dir = "build/match-linked/TextPixelOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextPixelOperationsProbe@24"
+functions = ["LookupTextPixelFormat"]
+symbol = "?LookupTextPixelFormat@@YGPBUTextPixelFormat@@W4_D3DFORMAT@@@Z"
+target_address = 0x004437D0
+size = 55
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_TextPixelFormats@@3QBUTextPixelFormat@@B", target = 0x004A3770 },
+  { offset = 27, type = "DIR32", symbol = "?g_TextPixelFormats@@3QBUTextPixelFormat@@B", target = 0x004A3770 },
+  { offset = 50, type = "DIR32", symbol = "?g_TextPixelFormats@@3QBUTextPixelFormat@@B", target = 0x004A3770 },
+]
+
+[units.accumulate-text-pixel32]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TextPixelOperations.cpp"
+inputs = []
+support_sources = ["probes/text-pixel-operations-context.cpp"]
+output_dir = "build/match-linked/TextPixelOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextPixelOperationsProbe@24"
+functions = ["AccumulateTextPixel32"]
+symbol = "?AccumulateTextPixel32@@YGXPAUTextColorSum@@PBEPAI@Z"
+target_address = 0x00443810
+size = 30
+linkages = []
+
+[units.accumulate-text-pixel16]
+artifact_kind = "linked-pe"
+source = "src/TextPixelOperations.cpp"
+inputs = []
+support_sources = ["probes/text-pixel-operations-context.cpp"]
+output_dir = "build/match-linked/TextPixelOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextPixelOperationsProbe@24"
+functions = ["AccumulateTextPixel16"]
+symbol = "?AccumulateTextPixel16@@YGXPAUTextColorSum@@PBGPAI@Z"
+target_address = 0x00443830
+size = 45
+linkages = []
