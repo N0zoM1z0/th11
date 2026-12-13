@@ -609,3 +609,21 @@ unreferenced factories, generic stack accessors and the unreferenced
 pop copy are not promoted merely because of adjacency. Evidence:
 `.analysis/gpt-web-origin7-20261213/anm-vm-origin.tsv` and
 `anm-vm-origin-refs.txt`.
+
+## Repeated CRT bodies resolved by original data and callee identities
+
+The repeated getters/setters at 468571, 468D36, 46AAB9, 4764FD,
+47650C, 461E00 and 476B8E now have an independent data-symbol anchor:
+the actual DIR32 operands agree with relocated references to flsindex,
+fastflag, maxwait, app_type, crtheap and pwctype in other pinned,
+placed archive sections. The program-path setter at 46DFE0 resolves
+to the CRT family but retains narrow/wide ambiguity. The four narrow
+_Traits_helper wrappers at 48479E..484816 resolve through their actual
+copy/move callees and the VC9 iosfwd overload chain. The complete
+_LocaleUpdate destructor has 146 identical vendor symbol candidates,
+and three exception cleanup bodies have actual standard RTTI vptrs
+and the base exception-destructor destination. These are implementation
+origin findings; the precise original emission locations remain open.
+No unsupported zero-return hooks or generic getters were promoted.
+Evidence: `.analysis/gpt-web-origin7-20261213/resolve-crt-data-origins.py`
+and `crt-remaining-refs.txt`.

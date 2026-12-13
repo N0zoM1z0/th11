@@ -2201,7 +2201,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00460560,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00460590,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004606B4,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x0046073B,unknown,MsvcCRT,indeterminate,unknown,vc9-repeated-gap-review-20261213
+0x0046073B,library,MsvcCRT,exclude,medium,vc9-data-symbol-header-origin-20261213
 0x00460749,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
 0x0046074C,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004607F7,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2241,13 +2241,13 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046139C,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004613A9,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004613C7,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x004613E4,unknown,MsvcCPPRT,indeterminate,unknown,residual-code-review-20261213
+0x004613E4,library,MsvcCPPRT,exclude,medium,vc9-data-symbol-header-origin-20261213
 0x004613EF,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046140D,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x0046142A,unknown,MsvcCPPRT,indeterminate,unknown,residual-code-review-20261213
+0x0046142A,library,MsvcCPPRT,exclude,medium,vc9-data-symbol-header-origin-20261213
 0x00461435,library,MsvcCPPRT,exclude,high,vc9-repeated-section-origin-20261213
 0x00461452,library,MsvcCPPRT,exclude,high,vc9-repeated-section-origin-20261213
-0x0046146F,unknown,MsvcCPPRT,indeterminate,unknown,residual-code-review-20261213
+0x0046146F,library,MsvcCPPRT,exclude,medium,vc9-data-symbol-header-origin-20261213
 0x0046147A,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046149B,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004614C2,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2280,7 +2280,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461D58,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
 0x00461D5C,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00461D8C,library,MsvcCRT,exclude,high,vc9-archive-gap-review-20261213
-0x00461E00,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
+0x00461E00,library,MsvcCRT,exclude,high,vc9-data-symbol-header-origin-20261213
 0x00461E06,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00461E51,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00461EA8,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2437,7 +2437,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004684DC,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046854E,library,MsvcCRT,exclude,high,residual-code-review-20261213
 0x00468557,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x00468571,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
+0x00468571,library,MsvcCRT,exclude,high,vc9-data-symbol-header-origin-20261213
 0x00468577,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004685AB,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004685C8,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2462,7 +2462,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00468CA3,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00468CD5,library,MsvcCRT,exclude,medium,vc9-fp-hook-table-origin-20261213
 0x00468CD6,library,MsvcCRT,exclude,high,vc9-repeated-section-origin-20261213
-0x00468D36,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
+0x00468D36,library,MsvcCRT,exclude,high,vc9-data-symbol-header-origin-20261213
 0x00468D4B,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00468D6E,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00468D92,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2501,7 +2501,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046AA35,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046AA6C,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046AA93,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x0046AAB9,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
+0x0046AAB9,library,MsvcCRT,exclude,high,vc9-data-symbol-header-origin-20261213
 0x0046AACE,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046AB13,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046AB5F,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2545,7 +2545,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0046DE95,library,MsvcCRT,exclude,high,residual-code-review-20261213
 0x0046DEA3,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046DF02,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x0046DFE0,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
+0x0046DFE0,library,MsvcCRT,exclude,medium,vc9-data-symbol-header-origin-20261213
 0x0046DFEF,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046E189,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0046E244,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2799,8 +2799,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00476389,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004763FD,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x004764B2,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x004764FD,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
-0x0047650C,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
+0x004764FD,library,MsvcCRT,exclude,high,vc9-data-symbol-header-origin-20261213
+0x0047650C,library,MsvcCRT,exclude,high,vc9-data-symbol-header-origin-20261213
 0x00476520,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00476554,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0047656A,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -2809,7 +2809,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047694D,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00476992,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00476B4C,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x00476B8E,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
+0x00476B8E,library,MsvcCRT,exclude,high,vc9-data-symbol-header-origin-20261213
 0x00476B94,library,MsvcCRT,exclude,high,vc9-archive-gap-review-20261213
 0x00476BBD,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00476FD8,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
@@ -3116,11 +3116,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048473D,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00484754,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00484793,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x0048479E,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
-0x004847B9,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
+0x0048479E,library,MsvcCPPRT,exclude,high,vc9-data-symbol-header-origin-20261213
+0x004847B9,library,MsvcCPPRT,exclude,high,vc9-data-symbol-header-origin-20261213
 0x004847D4,unknown,MsvcCRT,indeterminate,unknown,residual-code-review-20261213
-0x004847D9,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
-0x004847F8,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
+0x004847D9,library,MsvcCPPRT,exclude,high,vc9-data-symbol-header-origin-20261213
+0x004847F8,library,MsvcCPPRT,exclude,high,vc9-data-symbol-header-origin-20261213
 0x00484817,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0048484C,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x0048485A,library,MsvcCPPRT,exclude,high,vc9-crt-archive-scan-2026-11-14
