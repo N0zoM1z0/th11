@@ -124,3 +124,30 @@ their evidence is `.analysis/runtime-sound-preloads-review-20261130.txt`,
 the cancellation span in `.analysis/runtime-sound-workers-review-20261130.txt`,
 and `.analysis/runtime-sound-preloads-extents-20261130.txt`. Their cold family
 replay is `.analysis/runtime-sound-preloads-cold-20261130.log`.
+
+## 2026-12-13: native WAV buffer extent and cleanup paths
+
+Read the RIFF size through a byte cursor at file+4, then advance that
+cursor by four to the WAVE tag. After the tag check, advance to the
+chunk stream and capture its unsigned span as RIFF size minus twelve.
+The earlier direct file+4/file+8 expressions gave a different lifetime
+for the allocated input; the compiler kept it in EBP and merged most
+error cleanups. The cursor form recovers EBX self, ESI index/cursor,
+the saved input pointer, EBP span and EDI chunk-size address, including
+the independently emitted format/data error cleanup paths.
+
+The cold complete LoadRuntimeSoundBuffer contribution is now 822 bytes
+(native 822, previously 678). All 38 address fields replay in place,
+including 23 direct calls and six GS exit checks. The complete strict
+comparison has twelve differing bytes at +293..298 and +408..413:
+the size register load and output-size address LEA appear in reversed
+order for both FindRuntimeWaveChunk calls. The selected separate span
+expression also recovers ADD EBP,-12 rather than SUB EBP,12. It aligns
+273 of 275 native operand-sensitive instruction keys. Separate output
+sizes, pointer locals and an inline forwarding helper did not close
+the scheduling gap. No new exact credit for this owner.
+
+All six affected existing exact units cold-replay in the one sound
+loading context. Evidence:
+`.analysis/gpt-web-20261213h/wav-final-strict.json`,
+`wav-selected-diff.log` and `wav-affected-cold.log`.

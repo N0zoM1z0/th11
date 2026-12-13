@@ -149,8 +149,9 @@ int __stdcall LoadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, con
         free(file);
         return -1;
     }
-    unsigned int bytes = *reinterpret_cast<unsigned int *>(file + 4);
-    unsigned char *chunks = file + 8;
+    unsigned char *chunks = file + 4;
+    unsigned int bytes = *reinterpret_cast<unsigned int *>(chunks);
+    chunks += 4;
     if (strncmp(reinterpret_cast<const char *>(chunks), "WAVE", 4))
     {
         AppendLog(&g_RuntimeLog.buffer, g_RuntimeSoundWaveError, filename);
@@ -158,9 +159,9 @@ int __stdcall LoadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, con
         return -1;
     }
     chunks += 4;
-    bytes -= 12;
+    const unsigned int chunkSpan = bytes - 12;
     unsigned int chunkBytes;
-    unsigned char *formatData = FindRuntimeWaveChunk(chunks, bytes, "fmt ", &chunkBytes);
+    unsigned char *formatData = FindRuntimeWaveChunk(chunks, chunkSpan, "fmt ", &chunkBytes);
     if (!formatData)
     {
         AppendLog(&g_RuntimeLog.buffer, g_RuntimeSoundWaveError, filename);
@@ -168,7 +169,7 @@ int __stdcall LoadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, con
         return -1;
     }
     SoundWaveFormatView format = *reinterpret_cast<SoundWaveFormatView *>(formatData);
-    unsigned char *data = FindRuntimeWaveChunk(chunks, bytes, "data", &chunkBytes);
+    unsigned char *data = FindRuntimeWaveChunk(chunks, chunkSpan, "data", &chunkBytes);
     if (!data)
     {
         AppendLog(&g_RuntimeLog.buffer, g_RuntimeSoundWaveError, filename);
