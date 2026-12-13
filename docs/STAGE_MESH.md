@@ -159,3 +159,20 @@ counter rewrites were tested and regressed to306–335 bytes with22–55 aligned
 keys; those experiments were discarded. The default natural C++ loop remains
 the best candidate. Rebuild the bounded leaf frontier with
 `scripts/repo-python scripts/build-match-unit.py --unit reset-stage-mesh`.
+
+## Standalone mesh vertex refresh and row flags (2026-12-13)
+
+The omitted 124-byte owner at 0x40E810..0x40E88B copies each current
+position into its render vertex, computes U=X/640 and V=Y/480 and
+clamps negative UV values to zero. It does not change color or RHW.
+The 53-byte owner at 0x40E910..0x40E944 replaces bits 4..6 of
+each row VM's flags with the three input bits, visiting rows-1 VMs.
+Both use the existing StageMeshView. The dynamic shared caller naturally
+recovers the private EDI and EDX/EAX interfaces respectively.
+The complete VC9 /GL contributions pass strict replay, including the
+refresh owner's two independently reviewed double-constant fields.
+Both explicit Ghidra spans have separate RET/CC boundaries and no
+observed entry or foreign interior references. Original nominal class
+and TU attribution remain unknown. Evidence:
+`.analysis/gpt-web-20261213k/mesh-{project,flags}-review.txt` and
+the two strict reports in that directory.

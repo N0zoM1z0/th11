@@ -25593,3 +25593,34 @@ size = 64
 linkages = [
   { offset = 54, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.refresh-stage-mesh-vertices]
+artifact_kind = "linked-pe"
+source = "src/StageMeshRefresh.cpp"
+inputs = []
+support_sources = ["probes/stage-mesh-refresh-context.cpp"]
+output_dir = "build/match-linked/StageMeshRefresh"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageMeshRefreshProbe@8"
+functions = ["RefreshStageMeshVertices"]
+symbol = "?RefreshStageMeshVertices@@YGXPAUStageMeshView@@@Z"
+target_address = 0x0040E810
+size = 124
+linkages = [
+  { offset = 21, type = "DIR32", symbol = "__real@4084000000000000", target = 0x00497E90 },
+  { offset = 28, type = "DIR32", symbol = "__real@407e000000000000", target = 0x00497E88 },
+]
+
+[units.set-stage-mesh-row-flags]
+artifact_kind = "linked-pe"
+source = "src/StageMeshRefresh.cpp"
+inputs = []
+support_sources = ["probes/stage-mesh-refresh-context.cpp"]
+output_dir = "build/match-linked/StageMeshRefresh"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageMeshRefreshProbe@8"
+functions = ["SetStageMeshRowFlags"]
+symbol = "?SetStageMeshRowFlags@@YGXPAUStageMeshView@@I@Z"
+target_address = 0x0040E910
+size = 53
+linkages = []
