@@ -67,16 +67,17 @@ __forceinline void ChangeAppearance(BulletUpdateRecordView *self, const Secondar
 }
 }
 
-void __stdcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
+void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
 {
     while (Index(self) < 18)
     {
-        SecondaryHostPattern *command = &Commands(self)[Index(self)];
-        unsigned int opcode = command->value4;
+        const int index = Index(self);
+        const unsigned int &opcode = reinterpret_cast<const unsigned int &>(Commands(self)[index].value4);
+        SecondaryHostPattern *command = &Commands(self)[index];
         if (!opcode || (!command->value5 && self->patternFlags)) return;
         if (opcode == 0x80000000u)
         {
-            IncrementIndex(self);
+            Index(self) = index + 1;
             continue;
         }
         switch (opcode)
@@ -153,15 +154,15 @@ void __stdcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             SecondaryHostRecord record;
             memset(&record, 0, sizeof(record));
             record.speed = command->real0;
-            record.position = self->position;
             record.speed2 = command->real1;
+            record.position = self->position;
             unsigned int packed = command->value2;
             record.kind = static_cast<short>((packed >> 24) & 0x7f);
             *reinterpret_cast<unsigned int *>(&record.unknown20c) = packed & 0xff;
-            record.subtype = static_cast<signed char>(packed >> 8);
+            record.subtype = reinterpret_cast<const signed char *>(&command->value2)[1];
             record.count0 = static_cast<short>(command->value3);
-            IncrementIndex(self);
-            record.type = static_cast<unsigned char>(packed >> 16);
+            Index(self) = index + 1;
+            record.type = reinterpret_cast<const unsigned char *>(&command->value2)[2];
             SecondaryHostPattern *next = command + 1;
             record.count1 = static_cast<short>(next->value2);
             record.angle = next->real0;
@@ -211,8 +212,8 @@ void __stdcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             StageVectorTween *tween = reinterpret_cast<StageVectorTween *>(self->unknown8bc + 4);
             tween->initial = self->position;
             tween->target = Pattern(self, 9).vector;
-            tween->control1 = g_AnimationExecutionZero;
-            tween->control2 = g_AnimationExecutionZero;
+            memcpy(&tween->control1, &g_AnimationExecutionZero, sizeof(CameraVector));
+            memcpy(&tween->control2, &g_AnimationExecutionZero, sizeof(CameraVector));
             tween->duration = command->value2;
             tween->mode = command->value3 & 0xff;
             ResetAnimationVectorTweenTime(tween);

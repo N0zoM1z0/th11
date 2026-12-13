@@ -1066,3 +1066,24 @@ ordinary source signature for now rather than changing the established
 caller graph without replay. Neither owner is exact.
 Evidence: `.analysis/gpt-web-20261213x/bullet-{base,reload-selected,index-and-reload}-diag.log`
 and `bullet-reload-affected-cold.log`.
+
+### Native command interpreter entry and child record fields
+
+The ordinary fastcall caller restores ECX at entry, the four register
+saves, EBP as the record pointer and the native aligned 0x220 frame.
+Capture the command index before dispatch, preserve the opcode lvalue,
+and use the actual low-byte views of the packed child record arguments.
+The child branch uses the captured index before the recursive emission;
+its later increment still reads current storage. Explicit vector copies
+of both zero-valued tween control points retain the original six global
+component reads. All 71 native address fields, including the three
+five-entry jump tables, are declared in the canonical frontier.
+The complete candidate is 2736/2796 bytes with 598/598 instruction
+counts, 547/598 operand-sensitive aligned keys and 71 fields (27 calls).
+The remaining 60-byte extent gap is not exact. The earlier committed
+stdcall candidate had 2716 bytes and 323 aligned keys. All 29 affected
+exact units passed scoped cold builds in 15 contexts; on resume their
+current source/tool/producer receipts and full comparisons were checked
+again, with 29/29 passing. Evidence: `.analysis/gpt-web-20261213y/`
+`bullet-abi-selected-diag.log`, `bullet-native-fields.log`,
+`bullet-abi-*-cold.log`, and `bullet-abi-receipt-check.log`.

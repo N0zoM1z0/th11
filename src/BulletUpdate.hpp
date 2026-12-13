@@ -41,7 +41,7 @@ int __stdcall UpdateBulletRecord(BulletUpdateRecordView *self);
 
 // Separate native pattern owners. Their implementations are reconstructed
 // independently; these declarations do not claim their original class ABI.
-void __stdcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self);
+void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self);
 int __stdcall UpdateBulletInitialSpeed(BulletUpdateRecordView *self);
 int __stdcall UpdateBulletAcceleration(BulletUpdateRecordView *self);
 int __stdcall UpdateBulletAngularAcceleration(BulletUpdateRecordView *self);
