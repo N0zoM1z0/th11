@@ -627,3 +627,18 @@ origin findings; the precise original emission locations remain open.
 No unsupported zero-return hooks or generic getters were promoted.
 Evidence: `.analysis/gpt-web-origin7-20261213/resolve-crt-data-origins.py`
 and `crt-remaining-refs.txt`.
+
+The remaining game-area equal-size archive scan found 38 candidate
+addresses, mostly unresolved generic leaf patterns. Only the three
+14-byte buffer-pointer copies at 444A80/444C00/444E80 have a consistent
+standard implementation identity across all 60 candidates per entry:
+the narrow basic_string _Myptr/c_str family, also present in the pinned
+xstring header and adjoining confirmed string owners. Their nominal
+member and emission location remain ambiguous. The actual D3DThreadInf
+and ThreadInf vtables and RTTI identify 4430C0/4593E0 as scalar deleting
+destructors; both ordinary C++ generated-symbol exact proofs were
+rechecked, one by a new scoped cold replay. They are compiler exclusions
+without removing their exact proofs. The existing validator rule already
+supports these generated symbols. Evidence:
+`.analysis/gpt-web-origin7-20261213/remaining-header-scan.json`
+and `thread-and-string-refs.txt`.
