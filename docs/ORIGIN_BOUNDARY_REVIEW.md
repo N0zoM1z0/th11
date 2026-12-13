@@ -238,3 +238,24 @@ at 45FD26 and destroys the static bad_alloc object. See
 `.analysis/gpt-web-close-20261213/residual-span-review.txt`,
 `residual-split.json`, `residual-archive-candidates.json`,
 `alignment-intervals.json` and `record-residual.py`.
+
+## RTTI and nested SEH identity corrections
+
+Masked archive templates cannot determine the vtable symbol by the
+unrelocated bytes alone. The actual installed vptrs, original Complete
+Object Locators and TypeDescriptor strings correct 23 library member
+labels, including bad_cast, bad_typeid, __non_rtti_object, logic_error,
+invalid_argument, length_error, out_of_range, bad_exception and type_info.
+For deleting destructors use the original vtable entry itself: the
+__non_rtti_object deleting destructor installs its base bad_typeid vptr.
+The original library exclusions remain intact.
+
+All nine overlapping physical intervals (97 bytes) are SEH cleanup
+ranges contained in eight library envelopes. The original scope-table
+cells establish their entries, including prefixes that were outside the
+auto-analysis child span. Both ledger rows explicitly identify the
+containment and scope reference; keep the parent extent and the separate
+cleanup identity, but compute physical coverage as the union of intervals,
+not the sum. No source mapping or exact owner overlaps these rows.
+Private evidence: `.analysis/gpt-web-close-20261213/overlap-scope-review.txt`
+and `reconcile-rtti-and-overlap.py`.
