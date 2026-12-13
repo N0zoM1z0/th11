@@ -26241,3 +26241,22 @@ size = 37
 relocations = [
   { offset = 28, type = "REL32", symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z", target = 0x00444C30 },
 ]
+
+[units.scene-vm-execution]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneVmExecution.cpp"
+inputs = []
+support_sources = ["src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "src/AnimationVmFactory.cpp", "probes/stage-mesh-context.cpp", "src/StageMesh.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/stage-mesh-context.cpp", "src/AnimationVmFactory.cpp", "probes/animation-execution-isolated-context.cpp"]
+output_dir = "build/match-linked/SceneVmExecution"
+profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/AnimationExecution.cpp" = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+entry = "StageMeshProbe@40"
+functions = ["SceneVmRegistryView::Execute"]
+symbol = "?Execute@SceneVmRegistryView@@QAEHPAUAnimationVmView@@@Z"
+target_address = 0x00405D60
+size = 21
+linkages = [
+  { offset = 11, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
+]

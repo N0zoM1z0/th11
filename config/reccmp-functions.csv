@@ -1406,3 +1406,4 @@ CopyRuntimeTextLine,0x004592E0,function
 UnregisterChainElementLocked,0x00457030,function
 CreateOwnedChainElement,0x00456FD0,function
 std::basic_string<char>::assign(const char *) (thiscall copy),0x00444B80,function
+SceneVmRegistryView::Execute,0x00405D60,function

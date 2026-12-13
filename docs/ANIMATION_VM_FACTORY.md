@@ -51,7 +51,8 @@ renderer `+0xA0`. Unlike `BindAnimationScript` at `0x44ACD0`, it does not call
 `ResetAnimationVm`. Assigning `fileId` before the flags expression recovers the
 native load/store schedule. The invalid path clears all `0x434` bytes.
 
-The member execution boundary at `0x405D60` remains external to this TU. The
+The member execution boundary at `0x405D60` is maintained in
+`src/SceneVmExecution.cpp` (see below). The
 allocator at `0x4569C0` is implemented and exact: it tries the current pool slot
 and at most one next slot, using signed remainder 4096, then falls back to a
 real `StageEmbeddedVm` allocation and reset if both are occupied. It advances
@@ -105,3 +106,23 @@ The separate `allocate-scene-animation-vm` unit owns 177 bytes and five fields
 in `build/match-linked/AnimationRendererDispatch`. The lookup proof belongs to
 its own StageMesh primary context. Current exact claims are recorded in
 `config/matches.csv`; aggregate progress is generated in [PROGRESS](PROGRESS.md).
+
+## 2026-12-13: scene registry interpreter boundary
+
+The binder's call at `44AE3B` passes the VM on the stack and the renderer
+registry in ECX. The complete `405D60..405D74` member (21 bytes, nine
+instructions) forwards to the actual `ExecuteAnimationVm` at `44B4B0`
+and returns its result with RET4. Its receiver is not dereferenced.
+The direct Ghidra review and native PE decode find no foreign interior
+references or owned tables.
+
+The natural C++ definition is a separate TU with the same class definition
+as the existing factory view, avoiding changes to the many accepted factory
+contexts. The scoped linked recipe includes the real binder and interpreter;
+normal-COFF callers preserve their stack-argument interfaces. VC9 emits a
+9-byte frame-pointer tail jump instead of the native aligned frame and call
+return. An all-LTCG caller trial specialized the VM to ECX and emitted eight
+bytes. The 21-byte target remains a frontier; neither alternative receives
+exact credit. Existing accepted factory recipes remain unchanged.
+Evidence: `.analysis/gpt-web-20261213u/leaf-review.txt` and
+`wrapper-{build,normal-caller-build}.log`.
