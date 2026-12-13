@@ -212,19 +212,21 @@ int __stdcall UpdateRuntimeHintManager(HintInf *storage)
     float playerY = static_cast<float>(g_SecondaryActorReferences->position.y + 16.0);
     for (int index = 0; index < 10; ++index)
     {
-        AnimationVmView *vm = HintVm(self->vmIds[index]);
+        unsigned int id = self->vmIds[index];
+        AnimationVmView *vm = id ? reinterpret_cast<AnimationVmView *>(FindBoundVm(id)) : 0;
+        if (!vm) self->vmIds[index] = 0;
         if (vm && vm->alphaTween.duration == 0)
         {
             float dx = fabsf(playerX - self->positions[index].x);
             float dy = fabsf(playerY - self->positions[index].y);
-            if (dx < self->widths[index] * 0.5 && dy < vm->height * vm->scale.y * 0.5)
+            if (dx < self->widths[index] * 0.5 && dy < static_cast<float>(vm->height * vm->scale.y) * 0.5)
                 HintAlpha(vm) = static_cast<unsigned char>(vm->integerVariables[1]) >> 2;
-            else if (dx < self->widths[index] * 0.5 + 32.0 && dy < vm->height * vm->scale.y * 0.5)
+            else if (dx < self->widths[index] * 0.5 + 32.0 && dy < static_cast<float>(vm->height * vm->scale.y) * 0.5)
                 HintAlpha(vm) = static_cast<unsigned char>(vm->integerVariables[1] -
                     (self->widths[index] * 0.5 + 32.0 - dx) * (vm->integerVariables[1] * 3 / 4) * 0.03125);
-            else if (dx < self->widths[index] * 0.5 && dy < vm->height * vm->scale.y * 0.5 + 32.0)
+            else if (dx < self->widths[index] * 0.5 && dy < static_cast<float>(vm->height * vm->scale.y) * 0.5 + 32.0)
                 HintAlpha(vm) = static_cast<unsigned char>(vm->integerVariables[1] -
-                    (vm->height * vm->scale.y * 0.5 + 32.0 - dy) * (vm->integerVariables[1] * 3 / 4) * 0.03125);
+                    (static_cast<float>(vm->height * vm->scale.y) * 0.5 + 32.0 - dy) * (vm->integerVariables[1] * 3 / 4) * 0.03125);
             else
                 HintAlpha(vm) = static_cast<unsigned char>(vm->integerVariables[1]);
         }

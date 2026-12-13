@@ -83,3 +83,18 @@ nonexact. The 654-byte update owner retains its previous comparison,
 and both existing exact callbacks pass cold replay. Evidence:
 .analysis/gpt-web-20261213p/hint-selected-fields.log,
 hint-final-strict.log and hint-affected-cold.log.
+
+## Update lookup and float rounding (2026-12-13)
+
+Round the height/scale product to float before applying the double half-width
+factor, as in the native x87 stores at 0x42199B, 0x4219DF and 0x421A60.
+Read the ID by value, perform the conditional two-list lookup, then clear the
+slot on failure. This recovers the native ECX ID / EDX node payload allocation
+and retains the same 14 address-field roles. The update body is 672/681 bytes
+with 152/202 operand-sensitive instruction keys aligned; the record body stays
+1359/1371 with 315/360 aligned keys and 26 fields. An explicit double fabs
+and aligned local improved the update to 172 keys but regressed the record
+body to 265 keys, so that combination is not retained. Both exact callbacks
+pass the scoped cold replay. Strict comparison of the two frontier bodies
+still rejects their sizes. Evidence: `.analysis/gpt-web-20261213t/`,
+`hint-checkpoint-{cold,update,records}.log`.
