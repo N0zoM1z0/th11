@@ -26227,3 +26227,17 @@ size = 82
 linkages = [
   { offset = 3, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
 ]
+
+[units.vc9-basic-string-assign-c-string-thiscall]
+artifact_kind = "coff"
+source = "probes/vc9-string-cstr-assign-instantiation.cpp"
+inputs = []
+object = "build/match/Vc9StringCstrAssign.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["std::basic_string<char>::assign(const char *) (thiscall copy)"]
+symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z"
+target_address = 0x00444B80
+size = 37
+relocations = [
+  { offset = 28, type = "REL32", symbol = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z", target = 0x00444C30 },
+]

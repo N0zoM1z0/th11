@@ -770,6 +770,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00444A30,std::basic_string<char>::~basic_string,38,exact,100.00,vc9-basic-string-destructor,Cold VC9 RTM /GL full public primary-TU PDB contribution; 1 address fields and all 38 bytes with zero differences.
 0x00444A60,std::basic_string<char>::assign(const char *),30,exact,100.00,vc9-basic-string-assign-c-string,Cold VC9 RTM /GL full public primary-TU PDB contribution; 1 address fields and all 30 bytes with zero differences.
 0x00444AA0,"std::basic_string<char>::assign(const std::string &, size_t, size_t)",218,exact,100.00,vc9-basic-string-assign-substring,Cold VC9 RTM normal COFF; 6 reviewed fields and all 218 bytes with zero differences.
+0x00444B80,std::basic_string<char>::assign(const char *) (thiscall copy),37,exact,100.00,vc9-basic-string-assign-c-string-thiscall,Cold VC9 RTM normal COFF; complete 37-byte COMDAT and one reviewed REL32 replay with zero byte differences.
 0x00444BB0,std::basic_string<char>::_Tidy,74,exact,100.00,vc9-basic-string-tidy,Cold VC9 RTM /GL primary-TU header instantiation; 2 address fields and all 74 bytes replay with zero differences.
 0x00444C30,"std::basic_string<char>::assign(const char *, size_t)",214,exact,100.00,vc9-basic-string-assign-byte-count,Cold VC9 RTM normal COFF; 4 reviewed fields and all 214 bytes with zero differences.
 0x00444D10,std::basic_string<char>::erase,131,exact,100.00,vc9-basic-string-erase,Cold VC9 RTM linked primary-TU PDB contribution; 2 reviewed fields and all 131 bytes with zero differences.

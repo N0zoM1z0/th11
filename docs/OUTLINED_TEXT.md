@@ -221,3 +221,17 @@ any previous canonical proof. No old exact unit was replayed.
 
 All three source origins remain indeterminate: text/GDI use and real callers
 alone do not prove original game versus bundled library ownership.
+
+### Conventional C-string assignment copy (2026-12-13)
+
+The separate `0x444B80` owner is the conventional ECX-thiscall copy of
+`std::basic_string<char>::assign(const char *)`, rather than the private
+EDX/stack instance at `0x444A60`. The exception string constructor at
+`0x4849DA` calls this entry. Both delegate to the counted assignment at
+`0x444C30`. Explicitly instantiating the actual VC9 header member in an
+isolated normal-COFF TU produces the complete 37-byte COMDAT, including
+compiler-generated loop alignment and its sole REL32 at +28. No manual
+alignment instructions are used. The original TU is unknown; this is a
+header-template proof, not new authored-game logic. The target-attested
+review and cold replay are in `.analysis/gpt-web-20261213u/leaf-review.txt`
+and `cstr-{strict.json,cold.log}`.
