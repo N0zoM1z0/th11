@@ -1351,3 +1351,4 @@ HasSecondaryActorNextNode,0x00419B90,function
 SecondaryScalarPairAngle,0x00433C80,function
 StoreSecondaryScalarPairAngle,0x00433CA0,function
 SecondaryPairDeltaAngle,0x004354F0,function
+ReleaseReplayLeaderboardStorage,0x004378B0,function

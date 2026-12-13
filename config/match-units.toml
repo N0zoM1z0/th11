@@ -24936,3 +24936,21 @@ size = 52
 linkages = [
   { offset = 36, type = "REL32", symbol = "__CIatan2", target = 0x00486C9A },
 ]
+
+[units.release-replay-leaderboard-storage]
+artifact_kind = "linked-pe"
+source = "src/ReplayLeaderboardStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/replay-leaderboard-storage-release-context.cpp"]
+output_dir = "build/match-linked/ReplayLeaderboardStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReleaseReplayLeaderboardStorageProbe@4"
+functions = ["ReleaseReplayLeaderboardStorage"]
+symbol = "?ReleaseReplayLeaderboardStorage@@YGPAUReplayLeaderboardRuntimeView@@PAU1@@Z"
+target_address = 0x004378B0
+size = 56
+linkages = [
+  { offset = 8, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 30, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 46, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]

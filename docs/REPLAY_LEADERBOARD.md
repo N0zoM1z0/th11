@@ -139,3 +139,16 @@ Private evidence: `.analysis/replay-leaderboard-runtime-gap-20261204.txt`,
 `.analysis/replay-leaderboard-release-pe-review-20261204.txt` and
 `.analysis/replay-leaderboard-release-strict-20261204.json`. Replay with
 `scripts/repo-python scripts/replay-exact-units.py --unit destroy-replay-leaderboard-runtime`.
+
+## 2026-12-13: exact independent storage release
+
+The separate 0x4378B0 owner is now implemented in
+`src/ReplayLeaderboardStorageRelease.cpp`. It releases and clears both
+buffers, deletes the storage and returns its original address (not a
+usable object). A variable-input stdcall caller and exported fastcall
+caller reproduce the native private ESI input and EAX return without
+register constraints. The complete cold 56-byte owner and all three
+REL32 fields (free at +8/+30, operator delete at +46) match exactly.
+Original deleting-helper provenance remains indeterminate. The independent
+context leaves the existing singleton release and its consumers unchanged.
+Evidence: `.analysis/gpt-web-20261213b/leaderboard-strict.json`.
