@@ -153,3 +153,16 @@ precede Draw0. Evidence:
 `.analysis/screen-effect-colored-rectangle-review-20261130.txt`,
 `.analysis/screen-effect-colored-rectangle-extents-20261130.txt` and
 `.analysis/screen-effect-colored-rectangle-cold-20261130.log`.
+
+## Exact three-phase update (2026-12-13)
+
+Mode 8 now matches its complete 361-byte contribution. Use signed local rise
+and hold durations, compare the signed elapsed time against their sum, then
+add the signed decline duration for the third comparison. Keep the decline
+numerator and divisor unsigned as the target's x87 conversion requires.
+This distinguishes the signed boundary expression from the unsigned sum in
+the numerator; VC9 emits the native LEA plus memory ADD at +0x6C instead of
+three instructions. The complete 124-instruction owner and all 14 address
+fields replay with zero differences. The same family cold-replays all six
+exact update callbacks. Evidence: `.analysis/gpt-web-20261213t/`,
+`screen-final-strict.json` and `screen-affected-cold.log`.

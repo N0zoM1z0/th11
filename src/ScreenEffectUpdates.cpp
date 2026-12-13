@@ -137,19 +137,21 @@ int __fastcall ScreenEffectUpdate8(void *context)
     {
         AdvanceStageTimer(&self->time);
         float factor;
-        if (self->time.current < static_cast<int>(self->color0))
-            factor = self->time.fraction / static_cast<int>(self->color0);
-        else if (self->time.current < static_cast<int>(self->color0 + self->color1))
-            factor = 1.0f;
-        else if (self->time.current < static_cast<int>(self->value028 +
-            (self->color0 + self->color1)))
-        {
-            float remaining = static_cast<float>(self->color0 + self->color1 + self->value028) -
-                self->time.fraction;
-            factor = remaining / self->value028;
-        }
+        int rise = static_cast<int>(self->color0);
+        if (self->time.current < rise)
+            factor = self->time.fraction / rise;
         else
-            return 7;
+        {
+            int hold = static_cast<int>(self->color1);
+            if (self->time.current < hold + rise)
+                factor = 1.0f;
+            else if (self->time.current < (hold + rise) + static_cast<int>(self->value028))
+            {
+                float remaining = static_cast<float>(static_cast<unsigned int>(hold + rise) + self->value028) - self->time.fraction;
+                factor = remaining / self->value028;
+            }
+            else return 7;
+        }
         float amplitude = self->duration * factor;
         CameraView *camera = reinterpret_cast<CameraView *>(
             reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x204);
