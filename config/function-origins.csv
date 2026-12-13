@@ -1326,6 +1326,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00459160,unknown,ConfigurationMenu,indeterminate,unknown,configuration-menu-support-origin-2026-11-06
 0x00459210,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
 0x00459270,unknown,StageTween,indeterminate,unknown,stage-tween-origin-20261028
+0x004592E0,unknown,RuntimeText,indeterminate,unknown,copy-runtime-text-line-20261213
 0x004593C0,unknown,RuntimeThread,indeterminate,unknown,threadinf-ctor-origin-2026-11-12
 0x004593E0,unknown,RuntimeThread,indeterminate,unknown,threadinf-lifetime-origin-2026-11-12
 0x00459410,unknown,RuntimeThread,indeterminate,unknown,threadinf-lifetime-origin-2026-11-12
