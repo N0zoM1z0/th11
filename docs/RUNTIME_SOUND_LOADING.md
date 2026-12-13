@@ -226,3 +226,17 @@ Other unrelated contexts were not replayed or changed.
 Evidence: `.analysis/gpt-web-20261213l/wav-final-strict.json`,
 `wav-helper-final-strict.json`, the parameter trial diagnostics and
 `wav-*-cold.log` in that directory.
+
+## 2026-12-13: exact sound device initialization
+
+The full 793-byte InitializeRuntimeSoundDevice now matches. The four
+remaining differences were the two PCM constants and their destination
+stack offsets. Assign the fixed four-byte block alignment for stereo
+16-bit PCM before bitsPerSample, rather than deriving it from the latter
+field. VC9 schedules the stores in the native order with this simple
+constant initialization. The complete strict replay covers 24 address
+fields and zero differing bytes. All nine exact units in the affected
+sound-loading context pass cold replay, including the newly exact
+822-byte WAV loader and the previously exact device release.
+Evidence: `.analysis/gpt-web-20261213m/device-strict.json` and
+`device-affected-cold.log` in the same directory.

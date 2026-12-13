@@ -230,8 +230,8 @@ int __stdcall InitializeRuntimeSoundDevice(SoundManagerQueueView *self, HWND win
     format.extraBytes = 0;
     format.formatTag = 1;
     format.channels = 2;
+    format.blockAlign = 4;
     format.bitsPerSample = 16;
-    format.blockAlign = format.channels * (format.bitsPerSample / 8);
     description.format = &format;
     self->thread = 0;
     description.size = sizeof(description);

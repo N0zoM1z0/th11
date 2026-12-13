@@ -15030,7 +15030,6 @@ linkages = [
 ]
 
 [units.initialize-runtime-sound-device]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeSoundLoading.cpp"
 inputs = []
