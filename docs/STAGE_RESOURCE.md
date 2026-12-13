@@ -1,11 +1,11 @@
 # Stage data and animation document loading
 
-Three related loader functions have full maintained source. All remain
-non-exact; the VM binding cleanup in `VM_BINDINGS.md` is independently exact.
+Three related loader functions have full maintained source. Stage loading
+is now exact; the two animation document loader owners remain non-exact.
 
 | Function | Native span | Native / source bytes | Candidate diagnostics |
 | --- | --- | ---: | ---: |
-| `LoadStageResource` | `0x00403FC0..0x004040E8` | 297 /297 | 20 non-field bytes; 84/99 instructions aligned |
+| `LoadStageResource` | `0x00403FC0..0x004040E8` | 297 /297 | Exact, 11 fields, zero differences |
 | `BeginLoadAnimationDocument` | `0x00454190..0x00454355` | 454 /434 | 337 non-field differences |
 | `AcquireAnimationDocument` | `0x00454360..0x004543DB` | 124 /128 | 28/38 instruction keys aligned |
 
@@ -152,3 +152,23 @@ field pass scoped cold strict comparison. Original TU and helper
 authorship remain indeterminate. Evidence:
 `.analysis/gpt-web-origin7-20261213/stage-retained-cold.log` and the
 two strict JSON reports.
+
+
+## Stage resource loading exact closure (2026-12-13)
+
+The independent stage loader now passes strict cold comparison for all 297
+bytes and 11 native address fields. Connecting the actual ECL, HUD and title
+ANM document callers restores the native private ECX/EBX acquisition
+arguments, reducing the prior 20 non-field byte differences to 17. Explicit
+source byte-count reload after allocation and a local source pointer then
+restore the native memcpy argument and subsequent section-pointer scheduling,
+leaving three bytes at the final VM allocation. A signed local VM count
+before multiplying by the actual StageEmbeddedVm size closes those remaining
+differences. The selected source preserves the original reloads, allocation
+failure behavior, ownership and object-table traversal.
+
+All 12 pre-existing exact consumers of StageResource.cpp passed scoped cold
+replay in seven contexts; the new owner passed its own cold replay. No
+unrelated matching recipes changed. Evidence:
+`.analysis/gpt-web-origin8-20261213/stage-load-final-strict.json`,
+`stage-load-final-cold.log`, and `stage-load-affected-*.log`.

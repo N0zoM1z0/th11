@@ -1660,11 +1660,10 @@ linkages = [
 # Diagnostic call-graph closure for LoadStageResource: include the real
 # ResourceFile/archive/runtime producer instead of the generic link anchor.
 [units.load-stage-resource-real-callee-frontier]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageResource.cpp"
 inputs = ["src/StageResource.hpp", "src/ResourceFile.hpp", "src/Archive.hpp", "src/ByteCipher.hpp", "src/SharedFile.hpp", "src/RuntimeCritical.hpp", "src/MainRuntime.hpp"]
-support_sources = ["src/StageLifecycle.cpp", "src/StageCallbacks.cpp", "probes/stage-lifecycle-context.cpp", "src/AnimationDocument.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
+support_sources = ["src/StageLifecycle.cpp", "src/StageCallbacks.cpp", "probes/stage-lifecycle-context.cpp", "src/AnimationDocument.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/AnimationTrace.cpp", "src/SecondaryProgramExtension.cpp", "probes/secondary-program-extension-context.cpp", "src/SecondaryDebugHudRegistration.cpp", "src/SecondaryDebugHudVisualInitialization.cpp", "probes/secondary-debug-hud-registration-context.cpp", "src/TitleMenuLifecycle.cpp", "probes/title-menu-resources-generic-context.cpp"]
 output_dir = "build/match-linked/StageResourceResourceFileFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "StageLifecycleProbe@24"
@@ -1672,7 +1671,19 @@ functions = ["LoadStageResource"]
 symbol = "?LoadStageResource@@YGHPAUStageResourceView@@PBD@Z"
 target_address = 0x00403FC0
 size = 297
-linkages = []
+linkages = [
+  { offset = 16, type = "DIR32", symbol = "?g_StageResourceName@@3PADA", target = 0x004C9928 },
+  { offset = 33, type = "DIR32", symbol = "?g_StageResourceName@@3PADA", target = 0x004C9928 },
+  { offset = 78, type = "DIR32", symbol = "?g_StageResourceName@@3PADA", target = 0x004C9928 },
+  { offset = 85, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00458400 },
+  { offset = 110, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 133, type = "REL32", symbol = "_memcpy", target = 0x0046D630 },
+  { offset = 159, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x00454360 },
+  { offset = 175, type = "DIR32", symbol = "?g_StageAnimationError@@3QBDB", target = 0x00493998 },
+  { offset = 180, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004A5940 },
+  { offset = 185, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00458A10 },
+  { offset = 278, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+]
 
 [units.stage-draw-callback]
 artifact_kind = "linked-pe"

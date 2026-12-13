@@ -14,8 +14,11 @@ int __stdcall LoadStageResource(StageResourceView *self, const char *filename)
         if (!self->source)
             return -1;
     }
-    self->data = static_cast<StageBlobHeaderView *>(malloc(self->sourceSize));
-    memcpy(self->data, self->source, self->sourceSize);
+    unsigned int bytes = self->sourceSize;
+    self->data = static_cast<StageBlobHeaderView *>(malloc(bytes));
+    bytes = self->sourceSize;
+    const void *source = self->source;
+    memcpy(self->data, source, bytes);
     self->animation = AcquireAnimationDocument((self->variant & 1) + 3,
         self->data->animationFilename);
     if (!self->animation)
@@ -31,6 +34,7 @@ int __stdcall LoadStageResource(StageResourceView *self, const char *filename)
     for (int i = 0; i < self->data->objectCount; ++i)
         self->objects[i] += reinterpret_cast<unsigned int>(self->data);
     // Allocate one real native-size VM record for every declared VM slot.
-    self->vms = malloc(self->data->vmCount * sizeof(StageEmbeddedVm));
+    int vmCount = self->data->vmCount;
+    self->vms = malloc(vmCount * sizeof(StageEmbeddedVm));
     return 0;
 }
