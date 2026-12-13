@@ -1293,7 +1293,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004388D0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00438900,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-program-load-thread-origin-20261111
 0x00438910,authored_game,SecondaryScriptVm,authored,high,th11-scpt-origin-20261213
-0x00438A30,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00438A30,authored_game,SecondaryScriptVm,authored,medium,th11-browser-factory-origin-20261213
 0x00438A80,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00438AA0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00438AC0,authored_game,SecondaryScriptVm,authored,high,th11-scpt-origin-20261213

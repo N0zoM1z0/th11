@@ -571,3 +571,21 @@ branch. Focused experiments and raw output are retained in
 `.analysis/try-loader-new-selection-20261112.py` and its log. The canonical
 loader, real resource producer and already exact units were not modified;
 no broad cold replay was run.
+
+## Retained browser factory at 438A30 (2026-12-13)
+
+The original 68-byte factory allocates 2E4h bytes, invokes the real browser
+storage constructor and registers both chains. Failure destroys and deletes
+the allocated browser if present; registration still receives a null result
+if allocation returns null. The original call destinations establish the
+constructor, registration and destruction relationships missed by Ghidra.
+
+Separate natural storage and constructed-browser locals reproduce the
+original allocation-result lifetime. Keeping the actual callable stdcall
+cleanup contract through the independent probe prevents LTCG from
+specializing the destructor's stack argument into ECX. The first candidate
+was 65 bytes; the selected ordinary C++ factory has all 68 bytes and five
+native REL32 fields exact after cold replay. The factory has medium-confidence
+game origin; its original incoming entry and TU are not established.
+Evidence: `.analysis/gpt-web-origin9-20261213/browser-factory-cold.log`
+and `browser-factory-final-strict.json`.

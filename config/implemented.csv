@@ -1462,3 +1462,4 @@ StopStageDrawCounter
 DrawAllBulletLayers
 ResetStageTimerFieldsCopy
 LoadStageResourceStatus
+CreateSecondaryProgramBrowser
