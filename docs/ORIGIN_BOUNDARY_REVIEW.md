@@ -142,3 +142,30 @@ as import exclusions. The batched `review_span START END ...` query reuses
 the existing read-only explicit-span operation; odd argument counts are
 rejected. Evidence: `.analysis/gpt-web-gap-20261213/import-candidates.json`
 and `import-span-review.txt`.
+
+## Residual game-area code and DirectInput data
+
+Reviewed the gaps in the game-area physical interval map with explicit
+Ghidra span queries and independent instruction decoding. Of 578 candidate
+spans, 562 have aligned, CC-separated or adjacent-reviewed boundaries,
+complete control flow (including internal alignment instructions), terminal
+returns/tail transfers, and no foreign interior references. The remainder
+require split-entry or table review. Most of these short bodies have no
+established incoming entry reference; their physical boundary confidence is
+medium rather than high. The ledger records the individual observed
+operation and remaining source-origin ambiguity instead of assigning them
+all to game-authored code. Two constant-result callbacks at 40E300/40E310
+have actual registration references from 40E0A0. The maintained ASCII
+factory at 4013F0 now has its previously missing source mapping; no new
+exact claim was made. Private evidence: `game-gap-span-review.txt`,
+`game-gap-reviewed-candidates.json`, and `record-game-gap-owners.py` in
+`.analysis/gpt-web-gap-20261213/`.
+
+The large non-code interval 45DF70..45F9AF is 6,720 bytes of DirectInput
+object-format records, not an undiscovered giant function. The 24-byte
+DIDATAFORMAT descriptors at 48B55C and 48B764 specify 16-byte object
+records and respectively 256 and 164 objects. Their object-array pointers
+at 48B570/48B778 point to 45DF70 and 45EF70; the record GUIDs resolve to
+DirectInput GUID data. Both arrays exactly fill this interval. They remain
+outside the function denominator. Private evidence: original PE decode and
+`directinput-format-pointers.json`.

@@ -1428,3 +1428,4 @@ ReadEndingCompletionFlag
 EndingStatisticsTrailer
 ConstructEndingSequence
 LoadEndingAnimationFileCopy
+CreateAsciiManager
