@@ -443,7 +443,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040FC30,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29
 0x0040FC80,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040FC90,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x0040FCA0,unknown,ConfigurationMenu,indeterminate,unknown,menu-practice-stage-origin-2026-11-06
+0x0040FCA0,authored_game,ConfigurationMenu,authored,high,th11-menu-state-protocol-origin-20261213
 0x0040FD00,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040FD10,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040FD20,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -998,7 +998,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042A1A0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0042A1C0,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-audio-file-20261213
 0x0042A240,authored_game,SecondaryGameplay,authored,high,game-audio-reset-2026-11-28-origin
-0x0042A270,unknown,ConfigurationMenu,indeterminate,unknown,menu-practice-stage-origin-2026-11-06
+0x0042A270,authored_game,ConfigurationMenu,authored,medium,th11-menu-state-protocol-origin-20261213
 0x0042A2C0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0042A300,authored_game,FrameRuntime,authored,high,frame-loop-origin-review-20261023
 0x0042A340,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
@@ -1302,14 +1302,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004390B0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-browser-ascii-display-origin-20261111
 0x004390C0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004390D0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-browser-ascii-display-origin-20261111
-0x004390E0,unknown,ConfigurationMenu,indeterminate,unknown,configuration-audio-menu-origin-2026-11-06
-0x00439140,unknown,ConfigurationMenu,indeterminate,unknown,configuration-audio-menu-origin-2026-11-06
-0x004391A0,unknown,ConfigurationMenu,indeterminate,unknown,menu-primary-origin-2026-11-06
-0x004391C0,unknown,ConfigurationMenu,indeterminate,unknown,menu-primary-origin-2026-11-06
+0x004390E0,authored_game,ConfigurationMenu,authored,medium,th11-menu-state-protocol-origin-20261213
+0x00439140,authored_game,ConfigurationMenu,authored,medium,th11-menu-state-protocol-origin-20261213
+0x004391A0,authored_game,ConfigurationMenu,authored,high,th11-menu-state-protocol-origin-20261213
+0x004391C0,authored_game,ConfigurationMenu,authored,high,th11-menu-state-protocol-origin-20261213
 0x00439210,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
 0x00439230,unknown,ConfigurationMenu,indeterminate,unknown,menu-difficulty-selection-origin-2026-11-06
 0x00439250,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
-0x00439260,unknown,ConfigurationMenu,indeterminate,unknown,menu-primary-origin-2026-11-06
+0x00439260,authored_game,ConfigurationMenu,authored,high,th11-menu-state-protocol-origin-20261213
 0x004392C0,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
 0x004392E0,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
 0x00439300,unknown,ConfigurationMenu,indeterminate,unknown,menu-auxiliary-owners-20261204
@@ -1355,7 +1355,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004408F0,authored_game,ConfigurationMenu,authored,high,th11-menu-hint-origin-20261213
 0x00441360,unknown,ConfigurationMenu,indeterminate,unknown,menu-music-room-origin-2026-11-06
 0x004413A0,unknown,ConfigurationMenu,indeterminate,unknown,menu-music-room-origin-2026-11-06
-0x00441400,unknown,ConfigurationMenu,indeterminate,unknown,menu-music-room-origin-2026-11-06
+0x00441400,authored_game,ConfigurationMenu,authored,medium,th11-menu-state-protocol-origin-20261213
 0x004414E0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004414F0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00441500,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213

@@ -478,3 +478,13 @@ real array-iterator registration operands. The unreferenced format
 helpers retain medium confidence; their nominal source class and TU
 remain open. See `.analysis/gpt-web-origin5-20261213/shot-replay-origin.tsv`
 and `menu-shot-refs.txt`.
+
+The menu protocol review adds eight owners with independent native direct
+calls. The shared transition VM, time-scale-aware fade, explicit page/state
+changes, menu script-ID registry, locked-entry event 1Dh and four-frame
+music-room scrolling use specific game state and event conventions.
+Medium confidence is retained for the shared timer/fade/tween adapters.
+Generic string-line scanners, geometry and selection arithmetic remain
+indeterminate. Original call destinations were independently decoded in
+`.analysis/gpt-web-origin5-20261213/menu-format-origin.tsv` and
+`menu-shot-refs.txt`.
