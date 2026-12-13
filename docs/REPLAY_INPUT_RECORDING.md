@@ -126,3 +126,18 @@ Cold build: `.analysis/replay-frame-recording-focused-cold-20261202c.log`.
 Complete diagnostic: `.analysis/replay-frame-recording-focused-cold-20261202c-full-replay-20261201.json`.
 Native fields: `.analysis/replay-frame-recording-native-fields-20261202c.json`.
 Controls: `.analysis/replay-frame-recording-{hold,limit,opt}-trials-20261202c.log`.
+
+## Replay playback value display (2026-12-13)
+
+The 185-byte owner at 0x436330..0x4363E8 is called at 0x436D97.
+It draws only when the game exists and replay mode is one. The byte at
+replay+1C8 is the same byte populated by PlayReplayInputFrame; this
+owner reads it twice. The numeric display at (383,450,0) uses colors
+FF5050FF below 30, FFA0A0FF below 50 and FFFFFFFF otherwise, followed
+by restoring the ASCII manager's color to white. The format is "%3d".
+The natural source preserves the float comparisons and links the actual
+AsciiManagerPrint and append producers. The complete private EDX entry
+passes all nine reviewed fields and every byte. Original provenance
+remains indeterminate. Evidence:
+`.analysis/gpt-web-20261213l/replay-display-review.txt`,
+`replay-display-strict.json` and `replay-display-cold.log`.

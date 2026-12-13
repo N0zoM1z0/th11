@@ -1386,3 +1386,4 @@ ReplaySegmentEventBytes,0x004370B0,function
 ReplaySegmentEventCount,0x004370D0,function
 ReplaySegmentPayloadView::TotalBytes,0x004370F0,function
 AppendReplaySegmentEvent,0x00437130,function
+DrawReplayPlaybackValue,0x00436330,function

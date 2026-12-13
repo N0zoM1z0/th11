@@ -25733,3 +25733,27 @@ symbol = "?AppendReplaySegmentEvent@@YGHPAUReplaySegmentPayloadView@@GGG@Z"
 target_address = 0x00437130
 size = 83
 linkages = []
+
+[units.draw-replay-playback-value]
+artifact_kind = "linked-pe"
+source = "src/ReplayPlaybackDisplay.cpp"
+inputs = []
+support_sources = ["src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/replay-playback-display-context.cpp"]
+output_dir = "build/match-linked/ReplayPlaybackDisplay"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayPlaybackDisplayProbe@20"
+functions = ["DrawReplayPlaybackValue"]
+symbol = "?DrawReplayPlaybackValue@@YGHPAUReplayStateView@@@Z"
+target_address = 0x00436330
+size = 185
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 38, type = "DIR32", symbol = "__real@43bf8000", target = 0x0049811C },
+  { offset = 58, type = "DIR32", symbol = "__real@43e10000", target = 0x00498118 },
+  { offset = 77, type = "DIR32", symbol = "__real@403e000000000000", target = 0x00498110 },
+  { offset = 101, type = "DIR32", symbol = "__real@4049000000000000", target = 0x00498108 },
+  { offset = 124, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 144, type = "DIR32", symbol = "??_C@_03GOOLIKIF@?$CF3d?$AA@", target = 0x0049559C },
+  { offset = 153, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 158, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+]
