@@ -322,3 +322,18 @@ medium confidence is used where a specialized draw or helper is a
 plausible shared implementation. The owner-specific findings are in
 `.analysis/gpt-web-origin2-20261213/player-laser-origin.tsv`,
 `player-laser-refs.txt` and `player-laser-summary.txt`.
+
+## Replay, ending, reward and menu origin refinement
+
+Thirty-four more complete owners have native entry evidence and
+specific TH11 logic: t11r replay recording/validation and stage streams;
+CR/ST score archives and their initialization; ending scene scheduling
+and explicit ending animation/lifetime policy; item/life/power rewards,
+spell and gauge state; pause/continue/game-over transitions; and game
+statistics, practice, joystick, replay selection and hint presentation.
+Each decision names the actual format fields, gameplay state or table
+and its native caller or callback registration. Generic compression,
+file I/O, simple unreferenced constructors and general text formatting
+remain indeterminate. Evidence: `.analysis/gpt-web-origin2-20261213/
+replay-menu-origin.tsv`, `replay-menu-refs.txt` and
+`replay-menu-summary.txt`.
