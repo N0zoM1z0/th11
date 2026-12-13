@@ -78,11 +78,12 @@ and [global reads](SECONDARY_GLOBALS.md).
 
 ### Actor state update (`0x411750`)
 
-The wide cold updater now pairs all 67 calls. The frontier links the real
-pair-tween producer, and the source uses rounded x87 `FABS` instead of two
-`fabsf` calls. Its body is 4,077 of 4,230 bytes; the complete dispatcher is
-unchanged. See `state48-cold-*.log` and [state update](SECONDARY_ACTOR_STATE.md).
-All 25 affected exact units passed in 21 contexts.
+The wide cold updater pairs all 67 calls, including the real pair-tween
+producer. The mesh copies the pre-reset origin, rereads the center after
+reset, and preserves a separate writable displacement. The contribution is
+4,125 of 4,230 bytes. Its full dispatcher caller is unchanged after field
+and edge replay, and all 25 affected exact units pass in 21 contexts.
+See `state62-cold-*.log` and [state update](SECONDARY_ACTOR_STATE.md).
 
 ### Next work
 

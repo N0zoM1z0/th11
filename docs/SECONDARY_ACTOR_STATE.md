@@ -9,7 +9,7 @@ Thirteen new origin/boundary reviews remain indeterminate. Totals at that state 
 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
-| UpdateSecondaryActorState | 411750 | 4230 | 4077-byte wide cold contribution; non-exact |
+| UpdateSecondaryActorState | 411750 | 4230 | 4125-byte wide cold contribution; non-exact |
 | SelectSecondaryActorTransition | 417B40 | 561 | Source534; non-exact |
 | AdvanceSecondaryMotion | 459540 | 75 | Exact;2 fields |
 | ComposeSecondaryMotion | 459590 | 215 | Source208/180 |
@@ -86,7 +86,7 @@ promoted, float-rounded difference emits `FABS` rather than calling
 pairs per distance and the `0x41` comparison test. The candidate still uses
 different registers and scratch homes there.
 
-The wide cold updater has 4,077 bytes and 1,067 instructions versus 4,230
+That wide cold updater had 4,077 bytes and 1,067 instructions versus 4,230
 and 1,108 native. Its 67 calls, including three indirect sites, pair in
 order. There are 56 candidate absolute operands versus 61 native; duplicate
 reads and their staging still differ. The complete 16,556-byte dispatcher
@@ -105,6 +105,22 @@ same register gap. Keep the real LTCG caller context.
 Evidence: `state46-ghidra-part-{a,b}.txt`, `state48-cold-*.log`,
 `state57-chain-opacity.log` and `state60-pair-return.log` in
 `.analysis/gpt-6.2-sol-dispatch/`.
+
+### Mesh staging (2026-12-13)
+
+Before `ResetStageMesh`, the native updater copies the world vector into
+three consecutive floats. It rereads all three coordinates after the call
+to form the deformation center. Keeping those two phases in the source
+restores both sets of stores. The distance test now reads a rounded
+three-axis displacement separately from the writable vector passed to
+`D3DXVec3Normalize`; the center and writable vector recover their native
+`ESP+0x50` and `ESP+0x44` homes.
+
+The cold reset-to-normalize interval grows from 503 to 530 bytes (549
+native). The full owner grows from 4,077 to 4,125 bytes, retaining all 67
+calls and a 120-field inventory. The frame still lacks dynamic alignment,
+and the normalized Z component's scale store is still absent. See
+`state62-cold-mesh-window.log` and `state62-cold-updater-owner.log`.
 
 ## Pointer-return correction and exact helpers
 

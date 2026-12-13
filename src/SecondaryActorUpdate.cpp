@@ -292,19 +292,22 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
         else if (self->meshProgress < 64.0f)
             alpha = static_cast<unsigned char>(static_cast<int>(
                 (self->meshProgress - 32.0) * 255.0 * 0.03125));
+        CameraVector center = self->world.position;
         float extent = static_cast<float>(radius * 2.0 + 40.0);
-        ResetStageMesh(self->mesh, static_cast<float>((self->world.position.x - radius) - 20.0),
-            static_cast<float>((self->world.position.y - radius) - 20.0), extent, extent);
-        CameraVector center = { static_cast<float>(self->world.position.x + 32.0 + 192.0),
-            static_cast<float>(self->world.position.y + 16.0), self->world.position.z };
+        ResetStageMesh(self->mesh, static_cast<float>((center.x - radius) - 20.0),
+            static_cast<float>((center.y - radius) - 20.0), extent, extent);
+        center.x = static_cast<float>(self->world.position.x + 32.0 + 192.0);
+        center.y = static_cast<float>(self->world.position.y + 16.0);
+        center.z = self->world.position.z;
         RenderVertex *vertex = self->mesh->vertices;
         for (int row = 0; row < self->mesh->rows; ++row)
         {
             double squaredRadius = static_cast<double>(radius) * radius;
             for (int column = 0; column < self->mesh->columns; ++column, ++point, ++vertex)
             {
-                CameraVector delta = { point->x - center.x, point->y - center.y, point->z - center.z };
-                float squaredDistance = delta.x * delta.x + delta.y * delta.y;
+                const CameraVector displacement = { point->x - center.x, point->y - center.y, point->z - center.z };
+                CameraVector delta = displacement;
+                float squaredDistance = displacement.x * displacement.x + displacement.y * displacement.y;
                 float remaining = static_cast<float>(squaredRadius - squaredDistance);
                 unsigned char *color = reinterpret_cast<unsigned char *>(&vertex->color);
                 if (remaining >= 0.0f)
