@@ -54,7 +54,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402250,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00402260,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00402270,authored_game,StageLifecycle,authored,high,stage-lifecycle-origin-20261028
-0x004022E0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x004022E0,unknown,StageTimer,indeterminate,unknown,retained-stage-entry-origin-20261213
 0x00402300,authored_game,VmBindings,authored,high,stage-resource-origin-20261024
 0x004023F0,authored_game,StageLifecycle,authored,high,stage-lifecycle-origin-20261028
 0x004024B0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -70,7 +70,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00403900,unknown,StageLifecycle,indeterminate,unknown,stage-lifecycle-origin-20261028
 0x00403910,unknown,StageLifecycle,indeterminate,unknown,stage-lifecycle-origin-20261028
 0x00403920,unknown,StageLifecycle,indeterminate,unknown,stage-lifecycle-origin-20261028
-0x00403930,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00403930,unknown,StageResource,indeterminate,unknown,retained-stage-entry-origin-20261213
 0x00403950,authored_game,StageDrawing,authored,high,stage-culling-ghidra-20261117
 0x00403FC0,authored_game,StageResource,authored,high,stage-resource-origin-20261024
 0x004040F0,authored_game,StageUpdate,authored,high,stage-update-origin-20261028

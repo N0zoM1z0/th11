@@ -137,3 +137,18 @@ their source-loader/cursor behavior is now documented in `ANIMATION_CHUNKS.md`.
 The mode-transition routine0x00406510 is unrelated to VM lookup and owns a
 six-entry trailing jump table; do not treat its241-byte code-only candidate
 as a reviewed standalone lookup function.
+
+## Independent retained timer and load entries (2026-12-13)
+
+The 19-byte reset at 4022E0 is the existing StageTimerView::ResetFields
+operation without scale/flag initialization. The independent 17-byte
+403930 adapter calls the actual LoadStageResource at 403FC0 and
+normalizes its result to 0/-1. A minimal context generated a 10-byte
+adapter with register arguments to the loader; adding the existing
+StageLifecycle, its real loader caller and supporting implementations
+restored the native EAX-stage/stack-filename adapter and EAX-filename/
+stack-stage callee. Both complete original bodies and the one call
+field pass scoped cold strict comparison. Original TU and helper
+authorship remain indeterminate. Evidence:
+`.analysis/gpt-web-origin7-20261213/stage-retained-cold.log` and the
+two strict JSON reports.

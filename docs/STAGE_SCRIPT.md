@@ -485,3 +485,18 @@ strict replay. The explicit Ghidra span has distinct RET/CC
 boundaries and no observed entry or external interior references.
 Evidence: `.analysis/gpt-web-20261213m/stage-fog-init-review.txt`
 and `initialize-stage-fog-strict.json`.
+
+### 2026-12-13: initialization field closure
+
+The full 249-byte initialization frontier has three independently
+decoded address fields at +4 (stage singleton), +135 (reset) and +156
+(bind), now present in the canonical recipe. Retested the existing
+natural loop, guarded do-loop, early return, explicit byte offset and
+combined early/offset forms: 246, 246, 235, 228 and 217 bytes,
+respectively. The actual UpdateSecondaryGameplay caller context
+retains 246 bytes and 54/78 operand-sensitive aligned instruction
+keys. Keep the existing source and minimal context, since the
+alternatives do not improve the current proof. Strict comparison
+continues to reject the 3-byte extent difference; remaining differences
+are frame allocation, callee-save scheduling and the two exit blocks.
+Evidence: `.analysis/gpt-web-origin7-20261213/stage-init-*-diag.log`.
