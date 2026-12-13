@@ -26777,3 +26777,59 @@ linkages = [
   { offset = 112, type = "DIR32", local = true, target = 0x004067ED },
   { offset = 116, type = "DIR32", local = true, target = 0x004067F7 },
 ]
+
+[units.create-ascii-manager]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AsciiLifecycle.cpp"
+inputs = ["src/AsciiLifecycle.hpp"]
+support_sources = ["probes/ascii-lifecycle-context.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationDocument.cpp", "src/AnimationSpriteBinding.cpp", "src/LogBuffer.cpp", "src/ChainRemove.cpp", "probes/animation-document-load-context.cpp", "src/AnimationDocumentDestructor.cpp"]
+output_dir = "build/match-linked/AsciiFactory"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiLifecycleProbe@16"
+functions = ["CreateAsciiManager"]
+symbol = "?CreateAsciiManager@@YAPAUAsciiManagerObject@@XZ"
+target_address = 0x004013F0
+size = 69
+linkages = [
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 21, type = "REL32", symbol = "??0AsciiManagerObject@@QAE@XZ", target = 0x00401000 },
+  { offset = 34, type = "REL32", symbol = "?InitializeAsciiManager@@YGHPAUAsciiManagerObject@@@Z", target = 0x00401080 },
+  { offset = 48, type = "REL32", symbol = "??1AsciiManagerObject@@QAE@XZ", target = 0x00401210 },
+  { offset = 54, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.delete-ascii-manager-storage]
+artifact_kind = "linked-pe"
+source = "src/AsciiLifetimeEntries.cpp"
+inputs = ["src/AsciiLifecycle.hpp"]
+support_sources = ["src/AsciiLifecycle.cpp", "probes/ascii-lifetime-entries-context.cpp", "probes/ascii-lifecycle-context.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationDocument.cpp", "src/AnimationSpriteBinding.cpp", "src/LogBuffer.cpp", "src/ChainRemove.cpp", "probes/animation-document-load-context.cpp", "src/AnimationDocumentDestructor.cpp"]
+output_dir = "build/match-linked/AsciiLifetimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiLifetimeEntriesProbe@4"
+functions = ["DeleteAsciiManagerStorage"]
+symbol = "?DeleteAsciiManagerStorage@@YGPAUAsciiManagerObject@@PAU1@@Z"
+target_address = 0x00401440
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1AsciiManagerObject@@QAE@XZ", target = 0x00401210 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.destroy-ascii-manager-singleton-copy]
+artifact_kind = "linked-pe"
+source = "src/AsciiLifetimeEntries.cpp"
+inputs = ["src/AsciiLifecycle.hpp"]
+support_sources = ["src/AsciiLifecycle.cpp", "probes/ascii-lifetime-entries-context.cpp", "probes/ascii-lifecycle-context.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationDocument.cpp", "src/AnimationSpriteBinding.cpp", "src/LogBuffer.cpp", "src/ChainRemove.cpp", "probes/animation-document-load-context.cpp", "src/AnimationDocumentDestructor.cpp"]
+output_dir = "build/match-linked/AsciiLifetimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiLifetimeEntriesProbe@4"
+functions = ["DestroyAsciiManagerSingletonCopy"]
+symbol = "?DestroyAsciiManagerSingletonCopy@@YAXXZ"
+target_address = 0x00401460
+size = 28
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 13, type = "REL32", symbol = "??1AsciiManagerObject@@QAE@XZ", target = 0x00401210 },
+  { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]

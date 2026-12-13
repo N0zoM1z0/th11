@@ -1433,3 +1433,5 @@ CreateAsciiManager,0x004013F0,function
 SecondaryAuxiliaryUpdateCallback,0x0040E300,function
 SecondaryAuxiliaryDrawCallback,0x0040E310,function
 DispatchStageAuxiliaryEffect,0x004067A0,function
+DeleteAsciiManagerStorage,0x00401440,function
+DestroyAsciiManagerSingletonCopy,0x00401460,function

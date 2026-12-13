@@ -176,3 +176,25 @@ Evidence: `.analysis/ascii-destructor-complete-review-20261201.txt`,
 `.analysis/ascii-destructor-independent-review-20261201.txt`,
 `.analysis/ascii-destructor-canonical-build-20261201.log` and
 `.analysis/ascii-manager-destructor-strict-20261201.json`.
+
+## Independent storage and singleton release entries (2026-12-13)
+
+The 18-byte 401440 and 28-byte 401460 owners discovered in the gap
+inventory now have natural C++ definitions. The first destroys non-null
+constructed storage, releases it and returns its former address; the
+second checks the global singleton and performs the same two operations.
+Keeping the singleton snapshot and expressing destructor and deallocation
+separately restores the native ESI receiver (the ordinary delete expression
+gave 29 bytes). A focused context with the real AsciiLifecycle destructor
+replays both complete contributions and all five fields exactly. The
+original source attribution of these short deletion wrappers remains open.
+
+The previously mapped 69-byte factory at 4013F0 now has a canonical
+frontier recipe and all five independently decoded REL32 fields. The
+current complete candidate is 69 bytes, but uses EDI for the retained
+owner; the constructor field is one byte later than native. The additional
+Front resource caller and independent dynamic initialization probe did
+not improve it. Strict comparison rejects the field inventory, so no
+exact claim is made. Evidence: `.analysis/gpt-web-origin2-20261213/
+ascii-lifetime-cold.log`, the two strict JSON comparisons and
+`ascii-factory-final-diag.log`.
