@@ -194,3 +194,16 @@ returns that pointer; the 24-byte candidate eliminates the native intermediate
 float store/reload and changes the final store order. It remains a frontier.
 Evidence: `.analysis/gpt-web-20261213/projectile-angles-{first,second,cold}.log`
 and `secondary-{scalar-pair,pair-delta}-angle-strict.json` in the same directory.
+
+### Pointer-output angle closure (2026-12-13)
+
+Keep the rounded float as a local volatile result of `atan2` before storing
+through the output pointer. VC9 naturally aligns the x87 frame and uses ESP+4
+for the temporary; adding an explicit eight-byte alignment to that float
+instead puts it at ESP+0 and produces only 33 bytes. Reusing the rounded
+helper with a volatile temporary produces two spills and 43 bytes. The
+selected direct expression reproduces all 35 native bytes, EAX pair input,
+ESI output, EAX return and the sole REL32 at +15 to `__CIatan2` (0x486C9A).
+The other two angle owners remain exact in the same cold family. Evidence:
+`.analysis/gpt-web-20261213t/angles-selected-strict.json` and
+`angles-affected-cold.log`.

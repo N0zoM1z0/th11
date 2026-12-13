@@ -19,7 +19,9 @@ float __stdcall SecondaryScalarPairAngle(const SecondaryVector2 *pair)
 
 float *__stdcall StoreSecondaryScalarPairAngle(const SecondaryVector2 *pair, float *output)
 {
-    *output = RoundedPairAngle(pair);
+    volatile float angle = static_cast<float>(atan2(
+        static_cast<double>(pair->y), static_cast<double>(pair->x)));
+    *output = angle;
     return output;
 }
 

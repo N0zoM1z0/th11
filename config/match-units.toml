@@ -25198,7 +25198,6 @@ linkages = [
 ]
 
 [units.store-secondary-scalar-pair-angle]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryProjectileAngles.cpp"
 inputs = ["src/SecondaryProjectileAngles.hpp"]
