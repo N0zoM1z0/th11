@@ -1428,3 +1428,4 @@ ReadEndingSeenFlag,0x0040EC30,function
 ReadEndingCompletionFlag,0x0040EC40,function
 EndingStatisticsTrailer,0x0040EC50,function
 ConstructEndingSequence,0x0040EC60,function
+LoadEndingAnimationFileCopy,0x0040EBE0,function

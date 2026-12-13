@@ -366,3 +366,12 @@ Original class/TU attribution remains unknown. The flag access names describe
 state bits, not a positive assertion that the ending is already completed.
 Evidence: `.analysis/gpt-web-20261213z/ending-access-*-review.txt` and
 `ending-access-cold.log`.
+
+The adjacent `40EBE0` owner is the independent 74-byte copy of the already
+matched animation worker at `40FB10`. It loads the document into slot
+28+loadingSlot, clears the loading flag, signals the ASCII transition ID,
+and clears that ID. The separate TU links the real document acquisition and
+animation signal producers and preserves the native private argument
+interfaces. All four fields and the complete extent pass scoped cold
+replay; no original entry reference or nominal TU has been established.
+Evidence: `.analysis/gpt-web-20261213z/ending-load-copy-{review.txt,cold.log,strict.json}`.

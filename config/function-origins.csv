@@ -235,6 +235,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040EA30,unknown,hint loading,indeterminate,unknown,append-hint-record-link-20261201-origin
 0x0040EA90,unknown,EndingSequence,indeterminate,unknown,ending-lifetime-origin-20261202
 0x0040EB70,unknown,EndingSequence,indeterminate,unknown,ending-script-origin-20261202
+0x0040EBE0,unknown,EndingSequence,indeterminate,unknown,ending-animation-copy-20261213
 0x0040EC30,unknown,EndingSequence,indeterminate,unknown,ending-sequence-access-20261213
 0x0040EC40,unknown,EndingSequence,indeterminate,unknown,ending-sequence-access-20261213
 0x0040EC50,unknown,EndingSequence,indeterminate,unknown,ending-sequence-access-20261213
