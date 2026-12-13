@@ -52,8 +52,10 @@ int __stdcall InitializeEndingSequence(EndingSequenceView *self)
     CameraVector position = {480.0f, 392.0f, 0.0f};
     unsigned int &transition = g_AsciiManager->unknown184b4;
     if (!transition)
-        transition = reinterpret_cast<DirectPositionAnimationFileView *>(g_AsciiManager->animation)
-            ->CreateDirectPositionAnimationVmId(&position, 16, 22).value;
+    {
+        DirectPositionAnimationFileView *file = reinterpret_cast<DirectPositionAnimationFileView *>(g_AsciiManager->animation);
+        transition = file->CreateDirectPositionAnimationVmId(&position, 16, 22).value;
+    }
 
     self->ending = 3 * g_MeshEffectSelection0 + g_MeshEffectSelection1;
     if (!g_ReplayStageBonus) self->ending += 6;

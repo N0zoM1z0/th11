@@ -336,3 +336,18 @@ the factory's own 151/153-byte gap. Evidence:
 `.analysis/ending-sequence-member-20261202-full-replay-20261201.json`.
 Pointer spelling, typed statistics, unsigned index and reference-returning byte
 wrappers did not improve the complete comparison. This owner remains nonexact.
+
+## 2026-12-13: transition factory file lifetime
+
+Capture the ASCII manager's animation file in a local
+DirectPositionAnimationFileView pointer before the positioned member
+factory call. The cold 559-byte initializer now reproduces the native
+EAX file load, hidden-result/position setup and EDX returned-ID load.
+The previous current contribution had five strict byte differences;
+all 27 fields still replay and only +322 remains. This is the commuted
+base/index SIB byte in the first statistics seen test at 0x40EDD2.
+All thirteen affected exact units pass in three cold contexts.
+Local result-value and reference forms changed the extent; equivalent
+pointer/index spelling did not change the SIB. Evidence:
+`.analysis/gpt-web-20261213k/ending-selected-strict.json` and
+`ending-{lifetime,instructions,text}-cold.log`.
