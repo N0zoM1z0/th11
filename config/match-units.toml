@@ -26126,3 +26126,19 @@ symbol = "?FindAnimationChildVm@@YGPAUAnimationVmView@@PAU1@H@Z"
 target_address = 0x00456850
 size = 31
 linkages = []
+
+[units.calculate-rectangle-bounds]
+artifact_kind = "linked-pe"
+source = "src/RectangleBounds.cpp"
+inputs = []
+support_sources = ["probes/rectangle-bounds-context.cpp"]
+output_dir = "build/match-linked/RectangleBounds"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RectangleBoundsProbe@16"
+functions = ["CalculateRectangleBounds"]
+symbol = "?CalculateRectangleBounds@@YGXPBUCameraVector@@0PAU1@1@Z"
+target_address = 0x004347C0
+size = 47
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+]
