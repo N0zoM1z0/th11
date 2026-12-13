@@ -99,8 +99,10 @@ AsciiTransition:
         unsigned int &transition = g_AsciiManager->unknown184b4;
         CameraVector position = {480.0f, 392.0f, 0.0f};
         if (!transition)
-            transition = reinterpret_cast<DirectPositionAnimationFileView *>(g_AsciiManager->animation)
-                ->CreateDirectPositionAnimationVmId(&position, 16, 22).value;
+        {
+            DirectPositionAnimationFileView *file = reinterpret_cast<DirectPositionAnimationFileView *>(g_AsciiManager->animation);
+            transition = file->CreateDirectPositionAnimationVmId(&position, 16, 22).value;
+        }
         if (g_MenuPreviousVariant == g_StageVariant) g_StageResourceFlags |= 1;
     }
     goto CleanupOwners;

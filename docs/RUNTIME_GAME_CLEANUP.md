@@ -188,3 +188,22 @@ Scratch sources live in a private subdirectory to avoid the existing
 `.analysis/PauseContinueMenu.hpp` shadowing the maintained header. Reused
 objects are selected from declared support sources; an old, undeclared
 `support-23-MenuPracticeStageSupport` object also remains in this family.
+
+## Exact scene cleanup (2026-12-13)
+
+Capture the actual DirectPositionAnimationFileView pointer in a local
+before CreateDirectPositionAnimationVmId. In the current compiler context,
+the previous expression produced 1202 bytes and 306/329 aligned keys;
+the local file lifetime restores the complete 1203-byte contribution,
+all 329 instruction keys and zero differences. The separate returned-ID
+local does not reproduce this result.
+
+An independent native operand inventory identifies all 120 fields (43
+direct transfers and 77 absolute operands). The reviewed symbol and
+addend mapping resolves each actual linked destination, including the
+MainRuntime flag, critical-section, depth and scene-color fields.
+Strict replay passes, as do the three affected existing player-storage
+units in the other context. The earlier nine-byte checkpoint and
+intervening compiler-context changes are superseded by this proof.
+Evidence: .analysis/gpt-web-20261213o/cleanup-reviewed-fields.log,
+cleanup-strict.json and cleanup-affected-cold.log.
