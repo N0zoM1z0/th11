@@ -84,3 +84,27 @@ resolved field observations are retained in the ledgers and private
 `crt-repeated-sections.json`, `crt-summary.json` and
 `close-repeated-crt.py` evidence. This is origin evidence, not a new exact
 compiled-source claim.
+
+## Game-area physical boundaries and SafeSEH inventory
+
+Resolved all 14 remaining game-area boundary reviews with complete Ghidra
+ranges and independent decode. This includes the explicit four-byte internal
+stage-startup alignment, the called one-byte HUD no-op, and the physical
+split of the string growth function. The latter's FuncInfo 49F72C and two
+TryBlockMap/HandlerType records establish 444F41 and 444FD7 as catch funclets.
+The missing six-byte continuation 444F68 reloads saved parent-frame registers
+and joins 444F6E. RTTI COL 49E82C identifies the vtable 491140 as std::bad_alloc;
+the 443260 vtable slot is its compiler-generated scalar deleting destructor.
+
+An independent gap scan of the compiler EH tail region found 50 previously
+unlisted frame-handler stubs. Each has complete decoded instructions, a
+valid FuncInfo pointer, one or two cookie checks, and a tail jump to the
+archive-identified frame handler. Their RVAs are individually present in the
+original PE Load Configuration SafeSEH table (49E960, 56 entries) and have
+Ghidra data references. Also added its two missing archive-backed local
+unwind handlers at 46E808 and 47FBA8. All 56 SafeSEH table entries now have
+physical inventory rows. This closes the observed EH gaps, not a general
+proof that every code/data gap in the full executable has been discovered.
+Evidence: private `game-review.txt`, `string-catch-continuation-review.txt`,
+`eh-frame-stubs.json`, `eh-frame-stubs-refs.txt`,
+`remaining-safeseh-review.txt` and `close-final-boundaries.py`.
