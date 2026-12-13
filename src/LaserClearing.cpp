@@ -3,11 +3,7 @@
 #include "AnimationVmId.hpp"
 #include "SecondaryPlayerController.hpp"
 
-struct LaserClearPolarVector
-{
-    float x, y;
-    void SetPolar(float angle, float magnitude);
-};
+#include "LaserInitialPolarVector.hpp"
 
 namespace
 {
@@ -42,7 +38,7 @@ int LaserLineClearView::ClearBeam(int generateDrops, int respectProtection)
     float distance = 8.0f;
     int count = 0;
     CameraVector step;
-    reinterpret_cast<LaserClearPolarVector *>(&step)->SetPolar(angle, 8.0f);
+    reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
     step.z = 0.0f;
     CameraVector initial = SumClearPosition(position, step);
     CameraVector point = initial;
@@ -72,7 +68,7 @@ int LaserInfiniteClearView::ClearBeam(int generateDrops, int respectProtection)
     float distance = 8.0f;
     int count = 0;
     CameraVector step;
-    reinterpret_cast<LaserClearPolarVector *>(&step)->SetPolar(angle, 8.0f);
+    reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
     step.z = 0.0f;
     CameraVector initial = SumClearPosition(position, step);
     CameraVector point = initial;

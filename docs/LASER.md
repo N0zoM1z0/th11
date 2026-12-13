@@ -1248,3 +1248,26 @@ lifetime trials did not improve the full caller. Strict extent mismatch
 remains. No existing exact unit consumes this changed source.
 Evidence: .analysis/gpt-web-20261213q/rect-real-polar-diag.log,
 rect-final-strict.log and rect-*-diag.log.
+
+### Shared polar producer in the remaining laser clear families
+
+The two whole-beam clear owners and the infinite rectangle and two
+radius owners now use the same maintained 4288B0 polar implementation
+as the line rectangle owner. Ordinary COFF support preserves its actual
+member boundary. Fresh comparisons before and after the binding change:
+
+| Owner | Candidate / native bytes | Operand-sensitive keys | Fields |
+| --- | ---: | ---: | ---: |
+| Line whole beam | 469 / 469 | 140 / 142 | 16 |
+| Infinite whole beam | 626 / 626 | 188 / 192 | 20 |
+| Infinite rectangle | 1212 / 1226 | 189 / 351 | 26 |
+| Line radius | 1574 / 1540 | 214 / 479 | 40 |
+| Infinite radius | 1629 / 1644 | 244 / 476 | 49 |
+
+All five comparisons retain their previous code layout and the polar
+transfer now resolves to a real contribution. The whole-beam drop
+argument permutation and infinite Y-add ordering remain. The other
+three owners still differ in extent. No existing canonical exact unit
+consumes the changed clearing sources; three additional frontier
+contexts still link these sources but are not exact proofs.
+Evidence: .analysis/gpt-web-20261213r/*-polar-{diag,fields,strict}.log.

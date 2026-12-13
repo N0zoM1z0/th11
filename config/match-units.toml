@@ -22812,8 +22812,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/LaserClearing.cpp"
 inputs = ["src/LaserClearing.hpp"]
-support_sources = ["probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp"]
-normal_support_sources = ["probes/laser-clearing-context.cpp"]
+support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp"]
+normal_support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-clearing-context.cpp"]
 output_dir = "build/match-linked/LaserClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserClearingProbe@20"
@@ -22823,7 +22823,7 @@ target_address = 0x00426DF0
 size = 469
 linkages = [
   { offset = 33, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
-  { offset = 62, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserClearPolarVector@@QAEXMM@Z" },
+  { offset = 62, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
   { offset = 164, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 204, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
   { offset = 229, type = "REL32", target = 0x455b10, symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z" },
@@ -22845,8 +22845,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserClearing.cpp"
 inputs = ["src/LaserClearing.hpp"]
-support_sources = ["probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp"]
-normal_support_sources = ["probes/laser-clearing-context.cpp"]
+support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp"]
+normal_support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-clearing-context.cpp"]
 output_dir = "build/match-linked/LaserClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserClearingProbe@20"
@@ -22856,7 +22856,7 @@ target_address = 0x00428270
 size = 626
 linkages = [
   { offset = 33, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
-  { offset = 62, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserClearPolarVector@@QAEXMM@Z" },
+  { offset = 62, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
   { offset = 166, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 207, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
   { offset = 232, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
@@ -22999,8 +22999,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserRadiusClearing.cpp"
 inputs = ["src/LaserRadiusClearing.hpp"]
-support_sources = ["probes/laser-radius-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPattern.cpp", "probes/secondary-pattern-context.cpp", "src/Random.cpp", "probes/random-context.cpp"]
-normal_support_sources = ["probes/laser-radius-clearing-context.cpp"]
+support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-radius-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPattern.cpp", "probes/secondary-pattern-context.cpp", "src/Random.cpp", "probes/random-context.cpp"]
+normal_support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-radius-clearing-context.cpp"]
 output_dir = "build/match-linked/LaserRadiusClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserRadiusClearingProbe@20"
@@ -23014,7 +23014,7 @@ linkages = [
   { offset = 80, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
   { offset = 125, type = "REL32", target = 0x46a720, symbol = "_memset" },
   { offset = 140, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
-  { offset = 159, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserClearPolarVector@@QAEXMM@Z" },
+  { offset = 159, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
   { offset = 275, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 296, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
   { offset = 399, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
@@ -23256,8 +23256,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/LaserInfiniteRectangleClearing.cpp"
 inputs = ["src/LaserInfiniteRectangleClearing.hpp"]
-support_sources = ["probes/laser-infinite-rectangle-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryViewport428850.cpp"]
-normal_support_sources = ["probes/laser-infinite-rectangle-clearing-context.cpp"]
+support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-infinite-rectangle-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryViewport428850.cpp"]
+normal_support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-infinite-rectangle-clearing-context.cpp"]
 output_dir = "build/match-linked/LaserInfiniteRectangleClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserInfiniteRectangleClearingProbe@20"
@@ -23271,7 +23271,7 @@ linkages = [
   { offset = 117, type = "REL32", target = 0x46a720, symbol = "_memset" },
   { offset = 125, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
   { offset = 209, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
-  { offset = 224, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserClearPolarVector@@QAEXMM@Z" },
+  { offset = 224, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
   { offset = 332, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 360, type = "DIR32", target = 0x497ef0, symbol = "__real@42000000" },
   { offset = 473, type = "REL32", target = 0x428850, symbol = "?IsOutside@SecondaryViewportPoint428850@@QBEHMM@Z" },
@@ -23300,8 +23300,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserInfiniteRadiusClearing.cpp"
 inputs = ["src/LaserInfiniteRadiusClearing.hpp"]
-support_sources = ["probes/laser-infinite-radius-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPattern.cpp", "probes/secondary-pattern-context.cpp", "src/Random.cpp", "probes/random-context.cpp", "src/AngleMath.cpp"]
-normal_support_sources = ["probes/laser-infinite-radius-clearing-context.cpp", "src/AngleMath.cpp"]
+support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-infinite-radius-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPattern.cpp", "probes/secondary-pattern-context.cpp", "src/Random.cpp", "probes/random-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-infinite-radius-clearing-context.cpp", "src/AngleMath.cpp"]
 output_dir = "build/match-linked/LaserInfiniteRadiusClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserInfiniteRadiusClearingProbe@20"
@@ -23315,7 +23315,7 @@ linkages = [
   { offset = 73, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
   { offset = 120, type = "REL32", target = 0x46a720, symbol = "_memset" },
   { offset = 135, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
-  { offset = 154, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserClearPolarVector@@QAEXMM@Z" },
+  { offset = 154, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
   { offset = 282, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 314, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
   { offset = 416, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },

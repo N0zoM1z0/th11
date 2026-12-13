@@ -6,11 +6,7 @@
 #include "SecondaryPlayerController.hpp"
 #include <string.h>
 
-struct LaserClearPolarVector
-{
-    float x, y;
-    void SetPolar(float angle, float magnitude);
-};
+#include "LaserInitialPolarVector.hpp"
 
 extern SecondaryProjectileParameters g_SecondarySceneRetaliationProjectile;
 extern SecondaryPlayerControllerView *g_SecondaryPlayerControllerInstance;
@@ -53,7 +49,7 @@ int LaserInfiniteRadiusClearView::ClearRadius(const CameraVector *center,
     memset(removed, 0, sizeof(removed));
     CameraVector step;
     step.z = 0.0f;
-    reinterpret_cast<LaserClearPolarVector *>(&step)->SetPolar(angle, 8.0f);
+    reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
     CameraVector point = InfiniteRadiusSum(position, step);
     point.z = 0.0f;
     step.x += step.x;
