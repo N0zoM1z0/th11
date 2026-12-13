@@ -1470,3 +1470,6 @@ BulletManagerStorageConstructor,0x00408390,function
 SecondarySpellStageStorageConstructor,0x0040BCC0,function
 FrontStorageConstructor,0x004288E0,function
 ReplayRecordStorageConstructor,0x004356B0,function
+GetReplayPacingInterval,0x004362F0,function
+StampReplaySaveHeader,0x004363F0,function
+EnableReplayAuxiliaryChains,0x00420BC0,function

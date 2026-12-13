@@ -796,7 +796,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00420B70,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
 0x00420B80,authored_game,SecondaryGameplay,authored,high,game-music-resume-2026-11-28-origin
 0x00420BA0,authored_game,SecondaryGameplay,authored,high,game-music-pause-2026-11-28-origin
-0x00420BC0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00420BC0,unknown,ReplayRecording,indeterminate,unknown,th11-retained-replay-protocol-20261213
 0x00420BF0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00420C10,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00420C20,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1220,15 +1220,15 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00435FC0,unknown,PauseMenu,indeterminate,unknown,pause-menu-origin-2026-11-06
 0x00435FE0,authored_game,ReplayRecording,authored,high,th11-replay-menu-origin-20261213
 0x00436190,authored_game,ReplayInputPlayback,authored,high,th11-runtime-callback-origin-20261213
-0x004362F0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x004362F0,authored_game,ReplayRecording,authored,medium,th11-retained-replay-protocol-20261213
 0x00436330,authored_game,ReplayRecording,authored,high,th11-replay-menu-origin-20261213
-0x004363F0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x004363F0,authored_game,ReplayRecording,authored,medium,th11-retained-replay-protocol-20261213
 0x00436420,authored_game,ReplayRecording,authored,high,th11-game-origin-context-review-20261213
 0x00436B60,authored_game,SecondaryReplay,authored,high,th11-replay-menu-origin-20261213
 0x00436D20,unknown,ReplayRecording,indeterminate,unknown,replay-recording-callback-20261213
 0x00436D30,unknown,ReplayInputPlayback,indeterminate,unknown,replay-playback-update-callback-scope-20261202c
-0x00436D40,unknown,ReplayInputPlayback,indeterminate,unknown,replay-playback-pacing-20261213
-0x00436D80,unknown,ReplayInputPlayback,indeterminate,unknown,replay-playback-draw-20261213
+0x00436D40,authored_game,ReplayInputPlayback,authored,high,th11-replay-chain-registration-origin-20261213
+0x00436D80,authored_game,ReplayInputPlayback,authored,high,th11-replay-chain-registration-origin-20261213
 0x00436DA0,authored_game,SecondaryReplay,authored,high,th11-game-origin-context-review-20261213
 0x00436F30,authored_game,RuntimeReplaySceneRestore,authored,high,th11-runtime-callback-origin-20261213
 0x00437060,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213

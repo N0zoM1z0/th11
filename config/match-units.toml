@@ -27536,3 +27536,54 @@ linkages = [
   { offset = 22, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x0045FF91 },
   { offset = 35, type = "REL32", symbol = "_memset", target = 0x0046A720 },
 ]
+
+[units.get-replay-pacing-interval]
+artifact_kind = "linked-pe"
+source = "src/ReplayRetainedProtocol.cpp"
+inputs = []
+support_sources = ["probes/replay-retained-protocol-context.cpp"]
+output_dir = "build/match-linked/ReplayRetainedProtocol"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRetainedProtocolProbe@12"
+functions = ["GetReplayPacingInterval"]
+symbol = "?GetReplayPacingInterval@@YGHPAUReplayStateView@@@Z"
+target_address = 0x004362F0
+size = 53
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 17, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8 },
+]
+
+[units.stamp-replay-save-header]
+artifact_kind = "linked-pe"
+source = "src/ReplayRetainedProtocol.cpp"
+inputs = []
+support_sources = ["probes/replay-retained-protocol-context.cpp"]
+output_dir = "build/match-linked/ReplayRetainedProtocol"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRetainedProtocolProbe@12"
+functions = ["StampReplaySaveHeader"]
+symbol = "?StampReplaySaveHeader@@YGHH@Z"
+target_address = 0x004363F0
+size = 44
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SecondaryReplayCurrent@@3PAUReplayStateView@@A", target = 0x004A8EB8 },
+  { offset = 15, type = "REL32", symbol = "__time64", target = 0x004608B7 },
+  { offset = 30, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+]
+
+[units.enable-replay-auxiliary-chains]
+artifact_kind = "linked-pe"
+source = "src/ReplayRetainedProtocol.cpp"
+inputs = []
+support_sources = ["probes/replay-retained-protocol-context.cpp"]
+output_dir = "build/match-linked/ReplayRetainedProtocol"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRetainedProtocolProbe@12"
+functions = ["EnableReplayAuxiliaryChains"]
+symbol = "?EnableReplayAuxiliaryChains@@YAXXZ"
+target_address = 0x00420BC0
+size = 41
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryReplayCurrent@@3PAUReplayStateView@@A", target = 0x004A8EB8 },
+]

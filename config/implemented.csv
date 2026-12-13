@@ -1469,3 +1469,6 @@ BulletManagerStorageConstructor
 SecondarySpellStageStorageConstructor
 FrontStorageConstructor
 ReplayRecordStorageConstructor
+GetReplayPacingInterval
+StampReplaySaveHeader
+EnableReplayAuxiliaryChains

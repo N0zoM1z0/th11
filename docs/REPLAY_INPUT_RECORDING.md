@@ -186,3 +186,21 @@ contributions, with unchanged 1370-byte extent and 394/406 aligned
 instruction keys. Evidence: .analysis/gpt-web-20261213n/
 record-callback-review.txt, record-callback-strict.json,
 record-callback-cold.log and replay-init-all-callbacks-diag.log.
+
+## Retained pacing and save-header entries
+
+The independently retained 4362F0 worker has the same six-frame cadence
+as the registered auxiliary callback at 436D40, without that callback's
+extra scene-flag gate. The 4363F0 save-header helper sets the timestamp
+at +0C and stage at +68; the original pause save paths independently
+corroborate the current-stage/complete-stage convention. Both have
+medium-confidence game origin. The two original callback registrations
+(435974/435BA1 and 4359CC/435BF9) establish the pacing and draw callback
+origins at high confidence.
+
+The new natural C++ entries 4362F0, 4363F0 and 420BC0 reproduce their
+53-, 44- and 41-byte bodies with all six native address fields. The
+420BC0 entry clears the replay auxiliary-update and draw chain flags;
+its original provenance remains indeterminate. All three pass scoped
+cold replay. Evidence: `.analysis/gpt-web-origin11-20261213/
+replay-protocol-cold.log` and the three strict reports.
