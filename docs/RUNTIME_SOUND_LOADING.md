@@ -151,3 +151,19 @@ All six affected existing exact units cold-replay in the one sound
 loading context. Evidence:
 `.analysis/gpt-web-20261213h/wav-final-strict.json`,
 `wav-selected-diff.log` and `wav-affected-cold.log`.
+
+## 2026-12-13: PCM initialization scheduling
+
+InitializeRuntimeSoundDevice now clears the extra-byte count before
+setting the PCM tag and channel count, computes block alignment from
+channels and bits, and then publishes the format pointer. The full cold
+793-byte body retains all 24 fields, including the native WAV loader,
+and improves normalized operand-sensitive instruction alignment from
+218 to 226 of 230. Strict replay leaves five differing bytes
+(+304, +316, +324, +339, +687): the two PCM constant register
+assignments and one other encoding byte remain. Other field-order and
+argument-order trials did not close the gap. The WAV loader retains
+its 822-byte extent and twelve differences. All six existing exact
+units affected by the source change pass cold replay in the sound
+loading context. Evidence: `.analysis/gpt-web-20261213i/device-strict.json`,
+`wav-after-device.json`, and `device-affected.log` in that directory.

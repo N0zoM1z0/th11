@@ -224,12 +224,12 @@ int __stdcall InitializeRuntimeSoundDevice(SoundManagerQueueView *self, HWND win
     SoundBufferDescription description;
     memset(&description, 0, sizeof(description));
     memset(&format, 0, sizeof(format));
+    format.extraBytes = 0;
     format.formatTag = 1;
     format.channels = 2;
-    format.extraBytes = 0;
     format.bitsPerSample = 16;
-    description.format = &format;
     format.blockAlign = format.channels * (format.bitsPerSample / 8);
+    description.format = &format;
     self->thread = 0;
     description.size = sizeof(description);
     description.flags = 0x8008;
