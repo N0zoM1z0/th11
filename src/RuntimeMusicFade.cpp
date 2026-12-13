@@ -12,8 +12,9 @@ __forceinline void AdvanceRuntimeFadeMode(MusicControllerView *self)
         self->fadeRemaining = remaining;
         if (remaining <= 0)
         {
+            SoundBufferView **buffers = self->buffers;
             mode = 0;
-            if (Stop) self->buffers[0]->Stop();
+            if (Stop) buffers[0]->Stop();
         }
         else
         {

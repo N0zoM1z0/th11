@@ -50,3 +50,22 @@ the 228-byte PDB contribution against the full 255-byte
 requirement before byte replay. The next code-generation
 question is how the original inline method context preserves each mode's
 receiver and mode-field address without sharing a constant-zero register.
+
+## Real stream-start context and buffer-table lifetime (2026-12-13)
+
+The prepared-music start owner passes the address of g_MusicController
+to CreateMemoryMusicStream. Retaining that real call path in the
+focused link restores the native controller reloads between modes,
+the mode-field pointer and the separate zero stores. The complete
+cold contribution grows from 228 to the target's 255 bytes.
+All eight native fields (four global reads and four volume calls,
+including the tail jump) now replay at their reviewed offsets.
+
+Capturing the buffer-table pointer before clearing the mode further
+reduces the strict mismatch from eight to two bytes, +38 and +47:
+VC9 reuses ESI for that table while native uses EAX. The target's
+buffer load, mode store and virtual Stop call otherwise align.
+The alternative buffer-value and reference forms do not improve this.
+No existing exact unit consumes the changed fade source or probe.
+Evidence: .analysis/gpt-web-20261213n/fade-strict.json,
+fade-selected-diagnostic.log and fade-affected.log.

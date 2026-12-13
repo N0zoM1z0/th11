@@ -7,3 +7,9 @@ extern "C" void __stdcall RuntimeMusicFadeProbe(MusicControllerView *music, int 
     AdvanceRuntimeMusicFade();
     SetMusicBufferVolume(music, volume);
 }
+
+int __stdcall StartPreparedMusic(SoundManagerQueueView *self, int index);
+extern "C" __declspec(dllexport) int __stdcall RuntimeMusicStartProbe(SoundManagerQueueView *self, int index)
+{
+    return StartPreparedMusic(self, index);
+}
