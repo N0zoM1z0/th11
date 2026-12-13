@@ -642,3 +642,18 @@ without removing their exact proofs. The existing validator rule already
 supports these generated symbols. Evidence:
 `.analysis/gpt-web-origin7-20261213/remaining-header-scan.json`
 and `thread-and-string-refs.txt`.
+
+## Replay payload and pause-state protocols
+
+The actual replay writer repeats the retained segment event-count and
+total-payload arithmetic, including the 1518h/18A0h cursors and six-byte
+events. Its two stream-copy loops corroborate the independent size helpers.
+The spell record encoder and validator use the same +90Ch field and
+complementary native checksum constants. Pause close state26 is the
+complete state19 counterpart except for the state constant and rebased
+calls to the same signal worker. The score commit, resume and spell
+animation release have original game opcode/menu callers. Eleven origin
+decisions distinguish these specific game contracts from generic list
+and math helpers. See
+`.analysis/gpt-web-origin8-20261213/replay-pause-origin.tsv` and
+`state-refs.txt`.
