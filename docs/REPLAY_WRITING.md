@@ -220,3 +220,24 @@ field. Explicit Ghidra span reviews found distinct RET/CC boundaries
 and no observed entry or foreign interior references.
 Evidence: `.analysis/gpt-web-20261213j/segment-{unlink,release}-review.txt`
 and the two strict JSON reports in that directory.
+
+## Independent replay segment payload operations (2026-12-13)
+
+Five omitted entries at 4370A0, 4370B0, 4370D0, 4370F0 and 437130
+query the two payload lengths, the event count, their combined byte
+count, and append an input event. The existing writer corroborates
+the event cursor at +1518, secondary base +151C and secondary cursor
++18A0. Counts use signed division by six, not unsigned arithmetic;
+the combined count discards partial event bytes. Append writes three
+16-bit words, reloads the cursor for each store, advances six bytes
+and returns whether the count is at least 900. No added bounds checks.
+
+The two ECX member entries compile exactly as ordinary COFF. The three
+private-register entries use one ordinary dynamic /GL caller and
+reproduce EAX receivers, DX first event word and RET8 for append.
+The complete 14/28/23/42/83-byte owners have no linked address fields.
+All five pass strict comparison and cold replay. Ghidra explicit
+span reviews show separate RET/CC boundaries and no foreign interior
+references. Original nominal class and TU remain unknown. Evidence:
+`.analysis/gpt-web-20261213l/replay-*-review.txt` and
+the corresponding strict reports and `replay-payload-cold.log`.

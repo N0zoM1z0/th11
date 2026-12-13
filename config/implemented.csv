@@ -1380,3 +1380,8 @@ RefreshStageMeshVertices
 SetStageMeshRowFlags
 GetFrameClockSecondsUnlocked
 StartSecondaryGameplayAudioFile
+ReplaySegmentPayloadView::SecondaryBytes
+ReplaySegmentEventBytes
+ReplaySegmentEventCount
+ReplaySegmentPayloadView::TotalBytes
+AppendReplaySegmentEvent

@@ -25669,3 +25669,67 @@ linkages = [
   { offset = 98, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x0044A9C0 },
   { offset = 115, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0045FC2C },
 ]
+
+[units.replay-segment-secondary-bytes]
+artifact_kind = "coff"
+source = "src/ReplaySegmentPayload.cpp"
+object = "build/match/ReplaySegmentPayload.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ReplaySegmentPayloadView::SecondaryBytes"]
+symbol = "?SecondaryBytes@ReplaySegmentPayloadView@@QBEHXZ"
+target_address = 0x004370A0
+size = 14
+relocations = []
+
+[units.replay-segment-total-bytes]
+artifact_kind = "coff"
+source = "src/ReplaySegmentPayload.cpp"
+object = "build/match/ReplaySegmentPayload.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ReplaySegmentPayloadView::TotalBytes"]
+symbol = "?TotalBytes@ReplaySegmentPayloadView@@QBEHXZ"
+target_address = 0x004370F0
+size = 42
+relocations = []
+
+[units.replay-segment-event-bytes]
+artifact_kind = "linked-pe"
+source = "src/ReplaySegmentPayload.cpp"
+inputs = []
+support_sources = ["probes/replay-segment-payload-context.cpp"]
+output_dir = "build/match-linked/ReplaySegmentPayload"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplaySegmentPayloadProbe@16"
+functions = ["ReplaySegmentEventBytes"]
+symbol = "?ReplaySegmentEventBytes@@YGHPBUReplaySegmentPayloadView@@@Z"
+target_address = 0x004370B0
+size = 28
+linkages = []
+
+[units.replay-segment-event-count]
+artifact_kind = "linked-pe"
+source = "src/ReplaySegmentPayload.cpp"
+inputs = []
+support_sources = ["probes/replay-segment-payload-context.cpp"]
+output_dir = "build/match-linked/ReplaySegmentPayload"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplaySegmentPayloadProbe@16"
+functions = ["ReplaySegmentEventCount"]
+symbol = "?ReplaySegmentEventCount@@YGHPBUReplaySegmentPayloadView@@@Z"
+target_address = 0x004370D0
+size = 23
+linkages = []
+
+[units.append-replay-segment-event]
+artifact_kind = "linked-pe"
+source = "src/ReplaySegmentPayload.cpp"
+inputs = []
+support_sources = ["probes/replay-segment-payload-context.cpp"]
+output_dir = "build/match-linked/ReplaySegmentPayload"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplaySegmentPayloadProbe@16"
+functions = ["AppendReplaySegmentEvent"]
+symbol = "?AppendReplaySegmentEvent@@YGHPAUReplaySegmentPayloadView@@GGG@Z"
+target_address = 0x00437130
+size = 83
+linkages = []

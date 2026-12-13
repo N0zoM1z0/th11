@@ -1381,3 +1381,8 @@ RefreshStageMeshVertices,0x0040E810,function
 SetStageMeshRowFlags,0x0040E910,function
 GetFrameClockSecondsUnlocked,0x00446A30,function
 StartSecondaryGameplayAudioFile,0x0042A1C0,function
+ReplaySegmentPayloadView::SecondaryBytes,0x004370A0,function
+ReplaySegmentEventBytes,0x004370B0,function
+ReplaySegmentEventCount,0x004370D0,function
+ReplaySegmentPayloadView::TotalBytes,0x004370F0,function
+AppendReplaySegmentEvent,0x00437130,function

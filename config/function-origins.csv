@@ -818,6 +818,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00436D30,unknown,ReplayInputPlayback,indeterminate,unknown,replay-playback-update-callback-scope-20261202c
 0x00436DA0,unknown,SecondaryReplay,review,unknown,secondary-replay-stage-lifecycle-2026-11-13
 0x00436F30,unknown,RuntimeReplaySceneRestore,indeterminate,unknown,runtime-replay-scene-restore-20261130-origin
+0x004370A0,unknown,ReplayRecording,indeterminate,unknown,replay-segment-secondary-bytes-20261213
+0x004370B0,unknown,ReplayRecording,indeterminate,unknown,replay-segment-event-bytes-20261213
+0x004370D0,unknown,ReplayRecording,indeterminate,unknown,replay-segment-event-count-20261213
+0x004370F0,unknown,ReplayRecording,indeterminate,unknown,replay-segment-total-bytes-20261213
+0x00437130,unknown,ReplayRecording,indeterminate,unknown,append-replay-segment-event-20261213
 0x00437220,unknown,Replay,indeterminate,unknown,replay-mode-copy-review-20261213
 0x00437230,unknown,Random,indeterminate,unknown,text-random-accessors-20261213
 0x00437240,unknown,Random,indeterminate,unknown,text-random-accessors-20261213
