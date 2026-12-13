@@ -1083,9 +1083,11 @@ keeps direct factory expressions and ordinary intrinsic name copies.
 Evidence: `.analysis/spell-init-canonical-record-members-build-20261201.log`,
 `.analysis/secondary-spell-stage-init-frontier-full-replay-20261201.json` and
 its semantic diff; recipes `.analysis/spell-init-{record-members-trials,object-assignment-trial,scalar-id-wrapper-trial,first-record-copy-trial}-20261201.py`.
-The maintained output is `SecondarySpellStageInitializationCallees`; the older
-families remain available. The affected exact-unit selection is empty:
-`.analysis/spell-init-affected-exact-selection-20261201.log`.
+The narrow output is `SecondarySpellStageInitializationCallees`; the wider
+caller context is `ExecuteSecondaryActorInstructionFrontier`. The empty
+selection in `.analysis/spell-init-affected-exact-selection-20261201.log`
+belongs to that earlier trial. The master-binding checkpoint later replayed
+seven affected exact units in six contexts (`spell41-cold-affected.log`).
 
 
 A named inline ID-output helper and an inline four-byte ID receiver setter

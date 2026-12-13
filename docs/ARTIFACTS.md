@@ -6,18 +6,19 @@ compiler, the game-specific Wine prefix, the Ghidra project and
 `.analysis/factory-runtime/` private and intact. Keep target reviews, compiler
 traces, trial source, comparison logs and receipts.
 
-## Latest cleanup (2026-12-12)
+## Latest cleanup (2026-12-13)
 
-Archived 1,468 inactive, unconfigured `build/probe-ltcg/` directories
-(33,421 files). The archive is 332 MiB and saves **3.95 GiB** after compression.
-Every member was checked by size and SHA-256 before the unpacked copy was
-removed. The scoped replay, configured outputs, dispatcher trial families
-and previously retained manual contexts were excluded.
+Archived 392 older, unconfigured dispatcher probe directories (4,004 files).
+The 55 MiB archive replaces about 415 MiB of unpacked outputs. Each member
+was verified by size and SHA-256 before removal. The current actor-update
+probes, prior comparison bases, configured outputs, active replay and private
+trial sources and logs remain unpacked. Git objects were also packed without
+expiring reflogs or pruning objects.
 
-- Archive: `.analysis/archives/inactive-builds-handoff-20261212.tar.xz`
-- SHA-256: `b38f43c780c4145f86a91b7305e0ad0460259103dfdd252cbc4f534f01278f49`
-- Inventory: `.analysis/storage-handoff-verified-files-20261212.tsv`
-- Summary: `.analysis/storage-handoff-summary-20261212.json`
+- Archive: `.analysis/archives/older-dispatcher-probes-20261213.tar.xz`
+- SHA-256: `5d513db432afd3e83a922f71e841d710ce9796426f87d1407e667ea0f8fc1919`
+- Inventory: `.analysis/storage-handoff-verified-files-20261213.tsv`
+- Summary: `.analysis/storage-handoff-summary-20261213.json`
 
 ## Keep unpacked
 
@@ -33,12 +34,13 @@ From the repository root, find the exact path in the inventory and extract it
 from the corresponding archive. For example:
 
 ```bash
-rg -F 'build/probe-ltcg/gpt-web-resume5-factory-member/' .analysis/storage-handoff-verified-files-20261212.tsv
-tar -xJf .analysis/archives/inactive-builds-handoff-20261212.tar.xz build/probe-ltcg/gpt-web-resume5-factory-member
+rg -F 'build/probe-ltcg/gpt-6.2-sol-dispatch-stage-mesh23-fill/' .analysis/storage-handoff-verified-files-20261213.tsv
+tar -xJf .analysis/archives/older-dispatcher-probes-20261213.tar.xz build/probe-ltcg/gpt-6.2-sol-dispatch-stage-mesh23-fill
 ```
 
 | Earlier archive under `.analysis/archives/` | Inventory |
 | --- | --- |
+| `inactive-builds-handoff-20261212.tar.xz` | `.analysis/storage-handoff-verified-files-20261212.tsv` |
 | `inactive-builds-handoff-20261206.tar.xz` | `.analysis/storage-handoff-verified-files-20261206.tsv` |
 | `inactive-builds-handoff-20261204.tar.xz` | `.analysis/storage-handoff-verified-files-20261204.tsv` |
 | `inactive-builds-handoff-20261203.tar.xz` | `.analysis/storage-handoff-verified-files-20261203.tsv` |

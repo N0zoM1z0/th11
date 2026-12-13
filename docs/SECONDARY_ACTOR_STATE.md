@@ -1,30 +1,28 @@
 # Complete secondary actor state update
 
-Sixteen new complete source mappings cover5,896 target bytes, including the full
-4,230-byte state update and561-byte transition selector. Seven complete public
-primary-TU owners pass294 exact bytes and14 independently reviewed address fields.
-Thirteen new origin/boundary reviews remain indeterminate. Totals at that state checkpoint were
-2,097 candidates,416 reviewed boundaries,319 mappings and181 exact functions /
-22,739 bytes. Origins then were90 authored,314 indeterminate,10 exclusions and1,683 pending.
+The complete 4,230-byte actor state updater is mapped but not yet exact.
+Several of its callees, including the 561-byte transition selector and the
+animation position helpers, now have strict proofs. See the generated
+[progress ledger](PROGRESS.md) for repository totals.
 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
-| UpdateSecondaryActorState | 411750 | 4230 | 4125-byte wide cold contribution; non-exact |
-| SelectSecondaryActorTransition | 417B40 | 561 | Source534; non-exact |
-| AdvanceSecondaryMotion | 459540 | 75 | Exact;2 fields |
-| ComposeSecondaryMotion | 459590 | 215 | Source208/180 |
-| OffsetSecondaryTimer | 459210 | 96 | Exact;4 fields |
-| ClearMissingAnimationId | 456520 | 21 | Exact;2 fields; returns VM pointer |
-| ValidateSecondaryAnimationId | 419A20 | 30 | Exact;2 fields; returns integer0/1 |
-| SignalSecondaryAnimation | 4070E0 | 70 | Exact;2 fields |
-| ReleaseSecondaryAnimation | 4562E0 | 66 | Source64/39 |
-| PositionSecondaryAnimation | 4563A0 | 132 | Source126/104 |
-| PositionSecondaryAnimationVm | 456430 | 110 | Source110/45 |
-| PositionSecondaryAnimationRaw | 456330 | 97 | Source86/85 |
-| SecondaryGlobalStatusBits | 410780 | 28 | Exact;1 field |
-| AddSecondaryActorScore | 40CEB0 | 51 | Exact;3 fields |
-| IncrementSecondaryCollisionCount | 40BB10 | 19 | Exact;2 fields |
-| AddSecondaryCollisionValue | 40BAA0 | 95 | Source92/43 |
+| UpdateSecondaryActorState | 411750 | 4230 | 4,125-byte wide cold contribution; non-exact |
+| SelectSecondaryActorTransition | 417B40 | 561 | Exact; 8 fields |
+| AdvanceSecondaryMotion | 459540 | 75 | Exact; 2 fields |
+| ComposeSecondaryMotion | 459590 | 215 | Source present; non-exact |
+| OffsetSecondaryTimer | 459210 | 96 | Exact; 4 fields |
+| ClearMissingAnimationId | 456520 | 21 | Exact; 2 fields; returns VM pointer |
+| ValidateSecondaryAnimationId | 419A20 | 30 | Exact; 2 fields; returns integer 0/1 |
+| SignalSecondaryAnimation | 4070E0 | 70 | Exact; 2 fields |
+| ReleaseSecondaryAnimation | 4562E0 | 66 | Exact; 2 fields |
+| PositionSecondaryAnimation | 4563A0 | 132 | Exact; 5 fields |
+| PositionSecondaryAnimationVm | 456430 | 110 | Exact; 3 fields |
+| PositionSecondaryAnimationRaw | 456330 | 97 | Exact; 2 fields |
+| SecondaryGlobalStatusBits | 410780 | 28 | Exact; 1 field |
+| AddSecondaryActorScore | 40CEB0 | 51 | Exact; 3 fields |
+| IncrementSecondaryCollisionCount | 40BB10 | 19 | Exact; 2 fields |
+| AddSecondaryCollisionValue | 40BAA0 | 95 | Source present; non-exact |
 
 ## Complete large-owner flow and compiler context
 
@@ -59,22 +57,11 @@ seconds/hundredths, frame resets, distinct script returns and global-state gates
 Tracking preserves the counterintuitive native comparison between existing and
 current horizontal distances, then the tracking gate and lock-byte publication.
 
-Initial full source emits4023/3510 with a private EAX receiver and100-byte local
-frame. Actual script/actor/tween/animation/mesh/math support recovers the native
-stack receiver and92-byte frame naturally, giving4055/3295. Complete native frame
-logic, separate sound branches and real counter support give4177/3219. Adding
-the real quantizer/rotation definitions and revised pair source gives current
-4161/3261, with18 support TUs plus the primary; no forced register/frame,
-instruction bytes or padding. An independent audit finds all64 direct-call targets and their
-multiplicities, three indirect callbacks and five returns agree. This supports
-source completeness, not byte equality or whole-game runtime closure.
-
-All3261 normalized differences and the full69-byte size gap remain open. Early
-gaps include timer/call scheduling, vector/motion allocation
-and mesh arithmetic/control-flow layout. Original vector return ABI is open.
-Refreshed old diagnostics remain actor699->706/442, EH384->390/327, deleting31->
-30/20, unlink82->79/74, position309->310/269 and pair673->673/352. No EH/static/
-split-owner context is cropped or exempted.
+The initial link assigned the receiver to EAX. Real script, actor, tween,
+animation, mesh and math callees recovered the native stack input without
+forcing the ABI. Those early candidates used different link contexts; their
+size and difference counts are not the current baseline. The wide dispatcher
+context below is the baseline for the verified mesh checkpoint.
 
 ### Pair-tween calls and tracking distance (2026-12-13)
 
@@ -86,11 +73,11 @@ promoted, float-rounded difference emits `FABS` rather than calling
 pairs per distance and the `0x41` comparison test. The candidate still uses
 different registers and scratch homes there.
 
-That wide cold updater had 4,077 bytes and 1,067 instructions versus 4,230
-and 1,108 native. Its 67 calls, including three indirect sites, pair in
-order. There are 56 candidate absolute operands versus 61 native; duplicate
-reads and their staging still differ. The complete 16,556-byte dispatcher
-is unchanged after checking each field, local edge and table byte.
+Before the mesh change, the wide updater was 4,077 bytes and 1,067
+instructions. All 67 calls, including three indirect sites, pair in order.
+The mesh checkpoint has 56 absolute fields versus 62 native when the indexed
+graze-table operand is counted. Duplicate reads and staging remain open.
+The complete dispatcher is unchanged after field, edge and table replay.
 
 Native reuses the same pre-push `ESP+0x30` result home for the early pair
 updates and all three later VM factories. The candidate splits the factory
@@ -126,8 +113,8 @@ three-axis displacement separately from the writable vector passed to
 
 The cold reset-to-normalize interval grows from 503 to 530 bytes (549
 native). The full owner grows from 4,077 to 4,125 bytes, retaining all 67
-calls and a 120-field inventory. The frame still lacks dynamic alignment,
-and the normalized Z component's scale store is still absent. See
+calls and a 120-field inventory. It uses a `0x60` local frame without
+realigning ESP; the normalized Z component's scale store is still absent. See
 `state62-cold-mesh-window.log` and `state62-cold-updater-owner.log`.
 
 ## Pointer-return correction and exact helpers
