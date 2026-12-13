@@ -403,3 +403,23 @@ The full source/extent/relocation/match checks remain in effect.
 Positive ledger validation and three negative controls passed.
 Evidence: `.analysis/gpt-web-origin3-20261213/stl-origin.tsv`,
 `stl-refs.txt`, `stl-cold-1.log` and `stl-cold-2.log`.
+
+## Game debug, lifetime, shot and spell-state origin refinement
+
+The original debug chain registration and missed update tail jump
+establish the ECL debug browser's actual entry. The player, dialogue,
+actor/master and replay lifecycle bodies with explicit game-state
+operations are distinguished from compiler-generated destruction
+wrappers. The shot-pattern file loader, periodic emission, damage
+regions, mode-specific spell shapes and mesh callbacks, collision
+gauge, runtime scene state machine and th11.cfg loader have specific
+native format/state/caller evidence. The original owner TU and nominal
+class identity remain separate. Two duplicate families also preserve
+game-specific behavior: the ending animation-load copy has the same
+two actual call destinations as the registered worker; the stage
+effect worker matches the two established mode-specific clears with
+both original spell-state reads. Generic vector/timer copies and
+unreferenced allocation adapters are not assigned authored origin.
+Evidence: `.analysis/gpt-web-origin3-20261213/game-lifetime-origin.tsv`,
+`game-lifetime-refs.txt`, `game-lifetime-summary.txt` and
+`complete-body-duplicates.json`.
