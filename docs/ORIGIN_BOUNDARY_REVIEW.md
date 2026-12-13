@@ -307,3 +307,18 @@ otherwise missed incoming JMP is independently verified from callback
 with their native references in `.analysis/gpt-web-origin2-20261213/
 script-origin.tsv` and `script-refs.txt`. Original class/TU identity is
 still distinct from game origin.
+
+## Player, projectile, actor and laser origin refinement
+
+Thirty-two independently selected owners have direct native caller or
+registered vtable/callback evidence and game-specific operations. The
+review covers the actual projectile/drop allocators, player death and
+horizontal wrap, actor creation/lifetime/transition, life display and
+special activation, projectile-pool clearing, and line/infinite laser
+initialization, command, draw, graze and clear paths. The actual vtable
+and callback pointer cells are also checked against the PE. Generic
+geometry-only overlap and unregistered homing copies remain open;
+medium confidence is used where a specialized draw or helper is a
+plausible shared implementation. The owner-specific findings are in
+`.analysis/gpt-web-origin2-20261213/player-laser-origin.tsv`,
+`player-laser-refs.txt` and `player-laser-summary.txt`.
