@@ -281,15 +281,16 @@ int __cdecl ReleaseRuntimeSoundDevice()
 {
     SoundManagerQueueView *self = &g_SoundManagerQueue;
     if (self->records) { free(self->records); self->records = 0; }
+    // The native 32-bit loops compare signed addresses within the fixed global owner.
     SoundBufferView **buffers = SoundBuffers(self);
-    for (; buffers < SoundBuffers(self) + 128; ++buffers)
+    for (; reinterpret_cast<int>(buffers) < reinterpret_cast<int>(SoundBuffers(self) + 128); ++buffers)
     {
         if (buffers[128]) { buffers[128]->Release(); buffers[128] = 0; }
         if (*buffers) { (*buffers)->Release(); *buffers = 0; }
     }
     RuntimeSoundOwnerView *sound = reinterpret_cast<RuntimeSoundOwnerView *>(self);
     unsigned char **sample = sound->loadingSamples;
-    for (; sample < sound->loadingSamples + 46; ++sample)
+    for (; reinterpret_cast<int>(sample) < reinterpret_cast<int>(sound->loadingSamples + 46); ++sample)
         if (*sample) { free(*sample); *sample = 0; }
     if (!self->enabled) return 0;
     KillTimer(SoundTimerWindow(self), 1);
@@ -297,12 +298,18 @@ int __cdecl ReleaseRuntimeSoundDevice()
     reinterpret_cast<SoundDeviceOwnerView *>(self)->device = 0;
     SilenceBuffer(self)->Stop();
     if (SilenceBuffer(self)) { SilenceBuffer(self)->Release(); SilenceBuffer(self) = 0; }
-    delete g_MusicController;
-    g_MusicController = 0;
-    delete reinterpret_cast<RuntimeSoundDevice *>(self->enabled);
-    self->enabled = 0;
+    if (g_MusicController)
+    {
+        delete g_MusicController;
+        g_MusicController = 0;
+    }
+    if (self->enabled)
+    {
+        delete reinterpret_cast<RuntimeSoundDevice *>(self->enabled);
+        self->enabled = 0;
+    }
     void **prepared = reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(self) + 0x1ec0);
-    for (; prepared < reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(self) + 0x1ec0) + 16; ++prepared)
+    for (; reinterpret_cast<int>(prepared) < reinterpret_cast<int>(reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(self) + 0x1ec0) + 16); ++prepared)
         if (*prepared) { free(*prepared); *prepared = 0; }
     return 0;
 }

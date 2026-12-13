@@ -178,3 +178,19 @@ and `sound-affected-cold.log`. Additional PCM and private chunk argument
 order trials did not improve the remaining code; read-worker local/result
 variants retained 112 bytes, and routing through the preload wrapper
 lost the native direct file-load body.
+
+## 2026-12-13: exact sound device release
+
+The complete 306-byte ReleaseRuntimeSoundDevice is now exact. The three
+native array traversals compare signed 32-bit addresses within the fixed
+global manager, rather than unsigned pointer comparisons. Explicit
+integer address comparisons preserve those observed conditions for this
+historical 32-bit owner. The native music-controller and device-owner
+null branches skip both deletion and redundant null stores. Expressing
+those guards explicitly also restores the native global load ordering.
+The original 98/103 aligned instruction keys become 103/103; the
+complete strict replay has zero differences across all 306 bytes and
+25 reviewed fields. The device initializer and WAV loader remain at
+four and twelve differences. The seven affected exact units cold-replay
+in one context. Evidence: `.analysis/gpt-web-20261213j/release-strict.json`,
+`release-fields.log`, and `release-affected-cold.log`.
