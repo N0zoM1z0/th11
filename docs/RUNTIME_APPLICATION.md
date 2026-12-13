@@ -424,3 +424,21 @@ differences. The canonical unit is `initialize-runtime-session`; no prior
 exact unit used the changed source. Evidence:
 `.analysis/gpt-web-20261213d/session-field-review.txt` and
 `.analysis/gpt-web-20261213d/session-strict.json`.
+
+## Legacy Windows version encoding (2026-12-13)
+
+The omitted 271-byte owner at 0x458FE0..0x4590EE clears the complete
+OSVERSIONINFOA object, writes its size and calls GetVersionExA without
+testing its return. Platform Win32s returns 31; Win9x major 4 returns
+95 or 98 depending on whether the minor number is zero, otherwise
+major*100+minor. NT major 5 returns 2000, otherwise
+(major*100+minor)*10. Unknown platform returns -1. These are legacy
+observed codes, not current Windows detection recommendations.
+
+The ordinary C++ switch emits all six native GS return paths under
+pinned VC9 RTM normal COFF. All nine fields (cookie, memset, GetVersionExA,
+six cookie-check calls) replay with zero differences. The explicit span
+review found no observed incoming or foreign interior references.
+Evidence: `.analysis/gpt-web-20261213g/os-version-review.txt` and
+`os-version-cold.log` in the same directory. Original source provenance
+remains indeterminate.

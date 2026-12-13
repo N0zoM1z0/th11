@@ -1283,6 +1283,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00458E30,authored_game,AngleMath,authored,high,angle-math-target-review-2026-10-23
 0x00458ED0,authored_game,AngleMath,authored,high,angle-math-target-review-2026-10-23
 0x00458F70,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
+0x00458FE0,unknown,RuntimePlatform,indeterminate,unknown,runtime-windows-version-20261213
 0x004590F0,unknown,ConfigurationMenu,indeterminate,unknown,configuration-menu-support-origin-2026-11-06
 0x00459130,unknown,ConfigurationMenu,indeterminate,unknown,configuration-menu-support-origin-2026-11-06
 0x00459160,unknown,ConfigurationMenu,indeterminate,unknown,configuration-menu-support-origin-2026-11-06
