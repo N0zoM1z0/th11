@@ -25883,3 +25883,34 @@ size = 7
 linkages = [
   { offset = 3, type = "REL32", symbol = "?RecordReplayInputFrame@@YIHPAUReplayFrameRecordingView@@@Z", target = 0x00435FE0 },
 ]
+
+[units.initialize-replay-file-header]
+artifact_kind = "linked-pe"
+source = "src/ReplayStorageConstructors.cpp"
+inputs = []
+support_sources = ["probes/replay-storage-constructors-context.cpp"]
+output_dir = "build/match-linked/ReplayStorageConstructors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayStorageConstructorsProbe@8"
+functions = ["InitializeReplayFileHeader"]
+symbol = "?InitializeReplayFileHeader@@YGXPAUReplayFileHeaderStorageView@@@Z"
+target_address = 0x00437290
+size = 46
+linkages = []
+
+[units.initialize-replay-segment-storage]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayStorageConstructors.cpp"
+inputs = []
+support_sources = ["probes/replay-storage-constructors-context.cpp"]
+output_dir = "build/match-linked/ReplayStorageConstructors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayStorageConstructorsProbe@8"
+functions = ["InitializeReplaySegmentStorage"]
+symbol = "?InitializeReplaySegmentStorage@@YGPAUReplaySegmentStorageView@@PAU1@@Z"
+target_address = 0x004372C0
+size = 63
+linkages = [
+  { offset = 9, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]

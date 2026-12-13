@@ -834,6 +834,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00437220,unknown,Replay,indeterminate,unknown,replay-mode-copy-review-20261213
 0x00437230,unknown,Random,indeterminate,unknown,text-random-accessors-20261213
 0x00437240,unknown,Random,indeterminate,unknown,text-random-accessors-20261213
+0x00437290,unknown,ReplayRecording,indeterminate,unknown,initialize-replay-file-header-20261213
+0x004372C0,unknown,ReplayRecording,indeterminate,unknown,initialize-replay-segment-storage-20261213
 0x00437300,unknown,ReplayRecording,review,unknown,replay-stream-origin-open-2026-11-11
 0x004373A0,unknown,ReplayRecording,indeterminate,unknown,unlink-replay-write-segment-20261213
 0x004373E0,unknown,ReplayRecording,indeterminate,unknown,release-replay-write-segment-20261213

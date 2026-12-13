@@ -241,3 +241,19 @@ span reviews show separate RET/CC boundaries and no foreign interior
 references. Original nominal class and TU remain unknown. Evidence:
 `.analysis/gpt-web-20261213l/replay-*-review.txt` and
 the corresponding strict reports and `replay-payload-cold.log`.
+
+## Standalone header and segment initialization (2026-12-13)
+
+The omitted 46-byte file-header owner at 437290 clears the 0x24-byte
+header and sets t11r, version 4 and flags 0x100. The independent 63-byte
+segment owner at 4372C0 clears the complete 0x18B0 allocation, initializes
+both cursors and publishes its embedded node. The existing registry and
+writer corroborate these layouts. The header matches the complete native
+EAX entry with no address fields. The segment has its complete extent,
+private ESI argument, return address and sole memset field, but nine
+bytes differ because the stack cleanup precedes the event-cursor store
+rather than following it. Local pointer and genuine constructor trials
+retain the difference. Both spans have distinct RET/CC boundaries and
+no observed entry or interior references. Evidence:
+.analysis/gpt-web-20261213o/replay-*-constructor-review.txt,
+header-strict.json, segment-strict.json and storage-*-build.log.
