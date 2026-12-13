@@ -257,3 +257,23 @@ retain the difference. Both spans have distinct RET/CC boundaries and
 no observed entry or interior references. Evidence:
 .analysis/gpt-web-20261213o/replay-*-constructor-review.txt,
 header-strict.json, segment-strict.json and storage-*-build.log.
+
+### Encoder cursor capture and complete target fields (2026-12-13)
+
+Capture the input cursor before the dictionary-reset call, as observed at
+`4423D2` before `4423DA`. Express the token-length minimum with a positive
+clamp comparison. The 795-byte cold owner retains all 27 address fields;
+the reset call now occupies the native offset +59 (previously +55).
+Operand-sensitive instruction alignment improves from 194 to 195 of 240;
+masking candidate address-field positions for a same-offset diagnostic
+reduces the differing positions from 157 to 150. The candidate still
+uses different preserved registers and the final window write/search
+fields are displaced. Strict comparison rejects the field offsets, so
+this is not an exact result. The manifest now declares every native field:
+22 tree/window/root addresses and five calls, independently decoded from
+the target. Explicit consumed-byte counters and alternate slide-loop
+conditions did not improve the selected complete extent.
+All seven affected exact units pass, including the two wide consumers;
+the first combined replay hit its time limit during scene clearing, which
+passed on a separate cold retry. Evidence: `.analysis/gpt-web-20261213v/`
+`compress-{native-fields,selected-diag,selected-strict,affected-cold,wide-clearing-cold}.log`.

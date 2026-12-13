@@ -21,9 +21,8 @@ unsigned char *__stdcall CompressReplayData(const void *data, int size, int *com
     if (!output) return 0;
     unsigned char *out = output;
     *compressedSize = 0;
-    ResetReplayCompressionTree();
-
     const unsigned char *cursor = input;
+    ResetReplayCompressionTree();
     int position = 1;
     int count;
     int c;
@@ -43,7 +42,7 @@ unsigned char *__stdcall CompressReplayData(const void *data, int size, int *com
     int matchPosition = 0;
     while (length > 0)
     {
-        int matchLength = nextMatchLength < length ? nextMatchLength : length;
+        int matchLength = nextMatchLength > length ? length : nextMatchLength;
         if (matchLength <= 2)
         {
             matchLength = 1;
