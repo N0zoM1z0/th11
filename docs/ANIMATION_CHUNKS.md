@@ -315,3 +315,19 @@ The neighboring external source loader LoadAnimationChunkSource
 real loader-producer context, with all twelve fields replayed and zero
 differing bytes. Do not conflate this producer with the separate
 BeginLoadAnimationDocument owner or replay the full cohort.
+
+## Separate synchronous document load at 454140
+
+The independent 66-byte entry traces "::loadAnim : %s", calls the real
+document creation function, sets busy=1 for a non-null document and
+loops on AdvanceAnimationDocument's returned pointer until its busy
+field is zero. Unlike AcquireAnimationDocument, it does not Sleep or
+wait on runtime flags. The native loop does not introduce an extra
+null check after advancing the document. The new maintained source
+and focused linked recipe retain that behavior and all four original
+address fields. The narrow candidate is 68 bytes; the actual slot
+update/decoder context is 73 bytes and restores the original EDI
+advance argument, but has an extra aligned frame and early EDI save.
+This remains a non-exact frontier. The format-specific game origin
+is medium confidence; no incoming standalone reference is known.
+Evidence: `.analysis/gpt-web-origin9-20261213/anm-immediate-*-diag.log`.

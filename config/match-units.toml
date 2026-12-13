@@ -27383,3 +27383,23 @@ linkages = [
   { offset = 47, type = "REL32", symbol = "?DestroySecondaryProgramBrowser@@YGXPAUSecondaryProgramBrowserView@@@Z", target = 0x00438710 },
   { offset = 53, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.load-animation-document-immediate]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationDocumentImmediateLoad.cpp"
+inputs = []
+support_sources = ["probes/animation-document-immediate-load-context.cpp", "src/AnimationDocument.cpp", "src/AnimationChunk.cpp", "src/AnimationTrace.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/MenuControllerSupport.cpp", "probes/animation-document-destructor-context.cpp", "probes/animation-document-slots-context.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationTexture.cpp", "src/AnimationSprite.cpp", "probes/animation-texture-context.cpp", "src/ErrorLog.cpp", "src/ResourceFile.cpp"]
+output_dir = "build/match-linked/AnimationDocumentImmediateLoad"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationDocumentImmediateLoadProbe@12"
+functions = ["LoadAnimationDocumentImmediate"]
+symbol = "?LoadAnimationDocumentImmediate@@YGPAUAnimationDocumentView@@PAURenderBatchView@@PBDH@Z"
+target_address = 0x00454140
+size = 66
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnimationImmediateLoadTraceFormat@@3QBDB", target = 0x00497438 },
+  { offset = 7, type = "REL32", symbol = "?TraceAnimationLoad@@YAXZZ", target = 0x00456AD0 },
+  { offset = 17, type = "REL32", symbol = "?BeginLoadAnimationDocument@@YGPAUAnimationDocumentView@@PAURenderBatchView@@PBDH@Z", target = 0x00454190 },
+  { offset = 51, type = "REL32", symbol = "?AdvanceAnimationDocument@@YGPAUAnimationDocumentView@@PAU1@@Z", target = 0x004544C0 },
+]

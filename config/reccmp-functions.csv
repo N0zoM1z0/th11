@@ -1464,3 +1464,4 @@ DrawAllBulletLayers,0x00408E00,function
 ResetStageTimerFieldsCopy,0x004022E0,function
 LoadStageResourceStatus,0x00403930,function
 CreateSecondaryProgramBrowser,0x00438A30,function
+LoadAnimationDocumentImmediate,0x00454140,function

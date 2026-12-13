@@ -1511,7 +1511,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004450B0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004450C0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004450D0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x004450E0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x004450E0,library,MsvcCPPRT,exclude,medium,vc9-string-allocate-copy-origin-20261213
 0x00445130,library,MsvcCPPRT,exclude,high,vc9-standard-header-origin-20261213
 0x00445150,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00445160,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1752,7 +1752,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00453F80,authored_game,AnimationTexture,authored,high,animation-texture-origin-20261028
 0x004540A0,authored_game,AnimationTexture,authored,high,animation-texture-origin-20261028
 0x004540F0,authored_game,AnimationTexture,authored,high,animation-texture-origin-20261028
-0x00454140,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00454140,authored_game,AnimationDocument,authored,medium,th11-synchronous-anm-load-origin-20261213
 0x00454190,authored_game,AnimationDocument,authored,high,stage-resource-origin-20261024
 0x00454360,authored_game,AnimationDocument,authored,high,stage-resource-origin-20261024
 0x004543E0,authored_game,AnimationDocument,authored,high,animation-chunk-origin-20261028

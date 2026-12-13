@@ -691,3 +691,12 @@ map-suffix writes and relocates the scriptCount+spriteCount offsets at
 document+130. This companion-format adaptation is distinct from generic
 disk I/O. See `.analysis/gpt-web-origin9-20261213/anm-channel-origin.tsv`
 and `resource-refs.txt`.
+
+The retained synchronous ANM loader at 454140 now has a source mapping and
+medium-confidence format origin from its actual creation/advance call
+destinations and busy cursor protocol. The separate 4450E0 positive-count
+allocation wrapper has the same unsigned overflow test, native bad_alloc
+ThrowInfo/vtable and operator-new call as the adjacent verified narrow
+string allocation implementation at 445050, consistent with the pinned
+VC9 xmemory template. Classify the latter as library at medium confidence,
+without claiming a unique original template emission site.
