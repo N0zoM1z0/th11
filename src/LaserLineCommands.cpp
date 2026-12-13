@@ -52,7 +52,6 @@ void LaserLineInf::Unknown00()
             patternFlags |= 1;
             SetStageTimer(&patterns[0].timer, 0);
             patterns[0].words[4].f = 0.0f;
-            ++unknown418;
             break;
         case 4:
         {
@@ -69,7 +68,7 @@ void LaserLineInf::Unknown00()
                 patterns[1].words[1].f, patterns[1].words[0].f);
             if (unknown418 && Sound(this) >= 0) QueueMeshEffectSound(Sound(this));
             ++unknown418;
-            break;
+            continue;
         }
         case 8:
             patternFlags |= 8;
@@ -79,7 +78,7 @@ void LaserLineInf::Unknown00()
             patterns[2].words[5].i = command->values[2].i;
             if (unknown418 && Sound(this) >= 0) QueueMeshEffectSound(Sound(this));
             ++unknown418;
-            break;
+            continue;
         case 0x10:
         case 0x20:
         case 0x40:
@@ -93,21 +92,18 @@ void LaserLineInf::Unknown00()
             patterns[3].words[5].i = command->values[2].i;
             patterns[3].words[6].i = command->values[3].i;
             patterns[3].words[7].i = 0;
-            ++unknown418;
             break;
         case 0x100:
-            if (command->values[2].i <= 0) { ++unknown418; break; }
+            if (command->values[2].i <= 0) break;
             patternFlags |= operation;
             patterns[4].words[0].f = command->values[0].f >= 0.0f ? command->values[0].f : speed;
             --command->values[2].i;
             patterns[4].words[6].i = command->values[2].i;
             patterns[4].words[5].i = 0;
             patterns[4].words[7].i = command->values[3].i;
-            ++unknown418;
             break;
         case 0x200:
             *reinterpret_cast<int *>(unknown438) = command->values[2].i;
-            ++unknown418;
             break;
         case 0x800:
         {
@@ -119,50 +115,43 @@ void LaserLineInf::Unknown00()
             reinterpret_cast<unsigned char *>(animation)[0x41d] = 16;
             reinterpret_cast<unsigned char *>(animation)[0x41c] = 16;
             BindAnimationScript(file, script, animation);
-            ++unknown418;
             break;
         }
         case 0x1000:
             patternFlags |= operation;
             SetStageTimer(&patterns[5].timer, command->values[2].i);
-            ++unknown418;
             break;
         case 0x2000:
             state = 3;
-            ++unknown418;
             break;
         case 0x4000:
             QueueSecondaryActorSound(command->values[2].i, position.x);
-            ++unknown418;
             break;
         case 0x20000:
             patternFlags |= operation;
             SetStageTimer(&patterns[6].timer, command->values[2].i);
-            ++unknown418;
             break;
         case 0x40000:
             patternFlags |= operation;
             SetLocalTimer(&patterns[6].timer, command->values[2].i);
-            ++unknown418;
             break;
         case 0x200000:
             id = command->values[2].i;
             unknown418 = index + 1;
-            break;
+            continue;
         case 0x400000:
             unknown418 = command->values[2].i;
             continue;
         case 0x800000:
-            patternFlags |= operation;
+            patternFlags |= 0x800000u;
             patterns[8].words[0].f = command->values[0].f;
             patterns[8].words[1].f = command->values[1].f;
             SetStageTimer(&patterns[8].timer, 0);
             patterns[8].words[5].i = command->values[2].i;
-            ++unknown418;
             break;
         default:
-            ++unknown418;
             break;
         }
+        ++unknown418;
     }
 }

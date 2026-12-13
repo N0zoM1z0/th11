@@ -1215,3 +1215,22 @@ reordering command-index increments and stores in cases 200 and 2000
 produced 1212 bytes and was discarded. The strict interpreter comparison
 still rejects the extent. No exact owner is newly credited here. Evidence:
 .analysis/gpt-web-20261213f/laser-commands-*.
+
+## 2026-12-13: line command index-update and dispatch layout
+
+The 1236-byte line interpreter now advances ordinary commands at a common
+loop tail, preserves explicit index assignment and continuation for the
+sentinel and jump commands, and advances each sound command independently.
+The final 0x800000 arm uses its known operation bit directly. With the
+existing real polar producer, the cold complete contribution improves from
+1220 bytes and 243/287 operand-sensitive normalized instruction keys to
+1232 bytes and 283/287 keys. All 27 linked field roles (13 direct calls),
+five switch destinations by case, and all 16 selector bytes are retained.
+The native table starts at +1200, the candidate at +1196. The remaining
+differences include constant-one sharing in the small switch and sound
+arms, a float round-trip in command 0x100, and branch/field displacements.
+Strict comparison still rejects the full extent. The pure common-tail
+variant was 1260 bytes with 275 aligned keys; separate guarded sound exits
+and other store/float forms did not beat the selected candidate. No existing
+exact units consume this source. Evidence:
+`.analysis/gpt-web-20261213g/laser-selected-{diag,fields,strict}.log`.
