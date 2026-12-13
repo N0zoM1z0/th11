@@ -1,4 +1,5 @@
 #include "ReplayRecordFactories.hpp"
+#include "ReplayRecordCompleteStorage.hpp"
 #include "SecondaryReplayState.hpp"
 #include <new>
 #include <string.h>
@@ -7,15 +8,6 @@ int __stdcall LoadReplayStageData(ReplayInitStateView *state, void *source);
 
 namespace
 {
-// The full 0x2DC-byte storage is physically the same replay record base.
-// Placing its wipe in the final derived constructor body restores the native
-// eight-member EH vector construction followed immediately by memset.
-struct ReplayRecordCompleteStorage : TitleMenuRecordView
-{
-    ReplayRecordCompleteStorage() { memset(this, 0, sizeof(*this)); }
-};
-typedef char ReplayRecordCompleteSize[
-    (sizeof(ReplayRecordCompleteStorage) == 0x2dc) ? 1 : -1];
 __forceinline TitleMenuRecordView *AllocateReplayRecord()
 {
     return new ReplayRecordCompleteStorage;

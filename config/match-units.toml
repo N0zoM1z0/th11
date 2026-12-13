@@ -27517,3 +27517,22 @@ linkages = [
   { offset = 414, type = "REL32", symbol = "?AppendErrorLog@@YAPBDPAUErrorLogBufferView@@PBDZZ", target = 0x00458AF0 },
   { offset = 441, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0045FC2C },
 ]
+
+[units.replay-record-storage-constructor]
+artifact_kind = "linked-pe"
+source = "src/ReplayRecordFactories.cpp"
+inputs = []
+support_sources = ["probes/replay-record-storage-constructor-context.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/TitleMenuRecord.cpp"]
+output_dir = "build/match-linked/ReplayRecordStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRecordStorageConstructorProbe@8"
+functions = ["ReplayRecordStorageConstructor"]
+symbol = "??0ReplayRecordCompleteStorage@@QAE@XZ"
+target_address = 0x004356B0
+size = 45
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "??1ReplayRecordStageLink@@QAE@XZ", target = 0x004374D0 },
+  { offset = 6, type = "DIR32", symbol = "??0ReplayRecordStageLink@@QAE@XZ", target = 0x00437490 },
+  { offset = 22, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x0045FF91 },
+  { offset = 35, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]

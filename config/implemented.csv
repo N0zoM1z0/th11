@@ -1468,3 +1468,4 @@ StageAuxiliaryStorageConstructor
 BulletManagerStorageConstructor
 SecondarySpellStageStorageConstructor
 FrontStorageConstructor
+ReplayRecordStorageConstructor

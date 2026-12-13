@@ -1469,3 +1469,4 @@ StageAuxiliaryStorageConstructor,0x00406180,function
 BulletManagerStorageConstructor,0x00408390,function
 SecondarySpellStageStorageConstructor,0x0040BCC0,function
 FrontStorageConstructor,0x004288E0,function
+ReplayRecordStorageConstructor,0x004356B0,function

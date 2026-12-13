@@ -757,3 +757,15 @@ actual game-object/format context, not the presence of a compiler symbol
 or a generic allocation pattern. The independent constructor entry
 callers and precise original TU partition remain unknown. Evidence:
 `.analysis/gpt-web-origin11-20261213/lifetime-counterpart-origin.tsv`.
+
+The retained replay-record constructor at 4356B0 now has an independent
+exact source proof. The actual ReplayRecordCompleteStorage class was
+extracted from the factory's anonymous namespace into a shared header
+without changing its construction operation. Two placement-new callers
+retain the complete original ESI-receiver constructor: eight stage-link
+members through the real EH array iterator, then the full 2DCh clear.
+All 45 bytes and four native fields pass cold replay. All eight affected
+pre-existing exact units in seven contexts also passed, including the
+playback factory and both wide menu/game contexts. Evidence:
+`.analysis/gpt-web-origin11-20261213/replay-ctor-final-strict.json`,
+`replay-ctor-cold.log` and `replay-affected-*.log`.
