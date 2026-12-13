@@ -1403,3 +1403,4 @@ FindAnimationChildVm
 CalculateRectangleBounds
 CopyRuntimeTextLine
 UnregisterChainElementLocked
+CreateOwnedChainElement

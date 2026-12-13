@@ -1288,6 +1288,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00456CB0,authored_game,Chain,authored,high,callback-chain-engine-target-2026-10-23
 0x00456E10,authored_game,Chain,authored,high,callback-chain-engine-target-2026-10-23
 0x00456F30,unknown,Chain,indeterminate,unknown,runtime-chain-drain-span-20261204
+0x00456FD0,unknown,Chain,indeterminate,unknown,create-owned-chain-element-20261213
 0x00457030,unknown,Chain,indeterminate,unknown,unregister-chain-element-locked-20261213
 0x00457080,authored_game,Chain,authored,high,callback-chain-engine-target-2026-10-23
 0x004571A0,unknown,InputState,indeterminate,unknown,legacy-joystick-init-span-20261204

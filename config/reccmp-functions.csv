@@ -1404,3 +1404,4 @@ FindAnimationChildVm,0x00456850,function
 CalculateRectangleBounds,0x004347C0,function
 CopyRuntimeTextLine,0x004592E0,function
 UnregisterChainElementLocked,0x00457030,function
+CreateOwnedChainElement,0x00456FD0,function
