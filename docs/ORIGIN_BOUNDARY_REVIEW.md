@@ -358,3 +358,24 @@ both an arbitrary authored exact function and a library exclusion
 on a generated exact owner. The unreferenced short delete adapters
 remain indeterminate because their original provenance is ambiguous.
 Evidence: `.analysis/gpt-web-origin2-20261213/deleting-refs.txt`.
+
+## ANM execution and archive-format adaptation
+
+The 12,056-byte ANM interpreter and four operand/destination decoders
+are identifiable format-specific code: all 104 original jump cells
+resolve into its code, and the native 10000..10022 variable convention
+accesses particular VM fields and game runtime/RNG state. The actual
+script binder and game stage callers establish the integration. The
+review also confirms the specific ANM sprite/scene factory, renderer
+startup and layer scheduling, document update and randomized fan
+implementation, using the original entry and callback references.
+
+THA1 directory loading and entry decoding have affirmative proprietary
+format evidence (magic, header adjustment, cipher parameters and
+aligned name/metadata records). Treat these two specific adapters as
+medium-confidence game code, not evidence that the original Pbg
+framework, underlying compression/cipher algorithms or generic file
+wrappers were authored by the game developer. Generic renderer/D3D
+operations remain indeterminate. Seventeen individual decisions and
+native entry evidence: `.analysis/gpt-web-origin3-20261213/
+anm-pbg-origin.tsv`, `anm-pbg-refs.txt` and `anm-pbg-summary.txt`.
