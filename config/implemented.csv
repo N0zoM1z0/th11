@@ -1396,3 +1396,4 @@ ResetReplayStageLinkCursors
 ReplayRecordUpdate
 InitializeReplayFileHeader
 InitializeReplaySegmentStorage
+ReleaseRuntimeGameStorage

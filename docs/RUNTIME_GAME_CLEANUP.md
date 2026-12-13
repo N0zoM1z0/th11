@@ -207,3 +207,14 @@ units in the other context. The earlier nine-byte checkpoint and
 intervening compiler-context changes are superseded by this proof.
 Evidence: .analysis/gpt-web-20261213o/cleanup-reviewed-fields.log,
 cleanup-strict.json and cleanup-affected-cold.log.
+
+The independent storage-release wrapper at 420370..420383 calls the
+real scene cleanup at 41FE10, calls scalar operator delete, and returns
+the previous address. Its newly maintained C++ source and dedicated
+context link the full scene cleanup. The native receiver is ESI;
+the 18-byte candidate retains that interface and both calls but lacks
+the native ECX save and restore, so strict comparison rejects the
+20-byte extent. Dynamic output-pointer and two-owner callers did not
+restore the extra preservation. Existing exact contexts are unchanged.
+Evidence: .analysis/gpt-web-20261213o/game-storage-release-review.txt,
+release-final-strict.log and release-*-build.log.

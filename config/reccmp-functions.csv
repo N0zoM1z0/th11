@@ -1397,3 +1397,4 @@ ResetReplayStageLinkCursors,0x00437200,function
 ReplayRecordUpdate,0x00436D20,function
 InitializeReplayFileHeader,0x00437290,function
 InitializeReplaySegmentStorage,0x004372C0,function
+ReleaseRuntimeGameStorage,0x00420370,function

@@ -480,6 +480,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041FE10,unknown,RuntimeGame,indeterminate,unknown,runtime-game-cleanup-20261130-origin
 0x004202D0,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
 0x00420340,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
+0x00420370,unknown,RuntimeGameCleanup,indeterminate,unknown,runtime-game-storage-release-20261213
 0x00420390,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
 0x00420810,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
 0x00420840,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
