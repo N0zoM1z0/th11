@@ -290,3 +290,20 @@ state fields and key callees are recorded in the origin ledger and in
 `menu-origin-decisions.tsv`, `menu-origin-native-summary.txt` and the
 entry-reference report in the same private directory. Existing exact
 proofs are unchanged; newly confirmed origins change the authored denominator.
+
+## SCPT/ECL format-specific origin review
+
+The native interpreter is tied to the TH11 script format rather than
+an assumed generic VM: the original SCPT/version check, ANIM/ECLI
+extension parser, program vtable slots and the 16-byte instruction
+header with difficulty gating, operand-reference mask and host dispatch
+establish that relationship. The scheduler, format-specific argument,
+reference and frame helpers, and ECL debug browser now have individual
+authored-game dispositions. Medium confidence is retained for the
+reusable-looking format-specific helpers; generic push/pop arithmetic
+and unrelated math wrappers remain indeterminate. The browser update's
+otherwise missed incoming JMP is independently verified from callback
+4390A0 and registration cell 4386A2. Seventeen decisions are recorded
+with their native references in `.analysis/gpt-web-origin2-20261213/
+script-origin.tsv` and `script-refs.txt`. Original class/TU identity is
+still distinct from game origin.
