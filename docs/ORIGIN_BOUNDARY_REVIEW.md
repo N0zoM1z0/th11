@@ -277,3 +277,16 @@ Do not apply this criterion to the generic animation interpreter, RNG,
 math or compression routines without distinct affirmative evidence.
 Private evidence: `.analysis/gpt-web-close-20261213/large-game-origin-refs.txt`,
 `game-origin-native-summary.txt` and `gameplay-origin-decisions.tsv`.
+
+The menu and hint pass confirms another 23 owners. The real menu dispatcher
+and registered pause draw/update callbacks tie the individual page state
+machines to TH11's difficulty/Extra locks, character and partner choices,
+practice/replay selection, name editing, music-room comments and title
+transitions. The two hint persistence owners implement the game's stage/Tips
+record format and the runtime hint updater consumes those records. The audio
+and joystick refresh bodies are the game-specific animated option displays,
+not general mixer or device libraries. Individual native caller addresses,
+state fields and key callees are recorded in the origin ledger and in
+`menu-origin-decisions.tsv`, `menu-origin-native-summary.txt` and the
+entry-reference report in the same private directory. Existing exact
+proofs are unchanged; newly confirmed origins change the authored denominator.
