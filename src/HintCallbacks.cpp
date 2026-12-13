@@ -7,7 +7,7 @@
 #include <math.h>
 #include <new>
 
-extern AnimationFileView *g_StageSpellOverlayFile;
+#include "RuntimeSurfaces.hpp"
 
 namespace
 {
@@ -128,8 +128,10 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             AnimationVmView *vm;
             if (record->scale <= 1.0f)
             {
-                self->vmIds[self->nextSlot] = g_StageSpellOverlayFile->CreatePositionedVmId(
-                    &record->position, self->nextSlot + 4, 22).value;
+                AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
+                AnimationVmId id = file->CreatePositionedVmId(
+                    &record->position, self->nextSlot + 4, 22);
+                self->vmIds[self->nextSlot] = id.value;
                 vm = HintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, 15);
                 AnimateHintScale(vm, record->scale, record->scale,
@@ -137,8 +139,10 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             }
             else if (record->scale <= 2.0f)
             {
-                self->vmIds[self->nextSlot] = g_StageSpellOverlayFile->CreatePositionedVmId(
-                    &record->position, self->nextSlot + 14, 22).value;
+                AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
+                AnimationVmId id = file->CreatePositionedVmId(
+                    &record->position, self->nextSlot + 14, 22);
+                self->vmIds[self->nextSlot] = id.value;
                 vm = FindCreatedHintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, static_cast<unsigned char>(record->scale * 15.0));
                 AnimateHintScale(vm,
@@ -147,8 +151,10 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             }
             else
             {
-                self->vmIds[self->nextSlot] = g_StageSpellOverlayFile->CreatePositionedVmId(
-                    &record->position, self->nextSlot + 14, 22).value;
+                AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
+                AnimationVmId id = file->CreatePositionedVmId(
+                    &record->position, self->nextSlot + 14, 22);
+                self->vmIds[self->nextSlot] = id.value;
                 vm = FindCreatedHintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, 30);
                 AnimateHintScale(vm,

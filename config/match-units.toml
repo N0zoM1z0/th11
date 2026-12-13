@@ -18221,7 +18221,36 @@ functions = ["ProcessRuntimeHintRecords"]
 symbol = "?ProcessRuntimeHintRecords@@YGHPAUHintNode@@PAUHintInf@@@Z"
 target_address = 0x00421300
 size = 1371
-linkages = []
+linkages = [
+  { offset = 37, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 0x50 },
+  { offset = 82, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 202, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004981D0 },
+  { offset = 238, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x588 },
+  { offset = 255, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
+  { offset = 304, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 393, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x00498400 },
+  { offset = 436, type = "DIR32", symbol = "__real@40000000", target = 0x004981A8 },
+  { offset = 462, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x588 },
+  { offset = 479, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
+  { offset = 513, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 526, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 547, type = "DIR32", symbol = "__real@402e000000000000", target = 0x00498078 },
+  { offset = 608, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 614, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x00498400 },
+  { offset = 659, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x588 },
+  { offset = 676, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
+  { offset = 718, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 723, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 752, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 762, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x00498400 },
+  { offset = 805, type = "REL32", symbol = "?SetAnimationScaleTween@@YGXPAUAnimationVmView@@PBUAnimationFloatPair@@1HE@Z", target = 0x00423120 },
+  { offset = 920, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 960, type = "REL32", symbol = "?FormatRightAlignedTextureText@@YAXPAUFormattedTextVmView@@KKHHPBDZZ", target = 0x00454D00 },
+  { offset = 1057, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 1112, type = "REL32", symbol = "?FormatTextureText@@YAXPAUFormattedTextVmView@@KKHHHPBDZZ", target = 0x00454C60 },
+  { offset = 1227, type = "REL32", symbol = "?FormatCenteredTextureText@@YAXPAUFormattedTextVmView@@KKHHPBDZZ", target = 0x00454DE0 },
+  { offset = 1338, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
 
 [units.update-runtime-hint-manager]
 frontier = true

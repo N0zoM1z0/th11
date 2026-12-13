@@ -63,3 +63,23 @@ positions respectively, including extent/layout changes. Evidence:
 `.analysis/hint-update-callback-strict-20261201.json`,
 `.analysis/hint-draw-callback-strict-20261201.json` and
 `.analysis/hint-callbacks-cold-20261201.log`.
+
+## Record creation result lifetime (2026-12-13)
+
+Capture the animation file and returned AnimationVmId in each of the
+three scale branches before publishing the ID. The file is the existing
+RuntimeSurfaceOwnerView animation field at MainRuntime+0x588, rather
+than an independent global object. The complete record contribution grows
+from 1342 to 1359 bytes (1371 native), and operand-sensitive instruction
+alignment improves from 264 to 315 of 360. All ten direct transfers
+remain, including the three factories, both explicit lookup calls,
+the scale tween, all three text formatting calls and the release.
+The independent native field inventory has 28 fields; the candidate
+has 26 because its file read is hoisted across the mutually exclusive
+creation branches. Retaining separate reads with named IDs in just
+two branches gives 1360 bytes but only 260 aligned keys. The selected
+source has a much better full instruction alignment and remains
+nonexact. The 654-byte update owner retains its previous comparison,
+and both existing exact callbacks pass cold replay. Evidence:
+.analysis/gpt-web-20261213p/hint-selected-fields.log,
+hint-final-strict.log and hint-affected-cold.log.
