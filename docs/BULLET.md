@@ -1005,3 +1005,28 @@ float-reader tail. The separate exact reset primary unit is unchanged.
 The selected dispatcher retains 16,544 bytes, 4,017 instructions, 467
 calls, 135 entries, and all reader multiplicities. Evidence:
 .analysis/gpt-web-20261211-bullet-spawn/.
+
+## 2026-12-13: common position-vector addition and positioned-factory arguments
+
+The complete record-update owner now uses the same typed three-component
+addition in its active and half-speed paths. Keep the two rounded vector
+temporaries in the half-speed path, and use the active position reference
+for movement, collision tests, effects and sound. The earlier candidate
+repeated record-relative Y/Z accesses despite retaining the position address.
+
+The previous link specialized the positioned factory to layer 22, dropping
+the native stack layer argument at both collision effect sites. The independent
+variable-input caller in `probes/bullet-positioned-vm-context.cpp` preserves the
+general factory interface (the native game also calls it with other layers).
+Only the record frontier context adds that probe.
+
+The selected cold primary-TU contribution is 1,020 bytes versus 1,019
+native and 1,028 before this change. It retains all 25 direct calls and
+all 35 ordered link-resolved symbol identities; 211 of 266 target instruction
+keys align versus 207 previously (addresses normalized, other operands
+retained). This is a diagnostic, not exactness. The strict comparator rejects
+the extent; private EBX receiver, stack homes, register roles and x87
+scheduling remain open. A position-reference-only variant was 1,016 bytes
+with 191 aligned keys; it was not selected. All twelve affected exact
+consumers passed cold replay in four contexts. No full cohort was replayed.
+Evidence: `.analysis/gpt-web-20261213b/bullet-{shared-add-diagnostic,selected-fields,shared-add-affected}.log`.

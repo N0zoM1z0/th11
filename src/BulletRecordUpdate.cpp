@@ -20,13 +20,18 @@ __forceinline void ScaleBulletVector(CameraVector &output,
     output.z = input.z * scale;
 }
 
-__forceinline void MoveBullet(BulletUpdateRecordView *self)
+__forceinline void AddBulletMovement(CameraVector &position, const CameraVector &movement)
+{
+    position.x += movement.x;
+    position.y += movement.y;
+    position.z += movement.z;
+}
+
+__forceinline void MoveBullet(CameraVector &position, const CameraVector &velocity)
 {
     CameraVector movement;
-    ScaleBulletVector(movement, self->velocity, g_AnimationTimeScale);
-    self->position.x += movement.x;
-    self->position.y += movement.y;
-    self->position.z += movement.z;
+    ScaleBulletVector(movement, velocity, g_AnimationTimeScale);
+    AddBulletMovement(position, movement);
 }
 
 __forceinline void MoveBulletHalfSpeed(BulletUpdateRecordView *self)
@@ -34,9 +39,7 @@ __forceinline void MoveBulletHalfSpeed(BulletUpdateRecordView *self)
     CameraVector scaled, movement;
     ScaleBulletVector(scaled, self->velocity, g_AnimationTimeScale);
     ScaleBulletVector(movement, scaled, 0.5f);
-    self->position.x += movement.x;
-    self->position.y += movement.y;
-    self->position.z += movement.z;
+    AddBulletMovement(self->position, movement);
 }
 }
 
@@ -63,6 +66,7 @@ int __stdcall UpdateBulletRecord(BulletUpdateRecordView *self)
         break;
     case 1:
 active:
+    {
         ExecuteBulletPatternCommands(self);
         if (self->patternFlags)
         {
@@ -84,32 +88,34 @@ active:
                     OffsetSecondaryTimer(&self->patterns[5].timer, -1.0f);
             }
         }
-        MoveBullet(self);
+        CameraVector &position = self->position;
+        MoveBullet(position, self->velocity);
         if (self->flags & 2)
         {
             int collision;
             if (!(self->flags & 0x10))
-                collision = CheckSecondaryPlayerRectangle(&self->width, &self->position);
+                collision = CheckSecondaryPlayerRectangle(&self->width, &position);
             else
-                collision = CheckSecondaryActorCollision(&self->position, self->width);
+                collision = CheckSecondaryActorCollision(&position, self->width);
             if (collision == 1)
             {
                 self->state = 3;
                 self->animation.event = 1;
                 if (self->clearScript >= 0)
                     g_SecondaryActorFiles->file->CreatePositionedVmId(
-                        &self->position, self->clearScript, 0x16);
+                        &position, self->clearScript, 0x16);
             }
             else if (collision == 2 && !(self->flags & 4))
             {
                 IncrementSecondaryCollisionCount();
                 self->flags |= 4;
-                g_SecondaryActorFiles->file->CreatePositionedVmId(&self->position, 0x9c, 0x16);
+                g_SecondaryActorFiles->file->CreatePositionedVmId(&position, 0x9c, 0x16);
                 AddSecondaryCollisionValue(g_BulletGrazeValues[g_SecondaryActorDifficulty]);
-                QueueSecondaryActorSound(0x1c, self->position.x);
+                QueueSecondaryActorSound(0x1c, position.x);
             }
         }
         break;
+    }
     }
 
     if (self->animation.unknown3ac)
