@@ -728,3 +728,16 @@ bullet and spell owners, not an authored replacement for the compiler's
 array iterator. The replay constructor counterpart remains source-unmapped.
 Evidence: `.analysis/gpt-web-origin10-20261213/retained-constructors-cold.log`
 and the three constructor strict reports.
+
+## Specific scene factories, input and dialogue protocol
+
+Twelve further owners have independently checked native call destinations
+and explicit game state operations. These include the player, popup,
+leaderboard, hint and screen-effect factories; ordered game scene teardown;
+the HUD slot27 cleanup and game actor-master reset; and the replay input
+repeat and dialogue text contracts. The text decoder's byte key77h, step7
+and increment10h and the input thresholds8/26 were checked in the original
+instructions. Generic device polling, animation geometry, allocation
+primitives and container helpers remain unresolved. Evidence:
+`.analysis/gpt-web-origin10-20261213/game-factory-protocol-origin.tsv`
+and `lifecycle-refs.txt`.
