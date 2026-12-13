@@ -95,10 +95,16 @@ is unchanged after checking each field, local edge and table byte.
 Native reuses the same pre-push `ESP+0x30` result home for the early pair
 updates and all three later VM factories. The candidate splits the factory
 results between two homes. The target aligns its stack to eight bytes and
-allocates `0x5C`; local alignment probes alone give `0x60` and regress the
-caller. Preserve the shared result lifetime before revisiting alignment.
-Evidence: `state46-ghidra-part-{a,b}.txt`, `state48-cold-*.log` and
-`state46-scratch-alignment.log` in `.analysis/gpt-6.2-sol-dispatch/`.
+allocates `0x5C`. An aligned local with the real LTCG scheduler and chain
+registration instead gives `SUB ESP, 0x60` without realigning ESP. Making
+only the scheduler opaque in a diagnostic link restores both `AND ESP, -8`
+and `SUB ESP, 0x5C`. That control changes the dispatcher and reverses the
+pair-tween's private register assignment. By-value pair returns leave the
+same register gap. Keep the real LTCG caller context.
+
+Evidence: `state46-ghidra-part-{a,b}.txt`, `state48-cold-*.log`,
+`state57-chain-opacity.log` and `state60-pair-return.log` in
+`.analysis/gpt-6.2-sol-dispatch/`.
 
 ## Pointer-return correction and exact helpers
 
