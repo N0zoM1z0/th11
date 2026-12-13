@@ -483,3 +483,14 @@ the six local table entries, and all 15 reviewed fields now pass cold
 strict replay. Other exact recipes are unchanged. Evidence:
 `.analysis/gpt-web-close-20261213/aux-dispatch-final-strict.json`,
 `aux-dispatch-cold.log` and `aux-effect-callee-refs.txt`.
+
+## Independent retained constructor at 406180
+
+The native construction operation is also inlined at 406454..40647F
+inside CreateStageAuxiliary. All member offsets, the embedded VM call,
+whole-object clear and singleton store correspond. The actual existing
+StageAuxiliaryView constructor, retained by two independent placement-new
+calls, emits its standalone ESI receiver and complete 47-byte body.
+All three original address fields pass cold strict comparison. No existing
+source or exact recipe needed to change. Evidence:
+`.analysis/gpt-web-origin10-20261213/stage-aux-ctor-strict.json`.

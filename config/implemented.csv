@@ -1464,3 +1464,4 @@ ResetStageTimerFieldsCopy
 LoadStageResourceStatus
 CreateSecondaryProgramBrowser
 LoadAnimationDocumentImmediate
+StageAuxiliaryStorageConstructor

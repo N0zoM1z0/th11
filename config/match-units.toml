@@ -27403,3 +27403,21 @@ linkages = [
   { offset = 17, type = "REL32", symbol = "?BeginLoadAnimationDocument@@YGPAUAnimationDocumentView@@PAURenderBatchView@@PBDH@Z", target = 0x00454190 },
   { offset = 51, type = "REL32", symbol = "?AdvanceAnimationDocument@@YGPAUAnimationDocumentView@@PAU1@@Z", target = 0x004544C0 },
 ]
+
+[units.stage-auxiliary-storage-constructor]
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryLifecycle.cpp"
+inputs = []
+support_sources = ["probes/stage-auxiliary-constructor-context.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/StageAuxiliaryStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageAuxiliaryConstructorProbe@8"
+functions = ["StageAuxiliaryStorageConstructor"]
+symbol = "??0StageAuxiliaryView@@QAE@XZ"
+target_address = 0x00406180
+size = 47
+linkages = [
+  { offset = 15, type = "REL32", symbol = "??0StageEmbeddedVm@@QAE@XZ", target = 0x00402270 },
+  { offset = 28, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 40, type = "DIR32", symbol = "?g_MeshEffectEnemy@@3PAUMeshEffectEnemyView@@A", target = 0x004A8D64 },
+]
