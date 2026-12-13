@@ -87,6 +87,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004055C0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004055D0,authored_game,StageTween,authored,high,stage-tween-origin-20261028
 0x004058C0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x004058D0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x004058E0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x00405900,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00405910,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00405950,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -166,6 +168,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00406620,authored_game,StageAuxiliary,authored,high,auxiliary-update-camera-ghidra-pe-20261117
 0x00406710,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00406720,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29
+0x004067A0,authored_game,StageAuxiliary,authored,high,game-split-origin-review-20261213
 0x00406820,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00406830,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00406840,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -192,6 +195,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004075F0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00407600,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00407610,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00407620,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x00407630,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x00407650,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00407670,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00407680,authored_game,StageAuxiliary,authored,high,stage-mode5-initialization-ghidra-20261117
@@ -338,6 +343,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D040,unknown,SecondaryDebug,indeterminate,unknown,secondary-debug-items-cold-coff-20261117
 0x0040D060,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040D070,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x0040D080,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0040D090,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x0040D0A0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040D0B0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040D0C0,unknown,SecondaryLifetime,indeterminate,unknown,secondary-master-precleanup-origin-20261112
@@ -795,6 +802,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00420C20,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00420C30,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00420C50,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00420C60,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x00420C70,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x00420C80,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00420C90,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00420CA0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -849,6 +858,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004230D0,unknown,hint adjacent tween helpers,indeterminate,unknown,hint-tween-helpers-20261201-origin
 0x004230E0,unknown,hint adjacent tween helpers,indeterminate,unknown,hint-tween-helpers-20261201-origin
 0x00423120,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
+0x004231B0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x004231C0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x004231D0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004231E0,unknown,item manager,indeterminate,unknown,item-manager-constructor-20261201-origin
 0x00423220,authored_game,Item,authored,high,item-data-constructor-2026-11-28-origin
@@ -1038,6 +1049,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042B880,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0042B890,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0042B8A0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x0042B8B0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0042B8C0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x0042B8D0,unknown,RuntimeUpdate,indeterminate,unknown,runtime-scene-trace-20261204
 0x0042B8E0,unknown,MainRuntime,indeterminate,unknown,runtime-music-fade-20261130-origin
 0x0042B9E0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1143,6 +1156,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00433CA0,unknown,SecondaryProjectiles,indeterminate,unknown,secondary-projectile-origin-2026-10-29
 0x00433CD0,unknown,SecondaryProjectiles,indeterminate,unknown,secondary-projectile-origin-2026-10-29
 0x00433CF0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00433D10,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x00433D30,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x00433D40,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00433D60,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29
 0x00433D80,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1577,6 +1592,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00448A50,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00448A90,unknown,ScreenEffect,indeterminate,unknown,screen-effect-origin-2026-11-06
 0x00448F20,unknown,SecondaryHud,indeterminate,unknown,screen-effect-release-20261130-origin
+0x00448FD0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x00448FE0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x00448FF0,unknown,SoundManager,indeterminate,unknown,runtime-sound-workers-20261130-origin
 0x00449040,unknown,SoundManager,indeterminate,unknown,runtime-sound-preloads-20261130-origin
 0x00449050,unknown,SoundManager,indeterminate,unknown,runtime-sound-initialization-20261130-origin
@@ -1608,6 +1625,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044AA80,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044AAB0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044AAC0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x0044AAD0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0044AAF0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x0044AB00,unknown,SoundQueue,indeterminate,unknown,th11-game-origin-context-review-20261213
 0x0044AB10,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044AB40,unknown,AnimationSprite,indeterminate,unknown,ascii-lifecycle-origin-2026-10-29
@@ -1642,6 +1661,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044EE00,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29
 0x0044EE30,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29
 0x0044EE60,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29
+0x0044EE90,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0044EEA0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0044EEC0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0044EED0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0044EEF0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0044EF20,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x0044EF40,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044EF80,unknown,AnimationExecution,indeterminate,unknown,th11-game-origin-context-review-20261213
 0x0044EFA0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1693,6 +1718,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004513A0,unknown,AnimationImmediateDraw,indeterminate,unknown,animation-immediate-draw-origin-2026-10-29
 0x004517B0,unknown,AnimationImmediateDraw,indeterminate,unknown,animation-immediate-draw-origin-2026-10-29
 0x004518C0,unknown,AnimationImmediateDraw,indeterminate,unknown,animation-immediate-draw-origin-2026-10-29
+0x004519D0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x00451A00,unknown,AnimationImmediateDraw,indeterminate,unknown,animation-immediate-draw-origin-2026-10-29
 0x00451AE0,unknown,AnimationFan,indeterminate,unknown,animation-fan-origin-2026-10-29
 0x00451B70,unknown,AnimationFan,indeterminate,unknown,animation-fan-origin-2026-10-29
@@ -1809,6 +1835,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00456540,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00456550,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00456560,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x004565B0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x00456610,unknown,PauseMenu,indeterminate,unknown,pause-continue-menu-origin-2026-11-06
 0x00456650,unknown,ConfigurationMenu,indeterminate,unknown,menu-partner-selection-origin-2026-11-06
 0x00456690,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1816,6 +1843,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004566B0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004566C0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004566D0,unknown,SecondaryDialogue,indeterminate,unknown,secondary-dialogue-origin-2026-11-06
+0x00456700,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x00456710,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x00456720,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x00456730,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x00456740,unknown,SecondaryDialogue,indeterminate,unknown,secondary-dialogue-origin-2026-11-06
 0x00456770,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x004567A0,unknown,AnimationTexture,indeterminate,unknown,clear-animation-texture-pixels-20261213

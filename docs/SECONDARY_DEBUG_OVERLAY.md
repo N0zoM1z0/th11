@@ -41,3 +41,9 @@ These are substantial maintained-source owner recoveries, **not byte-exact
 claims**; no masked bytes or fake assembly have been credited. Reproduce via
 `probes/secondary-debug-overlay-context.cpp` and
 `.analysis/probe-secondary-debug-overlay-20261112.py`.
+
+For physical inventory accounting, the owner now includes the three bytes of
+alignment and its 16-byte switch table: 780 bytes through 0x40DDCB. The
+previous 761-byte measurements describe code only. Every table cell was
+independently checked against a decoded instruction start; no exact unit
+was changed.

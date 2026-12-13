@@ -169,3 +169,14 @@ at 48B570/48B778 point to 45DF70 and 45EF70; the record GUIDs resolve to
 DirectInput GUID data. Both arrays exactly fill this interval. They remain
 outside the function denominator. Private evidence: original PE decode and
 `directinput-format-pointers.json`.
+
+The sixteen initially rejected game spans resolve to thirty complete owners:
+fourteen adjacent entries were separated at aligned terminal boundaries,
+while two spans retained their independently decoded loop alignment LEAs.
+The missed 4067A0 six-way effect dispatch owns 96 code bytes and 24 table
+bytes. All table cells resolve to actual case instructions, and its game
+character/partner dispatch establishes game origin. The existing debug
+overlay at 40DAC0 also owns its three alignment bytes and four-entry table;
+its physical ledger extent is now 780 bytes, with the 761-byte code extent
+still documented for code-only diagnostics. No compiled matching unit was
+changed. Evidence: `game-split-review.txt` and `game-split-hypotheses.json`.
