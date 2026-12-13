@@ -1065,6 +1065,14 @@ all 1,800 initializer bytes after replaying the 101 fields, including the
 seven switch cells. The complete dispatcher body and table are unchanged.
 See `spell36-cold-init-binding-delta.log` and `spell36-cold-dispatcher-delta.log`.
 
+The spell scene now uses the actual actor master at `0x4A8D7C`. The native
+initializer uses it once for actor slot zero (`+0x1C`) and 24 times for the
+animation file (`+0x48`). All 101 field offsets and seven table entries stay
+fixed. After replay, the only two changed bytes belong to the score formula's
+absolute operands, which are read in the opposite order. The extent remains
+1,800 bytes, and the diagnostic has 1,069 differing positions against native.
+See `spell41-cold-master-delta.log` and `spell41-cold-wide-fields.log`.
+
 Whole-ID assignment leaves the earlier source's 1,463 differences unchanged.
 A scalar-return inline ID wrapper changes register choices (1,114 differences)
 but leaves the same frame and extent. A hand-written first-record copy also

@@ -12,15 +12,6 @@
 
 // Physical, independently owned globals. The literal addresses below
 // describe observed data; no second copies are allocated by this TU.
-struct SpellStageEventView
-{
-    unsigned char unknown000[0x14];
-    int count;
-    unsigned char unknown018[4];
-    SecondaryActorManagerView *primaryActor;
-    unsigned char unknown020[0x48 - 0x20];
-    AnimationFileView *file;
-};
 struct SpellAttemptRecordView
 {
     char name[0x80];
@@ -43,15 +34,8 @@ extern unsigned char *g_StageSpellRecordData;            // 0x004A8EBC
 extern AnimationFileView *g_StageSpellOverlayFile;       // 0x004C3808
 extern int g_StageSpellDifficulty;                      // 0x004A5728
 extern int g_StageSpellProgress;                         // 0x004A5730
-struct MeshEffectEventView;
-extern MeshEffectEventView *g_MeshEffectEvent;
 void __stdcall ResetAndBindStageAnimationVm(
     AnimationVmView *vm, AnimationFileView *file, int scriptId);
-
-typedef char StageSpellEventActorOffset[
-    (offsetof(SpellStageEventView, primaryActor) == 0x1c) ? 1 : -1];
-typedef char StageSpellEventFileOffset[
-    (offsetof(SpellStageEventView, file) == 0x48) ? 1 : -1];
 
 namespace
 {
@@ -70,10 +54,6 @@ __forceinline void *operator new(size_t, StageSpellIdSlot &slot)
 
 namespace
 {
-__forceinline SpellStageEventView *EventOwner()
-{
-    return reinterpret_cast<SpellStageEventView *>(g_MeshEffectEvent);
-}
 __forceinline SecondarySpellStageView *StageOwner()
 {
     return reinterpret_cast<SecondarySpellStageView *>(g_MeshEffectSpell);
@@ -104,7 +84,7 @@ __forceinline AnimationVmId &CreateStageSpellId(
 
 __forceinline void CreateStageSpellOverlayVm(StageSpellIdSlot &created, int script)
 {
-    CreateStageSpellId(created, EventOwner()->file, script);
+    CreateStageSpellId(created, SecondaryActorFile(0x48), script);
 }
 
 // The native searches the embedded draw-node list by the child VM's
@@ -197,7 +177,7 @@ void __stdcall InitializeSecondarySpellStage(
 
     stage->positionVmId = CreateStageSpellId(created,
         g_SecondaryActorFiles->file, 0x8b).value;
-    stage->position = EventOwner()->primaryActor->state.world.position;
+    stage->position = g_SecondaryMaster->Slot(0)->state.world.position;
     PositionSecondaryAnimation(AnimationVmId(stage->positionVmId),
         &stage->position);
 
@@ -223,8 +203,8 @@ void __stdcall InitializeSecondarySpellStage(
     switch (g_StageSpellDifficulty)
     {
     case 1:
-        BindStageSpellVm(&stage->vm0, EventOwner()->file, 7);
-        BindStageSpellVm(&stage->vm1, EventOwner()->file, 8);
+        BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 7);
+        BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 8);
         if (spellIndex < 2)
         {
             CreateStageSpellOverlayVm(created, 0xb);
@@ -233,23 +213,23 @@ void __stdcall InitializeSecondarySpellStage(
         CreateStageSpellOverlayVm(created, 0xa);
         return;
     case 2:
-        BindStageSpellVm(&stage->vm0, EventOwner()->file, 7);
-        BindStageSpellVm(&stage->vm1, EventOwner()->file, 8);
+        BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 7);
+        BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 8);
         CreateStageSpellOverlayVm(created, 0xa);
         return;
     case 3:
-        BindStageSpellVm(&stage->vm0, EventOwner()->file, 8);
-        BindStageSpellVm(&stage->vm1, EventOwner()->file, 9);
+        BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 8);
+        BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 9);
         CreateStageSpellOverlayVm(created, 0xb);
         return;
     case 4:
-        BindStageSpellVm(&stage->vm0, EventOwner()->file, 0xc);
-        BindStageSpellVm(&stage->vm1, EventOwner()->file, 0xd);
+        BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 0xc);
+        BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 0xd);
         CreateStageSpellOverlayVm(created, 0xf);
         return;
     case 5:
-        BindStageSpellVm(&stage->vm0, EventOwner()->file, 0x10);
-        BindStageSpellVm(&stage->vm1, EventOwner()->file, 0x11);
+        BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 0x10);
+        BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 0x11);
         if (spellIndex < 0x7a)
             return;
         CreateStageSpellOverlayVm(created, 0x13);
@@ -257,25 +237,25 @@ void __stdcall InitializeSecondarySpellStage(
     case 6:
         if (g_StageSpellProgress < 0x18)
         {
-            ResetAndBindStageAnimationVm(&stage->vm0, EventOwner()->file, 0x15);
-            ResetAndBindStageAnimationVm(&stage->vm1, EventOwner()->file, 0x16);
+            ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 0x15);
+            ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 0x16);
             CreateStageSpellOverlayVm(created, 0x17);
             return;
         }
-        ResetAndBindStageAnimationVm(&stage->vm0, EventOwner()->file, 0x12);
-        ResetAndBindStageAnimationVm(&stage->vm1, EventOwner()->file, 0x11);
+        ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 0x12);
+        ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 0x11);
         CreateStageSpellOverlayVm(created, 0x14);
         return;
     case 7:
         if (g_StageSpellProgress < 0x18)
         {
-            ResetAndBindStageAnimationVm(&stage->vm0, EventOwner()->file, 0xb);
-            ResetAndBindStageAnimationVm(&stage->vm1, EventOwner()->file, 0xc);
+            ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 0xb);
+            ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 0xc);
             CreateStageSpellOverlayVm(created, 0xd);
             return;
         }
-        ResetAndBindStageAnimationVm(&stage->vm0, EventOwner()->file, 7);
-        ResetAndBindStageAnimationVm(&stage->vm1, EventOwner()->file, 8);
+        ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 7);
+        ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 8);
         CreateStageSpellOverlayVm(created, 0xa);
         return;
     default:

@@ -57,12 +57,13 @@ The selected source reuses a real four-byte `AnimationVmId` result slot, so
 both cold contexts now have the native frame and all eleven factory calls.
 The initializer is 1,800 of 1,808 bytes; the complete dispatcher contribution
 is unchanged after field/edge comparison. All seven affected exact units
-passed in six contexts. The follow-up binds the follower document and
-score difficulty to shared globals; both whole contributions are unchanged
-after field replay, and the seven affected exact units passed again. See
-`spell36-cold-*.log`. Moving the discarded `0x95`/overlay results into expired
-parameters reproduces those homes but perturbs the prologue or duplicates
-arms. See `spell35-argument-result-homes.log`.
+passed in six contexts. The initializer uses the shared ASCII manager,
+difficulty and actor master. The master accounts for one slot-zero and 24
+file reads. In the latest cold link all 101 field offsets stay fixed and
+only the commuted score operands change after replay. The dispatcher is
+unchanged; the seven affected exact units passed. See `spell41-cold-*.log`.
+Using expired parameters for discarded `0x95`/overlay results reproduces the
+native homes but perturbs the prologue or duplicates arms (`spell35-argument-result-homes.log`).
 
 ### Integer global reader (`0x416EE0`)
 
@@ -71,8 +72,9 @@ but 24 offsets and 24 table destinations differ. The first-actor world-X arm
 loads the master into EAX instead of EDX, one byte shorter than native; the
 following instructions agree after that shift up to the final alignment.
 The 1,272-byte virtual float reader is still exact in this context.
-See `global35-cold-review.txt`, `global35-float-strict.json`, and
-[global reads](SECONDARY_GLOBALS.md).
+The local allocator's EAX→ECX→EDX cursor and the slot load's preassigned
+EAX explain this pairing; see `global43-local-registers-observations.txt`
+and [global reads](SECONDARY_GLOBALS.md).
 
 ### Next work
 
