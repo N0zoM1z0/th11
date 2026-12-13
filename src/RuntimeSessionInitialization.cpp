@@ -54,8 +54,10 @@ int __cdecl InitializeRuntimeSession()
     scene.next = 0;
     scene.unknown560 = 0;
     RuntimeSessionChainElement *update = new RuntimeSessionChainElement;
+    update->callback = reinterpret_cast<ChainCallback>(UpdateRuntimeFrame);
+    update->auxiliaryCallback = 0;
     update->context = &g_MainRuntime;
-    ConfigureSessionElement(update, reinterpret_cast<ChainCallback>(UpdateRuntimeFrame));
+    update->flags |= 3;
     update->unknown0c = reinterpret_cast<ChainCallback>(InitializeRuntimeSessionResources);
     int result = AddToUpdateChain(update, 1);
     if (result) return result;

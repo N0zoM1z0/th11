@@ -20211,7 +20211,6 @@ linkages = [
 ]
 
 [units.initialize-runtime-session]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeSessionInitialization.cpp"
 inputs = []
@@ -20223,7 +20222,48 @@ functions = ["InitializeRuntimeSession"]
 symbol = "?InitializeRuntimeSession@@YAHXZ"
 target_address = 0x004298C0
 size = 738
-linkages = []
+linkages = [
+  { offset = 15, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x554 },
+  { offset = 21, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x558 },
+  { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x560 },
+  { offset = 32, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 86, type = "DIR32", symbol = "?UpdateRuntimeFrame@@YIHPAUMainRuntimeView@@@Z", target = 0x00429030 },
+  { offset = 96, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 103, type = "DIR32", symbol = "?InitializeRuntimeSessionResources@@YAHXZ", target = 0x00429560 },
+  { offset = 108, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00456B70 },
+  { offset = 123, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 170, type = "DIR32", symbol = "?BeginRuntimeDrawing@@YIHPAUMainRuntimeView@@@Z", target = 0x004290E0 },
+  { offset = 183, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 188, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 195, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 247, type = "DIR32", symbol = "?BindRuntimeSecondarySurface@@YAHXZ", target = 0x00429220 },
+  { offset = 260, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 265, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 272, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 324, type = "DIR32", symbol = "?CompositeRuntimePrimarySurface@@YAHXZ", target = 0x004293D0 },
+  { offset = 337, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 342, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 349, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 401, type = "DIR32", symbol = "?BindRuntimePrimarySurface@@YAHXZ", target = 0x004292B0 },
+  { offset = 414, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 419, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 426, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 478, type = "DIR32", symbol = "?CompositeRuntimeSecondarySurface@@YAHXZ", target = 0x00429420 },
+  { offset = 491, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 496, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 503, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 555, type = "DIR32", symbol = "?BindRuntimeBackBuffer@@YAHXZ", target = 0x00429340 },
+  { offset = 568, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 573, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 580, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 632, type = "DIR32", symbol = "?CompositeRuntimeOverlay@@YAHXZ", target = 0x00429470 },
+  { offset = 645, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 650, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 657, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 709, type = "DIR32", symbol = "?ResetRuntimeCameraOffset@@YAHXZ", target = 0x004293A0 },
+  { offset = 722, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 727, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+]
 
 [units.set-runtime-camera-defaults]
 artifact_kind = "linked-pe"

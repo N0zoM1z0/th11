@@ -400,3 +400,27 @@ eligibility gate, but does not establish which decision produced this owner.
 Private disassembly is under `.analysis/compiler-vc9/c2-shrink-wrap-*-20261202gx.txt`.
 A useful next compiler step is to observe that gate on this function before
 trying further options or source lifetimes.
+
+## 2026-12-13: exact session callback registration
+
+The 738-byte session initializer is now complete linked exact. Express the
+update element's callback, auxiliary callback, context, flags and initialization
+callback as distinct member assignments. The existing constructor already
+clears the callback fields, so this does not require the common SetCallback
+helper for this special registration. The optimizer schedules the flag OR
+first, uses EBP=3 for every registration, and publishes the update callback,
+cleared auxiliary slot, MainRuntime context and initializer in native order.
+Moving the flag OR ahead of the member assignments instead reintroduces the
+713-byte form with a cached MainRuntime pointer; the former context-first
+form retains the 738-byte extent but moves the update context store.
+The draw setup and failure return are unchanged.
+
+The selected pinned cold primary-TU PDB contribution matches all 738 bytes.
+Independent review covers all 40 fields: three MainRuntime scene members,
+nine operator-new calls, ten callback addresses (including the auxiliary
+initialization entry), nine MainRuntime context publications, and nine
+chain registration calls. All replay to the native addresses with zero
+differences. The canonical unit is `initialize-runtime-session`; no prior
+exact unit used the changed source. Evidence:
+`.analysis/gpt-web-20261213d/session-field-review.txt` and
+`.analysis/gpt-web-20261213d/session-strict.json`.

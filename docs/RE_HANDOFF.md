@@ -50,6 +50,11 @@ call fields, with 29 residual byte differences. The factory and joystick
 consumer pass; the wide `clear-scene-projectiles` cold build timed out
 and still needs scoped validation. See `.analysis/gpt-web-20261213c/`.
 
+The 738-byte runtime session initializer at `0x4298C0` now passes strict
+comparison across all 40 fields and every byte; see [runtime application](RUNTIME_APPLICATION.md).
+The D3D tick worker startup and callback at `0x4430F0`/`0x443200` are also
+exact (70 and 18 bytes); see [thread lifetime](THREADINF_LIFECYCLE.md).
+
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
 `src/SecondaryActorInstructions.cpp` and `src/SecondaryActorInstructionCases.inc`
