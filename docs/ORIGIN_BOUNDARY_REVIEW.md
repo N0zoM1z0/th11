@@ -538,3 +538,25 @@ to 430000 is part of imported-name string storage, not a function pointer,
 and supplies no new boundary evidence. Private evidence:
 `.analysis/gpt-web-origin6-20261213/medium-metadata-refs.txt` and
 `review-metadata-entries.py`.
+
+## Retained stage controls and bullet layer loop
+
+The independent entries at 404FA0/404FF0/405000 now have maintained
+source. The original stage update and draw read the +232C accent flag
+and +2324 draw counter. The first setter also copies two triples into
++2330/+233C; the stop operation clears the counter and releases the
+actual two VM IDs at +302C/+3030. Both setters reproduce their entire
+65/11-byte bodies. The stop operation reaches 35 bytes and both native
+call fields, but retains two differing register operand bytes. Keep
+the three original origins indeterminate: no standalone caller or
+complete use of the two stored vectors has been established.
+
+The independent 408E00 six-layer bullet draw has the same complete
+loop as the one inlined at 408F02 in the already attributed and
+actually registered bullet draw callback (408527). Both direct call
+fields resolve to 408E20, with the same loop bound and success result.
+This supplies medium-confidence game-origin evidence and the new
+natural loop passes full 25-byte exact comparison. The three exact
+units passed scoped cold replay. Evidence:
+`.analysis/gpt-web-origin6-20261213/stage-bullet-cold.log` and the
+four strict reports.

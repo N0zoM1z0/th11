@@ -27261,3 +27261,62 @@ linkages = [
   { offset = 1452, type = "DIR32", local = true, target = 0x0044A605 },
   { offset = 1456, type = "DIR32", local = true, target = 0x0044A3AD },
 ]
+
+[units.set-stage-accent-vectors]
+artifact_kind = "linked-pe"
+source = "src/StageDrawControls.cpp"
+inputs = []
+support_sources = ["probes/stage-draw-controls-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/StageDrawControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageDrawControlsProbe@16"
+functions = ["SetStageAccentVectors"]
+symbol = "?SetStageAccentVectors@@YGXPAUStageResourceView@@PBUCameraVector@@1@Z"
+target_address = 0x00404FA0
+size = 65
+linkages = []
+
+[units.start-stage-draw-counter]
+artifact_kind = "linked-pe"
+source = "src/StageDrawControls.cpp"
+inputs = []
+support_sources = ["probes/stage-draw-controls-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/StageDrawControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageDrawControlsProbe@16"
+functions = ["StartStageDrawCounter"]
+symbol = "?StartStageDrawCounter@@YGXPAUStageResourceView@@@Z"
+target_address = 0x00404FF0
+size = 11
+linkages = []
+
+[units.stop-stage-draw-counter]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageDrawControls.cpp"
+inputs = []
+support_sources = ["probes/stage-draw-controls-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/StageDrawControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageDrawControlsProbe@16"
+functions = ["StopStageDrawCounter"]
+symbol = "?StopStageDrawCounter@@YGXPAUStageResourceView@@@Z"
+target_address = 0x00405000
+size = 35
+linkages = [{ offset = 18, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 }, { offset = 30, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 }]
+
+[units.draw-all-bullet-layers]
+artifact_kind = "linked-pe"
+source = "src/BulletDrawAll.cpp"
+inputs = []
+support_sources = ["probes/bullet-draw-all-context.cpp", "src/BulletDrawing.cpp", "src/AnimationVmRendererOwner.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"] }
+output_dir = "build/match-linked/BulletDrawAll"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "BulletDrawAllProbe@16"
+functions = ["DrawAllBulletLayers"]
+symbol = "?DrawAllBulletLayers@@YGHPAUBulletDrawManagerView@@@Z"
+target_address = 0x00408E00
+size = 25
+linkages = [{ offset = 8, type = "REL32", symbol = "?DrawLayer@BulletDrawManagerView@@QAEHH@Z", target = 0x00408E20 }]

@@ -1456,3 +1456,7 @@ NormalizeAndScale408220
 SubtractAnimationPair
 ScaleAnimationPair
 AddAnimationPair
+SetStageAccentVectors
+StartStageDrawCounter
+StopStageDrawCounter
+DrawAllBulletLayers

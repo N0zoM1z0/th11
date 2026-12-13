@@ -1457,3 +1457,7 @@ NormalizeAndScale408220,0x00408220,function
 SubtractAnimationPair,0x0044EE90,function
 ScaleAnimationPair,0x0044EEA0,function
 AddAnimationPair,0x0044EEC0,function
+SetStageAccentVectors,0x00404FA0,function
+StartStageDrawCounter,0x00404FF0,function
+StopStageDrawCounter,0x00405000,function
+DrawAllBulletLayers,0x00408E00,function

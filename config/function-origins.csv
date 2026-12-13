@@ -77,9 +77,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00404190,authored_game,StageDrawing,authored,high,stage-culling-ghidra-20261117
 0x00404470,authored_game,StageScript,authored,high,stage-script-origin-20261028
 0x00404F20,authored_game,StageScript,authored,high,th11-game-origin-context-review-20261213
-0x00404FA0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x00404FF0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x00405000,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00404FA0,unknown,StageDrawing,indeterminate,unknown,stage-draw-controls-origin-20261213
+0x00404FF0,unknown,StageDrawing,indeterminate,unknown,stage-draw-controls-origin-20261213
+0x00405000,unknown,StageDrawing,indeterminate,unknown,stage-draw-controls-origin-20261213
 0x00405030,authored_game,StageScript,authored,high,th11-game-origin-context-review-20261213
 0x00405130,unknown,StageScript,indeterminate,unknown,th11-game-origin-context-review-20261213
 0x004051D0,unknown,StageScript,indeterminate,unknown,th11-game-origin-context-review-20261213
@@ -242,7 +242,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408890,unknown,BulletViewport,indeterminate,unknown,bullet-boundary-viewport-original-review-20261201
 0x00408900,authored_game,Bullet,authored,high,bullet-update-state-pool-callback-origin-20261201
 0x00408D00,authored_game,Bullet,authored,high,bullet-update-state-pool-callback-origin-20261201
-0x00408E00,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00408E00,authored_game,Bullet,authored,medium,bullet-six-layer-inline-origin-20261213
 0x00408E20,authored_game,Bullet,authored,high,bullet-drawing-chain-game-fields-20261201
 0x00408EC0,authored_game,Bullet,authored,high,bullet-update-state-pool-callback-origin-20261201
 0x00408EF0,authored_game,Bullet,authored,high,bullet-drawing-chain-game-fields-20261201
