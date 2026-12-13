@@ -25515,3 +25515,26 @@ size = 6
 relocations = [
   { offset = 1, type = "DIR32", symbol = "?g_ReplayModeFlags@@3IA", target = 0x004C37E4 },
 ]
+
+[units.check-runtime-version-record]
+artifact_kind = "linked-pe"
+source = "src/RuntimeVersionRecord.cpp"
+inputs = []
+support_sources = ["probes/runtime-version-record-context.cpp"]
+output_dir = "build/match-linked/RuntimeVersionRecord"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeVersionRecordProbe@16"
+functions = ["CheckRuntimeVersionRecord"]
+symbol = "?CheckRuntimeVersionRecord@@YGHPAUMainRuntimeView@@PBDHH@Z"
+target_address = 0x0042A410
+size = 225
+linkages = [
+  { offset = 35, type = "DIR32", symbol = "??_C@_05GFCDIDHO@debug?$AA@", target = 0x00495090 },
+  { offset = 41, type = "REL32", symbol = "_strncmp", target = 0x00460F03 },
+  { offset = 53, type = "DIR32", symbol = "??_C@_05GFCDIDHO@debug?$AA@", target = 0x00495090 },
+  { offset = 58, type = "DIR32", symbol = "??_C@_05HOKAIPBA@0100a?$AA@", target = 0x00495098 },
+  { offset = 124, type = "REL32", symbol = "_strncmp", target = 0x00460F03 },
+  { offset = 149, type = "DIR32", symbol = "??_C@_05OKMLJOMC@?$CFd?5?$CFd?$AA@", target = 0x004950A0 },
+  { offset = 155, type = "REL32", symbol = "_sscanf", target = 0x0046102D },
+  { offset = 188, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
+]

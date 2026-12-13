@@ -1374,3 +1374,4 @@ ReadTextRandomSeed,0x00437240,function
 SetTextSurfaceAlpha,0x00443C80,function
 RuntimeWindowClassExists,0x00458FD0,function
 ReadReplayModeFlags,0x00437220,function
+CheckRuntimeVersionRecord,0x0042A410,function

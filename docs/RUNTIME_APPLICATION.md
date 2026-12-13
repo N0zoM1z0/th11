@@ -455,3 +455,24 @@ with zero differences. The explicit Ghidra span has a distinct RET and no
 observed entry or foreign interior references. Evidence:
 `.analysis/gpt-web-20261213i/window-helper-review.txt` and
 `window-class-strict.json` in that directory.
+
+## Version resource record search (2026-12-13)
+
+The omitted complete owner at 0x42A410..0x42A4F0 searches the version
+resource published by LoadRuntimeVersionData at MainRuntime+9A0/9A4.
+It returns zero for absent data and the two native debug comparisons.
+Otherwise it searches for a five-byte name prefix and parses two
+integers following the six-byte prefix, returning zero on a matching
+pair and -1 on exhaustion. The original subtracts the distance from
+the current cursor to the byte after the newline, including its observed
+six-byte cursor advance only in the matching-prefix path. The implementation
+retains these native operations without introducing new parser checks.
+
+Separate early-return checks reproduce the native layout, whereas a
+combined Boolean condition emits 227 bytes. The complete 225-byte
+VC9 /GL contribution uses the private EAX runtime receiver and three
+stack arguments. All eight reviewed string and CRT call fields replay
+with zero differences. The explicit span has four RET12 paths, CC
+neighbors and no observed entry or external interior references.
+Evidence: `.analysis/gpt-web-20261213j/version-record-review.txt`,
+`version-record-strict.json` and `version-record-cold.log`.

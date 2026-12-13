@@ -1373,3 +1373,4 @@ ReadTextRandomSeed
 SetTextSurfaceAlpha
 RuntimeWindowClassExists
 ReadReplayModeFlags
+CheckRuntimeVersionRecord

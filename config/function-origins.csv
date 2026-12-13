@@ -648,6 +648,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0042A340,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A380,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A3C0,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
+0x0042A410,unknown,RuntimeVersion,indeterminate,unknown,runtime-version-record-20261213
 0x0042A500,unknown,RuntimeGame,indeterminate,unknown,runtime-game-lifetime-20261130-origin
 0x0042A590,unknown,Runtime,indeterminate,unknown,runtime-device-control-20261130-origin
 0x0042A5A0,unknown,Runtime,indeterminate,unknown,runtime-prompts-20261130-origin
