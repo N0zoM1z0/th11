@@ -151,3 +151,17 @@ D3DXLoadSurfaceFromSurface) pass strict replay with zero differences.
 Evidence: `.analysis/gpt-web-20261213f/texture-region-copy-review.txt`
 and `texture-copy-strict.json` in that directory. Original provenance
 remains indeterminate; existing renderer sources are unchanged.
+
+## Standalone texture clear (2026-12-13)
+
+The omitted 111-byte owner at 4567A0..45680E acquires the level-zero
+surface, reads its description, locks the full rectangle, and clears
+pitch*height bytes with memset. It unlocks and releases the surface if
+non-null. The native path does not test the three acquisition HRESULTs.
+The existing texture view and Direct3D COM interfaces reproduce the
+private EAX receiver, 0x2C stack frame and all five virtual calls. The
+complete cold linked owner passes strict replay of its sole memset
+field. The explicit Ghidra span has distinct RET/CC boundaries and no
+observed entry or foreign interior references.
+Evidence: .analysis/gpt-web-20261213p/texture-zero-review.txt,
+texture-zero-strict.json and texture-zero-cold.log.

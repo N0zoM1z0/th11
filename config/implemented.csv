@@ -1397,3 +1397,4 @@ ReplayRecordUpdate
 InitializeReplayFileHeader
 InitializeReplaySegmentStorage
 ReleaseRuntimeGameStorage
+ClearAnimationTexturePixels

@@ -1398,3 +1398,4 @@ ReplayRecordUpdate,0x00436D20,function
 InitializeReplayFileHeader,0x00437290,function
 InitializeReplaySegmentStorage,0x004372C0,function
 ReleaseRuntimeGameStorage,0x00420370,function
+ClearAnimationTexturePixels,0x004567A0,function
