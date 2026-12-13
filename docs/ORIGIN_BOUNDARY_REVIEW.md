@@ -579,3 +579,16 @@ the collision-counter cap and scene-mode flag protocol. Thirteen origin
 decisions are recorded in
 `.analysis/gpt-web-origin7-20261213/resource-origin.tsv` and the
 resource/extra-resource entry-reference reports.
+
+The static auxiliary-effect and retaliation projectile descriptors supply
+additional native entry evidence. The 4A3DDC definition table is used by
+40E320, which calls its callback from 40E39F. The 4A3A50 retaliation
+descriptor contains 435030/435080 at its spawn/update fields and is passed
+by the actual laser and actor clear paths to 433F90. The shot loader's
+4A3A2C cell and the 4A3D7C host callback cell identify the target reset
+and MBossCard2_at2 actor-spawning effects. Six game-origin decisions have
+been recorded. Separately, both CRT floating-point hook cells 4919B8
+and 4919BC point to the one-byte RET at 468CD5; four actual thread
+startup/exit indirect calls confirm library use, but the precise duplicate
+archive symbol is unresolved. Evidence: `.analysis/gpt-web-origin7-20261213/
+descriptor-refs.txt` and `descriptor-origin.tsv`.

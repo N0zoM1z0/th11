@@ -393,9 +393,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040E2F0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040E300,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,game-gap-context-review-20261213
 0x0040E310,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,game-gap-context-review-20261213
-0x0040E320,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,auxiliary-effect-20261212
+0x0040E320,authored_game,SecondaryAuxiliaryOwner,authored,high,th11-static-shot-effect-descriptor-origin-20261213
 0x0040E440,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x0040E450,unknown,SecondaryAuxiliaryOwner,indeterminate,unknown,auxiliary-effect-20261212
+0x0040E450,authored_game,SecondaryAuxiliaryOwner,authored,medium,th11-static-shot-effect-descriptor-origin-20261213
 0x0040E490,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040E4A0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040E4D0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -586,7 +586,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00418200,authored_game,SecondaryHostMarkedActions,authored,high,secondary-marked-host-00418200-origin-20261202
 0x00418240,authored_game,SecondaryHostMarkedActions,authored,high,secondary-marked-host-00418240-origin-20261202
 0x00418290,authored_game,SecondaryHostBulletEffects,authored,high,secondary-bullet-field-origin-20261202
-0x00418460,unknown,SecondaryHostDispatch,indeterminate,unknown,secondary-bullet-actor-field-span-20261204
+0x00418460,authored_game,SecondaryHostDispatch,authored,high,th11-static-shot-effect-descriptor-origin-20261213
 0x00418520,authored_game,SecondaryHostBulletEffects,authored,high,secondary-bullet-beam-origin-20261202
 0x004188C0,authored_game,SecondaryHostBulletEffects,authored,high,secondary-bullet-relay-origin-20261202
 0x004189B0,authored_game,SecondaryHostBulletConversion,authored,high,secondary-bullet-vm-0x004189B0-origin-20261202
@@ -1186,10 +1186,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00434440,authored_game,SecondaryDamage,authored,high,th11-gameplay-origin-20261213
 0x004347C0,unknown,SecondaryGeometry,indeterminate,unknown,calculate-rectangle-bounds-20261213
 0x004347F0,authored_game,SecondaryActorState,authored,high,th11-gameplay-origin-20261213
-0x00434E20,unknown,SecondaryPatternCallbacks,indeterminate,unknown,secondary-pattern-caller-origin-2026-10-29
+0x00434E20,authored_game,SecondaryPatternCallbacks,authored,medium,th11-static-shot-effect-descriptor-origin-20261213
 0x00434E30,authored_game,SecondaryDamage,authored,medium,th11-player-laser-origin-20261213
-0x00435030,unknown,SecondaryProjectiles,indeterminate,unknown,secondary-projectile-origin-2026-10-29
-0x00435080,unknown,SecondaryProjectiles,indeterminate,unknown,secondary-projectile-origin-2026-10-29
+0x00435030,authored_game,SecondaryProjectiles,authored,high,th11-static-shot-effect-descriptor-origin-20261213
+0x00435080,authored_game,SecondaryProjectiles,authored,high,th11-static-shot-effect-descriptor-origin-20261213
 0x00435210,authored_game,SecondaryPatternCallbacks,authored,high,th11-shot-replay-layout-origin-20261213
 0x00435250,authored_game,SecondaryPatternCallbacks,authored,high,th11-shot-replay-layout-origin-20261213
 0x004352A0,authored_game,SecondaryProjectiles,authored,high,th11-shot-replay-layout-origin-20261213
@@ -2460,7 +2460,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00468B60,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00468BEB,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
 0x00468CA3,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
-0x00468CD5,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
+0x00468CD5,library,MsvcCRT,exclude,medium,vc9-fp-hook-table-origin-20261213
 0x00468CD6,library,MsvcCRT,exclude,high,vc9-repeated-section-origin-20261213
 0x00468D36,unknown,,indeterminate,unknown,vc9-repeated-section-origin-20261213
 0x00468D4B,library,MsvcCRT,exclude,high,vc9-crt-archive-scan-2026-11-14
