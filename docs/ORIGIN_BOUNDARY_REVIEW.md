@@ -38,3 +38,32 @@ excluded simply because of their location. The static initializer table's
 pointer cells prove the lifecycle role even for the two store-only bodies.
 Evidence: `.analysis/gpt-web-origin-20261213/eh-{review.txt,verified.tsv}`,
 `static-init-*-review.txt`, `static-init-refs.txt` and the original PE decode.
+
+## Archive-backed CRT physical boundaries
+
+The second-stage CRT review used the pinned VC9 archive placements together
+with target-attested Ghidra bodies, independent PE instruction decoding and
+control-flow references. All 116 previously excluded library entries with
+pending boundaries in the CRT batch were reviewed. Nine owners now include
+their actual in-section switch tables (and, for the demangler, selector
+bytes), not just the initial Ghidra body. Every table cell was checked against
+an instruction start, and archive-section ends establish the physical bounds.
+The apparent extra pointer in the positional-output routine is the string
+`ESF` followed by NUL, not proof of an independent entry.
+
+Corrected the erroneous 7363-byte bounding envelope at 486D48 to the
+145-byte sine fallback body and separately registered the 13-byte archive
+symbol `__fast_exit` at 4889FE. The latter is a shared x87 restoration path,
+not an independent source reconstruction target. Other shared-entry math
+paths, `strchr`'s pre-entry return, ftol2's alternate entry points, and
+SEH filters/handlers are documented as physical fragments. Three previously
+unlisted cleanup prefixes (480577, 48541B, 485ACC) have original SEH table
+pointer cells and independently decoded fallthroughs. `flsall` retains an
+explicitly documented bounding envelope containing its nested cleanup
+fragment; overlapping bytes must not be counted as additional authored
+code. No exact mappings or compiled code changed.
+
+Evidence: `.analysis/gpt-web-origin-20261213/crt-review.txt`,
+`archive-placements.json`, `crt-boundary-decisions.json`,
+`sin-primary-review.txt`, `math-shared-tail-review.txt`, and
+`crt-split-prefixes.txt`.
