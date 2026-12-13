@@ -243,7 +243,7 @@ at 45FD26 and destroys the static bad_alloc object. See
 
 Masked archive templates cannot determine the vtable symbol by the
 unrelocated bytes alone. The actual installed vptrs, original Complete
-Object Locators and TypeDescriptor strings correct 23 library member
+Object Locators and TypeDescriptor strings correct 25 library member
 labels, including bad_cast, bad_typeid, __non_rtti_object, logic_error,
 invalid_argument, length_error, out_of_range, bad_exception and type_info.
 For deleting destructors use the original vtable entry itself: the
@@ -259,3 +259,21 @@ cleanup identity, but compute physical coverage as the union of intervals,
 not the sum. No source mapping or exact owner overlaps these rows.
 Private evidence: `.analysis/gpt-web-close-20261213/overlap-scope-review.txt`
 and `reconcile-rtti-and-overlap.py`.
+
+## Large game-specific origin confirmations
+
+Separate nominal C++ ownership from game authorship. The 23 gameplay
+owners re-reviewed here implement identifiable TH11 rules, not merely
+general engine arithmetic: the 154-opcode actor host layer, dialogue and
+stage-clear interpreter, boss/player HUD, player movement/controller and
+emitters, damage sampling, line/infinite laser update and clearing,
+game-specific ECL variable readers, replay startup and scene lifecycle.
+The actual call sites and virtual slots are confirmed through the original
+Ghidra entry-reference query, and the existing complete-span evidence
+supplies the code/table boundaries. Each ledger row records its specific
+native game-state operations and callees. The original class spelling and
+TU partition remain open, but do not negate the game-specific origin.
+Do not apply this criterion to the generic animation interpreter, RNG,
+math or compression routines without distinct affirmative evidence.
+Private evidence: `.analysis/gpt-web-close-20261213/large-game-origin-refs.txt`,
+`game-origin-native-summary.txt` and `gameplay-origin-decisions.tsv`.
