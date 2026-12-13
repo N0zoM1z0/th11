@@ -1348,3 +1348,6 @@ UnlinkSecondaryActorNode,0x00419B30,function
 GetSecondaryActorPreviousNode,0x00419B60,function
 CopySecondaryRetainedVector,0x00419B70,function
 HasSecondaryActorNextNode,0x00419B90,function
+SecondaryScalarPairAngle,0x00433C80,function
+StoreSecondaryScalarPairAngle,0x00433CA0,function
+SecondaryPairDeltaAngle,0x004354F0,function

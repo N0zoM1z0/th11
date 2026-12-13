@@ -24886,3 +24886,53 @@ linkages = [
   { offset = 177, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
 ]
 frontier = true
+
+# Separate reviewed projectile angle copies, with natural C++ and a variable-input context.
+[units.secondary-scalar-pair-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryProjectileAngles.cpp"
+inputs = ["src/SecondaryProjectileAngles.hpp"]
+support_sources = ["probes/secondary-projectile-angles-context.cpp"]
+output_dir = "build/match-linked/SecondaryProjectileAngles"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProjectileAnglesProbe@12"
+functions = ["SecondaryScalarPairAngle"]
+symbol = "?SecondaryScalarPairAngle@@YGMPBUSecondaryVector2@@@Z"
+target_address = 0x00433C80
+size = 31
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x00486C9A },
+]
+
+[units.store-secondary-scalar-pair-angle]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProjectileAngles.cpp"
+inputs = ["src/SecondaryProjectileAngles.hpp"]
+support_sources = ["probes/secondary-projectile-angles-context.cpp"]
+output_dir = "build/match-linked/SecondaryProjectileAngles"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProjectileAnglesProbe@12"
+functions = ["StoreSecondaryScalarPairAngle"]
+symbol = "?StoreSecondaryScalarPairAngle@@YGPAMPBUSecondaryVector2@@PAM@Z"
+target_address = 0x00433CA0
+size = 35
+linkages = [
+  { offset = 15, type = "REL32", symbol = "__CIatan2", target = 0x00486C9A },
+]
+
+[units.secondary-pair-delta-angle]
+artifact_kind = "linked-pe"
+source = "src/SecondaryProjectileAngles.cpp"
+inputs = ["src/SecondaryProjectileAngles.hpp"]
+support_sources = ["probes/secondary-projectile-angles-context.cpp"]
+output_dir = "build/match-linked/SecondaryProjectileAngles"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProjectileAnglesProbe@12"
+functions = ["SecondaryPairDeltaAngle"]
+symbol = "?SecondaryPairDeltaAngle@@YGMPBUSecondaryVector2@@0@Z"
+target_address = 0x004354F0
+size = 52
+linkages = [
+  { offset = 36, type = "REL32", symbol = "__CIatan2", target = 0x00486C9A },
+]

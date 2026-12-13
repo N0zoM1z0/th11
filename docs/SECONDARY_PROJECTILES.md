@@ -175,3 +175,22 @@ passed; no recompilation or full-cohort replay is needed.
 
 Damage1513/1414 is the last measurement before the expanded header and real
 special-helper context; it is not a newly replayed caller.
+
+## Independent scalar-pair angle copies (2026-12-13)
+
+`SecondaryProjectileAngles.cpp` supplies three previously unmapped complete
+owners. The 31-byte `0x433C80` takes a pointer to float XY in EAX, not two
+stack floats. Its body equals the independently reconstructed `0x419750`
+angle owner after the sole CRT-call field is replayed. The 52-byte `0x4354F0`
+subtracts float coordinates (not integers), rounding Y and X differences
+individually before calling `_CIatan2`. The maintained source expresses the
+angle from origin to point; the native private register roles are ECX origin
+and EAX point. Independent variable-input probe callers retain these roles
+without explicit register assignments. Original nominal types and parameter
+ordering remain unknown. Both full public primary-TU contributions pass the
+cold linked Oracle, including the sole REL32 field to `0x486C9A` in each.
+The 35-byte `0x433CA0` writes the angle through the output pointer in ESI and
+returns that pointer; the 24-byte candidate eliminates the native intermediate
+float store/reload and changes the final store order. It remains a frontier.
+Evidence: `.analysis/gpt-web-20261213/projectile-angles-{first,second,cold}.log`
+and `secondary-{scalar-pair,pair-delta}-angle-strict.json` in the same directory.

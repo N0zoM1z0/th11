@@ -34,6 +34,11 @@ summary. Do not count new exact credit from this checkpoint. Leave the updater a
 All `state*`, `dispatch*`, `spell*` and `global*` evidence names below are
 relative to `.analysis/gpt-6.2-sol-dispatch/`.
 
+Two independent projectile angle copies (`0x433C80`, `0x4354F0`) now
+have cold exact proofs, 31 and 52 bytes respectively. The pointer-output
+copy at `0x433CA0` is source-present but still 24/35 bytes. See
+[SECONDARY_PROJECTILES](SECONDARY_PROJECTILES.md).
+
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
 `src/SecondaryActorInstructions.cpp` and `src/SecondaryActorInstructionCases.inc`

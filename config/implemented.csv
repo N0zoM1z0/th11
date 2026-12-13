@@ -1347,3 +1347,6 @@ UnlinkSecondaryActorNode
 GetSecondaryActorPreviousNode
 CopySecondaryRetainedVector
 HasSecondaryActorNextNode
+SecondaryScalarPairAngle
+StoreSecondaryScalarPairAngle
+SecondaryPairDeltaAngle
