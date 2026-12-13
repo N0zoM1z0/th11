@@ -268,3 +268,21 @@ room, title), so other frontiers can link this file. The three chain pauses
 in `src/SecondaryGameplaySceneEffect.cpp`. They sit in different TUs in the
 target and each repeats the two tests; routing them through one
 `__forceinline` helper moves the ECX load ahead of the EDX constant.
+
+## Filename-based audio entry (2026-12-13)
+
+The omitted 128-byte owner at 0x42A1C0..0x42A23F copies the supplied
+filename into a 256-byte path, finds the last dot and overwrites the
+three following bytes with wav (without adding a new terminator).
+It marks statistics+2DDFA+selection before enqueuing opcode 2,
+value -1 with the local path. The native selection is in ESI, the
+filename is stacked. The independent C++ implementation links the
+actual EnqueueSoundCommand producer; its intrinsic strcpy loop and
+all six external field roles agree with native. Its complete cold
+contribution is 135 bytes: selection remains on the stack and the
+extra seven-byte load shifts the last three fields. Natural argument
+order and dynamic caller variants did not change that allocation.
+Strict comparison rejects the extent. The original sources shared by
+existing exact contexts are unchanged. Evidence:
+`.analysis/gpt-web-20261213k/gameplay-audio-file-review.txt` and
+`audio-file-final-strict.log`.

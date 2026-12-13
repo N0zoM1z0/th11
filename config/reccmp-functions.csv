@@ -1380,3 +1380,4 @@ ReleaseReplayWriteSegment,0x004373E0,function
 RefreshStageMeshVertices,0x0040E810,function
 SetStageMeshRowFlags,0x0040E910,function
 GetFrameClockSecondsUnlocked,0x00446A30,function
+StartSecondaryGameplayAudioFile,0x0042A1C0,function
