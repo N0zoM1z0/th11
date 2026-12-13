@@ -592,3 +592,20 @@ and 4919BC point to the one-byte RET at 468CD5; four actual thread
 startup/exit indirect calls confirm library use, but the precise duplicate
 archive symbol is unresolved. Evidence: `.analysis/gpt-web-origin7-20261213/
 descriptor-refs.txt` and `descriptor-origin.tsv`.
+
+## ANM child creation and SCPT operand/frame support
+
+The original ANM interpreter's adjacent child-spawn arms at
+44BBBE/44BC1E/44BC45 distinguish primary prepend, secondary append and
+secondary prepend creation. The ECL position-aware factories use layer8,
+including the independently checked ordered 32+192/16 playfield offset.
+The SCPT integer destination decoder uses the instruction's reference
+bit and negative host virtual slot, while the actual frame opcodes use
+the 1000h byte stack's distinct top/frame fields and raw saved-frame
+word. The tagged value push and ECL browser manager factory belong
+to this format-specific implementation. Ten owners receive new origin
+decisions, mostly medium confidence; generic animation list publication,
+unreferenced factories, generic stack accessors and the unreferenced
+pop copy are not promoted merely because of adjacency. Evidence:
+`.analysis/gpt-web-origin7-20261213/anm-vm-origin.tsv` and
+`anm-vm-origin-refs.txt`.
