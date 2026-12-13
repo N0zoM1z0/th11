@@ -43,17 +43,17 @@ __forceinline float CommandAngle(BulletUpdateRecordView *self, const float &enco
     if (encoded >= 990.0) return AngleToSecondaryPlayer(&self->position);
     return encoded;
 }
-__forceinline void ChangeAppearance(BulletUpdateRecordView *self, int type, int subtype, bool signal)
+__forceinline void ChangeAppearance(BulletUpdateRecordView *self, const SecondaryHostPattern *command, bool signal)
 {
-    Type(self) = static_cast<short>(type);
-    Subtype(self) = static_cast<short>(subtype);
-    float size = g_BulletTypes[type].collisionSize;
+    Type(self) = static_cast<short>(command->value2);
+    Subtype(self) = static_cast<short>(command->value3);
+    float size = g_BulletTypes[command->value2].collisionSize;
     self->width = self->height = size;
     ResetAnimationVm(&self->animation);
     self->animation.spriteTransform = TransformBulletSprite;
     self->animation.unknown430 = reinterpret_cast<unsigned int>(self);
     BindAnimationFileScript(reinterpret_cast<AnimationFileView *>(g_BulletManager->document),
-        g_BulletTypes[type].script, &self->animation);
+        g_BulletTypes[command->value2].script, &self->animation);
     self->flags &= ~0x10u;
     switch (g_BulletTypes[Type(self)].clearKind)
     {
@@ -128,7 +128,7 @@ void __stdcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             IncrementIndex(self);
             continue;
         case 0x800:
-            ChangeAppearance(self, command->value2, command->value3, false);
+            ChangeAppearance(self, command, false);
             break;
         case 0x1000:
             self->patternFlags |= opcode;
@@ -190,7 +190,7 @@ void __stdcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             Pattern(self, 8).duration = command->value2;
             break;
         case 0x1000000:
-            ChangeAppearance(self, command->value2, command->value3, true);
+            ChangeAppearance(self, command, true);
             break;
         case 0x2000000:
         {

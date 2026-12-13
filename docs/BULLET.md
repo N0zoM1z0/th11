@@ -1044,3 +1044,25 @@ preceding three CC bytes separate the neighbors. This is the independent
 copy of the top reflection, not a replacement for the already matched
 inlined top test in the bounce owner. Evidence:
 `.analysis/gpt-web-20261213v/bullet-top-{review.txt,strict.json,cold.log}`.
+
+### Command appearance reloads after VM reset (2026-12-13)
+
+The 2,796-byte command interpreter reads the full-width type from the
+command again after resetting the VM in both appearance arms (0x800 and
+0x1000000). Pass the command pointer to the shared appearance helper,
+not a cached type/subtype pair. This retains the native reload and separate
+collision-size/script table address calculations. The current cold owner
+improves from 2,692 to 2,716 bytes and from 264 to 323 of 598 normalized
+operand-sensitive instruction keys, retaining 67 linked fields and 26
+physical relative transfers. Both affected exact consumers pass cold replay.
+
+A private fastcall trial with an independently compiled ordinary caller
+restores the native ECX argument, EBP receiver, and four saved registers.
+Combining that context with the appearance reload and captured command
+index reaches 2,744 bytes and 506/598 aligned keys, but has 68 linked
+fields and 27 relative transfers. The shared calling-convention declaration
+would affect 29 existing exact units in 15 contexts, so retain the validated
+ordinary source signature for now rather than changing the established
+caller graph without replay. Neither owner is exact.
+Evidence: `.analysis/gpt-web-20261213x/bullet-{base,reload-selected,index-and-reload}-diag.log`
+and `bullet-reload-affected-cold.log`.
