@@ -127,3 +127,27 @@ real original translation-unit partition, not a byte patch or function
 boundary adjustment. Scope logs are under
 `.analysis/screenshot-flush-scope-20261113.log` and
 `.analysis/probe-surface-dirtytext-20261113.log`.
+
+## Complete texture-to-texture region copy (2026-12-13)
+
+The adjacent omitted owner at 0x455000..0x45511C copies level-zero surface
+regions between two existing document textures. The native renderer is EDX,
+destination texture index EAX and source texture index ECX; the two document
+indices and destination/source RECT pointers are stacked. Both texture
+pointers are checked, the real renderer batch is flushed, and the tables are
+reloaded before each GetSurfaceLevel call. Failure to acquire the first
+surface returns without release; failure to acquire the second releases the
+first. The D3DX transfer uses filter DEFAULT (-1), color key zero and null
+palettes. Both success and failure release the destination then source;
+the separate cleanup branches are retained in the natural C++ source.
+No AddDirtyRect operation occurs here, unlike the adjacent backbuffer owner.
+
+The complete 285-byte span has three RET16 paths, CC neighbors, no observed
+entry references and no external interior references. The new independent
+VC9 /GL context includes the actual FlushRenderBatch producer and dynamic
+arguments. It emits the original private register convention and complete
+body. Both REL32 fields (+78 FlushRenderBatch, +218
+D3DXLoadSurfaceFromSurface) pass strict replay with zero differences.
+Evidence: `.analysis/gpt-web-20261213f/texture-region-copy-review.txt`
+and `texture-copy-strict.json` in that directory. Original provenance
+remains indeterminate; existing renderer sources are unchanged.

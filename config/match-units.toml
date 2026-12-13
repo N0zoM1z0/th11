@@ -25193,3 +25193,20 @@ relocations = [
   { offset = 23, type = "DIR32", symbol = "?g_ReplayCompressionNodes@@3PAUReplayCompressionNode@@A", target = 0x004A8ED8, addend = 20 },
   { offset = 28, type = "DIR32", symbol = "?g_ReplayCompressionNodes@@3PAUReplayCompressionNode@@A", target = 0x004A8ED8, addend = 16 },
 ]
+
+[units.copy-animation-texture-region]
+artifact_kind = "linked-pe"
+source = "src/AnimationTextureRegionCopy.cpp"
+inputs = []
+support_sources = ["src/RenderBatch.cpp", "probes/animation-texture-region-copy-context.cpp"]
+output_dir = "build/match-linked/AnimationTextureRegionCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTextureRegionCopyProbe@28"
+functions = ["CopyAnimationTextureRegion"]
+symbol = "?CopyAnimationTextureRegion@@YGXPAURenderBatchView@@HHHHPBUtagRECT@@1@Z"
+target_address = 0x00455000
+size = 285
+linkages = [
+  { offset = 78, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 218, type = "REL32", symbol = "_D3DXLoadSurfaceFromSurface@32", target = 0x0045FA16 },
+]

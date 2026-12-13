@@ -1360,3 +1360,4 @@ D3DFrameTickThreadEntry,0x00443200,function
 ConstructGlobalD3DThreadInf,0x00443080,function
 ReleaseHintManagerStorage,0x004212C0,function
 InitializeReplayCompressionRoot,0x004428A0,function
+CopyAnimationTextureRegion,0x00455000,function

@@ -1359,3 +1359,4 @@ D3DFrameTickThreadEntry
 ConstructGlobalD3DThreadInf
 ReleaseHintManagerStorage
 InitializeReplayCompressionRoot
+CopyAnimationTextureRegion
