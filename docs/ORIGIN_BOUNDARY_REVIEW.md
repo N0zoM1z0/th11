@@ -436,3 +436,15 @@ read from the PE. The review deliberately leaves geometry-only overlap
 queries, unregistered homing code and generic input polling unresolved.
 Individual evidence: `.analysis/gpt-web-origin4-20261213/runtime-origin.tsv`,
 `runtime-refs.txt` and `runtime-summary.txt`.
+
+The subsequent registered-effect pass identifies nineteen specific game
+callbacks and lifecycle bodies. The original screen-effect initializer's
+address operands distinguish its mode-specific opacity, viewport and
+repeat policies from generic rectangle/timer primitives. Special-mode
+initialization, 180-frame spell damage scheduling and game cooldown,
+Front loading-state transitions and the title loader/thread lifecycle
+have their own native entry evidence. The original header/TU history
+of generic wrappers is still unknown; cleanup-only adapters and bare
+constant-success callbacks are not promoted merely by association.
+Evidence: `.analysis/gpt-web-origin4-20261213/effect-origin.tsv`,
+`effect-refs.txt`, `effect-summary.txt`.
