@@ -1390,3 +1390,6 @@ ReplayPlaybackPacing
 ReplayPlaybackDraw
 InitializeStageFog
 CalculateStageMeshUv
+AppendReplaySegmentSample
+ReadReplayInputHeldFrames
+ResetReplayStageLinkCursors

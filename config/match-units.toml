@@ -25823,3 +25823,45 @@ linkages = [
   { offset = 4, type = "DIR32", symbol = "__real@4084000000000000", target = 0x00497E90 },
   { offset = 15, type = "DIR32", symbol = "__real@407e000000000000", target = 0x00497E88 },
 ]
+
+[units.append-replay-segment-sample]
+artifact_kind = "linked-pe"
+source = "src/ReplaySegmentPayload.cpp"
+inputs = []
+support_sources = ["probes/replay-segment-payload-context.cpp"]
+output_dir = "build/match-linked/ReplaySegmentPayload"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplaySegmentPayloadProbe@16"
+functions = ["AppendReplaySegmentSample"]
+symbol = "?AppendReplaySegmentSample@@YGHPAUReplaySegmentPayloadView@@E@Z"
+target_address = 0x00437190
+size = 37
+linkages = []
+
+[units.reset-replay-stage-link-cursors]
+artifact_kind = "linked-pe"
+source = "src/ReplayCursorAccessors.cpp"
+inputs = []
+support_sources = ["probes/replay-cursor-accessors-context.cpp"]
+output_dir = "build/match-linked/ReplayCursorAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayCursorAccessorsProbe@12"
+functions = ["ResetReplayStageLinkCursors"]
+symbol = "?ResetReplayStageLinkCursors@@YGXPAUReplayRecordStageLink@@@Z"
+target_address = 0x00437200
+size = 19
+linkages = []
+
+[units.read-replay-input-held-frames]
+artifact_kind = "linked-pe"
+source = "src/ReplayCursorAccessors.cpp"
+inputs = []
+support_sources = ["probes/replay-cursor-accessors-context.cpp"]
+output_dir = "build/match-linked/ReplayCursorAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayCursorAccessorsProbe@12"
+functions = ["ReadReplayInputHeldFrames"]
+symbol = "?ReadReplayInputHeldFrames@@YGIPBUReplayInputRepeatView@@H@Z"
+target_address = 0x004371C0
+size = 29
+linkages = []

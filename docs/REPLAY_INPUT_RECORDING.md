@@ -156,3 +156,17 @@ complete VC9 contributions (59 and 28 bytes) pass strict two-field
 replay and cold comparison. The display source is unchanged.
 Evidence: `.analysis/gpt-web-20261213m/replay-{pacing,draw-wrapper}-review.txt`
 and the corresponding strict reports and `replay-callbacks-cold.log`.
+
+## Segment sample and cursor operations (2026-12-13)
+
+Three omitted owners at 437190 (37 bytes), 4371C0 (29 bytes) and
+437200 (19 bytes) append a byte to the replay secondary area and test
+its signed length against 30, read a held-frame counter or return 999
+when its input bit is clear, and reset the stage-link playback cursors
+and count. The existing segment and replay input views establish the
+field offsets. Their dynamic callers recover the native EAX receivers
+and DL/ECX arguments, respectively. All three complete owners contain
+no address fields and pass strict cold replay, along with the five
+existing segment payload units affected by the new append function.
+Evidence: .analysis/gpt-web-20261213n/replay-*-review.txt and the
+corresponding strict reports and replay-accessors-cold.log.

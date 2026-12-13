@@ -42,3 +42,10 @@ int __stdcall AppendReplaySegmentEvent(ReplaySegmentPayloadView *self,
     self->eventEnd += 6;
     return (self->eventEnd - self->events) / 6 >= 900;
 }
+
+int __stdcall AppendReplaySegmentSample(ReplaySegmentPayloadView *self, unsigned char sample)
+{
+    *self->secondaryEnd = sample;
+    ++self->secondaryEnd;
+    return self->secondaryEnd - self->secondary >= 30;
+}

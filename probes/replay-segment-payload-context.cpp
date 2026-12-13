@@ -9,3 +9,10 @@ extern "C" int __stdcall ReplaySegmentPayloadProbe(ReplaySegmentPayloadView *sel
     int result = AppendReplaySegmentEvent(self, current, pressed, released);
     return result + ReplaySegmentEventBytes(self) + ReplaySegmentEventCount(self);
 }
+
+int __stdcall AppendReplaySegmentSample(ReplaySegmentPayloadView *, unsigned char);
+extern "C" __declspec(dllexport) int __stdcall ReplaySegmentSampleProbe(
+    ReplaySegmentPayloadView *self, unsigned char sample)
+{
+    return AppendReplaySegmentSample(self, sample);
+}

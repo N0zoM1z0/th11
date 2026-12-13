@@ -1391,3 +1391,6 @@ ReplayPlaybackPacing,0x00436D40,function
 ReplayPlaybackDraw,0x00436D80,function
 InitializeStageFog,0x00405C20,function
 CalculateStageMeshUv,0x0040E950,function
+AppendReplaySegmentSample,0x00437190,function
+ReadReplayInputHeldFrames,0x004371C0,function
+ResetReplayStageLinkCursors,0x00437200,function
