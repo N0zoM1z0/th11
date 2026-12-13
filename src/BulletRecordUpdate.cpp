@@ -4,6 +4,9 @@
 #include "AnimationExecution.hpp"
 #include "SecondaryActorRuntime.hpp"
 
+// The bullet and actor graze tables have identical values but distinct storage.
+extern int g_BulletGrazeValues[5];
+
 int __stdcall CheckSecondaryPlayerRectangle(const float *extent,
     const CameraVector *position);
 
@@ -102,7 +105,7 @@ active:
                 IncrementSecondaryCollisionCount();
                 self->flags |= 4;
                 g_SecondaryActorFiles->file->CreatePositionedVmId(&self->position, 0x9c, 0x16);
-                AddSecondaryCollisionValue(g_SecondaryActorCollisionValues[g_SecondaryActorDifficulty]);
+                AddSecondaryCollisionValue(g_BulletGrazeValues[g_SecondaryActorDifficulty]);
                 QueueSecondaryActorSound(0x1c, self->position.x);
             }
         }

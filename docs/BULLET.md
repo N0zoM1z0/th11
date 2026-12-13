@@ -141,6 +141,17 @@ owner. Nine motion-pattern bodies now live in `BulletMotionPatterns.cpp`,
 with wall bounce and both wrap owners in `BulletBounceWrap.cpp`. The command
 interpreter now has complete source in `BulletCommands.cpp`.
 
+The record updater's graze branch reads the difficulty-indexed table at
+`0x4A7950`. Its five values match the actor table at `0x4A79D4`, but the
+addresses are distinct; neither is the laser table at `0x4A7A68`. The
+maintained source now declares a separate bullet table. A diagnostic relink
+with the changed TU, verified unchanged support objects and the same anchor
+address shows exactly one changed binding in the complete 1,026-byte record
+owner (35 fields). The 258-byte manager and 40-byte callback retain all
+instructions and field roles. This incremental comparison is not a cold
+exact proof. The twelve affected exact units in four contexts still need
+cold replay. Evidence: `.analysis/gpt-web-20261213/bullet-incremental.log`.
+
 The reset at 0x408270 is now **exact across 162 bytes and two fields**.
 It disables the record and applies the existing `SetFrame(-1)` contract to
 timers +0x464/+0x478: current/fraction become zero, previous becomes -1,

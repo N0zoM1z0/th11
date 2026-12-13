@@ -19,8 +19,11 @@ A subsequent source checkpoint in `src/SecondaryActorUpdate.cpp` binds
 three displacement reads to `g_MainRuntime+0x2F4/2F8/2FC` and the actor graze
 lookup to its own table at `0x4A79D4`. The laser table at `0x4A7A68` is not
 interchangeable. The separate bullet caller at `0x408C49` reads `0x4A7950`;
-its current source still needs that binding. See `state69-scene-offset-owner.txt`,
+the bullet updater now has its own binding. See `state69-scene-offset-owner.txt`,
 `state71-native-collision-tables.txt` and `state72-graze-callers.txt`.
+The bullet record change has a complete incremental diagnostic comparison
+with unchanged manager and callback; see `BULLET.md`. Its twelve exact
+consumers in four contexts still require cold replay.
 
 The new cold link preserves the updater's 4,125-byte extent and all 120
 field offsets. Four field bindings change; after replay only four other bytes
