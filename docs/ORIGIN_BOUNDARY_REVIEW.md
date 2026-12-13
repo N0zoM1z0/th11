@@ -657,3 +657,12 @@ decisions distinguish these specific game contracts from generic list
 and math helpers. See
 `.analysis/gpt-web-origin8-20261213/replay-pause-origin.tsv` and
 `state-refs.txt`.
+
+Six related actor and game-frame operations have additional native
+evidence: the SCPT main-context reset paired with named-script restart,
+the actor tracking pointer/lock protocol, spell and dialogue status
+queries, and the registered gameplay draw callback's flag-controlled
+renderer-counter clear. Generic intrusive unlinking, deletion adapters
+and unreferenced counter clears remain indeterminate. See
+`.analysis/gpt-web-origin8-20261213/game-state-origin.tsv` and
+`game-state-refs.txt`.

@@ -462,7 +462,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040FE70,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040FE80,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x0040FEB0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x0040FED0,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
+0x0040FED0,authored_game,SecondaryActor,authored,medium,th11-actor-main-thread-game-draw-origin-20261213
 0x0040FF10,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
 0x0040FF40,compiler_generated,SecondaryLifetime,exclude,high,vc9-virtual-deleting-origin-20261213
 0x0040FF90,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -508,18 +508,18 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00410580,authored_game,SecondaryLifetime,authored,high,th11-stage-dialogue-lifetime-origin-20261213
 0x00410610,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-controller-callee-origin-2026-10-29
 0x00410650,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x00410660,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
+0x00410660,authored_game,SecondaryActor,authored,medium,th11-actor-main-thread-game-draw-origin-20261213
 0x00410680,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x00410690,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
+0x00410690,authored_game,SecondaryActor,authored,medium,th11-actor-main-thread-game-draw-origin-20261213
 0x004106B0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004106D0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004106E0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004106F0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00410710,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x00410720,unknown,SecondaryActorState,indeterminate,unknown,secondary-host-lookup-origin-2026-11-12
+0x00410720,authored_game,SecondaryActorState,authored,medium,th11-actor-main-thread-game-draw-origin-20261213
 0x00410740,unknown,SecondaryHud,indeterminate,unknown,secondary-hud-accessors-20261213
 0x00410770,unknown,SecondaryHud,indeterminate,unknown,secondary-hud-accessors-20261213
-0x00410780,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
+0x00410780,authored_game,SecondaryActorState,authored,medium,th11-actor-main-thread-game-draw-origin-20261213
 0x004107A0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004107B0,authored_game,SecondaryActorState,authored,high,th11-replay-spell-pause-protocol-origin-20261213
 0x004107E0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -784,7 +784,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00420390,authored_game,SecondaryGameplay,authored,high,th11-gameplay-origin-20261213
 0x00420810,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
 0x00420840,unknown,SecondaryGameplay,indeterminate,unknown,secondary-gameplay-origin-2026-11-06
-0x00420850,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
+0x00420850,authored_game,RuntimeGameHelpers,authored,high,th11-actor-main-thread-game-draw-origin-20261213
 0x00420880,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29
 0x004208B0,unknown,RuntimeGameHelpers,indeterminate,unknown,th11-game-origin-context-review-20261213
 0x00420900,unknown,game.cpp helpers,indeterminate,unknown,runtime-game-helpers-20261130-origin
