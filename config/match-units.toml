@@ -25538,3 +25538,33 @@ linkages = [
   { offset = 155, type = "REL32", symbol = "_sscanf", target = 0x0046102D },
   { offset = 188, type = "REL32", symbol = "_strchr", target = 0x004604A0 },
 ]
+
+[units.unlink-replay-write-segment]
+artifact_kind = "linked-pe"
+source = "src/ReplaySegmentLifetime.cpp"
+inputs = []
+support_sources = ["probes/replay-segment-lifetime-context.cpp"]
+output_dir = "build/match-linked/ReplaySegmentLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplaySegmentLifetimeProbe@8"
+functions = ["UnlinkReplayWriteSegment"]
+symbol = "?UnlinkReplayWriteSegment@@YGXPAUReplaySegmentLifetimeView@@@Z"
+target_address = 0x004373A0
+size = 55
+linkages = []
+
+[units.release-replay-write-segment]
+artifact_kind = "linked-pe"
+source = "src/ReplaySegmentLifetime.cpp"
+inputs = []
+support_sources = ["probes/replay-segment-lifetime-context.cpp"]
+output_dir = "build/match-linked/ReplaySegmentLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplaySegmentLifetimeProbe@8"
+functions = ["ReleaseReplayWriteSegment"]
+symbol = "?ReleaseReplayWriteSegment@@YGPAUReplaySegmentLifetimeView@@PAU1@@Z"
+target_address = 0x004373E0
+size = 64
+linkages = [
+  { offset = 54, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]

@@ -201,3 +201,22 @@ references or foreign interior entries; original provenance remains
 unknown. Evidence: `.analysis/gpt-web-20261213f/compression-reset-review.txt`
 and scoped `compression-root-cold.log`. The existing compressor contexts
 are unchanged.
+
+## Standalone segment unlink and release (2026-12-13)
+
+The omitted 55-byte owner at 0x4373A0..0x4373D6 and 64-byte owner
+at 0x4373E0..0x43741F unlink the embedded node of a physical
+0x18B0 replay segment. Both repair adjacent links if present and
+clear the segment's +18A8/+18AC links. The first clears +18AC
+before +18A8 and does not release storage; the second clears
++18A8 before +18AC, invokes scalar operator delete and returns
+the previous address. The existing writer and stage cleanup
+corroborate the layout. The first ordinary separate assignments
+compiled in the opposite order; a chained null assignment
+recovers the native stores. The dynamic caller preserves EAX
+for unlink and ESI for release. Both complete cold linked owners
+pass strict replay, including the latter's sole operator-delete
+field. Explicit Ghidra span reviews found distinct RET/CC boundaries
+and no observed entry or foreign interior references.
+Evidence: `.analysis/gpt-web-20261213j/segment-{unlink,release}-review.txt`
+and the two strict JSON reports in that directory.
