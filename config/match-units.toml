@@ -24973,3 +24973,27 @@ linkages = [
   { offset = 27, type = "REL32", symbol = "?RandomNext16@@YGGPAURandomStateView@@@Z", target = 0x00458BC0 },
   { offset = 32, type = "REL32", symbol = "?RandomNext16@@YGGPAURandomStateView@@@Z", target = 0x00458BC0 },
 ]
+
+[units.load-replay-leaderboard-records]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayLeaderboardRuntime.cpp"
+inputs = []
+support_sources = ["probes/replay-leaderboard-runtime-context.cpp", "src/ReplayLeaderboardInitialization.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/ReplayPayloadChecksum.cpp", "probes/pbg-cipher-input-context.cpp", "probes/archive-decompress-context.cpp"]
+output_dir = "build/match-linked/ReplayLeaderboardLoader"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayLeaderboardRuntimeProbe@4"
+functions = ["LoadReplayLeaderboardRecords"]
+symbol = "?LoadReplayLeaderboardRecords@@YGHPAUReplayLeaderboardRuntimeView@@@Z"
+target_address = 0x004378F0
+size = 381
+linkages = [
+  { offset = 57, type = "REL32", symbol = "?ScatterXorBlocks@@YGPAEPAEHEEHH@Z", target = 0x004581C0 },
+  { offset = 76, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 99, type = "REL32", symbol = "?DecompressArchiveData@@YGPAEIPAEH0@Z", target = 0x004426C0 },
+  { offset = 156, type = "REL32", symbol = "?SumPayloadBytes@ReplayPayloadChecksumView@@QAEIH@Z", target = 0x00437500 },
+  { offset = 195, type = "REL32", symbol = "_memcpy", target = 0x0046D630 },
+  { offset = 229, type = "REL32", symbol = "?SumPayloadBytes@ReplayPayloadChecksumView@@QAEIH@Z", target = 0x00437500 },
+  { offset = 298, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 315, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+]

@@ -152,3 +152,30 @@ REL32 fields (free at +8/+30, operator delete at +46) match exactly.
 Original deleting-helper provenance remains indeterminate. The independent
 context leaves the existing singleton release and its consumers unchanged.
 Evidence: `.analysis/gpt-web-20261213b/leaderboard-strict.json`.
+
+## 2026-12-13: complete loader extent and eight call fields
+
+The native 381-byte loader checks the record version, computes the fixed-size
+checksum, then checks the stored record length. It uses a signed remaining-byte
+count and tests the sign of its wrapped 32-bit subtraction before advancing the
+cursor. The earlier C++ checked length first and used unsigned comparison.
+The corrected source also reloads the container pointer after cipher and
+allocation calls, publishes the decoded buffer before decompression, and
+publishes the replacement header before clearing and initializing its fields.
+
+The separate `load-replay-leaderboard-records` frontier links the actual cipher,
+decompressor and checksum producers, with existing independent argument
+contexts. It restores the AL cipher key and EAX decompression size. The cold
+complete contribution is **381/381 bytes** (previously 355/381), with all eight
+reviewed REL32 fields at native offsets and 29 byte differences after replay.
+The remaining differences are register/scheduling choices in decompression
+setup, record dispatch/copy, and fallback-header writes. Making checksum support
+normal COFF or expressing decoded-buffer publication within the decompressor
+call leaves the same 29 differences. Neither variant is selected.
+
+The existing 96-byte factory passes strict comparison; the affected
+`apply-menu-joystick-bindings` context also passes a cold replay. The third
+affected unit, `clear-scene-projectiles`, has not completed cold compilation
+within the execution limit, including its separate retry. Its previous
+canonical claim is not revalidated by this checkpoint. No new exact owner is
+claimed. See `.analysis/gpt-web-20261213c/leaderboard-{selected-compare.json,affected.log,clearing-cold.log}`.

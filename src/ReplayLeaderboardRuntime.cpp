@@ -23,12 +23,11 @@ typedef char ReplayLeaderboardFileHeaderSize[
 
 __forceinline void ResetReplayLeaderboardFileHeader(ReplayLeaderboardRuntimeView *state)
 {
-    ReplayLeaderboardFileHeader *header = static_cast<ReplayLeaderboardFileHeader *>(malloc(0x18));
-    memset(header, 0, 0x18);
-    header->signature = 0x31314854;
-    header->version = 4;
-    header->checksum = 0x100;
-    state->sourceFile = reinterpret_cast<unsigned char *>(header);
+    state->sourceFile = static_cast<unsigned char *>(malloc(sizeof(ReplayLeaderboardFileHeader)));
+    memset(state->sourceFile, 0, sizeof(ReplayLeaderboardFileHeader));
+    reinterpret_cast<ReplayLeaderboardFileHeader *>(state->sourceFile)->signature = 0x31314854;
+    reinterpret_cast<ReplayLeaderboardFileHeader *>(state->sourceFile)->version = 4;
+    reinterpret_cast<ReplayLeaderboardFileHeader *>(state->sourceFile)->checksum = 0x100;
 }
 }
 
@@ -69,27 +68,25 @@ int __stdcall LoadReplayLeaderboardRecords(ReplayLeaderboardRuntimeView *self)
     {
         if (header->signature == 0x31314854 && header->version == 4)
         {
-            unsigned char *payload = self->sourceFile + 0x18;
-            ScatterXorBlocks(payload, header->packedSize, 0xAC, 0x35,
+            ScatterXorBlocks(self->sourceFile + 0x18, header->packedSize, 0xAC, 0x35,
                 0x10, header->packedSize);
-            unsigned char *decoded = static_cast<unsigned char *>(
-                malloc(header->decodedSize * 4));
-            self->decodedFile = decoded;
-            DecompressArchiveData(header->decodedSize,
-                payload, header->packedSize, decoded);
+            header = reinterpret_cast<ReplayLeaderboardFileHeader *>(self->sourceFile);
+            unsigned char *payload = self->sourceFile + 0x18;
+            self->decodedFile = static_cast<unsigned char *>(malloc(header->decodedSize * 4));
+            header = reinterpret_cast<ReplayLeaderboardFileHeader *>(self->sourceFile);
+            DecompressArchiveData(header->decodedSize, payload, header->packedSize, self->decodedFile);
 
-            unsigned int remaining = header->decodedSize;
-            unsigned char *record = decoded;
+            int remaining = reinterpret_cast<ReplayLeaderboardFileHeader *>(self->sourceFile)->decodedSize;
+            unsigned char *record = self->decodedFile;
             while (remaining > 0)
             {
                 unsigned short signature = *reinterpret_cast<unsigned short *>(record);
-                unsigned short version = *reinterpret_cast<unsigned short *>(record + 2);
-                unsigned int length = *reinterpret_cast<unsigned int *>(record + 8);
                 if (signature == 0x5243)
                 {
-                    if (!version && length == 0x68d4 &&
+                    if (!*reinterpret_cast<unsigned short *>(record + 2) &&
                         reinterpret_cast<ReplayPayloadChecksumView *>(record)->SumPayloadBytes(0x68d4) ==
-                            *reinterpret_cast<unsigned int *>(record + 4))
+                            *reinterpret_cast<unsigned int *>(record + 4) &&
+                        *reinterpret_cast<unsigned int *>(record + 8) == 0x68d4)
                     {
                         unsigned int index = *reinterpret_cast<unsigned int *>(record + 0x0c);
                         memcpy(&self->scores[index], record, 0x68d4);
@@ -97,14 +94,16 @@ int __stdcall LoadReplayLeaderboardRecords(ReplayLeaderboardRuntimeView *self)
                 }
                 else if (signature == 0x5453)
                 {
-                    if (!version && length == 0x448 &&
+                    if (!*reinterpret_cast<unsigned short *>(record + 2) &&
                         reinterpret_cast<ReplayPayloadChecksumView *>(record)->SumPayloadBytes(0x448) ==
-                            *reinterpret_cast<unsigned int *>(record + 4))
+                            *reinterpret_cast<unsigned int *>(record + 4) &&
+                        *reinterpret_cast<unsigned int *>(record + 8) == 0x448)
                         memcpy(&self->seed, record, 0x448);
                 }
-                else return 0;
-                if (remaining < length) break;
-                remaining -= length;
+                else break;
+                unsigned int length = *reinterpret_cast<unsigned int *>(record + 8);
+                remaining = static_cast<int>(static_cast<unsigned int>(remaining) - length);
+                if (remaining < 0) break;
                 record += length;
             }
             return 0;

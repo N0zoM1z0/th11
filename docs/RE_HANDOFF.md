@@ -44,7 +44,11 @@ copy at `0x433CA0` is source-present but still 24/35 bytes. See
 [SECONDARY_PROJECTILES](SECONDARY_PROJECTILES.md).
 
 The independent leaderboard storage release at `0x4378B0` is now exact
-(56 bytes, three REL32 fields); see [leaderboard](REPLAY_LEADERBOARD.md).
+(56 bytes, three REL32 fields); see [leaderboard](REPLAY_LEADERBOARD.md). The
+record loader at `0x4378F0` now has its native 381-byte extent and eight
+call fields, with 29 residual byte differences. The factory and joystick
+consumer pass; the wide `clear-scene-projectiles` cold build timed out
+and still needs scoped validation. See `.analysis/gpt-web-20261213c/`.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
