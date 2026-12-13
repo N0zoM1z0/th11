@@ -167,3 +167,14 @@ its 822-byte extent and twelve differences. All six existing exact
 units affected by the source change pass cold replay in the sound
 loading context. Evidence: `.analysis/gpt-web-20261213i/device-strict.json`,
 `wav-after-device.json`, and `device-affected.log` in that directory.
+
+The device failure path now tests the published owner before both deletion
+and clearing the slot, matching the native branch directly to the failure
+epilogue when the owner is null. Strict replay drops from five to four
+differences (the two PCM constant loads and their store displacements).
+The WAV loader remains unchanged at twelve differences; all six exact
+consumers pass. See `.analysis/gpt-web-20261213j/device-final.json`
+and `sound-affected-cold.log`. Additional PCM and private chunk argument
+order trials did not improve the remaining code; read-worker local/result
+variants retained 112 bytes, and routing through the preload wrapper
+lost the native direct file-load body.

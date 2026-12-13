@@ -214,8 +214,11 @@ int __stdcall InitializeRuntimeSoundDevice(SoundManagerQueueView *self, HWND win
     if (FAILED(owner->Initialize(window)))
     {
         AppendLog(&g_RuntimeLog.buffer, g_RuntimeSoundDeviceError);
-        delete reinterpret_cast<RuntimeSoundDevice *>(self->enabled);
-        self->enabled = 0;
+        if (self->enabled)
+        {
+            delete reinterpret_cast<RuntimeSoundDevice *>(self->enabled);
+            self->enabled = 0;
+        }
         return -1;
     }
     reinterpret_cast<SoundDeviceOwnerView *>(self)->device =
