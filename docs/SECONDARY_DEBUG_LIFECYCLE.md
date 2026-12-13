@@ -679,3 +679,18 @@ This is a source/codegen improvement, not exactness. The selected unit's
 source has no other exact consumers. Evidence:
 `.analysis/gpt-web-20261213e/hud-selected-build.log`,
 `hud-initial-local-diagnostic.log` and `hud-selected-fields.log`.
+
+### HUD precleanup document-slot lifetime (2026-12-13)
+
+Address the slot-27 document directly from the renderer singleton in the
+release branch. The compiler coalesces the initial renderer read with the
+marking branch and now materializes the slot address in ESI, retaining it
+through the destructor and delete. This restores the native load, add,
+reload, and clear sequence and the first fourteen address-field offsets.
+The complete cold contribution remains 466/468 bytes; operand-sensitive
+alignment rises from 106 to 110 of 128. The manifest now declares all 15
+native fields; the candidate still reloads the renderer for the second VM
+list (16 fields) and has ID clear and register-allocation differences.
+The two affected exact owners pass scoped cold replay. Lookup snapshot,
+explicit goto, typed clear and helper controls did not close the gap.
+Evidence: `.analysis/gpt-web-20261213w/precleanup-{selected-diag,selected-strict,affected-cold}.log`.

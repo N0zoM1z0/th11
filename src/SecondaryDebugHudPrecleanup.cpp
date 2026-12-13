@@ -41,9 +41,8 @@ void __stdcall PrepareSecondaryDebugHudDestruction(SecondaryDebugHudOwned *self)
     RenderBatchView *renderer = g_RenderBatch;
     if (!(g_StageResourceFlags & 9u))
     {
-        AnimationDocumentSlotsView *slots =
-            reinterpret_cast<AnimationDocumentSlotsView *>(renderer);
-        AnimationDocumentView **documentSlot = &slots->files[27];
+        AnimationDocumentView **documentSlot =
+            &reinterpret_cast<AnimationDocumentSlotsView *>(g_RenderBatch)->files[27];
         AnimationDocumentView *document = *documentSlot;
         if (document)
         {
