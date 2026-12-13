@@ -1449,3 +1449,10 @@ PlaneDistanceSquared433D40
 PlaneDistanceSquared435530
 PlaneLengthSquared405F20
 PlaneLengthSquared408250
+CopyStageTweenTarget405CA0
+CopyVector405CC0
+NormalizeAndScale405EF0
+NormalizeAndScale408220
+SubtractAnimationPair
+ScaleAnimationPair
+AddAnimationPair

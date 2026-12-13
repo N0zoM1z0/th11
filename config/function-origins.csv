@@ -110,8 +110,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00405B70,authored_game,StageScript,authored,high,stage-script-origin-20261028
 0x00405C20,unknown,StageTween,indeterminate,unknown,initialize-stage-fog-20261213
 0x00405C60,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
-0x00405CA0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x00405CC0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00405CA0,unknown,RetainedVectorOperations,indeterminate,unknown,retained-vector-duplicate-origin-20261213
+0x00405CC0,unknown,RetainedVectorOperations,indeterminate,unknown,retained-vector-duplicate-origin-20261213
 0x00405CE0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00405CF0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00405D00,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -131,7 +131,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00405E80,authored_game,Rendering,authored,high,auxiliary-update-camera-ghidra-pe-20261117
 0x00405EC0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00405EE0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x00405EF0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00405EF0,unknown,RetainedVectorOperations,indeterminate,unknown,retained-vector-duplicate-origin-20261213
 0x00405F20,unknown,RetainedPlaneMath,indeterminate,unknown,plane-math-duplicate-origin-20261213
 0x00405F40,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00405F60,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -218,7 +218,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00408010,authored_game,StageAuxiliary,authored,high,stage-aux-mode2-radius-ghidra-20261117
 0x00408070,authored_game,MeshEffects,authored,medium,th11-lifecycle-effect-origin-20261213
 0x00408200,unknown,RetainedPlaneMath,indeterminate,unknown,plane-math-duplicate-origin-20261213
-0x00408220,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
+0x00408220,unknown,RetainedVectorOperations,indeterminate,unknown,retained-vector-duplicate-origin-20261213
 0x00408250,unknown,RetainedPlaneMath,indeterminate,unknown,plane-math-duplicate-origin-20261213
 0x00408270,authored_game,Bullet,authored,high,bullet-update-state-pool-callback-origin-20261201
 0x00408320,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1661,9 +1661,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044EE00,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29
 0x0044EE30,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29
 0x0044EE60,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29
-0x0044EE90,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
-0x0044EEA0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
-0x0044EEC0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
+0x0044EE90,unknown,RetainedVectorOperations,indeterminate,unknown,retained-vector-duplicate-origin-20261213
+0x0044EEA0,unknown,RetainedVectorOperations,indeterminate,unknown,retained-vector-duplicate-origin-20261213
+0x0044EEC0,unknown,RetainedVectorOperations,indeterminate,unknown,retained-vector-duplicate-origin-20261213
 0x0044EED0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x0044EEF0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x0044EF20,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213

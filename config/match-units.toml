@@ -27047,3 +27047,102 @@ symbol = "?PlaneLengthSquared408250@@YGMPBUCameraVector@@@Z"
 target_address = 0x00408250
 size = 22
 linkages = []
+
+[units.copy-stage-tween-target-405ca0]
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorOperationsProbe@32"
+functions = ["CopyStageTweenTarget405CA0"]
+symbol = "?CopyStageTweenTarget405CA0@@YGXPAUStageVectorTween@@PBUCameraVector@@@Z"
+target_address = 0x00405CA0
+size = 18
+linkages = []
+
+[units.copy-vector-405cc0]
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorOperationsProbe@32"
+functions = ["CopyVector405CC0"]
+symbol = "?CopyVector405CC0@@YGXPAUCameraVector@@PBU1@@Z"
+target_address = 0x00405CC0
+size = 17
+linkages = []
+
+[units.normalize-and-scale-405ef0]
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorOperationsProbe@32"
+functions = ["NormalizeAndScale405EF0"]
+symbol = "?NormalizeAndScale405EF0@@YGXPAUCameraVector@@PBU1@M@Z"
+target_address = 0x00405EF0
+size = 38
+linkages = [{ offset = 3, type = "REL32", symbol = "_D3DXVec3Normalize@8", target = 0x0045F9BC }]
+
+[units.normalize-and-scale-408220]
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorOperationsProbe@32"
+functions = ["NormalizeAndScale408220"]
+symbol = "?NormalizeAndScale408220@@YGXPAUCameraVector@@PBU1@M@Z"
+target_address = 0x00408220
+size = 38
+linkages = [{ offset = 3, type = "REL32", symbol = "_D3DXVec3Normalize@8", target = 0x0045F9BC }]
+
+[units.subtract-animation-pair]
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorOperationsProbe@32"
+functions = ["SubtractAnimationPair"]
+symbol = "?SubtractAnimationPair@@YGPAUSecondaryVector2@@PAU1@PBU1@1@Z"
+target_address = 0x0044EE90
+size = 16
+linkages = []
+
+[units.scale-animation-pair]
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorOperationsProbe@32"
+functions = ["ScaleAnimationPair"]
+symbol = "?ScaleAnimationPair@@YGPAUSecondaryVector2@@PAU1@PBU1@M@Z"
+target_address = 0x0044EEA0
+size = 23
+linkages = []
+
+[units.add-animation-pair]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorOperationsProbe@32"
+functions = ["AddAnimationPair"]
+symbol = "?AddAnimationPair@@YGPAUSecondaryVector2@@PAU1@PBU1@1@Z"
+target_address = 0x0044EEC0
+size = 16
+linkages = []

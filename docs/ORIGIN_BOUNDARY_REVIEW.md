@@ -488,3 +488,21 @@ Generic string-line scanners, geometry and selection arithmetic remain
 indeterminate. Original call destinations were independently decoded in
 `.analysis/gpt-web-origin5-20261213/menu-format-origin.tsv` and
 `menu-shot-refs.txt`.
+
+## Retained stage/ANM vector operations
+
+Seven additional original physical entries agree with previously reviewed
+vector bodies. The stage vector setters at 405CA0/405CC0 copy three
+words; +0C is represented as the neighboring tween's target rather than
+assuming the class identity of the duplicate motion setter. Both
+normalization copies at 405EF0/408220 independently call the original
+D3DXVec3Normalize import at 45F9BC before scaling all three components.
+The ANM pair operations at 44EE90/44EEA0/44EEC0 have ordinary source
+implementations. The first six owners pass cold strict replay (150
+bytes and two call fields). Addition still differs in four x87 source
+operand bytes; reversing the expression did not help and returning a
+pair by value instead generated a 31-byte contribution. Retain the
+ordinary pointer-output frontier without fabricated reads. Original
+class, header and TU ownership remain indeterminate.
+Evidence: `.analysis/gpt-web-origin5-20261213/vector-cold.log`
+and the corresponding strict comparisons.

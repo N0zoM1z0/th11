@@ -1450,3 +1450,10 @@ PlaneDistanceSquared433D40,0x00433D40,function
 PlaneDistanceSquared435530,0x00435530,function
 PlaneLengthSquared405F20,0x00405F20,function
 PlaneLengthSquared408250,0x00408250,function
+CopyStageTweenTarget405CA0,0x00405CA0,function
+CopyVector405CC0,0x00405CC0,function
+NormalizeAndScale405EF0,0x00405EF0,function
+NormalizeAndScale408220,0x00408220,function
+SubtractAnimationPair,0x0044EE90,function
+ScaleAnimationPair,0x0044EEA0,function
+AddAnimationPair,0x0044EEC0,function
