@@ -666,3 +666,17 @@ renderer-counter clear. Generic intrusive unlinking, deletion adapters
 and unreferenced counter clears remain indeterminate. See
 `.analysis/gpt-web-origin8-20261213/game-state-origin.tsv` and
 `game-state-refs.txt`.
+
+## Retained ECL browser factory call graph
+
+The complete 68-byte owner at 438A30 allocates the 2E4h browser and directly
+calls its constructor (438A44), registration (438A50) and failure cleanup
+(438A5E). These direct native calls were missed by the initial Ghidra
+analysis. The registration operands at 4386A2/4386EF bind the actual
+game browser callbacks and priorities. Together with the explicit browser
+storage/selection and cleanup of game ANM slots6/5, this resolves the
+three lifecycle implementation origins. The original Front scene factory
+and the common ending animation-load operation also have direct caller
+or complete corresponding-body evidence. Five decisions are recorded in
+`.analysis/gpt-web-origin9-20261213/browser-origin.tsv`; the original
+call destinations and registration operands were checked independently.

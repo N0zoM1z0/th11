@@ -436,7 +436,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040F480,unknown,EndingSequence,indeterminate,unknown,ending-adapter-origin-20261202
 0x0040F4A0,authored_game,EndingSequence,authored,high,ending-script-origin-20261202
 0x0040FB10,authored_game,EndingSequence,authored,medium,th11-replay-menu-origin-20261213
-0x0040FB60,unknown,EndingSequence,indeterminate,unknown,ending-adapter-origin-20261202
+0x0040FB60,authored_game,EndingSequence,authored,medium,th11-browser-front-ending-lifetime-origin-20261213
 0x0040FBB0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040FBC0,authored_game,EndingSequence,authored,high,th11-stage-dialogue-lifetime-origin-20261213
 0x0040FBE0,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29
@@ -963,7 +963,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004289E0,authored_game,Front,authored,high,th11-runtime-callback-origin-20261213
 0x00428B40,authored_game,Front,authored,high,th11-runtime-callback-origin-20261213
 0x00428C30,authored_game,Front,authored,medium,th11-runtime-callback-origin-20261213
-0x00428E10,unknown,Front,indeterminate,unknown,front-create-callee-inline-20261130-origin
+0x00428E10,authored_game,Front,authored,high,th11-browser-front-ending-lifetime-origin-20261213
 0x00428E90,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00428EB0,unknown,Front,indeterminate,unknown,front-lifetime-20261130-origin
 0x00428ED0,authored_game,Front,authored,high,th11-screen-spell-title-origin-20261213
@@ -1287,9 +1287,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00438550,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00438560,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00438570,unknown,SecondaryScriptVm,indeterminate,unknown,th11-game-origin-context-review-20261213
-0x004385D0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-browser-storage-constructor-origin-20261111
-0x00438660,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-browser-chain-registration-origin-20261111
-0x00438710,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-browser-destruction-origin-20261111
+0x004385D0,authored_game,SecondaryScriptVm,authored,medium,th11-browser-front-ending-lifetime-origin-20261213
+0x00438660,authored_game,SecondaryScriptVm,authored,high,th11-browser-front-ending-lifetime-origin-20261213
+0x00438710,authored_game,SecondaryScriptVm,authored,medium,th11-browser-front-ending-lifetime-origin-20261213
 0x004388D0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00438900,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-program-load-thread-origin-20261111
 0x00438910,authored_game,SecondaryScriptVm,authored,high,th11-scpt-origin-20261213
