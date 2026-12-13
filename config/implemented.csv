@@ -1406,3 +1406,4 @@ UnregisterChainElementLocked
 CreateOwnedChainElement
 std::basic_string<char>::assign(const char *) (thiscall copy)
 SceneVmRegistryView::Execute
+BulletTopBoundaryView::ReflectTop

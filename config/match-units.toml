@@ -26260,3 +26260,15 @@ size = 21
 linkages = [
   { offset = 11, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
 ]
+
+[units.reflect-bullet-top]
+artifact_kind = "coff"
+source = "src/BulletTopBoundary.cpp"
+inputs = ["src/BulletBoundary.hpp"]
+object = "build/match/BulletTopBoundary.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc"]
+functions = ["BulletTopBoundaryView::ReflectTop"]
+symbol = "?ReflectTop@BulletTopBoundaryView@@QAEHXZ"
+target_address = 0x0040A8B0
+size = 52
+relocations = []

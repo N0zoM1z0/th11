@@ -1030,3 +1030,17 @@ scheduling remain open. A position-reference-only variant was 1,016 bytes
 with 191 aligned keys; it was not selected. All twelve affected exact
 consumers passed cold replay in four contexts. No full cohort was replayed.
 Evidence: `.analysis/gpt-web-20261213b/bullet-{shared-add-diagnostic,selected-fields,shared-add-affected}.log`.
+
+### Independent top-edge reflection (2026-12-13)
+
+The gap at `40A8B0..40A8E3` is a separate 52-byte boundary method. When
+Y is strictly below zero (not unordered), it negates the heading and Y,
+then returns one; otherwise it returns zero. The inherited physical view
+uses the existing Y/angle offsets 440/458 without altering shared headers.
+The complete normal-COFF VC9 `/O2 /Ob1` contribution matches without
+relocations or byte differences. The explicit Ghidra span finds neither
+incoming nor foreign interior references; the following 12 CC bytes and
+preceding three CC bytes separate the neighbors. This is the independent
+copy of the top reflection, not a replacement for the already matched
+inlined top test in the bounce owner. Evidence:
+`.analysis/gpt-web-20261213v/bullet-top-{review.txt,strict.json,cold.log}`.
