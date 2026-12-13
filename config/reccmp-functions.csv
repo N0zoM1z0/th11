@@ -1424,3 +1424,7 @@ SetAnimationVmColor,0x00401DF0,function
 GetAnimationVmSprite,0x00401E00,function
 SetAnimationVmDimensions,0x00401E10,function
 GetAnimationDocumentSprite,0x00401E30,function
+ReadEndingSeenFlag,0x0040EC30,function
+ReadEndingCompletionFlag,0x0040EC40,function
+EndingStatisticsTrailer,0x0040EC50,function
+ConstructEndingSequence,0x0040EC60,function

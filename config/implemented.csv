@@ -1423,3 +1423,7 @@ SetAnimationVmColor
 GetAnimationVmSprite
 SetAnimationVmDimensions
 GetAnimationDocumentSprite
+ReadEndingSeenFlag
+ReadEndingCompletionFlag
+EndingStatisticsTrailer
+ConstructEndingSequence

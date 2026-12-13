@@ -351,3 +351,18 @@ Local result-value and reference forms changed the extent; equivalent
 pointer/index spelling did not change the SIB. Evidence:
 `.analysis/gpt-web-20261213k/ending-selected-strict.json` and
 `ending-{lifetime,instructions,text}-cold.log`.
+
+### Independent ending state and construction entries
+
+The four previously omitted entries at `40EC30`, `40EC40`, `40EC50`,
+and `40EC60` read state flag bits zero/one, return the statistics trailer
+at +2DDD4, and initialize the complete 0x28-byte ending object, respectively.
+The latter clears the object, sets mask 2 and publishes the singleton,
+matching the initialization sequence already inlined into CreateEnding.
+The independently maintained storage initializer does not change that
+existing factory context. The complete 12/9/6/40-byte owners pass one
+scoped cold replay with both reviewed singleton fields and zero differences.
+Original class/TU attribution remains unknown. The flag access names describe
+state bits, not a positive assertion that the ending is already completed.
+Evidence: `.analysis/gpt-web-20261213z/ending-access-*-review.txt` and
+`ending-access-cold.log`.
