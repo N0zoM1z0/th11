@@ -187,3 +187,17 @@ insert-after. In native, LTCG passes the state in EBX and the stage in EDI.
 That convention appears only when no caller is inline asm. In the writer and
 initializer contexts it is 38/40 aligned; the segment constructor's store
 schedule differs.
+
+## Independent compression root initialization (2026-12-13)
+
+The omitted 33-byte owner at 0x4428A0..0x4428C0 initializes the root at
+0x4C0EE0 to one and node 1's parent at 0x4A8EE4 to the 0x2000 sentinel,
+then clears right and left at 0x4A8EEC and 0x4A8EE8. The same operations
+already occur inline in the compressor. The new independent natural
+C++ source uses the existing node-array and root declarations, and
+pinned VC9 normal COFF reproduces the entire owner with four DIR32
+relocations and zero differences. The target has no observed entry
+references or foreign interior entries; original provenance remains
+unknown. Evidence: `.analysis/gpt-web-20261213f/compression-reset-review.txt`
+and scoped `compression-root-cold.log`. The existing compressor contexts
+are unchanged.
