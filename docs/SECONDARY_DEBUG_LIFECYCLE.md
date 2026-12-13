@@ -657,3 +657,25 @@ blocks gives the same measurements. Operation-pointer references, a real
 operation pair, declaration order and deletion-bitfield controls do not improve
 that form. The public source is unchanged. Evidence:
 `.analysis/hud-destructor-{complete-review,frontier-cold,baseline-replay,unregister-trials,operation-lifetime-trials,delete-bitfield-trials}-20261201.*`.
+
+## 2026-12-13: HUD replay inputs and initial-ID lifetime
+
+The current cold HUD animation-initializer baseline is 1,635 bytes (native
+1,619), with 363 of 402 native operand-sensitive instruction keys aligned.
+Capture the replay character and front-file pointer in separate locals
+before the retained-animation operation, just as the final character
+animation already does. This restores the native late character-offset
+calculation and EDI/EBX input allocation. The flag-test load precedes the
+character read. A separate ordinary initial AnimationVmId value also
+recovers the following VM-loop register rotation and the order of the
+life/fragment reads. The selected full contribution remains 1,635 bytes,
+406 instructions and 21 direct calls; aligned keys rise to 380/402.
+All 87 candidate linked-field identities are retained (85 in identical
+order, with the flag and character fields exchanged). Strict extent
+comparison still fails; the early initial-ID load is from its local
+instead of the returned pointer, frame size remains eight instead of
+twelve, and the first two VM-loop alignments account for the extra layout.
+This is a source/codegen improvement, not exactness. The selected unit's
+source has no other exact consumers. Evidence:
+`.analysis/gpt-web-20261213e/hud-selected-build.log`,
+`hud-initial-local-diagnostic.log` and `hud-selected-fields.log`.

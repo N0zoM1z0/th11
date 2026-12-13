@@ -163,7 +163,10 @@ void InitializeSecondaryDebugHudAnimations()
     PauseHudChain(hud->overlayChain);
 
     if (!hud->initialVmId)
-        hud->initialVmId = CreateAnimationVmId(HudFrontFile(hud), 0, 0x16).value;
+    {
+        AnimationVmId initialId = CreateAnimationVmId(HudFrontFile(hud), 0, 0x16);
+        hud->initialVmId = initialId.value;
+    }
 
     if (!(EmbeddedVm(&hud->mainVms[0])->flags.value & 1u))
     {
@@ -213,8 +216,10 @@ void InitializeSecondaryDebugHudAnimations()
 
     if (g_ReplayModeFlags)
     {
-        hud->effectVmId = SpawnHudRetainedAnimation(
-            HudFrontFile(hud), static_cast<int>(g_ReplayStageCharacter) + 0x39).value;
+        const int replayCharacter = static_cast<int>(g_ReplayStageCharacter);
+        AnimationFileView *replayFile = HudFrontFile(hud);
+        AnimationVmId replayId = SpawnHudRetainedAnimation(replayFile, replayCharacter + 0x39);
+        hud->effectVmId = replayId.value;
         SignalHudAnimation(hud->effectVmId, 3);
     }
 
