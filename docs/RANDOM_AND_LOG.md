@@ -121,3 +121,17 @@ Review and replay:
 scripts/repo-python scripts/ghidra.py query .analysis/random-four-review.txt review 0x00458D70
 scripts/repo-python scripts/replay-exact-units.py --unit random-next32-advance-four
 ```
+
+## Independent two-advance generator copy (2026-12-13)
+
+The previously omitted 0x458CD0..0x458D68 entry is byte-identical over
+all 153 bytes to RandomNext32 at 0x458C30. Its distinct native span has
+CC neighbors, a complete RET and no observed incoming or foreign
+interior references. The independent natural source preserves the same
+two seed advances under one conditional lock, returns the two pre-rotation
+words, and increments the count by two. Separate dynamic caller context
+preserves the native ESI receiver, with all eight global/import fields
+and every byte reproduced. Existing Random.cpp contexts are unchanged.
+Original TU and source provenance of the second copy remain unknown.
+Evidence: `.analysis/gpt-web-20261213h/random-copy-review.txt`,
+`random-copy-strict.json` and `random-copy-cold.log`.

@@ -1368,3 +1368,4 @@ UpdateSecondaryEmitterFocus,0x004339B0,function
 SetSecondaryHudCountdown,0x00410740,function
 GetSecondaryHudPersistentVm,0x00410770,function
 LoadAnimationDocumentMap,0x0044AF90,function
+RandomNext32Copy,0x00458CD0,function

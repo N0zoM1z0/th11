@@ -1367,3 +1367,4 @@ UpdateSecondaryEmitterFocus
 SetSecondaryHudCountdown
 GetSecondaryHudPersistentVm
 LoadAnimationDocumentMap
+RandomNext32Copy
