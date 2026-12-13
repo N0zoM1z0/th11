@@ -27587,3 +27587,45 @@ size = 41
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_SecondaryReplayCurrent@@3PAUReplayStateView@@A", target = 0x004A8EB8 },
 ]
+
+[units.secondary-manager-integer-destination]
+artifact_kind = "linked-pe"
+source = "src/SecondaryManagerOperandAdapters.cpp"
+inputs = []
+support_sources = ["probes/secondary-manager-operand-adapters-context.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "probes/secondary-vm-readers-context.cpp"]
+output_dir = "build/match-linked/SecondaryManagerOperandAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryManagerOperandAdaptersProbe@28"
+functions = ["SecondaryManagerIntegerDestination"]
+symbol = "?SecondaryManagerIntegerDestination@@YGPAHPAUSecondaryManager@@@Z"
+target_address = 0x0040FD60
+size = 55
+linkages = []
+
+[units.read-secondary-manager-integer-value]
+artifact_kind = "linked-pe"
+source = "src/SecondaryManagerOperandAdapters.cpp"
+inputs = []
+support_sources = ["probes/secondary-manager-operand-adapters-context.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "probes/secondary-vm-readers-context.cpp"]
+output_dir = "build/match-linked/SecondaryManagerOperandAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryManagerOperandAdaptersProbe@28"
+functions = ["ReadSecondaryManagerIntegerValue"]
+symbol = "?ReadSecondaryManagerIntegerValue@@YGHPAUSecondaryManager@@HH@Z"
+target_address = 0x0040FDC0
+size = 43
+linkages = [{ offset = 36, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x0045D600 }]
+
+[units.read-secondary-manager-real-value]
+artifact_kind = "linked-pe"
+source = "src/SecondaryManagerOperandAdapters.cpp"
+inputs = []
+support_sources = ["probes/secondary-manager-operand-adapters-context.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "probes/secondary-vm-readers-context.cpp"]
+output_dir = "build/match-linked/SecondaryManagerOperandAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryManagerOperandAdaptersProbe@28"
+functions = ["ReadSecondaryManagerRealValue"]
+symbol = "?ReadSecondaryManagerRealValue@@YGMPAUSecondaryManager@@HM@Z"
+target_address = 0x0040FDF0
+size = 51
+linkages = [{ offset = 36, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x0045D670 }]

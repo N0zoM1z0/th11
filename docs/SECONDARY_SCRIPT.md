@@ -331,3 +331,22 @@ shared-source consumers remain pending. Canonical frontier:
 read-secondary-float-argument. Evidence:
 .analysis/gpt-web-20261211-resume11/argument-cold-disasm.txt,
 argument-wide-disasm.txt, float-argument.log and argument-affected-{small,wide}.log.
+
+## Retained manager-level operand adapters
+
+The 40FD60/40FDC0/40FDF0 entries receive the script manager directly,
+rather than the enclosing actor. Their common operation suffixes match
+the actor counterparts at 417D90/417DF0/417E30, including the actual
+integer and float reference destinations 45D600/45D670. The first
+adapter shares all 52 subsequent bytes with the actor integer
+destination; the indexed adapters preserve the mask and reference
+handling with the rebased call/jump fields independently checked.
+Actual actor-dispatch calls establish the format-specific relationship.
+All six owners have medium-confidence game origin; standalone incoming
+references to the manager copies and original TU identity remain open.
+
+The new SecondaryManagerOperandAdapters.cpp uses the existing VM,
+stack and manager layouts and actual reference readers. All 55-, 43-
+and 51-byte contributions, including both fields, pass scoped cold
+strict comparison. Evidence: `.analysis/gpt-web-origin11-20261213/
+manager-operands-cold.log` and `operand-adapter-refs.txt`.
