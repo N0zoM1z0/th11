@@ -1410,3 +1410,7 @@ BulletTopBoundaryView::ReflectTop
 SignalAnimationVmArray
 ExecuteAnimationVmArray
 InitializeAnimationVmArray
+LoadBulletAnimationResource
+ReleaseBulletAnimationResource
+LoadHudAnimationResource
+ReleaseHudAnimationResource

@@ -142,3 +142,18 @@ under that producer. After recovering its integer decoded-state, ordering
 and nonvolatile continuation comparison, the complete callee also passed
 **212/212 strict exact** (see `ANIMATION_CHUNKS.md`). Historical one-byte ABI diagnostic above is superseded.
 No full cold replay was run.
+
+### Independent stage resource pairs (2026-12-13)
+
+The separate `408590`/`4085C0` bullet and `41A670`/`41A6A0` HUD
+resource functions load animation documents in slots 6 and 5, respectively,
+logging the original error on failure. Each release retains the document
+slot address through the actual destructor and reloads its pointer for
+operator delete before clearing it. Both releases return zero. The four
+complete 46/47/46/47-byte owners match using two natural inline helpers,
+real document and log producers, and a dynamic slot/name/file caller.
+All 16 reviewed fields pass strict primary-TU cold replay in one context.
+Explicit Ghidra spans distinguish the four CC-bounded owners; no incoming
+or foreign interior references were observed. Original nominal ownership
+remains unknown. Evidence: `.analysis/gpt-web-20261213w/resource-*-review.txt`
+and `resources-cold.log`.
