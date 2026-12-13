@@ -1386,8 +1386,8 @@ ReplaySegmentEventCount
 ReplaySegmentPayloadView::TotalBytes
 AppendReplaySegmentEvent
 DrawReplayPlaybackValue
-ReplayPlaybackPacing
-ReplayPlaybackDraw
+ReplayAuxiliaryUpdate
+ReplayDrawCallback
 InitializeStageFog
 CalculateStageMeshUv
 AppendReplaySegmentSample

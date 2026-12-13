@@ -5,7 +5,7 @@
 int __stdcall DrawReplayPlaybackValue(ReplayStateView *self);
 
 // Return the replay pacing status used by the auxiliary chain callback.
-int __fastcall ReplayPlaybackPacing(void *context)
+int __fastcall ReplayAuxiliaryUpdate(void *context)
 {
     ReplayStateView *self = static_cast<ReplayStateView *>(context);
     if (g_Game && !g_Game->flag2 && self->mode == 1 &&
@@ -18,7 +18,7 @@ int __fastcall ReplayPlaybackPacing(void *context)
     return 1;
 }
 
-int __fastcall ReplayPlaybackDraw(void *context)
+int __fastcall ReplayDrawCallback(void *context)
 {
     if (g_Game && g_Game->flag2)
         return 1;

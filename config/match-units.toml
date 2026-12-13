@@ -8907,7 +8907,7 @@ inputs = [
   "src/VmBindings.hpp",
 ]
 
-support_sources = ["probes/secondary-replay-initialization-context.cpp", "probes/secondary-game-state-context.cpp", "src/ChainRegistration.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/TitleMenuRecord.cpp", "src/ChainRemove.cpp", "src/SecondaryReplayLoad.cpp", "src/FileSystem.cpp", "src/SharedFile.cpp", "src/SharedFileReadHelpers.cpp", "src/ResourceFile.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp"]
+support_sources = ["src/ReplayPlaybackCallbacks.cpp", "src/ReplayPlaybackDisplay.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/ReplayFramePlayback.cpp", "probes/secondary-replay-initialization-context.cpp", "probes/secondary-game-state-context.cpp", "src/ChainRegistration.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/TitleMenuRecord.cpp", "src/ChainRemove.cpp", "src/SecondaryReplayLoad.cpp", "src/FileSystem.cpp", "src/SharedFile.cpp", "src/SharedFileReadHelpers.cpp", "src/ResourceFile.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp"]
 output_dir = "build/match-linked/SecondaryReplayInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryReplayInitializationProbe@8"
@@ -25764,8 +25764,8 @@ support_sources = ["src/ReplayPlaybackDisplay.cpp", "src/AsciiFormatting.cpp", "
 output_dir = "build/match-linked/ReplayPlaybackCallbacks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "ReplayPlaybackCallbacksProbe@24"
-functions = ["ReplayPlaybackPacing"]
-symbol = "?ReplayPlaybackPacing@@YIHPAX@Z"
+functions = ["ReplayAuxiliaryUpdate"]
+symbol = "?ReplayAuxiliaryUpdate@@YIHPAX@Z"
 target_address = 0x00436D40
 size = 59
 linkages = [
@@ -25781,8 +25781,8 @@ support_sources = ["src/ReplayPlaybackDisplay.cpp", "src/AsciiFormatting.cpp", "
 output_dir = "build/match-linked/ReplayPlaybackCallbacks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "ReplayPlaybackCallbacksProbe@24"
-functions = ["ReplayPlaybackDraw"]
-symbol = "?ReplayPlaybackDraw@@YIHPAX@Z"
+functions = ["ReplayDrawCallback"]
+symbol = "?ReplayDrawCallback@@YIHPAX@Z"
 target_address = 0x00436D80
 size = 28
 linkages = [

@@ -1,11 +1,11 @@
 #include "SecondaryReplayState.hpp"
 #include "AsciiFormatting.hpp"
 
-int __fastcall ReplayPlaybackPacing(void *context);
-int __fastcall ReplayPlaybackDraw(void *context);
+int __fastcall ReplayAuxiliaryUpdate(void *context);
+int __fastcall ReplayDrawCallback(void *context);
 
 ChainCallback g_ReplayPlaybackCallbacks[] = {
-    ReplayPlaybackPacing, ReplayPlaybackDraw
+    ReplayAuxiliaryUpdate, ReplayDrawCallback
 };
 
 extern "C" int __stdcall ReplayPlaybackCallbacksProbe(

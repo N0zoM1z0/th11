@@ -86,3 +86,18 @@ and item loop. This is natural C++ with no assembly or padding.
 
 Replay only `secondary-integer-player-position` for this owner; its original
 C++ class identity and actual translation-unit partition remain unknown.
+
+## Real playback callback bindings (2026-12-13)
+
+The focused 1380-byte initializer now links the actual auxiliary, draw
+and playback callbacks at 436D40, 436D80 and 436D30, plus the display
+owner at 436330. The two recently recovered callback names are unified
+with the existing registry declarations (ReplayAuxiliaryUpdate and
+ReplayDrawCallback); no duplicate forwarding owner is needed.
+Five initializer fields now resolve to real public contributions, rather
+than unresolved link anchors. The complete cold initializer remains
+1370 bytes, 394/406 normalized instruction keys, 75 fields and 22 calls,
+identical in those diagnostics to the fresh baseline. The two renamed
+canonical callbacks pass cold replay; no shared registry source or wide
+context is changed. Evidence: .analysis/gpt-web-20261213n/replay-init-
+real-callbacks-diag.log and replay-callbacks-renamed-cold.log.
