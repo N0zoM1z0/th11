@@ -463,3 +463,18 @@ All nine complete primary-TU contributions pass cold strict comparison
 with no relocation fields. Original header, engine or TU ownership
 remains indeterminate. Evidence: `.analysis/gpt-web-origin4-20261213/
 plane-cold.log` and the nine strict reports.
+
+## Shot callback tables and replay storage counterparts
+
+The original shot loader at 431CC3/431CD0 indexes the spawn/update tables
+at 4A3A28/4A3A3C. Their actual cells identify the angle, acceleration,
+gravity and emitter-position callbacks; the replay stage restore calls
+the integer player-position helper. Replay storage entries at
+437290/4372C0/437130/437190 have independent game-format evidence:
+the t11r header constants, 18B0h segment layout, and the matching inline
+initialization/event/sample operations in the actual recording and
+segment allocation bodies. The 24h stage-link lifetime callbacks have
+real array-iterator registration operands. The unreferenced format
+helpers retain medium confidence; their nominal source class and TU
+remain open. See `.analysis/gpt-web-origin5-20261213/shot-replay-origin.tsv`
+and `menu-shot-refs.txt`.
