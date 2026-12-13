@@ -4,6 +4,16 @@
 #include <math.h>
 #pragma intrinsic(sin, fabs)
 
+namespace
+{
+// Tracking compares distances rounded to the game's single-precision coordinates.
+__forceinline float TrackingDistance(float x, float origin)
+{
+    const float difference = x - origin;
+    return static_cast<float>(fabs(static_cast<double>(difference)));
+}
+}
+
 int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
 {
     if (self->flags & 0x4000) return 0;
@@ -217,8 +227,8 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
     {
         SecondaryActorReferencesView *references = g_SecondaryActorReferences;
         if (!references->tracked ||
-            fabs(static_cast<float>(references->tracked->state.world.position.x - references->position.x)) <
-                fabs(static_cast<float>(self->world.position.x - references->position.x)))
+            TrackingDistance(references->tracked->state.world.position.x, references->position.x) <
+                TrackingDistance(self->world.position.x, references->position.x))
         {
             TrackSecondaryActor(self->owner);
             references->trackingLocked = 1;

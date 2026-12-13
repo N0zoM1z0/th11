@@ -76,6 +76,14 @@ The local allocator's EAX→ECX→EDX cursor and the slot load's preassigned
 EAX explain this pairing; see `global43-local-registers-observations.txt`
 and [global reads](SECONDARY_GLOBALS.md).
 
+### Actor state update (`0x411750`)
+
+The wide cold updater now pairs all 67 calls. The frontier links the real
+pair-tween producer, and the source uses rounded x87 `FABS` instead of two
+`fabsf` calls. Its body is 4,077 of 4,230 bytes; the complete dispatcher is
+unchanged. See `state48-cold-*.log` and [state update](SECONDARY_ACTOR_STATE.md).
+All 25 affected exact units passed in 21 contexts.
+
 ### Next work
 
 1. Resolve `190`'s stride-to-address lowering. Its extra byte shifts
@@ -97,6 +105,9 @@ and [global reads](SECONDARY_GLOBALS.md).
    See [spell stage](SECONDARY_SPELL_STAGE.md). The actor factory, mesh and
    animation binder remain open: [actor creation](SECONDARY_ACTOR.md),
    [mesh](STAGE_MESH.md), [animation binder](RUNTIME_SURFACES.md).
+4. Recover the updater's shared pair/VM result home. Native reuses pre-push
+   `ESP+0x30` at all seven sites. The aligned-frame probes alone move too much
+   dispatcher code. Keep the real call context and compare the complete body.
 
 Build and compare the full dispatcher contribution with:
 

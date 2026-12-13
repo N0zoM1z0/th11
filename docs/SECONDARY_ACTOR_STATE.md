@@ -9,7 +9,7 @@ Thirteen new origin/boundary reviews remain indeterminate. Totals at that state 
 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
-| UpdateSecondaryActorState | 411750 | 4230 | Source4161/3261 diagnostic differences |
+| UpdateSecondaryActorState | 411750 | 4230 | 4077-byte wide cold contribution; non-exact |
 | SelectSecondaryActorTransition | 417B40 | 561 | Source534; non-exact |
 | AdvanceSecondaryMotion | 459540 | 75 | Exact;2 fields |
 | ComposeSecondaryMotion | 459590 | 215 | Source208/180 |
@@ -75,6 +75,30 @@ and mesh arithmetic/control-flow layout. Original vector return ABI is open.
 Refreshed old diagnostics remain actor699->706/442, EH384->390/327, deleting31->
 30/20, unlink82->79/74, position309->310/269 and pair673->673/352. No EH/static/
 split-owner context is cropped or exempted.
+
+### Pair-tween calls and tracking distance (2026-12-13)
+
+The dispatcher frontier now links the actual pair-tween producer instead of
+an unresolved anchor. The four state-update call sites pass the result in
+EBX and the tween in EDI. In the tracking comparison, calling `fabs` on a
+promoted, float-rounded difference emits `FABS` rather than calling
+`fabsf`. Rounding the result back to float preserves both native store/load
+pairs per distance and the `0x41` comparison test. The candidate still uses
+different registers and scratch homes there.
+
+The wide cold updater has 4,077 bytes and 1,067 instructions versus 4,230
+and 1,108 native. Its 67 calls, including three indirect sites, pair in
+order. There are 56 candidate absolute operands versus 61 native; duplicate
+reads and their staging still differ. The complete 16,556-byte dispatcher
+is unchanged after checking each field, local edge and table byte.
+
+Native reuses the same pre-push `ESP+0x30` result home for the early pair
+updates and all three later VM factories. The candidate splits the factory
+results between two homes. The target aligns its stack to eight bytes and
+allocates `0x5C`; local alignment probes alone give `0x60` and regress the
+caller. Preserve the shared result lifetime before revisiting alignment.
+Evidence: `state46-ghidra-part-{a,b}.txt`, `state48-cold-*.log` and
+`state46-scratch-alignment.log` in `.analysis/gpt-6.2-sol-dispatch/`.
 
 ## Pointer-return correction and exact helpers
 
