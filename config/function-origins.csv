@@ -279,6 +279,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00410660,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x00410690,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x00410720,unknown,SecondaryActorState,indeterminate,unknown,secondary-host-lookup-origin-2026-11-12
+0x00410740,unknown,SecondaryHud,indeterminate,unknown,secondary-hud-accessors-20261213
+0x00410770,unknown,SecondaryHud,indeterminate,unknown,secondary-hud-accessors-20261213
 0x00410780,unknown,SecondaryActorState,indeterminate,unknown,secondary-state-origin-2026-10-29
 0x004107B0,unknown,SecondaryActorState,indeterminate,unknown,secondary-host-misc-leaves-origin-2026-11-12
 0x00410880,unknown,SecondaryActorState,indeterminate,unknown,secondary-host-misc-leaves-origin-2026-11-12
