@@ -135,3 +135,16 @@ and every byte reproduced. Existing Random.cpp contexts are unchanged.
 Original TU and source provenance of the second copy remain unknown.
 Evidence: `.analysis/gpt-web-20261213h/random-copy-review.txt`,
 `random-copy-strict.json` and `random-copy-cold.log`.
+
+## Text RNG accessors (2026-12-13)
+
+Two omitted standalone entries at 0x437230..0x43723A and
+0x437240..0x437246 reset only the call count at 0x4C2F04 and read
+the 16-bit seed at 0x4C2F00, respectively. Both use the existing
+g_TextRandomState view. The complete 11- and 7-byte normal COFF
+owners replay one independently reviewed DIR32 field each with zero
+differences. The explicit spans have distinct RET/CC boundaries and
+no observed entry or foreign interior references. Existing generator
+sources remain unchanged. Evidence:
+`.analysis/gpt-web-20261213h/random-{count-reset,seed-read}-review.txt`
+and `random-accessors-cold.log` in the same directory.

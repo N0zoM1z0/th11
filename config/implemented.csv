@@ -1368,3 +1368,5 @@ SetSecondaryHudCountdown
 GetSecondaryHudPersistentVm
 LoadAnimationDocumentMap
 RandomNext32Copy
+ResetTextRandomCallCount
+ReadTextRandomSeed
