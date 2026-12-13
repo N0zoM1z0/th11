@@ -1386,3 +1386,5 @@ ReplaySegmentEventCount
 ReplaySegmentPayloadView::TotalBytes
 AppendReplaySegmentEvent
 DrawReplayPlaybackValue
+ReplayPlaybackPacing
+ReplayPlaybackDraw

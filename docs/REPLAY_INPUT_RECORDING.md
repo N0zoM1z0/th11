@@ -141,3 +141,18 @@ passes all nine reviewed fields and every byte. Original provenance
 remains indeterminate. Evidence:
 `.analysis/gpt-web-20261213l/replay-display-review.txt`,
 `replay-display-strict.json` and `replay-display-cold.log`.
+
+## Replay pacing and draw callbacks (2026-12-13)
+
+The native initializer takes the addresses of two previously omitted
+callbacks, 0x436D40..0x436D7A and 0x436D80..0x436D9B.
+The former returns six on frames not divisible by six when the game
+exists, draw suppression is clear, mode is one and input mask 0x200
+is held; otherwise it returns one. The latter returns one when draw
+suppression is set, or tail-calls the actual 0x436330 display owner.
+An ordinary address-taken callback table retains the native ECX
+context ABI and the display helper's private EDX argument. Both
+complete VC9 contributions (59 and 28 bytes) pass strict two-field
+replay and cold comparison. The display source is unchanged.
+Evidence: `.analysis/gpt-web-20261213m/replay-{pacing,draw-wrapper}-review.txt`
+and the corresponding strict reports and `replay-callbacks-cold.log`.
