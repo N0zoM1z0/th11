@@ -176,3 +176,16 @@ observed entry or foreign interior references. Original nominal class
 and TU attribution remain unknown. Evidence:
 `.analysis/gpt-web-20261213k/mesh-{project,flags}-review.txt` and
 the two strict reports in that directory.
+
+## Independent point-to-UV calculation (2026-12-13)
+
+The omitted 49-byte owner at 0x40E950..0x40E980 computes U=X/640
+and V=Y/480, stores both float outputs, and then clamps negative
+values to zero. The native order matters if the output pointers
+alias. The dynamic caller recovers EAX point, ECX U and EDX V.
+The complete linked owner retains both x87 return paths and
+both reviewed double-constant fields with zero differences.
+The explicit Ghidra span has distinct RET/CC neighbors and
+no observed entry or foreign interior references. Evidence:
+`.analysis/gpt-web-20261213m/stage-uv-review.txt` and
+`calculate-stage-mesh-uv-strict.json`.

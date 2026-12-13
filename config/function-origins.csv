@@ -51,6 +51,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00405B30,unknown,,review,unknown,stage-tween-unrecognized-vector-copy-20261116
 0x00405B50,unknown,,review,unknown,stage-tween-unrecognized-vector-copy-20261116
 0x00405B70,authored_game,StageScript,authored,high,stage-script-origin-20261028
+0x00405C20,unknown,StageTween,indeterminate,unknown,initialize-stage-fog-20261213
 0x00405C60,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
 0x00405D60,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x00405D80,unknown,,review,unknown,stage-malloc-short-owner-20261116
@@ -220,6 +221,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040E810,unknown,StageMesh,indeterminate,unknown,refresh-stage-mesh-vertices-20261213
 0x0040E890,unknown,StageMesh,indeterminate,unknown,stage-mesh-origin-20261028
 0x0040E910,unknown,StageMesh,indeterminate,unknown,set-stage-mesh-row-flags-20261213
+0x0040E950,unknown,StageMesh,indeterminate,unknown,calculate-stage-mesh-uv-20261213
 0x0040E990,unknown,,review,unknown,ghidra-12.1.3-initial-inventory
 0x0040EA10,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
 0x0040EA30,unknown,hint loading,indeterminate,unknown,append-hint-record-link-20261201-origin

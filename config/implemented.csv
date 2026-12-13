@@ -1388,3 +1388,5 @@ AppendReplaySegmentEvent
 DrawReplayPlaybackValue
 ReplayPlaybackPacing
 ReplayPlaybackDraw
+InitializeStageFog
+CalculateStageMeshUv

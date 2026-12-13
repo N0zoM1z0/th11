@@ -25789,3 +25789,37 @@ linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
   { offset = 24, type = "REL32", symbol = "?DrawReplayPlaybackValue@@YGHPAUReplayStateView@@@Z", target = 0x00436330 },
 ]
+
+[units.initialize-stage-fog]
+artifact_kind = "linked-pe"
+source = "src/StageFogInitialization.cpp"
+inputs = []
+support_sources = ["src/StageTween.cpp", "src/StageEasing.cpp", "src/AngleMath.cpp", "probes/stage-fog-initialization-context.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/StageFogInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageFogInitializationProbe@28"
+functions = ["InitializeStageFog"]
+symbol = "?InitializeStageFog@@YGPAUStageFogView@@PAU1@MMMMMM@Z"
+target_address = 0x00405C20
+size = 53
+linkages = [
+  { offset = 44, type = "REL32", symbol = "?Pack@StageFogView@@QAEXXZ", target = 0x00405B70 },
+]
+
+[units.calculate-stage-mesh-uv]
+artifact_kind = "linked-pe"
+source = "src/StageMeshCoordinate.cpp"
+inputs = []
+support_sources = ["probes/stage-mesh-coordinate-context.cpp"]
+output_dir = "build/match-linked/StageMeshCoordinate"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageMeshCoordinateProbe@12"
+functions = ["CalculateStageMeshUv"]
+symbol = "?CalculateStageMeshUv@@YGXPBUCameraVector@@PAM1@Z"
+target_address = 0x0040E950
+size = 49
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "__real@4084000000000000", target = 0x00497E90 },
+  { offset = 15, type = "DIR32", symbol = "__real@407e000000000000", target = 0x00497E88 },
+]

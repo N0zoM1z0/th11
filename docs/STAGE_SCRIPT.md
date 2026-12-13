@@ -473,3 +473,15 @@ its native placement in the tween region, and its canonical family is
 still calls it out of line through the plain header declaration, as native
 does. See [STAGE_TWEEN](STAGE_TWEEN.md) for why the inline definition is
 needed by the fog operators.
+
+## Independent fog parameter initialization (2026-12-13)
+
+The omitted 53-byte owner at 0x405C20..0x405C54 writes six scalar
+float fields of the existing StageFogView, calls its real Pack
+member at 0x405B70, and returns the supplied object. The dynamic
+caller recovers the private ESI receiver and six stack arguments.
+The complete linked contribution and its sole REL32 field pass
+strict replay. The explicit Ghidra span has distinct RET/CC
+boundaries and no observed entry or external interior references.
+Evidence: `.analysis/gpt-web-20261213m/stage-fog-init-review.txt`
+and `initialize-stage-fog-strict.json`.
