@@ -34,6 +34,14 @@ surface release independently corroborates that stride. It has no mapping or
 credit and is missing from the provisional inventory; no database mutation
 or artificial padding was used to separate these adjacent bodies.
 
+The actor updater's scene displacement lives at `runtime+0x2F4`, or
+`camera[0]+0xF0`. Its three float reads at `0x4C3574/78/7C` fall inside
+`EnsureRuntimeSurfaces`'s full camera-zero copy; `SelectRuntimeCamera`
+independently confirms the base and stride. The displacement is separate
+from the viewport X/Y offsets at `camera[0]+0xE8/EC`. This identifies the
+storage to use in place of `g_SecondaryActorSceneOffset`; no direct writer
+for the vector has been found. See `.analysis/gpt-6.2-sol-dispatch/state69-scene-offset-owner.txt`.
+
 Release conditionally calls COM Release and clears each of the three global
 surface cells, then unconditionally clears the first again. Later COM calls
 can affect shared runtime state, so the final clear is preserved. Its80-byte
