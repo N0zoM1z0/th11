@@ -700,3 +700,19 @@ ThrowInfo/vtable and operator-new call as the adjacent verified narrow
 string allocation implementation at 445050, consistent with the pinned
 VC9 xmemory template. Classify the latter as library at medium confidence,
 without claiming a unique original template emission site.
+
+## Retained constructor bodies corroborated by actual game factories
+
+The independent constructor entries at 406180, 408390, 40BCC0, 4288E0
+and 4356B0 preserve the corresponding complete inlined construction
+operations in the native stage-auxiliary, bullet-manager, spell-stage,
+Front and replay factories. The comparison keeps all constructor
+arguments, actual member-construction call destinations, array
+strides/counts, explicit full-object clears and singleton stores.
+Only the standalone save/return and the position of the real cdecl
+cleanup differ where noted. Both replay factory copies independently
+corroborate the 4356B0 operation. These are medium-confidence authored
+game constructor bodies, not a claim that the automatic member-array
+iterators are authored. The standalone entries still lack established
+incoming references and independent exact source proofs. Evidence:
+`.analysis/gpt-web-origin10-20261213/constructor-counterparts.py`.
