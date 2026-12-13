@@ -110,18 +110,18 @@ void __cdecl StartRuntimeSoundReadThread()
 }
 
 // 0x449660: traverse RIFF chunk headers, using the target's unpadded lengths.
-unsigned char *__stdcall FindRuntimeWaveChunk(unsigned char *data, unsigned int bytes,
-    const char *name, unsigned int *chunkBytes)
+unsigned char *__stdcall FindRuntimeWaveChunk(unsigned char *data, unsigned int &chunkBytes,
+    unsigned int bytes, const char *name)
 {
     if (bytes > 0)
     {
         do
         {
-            *chunkBytes = *reinterpret_cast<unsigned int *>(data + 4);
+            chunkBytes = *reinterpret_cast<unsigned int *>(data + 4);
             if (!strncmp(reinterpret_cast<const char *>(data), name, 4))
                 return data + 8;
-            bytes -= *chunkBytes + 8;
-            data += *chunkBytes + 8;
+            bytes -= chunkBytes + 8;
+            data += chunkBytes + 8;
         } while (bytes);
     }
     return 0;
@@ -161,7 +161,7 @@ int __stdcall LoadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, con
     chunks += 4;
     const unsigned int chunkSpan = bytes - 12;
     unsigned int chunkBytes;
-    unsigned char *formatData = FindRuntimeWaveChunk(chunks, chunkSpan, "fmt ", &chunkBytes);
+    unsigned char *formatData = FindRuntimeWaveChunk(chunks, chunkBytes, chunkSpan, "fmt ");
     if (!formatData)
     {
         AppendLog(&g_RuntimeLog.buffer, g_RuntimeSoundWaveError, filename);
@@ -169,7 +169,7 @@ int __stdcall LoadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, con
         return -1;
     }
     SoundWaveFormatView format = *reinterpret_cast<SoundWaveFormatView *>(formatData);
-    unsigned char *data = FindRuntimeWaveChunk(chunks, chunkSpan, "data", &chunkBytes);
+    unsigned char *data = FindRuntimeWaveChunk(chunks, chunkBytes, chunkSpan, "data");
     if (!data)
     {
         AppendLog(&g_RuntimeLog.buffer, g_RuntimeSoundWaveError, filename);

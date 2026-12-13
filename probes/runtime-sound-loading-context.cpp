@@ -16,7 +16,7 @@ extern "C" int __stdcall RuntimeSoundLoadingProbe(SoundManagerQueueView *sound, 
     RuntimeSoundReadThread();
     result += InitializeRuntimeSoundDevice(sound, window);
     result += LoadRuntimeSoundBuffer(sound, index, name);
-    result += FindRuntimeWaveChunk(data, bytes, name, chunkBytes) != 0;
+    result += FindRuntimeWaveChunk(data, *chunkBytes, bytes, name) != 0;
     RuntimeSoundLoadingThread();
     result += ReleaseRuntimeSoundDevice();
     ClosePreparedMusic(sound);

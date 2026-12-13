@@ -1,8 +1,8 @@
 #pragma once
 #include "RuntimeSoundInitialization.hpp"
 
-unsigned char *__stdcall FindRuntimeWaveChunk(unsigned char *data, unsigned int bytes,
-    const char *name, unsigned int *chunkBytes);
+unsigned char *__stdcall FindRuntimeWaveChunk(unsigned char *data, unsigned int &chunkBytes,
+    unsigned int bytes, const char *name);
 int __stdcall LoadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, const char *filename);
 int __stdcall InitializeRuntimeSoundDevice(SoundManagerQueueView *self, HWND window);
 void __cdecl RuntimeSoundLoadingThread();

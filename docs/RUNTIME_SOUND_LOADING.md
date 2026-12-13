@@ -194,3 +194,35 @@ complete strict replay has zero differences across all 306 bytes and
 four and twelve differences. The seven affected exact units cold-replay
 in one context. Evidence: `.analysis/gpt-web-20261213j/release-strict.json`,
 `release-fields.log`, and `release-affected-cold.log`.
+
+## 2026-12-13: exact WAV buffer loader and chunk interface
+
+The 822-byte LoadRuntimeSoundBuffer is exact. The remaining two
+chunk-call preparation differences are resolved by expressing the
+existing output length as a reference in the ordinary C++ interface:
+
+    FindRuntimeWaveChunk(data, chunkBytes, bytes, name)
+
+The native private ECX data, EAX span, EDI output and stacked name
+convention is unchanged. The real 71-byte FindRuntimeWaveChunk
+body and sole _strncmp field remain exact; both callers now load the
+span before preparing the output address, as in the target. Other
+parameter permutations either retained twelve differing bytes or
+swapped the physical ECX/EAX arguments and regressed the helper.
+The selected complete contribution matches all 275 instruction keys,
+all 38 reviewed address fields and every byte. The sound initializer
+still has four residual bytes and the release owner remains exact.
+
+All fourteen exact consumers of the changed source, declaration and
+probe pass scoped cold replay in six contexts. During that replay,
+three frame units had stale stdcall-decorated FlushRenderBatch field
+bindings; their actual maintained callee uses the existing cdecl
+source symbol and the same native private ESI entry at 44FD10.
+Updating those six field names restores strict replay without
+changing target addresses, extents, offsets or the comparator.
+The initial RunFrame failure was resolved by this binding correction.
+Other unrelated contexts were not replayed or changed.
+
+Evidence: `.analysis/gpt-web-20261213l/wav-final-strict.json`,
+`wav-helper-final-strict.json`, the parameter trial diagnostics and
+`wav-*-cold.log` in that directory.
