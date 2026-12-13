@@ -1402,3 +1402,4 @@ FindAnimationChildId
 FindAnimationChildVm
 CalculateRectangleBounds
 CopyRuntimeTextLine
+UnregisterChainElementLocked
