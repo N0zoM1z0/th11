@@ -423,3 +423,16 @@ unreferenced allocation adapters are not assigned authored origin.
 Evidence: `.analysis/gpt-web-origin3-20261213/game-lifetime-origin.tsv`,
 `game-lifetime-refs.txt`, `game-lifetime-summary.txt` and
 `complete-body-duplicates.json`.
+
+## Runtime and registered game-state callbacks
+
+Twenty-one more physical owners have specific native game-state evidence
+and original call or registration references. This includes the nine-mode
+screen-effect factory and two camera-shake callbacks, ECL destination
+virtuals, title/front/auxiliary lifetimes, replay input and stage restore,
+the pause keyboard, gameplay HUD, and WinMain's game startup dialog.
+The original callback operands and vtable pointer cells were independently
+read from the PE. The review deliberately leaves geometry-only overlap
+queries, unregistered homing code and generic input polling unresolved.
+Individual evidence: `.analysis/gpt-web-origin4-20261213/runtime-origin.tsv`,
+`runtime-refs.txt` and `runtime-summary.txt`.
