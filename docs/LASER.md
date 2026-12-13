@@ -1234,3 +1234,17 @@ variant was 1260 bytes with 275 aligned keys; separate guarded sound exits
 and other store/float forms did not beat the selected candidate. No existing
 exact units consume this source. Evidence:
 `.analysis/gpt-web-20261213g/laser-selected-{diag,fields,strict}.log`.
+
+### Real polar producer in the line rectangle family (2026-12-13)
+
+The line rectangle owner now calls the maintained LaserInitialPolarVector
+implementation at 4288B0 rather than a separate unresolved
+LaserClearPolarVector symbol. Compile the producer in ordinary COFF, as
+in the line initializer and command interpreter contexts. The complete
+cold caller remains 1438 of 1443 bytes, 218/447 operand-sensitive keys
+and 27 fields; its polar transfer now resolves to a real function.
+Protection-branch, bound-store order, doubled-vector and animation-file
+lifetime trials did not improve the full caller. Strict extent mismatch
+remains. No existing exact unit consumes this changed source.
+Evidence: .analysis/gpt-web-20261213q/rect-real-polar-diag.log,
+rect-final-strict.log and rect-*-diag.log.

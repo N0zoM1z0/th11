@@ -22921,8 +22921,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserRectangleClearing.cpp"
 inputs = ["src/LaserRectangleClearing.hpp"]
-support_sources = ["probes/laser-rectangle-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryViewport428850.cpp"]
-normal_support_sources = ["probes/laser-rectangle-clearing-context.cpp"]
+support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-rectangle-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryViewport428850.cpp"]
+normal_support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-rectangle-clearing-context.cpp"]
 output_dir = "build/match-linked/LaserRectangleClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserRectangleClearingProbe@20"
@@ -22937,7 +22937,7 @@ linkages = [
   { offset = 135, type = "REL32", target = 0x46a720, symbol = "_memset" },
   { offset = 150, type = "DIR32", target = 0x497e60, symbol = "__real@3fe0000000000000" },
   { offset = 231, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
-  { offset = 246, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserClearPolarVector@@QAEXMM@Z" },
+  { offset = 246, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
   { offset = 358, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 382, type = "DIR32", target = 0x497ef0, symbol = "__real@42000000" },
   { offset = 507, type = "REL32", target = 0x428850, symbol = "?IsOutside@SecondaryViewportPoint428850@@QBEHMM@Z" },

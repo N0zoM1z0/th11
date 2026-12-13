@@ -5,11 +5,7 @@
 #include "SecondaryViewport428850.hpp"
 #include <string.h>
 
-struct LaserClearPolarVector
-{
-    float x, y;
-    void SetPolar(float angle, float magnitude);
-};
+#include "LaserInitialPolarVector.hpp"
 
 namespace
 {
@@ -56,7 +52,7 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
     maximum.y = halfHeight + center->y;
     CameraVector step;
     step.z = 0.0f;
-    reinterpret_cast<LaserClearPolarVector *>(&step)->SetPolar(angle, 8.0f);
+    reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
     CameraVector initial;
     RectangleSum(&initial, position, step);
     CameraVector point = initial;
