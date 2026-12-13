@@ -6,13 +6,15 @@ void __fastcall FillTextBackground4444(DWORD color)
     int rgb = (color >> 20) & 15;
     rgb = (rgb << 4) | ((color >> 12) & 15);
     rgb = (rgb << 4) | ((color >> 4) & 15);
-    unsigned short *pixels = static_cast<unsigned short *>(g_TextSurface.pixels);
+    unsigned char *pixels = static_cast<unsigned char *>(g_TextSurface.pixels);
+    const long &bytes = reinterpret_cast<const long &>(g_TextSurface.imageBytes);
     int i = 0;
-    if (i < static_cast<int>(g_TextSurface.imageBytes)) do
+    if (i < bytes) do
     {
-        *pixels++ = static_cast<unsigned short>(rgb);
+        *reinterpret_cast<unsigned short *>(pixels) = static_cast<unsigned short>(rgb);
         i += 2;
-    } while (i < static_cast<int>(g_TextSurface.imageBytes));
+        pixels += 2;
+    } while (i < bytes);
 }
 
 // 0x4437D0: the format table terminates with a -1 sentinel.

@@ -26440,7 +26440,6 @@ linkages = [
 ]
 
 [units.fill-text-background-4444]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TextPixelOperations.cpp"
 inputs = []

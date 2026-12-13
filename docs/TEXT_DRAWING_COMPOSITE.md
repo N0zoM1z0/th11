@@ -133,3 +133,14 @@ bytes. The independent span reviews find CC neighbors and no observed
 incoming or foreign interior references. Evidence:
 `.analysis/gpt-web-20261213x/text-pixel-*-review.txt`, `text-pixels-cold.log`
 and the two strict reports.
+
+The background fill now also matches its complete 66-byte owner. A byte
+cursor advances by two after each word store, and a signed `long` reference
+to the corresponding unsigned DWORD image size retains the two native
+signed comparisons against memory. This combines the exact channel packing
+with the original loop (22 instructions, three address fields). All three
+exact pixel operations pass the same scoped cold replay. The 32-bit color
+accumulator remains at 30 bytes with six differing scheduling bytes; varying
+parameter order did not resolve those differences. Evidence:
+`.analysis/gpt-web-20261213x/pixel-fill-affected-cold.log` and
+`fill-text-background-4444-final-strict.json`.
