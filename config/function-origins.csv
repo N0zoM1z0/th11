@@ -1082,6 +1082,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044ACD0,authored_game,AnimationVm,authored,high,runtime-surfaces-animation-origin-review-20261023
 0x0044ADA0,unknown,AnimationVmFactory,indeterminate,unknown,scene-vm-factory-origin-20261028
 0x0044AE60,unknown,AnimationVm,indeterminate,unknown,animation-vm-script-switch-20261204
+0x0044AF90,unknown,AnimationDocument,indeterminate,unknown,animation-document-map-20261213
 0x0044B080,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
 0x0044B2A0,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
 0x0044B380,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06

@@ -1366,3 +1366,4 @@ ReadRuntimeWindowsVersion
 UpdateSecondaryEmitterFocus
 SetSecondaryHudCountdown
 GetSecondaryHudPersistentVm
+LoadAnimationDocumentMap

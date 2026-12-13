@@ -1367,3 +1367,4 @@ ReadRuntimeWindowsVersion,0x00458FE0,function
 UpdateSecondaryEmitterFocus,0x004339B0,function
 SetSecondaryHudCountdown,0x00410740,function
 GetSecondaryHudPersistentVm,0x00410770,function
+LoadAnimationDocumentMap,0x0044AF90,function
