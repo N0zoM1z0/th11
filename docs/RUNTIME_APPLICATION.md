@@ -442,3 +442,16 @@ review found no observed incoming or foreign interior references.
 Evidence: `.analysis/gpt-web-20261213g/os-version-review.txt` and
 `os-version-cold.log` in the same directory. Original source provenance
 remains indeterminate.
+
+## Independent window class query (2026-12-13)
+
+The omitted 16-byte owner at 0x458FD0..0x458FDF returns an integer
+0/1 from FindWindowA(className, 0), with the class name in private EAX.
+The USER32 import descriptor starts at IAT 0x48B204; decoding its fifth
+import-name entry confirms FindWindowA at 0x48B214. The natural C++
+implementation and dynamic caller emit the entire native contribution,
+including its integer Boolean conversion. The one import field replays
+with zero differences. The explicit Ghidra span has a distinct RET and no
+observed entry or foreign interior references. Evidence:
+`.analysis/gpt-web-20261213i/window-helper-review.txt` and
+`window-class-strict.json` in that directory.

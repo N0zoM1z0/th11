@@ -814,6 +814,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00436D30,unknown,ReplayInputPlayback,indeterminate,unknown,replay-playback-update-callback-scope-20261202c
 0x00436DA0,unknown,SecondaryReplay,review,unknown,secondary-replay-stage-lifecycle-2026-11-13
 0x00436F30,unknown,RuntimeReplaySceneRestore,indeterminate,unknown,runtime-replay-scene-restore-20261130-origin
+0x00437220,unknown,Replay,indeterminate,unknown,replay-mode-copy-review-20261213
 0x00437230,unknown,Random,indeterminate,unknown,text-random-accessors-20261213
 0x00437240,unknown,Random,indeterminate,unknown,text-random-accessors-20261213
 0x00437300,unknown,ReplayRecording,review,unknown,replay-stream-origin-open-2026-11-11
@@ -1291,6 +1292,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00458E30,authored_game,AngleMath,authored,high,angle-math-target-review-2026-10-23
 0x00458ED0,authored_game,AngleMath,authored,high,angle-math-target-review-2026-10-23
 0x00458F70,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
+0x00458FD0,unknown,RuntimePlatform,indeterminate,unknown,window-helper-review-20261213
 0x00458FE0,unknown,RuntimePlatform,indeterminate,unknown,runtime-windows-version-20261213
 0x004590F0,unknown,ConfigurationMenu,indeterminate,unknown,configuration-menu-support-origin-2026-11-06
 0x00459130,unknown,ConfigurationMenu,indeterminate,unknown,configuration-menu-support-origin-2026-11-06

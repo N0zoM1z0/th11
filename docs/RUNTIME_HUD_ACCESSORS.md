@@ -48,3 +48,13 @@ Both explicit Ghidra spans have distinct RET/CC boundaries and no observed
 entry or foreign interior references. Shared headers remain unchanged.
 Evidence: `.analysis/gpt-web-20261213g/hud-{accessors,persistent-vm}-review.txt`,
 `hud-countdown-strict.json`, and `hud-vm-strict.json` in that directory.
+
+## Independent replay mode getter (2026-12-13)
+
+The omitted six-byte owner at 0x437220..0x437225 reads the same
+g_ReplayModeFlags word (0x4C37E4) as RuntimeHudReplayMode, but occupies
+a separate native span between independently decoded RET/CC boundaries.
+Its normal COFF source replays the sole global field and all six bytes
+exactly. No original source/TU identity is inferred from the duplicate
+behavior. Evidence: `.analysis/gpt-web-20261213i/replay-mode-copy-review.txt`
+and `replay-mode-strict.json` in that directory.

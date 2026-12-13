@@ -25486,3 +25486,32 @@ symbol = "?SetTextSurfaceAlpha@@YG_NPAUTextSurfaceView@@E@Z"
 target_address = 0x00443C80
 size = 150
 linkages = []
+
+[units.runtime-window-class-exists]
+artifact_kind = "linked-pe"
+source = "src/RuntimeWindowClassQuery.cpp"
+inputs = []
+support_sources = ["probes/runtime-window-class-query-context.cpp"]
+output_dir = "build/match-linked/RuntimeWindowClassQuery"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RuntimeWindowClassQueryProbe@4"
+functions = ["RuntimeWindowClassExists"]
+symbol = "?RuntimeWindowClassExists@@YGHPBD@Z"
+target_address = 0x00458FD0
+size = 16
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "__imp__FindWindowA@8", target = 0x0048B214 },
+]
+
+[units.read-replay-mode-flags]
+artifact_kind = "coff"
+source = "src/ReplayModeAccessor.cpp"
+object = "build/match/ReplayModeAccessor.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["ReadReplayModeFlags"]
+symbol = "?ReadReplayModeFlags@@YAIXZ"
+target_address = 0x00437220
+size = 6
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_ReplayModeFlags@@3IA", target = 0x004C37E4 },
+]
