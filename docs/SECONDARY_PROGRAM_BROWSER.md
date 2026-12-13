@@ -252,21 +252,15 @@ PUSH-ESI / MOV-ESI,ECX / CALL / POP-ESI / RET owner. Earlier context-isolated ex
 call/return or a five-byte JMP. Under the original chain-registration
 producer, its private ESI forwarding is now reproduced exactly.
 
-The adjacent `0x4390D0..0x4390D5` storage-size getter returns `0x5B94`.
-It is now **6/6 canonical exact**: the complete two-instruction MOV EAX,
-0x5B94 / RET naturally compiles under the real draw callback source
-context. The strict linked-PE unit `secondary-program-browser-storage-size`
-has an independent full primary-TU PDB/MAP/PE contribution, zero address
-fields, current source/tool/producer receipts and **zero differing bytes**.
-Its neighboring larger callers remain separate. All **four directly affected
-exact units** (getter, filename cleanup, loader callback, manager factory)
-passed affected-only cold replay, recorded in
-`.analysis/secondary-browser-display-affected-exact-20261111.log`. The
-complete drawing diagnostic lives at
-`.analysis/probe-secondary-browser-draw-20261111.py`,
-`.analysis/secondary-browser-draw-actual-ascii-20261111.log` and
-`build/probe-ltcg/SecondaryProgramBrowserDraw-*`. The exact six-byte getter
-was re-cold-replayed after the drawing-source change and remains 6/6.
+The adjacent `0x4390D0..0x4390D5` six-byte size query was previously
+associated with this browser because of its placement after the draw
+adapter. The original RTTI and vtable identify it instead as a
+TitleInf virtual size query; see [TITLE_MENU_LIFECYCLE.md](TITLE_MENU_LIFECYCLE.md).
+Its renamed canonical exact unit is `title-menu-storage-size`. The
+maintained browser callback TU retains the independent size query
+for its existing linked compilation contexts; this does not establish
+an original shared TU.
+
 
 ## Recovered 5-byte update-chain callback (2026-11-11)
 

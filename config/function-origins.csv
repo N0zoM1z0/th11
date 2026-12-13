@@ -1301,7 +1301,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004390A0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-browser-update-callback-origin-20261111
 0x004390B0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-browser-ascii-display-origin-20261111
 0x004390C0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x004390D0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-browser-ascii-display-origin-20261111
+0x004390D0,unknown,TitleMenu,indeterminate,unknown,title-size-vtable-rtti-review-20261213
 0x004390E0,authored_game,ConfigurationMenu,authored,medium,th11-menu-state-protocol-origin-20261213
 0x00439140,authored_game,ConfigurationMenu,authored,medium,th11-menu-state-protocol-origin-20261213
 0x004391A0,authored_game,ConfigurationMenu,authored,high,th11-menu-state-protocol-origin-20261213

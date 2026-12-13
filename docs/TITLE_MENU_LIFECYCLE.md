@@ -289,3 +289,18 @@ virtual object identities. Separate proven exact units are unchanged.
 Evidence: `.analysis/probe-title-menu-virtual-dtor-callers-20261112.log`,
 `.analysis/probe-title-dtor-record-lifetime-20261112.log`, and
 `.analysis/probe-title-dtor-chain-deps-20261112.log`.
+
+## Native virtual size query at 4390D0
+
+The original vtable cell 49637C points to 4390D0. Its Complete Object
+Locator at 49E630 and TypeDescriptor 4A7D48 identify TitleInf
+(`.?AVTitleInf@@`); the constructor and destructor install this table.
+The six-byte return value 5B94h is the title owner size, not the
+ECL program browser's 2E4h size. Corrected the old source and canonical
+mapping to TitleMenuStorageSize, returning sizeof(TitleMenuView).
+The original virtual receiver is unused. The exact proof remains
+six bytes with zero fields, and all ten affected exact units passed
+cold replay. The original handwritten versus template-generated
+size-query provenance is still unknown. Evidence:
+`.analysis/gpt-web-origin7-20261213/descriptor-refs.txt`,
+`title-size-callback-cold.log` and `title-size-wide-*.log`.

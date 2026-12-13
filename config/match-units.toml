@@ -6782,18 +6782,18 @@ linkages = [
   { offset = 54, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x0045DB10 },
 ]
 
-# Six-byte size getter immediately after the browser's draw-chain adapter.
-# Its complete native owner is a MOV EAX, 0x5B94 followed by RET; no fields.
-[units.secondary-program-browser-storage-size]
+# TitleInf virtual size query at 4390D0, proven by original RTTI and vtable.
+# Its complete native owner is MOV EAX, 0x5B94 followed by RET; no fields.
+[units.title-menu-storage-size]
 artifact_kind = "linked-pe"
 source = "src/SecondaryProgramBrowserCallbacks.cpp"
 inputs = ["src/SecondaryProgramBrowser.hpp", "src/SecondaryGameplay.hpp"]
 support_sources = ["src/SecondaryProgramBrowserDraw.cpp", "probes/secondary-browser-callbacks-probe.cpp"]
-output_dir = "build/match-linked/SecondaryProgramBrowserStorageSize"
+output_dir = "build/match-linked/TitleMenuStorageSize"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryProgramBrowserCallbacksProbe@8"
-functions = ["SecondaryProgramBrowserStorageSize"]
-symbol = "?SecondaryProgramBrowserStorageSize@@YAIXZ"
+functions = ["TitleMenuStorageSize"]
+symbol = "?TitleMenuStorageSize@@YAIXZ"
 target_address = 0x004390D0
 size = 6
 linkages = []
