@@ -12,6 +12,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00401CE0,authored_game,AsciiManager,authored,high,ascii-drawing-origin-2026-10-29
 0x00401D50,authored_game,AsciiManager,authored,high,ascii-lifetime-target-2026-10-23
 0x00401DD0,authored_game,AsciiManager,authored,high,ascii-storage-size-2026-11-28-origin
+0x00401DE0,unknown,AnimationSprite,indeterminate,unknown,vm-sprite-access-20261213
+0x00401DF0,unknown,AnimationSprite,indeterminate,unknown,vm-sprite-access-20261213
+0x00401E00,unknown,AnimationSprite,indeterminate,unknown,vm-sprite-access-20261213
+0x00401E10,unknown,AnimationSprite,indeterminate,unknown,vm-sprite-access-20261213
+0x00401E30,unknown,AnimationSprite,indeterminate,unknown,vm-sprite-access-20261213
 0x00401E40,unknown,AnimationSprite,indeterminate,unknown,ascii-drawing-origin-2026-10-29
 0x00401EA0,unknown,Rendering,indeterminate,unknown,secondary-host-camera-2026-12-11
 0x00401FD0,authored_game,AnimationVm,authored,high,runtime-surfaces-animation-origin-review-20261023

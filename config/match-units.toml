@@ -26503,3 +26503,73 @@ symbol = "?AccumulateTextPixel16@@YGXPAUTextColorSum@@PBGPAI@Z"
 target_address = 0x00443830
 size = 45
 linkages = []
+
+[units.set-animation-vm-alpha-copy]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmSpriteAccess.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-sprite-access-context.cpp"]
+output_dir = "build/match-linked/AnimationVmSpriteAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmSpriteAccessProbe@28"
+functions = ["SetAnimationVmAlpha"]
+symbol = "?SetAnimationVmAlpha@@YGXEPAUAnimationVmView@@@Z"
+target_address = 0x00401DE0
+size = 7
+linkages = []
+
+[units.set-animation-vm-color-copy]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmSpriteAccess.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-sprite-access-context.cpp"]
+output_dir = "build/match-linked/AnimationVmSpriteAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmSpriteAccessProbe@28"
+functions = ["SetAnimationVmColor"]
+symbol = "?SetAnimationVmColor@@YGXIPAUAnimationVmView@@@Z"
+target_address = 0x00401DF0
+size = 7
+linkages = []
+
+[units.get-animation-vm-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmSpriteAccess.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-sprite-access-context.cpp"]
+output_dir = "build/match-linked/AnimationVmSpriteAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmSpriteAccessProbe@28"
+functions = ["GetAnimationVmSprite"]
+symbol = "?GetAnimationVmSprite@@YGPAUAnimationSpriteView@@PAUAnimationVmView@@@Z"
+target_address = 0x00401E00
+size = 7
+linkages = []
+
+[units.set-animation-vm-dimensions]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmSpriteAccess.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-sprite-access-context.cpp"]
+output_dir = "build/match-linked/AnimationVmSpriteAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmSpriteAccessProbe@28"
+functions = ["SetAnimationVmDimensions"]
+symbol = "?SetAnimationVmDimensions@@YGXPAUAnimationVmView@@MM@Z"
+target_address = 0x00401E10
+size = 24
+linkages = []
+
+[units.get-animation-document-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmSpriteAccess.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-sprite-access-context.cpp"]
+output_dir = "build/match-linked/AnimationVmSpriteAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmSpriteAccessProbe@28"
+functions = ["GetAnimationDocumentSprite"]
+symbol = "?GetAnimationDocumentSprite@@YGPAUAnimationSpriteView@@PAUAnimationDocumentView@@H@Z"
+target_address = 0x00401E30
+size = 13
+linkages = []

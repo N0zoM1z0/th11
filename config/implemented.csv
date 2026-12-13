@@ -1418,3 +1418,8 @@ FillTextBackground4444
 LookupTextPixelFormat
 AccumulateTextPixel32
 AccumulateTextPixel16
+SetAnimationVmAlpha
+SetAnimationVmColor
+GetAnimationVmSprite
+SetAnimationVmDimensions
+GetAnimationDocumentSprite

@@ -212,3 +212,17 @@ single `FSINCOS` operation. `/GL` compilation also succeeds. This owner is
 **source-present, non-exact**; recovering paired x87 codegen and native
 private-register placement remains the next issue. The existing exact
 unrounded builder and wrapper have separate canonical contracts.
+
+### Independent VM sprite and color accessors (2026-12-13)
+
+The five omitted owners at `401DE0`, `401DF0`, `401E00`, `401E10` and
+`401E30` now use the existing physical VM and document views in
+`AnimationVmSpriteAccess.cpp`. They write the alpha byte, write packed
+color, retrieve the sprite pointer, set flag 8 and explicit dimensions,
+and retrieve an indexed 72-byte sprite descriptor, respectively. Placing
+the color argument before the VM pointer reproduces the private EAX VM
+and ECX color registers. All five complete VC9 contributions (7/7/7/24/13
+bytes) are exact with no address fields. Target-attested span reviews
+confirm CC boundaries and no observed incoming or foreign interior
+references. Evidence: `.analysis/gpt-web-20261213y/vm-access-*-review.txt`
+and `vm-access-cold.log`.
