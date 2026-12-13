@@ -1227,6 +1227,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00455F00,unknown,SecondaryEmitterAnimation,indeterminate,unknown,secondary-emitter-factory-origin-2026-10-29
 0x00455FB0,unknown,SecondaryEmitterAnimation,indeterminate,unknown,secondary-emitter-factory-origin-2026-10-29
 0x00456020,unknown,SecondaryEmitterAnimation,indeterminate,unknown,secondary-emitter-factory-origin-2026-10-29
+0x00456090,unknown,SecondaryEmitterAnimation,indeterminate,unknown,front-positioned-review-20261213
+0x00456130,unknown,SecondaryEmitterAnimation,indeterminate,unknown,front-offset-review-20261213
 0x004561E0,unknown,StageMesh,indeterminate,unknown,stage-mesh-origin-20261028
 0x00456230,unknown,SecondaryPlayerController,indeterminate,unknown,secondary-movement-event-origin-2026-11-05
 0x00456280,unknown,ConfigurationMenu,indeterminate,unknown,configuration-menu-support-origin-2026-11-06

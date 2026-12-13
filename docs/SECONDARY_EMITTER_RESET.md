@@ -331,3 +331,28 @@ primary publisher at `455760` and the three ordered double constants in
 `455CD0`. Evidence: `.analysis/gpt-6.2-sol-dispatch/positioned-canonical-replay.log`
 and `positioned-factory-native-review.txt`. These proofs do not close the
 caller at `412E30`.
+
+## Positioned and offset front-secondary draw factories (2026-12-13)
+
+Two omitted adjacent owners complete the positioned front-draw family:
+0x456090..0x456126 (151 bytes) and 0x456130..0x4561D6 (167 bytes).
+Unlike the existing secondary append factories, both call the actual
+head-prepend publisher at 0x455860. Under the renderer lock they allocate
+a VM, set scene flag 0x40000000 and layer zero, write the position, bind
+the requested script directly, publish the ID and conditionally unlock.
+The first copies XYZ unchanged; the second preserves the two double
+additions X+32+192 and Y+16 before rounding, with Z unchanged.
+
+The natural member implementations in SecondaryFrontDrawPositioned.cpp
+use the established sibling layout without altering shared headers.
+The scoped dynamic caller and real bind/prepend sources preserve the
+private EAX position, stack file/result/script and RET12 convention.
+The pinned linked primary-TU contributions reproduce all 151 and 167
+bytes and 11/14 reviewed fields respectively. Both pass the same
+cold context. The allocator remains the independently mapped external
+call boundary in this comparison. No observed entry references or
+foreign interior references were found for either complete span.
+Original nominal class and TU provenance remain unknown.
+Evidence: `.analysis/gpt-web-20261213f/front-{positioned,offset}-review.txt`
+and the two `create-*-front-secondary-draw-animation-vm-id-strict.json`
+reports in that directory.
