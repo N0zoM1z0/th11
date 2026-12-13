@@ -98,6 +98,16 @@ def validate() -> dict[str, int]:
         for row in matches
         if configured_units.get(row["unit"], {}).get("artifact_kind") == "coff-archive"
     }
+    # Compiler-emitted deleting destructors can be exactly reproduced from
+    # ordinary C++ while still being excluded from authored-game origin.
+    # Restrict this exception to canonical linked deleting-destructor symbols;
+    # the complete source, boundary and exact-unit checks below still apply.
+    deleting_exact_addresses = {
+        int(row["address"], 0)
+        for row in matches
+        if configured_units.get(row["unit"], {}).get("artifact_kind") == "linked-pe"
+        and configured_units.get(row["unit"], {}).get("symbol", "").startswith(("??_G", "??_E"))
+    }
     starts: list[int] = []
     text_start, text_end = int(pe["text_start"], 0), int(pe["text_end"], 0)
     for row in functions:
@@ -150,7 +160,13 @@ def validate() -> dict[str, int]:
         address = int(row["address"], 0)
         function = functions_by_address[address]
         archive_exact = address in archive_exact_addresses and function["status"] == "exact"
-        if not archive_exact and (row["disposition"] == "exclude") != (function["status"] == "excluded"):
+        deleting_exact = (
+            address in deleting_exact_addresses
+            and function["status"] == "exact"
+            and row["origin"] == "compiler_generated"
+            and row["disposition"] == "exclude"
+        )
+        if not (archive_exact or deleting_exact) and (row["disposition"] == "exclude") != (function["status"] == "excluded"):
             raise ValueError(f"exclusion state differs from function inventory at {row['address']}")
         if row["disposition"] == "indeterminate":
             if (row["origin"] != "unknown" or row["confidence"] != "unknown"

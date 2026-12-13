@@ -337,3 +337,24 @@ file I/O, simple unreferenced constructors and general text formatting
 remain indeterminate. Evidence: `.analysis/gpt-web-origin2-20261213/
 replay-menu-origin.tsv`, `replay-menu-refs.txt` and
 `replay-menu-summary.txt`.
+
+## Virtual deleting destructors: origin and exactness
+
+The original slots 49406C, 494088, 497CB4 and 497CBC identify
+40FF40, 410420, 45A4D0 and 45AD90 as virtual deleting destructors.
+Each has the native stack flag-bit-zero deletion gate, returns the
+receiver and ends in RET4. The latter two already have exact proofs
+from compiler-emitted ordinary C++ deleting-destructor symbols.
+Classify all four as compiler-generated exclusions from the authored
+denominator without dropping their maintained source or exact proofs.
+
+Tracking formerly allowed excluded exact owners only for archive
+matches. The narrow additional exception requires an exact canonical
+linked-PE deleting-destructor symbol (??_G or ??_E) and a reviewed
+compiler_generated exclusion. Other exact-owner exclusions remain
+rejected; all existing full source/extent/match validation still
+applies. Focused controls checked the real valid ledger and rejected
+both an arbitrary authored exact function and a library exclusion
+on a generated exact owner. The unreferenced short delete adapters
+remain indeterminate because their original provenance is ambiguous.
+Evidence: `.analysis/gpt-web-origin2-20261213/deleting-refs.txt`.

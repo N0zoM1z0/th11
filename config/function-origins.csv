@@ -464,7 +464,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040FEB0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040FED0,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x0040FF10,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
-0x0040FF40,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
+0x0040FF40,compiler_generated,SecondaryLifetime,exclude,high,vc9-virtual-deleting-origin-20261213
 0x0040FF90,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040FFA0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-program-origin-2026-10-29
 0x0040FFB0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-extension-origin-2026-10-29
@@ -497,7 +497,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004103F0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00410400,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00410410,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x00410420,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
+0x00410420,compiler_generated,SecondaryActor,exclude,high,vc9-virtual-deleting-origin-20261213
 0x00410440,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x004104C0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x004104D0,authored_game,SecondaryScriptVm,authored,high,th11-scpt-origin-20261213
@@ -1961,7 +1961,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045A180,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0045A1B0,unknown,MusicStream,indeterminate,unknown,audio-device-origin-2026-10-29
 0x0045A450,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
-0x0045A4D0,unknown,MusicStream,indeterminate,unknown,audio-device-origin-2026-10-29
+0x0045A4D0,compiler_generated,MusicStream,exclude,high,vc9-virtual-deleting-origin-20261213
 0x0045A4F0,unknown,MusicStream,indeterminate,unknown,audio-device-origin-2026-10-29
 0x0045A660,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
 0x0045A6F0,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
@@ -1977,7 +1977,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045ACD0,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
 0x0045AD10,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
 0x0045AD60,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
-0x0045AD90,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
+0x0045AD90,compiler_generated,MusicStream,exclude,high,vc9-virtual-deleting-origin-20261213
 0x0045ADC0,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
 0x0045ADD0,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
 0x0045AE20,unknown,MusicStream,indeterminate,unknown,music-stream-origin-2026-10-29
