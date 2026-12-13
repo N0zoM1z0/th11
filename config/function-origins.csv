@@ -1027,6 +1027,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00446790,authored_game,FrameLoop,authored,high,frame-loop-origin-review-20261023
 0x00446880,authored_game,Screenshot,authored,high,screenshot-ghidra-review-20261023
 0x00446920,authored_game,FrameClock,authored,high,frame-clock-ghidra-review-20261023
+0x00446A30,unknown,FrameClock,indeterminate,unknown,frame-clock-unlocked-20261213
 0x00446AE0,authored_game,WindowInitialization,authored,high,startup-window-origin-20261023
 0x00446D30,authored_game,DeviceInitialization,authored,high,device-init-runtime-origin-20261024
 0x00447270,authored_game,RenderState,authored,high,render-state-texture-reset-origin-review-20261023

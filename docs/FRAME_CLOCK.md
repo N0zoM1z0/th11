@@ -120,3 +120,22 @@ chained assignment and /fp:fast controls did not close the remaining gap.
 The two affected exact thread owners pass scoped cold replay in one context.
 Evidence: `.analysis/gpt-web-20261213d/tick-ordered-fields.log`,
 `tick-strict.err`, and `tick-affected-cold.log` in that directory.
+
+## Standalone unlocked clock reader (2026-12-13)
+
+The omitted 124-byte entry at 0x446A30..0x446AAB reads the same frequency,
+counter base and origin as GetFrameClockSeconds without taking the runtime
+critical section. Its performance-counter path divides the signed counter
+delta by the frequency. Its fallback converts the unsigned timeGetTime
+sample to seconds before the common origin comparison. A smaller sample
+replaces the origin; both paths then subtract it. This differs from the
+existing locked owner's low-precision path and is preserved independently.
+
+The ordinary C++ implementation under pinned VC9 normal COFF reproduces
+the entire contribution, including the unsigned timeGetTime conversion
+and the two x87 origin operations. Eleven fields were reviewed against
+the target, including the two imported calls and double constants.
+The explicit Ghidra span has distinct RET/CC boundaries, no observed
+entry references and no foreign interior references. Evidence:
+`.analysis/gpt-web-20261213k/frame-clock-unlocked-review.txt`
+and `frame-clock-unlocked-cold.log`.

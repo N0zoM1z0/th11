@@ -1378,3 +1378,4 @@ UnlinkReplayWriteSegment
 ReleaseReplayWriteSegment
 RefreshStageMeshVertices
 SetStageMeshRowFlags
+GetFrameClockSecondsUnlocked

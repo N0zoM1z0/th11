@@ -25624,3 +25624,26 @@ symbol = "?SetStageMeshRowFlags@@YGXPAUStageMeshView@@I@Z"
 target_address = 0x0040E910
 size = 53
 linkages = []
+
+[units.get-frame-clock-seconds-unlocked]
+artifact_kind = "coff"
+source = "src/FrameClockUnlocked.cpp"
+object = "build/match/FrameClockUnlocked.obj"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc"]
+functions = ["GetFrameClockSecondsUnlocked"]
+symbol = "?GetFrameClockSecondsUnlocked@@YANXZ"
+target_address = 0x00446A30
+size = 124
+relocations = [
+  { offset = 1, type = "DIR32", symbol = "?g_FrameClockFrequency@@3_JA", target = 0x004C3DA0 },
+  { offset = 10, type = "DIR32", symbol = "?g_FrameClockFrequency@@3_JA", target = 0x004C3DA0, addend = 4 },
+  { offset = 22, type = "DIR32", symbol = "__imp__QueryPerformanceCounter@4", target = 0x0048B0D0 },
+  { offset = 31, type = "DIR32", symbol = "?g_FrameClockCounterBase@@3_JA", target = 0x004C3DA8 },
+  { offset = 41, type = "DIR32", symbol = "?g_FrameClockCounterBase@@3_JA", target = 0x004C3DA8, addend = 4 },
+  { offset = 57, type = "DIR32", symbol = "?g_FrameClockFrequency@@3_JA", target = 0x004C3DA0 },
+  { offset = 67, type = "DIR32", symbol = "__imp__timeGetTime@0", target = 0x0048B298 },
+  { offset = 83, type = "DIR32", symbol = "__real@41f0000000000000", target = 0x00497EB0 },
+  { offset = 89, type = "DIR32", symbol = "__real@408f400000000000", target = 0x00497EA8 },
+  { offset = 95, type = "DIR32", symbol = "?g_FrameClockOrigin@@3NA", target = 0x004C3DE0 },
+  { offset = 114, type = "DIR32", symbol = "?g_FrameClockOrigin@@3NA", target = 0x004C3DE0 },
+]
