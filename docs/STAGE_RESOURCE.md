@@ -6,7 +6,7 @@ is now exact; the two animation document loader owners remain non-exact.
 | Function | Native span | Native / source bytes | Candidate diagnostics |
 | --- | --- | ---: | ---: |
 | `LoadStageResource` | `0x00403FC0..0x004040E8` | 297 /297 | Exact, 11 fields, zero differences |
-| `BeginLoadAnimationDocument` | `0x00454190..0x00454355` | 454 /434 | 337 non-field differences |
+| `BeginLoadAnimationDocument` | `0x00454190..0x00454355` | 454 /450 | 129/141 instruction keys; complete 20-field frontier |
 | `AcquireAnimationDocument` | `0x00454360..0x004543DB` | 124 /128 | 28/38 instruction keys aligned |
 
 Counts outside candidate address fields are diagnostics only. Direct Ghidra

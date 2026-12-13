@@ -331,3 +331,21 @@ advance argument, but has an extra aligned frame and early EDI save.
 This remains a non-exact frontier. The format-specific game origin
 is medium confidence; no incoming standalone reference is known.
 Evidence: `.analysis/gpt-web-origin9-20261213/anm-immediate-*-diag.log`.
+
+## Independent document-creation frontier (2026-12-13)
+
+The complete 454-byte BeginLoadAnimationDocument now has an independent
+primary-TU linked recipe with all twenty original address fields: thirteen
+relative calls and seven absolute operands, including the actual trace
+and error strings. The focused context uses the real chunk, resource,
+logging and trace implementations. Its 450-byte contribution has all
+twenty fields and 129/141 operand-sensitive instruction keys aligned.
+Adding the broader verified stage-resource caller context did not improve
+that result. Retain the smaller context and current source. The remaining
+differences involve the allocation-null join, counter store order, loop
+alignment and the final chunk-loop exits. The strict comparator still
+rejects the extent. Compiling the synchronous loader's trace as normal COFF
+also worsens its extent (87 bytes rather than 73), so that experiment is
+not retained. Evidence:
+`.analysis/gpt-web-origin10-20261213/begin-load-native-fields.json`,
+`begin-load-final-diag.log` and `anm-immediate-normal-trace-diag.log`.
