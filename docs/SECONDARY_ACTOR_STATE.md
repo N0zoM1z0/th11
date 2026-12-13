@@ -102,8 +102,16 @@ and `SUB ESP, 0x5C`. That control changes the dispatcher and reverses the
 pair-tween's private register assignment. By-value pair returns leave the
 same register gap. Keep the real LTCG caller context.
 
-Evidence: `state46-ghidra-part-{a,b}.txt`, `state48-cold-*.log`,
-`state57-chain-opacity.log` and `state60-pair-return.log` in
+The pinned C2 trace isolates the decision to the call graph. The updater
+enters `CgNewDoubleAlignDecision` with flags `0x400110` and local weight
+218 in both controls. It leaves with `0x700110` when the scheduler is visible
+and `0x580110` when it is opaque. The latter adds the local-realignment bit
+`0x80000` instead of `0x200000`; the traced updater, actor factory and
+dispatcher agree byte-for-byte with their ordinary links. The frame thus
+cannot be inferred from scratch size alone.
+
+Evidence: `state46-ghidra-part-{a,b}.txt`, `state57-chain-opacity.log`,
+`state60-pair-return.log` and `state63-align-graph-*-observations.txt` in
 `.analysis/gpt-6.2-sol-dispatch/`.
 
 ### Mesh staging (2026-12-13)
