@@ -1429,3 +1429,5 @@ EndingStatisticsTrailer
 ConstructEndingSequence
 LoadEndingAnimationFileCopy
 CreateAsciiManager
+SecondaryAuxiliaryUpdateCallback
+SecondaryAuxiliaryDrawCallback

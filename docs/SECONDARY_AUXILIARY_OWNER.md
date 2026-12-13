@@ -59,3 +59,14 @@ The earlier destructor diagnostic had the correct 176-byte layout but four
 argument-move bytes differed. Linking the real unregister implementation
 resolved that gap, as described above. Original class/TU attribution remains
 indeterminate.
+
+## Registered callback leaves
+
+The newly inventoried callbacks at 40E300 and 40E310 are registered by the
+owner initializer at 40E115 and 40E16A, respectively. Each is a separate,
+complete six-byte constant-success body, with no receiver access or
+relocations. The natural definitions in `src/SecondaryAuxiliaryCallbacks.cpp`
+pass cold VC9 normal-COFF replay for both complete spans. Their original
+source ownership remains indeterminate: the identical bodies alone cannot
+identify the originating TU. This proof is independent of the existing
+initializer's linked compilation context.
