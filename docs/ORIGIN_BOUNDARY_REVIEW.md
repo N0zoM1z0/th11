@@ -741,3 +741,19 @@ instructions. Generic device polling, animation geometry, allocation
 primitives and container helpers remain unresolved. Evidence:
 `.analysis/gpt-web-origin10-20261213/game-factory-protocol-origin.tsv`
 and `lifecycle-refs.txt`.
+
+## Retained ending and SCPT program lifetime
+
+The ending construction operation at 40EC60 exactly equals the 39-byte
+inlined initialization at 40F08F. The SCPT program constructors at 40FFC0
+and 410D20 share the 1098h clear and two tail fields with the actual
+derived program allocation at 410C05. Both native program vtables use
+the established format loader; the derived vtable also names the ANIM
+extension and file-load operations. The 40FFF0 base destruction body
+corresponds to the inline table cleanup at 410F65, with only the rebased
+free call differing. The original replay selection page installs 43DD80
+as its loader callback at 43DE8D. These five origin confirmations use
+actual game-object/format context, not the presence of a compiler symbol
+or a generic allocation pattern. The independent constructor entry
+callers and precise original TU partition remain unknown. Evidence:
+`.analysis/gpt-web-origin11-20261213/lifetime-counterpart-origin.tsv`.

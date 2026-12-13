@@ -421,7 +421,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040EC30,unknown,EndingSequence,indeterminate,unknown,ending-sequence-access-20261213
 0x0040EC40,unknown,EndingSequence,indeterminate,unknown,ending-sequence-access-20261213
 0x0040EC50,unknown,EndingSequence,indeterminate,unknown,ending-sequence-access-20261213
-0x0040EC60,unknown,EndingSequence,indeterminate,unknown,ending-sequence-access-20261213
+0x0040EC60,authored_game,EndingSequence,authored,medium,th11-retained-program-ending-lifetime-origin-20261213
 0x0040EC90,authored_game,EndingSequence,authored,high,ending-sequence-origin-20261202
 0x0040EEC0,authored_game,EndingSequence,authored,medium,th11-replay-menu-origin-20261213
 0x0040F060,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -468,8 +468,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040FF90,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0040FFA0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-program-origin-2026-10-29
 0x0040FFB0,unknown,SecondaryScriptVm,indeterminate,unknown,secondary-extension-origin-2026-10-29
-0x0040FFC0,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
-0x0040FFF0,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
+0x0040FFC0,authored_game,SecondaryLifetime,authored,medium,th11-retained-program-ending-lifetime-origin-20261213
+0x0040FFF0,authored_game,SecondaryLifetime,authored,medium,th11-retained-program-ending-lifetime-origin-20261213
 0x00410020,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
 0x00410030,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
 0x00410040,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
@@ -537,7 +537,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00410B60,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x00410BC0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00410BE0,authored_game,SecondaryScriptVm,authored,high,th11-scpt-origin-20261213
-0x00410D20,unknown,SecondaryLifetime,indeterminate,unknown,secondary-lifetime-origin-2026-10-29
+0x00410D20,authored_game,SecondaryLifetime,authored,medium,th11-retained-program-ending-lifetime-origin-20261213
 0x00410D50,authored_game,SecondaryScriptVm,authored,high,th11-scpt-origin-20261213
 0x00410E40,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x00410E50,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1342,7 +1342,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043D6A0,authored_game,ConfigurationMenu,authored,high,th11-menu-hint-origin-20261213
 0x0043DAA0,authored_game,ConfigurationMenu,authored,high,th11-replay-menu-origin-20261213
 0x0043DC50,authored_game,ConfigurationMenu,authored,high,th11-replay-menu-origin-20261213
-0x0043DD80,unknown,ConfigurationMenu,indeterminate,unknown,menu-replay-loader-complete-20261204
+0x0043DD80,authored_game,ConfigurationMenu,authored,medium,th11-retained-program-ending-lifetime-origin-20261213
 0x0043DD90,authored_game,ConfigurationMenu,authored,high,th11-menu-hint-origin-20261213
 0x0043E2F0,authored_game,ConfigurationMenu,authored,high,th11-menu-hint-origin-20261213
 0x0043E790,authored_game,ConfigurationMenu,authored,high,th11-menu-hint-origin-20261213
