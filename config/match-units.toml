@@ -25137,3 +25137,25 @@ linkages = [
   { offset = 159, type = "DIR32", symbol = "?g_FrameTickWorker@@3UFrameTickWorkerView@@A", target = 0x004A5790, addend = 0x2C },
   { offset = 169, type = "DIR32", symbol = "?g_FrameTickWorker@@3UFrameTickWorkerView@@A", target = 0x004A5790 },
 ]
+
+[units.construct-global-d3d-threadinf]
+artifact_kind = "linked-pe"
+source = "src/D3DThreadInfLifecycle.cpp"
+inputs = []
+support_sources = ["src/ThreadInfLifecycle.cpp", "src/FrameRuntime.cpp", "probes/d3d-threadinf-global-context.cpp"]
+output_dir = "build/match-linked/D3DThreadInfGlobal"
+profile = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "D3DThreadInfGlobalProbe"
+functions = ["ConstructGlobalD3DThreadInf"]
+symbol = "?ConstructGlobalD3DThreadInf@@YAPAUD3DThreadInfView@@XZ"
+target_address = 0x00443080
+size = 38
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_D3DThreadInf@@3UD3DThreadInfView@@A", target = 0x004A5770, addend = 4 },
+  { offset = 8, type = "DIR32", symbol = "?g_D3DThreadInf@@3UD3DThreadInfView@@A", target = 0x004A5770, addend = 8 },
+  { offset = 13, type = "DIR32", symbol = "?g_D3DThreadInf@@3UD3DThreadInfView@@A", target = 0x004A5770, addend = 12 },
+  { offset = 18, type = "DIR32", symbol = "?g_D3DThreadInf@@3UD3DThreadInfView@@A", target = 0x004A5770, addend = 16 },
+  { offset = 24, type = "DIR32", symbol = "?g_D3DThreadInf@@3UD3DThreadInfView@@A", target = 0x004A5770 },
+  { offset = 28, type = "DIR32", symbol = "??_7D3DThreadInfView@@6B@", target = 0x00496650 },
+  { offset = 33, type = "DIR32", symbol = "?g_D3DThreadInf@@3UD3DThreadInfView@@A", target = 0x004A5770 },
+]

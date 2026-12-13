@@ -136,3 +136,24 @@ including four and two independently reviewed fields, respectively. The
 sources and exact contexts have not been changed.
 Evidence: `.analysis/gpt-web-20261213d/d3d-thread-{start,entry}-review.txt`
 and `.analysis/gpt-web-20261213d/{start-d3d-frame-tick-thread,d3d-frame-tick-thread-entry}-strict.json`.
+
+## Global D3DThreadInf construction (2026-12-13)
+
+The omitted 38-byte entry at 0x443080..0x4430A5 initializes the existing
+global derived object at 0x4A5770 and returns its address. The four inherited
+members at +4/+8/+C/+10 are cleared; the derived vtable at 0x496650 is
+published, and the remaining state is untouched. The complete Ghidra span
+and independent PE review agree on the RET, neighboring CC runs and absence
+of foreign interior entries.
+
+Ordinary placement new invokes the existing D3DThreadInfView constructor.
+With the real base and derived constructors under /Ob1, the producer emits
+a ten-byte forwarding body. The separate /Ob2 /GL context inlines both
+constructors, eliminating the intermediate base-vtable store and emitting
+the complete native global initialization. All seven reviewed fields,
+including the four member offsets and genuine derived vtable, replay with
+zero differences. The existing destructor context retains its /Ob1 profile.
+The global and both affected destructor owners pass cold replay.
+Evidence: `.analysis/gpt-web-20261213e/d3d-global-strict.json` and
+`d3d-global-affected.log`; the target span review is in the preceding
+`.analysis/gpt-web-20261213d/` directory.

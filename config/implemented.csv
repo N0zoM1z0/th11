@@ -1356,3 +1356,4 @@ DeleteD3DThreadInfVirtual
 DestroyD3DThreadInfVirtual
 StartD3DFrameTickThread
 D3DFrameTickThreadEntry
+ConstructGlobalD3DThreadInf
