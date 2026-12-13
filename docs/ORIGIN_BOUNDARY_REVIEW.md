@@ -506,3 +506,17 @@ ordinary pointer-output frontier without fabricated reads. Original
 class, header and TU ownership remain indeterminate.
 Evidence: `.analysis/gpt-web-origin5-20261213/vector-cold.log`
 and the corresponding strict comparisons.
+
+## Stage bonus, spell time and scene lifetime
+
+Eighteen additional game-state owners are identified from the actual
+native callers and complete bodies: the stage-clear bonus pair, game and
+ending scene factories, ending message and transition operations, dialogue
+actor retirement and replacement, explicit game master cleanup and
+creation, actor-effect reset and fixed-point position publication, score
+addition, encoded spell-time validation, and the game prompt completion
+protocol. Original direct-call destinations were checked independently.
+Shared lifecycle implementations retain medium confidence where appropriate;
+generic list, timer and thread helpers remain open. See
+`.analysis/gpt-web-origin6-20261213/game-lifetime-origin.tsv` and
+`lifetime-refs.txt`.
