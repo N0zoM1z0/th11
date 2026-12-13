@@ -1271,3 +1271,18 @@ three owners still differ in extent. No existing canonical exact unit
 consumes the changed clearing sources; three additional frontier
 contexts still link these sources but are not exact proofs.
 Evidence: .analysis/gpt-web-20261213r/*-polar-{diag,fields,strict}.log.
+
+### Infinite rectangle retained-run scan
+
+Declare the sample counter before the hit counter and pre-test the
+retained-run loop, as the native 427A70 scan does before incrementing
+the cursor and run length. The complete cold contribution remains
+1212/1226 bytes and 26 fields, but operand-sensitive instruction
+alignment improves from 189 to 205 of 351. The direct polar binding
+remains intact. The tempting protected early-return variant reaches
+1229 bytes but duplicates a GS-cookie call (27 fields), unlike the
+native common exit; that version is not retained. Chained length
+stores shrink to 1205 bytes with worse alignment. The selected
+owner is nonexact. No existing exact context consumes the changed
+source. Evidence: .analysis/gpt-web-20261213r/
+infinite-rectangle-selected-{fields,strict}.log and trial diagnostics.

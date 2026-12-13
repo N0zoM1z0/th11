@@ -29,6 +29,7 @@ inline CameraVector *InfiniteRectangleScale(CameraVector *output,
 int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
     const CameraVector *size, int generateDrops, int respectProtection)
 {
+    int samples = 0;
     int hits = 0;
     if (!respectProtection || !(params.flags & 8))
     {
@@ -53,7 +54,6 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
         step.x = step.x + step.x;
         step.y = step.y + step.y;
         step.z = step.z + step.z;
-        int samples = 0;
         if (16.0 < unknown058)
         {
             do
@@ -100,11 +100,11 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
                 if (cursor >= samples) break;
                 int first = cursor;
                 int run = 0;
-                do
+                while (cursor < samples && !removed[cursor])
                 {
                     ++cursor;
                     ++run;
-                } while (cursor < samples && !removed[cursor]);
+                }
                 LaserLineParams request;
                 float count = static_cast<float>(run);
                 float runLength = static_cast<float>(count * 16.0);
