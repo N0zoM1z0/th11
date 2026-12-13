@@ -22,16 +22,17 @@ interchangeable. The separate bullet caller at `0x408C49` reads `0x4A7950`;
 the bullet updater now has its own binding. See `state69-scene-offset-owner.txt`,
 `state71-native-collision-tables.txt` and `state72-graze-callers.txt`.
 The bullet record graze and retirement-block changes have a complete
-comparison in `BULLET.md`. The cold callback context passes; the updater
-is 1,028/1,019 bytes, with the native final branch direction restored.
-Eleven exact consumers in three other contexts still require cold replay.
+comparison in `BULLET.md`. All twelve affected exact consumers pass in
+four cold contexts; the updater is 1,028/1,019 bytes with the native final
+branch direction restored. See `.analysis/gpt-web-20261213/`.
 
 The new cold link preserves the updater's 4,125-byte extent and all 120
 field offsets. Four field bindings change; after replay only four other bytes
 change, in a commuted mesh addition. The complete dispatcher delta is clean.
-The affected exact replay was incomplete at checkpoint. Inspect `state72-cold-*.log`
-and `.exit` before committing: the affected exit must be `0` with the full
-summary. Do not count new exact credit from this checkpoint. Leave the updater and its build inputs unchanged until then.
+The affected exact replay was incomplete at checkpoint. Inspect
+`state72-cold-affected.log` and `.exit` before changing the updater or its
+build inputs: the affected exit must be `0` with the full summary. Do not
+count new exact credit from this checkpoint.
 All `state*`, `dispatch*`, `spell*` and `global*` evidence names below are
 relative to `.analysis/gpt-6.2-sol-dispatch/`.
 

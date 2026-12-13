@@ -149,8 +149,8 @@ with the changed TU, verified unchanged support objects and the same anchor
 address shows exactly one changed binding in the complete 1,026-byte record
 owner (35 fields). The 258-byte manager and 40-byte callback retain all
 instructions and field roles. This incremental comparison is not a cold
-exact proof. The twelve affected exact units in four contexts still need
-cold replay. Evidence: `.analysis/gpt-web-20261213/bullet-incremental.log`.
+exact proof. The subsequent cold replay below covers all twelve affected
+exact units in four contexts. Evidence: `.analysis/gpt-web-20261213/bullet-incremental.log`.
 
 The natural retirement block now follows the VM's nonzero return rather than
 placing the zero-result exit first. This restores the native `JE` to the success
@@ -164,9 +164,10 @@ operands or using state fallthrough did not change the candidate. Removing the
 probe's direct record call regressed the manager frame to 266 bytes and the
 updater's register/stack layout, despite reducing its extent to 1,020 bytes.
 The original probe context is retained. The canonical callback context passes
-a cold replay and reproduces the diagnostic trial; the other three affected
-exact contexts remain pending. Evidence:
-`.analysis/gpt-web-20261213/bullet-{trials,probe-trials,retirement-cold-delta,retirement-cold-callback}.log`.
+a cold replay and reproduces the diagnostic trial. All remaining eleven exact
+consumers in three contexts also pass. Together the twelve affected exact
+units pass in four contexts, with no full-cohort replay. Evidence:
+`.analysis/gpt-web-20261213/bullet-{trials,probe-trials,retirement-cold-delta,retirement-cold-callback,retirement-cold-remaining}.log`.
 
 The reset at 0x408270 is now **exact across 162 bytes and two fields**.
 It disables the record and applies the existing `SetFrame(-1)` contract to
