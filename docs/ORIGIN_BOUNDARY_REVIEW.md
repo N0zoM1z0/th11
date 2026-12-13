@@ -67,3 +67,20 @@ Evidence: `.analysis/gpt-web-origin-20261213/crt-review.txt`,
 `archive-placements.json`, `crt-boundary-decisions.json`,
 `sin-primary-review.txt`, `math-shared-tail-review.txt`, and
 `crt-split-prefixes.txt`.
+
+## Repeated archive sections
+
+The unique-placement scanner deliberately leaves repeated archive sections
+unassigned. Re-examined the remaining 69 CRT-area candidates using their
+complete target bodies and every equal-size masked archive candidate.
+Rejected candidates whose REL32 fields contradict established placements;
+used the actual PE entrypoint, runtime call sites, data-cell roles and
+standard runtime helper bodies to distinguish the remaining families.
+Fifty-three are supported library exclusions; sixteen remain explicitly
+origin-indeterminate (including empty callbacks, ambiguous generic getters,
+setters and header-instantiated char_traits forwarding templates). All 69
+physical boundaries are now reviewed. Candidate/member alternatives and
+resolved field observations are retained in the ledgers and private
+`crt-repeated-sections.json`, `crt-summary.json` and
+`close-repeated-crt.py` evidence. This is origin evidence, not a new exact
+compiled-source claim.
