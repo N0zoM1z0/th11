@@ -1353,3 +1353,4 @@ SecondaryPairDeltaAngle
 ReleaseReplayLeaderboardStorage
 RandomNext32AdvanceFour
 DeleteD3DThreadInfVirtual
+DestroyD3DThreadInfVirtual

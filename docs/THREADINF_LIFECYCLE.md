@@ -101,3 +101,14 @@ Oracle checks the unique requested public, full extent and lack of
 interior public entries. Original source-file provenance remains unknown.
 Evidence: `.analysis/gpt-web-20261213c/threadinf-copy-review.txt`
 and `.analysis/gpt-web-20261213c/d3dthread-strict.json`.
+
+The adjacent, previously omitted non-deleting entry at 0x4430B0..0x4430BF
+is a distinct complete 16-byte owner. Explicit attested Ghidra span review
+and independent PE decoding find its plain RET, preceding CC run,
+separate next entry, and no external interior references. The real derived
+C++ destructor emitted by the same context takes the object in EAX rather
+than the base destructor's ECX. Both complete contributions now pass
+strict cold replay, including the normal destructor's two fields (+5
+base vtable and +10 worker stop). Evidence:
+`.analysis/gpt-web-20261213c/d3dthread-normal-review.txt` and
+`.analysis/gpt-web-20261213c/d3dthread-normal-strict.json`.

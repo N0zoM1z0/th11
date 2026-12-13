@@ -1354,3 +1354,4 @@ SecondaryPairDeltaAngle,0x004354F0,function
 ReleaseReplayLeaderboardStorage,0x004378B0,function
 RandomNext32AdvanceFour,0x00458D70,function
 DeleteD3DThreadInfVirtual,0x004430C0,function
+DestroyD3DThreadInfVirtual,0x004430B0,function
