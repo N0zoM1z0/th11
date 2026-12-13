@@ -13,7 +13,7 @@ extern SecondaryPlayerControllerView *g_SecondaryPlayerControllerInstance;
 
 namespace
 {
-__forceinline bool InfiniteRadiusInViewport(const CameraVector &point, double margin)
+__forceinline bool InfiniteRadiusInViewport(const CameraVector &point, float margin)
 {
     // Ordered rejection preserves the native handling of unordered inputs.
     return !(static_cast<double>(point.x) + margin <= -192.0 ||
@@ -43,7 +43,7 @@ int LaserInfiniteRadiusClearView::ClearRadius(const CameraVector *center,
 
     CameraVector origin = position;
     float distance = 8.0f;
-    const double margin = 32.0;
+    const float margin = 32.0f;
     int samples = 0, hits = 0;
     unsigned char removed[256];
     memset(removed, 0, sizeof(removed));
@@ -94,60 +94,61 @@ int LaserInfiniteRadiusClearView::ClearRadius(const CameraVector *center,
             distance = static_cast<float>(distance + 16.0);
         } while (distance + 8.0 < unknown058);
     }
-    if (!hits) return hits;
-
-    int cursor = 0;
-    while (cursor < samples && removed[cursor]) ++cursor;
-    if (cursor)
-        unknown058 = 0.0f;
-    else
+    if (hits)
     {
-        int retained = 0;
-        while (cursor < samples && !removed[cursor])
-        {
-            ++cursor;
-            ++retained;
-        }
-        if (cursor == samples) return hits;
-        unknown058 = static_cast<float>(retained * 16.0);
-    }
-
-    while (cursor < samples)
-    {
+        int cursor = 0;
         while (cursor < samples && removed[cursor]) ++cursor;
-        if (cursor >= samples) break;
-        int first = cursor;
-        int run = 0;
-        do
+        if (cursor)
+            unknown058 = 0.0f;
+        else
         {
-            ++cursor;
-            ++run;
-        } while (cursor < samples && !removed[cursor]);
-        const float leading = static_cast<float>(first);
-        CameraVector offset = InfiniteRadiusScale(step, leading);
-        CameraVector start = InfiniteRadiusSum(origin, offset);
-        if (InfiniteRadiusInViewport(start, margin))
-        {
-            LaserLineParams request;
-            request.position = start;
-            const float runLength = static_cast<float>(run * 16.0);
-            request.unknown010 = runLength;
-            request.value014 = runLength;
-            request.spriteColor = params.spriteColor;
-            request.spriteType = params.spriteType;
-            request.speed = 8.0f;
-            request.angle = angle;
-            request.value01c = unknown05c;
-            request.unknown018 = static_cast<float>(params.lengthCap - leading * 16.0);
-            LaserInf *manager = g_LaserManager;
-            if (manager->count < 0x100)
+            int retained = 0;
+            while (cursor < samples && !removed[cursor])
             {
-                ++manager->nextId;
-                if (manager->nextId < 0x10000) manager->nextId = 0x10000;
-                LaserDataInf *laser = new LaserLineInf;
-                laser->id = manager->nextId;
-                manager->Append(laser);
-                laser->Initialize(&request);
+                ++cursor;
+                ++retained;
+            }
+            if (cursor < samples)
+                unknown058 = static_cast<float>(retained * 16.0);
+        }
+
+        while (cursor < samples)
+        {
+            while (cursor < samples && removed[cursor]) ++cursor;
+            if (cursor >= samples) break;
+            int first = cursor;
+            int run = 0;
+            while (cursor < samples && !removed[cursor])
+            {
+                ++cursor;
+                ++run;
+            }
+            const float leading = static_cast<float>(first);
+            CameraVector offset = InfiniteRadiusScale(step, leading);
+            CameraVector start = InfiniteRadiusSum(origin, offset);
+            if (InfiniteRadiusInViewport(start, margin))
+            {
+                LaserLineParams request;
+                request.position = start;
+                const float runLength = static_cast<float>(run * 16.0);
+                request.unknown010 = runLength;
+                request.value014 = runLength;
+                request.spriteColor = params.spriteColor;
+                request.spriteType = params.spriteType;
+                request.speed = 8.0f;
+                request.angle = angle;
+                request.value01c = unknown05c;
+                request.unknown018 = static_cast<float>(params.lengthCap - leading * 16.0);
+                LaserInf *manager = g_LaserManager;
+                if (manager->count < 0x100)
+                {
+                    ++manager->nextId;
+                    if (manager->nextId < 0x10000) manager->nextId = 0x10000;
+                    LaserDataInf *laser = new LaserLineInf;
+                    laser->id = manager->nextId;
+                    manager->Append(laser);
+                    laser->Initialize(&request);
+                }
             }
         }
     }

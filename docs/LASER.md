@@ -1286,3 +1286,21 @@ stores shrink to 1205 bytes with worse alignment. The selected
 owner is nonexact. No existing exact context consumes the changed
 source. Evidence: .analysis/gpt-web-20261213r/
 infinite-rectangle-selected-{fields,strict}.log and trial diagnostics.
+
+### Infinite radius common retained-run tail
+
+At 427C00 the split/run scan is conditional on a nonzero hit count;
+use a shared return, only store the initial retained length when a
+removed sample follows it, and pre-test the subsequent retained run.
+Represent the exactly representable 32.0 viewport margin as a float,
+while preserving the double arithmetic of each ordered bound test.
+This restores the native 32Ch stack frame and improves the
+operand-sensitive instruction alignment from 244/476 to 305/476.
+The cold owner remains nonexact: 1604/1644 bytes (previously 1629),
+48/50 address fields (previously 49), and the protection return
+still merges into the common GS exit. The alignment metric is a
+shape diagnostic, not a byte match percentage. Explicit vector result
+objects gave the same selected diagnostics and were not retained;
+other arithmetic-order trials had worse alignment. Strict comparison
+rejects the extent. No exact claim or native field declaration changes.
+Evidence: .analysis/gpt-web-20261213t/radius-{selected,sharedtail*,vector*}*.log.
