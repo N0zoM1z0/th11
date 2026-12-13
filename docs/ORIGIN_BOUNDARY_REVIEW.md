@@ -219,3 +219,22 @@ entry into 487600 and the two atan2 descriptor cells pointing to 489288 are
 explicitly reviewed interior entries. Trailing alignment is left outside
 these entries. Evidence: `math-gap-selected.json`, `math-gap-span-review.txt`
 and the pinned archive placements.
+
+## Final residual non-CC intervals
+
+The last 661 bytes of unclassified non-CC spans resolve into 64 physical
+code intervals (626 bytes) and ten alignment intervals (35 bytes). All
+74 spans were decoded independently and reviewed with the attested
+Ghidra explicit-span query. The alignment consists of NOP/LEA/register
+identity sequences between the established library entries, with no
+recovered entry or interior references. Seventeen newly inventoried
+SEH fragments have actual scope-table cells in their archive-matched
+parent functions. Other entries were compared to equal-sized vendor
+sections; the runtime data, call targets, RTTI and initializer/shutdown
+registration distinguish the supported exclusions. For generic tiny
+bodies and unresolved C++ header copies, retain indeterminate origin.
+The 48AE01 shutdown callback is explicitly registered by operator new
+at 45FD26 and destroys the static bad_alloc object. See
+`.analysis/gpt-web-close-20261213/residual-span-review.txt`,
+`residual-split.json`, `residual-archive-candidates.json`,
+`alignment-intervals.json` and `record-residual.py`.
