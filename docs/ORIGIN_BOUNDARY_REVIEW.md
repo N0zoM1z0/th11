@@ -560,3 +560,22 @@ natural loop passes full 25-byte exact comparison. The three exact
 units passed scoped cold replay. Evidence:
 `.analysis/gpt-web-origin6-20261213/stage-bullet-cold.log` and the
 four strict reports.
+
+## Stage distortion meshes and game audio assets
+
+The stage script's actual 17x25/17x17 constructor calls and game spell
+callers identify the distortion mesh family. Both row creation paths use
+the game ANM resource at 4C3808 with scripts 51/52 and layers 1B/1C,
+register callback 40E520 and retain the mesh at VM+418. The reset and
+publication bodies have the corresponding game playfield and VM-layout
+evidence. The mesh adapter's original class/TU remains unresolved.
+
+The 46-entry WAV name table and 56-entry sound duplication table identify
+game-specific asset initialization. The Front loader and the retained
+music-format loader both load ../../bgm/thbgm.fmt and publish manager+1F84.
+The game archive preparation uses thbgm.dat. Generic DirectSound and RIFF
+helpers remain indeterminate. Two further game-specific owners implement
+the collision-counter cap and scene-mode flag protocol. Thirteen origin
+decisions are recorded in
+`.analysis/gpt-web-origin7-20261213/resource-origin.tsv` and the
+resource/extra-resource entry-reference reports.
