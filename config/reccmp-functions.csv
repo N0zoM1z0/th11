@@ -1399,3 +1399,5 @@ InitializeReplayFileHeader,0x00437290,function
 InitializeReplaySegmentStorage,0x004372C0,function
 ReleaseRuntimeGameStorage,0x00420370,function
 ClearAnimationTexturePixels,0x004567A0,function
+FindAnimationChildId,0x00456810,function
+FindAnimationChildVm,0x00456850,function

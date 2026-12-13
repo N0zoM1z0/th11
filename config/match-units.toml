@@ -26098,3 +26098,31 @@ size = 111
 linkages = [
   { offset = 73, type = "REL32", symbol = "_memset", target = 0x0046A720 },
 ]
+
+[units.find-animation-child-id]
+artifact_kind = "linked-pe"
+source = "src/AnimationChildLookup.cpp"
+inputs = []
+support_sources = ["probes/animation-child-lookup-context.cpp"]
+output_dir = "build/match-linked/AnimationChildLookup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationChildLookupProbe@12"
+functions = ["FindAnimationChildId"]
+symbol = "?FindAnimationChildId@@YG?AUAnimationVmId@@PAUAnimationVmView@@H@Z"
+target_address = 0x00456810
+size = 52
+linkages = []
+
+[units.find-animation-child-vm]
+artifact_kind = "linked-pe"
+source = "src/AnimationChildLookup.cpp"
+inputs = []
+support_sources = ["probes/animation-child-lookup-context.cpp"]
+output_dir = "build/match-linked/AnimationChildLookup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationChildLookupProbe@12"
+functions = ["FindAnimationChildVm"]
+symbol = "?FindAnimationChildVm@@YGPAUAnimationVmView@@PAU1@H@Z"
+target_address = 0x00456850
+size = 31
+linkages = []

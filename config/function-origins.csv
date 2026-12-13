@@ -1275,6 +1275,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00456740,unknown,SecondaryDialogue,indeterminate,unknown,secondary-dialogue-origin-2026-11-06
 0x00456770,unknown,SecondaryActor,indeterminate,unknown,secondary-actor-origin-2026-10-29
 0x004567A0,unknown,AnimationTexture,indeterminate,unknown,clear-animation-texture-pixels-20261213
+0x00456810,unknown,AnimationVm,indeterminate,unknown,find-animation-child-id-20261213
+0x00456850,unknown,AnimationVm,indeterminate,unknown,find-animation-child-vm-20261213
 0x00456870,unknown,SecondaryDialogue,indeterminate,unknown,secondary-dialogue-origin-2026-11-06
 0x00456910,unknown,AnimationVmFactory,indeterminate,unknown,scene-vm-factory-origin-20261028
 0x004569C0,unknown,AnimationRendererDispatch,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29

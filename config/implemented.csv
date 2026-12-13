@@ -1398,3 +1398,5 @@ InitializeReplayFileHeader
 InitializeReplaySegmentStorage
 ReleaseRuntimeGameStorage
 ClearAnimationTexturePixels
+FindAnimationChildId
+FindAnimationChildVm
