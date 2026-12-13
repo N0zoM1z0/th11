@@ -129,3 +129,16 @@ universal proof of original authorship. The denominator remains provisional
 until residual executable gaps and overlapping/shared physical fragments
 are independently reconciled. Exact codegen and maintained source ledgers
 were not modified by this review-only pass.
+
+## Residual executable gaps: import stubs
+
+The next pass scans the complement of the maintained physical intervals,
+not merely the pending rows. The original PE import directory contains
+183 IAT slots. Five uncovered thunk runs contain 164 complete six-byte
+indirect jumps whose operands resolve to actual import slots. Each was
+explicitly decoded with target-attested Ghidra and independently checked
+against the PE; none has a foreign interior reference. All are now tracked
+as import exclusions. The batched `review_span START END ...` query reuses
+the existing read-only explicit-span operation; odd argument counts are
+rejected. Evidence: `.analysis/gpt-web-gap-20261213/import-candidates.json`
+and `import-span-review.txt`.

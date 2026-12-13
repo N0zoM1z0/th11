@@ -384,9 +384,10 @@ public class QueryProgram extends GhidraScript
             }
             else if (operation.equals("review_span"))
             {
-                if (args.length != 4)
-                    throw new IllegalArgumentException("review_span requires START END");
-                writeSpanReview(output, toAddr(args[2]), toAddr(args[3]));
+                if (args.length < 4 || (args.length - 2) % 2 != 0)
+                    throw new IllegalArgumentException("review_span requires START END pairs");
+                for (int i = 2; i < args.length; i += 2)
+                    writeSpanReview(output, toAddr(args[i]), toAddr(args[i + 1]));
             }
             else if (operation.equals("function"))
             {
