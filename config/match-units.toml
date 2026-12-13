@@ -26747,3 +26747,33 @@ symbol = "?SecondaryAuxiliaryDrawCallback@@YIHPAUSecondaryAuxiliaryOwnerView@@@Z
 target_address = 0x0040E310
 size = 6
 relocations = []
+
+[units.dispatch-stage-auxiliary-effect]
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryEffectDispatch.cpp"
+inputs = []
+support_sources = ["probes/stage-auxiliary-effect-dispatch-context.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "src/StageAuxiliaryMode1Effect.cpp", "src/StageAuxiliaryRadiusClearing.cpp", "src/StageAuxiliaryMode3Effect.cpp", "src/StageAuxiliaryMode4Effect.cpp", "src/StageAuxiliaryModeUpdates.cpp", "src/StageAuxiliaryMode2.cpp", "src/StageAuxiliaryMode3.cpp", "src/StageAuxiliaryMode5.cpp", "src/SecondaryClearing.cpp", "src/StageAuxiliaryRadiusActors.cpp", "src/SecondaryActorRetaliationRadius.cpp", "src/StageAuxiliaryHorizontalBand.cpp", "src/StageAuxiliaryAreaDispatch.cpp", "src/VmBindings.cpp"]
+output_dir = "build/match-linked/StageAuxiliaryEffectDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageAuxiliaryEffectDispatchProbe@4"
+functions = ["DispatchStageAuxiliaryEffect"]
+symbol = "?DispatchStageAuxiliaryEffect@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x004067A0
+size = 120
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 16, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 33, type = "DIR32", local = true, target = 0x00406800 },
+  { offset = 38, type = "REL32", symbol = "?DrawSecondaryEffect@@YGHPAUMeshEffectControllerView@@@Z", target = 0x0045DF10 },
+  { offset = 49, type = "REL32", symbol = "?UpdateStageAuxiliaryMode1Effect@@YGHPAUStageAuxiliaryView@@@Z", target = 0x00407B50 },
+  { offset = 58, type = "REL32", symbol = "?UpdateStageAuxiliaryMode2Effect@@YGHPAUStageAuxiliaryView@@@Z", target = 0x00408010 },
+  { offset = 69, type = "REL32", symbol = "?UpdateStageAuxiliaryMode3Effect@@YGHPAUStageAuxiliaryView@@@Z", target = 0x00406F90 },
+  { offset = 79, type = "REL32", symbol = "?UpdateStageAuxiliaryMode4Effect@@YGHPAUStageAuxiliaryView@@@Z", target = 0x004073B0 },
+  { offset = 88, type = "REL32", symbol = "?UpdateStageAuxiliaryMode5Effect@@YGHPAUStageAuxiliaryView@@@Z", target = 0x004079C0 },
+  { offset = 96, type = "DIR32", local = true, target = 0x004067C5 },
+  { offset = 100, type = "DIR32", local = true, target = 0x004067CE },
+  { offset = 104, type = "DIR32", local = true, target = 0x004067D9 },
+  { offset = 108, type = "DIR32", local = true, target = 0x004067E2 },
+  { offset = 112, type = "DIR32", local = true, target = 0x004067ED },
+  { offset = 116, type = "DIR32", local = true, target = 0x004067F7 },
+]

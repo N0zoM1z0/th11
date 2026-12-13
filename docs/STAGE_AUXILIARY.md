@@ -463,3 +463,23 @@ The preexisting 132/214-source wide exact-context families list
 **not** been fully cold-replayed after the receiver fix; do not
 describe their older receipts as fresh validation of these changes.
 The scoped compile is the relevant local progress record.
+
+## Independent six-mode effect dispatch at 4067A0
+
+The 120-byte owner discovered in the gap inventory has 96 code bytes and
+six absolute jump-table cells at 406800..406817. It tests effectActive
+at +3C, selects character*3+partner, invokes the corresponding effect
+body, and returns zero. It does not advance the timer or clear the
+active flag like the separate updater at 406620.
+
+The natural switch in StageAuxiliaryEffectDispatch.cpp, with the six
+real callee bodies, first produced all 120 bytes and all 15 fields but
+used ESI instead of EDI (12 differing bytes after field replay). Adding
+the other actual mode callers did not change that result. Linking the
+maintained scene and object clearing, actor-radius/band, area-dispatch
+and VM-binding implementations in the same focused context restores
+the native EAX entry and EDI saved receiver. All 120 bytes, including
+the six local table entries, and all 15 reviewed fields now pass cold
+strict replay. Other exact recipes are unchanged. Evidence:
+`.analysis/gpt-web-close-20261213/aux-dispatch-final-strict.json`,
+`aux-dispatch-cold.log` and `aux-effect-callee-refs.txt`.
