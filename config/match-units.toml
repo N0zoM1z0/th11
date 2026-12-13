@@ -25032,3 +25032,39 @@ linkages = [
   { offset = 5, type = "DIR32", symbol = "??_7ThreadInfView@@6B@", target = 0x004978D0 },
   { offset = 10, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x00459430 },
 ]
+
+[units.start-d3d-frame-tick-thread]
+artifact_kind = "linked-pe"
+source = "src/D3DThreadInfWorker.cpp"
+inputs = []
+support_sources = ["src/FrameRuntime.cpp", "src/FrameTickWorker.cpp", "src/FrameClock.cpp", "probes/d3d-threadinf-worker-context.cpp"]
+output_dir = "build/match-linked/D3DThreadInfWorker"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "D3DFrameTickThreadProbe@4"
+functions = ["StartD3DFrameTickThread"]
+symbol = "?StartD3DFrameTickThread@@YGXPAUD3DThreadInfView@@@Z"
+target_address = 0x004430F0
+size = 70
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x00459430 },
+  { offset = 28, type = "DIR32", symbol = "?D3DFrameTickThreadEntry@@YAIXZ", target = 0x00443200 },
+  { offset = 39, type = "DIR32", symbol = "?D3DFrameTickThreadEntry@@YAIXZ", target = 0x00443200 },
+  { offset = 58, type = "REL32", symbol = "__beginthreadex", target = 0x0046184B },
+]
+
+[units.d3d-frame-tick-thread-entry]
+artifact_kind = "linked-pe"
+source = "src/D3DThreadInfWorker.cpp"
+inputs = []
+support_sources = ["src/FrameRuntime.cpp", "src/FrameTickWorker.cpp", "src/FrameClock.cpp", "probes/d3d-threadinf-worker-context.cpp"]
+output_dir = "build/match-linked/D3DThreadInfWorker"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "D3DFrameTickThreadProbe@4"
+functions = ["D3DFrameTickThreadEntry"]
+symbol = "?D3DFrameTickThreadEntry@@YAIXZ"
+target_address = 0x00443200
+size = 18
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?RunFrameTickWorker@@YAXXZ", target = 0x00443140 },
+  { offset = 7, type = "DIR32", symbol = "?g_RuntimeThreadFlagA577C@@3IA", target = 0x004A577C },
+]

@@ -1354,3 +1354,5 @@ ReleaseReplayLeaderboardStorage
 RandomNext32AdvanceFour
 DeleteD3DThreadInfVirtual
 DestroyD3DThreadInfVirtual
+StartD3DFrameTickThread
+D3DFrameTickThreadEntry

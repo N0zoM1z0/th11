@@ -112,3 +112,27 @@ strict cold replay, including the normal destructor's two fields (+5
 base vtable and +10 worker stop). Evidence:
 `.analysis/gpt-web-20261213c/d3dthread-normal-review.txt` and
 `.analysis/gpt-web-20261213c/d3dthread-normal-strict.json`.
+
+## D3D frame-tick startup and entry (2026-12-13)
+
+The previously omitted complete owners at 0x4430F0..0x443135 (70 bytes)
+and 0x443200..0x443211 (18 bytes) have explicit target-attested Ghidra
+span reviews, independent PE decoding, complete returns and CC neighbors.
+The startup clears the lower three tick flags and completed-tick count,
+stops the prior thread, stores the thread entry and pending/stop flags,
+then calls the actual CRT beginthreadex with a null context. Both references
+to 0x443200 are independently checked. The entry calls the frame-tick
+loop at 0x443140, publishes 1 in the already recovered stop-request cell
+0x4A577C (D3DThreadInf base +0xC), and returns zero. It consumes no stack
+argument, as confirmed by its plain RET and complete body; the thread
+creation call retains the callback cast used by the other thread source.
+
+D3DThreadInfWorker.cpp preserves these operations in ordinary C++ with
+the recovered inherited object layout. The real FrameRuntime, FrameTickWorker
+and FrameClock producers are linked in its scoped context. The complete
+70- and 18-byte public primary-TU contributions pass strict comparison,
+including four and two independently reviewed fields, respectively. The
+181-byte frame-tick loop remains a separate nonexact owner. Existing shared
+sources and exact contexts have not been changed.
+Evidence: `.analysis/gpt-web-20261213d/d3d-thread-{start,entry}-review.txt`
+and `.analysis/gpt-web-20261213d/{start-d3d-frame-tick-thread,d3d-frame-tick-thread-entry}-strict.json`.
