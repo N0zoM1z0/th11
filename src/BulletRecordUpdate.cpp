@@ -127,8 +127,11 @@ active:
     if (self->countdown004)
         self->countdown004 = static_cast<int>(static_cast<unsigned int>(self->countdown004) - 1u);
     if (self->outsideGrace > 0) --self->outsideGrace;
-    if (!ExecuteAnimationVm(&self->animation)) return 0;
-erase:
-    ResetBulletRecord(self);
-    return -1;
+    if (ExecuteAnimationVm(&self->animation))
+    {
+    erase:
+        ResetBulletRecord(self);
+        return -1;
+    }
+    return 0;
 }

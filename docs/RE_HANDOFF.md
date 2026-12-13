@@ -21,9 +21,10 @@ lookup to its own table at `0x4A79D4`. The laser table at `0x4A7A68` is not
 interchangeable. The separate bullet caller at `0x408C49` reads `0x4A7950`;
 the bullet updater now has its own binding. See `state69-scene-offset-owner.txt`,
 `state71-native-collision-tables.txt` and `state72-graze-callers.txt`.
-The bullet record change has a complete incremental diagnostic comparison
-with unchanged manager and callback; see `BULLET.md`. Its twelve exact
-consumers in four contexts still require cold replay.
+The bullet record graze and retirement-block changes have a complete
+comparison in `BULLET.md`. The cold callback context passes; the updater
+is 1,028/1,019 bytes, with the native final branch direction restored.
+Eleven exact consumers in three other contexts still require cold replay.
 
 The new cold link preserves the updater's 4,125-byte extent and all 120
 field offsets. Four field bindings change; after replay only four other bytes

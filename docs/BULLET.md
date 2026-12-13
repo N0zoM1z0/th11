@@ -152,6 +152,22 @@ instructions and field roles. This incremental comparison is not a cold
 exact proof. The twelve affected exact units in four contexts still need
 cold replay. Evidence: `.analysis/gpt-web-20261213/bullet-incremental.log`.
 
+The natural retirement block now follows the VM's nonzero return rather than
+placing the zero-result exit first. This restores the native `JE` to the success
+exit and the explicit `XOR EAX,EAX`. The viewport failure still joins the same
+retirement block. The complete candidate is 1,028 bytes (previously 1,026;
+native 1,019), with all 35 field roles preserved and 207 versus 203 aligned
+operand-sensitive instruction keys. Before the tail, only the short branch
+into the relocated retirement block changes. The manager, callback and
+command interpreter are unchanged after field replay. Reversing the move
+operands or using state fallthrough did not change the candidate. Removing the
+probe's direct record call regressed the manager frame to 266 bytes and the
+updater's register/stack layout, despite reducing its extent to 1,020 bytes.
+The original probe context is retained. The canonical callback context passes
+a cold replay and reproduces the diagnostic trial; the other three affected
+exact contexts remain pending. Evidence:
+`.analysis/gpt-web-20261213/bullet-{trials,probe-trials,retirement-cold-delta,retirement-cold-callback}.log`.
+
 The reset at 0x408270 is now **exact across 162 bytes and two fields**.
 It disables the record and applies the existing `SetFrame(-1)` contract to
 timers +0x464/+0x478: current/fraction become zero, previous becomes -1,
