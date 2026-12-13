@@ -1712,3 +1712,19 @@ The alpha owners and seven scoped existing units remain exact; other
 shared contexts are pending. Evidence: .analysis/gpt-web-20261211-resume18/
 color-{rgb,order,controls}.log, set-animation-color{,2}-tween-strict.json
 and color-affected.log.
+
+### 2026-12-13: real scene-registry execution back edge
+
+The full interpreter tween/renderer diagnostic now includes the maintained
+`SceneVmRegistryView::Execute` member at native `405D60` as a normal-COFF
+support. This replaces the synthetic data anchor reached by the scene file
+binder's call at `44AE3B` with an actual executable wrapper to the original
+interpreter role (`44B4B0`). The scoped cold primary interpreter retains its
+11,952-byte PDB contribution, 415 decoded address fields, and 259 direct
+relative-transfer fields, unchanged from the immediately preceding cold
+build. The support binder retains 191 bytes and five fields; its offset 156
+relative call now resolves to the real wrapper. The wrapper itself is a
+nine-byte tail jump, not the native 21-byte aligned call/return owner.
+This is a real dependency-graph improvement, not a byte-exact claim for the
+12,056-byte interpreter. Existing exact unit recipes are unchanged.
+Evidence: `.analysis/gpt-web-20261213u/execution-{baseline,real-member}-{build,metrics}.log`.
