@@ -817,6 +817,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00436330,unknown,ReplayRecording,indeterminate,unknown,replay-playback-display-20261213
 0x00436420,unknown,ReplayRecording,review,unknown,replay-writer-origin-open-2026-11-11
 0x00436B60,unknown,SecondaryReplay,indeterminate,unknown,secondary-replay-loader-origin-20261112
+0x00436D20,unknown,ReplayRecording,indeterminate,unknown,replay-recording-callback-20261213
 0x00436D30,unknown,ReplayInputPlayback,indeterminate,unknown,replay-playback-update-callback-scope-20261202c
 0x00436D40,unknown,ReplayInputPlayback,indeterminate,unknown,replay-playback-pacing-20261213
 0x00436D80,unknown,ReplayInputPlayback,indeterminate,unknown,replay-playback-draw-20261213

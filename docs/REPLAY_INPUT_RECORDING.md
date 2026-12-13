@@ -170,3 +170,19 @@ no address fields and pass strict cold replay, along with the five
 existing segment payload units affected by the new append function.
 Evidence: .analysis/gpt-web-20261213n/replay-*-review.txt and the
 corresponding strict reports and replay-accessors-cold.log.
+
+## Independent recording callback (2026-12-13)
+
+The seven-byte owner at 436D20..436D26 is the address-taken recording
+chain adapter at 435923. Its existing natural forwarding definition
+moves from the diagnostic probe into ReplayRecordingCallback.cpp.
+The actual RecordReplayInputFrame producer retains its private EAX
+receiver, so the adapter emits the native ECX-to-EAX transfer and
+tail jump. The complete primary-TU owner and its sole REL32 field
+pass strict cold replay. The recorder itself remains 418/417 bytes.
+The focused replay registry initializer now links this fourth real
+callback as well; all six registration fields resolve to real
+contributions, with unchanged 1370-byte extent and 394/406 aligned
+instruction keys. Evidence: .analysis/gpt-web-20261213n/
+record-callback-review.txt, record-callback-strict.json,
+record-callback-cold.log and replay-init-all-callbacks-diag.log.

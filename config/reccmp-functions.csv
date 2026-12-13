@@ -1394,3 +1394,4 @@ CalculateStageMeshUv,0x0040E950,function
 AppendReplaySegmentSample,0x00437190,function
 ReadReplayInputHeldFrames,0x004371C0,function
 ResetReplayStageLinkCursors,0x00437200,function
+ReplayRecordUpdate,0x00436D20,function

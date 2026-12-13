@@ -8907,7 +8907,8 @@ inputs = [
   "src/VmBindings.hpp",
 ]
 
-support_sources = ["src/ReplayPlaybackCallbacks.cpp", "src/ReplayPlaybackDisplay.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/ReplayFramePlayback.cpp", "probes/secondary-replay-initialization-context.cpp", "probes/secondary-game-state-context.cpp", "src/ChainRegistration.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/TitleMenuRecord.cpp", "src/ChainRemove.cpp", "src/SecondaryReplayLoad.cpp", "src/FileSystem.cpp", "src/SharedFile.cpp", "src/SharedFileReadHelpers.cpp", "src/ResourceFile.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp"]
+support_sources = ["src/ReplayRecordingCallback.cpp", "src/ReplayFrameRecording.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayPlaybackCallbacks.cpp", "src/ReplayPlaybackDisplay.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/ReplayFramePlayback.cpp", "probes/secondary-replay-initialization-context.cpp", "probes/secondary-game-state-context.cpp", "src/ChainRegistration.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/TitleMenuRecord.cpp", "src/ChainRemove.cpp", "src/SecondaryReplayLoad.cpp", "src/FileSystem.cpp", "src/SharedFile.cpp", "src/SharedFileReadHelpers.cpp", "src/ResourceFile.cpp", "src/ByteCipher.cpp", "src/ArchiveDecompress.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp"]
+normal_support_sources = ["src/ReplayInputRepeat.cpp"]
 output_dir = "build/match-linked/SecondaryReplayInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryReplayInitializationProbe@8"
@@ -21686,7 +21687,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/ReplayFrameRecording.cpp"
 inputs = ["src/ReplayFrameRecording.hpp"]
-support_sources = ["probes/replay-frame-recording-context.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayWriter.cpp", "probes/replay-append-write-segment-context.cpp"]
+support_sources = ["src/ReplayRecordingCallback.cpp", "probes/replay-frame-recording-context.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayWriter.cpp", "probes/replay-append-write-segment-context.cpp"]
 normal_support_sources = ["src/ReplayInputRepeat.cpp"]
 output_dir = "build/match-linked/ReplayFrameRecording"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -25865,3 +25866,20 @@ symbol = "?ReadReplayInputHeldFrames@@YGIPBUReplayInputRepeatView@@H@Z"
 target_address = 0x004371C0
 size = 29
 linkages = []
+
+[units.replay-recording-callback]
+artifact_kind = "linked-pe"
+source = "src/ReplayRecordingCallback.cpp"
+inputs = []
+support_sources = ["src/ReplayFrameRecording.cpp", "probes/replay-frame-recording-context.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayWriter.cpp", "probes/replay-append-write-segment-context.cpp"]
+normal_support_sources = ["src/ReplayInputRepeat.cpp"]
+output_dir = "build/match-linked/ReplayRecordingCallback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayRecordingProbe@0"
+functions = ["ReplayRecordUpdate"]
+symbol = "?ReplayRecordUpdate@@YIHPAX@Z"
+target_address = 0x00436D20
+size = 7
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?RecordReplayInputFrame@@YIHPAUReplayFrameRecordingView@@@Z", target = 0x00435FE0 },
+]
