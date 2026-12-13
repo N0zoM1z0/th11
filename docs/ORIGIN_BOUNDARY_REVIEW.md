@@ -180,3 +180,18 @@ overlay at 40DAC0 also owns its three alignment bytes and four-entry table;
 its physical ledger extent is now 780 bytes, with the 761-byte code extent
 still documented for code-only diagnostics. No compiled matching unit was
 changed. Evidence: `game-split-review.txt` and `game-split-hypotheses.json`.
+
+## Remaining uniquely placed VC9 archive sections
+
+The complement of the function inventory also contains 108 complete,
+uniquely identified VC9 archive sections (6,632 bytes). Each has an original
+archive symbol, complete independently decoded extent, and explicit
+hash-attested Ghidra span. Direct transfers to other library owners were
+checked. Twenty sections contain secondary SEH entry paths: the scope-table
+pointer in each prologue and the actual scope entries account for the
+embedded handlers. The isolated dead jump at 46841A belongs to the matched
+_setlocale section and is not a new function. The floor fallback at
+4870E4 is independently bounded despite Ghidra's stale association with
+486590. These are library exclusions, not new exact C++ credit. Private
+evidence: `archive-gap-reviewed.json`, `archive-gap-span-review.txt` and
+`record-archive-gap-owners.py` in `.analysis/gpt-web-gap-20261213/`.
