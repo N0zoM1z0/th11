@@ -195,3 +195,14 @@ _setlocale section and is not a new function. The floor fallback at
 486590. These are library exclusions, not new exact C++ credit. Private
 evidence: `archive-gap-reviewed.json`, `archive-gap-span-review.txt` and
 `record-archive-gap-owners.py` in `.analysis/gpt-web-gap-20261213/`.
+
+The nine repeated-section gaps also have complete physical boundaries.
+Seven resolve to CRT/STL families through their original callees, PE startup
+role or exception message; the two ambiguous constructor/destructor copies
+remain origin-indeterminate. The complete unaligned memcmp section at
+4795D4 is 5,268 bytes, including its 32-entry table. Two explicit Ghidra
+code slices, full independent decode, and the unique archive placement
+confirm the extent; all 50 cross-slice references stay within the owner and
+all table cells target instruction starts. Evidence:
+`archive-gap-repeated-review.txt`, `archive-gap-repeated.json` and
+`memcmp-review-spans.json`.
