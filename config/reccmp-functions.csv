@@ -1466,3 +1466,6 @@ LoadStageResourceStatus,0x00403930,function
 CreateSecondaryProgramBrowser,0x00438A30,function
 LoadAnimationDocumentImmediate,0x00454140,function
 StageAuxiliaryStorageConstructor,0x00406180,function
+BulletManagerStorageConstructor,0x00408390,function
+SecondarySpellStageStorageConstructor,0x0040BCC0,function
+FrontStorageConstructor,0x004288E0,function

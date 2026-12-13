@@ -27421,3 +27421,63 @@ linkages = [
   { offset = 28, type = "REL32", symbol = "_memset", target = 0x0046A720 },
   { offset = 40, type = "DIR32", symbol = "?g_MeshEffectEnemy@@3PAUMeshEffectEnemyView@@A", target = 0x004A8D64 },
 ]
+
+[units.bullet-manager-storage-constructor]
+artifact_kind = "linked-pe"
+source = "src/Bullet.cpp"
+inputs = []
+support_sources = ["probes/bullet-manager-storage-constructor-context.cpp", "probes/bullet-manager-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageLifecycle.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp", "src/MenuControllerSupport.cpp"]
+output_dir = "build/match-linked/BulletManagerStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
+entry = "RetainedConstructorProbe@8"
+functions = ["BulletManagerStorageConstructor"]
+symbol = "??0BulletInf@@QAE@XZ"
+target_address = 0x00408390
+size = 54
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "??1BulletData@@QAE@XZ", target = 0x00408410 },
+  { offset = 6, type = "DIR32", symbol = "??0BulletData@@QAE@XZ", target = 0x004083D0 },
+  { offset = 25, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x0045FF91 },
+  { offset = 38, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 47, type = "DIR32", symbol = "?g_BulletManager@@3PAUBulletInf@@A", target = 0x004A8D68 },
+]
+
+[units.secondary-spell-stage-storage-constructor]
+artifact_kind = "linked-pe"
+source = "src/SecondarySpellStageLifecycle.cpp"
+inputs = []
+support_sources = ["probes/secondary-spell-stage-storage-constructor-context.cpp", "src/SecondarySpellStageChains.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "probes/secondary-spell-stage-lifecycle-context.cpp"]
+output_dir = "build/match-linked/SecondarySpellStageStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedConstructorProbe@8"
+functions = ["SecondarySpellStageStorageConstructor"]
+symbol = "??0SecondarySpellStageOwned@@QAE@XZ"
+target_address = 0x0040BCC0
+size = 61
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "??1StageEmbeddedVm@@QAE@XZ", target = 0x00402170 },
+  { offset = 6, type = "DIR32", symbol = "??0StageEmbeddedVm@@QAE@XZ", target = 0x00402270 },
+  { offset = 22, type = "REL32", symbol = "??_L@YGXPAXIHP6EX0@Z1@Z", target = 0x0045FF91 },
+  { offset = 42, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 54, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+]
+
+[units.front-storage-constructor]
+artifact_kind = "linked-pe"
+source = "src/FrontLifetime.cpp"
+inputs = []
+support_sources = ["probes/front-storage-constructor-context.cpp", "probes/front-lifetime-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/FrameRuntime.cpp", "src/StageLifecycle.cpp", "src/ThreadInfLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/AsciiLifecycle.cpp"]
+output_dir = "build/match-linked/FrontStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedConstructorProbe@8"
+functions = ["FrontStorageConstructor"]
+symbol = "??0FrontInf@@QAE@XZ"
+target_address = 0x004288E0
+size = 58
+support_profiles = { "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "??_7ThreadInfView@@6B@", target = 0x004978D0 },
+  { offset = 26, type = "REL32", symbol = "??0StageEmbeddedVm@@QAE@XZ", target = 0x00402270 },
+  { offset = 38, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 50, type = "DIR32", symbol = "?g_Front@@3PAUFrontInf@@A", target = 0x004A8E98 },
+]

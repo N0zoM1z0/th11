@@ -1465,3 +1465,6 @@ LoadStageResourceStatus
 CreateSecondaryProgramBrowser
 LoadAnimationDocumentImmediate
 StageAuxiliaryStorageConstructor
+BulletManagerStorageConstructor
+SecondarySpellStageStorageConstructor
+FrontStorageConstructor

@@ -716,3 +716,15 @@ game constructor bodies, not a claim that the automatic member-array
 iterators are authored. The standalone entries still lack established
 incoming references and independent exact source proofs. Evidence:
 `.analysis/gpt-web-origin10-20261213/constructor-counterparts.py`.
+
+The existing BulletInf, SecondarySpellStageOwned and FrontInf constructors
+also produce the independent retained bodies at 408390, 40BCC0 and 4288E0
+when their complete real member-construction contexts include independent
+placement-new callers. Their full extents (54, 61 and 58 bytes) and all
+14 native fields pass scoped cold strict comparison. No existing source
+or factory recipe changed. These proofs concern the existing genuine
+constructor bodies, including the automatic array construction in the
+bullet and spell owners, not an authored replacement for the compiler's
+array iterator. The replay constructor counterpart remains source-unmapped.
+Evidence: `.analysis/gpt-web-origin10-20261213/retained-constructors-cold.log`
+and the three constructor strict reports.
