@@ -26294,3 +26294,55 @@ symbol = "?ReflectTop@BulletTopBoundaryView@@QAEHXZ"
 target_address = 0x0040A8B0
 size = 52
 relocations = []
+
+[units.signal-animation-vm-array]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmArray.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-array-context.cpp", "src/AnimationVm.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+output_dir = "build/match-linked/AnimationVmArray"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmArrayProbe@20"
+functions = ["SignalAnimationVmArray"]
+symbol = "?SignalAnimationVmArray@@YGXPAUAnimationVmView@@HF@Z"
+target_address = 0x0044E3D0
+size = 84
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.execute-animation-vm-array]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmArray.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-array-context.cpp", "src/AnimationVm.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+output_dir = "build/match-linked/AnimationVmArray"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmArrayProbe@20"
+functions = ["ExecuteAnimationVmArray"]
+symbol = "?ExecuteAnimationVmArray@@YGXPAUAnimationVmView@@H@Z"
+target_address = 0x0044E430
+size = 46
+linkages = [
+  { offset = 28, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
+]
+
+[units.initialize-animation-vm-array]
+artifact_kind = "linked-pe"
+source = "src/AnimationVmArray.cpp"
+inputs = []
+support_sources = ["probes/animation-vm-array-context.cpp", "src/AnimationVm.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+output_dir = "build/match-linked/AnimationVmArray"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationVmArrayProbe@20"
+functions = ["InitializeAnimationVmArray"]
+symbol = "?InitializeAnimationVmArray@@YGXPAUAnimationFileView@@PAUAnimationVmView@@HH@Z"
+target_address = 0x0044E460
+size = 77
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 40, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+]

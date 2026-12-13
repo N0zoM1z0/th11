@@ -1118,6 +1118,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044B400,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
 0x0044B470,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
 0x0044B4B0,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
+0x0044E3D0,unknown,AnimationExecution,indeterminate,unknown,animation-vm-array-20261213
+0x0044E430,unknown,AnimationExecution,indeterminate,unknown,animation-vm-array-20261213
+0x0044E460,unknown,AnimationExecution,indeterminate,unknown,animation-vm-array-20261213
 0x0044E4B0,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29
 0x0044E7B0,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29
 0x0044E7C0,unknown,AnimationTween,indeterminate,unknown,animation-tween-dispatch-origin-2026-10-29

@@ -1728,3 +1728,34 @@ nine-byte tail jump, not the native 21-byte aligned call/return owner.
 This is a real dependency-graph improvement, not a byte-exact claim for the
 12,056-byte interpreter. Existing exact unit recipes are unchanged.
 Evidence: `.analysis/gpt-web-20261213u/execution-{baseline,real-member}-{build,metrics}.log`.
+
+### Three exact adjacent VM array owners (2026-12-13)
+
+The separate owners following the interpreter's table and alignment are now
+maintained in `src/AnimationVmArray.cpp`:
+
+| Entry | Operation | Complete bytes | Reviewed fields |
+| --- | --- | ---: | ---: |
+| `44E3D0` | Signal an array of VMs with loaded sprite documents | 84 | 1 |
+| `44E430` | Execute VMs whose signed script ID is nonnegative | 46 | 1 |
+| `44E460` | Reset and bind consecutive scripts, then copy the marker | 77 | 2 |
+
+For the event walk, an inline integer-result document predicate preserves
+VC9's boolean materialization. A sprite-slot cursor with the actual VM
+stride recovers the native +3AC pointer and -30h event offset. Traversing
+whole VM pointers instead places the cursor at the event field. The execute
+loop calls the maintained interpreter, compiled in normal COFF in this
+independent caller context: LTCG visibility of its aligned frame propagated
+an unwanted aligned frame into the caller. The established interpreter's
+primary /GL recipes are unchanged. The initializer's file-first source
+signature gives the native ECX VM, EDX file, EAX first script and stack
+count, with genuine reset and bind callees. Original source names and TU
+partition remain unknown.
+
+All three complete public primary-TU /GL owners pass the same scoped cold
+replay with exhaustive fields and zero byte differences. Explicit Ghidra
+spans confirm separate CC boundaries, no observed incoming entry references
+and no foreign interior references. Evidence: `.analysis/gpt-web-20261213v/`,
+`vm-array-44E{3D0,430,460}-review.txt`, `vm-array-cold.log` and the three
+`*-animation-vm-array-strict.json` reports. No existing exact recipe consumes
+the new source or probe.

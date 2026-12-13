@@ -1408,3 +1408,6 @@ CreateOwnedChainElement,0x00456FD0,function
 std::basic_string<char>::assign(const char *) (thiscall copy),0x00444B80,function
 SceneVmRegistryView::Execute,0x00405D60,function
 BulletTopBoundaryView::ReflectTop,0x0040A8B0,function
+SignalAnimationVmArray,0x0044E3D0,function
+ExecuteAnimationVmArray,0x0044E430,function
+InitializeAnimationVmArray,0x0044E460,function
