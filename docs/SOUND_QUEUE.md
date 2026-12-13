@@ -459,3 +459,33 @@ block last; native falls through to it right after the null test
 count test (`jbe`). An early `if (!self->buffers) return 0;` is the likely
 source shape. `SoundQueue.cpp` is linked by many contexts, so try it together
 with other shared-source changes.
+
+## Shared command refill/result paths (2026-12-13)
+
+The complete 1460-byte dispatcher now has an explicit canonical frontier,
+with 1428 code bytes and its eight-entry table. Independent original
+instruction/operand decoding establishes 98 fields (20 REL32 and 78 DIR32,
+including the table operand and eight table cells). The volume-record view,
+manager offsets, actual import slots and fade/attenuation constants are
+bound to their original addresses.
+
+In the current pinned toolchain the minimal focused context produced
+1536 bytes and 224/394 aligned operand-sensitive instruction keys. Linking
+the actual prepared-load/start/close/file and track lookup functions, plus
+the ordinary trace implementation, reached 1528 bytes and 246 keys.
+Reordering the switch arms alone increased the extent to 1540. Sharing
+the real prepared/decoder refill call reduced the extent to 1492; sharing
+the subsequent HRESULT sign check with prepared reset and preserving the
+original arm order reaches 1476 bytes, 249 aligned keys, 91 fields and
+19 relative calls. Both refill paths still acquire their own buffer and
+perform the original value/reset operations before joining. No exact
+claim: the strict comparator rejects the remaining 16-byte extent gap.
+The compiler still hoists controller reads and merges the play paths;
+the original entry has an eight-byte frame versus the candidate's
+20-byte frame. Generic audio-engine provenance remains unresolved.
+
+All 54 exact consumers of the changed SoundQueue.cpp passed scoped cold
+replay in 18 compilation contexts. See
+`.analysis/gpt-web-origin5-20261213/sound-native-fields.json`,
+`sound-selected-diag.log`, `sound-selected-strict.log` and
+`sound-affected-*.log`.

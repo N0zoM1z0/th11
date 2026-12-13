@@ -54,8 +54,13 @@ int __cdecl ProcessSoundQueue()
     for (;;)
     {
         int repeat = 0;
+        SoundBufferView *refillBuffer;
+        HRESULT refillResult;
         switch (command->opcode)
         {
+        case 8:
+            if (g_MusicController) SetMusicBufferVolume(g_MusicController, g_MusicVolume);
+            goto RemoveCommand;
         case 1:
             if (RuntimeByte(0x200) & 0x10)
             {
@@ -75,15 +80,16 @@ int __cdecl ProcessSoundQueue()
                 }
                 else if (command->step == 2)
                 {
-                    if (g_MusicController && FAILED(ResetMusicPosition(g_MusicController)))
-                        goto RemoveCommand;
+                    if (!g_MusicController)
+                        goto AdvanceCommand;
+                    refillResult = ResetMusicPosition(g_MusicController);
+                    goto FinishRefillCommand;
                 }
                 else if (command->step == 5)
                 {
-                    SoundBufferView *buffer = FirstMusicBuffer(g_MusicController);
+                    refillBuffer = FirstMusicBuffer(g_MusicController);
                     command->value = g_MusicController->decoder->record->dataSize != 0;
-                    if (FAILED(RefillMusicBuffer(g_MusicController, buffer, command->value)))
-                        goto RemoveCommand;
+                    goto RefillCommandBuffer;
                 }
                 else if (command->step == 7)
                     PlayMusicStream(g_MusicController);
@@ -109,21 +115,15 @@ int __cdecl ProcessSoundQueue()
             }
             else if (command->step == 3)
             {
-                SoundBufferView *buffer = FirstMusicBuffer(g_MusicController);
+                refillBuffer = FirstMusicBuffer(g_MusicController);
                 ResetMusicPosition(g_MusicController);
                 command->value = g_MusicController->decoder->record->dataSize != 0;
-                if (FAILED(RefillMusicBuffer(g_MusicController, buffer, command->value)))
-                    goto RemoveCommand;
+                goto RefillCommandBuffer;
             }
             else if (command->step == 4)
                 PlayMusicStream(g_MusicController);
             else if (command->step >= 7)
                 goto RemoveCommand;
-            goto AdvanceCommand;
-        case 3:
-            if (!g_MusicController) goto RemoveCommand;
-            if (!command->step) StopMusicStream(g_MusicController, 1);
-            else if (command->step == 1) goto RemoveCommand;
             goto AdvanceCommand;
         case 4:
             if (!g_MusicController) goto RemoveCommand;
@@ -152,6 +152,11 @@ int __cdecl ProcessSoundQueue()
             }
             else if (command->step == 10) goto RemoveCommand;
             goto AdvanceCommand;
+        case 3:
+            if (!g_MusicController) goto RemoveCommand;
+            if (!command->step) StopMusicStream(g_MusicController, 1);
+            else if (command->step == 1) goto RemoveCommand;
+            goto AdvanceCommand;
         case 5:
         {
             TraceSoundQueue(g_SoundFadeTrace, command->value);
@@ -178,12 +183,14 @@ int __cdecl ProcessSoundQueue()
                 ResumeMusicStream(g_MusicController);
             }
             goto RemoveCommand;
-        case 8:
-            if (g_MusicController) SetMusicBufferVolume(g_MusicController, g_MusicVolume);
-            goto RemoveCommand;
         default:
             goto FinishedCommands;
         }
+RefillCommandBuffer:
+        refillResult = RefillMusicBuffer(g_MusicController, refillBuffer, command->value);
+FinishRefillCommand:
+        if (SUCCEEDED(refillResult))
+            goto AdvanceCommand;
 RemoveCommand:
         // The native cursor advances along with the shift; repeat does not reset it.
         for (int moved = 0; moved < 31 && command->opcode; ++moved, ++command)
