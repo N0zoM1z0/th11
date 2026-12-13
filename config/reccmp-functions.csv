@@ -1371,3 +1371,4 @@ LoadAnimationDocumentMap,0x0044AF90,function
 RandomNext32Copy,0x00458CD0,function
 ResetTextRandomCallCount,0x00437230,function
 ReadTextRandomSeed,0x00437240,function
+SetTextSurfaceAlpha,0x00443C80,function

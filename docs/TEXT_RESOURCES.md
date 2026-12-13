@@ -159,3 +159,18 @@ remain visible in the diagnostic family, retaining its real private filename
 convention. An indexed version224 and early-guard pointer version247 differed;
 nested-success variants251 still differ in register saves, frame size and
 publication scheduling. Do not repeat these shapes without new evidence.
+
+## Standalone surface component setter (2026-12-13)
+
+The omitted 150-byte owner at 0x443C80..0x443D15 updates pitch*height
+bytes of the supplied text surface. A1R5G5B5 sets the high bit of
+each second byte according to the nonzero input; A4R4G4B4 replaces
+the high nibble with the input's high nibble. The 32-bit A8R8G8B8
+arm writes byte 2 (not byte 3), preserving the observed native behavior
+rather than correcting its component selection. Unknown formats return
+false. The dynamic caller recovers EDX surface, CL input and AL result.
+The complete VC9 /GL contribution has no address fields and compares
+exactly. The explicit span has four return paths, CC neighbors and no
+observed entry or foreign interior references. Evidence:
+`.analysis/gpt-web-20261213i/text-alpha-review.txt` and
+`text-alpha-strict.json` in that directory.

@@ -1370,3 +1370,4 @@ LoadAnimationDocumentMap
 RandomNext32Copy
 ResetTextRandomCallCount
 ReadTextRandomSeed
+SetTextSurfaceAlpha

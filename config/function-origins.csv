@@ -979,6 +979,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004435F0,unknown,TextSurface,indeterminate,unknown,text-resources-checksum-origin-20261023
 0x00443860,unknown,TextProcessing,indeterminate,unknown,text-drawing-composite-origin-20261024
 0x00443BD0,unknown,TextProcessing,indeterminate,unknown,text-drawing-composite-origin-20261024
+0x00443C80,unknown,TextResources,indeterminate,unknown,text-surface-alpha-20261213
 0x00443D20,unknown,TextDrawing,indeterminate,unknown,text-font-settings-20261204
 0x00443E00,unknown,OutlinedText,indeterminate,unknown,outlined-text-origin-20261024
 0x00444010,unknown,SurfaceBuffer,indeterminate,unknown,window-surface-target-20261023
