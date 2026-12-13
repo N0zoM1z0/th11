@@ -17,8 +17,8 @@ void __cdecl RunFrameTickWorker()
             g_FrameTickWorker.currentSeconds = now;
             if (g_FrameTickWorker.priorSeconds > now)
             {
-                target = now;
                 g_FrameTickWorker.nextTickSeconds = now;
+                target = now;
             }
             else
             {

@@ -98,3 +98,25 @@ new exact credit**. Relevant local evidence is in
 `.analysis/probe-frame-tick-worker-ltcg-20261113.py` and
 `.analysis/probe-frame-tick-worker-shapes-20261113.py`; the mapped original
 Ghidra review is `.analysis/media-timing-thread-native-20261113.txt`.
+
+## 2026-12-13: native frame-tick loop extent
+
+The newly reconstructed D3DThreadInf startup and callback provide a real
+thread context for the worker (see [thread lifetime](THREADINF_LIFECYCLE.md)).
+Publishing the next-tick timestamp before assigning the local target
+reduces the complete candidate from 183 to 181 bytes. The cold
+`run-frame-tick-worker` frontier binds the real FrameClock producer and
+both thread entries. The 13 field roles pair in order, including the
+next-target store at native +80 versus candidate +78. All other offsets
+agree. Replaying the complete ordered field roles leaves nine differing
+bytes, confined to the reordered x87 duplicate/store and the first loop
+branch. The strict comparator rejects the displaced field. The source
+retains its previous ordered loop condition; native repeats on unordered
+operands as well. Using the negated ordered greater-than condition removes
+the second comparison and its conditional tail (154/156-byte variants),
+so the exact x87 control-flow recovery remains open. Reversing the if arms,
+chained assignment and /fp:fast controls did not close the remaining gap.
+
+The two affected exact thread owners pass scoped cold replay in one context.
+Evidence: `.analysis/gpt-web-20261213d/tick-ordered-fields.log`,
+`tick-strict.err`, and `tick-affected-cold.log` in that directory.
