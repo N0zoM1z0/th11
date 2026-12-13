@@ -93,3 +93,31 @@ cold replay builds that family once. The log unit has a separate independent
 variadic caller. Only these three new canonical units were replayed; the
 preceding thirteen canonical proofs were not replayed. Original production TU partitions and
 full native game closure remain open.
+
+## Four-advance low-word RNG wrapper (2026-12-13)
+
+The previously unmapped 0x00458D70..0x00458D9C owner has a complete 45-byte
+contiguous body, one RET, three following CC bytes, no observed entry callers
+and no external interior references. All four direct calls target the actual
+RandomNext16 at 0x00458BC0. The first result supplies bits 0..15 and the second
+supplies bits 16..31. The remaining two draws advance the same state and retain
+their individual synchronization behavior, but their results are discarded.
+
+Natural VC9 C++ collects the four 16-bit draws in a 64-bit union and returns
+its low 32 bits. The optimizer eliminates the unused high-half stores. An
+independent fastcall tail caller retains the ECX receiver. A first 32-bit
+union attempt used a four-byte stack slot instead of the native eight-byte
+local and a different private receiver register. The four-draw expression
+and tail context recover the full native layout without inert padding.
+
+Cold scoped unit `random-next32-advance-four` proves its complete public
+primary-TU PDB contribution with four exhaustive REL32 fields at offsets
+7, 17, 27 and 32, all to RandomNext16; zero differences. Origin remains
+indeterminate, as no observed entry reference establishes historical authorship.
+The existing Random.cpp and its canonical contexts are unchanged.
+
+Review and replay:
+```bash
+scripts/repo-python scripts/ghidra.py query .analysis/random-four-review.txt review 0x00458D70
+scripts/repo-python scripts/replay-exact-units.py --unit random-next32-advance-four
+```
