@@ -24,6 +24,20 @@ animation position helpers, now have strict proofs. See the generated
 | IncrementSecondaryCollisionCount | 40BB10 | 19 | Exact; 2 fields |
 | AddSecondaryCollisionValue | 40BAA0 | 95 | Source present; non-exact |
 
+### Scene displacement and graze table ownership (2026-12-13)
+
+The updater reads the three scene displacement coordinates from the main
+runtime camera at `g_MainRuntime+0x2F4/2F8/2FC`. Its difficulty-indexed graze
+value comes from the separate table at `0x4A79D4`, not the laser table at
+`0x4A7A68`. The cold wide contribution remains 4,125 bytes with 120 fields;
+four bindings change to their native owners. After field replay only four
+other bytes change in a commuted mesh addition. The entire 16,556-byte
+instruction dispatcher is unchanged in this comparison. The affected exact
+consumer replay has not yet finished; this is a source checkpoint, not a new
+exact owner. Evidence: `state69-scene-offset-owner.txt`,
+`state72-graze-callers.txt`, `state72-cold-actor-delta.log` and
+`state72-cold-dispatcher-delta.log` in `.analysis/gpt-6.2-sol-dispatch/`.
+
 ## Complete large-owner flow and compiler context
 
 State update retains4230, including nine internal alignment bytes omitted from

@@ -1,11 +1,20 @@
 #include "SecondaryActorRuntime.hpp"
 #include "MeshEffects.hpp"
+#include "RuntimeSurfaces.hpp"
 #include "AngleMath.hpp"
 #include <math.h>
 #pragma intrinsic(sin, fabs)
 
+extern int g_SecondaryActorGrazeValues[5];
+
 namespace
 {
+struct SceneOffsetCameraView
+{
+    unsigned char unknown000[0xf0];
+    CameraVector actorOffset;
+};
+
 // Tracking compares distances rounded to the game's single-precision coordinates.
 __forceinline float TrackingDistance(float x, float origin)
 {
@@ -63,9 +72,11 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
     ComposeSecondaryMotion(&self->local);
     if (self->flags & 0x400000)
     {
-        self->offset.position.x += g_SecondaryActorSceneOffset.x;
-        self->offset.position.y += g_SecondaryActorSceneOffset.y;
-        self->offset.position.z = g_SecondaryActorSceneOffset.z + self->offset.position.z;
+        const RuntimeSurfaceOwnerView &runtime = reinterpret_cast<const RuntimeSurfaceOwnerView &>(g_MainRuntime);
+        const CameraVector &offset = reinterpret_cast<const SceneOffsetCameraView &>(runtime.cameras[0]).actorOffset;
+        self->offset.position.x += offset.x;
+        self->offset.position.y += offset.y;
+        self->offset.position.z = offset.z + self->offset.position.z;
     }
     ComposeSecondaryMotion(&self->offset);
     UpdateSecondaryActorPosition(self);
@@ -179,7 +190,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
                 IncrementSecondaryCollisionCount();
                 g_SecondaryActorFiles->file->CreatePositionedVmId(
                     &g_SecondaryActorReferences->position, 0x9c, 0x16);
-                AddSecondaryCollisionValue(g_SecondaryActorCollisionValues[g_SecondaryActorDifficulty]);
+                AddSecondaryCollisionValue(g_SecondaryActorGrazeValues[g_SecondaryActorDifficulty]);
                 QueueSecondaryActorSound(0x1c, g_SecondaryActorReferences->position.x);
             }
         }

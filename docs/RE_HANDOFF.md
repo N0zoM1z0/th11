@@ -15,7 +15,7 @@ with all 67 calls paired and five returns. The entire dispatcher is unchanged
 from its previous cold build. All 25 affected exact units passed in 21 contexts
 (`state62-cold-*.log`). Neither large owner is exact.
 
-A subsequent **uncommitted** change in `src/SecondaryActorUpdate.cpp` binds
+A subsequent source checkpoint in `src/SecondaryActorUpdate.cpp` binds
 three displacement reads to `g_MainRuntime+0x2F4/2F8/2FC` and the actor graze
 lookup to its own table at `0x4A79D4`. The laser table at `0x4A7A68` is not
 interchangeable. The separate bullet caller at `0x408C49` reads `0x4A7950`;
@@ -25,9 +25,9 @@ its current source still needs that binding. See `state69-scene-offset-owner.txt
 The new cold link preserves the updater's 4,125-byte extent and all 120
 field offsets. Four field bindings change; after replay only four other bytes
 change, in a commuted mesh addition. The complete dispatcher delta is clean.
-The affected exact replay is still running. Inspect `state72-cold-*.log`
+The affected exact replay was incomplete at checkpoint. Inspect `state72-cold-*.log`
 and `.exit` before committing: the affected exit must be `0` with the full
-summary. Leave the updater and its build inputs unchanged until then.
+summary. Do not count new exact credit from this checkpoint. Leave the updater and its build inputs unchanged until then.
 All `state*`, `dispatch*`, `spell*` and `global*` evidence names below are
 relative to `.analysis/gpt-6.2-sol-dispatch/`.
 
