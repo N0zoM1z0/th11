@@ -753,6 +753,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004336A0,unknown,SecondaryPattern,indeterminate,unknown,secondary-pattern-origin-2026-10-29
 0x004337A0,unknown,SecondaryPatternCallbacks,indeterminate,unknown,secondary-pattern-caller-origin-2026-10-29
 0x004337B0,unknown,SecondaryPattern,indeterminate,unknown,secondary-pattern-origin-2026-10-29
+0x004339B0,unknown,SecondaryEmitterAnimation,indeterminate,unknown,secondary-emitter-focus-20261213
 0x00433A90,unknown,SecondaryDamage,indeterminate,unknown,secondary-damage-origin-2026-10-29
 0x00433BE0,unknown,SecondaryProjectiles,indeterminate,unknown,secondary-projectile-origin-2026-10-29
 0x00433C80,unknown,SecondaryProjectiles,indeterminate,unknown,secondary-projectile-origin-2026-10-29

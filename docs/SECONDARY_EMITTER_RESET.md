@@ -356,3 +356,25 @@ Original nominal class and TU provenance remain unknown.
 Evidence: `.analysis/gpt-web-20261213f/front-{positioned,offset}-review.txt`
 and the two `create-*-front-secondary-draw-animation-vm-id-strict.json`
 reports in that directory.
+
+## Emitter focus transition (2026-12-13)
+
+The omitted 218-byte owner at 0x4339B0..0x433A89 reads the player's
+focus word at +8D20 and compares its zero/nonzero state with the
+emitter's saved word at +CC. Leaving focus signals event 6 to
+the emitter's B0 VM and unmarked related VMs, then saves the
+position at +5C/+60 into +6C/+70. Entering focus signals event 3;
+while focused the saved pair is copied into pending +54/+58.
+Both paths publish the actual focus word, not a normalized Boolean.
+The complete span has two RET paths, CC neighbors, and no observed
+entry or foreign interior references.
+
+Using the stored AnimationVmId by value and a common last-focus
+assignment reproduces the original private ESI receiver, both
+call setups and both epilogues. The cold scoped VC9 /GL context
+links the real FindAnimationVmById producer. The 233-byte first
+candidate became 218 bytes with all 64 instruction keys aligned
+and all five reviewed fields replayed, yielding zero differences.
+The shared sources are unchanged. Evidence:
+`.analysis/gpt-web-20261213g/emitter-focus-review.txt`,
+`emitter-focus-strict.json`, and `emitter-focus-cold.log`.
