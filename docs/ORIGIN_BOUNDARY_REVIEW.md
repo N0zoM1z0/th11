@@ -448,3 +448,18 @@ of generic wrappers is still unknown; cleanup-only adapters and bare
 constant-success callbacks are not promoted merely by association.
 Evidence: `.analysis/gpt-web-origin4-20261213/effect-origin.tsv`,
 `effect-refs.txt`, `effect-summary.txt`.
+
+## Retained plane arithmetic copies
+
+Seven 27-byte distance-squared entries (407070, 407540, 408200,
+4196C0, 428810, 433D40 and 435530) reproduce every byte of the
+independently reviewed 40B9B0 body. The two 22-byte length-squared
+entries (405F20 and 408250) likewise equal 40B810. These are distinct
+original addresses in the reviewed inventory, not new source-only
+candidates. Their natural floating-point expressions share an inline
+arithmetic implementation; address-suffixed public names distinguish
+the original physical copies without inventing class identities.
+All nine complete primary-TU contributions pass cold strict comparison
+with no relocation fields. Original header, engine or TU ownership
+remains indeterminate. Evidence: `.analysis/gpt-web-origin4-20261213/
+plane-cold.log` and the nine strict reports.

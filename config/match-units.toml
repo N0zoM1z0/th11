@@ -26921,3 +26921,129 @@ size = 52
 linkages = [
   { offset = 31, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
 ]
+
+[units.plane-distance-squared-407070]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneDistanceSquared407070"]
+symbol = "?PlaneDistanceSquared407070@@YGMPBUCameraVector@@0@Z"
+target_address = 0x00407070
+size = 27
+linkages = []
+
+[units.plane-distance-squared-407540]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneDistanceSquared407540"]
+symbol = "?PlaneDistanceSquared407540@@YGMPBUCameraVector@@0@Z"
+target_address = 0x00407540
+size = 27
+linkages = []
+
+[units.plane-distance-squared-408200]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneDistanceSquared408200"]
+symbol = "?PlaneDistanceSquared408200@@YGMPBUCameraVector@@0@Z"
+target_address = 0x00408200
+size = 27
+linkages = []
+
+[units.plane-distance-squared-4196c0]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneDistanceSquared4196C0"]
+symbol = "?PlaneDistanceSquared4196C0@@YGMPBUCameraVector@@0@Z"
+target_address = 0x004196C0
+size = 27
+linkages = []
+
+[units.plane-distance-squared-428810]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneDistanceSquared428810"]
+symbol = "?PlaneDistanceSquared428810@@YGMPBUCameraVector@@0@Z"
+target_address = 0x00428810
+size = 27
+linkages = []
+
+[units.plane-distance-squared-433d40]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneDistanceSquared433D40"]
+symbol = "?PlaneDistanceSquared433D40@@YGMPBUCameraVector@@0@Z"
+target_address = 0x00433D40
+size = 27
+linkages = []
+
+[units.plane-distance-squared-435530]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneDistanceSquared435530"]
+symbol = "?PlaneDistanceSquared435530@@YGMPBUCameraVector@@0@Z"
+target_address = 0x00435530
+size = 27
+linkages = []
+
+[units.plane-length-squared-405f20]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneLengthSquared405F20"]
+symbol = "?PlaneLengthSquared405F20@@YGMPBUCameraVector@@@Z"
+target_address = 0x00405F20
+size = 22
+linkages = []
+
+[units.plane-length-squared-408250]
+artifact_kind = "linked-pe"
+source = "src/RetainedPlaneMath.cpp"
+inputs = []
+support_sources = ["probes/retained-plane-math-context.cpp"]
+output_dir = "build/match-linked/RetainedPlaneMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPlaneMathProbe@12"
+functions = ["PlaneLengthSquared408250"]
+symbol = "?PlaneLengthSquared408250@@YGMPBUCameraVector@@@Z"
+target_address = 0x00408250
+size = 22
+linkages = []
