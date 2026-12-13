@@ -108,3 +108,24 @@ proof that every code/data gap in the full executable has been discovered.
 Evidence: private `game-review.txt`, `string-catch-continuation-review.txt`,
 `eh-frame-stubs.json`, `eh-frame-stubs-refs.txt`,
 `remaining-safeseh-review.txt` and `close-final-boundaries.py`.
+
+## Remaining game-area origin decisions
+
+Reviewed the remaining 86 origin candidates individually against original
+entry references, native state/format semantics and the existing detailed
+source/target evidence. Seventeen have affirmative TH11 game-logic evidence
+(stage bytecode, projectile/actor cleanup, HUD, controller setup, game-over
+state machine, replay and score-file serialization). The other 69 retain an
+explicit individual indeterminate reason: generic helpers, uncertain
+header/template instantiation, lifecycle wrappers, LZSS/XOR and RNG/math
+implementations. In particular, the exact vector constructor iterator is
+not counted as authored game code; its original library-versus-local
+compiler-emission provenance is unresolved despite its valid exact proof.
+No original nominal class or TU identity is inferred from these findings.
+
+All current tracked rows now have reviewed physical boundaries and a
+completed origin disposition. This includes indeterminate decisions, not
+universal proof of original authorship. The denominator remains provisional
+until residual executable gaps and overlapping/shared physical fragments
+are independently reconciled. Exact codegen and maintained source ledgers
+were not modified by this review-only pass.
