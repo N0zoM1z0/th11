@@ -1200,3 +1200,18 @@ non-exact. All three affected exact units passed cold replay. The
 selected full dispatcher retains 16,544 bytes, 4,017 instructions, 467
 calls and the native reader counts. Evidence:
 .analysis/gpt-web-20261211-laser-unify/.
+
+## 2026-12-13: line command processor shares the real polar producer
+
+The 425370 virtual command interpreter now calls the existing
+LaserInitialPolarVector::SetPolar implementation for command 4. Its
+normal-COFF producer replaces the unresolved nominal alias at native
+4288B0, retaining the actual thiscall boundary. The complete cold primary
+contribution remains 1220/1236 bytes with 27 diagnostic fields and all
+13 direct calls; the normalized instruction diagnostic retains 243 of
+287 native instruction keys. The real polar helper is itself non-exact
+(38/30 bytes, separate sin/cos rather than paired FSINCOS). A trial
+reordering command-index increments and stores in cases 200 and 2000
+produced 1212 bytes and was discarded. The strict interpreter comparison
+still rejects the extent. No exact owner is newly credited here. Evidence:
+.analysis/gpt-web-20261213f/laser-commands-*.

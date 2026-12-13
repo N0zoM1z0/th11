@@ -3,11 +3,7 @@
 #include "MeshEffects.hpp"
 #include "SecondaryPlayerController.hpp"
 
-struct LaserLinePolarVector
-{
-    float x, y;
-    void SetPolar(float angle, float magnitude);
-};
+#include "LaserInitialPolarVector.hpp"
 
 namespace
 {
@@ -69,7 +65,7 @@ void LaserLineInf::Unknown00()
             patterns[1].words[1].f = nextAngle;
             SetStageTimer(&patterns[1].timer, 0);
             patterns[1].words[5].i = command->values[2].i;
-            reinterpret_cast<LaserLinePolarVector *>(&patterns[1].words[2])->SetPolar(
+            reinterpret_cast<LaserInitialPolarVector *>(&patterns[1].words[2])->SetPolar(
                 patterns[1].words[1].f, patterns[1].words[0].f);
             if (unknown418 && Sound(this) >= 0) QueueMeshEffectSound(Sound(this));
             ++unknown418;

@@ -22097,7 +22097,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/LaserLineCommands.cpp"
 inputs = []
-support_sources = ["probes/laser-line-commands-context.cpp", "src/StageTween.cpp", "src/MeshEffects.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AnimationVm.cpp"]
+support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-line-commands-context.cpp", "src/StageTween.cpp", "src/MeshEffects.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AnimationVm.cpp"]
+normal_support_sources = ["src/LaserInitialPolar.cpp"]
 output_dir = "build/match-linked/LaserLineCommands"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserLineCommandsProbe@4"
@@ -22113,7 +22114,7 @@ linkages = [
   { offset = 225, type = "DIR32", target = 0x498420, symbol = "__real@408ef00000000000" },
   { offset = 240, type = "REL32", target = 0x431d90, symbol = "?AngleToSecondaryPlayer@@YGMPBUCameraVector@@@Z" },
   { offset = 271, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
-  { offset = 313, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserLinePolarVector@@QAEXMM@Z" },
+  { offset = 313, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
   { offset = 344, type = "REL32", target = 0x44a1e0, symbol = "?QueueMeshEffectSound@@YGXH@Z" },
   { offset = 393, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
   { offset = 433, type = "REL32", target = 0x44a1e0, symbol = "?QueueMeshEffectSound@@YGXH@Z" },
