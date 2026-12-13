@@ -1358,3 +1358,4 @@ DestroyD3DThreadInfVirtual,0x004430B0,function
 StartD3DFrameTickThread,0x004430F0,function
 D3DFrameTickThreadEntry,0x00443200,function
 ConstructGlobalD3DThreadInf,0x00443080,function
+ReleaseHintManagerStorage,0x004212C0,function

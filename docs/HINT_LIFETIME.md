@@ -58,3 +58,22 @@ stack receiver. Linking it and the shared-file producer leaves destruction at
 362 bytes with the same early register restoration, and creation at 69/73.
 The existing deletion wrapper cold-replays exactly in the updated context;
 evidence is `.analysis/hint-persistence-lifetime-final-cold-20261201.log`.
+
+## 2026-12-13: independent storage release entry
+
+The previously omitted 0x4212C0..0x4212D3 function calls the existing
+DestroyRuntimeHintManager body, invokes scalar operator delete and returns
+the previous object address. The 20-byte contiguous extent has a plain RET,
+two direct calls, CC neighbors and no external interior references. The
+native receiver is in ESI. The separate HintStorageRelease.cpp source and
+dynamic caller link the real lifetime, list, persistence and chain
+producers. The complete cold candidate has 18 bytes, with the same ESI
+receiver, both call roles, caller cleanup and returned address. The native
+initial PUSH ECX and final POP ECX are absent; the two call fields are one
+byte earlier. Ordinary delete-expression and /Ob2 caller/callee variants
+all give the same 18-byte body. The named frontier retains the simpler
+explicit destruction and deallocation operations. Strict comparison
+rejects the extent. No artificial stack slot is introduced and no exact
+credit is claimed. Evidence: `.analysis/gpt-web-20261213e/hint-release-review.txt`
+and `hint-release-selected-build.log` in that directory. Existing shared
+sources and exact contexts remain unchanged.

@@ -497,6 +497,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004210A0,unknown,Hint,indeterminate,unknown,hint-lifetime-20261130-origin
 0x00421210,authored_game,Hint,authored,high,free-hint-lists-2026-11-28-origin
 0x00421270,unknown,Hint,indeterminate,unknown,hint-lifetime-20261130-origin
+0x004212C0,unknown,HintLifetime,indeterminate,unknown,hint-release-span-review-20261213
 0x004212E0,unknown,Hint,indeterminate,unknown,hint-lifetime-20261130-origin
 0x00421300,unknown,Hint,indeterminate,unknown,hint-callbacks-20261201-origin
 0x00421860,unknown,Hint,indeterminate,unknown,hint-callbacks-20261201-origin
