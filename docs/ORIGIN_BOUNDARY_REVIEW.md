@@ -680,3 +680,14 @@ and the common ending animation-load operation also have direct caller
 or complete corresponding-body evidence. Five decisions are recorded in
 `.analysis/gpt-web-origin9-20261213/browser-origin.tsv`; the original
 call destinations and registration operands were checked independently.
+
+The ANM channel adapters at 44F000/44F080/44F270/44F400/423120 are
+called by the actual format interpreter with byte opacity/RGB or scale
+operands, designated duration/mode fields and channel-specific timer
+initialization. These are medium-confidence format-implementation
+origins; the underlying tween evaluators and generic vector operations
+remain open. The independent 44AF90 map loader has the original
+map-suffix writes and relocates the scriptCount+spriteCount offsets at
+document+130. This companion-format adaptation is distinct from generic
+disk I/O. See `.analysis/gpt-web-origin9-20261213/anm-channel-origin.tsv`
+and `resource-refs.txt`.

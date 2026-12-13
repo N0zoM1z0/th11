@@ -857,7 +857,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004230C0,unknown,hint adjacent tween helpers,indeterminate,unknown,hint-tween-helpers-20261201-origin
 0x004230D0,unknown,hint adjacent tween helpers,indeterminate,unknown,hint-tween-helpers-20261201-origin
 0x004230E0,unknown,hint adjacent tween helpers,indeterminate,unknown,hint-tween-helpers-20261201-origin
-0x00423120,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
+0x00423120,authored_game,AnimationExecution,authored,medium,th11-anm-channel-map-format-origin-20261213
 0x004231B0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x004231C0,unknown,UnassignedGameCode,indeterminate,unknown,game-split-origin-review-20261213
 0x004231D0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1633,7 +1633,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044ACD0,authored_game,AnimationVm,authored,high,runtime-surfaces-animation-origin-review-20261023
 0x0044ADA0,authored_game,AnimationVmFactory,authored,high,th11-anm-pbg-format-origin-20261213
 0x0044AE60,unknown,AnimationVm,indeterminate,unknown,animation-vm-script-switch-20261204
-0x0044AF90,unknown,AnimationDocument,indeterminate,unknown,animation-document-map-20261213
+0x0044AF90,authored_game,AnimationDocument,authored,medium,th11-anm-channel-map-format-origin-20261213
 0x0044B080,authored_game,AnimationExecution,authored,high,th11-anm-pbg-format-origin-20261213
 0x0044B2A0,authored_game,AnimationExecution,authored,high,th11-anm-pbg-format-origin-20261213
 0x0044B380,authored_game,AnimationExecution,authored,high,th11-anm-pbg-format-origin-20261213
@@ -1672,8 +1672,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044EFA0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044EFC0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044EFE0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
-0x0044F000,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
-0x0044F080,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
+0x0044F000,authored_game,AnimationExecution,authored,medium,th11-anm-channel-map-format-origin-20261213
+0x0044F080,authored_game,AnimationExecution,authored,medium,th11-anm-channel-map-format-origin-20261213
 0x0044F160,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044F170,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044F180,unknown,AnimationTween,indeterminate,unknown,animation-tween-copy-origin-20261213
@@ -1683,7 +1683,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044F1F0,unknown,AnimationTween,indeterminate,unknown,animation-tween-copy-origin-20261213
 0x0044F210,unknown,AnimationTween,indeterminate,unknown,animation-tween-copy-origin-20261213
 0x0044F230,unknown,AnimationTween,indeterminate,unknown,animation-tween-copy-origin-20261213
-0x0044F270,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
+0x0044F270,authored_game,AnimationExecution,authored,medium,th11-anm-channel-map-format-origin-20261213
 0x0044F350,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044F360,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044F370,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
@@ -1692,7 +1692,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0044F3A0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044F3B0,unknown,UnassignedGameCode,indeterminate,unknown,game-gap-context-review-20261213
 0x0044F3C0,unknown,AnimationTween,indeterminate,unknown,animation-tween-copy-origin-20261213
-0x0044F400,unknown,AnimationExecution,indeterminate,unknown,animation-execution-origin-2026-11-06
+0x0044F400,authored_game,AnimationExecution,authored,medium,th11-anm-channel-map-format-origin-20261213
 0x0044F490,unknown,AnimationQuad,indeterminate,unknown,animation-quad-origin-2026-10-29
 0x0044F4B0,unknown,AnimationImmediateDraw,indeterminate,unknown,animation-immediate-draw-origin-2026-10-29
 0x0044F710,unknown,AnimationQuad,indeterminate,unknown,animation-quad-origin-2026-10-29
