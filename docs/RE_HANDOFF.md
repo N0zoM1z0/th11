@@ -72,14 +72,14 @@ drop `frontier`, cold-build and pass `compare-linked-function.py`.
 | Frontier | Residual | Gap |
 | --- | --- | --- |
 | `initialize-ending-sequence` | 1/559 | commuted SIB in the first ending-flag test; many spellings already tried |
-| `prepare-renderer-for-reset-backlog` | 2/135 | `[edx+esi]` vs `[esi+edx]` in the texture Release call |
+| `prepare-renderer-for-reset-backlog` | 2/135 | `[edx+esi]` vs `[esi+edx]` in the texture Release call; `textures[i]`, `i + textures` and a local texture pointer did not help (the local regresses to 75) |
 | `initialize-replay-score-archive-backlog` | 2/264 | commuted SIB in two strength-reduced class-table loads |
 | `draw-menu-page0f` | 3/964 | ECX vs EAX for one subtraction temporary |
 | `read-secondary-int-argument-backlog` | 4/146 | `add esi,-4` vs `lea ecx,[esi-4]` stack pop |
 | `pause-secondary-gameplay-player-frontier` | 5/31 | EBX vs EDI callee-saved register |
 | `release-runtime-session` | 8/431 | prologue/call order |
-| `update-configuration-audio-menu-backlog` | 9/992 | not yet inspected |
-| `read-animation-float-backlog` | 10/540 | not yet inspected |
+| `update-configuration-audio-menu-backlog` | 9/992 | `push ebp` is scheduled after the state `cmp`/`ja` in the original |
+| `read-animation-float-backlog` | 10/540 | case 10010 pushes pi before selecting the random state; a block or separate locals did not help |
 
 The Oracle now accepts `private_data = true` fields for anonymous primary-TU
 storage, such as function-local statics and their guards (see
@@ -92,6 +92,9 @@ a masked match can hide a wrong binding, so always review the fields.
 `g_TitleMenuThreadState`, and `0x4A8E88` has three names. Unifying such
 aliases is open work. `replay-append-write-segment` has no linked extent in
 its build and stays unmeasured.
+`src/AnimationExecutionArguments.cpp` contains an unreferenced copy of
+`ReadAnimationFloat` named `ReadAnimationFloatContext`. It is linked into
+large contexts, so removing it needs those exact units replayed.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
