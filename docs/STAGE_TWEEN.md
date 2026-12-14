@@ -374,3 +374,22 @@ All units retain `/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc /GL`; AngleMath is
 normal-COFF support. The 2026-11-14 change cold-replayed all 42 units in the
 12 families that compile StageTween.cpp or StageScript.cpp, with zero
 differences.
+
+### Retained timer and fog-tween entries (2026-12-14)
+
+The original 405900/405910/405950 entries operate on the existing fog
+tween layout: its duration at +84 and timer at +70. Reset uses the
+shared SetFrame(-1) behavior. The independent 4060C0 entry is literally
+identical to 406100 and implements the same frame/previous/fraction
+conversion, including the initialization branch. The separate 448A50
+screen-effect helper writes one at +2C and resets the timer at +30, as
+confirmed by the existing 0x44-byte screen-effect view. The meaning of
+the +2C field remains open.
+
+The 58/7/59/59-byte reset, read-duration, timer-setting and screen-effect
+owners pass complete strict comparison in a single cold family. The
+seven-byte duration setter still has one ModRM difference (the private
+receiver and value registers are interchanged), so it has a source mapping
+and a frontier, not an exact match. Four alternative independent caller
+orders preserve this gap. Original nominal class/TU attribution is open.
+Evidence: `.analysis/gpt-web-20261214b/*retained*-strict.json`.

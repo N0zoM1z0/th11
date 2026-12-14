@@ -1480,3 +1480,8 @@ SecondaryManagerFloatDestination
 SumRetainedAnimationPosition
 ReadRetainedAnimationScaleY
 RetainedRandomAngle
+SetRetainedFogTweenDuration
+ResetRetainedFogTweenTimer
+ReadRetainedFogTweenDuration
+SetRetainedStageTimer
+RestartRetainedScreenEffectTimer

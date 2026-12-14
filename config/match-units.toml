@@ -27703,3 +27703,74 @@ linkages = [
   { offset = 24, type = "DIR32", symbol = "__real@41c45f3060000000", target = 0x00498020 },
   { offset = 30, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x00497E80 },
 ]
+
+[units.set-retained-fog-tween-duration]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-entries-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerEntriesProbe@24"
+functions = ["SetRetainedFogTweenDuration"]
+symbol = "?SetRetainedFogTweenDuration@@YGXPAUStageFogTween@@H@Z"
+target_address = 0x00405900
+size = 7
+linkages = []
+
+[units.reset-retained-fog-tween-timer]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-entries-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerEntriesProbe@24"
+functions = ["ResetRetainedFogTweenTimer"]
+symbol = "?ResetRetainedFogTweenTimer@@YGXPAUStageFogTween@@@Z"
+target_address = 0x00405910
+size = 58
+linkages = [{ offset = 34, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 }]
+
+[units.read-retained-fog-tween-duration]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-entries-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerEntriesProbe@24"
+functions = ["ReadRetainedFogTweenDuration"]
+symbol = "?ReadRetainedFogTweenDuration@@YGHPBUStageFogTween@@@Z"
+target_address = 0x00405950
+size = 7
+linkages = []
+
+[units.set-retained-stage-timer]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-entries-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerEntriesProbe@24"
+functions = ["SetRetainedStageTimer"]
+symbol = "?SetRetainedStageTimer@@YGXPAUStageTimerView@@H@Z"
+target_address = 0x004060C0
+size = 59
+linkages = [{ offset = 36, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 }]
+
+[units.restart-retained-screen-effect-timer]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-entries-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerEntriesProbe@24"
+functions = ["RestartRetainedScreenEffectTimer"]
+symbol = "?RestartRetainedScreenEffectTimer@@YGXPAUSecondaryHudScreenEffect@@@Z"
+target_address = 0x00448A50
+size = 59
+linkages = [{ offset = 38, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 }]
