@@ -179,3 +179,12 @@ affected unit, `clear-scene-projectiles`, has not completed cold compilation
 within the execution limit, including its separate retry. Its previous
 canonical claim is not revalidated by this checkpoint. No new exact owner is
 claimed. See `.analysis/gpt-web-20261213c/leaderboard-{selected-compare.json,affected.log,clearing-cold.log}`.
+
+### Retained buffer cleanup (2026-12-14)
+
+The independent entry at 4377D0 releases and clears the two buffer pointers
+without deleting the enclosing leaderboard owner. The adjacent recovered
+storage release at 4378B0 corroborates the layout. A dynamic ordinary caller
+preserves the ESI receiver, and the complete 45-byte contribution matches
+both free calls at +8 and +30 and every non-address byte. Original nominal
+ownership remains unknown. Evidence: `.analysis/gpt-web-20261214h/buffers-strict.json`.

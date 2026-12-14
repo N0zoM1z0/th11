@@ -1500,3 +1500,4 @@ InitializeRetainedChainManager,0x00456B30,function
 HasRetainedAnimationTextureTable,0x0044EF40,function
 AreRetainedAnimationDocumentsIdle,0x00454960,function
 FindRetainedAnimationChild,0x004568C0,function
+ClearRetainedReplayLeaderboardBuffers,0x004377D0,function
