@@ -78,7 +78,10 @@ int __stdcall UpdateAnimationTextureRegion(AnimationDocumentTextureView *texture
             reinterpret_cast<const AnimationChunkHeaderView *>(data);
         const AnimationEmbeddedTextureView *header =
             reinterpret_cast<const AnimationEmbeddedTextureView *>(data + chunk->textureOffset);
-        RECT sourceRect = {0, 0, header->width, header->height};
+        RECT sourceRect;
+        sourceRect.left = sourceRect.top = 0;
+        sourceRect.right = header->width;
+        sourceRect.bottom = header->height;
         RECT destinationRect = {0, offsetY, header->width, header->height + offsetY};
         D3DXLoadSurfaceFromMemory(surface, 0, &destinationRect,
             reinterpret_cast<const unsigned char *>(header) + sizeof(*header),

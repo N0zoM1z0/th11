@@ -350,3 +350,18 @@ recover the data upload's address choice or the region's final frame padding.
 Recipes and full eight-field reports:
 `.analysis/texture-upload-{header-layouts,api-storage,data-api-types}-20261201.py`
 and the corresponding logs.
+
+### Region source rectangle initialization (2026-12-14)
+
+The embedded region branch now initializes the source rectangle's top
+and left with a chained zero assignment before setting its dimensions.
+This restores the native order of the two zero stores, retaining the
+319-byte contribution and all eight reviewed fields while reducing the
+strict residual from 33 to 32 bytes. The residual consists of frame size,
+argument homes and local displacements. The 252-byte data upload in the
+same TU remains exact. Shared destination objects and aggregate rectangles
+do not improve the native frame; an independent pixel-cleanup caller
+preserves the 32-byte residual and separate region forwarding callers
+change the extent. Keep the original caller context.
+Evidence: `.analysis/gpt-web-20261214d/texture-selected-strict.json`,
+`texture-data-selected-strict.json` and `texture-affected-cold.log`.
