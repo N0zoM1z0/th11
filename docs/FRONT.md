@@ -120,6 +120,11 @@ sound producers give a 338-byte candidate against 340 target bytes. The
 candidate keeps the HUD in EBP and the ASCII pointer in EDI; target keeps
 the HUD in EDI and passes the ASCII initializer's receiver in EAX. Adding
 real reset/sprite bodies and generic callers does not change the worker gap.
+The 2026-12-14 context also links the real LoadFrontDocuments and replay
+leaderboard factory/initialization bodies, and retains the standalone ASCII
+factory through a separate probe. The worker stays at 338/340 bytes with 35
+address fields; this removes two call-anchor substitutions without resolving
+the receiver allocation. See `.analysis/gpt-web-20261214c/front-final-diag.log`.
 The same ASCII receiver convention remains open in the standalone lifecycle
 context. Strict acceptance rejects the complete PDB extent; no exact credit
 is assigned to this worker.

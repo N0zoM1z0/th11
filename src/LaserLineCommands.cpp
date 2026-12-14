@@ -15,7 +15,7 @@ struct LineCommand
 };
 typedef char LineCommandSize[(sizeof(LineCommand) == 0x18) ? 1 : -1];
 __forceinline int Sound(LaserLineInf *self)
-{ return *reinterpret_cast<int *>(self->params.unknown000 + 0x1e0); }
+{ return self->params.commandSound; }
 __forceinline void SetLocalTimer(StageTimerView *time, int frame)
 {
     if (!(time->flags & 1))
@@ -36,7 +36,7 @@ void LaserLineInf::Unknown00()
 {
     while (static_cast<int>(unknown418) < 18)
     {
-        LineCommand *commands = reinterpret_cast<LineCommand *>(params.unknown000 + 0x2c);
+        LineCommand *commands = reinterpret_cast<LineCommand *>(params.commands);
         unsigned int index = unknown418;
         const unsigned int &operation = commands[index].operation;
         LineCommand *command = &commands[index];

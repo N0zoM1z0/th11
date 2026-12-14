@@ -228,6 +228,14 @@ new-owner cold build `.analysis/laser-line-commands-checkpoint-cold-20261202g.lo
 full diagnostic `.analysis/laser-line-commands-checkpoint-20261202g-full-replay-20261201.json`;
 strict rejection `.analysis/laser-line-commands-checkpoint-strict-20261202g.log`.
 
+2026-12-14: the command interpreter now uses `LaserLineParams::commands`
+and `commandSound` rather than addressing the unnamed union bytes at fixed
+offsets. The typed-member change preserves the current 1,232-byte candidate
+(1,196-byte code/table boundary; 27 address fields and 13 calls). Float
+selection and constant-one scheduling trials did not reach strict equality
+and were not adopted. Evidence: `.analysis/gpt-web-20261214c/line-commands-typed-fields-diag.log`
+and `line-commands-final-diag.log` in the same directory.
+
 ## Line initialization and shared sprite callback (2026-12-02)
 
 `LaserLineInf::Initialize` at `0x4250B0..0x42532B` now has complete source in

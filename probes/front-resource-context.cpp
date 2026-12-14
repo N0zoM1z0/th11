@@ -1,7 +1,10 @@
 #include "Front.hpp"
+#include "AsciiLifecycle.hpp"
 #include "ResourceFile.hpp"
 #include "RuntimeSoundInitialization.hpp"
 #include "AnimationSpriteBinding.hpp"
+
+AsciiManagerObject *__cdecl CreateAsciiManager();
 
 extern "C" int __stdcall FrontResourceProbe(int slot, AnimationDocumentView *document,
     const char *filename, unsigned int *bytes, int fromDisk, SoundManagerQueueView *sound,
@@ -15,4 +18,10 @@ extern "C" int __stdcall FrontResourceProbe(int slot, AnimationDocumentView *doc
     result += BindAnimationSprite(document, slot, vm);
     ResetAnimationVm(vm);
     return result;
+}
+
+// Keep the independently recovered ASCII factory live in the LTCG graph.
+extern "C" __declspec(dllexport) AsciiManagerObject *__stdcall FrontAsciiFactoryProbe()
+{
+    return CreateAsciiManager();
 }
