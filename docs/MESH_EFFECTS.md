@@ -127,3 +127,22 @@ interface restores the real menu's sound/event register flow. The complete queue
 remains124/native125 bytes, with101 field-rebased diagnostic differences in the
 current menu context; no new queue exact unit is claimed. Only directly affected
 canonical compilation families are cold-replayed after this source change.
+
+### Column row sampling and cursor lifetime (2026-12-14)
+
+The column initializer at 406920 now keeps each signed RNG sample's float
+rounding separate from the subsequent row-address lookup. The first row
+retains its earlier coordinate-add helper, while the final row captures its
+address and advances the position cursor before the rounded scale/add.
+This recovers the native loop scheduling without changing RNG count or
+vertex/color semantics. The complete VC9 contribution is 998 bytes, with
+86 masked residual bytes versus the recorded 253. The new offsets
+1DF, 230, 281, 292-294, 29F-2A1 and 2B4 are explicitly retained in the
+updated frontier. The 49 linked fields have been inventoried; the last
+row's scale constant is shifted from native +2A0 to candidate +2A2, so
+full strict replay is not yet possible. Remaining differences include the
+initial positioned-ID store and local frame allocation. Both exact owners
+in the MeshEffects context cold-replay successfully; the additional wide
+positioned-ID consumer build was terminated and remains pending. Evidence:
+`.analysis/gpt-web-20261214w/column-selected-final.log` and
+`column-final-cold.log`.

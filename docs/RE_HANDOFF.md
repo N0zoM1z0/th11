@@ -86,6 +86,12 @@ extent and all 13 replayed fields; 12 register-operand bytes remain. The
 five mesh exact owners and exact UpdateStage pass scoped cold replay. Wider
 consumers remain pending. See [mesh notes](STAGE_MESH.md).
 
+Column mesh initialization at `0x406920` retains 998 bytes with 86 masked
+residual bytes (previously 253). The rounded RNG samples and final row
+cursor lifetime are recovered. Two local exact consumers pass; wide
+positioned-ID validation and the shifted final scale field remain pending.
+See [mesh effects](MESH_EFFECTS.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

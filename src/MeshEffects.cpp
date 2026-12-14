@@ -154,6 +154,12 @@ AnimationVmId AnimationFileView::CreatePositionedVmId(const CameraVector *positi
     return id;
 }
 
+static __forceinline float MeshEffectSignedUnit()
+{
+    return static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState)) *
+        (2.0 / 4294967296.0) - 1.0);
+}
+
 int __stdcall InitializeColumnMeshEffect(MeshEffectControllerView *self)
 {
     self->parameter490 = 32.0f;
@@ -178,16 +184,21 @@ int __stdcall InitializeColumnMeshEffect(MeshEffectControllerView *self)
 
     RenderVertex *vertex = self->mesh->vertices;
     CameraVector *position = self->mesh->positions;
-    for (int column = 0; column < self->mesh->columns; ++column, ++position, ++vertex)
+    for (int column = 0; column < self->mesh->columns; ++column, ++vertex)
     {
         unsigned int sample = RandomNext32(&g_TextRandomState);
         AddMeshEffectSample<4>(position->x, sample);
-        sample = RandomNext32(&g_TextRandomState);
-        AddMeshEffectSample<4>(position[self->mesh->columns].x, sample);
-        sample = RandomNext32(&g_TextRandomState);
-        AddMeshEffectSample<4>(position[self->mesh->columns * 2].x, sample);
-        sample = RandomNext32(&g_TextRandomState);
-        AddMeshEffectSample<4>(position[self->mesh->columns * 3].x, sample);
+        float jitter = MeshEffectSignedUnit();
+        position[self->mesh->columns].x += static_cast<float>(jitter * 4.0);
+        jitter = MeshEffectSignedUnit();
+        position[self->mesh->columns * 2].x += static_cast<float>(jitter * 4.0);
+        jitter = MeshEffectSignedUnit();
+        CameraVector *lastRow = position + self->mesh->columns * 3;
+        ++position;
+        float delta = static_cast<float>(jitter * 4.0);
+        const volatile float &oldX = lastRow->x;
+        const volatile float &rounded = delta;
+        lastRow->x = oldX + rounded;
         vertex[self->mesh->columns].color = column < self->mesh->columns - 1 ? 0xffff8080 : 0xffffffff;
         vertex[self->mesh->columns * 2].color = column < self->mesh->columns - 1 ? 0xffff8080 : 0xffffffff;
     }

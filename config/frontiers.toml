@@ -1128,8 +1128,7 @@ function = "InitializeColumnMeshEffect"
 unit = "initialize-column-mesh-effect-backlog"
 candidate_size = 998
 target_sha256 = "841803bc16d0b6f653449eb4e157441fcaeff4687b9b902a6cf4c04d9a266778"
-residual = ["10", "1F", "76", "8A", "8C-8F", "91", "93", "97", "9F", "A1", "A3", "A6", "B1", "B5", "BF", "C1", "C5", "ED", "F1", "F9", "122", "135", "139", "151", "165", "16B", "16D", "181", "185", "1A4", "1A8", "1B2", "1B8", "1C0-1DC", "1E1-1E2", "1E7", "1EC-1ED", "1F5", "1F9", "203", "207", "209", "20B", "211-22D", "232-233", "238", "23D-23E", "246", "24A", "254", "256-25A", "25C", "262-27E", "283-284", "289-290", "295-29E", "2A3-2B3", "2B5-2C5", "2C7-2ED", "2EF-2F7", "2FB", "3D6", "3E4"]
-
+residual = ["8A", "8C-8F", "91", "9F", "A3", "A6", "BF", "165", "16B", "181", "185", "1A4", "1A8", "1B2", "1B8", "1C3", "1C7", "1D9", "1DF", "1E2", "1EC", "1F5", "1F9", "203", "207", "214", "218", "22A", "230", "233", "23D", "246", "24A", "254", "256-25A", "265", "269", "27B", "281", "28E", "292-2A1", "2A6-2AA", "2AD-2BA", "2F4-2F7"]
 [frontier.initialize-square-mesh-effect-backlog]
 function = "InitializeSquareMeshEffect"
 unit = "initialize-square-mesh-effect-backlog"
