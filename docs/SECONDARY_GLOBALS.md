@@ -184,3 +184,14 @@ respectively, identical to their previous linked bodies. The float owner
 passes strict replay; the integer owner's existing field-offset gap remains.
 Evidence: `.analysis/gpt-web-20261214e/global-float-typed-strict.json`,
 `global-int-typed-strict.json` and `global-readers-cold.log`.
+
+### Retained gameplay state reset (2026-12-14)
+
+The independent 420E20 entry clears the complete 0x90-byte state block
+at 4A56E0. The existing SecondaryHostSelectionState describes its prefix.
+The two subsequent stores set g_SecondaryActorDifficulty and
+g_SecondaryPatternPowerUnit to one. The original returns the block address.
+The natural full-extent view and existing global identities match the
+complete 41-byte contribution, including all five address fields.
+Original nominal ownership remains open.
+Evidence: `.analysis/gpt-web-20261214l/gameplay-reset-strict.json`.
