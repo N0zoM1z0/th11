@@ -69,3 +69,16 @@ The alternative buffer-value and reference forms do not improve this.
 No existing exact unit consumes the changed fade source or probe.
 Evidence: .analysis/gpt-web-20261213n/fade-strict.json,
 fade-selected-diagnostic.log and fade-affected.log.
+
+## Complete 255-byte exact owner (2026-12-14)
+
+Use the direct `self->fadeEnabled = 0` member store in the completed
+mode and then stop `self->buffers[0]` for mode 1. Although the comparison
+still uses the local mode reference, the direct member assignment gives
+VC9 enough alias information to schedule the buffer table into EAX
+before the clear and dereference it afterward. Writing through the
+local mode reference with the same direct Stop expression leaves eight
+differences; taking the table snapshot leaves two. The final natural
+C++ source matches all 255 bytes, including every one of the eight
+reviewed address fields. No other exact unit consumes this source.
+Evidence: `.analysis/gpt-web-20261214b/fade-direct-stop-self-strict.json`.

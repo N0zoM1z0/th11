@@ -14896,7 +14896,6 @@ linkages = [
 ]
 
 [units.advance-runtime-music-fade]
-frontier = true # complete 255-byte owner; two buffer-table register differences
 artifact_kind = "linked-pe"
 source = "src/RuntimeMusicFade.cpp"
 inputs = []
