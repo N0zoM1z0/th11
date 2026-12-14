@@ -22034,7 +22034,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDialogueInitialization.cpp"
 inputs = ["src/SecondaryDialogueInitialization.hpp"]
-support_sources = ["probes/secondary-dialogue-initialization-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/AnimationRendererDispatch.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SecondaryClearing.cpp", "probes/secondary-clearing-context.cpp"]
+support_sources = ["probes/secondary-dialogue-initialization-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/AnimationRendererDispatch.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SecondaryClearing.cpp", "probes/secondary-clearing-context.cpp", "src/SecondaryDialogueActorCleanup.cpp", "src/StageTimer.cpp"]
 output_dir = "build/match-linked/SecondaryDialogueInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDialogueInitializationProbe@8"
@@ -28213,4 +28213,22 @@ linkages = [
   { offset = 8, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x7F0 },
   { offset = 12, type = "DIR32", symbol = "??_7ThreadInfView@@6B@", target = 0x004978D0 },
   { offset = 17, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x00459430 },
+]
+
+[units.settle-retained-spell-time-if-present]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RetainedSpellTimingDispatch.cpp"
+inputs = []
+support_sources = ["src/SecondarySpellStageTimeSettlement.cpp", "src/SecondarySpellRecordChecksum.cpp", "src/FrameClock.cpp", "src/RuntimePresent.cpp", "probes/runtime-present-context.cpp", "probes/retained-spell-timing-dispatch-context.cpp"]
+output_dir = "build/match-linked/RetainedSpellTimingDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSpellTimingDispatchProbe@4"
+functions = ["SettleRetainedSpellTimeIfPresent"]
+symbol = "?SettleRetainedSpellTimeIfPresent@@YGXXZ"
+target_address = 0x0040C480
+size = 17
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 11, type = "REL32", symbol = "?SettleSecondarySpellStageTime@@YGXXZ", target = 0x0040C310 },
 ]

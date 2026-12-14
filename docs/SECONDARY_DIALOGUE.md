@@ -298,3 +298,14 @@ primary-TU PDB contribution, current receipt and PE/MAP/PDB identity:
 The new source/header/probe select no existing exact consumers:
 `secondary-stage-progress-existing-exact-consumers-20261202ih.log`.
 Controls: `secondary-stage-progress-store-controls-20261202ig.{py,log}`.
+
+### Real actor cleanup in the constructor context (2026-12-14)
+
+The 697-byte constructor frontier now links SecondaryDialogueActorCleanup
+and StageTimer, so its final actor-clearing call resolves to the maintained
+implementation. The complete owner retains 181/218 aligned instruction
+keys and 24 fields. Direct ID-word assignment, named result reuse,
+script snapshots and position-copy trials do not improve the hidden-result
+and stack-slot differences. The constructor source and its exact consumers
+are unchanged.
+Evidence: `.analysis/gpt-web-20261214m/dialogue-real-cleanup-diag.log`.

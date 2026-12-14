@@ -1138,3 +1138,14 @@ Evidence: `.analysis/spell-adjacent-three-owner-review-20261201.txt`,
 `.analysis/spell-record-operations-independent-review-20261201.txt`,
 `.analysis/spell-record-operations-canonical-cold-20261201.log` and
 `.analysis/{set-secondary-spell-record-code,secondary-actor-world-position,secondary-spell-statistics-group}-strict-20261201.json`.
+
+### Retained conditional timing dispatch (2026-12-14)
+
+The independent 40C480 owner calls the actual time settlement only when
+the stage spell singleton exists. The maintained natural wrapper links
+the real settlement, checksum, clock and presentation producers. Its
+15-byte candidate uses a conditional tail jump instead of the native
+17-byte CALL bracketed by PUSH/POP ECX. The full span and two native
+address fields remain declared; no exact credit is assigned. The
+already canonical 368-byte settlement is unchanged.
+Evidence: `.analysis/gpt-web-20261214m/timing-dispatch-final-diag.log`.
