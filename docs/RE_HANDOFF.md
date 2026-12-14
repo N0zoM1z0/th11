@@ -179,3 +179,11 @@ Replay only affected exact contexts. A matching extent or a paired call list
 is not exactness: the full contribution, owned data, all bindings and every
 byte must pass the strict Oracle. Earlier work is indexed in the
 [knowledge base](KNOWLEDGE_BASE.md); old handoffs are in Git history.
+
+The retained string cursor at `0x441C30` is now exact (49 bytes, no linked
+fields). It advances a null-terminated string by its four-byte-aligned
+record length. The independent strided byte sum at `0x459390` now has
+natural source and a complete 38-byte frontier with 14 remaining byte
+differences; the normal fastcall caller preserves its ECX/EDX interface.
+Original nominal ownership is indeterminate. Evidence:
+`.analysis/gpt-web-20261214w/aligned-string-cold.log`.

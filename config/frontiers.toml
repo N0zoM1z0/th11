@@ -1806,3 +1806,10 @@ unit = "destroy-title-menu-storage-backlog"
 candidate_size = 570
 target_sha256 = "e3a827e21287f18c1e82fc5588ead6ae6cf54ebb2a4976a21078a287c80b36dc"
 residual = ["E-12", "17-20", "24-26", "28-3C", "48", "51", "53-55", "5A-5F", "64-66", "6B-6E", "73-75", "7A-7B", "81-86", "8B-8C", "91-92", "98-9F", "A5-A9", "AE-B0", "B5-B8", "BD-BF", "C4-C5", "CA-CC", "E2", "E8", "EE", "F4", "F6-F8", "FD-100", "105-109", "10D-10F", "114-125", "12A-12D", "132-136", "139-142", "144-14E", "153-154", "15A", "15D-16F", "174-17F", "202-203", "205-210", "216-219", "21F", "224-239"]
+
+[frontier.sum-retained-record-first-bytes]
+function = "SumRetainedRecordFirstBytes"
+unit = "sum-retained-record-first-bytes"
+candidate_size = 38
+target_sha256 = "a8b0019233a584d017eccd3aece58e83e8d2dd8ff7d986dbdd002811dc302a7c"
+residual = ["0-D"]

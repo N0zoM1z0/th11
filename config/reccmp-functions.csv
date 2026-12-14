@@ -15,6 +15,7 @@ AddStageFog,0x00405A50,function
 AddToDrawChain,0x00456C10,function
 AddToUpdateChain,0x00456B70,function
 AdvanceAnimationDocument,0x004544C0,function
+AdvanceRetainedAlignedString,0x00441C30,function
 AdvanceSecondaryMotion,0x00459540,function
 AdvanceStageTimer,0x00459270,function
 AimSecondaryEmitter,0x004337B0,function
@@ -129,6 +130,7 @@ SetRetainedIntScalarMode,0x0044F390,function
 SetRetainedIntScalarTarget,0x0044F3B0,function
 SetRetainedVectorComponents4231B0,0x004231B0,function
 SetSecondaryHostSlot,0x00417AD0,function
+SumRetainedRecordFirstBytes,0x00459390,function
 SwitchAnimationVmScript,0x0044AE60,function
 BindAnimationScript,0x0044ACD0,function
 BindAnimationSprite,0x0044AB40,function

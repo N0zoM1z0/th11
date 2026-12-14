@@ -30952,3 +30952,33 @@ size = 44
 linkages = [
   { offset = 29, type = "REL32", symbol = "_free", target = 0x0045FC3B },
 ]
+
+[units.advance-retained-aligned-string]
+artifact_kind = "linked-pe"
+source = "src/RetainedAlignedByteAccess.cpp"
+inputs = []
+support_sources = ["probes/retained-aligned-byte-access-context.cpp"]
+output_dir = "build/match-linked/RetainedAlignedByteAccess"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAlignedByteAccessProbe@16"
+functions = ["AdvanceRetainedAlignedString"]
+symbol = "?AdvanceRetainedAlignedString@@YGPADPAPAD@Z"
+target_address = 0x00441C30
+size = 49
+linkages = []
+
+[units.sum-retained-record-first-bytes]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RetainedAlignedByteAccess.cpp"
+inputs = []
+support_sources = ["probes/retained-aligned-byte-access-context.cpp"]
+normal_support_sources = ["probes/retained-aligned-byte-access-context.cpp"]
+output_dir = "build/match-linked/RetainedRecordByteSum"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAlignedByteAccessProbe@16"
+functions = ["SumRetainedRecordFirstBytes"]
+symbol = "?SumRetainedRecordFirstBytes@@YIIPBEH@Z"
+target_address = 0x00459390
+size = 38
+linkages = []
