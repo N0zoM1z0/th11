@@ -215,3 +215,16 @@ Declared in `Chain.hpp` and used by the ASCII lifecycle's chain helper, its
 copy is byte-identical; the unit lives in the AsciiLifecycle family. Other
 registrations still spell the three stores out and can switch to the member
 when their owners are revisited.
+
+### Retained chain-manager initialization (2026-12-14)
+
+The independent 456B30 entry initializes both ChainElement sentinel heads.
+It clears only flags bit zero, the three callbacks, priority and the node
+neighbors; each node payload points to its own enclosing element. The two
+context pointers are untouched. The final store clears updatesPaused at +48.
+The maintained natural source uses the existing ChainElement callback
+setter. Its complete 57-byte linked contribution has 19 differing bytes
+and no address fields: the compiler computes the second sentinel's address
+early and uses that address for the second flag clear. Four split-store
+variants produce 60 bytes instead. Original constructor identity remains
+open. Evidence: `.analysis/gpt-web-20261214f/chain-selected-strict.json`.

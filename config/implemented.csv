@@ -1494,3 +1494,5 @@ ResumeRetainedAnimationTree
 DecreaseRetainedPlayerValue
 RotateRetainedAnimationPoint
 RotateRetainedAnimationPointCopy
+SetRetainedVmTranslation
+InitializeRetainedChainManager

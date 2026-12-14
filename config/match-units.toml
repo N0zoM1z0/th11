@@ -27921,3 +27921,32 @@ symbol = "?RotateRetainedAnimationPointCopy@@YGXPAUAnimationFloatPair@@MMMMMM@Z"
 target_address = 0x00450390
 size = 56
 linkages = []
+
+[units.initialize-retained-chain-manager]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RetainedChainInitialization.cpp"
+inputs = []
+support_sources = ["probes/retained-chain-initialization-context.cpp"]
+output_dir = "build/match-linked/RetainedChainInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedChainInitializationProbe@4"
+functions = ["InitializeRetainedChainManager"]
+symbol = "?InitializeRetainedChainManager@@YGXPAUChainManagerView@@@Z"
+target_address = 0x00456B30
+size = 57
+linkages = []
+
+[units.set-retained-vm-translation]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmTranslation.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-translation-context.cpp"]
+output_dir = "build/match-linked/RetainedVmTranslation"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmTranslationProbe@8"
+functions = ["SetRetainedVmTranslation"]
+symbol = "?SetRetainedVmTranslation@@YGXPAUAnimationVmView@@PBUCameraVector@@@Z"
+target_address = 0x0040E9F0
+size = 27
+linkages = []

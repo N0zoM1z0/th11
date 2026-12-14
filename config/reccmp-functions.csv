@@ -1495,3 +1495,5 @@ ResumeRetainedAnimationTree,0x004565B0,function
 DecreaseRetainedPlayerValue,0x00433D10,function
 RotateRetainedAnimationPoint,0x00450350,function
 RotateRetainedAnimationPointCopy,0x00450390,function
+SetRetainedVmTranslation,0x0040E9F0,function
+InitializeRetainedChainManager,0x00456B30,function

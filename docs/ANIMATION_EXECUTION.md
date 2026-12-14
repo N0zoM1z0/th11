@@ -1797,3 +1797,11 @@ owners replay exactly, with the actual renderer and lookup fields. The
 six-byte loop alignment in the second owner is compiler-generated, not
 inserted by source. Original class and TU identity remain indeterminate.
 Evidence: `.analysis/gpt-web-20261214d/*retained-animation-tree-strict.json`.
+
+### Retained VM translation assignment (2026-12-14)
+
+The independent 40E9F0 entry copies the three float words into the existing
+AnimationVmView::translation at +3E8. The natural structure assignment
+retains the private EAX source and ECX destination, matching all 27 bytes
+without address fields. Evidence:
+`.analysis/gpt-web-20261214f/translation-strict.json`.
