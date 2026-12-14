@@ -516,3 +516,19 @@ maximum power, stage flag 4, zero-word predicate and replay mode accessors
 preserve their independent native interfaces. All twelve contributions and
 ten linked fields pass the scoped cold comparison. The original nominal
 owners remain open. Evidence: `.analysis/gpt-web-20261214-next7/leaves-cold.log`.
+
+### Retained host object and chain operations (2026-12-14)
+
+Twelve independent retained entries in `RetainedHostObjectControls.cpp`
+now cold-replay exactly. The actor-manager accessor returns its embedded
+counter; the ECL manager queries read the current VM's instruction and test
+it for non-null. The six host-object controls copy the position and write
+four observed scalar fields and the identity field. The projectile-scale
+setter uses the existing scene pool root. The two chain initializers clear
+the ownership bit, priority and auxiliary callbacks, establish the embedded
+node's self pointer and reset its links, leaving context untouched. One
+initializer accepts the initial callback, while the other clears it. The
+natural destination-first vector copy preserves the native ECX destination
+and EAX source. All complete contributions and the single linked root
+field pass scoped cold replay. Original nominal classes remain open.
+Evidence: `.analysis/gpt-web-20261214-next8/leaves-final-cold.log`.

@@ -74,6 +74,7 @@ AnimationRendererUpdatePriority26,0x00455120,function
 BulletPolarVector::SetPolar,0x0040B9D0,function
 ClearRetainedActorEffectCounts,0x004103C0,function
 ClearRetainedEightWords,0x0040E050,function
+ClearRetainedHostObjectId,0x00410850,function
 ClearRetainedRendererSprite,0x0042B8C0,function
 ClearRetainedRendererTexture,0x0042B8B0,function
 ClearRetainedSelectionExclusion,0x00441510,function
@@ -83,6 +84,7 @@ ClearRetainedVmFlag0,0x00405B00,function
 ClearSecondaryHostActorsByGroup,0x00412900,function
 ColorRetainedAnimationVertices,0x004519D0,function
 ConstructRetainedActorRecord,0x00408320,function
+CopyRetainedHostObjectPosition,0x00410800,function
 DecreaseRetainedPlayerLives,0x00433D30,function
 DecreaseRetainedPowerClamped,0x00433D80,function
 DecreaseRetainedPowerUnit,0x00433DA0,function
@@ -99,13 +101,17 @@ DisableRetainedPolarMotion4104C0,0x004104C0,function
 EnableRetainedSelectionWrap,0x0040DF40,function
 EnableRetainedStageTint,0x00405EC0,function
 GetRetainedActorCounter,0x004103F0,function
+GetRetainedActorManagerCounter,0x00410400,function
 GetRetainedAnimationRotationX,0x00419680,function
 GetRetainedAnimationRotationZ,0x00419690,function
+GetRetainedCurrentInstruction,0x00410410,function
 GetRetainedPlayerPosition,0x00406150,function
 GetRetainedReplayUserLabel,0x00437060,function
 GetRetainedTrackedActor,0x00410650,function
 InitializeRetainedActorEffect,0x004103A0,function
 InitializeRetainedAuxiliaryStorage,0x0040E070,function
+InitializeRetainedChainCallback,0x00456B00,function
+InitializeRetainedChainElement,0x00456AE0,function
 InitializeRetainedDebugSelection,0x0040DFC0,function
 InitializeRetainedDirect3DInterface,0x00446AB0,function
 InitializeRetainedReplayUserTag,0x00437090,function
@@ -200,6 +206,7 @@ ResumeRetainedGameplayChains,0x0040DFF0,function
 RetainedActorEffectIsActive,0x00410120,function
 RetainedEnemyIsActive,0x00406840,function
 RetainedInputStateView::PressedOrRepeated,0x0040DEE0,function
+RetainedManagerHasInstruction,0x00438560,function
 RetainedRandomRemainder,0x00448FD0,function
 RetainedReplayModeIsClear,0x00420D60,function
 RetainedSecondaryStageCompleted,0x0041F750,function
@@ -225,6 +232,10 @@ SetRetainedAnimationRotationX,0x004196A0,function
 SetRetainedAnimationTimeScale,0x00405FD0,function
 SetRetainedAsciiColor,0x0040DE00,function
 SetRetainedAsciiDrawModeNine,0x00402120,function
+SetRetainedHostObject054,0x00410820,function
+SetRetainedHostObject05c,0x00410830,function
+SetRetainedHostObject060,0x00410840,function
+SetRetainedHostObject45c,0x004108C0,function
 SetRetainedHudFlag4,0x0041A010,function
 SetRetainedHudFlag5,0x0041A040,function
 SetRetainedHudGauge,0x004106F0,function
@@ -241,6 +252,7 @@ SetRetainedNormalizedAngleCopy,0x00433BC0,function
 SetRetainedPlayerDamageMode,0x00407620,function
 SetRetainedPowerUnit,0x00433EC0,function
 SetRetainedPrimaryStageTint,0x00407670,function
+SetRetainedProjectileScale,0x0040FD20,function
 SetRetainedRendererBlendSeven,0x0042B890,function
 SetRetainedRendererCacheC4,0x00405D40,function
 SetRetainedSpellFlag3,0x004107A0,function

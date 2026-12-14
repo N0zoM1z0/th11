@@ -104,6 +104,7 @@ BindAnimationFileScript
 BulletPolarVector::SetPolar
 ClearRetainedActorEffectCounts
 ClearRetainedEightWords
+ClearRetainedHostObjectId
 ClearRetainedRendererSprite
 ClearRetainedRendererTexture
 ClearRetainedSelectionExclusion
@@ -113,6 +114,7 @@ ClearRetainedVmFlag0
 ClearSecondaryHostActorsByGroup
 ColorRetainedAnimationVertices
 ConstructRetainedActorRecord
+CopyRetainedHostObjectPosition
 DecreaseRetainedPlayerLives
 DecreaseRetainedPowerClamped
 DecreaseRetainedPowerUnit
@@ -129,13 +131,17 @@ DisableRetainedPolarMotion4104C0
 EnableRetainedSelectionWrap
 EnableRetainedStageTint
 GetRetainedActorCounter
+GetRetainedActorManagerCounter
 GetRetainedAnimationRotationX
 GetRetainedAnimationRotationZ
+GetRetainedCurrentInstruction
 GetRetainedPlayerPosition
 GetRetainedReplayUserLabel
 GetRetainedTrackedActor
 InitializeRetainedActorEffect
 InitializeRetainedAuxiliaryStorage
+InitializeRetainedChainCallback
+InitializeRetainedChainElement
 InitializeRetainedDebugSelection
 InitializeRetainedDirect3DInterface
 InitializeRetainedReplayUserTag
@@ -194,6 +200,7 @@ ResumeRetainedGameplayChains
 RetainedActorEffectIsActive
 RetainedEnemyIsActive
 RetainedInputStateView::PressedOrRepeated
+RetainedManagerHasInstruction
 RetainedRandomRemainder
 RetainedReplayModeIsClear
 RetainedSecondaryStageCompleted
@@ -219,6 +226,10 @@ SetRetainedAnimationRotationX
 SetRetainedAnimationTimeScale
 SetRetainedAsciiColor
 SetRetainedAsciiDrawModeNine
+SetRetainedHostObject054
+SetRetainedHostObject05c
+SetRetainedHostObject060
+SetRetainedHostObject45c
 SetRetainedHudFlag4
 SetRetainedHudFlag5
 SetRetainedHudGauge
@@ -235,6 +246,7 @@ SetRetainedNormalizedAngleCopy
 SetRetainedPlayerDamageMode
 SetRetainedPowerUnit
 SetRetainedPrimaryStageTint
+SetRetainedProjectileScale
 SetRetainedRendererBlendSeven
 SetRetainedRendererCacheC4
 SetRetainedSpellFlag3

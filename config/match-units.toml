@@ -33648,3 +33648,196 @@ size = 6
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_ReplayModeFlags@@3IA", target = 0x004C37E4 },
 ]
+
+[units.get-retained-actor-manager-counter]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["GetRetainedActorManagerCounter"]
+symbol = "?GetRetainedActorManagerCounter@@YGPAUSecondaryCounterView@@PAUSecondaryActorManagerView@@@Z"
+target_address = 0x00410400
+size = 6
+linkages = [
+]
+
+[units.get-retained-current-instruction]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["GetRetainedCurrentInstruction"]
+symbol = "?GetRetainedCurrentInstruction@@YGPAUSecondaryInstruction@@PBUSecondaryManager@@@Z"
+target_address = 0x00410410
+size = 7
+linkages = [
+]
+
+[units.copy-retained-host-object-position]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["CopyRetainedHostObjectPosition"]
+symbol = "?CopyRetainedHostObjectPosition@@YGXPAUSecondaryHostObjectView@@PBUCameraVector@@@Z"
+target_address = 0x00410800
+size = 18
+linkages = [
+]
+
+[units.set-retained-host-object-054]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["SetRetainedHostObject054"]
+symbol = "?SetRetainedHostObject054@@YGXPAUSecondaryHostObjectView@@M@Z"
+target_address = 0x00410820
+size = 10
+linkages = [
+]
+
+[units.set-retained-host-object-05c]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["SetRetainedHostObject05c"]
+symbol = "?SetRetainedHostObject05c@@YGXPAUSecondaryHostObjectView@@M@Z"
+target_address = 0x00410830
+size = 10
+linkages = [
+]
+
+[units.set-retained-host-object-060]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["SetRetainedHostObject060"]
+symbol = "?SetRetainedHostObject060@@YGXPAUSecondaryHostObjectView@@M@Z"
+target_address = 0x00410840
+size = 10
+linkages = [
+]
+
+[units.set-retained-host-object-45c]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["SetRetainedHostObject45c"]
+symbol = "?SetRetainedHostObject45c@@YGXPAUSecondaryHostObjectView@@M@Z"
+target_address = 0x004108C0
+size = 13
+linkages = [
+]
+
+[units.clear-retained-host-object-id]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["ClearRetainedHostObjectId"]
+symbol = "?ClearRetainedHostObjectId@@YGXPAUSecondaryHostObjectView@@@Z"
+target_address = 0x00410850
+size = 8
+linkages = [
+]
+
+[units.set-retained-projectile-scale]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["SetRetainedProjectileScale"]
+symbol = "?SetRetainedProjectileScale@@YGXM@Z"
+target_address = 0x0040FD20
+size = 15
+linkages = [
+  { offset = 5, type = "DIR32", symbol = "?g_SceneClearPool@@3PAUSceneClearPoolView@@A", target = 0x004A8D68 },
+]
+
+[units.retained-manager-has-instruction]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["RetainedManagerHasInstruction"]
+symbol = "?RetainedManagerHasInstruction@@YGHPBUSecondaryManager@@@Z"
+target_address = 0x00438560
+size = 12
+linkages = [
+]
+
+[units.initialize-retained-chain-element]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["InitializeRetainedChainElement"]
+symbol = "?InitializeRetainedChainElement@@YGXPAUChainElement@@@Z"
+target_address = 0x00456AE0
+size = 27
+linkages = [
+]
+
+[units.initialize-retained-chain-callback]
+artifact_kind = "linked-pe"
+source = "src/RetainedHostObjectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-host-object-context.cpp", "probes/retained-host-object-public-context.cpp"]
+normal_support_sources = ["probes/retained-host-object-public-context.cpp"]
+output_dir = "build/match-linked/RetainedHostObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHostObjectProbe@32"
+functions = ["InitializeRetainedChainCallback"]
+symbol = "?InitializeRetainedChainCallback@@YGXP6IHPAX@ZPAUChainElement@@@Z"
+target_address = 0x00456B00
+size = 27
+linkages = [
+]
