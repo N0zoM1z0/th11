@@ -123,3 +123,13 @@ pending and clears stopRequested, and passes CREATE_SUSPENDED to the CRT
 thread creation routine. The complete 56-byte contribution matches with
 the real stop routine and both reviewed call fields. Original nominal
 ownership remains open. Evidence: `.analysis/gpt-web-20261214j/thread-strict.json`.
+
+### Retained fog enable (2026-12-14)
+
+The independent 42A2C0 owner enables fog only when the cached value differs
+from one, flushing the renderer first and returning the device HRESULT.
+The existing FrameRuntimeView fog field and the adjacent disable owner
+corroborate the natural C++ implementation. A dynamic renderer caller
+keeps the real flush routine live. All 54 bytes and both reviewed address
+fields match. The original nominal class and TU remain open.
+Evidence: `.analysis/gpt-web-20261214j/fog-strict.json`.
