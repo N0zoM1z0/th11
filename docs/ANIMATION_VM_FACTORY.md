@@ -139,3 +139,19 @@ sentinel register reuse and store scheduling. The affected exact
 ChangeSecondaryAnimationScript caller passes cold replay.
 Evidence: `.analysis/gpt-web-20261214n/switch-selected-diag.log`
 and `switch-affected-cold.log`.
+
+### Retained animation runtime controls (2026-12-14)
+
+Ten independently bounded entries now cold-replay exactly in
+`RetainedAnimationRuntimeControls.cpp`. The renderer pool predicate
+checks the byte range from its embedded VM array to its used-byte array,
+not merely whether a VM ID is nonzero. The ID comparison and postincrement
+retain their own observed receiver/return contracts. The two timer fraction
+entries remain distinct physical owners, and the chain-node linker updates
+both adjacent links. The time-scale operations use the observed float and
+adjacent reference count, release the old timer scale before rebinding the
+default, and retain the float rounding boundary in the scale multiplication.
+The default initializer uses the existing scale root plus its reviewed
+four-byte addend. All ten complete contributions and four linked fields
+pass scoped cold replay. Original nominal classes remain open. Evidence:
+`.analysis/gpt-web-20261214-next9/leaves-cold.log`.

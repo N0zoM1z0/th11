@@ -33864,3 +33864,167 @@ target_address = 0x00456B00
 size = 27
 linkages = [
 ]
+
+[units.read-retained-stage-timer-fraction]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["ReadRetainedStageTimerFraction"]
+symbol = "?ReadRetainedStageTimerFraction@@YGMPBUStageTimerView@@@Z"
+target_address = 0x00405AC0
+size = 4
+linkages = [
+]
+
+[units.read-retained-stage-timer-fraction-copy]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["ReadRetainedStageTimerFractionCopy"]
+symbol = "?ReadRetainedStageTimerFractionCopy@@YGMPBUStageTimerView@@@Z"
+target_address = 0x00406140
+size = 4
+linkages = [
+]
+
+[units.link-retained-chain-nodes]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["LinkRetainedChainNodes"]
+symbol = "?LinkRetainedChainNodes@@YGXPAUChainNode@@0@Z"
+target_address = 0x004246D0
+size = 7
+linkages = [
+]
+
+[units.retained-vm-ids-equal]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["RetainedVmIdsEqual"]
+symbol = "?RetainedVmIdsEqual@@YGHPBUAnimationVmId@@0@Z"
+target_address = 0x00456900
+size = 10
+linkages = [
+]
+
+[units.retained-renderer-contains-vm]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["RetainedRendererContainsVm"]
+symbol = "?RetainedRendererContainsVm@@YGHPBUAnimationRenderer@@PBUStageEmbeddedVm@@@Z"
+target_address = 0x00456A80
+size = 29
+linkages = [
+]
+
+[units.increment-retained-vm-id-counter]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["IncrementRetainedVmIdCounter"]
+symbol = "?IncrementRetainedVmIdCounter@@YIIPAUAnimationVmId@@@Z"
+target_address = 0x00456AA0
+size = 8
+linkages = [
+]
+
+[units.reset-retained-timer-scale]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["ResetRetainedTimerScale"]
+symbol = "?ResetRetainedTimerScale@@YIXPAUStageTimerView@@@Z"
+target_address = 0x004591F0
+size = 18
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]
+
+[units.apply-retained-animation-scale]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["ApplyRetainedAnimationScale"]
+symbol = "?ApplyRetainedAnimationScale@@YGMPBURetainedAnimationScaleView@@M@Z"
+target_address = 0x00459AC0
+size = 17
+linkages = [
+]
+
+[units.release-retained-animation-scale-reference]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["ReleaseRetainedAnimationScaleReference"]
+symbol = "?ReleaseRetainedAnimationScaleReference@@YGXPAURetainedAnimationScaleView@@@Z"
+target_address = 0x00459AE0
+size = 4
+linkages = [
+]
+
+[units.initialize-retained-default-animation-scale]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRuntimeControls.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-runtime-context.cpp", "probes/retained-animation-runtime-public-context.cpp"]
+normal_support_sources = ["probes/retained-animation-runtime-public-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRuntimeProbe@44"
+functions = ["InitializeRetainedDefaultAnimationScale"]
+symbol = "?InitializeRetainedDefaultAnimationScale@@YAPAMXZ"
+target_address = 0x00459B00
+size = 24
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948, addend = 4 },
+  { offset = 14, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 19, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]
