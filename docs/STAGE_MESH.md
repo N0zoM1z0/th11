@@ -5,7 +5,7 @@ Seven complete functions now have source in `src/StageMesh.cpp`.
 | Function | Address | Target | Source | State |
 | --- | --- | ---: | ---: | --- |
 | StageMeshVmCallback | 40E520 | 16 | 16 | Exact |
-| StageScriptMeshConstructor | 40E530 | 389 | 366 | Non-exact |
+| StageScriptMeshConstructor | 40E530 | 389 | 389 | Non-exact; 12 residual bytes |
 | ResetStageMesh | 40E6C0 | 325 | 325 | Non-exact |
 | PublishStageMesh | 40E890 | 123 | 123 | Exact |
 | CreateStageMeshRow | 42B3D0 | 168 | 168 | Exact |
@@ -189,3 +189,19 @@ The explicit Ghidra span has distinct RET/CC neighbors and
 no observed entry or foreign interior references. Evidence:
 `.analysis/gpt-web-20261213m/stage-uv-review.txt` and
 `calculate-stage-mesh-uv-strict.json`.
+
+### Canonical mesh constructor source checkpoint (2026-12-14)
+
+The ordinary C++ constructor now uses the original bulk zeroing, delayed
+position-buffer publication, by-value row installation and live row-limit
+reloads. The focused StageMesh cold link restores the complete 389-byte
+extent, ESI receiver, EAX row count and RET8. All 13 independently reviewed
+fields replay; only 12 register-operand bytes differ (previously 313 masked
+residuals in the 366-byte owner). Three offsets newly differ in the alternate
+row ID store; the residual baseline explicitly records them. The initial
+row-limit register and both ID-store value/base register choices remain open.
+All five existing StageMesh exact units and the complete UpdateStage exact
+owner pass scoped cold replay. The other 179 exact consumers in 80 linked
+contexts have not been revalidated. No new exact credit is claimed for the
+constructor. Evidence: `.analysis/gpt-web-20261214v/mesh-ctor-strict.json`,
+`mesh-ctor-final.log` and `mesh-ctor-affected-cold.log`.

@@ -30683,7 +30683,21 @@ functions = ["StageScriptMeshConstructor"]
 symbol = "??0StageScriptMesh@@QAE@HHH@Z"
 target_address = 0x0040E530
 size = 389
-linkages = []
+linkages = [
+  { offset = 0x2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1ac },
+  { offset = 0x39, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 0x42, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 0x5b, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 0x6b, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 0x99, type = "REL32", symbol = "?CreateStageMeshRow@@YG?AUAnimationVmId@@H@Z", target = 0x0042B3D0 },
+  { offset = 0xb4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 0xbc, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 0xd8, type = "DIR32", symbol = "?StageMeshVmCallback@@YIHPAUAnimationVmView@@@Z", target = 0x0040E520 },
+  { offset = 0x119, type = "REL32", symbol = "?CreateAlternateStageMeshRow@@YG?AUAnimationVmId@@H@Z", target = 0x0042B480 },
+  { offset = 0x134, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 0x13c, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 0x158, type = "DIR32", symbol = "?StageMeshVmCallback@@YIHPAUAnimationVmView@@@Z", target = 0x0040E520 },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/InitializeTitleMenuResources context; fields unreviewed.
 [units.destroy-title-menu-storage-backlog]

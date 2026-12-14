@@ -81,6 +81,11 @@ See [sound loading](RUNTIME_SOUND_LOADING.md).
 The six retained integer scalar tween setters at `0x44F360..0x44F3B5`
 are independently exact (31 bytes). See [tween dispatch](ANIMATION_TWEEN_DISPATCH.md).
 
+The stage mesh constructor at `0x40E530` now has its complete 389-byte
+extent and all 13 replayed fields; 12 register-operand bytes remain. The
+five mesh exact owners and exact UpdateStage pass scoped cold replay. Wider
+consumers remain pending. See [mesh notes](STAGE_MESH.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

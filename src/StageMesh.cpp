@@ -103,16 +103,23 @@ AnimationVmId __stdcall CreateAlternateStageMeshRow(int columns)
     return id;
 }
 
+static __forceinline void InstallStageMeshRow(StageScriptMesh *self, int row, AnimationVmId id)
+{
+    self->ids[row] = id;
+    AnimationVmId &slot = self->ids[row];
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, slot);
+    if (!vm) slot.value = 0;
+    self->rowVms[row] = vm;
+    MeshVm(self->rowVms[row])->callback = StageMeshVmCallback;
+    MeshVm(self->rowVms[row])->mesh = self;
+    MeshVm(self->rowVms[row])->flags &= ~0x70u;
+}
+
 StageScriptMesh::StageScriptMesh(int rowCount, int columnCount, int flags)
 {
     if (!MeshRuntime()->enabled)
     {
-        rows = 0;
-        columns = 0;
-        ids = 0;
-        rowVms = 0;
-        vertices = 0;
-        positions = 0;
+        memset(this, 0, sizeof(*this));
         return;
     }
     rows = rowCount;
@@ -120,33 +127,26 @@ StageScriptMesh::StageScriptMesh(int rowCount, int columnCount, int flags)
     ids = static_cast<AnimationVmId *>(malloc(static_cast<size_t>(rowCount) * 4 - 1));
     rowVms = static_cast<AnimationVmView **>(malloc(static_cast<size_t>(rowCount) * 4 - 1));
     vertices = static_cast<RenderVertex *>(malloc(static_cast<size_t>(rowCount) * columnCount * sizeof(RenderVertex)));
-    positions = static_cast<CameraVector *>(malloc(static_cast<size_t>(rowCount) * columnCount * sizeof(CameraVector)));
+    CameraVector *allocatedPositions = static_cast<CameraVector *>(malloc(static_cast<size_t>(rowCount) * columnCount * sizeof(CameraVector)));
     int rowLimit = MeshRowLimit(rows);
     int row = 0;
+    positions = allocatedPositions;
     if (!flags)
-        for (row = 0; row < rowLimit; ++row)
+    {
+        if (row < rowLimit) do
         {
-            ids[row] = CreateStageMeshRow(columnCount);
-            AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, ids[row]);
-            if (!vm)
-                ids[row] = 0;
-            rowVms[row] = vm;
-            MeshVm(rowVms[row])->callback = StageMeshVmCallback;
-            MeshVm(rowVms[row])->mesh = this;
-            MeshVm(rowVms[row])->flags &= ~0x70u;
-        }
+            InstallStageMeshRow(this, row, CreateStageMeshRow(columnCount));
+            ++row;
+        } while (row < MeshRowLimit(rows));
+    }
     else
-        for (row = 0; row < rowLimit; ++row)
+    {
+        if (row < rowLimit) do
         {
-            ids[row] = CreateAlternateStageMeshRow(columnCount);
-            AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, ids[row]);
-            if (!vm)
-                ids[row] = 0;
-            rowVms[row] = vm;
-            MeshVm(rowVms[row])->callback = StageMeshVmCallback;
-            MeshVm(rowVms[row])->mesh = this;
-            MeshVm(rowVms[row])->flags &= ~0x70u;
-        }
+            InstallStageMeshRow(this, row, CreateAlternateStageMeshRow(columnCount));
+            ++row;
+        } while (row < MeshRowLimit(rows));
+    }
 }
 
 void __stdcall PublishStageMesh(StageMeshView *self)

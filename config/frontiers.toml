@@ -1798,10 +1798,9 @@ residual = ["15", "19", "1F", "25", "36", "3B-44", "46-66", "6B-70", "72-81", "8
 [frontier.stage-script-mesh-constructor-backlog]
 function = "StageScriptMeshConstructor"
 unit = "stage-script-mesh-constructor-backlog"
-candidate_size = 366
+candidate_size = 389
 target_sha256 = "513066723f3541088a7c70a144a43ef343f37afe70d1f880491a0653946fb6a3"
-residual = ["0-6", "B-2D", "31-37", "3C-40", "45-4E", "52-59", "5E-69", "6E-7E", "80-8F", "9E-AE", "B0", "B5", "BA-C5", "C7", "C9", "CB-D1", "D6-10A", "10F-11C", "11E", "123-127", "12C-131", "133-143", "148-167", "169-184"]
-
+residual = ["70", "76", "85", "9E", "A0", "AA-AB", "106", "11E", "120", "12A-12B"]
 [frontier.destroy-title-menu-storage-backlog]
 function = "DestroyTitleMenuStorage"
 unit = "destroy-title-menu-storage-backlog"
