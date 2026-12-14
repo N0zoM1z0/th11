@@ -17,7 +17,7 @@ void __stdcall SetSecondaryGameplayRuntimeMode(MainRuntimeView *runtime, int mod
 void __stdcall UpdateSecondaryGameplayGauges(SecondaryHostSelectionState *self)
 {
     using SecondaryHostInstructions::AddInteger;
-    if (64.0f > g_SecondaryActorReferences->position.y)
+    if (g_SecondaryActorReferences->position.y < static_cast<float>(64.0))
     {
         if (self->gaugeValue014 < 10000)
         {
@@ -26,7 +26,7 @@ void __stdcall UpdateSecondaryGameplayGauges(SecondaryHostSelectionState *self)
         }
         else self->gaugeValue014 = AddInteger(self->gaugeValue014, 16);
     }
-    else if (80.0f > g_SecondaryActorReferences->position.y)
+    else if (g_SecondaryActorReferences->position.y < static_cast<float>(80.0))
     {
         if (self->gaugeValue014 < 10000)
         {
@@ -35,7 +35,7 @@ void __stdcall UpdateSecondaryGameplayGauges(SecondaryHostSelectionState *self)
         }
         else self->gaugeValue014 = AddInteger(self->gaugeValue014, 12);
     }
-    else if (128.0f > g_SecondaryActorReferences->position.y)
+    else if (g_SecondaryActorReferences->position.y < static_cast<float>(128.0))
     {
         if (self->gaugeValue014 < 10000)
         {

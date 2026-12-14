@@ -306,3 +306,16 @@ explicitly recorded; strict full replay is not yet possible. Twenty-four
 existing exact consumers in twenty contexts have not been cold-replayed
 in this checkpoint. Evidence: `.analysis/gpt-web-20261214ab/gameplay-selected.log`
 and `gameplay-calls.txt`.
+
+### Exact gameplay gauge update (2026-12-14)
+
+The 212-byte owner at 420A70 now uses the real gameplay caller and
+independent settings argument, retaining the native EDI receiver. Writing
+the three comparisons as `position.y < static_cast<float>(threshold)`
+restores the single-precision constants and ordered x87 comparison direction
+without changing the thresholds or unordered behavior. All six fields
+(including the four float constants and timer offset call) and the complete
+body pass strict cold replay. The existing runtime mode setter also passes;
+27 other exact consumers of this shared source remain to be revalidated.
+Evidence: `.analysis/gpt-web-20261214ac/gauge-strict.json`,
+`gauge-final-cold.log` and `gauge-mode-cold.log`.

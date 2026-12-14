@@ -1336,13 +1336,6 @@ unit = "update-secondary-gameplay-backlog"
 candidate_size = 1143
 target_sha256 = "d066eb5cbb95883b5676af9e0285ee175febaa198adec0014a9e26d82bc4dd21"
 residual = ["26", "317", "320-322", "327-328", "32D-34D", "352", "357-358", "35D-361", "366-368", "36A-372", "377-379", "37B-386", "38B-398", "39A", "39C", "39E-39F", "3A4-3B2", "3B7", "3BC-3BF", "3C4-3D0", "3D5", "3DA-3F2", "3F4", "3F6-3F8", "3FD-3FF", "401-407", "40C-40D", "412-416", "41B-42D", "432-437", "43C-440", "442-44B", "450", "455-459", "464-467", "46C-47C"]
-[frontier.update-secondary-gameplay-gauges-backlog]
-function = "UpdateSecondaryGameplayGauges"
-unit = "update-secondary-gameplay-gauges-backlog"
-candidate_size = 257
-target_sha256 = "cb520191c88bd281c6562dc9a23a07c235949190033799fe8b2bbfb1e3fd4dd4"
-residual = ["7-A", "C-F", "17", "1C-1F", "24-35", "3A-3D", "42-4B", "50-59", "5E-65", "6A-74", "79-82", "87-8E", "93-9D", "A2-A5", "AA-AD", "B2-B3", "B8-BB", "C0-C3", "C8-C9", "CE-CF", "D4-100"]
-
 [frontier.update-secondary-hud-backlog]
 function = "UpdateSecondaryHud"
 unit = "update-secondary-hud-backlog"

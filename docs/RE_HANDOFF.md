@@ -104,6 +104,11 @@ reads the replay mode from the correct root at 4A8EB8. The real-callee
 direct calls pair. Wider exact consumers remain pending. See
 [gameplay](SECONDARY_GAMEPLAY.md).
 
+`UpdateSecondaryGameplayGauges` at 420A70 is now exact (212 bytes, six
+fields) in the real gameplay caller context. The ordered float comparisons
+restore the native x87 load direction. The runtime mode setter passes too;
+27 wider shared consumers remain pending. See [gameplay](SECONDARY_GAMEPLAY.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`
