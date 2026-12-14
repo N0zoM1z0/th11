@@ -779,13 +779,6 @@ candidate_size = 20
 target_sha256 = "047bb84bce80d39afbe47350d702c997c62f8435537d9b5c0d167ea7403612a0"
 residual = ["0-4", "A-1E"]
 
-[frontier.preload-runtime-sound-buffer]
-function = "PreloadRuntimeSoundBuffer"
-unit = "preload-runtime-sound-buffer"
-candidate_size = 34
-target_sha256 = "f3f89e8b0e625eb51a888635ff47d755fd06524937867b59361e9a3176aa8802"
-residual = ["C", "10", "13"]
-
 [frontier.stop-stage-draw-counter]
 function = "StopStageDrawCounter"
 unit = "stop-stage-draw-counter"

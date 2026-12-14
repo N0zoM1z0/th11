@@ -15278,7 +15278,6 @@ linkages = [
 ]
 
 [units.preload-runtime-sound-buffer]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeSoundLoading.cpp"
 inputs = []
@@ -15291,7 +15290,9 @@ functions = ["PreloadRuntimeSoundBuffer"]
 symbol = "?PreloadRuntimeSoundBuffer@@YGHPAUSoundManagerQueueView@@HPBD@Z"
 target_address = 0x00449AD0
 size = 34
-linkages = []
+linkages = [
+  { offset = 5, type = "REL32", symbol = "?LoadResourceFile@@YGPAEPBDPAIH@Z", target = 0x00458400 },
+]
 
 [units.load-runtime-sound-formats]
 artifact_kind = "linked-pe"

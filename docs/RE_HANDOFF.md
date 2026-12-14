@@ -72,6 +72,10 @@ All three runtime surface compositors at `0x4293D0`, `0x429420` and
 `0x429470` now pass exact cold comparison (205 total bytes, 25 fields).
 See [surface compositing](RUNTIME_SURFACE_COMPOSITING.md).
 
+The WAV preloader at `0x449AD0` is now exact (34 bytes, one call field);
+all ten exact owners in its sound-loading context passed cold replay.
+See [sound loading](RUNTIME_SOUND_LOADING.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

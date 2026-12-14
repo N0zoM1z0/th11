@@ -77,6 +77,14 @@ generic caller.
 The three existing initialization units also cold-replayed after the earlier
 shared tail-view change.
 
+PreloadRuntimeSoundBuffer is now strict exact at 34 bytes. Keeping the
+loaded resource result and the two parameter reads in their native order
+restores the ECX owner and EDX index allocation. Its single LoadResourceFile
+call field is independently verified against 0x458400. The complete affected
+sound-loading context cold-replayed all ten units successfully. Evidence:
+`.analysis/gpt-web-20261214t/sound-final-cold.log` and
+`preload-runtime-sound-buffer-strict.json`.
+
 The remaining owners are source-present frontiers:
 
 - RuntimeSoundReadThread is 112/107 bytes. VC9 replaces scaled indexing in
@@ -84,9 +92,6 @@ The remaining owners are source-present frontiers:
   index for the cold error path. Moving the failure handling after the loop
   gives 117 bytes; an explicit increment/break loop gives 128. Returning or
   breaking on cancellation produces the same 112-byte candidate.
-- PreloadRuntimeSoundBuffer is 34/34 bytes. The target loads self into ECX
-  and index into EDX; the candidate reverses those registers. A named loaded
-  pointer and direct assignment both produce the same allocation.
 - InitializeRuntimeSoundDevice is 793/793 bytes and 230/230 instructions.
   A 128-element integer fill produces the native REP STOSD; an equivalent
   memset had called the CRT. Clearing the description before the format

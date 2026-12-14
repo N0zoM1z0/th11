@@ -71,9 +71,11 @@ int __cdecl CancelRuntimeSoundLoading()
 // 0x449AD0: synchronously publish one WAV input for the buffer loader.
 int __stdcall PreloadRuntimeSoundBuffer(SoundManagerQueueView *self, int index, const char *filename)
 {
-    RuntimeSoundOwnerView *sound = reinterpret_cast<RuntimeSoundOwnerView *>(self);
-    sound->loadingSamples[index] = LoadResourceFile(filename, 0, 0);
-    return sound->loadingSamples[index] ? 0 : -1;
+    unsigned char *loaded = LoadResourceFile(filename, 0, 0);
+    RuntimeSoundOwnerView *sound = reinterpret_cast<RuntimeSoundOwnerView *>(static_cast<SoundManagerQueueView * const volatile &>(self));
+    int slot = static_cast<const volatile int &>(index);
+    sound->loadingSamples[slot] = loaded;
+    return loaded ? 0 : -1;
 }
 
 // 0x449B00: publish the music-format records loaded from thbgm.fmt.
