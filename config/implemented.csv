@@ -127,13 +127,17 @@ InitializeRetainedDirect3DInterface
 PlayRetainedPreparedMusic
 ReadRetainedPlayerSpecialFlag
 ReadRetainedPlayerSpecialFlagCopy
+ReadRetainedSpellFlag3
 RecomposeSecondaryHostMotion
 RegisterRetainedPbgFile
 ReleaseRetainedTextureStorage
 ReleaseRetainedWorldBuffer
 ResetSecondaryHostVector
+ResumeRetainedGameplayChains
 RetainedEnemyIsActive
 RetainedInputStateView::PressedOrRepeated
+RetainedRandomRemainder
+RetainedSecondaryStageCompleted
 RetainedStageTimerComparisonView::After
 RetainedStageTimerComparisonView::At
 RetainedStageTimerComparisonView::AtOrAfter
@@ -940,6 +944,7 @@ UpdateTransposedStripVertexUv
 ValidateSecondaryAnimationId
 WritePauseMenuReplay
 WritePbgLowLevelFile
+WriteRetainedPlayerFlag2
 WriteSecondaryState000A
 WriteSecondaryState000B
 WriteSecondaryState004

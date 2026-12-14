@@ -98,6 +98,7 @@ PlayRetainedPreparedMusic,0x00449FB0,function
 ReadAnimationFileTexture,0x0042B650,function
 ReadRetainedPlayerSpecialFlag,0x00407650,function
 ReadRetainedPlayerSpecialFlagCopy,0x004106B0,function
+ReadRetainedSpellFlag3,0x004107E0,function
 RecomposeSecondaryHostMotion,0x00459670,function
 RegisterRetainedPbgFile,0x004421B0,function
 ReleaseRetainedTextureStorage,0x00454AE0,function
@@ -138,8 +139,11 @@ BeginSecondaryPlayerDeath,0x004327D0,function
 BeginSecondaryStackFrame,0x0045DCE0,function
 BeginSecondaryStageTransition,0x00405130,function
 BindAnimationFileScript,0x0044ADA0,function
+ResumeRetainedGameplayChains,0x0040DFF0,function
 RetainedEnemyIsActive,0x00406840,function
 RetainedInputStateView::PressedOrRepeated,0x0040DEE0,function
+RetainedRandomRemainder,0x00448FD0,function
+RetainedSecondaryStageCompleted,0x0041F750,function
 RetainedStageTimerComparisonView::After,0x00407090,function
 RetainedStageTimerComparisonView::At,0x00407A20,function
 RetainedStageTimerComparisonView::AtOrAfter,0x00405AB0,function
@@ -946,6 +950,7 @@ UpdateTransposedStripVertexUv,0x004517B0,function
 ValidateSecondaryAnimationId,0x00419A20,function
 WritePauseMenuReplay,0x00436420,function
 WritePbgLowLevelFile,0x00441EB0,function
+WriteRetainedPlayerFlag2,0x00407630,function
 WriteSecondaryState000A,0x00410030,function
 WriteSecondaryState000B,0x00410050,function
 WriteSecondaryState004,0x00410090,function

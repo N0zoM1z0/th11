@@ -31992,3 +31992,81 @@ size = 16
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
 ]
+
+[units.resume-retained-gameplay-chains]
+artifact_kind = "linked-pe"
+source = "src/RetainedSceneStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-scene-state-controls-context.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/RetainedSceneStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSceneStateControlsProbe@16"
+functions = ["ResumeRetainedGameplayChains"]
+symbol = "?ResumeRetainedGameplayChains@@YGXPAUSecondaryGameplayChainsView@@@Z"
+target_address = 0x0040DFF0
+size = 30
+linkages = []
+
+[units.read-retained-spell-flag3]
+artifact_kind = "linked-pe"
+source = "src/RetainedSceneStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-scene-state-controls-context.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/RetainedSceneStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSceneStateControlsProbe@16"
+functions = ["ReadRetainedSpellFlag3"]
+symbol = "?ReadRetainedSpellFlag3@@YAIXZ"
+target_address = 0x004107E0
+size = 18
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+]
+
+[units.retained-secondary-stage-completed]
+artifact_kind = "linked-pe"
+source = "src/RetainedSceneStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-scene-state-controls-context.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/RetainedSceneStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSceneStateControlsProbe@16"
+functions = ["RetainedSecondaryStageCompleted"]
+symbol = "?RetainedSecondaryStageCompleted@@YAIXZ"
+target_address = 0x0041F750
+size = 18
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_StageSecondary@@3PAUStageResourceView@@A", target = 0x004A8D5C },
+]
+
+[units.write-retained-player-flag2]
+artifact_kind = "linked-pe"
+source = "src/RetainedSceneStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-scene-state-controls-context.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/RetainedSceneStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSceneStateControlsProbe@16"
+functions = ["WriteRetainedPlayerFlag2"]
+symbol = "?WriteRetainedPlayerFlag2@@YIXI@Z"
+target_address = 0x00407630
+size = 28
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+]
+
+[units.retained-random-remainder]
+artifact_kind = "linked-pe"
+source = "src/RetainedSceneStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-scene-state-controls-context.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/RetainedSceneStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSceneStateControlsProbe@16"
+functions = ["RetainedRandomRemainder"]
+symbol = "?RetainedRandomRemainder@@YGIPAURandomStateView@@I@Z"
+target_address = 0x00448FD0
+size = 16
+linkages = [
+  { offset = 1, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00458C30 },
+]

@@ -426,3 +426,10 @@ both dimensions to 32, and the counter reset clears all twelve words at
 +4..+0x33. The two memset calls and float constant are independently
 bound; all three pass cold replay. Nominal ownership remains unknown.
 Evidence: `.analysis/gpt-web-20261214ae/effect-controls-cold.log`.
+
+Five independent scene-control entries now pass cold replay: resume both
+present chains (40DFF0, 30 bytes), read spell bit 3 (4107E0, 18), read stage
+completion (41F750, 18), set player bit 2 (407630, 28), and unsigned random
+remainder (448FD0, 16). Their four linked fields bind the maintained global
+owners and RandomNext32. Original nominal ownership remains unknown.
+Evidence: `.analysis/gpt-web-20261214af/state-cold.log`.
