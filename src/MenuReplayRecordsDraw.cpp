@@ -19,65 +19,79 @@ template<typename T> __forceinline T &RecordAt(const void *root, unsigned int of
 // arrives in EDI rather than via an ordinary external stack ABI.
 int __stdcall DrawMenuPage0A(MenuControllerView *self)
 {
-    if (self->page.state != 2)
-        return 1;
-
-    AsciiManagerObject *ascii = g_AsciiManager;
-    AsciiManagerView *text = reinterpret_cast<AsciiManagerView *>(ascii);
-    float position[3] = {48.0f, 160.0f, 0.0f};
-    ascii->unknown18494 = 1;
-    const int selected = RecordAt<int>(self, 0xfc);
-    if (!RecordAt<int>(self, 0x1d4))
+    switch (self->page.state)
     {
-        unsigned int alpha = 0xff;
-        for (int slot = 1; slot <= 10; ++slot)
+    case 2:
+    {
+        AsciiManagerObject *ascii = g_AsciiManager;
+        float position[3];
+        position[0] = 48.0f;
+        const int selected = RecordAt<int>(self, 0xfc);
+        position[1] = 160.0f;
+        ascii->unknown18494 = 1;
+        position[2] = 0.0f;
+        if (!RecordAt<int>(self, 0x1d4))
         {
-            ascii->color = ((alpha << 8 | alpha) << 8) | 0xff0000ffu;
-            const int group = self->page.selection.current;
-            const unsigned char *record = g_SecondaryGameplayStatistics +
-                group * 0x68d4u + selected * 0x118u + (slot - 1) * 0x1cu;
-            const int score = RecordAt<int>(record, 0x18);
-            const int digit = static_cast<signed char>(RecordAt<char>(record, 0x1d));
-            const char *name = reinterpret_cast<const char *>(record + 0x1e);
-            const double percent = RecordAt<float>(record, 0x30);
-            const __time64_t timestamp = RecordAt<__time64_t>(record, 0x28);
-            if (timestamp)
+            int slot = 1;
+            int offset = selected * 0x118;
+            unsigned int alpha = 0xff;
+            int remaining = 10;
+            do
             {
-                const struct tm *local = _localtime64(reinterpret_cast<const __time64_t *>(record + 0x28));
-                const int stage = static_cast<signed char>(RecordAt<char>(record, 0x1c));
-                AsciiManagerPrint(text, position,
-                    "%2d  %s  %9ld%d  %.4d/%.2d/%.2d %.2d:%.2d  %s  %2.1f%%",
-                    slot, name, score, digit,
-                    local->tm_year + 1900, local->tm_mon + 1,
-                    local->tm_mday, local->tm_hour, local->tm_min,
-                    g_MenuPracticeStageNames[stage], percent);
-            }
-            else
-            {
-                AsciiManagerPrint(text, position,
-                    "%2d  %s  %9ld%d  ----/--/-- --:--  Stage -  ---%%",
-                    slot, name, score, digit);
-            }
-            alpha -= 0x10;
-            position[1] = static_cast<float>(position[1] + 18.0);
+                ascii->color = ((alpha << 8 | alpha) << 8) | 0xff0000ffu;
+                const unsigned char *statistics = g_SecondaryGameplayStatistics;
+                const unsigned char *record = statistics + self->page.selection.current * 0x68d4u + offset;
+                if (RecordAt<__time64_t>(record, 0x28))
+                {
+                    const struct tm *local = _localtime64(reinterpret_cast<const __time64_t *>(record + 0x28));
+                    record = g_SecondaryGameplayStatistics + self->page.selection.current * 0x68d4u + offset;
+                    const int stage = static_cast<signed char>(RecordAt<char>(record, 0x1c));
+                    AsciiManagerPrint(reinterpret_cast<AsciiManagerView *>(g_AsciiManager), position,
+                        "%2d  %s  %9ld%d  %.4d/%.2d/%.2d %.2d:%.2d  %s  %2.1f%%",
+                        slot, reinterpret_cast<const char *>(record + 0x1e), RecordAt<int>(record, 0x18),
+                        static_cast<signed char>(RecordAt<char>(record, 0x1d)),
+                        local->tm_year + 1900, local->tm_mon + 1,
+                        local->tm_mday, local->tm_hour, local->tm_min,
+                        g_MenuPracticeStageNames[stage], static_cast<double>(RecordAt<float>(record, 0x30)));
+                }
+                else
+                {
+                    // Preserve the captured statistics root in the undated path.
+                    record = statistics + self->page.selection.current * 0x68d4u + offset;
+                    AsciiManagerPrint(reinterpret_cast<AsciiManagerView *>(ascii), position,
+                        "%2d  %s  %9ld%d  ----/--/-- --:--  Stage -  ---%%",
+                        slot, reinterpret_cast<const char *>(record + 0x1e), RecordAt<int>(record, 0x18),
+                        static_cast<signed char>(RecordAt<char>(record, 0x1d)),
+                        static_cast<double>(RecordAt<float>(record, 0x30)));
+                }
+                position[1] = static_cast<float>(position[1] + 18.0);
+                ++slot;
+                alpha -= 0x10;
+                offset += 0x1c;
+                ascii = g_AsciiManager;
+            } while (--remaining);
         }
+
+        unsigned char *stats = g_SecondaryGameplayStatistics + self->page.selection.current * 0x68d4u;
+        position[0] = 328.0f;
+        ascii->color = 0xffffffffu;
+        position[1] = 378.0f;
+        AsciiManagerPrint(reinterpret_cast<AsciiManagerView *>(ascii), position, "    %5d", RecordAt<int>(stats, 0x590));
+
+        stats = g_SecondaryGameplayStatistics + self->page.selection.current * 0x68d4u;
+        position[1] = 396.0f;
+        const int frames = RecordAt<int>(stats, 0x594);
+        AsciiManagerPrint(reinterpret_cast<AsciiManagerView *>(g_AsciiManager), position, "%3d:%.2d:%.2d",
+                          frames / 216000, (frames / 3600) % 60, (frames / 60) % 60);
+        stats = g_SecondaryGameplayStatistics + self->page.selection.current * 0x68d4u;
+        position[1] = 414.0f;
+        AsciiManagerPrint(reinterpret_cast<AsciiManagerView *>(g_AsciiManager), position, "    %5d", RecordAt<int>(stats, 0x598 + selected * 4));
+
+        ascii = g_AsciiManager;
+        ascii->color = 0xffffffffu;
+        ascii->unknown18494 = 0;
+        break;
     }
-
-    ascii->color = 0xffffffffu;
-    unsigned char *stats = g_SecondaryGameplayStatistics +
-        self->page.selection.current * 0x68d4u;
-    position[0] = 328.0f;
-    position[1] = 378.0f;
-    AsciiManagerPrint(text, position, "    %5d", RecordAt<int>(stats, 0x590));
-
-    const int frames = RecordAt<int>(stats, 0x594);
-    position[1] = 396.0f;
-    AsciiManagerPrint(text, position, "%3d:%.2d:%.2d",
-                      frames / 216000, (frames / 3600) % 60, (frames / 60) % 60);
-    position[1] = 414.0f;
-    AsciiManagerPrint(text, position, "    %5d", RecordAt<int>(stats, 0x598 + selected * 4));
-
-    ascii->color = 0xffffffffu;
-    ascii->unknown18494 = 0;
+    }
     return 1;
 }

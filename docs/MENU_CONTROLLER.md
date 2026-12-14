@@ -510,3 +510,21 @@ the page-0B and page-0F frontiers retain their previous baselines. Evidence:
 `.analysis/gpt-web-20261214-next9/practice-selected-cold.log`,
 `practice-native-fields.txt`, `practice-menu-affected-cold.log`,
 `practice-wide-joystick-cold.log`, and `practice-wide-clearing-cold.log`.
+
+### Replay records: live row and summary dataflow (2026-12-14)
+
+The ten-row draw owner at 43F410 now advances a record offset and a separate
+countdown. It refreshes the statistics root after the dated row's localtime
+call, retains the captured root for the undated row, and reads the actual
+score, name and percent at the print boundary. The undated format also
+receives the native unused double percentage argument. Refresh the ASCII
+manager between rows and before final color/flag cleanup; each summary
+label reloads its group and statistics root. Use the observed state switch.
+The real menu/ASCII context now emits 639/670 bytes with 445 masked residuals
+(previously 627/670 and 568). All 30 linked field identities, including six
+calls, are reviewed. The receiver is ESI rather than native EDI, and the
+frame, row-offset arithmetic and color scheduling remain nonexact. All six
+existing exact consumers pass in four cold contexts, including both wide
+215-support contexts. Evidence: `.analysis/gpt-web-20261214-next13/menu0a-final-cold.log`,
+`menu0a-reviewed-fields.txt`, `menu0a-new-residuals.txt` and the three
+`menu0a-affected-*-cold.log` files.

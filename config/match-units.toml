@@ -28909,14 +28909,46 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuReplayRecordsDraw.cpp"
 inputs = []
+support_sources = ["src/MenuReplaySaveDraw.cpp", "src/MenuControllerDraw.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuReplaySelectionDraw.cpp", "src/MenuScoreNameDraw.cpp", "src/MenuScoreNameEntry.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/AsciiDrawing.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp"]
 output_dir = "build/match-linked/MenuReplayRecordsDrawBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?DrawMenuPage0A@@YGHPAUMenuControllerView@@@Z"
+entry = "?DrawMenuController@@YIHPAUMenuControllerView@@@Z"
 functions = ["DrawMenuPage0A"]
 symbol = "?DrawMenuPage0A@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043F410
 size = 670
-linkages = []
+linkages = [
+  { offset = 0x19, type = "DIR32", symbol = "__real@42400000", target = 0x004980D0 },
+  { offset = 0x25, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 0x2f, type = "DIR32", symbol = "__real@43200000", target = 0x004980CC },
+  { offset = 0x8b, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 0xac, type = "REL32", symbol = "__localtime64", target = 0x00460BE4 },
+  { offset = 0xb5, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 0xcd, type = "DIR32", symbol = "?g_MenuPracticeStageNames@@3PAPBDA", target = 0x004A3AC8 },
+  { offset = 0x108, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 0x10d, type = "DIR32", symbol = "??_C@_0DH@CLJLDOJ@?$CF2d?5?5?$CFs?5?5?$CF9ld?$CFd?5?5?$CF?44d?1?$CF?42d?1?$CF?42d?5@", target = 0x004962C4 },
+  { offset = 0x112, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 0x148, type = "DIR32", symbol = "??_C@_0DC@NJLIKHNP@?$CF2d?5?5?$CFs?5?5?$CF9ld?$CFd?5?5?9?9?9?9?1?9?9?1?9?9?5?9?9?3?9@", target = 0x004962FC },
+  { offset = 0x14d, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 0x15e, type = "DIR32", symbol = "__real@4032000000000000", target = 0x00498088 },
+  { offset = 0x17b, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 0x18e, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 0x194, type = "DIR32", symbol = "__real@43a40000", target = 0x004980E0 },
+  { offset = 0x1a1, type = "DIR32", symbol = "__real@43bd0000", target = 0x004980DC },
+  { offset = 0x1c1, type = "DIR32", symbol = "??_C@_07NOKGIHLK@?5?5?5?5?$CF5d?$AA@", target = 0x00496330 },
+  { offset = 0x1ca, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 0x1d3, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 0x1df, type = "DIR32", symbol = "__real@43c60000", target = 0x004980D8 },
+  { offset = 0x230, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 0x240, type = "DIR32", symbol = "??_C@_0O@KNKEDLDP@?$CF3d?3?$CF?42d?3?$CF?42d?$AA@", target = 0x00496338 },
+  { offset = 0x245, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 0x24e, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 0x254, type = "DIR32", symbol = "__real@43cf0000", target = 0x004980D4 },
+  { offset = 0x26d, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 0x273, type = "DIR32", symbol = "??_C@_07NOKGIHLK@?5?5?5?5?$CF5d?$AA@", target = 0x00496330 },
+  { offset = 0x278, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 0x27d, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.update-menu-page0-b-backlog]
