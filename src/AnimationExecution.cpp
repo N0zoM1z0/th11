@@ -59,7 +59,11 @@ float __stdcall ReadAnimationFloat(AnimationVmView *vm, float encoded)
     case 10009: return static_cast<float>(self->integer3d8);
     case 10011: randomResult = AnimationRandomUnit(ExecutionRandom(vm)); goto animation_random_result;
     case 10012: randomResult = AnimationRandomSignedUnit(ExecutionRandom(vm)); goto animation_random_result;
-    case 10010: randomResult = AnimationRandomSignedRange(ExecutionRandom(vm), 3.1415927f); goto animation_random_result;
+    case 10010:
+        if (vm->flags.value & 0x40000000)
+            randomResult = AnimationRandomSignedRange(&g_AnimationSceneRandomState, 3.1415927f);
+        else randomResult = AnimationRandomSignedRange(&g_TextRandomState, 3.1415927f);
+        goto animation_random_result;
     case 10013: return self->position.x;
     case 10014: return self->position.y;
     case 10015: return self->position.z;

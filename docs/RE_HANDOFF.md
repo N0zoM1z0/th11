@@ -114,6 +114,12 @@ and reloads stored selection counts. Its cold candidate is 1206/1212 bytes
 with 181 masked differences (previously 524), all 41 calls paired. Shared
 exact consumers remain pending. See [gameplay](SECONDARY_GAMEPLAY.md).
 
+`ReadAnimationFloat` at 44B080 is now exact (540 bytes, 45 fields,
+including the complete switch table). Separate signed-range call branches
+restore common PI argument preparation. Both same-context integer readers
+pass cold replay; wider consumers remain pending. See
+[animation execution](ANIMATION_EXECUTION.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

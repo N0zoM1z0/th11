@@ -1720,13 +1720,6 @@ candidate_size = 585
 target_sha256 = "768fb2e1b3afc7abddb64e9b5c652be4244489f01189a137d985514e9b10dfff"
 residual = ["0-11", "15", "19", "1D", "21", "25", "29", "2D", "31-3B", "40-4B", "50-54", "56-63", "6E", "72-73", "78-7B", "80-81", "86-88", "8D", "92-A9", "AE-B0", "B5-B8", "BD-C9", "CC-CE", "D3-D4", "D9-DA", "DC-DE", "E3-E4", "E9-EA", "EF-F0", "F5-F6", "FB-FC", "101-102", "107-108", "10D-10E", "113-114", "119-11A", "11F-120", "125-12F", "131-134", "136-139", "13C-13E", "143", "148-14A", "14F-150", "153-155", "15A-16B", "16D-16E", "170-177", "179-188", "18A-191", "193-19D", "19F-1A6", "1A8-1B1", "1B6-1BF", "1C4-1CD", "1D2", "1D7-1DA", "1DF-1E1", "1E6-1E7", "1EC-1ED", "1F2", "1F7", "1FC-207", "209-20C", "20E-20F", "214-217", "219-225", "22A-22B", "230-233", "235-248"]
 
-[frontier.read-animation-float-backlog]
-function = "ReadAnimationFloat"
-unit = "read-animation-float-backlog"
-candidate_size = 540
-target_sha256 = "04a0fe2dc04f30e4d655445c6aaf2fb73ae5273dc52ce19c2202838d3d3a954f"
-residual = ["F9", "FE-100", "105-106", "10B-10E"]
-
 [frontier.construct-replay-leaderboard-runtime-backlog]
 function = "ConstructReplayLeaderboardRuntime"
 unit = "construct-replay-leaderboard-runtime-backlog"

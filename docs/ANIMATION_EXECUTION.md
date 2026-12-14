@@ -1828,3 +1828,16 @@ with its owner, then clears next and previous. Separate assignments
 recover the native link order, unlike the chained-assignment trial.
 All six independently rooted linked contributions match without
 address fields. Evidence: `.analysis/gpt-web-20261214o/vm-init-cold.log`.
+
+### Complete exact animation float argument reader (2026-12-14)
+
+ReadAnimationFloat at 44B080 now has two ordinary signed-range call branches,
+one for each RNG state, rather than selecting a pointer before a single call.
+VC9 merges the common PI argument setup before selecting the state, restoring
+the original four-instruction scheduling difference. The full 540-byte owner
+(448 code bytes and 92 switch-table bytes) passes strict replay of all 45
+fields, including the table base and each of its 23 case destinations. Both
+existing exact owners in the same primary context (integer destination and
+integer reader) also pass cold replay. The other 37 affected exact owners
+in 30 contexts remain pending. Evidence: `.analysis/gpt-web-20261214ad/`
+`animation-float-strict.json` and `animation-float-final-cold.log`.
