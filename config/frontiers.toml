@@ -946,8 +946,7 @@ function = "CompressReplayData"
 unit = "replay-compression-main"
 candidate_size = 795
 target_sha256 = "3370c4936cdb723e70fcc3f3041eb4e4ded2b22da9297d7cee79e1a4e4c336e7"
-residual = ["4", "6", "B", "24", "31", "33", "51", "56-57", "6A-73", "75", "77", "99", "9B", "9F", "A9", "B3-BB", "BD", "BF", "CE", "E5", "F1", "115", "136", "138", "156", "15E", "160", "17C-188", "18B-18D", "18F", "193", "269", "26E-27D", "27F-289", "28B-28C", "291-2AF", "2B4-2BE", "2C1-2CA", "2CC", "2CE", "2D0", "30F", "313"]
-
+residual = ["44", "6A-73", "75", "77", "99", "9B", "9F", "A9", "B3-BB", "BD", "BF", "CE", "E5", "E7", "F1", "115", "136", "138", "156", "15E", "160", "17C-188", "18B-18D", "18F", "193", "1A3", "269", "26E-27D", "27F-289", "28B-28C", "291-2AF", "2B4-2BE", "2C1-2CA", "2CC", "2CE", "2D0"]
 [frontier.draw-animation-vm]
 function = "DrawAnimationVm"
 unit = "draw-animation-vm"

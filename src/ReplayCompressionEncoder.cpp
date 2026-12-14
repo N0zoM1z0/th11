@@ -33,6 +33,7 @@ unsigned char *__stdcall CompressReplayData(const void *data, int size, int *com
         g_ReplayCompressionWindow[position + count] = static_cast<unsigned char>(c);
     }
     int length = count;
+    const unsigned char *read = cursor;
     g_ReplayCompressionRoot = 1;
     g_ReplayCompressionNodes[1].parent = 0x2000;
     g_ReplayCompressionNodes[1].right = 0;
@@ -95,7 +96,7 @@ unsigned char *__stdcall CompressReplayData(const void *data, int size, int *com
                 g_ReplayCompressionNodes[end].parent = 0;
             }
 removed:
-            c = cursor - input < size ? *cursor++ : -1;
+            c = read - input < size ? *read++ : -1;
             if (c == -1)
                 --length;
             else

@@ -277,3 +277,16 @@ All seven affected exact units pass, including the two wide consumers;
 the first combined replay hit its time limit during scene clearing, which
 passed on a separate cold retry. Evidence: `.analysis/gpt-web-20261213v/`
 `compress-{native-fields,selected-diag,selected-strict,affected-cold,wide-clearing-cold}.log`.
+
+### Independent preload and sliding input cursor (2026-12-14)
+
+The preload cursor is now copied to the sliding input cursor at the phase
+boundary. This restores the initial size/cursor allocation to ESI/EDI and
+preserves the native input read order. The full 795-byte encoder has 142
+masked residual bytes instead of 150. Three newly differing stack-home
+bytes (+44, +E7, +1A3) are explicitly recorded in the rebaselined frontier;
+strict replay still rejects the displaced field inventory. Five related
+compression tree exact units pass scoped cold replay. The two wide
+215-support-source consumers remain pending. Evidence:
+`.analysis/gpt-web-20261214x/compress-final.log`, `compress-strict.log`,
+and `compress-tree-cold.log`.
