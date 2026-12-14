@@ -120,6 +120,11 @@ restore common PI argument preparation. Both same-context integer readers
 pass cold replay; wider consumers remain pending. See
 [animation execution](ANIMATION_EXECUTION.md).
 
+Mode 3 auxiliary mesh update at 406D10 now has the complete 356-byte
+extent and 28 masked residuals, down from 296. Both random draws, live
+mesh reads and rounded displacement boundaries are restored. Its sole
+exact dispatch consumer passes cold replay. See [stage auxiliary](STAGE_AUXILIARY.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

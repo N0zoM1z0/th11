@@ -13,12 +13,12 @@ namespace
 // The target uses FILD of the random 32-bit integer, adds 2^32 for a
 // negative signed sample, then computes (2 * sample/2^32 - 1) before
 // rounding once to float. A second float store rounds the 8x jitter.
-static __forceinline float NextMeshOffset()
+static __forceinline float NextMeshUnit()
 {
     const unsigned int sample = RandomNext32(&g_TextRandomState);
     const float centered = static_cast<float>(
-        static_cast<double>(sample) * (2.0 / 4294967296.0) - 1.0);
-    return static_cast<float>(centered * 8.0);
+        static_cast<float>(sample) * (2.0 / 4294967296.0) - 1.0);
+    return centered;
 }
 }
 
@@ -26,17 +26,18 @@ static __forceinline float NextMeshOffset()
 // jittered adjacent rows in the mesh, then a separate collision postpass.
 int __stdcall UpdateSecondarySpecialMode3(StageAuxiliaryView *self)
 {
-    AnimationVmView *vm = FindAnimationVmById(
-        g_RenderBatch, AnimationVmId(self->animationId040));
+    unsigned int *id = &self->animationId040;
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(*id));
+    int column = 0;
     if (!vm)
     {
-        self->animationId040 = 0;
+        *id = column;
         return -1;
     }
 
     if (self->timer014.current > 90)
     {
-        SignalSecondaryAnimation(&self->animationId040);
+        SignalSecondaryAnimation(id);
         VmBindingBlockView *block = self->bindings;
         if (block)
         {
@@ -49,18 +50,21 @@ int __stdcall UpdateSecondarySpecialMode3(StageAuxiliaryView *self)
 
     StageMeshView *mesh = reinterpret_cast<StageMeshView *>(self->bindings);
     RenderVertex *vertex = mesh->vertices;
-    for (int column = 0; column < mesh->columns - 1; ++column, ++vertex)
+    for (; column < reinterpret_cast<StageMeshView *>(self->bindings)->columns - 1; ++column, ++vertex)
     {
-        const int count = mesh->columns;
+        float offset = NextMeshUnit();
+        mesh = reinterpret_cast<StageMeshView *>(self->bindings);
+        int count = mesh->columns;
         const CameraVector *source = mesh->positions;
-        // Target updates x alone, including the two independent RNG draws.
-        vertex[count].x = static_cast<float>(
-            source[count + column].x + NextMeshOffset());
+        offset = static_cast<float>(static_cast<const volatile float &>(offset) * 8.0);
+        vertex[count].x = static_cast<float>(source[count + column].x + static_cast<const volatile float &>(offset));
 
-        const int otherCount = mesh->columns;
+        offset = NextMeshUnit();
+        mesh = reinterpret_cast<StageMeshView *>(self->bindings);
+        count = mesh->columns;
         source = mesh->positions;
-        vertex[2 * otherCount].x = static_cast<float>(
-            source[2 * otherCount + column].x + NextMeshOffset());
+        offset = static_cast<float>(static_cast<const volatile float &>(offset) * 8.0);
+        vertex[2 * count].x = static_cast<float>(source[2 * count + column].x + static_cast<const volatile float &>(offset));
     }
     UpdateStageAuxiliaryMode3Effect(self);
     return 0;

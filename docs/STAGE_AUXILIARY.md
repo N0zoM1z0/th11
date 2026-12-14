@@ -533,3 +533,17 @@ Named ID values and file snapshots do not improve the retained source.
 Only this frontier's context changed.
 Evidence: `.analysis/gpt-web-20261214q/mode5-real-factory-diag.log`
 and `mode5-selected-strict.json`.
+
+### Mode 3 live mesh reads and rounded jitter (2026-12-14)
+
+The mode 3 owner now links the actual auxiliary dispatcher, VM lookup,
+signal, binding release and RNG bodies. The native EBX receiver is
+retained. Each random draw precedes a fresh read of the mesh's columns
+and source array; both the centered sample and the scaled displacement
+are read at their float rounding boundaries. These changes retain the
+356-byte extent and reduce the masked residual from 296 to 28 bytes. All
+seven call roles agree; the first VM lookup field remains displaced by
+two bytes. Other residuals are entry/loop register scheduling. The sole
+existing exact consumer, dispatch-stage-auxiliary-effect, passes scoped
+cold replay. Evidence: `.analysis/gpt-web-20261214ae/mode3-final.log` and
+`mode3-affected-cold.log`.
