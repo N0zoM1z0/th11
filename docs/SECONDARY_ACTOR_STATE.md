@@ -418,3 +418,11 @@ active field, the second sets the player's damage mode, and the latter two
 read the same player flag bit. The original physical global roots and all
 four linked fields are verified; nominal ownership is undetermined.
 Evidence: `.analysis/gpt-web-20261214aa/scene-flags-cold.log`.
+
+The independent actor effect-control entries at 410150, 4103A0 and 4103C0
+now have exact 17/26/17-byte owners. The size setter stores the two float
+fields, the initializer clears the whole 0x3c-byte record before setting
+both dimensions to 32, and the counter reset clears all twelve words at
++4..+0x33. The two memset calls and float constant are independently
+bound; all three pass cold replay. Nominal ownership remains unknown.
+Evidence: `.analysis/gpt-web-20261214ae/effect-controls-cold.log`.

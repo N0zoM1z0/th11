@@ -72,6 +72,7 @@ AnimationRendererDrawPriority63,0x004553A0,function
 AnimationRendererUpdatePriority08,0x00455130,function
 AnimationRendererUpdatePriority26,0x00455120,function
 BulletPolarVector::SetPolar,0x0040B9D0,function
+ClearRetainedActorEffectCounts,0x004103C0,function
 ClearSecondaryHostActorsByGroup,0x00412900,function
 ColorRetainedAnimationVertices,0x004519D0,function
 DeleteRetainedEmbeddedVm,0x00429800,function
@@ -87,6 +88,7 @@ DisableRetainedPolarMotion4104C0,0x004104C0,function
 EnableRetainedStageTint,0x00405EC0,function
 GetRetainedAnimationRotationX,0x00419680,function
 GetRetainedAnimationRotationZ,0x00419690,function
+InitializeRetainedActorEffect,0x004103A0,function
 InitializeRetainedAuxiliaryStorage,0x0040E070,function
 InitializeRetainedDirect3DInterface,0x00446AB0,function
 PlayRetainedPreparedMusic,0x00449FB0,function
@@ -145,6 +147,7 @@ ScaleRetainedStageVectorInPlace,0x004060A0,function
 SecondaryHostBulletPolarVector::SetPolar,0x004197B0,function
 SecondaryVector2SetPolar,0x00459AA0,function
 SelectSecondaryHostCamera,0x00401EA0,function
+SetRetainedActorEffectSize,0x00410150,function
 SetRetainedAnimationColorTriple,0x0044F350,function
 SetRetainedAnimationRotationX,0x004196A0,function
 SetRetainedIntScalarControl1,0x0044F370,function

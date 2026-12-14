@@ -102,6 +102,7 @@ BeginSecondaryStackFrame
 BeginSecondaryStageTransition
 BindAnimationFileScript
 BulletPolarVector::SetPolar
+ClearRetainedActorEffectCounts
 ClearSecondaryHostActorsByGroup
 ColorRetainedAnimationVertices
 DeleteRetainedEmbeddedVm
@@ -117,6 +118,7 @@ DisableRetainedPolarMotion4104C0
 EnableRetainedStageTint
 GetRetainedAnimationRotationX
 GetRetainedAnimationRotationZ
+InitializeRetainedActorEffect
 InitializeRetainedAuxiliaryStorage
 InitializeRetainedDirect3DInterface
 PlayRetainedPreparedMusic
@@ -139,6 +141,7 @@ ScaleRetainedStageVectorInPlace
 SecondaryHostBulletPolarVector::SetPolar
 SecondaryVector2SetPolar
 SelectSecondaryHostCamera
+SetRetainedActorEffectSize
 SetRetainedAnimationColorTriple
 SetRetainedAnimationRotationX
 SetRetainedIntScalarControl1

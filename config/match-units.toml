@@ -31846,3 +31846,50 @@ size = 20
 linkages = [
   { offset = 9, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
 ]
+
+[units.set-retained-actor-effect-size]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorEffectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-effect-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedActorEffectControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorEffectControlsProbe@16"
+functions = ["SetRetainedActorEffectSize"]
+symbol = "?SetRetainedActorEffectSize@@YGXPAUSecondaryActorEffectView@@MM@Z"
+target_address = 0x00410150
+size = 17
+linkages = []
+
+[units.initialize-retained-actor-effect]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorEffectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-effect-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedActorEffectControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorEffectControlsProbe@16"
+functions = ["InitializeRetainedActorEffect"]
+symbol = "?InitializeRetainedActorEffect@@YGXPAUSecondaryActorEffectView@@@Z"
+target_address = 0x004103A0
+size = 26
+linkages = [
+  { offset = 6, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 12, type = "DIR32", symbol = "__real@42000000", target = 0x00497EF0 },
+]
+
+[units.clear-retained-actor-effect-counts]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorEffectControls.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-effect-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedActorEffectControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorEffectControlsProbe@16"
+functions = ["ClearRetainedActorEffectCounts"]
+symbol = "?ClearRetainedActorEffectCounts@@YGXPAUSecondaryActorEffectView@@@Z"
+target_address = 0x004103C0
+size = 17
+linkages = [
+  { offset = 9, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
