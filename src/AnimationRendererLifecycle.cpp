@@ -43,10 +43,13 @@ struct RendererChainElement : ChainElement
     __forceinline RendererChainElement()
     {
         flags &= ~1u;
-        callback = unknown0c = auxiliaryCallback = 0;
+        callback = 0;
+        unknown0c = 0;
+        auxiliaryCallback = 0;
         priority = 0;
         link.element = this;
-        link.next = link.previous = 0;
+        link.next = 0;
+        link.previous = 0;
     }
 };
 __forceinline ChainElement *MakeRendererChain(ChainCallback callback, AnimationRenderer *self)
@@ -70,22 +73,36 @@ AnimationRenderer::AnimationRenderer()
     memset(this, 0, sizeof(*this));
     g_AnimationScratchQuad[0].w = g_AnimationScratchQuad[1].w =
         g_AnimationScratchQuad[2].w = g_AnimationScratchQuad[3].w = 1.0f;
-    g_AnimationScratchQuad[0].u = g_AnimationScratchQuad[0].v =
-        g_AnimationScratchQuad[1].v = g_AnimationScratchQuad[2].u = 0.0f;
-    g_AnimationScratchQuad[1].u = g_AnimationScratchQuad[2].v =
-        g_AnimationScratchQuad[3].u = g_AnimationScratchQuad[3].v = 1.0f;
+    g_AnimationScratchQuad[0].u = 0.0f;
+    g_AnimationScratchQuad[0].v = 0.0f;
+    g_AnimationScratchQuad[1].v = 0.0f;
+    g_AnimationScratchQuad[2].u = 0.0f;
+    g_AnimationScratchQuad[1].u = 1.0f;
+    g_AnimationScratchQuad[2].v = 1.0f;
+    g_AnimationScratchQuad[3].u = 1.0f;
+    g_AnimationScratchQuad[3].v = 1.0f;
     g_AnimationQuad[0].rhw = g_AnimationQuad[1].rhw =
         g_AnimationQuad[2].rhw = g_AnimationQuad[3].rhw = 1.0f;
-    g_AnimationQuad[0].u = g_AnimationQuad[0].v =
-        g_AnimationQuad[1].v = g_AnimationQuad[2].u = 0.0f;
-    g_AnimationQuad[1].u = g_AnimationQuad[2].v =
-        g_AnimationQuad[3].u = g_AnimationQuad[3].v = 1.0f;
+    g_AnimationQuad[0].u = 0.0f;
+    g_AnimationQuad[0].v = 0.0f;
+    g_AnimationQuad[1].v = 0.0f;
+    g_AnimationQuad[2].u = 0.0f;
+    g_AnimationQuad[1].u = 1.0f;
+    g_AnimationQuad[2].v = 1.0f;
+    g_AnimationQuad[3].u = 1.0f;
+    g_AnimationQuad[3].v = 1.0f;
     worldBuffer = 0;
     texture = 0;
-    blend = cachedC1 = geometry = cachedC3 = 0;
+    blend = 0;
+    cachedC1 = 0;
     textureFactor = 1;
+    geometry = 0;
     cachedC4 = 0xff;
-    prefix[0].marker = prefix[1].marker = prefix[2].marker = prefix[3].marker = -1;
+    cachedC3 = 0;
+    prefix[0].marker = -1;
+    prefix[1].marker = -1;
+    prefix[2].marker = -1;
+    prefix[3].marker = -1;
     for (int i = 0; i < 0x1000; ++i)
         ResetAnimationVm(reinterpret_cast<AnimationVmView *>(&vms[i]));
     AddToUpdateChain(MakeRendererChain(AnimationRendererUpdatePriority26, this), 26);

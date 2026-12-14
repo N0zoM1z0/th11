@@ -1790,13 +1790,6 @@ candidate_size = 540
 target_sha256 = "04a0fe2dc04f30e4d655445c6aaf2fb73ae5273dc52ce19c2202838d3d3a954f"
 residual = ["F9", "FE-100", "105-106", "10B-10E"]
 
-[frontier.animation-renderer-constructor-backlog]
-function = "AnimationRendererConstructor"
-unit = "animation-renderer-constructor-backlog"
-candidate_size = 2601
-target_sha256 = "82f68cbb177ac91ec2e0cb7fbb5d3ab6c7b2926b1e96f527469c59b7b0a4728d"
-residual = ["139", "13F", "143-145", "149-157", "159-15F", "161-16A", "194", "19A", "1A2", "1A5", "1E2", "1E8", "1F0", "1F3", "22D", "233", "23B", "23E", "278", "27E", "286", "289", "2C3", "2C9", "2D1", "2D4", "30E", "314", "31C", "31F", "359", "35F", "367", "36A", "3A4", "3AA", "3B2", "3B5", "3EF", "3F5", "3FD", "400", "43A", "440", "448", "44B", "485", "48B", "493", "496", "4D0", "4D6", "4DE", "4E1", "51B", "521", "529", "52C", "566", "56C", "574", "577", "5B1", "5B7", "5BF", "5C2", "5FC", "602", "60A", "60D", "647", "64D", "655", "658", "692", "698", "6A0", "6A3", "6DD", "6E3", "6EB", "6EE", "728", "72E", "736", "739", "772", "778", "780", "783", "7BD", "7C3", "7CB", "7CE", "808", "80E", "816", "819", "853", "859", "861", "864", "89E", "8A4", "8AC", "8AF", "8E9", "8EF", "8F7", "8FA", "934", "93A", "942", "945", "97F", "985", "98D", "990", "9CA", "9D0", "9D8", "9DB"]
-
 [frontier.construct-replay-leaderboard-runtime-backlog]
 function = "ConstructReplayLeaderboardRuntime"
 unit = "construct-replay-leaderboard-runtime-backlog"

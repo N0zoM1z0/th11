@@ -15,7 +15,7 @@ private database or replacing maintained inventory rows.
 
 | Function | Address | Full bytes | Current state |
 | --- | --- | ---: | --- |
-| AnimationRendererConstructor | 4526F0 | 2,601 | Source; candidate2,601 /153 diagnostic differences; EH open |
+| AnimationRendererConstructor | 4526F0 | 2,601 | Exact; 123 fields including owner-qualified EH-static address |
 | AnimationRendererDestructor | 453130 | 225 | Source; candidate202 /73; EH open |
 | InitializeAnimationWorldBuffer | 453220 | 487 | Exact;25 independently reviewed fields |
 | DestroyRendererAnimationVm | 4558E0 | 273 | Exact;4 fields |
@@ -93,9 +93,8 @@ Ghidra's sparse body has2,598. Destructor225 includes six alignment bytes;
 its sparse body has219. Full spans retain both gaps. Native EH handlers are
 48A7D7 and48A507. The current destructor instead calls the default member's
 out-of-line destructor and has different unwind state transitions; its202-byte
-candidate cannot enter the ordinary complete225-byte acceptance lane. Equal
-constructor length also grants no exact credit, and specialized EH acceptance
-remains open.
+candidate cannot enter the ordinary complete225-byte acceptance lane. The constructor now uses the owner-qualified EH-static address lane; the
+separate EH handler body is not claimed exact.
 
 ## VM reclamation and world buffer
 
@@ -268,3 +267,19 @@ with no relocations; all four focused strict cold replays pass. Their
 original classes and authorship remain indeterminate. The canonical
 units are `renderer-identity-4526c0`, `renderer-identity-4526d0`,
 `renderer-identity-4526e0` and `renderer-identity-453120`.
+
+## 2026-12-14: complete renderer constructor
+
+Independent source assignments restore the native cache and prefix initialization
+order and the three zero callback fields and two linked-list fields of each
+chain element. These remove all 153 masked byte differences. The masked
+comparison alone still hid incorrect UV destination ordering: each quad now
+writes its zero and one UV members in the actual native order. Both quad roots
+and all 24 field addends agree, as do the 29 registered callback addresses.
+The full cold 2,601-byte constructor passes the strict linked Oracle with
+123 fields, including the owner-qualified compiler EH-handler address at
+0x48A7D7. The same cold context passes both existing exact owners. Wider
+linked consumers of this source have not yet been revalidated in this
+checkpoint. No claim is made for separate EH-handler code or native product
+closure. Evidence: `.analysis/gpt-web-20261214s/renderer-strict.json`,
+`renderer-cold.log`, and `renderer-quad-order.log`.

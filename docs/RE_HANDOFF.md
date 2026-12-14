@@ -55,6 +55,12 @@ comparison across all 40 fields and every byte; see [runtime application](RUNTIM
 The D3D tick worker startup and callback at `0x4430F0`/`0x443200` are also
 exact (70 and 18 bytes); see [thread lifetime](THREADINF_LIFECYCLE.md).
 
+The 2,601-byte animation renderer constructor at `0x4526F0` is now exact
+across all 123 fields, including the real EH-static address and both UV
+arrays. Its two existing same-context owners pass cold replay. Wider source
+consumers remain to be revalidated. See [renderer lifecycle](ANIMATION_RENDERER_LIFECYCLE.md)
+and `.analysis/gpt-web-20261214s/`.
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`
