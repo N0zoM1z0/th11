@@ -241,3 +241,16 @@ Explicit head pointers, references and the owner-view variant produce
 the same schedule. Original nominal ownership remains open.
 Evidence: `.analysis/gpt-web-20261214k/chain-shutdown-selected-diag.log`
 and `chain-shutdown-selected-strict.json`.
+
+### Retained element release and registration (2026-12-14)
+
+The independent 457100 entry clears the three callback fields, releases
+the element storage and returns its former address. The four entries
+457120/40/60/80 allocate an owned element, set or clear bit 2, publish
+the supplied context, and register it with the update/draw chain.
+They call the actual CreateOwnedChainElement and AddToUpdate/DrawChain
+bodies. Their native register inputs and stacked context arise from
+ordinary source declarations. All five complete contributions (23
+and four 31-byte owners) match the nine reviewed call fields.
+Original nominal ownership remains open.
+Evidence: `.analysis/gpt-web-20261214p/chain-cold.log`.

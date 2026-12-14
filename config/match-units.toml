@@ -28405,3 +28405,87 @@ symbol = "?BlendToSurface@SurfaceCompositeView@@QAE_NPAUIDirect3DSurface9@@HHHH@
 target_address = 0x004441C0
 size = 657
 linkages = []
+
+[units.release-retained-chain-element]
+artifact_kind = "linked-pe"
+source = "src/RetainedChainElementOperations.cpp"
+inputs = []
+support_sources = ["src/ChainElementCreation.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/retained-chain-element-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedChainElementOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedChainElementOperationsProbe@20"
+functions = ["ReleaseRetainedChainElement"]
+symbol = "?ReleaseRetainedChainElement@@YGPAUChainElement@@PAU1@@Z"
+target_address = 0x00457100
+size = 23
+linkages = [
+  { offset = 13, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.create-retained-paused-update-element]
+artifact_kind = "linked-pe"
+source = "src/RetainedChainElementOperations.cpp"
+inputs = []
+support_sources = ["src/ChainElementCreation.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/retained-chain-element-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedChainElementOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedChainElementOperationsProbe@20"
+functions = ["CreateRetainedPausedUpdateElement"]
+symbol = "?CreateRetainedPausedUpdateElement@@YGPAUChainElement@@P6IHPAX@Z0H@Z"
+target_address = 0x00457120
+size = 31
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?CreateOwnedChainElement@@YGPAUChainElement@@P6IHPAX@Z@Z", target = 0x00456FD0 },
+  { offset = 21, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00456B70 },
+]
+
+[units.create-retained-paused-draw-element]
+artifact_kind = "linked-pe"
+source = "src/RetainedChainElementOperations.cpp"
+inputs = []
+support_sources = ["src/ChainElementCreation.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/retained-chain-element-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedChainElementOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedChainElementOperationsProbe@20"
+functions = ["CreateRetainedPausedDrawElement"]
+symbol = "?CreateRetainedPausedDrawElement@@YGPAUChainElement@@P6IHPAX@Z0H@Z"
+target_address = 0x00457140
+size = 31
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?CreateOwnedChainElement@@YGPAUChainElement@@P6IHPAX@Z@Z", target = 0x00456FD0 },
+  { offset = 21, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+]
+
+[units.create-retained-active-update-element]
+artifact_kind = "linked-pe"
+source = "src/RetainedChainElementOperations.cpp"
+inputs = []
+support_sources = ["src/ChainElementCreation.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/retained-chain-element-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedChainElementOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedChainElementOperationsProbe@20"
+functions = ["CreateRetainedActiveUpdateElement"]
+symbol = "?CreateRetainedActiveUpdateElement@@YGPAUChainElement@@P6IHPAX@Z0H@Z"
+target_address = 0x00457160
+size = 31
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?CreateOwnedChainElement@@YGPAUChainElement@@P6IHPAX@Z@Z", target = 0x00456FD0 },
+  { offset = 21, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00456B70 },
+]
+
+[units.create-retained-active-draw-element]
+artifact_kind = "linked-pe"
+source = "src/RetainedChainElementOperations.cpp"
+inputs = []
+support_sources = ["src/ChainElementCreation.cpp", "src/ChainRegistration.cpp", "probes/chain-registration-context.cpp", "probes/retained-chain-element-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedChainElementOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedChainElementOperationsProbe@20"
+functions = ["CreateRetainedActiveDrawElement"]
+symbol = "?CreateRetainedActiveDrawElement@@YGPAUChainElement@@P6IHPAX@Z0H@Z"
+target_address = 0x00457180
+size = 31
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?CreateOwnedChainElement@@YGPAUChainElement@@P6IHPAX@Z@Z", target = 0x00456FD0 },
+  { offset = 21, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+]
