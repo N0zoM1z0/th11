@@ -1,6 +1,19 @@
 #include "SecondaryGameplay.hpp"
+#include "ReplayInputRepeat.hpp"
+#include "Bullet.hpp"
+#include "Item.hpp"
+#include "StageAuxiliary.hpp"
+#include "ReplayFileBrowserLifetime.hpp"
+#include "SecondaryHostMiscLeaves.hpp"
 #include <stdlib.h>
 #include <string.h>
+
+void __stdcall ReleaseSecondaryDebugFilenames(SecondaryEclDebugView *self);
+void __cdecl ResetSecondaryPlayerControllerState();
+void __stdcall PrepareSecondaryMasterDestruction(SecondaryMasterView *self);
+void InitializeSecondaryDebugHudAnimations();
+void DestroySecondaryDebugHudSingleton();
+void __cdecl DeleteSecondaryPlayerController();
 
 namespace
 {
@@ -19,11 +32,10 @@ __forceinline void ResetSelection(SecondaryDebugSelectionView *self, int count)
 {
     self->count = count;
     self->wrapEnabled = 1;
-    // Preserve the observed zero/negative-count reset rule.
-    if (self->count == 0) self->current = 0;
-    else if (self->count < 1)
-        self->current = SecondaryHostInstructions::AddInteger(self->count, -1);
-    else self->current = 0;
+    const int currentCount = static_cast<const volatile int &>(self->count);
+    if (currentCount == 0) { self->current = 0; return; }
+    if (currentCount > 0) { self->current = 0; return; }
+    self->current = SecondaryHostInstructions::AddInteger(currentCount, -1);
 }
 }
 
@@ -33,7 +45,7 @@ int __fastcall UpdateSecondaryEclDebug(SecondaryEclDebugView *self)
     {
     case 0:
     {
-        ResetSecondaryDebugSession();
+        ReleaseSecondaryDebugFilenames(self);
         WIN32_FIND_DATAA data;
         int count = 0;
         HANDLE find = FindFirstFileA("../../data/*.ecl", &data);
@@ -85,12 +97,12 @@ int __fastcall UpdateSecondaryEclDebug(SecondaryEclDebugView *self)
                 MoveSecondaryDebugSelection(selection, -1);
             if (g_InputState.pressed & 0x80001)
             {
-                DeleteSecondaryDebugHud();
-                DeleteSecondaryDebugPlayer();
-                DeleteSecondaryDebugProjectiles();
-                DeleteSecondaryDebugEnemy();
-                DeleteSecondaryDebugItems();
-                DeleteSecondaryDebugChainsEC0();
+                DestroySecondaryDebugHudSingleton();
+                DeleteSecondaryPlayerController();
+                DeleteBulletManager();
+                DestroyStageAuxiliary();
+                DeleteItemManager();
+                DeleteReplayFileBrowser();
                 DeleteSecondaryMaster();
                 self->flags &= ~2u;
                 StartSecondaryDebugThread(&self->worker, LoadSecondaryDebugScript, self);
@@ -109,12 +121,12 @@ int __fastcall UpdateSecondaryEclDebug(SecondaryEclDebugView *self)
                 if (g_InputState.released & 0x80001)
                 {
                     PauseSecondaryGameplayPlayer();
-                    ResetSecondaryGameplayPlayer();
+                    ResetSecondaryPlayerControllerState();
                     PauseSecondaryGameplayObject(g_SceneClearPool);
-                    ResetSecondaryGameplayProjectiles();
-                    PauseSecondaryGameplayActors();
-                    ResetSecondaryGameplayActors(g_SecondaryMaster);
-                    InitializeSecondaryGameplayHud();
+                    ResetBulletManager();
+                    PauseSecondaryMasterChains();
+                    PrepareSecondaryMasterDestruction(g_SecondaryMaster);
+                    InitializeSecondaryDebugHudAnimations();
                     PauseSecondaryGameplayObject(g_SecondaryAttractionItems);
                     ResetSecondaryGameplayItems();
                     SecondaryHostSpawnArguments arguments;
@@ -142,17 +154,17 @@ int __fastcall UpdateSecondaryEclDebug(SecondaryEclDebugView *self)
         unsigned int previous = backup.current;
         backup.current = g_InputState.current;
         backup.previous = previous;
-        UpdateSecondaryDebugInput(&g_InputState);
+        UpdateReplayInputRepeatState(reinterpret_cast<ReplayInputRepeatView *>(&g_InputState));
         backup.pressed = g_InputState.pressed;
         if (g_InputState.pressed & 0x100)
         {
             ResumeChains(g_SecondaryActorReferences);
-            ResetSecondaryGameplayPlayer();
+            ResetSecondaryPlayerControllerState();
             ResumeChains(g_SceneClearPool);
-            ResetSecondaryGameplayProjectiles();
+            ResetBulletManager();
             SecondaryMasterView *master = g_SecondaryMaster;
             ResumeChains(master);
-            ResetSecondaryGameplayActors(master);
+            PrepareSecondaryMasterDestruction(master);
             SecondaryAttractionManagerView *items = g_SecondaryAttractionItems;
             ResumeChains(items);
             memset(reinterpret_cast<unsigned char *>(items) + 0x14, 0, 0x265e50);

@@ -8,7 +8,7 @@ LTCG ownership, native product closure and runtime behavior remain separate.
 | Owner | Target extent | Current complete candidate | Status |
 | --- | --- | --- | --- |
 | UpdateSecondaryGameplay | 420390/1149 | 1149;115 fields; zero differences | Exact |
-| UpdateSecondaryEclDebug | 40D600/1212 | 1153;785 differing replayed bytes | Source, non-exact |
+| UpdateSecondaryEclDebug | 40D600/1212 | 1206;181 masked residual bytes | Source, non-exact |
 | SecondaryGameplayUpdateCallback | 420840/7 | Normal callback has7-byte shape | Source; no leaf acceptance unit |
 | LoadSecondaryDebugScript entry | 40D4F0/10 | Prototype only | Reviewed boundary; source still open |
 
@@ -338,3 +338,21 @@ for game-state counters are retained, not asserted to be distinct original
 objects. Evidence: `.analysis/gpt-web-20261214ac/gameplay-strict.json`,
 `gameplay-final-cold.log`, `gameplay-gauge-regression-cold.log` and
 `gameplay-fields.txt`.
+
+### ECL debug real call graph and count initialization (2026-12-14)
+
+UpdateSecondaryEclDebug now invokes the maintained input repeater, filename
+cleanup, player and bullet resets, master precleanup, HUD setup, resource
+deletion and thread entry instead of provisional aliases. In particular the
+filename cleanup receives the debug owner, and the input repeater receives
+the backup layout within the input object. The real gameplay caller/callee
+context retains all 41 native calls. A single read of each stored selection
+count and distinct zero, positive and negative initialization paths recover
+the native EBX file count and EDI handle/index. The cold candidate is
+1206/1212 bytes with 181 masked residuals (prior frontier 1153/1212 and 524).
+All calls through the second FindClose are at the original offsets; selection
+branch/store scheduling and six bytes of extent remain unresolved. There
+are 26 newly differing offsets in the rebaselined frontier. The 24 existing
+exact consumers across 20 shared contexts are pending scoped replay. No
+exact credit is claimed. Evidence: `.analysis/gpt-web-20261214ad/ecl-final.log`
+and `ecl-calls.txt`.

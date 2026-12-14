@@ -109,6 +109,11 @@ fields) in the real gameplay caller context. The ordered float comparisons
 restore the native x87 load direction. The runtime mode setter passes too;
 27 wider shared consumers remain pending. See [gameplay](SECONDARY_GAMEPLAY.md).
 
+The ECL debug update at 40D600 now invokes the maintained real callees
+and reloads stored selection counts. Its cold candidate is 1206/1212 bytes
+with 181 masked differences (previously 524), all 41 calls paired. Shared
+exact consumers remain pending. See [gameplay](SECONDARY_GAMEPLAY.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`
