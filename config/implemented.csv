@@ -103,9 +103,11 @@ ClearSecondaryHostActorsByGroup
 DestroySecondaryHostMesh
 RecomposeSecondaryHostMotion
 ResetSecondaryHostVector
+RetainedTimerChanged42F3D0
 SecondaryHostBulletPolarVector::SetPolar
 SecondaryVector2SetPolar
 SelectSecondaryHostCamera
+SetRetainedVectorComponents4231B0
 SetSecondaryHostSlot
 SwitchAnimationVmScript
 BindAnimationScript

@@ -419,3 +419,15 @@ parameter itself as the loop counter shifts the saved-register entry.
 All four complete contributions match without address fields.
 Original nominal source ownership remains open.
 Evidence: `.analysis/gpt-web-20261214q/helpers-cold.log`.
+
+### Independent retained vector and timer copies (2026-12-14)
+
+The fully reviewed entries at `0x4231B0` and `0x42F3D0` are byte-identical to
+`SetSecondaryVectorComponents` at `0x419880` and `SecondaryPatternTimerChanged`
+at `0x4355E0`, respectively. The first stores two float stack arguments in the
+EAX-receiver vector using x87 and returns with RET8; the second compares the
+current and previous frame words and returns an integer predicate. Both have
+ordinary maintained C++ in `RetainedVectorTimerCopies.cpp`, independent dynamic
+arguments in the focused probe, complete cold PDB extents (16 and 13 bytes),
+no address fields, and zero differences. Original nominal ownership remains
+indeterminate. Evidence: `.analysis/gpt-web-20261214s/vector-timer-final-cold.log`.

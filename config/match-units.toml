@@ -30703,3 +30703,31 @@ symbol = "??1TitleMenuView@@QAE@XZ"
 target_address = 0x004396C0
 size = 561
 linkages = []
+
+[units.retained-vector-components-4231b0]
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorTimerCopies.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-timer-copies-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorTimerCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorTimerCopiesProbe@16"
+functions = ["SetRetainedVectorComponents4231B0"]
+symbol = "?SetRetainedVectorComponents4231B0@@YGXPAUSecondaryVector2@@MM@Z"
+target_address = 0x004231B0
+size = 16
+linkages = []
+
+[units.retained-timer-changed-42f3d0]
+artifact_kind = "linked-pe"
+source = "src/RetainedVectorTimerCopies.cpp"
+inputs = []
+support_sources = ["probes/retained-vector-timer-copies-context.cpp"]
+output_dir = "build/match-linked/RetainedVectorTimerCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVectorTimerCopiesProbe@16"
+functions = ["RetainedTimerChanged42F3D0"]
+symbol = "?RetainedTimerChanged42F3D0@@YGHPBUStageTimerView@@@Z"
+target_address = 0x0042F3D0
+size = 13
+linkages = []
