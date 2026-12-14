@@ -103,6 +103,8 @@ BulletPolarVector::SetPolar
 ClearSecondaryHostActorsByGroup
 ColorRetainedAnimationVertices
 DeleteRetainedEmbeddedVm
+DeleteRetainedScreenEffect
+DeleteRetainedScreenEffectIfPresent
 DestroySecondaryHostMesh
 GetRetainedAnimationRotationX
 GetRetainedAnimationRotationZ

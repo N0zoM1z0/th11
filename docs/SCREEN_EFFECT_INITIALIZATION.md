@@ -180,3 +180,10 @@ wrapper are separate and receive no credit here. Evidence:
 `.analysis/screen-effect-cleanup-review-20261130.txt`, the corresponding
 `-extents-20261130.txt` files, and
 `.analysis/screen-effect-release-cold-20261130.log`.
+
+The independent deleting entries at 4489C0 and 448A30 now have exact
+19-byte owners. The first releases both registered chains and deletes the
+object, returning its saved address; the second checks null and returns
+void. Their real release/delete calls account for two reviewed fields each.
+Both pass scoped cold replay in `.analysis/gpt-web-20261214z/effect-cold.log`.
+Original nominal ownership remains indeterminate.

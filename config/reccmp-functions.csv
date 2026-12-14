@@ -73,6 +73,8 @@ BulletPolarVector::SetPolar,0x0040B9D0,function
 ClearSecondaryHostActorsByGroup,0x00412900,function
 ColorRetainedAnimationVertices,0x004519D0,function
 DeleteRetainedEmbeddedVm,0x00429800,function
+DeleteRetainedScreenEffect,0x004489C0,function
+DeleteRetainedScreenEffectIfPresent,0x00448A30,function
 DestroySecondaryHostMesh,0x004029A0,function
 GetRetainedAnimationRotationX,0x00419680,function
 GetRetainedAnimationRotationZ,0x00419690,function
