@@ -34307,3 +34307,112 @@ linkages = [
   { offset = 7, type = "DIR32", symbol = "?g_SecondaryControllerGauge@@3HA", target = 0x004A5744 },
   { offset = 14, type = "DIR32", symbol = "?g_SecondaryControllerGauge@@3HA", target = 0x004A5744 },
 ]
+
+[units.release-retained-auxiliary-owner-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeOwnerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-owner-context.cpp", "probes/retained-runtime-owner-public-context.cpp", "src/SecondaryAuxiliaryOwner.cpp", "probes/secondary-auxiliary-owner-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp", "src/RuntimeFrameTimingLifecycle.cpp", "probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-owner-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeOwnerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeOwnerProbe@16"
+functions = ["ReleaseRetainedAuxiliaryOwnerStorage"]
+symbol = "?ReleaseRetainedAuxiliaryOwnerStorage@@YGPAUSecondaryAuxiliaryOwnerView@@PAU1@@Z"
+target_address = 0x0040E2A0
+size = 19
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?DestroySecondaryAuxiliaryOwner@@YIXPAUSecondaryAuxiliaryOwnerView@@@Z", target = 0x0040E190 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.delete-retained-auxiliary-singleton]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeOwnerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-owner-context.cpp", "probes/retained-runtime-owner-public-context.cpp", "src/SecondaryAuxiliaryOwner.cpp", "probes/secondary-auxiliary-owner-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp", "src/RuntimeFrameTimingLifecycle.cpp", "probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-owner-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeOwnerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeOwnerProbe@16"
+functions = ["DeleteRetainedAuxiliarySingleton"]
+symbol = "?DeleteRetainedAuxiliarySingleton@@YAXXZ"
+target_address = 0x0040E2C0
+size = 29
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SecondaryAuxiliaryOwner@@3PAUSecondaryAuxiliaryOwnerView@@A", target = 0x004A8D74 },
+  { offset = 14, type = "REL32", symbol = "?DestroySecondaryAuxiliaryOwner@@YIXPAUSecondaryAuxiliaryOwnerView@@@Z", target = 0x0040E190 },
+  { offset = 20, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.initialize-retained-frame-timing-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeOwnerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-owner-context.cpp", "probes/retained-runtime-owner-public-context.cpp", "src/SecondaryAuxiliaryOwner.cpp", "probes/secondary-auxiliary-owner-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp", "src/RuntimeFrameTimingLifecycle.cpp", "probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-owner-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeOwnerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeOwnerProbe@16"
+functions = ["InitializeRetainedFrameTimingStorage"]
+symbol = "?InitializeRetainedFrameTimingStorage@@YGPAURetainedFrameTimingStorage@@PAU1@@Z"
+target_address = 0x00419C10
+size = 28
+linkages = [
+  { offset = 9, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 21, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004A8D80 },
+]
+
+[units.release-retained-frame-timing-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeOwnerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-owner-context.cpp", "probes/retained-runtime-owner-public-context.cpp", "src/SecondaryAuxiliaryOwner.cpp", "probes/secondary-auxiliary-owner-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp", "src/RuntimeFrameTimingLifecycle.cpp", "probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-owner-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeOwnerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeOwnerProbe@16"
+functions = ["ReleaseRetainedFrameTimingStorage"]
+symbol = "?ReleaseRetainedFrameTimingStorage@@YGPAURuntimeFrameTimingOwned@@PAU1@@Z"
+target_address = 0x00419D50
+size = 19
+linkages = [
+  { offset = 3, type = "REL32", symbol = "??1RuntimeFrameTimingOwned@@QAE@XZ", target = 0x00419C90 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.delete-retained-frame-timing-singleton]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeOwnerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-owner-context.cpp", "probes/retained-runtime-owner-public-context.cpp", "src/SecondaryAuxiliaryOwner.cpp", "probes/secondary-auxiliary-owner-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp", "src/RuntimeFrameTimingLifecycle.cpp", "probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-owner-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeOwnerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeOwnerProbe@16"
+functions = ["DeleteRetainedFrameTimingSingleton"]
+symbol = "?DeleteRetainedFrameTimingSingleton@@YAXXZ"
+target_address = 0x00419D70
+size = 29
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_PauseRecordTiming@@3PAUPauseRecordTimingView@@A", target = 0x004A8D80 },
+  { offset = 14, type = "REL32", symbol = "??1RuntimeFrameTimingOwned@@QAE@XZ", target = 0x00419C90 },
+  { offset = 20, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.read-retained-spell-clock]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeOwnerEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-owner-context.cpp", "probes/retained-runtime-owner-public-context.cpp", "src/SecondaryAuxiliaryOwner.cpp", "probes/secondary-auxiliary-owner-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp", "src/RuntimeFrameTimingLifecycle.cpp", "probes/runtime-frame-timing-lifecycle-context.cpp", "src/RuntimeFrameRate.cpp", "src/RuntimeSessionRelease.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "probes/runtime-frame-rate-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-owner-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeOwnerEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeOwnerProbe@16"
+functions = ["ReadRetainedSpellClock"]
+symbol = "?ReadRetainedSpellClock@@YAHXZ"
+target_address = 0x0041A240
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+]

@@ -488,3 +488,18 @@ private EAX controller argument. Both complete natural C++ owners in
 `RetainedRuntimeDeviceHelpers.cpp` pass cold strict replay, with five and one
 reviewed linked fields respectively. Original nominal ownership is open.
 Evidence: `.analysis/gpt-web-20261214v/device-cold.log`.
+
+### Retained auxiliary and frame-timing lifetime entries (2026-12-14)
+
+Six retained physical owners now cold-replay exactly in
+`RetainedRuntimeOwnerEntries.cpp`. The 19-byte auxiliary and frame-timing
+storage release entries at 40E2A0 and 419D50 invoke the maintained real
+cleanup functions, free the saved allocation and return its old address.
+The adjacent 29-byte singleton deletion entries at 40E2C0 and 419D70
+preserve their native null guards and the real destructor's global clear.
+The frame-timing initializer at 419C10 clears the complete 0x8C-byte
+allocation, raises bit 1 and publishes the singleton; the separate 41A240
+entry returns the observed spell clock word used by HUD drawing. All six
+complete contributions and 13 linked fields pass scoped cold replay in
+the real lifetime context. Original nominal ownership is indeterminate.
+Evidence: `.analysis/gpt-web-20261214-next11/owner-leaves-cold.log`.
