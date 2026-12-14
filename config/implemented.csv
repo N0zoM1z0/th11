@@ -6,6 +6,7 @@ AcquireSecondaryProjectileTarget
 ActivateSecondaryPlayerSpecial
 AddAngles
 AddAssignSecondaryIntegerPair
+AddRetainedStageVectorInPlace
 AddSecondaryActorScore
 AddSecondaryCollisionValue
 AddSecondaryIntegerPair
@@ -125,6 +126,8 @@ ReleaseRetainedWorldBuffer
 ResetSecondaryHostVector
 RetainedEnemyIsActive
 RetainedTimerChanged42F3D0
+ScaleRetainedStageVector
+ScaleRetainedStageVectorInPlace
 SecondaryHostBulletPolarVector::SetPolar
 SecondaryVector2SetPolar
 SelectSecondaryHostCamera
@@ -137,12 +140,14 @@ SetRetainedIntScalarInitial
 SetRetainedIntScalarMode
 SetRetainedIntScalarTarget
 SetRetainedPlayerDamageMode
+SetRetainedStageVector
 SetRetainedVectorComponents4231B0
 SetRetainedVmRotationZ
 SetRetainedVmScale
 SetRetainedVmScaleX
 SetRetainedVmScaleY
 SetSecondaryHostSlot
+SubtractRetainedStageVector
 SumRetainedRecordFirstBytes
 SwitchAnimationVmScript
 BindAnimationScript

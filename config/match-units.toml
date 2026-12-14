@@ -31441,3 +31441,73 @@ size = 30
 linkages = [
   { offset = 12, type = "REL32", symbol = "_free", target = 0x0045FC3B },
 ]
+
+[units.set-retained-stage-vector]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageVectorMath.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-vector-math-context.cpp"]
+output_dir = "build/match-linked/RetainedStageVectorMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageVectorMathProbe@28"
+functions = ["SetRetainedStageVector"]
+symbol = "?SetRetainedStageVector@@YGXPAUCameraVector@@MMM@Z"
+target_address = 0x00406010
+size = 23
+linkages = []
+
+[units.subtract-retained-stage-vector]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageVectorMath.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-vector-math-context.cpp"]
+output_dir = "build/match-linked/RetainedStageVectorMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageVectorMathProbe@28"
+functions = ["SubtractRetainedStageVector"]
+symbol = "?SubtractRetainedStageVector@@YGXPBUCameraVector@@0PAU1@@Z"
+target_address = 0x00405F40
+size = 25
+linkages = []
+
+[units.add-retained-stage-vector-in-place]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageVectorMath.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-vector-math-context.cpp"]
+output_dir = "build/match-linked/RetainedStageVectorMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageVectorMathProbe@28"
+functions = ["AddRetainedStageVectorInPlace"]
+symbol = "?AddRetainedStageVectorInPlace@@YGXPAUCameraVector@@PBU1@@Z"
+target_address = 0x00406080
+size = 25
+linkages = []
+
+[units.scale-retained-stage-vector]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageVectorMath.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-vector-math-context.cpp"]
+output_dir = "build/match-linked/RetainedStageVectorMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageVectorMathProbe@28"
+functions = ["ScaleRetainedStageVector"]
+symbol = "?ScaleRetainedStageVector@@YGXPBUCameraVector@@PAU1@M@Z"
+target_address = 0x00405A90
+size = 31
+linkages = []
+
+[units.scale-retained-stage-vector-in-place]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageVectorMath.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-vector-math-context.cpp"]
+output_dir = "build/match-linked/RetainedStageVectorMath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageVectorMathProbe@28"
+functions = ["ScaleRetainedStageVectorInPlace"]
+symbol = "?ScaleRetainedStageVectorInPlace@@YGXPAUCameraVector@@M@Z"
+target_address = 0x004060A0
+size = 31
+linkages = []

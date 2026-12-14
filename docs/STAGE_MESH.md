@@ -205,3 +205,14 @@ owner pass scoped cold replay. The other 179 exact consumers in 80 linked
 contexts have not been revalidated. No new exact credit is claimed for the
 constructor. Evidence: `.analysis/gpt-web-20261214v/mesh-ctor-strict.json`,
 `mesh-ctor-final.log` and `mesh-ctor-affected-cold.log`.
+
+### Retained vector operations (2026-12-14)
+
+Five independent three-component float helpers now match their complete
+native owners at 406010, 405F40, 406080, 405A90 and 4060A0 (23, 25, 25,
+31 and 31 bytes). The natural argument order recovers the EDX/ECX/EAX
+subtraction interface and ECX source/EAX output scaling interface. The
+in-place addition observes the source before the destination; the in-place
+scale retains the scalar in x87. No linked fields occur. The original
+nominal class and TU remain unknown. All five pass the scoped cold proof
+in `.analysis/gpt-web-20261214ab/vector-cold.log`.
