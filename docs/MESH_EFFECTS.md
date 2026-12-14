@@ -146,3 +146,12 @@ in the MeshEffects context cold-replay successfully; the additional wide
 positioned-ID consumer build was terminated and remains pending. Evidence:
 `.analysis/gpt-web-20261214w/column-selected-final.log` and
 `column-final-cold.log`.
+
+The loop now advances the vertex pointer before incrementing the column
+index, matching the last two native latch instructions at +2F4/+2F7.
+The 998-byte candidate retains 82 masked residuals (down from 86), and
+both same-context exact owners pass cold replay. Other tested local and
+positioned-ID lifetime variants were unchanged or regressed; retain the
+current 24-byte frame. The shifted final-row constant and wide positioned-ID
+consumer remain open. Evidence: `.analysis/gpt-web-20261214x/column-selected.log`
+and `column-cold.log`.

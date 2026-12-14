@@ -184,7 +184,7 @@ int __stdcall InitializeColumnMeshEffect(MeshEffectControllerView *self)
 
     RenderVertex *vertex = self->mesh->vertices;
     CameraVector *position = self->mesh->positions;
-    for (int column = 0; column < self->mesh->columns; ++column, ++vertex)
+    for (int column = 0; column < self->mesh->columns; ++vertex, ++column)
     {
         unsigned int sample = RandomNext32(&g_TextRandomState);
         AddMeshEffectSample<4>(position->x, sample);
