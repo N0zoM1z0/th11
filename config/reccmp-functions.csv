@@ -131,6 +131,10 @@ BeginSecondaryStackFrame,0x0045DCE0,function
 BeginSecondaryStageTransition,0x00405130,function
 BindAnimationFileScript,0x0044ADA0,function
 RetainedEnemyIsActive,0x00406840,function
+RetainedStageTimerComparisonView::After,0x00407090,function
+RetainedStageTimerComparisonView::At,0x00407A20,function
+RetainedStageTimerComparisonView::AtOrAfter,0x00405AB0,function
+RetainedStageTimerComparisonView::Before,0x00407600,function
 RetainedTimerChanged42F3D0,0x0042F3D0,function
 ScaleRetainedStageVector,0x00405A90,function
 ScaleRetainedStageVectorInPlace,0x004060A0,function

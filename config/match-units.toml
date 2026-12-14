@@ -31517,3 +31517,59 @@ symbol = "?ScaleRetainedStageVectorInPlace@@YGXPAUCameraVector@@M@Z"
 target_address = 0x004060A0
 size = 31
 linkages = []
+
+[units.retained-stage-timer-at-or-after]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerComparisons.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-comparisons-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerComparisons"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerComparisonsProbe@12"
+functions = ["RetainedStageTimerComparisonView::AtOrAfter"]
+symbol = "?AtOrAfter@RetainedStageTimerComparisonView@@QBEHH@Z"
+target_address = 0x00405AB0
+size = 15
+linkages = []
+
+[units.retained-stage-timer-after]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerComparisons.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-comparisons-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerComparisons"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerComparisonsProbe@12"
+functions = ["RetainedStageTimerComparisonView::After"]
+symbol = "?After@RetainedStageTimerComparisonView@@QBEHH@Z"
+target_address = 0x00407090
+size = 15
+linkages = []
+
+[units.retained-stage-timer-before]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerComparisons.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-comparisons-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerComparisons"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerComparisonsProbe@12"
+functions = ["RetainedStageTimerComparisonView::Before"]
+symbol = "?Before@RetainedStageTimerComparisonView@@QBEHH@Z"
+target_address = 0x00407600
+size = 15
+linkages = []
+
+[units.retained-stage-timer-at]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageTimerComparisons.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-timer-comparisons-context.cpp"]
+output_dir = "build/match-linked/RetainedStageTimerComparisons"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageTimerComparisonsProbe@12"
+functions = ["RetainedStageTimerComparisonView::At"]
+symbol = "?At@RetainedStageTimerComparisonView@@QBEHH@Z"
+target_address = 0x00407A20
+size = 15
+linkages = []

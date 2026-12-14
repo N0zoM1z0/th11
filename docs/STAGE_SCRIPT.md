@@ -500,3 +500,10 @@ alternatives do not improve the current proof. Strict comparison
 continues to reject the 3-byte extent difference; remaining differences
 are frame allocation, callee-save scheduling and the two exit blocks.
 Evidence: `.analysis/gpt-web-origin7-20261213/stage-init-*-diag.log`.
+
+Four independent retained signed timer comparisons at 405AB0, 407090,
+407600 and 407A20 now have exact 15-byte owners: >=, >, < and ==. Their
+ordinary const member calls retain ECX receiver, stacked frame, EAX result
+and RET4, using the same +4 current-frame field as the existing <= entry.
+All four pass `.analysis/gpt-web-20261214ac/timer-cold.log`; original
+nominal class and TU remain unknown.

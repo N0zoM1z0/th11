@@ -125,6 +125,10 @@ ReleaseRetainedTextureStorage
 ReleaseRetainedWorldBuffer
 ResetSecondaryHostVector
 RetainedEnemyIsActive
+RetainedStageTimerComparisonView::After
+RetainedStageTimerComparisonView::At
+RetainedStageTimerComparisonView::AtOrAfter
+RetainedStageTimerComparisonView::Before
 RetainedTimerChanged42F3D0
 ScaleRetainedStageVector
 ScaleRetainedStageVectorInPlace
