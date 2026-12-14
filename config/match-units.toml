@@ -12588,7 +12588,7 @@ symbol = "?DrawWorld@ImmediateVmView@@QAEHPAURenderBatchView@@@Z"
 target_address = 0x004513A0
 size = 1036
 linkages = [
-  { offset = 0x03D, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10, addend = 0x0 },
+  { offset = 0x03D, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10, addend = 0x0 },
   { offset = 0x0A7, type = "REL32", symbol = "_D3DXMatrixRotationX@8", target = 0x0045F9EC, addend = 0x0 },
   { offset = 0x0B9, type = "REL32", symbol = "_D3DXMatrixMultiply@12", target = 0x0045F9F2, addend = 0x0 },
   { offset = 0x0D6, type = "REL32", symbol = "_D3DXMatrixRotationY@8", target = 0x0045F9F8, addend = 0x0 },

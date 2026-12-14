@@ -94,8 +94,9 @@ See [mesh effects](MESH_EFFECTS.md).
 
 The complete `DrawStage` at `0x403130` is now exact across 1,128 bytes
 and 80 fields in the real camera/renderer/screen-effect context. Overlay
-remains nonexact (882/854 bytes, 574 masked residuals); existing shared
-consumers need scoped replay. See [stage drawing](STAGE_DRAWING.md).
+remains nonexact (882/854 bytes, 574 masked residuals). Five shared exact
+consumers pass scoped cold replay after refreshing the stale DrawWorld
+flush symbol; the two 215-support-source consumers remain pending. See [stage drawing](STAGE_DRAWING.md).
 
 ## Backlog triage (2026-12-14)
 

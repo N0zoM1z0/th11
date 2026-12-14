@@ -133,6 +133,11 @@ Canonical unit `draw-stage-backlog`; evidence: `.analysis/gpt-web-20261214y/`
 
 The real-callee overlay context improves from 914 to 882 bytes (native
 854), with 574 masked residuals versus 616. The new residual positions are
-explicitly recorded, and the overlay has no exact credit. Seven existing
-exact consumers of the shared source remain to be revalidated in this
-checkpoint.
+explicitly recorded, and the overlay has no exact credit. Five existing exact consumers of the shared source pass scoped cold replay:
+ASCII overlay, color scaling, VM quad construction, HUD front draw and
+DrawWorld. The last initially rejected the stale stdcall FlushRenderBatch
+symbol at +0x3D. The actual cdecl-decorated producer at the same native
+0x44FD10 now passes the full 1,036-byte owner. The two 215-support-source
+consumers (joystick display and scene clearing) remain pending. Evidence:
+`.analysis/gpt-web-20261214y/draw-consumers-cold.log`,
+`world-draw-strict.json` and `world-draw-cold.log`.
