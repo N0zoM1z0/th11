@@ -41,10 +41,7 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
     ConfigurationAudioMenuView &page = self->page;
     TitleMenuView &owner = *reinterpret_cast<TitleMenuView *>(self);
     ReplaySelectionState &replay = MenuField<ReplaySelectionState>(self, 0x59d0);
-    unsigned int state = page.state;
-    if (state > 5) return 1;
-
-    switch (state)
+    switch (page.state)
     {
     case 0:
     {
@@ -175,7 +172,7 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
             const MenuReplayHeaderView *header = reinterpret_cast<const MenuReplayHeaderView *>(
                 owner.records[replay.selectedRecord]->buffer018);
             g_MeshEffectSelection0 = header->selection0;
-            g_MeshEffectSelection1 = header->selection1;
+            g_MeshEffectSelection1 = static_cast<const volatile int &>(header->selection1);
             int difficulty = header->difficulty;
             g_MenuEntryMode = 2;
             g_SecondaryActorDifficulty = difficulty;

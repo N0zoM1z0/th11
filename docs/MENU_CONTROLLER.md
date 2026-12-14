@@ -473,3 +473,22 @@ The sibling page-0F frontier remains at 964 bytes and three differences
 after a fresh cold compile. No existing exact unit consumes this source.
 Evidence: `.analysis/gpt-web-20261214-next7/menu-selected-cold.log`,
 `menu-fields.txt`, `menu-new-residuals.txt`, and `menu0f-affected-cold.log`.
+
+### Replay selection update: full owner and real menu context (2026-12-14)
+
+The replay selector at 43DD90 uses its ordinary six-case switch directly,
+including the compiler's out-of-range path, rather than repeating that
+range test before the switch. Preserve a separate live read of the replay
+header's partner selection while publishing the playback options. The real
+menu, animation and sound bodies now participate in the focused compilation.
+The cold owner has the complete 1372-byte extent, including all six table
+cells; the previous standalone candidate was 1304 bytes. Masked differences
+fall from 962 to 789. The 212 new and 385 cleared offsets are inventoried
+explicitly. All 75 external field identities (42 calls) and seven local
+fields have been reviewed; field offsets and order still differ, and strict
+comparison rejects this candidate. The private EAX menu receiver is still
+missing. Adding the thread implementation and loader callback did not
+improve the selected context. No existing exact unit includes this source.
+Evidence: `.analysis/gpt-web-20261214-next8/update-full-extent-cold.log`,
+`update-reviewed-fields.txt`, `update-full-candidate-fields.txt`, and
+`update-new-residuals.txt`.
