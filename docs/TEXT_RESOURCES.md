@@ -174,3 +174,19 @@ exactly. The explicit span has four return paths, CC neighbors and no
 observed entry or foreign interior references. Evidence:
 `.analysis/gpt-web-20261213i/text-alpha-review.txt` and
 `text-alpha-strict.json` in that directory.
+
+### Retained text workspace entries (2026-12-14)
+
+Eleven complete physical owners now cold-replay exactly in
+`RetainedTextSurfaceEntries.cpp`. The six accessors at 443340..443390
+read the established pixel pointer, D3D format, DC, pitch, width and
+height fields. The bitmap predicate at 4433A0 and pixel clear at 4433B0
+use the established bitmap-presence and global image-byte/pixel fields.
+The 22-byte default creator at 4435D0 tries A4R4G4B4 then A8R8G8B8 with
+the actual CreateTextSurface body. The 31-byte 444460 entry creates a
+single-level managed A1R5G5B5 texture using the native EDX width/ECX
+height convention and returns the output pointer; it adds no HRESULT
+check or fallback. The 48-byte 4445E0 entry releases the workspace and
+four fonts in native order. All eleven contributions and thirteen
+linked fields pass scoped cold replay. Original nominal ownership
+remains open. Evidence: `.analysis/gpt-web-20261214-next12/leaves-final-cold.log`.

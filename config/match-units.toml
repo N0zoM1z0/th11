@@ -34428,3 +34428,192 @@ size = 12
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
 ]
+
+[units.read-retained-text-surface-pixels]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["ReadRetainedTextSurfacePixels"]
+symbol = "?ReadRetainedTextSurfacePixels@@YGPAXPBUTextSurfaceView@@@Z"
+target_address = 0x00443340
+size = 7
+linkages = [
+]
+
+[units.read-retained-text-surface-format]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["ReadRetainedTextSurfaceFormat"]
+symbol = "?ReadRetainedTextSurfaceFormat@@YG?AW4_D3DFORMAT@@PBUTextSurfaceView@@@Z"
+target_address = 0x00443350
+size = 7
+linkages = [
+]
+
+[units.read-retained-text-surface-dc]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["ReadRetainedTextSurfaceDc"]
+symbol = "?ReadRetainedTextSurfaceDc@@YGPAUHDC__@@PBUTextSurfaceView@@@Z"
+target_address = 0x00443360
+size = 7
+linkages = [
+]
+
+[units.read-retained-text-surface-pitch]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["ReadRetainedTextSurfacePitch"]
+symbol = "?ReadRetainedTextSurfacePitch@@YGHPBUTextSurfaceView@@@Z"
+target_address = 0x00443370
+size = 7
+linkages = [
+]
+
+[units.read-retained-text-surface-width]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["ReadRetainedTextSurfaceWidth"]
+symbol = "?ReadRetainedTextSurfaceWidth@@YGHPBUTextSurfaceView@@@Z"
+target_address = 0x00443380
+size = 7
+linkages = [
+]
+
+[units.read-retained-text-surface-height]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["ReadRetainedTextSurfaceHeight"]
+symbol = "?ReadRetainedTextSurfaceHeight@@YGHPBUTextSurfaceView@@@Z"
+target_address = 0x00443390
+size = 7
+linkages = [
+]
+
+[units.retained-text-surface-has-bitmap]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["RetainedTextSurfaceHasBitmap"]
+symbol = "?RetainedTextSurfaceHasBitmap@@YIHPBUTextSurfaceView@@@Z"
+target_address = 0x004433A0
+size = 12
+linkages = [
+]
+
+[units.clear-retained-text-surface-pixels]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["ClearRetainedTextSurfacePixels"]
+symbol = "?ClearRetainedTextSurfacePixels@@YAXXZ"
+target_address = 0x004433B0
+size = 24
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 268 },
+  { offset = 7, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 288 },
+  { offset = 16, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
+
+[units.create-retained-default-text-surface]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["CreateRetainedDefaultTextSurface"]
+symbol = "?CreateRetainedDefaultTextSurface@@YA_NXZ"
+target_address = 0x004435D0
+size = 22
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?CreateTextSurface@@YG_NW4_D3DFORMAT@@@Z", target = 0x004435F0 },
+  { offset = 17, type = "REL32", symbol = "?CreateTextSurface@@YG_NW4_D3DFORMAT@@@Z", target = 0x004435F0 },
+]
+
+[units.create-retained-text-texture]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["CreateRetainedTextTexture"]
+symbol = "?CreateRetainedTextTexture@@YGPAUIDirect3DTexture9@@II@Z"
+target_address = 0x00444460
+size = 31
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 22, type = "REL32", symbol = "_D3DXCreateTexture@32", target = 0x0045F9E0 },
+]
+
+[units.release-retained-text-resources]
+artifact_kind = "linked-pe"
+source = "src/RetainedTextSurfaceEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-text-surface-context.cpp", "probes/retained-text-surface-public-context.cpp", "src/TextSurface.cpp", "src/TextResources.cpp", "probes/text-surface-context.cpp"]
+normal_support_sources = ["probes/retained-text-surface-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTextSurfaceEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTextSurfaceProbe@16"
+functions = ["ReleaseRetainedTextResources"]
+symbol = "?ReleaseRetainedTextResources@@YAXXZ"
+target_address = 0x004445E0
+size = 48
+linkages = [
+  { offset = 2, type = "REL32", symbol = "?ReleaseTextSurface@@YA_NXZ", target = 0x00443560 },
+  { offset = 7, type = "DIR32", symbol = "?g_LargeGothicFont@@3PAUHFONT__@@A", target = 0x004C2EEC },
+  { offset = 13, type = "DIR32", symbol = "__imp__DeleteObject@4", target = 0x0048B030 },
+  { offset = 22, type = "DIR32", symbol = "?g_SmallGothicFont@@3PAUHFONT__@@A", target = 0x004C0EE4 },
+  { offset = 31, type = "DIR32", symbol = "?g_LargeMinchoFont@@3PAUHFONT__@@A", target = 0x004C2EE8 },
+  { offset = 39, type = "DIR32", symbol = "?g_SmallMinchoFont@@3PAUHFONT__@@A", target = 0x004A8ED4 },
+]
