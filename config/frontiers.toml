@@ -1584,9 +1584,9 @@ residual = ["0-4", "9-1B", "1E", "20-26", "28-39", "3E-47", "4C-51", "56-6B", "6
 [frontier.stage-auxiliary-view-destroy-stage-auxiliary-view-backlog]
 function = "StageAuxiliaryView::~StageAuxiliaryView"
 unit = "stage-auxiliary-view-destroy-stage-auxiliary-view-backlog"
-candidate_size = 467
+candidate_size = 473
 target_sha256 = "2377a02b5e72e8c2c2cca7fed8ce0678cffa593b3412b1611a0ae89a1f556566"
-residual = ["25", "2F", "32", "47", "49", "51-56", "5B-5F", "64-6B", "70-74", "79-81", "86-8C", "91-92", "97-98", "9D-9F", "A4-A5", "AA-AB", "AD-B0", "B5-B6", "BB-BC", "C1-C5", "CA-CF", "D4-DA", "DF-E0", "E5-E6", "EB-ED", "F2-F3", "F9-FE", "103-104", "109-10A", "10F-116", "11B-120", "125-126", "129-12B", "130-131", "136-137", "13C-13E", "143-144", "149-14F", "154-155", "15A-15B", "160-164", "166-167", "16C-171", "176-17D", "182-18E", "191-196", "19B-1A7", "1AA-1AF", "1B4-1C3", "1C7-1DC"]
+residual = ["5D", "5F", "65-6B", "72-75", "7A-7C", "7F-82", "87-8D", "92-93", "98-99", "9E-A2", "A7-A8", "AD-B3", "B8-B9", "BE-BF", "C4-C8", "CD-D2", "D7-D8", "DA-DD", "E2-E3", "E8-E9", "EE-EF", "F1-F2", "F7-F8", "FD-FE", "100-103", "108-109", "10E-10F", "114-11B", "120-125", "12B-130", "135-136", "13B-13C", "142-145", "14A-14B", "151-156", "15B-15C", "161-162", "167-16B", "16D-16E", "173-177", "17C-183", "188-18E", "191-19C", "1A1-1A2", "1A4-1A7", "1B0-1B1", "1BD-1BE", "1C3-1DC"]
 
 [frontier.create-stage-auxiliary-backlog]
 function = "CreateStageAuxiliary"

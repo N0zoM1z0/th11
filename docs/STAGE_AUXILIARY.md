@@ -49,8 +49,8 @@ registration; null chain allocations are not preemptively guarded.
 ## Destruction
 
 When +3C is nonzero and the character/partner index condition is 5, the
-destructor first releases animation ID +40, zeros it, and calls the 420A00
-effect reset with code 10. It then unconditionally releases +40 and +44 in
+destructor first releases animation ID +40, zeros it, and calls
+`AddRuntimeGamePower(10)` at 420A00. It then unconditionally releases +40 and +44 in
 order and zeros each. The releases use the existing exact
 `ReleaseSecondaryAnimation(AnimationVmId)` implementation at 4562E0.
 
@@ -695,3 +695,22 @@ staging. The affected exact auxiliary dispatcher passes scoped cold replay.
 Evidence: `.analysis/gpt-web-20261214-next5/mode5-field-review.txt`,
 `mode5-final-cold.log`, `mode5-capture-volatile.log`, and
 `mode5-affected-cold.log` in the same directory.
+
+### Auxiliary destructor: actual power award and real callees (2026-12-14)
+
+The call at 4062B7 is the same independently exact AddRuntimeGamePower
+owner at 420A00 used by the mode-five missing-VM path. The destructor now
+uses its real declaration rather than the obsolete effect-reset alias.
+A separate frontier context links the maintained animation release, power
+award, chain removal and binding cleanup bodies without changing the
+constructor's canonical compilation family. The complete candidate grows
+from 467 to 473 bytes (native 477), and masked residuals fall from 237 to
+201. The first special release/award path now retains its native offsets
+and receiver. The new residual positions are explicitly recorded in the
+frontier; the original binding-pointer capture and cached critical-section
+exit pointer remain unresolved. Local capture trials did not improve the
+selected candidate. Strict extent comparison still rejects this owner.
+All seven directly affected exact owners pass in four cold contexts.
+Evidence: `.analysis/gpt-web-20261214-next5/lifecycle-real-cold.log`,
+`lifecycle-new-residuals.txt`, `lifecycle-local-cold.log`,
+`lifecycle-player-debug-cold.log` and `lifecycle-runtime-cleanup-cold.log`.

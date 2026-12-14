@@ -2,14 +2,10 @@
 #include "ChainRegistration.hpp"
 #include "MainRuntime.hpp"
 #include "SecondaryActorRuntime.hpp"
+#include "RuntimeGameRewards.hpp"
 #include <new>
 #include <stdlib.h>
 #include <string.h>
-
-// These two game helpers are recorded at 0x00420A00 and 0x004562E0.
-// Their ordinary declarations do not assert the private LTCG register ABI.
-void __stdcall ReleaseSecondaryAnimation(AnimationVmId id);
-void __stdcall ResetSecondaryStageEffect(int type);
 
 namespace
 {
@@ -85,7 +81,7 @@ StageAuxiliaryView::~StageAuxiliaryView()
     {
         ReleaseSecondaryAnimation(AnimationVmId(animationId040));
         animationId040 = 0;
-        ResetSecondaryStageEffect(10);
+        AddRuntimeGamePower(10);
     }
 
     ReleaseSecondaryAnimation(AnimationVmId(animationId040));
