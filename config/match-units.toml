@@ -28151,3 +28151,21 @@ linkages = [
   { offset = 30, type = "REL32", symbol = "?DrainRuntimeChain@@YGXPAUChainElement@@PAUChainManagerView@@@Z", target = 0x00456F30 },
   { offset = 39, type = "REL32", symbol = "?DrainRuntimeChain@@YGXPAUChainElement@@PAUChainManagerView@@@Z", target = 0x00456F30 },
 ]
+
+[units.reset-retained-animation-sprite]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationSpriteReset.cpp"
+inputs = []
+support_sources = ["src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "probes/retained-animation-sprite-reset-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationSpriteReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+entry = "RetainedAnimationSpriteResetProbe@12"
+functions = ["ResetRetainedAnimationSprite"]
+symbol = "?ResetRetainedAnimationSprite@@YGHPAUAnimationVmView@@PAUAnimationDocumentView@@H@Z"
+target_address = 0x00402100
+size = 31
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 23, type = "REL32", symbol = "?BindAnimationSprite@SpriteBindingFileView@@QAIHPAUAnimationVmView@@H@Z", target = 0x0044AB40 },
+]

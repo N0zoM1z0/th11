@@ -1509,3 +1509,4 @@ StartRetainedSuspendedThread,0x004594E0,function
 EnableRetainedRuntimeFog,0x0042A2C0,function
 ClearRetainedPreparedMusicSlot,0x0044AAD0,function
 ShutdownRetainedRuntimeChain,0x00456FA0,function
+ResetRetainedAnimationSprite,0x00402100,function

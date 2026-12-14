@@ -1805,3 +1805,12 @@ AnimationVmView::translation at +3E8. The natural structure assignment
 retains the private EAX source and ECX destination, matching all 27 bytes
 without address fields. Evidence:
 `.analysis/gpt-web-20261214f/translation-strict.json`.
+
+### Retained reset-and-bind sprite entry (2026-12-14)
+
+The independent 402100 entry resets the VM, publishes its file pointer and
+binds the requested sprite. The real binding support TU uses /Ob2, allowing
+its ordinary free-function facade to inline to the actual sprite-binding
+member. Both reviewed calls and all 31 bytes match with the native EAX VM,
+EDI document and stacked sprite index. Original nominal ownership is open.
+Evidence: `.analysis/gpt-web-20261214l/sprite-reset-strict.json`.
