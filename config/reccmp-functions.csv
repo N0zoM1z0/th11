@@ -72,6 +72,8 @@ BulletPolarVector::SetPolar,0x0040B9D0,function
 ClearSecondaryHostActorsByGroup,0x00412900,function
 ColorRetainedAnimationVertices,0x004519D0,function
 DestroySecondaryHostMesh,0x004029A0,function
+InitializeRetainedDirect3DInterface,0x00446AB0,function
+PlayRetainedPreparedMusic,0x00449FB0,function
 ReadAnimationFileTexture,0x0042B650,function
 RecomposeSecondaryHostMotion,0x00459670,function
 ReleaseRetainedWorldBuffer,0x0042B810,function

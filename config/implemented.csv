@@ -102,6 +102,8 @@ BulletPolarVector::SetPolar
 ClearSecondaryHostActorsByGroup
 ColorRetainedAnimationVertices
 DestroySecondaryHostMesh
+InitializeRetainedDirect3DInterface
+PlayRetainedPreparedMusic
 RecomposeSecondaryHostMotion
 ReleaseRetainedWorldBuffer
 ResetSecondaryHostVector

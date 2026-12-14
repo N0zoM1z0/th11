@@ -476,3 +476,15 @@ with zero differences. The explicit span has four RET12 paths, CC
 neighbors and no observed entry or external interior references.
 Evidence: `.analysis/gpt-web-20261213j/version-record-review.txt`,
 `version-record-strict.json` and `version-record-cold.log`.
+
+### Independent retained device and music entry points (2026-12-14)
+
+The 45-byte entry at 446AB0 creates Direct3D9 using SDK version 32, publishes
+runtime+4, and logs the original failure message at 49685C through the real
+error logger. The 40-byte entry at 449FB0 starts the prepared music controller
+at sound manager+5208 and publishes its supplied value at +5210 only after
+success. The real SoundQueue/MusicStream caller context restores the latter's
+private EAX controller argument. Both complete natural C++ owners in
+`RetainedRuntimeDeviceHelpers.cpp` pass cold strict replay, with five and one
+reviewed linked fields respectively. Original nominal ownership is open.
+Evidence: `.analysis/gpt-web-20261214v/device-cold.log`.
