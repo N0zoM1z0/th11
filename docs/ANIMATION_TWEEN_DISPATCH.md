@@ -512,3 +512,15 @@ output-pointer variant (48 bytes, 11 differences). The complete 48-byte
 owner, including three conversion calls, matches. The independently
 recovered physical vector layout does not establish nominal source ownership.
 Evidence: `.analysis/gpt-web-20261214h/vector-scale-strict.json`.
+
+### Retained integer scalar setters (2026-12-14)
+
+The six independently reviewed entries at `0x44F360..0x44F3B5` correspond
+physically to the integer scalar tween used by the alpha setup. Duration and
+mode write the signed fields at +0x24/+0x28. The other four take an integer
+pointer and copy into initial/target/control1/control2 at +0/+4/+8/+0xC,
+not through the x87 path of the float scalar copies. Each maintained C++
+function has its own cold public PDB owner, with dynamic inputs and its
+observed private register ABI. All six strict comparisons pass (31 bytes,
+no linked fields). Original nominal template ownership remains indeterminate.
+Evidence: `.analysis/gpt-web-20261214u/int-scalar-cold.log`.

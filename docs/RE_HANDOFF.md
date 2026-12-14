@@ -77,6 +77,9 @@ The WAV preloader at `0x449AD0` is now exact (34 bytes, one call field);
 all ten exact owners in its sound-loading context passed cold replay.
 See [sound loading](RUNTIME_SOUND_LOADING.md).
 
+The six retained integer scalar tween setters at `0x44F360..0x44F3B5`
+are independently exact (31 bytes). See [tween dispatch](ANIMATION_TWEEN_DISPATCH.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

@@ -30729,3 +30729,87 @@ symbol = "?RetainedTimerChanged42F3D0@@YGHPBUStageTimerView@@@Z"
 target_address = 0x0042F3D0
 size = 13
 linkages = []
+
+[units.retained-int-scalar-duration]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIntScalarTween.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-int-scalar-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIntScalar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIntScalarProbe@16"
+functions = ["SetRetainedIntScalarDuration"]
+symbol = "?SetRetainedIntScalarDuration@@YGXHPAUAnimationIntScalarTween@@@Z"
+target_address = 0x0044F360
+size = 4
+linkages = []
+
+[units.retained-int-scalar-control1]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIntScalarTween.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-int-scalar-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIntScalar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIntScalarProbe@16"
+functions = ["SetRetainedIntScalarControl1"]
+symbol = "?SetRetainedIntScalarControl1@@YGXPAUAnimationIntScalarTween@@PBH@Z"
+target_address = 0x0044F370
+size = 6
+linkages = []
+
+[units.retained-int-scalar-control2]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIntScalarTween.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-int-scalar-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIntScalar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIntScalarProbe@16"
+functions = ["SetRetainedIntScalarControl2"]
+symbol = "?SetRetainedIntScalarControl2@@YGXPAUAnimationIntScalarTween@@PBH@Z"
+target_address = 0x0044F380
+size = 6
+linkages = []
+
+[units.retained-int-scalar-mode]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIntScalarTween.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-int-scalar-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIntScalar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIntScalarProbe@16"
+functions = ["SetRetainedIntScalarMode"]
+symbol = "?SetRetainedIntScalarMode@@YGXPAUAnimationIntScalarTween@@H@Z"
+target_address = 0x0044F390
+size = 4
+linkages = []
+
+[units.retained-int-scalar-initial]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIntScalarTween.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-int-scalar-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIntScalar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIntScalarProbe@16"
+functions = ["SetRetainedIntScalarInitial"]
+symbol = "?SetRetainedIntScalarInitial@@YGXPAUAnimationIntScalarTween@@PBH@Z"
+target_address = 0x0044F3A0
+size = 5
+linkages = []
+
+[units.retained-int-scalar-target]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIntScalarTween.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-int-scalar-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIntScalar"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIntScalarProbe@16"
+functions = ["SetRetainedIntScalarTarget"]
+symbol = "?SetRetainedIntScalarTarget@@YGXPAUAnimationIntScalarTween@@PBH@Z"
+target_address = 0x0044F3B0
+size = 6
+linkages = []
