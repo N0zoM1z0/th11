@@ -228,3 +228,16 @@ and no address fields: the compiler computes the second sentinel's address
 early and uses that address for the second flag clear. Four split-store
 variants produce 60 bytes instead. Original constructor identity remains
 open. Evidence: `.analysis/gpt-web-20261214f/chain-selected-strict.json`.
+
+### Retained chain shutdown (2026-12-14)
+
+The independent 456FA0 entry stops the runtime worker, sets updatesPaused,
+executes the update chain, then drains the update and draw sentinels.
+Unlike the adjacent recovered destructor logic, this owner does not destroy
+the sentinel objects. The full 46-byte candidate uses the real stop,
+dispatch and drain functions. Its only non-address diagnostic differences
+are the order of the final draw-head LEA and manager push (four bytes).
+Explicit head pointers, references and the owner-view variant produce
+the same schedule. Original nominal ownership remains open.
+Evidence: `.analysis/gpt-web-20261214k/chain-shutdown-selected-diag.log`
+and `chain-shutdown-selected-strict.json`.

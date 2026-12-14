@@ -28130,3 +28130,24 @@ symbol = "?ClearRetainedPreparedMusicSlot@@YGXPAUSoundManagerQueueView@@H@Z"
 target_address = 0x0044AAD0
 size = 32
 linkages = [{ offset = 13, type = "REL32", symbol = "_free", target = 0x0045FC3B }]
+
+[units.shutdown-retained-runtime-chain]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeChainShutdown.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-chain-shutdown-context.cpp", "src/FrameRuntime.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "src/RuntimeChainDrain.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeChainShutdown"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeChainShutdownProbe@12"
+functions = ["ShutdownRetainedRuntimeChain"]
+symbol = "?ShutdownRetainedRuntimeChain@@YGXPAUChainManagerView@@@Z"
+target_address = 0x00456FA0
+size = 46
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x7F0 },
+  { offset = 10, type = "REL32", symbol = "?StopRuntimeThread@@YGXPAURuntimeThreadView@@@Z", target = 0x00459430 },
+  { offset = 22, type = "REL32", symbol = "?ExecuteUpdateChain@ChainManagerView@@QAEHXZ", target = 0x00456CB0 },
+  { offset = 30, type = "REL32", symbol = "?DrainRuntimeChain@@YGXPAUChainElement@@PAUChainManagerView@@@Z", target = 0x00456F30 },
+  { offset = 39, type = "REL32", symbol = "?DrainRuntimeChain@@YGXPAUChainElement@@PAUChainManagerView@@@Z", target = 0x00456F30 },
+]
