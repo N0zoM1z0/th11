@@ -446,3 +446,18 @@ unknown original class ownership is not inferred. The two ECX predicates use
 ordinary fastcall declarations with a separately compiled caller. The scoped
 cold replay passes all nine owners, including seven DIR32 fields and 122 total
 bytes. Evidence: `.analysis/gpt-web-20261214-next2/state-leaves-cold.log`.
+
+### Retained actor, input and selection operations (2026-12-14)
+
+Fourteen independent retained entries in the actor and HUD ranges now have
+complete natural C++ owners in `RetainedActorInputQueries.cpp`. They read the
+master's actor count, program and subroutine count, test the effect ID, access
+pressed/released masks, snapshot the selection and enable wrapping, clear
+three physical words, return the counter and tracked actor, and access HUD
+reset and flag fields. The three master root bindings replay exactly. The
+original nominal type of the cleared three-word storage is not established;
+integer stores reproduce the native operation without asserting a float
+vector. A value-first reset setter and real dynamic LTCG callers recover the
+native private register interfaces. All fourteen cold strict comparisons pass
+in one scoped context, including all owned bytes and fields. Evidence:
+`.analysis/gpt-web-20261214-next3/leaves-final-cold.log`.

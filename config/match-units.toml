@@ -32438,3 +32438,230 @@ target_address = 0x00406170
 size = 13
 linkages = [
 ]
+
+[units.read-retained-actor-count]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["ReadRetainedActorCount"]
+symbol = "?ReadRetainedActorCount@@YAHXZ"
+target_address = 0x0040D090
+size = 9
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]
+
+[units.read-retained-subroutine-count]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["ReadRetainedSubroutineCount"]
+symbol = "?ReadRetainedSubroutineCount@@YAHXZ"
+target_address = 0x0040D0A0
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]
+
+[units.read-retained-actor-program]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["ReadRetainedActorProgram"]
+symbol = "?ReadRetainedActorProgram@@YAPAUSecondaryProgramView@@XZ"
+target_address = 0x0040D0B0
+size = 9
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]
+
+[units.retained-actor-effect-is-active]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["RetainedActorEffectIsActive"]
+symbol = "?RetainedActorEffectIsActive@@YIHPBUSecondaryActorEffectView@@@Z"
+target_address = 0x00410120
+size = 8
+linkages = [
+]
+
+[units.read-retained-input-released-mask]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["ReadRetainedInputReleasedMask"]
+symbol = "?ReadRetainedInputReleasedMask@@YGIPBUInputStateView@@@Z"
+target_address = 0x0040DEC0
+size = 9
+linkages = [
+]
+
+[units.read-retained-input-pressed-mask]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["ReadRetainedInputPressedMask"]
+symbol = "?ReadRetainedInputPressedMask@@YGIPBUInputStateView@@I@Z"
+target_address = 0x0040DED0
+size = 10
+linkages = [
+]
+
+[units.save-retained-selection]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["SaveRetainedSelection"]
+symbol = "?SaveRetainedSelection@@YGXPAUSecondaryDebugSelectionView@@@Z"
+target_address = 0x0040DF00
+size = 6
+linkages = [
+]
+
+[units.enable-retained-selection-wrap]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["EnableRetainedSelectionWrap"]
+symbol = "?EnableRetainedSelectionWrap@@YGXPAUSecondaryDebugSelectionView@@@Z"
+target_address = 0x0040DF40
+size = 11
+linkages = [
+]
+
+[units.clear-retained-three-words]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["ClearRetainedThreeWords"]
+symbol = "?ClearRetainedThreeWords@@YGXPAI@Z"
+target_address = 0x00410130
+size = 11
+linkages = [
+]
+
+[units.get-retained-actor-counter]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["GetRetainedActorCounter"]
+symbol = "?GetRetainedActorCounter@@YGPAUSecondaryCounterView@@PAUSecondaryActorStateView@@@Z"
+target_address = 0x004103F0
+size = 6
+linkages = [
+]
+
+[units.get-retained-tracked-actor]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["GetRetainedTrackedActor"]
+symbol = "?GetRetainedTrackedActor@@YGPAUSecondaryActorManagerView@@PBUSecondaryActorReferencesView@@@Z"
+target_address = 0x00410650
+size = 7
+linkages = [
+]
+
+[units.set-retained-hud-reset-word]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["SetRetainedHudResetWord"]
+symbol = "?SetRetainedHudResetWord@@YGXIPAUSecondaryDebugHudOwned@@@Z"
+target_address = 0x004106E0
+size = 7
+linkages = [
+]
+
+[units.read-retained-hud-flag4]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["ReadRetainedHudFlag4"]
+symbol = "?ReadRetainedHudFlag4@@YGIPBUSecondaryDebugHudOwned@@@Z"
+target_address = 0x0041A030
+size = 13
+linkages = [
+]
+
+[units.read-retained-hud-flag5]
+artifact_kind = "linked-pe"
+source = "src/RetainedActorInputQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-actor-input-queries-context.cpp", "probes/retained-actor-input-public-context.cpp"]
+normal_support_sources = ["probes/retained-actor-input-public-context.cpp"]
+output_dir = "build/match-linked/RetainedActorInputQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedActorInputQueriesProbe@36"
+functions = ["ReadRetainedHudFlag5"]
+symbol = "?ReadRetainedHudFlag5@@YGIPBUSecondaryDebugHudOwned@@@Z"
+target_address = 0x0041A050
+size = 13
+linkages = [
+]
