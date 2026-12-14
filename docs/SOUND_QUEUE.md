@@ -500,3 +500,12 @@ preserves the native countdown-first store order. The complete 31- and
 43-byte contributions match all four address fields. Original nominal
 class and TU ownership remain open.
 Evidence: `.analysis/gpt-web-20261214i/start-retained-*-fade-strict.json`.
+
+### Retained prepared buffer cleanup (2026-12-14)
+
+The independent 44AAD0 entry frees and clears the indexed loaded buffer
+at manager+1EC0, leaving the cached track and playback buffer untouched.
+The prepared-music loader and sound shutdown corroborate this array.
+The complete 32-byte linked contribution matches the free call at +13
+and all remaining bytes. Original nominal ownership is open.
+Evidence: `.analysis/gpt-web-20261214k/music-cleanup-strict.json`.

@@ -1506,3 +1506,4 @@ StartRetainedPreparedMusicFade
 ResetRetainedSoundManager
 StartRetainedSuspendedThread
 EnableRetainedRuntimeFog
+ClearRetainedPreparedMusicSlot

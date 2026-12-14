@@ -1507,3 +1507,4 @@ StartRetainedPreparedMusicFade,0x0044AA80,function
 ResetRetainedSoundManager,0x0044AB10,function
 StartRetainedSuspendedThread,0x004594E0,function
 EnableRetainedRuntimeFog,0x0042A2C0,function
+ClearRetainedPreparedMusicSlot,0x0044AAD0,function

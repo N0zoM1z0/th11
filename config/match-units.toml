@@ -28117,3 +28117,17 @@ linkages = [
   { offset = 12, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
   { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
 ]
+
+[units.clear-retained-prepared-music-slot]
+artifact_kind = "linked-pe"
+source = "src/RetainedPreparedMusicCleanup.cpp"
+inputs = []
+support_sources = ["probes/retained-prepared-music-cleanup-context.cpp"]
+output_dir = "build/match-linked/RetainedPreparedMusicCleanup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPreparedMusicCleanupProbe@8"
+functions = ["ClearRetainedPreparedMusicSlot"]
+symbol = "?ClearRetainedPreparedMusicSlot@@YGXPAUSoundManagerQueueView@@H@Z"
+target_address = 0x0044AAD0
+size = 32
+linkages = [{ offset = 13, type = "REL32", symbol = "_free", target = 0x0045FC3B }]
