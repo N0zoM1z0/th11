@@ -291,3 +291,22 @@ The full owner remains nonexact: the ordered X comparisons, point register,
 and private drop argument allocation still differ. No existing exact unit
 includes this source. Evidence: `.analysis/gpt-web-20261214-next10/band-selected-cold.log`,
 `band-direct.log`, `band-new-residuals.txt` and `band-strict.log`.
+
+### Scene band clear: real actor postpass and ordered rejection (2026-12-14)
+
+The scene-pool owner at 40B0E0 now calls the maintained void
+`ClearSecondaryActorsInHorizontalBand` rather than the former incompatible
+int-return declaration. Its three bounds comparisons reject ordered
+out-of-range coordinates; unordered values are not rejected there, unlike
+the strict ordered acceptance in the actor postpass. Capture the pool and
+center before the mode-dependent width adjustment and retain the rounded
+stack width. With the real scene-projectile, viewport, drop and actor
+callees, the cold candidate improves from 292/300 bytes and 214 masked
+residuals to 294/300 and 131. All 11 native fields are reviewed, eight at
+their native offsets. The opening mode adjustment is aligned; the row
+comparison/loop and drop-call argument scheduling still differ. Nine
+existing exact consumers pass across seven scoped cold contexts. The
+remaining extent gap precludes exact credit. Evidence:
+`.analysis/gpt-web-20261214-next10/parent-selected-cold.log`,
+`parent-fields.txt`, `parent-new-residuals.txt`, and the three
+`parent-affected-*-cold.log` files.

@@ -1570,9 +1570,9 @@ residual = ["6", "11-19", "1B-25", "2A-31", "36-3D", "40-49", "4E-53"]
 [frontier.clear-stage-auxiliary-horizontal-band-backlog]
 function = "ClearStageAuxiliaryHorizontalBand"
 unit = "clear-stage-auxiliary-horizontal-band-backlog"
-candidate_size = 292
+candidate_size = 294
 target_sha256 = "99b3bc8884750f9880a946581c29a78c0e5e860cdbdd1e9418c3e96a5f2c0c2c"
-residual = ["5-27", "2C-32", "37-44", "46-49", "52", "5D", "67", "6C", "72-75", "77-9A", "9C-A4", "A9-AA", "AF-BA", "BF-CA", "CF", "D4-DC", "E1-EA", "EF-FE", "100-112", "114-116", "11B-12B"]
+residual = ["41-44", "46-49", "54-70", "72-75", "77-87", "89-8E", "95-97", "A6", "C6", "CC", "E0-E6", "EB-F0", "F5-FF", "101-113", "115", "117-118", "11D-12B"]
 
 [frontier.register-stage-auxiliary-chains-backlog]
 function = "RegisterStageAuxiliaryChains"
