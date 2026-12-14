@@ -204,3 +204,18 @@ The new natural C++ entries 4362F0, 4363F0 and 420BC0 reproduce their
 its original provenance remains indeterminate. All three pass scoped
 cold replay. Evidence: `.analysis/gpt-web-origin11-20261213/
 replay-protocol-cold.log` and the three strict reports.
+
+### Complete exact replay recorder (2026-12-14)
+
+The remaining one-byte extent gap in RecordReplayInputFrame is closed.
+Express each held-frame query using the original unheld-key sentinel:
+`(current & mask) ? heldFrames[key] : 999u`, then compare it with five.
+This mirrors the separately exact ReadReplayInputHeldFrames helper.
+The real getter inlining trials retained the unwanted shared constant
+register, but the direct conditional expressions recover the native
+first ECX load and both immediate comparisons without any special
+compiler setting. The original focused recipe emits the full 417 bytes,
+108 instructions and all 23 address fields exactly. The callback and
+both affected wide contexts pass cold replay. Evidence:
+`.analysis/gpt-web-20261214p/replay-frame-final-strict.json` and the
+four `replay-*-cold.log` files in that directory.

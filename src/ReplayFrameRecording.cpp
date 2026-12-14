@@ -49,8 +49,8 @@ int __fastcall RecordReplayInputFrame(ReplayFrameRecordingView *self)
         }
         else input->unknown114 = 0;
     }
-    else if ((input->current & 1) && input->heldFrames[0] < 5 &&
-             (input->current & 8) && input->heldFrames[3] < 5)
+    else if (((input->current & 1) ? input->heldFrames[0] : 999u) < 5 &&
+             ((input->current & 8) ? input->heldFrames[3] : 999u) < 5)
         input->current |= 0x400;
 
     UpdateReplayInputRepeatState(input);
