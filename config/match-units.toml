@@ -11497,7 +11497,7 @@ inputs = ["src/SecondaryClearing.hpp", "src/SecondaryPattern.hpp", "src/AngleMat
           "src/StageAuxiliaryMode1Effect.cpp", "src/SecondaryActorRetaliationRadius.cpp",
           "probes/auxiliary-radius-context.cpp"]
 support_sources = ["src/StageAuxiliaryMode1Effect.cpp", "src/SecondaryActorRetaliationRadius.cpp",
-                   "probes/auxiliary-radius-context.cpp"]
+                   "probes/auxiliary-radius-context.cpp", "src/SecondaryClearing.cpp", "src/AngleMath.cpp"]
 output_dir = "build/match-linked/AuxiliarySceneRadiusFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AuxiliaryRadiusProbe@4"
@@ -11515,7 +11515,7 @@ inputs = ["src/SecondaryActorState.hpp", "src/SecondaryPattern.hpp", "src/AngleM
           "src/StageAuxiliaryMode1Effect.cpp", "src/StageAuxiliaryRadiusActors.cpp",
           "probes/auxiliary-radius-context.cpp"]
 support_sources = ["src/StageAuxiliaryMode1Effect.cpp", "src/StageAuxiliaryRadiusActors.cpp",
-                   "probes/auxiliary-radius-context.cpp"]
+                   "probes/auxiliary-radius-context.cpp", "src/SecondaryClearing.cpp", "src/AngleMath.cpp"]
 output_dir = "build/match-linked/AuxiliaryActorRadiusFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AuxiliaryRadiusProbe@4"

@@ -22,10 +22,9 @@ void __stdcall ClearSecondaryActorsForSceneRadius(
         if (actor->state.flags & 0x800)
         {
             const CameraVector &point = actor->state.world.position;
-            const float dx = static_cast<float>(point.x - center->x);
-            const float dy = static_cast<float>(point.y - center->y);
+            SecondaryVector2 delta = {point.x - center->x, point.y - center->y};
             const float expanded = static_cast<float>(radius + 16.0);
-            const float distanceSquared = static_cast<float>(dx * dx + dy * dy);
+            const float distanceSquared = delta.x * delta.x + delta.y * delta.y;
 
             // Unlike the scene projectile pool's greater-than rejection,
             // the native actor test accepts only ordered less/equal.

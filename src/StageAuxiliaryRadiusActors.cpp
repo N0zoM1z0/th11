@@ -2,6 +2,7 @@
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryPattern.hpp"
 #include "AngleMath.hpp"
+#include "BulletBoundary.hpp"
 
 // Game-owned native projectile descriptor stored at 0x004A3A50. Its angle
 // field is the observed float cell at descriptor+0x14 (0x004A3A64).
@@ -22,19 +23,18 @@ int __stdcall CullStageAuxiliaryActorsInRadius(
     const CameraVector *center, float radius, int effects)
 {
     const SecondaryActorSpellView *spell = SecondaryActorSpell();
+    SceneClearProjectileView *projectile = g_SceneClearPool->projectiles;
     if ((spell->flags & 1u) && spell->phase >= 0x9e && spell->phase <= 0xa1)
         radius = static_cast<float>(radius / 3.0);
 
-    SceneClearProjectileView *projectile = g_SceneClearPool->projectiles;
     for (int remaining = 2000; remaining; ++projectile, --remaining)
     {
         if (!projectile->state || projectile->state == 3 || projectile->kind)
             continue;
 
-        const float dx = static_cast<float>(projectile->position.x - center->x);
-        const float dy = static_cast<float>(projectile->position.y - center->y);
+        SecondaryVector2 delta = {projectile->position.x - center->x, projectile->position.y - center->y};
         const float expandedRadius = static_cast<float>(projectile->width * 0.5 + radius);
-        const float distanceSquared = static_cast<float>(dx * dx + dy * dy);
+        const float distanceSquared = delta.x * delta.x + delta.y * delta.y;
         if (distanceSquared > expandedRadius * expandedRadius)
             continue;
 
@@ -45,8 +45,7 @@ int __stdcall CullStageAuxiliaryActorsInRadius(
             // the retaliating pattern. Normalize the float-rounded sum.
             g_SecondarySceneRetaliationProjectile.angle =
                 NormalizeAngle(static_cast<float>(
-                    *reinterpret_cast<const float *>(
-                        reinterpret_cast<const unsigned char *>(projectile) + 0x458) +
+                    reinterpret_cast<const BulletBoundaryView *>(projectile)->angle +
                     3.1415927410125732421875));
             SpawnSecondaryProjectile(
                 reinterpret_cast<SecondaryDamageReferencesView *>(

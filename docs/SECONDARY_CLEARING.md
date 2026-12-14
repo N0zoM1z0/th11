@@ -257,3 +257,22 @@ The receiver allocation, frame size and drop-call ABI remain open.
 All four exact units in the existing clearing context pass; other
 shared-source consumers remain pending. See .analysis/gpt-web-20261211-resume13/
 radius-cold-disasm.txt, radius-wide.log and radius-affected.log.
+
+### Retaliation-radius displacement and real clearing calls (2026-12-14)
+
+The pool base is read before testing the spell's radius reduction, as in the
+native 40B210 entry. Both radius owners keep their two rounded displacement
+components in the existing SecondaryVector2 layout, as does the ordinary
+actor radius clearer. The scene owner's angle is the already reviewed
+BulletBoundaryView::angle at +458, rather than a fresh untyped offset.
+
+The two focused contexts now link the real ClearSceneProjectile,
+SceneClearOutside and NormalizeAngle implementations. In the same current
+operand-sensitive diagnostic, the scene owner improves from 397 bytes and
+72/107 aligned instructions to 391 and 93/107 (native 395); the actor owner
+retains 441 bytes and improves from 108/125 to 116/125 (native 449).
+Both retain 18 decoded address fields. The remaining spawn/drop private
+conventions and stack slots prevent exact replay. The common exact auxiliary
+effect dispatcher passes its complete affected cold replay.
+Evidence: `.analysis/gpt-web-20261214f/auxiliary-*-radius-frontier-selected-diag.log`
+and `radius-affected-cold.log` in the same directory.
