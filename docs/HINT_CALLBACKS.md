@@ -113,3 +113,16 @@ affected cold replay. The original two missing processor field reads and
 the frame/scheduling differences remain unresolved.
 Evidence: `.analysis/gpt-web-20261214f/process-runtime-hint-records-typed-diag.log`,
 `update-runtime-hint-manager-typed-diag.log` and `hint-affected-cold.log`.
+
+### Branch-local animation-file capture (2026-12-14)
+
+Preserve the live runtime animation-file read in the scale branches. The
+cold record processor now emits 1364/1371 bytes with 921 masked residuals
+(previously 1359 and 939). One formerly merged file read reappears; the
+remaining two scale arms still share a load, leaving 27 of 28 reviewed
+native fields. Named-result assignment and slot/scale capture controls
+were tested but did not improve both the extent and comparison. The
+update owner remains 672/681 bytes with its previous 518 residuals. Both
+existing exact callbacks pass scoped cold replay. Evidence:
+`.analysis/gpt-web-20261214-next15/hint-selected-cold.log`,
+`hint-fields.txt`, `hint-new-residuals.txt`, and `hint-affected-cold.log`.

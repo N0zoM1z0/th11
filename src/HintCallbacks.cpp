@@ -111,7 +111,7 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             AnimationVmView *vm;
             if (record->scale <= 1.0f)
             {
-                AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
+                AnimationFileView *file = static_cast<volatile RuntimeSurfaceOwnerView *>(reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime))->animation;
                 AnimationVmId id = file->CreatePositionedVmId(
                     reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 4, 22);
                 self->vmIds[self->nextSlot] = id.value;
@@ -122,7 +122,7 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             }
             else if (record->scale <= 2.0f)
             {
-                AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
+                AnimationFileView *file = static_cast<volatile RuntimeSurfaceOwnerView *>(reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime))->animation;
                 AnimationVmId id = file->CreatePositionedVmId(
                     reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 14, 22);
                 self->vmIds[self->nextSlot] = id.value;
@@ -134,7 +134,7 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             }
             else
             {
-                AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
+                AnimationFileView *file = static_cast<volatile RuntimeSurfaceOwnerView *>(reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime))->animation;
                 AnimationVmId id = file->CreatePositionedVmId(
                     reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 14, 22);
                 self->vmIds[self->nextSlot] = id.value;
