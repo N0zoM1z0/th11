@@ -1478,3 +1478,5 @@ ReadSecondaryManagerIntegerValue,0x0040FDC0,function
 ReadSecondaryManagerRealValue,0x0040FDF0,function
 ReadSecondaryManagerRealArgument,0x0040FDA0,function
 SecondaryManagerFloatDestination,0x0040FDB0,function
+SumRetainedAnimationPosition,0x00407560,function
+ReadRetainedAnimationScaleY,0x004075E0,function

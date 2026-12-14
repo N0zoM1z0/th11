@@ -494,3 +494,22 @@ calls, emits its standalone ESI receiver and complete 47-byte body.
 All three original address fields pass cold strict comparison. No existing
 source or exact recipe needed to change. Evidence:
 `.analysis/gpt-web-origin10-20261213/stage-aux-ctor-strict.json`.
+
+### Retained ANM placement helpers (2026-12-14)
+
+The independently bounded 115-byte owner at 407560 adds the three
+AnimationVmView position vectors (+3DC, +3E8 and +3F4) and writes a
+caller-supplied vector. The adjacent 4075E0 entry reads scale.y at +40.
+Both match the fields consumed by the mode-4 auxiliary effect and
+secondary special damage sampler, although neither retained entry has a
+recovered incoming call or a proven original nominal class/TU.
+
+The vector owner reproduces the native 24-byte frame, ECX VM, EAX output,
+two rounded vector temporaries and the final three-word result copy with
+a natural nested inline vector addition. Expanded aggregate expressions
+produce 14 differences after operand commutation; explicitly naming the
+first inline addition reduces that to eight. The nested value expression
+gives zero differences over all 115 bytes. The 4-byte scale accessor also
+passes in the same cold family. Neither owner contains address fields.
+Evidence: `.analysis/gpt-web-20261214/retained-position-helper-chain-strict.json`
+and `retained-scale-final.json`.

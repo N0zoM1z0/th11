@@ -1477,3 +1477,5 @@ ReadSecondaryManagerIntegerValue
 ReadSecondaryManagerRealValue
 ReadSecondaryManagerRealArgument
 SecondaryManagerFloatDestination
+SumRetainedAnimationPosition
+ReadRetainedAnimationScaleY

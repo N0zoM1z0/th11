@@ -27657,3 +27657,31 @@ symbol = "?SecondaryManagerFloatDestination@@YGPAMPAUSecondaryManager@@@Z"
 target_address = 0x0040FDB0
 size = 10
 linkages = [{ offset = 6, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x0045D740 }]
+
+[units.sum-retained-animation-position]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationPosition.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-position-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationPositionProbe@8"
+functions = ["SumRetainedAnimationPosition"]
+symbol = "?SumRetainedAnimationPosition@@YGPAUCameraVector@@PBUAnimationVmView@@PAU1@@Z"
+target_address = 0x00407560
+size = 115
+linkages = []
+
+[units.read-retained-animation-scale-y]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationPosition.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-position-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationPosition"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationPositionProbe@8"
+functions = ["ReadRetainedAnimationScaleY"]
+symbol = "?ReadRetainedAnimationScaleY@@YGMPBUAnimationVmView@@@Z"
+target_address = 0x004075E0
+size = 4
+linkages = []
