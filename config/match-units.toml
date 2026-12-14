@@ -30395,33 +30395,43 @@ linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.update-stage-auxiliary-mode5-effect-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageAuxiliaryRadiusClearing.cpp"
 inputs = []
+support_sources = ["src/StageAuxiliaryUpdate.cpp", "src/StageAuxiliaryMode3.cpp", "src/StageMesh.cpp", "src/SecondaryActorAnimation.cpp", "src/VmBindings.cpp", "src/Random.cpp", "probes/stage-mesh-context.cpp", "probes/stage-auxiliary-mode3-real-context.cpp", "src/SecondaryClearing.cpp", "src/StageAuxiliaryAreaDispatch.cpp", "src/StageAuxiliaryHorizontalBand.cpp", "src/StageAuxiliaryMode1Effect.cpp", "src/StageAuxiliaryMode3Effect.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "probes/stage-auxiliary-clearing-context.cpp"]
 output_dir = "build/match-linked/StageAuxiliaryRadiusClearingBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateStageAuxiliaryMode5Effect@@YGHPAUStageAuxiliaryView@@@Z"
+entry = "StageAuxiliaryMode3RealProbe@8"
 functions = ["UpdateStageAuxiliaryMode5Effect"]
 symbol = "?UpdateStageAuxiliaryMode5Effect@@YGHPAUStageAuxiliaryView@@@Z"
 target_address = 0x004079C0
 size = 84
-linkages = []
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 0x28, type = "REL32", symbol = "?ClearSceneProjectilesInRadius@@YGHPBUCameraVector@@MHH@Z", target = 0x0040AF90 },
+  { offset = 0x34, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 0x4b, type = "REL32", symbol = "?ClearSecondaryObjectsInRadius@@YGHPBUCameraVector@@MHH@Z", target = 0x00424FE0 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.update-stage-auxiliary-mode2-effect-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageAuxiliaryRadiusClearing.cpp"
 inputs = []
+support_sources = ["src/StageAuxiliaryUpdate.cpp", "src/StageAuxiliaryMode3.cpp", "src/StageMesh.cpp", "src/SecondaryActorAnimation.cpp", "src/VmBindings.cpp", "src/Random.cpp", "probes/stage-mesh-context.cpp", "probes/stage-auxiliary-mode3-real-context.cpp", "src/SecondaryClearing.cpp", "src/StageAuxiliaryAreaDispatch.cpp", "src/StageAuxiliaryHorizontalBand.cpp", "src/StageAuxiliaryMode1Effect.cpp", "src/StageAuxiliaryMode3Effect.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "probes/stage-auxiliary-clearing-context.cpp"]
 output_dir = "build/match-linked/StageAuxiliaryRadiusClearingBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateStageAuxiliaryMode5Effect@@YGHPAUStageAuxiliaryView@@@Z"
+entry = "StageAuxiliaryMode3RealProbe@8"
 functions = ["UpdateStageAuxiliaryMode2Effect"]
 symbol = "?UpdateStageAuxiliaryMode2Effect@@YGHPAUStageAuxiliaryView@@@Z"
 target_address = 0x00408010
 size = 84
-linkages = []
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 0x28, type = "REL32", symbol = "?ClearSceneProjectilesInRadius@@YGHPBUCameraVector@@MHH@Z", target = 0x0040AF90 },
+  { offset = 0x34, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 0x4b, type = "REL32", symbol = "?ClearSecondaryObjectsInRadius@@YGHPBUCameraVector@@MHH@Z", target = 0x00424FE0 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.update-stage-auxiliary-backlog]

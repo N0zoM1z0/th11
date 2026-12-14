@@ -564,3 +564,10 @@ The four real calls, four spell-root references and six float/double
 literal references are verified. The existing uninitialized third extent
 component is preserved, not assigned an invented value. Scoped cold
 proof: `.analysis/gpt-web-20261214af/mode3-effect-cold.log`.
+
+Both 84-byte mode 2 and mode 5 radius postpasses (408010 and 4079C0)
+now pass the strict cold oracle using their own primary TU and the real
+clearing context. Each preserves its separate spell flag reload across
+the two calls. Both complete linked field sets are verified; no shared
+body or original TU identity is asserted. Evidence:
+`.analysis/gpt-web-20261214af/radius-effects-cold.log`.

@@ -1664,20 +1664,6 @@ candidate_size = 104
 target_sha256 = "2d44e838567a395963fd1cbfa3ef1eccfbf130ee63f94a039a5fe4d81a4240f1"
 residual = ["3-9", "2D-2E", "33-38", "3B-41", "46", "4B-4C", "51-5A", "5C-60", "62-6C"]
 
-[frontier.update-stage-auxiliary-mode5-effect-backlog]
-function = "UpdateStageAuxiliaryMode5Effect"
-unit = "update-stage-auxiliary-mode5-effect-backlog"
-candidate_size = 90
-target_sha256 = "375ed06d24004495ef388afe7c0cb9a0464229e06c39ec527487bb24924f6bd2"
-residual = ["5-8", "B-2A", "2F-36", "3B-4E", "53-59"]
-
-[frontier.update-stage-auxiliary-mode2-effect-backlog]
-function = "UpdateStageAuxiliaryMode2Effect"
-unit = "update-stage-auxiliary-mode2-effect-backlog"
-candidate_size = 82
-target_sha256 = "c2ff94596f8700f93a150bffd51c19da7169c11df5f67ad56b1ae6ec71f6ff45"
-residual = ["6", "11-19", "1B-25", "2A-31", "36-3D", "40-49", "4E-53"]
-
 [frontier.update-stage-auxiliary-backlog]
 function = "UpdateStageAuxiliary"
 unit = "update-stage-auxiliary-backlog"
