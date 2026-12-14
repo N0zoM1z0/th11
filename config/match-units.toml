@@ -28526,3 +28526,57 @@ linkages = [
   { offset = 18, type = "REL32", symbol = "_free", target = 0x0045FC3B },
   { offset = 37, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.invalidate-retained-stage-timer]
+artifact_kind = "linked-pe"
+source = "src/RetainedTimerQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-timer-queries-context.cpp"]
+output_dir = "build/match-linked/RetainedTimerQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTimerQueriesProbe@8"
+functions = ["InvalidateRetainedStageTimer"]
+symbol = "?InvalidateRetainedStageTimer@@YGXPAUStageTimerView@@@Z"
+target_address = 0x004591E0
+size = 5
+linkages = []
+
+[units.read-retained-stage-timer-scale]
+artifact_kind = "linked-pe"
+source = "src/RetainedTimerQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-timer-queries-context.cpp"]
+output_dir = "build/match-linked/RetainedTimerQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTimerQueriesProbe@8"
+functions = ["ReadRetainedStageTimerScale"]
+symbol = "?ReadRetainedStageTimerScale@@YGMPBUStageTimerView@@@Z"
+target_address = 0x004592D0
+size = 6
+linkages = []
+
+[units.sum-retained-bytes]
+artifact_kind = "linked-pe"
+source = "src/RetainedByteSums.cpp"
+inputs = []
+support_sources = ["probes/retained-byte-sums-context.cpp"]
+output_dir = "build/match-linked/RetainedByteSums"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedByteSumsProbe@12"
+functions = ["SumRetainedBytes"]
+symbol = "?SumRetainedBytes@@YGEPBEH@Z"
+target_address = 0x00459350
+size = 15
+linkages = []
+
+[units.sum-retained-even-bytes]
+artifact_kind = "coff"
+source = "src/RetainedByteSums.cpp"
+inputs = []
+object = "build/match/RetainedEvenByteSum.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["SumRetainedEvenBytes"]
+symbol = "?SumRetainedEvenBytes@@YIGPBEH@Z"
+target_address = 0x00459360
+size = 41
+relocations = []

@@ -1528,3 +1528,7 @@ CreateRetainedActiveUpdateElement
 CreateRetainedActiveDrawElement
 ReleaseRetainedSecondaryProgram
 ReleaseRetainedSecondaryProgramCopy
+InvalidateRetainedStageTimer
+ReadRetainedStageTimerScale
+SumRetainedBytes
+SumRetainedEvenBytes

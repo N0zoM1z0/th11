@@ -1529,3 +1529,7 @@ CreateRetainedActiveUpdateElement,0x00457160,function
 CreateRetainedActiveDrawElement,0x00457180,function
 ReleaseRetainedSecondaryProgram,0x00411010,function
 ReleaseRetainedSecondaryProgramCopy,0x004388D0,function
+InvalidateRetainedStageTimer,0x004591E0,function
+ReadRetainedStageTimerScale,0x004592D0,function
+SumRetainedBytes,0x00459350,function
+SumRetainedEvenBytes,0x00459360,function

@@ -404,3 +404,18 @@ original nominal declaration order. The complete seven-byte 405900 owner
 now matches. All five units of the retained timer family pass cold replay.
 Evidence: `.analysis/gpt-web-20261214e/set-retained-fog-tween-duration-value-first.json`
 and `timers-cold.log`.
+
+### Retained timer and byte-sum entries (2026-12-14)
+
+The independent 4591E0 and 4592D0 entries invalidate the timer's
+initialized bit and read its referenced time scale (5 and 6 bytes).
+The nearby 459350 entry sums consecutive bytes modulo 256 (15 bytes).
+The 459360 entry rounds the length down to an even byte count and
+sums only the first byte of each pair modulo 256 (41 bytes). Its
+natural fastcall COFF implementation keeps a distinct odd remainder
+and remaining byte count; this recovers the original ESI lifetime.
+LTCG instead specializes the input registers, and using the length
+parameter itself as the loop counter shifts the saved-register entry.
+All four complete contributions match without address fields.
+Original nominal source ownership remains open.
+Evidence: `.analysis/gpt-web-20261214q/helpers-cold.log`.
