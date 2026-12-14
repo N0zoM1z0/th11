@@ -3,7 +3,7 @@
 #include "SecondaryActorViewport.hpp"
 
 // Original TH11 0x412B10..0x412C47. Unlike the circular-clear path,
-// this one tests an open horizontal interval and a strict Y threshold.
+// this one tests an inclusive horizontal interval and a strict Y threshold.
 void __stdcall ClearSecondaryActorsInHorizontalBand(
     const CameraVector *center, float halfWidth, int effects)
 {
@@ -16,8 +16,8 @@ void __stdcall ClearSecondaryActorsInHorizontalBand(
         if (actor->state.flags & 0x800)
         {
             const CameraVector &point = actor->state.world.position;
-            if (point.x > center->x - halfWidth &&
-                point.x < center->x + halfWidth &&
+            if (point.x >= center->x - halfWidth &&
+                point.x <= center->x + halfWidth &&
                 point.y < center->y)
             {
                 SecondaryCounterView &counter = actor->state.counter;

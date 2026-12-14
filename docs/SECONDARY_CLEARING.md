@@ -83,7 +83,7 @@ See [STAGE_AUXILIARY](STAGE_AUXILIARY.md).
 in-function alignment bytes). It traverses the actual
 `g_SecondaryMaster->first` actor list, retains the next pointer across
 side effects, checks actor state flag 0x800, and accepts only an
-**open** X interval and a strict Y-below-center test. These bounds
+**closed** X interval (ordered comparisons) and a strict Y-below-center test. These bounds
 are not the radial formula used by `ClearSecondaryActorsInRadius`.
 
 Accepted actors lose 99999 from their native counter; flagged counters
@@ -310,3 +310,15 @@ remaining extent gap precludes exact credit. Evidence:
 `.analysis/gpt-web-20261214-next10/parent-selected-cold.log`,
 `parent-fields.txt`, `parent-new-residuals.txt`, and the three
 `parent-affected-*-cold.log` files.
+
+### Actor band boundary correction (2026-12-14)
+
+The two native X tests use TEST AH,41h followed by JP, accepting the
+single C0 or C3 bit (ordered less/equal) and rejecting greater and
+unordered. The Y test uses TEST AH,41h followed by JNE, accepting
+only ordered greater center Y. Restore inclusive X bounds and strict
+Y in C++. Both X masks now match the native instructions; one residual
+position clears (312 bytes, 138 residuals). The scene-band caller
+remains 294/300 bytes with 131 residuals after a cold rebuild. Evidence:
+`.analysis/gpt-web-20261214-next11/band-closed-cold.log` and
+`band-parent-cold.log` in the same directory.
