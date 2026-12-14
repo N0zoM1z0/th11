@@ -30555,7 +30555,6 @@ linkages = [
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.initialize-secondary-special-mode4-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageAuxiliaryMode14Initialization.cpp"
 inputs = []

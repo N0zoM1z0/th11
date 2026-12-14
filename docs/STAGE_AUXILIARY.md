@@ -749,3 +749,15 @@ their baselines on cold rebuild. Evidence:
 `.analysis/gpt-web-20261214-next14/mode14-selected-cold.log`,
 `initialize-secondary-special-mode4-backlog-strict.log` and the two
 `*-reviewed-fields.txt` files in that directory.
+
+### Exact mode-four initialization (2026-12-14)
+
+Capture the player's animation file in a local before the positioned VM
+factory. The native EAX returned-ID load now survives LTCG; the earlier
+member-access expression used EDX at +52/+54. The cold 103-byte owner
+at 407130 and all six linked fields replay exactly. The equivalent
+named-result assignment also matched in the diagnostic context. Mode one,
+mode five initialization and activation retain their recorded frontier
+baselines on cold rebuild. Evidence:
+`.analysis/gpt-web-20261214-next15/mode4-final-strict.json` and
+`mode4-final-cold.log` in the same directory.

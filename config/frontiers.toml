@@ -1594,13 +1594,6 @@ candidate_size = 69
 target_sha256 = "976bf090bcf6c7048ddbd3cb017b0c539da19e023bca80db2e920d6827764f74"
 residual = ["0", "B-15", "1A-21", "26-2E", "34-35", "3A-68"]
 
-[frontier.initialize-secondary-special-mode4-backlog]
-function = "InitializeSecondarySpecialMode4"
-unit = "initialize-secondary-special-mode4-backlog"
-candidate_size = 103
-target_sha256 = "7b651c049cdf16b7851b7c469763665f37234eafd0195c486b175fa8092ea548"
-residual = ["52", "54"]
-
 [frontier.initialize-secondary-special-mode1-backlog]
 function = "InitializeSecondarySpecialMode1"
 unit = "initialize-secondary-special-mode1-backlog"

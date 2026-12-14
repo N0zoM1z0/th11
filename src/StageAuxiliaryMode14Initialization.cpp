@@ -52,8 +52,8 @@ int __stdcall InitializeSecondarySpecialMode4(MeshEffectActorView *context)
         reinterpret_cast<SecondaryDamageReferencesView *>(player);
     self->radiusStep = 10.0f;
     self->origin = player->position;
-    self->animationId040 = playerFile->file->CreatePositionedVmId(
-        &self->origin, 0x2f, 0x16).value;
+    AnimationFileView *file = playerFile->file;
+    self->animationId040 = file->CreatePositionedVmId(&self->origin, 0x2f, 0x16).value;
     PublishModeStartEvent();
     return 0;
 }
