@@ -107,6 +107,7 @@ DeleteRetainedScreenEffect
 DeleteRetainedScreenEffectIfPresent
 DestroyRetainedSecondaryProgram
 DestroySecondaryHostMesh
+EnableRetainedStageTint
 GetRetainedAnimationRotationX
 GetRetainedAnimationRotationZ
 InitializeRetainedAuxiliaryStorage
@@ -130,6 +131,10 @@ SetRetainedIntScalarInitial
 SetRetainedIntScalarMode
 SetRetainedIntScalarTarget
 SetRetainedVectorComponents4231B0
+SetRetainedVmRotationZ
+SetRetainedVmScale
+SetRetainedVmScaleX
+SetRetainedVmScaleY
 SetSecondaryHostSlot
 SumRetainedRecordFirstBytes
 SwitchAnimationVmScript

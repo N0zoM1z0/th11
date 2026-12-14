@@ -31253,3 +31253,75 @@ linkages = [
   { offset = 8, type = "DIR32", symbol = "??_7SecondaryProgramView@@6B@", target = 0x0049404C },
   { offset = 18, type = "REL32", symbol = "_free", target = 0x0045FC3B },
 ]
+
+[units.enable-retained-stage-tint]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-render-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedStageRenderControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageRenderControlsProbe@20"
+functions = ["EnableRetainedStageTint"]
+symbol = "?EnableRetainedStageTint@@YIXI@Z"
+target_address = 0x00405EC0
+size = 22
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.set-retained-vm-scale]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-render-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedStageRenderControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageRenderControlsProbe@20"
+functions = ["SetRetainedVmScale"]
+symbol = "?SetRetainedVmScale@@YGXPAUAnimationVmView@@MM@Z"
+target_address = 0x00401EE0
+size = 24
+linkages = []
+
+[units.set-retained-vm-scale-y]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-render-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedStageRenderControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageRenderControlsProbe@20"
+functions = ["SetRetainedVmScaleY"]
+symbol = "?SetRetainedVmScaleY@@YGXPAUAnimationVmView@@M@Z"
+target_address = 0x00405D00
+size = 17
+linkages = []
+
+[units.set-retained-vm-scale-x]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-render-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedStageRenderControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageRenderControlsProbe@20"
+functions = ["SetRetainedVmScaleX"]
+symbol = "?SetRetainedVmScaleX@@YGXPAUAnimationVmView@@M@Z"
+target_address = 0x00405D20
+size = 17
+linkages = []
+
+[units.set-retained-vm-rotation-z]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-render-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedStageRenderControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageRenderControlsProbe@20"
+functions = ["SetRetainedVmRotationZ"]
+symbol = "?SetRetainedVmRotationZ@@YGXPAUAnimationVmView@@M@Z"
+target_address = 0x0040BA60
+size = 17
+linkages = []

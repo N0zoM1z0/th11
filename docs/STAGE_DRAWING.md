@@ -153,3 +153,10 @@ explicitly recorded. Neither the standalone TU nor changing the outer
 conditional or local zero spelling improved that prologue. The canonical
 DrawStage context is unchanged. Evidence: `.analysis/gpt-web-20261214z/`
 `overlay-gl-selected.log` and `overlay-strict.json`.
+
+Five retained render controls now have independent cold exact owners: tint
+activation (405EC0, 22 bytes), pair scale (401EE0, 24 bytes), Y/X scale
+(405D00/405D20, 17 bytes each) and Z rotation (40BA60, 17 bytes). The latter
+four use the existing VM scale/rotation fields and dirty bits. All five
+pass the focused cold proof in `.analysis/gpt-web-20261214aa/render-cold.log`.
+Original nominal ownership is open.

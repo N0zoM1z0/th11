@@ -77,6 +77,7 @@ DeleteRetainedScreenEffect,0x004489C0,function
 DeleteRetainedScreenEffectIfPresent,0x00448A30,function
 DestroyRetainedSecondaryProgram,0x00411040,function
 DestroySecondaryHostMesh,0x004029A0,function
+EnableRetainedStageTint,0x00405EC0,function
 GetRetainedAnimationRotationX,0x00419680,function
 GetRetainedAnimationRotationZ,0x00419690,function
 InitializeRetainedAuxiliaryStorage,0x0040E070,function
@@ -136,6 +137,10 @@ SetRetainedIntScalarInitial,0x0044F3A0,function
 SetRetainedIntScalarMode,0x0044F390,function
 SetRetainedIntScalarTarget,0x0044F3B0,function
 SetRetainedVectorComponents4231B0,0x004231B0,function
+SetRetainedVmRotationZ,0x0040BA60,function
+SetRetainedVmScale,0x00401EE0,function
+SetRetainedVmScaleX,0x00405D20,function
+SetRetainedVmScaleY,0x00405D00,function
 SetSecondaryHostSlot,0x00417AD0,function
 SumRetainedRecordFirstBytes,0x00459390,function
 SwitchAnimationVmScript,0x0044AE60,function
