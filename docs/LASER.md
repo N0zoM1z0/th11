@@ -1364,3 +1364,15 @@ view avoids changing the shared LaserDataInf declaration before all
 slots are recovered. The full 56-byte contribution matches without
 address fields. Original nominal ownership remains open.
 Evidence: `.analysis/gpt-web-20261214n/laser-query-strict.json`.
+
+### Real collision transition animation producers (2026-12-14)
+
+Link the real animation VM allocation, publication, binding, and renderer
+lookup producers in the focused CheckLaserPlayerCollision context. The
+transition callee now receives EAX instead of EDI, restoring the caller's
+ESI player lifetime, the original call offset, and all subsequent exits.
+The complete owner improves from 637/639 bytes and 181/208 aligned keys
+to 639 bytes and 203/208 keys. Strict comparison replays all seven fields
+and reports 27 differences, confined to the x87 rotation at +95..127.
+No canonical exact context is changed. Evidence:
+`.analysis/gpt-web-20261214n/laser-collision-real-factory-strict.json`.
