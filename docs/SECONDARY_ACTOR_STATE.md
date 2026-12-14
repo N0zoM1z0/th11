@@ -474,3 +474,18 @@ configured unit without a clamp. The game clock reset clears its two adjacent
 counters. All eleven complete contributions and eight linked fields pass a
 single scoped cold replay. The original nominal owners remain indeterminate.
 Evidence: `.analysis/gpt-web-20261214-next4/leaves-final-cold.log`.
+
+### Retained VM and selection controls (2026-12-14)
+
+Twelve independent retained entries now have complete C++ owners in
+`RetainedVmAndSelectionControls.cpp`. The VM accessors use the established
+instruction, event, translation and flag fields; player queries return the
+existing position and animation-file views. The ASCII setter writes the
+reviewed color word. The debug selection initializer preserves the five
+native field stores, and the eight-word clear leaves the original nominal
+storage type open. The 33-byte record initializer at 408320 clears the
+complete 0x214-byte physical record, writes -1 at +208 and returns its
+address. Direct initialization, rather than placement new with its
+additional null test, reproduces the native body. All twelve complete
+contributions and three linked fields pass scoped cold replay. Evidence:
+`.analysis/gpt-web-20261214-next5/leaves-final-cold.log`.

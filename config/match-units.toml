@@ -32882,3 +32882,198 @@ target_address = 0x00433F70
 size = 26
 linkages = [
 ]
+
+[units.clear-retained-vm-flag0]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["ClearRetainedVmFlag0"]
+symbol = "?ClearRetainedVmFlag0@@YGXPAUAnimationVmView@@@Z"
+target_address = 0x00405B00
+size = 8
+linkages = [
+]
+
+[units.retained-vm-has-instruction]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["RetainedVmHasInstruction"]
+symbol = "?RetainedVmHasInstruction@@YIHPBUAnimationVmView@@@Z"
+target_address = 0x00405D50
+size = 12
+linkages = [
+]
+
+[units.get-retained-player-position]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["GetRetainedPlayerPosition"]
+symbol = "?GetRetainedPlayerPosition@@YGPAUCameraVector@@PAUSecondaryActorReferencesView@@@Z"
+target_address = 0x00406150
+size = 6
+linkages = [
+]
+
+[units.read-retained-spell-flag0]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["ReadRetainedSpellFlag0"]
+symbol = "?ReadRetainedSpellFlag0@@YGIPBUSecondaryActorSpellView@@@Z"
+target_address = 0x00406160
+size = 10
+linkages = [
+]
+
+[units.read-retained-player-animation-file]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["ReadRetainedPlayerAnimationFile"]
+symbol = "?ReadRetainedPlayerAnimationFile@@YAPAUAnimationFileView@@XZ"
+target_address = 0x00406850
+size = 9
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+]
+
+[units.set-retained-vm-event]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["SetRetainedVmEvent"]
+symbol = "?SetRetainedVmEvent@@YGXGPAUAnimationVmView@@@Z"
+target_address = 0x0040BB30
+size = 8
+linkages = [
+]
+
+[units.set-retained-ascii-color]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["SetRetainedAsciiColor"]
+symbol = "?SetRetainedAsciiColor@@YIXI@Z"
+target_address = 0x0040DE00
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+]
+
+[units.initialize-retained-debug-selection]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["InitializeRetainedDebugSelection"]
+symbol = "?InitializeRetainedDebugSelection@@YGXPAUSecondaryDebugSelectionStorage@@@Z"
+target_address = 0x0040DFC0
+size = 34
+linkages = [
+]
+
+[units.clear-retained-eight-words]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["ClearRetainedEightWords"]
+symbol = "?ClearRetainedEightWords@@YGXPAI@Z"
+target_address = 0x0040E050
+size = 26
+linkages = [
+]
+
+[units.set-retained-vm-translation-y]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["SetRetainedVmTranslationY"]
+symbol = "?SetRetainedVmTranslationY@@YGXPAUAnimationVmView@@M@Z"
+target_address = 0x00438530
+size = 13
+linkages = [
+]
+
+[units.set-retained-vm-translation-x]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["SetRetainedVmTranslationX"]
+symbol = "?SetRetainedVmTranslationX@@YGXPAUAnimationVmView@@M@Z"
+target_address = 0x00438540
+size = 13
+linkages = [
+]
+
+[units.construct-retained-actor-record]
+artifact_kind = "linked-pe"
+source = "src/RetainedVmAndSelectionControls.cpp"
+inputs = []
+support_sources = ["probes/retained-vm-selection-context.cpp", "probes/retained-vm-selection-public-context.cpp"]
+normal_support_sources = ["probes/retained-vm-selection-public-context.cpp"]
+output_dir = "build/match-linked/RetainedVmSelection"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedVmSelectionProbe@40"
+functions = ["ConstructRetainedActorRecord"]
+symbol = "?ConstructRetainedActorRecord@@YIPAUSecondaryActorRecord@@PAU1@@Z"
+target_address = 0x00408320
+size = 33
+linkages = [
+  { offset = 12, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
