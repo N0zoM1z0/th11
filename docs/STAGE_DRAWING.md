@@ -8,16 +8,16 @@ return with `RET4`; incoming ECX/EDX are not parameters.
 
 | Entry | Reviewed owner | Source contribution | State |
 | --- | ---: | ---: | --- |
-| DrawStage,0x00403130 | 1,128 bytes through0x00403597 | 1,106 bytes | Non-exact |
-| DrawStageOverlay,0x004035A0 | 854 bytes through0x004038F5 | 852 bytes | Non-exact |
+| DrawStage,0x00403130 | 1,128 bytes through0x00403597 | 1,128 bytes | Exact, 80 fields |
+| DrawStageOverlay,0x004035A0 | 854 bytes through0x004038F5 | 882 bytes | Non-exact, 574 masked residuals |
 
 Both owners are contiguous, include their internal alignment, have no embedded
 tables and have no external interior references. They are separated from the
 preceding/following entries by CC padding. Their only reviewed entry references
 are the lifecycle callback adapters. Origin is authored game logic; original
-TU partition remains unknown. Diagnostic address-masked differences are754
-and526 positions respectively; shifted instructions make these counts unsuitable
-as progress percentages. No canonical exact units have been added.
+TU partition remains unknown. The main draw now has a canonical exact proof. The overlay remains a
+frontier; displaced instructions make its masked count unsuitable as a
+progress percentage.
 
 ## Adjacent exact 26-byte renderer tint reset (2026-11-16)
 
@@ -114,3 +114,25 @@ fog/Z render-state changes, and stage draw counters. These are natural
 C++ source coverage, not linked-byte exactness. See
 [STAGE_CULLING.md](STAGE_CULLING.md) for the new object/record layouts,
 native calling graph, numerical behavior and remaining codegen work.
+
+## Exact main stage draw (2026-12-14)
+
+The complete 1,128-byte DrawStage now calls the maintained screen-effect
+creator, ImmediateVmView::DrawByMode, camera and renderer functions, layer
+drawer and stage timer setter. The overlay similarly calls the real renderer
+layer dispatcher and timer offset. Independent inputs in the diagnostic
+probe preserve the native screen-effect, camera and timer call contracts.
+Reading the tint alpha byte, capturing its DWORD before publishing renderer
+state, and clearing the three integer draw counters in each conditional
+branch recover the original test/store scheduling. The embedded-VM path
+recaptures the renderer after the viewport call, before setting camera index
+2; its fog transition uses that captured renderer. The final VC9 RTM /GL
+owner passes strict replay of all 80 linked fields and all 1,128 bytes.
+Canonical unit `draw-stage-backlog`; evidence: `.analysis/gpt-web-20261214y/`
+`draw-strict.json` and `draw-final-cold.log`.
+
+The real-callee overlay context improves from 914 to 882 bytes (native
+854), with 574 masked residuals versus 616. The new residual positions are
+explicitly recorded, and the overlay has no exact credit. Seven existing
+exact consumers of the shared source remain to be revalidated in this
+checkpoint.

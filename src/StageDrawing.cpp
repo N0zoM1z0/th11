@@ -1,5 +1,9 @@
 #include "StageDrawing.hpp"
 #include "FrameLoop.hpp"
+#include "AnimationImmediateDrawViews.hpp"
+#include "AnimationRendererDispatch.hpp"
+#include "SecondaryHud.hpp"
+#include "SecondaryActorState.hpp"
 #include <string.h>
 
 static __forceinline StageCameraView &RuntimeStageCamera()
@@ -101,7 +105,7 @@ int __stdcall DrawStage(StageResourceView *self)
     {
         if (self->timer2ff4.current < 30)
         {
-            CreateStageTransition(3, 30, 0, 0, 10);
+            CreateSecondaryHudScreenEffect(3, 30, 0, 0, 10);
             self->flags2ff0 |= 1;
             SetStageTimer(&self->timer2ff4, 1);
         }
@@ -112,14 +116,15 @@ int __stdcall DrawStage(StageResourceView *self)
         }
     }
     RenderBatchView *renderer = g_RenderBatch;
-    if (self->tint & 0xff000000)
+    if (reinterpret_cast<const unsigned char *>(&self->tint)[3])
     {
+        unsigned int tint = self->tint;
         RenderTint(renderer).enabled = 1;
-        RenderTint(renderer).tint = self->tint;
+        RenderTint(renderer).tint = tint;
     }
-    self->drawOffset.x = self->drawOffset.y = self->drawOffset.z = 0.0f;
     if (self->flags2ff0 & 1)
     {
+        memset(&self->drawOffset, 0, sizeof(self->drawOffset));
         if (reinterpret_cast<AnimationVmView *>(&self->vms180[0])->unknown3ac)
         {
             SelectRuntimeCamera(&g_MainRuntime, 2);
@@ -129,11 +134,20 @@ int __stdcall DrawStage(StageResourceView *self)
             StageEmbeddedVm *vm = self->vms180;
             for (int i = 0; i < 8; ++i, ++vm)
                 if (reinterpret_cast<AnimationVmView *>(vm)->unknown3ac)
-                    DrawAnimationVm(g_RenderBatch, reinterpret_cast<AnimationVmView *>(vm));
+                    reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(g_RenderBatch);
             StageRenderState(D3DRS_ZWRITEENABLE, TRUE);
-            StagePerspective();
+            FrameRuntime().activeCamera = reinterpret_cast<CameraView *>(&RuntimeStageCamera());
+            ApplyPerspectiveCamera(&RuntimeStageCamera().view);
+            static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->SetViewport(&FrameRuntime().activeCamera->viewport);
+            renderer = g_RenderBatch;
+            FrameRuntime().activeCameraIndex = 2;
         }
-        StageFog(TRUE);
+        if (FrameRuntime().fogEnabled != TRUE)
+        {
+            FlushRenderBatch(renderer);
+            FrameRuntime().fogEnabled = TRUE;
+            static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->SetRenderState(D3DRS_FOGENABLE, TRUE);
+        }
         DrawStageLayer(self, 0);
         DrawStageLayer(self, 1);
         DrawStageLayer(self, 2);
@@ -147,6 +161,8 @@ int __stdcall DrawStage(StageResourceView *self)
         if (self->drawCount)
             ++self->drawCount;
     }
+    else
+        memset(&self->drawOffset, 0, sizeof(self->drawOffset));
     StageRestoreTint(self, renderer);
     FlushRenderBatch(renderer);
     static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice)->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
@@ -164,9 +180,9 @@ int __stdcall DrawStageOverlay(StageResourceView *self)
         StageFog(FALSE);
         StageRenderState(D3DRS_ZWRITEENABLE, FALSE);
         StageRenderState(D3DRS_ZFUNC, D3DCMP_ALWAYS);
-        DrawAnimationGroup(g_RenderBatch, 25);
+        DrawAnimationRendererLayer(reinterpret_cast<AnimationRenderer *>(g_RenderBatch), 25);
         StageRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        DrawAnimationGroup(g_RenderBatch, 26);
+        DrawAnimationRendererLayer(reinterpret_cast<AnimationRenderer *>(g_RenderBatch), 26);
         StageRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
         StageFogParameters(self);
     }
@@ -186,7 +202,7 @@ int __stdcall DrawStageOverlay(StageResourceView *self)
     StageRestoreTint(self, renderer);
     if (self->timer2ff4.current > 0)
     {
-        AddStageTimer(&self->timer2ff4, -1.0f);
+        OffsetSecondaryTimer(&self->timer2ff4, -1.0f);
         if (self->timer2ff4.current <= 0)
         {
             reinterpret_cast<unsigned char *>(&self->tint)[3] = 0xff;

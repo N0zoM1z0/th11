@@ -92,6 +92,11 @@ cursor lifetime are recovered. Two local exact consumers pass; wide
 positioned-ID validation and the shifted final scale field remain pending.
 See [mesh effects](MESH_EFFECTS.md).
 
+The complete `DrawStage` at `0x403130` is now exact across 1,128 bytes
+and 80 fields in the real camera/renderer/screen-effect context. Overlay
+remains nonexact (882/854 bytes, 574 masked residuals); existing shared
+consumers need scoped replay. See [stage drawing](STAGE_DRAWING.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`
