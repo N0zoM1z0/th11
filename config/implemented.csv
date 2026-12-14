@@ -138,6 +138,8 @@ DisableRetainedPolarMotion4021F0
 DisableRetainedPolarMotion4104C0
 EnableRetainedSelectionWrap
 EnableRetainedStageTint
+ExecuteRetainedAnimationIdEvent
+FindRetainedAnimationPosition
 GetRetainedActorCounter
 GetRetainedActorManagerCounter
 GetRetainedAnimationRotationX
@@ -165,9 +167,12 @@ InvalidateRetainedRendererGeometry
 InvalidateRetainedRendererPointFilter
 LinkRetainedChainNodes
 LockRetainedActorTracking
+MarkRetainedAnimationSlot
 MoveRetainedSelectionNext
 MoveRetainedSelectionPrevious
 PlayRetainedPreparedMusic
+PositionRetainedAnimationId
+PositionRetainedAnimationIdRaw
 ReadRetainedActorAnimationFile
 ReadRetainedActorCount
 ReadRetainedActorFlag0Clear
@@ -219,6 +224,7 @@ ReadRetainedTextSurfaceWidth
 ReadRetainedVmMarker
 RecomposeSecondaryHostMotion
 RegisterRetainedPbgFile
+ReleaseRetainedAnimationId
 ReleaseRetainedAnimationScaleReference
 ReleaseRetainedAuxiliaryOwnerStorage
 ReleaseRetainedFrameTimingStorage
@@ -255,6 +261,7 @@ RetainedTextSurfaceHasBitmap
 RetainedTimerChanged42F3D0
 RetainedVmHasInstruction
 RetainedVmIdsEqual
+RetainedWordIsPositive
 RetainedWordIsZero
 SaveRetainedSelection
 ScaleRetainedStageVector
@@ -307,6 +314,7 @@ SetRetainedVmScaleY
 SetRetainedVmTranslationX
 SetRetainedVmTranslationY
 SetSecondaryHostSlot
+SignalRetainedAnimationIdEvent
 StopRetainedFogTween
 SubtractRetainedNormalizedAngle
 SubtractRetainedScriptTime

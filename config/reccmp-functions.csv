@@ -108,6 +108,8 @@ DisableRetainedPolarMotion4021F0,0x004021F0,function
 DisableRetainedPolarMotion4104C0,0x004104C0,function
 EnableRetainedSelectionWrap,0x0040DF40,function
 EnableRetainedStageTint,0x00405EC0,function
+ExecuteRetainedAnimationIdEvent,0x00456550,function
+FindRetainedAnimationPosition,0x004564A0,function
 GetRetainedActorCounter,0x004103F0,function
 GetRetainedActorManagerCounter,0x00410400,function
 GetRetainedAnimationRotationX,0x00419680,function
@@ -135,9 +137,12 @@ InvalidateRetainedRendererGeometry,0x0042B850,function
 InvalidateRetainedRendererPointFilter,0x0042B860,function
 LinkRetainedChainNodes,0x004246D0,function
 LockRetainedActorTracking,0x00410680,function
+MarkRetainedAnimationSlot,0x0040E010,function
 MoveRetainedSelectionNext,0x0040DF60,function
 MoveRetainedSelectionPrevious,0x0040DF50,function
 PlayRetainedPreparedMusic,0x00449FB0,function
+PositionRetainedAnimationId,0x004566B0,function
+PositionRetainedAnimationIdRaw,0x004566A0,function
 ReadAnimationFileTexture,0x0042B650,function
 ReadRetainedActorAnimationFile,0x00408350,function
 ReadRetainedActorCount,0x0040D090,function
@@ -190,6 +195,7 @@ ReadRetainedTextSurfaceWidth,0x00443380,function
 ReadRetainedVmMarker,0x00424630,function
 RecomposeSecondaryHostMotion,0x00459670,function
 RegisterRetainedPbgFile,0x004421B0,function
+ReleaseRetainedAnimationId,0x00456690,function
 ReleaseRetainedAnimationScaleReference,0x00459AE0,function
 ReleaseRetainedAuxiliaryOwnerStorage,0x0040E2A0,function
 ReleaseRetainedFrameTimingStorage,0x00419D50,function
@@ -261,6 +267,7 @@ RetainedTextSurfaceHasBitmap,0x004433A0,function
 RetainedTimerChanged42F3D0,0x0042F3D0,function
 RetainedVmHasInstruction,0x00405D50,function
 RetainedVmIdsEqual,0x00456900,function
+RetainedWordIsPositive,0x004414E0,function
 RetainedWordIsZero,0x0040FC90,function
 SaveRetainedSelection,0x0040DF00,function
 ScaleRetainedStageVector,0x00405A90,function
@@ -313,6 +320,7 @@ SetRetainedVmScaleY,0x00405D00,function
 SetRetainedVmTranslationX,0x00438540,function
 SetRetainedVmTranslationY,0x00438530,function
 SetSecondaryHostSlot,0x00417AD0,function
+SignalRetainedAnimationIdEvent,0x00456540,function
 StopRetainedFogTween,0x004059C0,function
 SubtractRetainedNormalizedAngle,0x00405F60,function
 SubtractRetainedScriptTime,0x0040FE70,function

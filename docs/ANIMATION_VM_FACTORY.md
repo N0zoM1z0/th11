@@ -155,3 +155,17 @@ The default initializer uses the existing scale root plus its reviewed
 four-byte addend. All ten complete contributions and four linked fields
 pass scoped cold replay. Original nominal classes remain open. Evidence:
 `.analysis/gpt-web-20261214-next9/leaves-cold.log`.
+
+### Retained animation ID entry points (2026-12-14)
+
+Eight independently bounded entries now cold-replay exactly in
+`RetainedAnimationIdEntries.cpp`. The 40E010 owner resolves a document slot
+and invokes the real renderer marker. The 4564A0 owner returns the VM's
+observed position field, or null when the ID cannot be resolved. The
+456540/456550 event adapters and 4566A0/4566B0 position adapters forward the
+actual ID value, preserving the native private event/position interfaces.
+The 456690 release entry invokes the maintained release body before clearing
+the stored ID. The separate signed positive-word predicate at 4414E0
+retains its ECX input. All eight complete contributions and eight linked
+fields pass scoped cold replay; original nominal ownership remains open.
+Evidence: `.analysis/gpt-web-20261214-next14/leaves-cold.log`.

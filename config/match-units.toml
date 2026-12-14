@@ -34860,3 +34860,139 @@ size = 10
 linkages = [
   { offset = 2, type = "REL32", symbol = "__time64", target = 0x004608B7 },
 ]
+
+[units.mark-retained-animation-slot]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIdEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-id-context.cpp", "probes/retained-animation-id-public-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "probes/secondary-actor-animation-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/MenuControllerSupport.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp"]
+normal_support_sources = ["probes/retained-animation-id-public-context.cpp", "src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIdEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIdProbe@24"
+functions = ["MarkRetainedAnimationSlot"]
+symbol = "?MarkRetainedAnimationSlot@@YGXH@Z"
+target_address = 0x0040E010
+size = 21
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 15, type = "REL32", symbol = "?MarkMenuFileAnimations@@YGXPAURenderBatchView@@PAUAnimationFileView@@@Z", target = 0x004564C0 },
+]
+
+[units.find-retained-animation-position]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIdEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-id-context.cpp", "probes/retained-animation-id-public-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "probes/secondary-actor-animation-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/MenuControllerSupport.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp"]
+normal_support_sources = ["probes/retained-animation-id-public-context.cpp", "src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIdEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIdProbe@24"
+functions = ["FindRetainedAnimationPosition"]
+symbol = "?FindRetainedAnimationPosition@@YGPAUCameraVector@@PAURenderBatchView@@UAnimationVmId@@@Z"
+target_address = 0x004564A0
+size = 27
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+]
+
+[units.signal-retained-animation-id-event]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIdEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-id-context.cpp", "probes/retained-animation-id-public-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "probes/secondary-actor-animation-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/MenuControllerSupport.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp"]
+normal_support_sources = ["probes/retained-animation-id-public-context.cpp", "src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIdEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIdProbe@24"
+functions = ["SignalRetainedAnimationIdEvent"]
+symbol = "?SignalRetainedAnimationIdEvent@@YGXPBUAnimationVmId@@F@Z"
+target_address = 0x00456540
+size = 9
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+]
+
+[units.execute-retained-animation-id-event]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIdEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-id-context.cpp", "probes/retained-animation-id-public-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "probes/secondary-actor-animation-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/MenuControllerSupport.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp"]
+normal_support_sources = ["probes/retained-animation-id-public-context.cpp", "src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIdEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIdProbe@24"
+functions = ["ExecuteRetainedAnimationIdEvent"]
+symbol = "?ExecuteRetainedAnimationIdEvent@@YGXPBUAnimationVmId@@F@Z"
+target_address = 0x00456550
+size = 9
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+]
+
+[units.release-retained-animation-id]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIdEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-id-context.cpp", "probes/retained-animation-id-public-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "probes/secondary-actor-animation-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/MenuControllerSupport.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp"]
+normal_support_sources = ["probes/retained-animation-id-public-context.cpp", "src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIdEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIdProbe@24"
+functions = ["ReleaseRetainedAnimationId"]
+symbol = "?ReleaseRetainedAnimationId@@YGXPAUAnimationVmId@@@Z"
+target_address = 0x00456690
+size = 15
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+]
+
+[units.position-retained-animation-id-raw]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIdEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-id-context.cpp", "probes/retained-animation-id-public-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "probes/secondary-actor-animation-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/MenuControllerSupport.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp"]
+normal_support_sources = ["probes/retained-animation-id-public-context.cpp", "src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIdEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIdProbe@24"
+functions = ["PositionRetainedAnimationIdRaw"]
+symbol = "?PositionRetainedAnimationIdRaw@@YGXPBUAnimationVmId@@PBUCameraVector@@@Z"
+target_address = 0x004566A0
+size = 9
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?PositionSecondaryAnimationRaw@@YGXUAnimationVmId@@PBUCameraVector@@@Z", target = 0x00456330 },
+]
+
+[units.position-retained-animation-id]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIdEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-id-context.cpp", "probes/retained-animation-id-public-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "probes/secondary-actor-animation-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/MenuControllerSupport.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp"]
+normal_support_sources = ["probes/retained-animation-id-public-context.cpp", "src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIdEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIdProbe@24"
+functions = ["PositionRetainedAnimationId"]
+symbol = "?PositionRetainedAnimationId@@YGXPBUAnimationVmId@@PBUCameraVector@@@Z"
+target_address = 0x004566B0
+size = 9
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?PositionSecondaryAnimation@@YGXUAnimationVmId@@PBUCameraVector@@@Z", target = 0x004563A0 },
+]
+
+[units.retained-word-is-positive]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIdEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-id-context.cpp", "probes/retained-animation-id-public-context.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "probes/secondary-actor-animation-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/MenuControllerSupport.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp"]
+normal_support_sources = ["probes/retained-animation-id-public-context.cpp", "src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIdEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIdProbe@24"
+functions = ["RetainedWordIsPositive"]
+symbol = "?RetainedWordIsPositive@@YIHPBH@Z"
+target_address = 0x004414E0
+size = 8
+linkages = [
+]
