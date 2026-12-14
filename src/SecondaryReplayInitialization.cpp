@@ -137,9 +137,9 @@ int ReplayRecordRegistryView::InitializeRecord(TitleMenuRecordView *record, int 
         if (g_SecondaryDialogueSession)
             static_cast<ReplayInitHeader *>(state->header)->settings.storage =
                 reinterpret_cast<ReplayInitGateView *>(g_SecondaryDialogueSession)->storage;
-        stage->stage = static_cast<short>(g_StageVariant);
-        stage->seed = g_TextRandomState.seed;
-        g_TextRandomState.calls = 0;
+        static_cast<volatile ReplayInitStage *>(stage)->stage = static_cast<short>(g_StageVariant);
+        static_cast<volatile ReplayInitStage *>(stage)->seed = static_cast<const volatile RandomStateView &>(g_TextRandomState).seed;
+        static_cast<volatile RandomStateView &>(g_TextRandomState).calls = 0;
         stage->fromReplay = g_ReplayModeFlags;
         if (g_ReplayModeFlags)
         {

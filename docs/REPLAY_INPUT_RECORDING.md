@@ -219,3 +219,16 @@ compiler setting. The original focused recipe emits the full 417 bytes,
 both affected wide contexts pass cold replay. Evidence:
 `.analysis/gpt-web-20261214p/replay-frame-final-strict.json` and the
 four `replay-*-cold.log` files in that directory.
+
+### Replay registry and chain caller visibility (2026-12-14)
+
+An independent registry/record/mode call and variable-priority draw-chain
+call retain the original nonconstant registry receiver and draw registration
+argument. The recording path now orders its stage number and RNG seed stores
+before resetting the RNG call count. The cold focused initializer is
+1372/1380 bytes, with 391 masked residuals versus 487 (the context-only
+control gives 394). Newly differing positions are recorded in the frontier;
+the strict comparison still rejects the complete extent. Additional volatile
+bitfield and cursor variants regress and were discarded. Six exact consumers
+in five wide contexts (133 or 215 support sources) remain to be replayed.
+Evidence: `.analysis/gpt-web-20261214aa/replay-{final,context-only,strict}.log`.
