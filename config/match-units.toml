@@ -35196,3 +35196,134 @@ linkages = [
   { offset = 2, type = "REL32", symbol = "??1SecondaryDebugHudOwned@@QAE@XZ", target = 0x0041AFC0 },
   { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.set-retained-selection-count]
+artifact_kind = "linked-pe"
+source = "src/RetainedSelectionAndRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-selection-render-context.cpp", "probes/retained-selection-render-public-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+normal_support_sources = ["probes/retained-selection-render-public-context.cpp"]
+output_dir = "build/match-linked/RetainedSelectionRender"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSelectionRenderProbe@16"
+functions = ["SetRetainedSelectionCount"]
+symbol = "?SetRetainedSelectionCount@@YGXHPAUSecondaryDebugSelectionView@@@Z"
+target_address = 0x0040DF70
+size = 4
+linkages = [
+]
+
+[units.read-retained-selection-current]
+artifact_kind = "linked-pe"
+source = "src/RetainedSelectionAndRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-selection-render-context.cpp", "probes/retained-selection-render-public-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+normal_support_sources = ["probes/retained-selection-render-public-context.cpp"]
+output_dir = "build/match-linked/RetainedSelectionRender"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSelectionRenderProbe@16"
+functions = ["ReadRetainedSelectionCurrent"]
+symbol = "?ReadRetainedSelectionCurrent@@YGHPBUSecondaryDebugSelectionView@@@Z"
+target_address = 0x0040DF80
+size = 3
+linkages = [
+]
+
+[units.read-retained-ending-text-flag1]
+artifact_kind = "linked-pe"
+source = "src/RetainedSelectionAndRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-selection-render-context.cpp", "probes/retained-selection-render-public-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+normal_support_sources = ["probes/retained-selection-render-public-context.cpp"]
+output_dir = "build/match-linked/RetainedSelectionRender"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSelectionRenderProbe@16"
+functions = ["ReadRetainedEndingTextFlag1"]
+symbol = "?ReadRetainedEndingTextFlag1@@YGIPBUEndingTextPlayerView@@@Z"
+target_address = 0x0040EB50
+size = 9
+linkages = [
+]
+
+[units.read-retained-ending-text-flag2]
+artifact_kind = "linked-pe"
+source = "src/RetainedSelectionAndRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-selection-render-context.cpp", "probes/retained-selection-render-public-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+normal_support_sources = ["probes/retained-selection-render-public-context.cpp"]
+output_dir = "build/match-linked/RetainedSelectionRender"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSelectionRenderProbe@16"
+functions = ["ReadRetainedEndingTextFlag2"]
+symbol = "?ReadRetainedEndingTextFlag2@@YGIPBUEndingTextPlayerView@@@Z"
+target_address = 0x0040EB60
+size = 10
+linkages = [
+]
+
+[units.move-retained-selection-forward]
+artifact_kind = "linked-pe"
+source = "src/RetainedSelectionAndRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-selection-render-context.cpp", "probes/retained-selection-render-public-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+normal_support_sources = ["probes/retained-selection-render-public-context.cpp"]
+output_dir = "build/match-linked/RetainedSelectionRender"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSelectionRenderProbe@16"
+functions = ["MoveRetainedSelectionForward"]
+symbol = "?MoveRetainedSelectionForward@@YGHPAUSecondaryDebugSelectionView@@H@Z"
+target_address = 0x0042F360
+size = 13
+linkages = [
+  { offset = 6, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+]
+
+[units.move-retained-selection-backward]
+artifact_kind = "linked-pe"
+source = "src/RetainedSelectionAndRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-selection-render-context.cpp", "probes/retained-selection-render-public-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+normal_support_sources = ["probes/retained-selection-render-public-context.cpp"]
+output_dir = "build/match-linked/RetainedSelectionRender"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSelectionRenderProbe@16"
+functions = ["MoveRetainedSelectionBackward"]
+symbol = "?MoveRetainedSelectionBackward@@YGHPAUSecondaryDebugSelectionView@@H@Z"
+target_address = 0x0042F370
+size = 15
+linkages = [
+  { offset = 8, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+]
+
+[units.exclude-retained-selection-item]
+artifact_kind = "linked-pe"
+source = "src/RetainedSelectionAndRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-selection-render-context.cpp", "probes/retained-selection-render-public-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+normal_support_sources = ["probes/retained-selection-render-public-context.cpp"]
+output_dir = "build/match-linked/RetainedSelectionRender"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSelectionRenderProbe@16"
+functions = ["ExcludeRetainedSelectionItem"]
+symbol = "?ExcludeRetainedSelectionItem@@YGXPAUSecondaryDebugSelectionView@@H@Z"
+target_address = 0x0042F3E0
+size = 20
+linkages = [
+]
+
+[units.reset-retained-render-batch]
+artifact_kind = "linked-pe"
+source = "src/RetainedSelectionAndRenderControls.cpp"
+inputs = []
+support_sources = ["probes/retained-selection-render-context.cpp", "probes/retained-selection-render-public-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+normal_support_sources = ["probes/retained-selection-render-public-context.cpp"]
+output_dir = "build/match-linked/RetainedSelectionRender"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSelectionRenderProbe@16"
+functions = ["ResetRetainedRenderBatch"]
+symbol = "?ResetRetainedRenderBatch@@YAXXZ"
+target_address = 0x0044FCE0
+size = 34
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]

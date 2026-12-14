@@ -138,6 +138,7 @@ DisableRetainedPolarMotion4021F0
 DisableRetainedPolarMotion4104C0
 EnableRetainedSelectionWrap
 EnableRetainedStageTint
+ExcludeRetainedSelectionItem
 ExecuteRetainedAnimationIdEvent
 FindRetainedAnimationPosition
 GetRetainedActorCounter
@@ -168,6 +169,8 @@ InvalidateRetainedRendererPointFilter
 LinkRetainedChainNodes
 LockRetainedActorTracking
 MarkRetainedAnimationSlot
+MoveRetainedSelectionBackward
+MoveRetainedSelectionForward
 MoveRetainedSelectionNext
 MoveRetainedSelectionPrevious
 PlayRetainedPreparedMusic
@@ -183,6 +186,8 @@ ReadRetainedActorStateMask
 ReadRetainedAnimationDocumentSlot
 ReadRetainedBulletCollisionSize
 ReadRetainedBulletScript
+ReadRetainedEndingTextFlag1
+ReadRetainedEndingTextFlag2
 ReadRetainedGameDrawOrUpdateGate
 ReadRetainedGameFlag2
 ReadRetainedGameFreezeTime
@@ -203,6 +208,7 @@ ReadRetainedPlayerSpecialFlagCopy
 ReadRetainedReplayCurrentMask
 ReadRetainedReplayModeFlags
 ReadRetainedReplayPressedMask
+ReadRetainedSelectionCurrent
 ReadRetainedSignedVmScript
 ReadRetainedSpellClock
 ReadRetainedSpellFlag0
@@ -242,6 +248,7 @@ ReleaseRetainedTextResources
 ReleaseRetainedTextureStorage
 ReleaseRetainedWorldBuffer
 ResetRetainedGameClock
+ResetRetainedRenderBatch
 ResetRetainedSecondaryStack
 ResetRetainedSecondaryVmStack
 ResetRetainedTimerScale
@@ -311,6 +318,7 @@ SetRetainedPrimaryStageTint
 SetRetainedProjectileScale
 SetRetainedRendererBlendSeven
 SetRetainedRendererCacheC4
+SetRetainedSelectionCount
 SetRetainedSpellFlag3
 SetRetainedStageVector
 SetRetainedStageVectorDuration

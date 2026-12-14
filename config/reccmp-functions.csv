@@ -108,6 +108,7 @@ DisableRetainedPolarMotion4021F0,0x004021F0,function
 DisableRetainedPolarMotion4104C0,0x004104C0,function
 EnableRetainedSelectionWrap,0x0040DF40,function
 EnableRetainedStageTint,0x00405EC0,function
+ExcludeRetainedSelectionItem,0x0042F3E0,function
 ExecuteRetainedAnimationIdEvent,0x00456550,function
 FindRetainedAnimationPosition,0x004564A0,function
 GetRetainedActorCounter,0x004103F0,function
@@ -138,6 +139,8 @@ InvalidateRetainedRendererPointFilter,0x0042B860,function
 LinkRetainedChainNodes,0x004246D0,function
 LockRetainedActorTracking,0x00410680,function
 MarkRetainedAnimationSlot,0x0040E010,function
+MoveRetainedSelectionBackward,0x0042F370,function
+MoveRetainedSelectionForward,0x0042F360,function
 MoveRetainedSelectionNext,0x0040DF60,function
 MoveRetainedSelectionPrevious,0x0040DF50,function
 PlayRetainedPreparedMusic,0x00449FB0,function
@@ -154,6 +157,8 @@ ReadRetainedActorStateMask,0x00433F50,function
 ReadRetainedAnimationDocumentSlot,0x00441570,function
 ReadRetainedBulletCollisionSize,0x00408380,function
 ReadRetainedBulletScript,0x00408370,function
+ReadRetainedEndingTextFlag1,0x0040EB50,function
+ReadRetainedEndingTextFlag2,0x0040EB60,function
 ReadRetainedGameDrawOrUpdateGate,0x0040BA40,function
 ReadRetainedGameFlag2,0x0040BA30,function
 ReadRetainedGameFreezeTime,0x0040BA80,function
@@ -174,6 +179,7 @@ ReadRetainedPlayerSpecialFlagCopy,0x004106B0,function
 ReadRetainedReplayCurrentMask,0x0041F4C0,function
 ReadRetainedReplayModeFlags,0x00420D50,function
 ReadRetainedReplayPressedMask,0x0041F480,function
+ReadRetainedSelectionCurrent,0x0040DF80,function
 ReadRetainedSignedVmScript,0x00419740,function
 ReadRetainedSpellClock,0x0041A240,function
 ReadRetainedSpellFlag0,0x00406160,function
@@ -213,6 +219,7 @@ ReleaseRetainedTextResources,0x004445E0,function
 ReleaseRetainedTextureStorage,0x00454AE0,function
 ReleaseRetainedWorldBuffer,0x0042B810,function
 ResetRetainedGameClock,0x00420D40,function
+ResetRetainedRenderBatch,0x0044FCE0,function
 ResetRetainedSecondaryStack,0x0040FD30,function
 ResetRetainedSecondaryVmStack,0x0040FF90,function
 ResetRetainedTimerScale,0x004591F0,function
@@ -317,6 +324,7 @@ SetRetainedPrimaryStageTint,0x00407670,function
 SetRetainedProjectileScale,0x0040FD20,function
 SetRetainedRendererBlendSeven,0x0042B890,function
 SetRetainedRendererCacheC4,0x00405D40,function
+SetRetainedSelectionCount,0x0040DF70,function
 SetRetainedSpellFlag3,0x004107A0,function
 SetRetainedStageVector,0x00406010,function
 SetRetainedStageVectorDuration,0x00405CF0,function

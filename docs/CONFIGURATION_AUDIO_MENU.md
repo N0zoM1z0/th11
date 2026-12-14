@@ -206,3 +206,16 @@ Oracle confirms one public source.ltcg.obj PDB/MAP contribution, zero
 relocation fields, and a complete byte-for-byte cold replay with zero
 differences. The neighboring push function still differs and receives no
 credit; the larger 992-byte configuration audio page also remains nonexact.
+
+### Retained selection, ending and renderer controls (2026-12-14)
+
+Eight independent physical entries now cold-replay exactly in
+`RetainedSelectionAndRenderControls.cpp`. The selection count and current
+accessors at 40DF70/40DF80 use the established selection layout. The
+42F360/42F370 movement adapters forward the signed amount to the maintained
+selector; 42F3E0 appends an excluded index and increments the exclusion count.
+The two ending text flag queries use bits 1 and 2 at +0x74. The render batch
+reset at 44FCE0 clears the quad count and restores both vertex cursors to the
+embedded vertex array. All eight entries and three linked fields pass scoped
+cold replay. Original nominal ownership remains open. Evidence:
+`.analysis/gpt-web-20261214-next17/leaves-cold.log`.
