@@ -814,33 +814,12 @@ candidate_size = 57
 target_sha256 = "8cb11a4d86d1fd7647add5b18cd86a111d534f313c4f04ddd17467c829dc1c91"
 residual = ["6-8", "B", "E", "10-13", "15-16", "19-20"]
 
-[frontier.composite-runtime-overlay]
-function = "CompositeRuntimeOverlay"
-unit = "composite-runtime-overlay"
-candidate_size = 59
-target_sha256 = "64d700d8f2126f7949e2e69a7c46d5a8f127d06bd7d9d4c51a4d2fc796c98281"
-residual = ["9-A", "F"]
-
 [frontier.create-ascii-manager]
 function = "CreateAsciiManager"
 unit = "create-ascii-manager"
 candidate_size = 69
 target_sha256 = "a3de51345dd2bde433566f3931293b54020fe585c39edeb579a1aa25df85a619"
 residual = ["0", "11-15", "1A-20", "2B", "2E", "34", "3F", "42-43"]
-
-[frontier.composite-runtime-primary-surface]
-function = "CompositeRuntimePrimarySurface"
-unit = "composite-runtime-primary-surface"
-candidate_size = 73
-target_sha256 = "6f43388262e504dd68871cdfc4df991d0b9103a6001069386c01a2778a00f162"
-residual = ["9-A", "F"]
-
-[frontier.composite-runtime-secondary-surface]
-function = "CompositeRuntimeSecondarySurface"
-unit = "composite-runtime-secondary-surface"
-candidate_size = 73
-target_sha256 = "e87ee43423f3252ef8f63fd60112b4251a6f4ac2c9cebdacdfa307611edeb8cc"
-residual = ["9-A", "F"]
 
 [frontier.advance-retained-auxiliary-motion]
 function = "AdvanceRetainedAuxiliaryMotion"

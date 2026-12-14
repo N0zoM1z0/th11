@@ -68,6 +68,10 @@ fields in the real script/mesh link, leaving 16 operand/stack-home bytes.
 The two row-head binding reloads are restored. Larger interpreter contexts
 and two 215-support-source consumers remain pending. See [stage update](STAGE_UPDATE.md).
 
+All three runtime surface compositors at `0x4293D0`, `0x429420` and
+`0x429470` now pass exact cold comparison (205 total bytes, 25 fields).
+See [surface compositing](RUNTIME_SURFACE_COMPOSITING.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`
