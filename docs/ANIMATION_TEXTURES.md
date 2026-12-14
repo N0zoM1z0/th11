@@ -365,3 +365,16 @@ preserves the 32-byte residual and separate region forwarding callers
 change the extent. Keep the original caller context.
 Evidence: `.analysis/gpt-web-20261214d/texture-selected-strict.json`,
 `texture-data-selected-strict.json` and `texture-affected-cold.log`.
+
+### Independent texture storage release (2026-12-14)
+
+The retained 44-byte entry at 454AE0 releases the texture at +0 and clears
+it, then frees the source at +4 and clears it. The existing physical
+AnimationDocumentTextureView describes both fields. An ordinary independent
+caller restores the ESI receiver. The full owner and free call at +29 pass
+cold strict replay. The neighboring 37-byte auxiliary storage initializer
+at 40E070 also passes its own cold comparison: it clears the 0x24-byte
+owner, sets flag 2 and publishes the singleton at 4A8D74, independently
+corroborating the existing inline construction path. Original nominal
+ownership remains indeterminate. Evidence:
+`.analysis/gpt-web-20261214w/lifecycle-cold.log`.
