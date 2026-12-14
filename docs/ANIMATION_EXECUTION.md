@@ -1772,3 +1772,14 @@ receiver dynamic in the isolated LTCG family. The complete owner passes
 strict comparison with all four address fields. Original nominal class
 and TU are unknown.
 Evidence: `.analysis/gpt-web-20261214b/random-angle-strict.json`.
+
+### Retained identity-matrix initialization (2026-12-14)
+
+The independent 52-byte entry at 401F30 writes all sixteen D3DMATRIX
+cells: twelve off-diagonal zeroes followed by four diagonal ones, in
+descending offset order within each group. The existing VM reset uses
+the same natural chained assignments. A dynamic matrix caller in an
+isolated VC9 RTM /GL family preserves the private EAX receiver and the
+two x87 constant loads. Complete strict replay has no address fields
+and zero differences. The original nominal owner remains open.
+Evidence: `.analysis/gpt-web-20261214d/matrix-strict.json`.

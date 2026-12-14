@@ -27829,3 +27829,17 @@ size = 64
 linkages = [
   { offset = 5, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
 ]
+
+[units.initialize-retained-animation-matrix]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationMatrix.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-matrix-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationMatrix"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationMatrixProbe@4"
+functions = ["InitializeRetainedAnimationMatrix"]
+symbol = "?InitializeRetainedAnimationMatrix@@YGXPAU_D3DMATRIX@@@Z"
+target_address = 0x00401F30
+size = 52
+linkages = []

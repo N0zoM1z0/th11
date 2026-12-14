@@ -1488,3 +1488,4 @@ RestartRetainedScreenEffectTimer
 AdvanceRetainedAuxiliaryMotion
 UpdateRetainedAuxiliaryMotion
 InstallRetainedAuxiliaryMotion
+InitializeRetainedAnimationMatrix

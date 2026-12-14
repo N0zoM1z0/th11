@@ -1489,3 +1489,4 @@ RestartRetainedScreenEffectTimer,0x00448A50,function
 AdvanceRetainedAuxiliaryMotion,0x0040E990,function
 UpdateRetainedAuxiliaryMotion,0x0040E4A0,function
 InstallRetainedAuxiliaryMotion,0x0040E4E0,function
+InitializeRetainedAnimationMatrix,0x00401F30,function
