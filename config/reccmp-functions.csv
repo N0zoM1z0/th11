@@ -1490,3 +1490,5 @@ AdvanceRetainedAuxiliaryMotion,0x0040E990,function
 UpdateRetainedAuxiliaryMotion,0x0040E4A0,function
 InstallRetainedAuxiliaryMotion,0x0040E4E0,function
 InitializeRetainedAnimationMatrix,0x00401F30,function
+SuspendRetainedAnimationTree,0x00456560,function
+ResumeRetainedAnimationTree,0x004565B0,function

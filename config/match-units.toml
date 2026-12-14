@@ -27843,3 +27843,37 @@ symbol = "?InitializeRetainedAnimationMatrix@@YGXPAU_D3DMATRIX@@@Z"
 target_address = 0x00401F30
 size = 52
 linkages = []
+
+[units.suspend-retained-animation-tree]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationTreeState.cpp"
+inputs = []
+support_sources = ["src/StageMesh.cpp", "probes/retained-animation-tree-state-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationTreeState"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationTreeStateProbe@16"
+functions = ["SuspendRetainedAnimationTree"]
+symbol = "?SuspendRetainedAnimationTree@@YGXABUAnimationVmId@@@Z"
+target_address = 0x00456560
+size = 78
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+]
+
+[units.resume-retained-animation-tree]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationTreeState.cpp"
+inputs = []
+support_sources = ["src/StageMesh.cpp", "probes/retained-animation-tree-state-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationTreeState"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationTreeStateProbe@16"
+functions = ["ResumeRetainedAnimationTree"]
+symbol = "?ResumeRetainedAnimationTree@@YGXABUAnimationVmId@@@Z"
+target_address = 0x004565B0
+size = 92
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 10, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+]

@@ -1783,3 +1783,17 @@ isolated VC9 RTM /GL family preserves the private EAX receiver and the
 two x87 constant loads. Complete strict replay has no address fields
 and zero differences. The original nominal owner remains open.
 Evidence: `.analysis/gpt-web-20261214d/matrix-strict.json`.
+
+### Retained animation tree suspend/resume operations (2026-12-14)
+
+The two independent entries at 456560 and 4565B0 resolve a VM ID using the
+real renderer lookup, then exchange the flag-2 visibility state with the
+0x20000 execution-inhibit state. The marker at +18 gates traversal of the
+related nodes at +14. The root updates both bits in one store; descendants
+use two ordered stores, clearing then setting for suspend, setting then
+clearing for resume. This distinction matters to the observed load/store
+sequence and is preserved by natural C++. The complete 78-byte and 92-byte
+owners replay exactly, with the actual renderer and lookup fields. The
+six-byte loop alignment in the second owner is compiler-generated, not
+inserted by source. Original class and TU identity remain indeterminate.
+Evidence: `.analysis/gpt-web-20261214d/*retained-animation-tree-strict.json`.
