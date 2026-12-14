@@ -614,3 +614,11 @@ consumer passes scoped cold replay. Remaining differences concern position
 cursor and loop-counter allocation, argument preparation and x87 scheduling.
 Evidence: `.analysis/gpt-web-20261214ag/mode2-final.log` and
 `mode2-affected-cold.log`.
+
+The existing EndSecondarySpecialState (406860, 93 bytes) and mode 1
+clearing postpass (407B50, 85 bytes) now pass their independent cold
+comparisons in the real mode-update and clearing context. All eight
+linked fields replay with zero differences. The state transition preserves
+its timer initialization guard and signed frame publication; mode 1
+preserves the independent spell-mask reads between the two calls.
+Evidence: `.analysis/gpt-web-20261214ag/finish-state-mode1-cold.log`.
