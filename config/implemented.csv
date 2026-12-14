@@ -1496,3 +1496,5 @@ RotateRetainedAnimationPoint
 RotateRetainedAnimationPointCopy
 SetRetainedVmTranslation
 InitializeRetainedChainManager
+HasRetainedAnimationTextureTable
+AreRetainedAnimationDocumentsIdle

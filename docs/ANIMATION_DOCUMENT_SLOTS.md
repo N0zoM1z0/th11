@@ -157,3 +157,16 @@ Explicit Ghidra spans distinguish the four CC-bounded owners; no incoming
 or foreign interior references were observed. Original nominal ownership
 remains unknown. Evidence: `.analysis/gpt-web-20261213w/resource-*-review.txt`
 and `resources-cold.log`.
+
+### Retained document queries (2026-12-14)
+
+The 44EF40 entry checks the VM sprite, its nonnegative document index,
+the corresponding live document, and its texture table at +120.
+Writing the three failure tests separately recovers the early shared
+failure block; the combined condition instead placed that block last.
+The 454960 entry walks all 32 document slots, rejecting a live document
+with either pendingDestroy or busy set. Declaring the loop counter
+before the slot pointer restores the original entry scheduling.
+The complete 54- and 50-byte contributions match, including the sole
+renderer global address field. Original nominal ownership is open.
+Evidence: `.analysis/gpt-web-20261214g/*retained-animation-*-strict.json`.
