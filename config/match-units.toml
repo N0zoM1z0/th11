@@ -28246,3 +28246,31 @@ symbol = "?QueryRetainedLaserCircles@@YGHPAVLaserInf@@PBUCameraVector@@M@Z"
 target_address = 0x00425070
 size = 56
 linkages = []
+
+[units.read-retained-music-track]
+artifact_kind = "linked-pe"
+source = "src/RetainedMusicAccessors.cpp"
+inputs = []
+support_sources = ["probes/retained-music-accessors-context.cpp"]
+output_dir = "build/match-linked/RetainedMusicAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedMusicAccessorsProbe@12"
+functions = ["ReadRetainedMusicTrack"]
+symbol = "?ReadRetainedMusicTrack@@YGPAUSoundTrackRecord@@PAUMusicDecoderView@@@Z"
+target_address = 0x0044AAB0
+size = 7
+linkages = []
+
+[units.read-retained-music-decoder]
+artifact_kind = "linked-pe"
+source = "src/RetainedMusicAccessors.cpp"
+inputs = []
+support_sources = ["probes/retained-music-accessors-context.cpp"]
+output_dir = "build/match-linked/RetainedMusicAccessors"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedMusicAccessorsProbe@12"
+functions = ["ReadRetainedMusicDecoder"]
+symbol = "?ReadRetainedMusicDecoder@@YGPAUMusicDecoderView@@PAUMusicSoundBaseView@@@Z"
+target_address = 0x0044AAC0
+size = 4
+linkages = []

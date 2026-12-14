@@ -509,3 +509,12 @@ The prepared-music loader and sound shutdown corroborate this array.
 The complete 32-byte linked contribution matches the free call at +13
 and all remaining bytes. Original nominal ownership is open.
 Evidence: `.analysis/gpt-web-20261214k/music-cleanup-strict.json`.
+
+### Retained music pointer reads (2026-12-14)
+
+The independent 44AAB0 and 44AAC0 entries read the already established
+track pointer at decoder+90 and decoder pointer at sound owner+C.
+Their complete 7- and 4-byte contributions match without address
+fields in the dynamic linked context. The exact physical reads do
+not establish original nominal owner or TU identity.
+Evidence: `.analysis/gpt-web-20261214n/read-retained-music-*-strict.json`.

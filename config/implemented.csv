@@ -1513,3 +1513,5 @@ ResetRetainedGameplayState
 DestroyRetainedRuntimeWorker
 SettleRetainedSpellTimeIfPresent
 QueryRetainedLaserCircles
+ReadRetainedMusicTrack
+ReadRetainedMusicDecoder

@@ -1514,3 +1514,5 @@ ResetRetainedGameplayState,0x00420E20,function
 DestroyRetainedRuntimeWorker,0x00429010,function
 SettleRetainedSpellTimeIfPresent,0x0040C480,function
 QueryRetainedLaserCircles,0x00425070,function
+ReadRetainedMusicTrack,0x0044AAB0,function
+ReadRetainedMusicDecoder,0x0044AAC0,function
