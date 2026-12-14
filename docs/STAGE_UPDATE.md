@@ -6,10 +6,27 @@ text section and checked the full owners, branches, callers and neighbors.
 
 | Function | Reviewed target owner | Current primary contribution | State |
 | --- | ---: | ---: | --- |
-| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 87 diagnostic differences |
+| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 16 byte differences after strict field replay |
 | `UpdateStageObjects` (`0x004040F0`) | 153 bytes through `0x00404188` | 148 bytes in the update link | Nonexact; missing stack alignment and a different loop entry |
 
 ## Current linked frontier
+
+The 2026-12-14 checkpoint restores the independent binding-pointer read at
+the beginning of each wave/radial row. VC9 otherwise reuses the preceding
+row-limit pointer. `ReloadStageMesh` expresses the observed read via the
+actual member type. In the real script/mesh link, both formerly displaced
+fields now match: all 53 fields replay, and the full 1,677-byte owner has
+only 16 residual bytes (previously 79 masked residuals). Four concern the
+wave row's `ESP+0x10` home rather than `ESP+0x20`; twelve concern two
+commuted Y additions that changed when the loop heads were corrected.
+The mesh-only link has 17 masked differences (formerly 80), retaining an
+additional RNG caller ABI gap. The isolated link improves from 185 to 179.
+The ratchet is explicitly rebaselined for these three measured contexts: the
+new twelve operand differences are acknowledged, not omitted. The larger
+interpreter contexts and the two wide exact consumers are not revalidated.
+See `.analysis/gpt-web-20261214t/stage-script-strict.log` and
+`stage-final-mesh.log`.
+
 
 Keeping `AnimationRandomUnit` live with a dynamic state prevents VC9 from
 specializing `RandomNext32` to the stage's global text RNG. The stage caller

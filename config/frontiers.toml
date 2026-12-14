@@ -563,8 +563,7 @@ function = "UpdateStage"
 unit = "update-stage"
 candidate_size = 1677
 target_sha256 = "9750a06079f55d978dc5035d9ed45598bb16ec614b08ba64c0b7746f9812ec42"
-residual = ["16C-16D", "172-177", "179-17D", "182-186", "18B-18F", "191-19E", "1A0-1AF", "1B4-1BD", "1C2-1CF", "1E8", "289", "28B", "291", "296", "298", "29A", "29C", "29F", "324-327", "329-33B", "340-34D", "34F-352", "357-35B", "35D-36A", "36C-36D", "372-38F", "5DF", "5E3", "5E8", "5EA", "5EC", "5F1", "614"]
-
+residual = ["16C-16D", "172-177", "179-17D", "182-186", "18B-18F", "191-19E", "1A0-1A4", "1A6-1AE", "1B1-1B5", "1BA-1C3", "1C8-1CA", "1CC-1CE", "1E8", "225-22A", "28B", "29C", "29F", "324-327", "329-33B", "340-34D", "34F-352", "357-35B", "35D-36A", "36C-36D", "372-376", "378-381", "383-385", "387-38F", "565-56A", "5F1", "614"]
 [frontier.update-stage-real-interpreter-animation-oy]
 function = "UpdateStage"
 unit = "update-stage-real-interpreter-animation-oy"
@@ -584,15 +583,13 @@ function = "UpdateStage"
 unit = "update-stage-real-mesh-callee"
 candidate_size = 1677
 target_sha256 = "9750a06079f55d978dc5035d9ed45598bb16ec614b08ba64c0b7746f9812ec42"
-residual = ["19A", "1A1-1B0", "1B5-1BE", "1C3-1CA", "1CC-1CE", "1E8", "289", "28B", "291", "296", "298", "29A", "29C", "373-385", "387-38F", "5DF", "5E3", "5E8", "5EA", "5EC", "614"]
-
+residual = ["19A", "1E8", "225-22A", "28B", "29C", "565-56A", "614"]
 [frontier.update-stage-real-script-mesh-callees]
 function = "UpdateStage"
 unit = "update-stage-real-script-mesh-callees"
 candidate_size = 1677
 target_sha256 = "9750a06079f55d978dc5035d9ed45598bb16ec614b08ba64c0b7746f9812ec42"
-residual = ["19A", "1A1-1B0", "1B5-1BE", "1C3-1CA", "1CC-1CE", "1E8", "289", "28B", "291", "296", "298", "29A", "29C", "373-385", "387-38F", "5DF", "5E3", "5E8", "5EA", "5EC"]
-
+residual = ["19A", "1E8", "225-22A", "28B", "29C", "565-56A"]
 [frontier.secondary-spell-stage-init-frontier]
 function = "InitializeSecondarySpellStage"
 unit = "secondary-spell-stage-init-frontier"

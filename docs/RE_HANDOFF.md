@@ -63,6 +63,11 @@ linkage spelling refreshed. Wider frame/session and 215-support-source
 consumers remain to be revalidated. See [renderer lifecycle](ANIMATION_RENDERER_LIFECYCLE.md)
 and `.analysis/gpt-web-20261214s/`.
 
+`UpdateStage` now retains its complete 1,677-byte extent and replays all 53
+fields in the real script/mesh link, leaving 16 operand/stack-home bytes.
+The two row-head binding reloads are restored. Larger interpreter contexts
+and two 215-support-source consumers remain pending. See [stage update](STAGE_UPDATE.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

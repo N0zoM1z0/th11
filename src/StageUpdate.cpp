@@ -19,6 +19,14 @@ static __forceinline StageMeshView *StageMesh(StageResourceView *self)
     return reinterpret_cast<StageMeshView *>(self->bindings);
 }
 
+// Each row starts with a fresh binding read, after the preceding row's
+// mesh work and angle update. Preserve that read independently of the
+// outer row-limit test.
+static __forceinline StageMeshView *ReloadStageMesh(StageResourceView *self)
+{
+    return reinterpret_cast<StageMeshView *>(static_cast<volatile StageResourceView *>(self)->bindings);
+}
+
 static __forceinline float StageSine(float angle)
 {
     return static_cast<float>(sin(static_cast<double>(angle)));
@@ -115,7 +123,7 @@ int __fastcall UpdateStage(StageResourceView *self)
                 do
                 {
                     column = 0;
-                    if (column < StageMesh(self)->columns)
+                    if (column < ReloadStageMesh(self)->columns)
                     {
                         float offsetY = static_cast<float>(StageSine(phaseY) * 12.0);
                         do
@@ -155,7 +163,7 @@ int __fastcall UpdateStage(StageResourceView *self)
             for (; row < StageMesh(self)->rows; ++row)
             {
                 column = 0;
-                if (column < StageMesh(self)->columns)
+                if (column < ReloadStageMesh(self)->columns)
                 {
                     double radiusSquared = radius * radius;
                     do
