@@ -214,3 +214,9 @@ actual C++ SecondaryProgramView destructor, unlike the two already-proved
 deleting entries which also call operator delete. The separate screen-effect
 deleting entries at `0x4489C0` and `0x448A30` are likewise cold exact (19 bytes
 each, two call fields each). See `.analysis/gpt-web-20261214z/`.
+
+The independent stage deleting entries at `0x402A60` and `0x402A80` and the
+non-deleting embedded-VM destructor at `0x402150` are cold exact (18, 18,
+30 bytes, five total reviewed fields). These reuse the maintained C++
+destructors with the native null handling. Original nominal ownership is
+open. Evidence: `.analysis/gpt-web-20261214ab/stage-release-cold.log`.

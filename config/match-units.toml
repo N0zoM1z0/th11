@@ -31391,3 +31391,53 @@ size = 18
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
 ]
+
+[units.delete-retained-stage-resource]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageResourceRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-resource-release-context.cpp", "src/StageLifecycle.cpp", "src/StageCallbacks.cpp", "probes/stage-lifecycle-context.cpp", "src/StageResource.cpp", "src/AnimationDocument.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp"]
+output_dir = "build/match-linked/RetainedStageResourceRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageResourceReleaseProbe@12"
+functions = ["DeleteRetainedStageResource"]
+symbol = "?DeleteRetainedStageResource@@YGPAUStageResourceView@@PAU1@@Z"
+target_address = 0x00402A60
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1StageResourceView@@QAE@XZ", target = 0x00402740 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.delete-retained-stage-resource-if-present]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageResourceRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-resource-release-context.cpp", "src/StageLifecycle.cpp", "src/StageCallbacks.cpp", "probes/stage-lifecycle-context.cpp", "src/StageResource.cpp", "src/AnimationDocument.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp"]
+output_dir = "build/match-linked/RetainedStageResourceRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageResourceReleaseProbe@12"
+functions = ["DeleteRetainedStageResourceIfPresent"]
+symbol = "?DeleteRetainedStageResourceIfPresent@@YGXPAUStageResourceView@@@Z"
+target_address = 0x00402A80
+size = 18
+linkages = [
+  { offset = 6, type = "REL32", symbol = "??1StageResourceView@@QAE@XZ", target = 0x00402740 },
+  { offset = 12, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.destroy-retained-embedded-vm]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageResourceRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-resource-release-context.cpp", "src/StageLifecycle.cpp", "src/StageCallbacks.cpp", "probes/stage-lifecycle-context.cpp", "src/StageResource.cpp", "src/AnimationDocument.cpp", "src/ErrorLog.cpp", "src/LogBuffer.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/VmBindings.cpp", "src/AnimationDocumentDestructor.cpp"]
+output_dir = "build/match-linked/RetainedStageResourceRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageResourceReleaseProbe@12"
+functions = ["DestroyRetainedEmbeddedVm"]
+symbol = "?DestroyRetainedEmbeddedVm@@YGXPAUStageEmbeddedVm@@@Z"
+target_address = 0x00402150
+size = 30
+linkages = [
+  { offset = 12, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+]
