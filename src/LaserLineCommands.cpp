@@ -7,13 +7,8 @@
 
 namespace
 {
-struct LineCommand
-{
-    LaserPatternWord values[4];
-    unsigned int operation;
-    int concurrent;
-};
-typedef char LineCommandSize[(sizeof(LineCommand) == 0x18) ? 1 : -1];
+typedef char LineCommandSize[(sizeof(SecondaryHostPattern) == 0x18) ? 1 : -1];
+typedef char LineCommandArraySize[(sizeof(SecondaryHostPatterns) == 0x1b0) ? 1 : -1];
 __forceinline int Sound(LaserLineInf *self)
 { return self->params.commandSound; }
 __forceinline void SetLocalTimer(StageTimerView *time, int frame)
@@ -36,11 +31,11 @@ void LaserLineInf::Unknown00()
 {
     while (static_cast<int>(unknown418) < 18)
     {
-        LineCommand *commands = reinterpret_cast<LineCommand *>(params.commands);
+        SecondaryHostPatterns &commands = *reinterpret_cast<SecondaryHostPatterns *>(params.commands);
         unsigned int index = unknown418;
-        const unsigned int &operation = commands[index].operation;
-        LineCommand *command = &commands[index];
-        if (!operation || (!command->concurrent && patternFlags)) return;
+        const unsigned int &operation = reinterpret_cast<const unsigned int &>(commands.values[index].value4);
+        SecondaryHostPattern *command = &commands.values[index];
+        if (!operation || (!command->value5 && patternFlags)) return;
         if (operation == 0x80000000u)
         {
             unknown418 = index + 1;
@@ -56,14 +51,14 @@ void LaserLineInf::Unknown00()
         case 4:
         {
             patternFlags |= 4;
-            patterns[1].words[0].f = command->values[0].f;
+            patterns[1].words[0].f = command->real0;
             float nextAngle;
-            if (command->values[1].f <= -990.0) nextAngle = angle;
-            else if (command->values[1].f >= 990.0) nextAngle = AngleToSecondaryPlayer(&position);
-            else nextAngle = command->values[1].f;
+            if (command->real1 <= -990.0) nextAngle = angle;
+            else if (command->real1 >= 990.0) nextAngle = AngleToSecondaryPlayer(&position);
+            else nextAngle = command->real1;
             patterns[1].words[1].f = nextAngle;
             SetStageTimer(&patterns[1].timer, 0);
-            patterns[1].words[5].i = command->values[2].i;
+            patterns[1].words[5].i = command->value2;
             reinterpret_cast<LaserInitialPolarVector *>(&patterns[1].words[2])->SetPolar(
                 patterns[1].words[1].f, patterns[1].words[0].f);
             if (unknown418 && Sound(this) >= 0) QueueMeshEffectSound(Sound(this));
@@ -72,10 +67,10 @@ void LaserLineInf::Unknown00()
         }
         case 8:
             patternFlags |= 8;
-            patterns[2].words[0].f = command->values[0].f;
-            patterns[2].words[1].f = command->values[1].f;
+            patterns[2].words[0].f = command->real0;
+            patterns[2].words[1].f = command->real1;
             SetStageTimer(&patterns[2].timer, 0);
-            patterns[2].words[5].i = command->values[2].i;
+            patterns[2].words[5].i = command->value2;
             if (unknown418 && Sound(this) >= 0) QueueMeshEffectSound(Sound(this));
             ++unknown418;
             continue;
@@ -83,32 +78,32 @@ void LaserLineInf::Unknown00()
         case 0x20:
         case 0x40:
             patternFlags |= operation;
-            patterns[3].words[1].f = command->values[0].f;
+            patterns[3].words[1].f = command->real0;
             {
-                float nextSpeed = command->values[1].f > -999.0 ? command->values[1].f : speed;
+                float nextSpeed = command->real1 > -999.0 ? command->real1 : speed;
                 patterns[3].words[0].f = nextSpeed;
             }
             patterns[3].timer.SetFrame(-1);
-            patterns[3].words[5].i = command->values[2].i;
-            patterns[3].words[6].i = command->values[3].i;
+            patterns[3].words[5].i = command->value2;
+            patterns[3].words[6].i = command->value3;
             patterns[3].words[7].i = 0;
             break;
         case 0x100:
-            if (command->values[2].i <= 0) break;
+            if (command->value2 <= 0) break;
             patternFlags |= operation;
-            patterns[4].words[0].f = command->values[0].f >= 0.0f ? command->values[0].f : speed;
-            --command->values[2].i;
-            patterns[4].words[6].i = command->values[2].i;
+            patterns[4].words[0].f = command->real0 >= 0.0f ? command->real0 : speed;
+            --command->value2;
+            patterns[4].words[6].i = command->value2;
             patterns[4].words[5].i = 0;
-            patterns[4].words[7].i = command->values[3].i;
+            patterns[4].words[7].i = command->value3;
             break;
         case 0x200:
-            *reinterpret_cast<int *>(unknown438) = command->values[2].i;
+            *reinterpret_cast<int *>(unknown438) = command->value2;
             break;
         case 0x800:
         {
             int script = static_cast<int>(static_cast<unsigned int>(
-                g_BulletTypes[command->values[2].i].script) + command->values[3].i);
+                g_BulletTypes[command->value2].script) + command->value3);
             AnimationFileView *file = g_SecondaryActorFiles->file;
             AnimationVmView *animation = reinterpret_cast<AnimationVmView *>(&vm);
             ResetAnimationVm(animation);
@@ -119,35 +114,35 @@ void LaserLineInf::Unknown00()
         }
         case 0x1000:
             patternFlags |= operation;
-            SetStageTimer(&patterns[5].timer, command->values[2].i);
+            SetStageTimer(&patterns[5].timer, command->value2);
             break;
         case 0x2000:
             state = 3;
             break;
         case 0x4000:
-            QueueSecondaryActorSound(command->values[2].i, position.x);
+            QueueSecondaryActorSound(command->value2, position.x);
             break;
         case 0x20000:
             patternFlags |= operation;
-            SetStageTimer(&patterns[6].timer, command->values[2].i);
+            SetStageTimer(&patterns[6].timer, command->value2);
             break;
         case 0x40000:
             patternFlags |= operation;
-            SetLocalTimer(&patterns[6].timer, command->values[2].i);
+            SetLocalTimer(&patterns[6].timer, command->value2);
             break;
         case 0x200000:
-            id = command->values[2].i;
+            id = command->value2;
             unknown418 = index + 1;
             continue;
         case 0x400000:
-            unknown418 = command->values[2].i;
+            unknown418 = command->value2;
             continue;
         case 0x800000:
             patternFlags |= 0x800000u;
-            patterns[8].words[0].f = command->values[0].f;
-            patterns[8].words[1].f = command->values[1].f;
+            patterns[8].words[0].f = command->real0;
+            patterns[8].words[1].f = command->real1;
             SetStageTimer(&patterns[8].timer, 0);
-            patterns[8].words[5].i = command->values[2].i;
+            patterns[8].words[5].i = command->value2;
             break;
         default:
             break;

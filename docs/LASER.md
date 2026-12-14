@@ -1312,3 +1312,15 @@ objects gave the same selected diagnostics and were not retained;
 other arithmetic-order trials had worse alignment. Strict comparison
 rejects the extent. No exact claim or native field declaration changes.
 Evidence: .analysis/gpt-web-20261213t/radius-{selected,sharedtail*,vector*}*.log.
+
+### Shared host command record layout (2026-12-14)
+
+The line command interpreter now uses the existing 18-element
+SecondaryHostPatterns aggregate and SecondaryHostPattern fields, rather
+than a duplicate local six-word command structure. The two real values,
+integer arguments, unsigned opcode interpretation and concurrent gate
+remain distinct. Its complete candidate retains 1232 bytes, 283/287
+operand-sensitive aligned keys, 27 address fields and 13 calls. Changes
+to the count and speed selection expressions did not improve the
+remaining four-byte extent gap. No canonical exact unit consumes this
+source. Evidence: `.analysis/gpt-web-20261214j/laser-host-patterns-diag.log`.
