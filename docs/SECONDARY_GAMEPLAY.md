@@ -7,7 +7,7 @@ LTCG ownership, native product closure and runtime behavior remain separate.
 
 | Owner | Target extent | Current complete candidate | Status |
 | --- | --- | --- | --- |
-| UpdateSecondaryGameplay | 420390/1149 | 1135;334 differing replayed bytes | Source, non-exact |
+| UpdateSecondaryGameplay | 420390/1149 | 1143;240 masked residual bytes | Source, non-exact |
 | UpdateSecondaryEclDebug | 40D600/1212 | 1153;785 differing replayed bytes | Source, non-exact |
 | SecondaryGameplayUpdateCallback | 420840/7 | Normal callback has7-byte shape | Source; no leaf acceptance unit |
 | LoadSecondaryDebugScript entry | 40D4F0/10 | Prototype only | Reviewed boundary; source still open |
@@ -286,3 +286,23 @@ Strict comparison rejects the extent. The original sources shared by
 existing exact contexts are unchanged. Evidence:
 `.analysis/gpt-web-20261213k/gameplay-audio-file-review.txt` and
 `audio-file-final-strict.log`.
+
+### Real gameplay callees and replay root (2026-12-14)
+
+The main gameplay update now invokes the established stage bonus, bullet
+reset, player reset, master precleanup, replay stage transition, HUD
+initialization, master chain pause, transition overlay and screen-effect
+creator directly, instead of their provisional alias declarations. The
+statistics condition at 42078B reads the replay object at 4A8EB8 (+10 mode),
+not the player controller at 4A8EB4. The typed ReplayStateView restores that
+root. The linked context keeps the actual stack callback and independent
+callee arguments, recovering the native 0x54 frame and the two initialization
+paths. All 62 direct calls pair by role. The candidate is 1143/1149 bytes,
+with 240 masked residuals (previously 1161/1149 and 672). The first 0x302
+bytes agree after address masking, apart from displaced downstream branch
+targets. The remaining six-byte gap includes the redundant deletion null
+check and the statistics increment sequence. 71 new residual offsets are
+explicitly recorded; strict full replay is not yet possible. Twenty-four
+existing exact consumers in twenty contexts have not been cold-replayed
+in this checkpoint. Evidence: `.analysis/gpt-web-20261214ab/gameplay-selected.log`
+and `gameplay-calls.txt`.

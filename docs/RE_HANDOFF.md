@@ -98,6 +98,12 @@ remains nonexact (854 bytes, 25 strict residuals, all 69 fields replay). Five sh
 consumers pass scoped cold replay after refreshing the stale DrawWorld
 flush symbol; the two 215-support-source consumers remain pending. See [stage drawing](STAGE_DRAWING.md).
 
+`UpdateSecondaryGameplay` now calls nine actual maintained owners and
+reads the replay mode from the correct root at 4A8EB8. The real-callee
+1143/1149-byte frontier has 240 masked residuals (previously 672); all 62
+direct calls pair. Wider exact consumers remain pending. See
+[gameplay](SECONDARY_GAMEPLAY.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

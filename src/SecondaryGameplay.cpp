@@ -1,6 +1,17 @@
 #include "SecondaryGameplay.hpp"
 #include "StageScript.hpp"
 #include "StageTransitionLifecycle.hpp"
+#include "RuntimeGameStageBonus.hpp"
+#include "Bullet.hpp"
+#include "SecondaryReplayStageLifecycle.hpp"
+#include "SecondaryReplayState.hpp"
+#include "SecondaryHostMiscLeaves.hpp"
+#include "SecondaryHud.hpp"
+
+void __cdecl ResetSecondaryPlayerControllerState();
+void __stdcall PrepareSecondaryMasterDestruction(SecondaryMasterView *self);
+void InitializeSecondaryDebugHudAnimations();
+void __cdecl FinishMenuTransitionOverlay();
 
 namespace
 {
@@ -20,7 +31,7 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
     if ((Hud()->flags & 0x200) && Hud()->transitionFrame < 120) return 1;
     if (self->time.current == 0)
     {
-        ResetSecondaryGameplayHud();
+        EndRuntimeGameStageBonus();
         if (self->flags & 8)
         {
             StopRuntimeThread(&FrameRuntime().worker);
@@ -38,22 +49,22 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
         else
         {
             self->flags &= ~0x800u;
-            ResetSecondaryGameplayProjectiles();
-            ResetSecondaryGameplayPlayer();
+            ResetBulletManager();
+            ResetSecondaryPlayerControllerState();
             memset(reinterpret_cast<unsigned char *>(g_SecondaryAttractionItems) + 0x14, 0, 0x265e50);
-            ResetSecondaryGameplayActors(g_SecondaryMaster);
+            PrepareSecondaryMasterDestruction(g_SecondaryMaster);
             ReleaseSecondaryGameplayObjects();
             g_SecondaryGameplayFrame0 = 0;
             g_SecondaryGameplayFrame1 = 0;
-            ResetSecondaryGameplayMode();
+            UpdateSecondaryReplayStage();
             SecondaryHostSpawnArguments arguments;
             memset(&arguments, 0, sizeof(arguments));
             CreateSecondaryHostActor("main", &arguments);
-            InitializeSecondaryGameplayHud();
+            InitializeSecondaryDebugHudAnimations();
             PauseSecondaryGameplayBoss();
             PauseSecondaryGameplayPlayer();
             PauseSecondaryGameplayObject(g_SceneClearPool);
-            PauseSecondaryGameplayActors();
+            PauseSecondaryMasterChains();
             PauseSecondaryGameplayObject(g_SecondaryAttractionItems);
             PauseSecondaryGameplayObject(g_SecondaryClearManager);
             PauseRequiredChains(g_SecondaryGameplayChainsD74);
@@ -72,28 +83,28 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
                 }
             }
             SignalSecondaryAnimation(&g_AsciiManager->unknown184b0);
-            ClearSecondaryGameplayAsciiOverlay();
+            FinishMenuTransitionOverlay();
         }
     }
     else if (self->time.current == 30 && (self->flags & 0x800))
     {
         self->flags &= ~0x800u;
-        ResetSecondaryGameplayProjectiles();
-        ResetSecondaryGameplayPlayer();
+        ResetBulletManager();
+        ResetSecondaryPlayerControllerState();
         memset(reinterpret_cast<unsigned char *>(g_SecondaryAttractionItems) + 0x14, 0, 0x265e50);
-        ResetSecondaryGameplayActors(g_SecondaryMaster);
+        PrepareSecondaryMasterDestruction(g_SecondaryMaster);
         ReleaseSecondaryGameplayObjects();
         g_SecondaryGameplayFrame0 = 0;
         g_SecondaryGameplayFrame1 = 0;
-        ResetSecondaryGameplayMode();
+        UpdateSecondaryReplayStage();
         SecondaryHostSpawnArguments arguments;
         memset(&arguments, 0, sizeof(arguments));
         CreateSecondaryHostActor("main", &arguments);
-        InitializeSecondaryGameplayHud();
+        InitializeSecondaryDebugHudAnimations();
         PauseSecondaryGameplayBoss();
         PauseSecondaryGameplayPlayer();
         PauseSecondaryGameplayObject(g_SceneClearPool);
-        PauseSecondaryGameplayActors();
+        PauseSecondaryMasterChains();
         PauseSecondaryGameplayObject(g_SecondaryAttractionItems);
         PauseSecondaryGameplayObject(g_SecondaryClearManager);
         PauseRequiredChains(g_SecondaryGameplayChainsD74);
@@ -109,7 +120,7 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
             StartSecondaryGameplayAudio(0, g_SecondaryGameplaySelectionEC8->value);
             StartSecondaryGameplayExtraAudio();
         }
-        ClearSecondaryGameplayAsciiOverlay();
+        FinishMenuTransitionOverlay();
         SetStageTimer(&self->time, 0);
     }
     if (self->time.current == 5) g_SecondaryGameplayAudioState = 2;
@@ -126,7 +137,7 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
         if ((g_InputState.current & 0x80103) || (self->flags & 0x70))
             RuntimeMode() = (g_MainRuntime.flags & 0x2000) ? 2 : 4;
         if (self->time.current == 3540)
-            CreateSecondaryHostScreenEffect(5, 60, 0, 0, 0x39);
+            CreateSecondaryHudScreenEffect(5, 60, 0, 0, 0x39);
         else if (self->time.current == 3600)
             SetSecondaryGameplayRuntimeMode(&g_MainRuntime, 4);
     }
@@ -136,7 +147,7 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
     if (self->flags & 0x10) return 3;
     if (self->flags & 0x20) return 3;
     if (self->flags & 0x40) return 3;
-    if (g_SecondaryControllerMode->mode != 1)
+    if (g_SecondaryReplayCurrent->mode != 1)
     {
         unsigned int index = (static_cast<unsigned int>(g_MeshEffectSelection0) * 3u +
             static_cast<unsigned int>(g_MeshEffectSelection1)) * 0x68d4u;
