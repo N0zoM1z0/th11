@@ -57,7 +57,9 @@ exact (70 and 18 bytes); see [thread lifetime](THREADINF_LIFECYCLE.md).
 
 The 2,601-byte animation renderer constructor at `0x4526F0` is now exact
 across all 123 fields, including the real EH-static address and both UV
-arrays. Its two existing same-context owners pass cold replay. Wider source
+arrays. Its two existing same-context owners, the VM allocator and all 29 priority
+callbacks pass cold replay. Priority 10 needed its stale FlushRenderBatch
+linkage spelling refreshed. Wider frame/session and 215-support-source
 consumers remain to be revalidated. See [renderer lifecycle](ANIMATION_RENDERER_LIFECYCLE.md)
 and `.analysis/gpt-web-20261214s/`.
 

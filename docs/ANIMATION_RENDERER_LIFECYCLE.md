@@ -278,8 +278,12 @@ writes its zero and one UV members in the actual native order. Both quad roots
 and all 24 field addends agree, as do the 29 registered callback addresses.
 The full cold 2,601-byte constructor passes the strict linked Oracle with
 123 fields, including the owner-qualified compiler EH-handler address at
-0x48A7D7. The same cold context passes both existing exact owners. Wider
-linked consumers of this source have not yet been revalidated in this
-checkpoint. No claim is made for separate EH-handler code or native product
-closure. Evidence: `.analysis/gpt-web-20261214s/renderer-strict.json`,
+0x48A7D7. The same cold context passes both existing exact owners. The allocation owner, all 22 ordinary draw priority callbacks, all five
+state priority callbacks and both update callbacks pass scoped cold replay.
+Priority 10 initially rejected its stale stdcall-decorated FlushRenderBatch
+binding; the actual current C++ producer is the register-ABI cdecl symbol
+from a8cbdaf8 at the same native 0x44FD10. With that independently checked
+field identity, all five state callbacks pass. The wider frame/session and
+215-support-source consumers remain to be revalidated. No claim is made
+for separate EH-handler code or native product closure. Evidence: `.analysis/gpt-web-20261214s/renderer-strict.json`,
 `renderer-cold.log`, and `renderer-quad-order.log`.
