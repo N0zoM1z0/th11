@@ -28,11 +28,10 @@ static __forceinline void PublishModeStartEvent()
 int __stdcall InitializeSecondarySpecialMode1(MeshEffectActorView *context)
 {
     StageAuxiliaryView *self = reinterpret_cast<StageAuxiliaryView *>(context);
+    self->radius = 32.0f;
     SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
     SecondaryDamageReferencesView *playerFile =
         reinterpret_cast<SecondaryDamageReferencesView *>(player);
-
-    self->radius = 32.0f;
     self->radiusStep = 10.0f;
     self->origin = player->position;
     QueueMeshEffectSound(0x31);
@@ -47,11 +46,10 @@ int __stdcall InitializeSecondarySpecialMode1(MeshEffectActorView *context)
 int __stdcall InitializeSecondarySpecialMode4(MeshEffectActorView *context)
 {
     StageAuxiliaryView *self = reinterpret_cast<StageAuxiliaryView *>(context);
+    self->radius = 32.0f;
     SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
     SecondaryDamageReferencesView *playerFile =
         reinterpret_cast<SecondaryDamageReferencesView *>(player);
-
-    self->radius = 32.0f;
     self->radiusStep = 10.0f;
     self->origin = player->position;
     self->animationId040 = playerFile->file->CreatePositionedVmId(

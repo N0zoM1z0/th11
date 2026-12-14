@@ -731,3 +731,21 @@ seven affected exact consumers pass in their existing five cold contexts.
 Evidence: `.analysis/gpt-web-20261214-next6/update-final-strict.json`,
 `update-cold-first.log`, `update-affected-mode14-cold.log`, and
 `update-affected-radius-cold.log`.
+
+### Mode-one/four real initialization context (2026-12-14)
+
+Store the radius before taking the player snapshot, as the native entries
+at 407A40 and 407130 do. The shared focused primary context now links the
+real activation, positioned-VM, event, and sound bodies with an independent
+sound argument. Mode four emits its full 103-byte contribution with just
+two register differences at +52/+54 (returned ID loaded into EDX instead
+of EAX); all six fields strictly replay. Mode one emits 127/125 bytes with
+94 masked residuals, down from 114/125 and 97. Its sound is no longer
+specialized to a single constant, but its native EBX owner and save order
+remain open. All seven mode-one field identities and six mode-four fields
+are reviewed. Both remain nonexact. No existing exact unit consumes the
+changed TU; the mode-five initialization and activation frontiers retain
+their baselines on cold rebuild. Evidence:
+`.analysis/gpt-web-20261214-next14/mode14-selected-cold.log`,
+`initialize-secondary-special-mode4-backlog-strict.log` and the two
+`*-reviewed-fields.txt` files in that directory.

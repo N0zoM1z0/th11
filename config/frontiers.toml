@@ -1597,16 +1597,16 @@ residual = ["0", "B-15", "1A-21", "26-2E", "34-35", "3A-68"]
 [frontier.initialize-secondary-special-mode4-backlog]
 function = "InitializeSecondarySpecialMode4"
 unit = "initialize-secondary-special-mode4-backlog"
-candidate_size = 108
+candidate_size = 103
 target_sha256 = "7b651c049cdf16b7851b7c469763665f37234eafd0195c486b175fa8092ea548"
-residual = ["0", "5-6", "B-1D", "22-4A", "4C-4F", "54-59", "5E", "63-6B"]
+residual = ["52", "54"]
 
 [frontier.initialize-secondary-special-mode1-backlog]
 function = "InitializeSecondarySpecialMode1"
 unit = "initialize-secondary-special-mode1-backlog"
-candidate_size = 114
+candidate_size = 127
 target_sha256 = "53978c134f35b1f163efea5ac4414a903aa22e9cd74e23a253ac0df89c8e9c75"
-residual = ["0-2", "7-9", "E-15", "1A-43", "48-55", "5A-5F", "64", "69-7C"]
+residual = ["6-14", "19-1B", "20-44", "46-4B", "50-52", "54-5F", "64-69", "6E", "73-77", "79-7E"]
 
 [frontier.update-secondary-special-mode2-backlog]
 function = "UpdateSecondarySpecialMode2"
