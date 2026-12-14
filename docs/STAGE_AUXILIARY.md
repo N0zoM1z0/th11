@@ -513,3 +513,17 @@ gives zero differences over all 115 bytes. The 4-byte scale accessor also
 passes in the same cold family. Neither owner contains address fields.
 Evidence: `.analysis/gpt-web-20261214/retained-position-helper-chain-strict.json`
 and `retained-scale-final.json`.
+
+### Real mode-five positioned-VM call (2026-12-14)
+
+Link the actual positioned animation factory, allocation, publication,
+registry lookup and scene execution producers in the mode-five
+initializer context. Its complete contribution improves from 158 to
+159 bytes (the full native extent). All six independently decoded
+native address fields now have explicit replay entries. The remaining
+15 diagnostic differences are confined to the ECX/EDX permutation in
+the player and timer lifetimes and the hidden-result argument setup.
+Named ID values and file snapshots do not improve the retained source.
+Only this frontier's context changed.
+Evidence: `.analysis/gpt-web-20261214q/mode5-real-factory-diag.log`
+and `mode5-selected-strict.json`.
