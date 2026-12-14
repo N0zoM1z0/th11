@@ -694,3 +694,19 @@ list (16 fields) and has ID clear and register-allocation differences.
 The two affected exact owners pass scoped cold replay. Lookup snapshot,
 explicit goto, typed clear and helper controls did not close the gap.
 Evidence: `.analysis/gpt-web-20261213w/precleanup-{selected-diag,selected-strict,affected-cold}.log`.
+
+### HUD startup uses the shared difficulty and bonus globals (2026-12-14)
+
+The native script-44 gate reads the full DWORD at 0x4A573C. This is
+the same stage-bonus storage used by replay initialization and the
+ending selector, not a separate byte-sized pause-record field.
+The two retained difficulty-specific animations (scripts 0x39+ and
+0x3E+) both read 0x4A5720, the established secondary-actor difficulty
+global. Use the real shared declarations rather than interpreting a
+byte alias as a DWORD or giving the difficulty a character-selection
+name. The cold full initializer retains 1,635 bytes, 380/402 aligned
+instruction keys, all 87 linked fields and 21 direct calls; the three
+global references now have their shared source identities. The 16-byte
+extent and initial result-buffer/stack-home differences remain open.
+No existing exact unit consumes this source.
+Evidence: `.analysis/gpt-web-20261214c/hud-shared-globals-diag.log`.

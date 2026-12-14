@@ -10,8 +10,7 @@
 
 // Original game globals already shared by the replay and HUD owners.
 // They are external game storage, not new copies owned by this TU.
-extern unsigned int g_ReplayStageCharacter, g_ReplayModeFlags;
-extern unsigned char g_PauseRecordShotType;
+extern unsigned int g_ReplayModeFlags, g_ReplayStageBonus;
 
 namespace
 {
@@ -142,12 +141,6 @@ __forceinline int SceneMode()
         reinterpret_cast<const unsigned char *>(&g_MainRuntime) + 0x558);
 }
 
-// The original checks all four bytes beginning at 0x4A573C, rather
-// than just the low byte used by score-record serialization.
-__forceinline unsigned int RecordShotState()
-{
-    return *reinterpret_cast<const unsigned int *>(&g_PauseRecordShotType);
-}
 }
 
 // Native 0x41A6D0..0x41AD22 (1,619-byte owning interval). The HUD
@@ -211,21 +204,21 @@ void InitializeSecondaryDebugHudAnimations()
                         0, EmbeddedVm(&hud->persistentVm));
 
     if (g_StageVariant == 1 && g_SecondaryDialogueSession->mode == 0 &&
-        RecordShotState() == 0)
+        g_ReplayStageBonus == 0)
         SpawnHudAnimation(HudFrontFile(hud), 0x2c);
 
     if (g_ReplayModeFlags)
     {
-        const int replayCharacter = static_cast<int>(g_ReplayStageCharacter);
+        const int replayDifficulty = g_SecondaryActorDifficulty;
         AnimationFileView *replayFile = HudFrontFile(hud);
-        AnimationVmId replayId = SpawnHudRetainedAnimation(replayFile, replayCharacter + 0x39);
+        AnimationVmId replayId = SpawnHudRetainedAnimation(replayFile, replayDifficulty + 0x39);
         hud->effectVmId = replayId.value;
         SignalHudAnimation(hud->effectVmId, 3);
     }
 
-    const int character = static_cast<int>(g_ReplayStageCharacter);
+    const int difficulty = g_SecondaryActorDifficulty;
     AnimationFileView *file = HudFrontFile(hud);
-    AnimationVmId secondaryId = SpawnHudRetainedAnimation(file, character + 0x3e);
+    AnimationVmId secondaryId = SpawnHudRetainedAnimation(file, difficulty + 0x3e);
     hud->secondaryEffectVmId = secondaryId.value;
     SignalHudAnimation(hud->effectVmId, 3);
     hud->reset43fc = 0;
