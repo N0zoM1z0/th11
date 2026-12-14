@@ -118,6 +118,7 @@ GetRetainedReplayUserLabel,0x00437060,function
 GetRetainedTrackedActor,0x00410650,function
 IncrementRetainedVmIdCounter,0x00456AA0,function
 InitializeRetainedActorEffect,0x004103A0,function
+InitializeRetainedAnimationDocument,0x00456AB0,function
 InitializeRetainedAuxiliaryStorage,0x0040E070,function
 InitializeRetainedChainCallback,0x00456B00,function
 InitializeRetainedChainElement,0x00456AE0,function
@@ -125,6 +126,7 @@ InitializeRetainedDebugSelection,0x0040DFC0,function
 InitializeRetainedDefaultAnimationScale,0x00459B00,function
 InitializeRetainedDirect3DInterface,0x00446AB0,function
 InitializeRetainedFrameTimingStorage,0x00419C10,function
+InitializeRetainedHostBasicPacket,0x00410860,function
 InitializeRetainedReplayUserTag,0x00437090,function
 InvalidateRetainedRendererCacheC1,0x0042B8A0,function
 InvalidateRetainedRendererCacheC3,0x0042B880,function
@@ -133,6 +135,8 @@ InvalidateRetainedRendererGeometry,0x0042B850,function
 InvalidateRetainedRendererPointFilter,0x0042B860,function
 LinkRetainedChainNodes,0x004246D0,function
 LockRetainedActorTracking,0x00410680,function
+MoveRetainedSelectionNext,0x0040DF60,function
+MoveRetainedSelectionPrevious,0x0040DF50,function
 PlayRetainedPreparedMusic,0x00449FB0,function
 ReadAnimationFileTexture,0x0042B650,function
 ReadRetainedActorAnimationFile,0x00408350,function
@@ -143,6 +147,8 @@ ReadRetainedActorManagerMask,0x00433F70,function
 ReadRetainedActorProgram,0x0040D0B0,function
 ReadRetainedActorStateMask,0x00433F50,function
 ReadRetainedAnimationDocumentSlot,0x00441570,function
+ReadRetainedBulletCollisionSize,0x00408380,function
+ReadRetainedBulletScript,0x00408370,function
 ReadRetainedGameDrawOrUpdateGate,0x0040BA40,function
 ReadRetainedGameFlag2,0x0040BA30,function
 ReadRetainedGameFreezeTime,0x0040BA80,function
@@ -234,6 +240,9 @@ ResumeRetainedGameplayChains,0x0040DFF0,function
 RetainedActorEffectIsActive,0x00410120,function
 RetainedEnemyIsActive,0x00406840,function
 RetainedInputStateView::PressedOrRepeated,0x0040DEE0,function
+RetainedLocalTimeA,0x00423030,function
+RetainedLocalTimeB,0x00437080,function
+RetainedLocalTimeC,0x00441500,function
 RetainedManagerHasInstruction,0x00438560,function
 RetainedRandomRemainder,0x00448FD0,function
 RetainedRendererContainsVm,0x00456A80,function
@@ -245,6 +254,9 @@ RetainedStageTimerComparisonView::At,0x00407A20,function
 RetainedStageTimerComparisonView::AtOrAfter,0x00405AB0,function
 RetainedStageTimerComparisonView::Before,0x00407600,function
 RetainedStageTimerRemainder,0x004075F0,function
+RetainedSystemTimeA,0x00423040,function
+RetainedSystemTimeB,0x00437120,function
+RetainedSystemTimeC,0x00441590,function
 RetainedTextSurfaceHasBitmap,0x004433A0,function
 RetainedTimerChanged42F3D0,0x0042F3D0,function
 RetainedVmHasInstruction,0x00405D50,function

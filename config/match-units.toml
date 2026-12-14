@@ -34649,3 +34649,195 @@ linkages = [
   { offset = 31, type = "DIR32", symbol = "?g_LargeMinchoFont@@3PAUHFONT__@@A", target = 0x004C2EE8 },
   { offset = 39, type = "DIR32", symbol = "?g_SmallMinchoFont@@3PAUHFONT__@@A", target = 0x004A8ED4 },
 ]
+
+[units.read-retained-bullet-script]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["ReadRetainedBulletScript"]
+symbol = "?ReadRetainedBulletScript@@YGHH@Z"
+target_address = 0x00408370
+size = 13
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x004A3EC0 },
+]
+
+[units.read-retained-bullet-collision-size]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["ReadRetainedBulletCollisionSize"]
+symbol = "?ReadRetainedBulletCollisionSize@@YGMH@Z"
+target_address = 0x00408380
+size = 13
+linkages = [
+  { offset = 8, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x004A3EC0, addend = 196 },
+]
+
+[units.move-retained-selection-previous]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["MoveRetainedSelectionPrevious"]
+symbol = "?MoveRetainedSelectionPrevious@@YGHPAUSecondaryDebugSelectionView@@@Z"
+target_address = 0x0040DF50
+size = 8
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+]
+
+[units.move-retained-selection-next]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["MoveRetainedSelectionNext"]
+symbol = "?MoveRetainedSelectionNext@@YGHPAUSecondaryDebugSelectionView@@@Z"
+target_address = 0x0040DF60
+size = 8
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+]
+
+[units.initialize-retained-host-basic-packet]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["InitializeRetainedHostBasicPacket"]
+symbol = "?InitializeRetainedHostBasicPacket@@YGPAUSecondaryHostBasicPacket@@PAU1@@Z"
+target_address = 0x00410860
+size = 19
+linkages = [
+  { offset = 9, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
+
+[units.initialize-retained-animation-document]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["InitializeRetainedAnimationDocument"]
+symbol = "?InitializeRetainedAnimationDocument@@YGPAUAnimationDocumentView@@PAU1@@Z"
+target_address = 0x00456AB0
+size = 19
+linkages = [
+  { offset = 9, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
+
+[units.retained-local-time-a]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["RetainedLocalTimeA"]
+symbol = "?RetainedLocalTimeA@@YGPAUtm@@PB_J@Z"
+target_address = 0x00423030
+size = 10
+linkages = [
+  { offset = 2, type = "REL32", symbol = "__localtime64", target = 0x00460BE4 },
+]
+
+[units.retained-system-time-a]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["RetainedSystemTimeA"]
+symbol = "?RetainedSystemTimeA@@YG_JPA_J@Z"
+target_address = 0x00423040
+size = 10
+linkages = [
+  { offset = 2, type = "REL32", symbol = "__time64", target = 0x004608B7 },
+]
+
+[units.retained-local-time-b]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["RetainedLocalTimeB"]
+symbol = "?RetainedLocalTimeB@@YGPAUtm@@PB_J@Z"
+target_address = 0x00437080
+size = 10
+linkages = [
+  { offset = 2, type = "REL32", symbol = "__localtime64", target = 0x00460BE4 },
+]
+
+[units.retained-system-time-b]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["RetainedSystemTimeB"]
+symbol = "?RetainedSystemTimeB@@YG_JPA_J@Z"
+target_address = 0x00437120
+size = 10
+linkages = [
+  { offset = 2, type = "REL32", symbol = "__time64", target = 0x004608B7 },
+]
+
+[units.retained-local-time-c]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["RetainedLocalTimeC"]
+symbol = "?RetainedLocalTimeC@@YGPAUtm@@PB_J@Z"
+target_address = 0x00441500
+size = 10
+linkages = [
+  { offset = 2, type = "REL32", symbol = "__localtime64", target = 0x00460BE4 },
+]
+
+[units.retained-system-time-c]
+artifact_kind = "linked-pe"
+source = "src/RetainedRecordAndTimeEntries.cpp"
+inputs = []
+support_sources = ["probes/retained-record-time-context.cpp", "src/ConfigurationMenuSelection.cpp"]
+output_dir = "build/match-linked/RetainedRecordTimeEntries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRecordTimeProbe@20"
+functions = ["RetainedSystemTimeC"]
+symbol = "?RetainedSystemTimeC@@YG_JPA_J@Z"
+target_address = 0x00441590
+size = 10
+linkages = [
+  { offset = 2, type = "REL32", symbol = "__time64", target = 0x004608B7 },
+]

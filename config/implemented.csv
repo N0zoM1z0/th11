@@ -148,6 +148,7 @@ GetRetainedReplayUserLabel
 GetRetainedTrackedActor
 IncrementRetainedVmIdCounter
 InitializeRetainedActorEffect
+InitializeRetainedAnimationDocument
 InitializeRetainedAuxiliaryStorage
 InitializeRetainedChainCallback
 InitializeRetainedChainElement
@@ -155,6 +156,7 @@ InitializeRetainedDebugSelection
 InitializeRetainedDefaultAnimationScale
 InitializeRetainedDirect3DInterface
 InitializeRetainedFrameTimingStorage
+InitializeRetainedHostBasicPacket
 InitializeRetainedReplayUserTag
 InvalidateRetainedRendererCacheC1
 InvalidateRetainedRendererCacheC3
@@ -163,6 +165,8 @@ InvalidateRetainedRendererGeometry
 InvalidateRetainedRendererPointFilter
 LinkRetainedChainNodes
 LockRetainedActorTracking
+MoveRetainedSelectionNext
+MoveRetainedSelectionPrevious
 PlayRetainedPreparedMusic
 ReadRetainedActorAnimationFile
 ReadRetainedActorCount
@@ -172,6 +176,8 @@ ReadRetainedActorManagerMask
 ReadRetainedActorProgram
 ReadRetainedActorStateMask
 ReadRetainedAnimationDocumentSlot
+ReadRetainedBulletCollisionSize
+ReadRetainedBulletScript
 ReadRetainedGameDrawOrUpdateGate
 ReadRetainedGameFlag2
 ReadRetainedGameFreezeTime
@@ -228,6 +234,9 @@ ResumeRetainedGameplayChains
 RetainedActorEffectIsActive
 RetainedEnemyIsActive
 RetainedInputStateView::PressedOrRepeated
+RetainedLocalTimeA
+RetainedLocalTimeB
+RetainedLocalTimeC
 RetainedManagerHasInstruction
 RetainedRandomRemainder
 RetainedRendererContainsVm
@@ -239,6 +248,9 @@ RetainedStageTimerComparisonView::At
 RetainedStageTimerComparisonView::AtOrAfter
 RetainedStageTimerComparisonView::Before
 RetainedStageTimerRemainder
+RetainedSystemTimeA
+RetainedSystemTimeB
+RetainedSystemTimeC
 RetainedTextSurfaceHasBitmap
 RetainedTimerChanged42F3D0
 RetainedVmHasInstruction

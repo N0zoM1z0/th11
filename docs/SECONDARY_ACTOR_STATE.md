@@ -545,3 +545,18 @@ gauge clamp changes the signed gauge only below -1024. All ten complete
 contributions and both linked gauge fields pass scoped cold replay.
 Original nominal owners remain open. Evidence:
 `.analysis/gpt-web-20261214-next10/leaves-cold.log`.
+
+### Retained record and time entries (2026-12-14)
+
+Twelve separate physical entries now cold-replay exactly in
+`RetainedRecordAndTimeEntries.cpp`. The two bullet-table queries at
+408370/408380 use the 0xD0 stride and the script and collision-size fields.
+The previous/next selection adapters at 40DF50/40DF60 invoke the maintained
+selection movement body with -1/+1. The 410860 and 456AB0 initializers
+clear the complete 0x1E4-byte host packet and 0x134-byte animation document
+respectively and return the original address. Three independent pairs
+of CRT localtime/time adapters at 423030/423040, 437080/437120 and
+441500/441590 retain their observed return contracts and distinct physical
+entry addresses. All twelve contributions and twelve linked fields pass
+scoped cold replay. Their original nominal ownership remains open.
+Evidence: `.analysis/gpt-web-20261214-next13/leaves-cold.log`.
