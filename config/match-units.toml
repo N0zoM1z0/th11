@@ -10564,7 +10564,11 @@ functions = ["CopyAnimationTextureSurface"]
 symbol = "?CopyAnimationTextureSurface@@YGXPAURenderBatchView@@PBUAnimationSurfaceCopyView@@@Z"
 target_address = 0x00454EC0
 size = 313
-linkages = []
+linkages = [
+  { offset = 41, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 46, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 236, type = "REL32", symbol = "_D3DXLoadSurfaceFromSurface@32", target = 0x0045FA16 },
+]
 
 [units.secondary-program-browser]
 frontier = true

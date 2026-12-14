@@ -165,3 +165,16 @@ field. The explicit Ghidra span has distinct RET/CC boundaries and no
 observed entry or foreign interior references.
 Evidence: .analysis/gpt-web-20261213p/texture-zero-review.txt,
 texture-zero-strict.json and texture-zero-cold.log.
+
+### Direct document-table dirty-rectangle access (2026-12-14)
+
+The backbuffer-copy owner now uses the direct document/texture expression
+for the successful transfer's AddDirtyRect call, preserving the native
+post-transfer reload and cleanup order. In the current focused context
+the candidate improves from 311 to 312 bytes against native 313, and
+from 98/113 to 107/113 operand-sensitive instruction keys. All three
+native address fields are declared. The remaining differences are in
+the final COM receiver setup; strict extent comparison still rejects
+the owner. Both affected exact wide contexts pass cold replay.
+Evidence: `.analysis/gpt-web-20261214l/surface-selected-diag.log`,
+`surface-joystick-cold.log` and `surface-clearing-cold.log`.

@@ -43,10 +43,8 @@ void __stdcall CopyAnimationTextureSurface(RenderBatchView *renderer,
         backBuffer, 0, &rects.sourceRect, 2, 0) == D3D_OK)
     {
         // The native owner re-reads the current file and its texture table
-        // after the opaque D3DX transfer; the table is a short-lived local.
-        AnimationDocumentTextureView *textures =
-            slots->files[command->documentIndex]->textures;
-        textures[command->textureIndex].texture->AddDirtyRect(0);
+        // after the opaque D3DX transfer.
+        slots->files[command->documentIndex]->textures[command->textureIndex].texture->AddDirtyRect(0);
     }
     textureSurface->Release();
     backBuffer->Release();
