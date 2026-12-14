@@ -118,8 +118,9 @@ differ. See [dispatcher evidence](SECONDARY_HOST_DISPATCH.md).
 - **`1BC/1BD`**: both real tables are now bound; `hook1638` has the native
   `int __fastcall` contract, and its caller ignores the result. Both arc
   owners passed strict cold replay; the changed dispatcher, updater and table
-  TUs compile. The wide dispatcher build was terminated; its full linked
-  comparison and the broader shared-header consumer replay remain pending.
+  TUs compile. The separate incremental link confirms the complete 16,556-byte
+  dispatcher, both real callback bindings and unchanged 2,540 masked residual
+  offsets. The full cold link and broader shared-header replay remain pending.
   See `.analysis/gpt-web-20261214r/`.
 
 Build and compare the full dispatcher with:

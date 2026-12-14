@@ -137,9 +137,19 @@ its actual `int __fastcall` return contract at `hook1638`. The updater
 ignores that return, as the native caller does. The original PE table words
 at 0x4A3D98 are null, 0x417EF0, null, 0x418050. The callback table, dispatcher
 and updater each compile with pinned VC9 /GL. Both arc owners pass cold
-strict comparison. The wide dispatcher cold link was terminated before
-completion; its full post-change extent and the broader shared-header
-consumer replay remain open. Logs: `.analysis/gpt-web-20261214r/`.
+strict comparison. The wide dispatcher cold link was terminated before completion. A separate
+incremental link recompiles the dispatcher, updater, table and missing stage
+seek object while reusing the interrupted build's other support objects.
+The complete dispatcher remains 16,556 bytes with the same 2,540 masked
+residual byte offsets. Both callback table fields resolve to their real
+`SecondaryHostCallbacks.cpp` storage and the second slot of each table
+resolves to the corresponding maintained sampler. A typed `Record(self,
+index)` memset in `190` does produce the two-input LEA, but shifts its
+registers and later cases: 16,572 bytes and 6,087 residual differences.
+The original source spelling is retained. The incremental link is not a cold
+receipt; the wide cold comparison and broader shared-header consumer replay
+remain open. Logs: `.analysis/gpt-web-20261214r/dispatch-incremental.log`
+and `dispatch-case190-typed-memset.log`.
 
 Two targeted compiler hypotheses preceding this review are rejected. Replacing
 the union-based integer pop wrapper with a typed int-pointer implementation leaves
