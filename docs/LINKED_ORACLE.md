@@ -74,7 +74,22 @@ selected C++ owner's decorated symbol**; it must resolve uniquely
 to a same-section compiler CIL static in the MAP's `Static symbols`
 section. An arbitrary hidden symbol or an EH handler's separate
 machine-code body is not accepted. Negative tests are in
-`scripts/test-linked-eh-static.py`. Local bindings must retain the same destination offset inside
+`scripts/test-linked-eh-static.py`.
+
+`private_data = true` marks an unnamed DIR32 field without an addend that
+addresses anonymous primary-TU storage, such as a function-local static and
+its initialization guard. Under `/GL` these have neither a public nor a static
+MAP symbol. The candidate destination must lie in exactly one non-code PDB
+contribution of `source.ltcg.obj`, in a non-executable section, and no MAP
+public or static may fall anywhere inside that contribution; a named global
+therefore still needs its real symbol. Each declared target must lie in a
+non-executable section of the original. All private fields of one unit must
+share one candidate-to-target delta, so the whole private storage layout is
+reproduced rather than one address at a time. Negative tests are in
+`scripts/test-linked-private-data.py`; the first unit using it is
+`runtime-game-screen-position`.
+
+Local bindings must retain the same destination offset inside
 both complete owners. Every declared field is replayed at its declared target
 address; every remaining byte is compared directly. These are address
 relocations, never a masked exactness score.

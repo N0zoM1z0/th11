@@ -16966,8 +16966,9 @@ linkages = [
   { offset = 59, type = "DIR32", symbol = "?g_SecondaryProgramFilename@@3PADA", target = 0x004C9928 },
 ]
 
+# Function-local static output vector and its initialization guard are
+# anonymous primary-TU storage, bound through the private-data lane.
 [units.runtime-game-screen-position]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeGameHelpers.cpp"
 inputs = []
@@ -16979,7 +16980,17 @@ functions = ["RuntimeGameScreenPosition"]
 symbol = "?RuntimeGameScreenPosition@@YAPAUCameraVector@@PBU1@@Z"
 target_address = 0x004208B0
 size = 69
-linkages = []
+linkages = [
+  { offset = 7, type = "DIR32", private_data = true, target = 0x004C9ABC },
+  { offset = 15, type = "DIR32", private_data = true, target = 0x004C9ABC },
+  { offset = 23, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
+  { offset = 29, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 35, type = "DIR32", private_data = true, target = 0x004C9AB0 },
+  { offset = 44, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+  { offset = 50, type = "DIR32", private_data = true, target = 0x004C9AB4 },
+  { offset = 58, type = "DIR32", private_data = true, target = 0x004C9AB0 },
+  { offset = 64, type = "DIR32", private_data = true, target = 0x004C9AB8 },
+]
 
 [units.show-runtime-game-reward]
 frontier = true
@@ -28589,3 +28600,1984 @@ symbol = "?SumRetainedEvenBytes@@YIGPBEH@Z"
 target_address = 0x00459360
 size = 41
 relocations = []
+
+# No-unit backlog frontier in the existing build/match-linked/AnimationFan context; fields unreviewed.
+[units.initialize-fan-animation-vm-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationFan.cpp"
+inputs = ["src/AnimationFan.hpp"]
+support_sources = ["probes/animation-fan-context.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/AnimationFan"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationFanProbe@28"
+functions = ["InitializeFanAnimationVm"]
+symbol = "?InitializeFanAnimationVm@@YGHPAUAnimationVmView@@@Z"
+target_address = 0x004520F0
+size = 805
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/AnimationFan context; fields unreviewed.
+[units.update-fan-animation-vm-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationFan.cpp"
+inputs = ["src/AnimationFan.hpp"]
+support_sources = ["probes/animation-fan-context.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/Random.cpp"]
+output_dir = "build/match-linked/AnimationFan"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationFanProbe@28"
+functions = ["UpdateFanAnimationVm"]
+symbol = "?UpdateFanAnimationVm@@YIHPAUAnimationVmView@@@Z"
+target_address = 0x00452420
+size = 598
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/AnimationRendererDispatch context; fields unreviewed.
+[units.update-animation-renderer-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationRendererDispatch.cpp"
+inputs = ["src/AnimationRendererDispatch.hpp"]
+support_sources = ["probes/animation-renderer-dispatch-context.cpp", "src/AnimationVm.cpp", "src/StageLifecycle.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/AnimationRendererLifecycle.cpp"]
+output_dir = "build/match-linked/AnimationRendererDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationRendererDispatchProbe@12"
+functions = ["UpdateAnimationRenderer"]
+symbol = "?UpdateAnimationRenderer@@YGHPAUAnimationRenderer@@@Z"
+target_address = 0x00455480
+size = 221
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/AnimationRendererDispatch context; fields unreviewed.
+[units.update-other-animation-renderer-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationRendererDispatch.cpp"
+inputs = ["src/AnimationRendererDispatch.hpp"]
+support_sources = ["probes/animation-renderer-dispatch-context.cpp", "src/AnimationVm.cpp", "src/StageLifecycle.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/AnimationRendererLifecycle.cpp"]
+output_dir = "build/match-linked/AnimationRendererDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationRendererDispatchProbe@12"
+functions = ["UpdateOtherAnimationRenderer"]
+symbol = "?UpdateOtherAnimationRenderer@@YGHPAUAnimationRenderer@@@Z"
+target_address = 0x00455560
+size = 249
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/AnimationVm context; fields unreviewed.
+[units.bind-animation-script-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationVm.cpp"
+inputs = ["src/AnimationVm.hpp", "src/RuntimeSurfaces.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp"]
+support_sources = ["src/RuntimeSurfaces.cpp", "probes/runtime-surfaces-context.cpp"]
+output_dir = "build/match-linked/AnimationVm"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeSurfacesProbe@20"
+functions = ["BindAnimationScript"]
+symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z"
+target_address = 0x0044ACD0
+size = 204
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/AsciiDrawing context; fields unreviewed.
+[units.draw-ascii-manager-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AsciiDrawing.cpp"
+inputs = ["src/AsciiDrawing.hpp", "src/AnimationVmDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationVm.hpp", "src/AnimationExecution.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp", "src/StageDrawing.hpp", "src/FrameLoop.hpp", "src/StageLayerDrawing.hpp", "src/SecondarySpellStage.hpp", "src/SecondaryActorRuntime.hpp", "src/AsciiLifecycle.hpp", "src/AsciiFormatting.hpp", "src/SecondaryHud.hpp", "src/SecondaryActorState.hpp", "src/SecondaryHudDraw.hpp", "src/SecondaryPattern.hpp", "src/ResourceFile.hpp", "src/InputBackend.hpp", "src/AnimationRendererDispatch.hpp", "src/AnimationQuad.hpp", "src/AnimationProjectedQuad.hpp", "src/CrtRounding.hpp"]
+support_sources = ["src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/AnimationVmRendererOwner.cpp", "probes/animation-world-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/AnimationExtentMagnitude.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp"]
+normal_support_sources = ["src/AnimationExtentMagnitude.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"] }
+output_dir = "build/match-linked/AsciiDrawing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiDrawingProbe@20"
+functions = ["DrawAsciiManager"]
+symbol = "?DrawAsciiManager@@YGHPAUAsciiManagerObject@@H@Z"
+target_address = 0x00401670
+size = 1636
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/AsciiDestructor context; fields unreviewed.
+[units.initialize-ascii-manager-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AsciiLifecycle.cpp"
+inputs = ["src/AsciiLifecycle.hpp"]
+support_sources = ["probes/ascii-lifecycle-context.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationDocument.cpp", "src/AnimationSpriteBinding.cpp", "src/LogBuffer.cpp", "src/ChainRemove.cpp", "probes/animation-document-load-context.cpp", "src/AnimationDocumentDestructor.cpp"]
+output_dir = "build/match-linked/AsciiDestructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AsciiLifecycleProbe@16"
+functions = ["InitializeAsciiManager"]
+symbol = "?InitializeAsciiManager@@YGHPAUAsciiManagerObject@@@Z"
+target_address = 0x00401080
+size = 391
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/ConfigurationAudioMenu context; fields unreviewed.
+[units.update-configuration-audio-menu-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ConfigurationAudioMenu.cpp"
+inputs = ["src/ConfigurationAudioMenu.hpp"]
+support_sources = ["src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "probes/configuration-audio-menu-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp"]
+normal_support_sources = []
+output_dir = "build/match-linked/ConfigurationAudioMenu"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ConfigurationAudioMenuProbe@4"
+functions = ["UpdateConfigurationAudioMenu"]
+symbol = "?UpdateConfigurationAudioMenu@@YGHPAUConfigurationAudioMenuView@@@Z"
+target_address = 0x0043A6F0
+size = 992
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.initialize-d3-d-device-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/DeviceInitialization.cpp"
+inputs = []
+output_dir = "build/match-linked/DeviceInitializationBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeD3DDevice@@YAHXZ"
+functions = ["InitializeD3DDevice"]
+symbol = "?InitializeD3DDevice@@YAHXZ"
+target_address = 0x00446D30
+size = 1338
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.compute-executable-checksum-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ExecutableChecksum.cpp"
+inputs = []
+output_dir = "build/match-linked/ExecutableChecksumBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?ComputeExecutableChecksum@@YAIXZ"
+functions = ["ComputeExecutableChecksum"]
+symbol = "?ComputeExecutableChecksum@@YAIXZ"
+target_address = 0x004476F0
+size = 246
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.merge-joystick-input-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/JoystickInput.cpp"
+inputs = []
+output_dir = "build/match-linked/JoystickInputBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?MergeJoystickInput@@YIII@Z"
+functions = ["MergeJoystickInput"]
+symbol = "?MergeJoystickInput@@YIII@Z"
+target_address = 0x00457270
+size = 812
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-menu-controller-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuControllerDraw.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuControllerDrawBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawMenuController@@YIHPAUMenuControllerView@@@Z"
+functions = ["DrawMenuController"]
+symbol = "?DrawMenuController@@YIHPAUMenuControllerView@@@Z"
+target_address = 0x00439E80
+size = 140
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-menu-page04-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuJoystick.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuJoystickBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuPage04@@YGHPAUMenuControllerView@@@Z"
+functions = ["UpdateMenuPage04"]
+symbol = "?UpdateMenuPage04@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x0043B9D0
+size = 908
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.assign-menu-joystick-button-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuJoystickAssignment.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuJoystickAssignmentBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?AssignMenuJoystickButton@@YGXPAUMenuControllerView@@HH@Z"
+functions = ["AssignMenuJoystickButton"]
+symbol = "?AssignMenuJoystickButton@@YGXPAUMenuControllerView@@HH@Z"
+target_address = 0x0043C6F0
+size = 200
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SkipMenuMusicLine context; fields unreviewed.
+[units.tween-menu-music-position-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuMusicRoomSupport.cpp"
+inputs = ["src/MenuMusicRoom.hpp"]
+support_sources = ["probes/menu-music-line-context.cpp", "src/MenuMusicRoom.cpp"]
+output_dir = "build/match-linked/SkipMenuMusicLine"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuMusicLineProbe@20"
+functions = ["TweenMenuMusicPosition"]
+symbol = "?TweenMenuMusicPosition@@YGXPAUAnimationVmView@@PBUCameraVector@@1@Z"
+target_address = 0x00441400
+size = 223
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.refresh-menu-player-data-records-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuPlayerDataRecords.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuPlayerDataRecordsBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?RefreshMenuPlayerDataRecords@@YGHPAUMenuControllerView@@@Z"
+functions = ["RefreshMenuPlayerDataRecords"]
+symbol = "?RefreshMenuPlayerDataRecords@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x0043F120
+size = 750
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-menu-page08-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuPracticeStageDraw.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuPracticeStageDrawBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawMenuPage08@@YGHPAUMenuControllerView@@@Z"
+functions = ["DrawMenuPage08"]
+symbol = "?DrawMenuPage08@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x0043DAA0
+size = 427
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/MenuTransitionAudio context; fields unreviewed.
+[units.start-menu-transition-overlay-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuPracticeStageSupport.cpp"
+inputs = []
+support_sources = ["probes/menu-transition-audio-context.cpp", "src/SoundQueue.cpp"]
+output_dir = "build/match-linked/MenuTransitionAudio"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuTransitionAudioProbe@20"
+functions = ["StartMenuTransitionOverlay"]
+symbol = "?StartMenuTransitionOverlay@@YGXMM@Z"
+target_address = 0x0040FCA0
+size = 81
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-menu-page0-a-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuReplayRecordsDraw.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuReplayRecordsDrawBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawMenuPage0A@@YGHPAUMenuControllerView@@@Z"
+functions = ["DrawMenuPage0A"]
+symbol = "?DrawMenuPage0A@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x0043F410
+size = 670
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-menu-page0-b-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuReplaySelection.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuReplaySelectionBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuPage0B@@YGHPAUMenuControllerView@@@Z"
+functions = ["UpdateMenuPage0B"]
+symbol = "?UpdateMenuPage0B@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x0043DD90
+size = 1372
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-menu-page0-b-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuReplaySelectionDraw.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuReplaySelectionDrawBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawMenuPage0B@@YGHPAUMenuControllerView@@@Z"
+functions = ["DrawMenuPage0B"]
+symbol = "?DrawMenuPage0B@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x0043E2F0
+size = 1183
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-menu-page0-e-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuScoreNameDraw.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuScoreNameDrawBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawMenuPage0E@@YGHPAUMenuControllerView@@@Z"
+functions = ["DrawMenuPage0E"]
+symbol = "?DrawMenuPage0E@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x0043FC50
+size = 844
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-menu-page0-e-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MenuScoreNameEntry.cpp"
+inputs = []
+output_dir = "build/match-linked/MenuScoreNameEntryBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateMenuPage0E@@YGHPAUMenuControllerView@@@Z"
+functions = ["UpdateMenuPage0E"]
+symbol = "?UpdateMenuPage0E@@YGHPAUMenuControllerView@@@Z"
+target_address = 0x0043F6B0
+size = 1440
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/MeshEffects context; fields unreviewed.
+[units.initialize-column-mesh-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MeshEffects.cpp"
+inputs = ["src/MeshEffects.hpp"]
+support_sources = ["probes/mesh-effects-context.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/Random.cpp", "src/VmBindings.cpp"]
+output_dir = "build/match-linked/MeshEffects"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MeshEffectsProbe@40"
+functions = ["InitializeColumnMeshEffect"]
+symbol = "?InitializeColumnMeshEffect@@YGHPAUMeshEffectControllerView@@@Z"
+target_address = 0x00406920
+size = 998
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/MeshEffects context; fields unreviewed.
+[units.initialize-square-mesh-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/MeshEffects.cpp"
+inputs = ["src/MeshEffects.hpp"]
+support_sources = ["probes/mesh-effects-context.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/Random.cpp", "src/VmBindings.cpp"]
+output_dir = "build/match-linked/MeshEffects"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MeshEffectsProbe@40"
+functions = ["InitializeSquareMeshEffect"]
+symbol = "?InitializeSquareMeshEffect@@YGHPAUMeshEffectControllerView@@@Z"
+target_address = 0x00407BB0
+size = 342
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-pause-game-over-menu-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PauseGameOverMenu.cpp"
+inputs = []
+output_dir = "build/match-linked/PauseGameOverMenuBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdatePauseGameOverMenu@@YGXPAUPauseContinueMenuView@@@Z"
+functions = ["UpdatePauseGameOverMenu"]
+symbol = "?UpdatePauseGameOverMenu@@YGXPAUPauseContinueMenuView@@@Z"
+target_address = 0x0042E6B0
+size = 3208
+linkages = []
+
+# Complete 72-byte pause resume: clears the dialogue pause flag, plays UnPause and restores time scale and audio state.
+[units.resume-pause-menu]
+artifact_kind = "linked-pe"
+source = "src/PauseMenuSupport.cpp"
+inputs = []
+support_sources = ["src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/MenuReplaySave.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
+normal_support_sources = ["src/MenuPrimarySelection.cpp"]
+output_dir = "build/match-linked/PauseReplayDeletion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuControllerProbe@4"
+functions = ["ResumePauseMenu"]
+symbol = "?ResumePauseMenu@@YGXPAUPauseMenuView@@@Z"
+target_address = 0x0042C880
+size = 72
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryDialogueSession@@3PAUSecondaryDialogueSessionView@@A", target = 0x004A8E88 },
+  { offset = 11, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 33, type = "DIR32", symbol = "??_C@_07OGJCKFMD@UnPause?$AA@", target = 0x00494268 },
+  { offset = 38, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80 },
+  { offset = 43, type = "REL32", symbol = "?EnqueueSoundCommand@@YGXPAUSoundManagerQueueView@@HHPBD@Z", target = 0x0044A9C0 },
+  { offset = 56, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 67, type = "DIR32", symbol = "?g_SecondaryGameplayAudioState@@3HA", target = 0x004C3E00 },
+]
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-pause-name-entry-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PauseSessionDraw.cpp"
+inputs = []
+output_dir = "build/match-linked/PauseSessionDrawBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawPauseNameEntry@@YGXPAUPauseContinueMenuView@@UCameraVector@@@Z"
+functions = ["DrawPauseNameEntry"]
+symbol = "?DrawPauseNameEntry@@YGXPAUPauseContinueMenuView@@UCameraVector@@@Z"
+target_address = 0x0042BFE0
+size = 360
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-pause-session-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/PauseSessionDraw.cpp"
+inputs = []
+output_dir = "build/match-linked/PauseSessionDrawBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawPauseNameEntry@@YGXPAUPauseContinueMenuView@@UCameraVector@@@Z"
+functions = ["DrawPauseSession"]
+symbol = "?DrawPauseSession@@YGHPAUPauseContinueMenuView@@@Z"
+target_address = 0x0042C150
+size = 1193
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/RendererTextures context; fields unreviewed.
+[units.prepare-renderer-for-reset-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RendererTextures.cpp"
+inputs = ["src/RendererTextures.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp"]
+support_sources = ["probes/renderer-textures-context.cpp"]
+output_dir = "build/match-linked/RendererTextures"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RendererTexturesProbe@0"
+functions = ["PrepareRendererForReset"]
+symbol = "?PrepareRendererForReset@@YAXXZ"
+target_address = 0x00445320
+size = 135
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/InitializeReplaySeedArchive context; fields unreviewed.
+[units.initialize-replay-score-archive-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayLeaderboardInitialization.cpp"
+inputs = ["src/ReplayLeaderboardInitialization.hpp", "src/MainRuntime.hpp", "src/Random.hpp"]
+support_sources = ["probes/replay-leaderboard-context.cpp"]
+output_dir = "build/match-linked/InitializeReplaySeedArchive"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayLeaderboardProbe@12"
+functions = ["InitializeReplayScoreArchive"]
+symbol = "?InitializeReplayScoreArchive@@YIXPAUReplayScoreArchiveView@@@Z"
+target_address = 0x00437550
+size = 264
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.select-runtime-camera-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeCameraSelection.cpp"
+inputs = []
+output_dir = "build/match-linked/RuntimeCameraSelectionBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?SelectRuntimeCamera@@YGXPAUMainRuntimeView@@H@Z"
+functions = ["SelectRuntimeCamera"]
+symbol = "?SelectRuntimeCamera@@YGXPAUMainRuntimeView@@H@Z"
+target_address = 0x00405E80
+size = 62
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/RuntimeSurfaces context; fields unreviewed.
+[units.ensure-runtime-surfaces-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RuntimeSurfaces.cpp"
+inputs = ["src/AnimationVm.hpp", "src/RuntimeSurfaces.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp"]
+support_sources = ["src/AnimationVm.cpp", "probes/runtime-surfaces-context.cpp"]
+output_dir = "build/match-linked/RuntimeSurfaces"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "RuntimeSurfacesProbe@20"
+functions = ["EnsureRuntimeSurfaces"]
+symbol = "?EnsureRuntimeSurfaces@@YGXPAUMainRuntimeView@@@Z"
+target_address = 0x0042B530
+size = 206
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-scene-projectile-boundary-effects-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SceneProjectileBoundaryEffects.cpp"
+inputs = []
+output_dir = "build/match-linked/SceneProjectileBoundaryEffectsBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSceneProjectileBoundaryEffects@@YGHH@Z"
+functions = ["UpdateSceneProjectileBoundaryEffects"]
+symbol = "?UpdateSceneProjectileBoundaryEffects@@YGHH@Z"
+target_address = 0x0040B3A0
+size = 537
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.capture-screenshot-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/Screenshot.cpp"
+inputs = []
+output_dir = "build/match-linked/ScreenshotBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CaptureScreenshot@@YGHPBD@Z"
+functions = ["CaptureScreenshot"]
+symbol = "?CaptureScreenshot@@YGHPBD@Z"
+target_address = 0x00429CA0
+size = 524
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.handle-screenshot-hotkey-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ScreenshotHotkey.cpp"
+inputs = []
+output_dir = "build/match-linked/ScreenshotHotkeyBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?HandleScreenshotHotkey@@YGXXZ"
+functions = ["HandleScreenshotHotkey"]
+symbol = "?HandleScreenshotHotkey@@YGXXZ"
+target_address = 0x00446880
+size = 156
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryActorCounters context; fields unreviewed.
+[units.add-secondary-collision-value-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorCounters.cpp"
+inputs = ["src/SecondaryActorRuntime.hpp", "src/SecondaryActorState.hpp"]
+support_sources = ["probes/secondary-actor-counters-context.cpp"]
+output_dir = "build/match-linked/SecondaryActorCounters"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorCountersProbe@4"
+functions = ["AddSecondaryCollisionValue"]
+symbol = "?AddSecondaryCollisionValue@@YGXH@Z"
+target_address = 0x0040BAA0
+size = 95
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryHostCamera context; fields unreviewed.
+[units.create-secondary-host-actor-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorCreation.cpp"
+inputs = ["src/SecondaryActorInstructionAnimation.hpp", "src/PerspectiveCamera.hpp"]
+support_sources = ["probes/secondary-host-camera-context.cpp", "src/PerspectiveCamera.cpp", "src/RenderBatch.cpp", "src/RuntimeRenderTargets.cpp", "probes/runtime-render-target-context.cpp"]
+output_dir = "build/match-linked/SecondaryHostCamera"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryHostCameraProbe@8"
+functions = ["CreateSecondaryHostActor"]
+symbol = "?CreateSecondaryHostActor@@YGPAUSecondaryActorManagerView@@PBDPBUSecondaryHostSpawnArguments@@@Z"
+target_address = 0x004108F0
+size = 621
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.finish-secondary-actor-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorEffectFinish.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryActorEffectFinishBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?FinishSecondaryActorEffect@@YGHPAUSecondaryActorManagerView@@@Z"
+functions = ["FinishSecondaryActorEffect"]
+symbol = "?FinishSecondaryActorEffect@@YGHPAUSecondaryActorManagerView@@@Z"
+target_address = 0x004127E0
+size = 156
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.reset-secondary-state-with-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorEffectReset.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryActorEffectResetBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?ResetSecondaryStateWithEffect@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z"
+functions = ["ResetSecondaryStateWithEffect"]
+symbol = "?ResetSecondaryStateWithEffect@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z"
+target_address = 0x00410190
+size = 58
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.clear-secondary-actors-in-horizontal-band-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorHorizontalBand.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryActorHorizontalBandBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?ClearSecondaryActorsInHorizontalBand@@YGXPBUCameraVector@@MH@Z"
+functions = ["ClearSecondaryActorsInHorizontalBand"]
+symbol = "?ClearSecondaryActorsInHorizontalBand@@YGXPBUCameraVector@@MH@Z"
+target_address = 0x00412B10
+size = 312
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryActorLifetime context; fields unreviewed.
+[units.update-secondary-actor-position-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorLifetime.cpp"
+inputs = ["src/SecondaryActorState.hpp"]
+support_sources = ["probes/secondary-actor-lifetime-context.cpp", "src/SecondaryScript.cpp"]
+output_dir = "build/match-linked/SecondaryActorLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorLifetimeProbe@12"
+functions = ["UpdateSecondaryActorPosition"]
+symbol = "?UpdateSecondaryActorPosition@@YGXPAUSecondaryActorStateView@@@Z"
+target_address = 0x00411610
+size = 309
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-actor-state-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorUpdate.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryActorUpdateBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondaryActorState@@YGHPAUSecondaryActorStateView@@@Z"
+functions = ["UpdateSecondaryActorState"]
+symbol = "?UpdateSecondaryActorState@@YGHPAUSecondaryActorStateView@@@Z"
+target_address = 0x00411750
+size = 4230
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryClearing context; fields unreviewed.
+[units.clear-scene-projectiles-in-radius-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryClearing.cpp"
+inputs = ["src/SecondaryClearing.hpp"]
+support_sources = ["probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp"]
+output_dir = "build/match-linked/SecondaryClearing"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryClearingProbe@36"
+functions = ["ClearSceneProjectilesInRadius"]
+symbol = "?ClearSceneProjectilesInRadius@@YGHPBUCameraVector@@MHH@Z"
+target_address = 0x0040AF90
+size = 334
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.begin-secondary-collision-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryCollision.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryCollisionBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?BeginSecondaryCollision@@YGXPAUSecondaryCollisionReferencesView@@@Z"
+functions = ["BeginSecondaryCollision"]
+symbol = "?BeginSecondaryCollision@@YGXPAUSecondaryCollisionReferencesView@@@Z"
+target_address = 0x00432A90
+size = 546
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.check-secondary-actor-collision-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDamage.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryDamageBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CheckSecondaryActorCollision@@YGHPBUCameraVector@@M@Z"
+functions = ["CheckSecondaryActorCollision"]
+symbol = "?CheckSecondaryActorCollision@@YGHPBUCameraVector@@M@Z"
+target_address = 0x00431F70
+size = 244
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.sample-secondary-actor-damage-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDamage.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryDamageBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CheckSecondaryActorCollision@@YGHPBUCameraVector@@M@Z"
+functions = ["SampleSecondaryActorDamage"]
+symbol = "?SampleSecondaryActorDamage@@YGHPBUCameraVector@@PBM@Z"
+target_address = 0x004347F0
+size = 1579
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryDamageSupport context; fields unreviewed.
+[units.sample-secondary-special-damage-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDamageSupport.cpp"
+inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
+support_sources = ["probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/SecondaryDamageSupport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDamageSupportProbe@28"
+functions = ["SampleSecondarySpecialDamage"]
+symbol = "?SampleSecondarySpecialDamage@@YGHPBUCameraVector@@PBM@Z"
+target_address = 0x00406720
+size = 124
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryDamageSupport context; fields unreviewed.
+[units.sample-secondary-special-damage2-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDamageSupport.cpp"
+inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
+support_sources = ["probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
+output_dir = "build/match-linked/SecondaryDamageSupport"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDamageSupportProbe@28"
+functions = ["SampleSecondarySpecialDamage2"]
+symbol = "?SampleSecondarySpecialDamage2@@YGHPAUSecondaryDamageEnemyView@@PBUCameraVector@@@Z"
+target_address = 0x00407FC0
+size = 66
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.render-secondary-debug-overlay-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDebugOverlay.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryDebugOverlayBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?RenderSecondaryDebugOverlay@@YIHPAUSecondaryEclDebugView@@@Z"
+functions = ["RenderSecondaryDebugOverlay"]
+symbol = "?RenderSecondaryDebugOverlay@@YIHPAUSecondaryEclDebugView@@@Z"
+target_address = 0x0040DAC0
+size = 780
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.load-secondary-debug-session-body-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDebugScriptLoad.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryDebugScriptLoadBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?LoadSecondaryDebugSessionBody@@YAIXZ"
+functions = ["LoadSecondaryDebugSessionBody"]
+symbol = "?LoadSecondaryDebugSessionBody@@YAIXZ"
+target_address = 0x0040D500
+size = 111
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryDialogueActorCleanup context; fields unreviewed.
+[units.clear-secondary-host-actors-by-group-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryDialogueActorCleanup.cpp"
+inputs = []
+support_sources = ["probes/secondary-dialogue-actor-cleanup-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/AnimationRendererDispatch.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SecondaryClearing.cpp", "probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/StageTimer.cpp"]
+output_dir = "build/match-linked/SecondaryDialogueActorCleanup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDialogueActorCleanupProbe@0"
+functions = ["ClearSecondaryHostActorsByGroup"]
+symbol = "?ClearSecondaryHostActorsByGroup@@YGXH@Z"
+target_address = 0x00412900
+size = 135
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-ecl-debug-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryEclDebug.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryEclDebugBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondaryEclDebug@@YIHPAUSecondaryEclDebugView@@@Z"
+functions = ["UpdateSecondaryEclDebug"]
+symbol = "?UpdateSecondaryEclDebug@@YIHPAUSecondaryEclDebugView@@@Z"
+target_address = 0x0040D600
+size = 1212
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryEmitterReset context; fields unreviewed.
+[units.reset-secondary-player-emitters-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryEmitterReset.cpp"
+inputs = ["src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp", "src/SecondaryEmitterAnimation.hpp"]
+support_sources = ["probes/secondary-emitter-reset-context.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryEmitterReset"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryEmitterResetProbe@20"
+functions = ["ResetSecondaryPlayerEmitters"]
+symbol = "?ResetSecondaryPlayerEmitters@@YGXPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x00432CC0
+size = 2508
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-gameplay-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryGameplay.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryGameplayBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondaryGameplay@@YGHPAUSecondaryGameplayView@@@Z"
+functions = ["UpdateSecondaryGameplay"]
+symbol = "?UpdateSecondaryGameplay@@YGHPAUSecondaryGameplayView@@@Z"
+target_address = 0x00420390
+size = 1149
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/PauseSecondaryGameplayObject context; fields unreviewed.
+[units.update-secondary-gameplay-gauges-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryGameplaySupport.cpp"
+inputs = ["src/SecondaryHud.hpp", "src/ChainRegistration.hpp"]
+support_sources = ["src/ScreenEffectInitialization.cpp", "src/SecondaryGameplay.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryActorManagerAdapter.cpp", "src/SecondaryEclDebug.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/StageTween.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp"]
+normal_support_sources = ["src/SecondaryGameplayCallbacks.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp"]
+output_dir = "build/match-linked/PauseSecondaryGameplayObject"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryHudOwnersProbe@12"
+functions = ["UpdateSecondaryGameplayGauges"]
+symbol = "?UpdateSecondaryGameplayGauges@@YGXPAUSecondaryHostSelectionState@@@Z"
+target_address = 0x00420A70
+size = 212
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-hud-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryHud.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryHudBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
+functions = ["UpdateSecondaryHud"]
+symbol = "?UpdateSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
+target_address = 0x0041B380
+size = 4716
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-secondary-hud-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryHudDraw.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryHudDrawBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
+functions = ["DrawSecondaryHud"]
+symbol = "?DrawSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
+target_address = 0x0041C660
+size = 2378
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.destroy-secondary-master-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryMasterDestruction.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryMasterDestructionBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DestroySecondaryMaster@@YGXPAUSecondaryMasterView@@@Z"
+functions = ["DestroySecondaryMaster"]
+symbol = "?DestroySecondaryMaster@@YGXPAUSecondaryMasterView@@@Z"
+target_address = 0x00410E90
+size = 374
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.initialize-secondary-host-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryMasterInitialization.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryMasterInitializationBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeSecondaryHost@@YGHPAUSecondaryMasterView@@PBD@Z"
+functions = ["InitializeSecondaryHost"]
+symbol = "?InitializeSecondaryHost@@YGHPAUSecondaryMasterView@@PBD@Z"
+target_address = 0x00410BE0
+size = 318
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryMasterLifecycle context; fields unreviewed.
+[units.create-secondary-master-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryMasterLifecycle.cpp"
+inputs = ["src/SecondaryMasterInitialization.hpp", "src/SecondaryActorState.hpp"]
+support_sources = ["probes/secondary-master-lifecycle-context.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp"]
+output_dir = "build/match-linked/SecondaryMasterLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryMasterLifecycleProbe@8"
+functions = ["CreateSecondaryMaster"]
+symbol = "?CreateSecondaryMaster@@YGPAUSecondaryMasterView@@PBD@Z"
+target_address = 0x00411070
+size = 97
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryPatternDispatch context; fields unreviewed.
+[units.draw-secondary-player-emitters-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPatternDispatch.cpp"
+inputs = ["src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp"]
+support_sources = ["probes/secondary-pattern-dispatch-context.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryProjectileMath.cpp", "src/StageTween.cpp", "src/ResourceFile.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryPatternDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPatternDispatchProbe@24"
+functions = ["DrawSecondaryPlayerEmitters"]
+symbol = "?DrawSecondaryPlayerEmitters@@YGHPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x00431BC0
+size = 130
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.enter-secondary-pause-menu-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPauseEntry.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryPauseEntryBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?EnterSecondaryPauseMenu@@YGXXZ"
+functions = ["EnterSecondaryPauseMenu"]
+symbol = "?EnterSecondaryPauseMenu@@YGXXZ"
+target_address = 0x0042C620
+size = 308
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.enter-secondary-continue-menu-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPauseEntry.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryPauseEntryBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?EnterSecondaryPauseMenu@@YGXXZ"
+functions = ["EnterSecondaryContinueMenu"]
+symbol = "?EnterSecondaryContinueMenu@@YGXXZ"
+target_address = 0x0042C760
+size = 275
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.enter-secondary-game-over-menu-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPauseEntry.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryPauseEntryBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?EnterSecondaryPauseMenu@@YGXXZ"
+functions = ["EnterSecondaryGameOverMenu"]
+symbol = "?EnterSecondaryGameOverMenu@@YGXXZ"
+target_address = 0x0042D560
+size = 336
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.enter-secondary-game-over-practice-menu-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPauseEntry.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryPauseEntryBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?EnterSecondaryPauseMenu@@YGXXZ"
+functions = ["EnterSecondaryGameOverPracticeMenu"]
+symbol = "?EnterSecondaryGameOverPracticeMenu@@YGXXZ"
+target_address = 0x0042D6B0
+size = 320
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-player-controller-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerController.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryPlayerControllerBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondaryPlayerController@@YGHPAUSecondaryDamageReferencesView@@@Z"
+functions = ["UpdateSecondaryPlayerController"]
+symbol = "?UpdateSecondaryPlayerController@@YGHPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x00431070
+size = 2888
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryPlayerDeath context; fields unreviewed.
+[units.begin-secondary-player-death-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerDeath.cpp"
+inputs = ["src/SecondaryPlayerDeath.hpp", "src/SecondaryPattern.hpp"]
+support_sources = ["probes/secondary-player-death-context.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/StageTween.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryProjectile.cpp", "src/ResourceFile.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryEmitterAnimation.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryPlayerCallbacks.cpp", "src/AngleMath.cpp", "src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerDeath"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPlayerDeathProbe@28"
+functions = ["BeginSecondaryPlayerDeath"]
+symbol = "?BeginSecondaryPlayerDeath@@YGXPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x004327D0
+size = 703
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.create-secondary-player-controller-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerFactory.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryPlayerFactoryBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CreateSecondaryPlayerController@@YAPAUSecondaryPlayerControllerView@@XZ"
+functions = ["CreateSecondaryPlayerController"]
+symbol = "?CreateSecondaryPlayerController@@YAPAUSecondaryPlayerControllerView@@XZ"
+target_address = 0x004301B0
+size = 152
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.initialize-secondary-player-controller-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerInitialization.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryPlayerInitializationBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeSecondaryPlayerController@@YGHPAUSecondaryDamageReferencesView@@@Z"
+functions = ["InitializeSecondaryPlayerController"]
+symbol = "?InitializeSecondaryPlayerController@@YGHPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x0042F8A0
+size = 1557
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryPlayerMovement context; fields unreviewed.
+[units.update-secondary-player-movement-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerMovement.cpp"
+inputs = ["src/SecondaryPlayerMovement.hpp", "src/SecondaryPlayerController.hpp", "src/SecondaryPattern.hpp", "src/SecondaryIntegerPair.hpp"]
+support_sources = ["probes/secondary-player-movement-context.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/StageTween.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryProjectile.cpp", "src/ResourceFile.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryEmitterAnimation.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryPlayerCallbacks.cpp", "src/AngleMath.cpp", "src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerMovement"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPlayerMovementProbe@16"
+functions = ["UpdateSecondaryPlayerMovement"]
+symbol = "?UpdateSecondaryPlayerMovement@@YGHPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x00430290
+size = 2896
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.check-secondary-player-rectangle-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerRectangle.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryPlayerRectangleBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CheckSecondaryPlayerRectangle@@YGHPBMPBUCameraVector@@@Z"
+functions = ["CheckSecondaryPlayerRectangle"]
+symbol = "?CheckSecondaryPlayerRectangle@@YGHPBMPBUCameraVector@@@Z"
+target_address = 0x00431E00
+size = 366
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryPlayerWrapItems context; fields unreviewed.
+[units.update-secondary-player-horizontal-wrap-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPlayerWrapItems.cpp"
+inputs = ["src/SecondaryPlayerWrapItems.hpp", "src/SecondaryPlayerMovement.hpp"]
+support_sources = ["probes/secondary-player-wrap-items-context.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/StageTween.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryProjectile.cpp", "src/ResourceFile.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryEmitterAnimation.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryPlayerCallbacks.cpp", "src/AngleMath.cpp", "src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryPlayerWrapItems"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPlayerWrapItemsProbe@4"
+functions = ["UpdateSecondaryPlayerHorizontalWrap"]
+symbol = "?UpdateSecondaryPlayerHorizontalWrap@@YGXPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x00430E50
+size = 540
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.destroy-secondary-program-browser-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgramBrowserDestruction.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryProgramBrowserDestructionBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DestroySecondaryProgramBrowser@@YGXPAUSecondaryProgramBrowserView@@@Z"
+functions = ["DestroySecondaryProgramBrowser"]
+symbol = "?DestroySecondaryProgramBrowser@@YGXPAUSecondaryProgramBrowserView@@@Z"
+target_address = 0x00438710
+size = 439
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.load-secondary-program-selection-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgramSelection.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryProgramSelectionBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?LoadSecondaryProgramSelection@@YAHXZ"
+functions = ["LoadSecondaryProgramSelection"]
+symbol = "?LoadSecondaryProgramSelection@@YAHXZ"
+target_address = 0x00438910
+size = 277
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-projectiles-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProjectile.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryProjectileBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondaryProjectiles@@YGHPAUSecondaryDamageReferencesView@@@Z"
+functions = ["UpdateSecondaryProjectiles"]
+symbol = "?UpdateSecondaryProjectiles@@YGHPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x00434440
+size = 896
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-projectile-homing-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProjectile.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondaryProjectileBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondaryProjectiles@@YGHPAUSecondaryDamageReferencesView@@@Z"
+functions = ["UpdateSecondaryProjectileHoming"]
+symbol = "?UpdateSecondaryProjectileHoming@@YIHPAUSecondaryDamageReferencesView@@PAUSecondaryProjectileView@@@Z"
+target_address = 0x00434E30
+size = 498
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryProjectileCallbacks context; fields unreviewed.
+[units.update-secondary-projectile-homing-long-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProjectileCallbacks.cpp"
+inputs = ["src/SecondaryProjectileCallbacks.hpp", "src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp", "src/Random.hpp"]
+support_sources = ["probes/secondary-projectile-callbacks-context.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryProjectileMath.cpp", "src/StageTween.cpp", "src/ResourceFile.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryProjectileCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProjectileCallbacksProbe@32"
+functions = ["UpdateSecondaryProjectileHomingLong"]
+symbol = "?UpdateSecondaryProjectileHomingLong@@YGHPAUSecondaryProjectileView@@@Z"
+target_address = 0x00435080
+size = 399
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryProjectileCallbacks context; fields unreviewed.
+[units.update-secondary-projectile-gravity-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProjectileCallbacks.cpp"
+inputs = ["src/SecondaryProjectileCallbacks.hpp", "src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp", "src/Random.hpp"]
+support_sources = ["probes/secondary-projectile-callbacks-context.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryProjectileMath.cpp", "src/StageTween.cpp", "src/ResourceFile.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryProjectileCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProjectileCallbacksProbe@32"
+functions = ["UpdateSecondaryProjectileGravity"]
+symbol = "?UpdateSecondaryProjectileGravity@@YIHPAUSecondaryDamageReferencesView@@PAUSecondaryProjectileView@@@Z"
+target_address = 0x004352A0
+size = 132
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryProjectileCallbacks context; fields unreviewed.
+[units.position-secondary-projectile-from-emitter-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProjectileCallbacks.cpp"
+inputs = ["src/SecondaryProjectileCallbacks.hpp", "src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp", "src/Random.hpp"]
+support_sources = ["probes/secondary-projectile-callbacks-context.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryProjectileMath.cpp", "src/StageTween.cpp", "src/ResourceFile.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryProjectileCallbacks"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProjectileCallbacksProbe@32"
+functions = ["PositionSecondaryProjectileFromEmitter"]
+symbol = "?PositionSecondaryProjectileFromEmitter@@YIHPAUSecondaryDamageReferencesView@@PAUSecondaryProjectileView@@@Z"
+target_address = 0x00435330
+size = 112
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
+[units.enter-secondary-script-frame-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-script-context.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptProbe@32"
+functions = ["EnterSecondaryScriptFrame"]
+symbol = "?EnterSecondaryScriptFrame@@YGHPAUSecondaryVm@@0H@Z"
+target_address = 0x0045B610
+size = 584
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
+[units.update-secondary-scripts-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-script-context.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptProbe@32"
+functions = ["UpdateSecondaryScripts"]
+symbol = "?UpdateSecondaryScripts@@YGHPAUSecondaryManager@@M@Z"
+target_address = 0x0045D420
+size = 142
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
+[units.read-secondary-int-argument-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-script-context.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptProbe@32"
+functions = ["ReadSecondaryIntArgument"]
+symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z"
+target_address = 0x0045D4B0
+size = 146
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
+[units.start-secondary-thread-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-script-context.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptProbe@32"
+functions = ["StartSecondaryThread"]
+symbol = "?StartSecondaryThread@@YGXPAUSecondaryManager@@HH@Z"
+target_address = 0x0045D7A0
+size = 147
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
+[units.push-secondary-value-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryScript.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-script-context.cpp"]
+output_dir = "build/match-linked/SecondaryScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryScriptProbe@32"
+functions = ["PushSecondaryValue"]
+symbol = "?PushSecondaryValue@@YGHPAUSecondaryStack@@DPBX@Z"
+target_address = 0x0045DC30
+size = 71
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.sample-secondary-special-damage3-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialDamage.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondarySpecialDamageBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?SampleSecondarySpecialDamage3@@YGHPAUSecondaryDamageEnemyView@@PBUCameraVector@@PBM@Z"
+functions = ["SampleSecondarySpecialDamage3"]
+symbol = "?SampleSecondarySpecialDamage3@@YGHPAUSecondaryDamageEnemyView@@PBUCameraVector@@PBM@Z"
+target_address = 0x00406E90
+size = 246
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.sample-secondary-special-damage4-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialDamage.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondarySpecialDamageBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?SampleSecondarySpecialDamage3@@YGHPAUSecondaryDamageEnemyView@@PBUCameraVector@@PBM@Z"
+functions = ["SampleSecondarySpecialDamage4"]
+symbol = "?SampleSecondarySpecialDamage4@@YGHPAUSecondaryDamageEnemyView@@PBUCameraVector@@@Z"
+target_address = 0x00407220
+size = 385
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.initialize-secondary-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialEffectLifecycle.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondarySpecialEffectLifecycleBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeSecondaryEffect@@YGHPAUMeshEffectActorView@@@Z"
+functions = ["InitializeSecondaryEffect"]
+symbol = "?InitializeSecondaryEffect@@YGHPAUMeshEffectActorView@@@Z"
+target_address = 0x0045DD70
+size = 188
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialEffectLifecycle.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondarySpecialEffectLifecycleBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeSecondaryEffect@@YGHPAUMeshEffectActorView@@@Z"
+functions = ["UpdateSecondaryEffect"]
+symbol = "?UpdateSecondaryEffect@@YGHPAUMeshEffectControllerView@@@Z"
+target_address = 0x0045DE30
+size = 177
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-secondary-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialEffectLifecycle.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondarySpecialEffectLifecycleBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeSecondaryEffect@@YGHPAUMeshEffectActorView@@@Z"
+functions = ["DrawSecondaryEffect"]
+symbol = "?DrawSecondaryEffect@@YGHPAUMeshEffectControllerView@@@Z"
+target_address = 0x0045DF10
+size = 84
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.end-secondary-special-state-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondarySpecialEffectSupport.cpp"
+inputs = []
+output_dir = "build/match-linked/SecondarySpecialEffectSupportBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?EndSecondarySpecialState@@YGXH@Z"
+functions = ["EndSecondarySpecialState"]
+symbol = "?EndSecondarySpecialState@@YGXH@Z"
+target_address = 0x00406860
+size = 93
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.clear-stage-auxiliary-horizontal-band-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryHorizontalBand.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryHorizontalBandBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?ClearStageAuxiliaryHorizontalBand@@YGHPBUCameraVector@@MH@Z"
+functions = ["ClearStageAuxiliaryHorizontalBand"]
+symbol = "?ClearStageAuxiliaryHorizontalBand@@YGHPBUCameraVector@@MH@Z"
+target_address = 0x0040B0E0
+size = 300
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/StageAuxiliaryStorageConstructor context; fields unreviewed.
+[units.register-stage-auxiliary-chains-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryLifecycle.cpp"
+inputs = []
+support_sources = ["probes/stage-auxiliary-constructor-context.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/StageAuxiliaryStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageAuxiliaryConstructorProbe@8"
+functions = ["RegisterStageAuxiliaryChains"]
+symbol = "?RegisterStageAuxiliaryChains@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x004061B0
+size = 173
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/StageAuxiliaryStorageConstructor context; fields unreviewed.
+[units.stage-auxiliary-view-destroy-stage-auxiliary-view-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryLifecycle.cpp"
+inputs = []
+support_sources = ["probes/stage-auxiliary-constructor-context.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/StageAuxiliaryStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageAuxiliaryConstructorProbe@8"
+functions = ["StageAuxiliaryView::~StageAuxiliaryView"]
+symbol = "??1StageAuxiliaryView@@QAE@XZ"
+target_address = 0x00406260
+size = 477
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/StageAuxiliaryStorageConstructor context; fields unreviewed.
+[units.create-stage-auxiliary-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryLifecycle.cpp"
+inputs = []
+support_sources = ["probes/stage-auxiliary-constructor-context.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/StageAuxiliaryStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageAuxiliaryConstructorProbe@8"
+functions = ["CreateStageAuxiliary"]
+symbol = "?CreateStageAuxiliary@@YAPAUStageAuxiliaryView@@XZ"
+target_address = 0x00406440
+size = 105
+linkages = []
+
+# Complete 28-byte global stage auxiliary release in the existing auxiliary storage constructor context.
+[units.destroy-stage-auxiliary]
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryLifecycle.cpp"
+inputs = []
+support_sources = ["probes/stage-auxiliary-constructor-context.cpp", "src/StageLifecycle.cpp"]
+output_dir = "build/match-linked/StageAuxiliaryStorageConstructor"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageAuxiliaryConstructorProbe@8"
+functions = ["DestroyStageAuxiliary"]
+symbol = "?DestroyStageAuxiliary@@YAXXZ"
+target_address = 0x004064F0
+size = 28
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_MeshEffectEnemy@@3PAUMeshEffectEnemyView@@A", target = 0x004A8D64 },
+  { offset = 13, type = "REL32", symbol = "??1StageAuxiliaryView@@QAE@XZ", target = 0x00406260 },
+  { offset = 19, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.initialize-secondary-special-mode4-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryMode14Initialization.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryMode14InitializationBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeSecondarySpecialMode4@@YGHPAUMeshEffectActorView@@@Z"
+functions = ["InitializeSecondarySpecialMode4"]
+symbol = "?InitializeSecondarySpecialMode4@@YGHPAUMeshEffectActorView@@@Z"
+target_address = 0x00407130
+size = 103
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.initialize-secondary-special-mode1-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryMode14Initialization.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryMode14InitializationBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeSecondarySpecialMode4@@YGHPAUMeshEffectActorView@@@Z"
+functions = ["InitializeSecondarySpecialMode1"]
+symbol = "?InitializeSecondarySpecialMode1@@YGHPAUMeshEffectActorView@@@Z"
+target_address = 0x00407A40
+size = 125
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-stage-auxiliary-mode1-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryMode1Effect.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryMode1EffectBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateStageAuxiliaryMode1Effect@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateStageAuxiliaryMode1Effect"]
+symbol = "?UpdateStageAuxiliaryMode1Effect@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x00407B50
+size = 85
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-special-mode2-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryMode2.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryMode2Backlog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondarySpecialMode2@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateSecondarySpecialMode2"]
+symbol = "?UpdateSecondarySpecialMode2@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x00407D10
+size = 665
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-special-mode3-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryMode3.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryMode3Backlog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondarySpecialMode3@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateSecondarySpecialMode3"]
+symbol = "?UpdateSecondarySpecialMode3@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x00406D10
+size = 356
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-stage-auxiliary-mode3-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryMode3Effect.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryMode3EffectBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateStageAuxiliaryMode3Effect@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateStageAuxiliaryMode3Effect"]
+symbol = "?UpdateStageAuxiliaryMode3Effect@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x00406F90
+size = 212
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-stage-auxiliary-mode4-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryMode4Effect.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryMode4EffectBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateStageAuxiliaryMode4Effect@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateStageAuxiliaryMode4Effect"]
+symbol = "?UpdateStageAuxiliaryMode4Effect@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x004073B0
+size = 390
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-special-mode5-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryMode5.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryMode5Backlog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondarySpecialMode5@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateSecondarySpecialMode5"]
+symbol = "?UpdateSecondarySpecialMode5@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x00407720
+size = 636
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-special-mode4-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryModeUpdates.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryModeUpdatesBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondarySpecialMode4@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateSecondarySpecialMode4"]
+symbol = "?UpdateSecondarySpecialMode4@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x004071A0
+size = 107
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-secondary-special-mode1-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryModeUpdates.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryModeUpdatesBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateSecondarySpecialMode4@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateSecondarySpecialMode1"]
+symbol = "?UpdateSecondarySpecialMode1@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x00407AC0
+size = 109
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-stage-auxiliary-mode5-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryRadiusClearing.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryRadiusClearingBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateStageAuxiliaryMode5Effect@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateStageAuxiliaryMode5Effect"]
+symbol = "?UpdateStageAuxiliaryMode5Effect@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x004079C0
+size = 84
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-stage-auxiliary-mode2-effect-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryRadiusClearing.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryRadiusClearingBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateStageAuxiliaryMode5Effect@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateStageAuxiliaryMode2Effect"]
+symbol = "?UpdateStageAuxiliaryMode2Effect@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x00408010
+size = 84
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.update-stage-auxiliary-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageAuxiliaryUpdate.cpp"
+inputs = []
+output_dir = "build/match-linked/StageAuxiliaryUpdateBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?UpdateStageAuxiliary@@YGHPAUStageAuxiliaryView@@@Z"
+functions = ["UpdateStageAuxiliary"]
+symbol = "?UpdateStageAuxiliary@@YGHPAUStageAuxiliaryView@@@Z"
+target_address = 0x00406620
+size = 232
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-stage-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageDrawing.cpp"
+inputs = []
+output_dir = "build/match-linked/StageDrawingBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawStage@@YGHPAUStageResourceView@@@Z"
+functions = ["DrawStage"]
+symbol = "?DrawStage@@YGHPAUStageResourceView@@@Z"
+target_address = 0x00403130
+size = 1128
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.draw-stage-overlay-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageDrawing.cpp"
+inputs = []
+output_dir = "build/match-linked/StageDrawingBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?DrawStage@@YGHPAUStageResourceView@@@Z"
+functions = ["DrawStageOverlay"]
+symbol = "?DrawStageOverlay@@YGHPAUStageResourceView@@@Z"
+target_address = 0x004035A0
+size = 854
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/UpdateStage context; fields unreviewed.
+[units.update-stage-objects-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageUpdate.cpp"
+inputs = ["src/StageUpdate.hpp", "src/StageResource.hpp", "src/AnimationVm.hpp", "src/Camera.hpp", "src/Random.hpp", "src/MainRuntime.hpp", "src/AngleMath.hpp"]
+support_sources = ["probes/stage-update-context.cpp"]
+output_dir = "build/match-linked/UpdateStage"
+profile = ["/TP", "/O2", "/Oy-", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageUpdateProbe@4"
+functions = ["UpdateStageObjects"]
+symbol = "?UpdateStageObjects@@YIHPAUStageResourceView@@@Z"
+target_address = 0x004040F0
+size = 153
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.check-startup-path-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StartupPath.cpp"
+inputs = []
+output_dir = "build/match-linked/StartupPathBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?CheckStartupPath@@YAHXZ"
+functions = ["CheckStartupPath"]
+symbol = "?CheckStartupPath@@YAHXZ"
+target_address = 0x00447580
+size = 344
+linkages = []
+
+# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+[units.initialize-main-window-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/WindowInitialization.cpp"
+inputs = []
+output_dir = "build/match-linked/WindowInitializationBacklog"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeMainWindow@@YGHPAUHINSTANCE__@@@Z"
+functions = ["InitializeMainWindow"]
+symbol = "?InitializeMainWindow@@YGHPAUHINSTANCE__@@@Z"
+target_address = 0x00446AE0
+size = 577
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/AnimationIntegerDestination context; fields unreviewed.
+[units.read-animation-float-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationExecution.cpp"
+inputs = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecution.hpp", "src/AnimationExecutionInstructions.inc", "src/AnimationExecutionUpdate.inc", "src/AnimationVm.hpp", "src/AnimationTween.hpp", "src/AnimationTween.cpp", "src/StageTween.hpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageScript.hpp", "src/StageResource.hpp", "src/Random.hpp", "src/RenderBatch.hpp", "src/AnimationVmFactory.hpp", "src/AnimationExecutionPolarPoint.cpp", "src/AnimationExecutionSupport.cpp", "src/Random.cpp", "src/MainRuntime.hpp", "src/AnimationExecutionArguments.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryActorAnimation.cpp", "src/AnimationVmId.hpp", "src/SecondaryEmitterAnimation.hpp", "src/SecondaryActorRuntime.hpp", "src/SecondaryActorState.hpp", "src/PerspectiveCamera.hpp", "src/AnimationRendererDispatch.cpp", "src/StageMesh.cpp", "src/AnimationRendererDispatch.hpp", "src/StageMesh.hpp", "src/AnimationSpriteBinding.hpp", "src/AnimationDocument.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp"]
+support_sources = ["src/AnimationUnaryTangent.cpp", "probes/animation-execution-isolated-context.cpp", "src/AnimationExecutionPolarPoint.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AnimationExecutionSupport.cpp", "src/Random.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryActorAnimation.cpp", "src/AnimationRendererDispatch.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "probes/animation-execution-isolated-context.cpp", "src/AnimationExecutionPolarPoint.cpp"]
+support_profiles = { "src/AnimationTween.cpp" = ["/TP", "/O2", "/Oy", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageTween.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageEasing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationExecutionSupport.cpp" = ["/TP", "/O2", "/Oy", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Random.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationExecutionArguments.cpp" = ["/TP", "/O2", "/Oy", "/Ob0", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVmFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryEmitterAnimation.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryDrawPublisher.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryDrawFrontAnimation.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryActorAnimation.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationRendererDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageMesh.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/AnimationIntegerDestination"
+profile = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationExecutionProbe@4"
+functions = ["ReadAnimationFloat"]
+symbol = "?ReadAnimationFloat@?A0x5c8e1c83@@YGMPAUAnimationVmView@@M@Z"
+target_address = 0x0044B080
+size = 540
+linkages = []
+
+# Complete 219-byte anonymous-namespace integer operand reader in the animation execution context:
+# encoded 10000..10022 select integer/float variables or a random draw through a byte selector and
+# jump table; other values return unchanged.
+[units.read-animation-integer]
+artifact_kind = "linked-pe"
+source = "src/AnimationExecution.cpp"
+inputs = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecution.hpp", "src/AnimationExecutionInstructions.inc", "src/AnimationExecutionUpdate.inc", "src/AnimationVm.hpp", "src/AnimationTween.hpp", "src/AnimationTween.cpp", "src/StageTween.hpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/StageScript.hpp", "src/StageResource.hpp", "src/Random.hpp", "src/RenderBatch.hpp", "src/AnimationVmFactory.hpp", "src/AnimationExecutionPolarPoint.cpp", "src/AnimationExecutionSupport.cpp", "src/Random.cpp", "src/MainRuntime.hpp", "src/AnimationExecutionArguments.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryActorAnimation.cpp", "src/AnimationVmId.hpp", "src/SecondaryEmitterAnimation.hpp", "src/SecondaryActorRuntime.hpp", "src/SecondaryActorState.hpp", "src/PerspectiveCamera.hpp", "src/AnimationRendererDispatch.cpp", "src/StageMesh.cpp", "src/AnimationRendererDispatch.hpp", "src/StageMesh.hpp", "src/AnimationSpriteBinding.hpp", "src/AnimationDocument.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp"]
+support_sources = ["src/AnimationUnaryTangent.cpp", "probes/animation-execution-isolated-context.cpp", "src/AnimationExecutionPolarPoint.cpp", "src/AnimationTween.cpp", "src/StageTween.cpp", "src/StageEasing.cpp", "src/AnimationExecutionSupport.cpp", "src/Random.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryActorAnimation.cpp", "src/AnimationRendererDispatch.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "probes/animation-execution-isolated-context.cpp", "src/AnimationExecutionPolarPoint.cpp"]
+support_profiles = { "src/AnimationTween.cpp" = ["/TP", "/O2", "/Oy", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageTween.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageEasing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationExecutionSupport.cpp" = ["/TP", "/O2", "/Oy", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Random.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnimationExecutionArguments.cpp" = ["/TP", "/O2", "/Oy", "/Ob0", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVmFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryEmitterAnimation.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryDrawPublisher.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryDrawFrontAnimation.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryActorAnimation.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationRendererDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageMesh.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/AnimationIntegerDestination"
+profile = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationExecutionProbe@4"
+functions = ["ReadAnimationInteger"]
+symbol = "?ReadAnimationInteger@?A0x5c8e1c83@@YGHPAUAnimationVmView@@H@Z"
+target_address = 0x0044B2A0
+size = 219
+linkages = [
+  { offset = 18, type = "DIR32", local = true, target = 0x0044B364 },
+  { offset = 25, type = "DIR32", local = true, target = 0x0044B334 },
+  { offset = 64, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 75, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 86, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 97, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 127, type = "DIR32", symbol = "?g_AnimationSceneRandomState@@3URandomStateView@@A", target = 0x004C2EF8 },
+  { offset = 134, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004C2F00 },
+  { offset = 139, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00458C30 },
+  { offset = 148, type = "DIR32", local = true, target = 0x0044B2BD },
+  { offset = 152, type = "DIR32", local = true, target = 0x0044B2C4 },
+  { offset = 156, type = "DIR32", local = true, target = 0x0044B2CB },
+  { offset = 160, type = "DIR32", local = true, target = 0x0044B2D2 },
+  { offset = 164, type = "DIR32", local = true, target = 0x0044B2D9 },
+  { offset = 168, type = "DIR32", local = true, target = 0x0044B2E4 },
+  { offset = 172, type = "DIR32", local = true, target = 0x0044B2EF },
+  { offset = 176, type = "DIR32", local = true, target = 0x0044B2FA },
+  { offset = 180, type = "DIR32", local = true, target = 0x0044B305 },
+  { offset = 184, type = "DIR32", local = true, target = 0x0044B30C },
+  { offset = 188, type = "DIR32", local = true, target = 0x0044B313 },
+  { offset = 192, type = "DIR32", local = true, target = 0x0044B330 },
+]
+
+# No-unit backlog frontier in the existing build/match-linked/AnimationRendererLifecycle context; fields unreviewed.
+[units.animation-renderer-constructor-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationRendererLifecycle.cpp"
+inputs = ["src/AnimationRendererLifecycle.hpp"]
+support_sources = ["probes/animation-renderer-lifecycle-context.cpp", "src/StageLifecycle.cpp", "src/AnimationVm.cpp", "src/ChainRegistration.cpp"]
+output_dir = "build/match-linked/AnimationRendererLifecycle"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationRendererLifecycleProbe@12"
+functions = ["AnimationRendererConstructor"]
+symbol = "??0AnimationRenderer@@QAE@XZ"
+target_address = 0x004526F0
+size = 2601
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/ReplayLeaderboardRuntime context; fields unreviewed.
+[units.construct-replay-leaderboard-runtime-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ReplayLeaderboardRuntime.cpp"
+inputs = []
+support_sources = ["probes/replay-leaderboard-runtime-context.cpp", "src/ReplayLeaderboardInitialization.cpp"]
+output_dir = "build/match-linked/ReplayLeaderboardRuntime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ReplayLeaderboardRuntimeProbe@4"
+functions = ["ConstructReplayLeaderboardRuntime"]
+symbol = "??0ReplayLeaderboardRuntimeView@@QAE@XZ"
+target_address = 0x00437740
+size = 138
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryActorLifetime context; fields unreviewed.
+[units.secondary-actor-constructor-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorLifetime.cpp"
+inputs = ["src/SecondaryActorState.hpp"]
+support_sources = ["probes/secondary-actor-lifetime-context.cpp", "src/SecondaryScript.cpp"]
+output_dir = "build/match-linked/SecondaryActorLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorLifetimeProbe@12"
+functions = ["SecondaryActorConstructor"]
+symbol = "??0SecondaryActorManagerView@@QAE@PBD@Z"
+target_address = 0x004111C0
+size = 699
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryActorLifetime context; fields unreviewed.
+[units.secondary-actor-destructor-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryActorLifetime.cpp"
+inputs = ["src/SecondaryActorState.hpp"]
+support_sources = ["probes/secondary-actor-lifetime-context.cpp", "src/SecondaryScript.cpp"]
+output_dir = "build/match-linked/SecondaryActorLifetime"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryActorLifetimeProbe@12"
+functions = ["SecondaryActorDestructor"]
+symbol = "??1SecondaryActorManagerView@@UAE@XZ"
+target_address = 0x00411480
+size = 384
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryPatternDispatch context; fields unreviewed.
+[units.dispatch-secondary-projectile-pattern-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPatternDispatch.cpp"
+inputs = ["src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp"]
+support_sources = ["probes/secondary-pattern-dispatch-context.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryProjectileMath.cpp", "src/StageTween.cpp", "src/ResourceFile.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryPatternDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPatternDispatchProbe@24"
+functions = ["DispatchSecondaryProjectilePattern"]
+symbol = "?EmitSecondaryPatternFrame@@YGHPAUSecondaryDamageReferencesView@@H@Z"
+target_address = 0x004342F0
+size = 142
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryPatternDispatch context; fields unreviewed.
+[units.update-secondary-projectile-pattern-timer-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPatternDispatch.cpp"
+inputs = ["src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp"]
+support_sources = ["probes/secondary-pattern-dispatch-context.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryProjectileMath.cpp", "src/StageTween.cpp", "src/ResourceFile.cpp", "src/SecondaryMotionQuantize.cpp"]
+normal_support_sources = ["src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/SecondaryPatternDispatch"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPatternDispatchProbe@24"
+functions = ["UpdateSecondaryProjectilePatternTimer"]
+symbol = "?UpdateSecondaryPattern@@YGHPAUSecondaryDamageReferencesView@@@Z"
+target_address = 0x00434380
+size = 183
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/SecondaryProgram context; fields unreviewed.
+[units.install-secondary-program-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryProgram.cpp"
+inputs = ["src/SecondaryScript.hpp"]
+support_sources = ["probes/secondary-program-context.cpp", "src/SecondaryScript.cpp"]
+output_dir = "build/match-linked/SecondaryProgram"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryProgramProbe@16"
+functions = ["InstallSecondaryProgram"]
+symbol = "?Install@SecondaryProgramView@@UAEHPAX@Z"
+target_address = 0x0045D900
+size = 513
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/StageMesh context; fields unreviewed.
+[units.stage-script-mesh-constructor-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/StageMesh.cpp"
+inputs = ["src/StageMesh.hpp", "src/AnimationVmId.hpp"]
+support_sources = ["probes/stage-mesh-context.cpp", "src/AnimationVmFactory.cpp"]
+output_dir = "build/match-linked/StageMesh"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "StageMeshProbe@40"
+functions = ["StageScriptMeshConstructor"]
+symbol = "??0StageScriptMesh@@QAE@HHH@Z"
+target_address = 0x0040E530
+size = 389
+linkages = []
+
+# No-unit backlog frontier in the existing build/match-linked/InitializeTitleMenuResources context; fields unreviewed.
+[units.destroy-title-menu-storage-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/TitleMenuLifecycle.cpp"
+inputs = ["src/TitleMenuLifecycle.hpp", "src/ChainRegistration.hpp", "src/AnimationDocument.hpp", "src/LogBuffer.hpp"]
+support_sources = ["probes/title-menu-resources-generic-context.cpp", "src/ChainRegistration.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp"]
+output_dir = "build/match-linked/InitializeTitleMenuResources"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TitleResourcesGenericProbe@12"
+functions = ["DestroyTitleMenuStorage"]
+symbol = "??1TitleMenuView@@QAE@XZ"
+target_address = 0x004396C0
+size = 561
+linkages = []

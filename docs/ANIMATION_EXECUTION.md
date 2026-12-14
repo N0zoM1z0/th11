@@ -189,10 +189,12 @@ The final ID-local trace and a normal relink have identical 31,798-byte
 `ReadAnimationInteger` has zero nonfield differences over all 219 bytes
 after masking 21 fields: two local table pointers, twelve local table entries, four
 `__ftol2_sse` tails, two RNG-state addresses and the `RandomNext32` call.
-Its final 23 bytes are selector data, not code. The strict linked decoder
-currently stops at byte 218 and cannot account for the final selector byte,
-so this result is not accepted as exact. Keep the full extent; a future
-Oracle change needs an authenticated selector-table treatment.
+Its final 23 bytes are selector data, not code. The linked decoder's bounded
+tail-selector treatment now accounts for them, and on 2026-12-14 the complete
+owner passed strict replay as `read-animation-integer` in the existing
+`AnimationIntegerDestination` context (14 local and 7 external fields, zero
+byte differences). `ReadAnimationFloat` (44B080) is measured in the same
+context as `read-animation-float-backlog`, with 10 of 540 bytes differing.
 
 Local evidence: `.analysis/gpt-6.1-sol-mode-quad-review.txt`,
 `.analysis/gpt-6.1-sol-read-integer-review.txt`,

@@ -57,26 +57,41 @@ exact (70 and 18 bytes); see [thread lifetime](THREADINF_LIFECYCLE.md).
 
 ## Backlog triage (2026-12-14)
 
-The authored backlog is 221 functions and 194,265 bytes. 126 of them
-(75,672 bytes) have no manifest unit, so nothing has ever compiled or compared
-them; list them with `report-exact-backlog.py --no-unit` and size them with
-`probe-ltcg-backlog.py --source F --no-unit` before writing units. The other 95
-are measured in `config/frontiers.toml` (144 linked frontiers, built cold on
-2026-12-14). `check-frontier.py --show NAME` lists their residual instructions.
-Closest authored frontiers after link-field masking:
-`initialize-ending-sequence` (1 of 559 bytes), `draw-menu-page0f` (3/964),
-`pause-secondary-gameplay-player-frontier` (5/31), `release-runtime-session`
-(8/431), `emit-secondary-actor-effects` (9/457) and
-`initialize-replay-segment-storage` (9/63).
+Every authored backlog function except `SecondaryProgramBaseConstructor`
+(an implicit header constructor, 38 bytes) now has a unit and a measured
+frontier in `config/frontiers.toml`: 215 functions, 193,634 bytes, of which
+79,590 match once link fields are masked. 125 of them came from new
+`-backlog` units. These reuse an existing unit context of the same source
+when one exists, otherwise the `probe-ltcg-backlog.py` context (the source
+alone with a real entry). Their `linkages` are empty and unreviewed. To promote
+one, list the fields, review every symbol and native target, declare them,
+drop `frontier`, cold-build and pass `compare-linked-function.py`.
 
-`runtime-game-screen-position` (`0x4208B0`) matches every masked byte. Strict
-acceptance is blocked by the Oracle: six DIR32 fields address its
-function-local static vector and guard, which have no public or static MAP
-symbol under `/GL`. Its three `__real@` constants are public and can be
-declared. Accepting it needs a new, tested lane that authenticates
-function-local static data, for example from the PDB module symbols.
-`replay-append-write-segment` has no linked extent in its build, so it has no
-frontier entry.
+`check-frontier.py --show NAME` lists residual instructions. Closest:
+
+| Frontier | Residual | Gap |
+| --- | --- | --- |
+| `initialize-ending-sequence` | 1/559 | commuted SIB in the first ending-flag test; many spellings already tried |
+| `prepare-renderer-for-reset-backlog` | 2/135 | `[edx+esi]` vs `[esi+edx]` in the texture Release call |
+| `initialize-replay-score-archive-backlog` | 2/264 | commuted SIB in two strength-reduced class-table loads |
+| `draw-menu-page0f` | 3/964 | ECX vs EAX for one subtraction temporary |
+| `read-secondary-int-argument-backlog` | 4/146 | `add esi,-4` vs `lea ecx,[esi-4]` stack pop |
+| `pause-secondary-gameplay-player-frontier` | 5/31 | EBX vs EDI callee-saved register |
+| `release-runtime-session` | 8/431 | prologue/call order |
+| `update-configuration-audio-menu-backlog` | 9/992 | not yet inspected |
+| `read-animation-float-backlog` | 10/540 | not yet inspected |
+
+The Oracle now accepts `private_data = true` fields for anonymous primary-TU
+storage, such as function-local statics and their guards (see
+[LINKED_ORACLE](LINKED_ORACLE.md)). `runtime-game-screen-position`
+(`0x4208B0`) is its first exact unit. Exact on 2026-12-14:
+`destroy-stage-auxiliary`, `resume-pause-menu` and `read-animation-integer`.
+`ResumePauseMenu` had passed `""` instead of the native `"UnPause"` literal;
+a masked match can hide a wrong binding, so always review the fields.
+`0x4C3E00` is bound as both `g_SecondaryGameplayAudioState` and
+`g_TitleMenuThreadState`, and `0x4A8E88` has three names. Unifying such
+aliases is open work. `replay-append-write-segment` has no linked extent in
+its build and stays unmeasured.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 

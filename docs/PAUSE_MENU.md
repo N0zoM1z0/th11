@@ -88,6 +88,9 @@ its own independent acceptance unit:
 
 - 42C880/72 clears gameplay flag10, queues sound command7 except stage6 before
 frame300, then restores saved scale2D8/audio200. One call/seven fields, eight CC.
+  It is exact as `resume-pause-menu` (2026-12-14). The queued name is the
+  native `"UnPause"` literal at 494268; the earlier source passed `""`, which
+  matched every masked byte but bound the wrong string.
 - 42F380/70 `SignalPauseMenuChild` is now a strict exact unit:67 reachable
 bytes plus three loop-alignment bytes,22 instructions and two reviewed fields.
 It sends event6 to root and related VMs when marker18 is0.

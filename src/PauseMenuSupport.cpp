@@ -10,7 +10,7 @@ void __stdcall ResumePauseMenu(PauseMenuView *self)
     SecondaryGameplayView *gameplay = reinterpret_cast<SecondaryGameplayView *>(g_SecondaryDialogueSession);
     gameplay->flags &= ~0x10u;
     if (g_StageVariant != 6 || gameplay->time.current >= 300)
-        EnqueueSoundCommand(&g_SoundManagerQueue, 7, 0, "");
+        EnqueueSoundCommand(&g_SoundManagerQueue, 7, 0, "UnPause");
     g_AnimationTimeScale = self->savedTimeScale;
     g_SecondaryGameplayAudioState = self->savedAudioState;
 }

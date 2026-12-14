@@ -838,13 +838,6 @@ candidate_size = 69
 target_sha256 = "a3de51345dd2bde433566f3931293b54020fe585c39edeb579a1aa25df85a619"
 residual = ["0", "11-15", "1A-20", "2B", "2E", "34", "3F", "42-43"]
 
-[frontier.runtime-game-screen-position]
-function = "RuntimeGameScreenPosition"
-unit = "runtime-game-screen-position"
-candidate_size = 69
-target_sha256 = "4d5814b149f579a1993ae117d85a86f8230d726b69131a766f01ade8dc3850f8"
-residual = []
-
 [frontier.composite-runtime-primary-surface]
 function = "CompositeRuntimePrimarySurface"
 unit = "composite-runtime-primary-surface"
@@ -1012,3 +1005,857 @@ unit = "process-sound-queue-frontier"
 candidate_size = 1476
 target_sha256 = "e95f2ef9507400d1b99921a45af21abf36e4a46b44f822fb6386b8fe4e48edff"
 residual = ["2-7", "9", "24", "26", "46", "49", "4C", "4E-50", "55-56", "5B-73", "78-7E", "80-81", "86-88", "8D-93", "98-A4", "A9", "AE-B6", "BB", "C0-C6", "C8-CE", "D3-E4", "E9", "EE-F9", "FB-108", "10D-119", "11E-15B", "15D-163", "165", "16A-16C", "171-172", "177-17C", "17F-190", "195-1AD", "1AF-1BF", "1C1-1D2", "1D7-1DE", "1E3-1E9", "1EE-1F0", "1F2-1FA", "1FC-207", "209-20B", "20E-235", "23A", "23F-243", "248-261", "266", "26B-274", "279-287", "28C-28F", "294-2A2", "2A7-2A8", "2AD-2B3", "2B5-2C1", "2C3-2C9", "2CB-2E7", "2E9", "2EE-2F1", "2F3-304", "309-30A", "30C-31D", "322", "327-328", "32E-332", "337-338", "33D-341", "346-348", "34D", "34F-354", "359-35E", "363-369", "36F-374", "379-37C", "381-382", "387-38A", "38F-393", "398-399", "39E-3AB", "3B0-3B6", "3BB-3BF", "3C4-3CB", "3D0-3DB", "3E0-3FA", "3FF-461", "466", "468-472", "477-47C", "47E-493", "498-4A4", "4A9-4B3", "4B8-4BC", "4C1-4C4", "4C9", "4CB", "4D0-4D3", "4D8-4DA", "4DC-4E0", "4E2", "4E4", "4E6-4EA", "4EC-4F0", "4F2", "4F4", "4F6-500", "502-504", "506", "508", "50A-50B", "50E-510", "512-513", "518-528", "52D-53C", "541-55F", "561-565", "56A-579", "57E-57F", "581-586", "58B-58C", "591-592", "597", "59C-5A3", "5B4-5C3"]
+
+[frontier.initialize-fan-animation-vm-backlog]
+function = "InitializeFanAnimationVm"
+unit = "initialize-fan-animation-vm-backlog"
+candidate_size = 805
+target_sha256 = "1561a1bd789ab5abd0a1273b0087b8374ecbac5a74160661df66c8524dec99da"
+residual = ["1", "17", "20-22", "2E", "38", "3E", "48", "88", "AF-B0", "B5-BE", "C3-CA", "CF-111", "114-11D", "122-128", "12D-131", "135-13A", "13F-140", "145-14F", "154-161", "164-165", "16A-16F", "195-196", "19A", "1B0", "1C1-1CE", "1D3-1E0", "1E5-1E6", "1EB", "1F0-1F1", "1F6-1FF", "204-20D", "212-21C", "21F", "224-231", "236-237", "23C-23D", "242-24B", "250-261", "266-27C", "27E", "283-2A2", "2A7-2AC", "2B1-2F3", "2F5-2F6", "2FA", "2FC-2FD", "2FF-300", "304", "306-307", "31C-31D", "320"]
+
+[frontier.update-fan-animation-vm-backlog]
+function = "UpdateFanAnimationVm"
+unit = "update-fan-animation-vm-backlog"
+candidate_size = 614
+target_sha256 = "c3f602b1e367e9230c2905e795e8aa9a957d2bf2b39c80631ead90c4f5f6711f"
+residual = ["2", "9-1A", "1C-1D", "1F-30", "32-36", "38-44", "46-4A", "4C-4E", "50", "55", "57", "59", "5B", "61", "64", "69", "6D", "6F", "81", "A9", "AF", "B4", "B8", "BA", "C6", "EE", "F3-10E", "111-124", "126-1C3", "1C5-1DA", "1DF-1E1", "1E6-211", "213-228", "22A-23D", "242-265"]
+
+[frontier.update-animation-renderer-backlog]
+function = "UpdateAnimationRenderer"
+unit = "update-animation-renderer-backlog"
+candidate_size = 213
+target_sha256 = "1503a055ed5b974a0f5995995b0a9811e5174d22ef8621b0d71347865f357dee"
+residual = ["0-4", "A", "C-13", "18-19", "1E-1F", "24-2C", "2E-4D", "4F-60", "62-63", "68-79", "7E-84", "89-A3", "A5-AE", "B3-BB", "C0-C1", "C6-C7", "CC-CF", "D1-DC"]
+
+[frontier.update-other-animation-renderer-backlog]
+function = "UpdateOtherAnimationRenderer"
+unit = "update-other-animation-renderer-backlog"
+candidate_size = 249
+target_sha256 = "1fc823d7def028aab35dfd9332cd792285798865406537c56d974ca07f8171e8"
+residual = ["0-4", "9-13", "18-19", "1E-1F", "24-65", "68-6A", "6C-73", "78-89", "8E-94", "99-AE", "B0-C6", "C9-D2", "D7-D8", "DA-DF", "E4-E5", "EA-EB", "F0-F1", "F4-F7"]
+
+[frontier.bind-animation-script-backlog]
+function = "BindAnimationScript"
+unit = "bind-animation-script-backlog"
+candidate_size = 191
+target_sha256 = "73e0cb1d37528ce3d2191d944397badd240fa9e582ff738f83dcd5178fdf413a"
+residual = ["0", "2-16", "1A-1D", "20", "25-46", "48-4C", "4E-5B", "5D-5F", "61-70", "73-77", "7A", "7F", "81-8B", "8E-9B", "A0", "A5-AF", "B2-B5", "BA-CB"]
+
+[frontier.draw-ascii-manager-backlog]
+function = "DrawAsciiManager"
+unit = "draw-ascii-manager-backlog"
+candidate_size = 1616
+target_sha256 = "f6710e6277849ecd818e5cd902b2bb90c3a38f63244b649037744a5b30fc0ee9"
+residual = ["13-1D", "1F", "21", "27-2B", "2D-38", "43", "5B", "62", "67", "6D", "73", "79", "7F", "84", "86-87", "8A-8E", "90-A0", "A3-C1", "C3-D3", "D5-DB", "E6-F7", "FC-10F", "115-119", "11E-135", "13A-151", "156-15B", "15D-16F", "174-17A", "17F-183", "188-189", "18E", "193-194", "199", "19E-1A4", "1A6-1A7", "1A9", "1AE-1B1", "1B6-1BA", "1BC", "1C1-1C2", "1C7", "1CC-1CD", "1D2", "1D7-1DD", "1DF-1E3", "1E7-1EA", "1EF-1F8", "1FA-22D", "22F-240", "242-25F", "264-27F", "281-298", "29A-2AB", "2AE-2D4", "2D7-30B", "30D", "311-31E", "321", "325-34D", "34F-351", "356-371", "374-37D", "37F-381", "385-38C", "38F-398", "39A-39C", "3A0-3A8", "3AA-3B3", "3B5-3B8", "3BB-3C3", "3C5-3CE", "3D0-3D3", "3D6-3DE", "3E0-3E9", "3EB-3EE", "3F1-3F9", "3FB-405", "407-414", "419-420", "425-438", "43A-488", "48B-492", "494-49F", "4A4-4B3", "4B5-4B6", "4B8-4C1", "4C4-4D2", "4D5-4D9", "4DC-4DF", "4E2-4E3", "4E8", "4ED-4EF", "4F4-4F6", "4FB-500", "502-510", "512", "514", "518-519", "51E", "523", "529", "52E-532", "537-53E", "540-546", "54B-54C", "54E-567", "56C", "571", "576", "57B-583", "588-589", "58E-592", "597-5B9", "5BB-5BC", "5BE-5C6", "5CA", "5CC-5DD", "5DF-5EF", "5F4", "5F9", "5FE-5FF", "604", "609-60A", "60F", "614-621", "623-627", "62C", "630-633", "636-63F", "650-663"]
+
+[frontier.initialize-ascii-manager-backlog]
+function = "InitializeAsciiManager"
+unit = "initialize-ascii-manager-backlog"
+candidate_size = 386
+target_sha256 = "9231f9f3576b0d99323fad23ad14a7fc54541562d77e225c586730fa8da3d418"
+residual = ["2", "7-9", "C", "11-1D", "22", "27", "2C-38", "3D-72", "77-83", "88-8D", "92-C7", "CC-D8", "DD-E2", "E7-11C", "121-12D", "132-141", "146-152", "157-163", "168-16D", "16F-177", "17C-186"]
+
+[frontier.update-configuration-audio-menu-backlog]
+function = "UpdateConfigurationAudioMenu"
+unit = "update-configuration-audio-menu-backlog"
+candidate_size = 992
+target_sha256 = "b2a1683901b9dbcef444dcb80ae98e8e486fdf6e75320e7979929e54221ff93e"
+residual = ["7-E", "10"]
+
+[frontier.initialize-d3-d-device-backlog]
+function = "InitializeD3DDevice"
+unit = "initialize-d3-d-device-backlog"
+candidate_size = 1350
+target_sha256 = "da483a3233b3e604b4ab15afc7c8a99dafb4a4bd5ac5f422c689e40a88ac8066"
+residual = ["0-11", "14-1C", "21", "26-38", "3D-4B", "50-55", "5A", "5F-60", "65-6C", "71", "76", "7B-83", "88-8A", "8F-92", "94-97", "9C-A3", "A5-A8", "AD-B0", "B5-B9", "BE", "C3-C7", "C9-CC", "D1-D2", "D7-EB", "F0-F9", "FE-101", "106-109", "10E-112", "114-11A", "11E-126", "128-12A", "12C-12D", "132-142", "144", "149", "14E", "153-15C", "15E-160", "163-168", "16A", "16F-174", "179-17D", "180-18B", "190-196", "19B-1A5", "1A7-1AE", "1B0-1B5", "1BA-1C2", "1C4-1C6", "1C8-1D7", "1DC-1EB", "1ED-1F7", "1F9-1FE", "203-209", "20D-211", "216-21A", "21C-21D", "222-227", "22C-232", "237-243", "245-24B", "250", "255", "25A-25D", "262-264", "269-26F", "274-283", "285-28B", "290", "295", "29A-29D", "2A2-2A4", "2A9-2AF", "2B4-2C5", "2CA-2CC", "2D1", "2D6", "2DB-2E6", "2EB-304", "306-30B", "310", "315", "31A-31E", "323-325", "32F", "334-336", "33B", "340", "345-34E", "353-355", "35A-368", "36D", "372-379", "37E-382", "387-388", "38D-39C", "3A1-3B0", "3B5-3B6", "3B8-3BA", "3BF-3C0", "3C3-3C8", "3CA", "3CC", "3CE-3D2", "3D6-3D7", "3DC-3DD", "3E2-3EA", "3EF-3F4", "3F9-3FE", "403-406", "40B", "410", "415-41D", "422-427", "42C-431", "433-434", "439-43E", "443-448", "44A-44B", "450-453", "458-45D", "462-466", "46B-46E", "478", "47D-481", "486-488", "48A-48C", "491", "496", "49B-49F", "4A4-4B2", "4B7-4C1", "4C3-4CE", "4D3-4D7", "4DC-4DE", "4E3", "4E8", "4ED", "4F3-4F5", "4FA", "4FF-501", "506", "50B-513", "518", "51D", "522", "527-537", "53A-545"]
+
+[frontier.compute-executable-checksum-backlog]
+function = "ComputeExecutableChecksum"
+unit = "compute-executable-checksum-backlog"
+candidate_size = 251
+target_sha256 = "33d3f50b61281da93d6688c84627d2b082e21ad0533b0b21d5fbf73bf153b577"
+residual = ["2", "10", "14-17", "19-23", "28-2C", "2E-3D", "42-5A", "5F-6C", "6E-91", "93-A4", "A7-B0", "B5-BE", "C3-C5", "CA-D6", "DB-EF", "F4-FA"]
+
+[frontier.merge-joystick-input-backlog]
+function = "MergeJoystickInput"
+unit = "merge-joystick-input-backlog"
+candidate_size = 816
+target_sha256 = "d14606de62782de0b880c3b907dbcec6c0da21725c6fedcc4aafa6ca35b4e5b2"
+residual = ["F4-F6", "FB-101", "104-110", "112-115", "121-122", "124", "12A", "12C-12E", "131", "137-139", "13E-145", "153-156", "158", "15A-15C", "165", "16B", "170", "19F", "1D3-1D5", "1DA-200", "205-215", "21A", "21F-23C", "241-245", "247-254", "259-26D", "272-276", "278-288", "28D-291", "293-2A3", "2A8-2C1", "2C6-2C8", "2CD-2D7", "2DC-327", "32C-32F"]
+
+[frontier.draw-menu-controller-backlog]
+function = "DrawMenuController"
+unit = "draw-menu-controller-backlog"
+candidate_size = 112
+target_sha256 = "3af9f66e4fdf1e11ed9dfc9ef91c7e6125067d62c4cf6b0e1697cc4b61c817ce"
+residual = ["0-2", "4", "6-D", "12-13", "18-1A", "1C-1F", "24-2A", "35-37", "3C-3D", "40-43", "48-4F", "70-8B"]
+
+[frontier.update-menu-page04-backlog]
+function = "UpdateMenuPage04"
+unit = "update-menu-page04-backlog"
+candidate_size = 880
+target_sha256 = "d8da9bc766a8349e101f4c5df4a1b5ea7de41b2a894a5e497e19743624e14a33"
+residual = ["0", "2-14", "19-1C", "1E-38", "3B-3F", "41-4A", "50-57", "59-5A", "5F-61", "66-68", "6D-6F", "74-79", "7B-7D", "82-87", "89-8B", "90", "93-94", "98-9D", "9F-A6", "AB-BB", "C0-C9", "CE-D5", "D7-E1", "E6-E9", "EB", "ED-EE", "F0-FC", "101-104", "109-10E", "113-116", "11B-11E", "123-128", "12E-136", "13B-13E", "141-144", "149-15B", "160", "165-176", "178-17F", "184", "189-18B", "18D-197", "19C-19E", "1A3-1A5", "1AA-1B3", "1B8-1C1", "1C6-1D3", "1D5-1DC", "1E1-1E3", "1E6-1E9", "1EB-1EE", "1F0-1FA", "1FF-201", "206-208", "20D-216", "21B-224", "229-22F", "231-236", "23A-23D", "23F", "244-246", "24B-263", "265-269", "26B-275", "27A-283", "288-289", "28E-28F", "294-29D", "2A2-2A3", "2A8-2A9", "2AE-2AF", "2B4-2B5", "2BA-2BB", "2C0-2C1", "2C6-2C7", "2CC-2CD", "2D2-2D3", "2D8-2DA", "2DF-2E6", "2EB-2ED", "2F2-2F8", "2FA-314", "317-31C", "31E-328", "32D-33B", "33D-343", "348-34C", "351-359", "35B", "370-38B"]
+
+[frontier.assign-menu-joystick-button-backlog]
+function = "AssignMenuJoystickButton"
+unit = "assign-menu-joystick-button-backlog"
+candidate_size = 205
+target_sha256 = "2e1274f8370cec677964a637fb9ca10e4521c02ec823c21d2eaf2f51c1c73ca0"
+residual = ["0-C", "E-4D", "4F-6C", "6E-8B", "8D-AA", "AC-BC", "C1-C3", "C8-CC"]
+
+[frontier.tween-menu-music-position-backlog]
+function = "TweenMenuMusicPosition"
+unit = "tween-menu-music-position-backlog"
+candidate_size = 207
+target_sha256 = "5704cb4ef454a29ae20fbda0735e626fedd532a7f649d967b0e31c865c939c5a"
+residual = ["0-4", "9-B", "10-1E", "23-2D", "2F-35", "37-3B", "3D-41", "43-4E", "50-51", "55-5A", "5D", "5F-63", "66-68", "6A-6B", "70-7D", "80-85", "87-A8", "AF-B8", "BC-BE", "C0-DE"]
+
+[frontier.refresh-menu-player-data-records-backlog]
+function = "RefreshMenuPlayerDataRecords"
+unit = "refresh-menu-player-data-records-backlog"
+candidate_size = 723
+target_sha256 = "f466e6f08180d03058bfea5a025474832e03b9c4d9db3cd5760c98714e9972bf"
+residual = ["15-17", "1A-52", "57-64", "6A", "6C-85", "8A-A6", "AA-AE", "B0-B9", "BE-E9", "EB", "EE-10E", "113-119", "11E-13C", "13F-145", "147-148", "14D-16F", "171-19A", "19C-19F", "1A4-1AF", "1B1-1B6", "1B8-1BA", "1BF-1CC", "1CE-1D0", "1D5-1E0", "1E5-1E8", "1EA", "1EC-1F8", "1FD-206", "208-209", "20E-24F", "254-265", "267-296", "29B-2A4", "2A9-2B9", "2BB-2C5", "2CA-2ED"]
+
+[frontier.draw-menu-page08-backlog]
+function = "DrawMenuPage08"
+unit = "draw-menu-page08-backlog"
+candidate_size = 402
+target_sha256 = "ffb0bc62c0cdc3b818ff5c04cd5415d7e5add9b5c63af0a9b56f6366ac070bcc"
+residual = ["0-23", "28-2A", "2F-56", "5B-60", "65-6A", "6F-74", "7F", "85-90", "95-96", "9B-A0", "A5-A8", "AA-AC", "B1-BF", "C1-C5", "C8-E0", "E2-102", "104-11A", "11C-120", "125-128", "12D-133", "138-145", "14A-150", "155-161", "166-1AA"]
+
+[frontier.start-menu-transition-overlay-backlog]
+function = "StartMenuTransitionOverlay"
+unit = "start-menu-transition-overlay-backlog"
+candidate_size = 81
+target_sha256 = "839a1ca160da645e12e0366953a950025b144914a9552236137582b5fe276ac6"
+residual = ["2", "6", "11", "1C", "20", "26", "29-3C", "4D"]
+
+[frontier.draw-menu-page0-a-backlog]
+function = "DrawMenuPage0A"
+unit = "draw-menu-page0-a-backlog"
+candidate_size = 627
+target_sha256 = "cbc77cca0267e5e601649c9fce19a46bc6e710cc7e621581bf6dabba0f317384"
+residual = ["0-2", "4-6", "8-1A", "1F-20", "25-2F", "34-3D", "40-5F", "61-7C", "7F-A2", "A7-D9", "DE-EC", "F1-11C", "121-127", "12C-136", "138-13D", "142-143", "145-148", "14D-154", "157-159", "15E-17E", "183-195", "19A-1A5", "1AA-1B4", "1BA-1BC", "1C1-1CD", "1D2-218", "21D-223", "228-22D", "232-242", "247-249", "24E-268", "26B-29D"]
+
+[frontier.update-menu-page0-b-backlog]
+function = "UpdateMenuPage0B"
+unit = "update-menu-page0-b-backlog"
+candidate_size = 1304
+target_sha256 = "75e684c85e089c81432718fbb73cf9d71958bce76181b93c657ffa50a424c43b"
+residual = ["0-5", "7", "C-F", "12-1C", "21-22", "27-2D", "2F-49", "4E-59", "5B-5D", "62-63", "68-6C", "6E", "70-7D", "82", "87-8B", "8D-8E", "93", "99", "A2", "A4", "A6-A8", "AD-B2", "B4-C2", "C7-D2", "D7-E4", "E9-F4", "F9-106", "10B-10F", "111-115", "117-11B", "120-147", "14C-14F", "154-159", "15E-15F", "164-168", "16D-173", "178-17B", "180-183", "188-18D", "192-195", "19A-19D", "1A2-1A7", "1AC-1B5", "1BA-1C3", "1C8", "1CD-1D1", "1D3-1D7", "1DC-1DE", "1E3-1E6", "1E8-1ED", "1EF-1F7", "1F9", "1FB-1FE", "200", "202-20C", "20F-219", "21E-22C", "231-233", "238-257", "25B-27F", "281-285", "288-28C", "290-291", "293", "296-2A5", "2AA-2AC", "2B1-2BD", "2BF-2CF", "2D1-2D3", "2D8-2DB", "2E0-2E5", "2EA-2EB", "2F0-2F4", "2F9-2FF", "304-30D", "312", "317-31F", "324-32A", "32C-334", "33D-33F", "344-34E", "350-351", "353", "355-363", "366", "36B-36E", "371-375", "377-37C", "37E-387", "389-38D", "38F-395", "39A-39B", "3A0-3A8", "3AD-3B0", "3B5-3B7", "3BB-3BF", "3C2-3C6", "3C8-3D1", "3D6-3D7", "3DC-3E1", "3E3-3E9", "3EE-3F3", "3F8", "3FD", "402", "407-408", "40D-415", "418-41B", "41D-423", "428-436", "438-446", "44B-452", "457-459", "45E-45F", "464-465", "46A-46F", "471-477", "47A-49A", "49F-4A0", "4A5-4AC", "4AE-4B9", "4BB-4BD", "4C2-4C8", "4CD-4D0", "4D5-4DC", "4E1-4E4", "4E9-4ED", "4F2-4F8", "4FA-4FF", "518-55B"]
+
+[frontier.draw-menu-page0-b-backlog]
+function = "DrawMenuPage0B"
+unit = "draw-menu-page0-b-backlog"
+candidate_size = 1229
+target_sha256 = "88bccb4065e7ad2b698760ab8a1ca3bfcf0b289fc09548c6162e5d0eec658ab8"
+residual = ["0-2", "4-5", "7-8", "A-11", "13-14", "17-18", "27-2C", "2E-37", "3C-4F", "74", "78", "86", "AE", "FD-10C", "111-115", "117-12D", "132-133", "138-144", "149-14F", "154-15D", "15F-160", "166-173", "175-17E", "180-183", "188-18E", "193-194", "199-19C", "1A1-1A7", "1AA-1B1", "1B6-1B7", "1B9-1C5", "1CA-1E1", "1E6-1EF", "1F1-210", "215-216", "21B-221", "226-23E", "240-249", "24E-24F", "254-25A", "25F-26B", "270-271", "273-287", "28C-28D", "28F-29A", "29C-2B4", "2BA", "2BF", "2C3-2C9", "2CE-34A", "34F-35A", "35C-366", "36B-374", "379-382", "384-385", "38B-38C", "38E-3A7", "3AC-3B8", "3BD-3C0", "3C5-3CA", "3CC-3DA", "3DF-3E0", "3E5-3F1", "3F6-3FC", "401-40D", "412-430", "435-43B", "440-441", "446-449", "44E-45D", "45F-465", "46A-471", "476-484", "489-48F", "494-496", "499-4CC"]
+
+[frontier.draw-menu-page0-e-backlog]
+function = "DrawMenuPage0E"
+unit = "draw-menu-page0-e-backlog"
+candidate_size = 820
+target_sha256 = "3a5b3998c026b8ed4aa7533b84f9817541c60f94a32403f2348330a771b7eb03"
+residual = ["0-1C", "21-22", "27-28", "2E-34", "37-38", "3D-52", "54-5F", "61", "69-6F", "72-81", "83-97", "99-A1", "A6-A7", "AC-B8", "BD-C0", "C2-C9", "CC", "D0-D1", "D6-D7", "DC-DD", "E2-EC", "EE", "F3-101", "106-114", "118", "11C-120", "122-131", "136-139", "13E-140", "142-144", "149-166", "16B-171", "176-17D", "180-182", "187-199", "19B-1AF", "1B1-1B2", "1BD-1D3", "1DA", "1DC-1E0", "1E5-1E8", "1EA-1EF", "1F4-202", "204-209", "20E-21C", "221-225", "22A", "22F-23F", "244-245", "24A-24B", "250-255", "25A-28A", "28C-293", "298-2AF", "2B4-2BA", "2BF-2D9", "2DE-2E7", "2EC-2F7", "2FC-301", "306-32A", "32C-34B"]
+
+[frontier.update-menu-page0-e-backlog]
+function = "UpdateMenuPage0E"
+unit = "update-menu-page0-e-backlog"
+candidate_size = 1360
+target_sha256 = "f5ca7ab3b9022270b3804626544fe76fcdd5e16e45fa848bb10a67b4f9960667"
+residual = ["1", "3", "7", "E", "13", "25", "39", "3F", "45-46", "4B-4F", "51-52", "57-58", "5D-6A", "6C", "75", "7A-7E", "80-87", "8C-98", "9A-9B", "A0-A1", "A6-AE", "B1-B7", "BE-BF", "C4-C5", "CA-CF", "D4-D9", "DB-DF", "E3", "E6-E7", "EC-F2", "F4-F6", "FB-102", "105-10D", "112-115", "11A-11D", "11F", "129", "12E-13A", "13F-14B", "154", "159-15E", "167-168", "16D-16E", "173-18C", "18E", "190-1BA", "1BF-1C6", "1C8-1CA", "1CF-1D2", "1D4-1D8", "1DA-1F1", "1F6-220", "225-253", "258-271", "273-285", "287-28A", "28F-294", "297-2A0", "2A3-2A6", "2A9-2AD", "2B0-2B9", "2BE-2C1", "2C6-2CB", "2D0-2D1", "2D6-2D9", "2DE-2E3", "2E8-2EB", "2F0-2F3", "2F8-30F", "315-318", "31D-320", "325-33F", "344-34D", "352-353", "358-368", "36A-36E", "373-384", "389-39D", "3A1-3B2", "3B4-3B5", "3BA-3C4", "3C6-3DB", "3DD-3ED", "3EF-3F7", "3FC-400", "405-406", "40B-41B", "420-45F", "464-468", "46D-46E", "473-474", "477-489", "48E-490", "495-4AB", "4AD-4B1", "4B6-4B9", "4BC-4BF", "4C2-4C7", "4C9-4CE", "4D1-4D4", "4D6-4D9", "4DC-4E2", "4E7-4E8", "4ED-4F5", "4FA", "4FF-500", "505-511", "516-517", "51C-51E", "521-524", "529-52C", "531-53F", "550-59F"]
+
+[frontier.initialize-column-mesh-effect-backlog]
+function = "InitializeColumnMeshEffect"
+unit = "initialize-column-mesh-effect-backlog"
+candidate_size = 998
+target_sha256 = "841803bc16d0b6f653449eb4e157441fcaeff4687b9b902a6cf4c04d9a266778"
+residual = ["10", "1F", "76", "8A", "8C-8F", "91", "93", "97", "9F", "A1", "A3", "A6", "B1", "B5", "BF", "C1", "C5", "ED", "F1", "F9", "122", "135", "139", "151", "165", "16B", "16D", "181", "185", "1A4", "1A8", "1B2", "1B8", "1C0-1DC", "1E1-1E2", "1E7", "1EC-1ED", "1F5", "1F9", "203", "207", "209", "20B", "211-22D", "232-233", "238", "23D-23E", "246", "24A", "254", "256-25A", "25C", "262-27E", "283-284", "289-290", "295-29E", "2A3-2B3", "2B5-2C5", "2C7-2ED", "2EF-2F7", "2FB", "3D6", "3E4"]
+
+[frontier.initialize-square-mesh-effect-backlog]
+function = "InitializeSquareMeshEffect"
+unit = "initialize-square-mesh-effect-backlog"
+candidate_size = 340
+target_sha256 = "4517578d62acba036ed0b22a3143408edb596b4d066987008909be5da9203ad3"
+residual = ["E-12", "17-21", "24-25", "2A-2B", "30-3D", "42-45", "47-56", "58-5A", "5C-63", "65-68", "6D-7C", "81-84", "89-8D", "92-A0", "A5-AF", "B4-B5", "BA-C5", "CA-E3", "E8-ED", "F2-10A", "10F-118", "11A-11C", "11E-12D", "132", "137", "13C-149", "14C-155"]
+
+[frontier.update-pause-game-over-menu-backlog]
+function = "UpdatePauseGameOverMenu"
+unit = "update-pause-game-over-menu-backlog"
+candidate_size = 3000
+target_sha256 = "0c389ef1616225a8cd6eb8b7701b21603212fe7378fe87168ebb17a7078ad442"
+residual = ["E", "10", "14", "1E-1F", "23", "2C-37", "3C-3E", "40-48", "4D-54", "59-5F", "62", "67-71", "74-79", "7B-89", "8D-8F", "91-92", "99", "A7-A8", "AA-AB", "B0-BA", "BF-CC", "CE-CF", "D4-D5", "DA-DD", "E2-FC", "101-107", "109-111", "116-11C", "121-137", "13D-147", "14C-160", "165-180", "182-18F", "191-196", "198-19E", "1A0-1A2", "1A7-1B4", "1B9-1BF", "1C4-1C7", "1CC-1CF", "1D4-1D9", "1DE-1EB", "1EE-1F7", "1FC-1FE", "203-204", "209", "20B-221", "226-227", "22C-22E", "233-240", "245", "24A-24D", "24F-265", "26A-26C", "271-272", "277-283", "288-28E", "290-298", "29A-29E", "2A0", "2A2-2B4", "2B9-2BA", "2BF-2C0", "2C5-2C8", "2CA-2CF", "2D2", "2D4-2F5", "2F7-300", "305", "30B-30E", "310-313", "318-319", "31B-33C", "33F-348", "34D-357", "35C-36A", "36C-36D", "372-37F", "384-38A", "38F-392", "397-39A", "39F-3A4", "3A9-3B2", "3B7", "3BC-3BD", "3BF-3D4", "3D9-400", "405-40D", "40F-41D", "41F-426", "42B-434", "439-449", "450-451", "456-459", "45E-484", "489-4BC", "4C1-4DC", "4E1-4EB", "4F0-512", "517-51E", "523-524", "529-548", "54D-560", "565-566", "56B-570", "572-585", "587-589", "58E-590", "595-59F", "5A4-5B2", "5B4-5B5", "5BA-5CD", "5D2-5D8", "5DD-5E0", "5E5-5E8", "5ED-5F2", "5F7-5FA", "5FF-602", "607-624", "626-62D", "632-635", "63A-63D", "642-66B", "670-679", "67E-67F", "684-6A1", "6A6-6B1", "6B3-6C1", "6C3", "6C8-6CA", "6CF-6D0", "6D5-6E1", "6E6-6EA", "6EC-6F1", "6F3-6F7", "6F9-700", "705-70F", "714-71B", "720-723", "725-73B", "73D-757", "759-76F", "771", "776-780", "785-789", "78B-796", "79B-7A4", "7A9-7AA", "7AF-7B6", "7B9-7BD", "7C2-7D0", "7D5-7DD", "7E2-7F6", "7FB-7FC", "801-824", "829-847", "84C-86C", "871-884", "889-88F", "894-895", "89A-89D", "8A2-8A7", "8AC-8AD", "8AF", "8B4-8B7", "8BC-8E2", "8E7-8EA", "8EF-8F2", "8F7-920", "925-92E", "933", "938-939", "93B-948", "94A-95D", "95F-96D", "972-991", "996-99C", "9A1-9FF", "A04-A08", "A0D-A0E", "A13-A23", "A28-A31", "A33-A71", "A74-A83", "A88-A93", "A98-AAD", "AB0-ACE", "AD3-AE2", "AE7-AEA", "AEC-AF1", "AF6-AFA", "AFC-B07", "B09-B0B", "B10-B21", "B24-B2D", "B32-B3F", "B44-B48", "B4B-B60", "B65", "B68-B70", "B75-B79", "B7B-B7D", "B82", "B87-B91", "B96-B9B", "BB8-C87"]
+
+[frontier.draw-pause-name-entry-backlog]
+function = "DrawPauseNameEntry"
+unit = "draw-pause-name-entry-backlog"
+candidate_size = 355
+target_sha256 = "37d05e0e4b63d5c4bdb4d4363303d81ff311c2a74b98a82a4d2424578fc10d3c"
+residual = ["2", "4", "9-16", "1B-21", "26-4C", "51-55", "5A", "5F-6B", "6D-6F", "74-75", "7A", "7F-8E", "93-95", "97-9B", "9D", "A5-AE", "B1-B4", "B6-C1", "C3-C6", "C8-D5", "DA-EC", "EE-F1", "F6-FC", "101-11B", "120-123", "125", "128-129", "12E-139", "13E-142", "147-14D", "150-167"]
+
+[frontier.draw-pause-session-backlog]
+function = "DrawPauseSession"
+unit = "draw-pause-session-backlog"
+candidate_size = 1161
+target_sha256 = "589e5d0884efcc200ee0382555913e2197cfb1d59fa9ee2d314bc8ab2eec112c"
+residual = ["2", "5-7", "C-E", "13-1A", "1D", "1F-27", "2C-40", "45-5D", "60-67", "69-7E", "80-81", "86-87", "8A-8F", "91-9E", "A0-A2", "A7-A9", "AE-AF", "B4-B8", "BA-C1", "C6-F7", "FC-101", "107-10C", "111-11E", "123-138", "13D-140", "146-14B", "150-157", "15C-162", "167-16F", "174-175", "17A-1A3", "1A5-1AD", "1B2-1B3", "1B8-1B9", "1BE-1C5", "1CA-1CF", "1D4-1DD", "1E2-1E6", "1E8-1FC", "201-202", "207", "20C-217", "21D", "222-224", "229-22F", "234", "236-241", "246-25B", "260-262", "267-26D", "272-273", "278-281", "286-28D", "292-293", "298-2AC", "2B1-2C0", "2C5-2C6", "2CB-2D0", "2D5-2E5", "2E7-2E9", "2ED-2F3", "2F5", "2FA-300", "305-30C", "311-321", "326-327", "32C-344", "349-34E", "353-356", "358-35A", "35F-37D", "381-382", "387-388", "38D-38E", "393-399", "39E-3A5", "3AA-3C3", "3C8-3CA", "3CC-3E8", "3EA-3EB", "3ED", "3F2-3F3", "3F8-3FE", "403-40B", "40D-414", "41B-421", "426-431", "436-441", "446-460", "462-467", "478-4A8"]
+
+[frontier.prepare-renderer-for-reset-backlog]
+function = "PrepareRendererForReset"
+unit = "prepare-renderer-for-reset-backlog"
+candidate_size = 135
+target_sha256 = "4bf2e9ba7c11be4e297a3baba886f5dfc72165976211e0f8d51e370674a138c0"
+residual = ["4C", "4F"]
+
+[frontier.initialize-replay-score-archive-backlog]
+function = "InitializeReplayScoreArchive"
+unit = "initialize-replay-score-archive-backlog"
+candidate_size = 264
+target_sha256 = "448ebea70f2a074505b4eea246ec945ce967df1210302f0210ecf3baa28d9595"
+residual = ["9B", "BD"]
+
+[frontier.select-runtime-camera-backlog]
+function = "SelectRuntimeCamera"
+unit = "select-runtime-camera-backlog"
+candidate_size = 71
+target_sha256 = "a283437148d7e34670c6a2d6b57d216a1bd318ba55be3a8e9b4ad31ffd75089f"
+residual = ["0-1C", "21", "26-37", "39-46"]
+
+[frontier.ensure-runtime-surfaces-backlog]
+function = "EnsureRuntimeSurfaces"
+unit = "ensure-runtime-surfaces-backlog"
+candidate_size = 206
+target_sha256 = "33e0c254190630b14523db42a8578d7c5dc7106647ddcd8c7403a1286c831989"
+residual = ["0-9", "C-11", "13-17", "19-2B", "C8-CA"]
+
+[frontier.update-scene-projectile-boundary-effects-backlog]
+function = "UpdateSceneProjectileBoundaryEffects"
+unit = "update-scene-projectile-boundary-effects-backlog"
+candidate_size = 543
+target_sha256 = "d74064ca0e15485d70c6b0d7c08f3ffd2ce3442f397f88e0f62b9b74bee0f736"
+residual = ["0-6", "B-17", "1C-26", "28-2B", "2E-32", "35-44", "46-47", "4C-4D", "4F-63", "65-67", "69-6C", "6E-74", "76-78", "7A-A8", "AB-AD", "B1-D4", "D6-149", "14E", "153-15B", "160-169", "16E-17E", "183-185", "18A-18C", "191-195", "197-19E", "1A3-1B2", "1B4-1B6", "1BB-1BE", "1C3-1D1", "1D3-1D6", "1DB-1E6", "1EB-1EF", "1F1-1F2", "1F7-1FE", "201-21E"]
+
+[frontier.capture-screenshot-backlog]
+function = "CaptureScreenshot"
+unit = "capture-screenshot-backlog"
+candidate_size = 542
+target_sha256 = "368b22159d48af66586dc124e0e1d862230dc61be09c5671951c8686ff25dc64"
+residual = ["2", "A-C", "E", "13-18", "1D-23", "2D", "44", "A3", "A7-A9", "BA", "C0-C6", "CC", "D1", "D6-E0", "E5-E8", "ED-F6", "FB-FE", "100", "105-108", "10D-111", "116", "11B", "120-126", "128", "12D-12E", "133-135", "137-141", "146-14D", "152-157", "159", "15E-166", "16B-176", "17B", "17D-1A5", "1AA-1F1", "1F6", "1FB-1FF", "204-21D"]
+
+[frontier.handle-screenshot-hotkey-backlog]
+function = "HandleScreenshotHotkey"
+unit = "handle-screenshot-hotkey-backlog"
+candidate_size = 157
+target_sha256 = "2738ff0807748e1555f5ffd59b03a1ca9102364aff27c8ebac294c7124028379"
+residual = ["2", "10", "14", "19-1A", "21-25", "39", "4B", "63", "70", "7C", "7E", "80-82", "87-91", "96-99", "9B-9C"]
+
+[frontier.add-secondary-collision-value-backlog]
+function = "AddSecondaryCollisionValue"
+unit = "add-secondary-collision-value-backlog"
+candidate_size = 92
+target_sha256 = "a2f676c19b2c8004f7c14c4758bd8b03dc240205dfd24554c52c4cb63f4f6904"
+residual = ["0-1", "6-B", "D", "12-15", "1A-1C", "1E-20", "23-24", "29-2C", "31-32", "3B-3C", "41-42", "47-48", "4B-4C", "51-52", "57-58", "5B-5E"]
+
+[frontier.create-secondary-host-actor-backlog]
+function = "CreateSecondaryHostActor"
+unit = "create-secondary-host-actor-backlog"
+candidate_size = 661
+target_sha256 = "c582c74577f5677bd2831f67324bc6414756e1983ec03b77cdb961158ce3e7a1"
+residual = ["0-2", "7-B", "D-14", "19-26", "2B-34", "39-49", "4B-51", "56-77", "7A-99", "9E-A1", "A3-B0", "B2-BC", "BE-D1", "D3-DF", "E1-EB", "EE-F0", "F4-F5", "FA-103", "108-10C", "10E-10F", "114-11B", "11E-127", "129-133", "136", "13C", "13E-145", "147-161", "166-176", "178-17D", "180-185", "187-18B", "18D-1AD", "1AF-1BB", "1BE-1C5", "1CA-1CC", "1D1-1D4", "1D7-1FA", "1FC-20B", "20D-247", "249-24B", "260", "265", "269-294"]
+
+[frontier.finish-secondary-actor-effect-backlog]
+function = "FinishSecondaryActorEffect"
+unit = "finish-secondary-actor-effect-backlog"
+candidate_size = 150
+target_sha256 = "546f0618d6e7a6b5ff2da3d1504fb6b79ee931f77740ab8685cd6b435deb1eb1"
+residual = ["0-4", "6", "B-15", "17-1D", "22-33", "38-3F", "41-45", "4A-5B", "60-68", "6D-73", "78-7A", "7F-81", "86-8F", "92-9B"]
+
+[frontier.reset-secondary-state-with-effect-backlog]
+function = "ResetSecondaryStateWithEffect"
+unit = "reset-secondary-state-with-effect-backlog"
+candidate_size = 71
+target_sha256 = "7dcdefcdc5f7b53f4655cdadfd907506d09b98a56ce3ab6b3110e9a83e3353c6"
+residual = ["0-11", "16-1E", "23-29", "2E-30", "35-37", "3A-46"]
+
+[frontier.clear-secondary-actors-in-horizontal-band-backlog]
+function = "ClearSecondaryActorsInHorizontalBand"
+unit = "clear-secondary-actors-in-horizontal-band-backlog"
+candidate_size = 297
+target_sha256 = "8421f829dd32b5e0106f36db97bf83ddfb04cda8e8445006026d11e80c5f14b9"
+residual = ["C", "14-17", "19-1B", "21-2D", "30-53", "55-5F", "61-79", "7B-87", "89", "8B-8F", "91-9E", "A0-B4", "B6-DC", "E1-E6", "E8-EC", "F1-F2", "F7-FF", "104-10D", "112-137"]
+
+[frontier.update-secondary-actor-position-backlog]
+function = "UpdateSecondaryActorPosition"
+unit = "update-secondary-actor-position-backlog"
+candidate_size = 310
+target_sha256 = "f22aa5117fe2b3976e76a87d35cc797a2da5cb200bfd0e59acea23c75f95f222"
+residual = ["9", "E", "10-48", "4A-4C", "4E-64", "69-6C", "6F-70", "72-75", "78-7C", "7E-80", "85-8A", "8C-A7", "A9-C2", "C4-C8", "CA-D9", "DB-E0", "E2-E5", "E7-FA", "FD-113", "116-135"]
+
+[frontier.update-secondary-actor-state-backlog]
+function = "UpdateSecondaryActorState"
+unit = "update-secondary-actor-state-backlog"
+candidate_size = 4223
+target_sha256 = "38ec5fb212fb7535d0a4144fdc43b8cd8c7fb2a08f8237dfc66debf1d6190a0b"
+residual = ["8", "1C", "20-23", "25-2E", "37-4C", "51-5E", "60", "62", "67-6A", "6C-7A", "7E-83", "85-86", "88-8C", "91-A1", "A3-B2", "B4-BA", "BF-D0", "D5-E2", "E5-FA", "FF-107", "109-11F", "122-128", "12D-13A", "13C-16B", "16D-180", "185-188", "18D", "18F", "194-19A", "19F-1CF", "1D1-1D7", "1DA-1E1", "1E3-1F0", "1F3-1FF", "201-20A", "20F-210", "215-224", "22A-22D", "22F-232", "237-244", "249-24C", "24F-250", "255-256", "25B-262", "267-271", "276-288", "28D-294", "296", "298", "29A-29C", "29E-2A4", "2A9-2B4", "2B9-2C3", "2C5-2C8", "2CA-2CE", "2D0", "2D2-2DC", "2E1-2E8", "2EB-2EE", "2F0-306", "30B-30E", "311-321", "323-340", "342-34D", "34F-35C", "35F-376", "37B-381", "383-391", "393-398", "39D-3A4", "3A6-3B6", "3B9-3CC", "3D1-3E1", "3E3-3E8", "3EA-3EE", "3F3-3FA", "3FF-403", "405-40F", "414-419", "41E-42B", "430-43C", "441-442", "447-450", "455-45A", "45F-460", "465-466", "469-47A", "47D-4A7", "4AC-4AE", "4B3-4D4", "4D9-4FC", "501-507", "50C-511", "516-532", "538-53E", "541-546", "549-54C", "551-557", "55C-571", "576-585", "587-59C", "59F", "5A1-5A8", "5AD-5B3", "5B8-5BE", "5C0-5C3", "5C6", "5CC-5D3", "5D8", "5DA-5DC", "5DE-5DF", "5E4-5F2", "5F7-617", "61C-631", "633-639", "63C-63D", "642-649", "64E-653", "656-666", "668-670", "675-677", "679-684", "689-68D", "68F-690", "695-69C", "6A1-6AF", "6B4-6C5", "6C7-6CC", "6CF-6D8", "6DC-6DF", "6E1-6EA", "6EC-702", "707-716", "71B-734", "737-73E", "743-744", "749-74A", "74F-768", "76D-76E", "773-775", "77A-77B", "780-782", "787-792", "797-7A4", "7A6-7AB", "7B0-7C0", "7C5-81F", "821-822", "827-842", "847-84B", "84D-85E", "862", "867-86E", "870-883", "886-888", "88D-88E", "893-8A2", "8A7-8B1", "8B3-8D6", "8D8-8DC", "8DF-8EB", "8F0-8FC", "8FE-90A", "90F-918", "91A-95E", "961", "966-96A", "96C-974", "979-97B", "980-986", "988-98D", "98F-992", "995-9A8", "9AB", "9AD-9AF", "9B4-9BE", "9C0-9CC", "9CE-9D2", "9D4-9DE", "9E1-A10", "A12-A18", "A1B-A2A", "A2D-A2F", "A34-A37", "A39-A3B", "A3E-A53", "A55-A69", "A6C-A7C", "A81-A83", "A86-A8F", "A94-AAE", "AB0-AB4", "AB6-ABC", "AC1-AD6", "AD9-AE1", "AE3-AFB", "AFD-B0D", "B0F-B13", "B15-B16", "B1B-B21", "B24-B3D", "B40-B4B", "B50-B53", "B55-B65", "B6A-B6E", "B70-B7C", "B7E", "B83-B9D", "BA2-BA6", "BA8-BB3", "BB5-BB6", "BBB-BC5", "BCA-BD4", "BD9-BDE", "BE0-C09", "C0E-C10", "C12", "C14-C2C", "C31-C55", "C5A-C5E", "C63-C70", "C75-C78", "C7C", "C81-C89", "C8E-CAC", "CAF-CC1", "CC4-CC8", "CCA-CDB", "CDD", "CDF-CEA", "CEC-CEE", "CF0", "CF2-D40", "D43-D69", "D70-DA0", "DA2-DA6", "DAB-DAE", "DB0", "DB2-DDD", "DDF-DE1", "DE3-DE8", "DEA-DF7", "DF9-E25", "E27-E32", "E34-E4F", "E54-E57", "E5C-E6C", "E71-E8E", "E90", "E92-E95", "E97-E99", "E9E-EB5", "EB7", "EB9-EBA", "EBF-ED0", "ED2-ED6", "EDA", "EDE-EE1", "EE3-EE4", "EE6-EE8", "EEA", "EEC-EF2", "EF4-F09", "F0E-F19", "F1E-F28", "F2D-F38", "F3D-F83", "F88-F93", "F98-FA6", "FAB-FB6", "FBB-FCB", "FD0-FDB", "FE0-FEA", "FEF-FFA", "FFF-1005", "1007-1009", "100B-100F", "1011-1014", "1019-1021", "1026-1037", "103C-1047", "1049-1058", "105A-1069", "106E-1085"]
+
+[frontier.clear-scene-projectiles-in-radius-backlog]
+function = "ClearSceneProjectilesInRadius"
+unit = "clear-scene-projectiles-in-radius-backlog"
+candidate_size = 342
+target_sha256 = "02d9bd5acd038f44e954a3b9bbf28ae5de4e31ab9f082afdb1d34556f4515de2"
+residual = ["7", "34", "3E", "44-48", "4B-5C", "5E-67", "69-6D", "6F-73", "75-78", "7B-83", "88-91", "93-A1", "A6", "A9", "AB", "AD", "AF-B1", "B3-B5", "B7-B9", "BB-DD", "E2-E3", "E8-E9", "EB-F2", "F4", "F9-104", "109", "10E-116", "11B-124", "129-146", "14B-155"]
+
+[frontier.begin-secondary-collision-backlog]
+function = "BeginSecondaryCollision"
+unit = "begin-secondary-collision-backlog"
+candidate_size = 560
+target_sha256 = "9a971d251a9213d05b78e9d0890e574834c488abfa14dba32b0b77867b0d43c9"
+residual = ["2-3", "8-11", "14", "16-17", "1C-22", "24-2A", "36", "38-41", "43-45", "4A-51", "53-58", "5D-5E", "60", "62-65", "6A-70", "72-73", "75-7E", "80", "85-8C", "91-93", "98-99", "9E-9F", "A4", "A9-B2", "B6-BF", "C5-CB", "D0-D1", "D6-D8", "DD-DE", "E3-E4", "E9-F3", "F8-103", "105-10C", "111-11F", "121-122", "127-128", "12C-13C", "141-143", "147-151", "153-160", "162-168", "16D-180", "182-186", "188-18C", "18E-197", "199-19F", "1A4-1AC", "1AE-1B1", "1B3-1BE", "1C0-1C7", "1CC-1CD", "1D2-1F4", "1F6-1FF", "204-20A", "20F-210", "215-22F"]
+
+[frontier.check-secondary-actor-collision-backlog]
+function = "CheckSecondaryActorCollision"
+unit = "check-secondary-actor-collision-backlog"
+candidate_size = 230
+target_sha256 = "0a8795d0423a4d84e2b409b0f5a17d863cf599647c12efa51b7365ec039ce31a"
+residual = ["0-1", "6-D", "F-37", "39-4D", "52-61", "63-8D", "92-9D", "A2-A7", "AC-DC", "DE-F3"]
+
+[frontier.sample-secondary-actor-damage-backlog]
+function = "SampleSecondaryActorDamage"
+unit = "sample-secondary-actor-damage-backlog"
+candidate_size = 1514
+target_sha256 = "56b190d0d28cfacf6d1b6794010cfe25e02adf6f4145ab065055361bdd8b5784"
+residual = ["0-8", "D-10", "12-27", "29-34", "39-80", "85-95", "9A-9B", "A1-A3", "A5-AE", "B0-CA", "CC-127", "129-165", "167-18B", "190-194", "196-1AE", "1B3-1CF", "1D4-1D6", "1D8-1E2", "1E7-1EB", "1EE-1F2", "1F4-209", "20E-215", "21A-231", "236-260", "265-26A", "26F-272", "274-27E", "283-28B", "28D-291", "296-2A0", "2A5-2E5", "2EA-2F4", "2F9-312", "317-31C", "321-356", "35B-35C", "361-38B", "38E-394", "396-3B4", "3B6-3B7", "3B9-3BA", "3BF-3D3", "3D5-3D8", "3DA-3F8", "3FA-430", "435-440", "442", "444-445", "44D", "451-46B", "46D-48D", "492-4A2", "4A4-4BB", "4BD-4D2", "4D5-4D9", "4DB-4EA", "4EC-4F7", "4F9-503", "505-509", "50B-513", "515-529", "52B-5B1", "5B3-5B7", "5BC-5CD", "5D2-5D5", "5DA-62A"]
+
+[frontier.sample-secondary-special-damage-backlog]
+function = "SampleSecondarySpecialDamage"
+unit = "sample-secondary-special-damage-backlog"
+candidate_size = 83
+target_sha256 = "937413e04974fc1292576e401e2b2b86151c5d6f388437975e609c7909d6e809"
+residual = ["0", "5-C", "11-13", "18", "1A-2F", "34-39", "3B-3E", "43-46", "4B-51", "53-7B"]
+
+[frontier.sample-secondary-special-damage2-backlog]
+function = "SampleSecondarySpecialDamage2"
+unit = "sample-secondary-special-damage2-backlog"
+candidate_size = 68
+target_sha256 = "4ac82ea408b5381aa54b3a9f92a4799bd0f061c41824548cc74667c891b2bf67"
+residual = ["4-25", "27-2F", "31-43"]
+
+[frontier.render-secondary-debug-overlay-backlog]
+function = "RenderSecondaryDebugOverlay"
+unit = "render-secondary-debug-overlay-backlog"
+candidate_size = 720
+target_sha256 = "d451efd210e33a987f44e56f057f2b281c6fc25fb80cd546ad751f126a9e9711"
+residual = ["5-6", "C", "E-10", "13-1E", "23-25", "2A-3C", "41-46", "4B-50", "55-67", "6C-6D", "72-78", "7D-83", "88", "8D-93", "98-9B", "A0-A1", "A6-B4", "B6-C1", "C6-C7", "C9-CF", "D4-D5", "DA-E0", "E5-E6", "EB-EC", "F1-F8", "FD-103", "108", "10D", "112-118", "11E", "123-13E", "143-144", "149-156", "15B-16B", "170-17B", "180", "185-18A", "18F-19B", "19D-1A3", "1A6-1AA", "1AF-1B5", "1BA", "1BF-1D7", "1DC-1DE", "1E3-1E8", "1ED-1F5", "1F7-201", "206-207", "209-20D", "212-213", "218-21E", "223-224", "229-239", "23B-241", "246", "24B-258", "25D-261", "263-26D", "272-275", "277-27D", "282-283", "288-291", "296-29E", "2A3-2A4", "2A9-2AB", "2B0-2BF", "2D0-30B"]
+
+[frontier.load-secondary-debug-session-body-backlog]
+function = "LoadSecondaryDebugSessionBody"
+unit = "load-secondary-debug-session-body-backlog"
+candidate_size = 107
+target_sha256 = "216eef3336eb37389c364ff58b374bbf5238b3847c78181deaff92d34c6a0a96"
+residual = ["0-2", "7-8", "D", "12", "17", "1C", "21-25", "27-2E", "33", "38", "3D-48", "4A-52", "57-5A", "5F-6E"]
+
+[frontier.clear-secondary-host-actors-by-group-backlog]
+function = "ClearSecondaryHostActorsByGroup"
+unit = "clear-secondary-host-actors-by-group-backlog"
+candidate_size = 135
+target_sha256 = "ada9332ba385e19e4da14c1da5f2ef6bf24c8cdc74596bf7f7cd2b1ac3e9df36"
+residual = ["C-10", "3B", "41", "4C", "78-7C"]
+
+[frontier.update-secondary-ecl-debug-backlog]
+function = "UpdateSecondaryEclDebug"
+unit = "update-secondary-ecl-debug-backlog"
+candidate_size = 1153
+target_sha256 = "4057b0ced1262f9791b72f527b9714d2c8aba2bf687aff7cd457069c7b827b92"
+residual = ["27", "39", "3D", "42-43", "48", "4D-4E", "6E-6F", "116", "134", "137-138", "13D-140", "145-148", "14D-152", "157-171", "176", "178", "17A-182", "187", "18C-192", "197-1B0", "1B5-1B8", "1BD-1C2", "1C7-1CA", "1CF-1D2", "1D7-1DC", "1E1-1E2", "1E7-1EE", "1F0-1F1", "1FB-1FC", "201-202", "207", "20C", "211-212", "217-218", "21D", "222", "227-228", "22D", "232-23B", "240-242", "247-258", "25A-266", "268", "26A-272", "277-27B", "27E-281", "283-287", "289-28D", "28F-295", "29A-29D", "2A2-2A7", "2AC-2AF", "2B4-2B7", "2BC-2C1", "2C6-2C7", "2CC-2D6", "2DB", "2E0", "2E5", "2EA", "2EF", "2F4", "2F9-301", "306-30A", "30F-314", "316-31B", "320-325", "32A-32D", "332-33E", "341", "344-346", "351", "359", "35B", "35E", "366-367", "36C", "375-37A", "37F-381", "38D", "3B1", "3B5", "3B7", "3BB", "3D1", "3D5", "3D8-3D9", "3E4", "3E6", "3EA", "3ED", "3F5-3F6", "403", "408-42C", "42E-435", "438-439", "43C-449", "44E-454", "456-45A", "45C-478", "47D-4BB"]
+
+[frontier.reset-secondary-player-emitters-backlog]
+function = "ResetSecondaryPlayerEmitters"
+unit = "reset-secondary-player-emitters-backlog"
+candidate_size = 2428
+target_sha256 = "896771525c507687113837f1b775b272bdecf8327c6d5b0b3abd2fb00c7fa319"
+residual = ["0-4", "9", "E-14", "19-24", "29-2A", "2F-30", "32-3F", "41-42", "46-52", "54-5B", "60-6F", "CF", "D4-D5", "DA-F4", "F9-105", "10A-120", "125-145", "14A-160", "165-16A", "16C-178", "17A-17B", "180-184", "186-18A", "18C-19B", "19E-19F", "1A4-1AF", "1B1-1B3", "1B5", "1B7-1CC", "1CE-1F9", "1FC-1FD", "1FF-20B", "20F-220", "222-229", "22B-238", "23A-244", "249-24D", "24F-262", "264-266", "26B-274", "276-277", "27B-28E", "293-2AA", "2AF-2CD", "2CF-2E5", "2E7-2F5", "2FA-2FB", "300-315", "317-31A", "31F-328", "32D-32E", "333-338", "33E", "340-346", "348", "34D-353", "355", "35B-35E", "363-36E", "373-37B", "380-388", "38D-396", "39B-3B4", "3B9-3C2", "3C7-3CF", "3D1", "3D3-3E0", "3E3-3F6", "3F8-3FC", "401-411", "416-41E", "423-42C", "431-44A", "44F-458", "45D-48C", "491-49B", "4A0-4B2", "4B7-4DB", "4DD-4F0", "4F2-502", "507-517", "51C-524", "529-532", "537-556", "55B-564", "569-56F", "572-59E", "5A3-5BD", "5BF-5C0", "5C5-5D5", "5DA-5E6", "5EB-5F0", "5F5-60B", "610-612", "614", "616-61C", "621-626", "62B-633", "635-641", "646-652", "657-65C", "661-677", "67C-688", "68D-692", "698", "69E", "6A0-6B3", "6B8-6C4", "6C9-6CE", "6D3-6D6", "6D8-6DF", "6E1-6E6", "6E8-6EF", "6F4-700", "705-70A", "710-727", "72C-732", "737-74B", "74D-783", "788-798", "79D-7A5", "7AA-7B3", "7B8-7BC", "7BE-7D1", "7D6-7DF", "7E4-81B", "820-821", "826-830", "832-855", "85A-86F", "871-884", "886-88B", "88D-8A2", "8A4-8A7", "8A9-8DF", "8E1-917", "919-91C", "91E", "920-922", "925-934", "937-93B", "93D-94B", "97C-9CB"]
+
+[frontier.update-secondary-gameplay-backlog]
+function = "UpdateSecondaryGameplay"
+unit = "update-secondary-gameplay-backlog"
+candidate_size = 1161
+target_sha256 = "d066eb5cbb95883b5676af9e0285ee175febaa198adec0014a9e26d82bc4dd21"
+residual = ["B", "D-15", "18-2C", "2E-42", "47-4D", "52", "57", "5C-6B", "70-7B", "80-81", "86-88", "8D", "92-93", "98-9D", "9F-A6", "AB-B4", "B6-B7", "BC", "C1-C2", "C7-D1", "D6", "DB-DE", "E4", "E9-EA", "EF-F0", "F5", "FA-102", "107-109", "10B", "10D-10F", "114", "119", "11E", "123", "128", "12D-12E", "133", "138-139", "13E-13F", "144-145", "14A-14B", "150-151", "156-162", "167-168", "16E", "173-17F", "184", "189-18A", "18F-193", "198-19C", "1A1-1A6", "1AB-1AD", "1B2-1B7", "1BC", "1C1-1C2", "1C7-1CE", "1D3", "1D8-1E4", "1E6-1FC", "201", "206", "20B-215", "21A-21B", "220-224", "229", "22E-22F", "234-235", "23F-247", "24C-254", "259", "25E", "263", "268", "26D-26E", "273-274", "279", "27E-27F", "284-285", "28A", "28F-290", "295-296", "29B-2A3", "2A5", "2AA-2AE", "2B3-2B4", "2B9-2C5", "2CA", "2CF", "2D4-2D5", "2DA-2DE", "2E3-2E8", "2ED-2F0", "2F5-2FA", "2FF", "304", "309-30E", "313-31A", "31F-320", "325-334", "339-33A", "33F-354", "356-35F", "364", "369-36A", "36F-373", "378-385", "38A-38D", "38F-39B", "3A0-3A6", "3A8-3B2", "3B7-3C2", "3C7", "3CC-3CF", "3D4-3E0", "3E5", "3EA-408", "40D-40E", "410-417", "41C-41D", "422-427", "42C-434", "439-43E", "440-44C", "451-454", "456-45F", "464", "469-46A", "46F-470", "475-479", "47D-488"]
+
+[frontier.update-secondary-gameplay-gauges-backlog]
+function = "UpdateSecondaryGameplayGauges"
+unit = "update-secondary-gameplay-gauges-backlog"
+candidate_size = 257
+target_sha256 = "cb520191c88bd281c6562dc9a23a07c235949190033799fe8b2bbfb1e3fd4dd4"
+residual = ["7-A", "C-F", "17", "1C-1F", "24-35", "3A-3D", "42-4B", "50-59", "5E-65", "6A-74", "79-82", "87-8E", "93-9D", "A2-A5", "AA-AD", "B2-B3", "B8-BB", "C0-C3", "C8-C9", "CE-CF", "D4-100"]
+
+[frontier.update-secondary-hud-backlog]
+function = "UpdateSecondaryHud"
+unit = "update-secondary-hud-backlog"
+candidate_size = 4568
+target_sha256 = "90e86a19683da799822587347235c41e6cc0d4fa86eda97bf39795ed69bef1b3"
+residual = ["0-1E", "23-29", "2B-3D", "3F", "41-45", "4A-5A", "5F-6B", "6D-71", "76-7A", "7C-83", "88-8D", "92-95", "9A-9E", "A0-AB", "B0-B4", "B6-BA", "BE-BF", "C4-C5", "CA-DF", "E2-E3", "E8-EB", "EE-FA", "FC-101", "106-109", "10C-114", "116-119", "11E-11F", "124-12C", "12E-132", "134-135", "13A-141", "144-148", "14A-152", "155-159", "15B-16B", "16D-187", "18C-1B9", "1BD-1D5", "1D7-1D8", "1DD-1E0", "1E3-1E9", "1EE-228", "22B-27B", "27D-28F", "291-2A4", "2A6-2CA", "2CC-2D0", "2D2-2DF", "2E2-2E8", "2ED-2FE", "303-30A", "30C-316", "31B-322", "327-346", "34B-35E", "361-365", "367-37F", "381-394", "396-3A0", "3A2", "3A4-3B8", "3BD-3D2", "3D5-3D9", "3DC", "3E1-3F4", "3F8-3F9", "3FC-400", "402-406", "408-41F", "421-431", "433-435", "43A-449", "44B-457", "459-465", "46A-492", "494", "496-4B2", "4B4-4C5", "4C8-4D8", "4DD-50C", "511-512", "517-51E", "523-533", "535-53E", "541-573", "575-58B", "58D-5A3", "5A5-5B2", "5B4", "5B6-5DC", "5DE-5EA", "5EC-5FC", "600-62D", "62F-63B", "63D-64F", "652-674", "679-67D", "67F-688", "68A-68B", "690-691", "693", "696-6AB", "6AE-6BF", "6C1-6D7", "6D9-6DD", "6E0-6E3", "6E5-6FB", "6FF-703", "705-70F", "711-714", "716-71B", "71E-727", "729-73F", "741-766", "768-799", "79B-7C2", "7C4-7C8", "7CD-7DE", "7E3-7E4", "7E9-7F4", "7F9-7FC", "7FE-803", "805-808", "80D-81C", "821-826", "828-830", "835-839", "83C-846", "84B-85B", "860-86C", "871-872", "875-878", "87A-87D", "882-883", "888-889", "88E", "893-89E", "8A2-8AA", "8AC", "8B1-8B7", "8BC-8BD", "8C2-8C8", "8CD-8CE", "8D3-8D4", "8D9-8E0", "8E2-8F8", "8FA-8FC", "8FE-906", "909-90A", "90F-91D", "922-923", "928-929", "92E", "933-94F", "954-955", "95A-975", "977-97D", "97F-996", "99B-9A3", "9A6-9AA", "9AC-9B0", "9B2-9C4", "9C9-9D5", "9DA-9DB", "9E0-9E1", "9E6-9F2", "9F4", "9F9-9FB", "9FF-A1C", "A1E-A3B", "A3D-A6F", "A71-A8A", "A8F-A94", "A98-ACB", "ACD-AE5", "AE9-AED", "AEF-AFD", "AFF-B34", "B39-B49", "B4E-B56", "B5B-B67", "B6C-B6D", "B72-B7B", "B7D-B82", "B84-B8E", "B93-B96", "B9B-BB2", "BB7-C09", "C0C-C27", "C29-C5D", "C5F-C61", "C63-C84", "C86-C95", "C97-CA5", "CA7-CAC", "CAF", "CB3-CB4", "CB6", "CB8", "CBA-D05", "D07-D15", "D17-D1C", "D1F", "D23-D24", "D26", "D28", "D2A-D75", "D77-D85", "D87-D8C", "D8F", "D93-D94", "D96", "D98", "D9A-DE5", "DE7-DF5", "DF7-DFC", "DFF", "E03-E04", "E06", "E08", "E0A-E55", "E57-E65", "E67-E6C", "E6F", "E73-E74", "E76", "E78", "E7A-EC5", "EC7-ED5", "ED7-EDC", "EDF", "EE3-EE4", "EE6", "EE8", "EEA-F45", "F4A-F4D", "F52-F65", "F67-F74", "F76-F7E", "F80-F85", "F8A-F9A", "F9D-FAC", "FB0-FBC", "FBE-FDC", "FDF-1017", "101A-1028", "102A", "102C-103D", "1040-105F", "1064-1067", "106A-106B", "1070", "1075-1076", "107B-1082", "1087-1097", "1099-10B0", "10B5-10D0", "10D5-10E1", "10E6-10E8", "10EB-1101", "1103-1108", "110D-111B", "1120-1124", "1126-1149", "114E-1156", "115B-1167", "1169-116C", "1171-1176", "1178-119F", "11A1-11A2", "11A7-11B2", "11B4-11BB", "11D8-126B"]
+
+[frontier.draw-secondary-hud-backlog]
+function = "DrawSecondaryHud"
+unit = "draw-secondary-hud-backlog"
+candidate_size = 2400
+target_sha256 = "5fc70f824128d20260cae3b05811df20392329981d5e43e799791203839f41a2"
+residual = ["0-3", "8-1D", "2F", "35", "3B", "40", "49", "58", "6C", "70", "82", "87-88", "8D-8E", "93", "9D", "A7", "AD", "B8", "CC-DD", "E0", "E2-E8", "EA", "EC-EE", "F3-F4", "FB", "FD", "104", "10A", "10F-11C", "121-12D", "132", "137-13D", "13F-142", "147-153", "158-169", "16E-171", "173-176", "179-185", "188-18B", "18D-1AB", "1AD-1BB", "1BD-1BF", "1C1", "1C3-1CE", "1D3-1D9", "1DE-1DF", "1E4-1E5", "1EA", "1EF-1F3", "1F6-1F7", "1FC", "201-206", "20B-232", "234-24C", "251-256", "25D", "268-274", "279", "27B-2A7", "2AC-2B1", "2B6-2BC", "2C1-2C2", "2C7", "2CC-2E1", "2E6", "2EF", "2F6-2FC", "301-303", "308-317", "31B-31D", "31F", "325", "337", "343-344", "34D", "355", "357", "359", "35B", "360-36C", "371-372", "377-37C", "381-385", "38A-38E", "392-3BB", "3C0-3C9", "3CB-3CC", "3D3", "3DA", "3DC-3E2", "3E9-3EA", "3ED", "3F1", "3F7", "3FC", "403-412", "417-418", "41D", "41F-422", "427-42C", "431-435", "43A-44E", "450-451", "456-459", "45E-46A", "46F-471", "476-477", "47C-481", "486-4A8", "4AD-4AE", "4B3-4B5", "4BA-4BB", "4C0-4C1", "4C6-4CB", "4D0-4D7", "4DC-500", "505-50C", "511-517", "51C-51D", "522-52B", "530-542", "547-564", "569-56F", "574-575", "57B-57D", "582-583", "588-58D", "58F-591", "596-5A4", "5A6", "5A8-5B7", "5C3-5C4", "5C9-5CE", "5D3-5D5", "5DA-5DB", "5E0-5E1", "5E6-5F2", "5F7-5F8", "5FD-5FE", "603-60F", "614-621", "626-62C", "631-634", "639-645", "64A-650", "655-656", "65C-660", "665-66E", "673-675", "67A-67B", "680", "685-68D", "692-693", "698-6A3", "6A8-6B4", "6B9", "6BE-6CD", "6D2-6D7", "6DC-6F7", "6FC-705", "70A-710", "715-716", "71B-71C", "721-726", "72B-72D", "731", "734-73C", "73E-759", "75B-760", "762", "767-78C", "791-7B0", "7B5-7BC", "7BE-7C7", "7CC-7DF", "7E3", "7E5-7F3", "7F8-7FE", "803", "808-827", "82C-832", "834-835", "837-83C", "83E-840", "844-852", "855-85E", "860-871", "876-879", "87E-881", "884-88A", "88F", "894-897", "899-89F", "8A4", "8AC-8BC", "8BF-8D0", "8D2-8D3", "8D8-8D9", "8DE", "8E4-8E8", "8ED-8F6", "8FB-8FC", "8FE-8FF", "901-90B", "90D-90E", "913-915", "91A-91C", "921-928", "92A-93E", "940-944", "947-95F"]
+
+[frontier.destroy-secondary-master-backlog]
+function = "DestroySecondaryMaster"
+unit = "destroy-secondary-master-backlog"
+candidate_size = 334
+target_sha256 = "da4f58da9db2912afed593e011e0e73f186fa3be2b8d179161ab9889ebdff11f"
+residual = ["0-9", "E-12", "17-18", "1D-22", "27-28", "2A-2D", "32-35", "3A-3C", "41-42", "48-49", "4B-4D", "52-53", "58-59", "5E-62", "67-6C", "72-73", "75-77", "7C-7F", "84-86", "8B-8C", "91-92", "95-97", "9C-9D", "A2-A3", "A8-A9", "AB-AE", "D4", "D6-D7", "DC-DD", "E2-E8", "ED-F6", "F8-FC", "FE-106", "10B-116", "11B-11E", "123-138", "13D-145", "14A-14C", "14E-175"]
+
+[frontier.initialize-secondary-host-backlog]
+function = "InitializeSecondaryHost"
+unit = "initialize-secondary-host-backlog"
+candidate_size = 353
+target_sha256 = "8bb6ddb20d32a56120bc02a2c2f649e75c69685a37d2bcc8761db75037e2d6dd"
+residual = ["0-2", "7-9", "B-11", "16-23", "28-35", "37-3A", "3F-52", "57-76", "7B-AE", "B3-BF", "C4-C5", "C7-C9", "CE-101", "106-112", "117-129", "12B-135", "13A-160"]
+
+[frontier.create-secondary-master-backlog]
+function = "CreateSecondaryMaster"
+unit = "create-secondary-master-backlog"
+candidate_size = 90
+target_sha256 = "5df0432305d821b8f2bf0de83372f2bae97bc98f48c12bd08a374e876fa7b195"
+residual = ["10", "2B-31", "36-40", "45-46", "4B-60"]
+
+[frontier.draw-secondary-player-emitters-backlog]
+function = "DrawSecondaryPlayerEmitters"
+unit = "draw-secondary-player-emitters-backlog"
+candidate_size = 129
+target_sha256 = "780698f9affc682471959ed7f1049e916f1196f43ee19f90fa22738a2ef3346e"
+residual = ["0-7", "9-12", "17-18", "1D-23", "28-2C", "2E-32", "34-35", "3A-3E", "40-44", "46-4A", "4C", "51-55", "57-59", "5C-5E", "61-6B", "6E-71", "74-76", "80-81"]
+
+[frontier.enter-secondary-pause-menu-backlog]
+function = "EnterSecondaryPauseMenu"
+unit = "enter-secondary-pause-menu-backlog"
+candidate_size = 298
+target_sha256 = "fc2a4c2bce7db2e3d81a6b3f0c583c781f38f8b0bae8f86ac84a06a8c64bfa8e"
+residual = ["3-5", "A-17", "1C-45", "47-5F", "64-71", "76-7E", "83-8C", "91-92", "97-9E", "A3-BB", "C0-CB", "D0-D2", "D7-D8", "DD-E0", "E5-EE", "F3-F6", "FB", "100-101", "106-107", "10C-10F", "111-113", "118-11C", "121-133"]
+
+[frontier.enter-secondary-continue-menu-backlog]
+function = "EnterSecondaryContinueMenu"
+unit = "enter-secondary-continue-menu-backlog"
+candidate_size = 275
+target_sha256 = "0f8843afcdb56b8655c74308ba2b854e2665a29d21878b9dcbdf7d3a5cffed74"
+residual = ["3", "5", "A-E", "11-14", "16-17", "1C-5F", "64-71", "76-7E", "83-8C", "91-92", "97-A4", "A6-AB", "B0-BB", "C0-C1", "C6-C9", "CE-D7", "DC-DF", "E4", "E9-EA", "EF-F0", "F5-F9", "FB-FC", "101-105", "10A-10D", "10F-110"]
+
+[frontier.enter-secondary-game-over-menu-backlog]
+function = "EnterSecondaryGameOverMenu"
+unit = "enter-secondary-game-over-menu-backlog"
+candidate_size = 339
+target_sha256 = "ec9ef4b94d7cc116a141d5ddc98218ab5891a0bf310e8aa3466db65dbba70c46"
+residual = ["B-D", "12-21", "26-29", "2E-34", "36-3B", "40-66", "6B-82", "84-93", "98-9D", "9F-A8", "AD-B5", "BA-C1", "C3", "C8-C9", "CE-D4", "D9-E0", "E5-E6", "EB-EE", "F3-F6", "FB", "100", "105-108", "10D", "112-113", "118-119", "11E-129", "12B-12C", "131-13B", "140", "142-145", "14A-14B", "14D-152"]
+
+[frontier.enter-secondary-game-over-practice-menu-backlog]
+function = "EnterSecondaryGameOverPracticeMenu"
+unit = "enter-secondary-game-over-practice-menu-backlog"
+candidate_size = 320
+target_sha256 = "7e92c98df5e36bc180cc6e2ace5aee86d1f57dcf6c8b1f930c253ef241cadfa6"
+residual = ["B-D", "12-21", "26-2C", "31-54", "59-70", "72-81", "86-88", "8A-97", "9C-A4", "A9-B0", "B2", "B7", "BC-C2", "C7-CE", "D3-D4", "D9-DC", "E1-E4", "E9", "EE", "F3-F6", "FB", "100-101", "106", "10B-119", "11E-122", "124-128", "12D-12F", "131-132", "137-138", "13A-13B", "13D"]
+
+[frontier.update-secondary-player-controller-backlog]
+function = "UpdateSecondaryPlayerController"
+unit = "update-secondary-player-controller-backlog"
+candidate_size = 2756
+target_sha256 = "54ac6e892daffc40cf19e28fd3eabc5bf206c6ef0d0ecb1e83530923664882b2"
+residual = ["0-25", "2A-31", "33-34", "36-4C", "4E-56", "5B-66", "6B-71", "76-91", "97-99", "9E-A9", "AE-B5", "BA-BB", "C0-C3", "C5", "C7", "C9", "CB-CC", "D1-D6", "DB-EA", "EF-FB", "100-10B", "110-130", "135", "13A-146", "14B-154", "159-15B", "160-165", "16A", "16C-16D", "172", "177-178", "17D-17E", "183-18D", "192-194", "199-19A", "19F-1AC", "1B1-1B3", "1B5-1B8", "1BD", "1C2-1CB", "1CD-1D0", "1D5-1DB", "1E0-1E3", "1E8", "1ED-1F0", "1F5-208", "20D-215", "21A-21B", "220-254", "256", "25B-25C", "25E-260", "263-26C", "271-273", "278-27D", "280-281", "286-296", "29B", "2A0-2A1", "2A6-2A7", "2AC-2AD", "2B2-2BD", "2C2-301", "306-30A", "30C-316", "31B-31C", "321-322", "327-32C", "331-344", "349-354", "359-36C", "371-373", "376-377", "37C-381", "386-389", "38B-3DC", "3DF-3F4", "3F6", "3FB-3FE", "400-40B", "40D-413", "418-419", "41E-429", "42E-433", "438-445", "44A-45E", "461-465", "467-47E", "483-484", "486", "48A-48B", "490-4A2", "4A7-4A9", "4AE-4B1", "4B4-4B5", "4B7-4E3", "4E8-50A", "50F-512", "514-516", "51B-539", "53E-544", "546", "54B-557", "55C-566", "56B-5A3", "5A8-5AE", "5B0", "5B5-5BD", "5BF-5C5", "5CA-5D5", "5D7", "5DA-5E0", "5E5-5EA", "5EC-60D", "60F-629", "62E-631", "633-645", "647-64B", "64D-679", "67C", "67E-67F", "682-697", "699-6A7", "6A9-6B4", "6B6-6BA", "6BC-6C8", "6CA-6CE", "6D0-6D1", "6D6-6EE", "6F0-71D", "71F-723", "725-731", "733-73C", "73E-78D", "78F-7AB", "7AD-7B1", "7B3-7D3", "7D5-7E5", "7E7-805", "807-814", "816-81A", "81C-82E", "830-834", "836-842", "844-848", "84A-84E", "850-853", "855-862", "864-86F", "871-87C", "87E-882", "884-890", "892-896", "898-89C", "89E-8A1", "8A3-8B0", "8B2-8B6", "8B8-8CA", "8CC-8D0", "8D2-8DE", "8E0-8E4", "8E6-8EA", "8EC-8F0", "8F2-8F5", "8FA-906", "90B-918", "91A-91C", "921-945", "94A-94D", "94F-953", "955-959", "95B-95F", "961-96E", "973-984", "989-993", "995-9A1", "9A3-9AD", "9B2-9B9", "9BE-9C2", "9C4-9C5", "9CA-9E0", "9E2-9E9", "9EE-9EF", "9F1-9F4", "9F9-9FC", "A01-A02", "A04-A1E", "A23-A2F", "A34-A64", "A69-A70", "A75-A82", "A84-A9C", "AA1-AA7", "AA9-AAE", "AC4-B47"]
+
+[frontier.begin-secondary-player-death-backlog]
+function = "BeginSecondaryPlayerDeath"
+unit = "begin-secondary-player-death-backlog"
+candidate_size = 715
+target_sha256 = "41043e181027c8b72f2cb0884a366db6405083040b7d56cb11cbe7f18693c43c"
+residual = ["D-11", "16-1F", "24-25", "2A-2D", "32-37", "3C-3E", "43-44", "49-4A", "4F-55", "57-58", "5B-5F", "61-66", "6B-76", "78-7C", "7E-82", "84-88", "8A-8E", "90-94", "96-9A", "9C-A0", "A2", "A6-AA", "AC-B7", "B9-BD", "BF-C3", "C5-C9", "CB-CF", "D1-D6", "DB-DE", "E2-E9", "10B-10C", "121-127", "196-1B8", "1BB-1DE", "1E1-1FB", "1FD-227", "22C-23D", "23F-240", "245-246", "24B-268", "26A", "26F-275", "27A-27B", "280-293", "298-29C", "29E-2A0", "2A2", "2A4", "2A9-2AD", "2B2-2B3", "2B6-2CA"]
+
+[frontier.create-secondary-player-controller-backlog]
+function = "CreateSecondaryPlayerController"
+unit = "create-secondary-player-controller-backlog"
+candidate_size = 152
+target_sha256 = "3bd6d31c403cd69f76a7826d3bdb4bb9aff14967887bdbbec23c99b603868b78"
+residual = ["E-10", "15-1F", "22-27", "2C-38", "3B-41", "46-51", "55", "5A-63", "77", "83", "8A", "96"]
+
+[frontier.initialize-secondary-player-controller-backlog]
+function = "InitializeSecondaryPlayerController"
+unit = "initialize-secondary-player-controller-backlog"
+candidate_size = 1490
+target_sha256 = "01b1248c5f438bc40de5696a20c9690826dc244ca4f73eb06be1ea8a7d6fce88"
+residual = ["2", "5-8", "D-E", "13-15", "1A-1D", "22-2F", "34", "39", "3E-4D", "52-5D", "62-65", "6A", "6F-76", "7B-7D", "82-89", "8E-B6", "B8-BD", "C2-CE", "D3-D8", "DD-F4", "F6-F7", "F9-10C", "111-11D", "122-129", "12E-13D", "13F", "144-149", "14B-153", "158-172", "177-17B", "180-189", "18B", "190-19B", "1A0-1A9", "1AE-1BD", "1C2-1C9", "1CE-1D3", "1D8-208", "20D-213", "218-220", "222-223", "228-22D", "232-237", "23D-243", "248-257", "259-25D", "25F-261", "266-26E", "273-274", "276-288", "28A-28E", "290-291", "296-2A9", "2AB-2CB", "2CD-2D1", "2D3-2D7", "2D9-300", "302-306", "308-31A", "31C-32A", "32C-330", "332-34E", "350-354", "356-368", "36A-378", "37A-37E", "380-39C", "39E-3A2", "3A4-3BB", "3BF-3C0", "3C2-3C4", "3C9-3CC", "3CF-3EA", "3ED-3EE", "3F3-402", "407-412", "417-41A", "41D-438", "43B-43C", "441-450", "455-460", "465-468", "46B-486", "489-48A", "48F-49E", "4A3-4AE", "4B3-4B6", "4B9-4D4", "4D7-4D9", "4DD-4EC", "4F1-4FC", "501-504", "507-522", "525-528", "52B-536", "538-53C", "53E-547", "549-54D", "54F-553", "555-560", "562-56B", "56D-573", "575-57E", "580-584", "586-58A", "58C-590", "592-598", "59D-5A1", "5A3-5A9", "5AB-5BA", "5BD-5BF", "5C3-614"]
+
+[frontier.update-secondary-player-movement-backlog]
+function = "UpdateSecondaryPlayerMovement"
+unit = "update-secondary-player-movement-backlog"
+candidate_size = 2920
+target_sha256 = "1f0d798b4edb5531d1c44a8a200161b647c6568a9d1df56d5d50c1346631e589"
+residual = ["0-A", "F-11", "13-18", "1A", "1C", "21-2C", "2E-2F", "32-34", "37-48", "4A", "4C-4D", "4F-52", "55-6B", "6F-77", "7A-87", "89-8A", "8D-9C", "9E-EF", "F4-120", "123-127", "129-14B", "14D-151", "153-156", "159-162", "167-176", "17B-180", "182-186", "188-18F", "193-195", "19A-19E", "1A0-1A5", "1A7-1C6", "1C8-20C", "20E-217", "21C-21D", "222-22A", "22C", "231-245", "24A-25F", "261-26D", "26F-27F", "281-2A8", "2AA-2BF", "2C1-2D5", "2DA-2F1", "2F3-2F8", "2FA-30F", "314-31A", "31E-340", "345-353", "357-374", "376", "37B-388", "38B-39A", "39F-3A3", "3A8-3A9", "3AE-3BC", "3BE-3D1", "3D6-3EB", "3ED-3FB", "3FD-406", "40B-40E", "410", "415-416", "41B-42E", "433-437", "439-43B", "440-441", "446-447", "44C-45D", "45F-464", "469-46C", "46E-474", "479-47D", "47F-484", "486-48A", "48C-490", "492-49E", "4A0-4A1", "4A5-4A8", "4AA-4AB", "4B0-4B2", "4B7-4B8", "4BC", "4C1-4C5", "4C7-4E7", "4EC-4ED", "4F2-4F3", "4F8-4FE", "500-50C", "511-518", "51A-51E", "520-523", "528-529", "52E-52F", "534-537", "539-552", "554-56A", "56C-583", "585", "588-59C", "59F-5A2", "5A4-5A9", "5AC-5AD", "5AF-5B2", "5B4-5B5", "5B7-5C0", "5C3-5D3", "5D5-5DB", "5DF-5E2", "5E5-5E6", "5EC", "5F1-607", "609-61C", "621-635", "63A-641", "646-64B", "650-65B", "65D-662", "667-668", "66D-67B", "680-683", "687-68E", "693-694", "697-69C", "69F-6AB", "6AE-6B2", "6B4-6CC", "6D1-6D5", "6D7-6D9", "6DB-6DC", "6DE-6EB", "6F0-70E", "712-715", "717-71B", "71E-722", "724-728", "72B-736", "738-73C", "73E-742", "744-748", "74C-74F", "753-756", "75A-75C", "760-764", "766-76A", "76C-770", "774-776", "779-77D", "77F-784", "786-78A", "78D-791", "793-798", "79A-79E", "7A2-7A4", "7A7-7AB", "7AD-7B0", "7B5-7B6", "7BB-7BF", "7C1-7C5", "7C7-7CC", "7CF-7D2", "7D5-7D7", "7D9", "7DB-7DF", "7E1-7E6", "7E8-7EC", "7EE-7F1", "7F5-800", "804-807", "809-80D", "80F-81A", "81C-827", "829-82D", "82F-835", "837-83B", "83D-864", "866", "86C-894", "896-8A2", "8A4-8A8", "8AA-8CE", "8D0-8D5", "8D7-8E9", "8EE", "8F0-8FA", "8FC-902", "904-923", "925-960", "965-97D", "982-9D3", "9D5-9DF", "9E1-9E3", "9E8-9F4", "9F6-9FF", "A04-A0D", "A0F-A20", "A22-A3F", "A41-A54", "A57-A68", "A6A-AD7", "ADC-AF9", "AFE-B06", "B0B-B0E", "B10-B24", "B26-B27", "B50-B67"]
+
+[frontier.check-secondary-player-rectangle-backlog]
+function = "CheckSecondaryPlayerRectangle"
+unit = "check-secondary-player-rectangle-backlog"
+candidate_size = 385
+target_sha256 = "50ddd9120dd87758e0e6554525124541389766d97720aaf1a58bd019ffc2f56e"
+residual = ["0-5", "A", "C-10", "1C", "21-57", "59-98", "9D-A4", "A6-AA", "AC-B1", "B4-BA", "BD-C3", "C6-CB", "CD-D2", "D4-D8", "DB-E1", "E3-E6", "EB-FB", "100-101", "103-151", "153-180"]
+
+[frontier.update-secondary-player-horizontal-wrap-backlog]
+function = "UpdateSecondaryPlayerHorizontalWrap"
+unit = "update-secondary-player-horizontal-wrap-backlog"
+candidate_size = 499
+target_sha256 = "38d2d77a37029a6eb4b5811397e5093d7b097067b67f3812f7f138556b38f242"
+residual = ["9-12", "14-18", "1D-1E", "23", "25", "32", "37", "3E", "43", "47", "4B", "52", "5A", "5C", "5E", "63-6C", "6F-76", "7A-A5", "A7-C1", "C3-C5", "CA", "CF-D1", "D5-E2", "E4-EC", "EE-10A", "10E-121", "123-12E", "131-14B", "14D-14F", "154", "159-15C", "15F-16C", "16E", "170-177", "179-18B", "18D-1A0", "1A2-1AC", "1AE-1B8", "1BB-1BE", "1C0-1C6", "1C8-1CA", "1CD-1D0", "1D3-1EE", "1F0-21B"]
+
+[frontier.destroy-secondary-program-browser-backlog]
+function = "DestroySecondaryProgramBrowser"
+unit = "destroy-secondary-program-browser-backlog"
+candidate_size = 445
+target_sha256 = "ba0cc199a855d35f0deffb80396f2c08bf9d75bc69836f89becfeb5c6a3e674a"
+residual = ["28-36", "3B-3F", "44-49", "4E-4F", "51-54", "59-5A", "5F-60", "65-6C", "71-76", "7B-81", "86-87", "8C-8D", "92-96", "9B-A0", "A5-AB", "B0-B1", "B6", "BC-C3", "C8-CD", "D3-D8", "DD-DE", "E3-E4", "E9-F4", "F9-100", "102-10E", "113-114", "119-12D", "12F-13C", "141-152", "157-158", "15D-163", "168-179", "17E-17F", "184-197", "19C-19D", "1A2", "1A7-1BC"]
+
+[frontier.load-secondary-program-selection-backlog]
+function = "LoadSecondaryProgramSelection"
+unit = "load-secondary-program-selection-backlog"
+candidate_size = 278
+target_sha256 = "d0f84fea583151b35dd5405b013853a8c85d4d09f96e05fb4a217b88e5bac4f6"
+residual = ["79", "7C-7D", "82-84", "86-8A", "8C-8D", "92-9D", "9F-A3", "A8-AB", "AD-B1", "B3-B4", "B9-C5", "C7-CB", "CD-D8", "DA-E3", "E5-F2", "F6-FA", "FC-100", "103-10A", "10F-112", "114-115"]
+
+[frontier.update-secondary-projectiles-backlog]
+function = "UpdateSecondaryProjectiles"
+unit = "update-secondary-projectiles-backlog"
+candidate_size = 904
+target_sha256 = "940d535ec1092039aec481c489eb1d96d91167f57c5ab081d23cfe2679751aa3"
+residual = ["2", "5-E", "10-1B", "1D-58", "5A-5D", "62-66", "6B-73", "75-8E", "93-A0", "A5-B2", "B7-BB", "C0-EA", "EF-10F", "112-122", "127-128", "12B-141", "143-149", "14E-152", "157-15B", "160-178", "17A-1A2", "1A7-1AD", "1AF-1E7", "1E9-1F1", "1F3-203", "207", "20B", "219", "21D", "221-222", "227-234", "239-244", "249-251", "256-268", "26D-276", "278-27B", "280-284", "289-28A", "28F-299", "29E-2A1", "2A3-2AA", "2AC-2B5", "2BE", "2C2-2C8", "2CD-2CE", "2D3-2DD", "2E2-31C", "321-329", "32E-33C", "341-34D", "34F", "351", "353-359", "35E-387"]
+
+[frontier.update-secondary-projectile-homing-backlog]
+function = "UpdateSecondaryProjectileHoming"
+unit = "update-secondary-projectile-homing-backlog"
+candidate_size = 485
+target_sha256 = "671c8d8633667a5f5dd429920ace03c74e728e7f11ba9e0fa3550d5f8b19e7c7"
+residual = ["0-2", "4-25", "2A-3C", "41-42", "44-45", "4A-69", "6B-7F", "81", "83", "85-88", "8B-95", "9A-AB", "AD-AF", "B1", "B3-B7", "BC-BF", "C1", "C3", "C5-D2", "D7-DD", "E1-ED", "F2-110", "115-11C", "11E", "120", "125-126", "12B-136", "13B-13F", "144-14D", "14F-153", "155-159", "15E-162", "167-179", "17E-184", "186", "188", "18A-18C", "191-1A5", "1A7", "1A9-1AB", "1B0-1B5", "1BA-1D7", "1D9-1F1"]
+
+[frontier.update-secondary-projectile-homing-long-backlog]
+function = "UpdateSecondaryProjectileHomingLong"
+unit = "update-secondary-projectile-homing-long-backlog"
+candidate_size = 402
+target_sha256 = "9ef690bae9ab295aa7db1f965e4662bf445ef5f485b3c2bd6bbd9bfb0e4a0cbd"
+residual = ["8-29", "2B-32", "34-38", "3D-42", "47-65", "67-88", "8D-99", "9E-AB", "AD-B7", "BC-C4", "C8-D6", "DB-E6", "EB-EC", "F1-FD", "102-107", "10C-124", "129-12E", "133-144", "146-14C", "151-157", "159-15F", "164-166", "168", "16B-172", "177-180", "185-191"]
+
+[frontier.update-secondary-projectile-gravity-backlog]
+function = "UpdateSecondaryProjectileGravity"
+unit = "update-secondary-projectile-gravity-backlog"
+candidate_size = 134
+target_sha256 = "e49cadd0808f1e19a536fcd0e8eb6a8a6881babfc157e218d46db7802c43a7b4"
+residual = ["6-12", "17-21", "26-29", "2E-3A", "3C-47", "4D", "4F-58", "5D-68", "6A-77", "7C-85"]
+
+[frontier.position-secondary-projectile-from-emitter-backlog]
+function = "PositionSecondaryProjectileFromEmitter"
+unit = "position-secondary-projectile-from-emitter-backlog"
+candidate_size = 109
+target_sha256 = "c1af27ea0e1c5249d595537940e36f4ab9bb83e7674cf9e04f747023237e7216"
+residual = ["5B-62", "64-67", "69-6F"]
+
+[frontier.enter-secondary-script-frame-backlog]
+function = "EnterSecondaryScriptFrame"
+unit = "enter-secondary-script-frame-backlog"
+candidate_size = 569
+target_sha256 = "af47bfeea34dfacbb75f8f51d4defe6473c1297faafebea9ed9f7fca3f440501"
+residual = ["2", "4-9", "B", "D-33", "35-37", "39", "3B", "3E-3F", "44-46", "49-4B", "4D-6E", "71-76", "78-79", "7B-A0", "A2-B0", "B5-EC", "F8-10F", "114-14A", "14C-156", "158-168", "16A-18C", "18E-196", "19A-1BD", "1BF-1D8", "1DA-1F3", "1F5-1FF", "204-216", "21B-229", "22B-247"]
+
+[frontier.update-secondary-scripts-backlog]
+function = "UpdateSecondaryScripts"
+unit = "update-secondary-scripts-backlog"
+candidate_size = 155
+target_sha256 = "38a8c7a0a93177b27f47b25d09cc7c95931bff61f1936467081c6dc0f8725300"
+residual = ["0-29", "2E-47", "4C-72", "77-88", "8A-9A"]
+
+[frontier.read-secondary-int-argument-backlog]
+function = "ReadSecondaryIntArgument"
+unit = "read-secondary-int-argument-backlog"
+candidate_size = 146
+target_sha256 = "30d4d55c2ea34903114b45f4b9f02e9f64beb8cee47b63fc967bcfc6d84a1acd"
+residual = ["51-52", "55", "5C"]
+
+[frontier.start-secondary-thread-backlog]
+function = "StartSecondaryThread"
+unit = "start-secondary-thread-backlog"
+candidate_size = 153
+target_sha256 = "48b0b8a563af71981cbb05c96d647620156835eb458376a7dd0efdd3527a722f"
+residual = ["57-66", "68-74", "79-8E", "93-98"]
+
+[frontier.push-secondary-value-backlog]
+function = "PushSecondaryValue"
+unit = "push-secondary-value-backlog"
+candidate_size = 70
+target_sha256 = "8288891468af0d9c59a04de333b88b231534a00cdb690b6e0e9b3d3dda11a730"
+residual = ["37-3E", "40-46"]
+
+[frontier.sample-secondary-special-damage3-backlog]
+function = "SampleSecondarySpecialDamage3"
+unit = "sample-secondary-special-damage3-backlog"
+candidate_size = 287
+target_sha256 = "a03c5238d4618f21e90fd8505a7c9b95d08fe9827cf110bd83849cf7786b0cd3"
+residual = ["0-2A", "2F-46", "4B-4C", "4E-60", "65-66", "68-7D", "80-8C", "91-97", "99-9F", "A1-A3", "A5", "A7-D9", "DB-11E"]
+
+[frontier.sample-secondary-special-damage4-backlog]
+function = "SampleSecondarySpecialDamage4"
+unit = "sample-secondary-special-damage4-backlog"
+candidate_size = 385
+target_sha256 = "a1a5d13054bda676f7ee958dd05816f3e7354007b0329a85685fbec73b3d4078"
+residual = ["9-E", "13-15", "1A-24", "2A-36", "38-39", "3B-9C", "9F-A3", "A5-A9", "AB-B3", "B5-B9", "BB-C3", "C5-C9", "CB-D3", "D5-E5", "E7-F1", "F3-F5", "F7-FB", "FD-137", "139-165", "16A-16E", "170-17A", "17F"]
+
+[frontier.initialize-secondary-effect-backlog]
+function = "InitializeSecondaryEffect"
+unit = "initialize-secondary-effect-backlog"
+candidate_size = 184
+target_sha256 = "30ecddb807cfb837ee1624d13fcfdb196cf2c750b5cc93a16bd6fdb28a446cbb"
+residual = ["6-14", "1A-1D", "20-26", "28", "2E-31", "34-35", "39", "3E", "43-50", "55-58", "5D-6B", "6D", "72-77", "7C", "81-8B", "90", "95-99", "9B-A2", "A4-A8", "AA", "AF-B3", "B5-BB"]
+
+[frontier.update-secondary-effect-backlog]
+function = "UpdateSecondaryEffect"
+unit = "update-secondary-effect-backlog"
+candidate_size = 186
+target_sha256 = "f177ffa53e90d4a2342de12d5a57f25720dc7939af50f598e0f707cb9ff8b9f3"
+residual = ["1", "7-D", "16-1A", "1F-28", "2E", "33-40", "43-50", "55-5E", "60-68", "6D", "72-73", "78-79", "7E-90", "95-9A", "9F", "A4-B9"]
+
+[frontier.draw-secondary-effect-backlog]
+function = "DrawSecondaryEffect"
+unit = "draw-secondary-effect-backlog"
+candidate_size = 82
+target_sha256 = "8ad9c1c5e9ef7ef42e869a50689ce1d5ade1813d30d25afefb3fa15ecfbf3911"
+residual = ["6", "11-19", "1B-25", "2A-31", "36-3D", "40-49", "4E-53"]
+
+[frontier.end-secondary-special-state-backlog]
+function = "EndSecondarySpecialState"
+unit = "end-secondary-special-state-backlog"
+candidate_size = 93
+target_sha256 = "00186349da696b2f27dc3cdf09b79a0dfc2da5601a54af2ff0827a9307b3a298"
+residual = ["B-22", "25-34", "39-42", "48", "4D-50", "54-56"]
+
+[frontier.clear-stage-auxiliary-horizontal-band-backlog]
+function = "ClearStageAuxiliaryHorizontalBand"
+unit = "clear-stage-auxiliary-horizontal-band-backlog"
+candidate_size = 292
+target_sha256 = "99b3bc8884750f9880a946581c29a78c0e5e860cdbdd1e9418c3e96a5f2c0c2c"
+residual = ["5-27", "2C-32", "37-44", "46-49", "52", "5D", "67", "6C", "72-75", "77-9A", "9C-A4", "A9-AA", "AF-BA", "BF-CA", "CF", "D4-DC", "E1-EA", "EF-FE", "100-112", "114-116", "11B-12B"]
+
+[frontier.register-stage-auxiliary-chains-backlog]
+function = "RegisterStageAuxiliaryChains"
+unit = "register-stage-auxiliary-chains-backlog"
+candidate_size = 159
+target_sha256 = "303cd3e1190737a0890ef244d527538a31c1b38264c945d1e641f855d14106d3"
+residual = ["0-4", "9-1B", "1E", "20-26", "28-39", "3E-47", "4C-51", "56-6B", "6D-6E", "71", "73-84", "89-92", "97-AC"]
+
+[frontier.stage-auxiliary-view-destroy-stage-auxiliary-view-backlog]
+function = "StageAuxiliaryView::~StageAuxiliaryView"
+unit = "stage-auxiliary-view-destroy-stage-auxiliary-view-backlog"
+candidate_size = 467
+target_sha256 = "2377a02b5e72e8c2c2cca7fed8ce0678cffa593b3412b1611a0ae89a1f556566"
+residual = ["25", "2F", "32", "47", "49", "51-56", "5B-5F", "64-6B", "70-74", "79-81", "86-8C", "91-92", "97-98", "9D-9F", "A4-A5", "AA-AB", "AD-B0", "B5-B6", "BB-BC", "C1-C5", "CA-CF", "D4-DA", "DF-E0", "E5-E6", "EB-ED", "F2-F3", "F9-FE", "103-104", "109-10A", "10F-116", "11B-120", "125-126", "129-12B", "130-131", "136-137", "13C-13E", "143-144", "149-14F", "154-155", "15A-15B", "160-164", "166-167", "16C-171", "176-17D", "182-18E", "191-196", "19B-1A7", "1AA-1AF", "1B4-1C3", "1C7-1DC"]
+
+[frontier.create-stage-auxiliary-backlog]
+function = "CreateStageAuxiliary"
+unit = "create-stage-auxiliary-backlog"
+candidate_size = 69
+target_sha256 = "976bf090bcf6c7048ddbd3cb017b0c539da19e023bca80db2e920d6827764f74"
+residual = ["0", "B-15", "1A-21", "26-2E", "34-35", "3A-68"]
+
+[frontier.initialize-secondary-special-mode4-backlog]
+function = "InitializeSecondarySpecialMode4"
+unit = "initialize-secondary-special-mode4-backlog"
+candidate_size = 108
+target_sha256 = "7b651c049cdf16b7851b7c469763665f37234eafd0195c486b175fa8092ea548"
+residual = ["0", "5-6", "B-1D", "22-4A", "4C-4F", "54-59", "5E", "63-6B"]
+
+[frontier.initialize-secondary-special-mode1-backlog]
+function = "InitializeSecondarySpecialMode1"
+unit = "initialize-secondary-special-mode1-backlog"
+candidate_size = 114
+target_sha256 = "53978c134f35b1f163efea5ac4414a903aa22e9cd74e23a253ac0df89c8e9c75"
+residual = ["0-2", "7-9", "E-15", "1A-43", "48-55", "5A-5F", "64", "69-7C"]
+
+[frontier.update-stage-auxiliary-mode1-effect-backlog]
+function = "UpdateStageAuxiliaryMode1Effect"
+unit = "update-stage-auxiliary-mode1-effect-backlog"
+candidate_size = 89
+target_sha256 = "c41f9d215d6c4e5afbe7ae3850975312c96a432fad1e623896c25b44ea4760ae"
+residual = ["0", "5-6", "B-27", "2C-2D", "32-33", "38-4E", "53-58"]
+
+[frontier.update-secondary-special-mode2-backlog]
+function = "UpdateSecondarySpecialMode2"
+unit = "update-secondary-special-mode2-backlog"
+candidate_size = 621
+target_sha256 = "057db649d41f2f92a6f0dd46a34e650cb7cd5a550f0eb502c9d757d094f9b4b3"
+residual = ["6-10", "12-13", "18-19", "1E-2B", "30-37", "39-3F", "44-45", "4A-5F", "64-89", "8E-8F", "95-B2", "B7-C6", "C8-CA", "CF-D0", "D5-DC", "DE-E0", "E5-FC", "101-103", "105-107", "109-11A", "11F-125", "127-13B", "13D-145", "14A-16C", "170-177", "179-187", "189-196", "198-1A5", "1A7-1A9", "1AB-1D1", "1D5", "1D9-1DB", "1E0-1E4", "1E9-205", "207-211", "214", "216-22A", "22C-241", "243-298"]
+
+[frontier.update-secondary-special-mode3-backlog]
+function = "UpdateSecondarySpecialMode3"
+unit = "update-secondary-special-mode3-backlog"
+candidate_size = 378
+target_sha256 = "a5aae2ce6ec01716ada782198b97adcc1c0b1e8f1ab52bd1faadd456f258eb61"
+residual = ["0-3", "5-E", "10", "15-16", "1B-33", "38-3E", "40-43", "48-49", "4E-59", "5C-69", "6C-84", "89-8D", "92-9D", "9F", "A4-A5", "AA-B5", "BA-C3", "C8-D4", "DB-F7", "FC-109", "10E-10F", "114-11D", "11F", "124-137", "139", "13B-13D", "142-155", "157-179"]
+
+[frontier.update-stage-auxiliary-mode3-effect-backlog]
+function = "UpdateStageAuxiliaryMode3Effect"
+unit = "update-stage-auxiliary-mode3-effect-backlog"
+candidate_size = 214
+target_sha256 = "52f67cd1f3b39255d5b8b0c728719b6e3fb182a44489197b90f893e3a67444fd"
+residual = ["3", "8-9", "E-1C", "21-2C", "31-32", "37-38", "3D-41", "43-4E", "53-54", "59-5A", "5F-63", "65-71", "82", "86", "90", "99", "9D", "9F", "A1", "A8-A9", "AB", "AD", "B2-C8", "CF", "D3-D5"]
+
+[frontier.update-stage-auxiliary-mode4-effect-backlog]
+function = "UpdateStageAuxiliaryMode4Effect"
+unit = "update-stage-auxiliary-mode4-effect-backlog"
+candidate_size = 349
+target_sha256 = "ea32c4c42f607f8331e0817c0344c941a92feb9558064ca32ddf7b09bbd5959b"
+residual = ["0-1", "6-C", "11-39", "3C-68", "6B-6D", "6F-85", "8A-9F", "A2", "A6", "A9", "AB-B9", "BB-DD", "DF", "E1-E9", "EE-EF", "F1", "F3-F7", "FC-FD", "FF-114", "119-11C", "121-138", "13D-13E", "143-147", "14C-185"]
+
+[frontier.update-secondary-special-mode5-backlog]
+function = "UpdateSecondarySpecialMode5"
+unit = "update-secondary-special-mode5-backlog"
+candidate_size = 551
+target_sha256 = "76512d2d3b0daf8b52ccdc8f7926cb747dee23266a5281add4c291773bbedc58"
+residual = ["0-8", "A-B", "10-11", "16-3A", "3C-52", "54-98", "9A-A6", "AB-AE", "B0-B4", "B9-C4", "C9-E0", "E5-E7", "EC-ED", "F2-10F", "111-11F", "124-128", "12A-130", "132-13D", "142", "147-14A", "14C-155", "157-176", "17B-18E", "193-194", "199-1A5", "1AA-1AF", "1B4-1CC", "1D1", "1D7-1EA", "1EC-1ED", "1F2-1F4", "1F9-1FF", "204-20D", "212-225", "227-27B"]
+
+[frontier.update-secondary-special-mode4-backlog]
+function = "UpdateSecondarySpecialMode4"
+unit = "update-secondary-special-mode4-backlog"
+candidate_size = 127
+target_sha256 = "72fbf916f151752badfbc285184541af6ce1e994cee71bfe38633081a22a1c55"
+residual = ["0-A", "F-10", "15-20", "25", "27-5B", "5D-64", "69-7E"]
+
+[frontier.update-secondary-special-mode1-backlog]
+function = "UpdateSecondarySpecialMode1"
+unit = "update-secondary-special-mode1-backlog"
+candidate_size = 104
+target_sha256 = "2d44e838567a395963fd1cbfa3ef1eccfbf130ee63f94a039a5fe4d81a4240f1"
+residual = ["3-9", "2D-2E", "33-38", "3B-41", "46", "4B-4C", "51-5A", "5C-60", "62-6C"]
+
+[frontier.update-stage-auxiliary-mode5-effect-backlog]
+function = "UpdateStageAuxiliaryMode5Effect"
+unit = "update-stage-auxiliary-mode5-effect-backlog"
+candidate_size = 90
+target_sha256 = "375ed06d24004495ef388afe7c0cb9a0464229e06c39ec527487bb24924f6bd2"
+residual = ["5-8", "B-2A", "2F-36", "3B-4E", "53-59"]
+
+[frontier.update-stage-auxiliary-mode2-effect-backlog]
+function = "UpdateStageAuxiliaryMode2Effect"
+unit = "update-stage-auxiliary-mode2-effect-backlog"
+candidate_size = 82
+target_sha256 = "c2ff94596f8700f93a150bffd51c19da7169c11df5f67ad56b1ae6ec71f6ff45"
+residual = ["6", "11-19", "1B-25", "2A-31", "36-3D", "40-49", "4E-53"]
+
+[frontier.update-stage-auxiliary-backlog]
+function = "UpdateStageAuxiliary"
+unit = "update-stage-auxiliary-backlog"
+candidate_size = 156
+target_sha256 = "23a386c144712d786e3a5953aefb3fd6fd6c9dd61967114fd7109d6b8d45d8a3"
+residual = ["0-11", "16-17", "1C-28", "2D-2E", "33-36", "3B-3E", "43-46", "4B-4E", "53-56", "5B-62", "66-6D", "6F-73", "78-79", "7C-83", "9C-E7"]
+
+[frontier.draw-stage-backlog]
+function = "DrawStage"
+unit = "draw-stage-backlog"
+candidate_size = 1147
+target_sha256 = "0019ebd643d58015564c96343be09ee6d80f38f15d67aca32f33ab6f0d3106bf"
+residual = ["0-1C", "1E-2E", "30-35", "37", "3C-3D", "42-43", "48-4C", "4E-52", "57-64", "66-68", "6D-6F", "74-75", "7E", "83-84", "89", "8E-92", "94-9A", "9C-A1", "A6-A8", "AD-B1", "B6", "BB-CD", "D2-D3", "D8", "DD-EA", "EC-F0", "F5-FC", "101", "106-113", "115-118", "11D-124", "129", "12F-140", "145-148", "14B-14C", "151", "156-179", "17E-181", "186-187", "18C-192", "197-19D", "1A2-1BA", "1BF-1C2", "1C7-1C8", "1CD-1D3", "1D8-1DE", "1E3-1EA", "1EC-1FD", "1FF-205", "207-228", "22D-23B", "240-24A", "24C-257", "25B-25C", "263-267", "269-26D", "270", "275-279", "27D-281", "283-287", "289-28D", "28F-293", "295-299", "29E", "2A2-2A4", "2A9", "2AE", "2B3", "2B8", "2BD-2BE", "2C3-2C4", "2C9-2CA", "2CF", "2D4-2D8", "2DE-2EE", "2F0-2F4", "2F7-2FB", "300-302", "307-30A", "30C-30E", "310", "312", "317-318", "31D", "322-326", "329-333", "338-339", "342", "347-348", "34D", "352-357", "35A-365", "36A-36F", "374-377", "37C-37D", "382", "387-38C", "391-3A0", "3A6-3A8", "3AD-3B0", "3B5-3B8", "3BD-3C0", "3C5-3C8", "3CD-3D0", "3D5-3D8", "3DD-3DE", "3E3-3E4", "3E9-3EF", "3F4-3FF", "403-404", "408-410", "412-419", "41B-430", "435", "43A-447", "449-44D", "452-453", "458", "45E-47A"]
+
+[frontier.draw-stage-overlay-backlog]
+function = "DrawStageOverlay"
+unit = "draw-stage-overlay-backlog"
+candidate_size = 914
+target_sha256 = "0faf8ca9cf7a569e3b6952b8187b1b599002d0c28643b465392659a8f9c29865"
+residual = ["D-10", "13-2E", "33-34", "39-3A", "3F-43", "45-49", "4E-5F", "64-66", "6B-6C", "75", "7A-7B", "80", "85-89", "8D-93", "95-98", "9D", "9F-A2", "A7-AA", "AF-B0", "B5", "BA-BF", "C4-D2", "D7-D8", "DD", "E2-F2", "F4", "F9-FA", "FF", "104-110", "112-117", "11C-11F", "125", "12A-12B", "130", "135-139", "13C-147", "14C-14F", "154-155", "15A-15B", "160", "165-178", "17D-184", "189", "18E-1A0", "1A5-1AC", "1B1", "1B6-1C2", "1C5-1C8", "1CD-1D0", "1D2-1D4", "1D9-1DC", "1E1-1F2", "1F4-1FD", "1FF-211", "216-217", "21C", "221-238", "23D-240", "245-246", "24B", "250-255", "25A-261", "263-26A", "26F-272", "277-27A", "27F-282", "287-288", "28D-28E", "293-299", "29B-29E", "2A3-2A7", "2A9-2B6", "2B8-2D4", "2D9-2DE", "2E0-2E4", "2E9-2F0", "2F2-2F5", "2F7-2FC", "2FE-308", "30A-315", "317-31D", "322", "327-338", "33D-33E", "343", "348-34E", "350-391"]
+
+[frontier.update-stage-objects-backlog]
+function = "UpdateStageObjects"
+unit = "update-stage-objects-backlog"
+candidate_size = 148
+target_sha256 = "e7ce53f6084b22f1f5079372b1a39ab9d721f66ebf56a309a18eb78d86ace207"
+residual = ["4-7", "9-30", "33-39", "3B-3F", "5E", "60-7D", "7F-98"]
+
+[frontier.check-startup-path-backlog]
+function = "CheckStartupPath"
+unit = "check-startup-path-backlog"
+candidate_size = 353
+target_sha256 = "e92a6501aacf21196a6ba43a029ff7d03bb49d357109a83060ade7df567ab63c"
+residual = ["0-9", "B-C", "11-1F", "23", "25-2A", "2C-2E", "33-37", "3B-46", "4B-56", "5B-61", "66-75", "7A-84", "89-8E", "91-95", "97-99", "9E-9F", "A4-B8", "BD-C1", "C7", "CC-CD", "D2-100", "103-11E", "120-12A", "12F-131", "136-13A", "13F-140", "145-160"]
+
+[frontier.initialize-main-window-backlog]
+function = "InitializeMainWindow"
+unit = "initialize-main-window-backlog"
+candidate_size = 585
+target_sha256 = "768fb2e1b3afc7abddb64e9b5c652be4244489f01189a137d985514e9b10dfff"
+residual = ["0-11", "15", "19", "1D", "21", "25", "29", "2D", "31-3B", "40-4B", "50-54", "56-63", "6E", "72-73", "78-7B", "80-81", "86-88", "8D", "92-A9", "AE-B0", "B5-B8", "BD-C9", "CC-CE", "D3-D4", "D9-DA", "DC-DE", "E3-E4", "E9-EA", "EF-F0", "F5-F6", "FB-FC", "101-102", "107-108", "10D-10E", "113-114", "119-11A", "11F-120", "125-12F", "131-134", "136-139", "13C-13E", "143", "148-14A", "14F-150", "153-155", "15A-16B", "16D-16E", "170-177", "179-188", "18A-191", "193-19D", "19F-1A6", "1A8-1B1", "1B6-1BF", "1C4-1CD", "1D2", "1D7-1DA", "1DF-1E1", "1E6-1E7", "1EC-1ED", "1F2", "1F7", "1FC-207", "209-20C", "20E-20F", "214-217", "219-225", "22A-22B", "230-233", "235-248"]
+
+[frontier.read-animation-float-backlog]
+function = "ReadAnimationFloat"
+unit = "read-animation-float-backlog"
+candidate_size = 540
+target_sha256 = "04a0fe2dc04f30e4d655445c6aaf2fb73ae5273dc52ce19c2202838d3d3a954f"
+residual = ["F9", "FE-100", "105-106", "10B-10E"]
+
+[frontier.animation-renderer-constructor-backlog]
+function = "AnimationRendererConstructor"
+unit = "animation-renderer-constructor-backlog"
+candidate_size = 2601
+target_sha256 = "82f68cbb177ac91ec2e0cb7fbb5d3ab6c7b2926b1e96f527469c59b7b0a4728d"
+residual = ["139", "13F", "143-145", "149-157", "159-15F", "161-16A", "194", "19A", "1A2", "1A5", "1E2", "1E8", "1F0", "1F3", "22D", "233", "23B", "23E", "278", "27E", "286", "289", "2C3", "2C9", "2D1", "2D4", "30E", "314", "31C", "31F", "359", "35F", "367", "36A", "3A4", "3AA", "3B2", "3B5", "3EF", "3F5", "3FD", "400", "43A", "440", "448", "44B", "485", "48B", "493", "496", "4D0", "4D6", "4DE", "4E1", "51B", "521", "529", "52C", "566", "56C", "574", "577", "5B1", "5B7", "5BF", "5C2", "5FC", "602", "60A", "60D", "647", "64D", "655", "658", "692", "698", "6A0", "6A3", "6DD", "6E3", "6EB", "6EE", "728", "72E", "736", "739", "772", "778", "780", "783", "7BD", "7C3", "7CB", "7CE", "808", "80E", "816", "819", "853", "859", "861", "864", "89E", "8A4", "8AC", "8AF", "8E9", "8EF", "8F7", "8FA", "934", "93A", "942", "945", "97F", "985", "98D", "990", "9CA", "9D0", "9D8", "9DB"]
+
+[frontier.construct-replay-leaderboard-runtime-backlog]
+function = "ConstructReplayLeaderboardRuntime"
+unit = "construct-replay-leaderboard-runtime-backlog"
+candidate_size = 151
+target_sha256 = "0e0036ae05c776a039d9f1d63daa5615153dd8dc8b459b4e92a36d87a0dffff2"
+residual = ["1A", "1F-22", "24-27", "2C-34", "39-40", "42-5E", "60-62", "67-96"]
+
+[frontier.secondary-actor-constructor-backlog]
+function = "SecondaryActorConstructor"
+unit = "secondary-actor-constructor-backlog"
+candidate_size = 706
+target_sha256 = "9e3ce00105a2b8c9038dfca4243157470d0ef863c808e43b4449462f26b2961c"
+residual = ["2-1B", "20", "25-2C", "31-3C", "3E", "4F-70", "72-78", "7A-85", "D3-DA", "E1-E3", "E7-EB", "ED-FA", "119-124", "127-134", "139-142", "147-148", "14D-14E", "153-154", "158-15A", "15E-160", "165-166", "16A-16D", "170-17F", "184-185", "18A-18B", "190-191", "195-197", "19B-19D", "1A2-1A3", "1A7-1A9", "1AD-1BC", "1C1-1C2", "1C7-1C8", "1CD-1CE", "1D2-1D5", "1D7-1D9", "1DE-1EB", "1ED-1F1", "1F3-208", "20D-21B", "21D-221", "223-227", "229-22D", "22F-233", "235-239", "23B-23F", "241-245", "247-24B", "24D-251", "253-257", "259-25D", "25F-263", "265-269", "26B-26F", "271-275", "277-27B", "27D-281", "283-288", "28A-28F", "291-295", "297-29B", "29D-2A1", "2A3-2A7", "2A9-2AD", "2AF-2B3", "2B5-2B9", "2BB-2C1"]
+
+[frontier.secondary-actor-destructor-backlog]
+function = "SecondaryActorDestructor"
+unit = "secondary-actor-destructor-backlog"
+candidate_size = 390
+target_sha256 = "6db26d3d7cdd262f42818d9b0b098021aeaeaf6819281281b3cd0688473fa164"
+residual = ["E-15", "1A-22", "25-2F", "34-3C", "41-44", "46-54", "59-5E", "63-6D", "70-BF", "C1-CF", "D1-DE", "E1-103", "108-111", "113-117", "11A-127", "129-149", "14E-155", "15A-16D", "172-185"]
+
+[frontier.dispatch-secondary-projectile-pattern-backlog]
+function = "DispatchSecondaryProjectilePattern"
+unit = "dispatch-secondary-projectile-pattern-backlog"
+candidate_size = 140
+target_sha256 = "756d889b5f86a2d5057eb04771b9edff523827640b9c79cbdc1213c823dbacc6"
+residual = ["23", "2C", "3B", "46", "4E", "53", "55", "5C", "60", "6B", "70", "73", "78-79", "7E-8D"]
+
+[frontier.update-secondary-projectile-pattern-timer-backlog]
+function = "UpdateSecondaryProjectilePatternTimer"
+unit = "update-secondary-projectile-pattern-timer-backlog"
+candidate_size = 166
+target_sha256 = "9935ada5c3cfa64fe5408056488465d6eefb404adceb64065fb7ddb2812bf9b9"
+residual = ["0-6", "9-11", "15-19", "1C-34", "39-44", "49-4D", "4F-54", "56-5F", "64-66", "69-6B", "70-74", "79-7F", "84", "86-8E", "93", "95-9B", "A0-B6"]
+
+[frontier.install-secondary-program-backlog]
+function = "InstallSecondaryProgram"
+unit = "install-secondary-program-backlog"
+candidate_size = 513
+target_sha256 = "e84eb7a17b70f83f23a4d4106d3ba8c498b8dd5b6f1f7ae679a81e9ce78a5288"
+residual = ["15", "19", "1F", "25", "36", "3B-44", "46-66", "6B-70", "72-81", "83-90", "93-9A", "9D-BE", "C0-DD", "E2-E3", "E8-FE", "100-102", "104-10D", "10F-11B", "11E-145", "147-185", "187-19F", "1BF", "1C7", "1CB", "1D0"]
+
+[frontier.stage-script-mesh-constructor-backlog]
+function = "StageScriptMeshConstructor"
+unit = "stage-script-mesh-constructor-backlog"
+candidate_size = 366
+target_sha256 = "513066723f3541088a7c70a144a43ef343f37afe70d1f880491a0653946fb6a3"
+residual = ["0-6", "B-2D", "31-37", "3C-40", "45-4E", "52-59", "5E-69", "6E-7E", "80-8F", "9E-AE", "B0", "B5", "BA-C5", "C7", "C9", "CB-D1", "D6-10A", "10F-11C", "11E", "123-127", "12C-131", "133-143", "148-167", "169-184"]
+
+[frontier.destroy-title-menu-storage-backlog]
+function = "DestroyTitleMenuStorage"
+unit = "destroy-title-menu-storage-backlog"
+candidate_size = 570
+target_sha256 = "e3a827e21287f18c1e82fc5588ead6ae6cf54ebb2a4976a21078a287c80b36dc"
+residual = ["E-12", "17-20", "24-26", "28-3C", "48", "51", "53-55", "5A-5F", "64-66", "6B-6E", "73-75", "7A-7B", "81-86", "8B-8C", "91-92", "98-9F", "A5-A9", "AE-B0", "B5-B8", "BD-BF", "C4-C5", "CA-CC", "E2", "E8", "EE", "F4", "F6-F8", "FD-100", "105-109", "10D-10F", "114-125", "12A-12D", "132-136", "139-142", "144-14E", "153-154", "15A", "15D-16F", "174-17F", "202-203", "205-210", "216-219", "21F", "224-239"]

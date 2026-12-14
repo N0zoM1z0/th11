@@ -24,7 +24,8 @@ def fields(unit: dict) -> list[dict]:
         raise ValueError('exhaustive linked linkage list required')
     result, occupied = [], set()
     for raw in rows:
-        if not isinstance(raw, dict) or set(raw) - {'offset', 'type', 'width', 'symbol', 'target', 'addend', 'local', 'eh_static'}:
+        if not isinstance(raw, dict) or set(raw) - {'offset', 'type', 'width', 'symbol', 'target', 'addend', 'local', 'eh_static',
+                                                    'private_data'}:
             raise ValueError('unsupported linked field selector')
         kind = raw['type']
         if kind not in WIDTHS or raw.get('width', WIDTHS[kind]) != WIDTHS[kind]:
@@ -37,8 +38,14 @@ def fields(unit: dict) -> list[dict]:
         local = raw.get('local', False)
         if type(local) is not bool:
             raise ValueError('local field marker must be boolean')
+        private_data = raw.get('private_data', False)
+        if type(private_data) is not bool:
+            raise ValueError('private_data marker must be boolean')
+        if private_data and (local or kind != 'DIR32' or 'symbol' in raw or raw.get('addend', 0) != 0
+                             or raw.get('eh_static', False)):
+            raise ValueError('private data field must be an unnamed DIR32 without addend')
         symbol = raw.get('symbol')
-        if not local and (not isinstance(symbol, str) or not symbol or symbol.startswith(ANCHOR_PREFIX)):
+        if not local and not private_data and (not isinstance(symbol, str) or not symbol or symbol.startswith(ANCHOR_PREFIX)):
             raise ValueError('linked field requires its real source symbol')
         eh_static = raw.get('eh_static', False)
         if type(eh_static) is not bool:
@@ -47,8 +54,9 @@ def fields(unit: dict) -> list[dict]:
                           or symbol != '__ehhandler$' + unit['symbol']):
             raise ValueError('EH static field must name the owning C++ function handler exactly')
         result.append(dict(offset=offset, width=width, type=kind, local=local,
-                           symbol='<local>' if local else symbol, target=int(raw['target']),
-                           addend=int(raw.get('addend', 0)), eh_static=eh_static))
+                           symbol='<local>' if local else '<private>' if private_data else symbol,
+                           target=int(raw['target']), addend=int(raw.get('addend', 0)),
+                           eh_static=eh_static, private_data=private_data))
     return sorted(result, key=lambda row: (row['offset'], row['type']))
 
 
@@ -96,6 +104,39 @@ def owner(image: PEImage, map_path: Path, pdb_path: Path, symbol: str, size: int
     return function
 
 
+def section_at(image: PEImage, address: int):
+    rva = address - image.image_base
+    found = [s for s in image.sections if s.rva <= rva < s.rva + max(s.virtual_size, s.raw_size)]
+    if len(found) != 1:
+        raise ValueError('address is not inside exactly one PE section')
+    return found[0]
+
+
+def private_data_contribution(image: PEImage, map_path: Path, pdb_path: Path, destination: int) -> dict:
+    """Authenticate anonymous primary-TU data such as a function-local static.
+
+    The destination must lie in one non-code PDB contribution of the primary
+    source object, and no MAP public or static symbol may name any byte of it.
+    A named global therefore always needs its real symbol binding instead.
+    """
+    section = section_at(image, destination)
+    if section.characteristics & (IMAGE_SCN_CNT_CODE | IMAGE_SCN_MEM_EXECUTE):
+        raise ValueError('private data destination is executable')
+    offset = destination - image.image_base - section.rva
+    expected = _object_path(image.path.parent / 'source.ltcg.obj')
+    covering = [c for c in pdb_section_contributions(pdb_path)['contributions']
+                if c['section_number'] == section.number and int(c['size']) > 0
+                and int(c['section_offset']) <= offset < int(c['section_offset']) + int(c['size'])]
+    if (len(covering) != 1 or _object_path(covering[0]['object']) != expected
+            or int(covering[0]['characteristics']) & IMAGE_SCN_CNT_CODE):
+        raise ValueError('private data is not one primary-object data contribution')
+    start = image.image_base + section.rva + int(covering[0]['section_offset'])
+    end = start + int(covering[0]['size'])
+    if any(start <= int(p['address']) < end for p in [*map_publics(map_path), *map_statics(map_path)]):
+        raise ValueError('private data contribution has a MAP symbol; bind it by name')
+    return covering[0]
+
+
 def aliases(path: Path) -> dict:
     result = {}
     if not path.exists():
@@ -130,6 +171,7 @@ def replay(unit: dict, image: PEImage, map_path: Path, pdb_path: Path, target: P
     # symbol, not a public. Qualify precisely by owner and CIL origin.
     statics = map_statics(map_path) if any(f['eh_static'] for f in expected) else []
     candidate = bytearray(image.read_address(address, size))
+    private_deltas = set()
     for field in expected:
         actual = observed[key(field)]
         destination = int(actual['candidate_target']) - field['addend']
@@ -137,6 +179,13 @@ def replay(unit: dict, image: PEImage, map_path: Path, pdb_path: Path, target: P
             if (not 0 <= destination - address < size
                     or destination - address != field['target'] - base):
                 raise ValueError('local linked destination changes owner or offset')
+        elif field['private_data']:
+            private_data_contribution(image, map_path, pdb_path, destination)
+            if section_at(target, field['target']).characteristics & (IMAGE_SCN_CNT_CODE | IMAGE_SCN_MEM_EXECUTE):
+                raise ValueError('private data target is executable')
+            private_deltas.add(field['target'] - destination)
+            if len(private_deltas) != 1:
+                raise ValueError('private data fields do not preserve one storage layout')
         elif field['eh_static']:
             matches = [p for p in statics if p['symbol'] == field['symbol']]
             if (len(matches) != 1 or int(matches[0]['address']) != destination

@@ -23,6 +23,12 @@ construction and destruction should be checked under a proper VC9 /GL caller
 context before claiming original code generation. In particular, the destructor
 has an SEH prologue and still needs full EH ownership validation.
 
+`DestroyStageAuxiliary` (4064F0) is exact as `destroy-stage-auxiliary`
+(2026-12-14) in the auxiliary storage constructor context: the global load,
+the destructor call and operator delete replay with zero byte differences.
+The other four definitions now have measured `-backlog` frontiers in
+`config/frontiers.toml`.
+
 ## Construction and callbacks
 
 The two timers at +14 and +28 have their initialization flag at +24 and +38.

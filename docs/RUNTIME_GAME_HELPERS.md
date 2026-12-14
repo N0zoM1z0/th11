@@ -17,9 +17,12 @@ an explicit buffer return restores all 65 bytes.
 
 The adjacent position conversion at0x4208B0 has complete natural source:
 a persistent vector with a no-op constructor, x+32+192, y+16 and unchanged z.
-It emits all 69 bytes and 15 instructions diagnostically. The object and
-initialization guard have no public MAP symbols in this context, leaving
-their address fields unresolved for strict acceptance. It remains a frontier.
+All 69 bytes and 15 instructions are exact (2026-12-14). The object and its
+initialization guard have no MAP symbol under `/GL`, so their six address
+fields use the `private_data` lane from [LINKED_ORACLE](LINKED_ORACLE.md):
+both live in primary-object `.bss` contributions (12 and 4 bytes) and keep one
+delta to the original `0x4C9AB0..0x4C9ABF`. The three `__real@` constants
+bind by name.
 
 Direct Ghidra reviewed the complete0x420810..0x420B7B span; independent PE
 scans reviewed each body's returns, adjacent bytes and references. No foreign

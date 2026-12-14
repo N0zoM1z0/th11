@@ -52,7 +52,7 @@ def validate_binding_targets(units: dict[str, dict]) -> None:
     seen: dict[str, tuple[int, str]] = {}
     for unit_name, unit in sorted(units.items()):
         for field in [*unit.get("relocations", []), *unit.get("linkages", [])]:
-            if field.get("local") or field.get("eh_static"):
+            if field.get("local") or field.get("eh_static") or field.get("private_data"):
                 continue
             symbol, target = field["symbol"], int(field["target"])
             owner = owner_address.get(symbol)

@@ -32,6 +32,21 @@ compiler observations and useful failed approaches.
   notes below saying EH acceptance was still unimplemented describe
   earlier tool revisions; see [LINKED_ORACLE](LINKED_ORACLE.md).
 
+## A masked frontier match still needs every field reviewed (2026-12-14)
+
+Masking link fields hides which symbol a field binds. `ResumePauseMenu`
+(42C880) matched all 72 masked bytes while it passed `""` instead of the
+native `"UnPause"` literal at 494268; only the field list showed it. The
+private-data lane closes a related gap. VC9 `/GL` gives function-local
+statics and their guards no public or static MAP symbol, so `0x4208B0`
+could not bind them before. PDB section contributions prove the storage
+belongs to the primary object, and one shared delta proves its layout.
+`ReadAnimationInteger` (44B2A0) was recorded as blocked by its trailing
+selector bytes. The bounded tail-selector decoder now covers them, and the
+owner is exact. Re-check old "Oracle cannot" notes against the current
+comparator. See [handoff](RE_HANDOFF.md#backlog-triage-2026-12-14) and
+[LINKED_ORACLE](LINKED_ORACLE.md).
+
 ## An explicitly reused VM ID restores the spell initializer's local frame (2026-12-12)
 
 With TH11's VC9 RTM `/O2 /Ob1 /EHsc /GL`, placement initialization can elide
