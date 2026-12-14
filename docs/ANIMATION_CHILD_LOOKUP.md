@@ -18,3 +18,15 @@ references. Original source provenance remains unknown.
 
 Evidence: .analysis/gpt-web-20261213p/child-{id,vm}-review.txt,
 the two strict reports and child-lookup-cold.log.
+
+### Retained parent-ID to child-VM query (2026-12-14)
+
+The independent 4568C0 entry is the pointer-result counterpart of
+FindSecondaryDialogueChild at 456870. It resolves and, on lookup failure,
+clears the parent ID, then traverses the same draw-node list and compares
+the signed script ID. It preserves the original continuation after a
+missing parent rather than inserting an unobserved guard. The independent
+dynamic lookup caller keeps the genuine renderer lookup contract live.
+The complete 58-byte linked owner matches, including its two address
+fields and compiler-generated loop alignment.
+Evidence: `.analysis/gpt-web-20261214g/child-strict.json`.

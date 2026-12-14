@@ -1498,3 +1498,4 @@ SetRetainedVmTranslation
 InitializeRetainedChainManager
 HasRetainedAnimationTextureTable
 AreRetainedAnimationDocumentsIdle
+FindRetainedAnimationChild
