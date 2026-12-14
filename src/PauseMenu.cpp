@@ -5,14 +5,16 @@
 #include "SecondaryPlayerController.hpp"
 #include "MeshEffects.hpp"
 #include "VmBindings.hpp"
+#include "SecondaryReplayState.hpp"
+#include "GameInf.hpp"
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
 
+extern const char g_MenuScoreNameKeys[];
+
 namespace
 {
-const char NameCharacters[] =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=.,!?@:;[]()_/{}|~^#$%&*   ";
 
 struct ReplaySaveMetadata
 {
@@ -88,7 +90,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         if (self->time.current < 10) break;
         self->state = 3;
         self->selection.count = 4;
-        if (g_SecondaryDialogueSession->mode) Exclude(&self->selection, 2);
+        if (g_Game->mode) Exclude(&self->selection, 2);
         self->selection.wrapEnabled = 1;
         Choose(0, &self->selection);
         SignalChoice(self, 7);
@@ -124,7 +126,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
                 break;
             case 1:
                 SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x4e));
-                self->state = 5 - (g_SecondaryDialogueSession->mode != 0);
+                self->state = 5 - (g_Game->mode != 0);
                 break;
             case 2:
                 SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x4f));
@@ -133,7 +135,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             case 3:
                 SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x50));
                 self->state = 5;
-                self->state = 5 - (g_SecondaryDialogueSession->mode != 0);
+                self->state = 5 - (g_Game->mode != 0);
                 break;
             }
             SetStageTimer(&self->time, 0);
@@ -172,7 +174,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         case 3:
             SignalSecondaryAnimation(&self->backdrop.value);
             SignalSecondaryAnimation(&self->root.value);
-            RuntimeMode() = 10 + (g_SecondaryDialogueSession->mode != 0);
+            RuntimeMode() = 10 + (g_Game->mode != 0);
             break;
         }
         break;
@@ -257,17 +259,17 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             Choose(0, &self->keyboard);
             self->keyboard.count = 91;
             self->keyboard.wrapEnabled = 1;
-            MenuReplayView *replay = reinterpret_cast<MenuReplayView *>(g_SecondaryControllerMode);
-            ReplaySaveMetadata **header = reinterpret_cast<ReplaySaveMetadata **>(&replay->header);
-            if (!self->saveMode || (g_StageResourceFlags & 0x10))
+            if (self->saveMode && !(g_StageResourceFlags & 0x10))
             {
-                _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(*header) + 0xc));
-                (*header)->stage = g_StageVariant;
+                ReplayStateView *replay = g_SecondaryReplayCurrent;
+                _time64(reinterpret_cast<__time64_t *>(static_cast<unsigned char *>(replay->header) + 0xc));
+                static_cast<ReplaySaveMetadata *>(replay->header)->stage = 8;
             }
             else
             {
-                _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(*header) + 0xc));
-                (*header)->stage = 8;
+                ReplayStateView *replay = g_SecondaryReplayCurrent;
+                _time64(reinterpret_cast<__time64_t *>(static_cast<unsigned char *>(replay->header) + 0xc));
+                static_cast<ReplaySaveMetadata *>(replay->header)->stage = g_StageVariant;
             }
             strcpy(self->name, reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0);
             self->namePosition = 0;
@@ -325,7 +327,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             int key = keyboard->current;
             if (key < 88 || key == 88)
             {
-                char value = key < 88 ? NameCharacters[key] : ' ';
+                char value = key < 88 ? g_MenuScoreNameKeys[key] : ' ';
                 if (self->namePosition < 8)
                 {
                     self->name[self->namePosition] = value;

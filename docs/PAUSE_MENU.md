@@ -179,3 +179,21 @@ the arithmetic instructions now agree. The earlier 3084-byte large-support
 link predates this source revision; no exactness is claimed. Targeted evidence:
 `.analysis/PauseMenu-quotient-compare.json` and
 `.analysis/pause-keyboard-focused.log`.
+
+### Replay save owner and shared state (2026-12-14)
+
+The native slot-confirm path loads the replay owner at 4A8EB8 in each
+timestamp branch (42CECD and 42CEED), not the player controller at 4A8EB4.
+Use ReplayStateView and g_SecondaryReplayCurrent, reloading the header
+after _time64. Express the equivalent stage condition in native order:
+a nonzero saveMode without stage flag 0x10 writes stage eight; otherwise
+it writes the live stage. The mode tests now use the existing GameInf
+global, and the name editor uses the shared g_MenuScoreNameKeys at
+4951E8 instead of a private duplicate.
+
+The corrected wide diagnostic compiles to 3320 bytes against native
+3212; its complete boundary and calling-convention/layout gaps remain
+open. Both exact consumers (apply-menu-joystick-bindings and
+clear-scene-projectiles) pass their individual cold replays.
+Evidence: `.analysis/gpt-web-20261214i/pause-corrected-diag.log`,
+`pause-joystick-cold.log`, and `pause-clearing-cold.log`.
