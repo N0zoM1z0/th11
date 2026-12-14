@@ -105,6 +105,7 @@ ColorRetainedAnimationVertices
 DeleteRetainedEmbeddedVm
 DeleteRetainedScreenEffect
 DeleteRetainedScreenEffectIfPresent
+DestroyRetainedSecondaryProgram
 DestroySecondaryHostMesh
 GetRetainedAnimationRotationX
 GetRetainedAnimationRotationZ

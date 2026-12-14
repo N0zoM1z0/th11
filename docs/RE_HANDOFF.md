@@ -201,3 +201,10 @@ published resource count only after success; the failure branch returns AL=0.
 The focused context includes the real Pbg session open and directory owners.
 Original nominal ownership is indeterminate. Evidence:
 `.analysis/gpt-web-20261214x/pbg-cold.log`.
+
+The non-deleting retained program destructor at `0x411040` now matches its
+complete 36-byte extent with two fields (base vtable and free). It uses the
+actual C++ SecondaryProgramView destructor, unlike the two already-proved
+deleting entries which also call operator delete. The separate screen-effect
+deleting entries at `0x4489C0` and `0x448A30` are likewise cold exact (19 bytes
+each, two call fields each). See `.analysis/gpt-web-20261214z/`.
