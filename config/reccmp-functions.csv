@@ -73,6 +73,9 @@ AnimationRendererUpdatePriority08,0x00455130,function
 AnimationRendererUpdatePriority26,0x00455120,function
 BulletPolarVector::SetPolar,0x0040B9D0,function
 ClearRetainedActorEffectCounts,0x004103C0,function
+ClearRetainedRendererSprite,0x0042B8C0,function
+ClearRetainedRendererTexture,0x0042B8B0,function
+ClearRetainedSpawnArguments,0x0040D080,function
 ClearSecondaryHostActorsByGroup,0x00412900,function
 ColorRetainedAnimationVertices,0x004519D0,function
 DeleteRetainedEmbeddedVm,0x00429800,function
@@ -136,6 +139,7 @@ BeginSecondaryStackFrame,0x0045DCE0,function
 BeginSecondaryStageTransition,0x00405130,function
 BindAnimationFileScript,0x0044ADA0,function
 RetainedEnemyIsActive,0x00406840,function
+RetainedInputStateView::PressedOrRepeated,0x0040DEE0,function
 RetainedStageTimerComparisonView::After,0x00407090,function
 RetainedStageTimerComparisonView::At,0x00407A20,function
 RetainedStageTimerComparisonView::AtOrAfter,0x00405AB0,function

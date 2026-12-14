@@ -103,6 +103,9 @@ BeginSecondaryStageTransition
 BindAnimationFileScript
 BulletPolarVector::SetPolar
 ClearRetainedActorEffectCounts
+ClearRetainedRendererSprite
+ClearRetainedRendererTexture
+ClearRetainedSpawnArguments
 ClearSecondaryHostActorsByGroup
 ColorRetainedAnimationVertices
 DeleteRetainedEmbeddedVm
@@ -130,6 +133,7 @@ ReleaseRetainedTextureStorage
 ReleaseRetainedWorldBuffer
 ResetSecondaryHostVector
 RetainedEnemyIsActive
+RetainedInputStateView::PressedOrRepeated
 RetainedStageTimerComparisonView::After
 RetainedStageTimerComparisonView::At
 RetainedStageTimerComparisonView::AtOrAfter

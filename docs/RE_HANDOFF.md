@@ -241,3 +241,9 @@ non-deleting embedded-VM destructor at `0x402150` are cold exact (18, 18,
 30 bytes, five total reviewed fields). These reuse the maintained C++
 destructors with the native null handling. Original nominal ownership is
 open. Evidence: `.analysis/gpt-web-20261214ab/stage-release-cold.log`.
+
+Four retained state helpers now cold-replay exactly: spawn packet clear
+40D080 (16 bytes), input pressed-or-repeated 40DEE0 (19 bytes), renderer
+texture/sprite cache clears 42B8B0/42B8C0 (16 bytes each). The const input
+member naturally retains the ECX receiver/EAX mask. Original nominal
+ownership remains open. Evidence: `.analysis/gpt-web-20261214af/resets-cold.log`.

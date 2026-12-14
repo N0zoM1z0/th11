@@ -31893,3 +31893,65 @@ size = 17
 linkages = [
   { offset = 9, type = "REL32", symbol = "_memset", target = 0x0046A720 },
 ]
+
+[units.clear-retained-spawn-arguments]
+artifact_kind = "linked-pe"
+source = "src/RetainedStateResets.cpp"
+inputs = []
+support_sources = ["probes/retained-state-resets-context.cpp"]
+output_dir = "build/match-linked/RetainedStateResets"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStateResetsProbe@16"
+functions = ["ClearRetainedSpawnArguments"]
+symbol = "?ClearRetainedSpawnArguments@@YGPAUSecondaryHostSpawnArguments@@PAU1@@Z"
+target_address = 0x0040D080
+size = 16
+linkages = [
+  { offset = 6, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
+
+[units.retained-input-pressed-or-repeated]
+artifact_kind = "linked-pe"
+source = "src/RetainedStateResets.cpp"
+inputs = []
+support_sources = ["probes/retained-state-resets-context.cpp"]
+output_dir = "build/match-linked/RetainedStateResets"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStateResetsProbe@16"
+functions = ["RetainedInputStateView::PressedOrRepeated"]
+symbol = "?PressedOrRepeated@RetainedInputStateView@@QBEHI@Z"
+target_address = 0x0040DEE0
+size = 19
+linkages = []
+
+[units.clear-retained-renderer-texture]
+artifact_kind = "linked-pe"
+source = "src/RetainedStateResets.cpp"
+inputs = []
+support_sources = ["probes/retained-state-resets-context.cpp"]
+output_dir = "build/match-linked/RetainedStateResets"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStateResetsProbe@16"
+functions = ["ClearRetainedRendererTexture"]
+symbol = "?ClearRetainedRendererTexture@@YAXXZ"
+target_address = 0x0042B8B0
+size = 16
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.clear-retained-renderer-sprite]
+artifact_kind = "linked-pe"
+source = "src/RetainedStateResets.cpp"
+inputs = []
+support_sources = ["probes/retained-state-resets-context.cpp"]
+output_dir = "build/match-linked/RetainedStateResets"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStateResetsProbe@16"
+functions = ["ClearRetainedRendererSprite"]
+symbol = "?ClearRetainedRendererSprite@@YAXXZ"
+target_address = 0x0042B8C0
+size = 16
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
