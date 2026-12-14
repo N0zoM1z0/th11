@@ -10825,7 +10825,6 @@ linkages = [
 
 # Real stage script, tween, VM and mesh callees in the UpdateStage boss graph.
 [units.update-stage-real-script-mesh-callees]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageUpdate.cpp"
 inputs = ["src/StageUpdate.hpp", "src/StageResource.hpp", "src/AnimationVm.hpp", "src/Camera.hpp", "src/Random.hpp", "src/MainRuntime.hpp", "src/AngleMath.hpp", "src/StageMesh.hpp", "src/StageScript.hpp", "src/StageTween.hpp", "src/RuntimeSurfaces.hpp", "src/VmBindings.hpp", "src/AnimationVmFactory.hpp", "src/AnimationVmId.hpp"]

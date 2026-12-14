@@ -180,11 +180,11 @@ int __fastcall UpdateStage(StageResourceView *self)
                         // The unnormalized Z difference carries across vertices and rows.
                         cameraOffset.z = position->z - cameraOffset.z;
                         displacement = cameraOffset;
-                        float distance = cameraOffset.x * cameraOffset.x + cameraOffset.y * cameraOffset.y;
-                        float remaining = static_cast<float>(radiusSquared - distance);
-                        if (remaining >= 0.0f)
+                        float factor = cameraOffset.x * cameraOffset.x + cameraOffset.y * cameraOffset.y;
+                        factor = static_cast<float>(radiusSquared - factor);
+                        if (factor >= 0.0f)
                         {
-                            float factor = static_cast<float>(remaining / radiusSquared);
+                            factor = static_cast<float>(factor / radiusSquared);
                             vertex->color = 0xffffffff;
                             reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0x60;
                             reinterpret_cast<unsigned char *>(&vertex->color)[2] = static_cast<unsigned char>(static_cast<int>(255.0 - (255 - reinterpret_cast<unsigned char *>(&vertex->color)[2]) * factor));

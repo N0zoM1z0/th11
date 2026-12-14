@@ -63,11 +63,12 @@ linkage spelling refreshed. Wider frame/session and 215-support-source
 consumers remain to be revalidated. See [renderer lifecycle](ANIMATION_RENDERER_LIFECYCLE.md)
 and `.analysis/gpt-web-20261214s/`.
 
-`UpdateStage` now retains its complete 1,677-byte extent and replays all 53
-fields in the real script/mesh link, leaving only four wave-row stack-home
-bytes. The row-head binding reloads and both vertex displacement additions
-are restored. Larger interpreter contexts
-and two 215-support-source consumers remain pending. See [stage update](STAGE_UPDATE.md).
+`UpdateStage` at `0x402AA0` now passes the strict cold Oracle across all
+1,677 bytes and 53 fields in the real script/mesh/RNG context. A single
+float-rounded radial factor lifetime restores the final four wave-row stack
+home bytes. The larger interpreter contexts and two 215-support-source
+consumers remain pending; the object walker is separately nonexact. See
+[stage update](STAGE_UPDATE.md).
 
 All three runtime surface compositors at `0x4293D0`, `0x429420` and
 `0x429470` now pass exact cold comparison (205 total bytes, 25 fields).

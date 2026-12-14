@@ -6,10 +6,26 @@ text section and checked the full owners, branches, callers and neighbors.
 
 | Function | Reviewed target owner | Current primary contribution | State |
 | --- | ---: | ---: | --- |
-| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 4 byte differences after strict field replay |
+| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Exact; all 53 linked fields replay |
 | `UpdateStageObjects` (`0x004040F0`) | 153 bytes through `0x00404188` | 148 bytes in the update link | Nonexact; missing stack alignment and a different loop entry |
 
-## Current linked frontier
+## Exact stage update (2026-12-14)
+
+The final four differences were the wave row counter's stack home. The
+native radial calculation retains the squared distance, remaining squared
+radius and normalized factor in one rounded float lifetime. Reusing the
+ordinary `factor` variable for those three successive values restores the
+compiler's original nonoverlapping local allocation, without explicit
+stack-layout controls. The complete real script/mesh/RNG contribution at
+`0x402AA0` now cold-replays all 1,677 bytes and all 53 fields exactly.
+The canonical unit is `update-stage-real-script-mesh-callees`. The mesh-only
+link retains one masked byte difference because it lacks the real RNG call
+context. Wider interpreter links and the two 215-support-source exact
+consumers have not been rebuilt in this checkpoint. `UpdateStageObjects`
+is independently nonexact. Evidence: `.analysis/gpt-web-20261214u/stage-factor-strict.json`,
+`stage-factor-final.log`, and `stage-final-cold.log`.
+
+## Historical linked frontier
 
 The vertex displacement helper now preserves the native X/Y coordinate
 reads before addition, independently of the x87 scheduling change caused by
@@ -246,14 +262,14 @@ influence its caller. See `.analysis/update-stage-object-rotation-20261206.log`.
 ## Rebuild and next comparison
 
 The old exact rows for the walker and callback were retired when the source
-changed to ordinary C++. The current narrow frontier is the starting point:
+changed to ordinary C++. The canonical update proof is reproduced with:
 
 ```bash
 ./scripts/repo-python scripts/build-match-unit.py --unit update-stage-real-script-mesh-callees
 ./scripts/repo-python scripts/compare-linked-function.py --unit update-stage-real-script-mesh-callees
 ```
 
-Work on the wave mesh reload, row slot and row latches without disturbing the
-matching radial vertex body. `ResetStageMesh` is a separate non-exact owner;
+The wave mesh reload, row slot and latches are resolved in the canonical update.
+`ResetStageMesh` is a separate non-exact owner;
 its publisher and `RandomNext32` have exact units. See [mesh notes](STAGE_MESH.md),
 [stage script](STAGE_SCRIPT.md) and [interpreter notes](ANIMATION_EXECUTION.md).
