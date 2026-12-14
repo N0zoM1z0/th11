@@ -240,3 +240,13 @@ sound-loading context pass cold replay, including the newly exact
 822-byte WAV loader and the previously exact device release.
 Evidence: `.analysis/gpt-web-20261213m/device-strict.json` and
 `device-affected-cold.log` in the same directory.
+
+### Retained sound-manager reset (2026-12-14)
+
+The independent 44AB10 entry clears the complete 0x52F4-byte sound
+owner, initializes the 128 buffer-value entries at +408 to -1, and
+returns the same owner address. It uses the established runtime sound
+layout and the ordinary initialization loop. The complete 43-byte
+VC9 contribution matches, including the memset call and all three
+global address references. Original nominal ownership remains open.
+Evidence: `.analysis/gpt-web-20261214i/sound-reset-strict.json`.

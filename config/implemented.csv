@@ -1503,3 +1503,4 @@ ClearRetainedReplayLeaderboardBuffers
 ScaleRetainedAnimationIntVector
 StartRetainedMusicFade
 StartRetainedPreparedMusicFade
+ResetRetainedSoundManager
