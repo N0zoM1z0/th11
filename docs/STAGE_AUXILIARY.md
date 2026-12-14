@@ -658,3 +658,16 @@ The seven affected exact units pass in six cold contexts. Evidence:
 `.analysis/gpt-web-20261214-next3/mode3-selected-strict.json`,
 `mode3-affected-cold.log` (first four completed contexts),
 `mode3-affected-mode1-cold.log` and `mode3-affected-radius-cold.log`.
+
+### Exact mode 4 update (2026-12-14)
+
+`UpdateSecondarySpecialMode4` at 4071A0 now retains both signed frame
+bounds following the signed remainder test. Express the final lower bound
+as a direct read of the timer field rather than of the cached frame value;
+VC9 reuses the loaded frame but no longer collapses the two comparisons
+into an unsigned range test. This restores the native 107-byte extent and
+the positional sound argument preparation. All five reviewed fields and
+all bytes replay exactly. The mode 1 sibling and the other three directly
+affected exact owners pass cold replay. Evidence:
+`.analysis/gpt-web-20261214-next4/mode4-selected-strict.json`,
+`mode14-cold.log` and `mode4-affected-cold.log`.

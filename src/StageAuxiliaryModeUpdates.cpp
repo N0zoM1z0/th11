@@ -50,7 +50,7 @@ int __stdcall UpdateSecondarySpecialMode4(StageAuxiliaryView *self)
 
     const int frame = self->timer014.current;
     int cadence = 10;
-    if (frame % cadence == 0 && frame < 50 && frame > 1)
+    if (frame % cadence == 0 && frame < 50 && self->timer014.current > 1)
         QueueSecondaryActorSound(0x26, self->origin.x);
     UpdateStageAuxiliaryMode4Effect(self);
     self->radius = vm->scale.y;

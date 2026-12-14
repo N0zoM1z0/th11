@@ -1634,12 +1634,6 @@ candidate_size = 551
 target_sha256 = "76512d2d3b0daf8b52ccdc8f7926cb747dee23266a5281add4c291773bbedc58"
 residual = ["0-8", "A-B", "10-11", "16-3A", "3C-52", "54-98", "9A-A6", "AB-AE", "B0-B4", "B9-C4", "C9-E0", "E5-E7", "EC-ED", "F2-10F", "111-11F", "124-128", "12A-130", "132-13D", "142", "147-14A", "14C-155", "157-176", "17B-18E", "193-194", "199-1A5", "1AA-1AF", "1B4-1CC", "1D1", "1D7-1EA", "1EC-1ED", "1F2-1F4", "1F9-1FF", "204-20D", "212-225", "227-27B"]
 
-[frontier.update-secondary-special-mode4-backlog]
-function = "UpdateSecondarySpecialMode4"
-unit = "update-secondary-special-mode4-backlog"
-candidate_size = 105
-target_sha256 = "72fbf916f151752badfbc285184541af6ce1e994cee71bfe38633081a22a1c55"
-residual = ["3A", "3C-50", "55-56", "5B-6A"]
 [frontier.update-stage-auxiliary-backlog]
 function = "UpdateStageAuxiliary"
 unit = "update-stage-auxiliary-backlog"
