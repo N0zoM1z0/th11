@@ -170,3 +170,17 @@ for the actor. This explains why merely changing the type or spelling of the
 coordinate conversion does not recover the native EDX/EAX pair. The traced
 link emits the same two complete reader bodies as the cold link. Evidence:
 `global43-local-registers-observations.txt` and `global43-local-registers.log`.
+
+### Typed global-reader member accesses (2026-12-14)
+
+The integer -9961 arm reads the signed 16-bit script ID at VM+3A2.
+Use the existing AnimationVmView::scriptId member and preserve its
+signed conversion rather than indexing a short pointer at 0x1D1.
+Both readers now use the established SecondaryMasterView members for
+-9947 (+18, interpreted as signed) and -9946 (+70, actor count).
+The other two manager fields retain their unresolved meanings.
+The complete linked integer and float owners retain 1204 and 1272 bytes,
+respectively, identical to their previous linked bodies. The float owner
+passes strict replay; the integer owner's existing field-offset gap remains.
+Evidence: `.analysis/gpt-web-20261214e/global-float-typed-strict.json`,
+`global-int-typed-strict.json` and `global-readers-cold.log`.

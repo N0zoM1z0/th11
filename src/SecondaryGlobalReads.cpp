@@ -127,7 +127,7 @@ int SecondaryActorManagerView::ReadGlobalInt(int reference)
     case -9962:
         return static_cast<int>(FirstActor()->state.world.position.y);
     case -9961:
-        return static_cast<int>(reinterpret_cast<short *>(ClearMissingAnimationId(&state.animationIds[0]))[0x1d1]);
+        return static_cast<int>(static_cast<short>(ClearMissingAnimationId(&state.animationIds[0])->scriptId));
     case -9960:
         return static_cast<int>(g_SecondaryControllerGauge);
     case -9959:
@@ -147,9 +147,9 @@ int SecondaryActorManagerView::ReadGlobalInt(int reference)
     case -9948:
         return static_cast<int>(MasterInteger(0x14));
     case -9947:
-        return static_cast<int>(MasterInteger(0x18));
+        return static_cast<int>(g_SecondaryMaster->value018);
     case -9946:
-        return static_cast<int>(MasterInteger(0x70));
+        return g_SecondaryMaster->count;
     case -9945:
         return static_cast<int>(g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1);
     case -9944:
@@ -296,9 +296,9 @@ float SecondaryActorManagerView::ReadGlobalFloat(int reference)
     case -9948:
         return static_cast<float>(MasterInteger(0x14));
     case -9947:
-        return static_cast<float>(MasterInteger(0x18));
+        return static_cast<float>(static_cast<int>(g_SecondaryMaster->value018));
     case -9946:
-        return static_cast<float>(MasterInteger(0x70));
+        return static_cast<float>(g_SecondaryMaster->count);
     case -9945:
         return static_cast<float>(g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1);
     case -9944:
