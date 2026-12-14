@@ -1527,3 +1527,5 @@ CreateRetainedPausedUpdateElement,0x00457120,function
 CreateRetainedPausedDrawElement,0x00457140,function
 CreateRetainedActiveUpdateElement,0x00457160,function
 CreateRetainedActiveDrawElement,0x00457180,function
+ReleaseRetainedSecondaryProgram,0x00411010,function
+ReleaseRetainedSecondaryProgramCopy,0x004388D0,function

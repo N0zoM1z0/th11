@@ -1526,3 +1526,5 @@ CreateRetainedPausedUpdateElement
 CreateRetainedPausedDrawElement
 CreateRetainedActiveUpdateElement
 CreateRetainedActiveDrawElement
+ReleaseRetainedSecondaryProgram
+ReleaseRetainedSecondaryProgramCopy

@@ -168,3 +168,15 @@ after stores and keeps separate zero/positive/negative paths. Focused VC9
 (267/267 instructions)** with all22 native calls retained. It remains
 non-exact; the separately exact83-byte cleanup was cold-replayed after
 this local edit. See [SECONDARY_PROGRAM_BROWSER](SECONDARY_PROGRAM_BROWSER.md).
+
+### Retained program release entries (2026-12-14)
+
+The independent 411010 and 4388D0 entries invoke the existing
+SecondaryProgramView destructor, release the object storage and return
+its former address. The actual destructor support TU uses /Ob2,
+allowing its virtual-table restoration and conditional subroutine-table
+free to inline as in the original. Each independently rooted 47-byte
+contribution matches all three reviewed fields. Their identical physical
+operations do not establish distinct nominal source ownership.
+Evidence: `.analysis/gpt-web-20261214p/program-release-cold.log` and
+`release-retained-secondary-program*-strict.json`.
