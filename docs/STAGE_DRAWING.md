@@ -9,7 +9,7 @@ return with `RET4`; incoming ECX/EDX are not parameters.
 | Entry | Reviewed owner | Source contribution | State |
 | --- | ---: | ---: | --- |
 | DrawStage,0x00403130 | 1,128 bytes through0x00403597 | 1,128 bytes | Exact, 80 fields |
-| DrawStageOverlay,0x004035A0 | 854 bytes through0x004038F5 | 882 bytes | Non-exact, 574 masked residuals |
+| DrawStageOverlay,0x004035A0 | 854 bytes through0x004038F5 | 854 bytes | Non-exact, 25 strict residuals |
 
 Both owners are contiguous, include their internal alignment, have no embedded
 tables and have no external interior references. They are separated from the
@@ -141,3 +141,15 @@ symbol at +0x3D. The actual cdecl-decorated producer at the same native
 consumers (joystick display and scene clearing) remain pending. Evidence:
 `.analysis/gpt-web-20261214y/draw-consumers-cold.log`,
 `world-draw-strict.json` and `world-draw-cold.log`.
+
+### Overlay caller visibility (2026-12-14)
+
+The overlay needs the same stage caller's LTCG visibility rather than the
+normal-COFF caller used by the exact main draw. Its separate diagnostic
+context now emits all 854 bytes without the extra aligned frame and replays
+all 69 independently checked fields, leaving 25 bytes in the entry/exit
+register save sequence. Three newly differing offsets (0, 1, 352) are
+explicitly recorded. Neither the standalone TU nor changing the outer
+conditional or local zero spelling improved that prologue. The canonical
+DrawStage context is unchanged. Evidence: `.analysis/gpt-web-20261214z/`
+`overlay-gl-selected.log` and `overlay-strict.json`.

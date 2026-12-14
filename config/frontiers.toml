@@ -1712,9 +1712,9 @@ residual = ["0-11", "16-17", "1C-28", "2D-2E", "33-36", "3B-3E", "43-46", "4B-4E
 [frontier.draw-stage-overlay-backlog]
 function = "DrawStageOverlay"
 unit = "draw-stage-overlay-backlog"
-candidate_size = 882
+candidate_size = 854
 target_sha256 = "0faf8ca9cf7a569e3b6952b8187b1b599002d0c28643b465392659a8f9c29865"
-residual = ["2-2D", "32", "37-38", "3D-4A", "4F-5A", "5F-61", "66-67", "70", "75-76", "7B", "80-90", "92-93", "99-9A", "9F-A6", "AB", "B0", "B5-B8", "C0-CF", "D4", "D9", "DE-EE", "F3", "F8", "FD-10D", "112-117", "11C-11D", "122", "127", "12C-13C", "141-146", "14B-14C", "151", "156", "15B-16B", "170-174", "176", "17B", "180-18F", "194-198", "19A", "19F", "1A4-1B3", "1B8-1BC", "1BE", "1C3", "1C8-1D8", "1DC-1E3", "1E5-1ED", "1EF-1F5", "1FA", "1FF", "204-208", "20C-219", "21E-221", "226", "22B", "230-232", "237-23D", "23F-247", "24C", "24E-24F", "254-257", "25C-25F", "264-265", "26A", "26F-270", "275-27C", "27F-298", "29B-2AF", "2B5-2BF", "2C4-2D1", "2D3", "2D5-2D7", "2D9-2EA", "2EC-2F6", "2F8-2FA", "2FF", "304-308", "30A-314", "319", "31E", "323-333", "338-33C", "341", "346", "34B-34E", "353-354", "356-371"]
+residual = ["0-9", "B-17", "34C", "352"]
 [frontier.update-stage-objects-backlog]
 function = "UpdateStageObjects"
 unit = "update-stage-objects-backlog"
