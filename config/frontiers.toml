@@ -1633,13 +1633,6 @@ unit = "update-secondary-special-mode5-backlog"
 candidate_size = 636
 target_sha256 = "76512d2d3b0daf8b52ccdc8f7926cb747dee23266a5281add4c291773bbedc58"
 residual = ["25", "28", "2E", "3F", "41", "45", "47", "4C-4F", "55", "58", "5A", "5D", "5F", "133", "25E-25F"]
-[frontier.update-stage-auxiliary-backlog]
-function = "UpdateStageAuxiliary"
-unit = "update-stage-auxiliary-backlog"
-candidate_size = 156
-target_sha256 = "23a386c144712d786e3a5953aefb3fd6fd6c9dd61967114fd7109d6b8d45d8a3"
-residual = ["0-11", "16-17", "1C-28", "2D-2E", "33-36", "3B-3E", "43-46", "4B-4E", "53-56", "5B-62", "66-6D", "6F-73", "78-79", "7C-83", "9C-E7"]
-
 [frontier.draw-stage-overlay-backlog]
 function = "DrawStageOverlay"
 unit = "draw-stage-overlay-backlog"

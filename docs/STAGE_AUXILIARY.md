@@ -714,3 +714,20 @@ All seven directly affected exact owners pass in four cold contexts.
 Evidence: `.analysis/gpt-web-20261214-next5/lifecycle-real-cold.log`,
 `lifecycle-new-residuals.txt`, `lifecycle-local-cold.log`,
 `lifecycle-player-debug-cold.log` and `lifecycle-runtime-cleanup-cold.log`.
+
+### Exact six-mode auxiliary update dispatcher (2026-12-14)
+
+The complete `UpdateStageAuxiliary` at 406620 now matches all 232 bytes,
+including the six-entry compiler jump table. A zero-activity guard followed
+by a switch on the activity field reproduces both native comparisons. Each
+mode independently clears activity and returns on nonzero completion,
+rather than collecting a result and sharing a cleanup tail. The other paths
+advance the first timer. Link the maintained six mode bodies and their real
+callee context used by the mode-five frontier. This recovers the native
+private caller interfaces and every branch; the earlier standalone candidate
+was only 156 bytes with 162 masked residuals. All 16 fields, including the
+six local table cells and the table reference, pass strict replay. The
+seven affected exact consumers pass in their existing five cold contexts.
+Evidence: `.analysis/gpt-web-20261214-next6/update-final-strict.json`,
+`update-cold-first.log`, `update-affected-mode14-cold.log`, and
+`update-affected-radius-cold.log`.

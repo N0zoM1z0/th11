@@ -2,9 +2,7 @@
 #include "MeshEffects.hpp"
 #include "SecondaryActorRuntime.hpp"
 
-// Only the first of the six mode updaters has maintained source at present.
-// Each call has an independently observed native destination; the others
-// deliberately remain external until their own complete bodies are recovered.
+// Each of the six mode updaters has its own maintained C++ owner.
 int __stdcall UpdateSecondaryEffect(MeshEffectControllerView *self);
 int __stdcall UpdateSecondarySpecialMode1(StageAuxiliaryView *self);
 int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self);
@@ -19,39 +17,60 @@ int __stdcall UpdateStageAuxiliary(StageAuxiliaryView *self)
     if (!self->effectActive)
         return 1;
 
-    if (self->effectActive == 1)
+    switch (self->effectActive)
     {
-        int finished = 0;
+    case 1:
+    {
         const int mode = static_cast<int>(
             static_cast<unsigned int>(g_MeshEffectSelection0) * 3u +
             static_cast<unsigned int>(g_MeshEffectSelection1));
         switch (mode)
         {
         case 0:
-            finished = UpdateSecondaryEffect(reinterpret_cast<MeshEffectControllerView *>(self));
+            if (UpdateSecondaryEffect(reinterpret_cast<MeshEffectControllerView *>(self)))
+            {
+                self->effectActive = 0;
+                return 1;
+            }
             break;
         case 1:
-            finished = UpdateSecondarySpecialMode1(self);
+            if (UpdateSecondarySpecialMode1(self))
+            {
+                self->effectActive = 0;
+                return 1;
+            }
             break;
         case 2:
-            finished = UpdateSecondarySpecialMode2(self);
+            if (UpdateSecondarySpecialMode2(self))
+            {
+                self->effectActive = 0;
+                return 1;
+            }
             break;
         case 3:
-            finished = UpdateSecondarySpecialMode3(self);
+            if (UpdateSecondarySpecialMode3(self))
+            {
+                self->effectActive = 0;
+                return 1;
+            }
             break;
         case 4:
-            finished = UpdateSecondarySpecialMode4(self);
+            if (UpdateSecondarySpecialMode4(self))
+            {
+                self->effectActive = 0;
+                return 1;
+            }
             break;
         case 5:
-            finished = UpdateSecondarySpecialMode5(self);
+            if (UpdateSecondarySpecialMode5(self))
+            {
+                self->effectActive = 0;
+                return 1;
+            }
             break;
         }
-
-        if (finished)
-        {
-            self->effectActive = 0;
-            return 1;
-        }
+        break;
+    }
     }
     AdvanceStageTimer(&self->timer014);
     return 1;
