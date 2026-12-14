@@ -1075,9 +1075,9 @@ residual = ["15-17", "1A-52", "57-64", "6A", "6C-85", "8A-A6", "AA-AE", "B0-B9",
 [frontier.draw-menu-page08-backlog]
 function = "DrawMenuPage08"
 unit = "draw-menu-page08-backlog"
-candidate_size = 402
+candidate_size = 424
 target_sha256 = "ffb0bc62c0cdc3b818ff5c04cd5415d7e5add9b5c63af0a9b56f6366ac070bcc"
-residual = ["0-23", "28-2A", "2F-56", "5B-60", "65-6A", "6F-74", "7F", "85-90", "95-96", "9B-A0", "A5-A8", "AA-AC", "B1-BF", "C1-C5", "C8-E0", "E2-102", "104-11A", "11C-120", "125-128", "12D-133", "138-145", "14A-150", "155-161", "166-1AA"]
+residual = ["0-1C", "21-22", "27-37", "39-4F", "54-58", "5D-60", "65-69", "70", "74-81", "8A", "8C-8E", "93-94", "99-9E", "A3-A7", "A9-B6", "B9-E4", "EC-ED", "F7-F9", "107-108", "10D", "113-114", "116-118", "11D-120", "122-130", "135-13B", "13F", "16A", "17E", "181", "185-18D", "190-196", "19A-19D", "19F-1AA"]
 
 [frontier.start-menu-transition-overlay-backlog]
 function = "StartMenuTransitionOverlay"

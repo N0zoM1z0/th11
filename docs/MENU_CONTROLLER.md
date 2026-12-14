@@ -492,3 +492,21 @@ improve the selected context. No existing exact unit includes this source.
 Evidence: `.analysis/gpt-web-20261214-next8/update-full-extent-cold.log`,
 `update-reviewed-fields.txt`, `update-full-candidate-fields.txt`, and
 `update-new-residuals.txt`.
+
+### Practice-stage draw: per-row input and ASCII state (2026-12-14)
+
+`DrawMenuPage08` now captures the statistics root once for each row,
+checks the unlock record only for the selected color branch, recomputes
+its selection indices for text drawing, captures the stage label once,
+and refreshes the ASCII manager after printing. The state guard preserves
+unsigned range semantics. The real menu/ASCII context yields 424/427
+bytes, 250 masked differences (previously 402 bytes and 345 differences).
+Both text calls and the row-latch ASCII and floating constant fields now
+have their native offsets. The 21 native fields are reviewed; the compiler
+merges one repeated Y-position constant, leaving 20 candidate fields.
+The private EDI receiver, three-byte extent gap and other scheduling
+remain open. All six affected exact owners pass in four cold contexts;
+the page-0B and page-0F frontiers retain their previous baselines. Evidence:
+`.analysis/gpt-web-20261214-next9/practice-selected-cold.log`,
+`practice-native-fields.txt`, `practice-menu-affected-cold.log`,
+`practice-wide-joystick-cold.log`, and `practice-wide-clearing-cold.log`.
