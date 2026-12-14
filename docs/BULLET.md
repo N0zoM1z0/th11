@@ -1106,3 +1106,16 @@ operand-sensitive native instruction keys. All 71 address fields and
 the extent. Both affected exact consumers pass cold replay.
 Evidence: `.analysis/gpt-web-20261214g/bullet-accessor-masks-child-diag.log`
 and `bullet-affected-cold.log`.
+
+### Shared command array type (2026-12-14)
+
+Use the existing SecondaryHostPatterns for the complete 18-record command
+array and for the child emission's pattern assignment. This replaces the
+raw pointer and byte copy with the same typed aggregate used by the host
+record. The complete candidate retains 2788 bytes, 567/598 aligned keys,
+71 fields and 27 calls. Capturing command fields in separate locals reaches
+2796 bytes but adds two instructions and reduces alignment to 566 keys;
+the value-opcode and other pointer lifetime controls likewise regress.
+Both existing exact consumers pass the affected cold replay.
+Evidence: `.analysis/gpt-web-20261214h/bullet-selected-diag.log`,
+`bullet-child-locals-diag.log` and `bullet-affected-cold.log`.

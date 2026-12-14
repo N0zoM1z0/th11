@@ -27,8 +27,8 @@ __forceinline MotionPatternView &Pattern(BulletUpdateRecordView *self, int index
 { return *reinterpret_cast<MotionPatternView *>(&self->patterns[index]); }
 __forceinline StageVectorTween &Tween(BulletUpdateRecordView *self)
 { return *reinterpret_cast<StageVectorTween *>(self->unknown8bc + 4); }
-__forceinline SecondaryHostPattern *Commands(BulletUpdateRecordView *self)
-{ return reinterpret_cast<SecondaryHostPattern *>(self->unknown4d0); }
+__forceinline SecondaryHostPatterns &CommandArray(BulletUpdateRecordView *self)
+{ return *reinterpret_cast<SecondaryHostPatterns *>(self->unknown4d0); }
 __forceinline int &Index(BulletUpdateRecordView *self)
 { return *reinterpret_cast<int *>(self->unknown4bc + 12); }
 __forceinline int Sound(BulletUpdateRecordView *self)
@@ -74,8 +74,8 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
     while (Index(self) < 18)
     {
         const int index = Index(self);
-        const unsigned int &opcode = reinterpret_cast<const unsigned int &>(Commands(self)[index].value4);
-        SecondaryHostPattern *command = &Commands(self)[index];
+        const unsigned int &opcode = reinterpret_cast<const unsigned int &>(CommandArray(self).values[index].value4);
+        SecondaryHostPattern *command = &CommandArray(self).values[index];
         if (!opcode || (!command->value5 && self->patternFlags)) return;
         if (opcode == 0x80000000u)
         {
@@ -171,7 +171,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             record.angle2 = command->real1;
             record.flags = command->value3;
             record.value208 = -1;
-            memcpy(&record.patterns, Commands(self), sizeof(record.patterns));
+            record.patterns = CommandArray(self);
             packed &= 0x80000000u;
             EmitSecondaryHostRecord(&record);
             IncrementIndex(self);
