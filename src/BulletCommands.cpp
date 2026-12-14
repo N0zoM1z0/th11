@@ -25,6 +25,8 @@ struct MotionPatternView
 };
 __forceinline MotionPatternView &Pattern(BulletUpdateRecordView *self, int index)
 { return *reinterpret_cast<MotionPatternView *>(&self->patterns[index]); }
+__forceinline StageVectorTween &Tween(BulletUpdateRecordView *self)
+{ return *reinterpret_cast<StageVectorTween *>(self->unknown8bc + 4); }
 __forceinline SecondaryHostPattern *Commands(BulletUpdateRecordView *self)
 { return reinterpret_cast<SecondaryHostPattern *>(self->unknown4d0); }
 __forceinline int &Index(BulletUpdateRecordView *self)
@@ -163,16 +165,17 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             record.count0 = static_cast<short>(command->value3);
             Index(self) = index + 1;
             record.type = reinterpret_cast<const unsigned char *>(&command->value2)[2];
-            SecondaryHostPattern *next = command + 1;
-            record.count1 = static_cast<short>(next->value2);
-            record.angle = next->real0;
-            record.angle2 = next->real1;
-            record.flags = next->value3;
+            ++command;
+            record.count1 = static_cast<short>(command->value2);
+            record.angle = command->real0;
+            record.angle2 = command->real1;
+            record.flags = command->value3;
             record.value208 = -1;
             memcpy(&record.patterns, Commands(self), sizeof(record.patterns));
+            packed &= 0x80000000u;
             EmitSecondaryHostRecord(&record);
             IncrementIndex(self);
-            if (!(packed & 0x80000000u)) continue;
+            if (!packed) continue;
             ClearSceneProjectile(reinterpret_cast<SceneClearProjectileView *>(self));
             break;
         }
@@ -184,7 +187,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             Index(self) = command->value2;
             continue;
         case 0x800000:
-            self->patternFlags |= opcode;
+            self->patternFlags |= 0x800000u;
             Pattern(self, 8).speed = command->real0;
             Pattern(self, 8).angle = command->real1;
             self->patterns[8].timer.SetFrame(-1);
@@ -209,14 +212,13 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             Pattern(self, 9).duration = command->value2;
             Pattern(self, 9).limit = command->value3 & 0xff;
             SetStageTimer(&self->patterns[9].timer, 0);
-            StageVectorTween *tween = reinterpret_cast<StageVectorTween *>(self->unknown8bc + 4);
-            tween->initial = self->position;
-            tween->target = Pattern(self, 9).vector;
-            memcpy(&tween->control1, &g_AnimationExecutionZero, sizeof(CameraVector));
-            memcpy(&tween->control2, &g_AnimationExecutionZero, sizeof(CameraVector));
-            tween->duration = command->value2;
-            tween->mode = command->value3 & 0xff;
-            ResetAnimationVectorTweenTime(tween);
+            Tween(self).initial = self->position;
+            Tween(self).target = Pattern(self, 9).vector;
+            memcpy(&Tween(self).control1, &g_AnimationExecutionZero, sizeof(CameraVector));
+            memcpy(&Tween(self).control2, &g_AnimationExecutionZero, sizeof(CameraVector));
+            Tween(self).duration = command->value2;
+            Tween(self).mode = command->value3 & 0xff;
+            ResetAnimationVectorTweenTime(&Tween(self));
             break;
         }
         case 0x4000000:
@@ -229,7 +231,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             reinterpret_cast<BulletPolarVector *>(&self->velocity)->SetPolar(self->angle, self->speed);
             break;
         case 0x8000000:
-            self->patternFlags |= opcode;
+            self->patternFlags |= 0x8000000u;
             reinterpret_cast<BulletPolarVector *>(&Pattern(self, 10).vector)->SetPolar(
                 command->real0, command->real1);
             Pattern(self, 10).vector.z = 0.0f;

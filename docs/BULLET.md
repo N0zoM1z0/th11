@@ -1087,3 +1087,22 @@ current source/tool/producer receipts and full comparisons were checked
 again, with 29/29 passing. Evidence: `.analysis/gpt-web-20261213y/`
 `bullet-abi-selected-diag.log`, `bullet-native-fields.log`,
 `bullet-abi-*-cold.log`, and `bullet-abi-receipt-check.log`.
+
+### Command record advance and direct tween initialization (2026-12-14)
+
+Use the embedded StageVectorTween through a typed accessor rather than
+holding a separate long-lived pointer for its initialization. The compiler
+then stores its vectors and parameters relative to the bullet record,
+as in the native 0x2000000 arm. The 0x800000 and 0x8000000 arms set their
+constant bits explicitly. In the two-record emission arm, advance the
+command pointer to the second record and retain the high-bit retirement
+mask across the real emission call.
+
+In the same pinned context, the complete interpreter improves from
+2736/2796 to 2788/2796 bytes and from 547/598 to 567/598 aligned
+operand-sensitive native instruction keys. All 71 address fields and
+27 calls remain, including the three jump tables. The candidate has
+599 instructions against 598 native; strict comparison still rejects
+the extent. Both affected exact consumers pass cold replay.
+Evidence: `.analysis/gpt-web-20261214g/bullet-accessor-masks-child-diag.log`
+and `bullet-affected-cold.log`.
