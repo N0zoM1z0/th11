@@ -585,3 +585,16 @@ VC9 interchanges the Z addition and Y copy. Previously 349/390 bytes
 with 331 masked residuals. The sole existing exact dispatch consumer
 passes cold replay. Evidence: `.analysis/gpt-web-20261214af/mode4-strict.json`
 and `mode4-affected-cold.log`.
+
+### Mode 1 and 4 updates in the real sound context (2026-12-14)
+
+The shared mode-update source now links the real auxiliary dispatcher,
+VM lookup, timer transition, clearing routines and independently supplied
+sound arguments. Mode 1 at 407AC0 matches all 109 bytes and seven linked
+fields. Mode 4 at 4071A0 retains its original IDIV when the ten-frame
+cadence is expressed as a local variable. Its 105/107-byte candidate has
+40 masked residuals (previously 127/107 bytes and 109 residuals); the compiler
+still merges the two frame bounds into a single unsigned range check.
+Both the new exact mode 1 owner and the existing dispatch consumer pass
+scoped cold replay in `.analysis/gpt-web-20261214af/mode14-affected-cold.log`.
+The remaining mode 4 update is not exact.

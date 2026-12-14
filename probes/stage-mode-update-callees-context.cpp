@@ -1,0 +1,10 @@
+#include "StageAuxiliary.hpp"
+#include "MeshEffects.hpp"
+#include "SecondaryActorRuntime.hpp"
+void __stdcall EndSecondarySpecialState(int value);
+extern "C" __declspec(dllexport) void __stdcall StageModeUpdateCalleesProbe(int value, int sound, float x)
+{
+    EndSecondarySpecialState(value);
+    QueueMeshEffectSound(sound);
+    QueueSecondaryActorSound(sound, x);
+}

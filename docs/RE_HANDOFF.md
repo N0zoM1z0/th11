@@ -129,6 +129,11 @@ Mode 4 clearing at 4073B0 has its full 390-byte extent, ten reviewed
 fields and four strict residual bytes in Z-add/Y-copy scheduling. The
 existing exact dispatch consumer passes. See [stage auxiliary](STAGE_AUXILIARY.md).
 
+Mode 1 update at 407AC0 is exact (109 bytes, seven fields). Mode 4
+update at 4071A0 is 105/107 bytes with 40 masked residuals; the native
+signed division is recovered. The exact dispatch consumer also passes.
+See [stage auxiliary](STAGE_AUXILIARY.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`
