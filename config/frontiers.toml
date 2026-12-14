@@ -1235,9 +1235,9 @@ residual = ["0-11", "16-1E", "23-29", "2E-30", "35-37", "3A-46"]
 [frontier.clear-secondary-actors-in-horizontal-band-backlog]
 function = "ClearSecondaryActorsInHorizontalBand"
 unit = "clear-secondary-actors-in-horizontal-band-backlog"
-candidate_size = 297
+candidate_size = 312
 target_sha256 = "8421f829dd32b5e0106f36db97bf83ddfb04cda8e8445006026d11e80c5f14b9"
-residual = ["C", "14-17", "19-1B", "21-2D", "30-53", "55-5F", "61-79", "7B-87", "89", "8B-8F", "91-9E", "A0-B4", "B6-DC", "E1-E6", "E8-EC", "F1-F2", "F7-FF", "104-10D", "112-137"]
+residual = ["21", "27", "40", "4C", "59", "61-72", "75-87", "89-AC", "AF-B0", "B2-C7", "C9-E4", "10A-110", "115-116"]
 
 [frontier.update-secondary-actor-position-backlog]
 function = "UpdateSecondaryActorPosition"

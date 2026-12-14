@@ -29394,6 +29394,8 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorHorizontalBand.cpp"
 inputs = []
+support_sources = ["src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorViewport.cpp"]
+normal_support_sources = ["probes/laser-clearing-context.cpp", "src/SecondaryActorViewport.cpp"]
 output_dir = "build/match-linked/SecondaryActorHorizontalBandBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "?ClearSecondaryActorsInHorizontalBand@@YGXPBUCameraVector@@MH@Z"
@@ -29401,7 +29403,15 @@ functions = ["ClearSecondaryActorsInHorizontalBand"]
 symbol = "?ClearSecondaryActorsInHorizontalBand@@YGXPBUCameraVector@@MH@Z"
 target_address = 0x00412B10
 size = 312
-linkages = []
+linkages = [
+  { offset = 0x1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 0x32, type = "DIR32", symbol = "__real@40000000", target = 0x004981A8 },
+  { offset = 0xe9, type = "REL32", symbol = "?IsOutside@SecondaryActorViewportPoint@@QBEHMM@Z", target = 0x00419920 },
+  { offset = 0xf9, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 0xff, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
+  { offset = 0x10e, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 0x11d, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryActorLifetime context; fields unreviewed.
 [units.update-secondary-actor-position-backlog]

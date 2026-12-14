@@ -276,3 +276,18 @@ conventions and stack slots prevent exact replay. The common exact auxiliary
 effect dispatcher passes its complete affected cold replay.
 Evidence: `.analysis/gpt-web-20261214f/auxiliary-*-radius-frontier-selected-diag.log`
 and `radius-affected-cold.log` in the same directory.
+
+### Horizontal-band clear: full manager-relative owner (2026-12-14)
+
+Use the full actor-manager receiver for the state flag and world-position
+access, rather than retaining a derived state-base reference. The native
+manager-relative offsets and loop entry/exit now survive LTCG. The focused
+context links the real player-drop body and the independently exact ordinary
+viewport member. The cold contribution is 312/312 bytes (previously 297),
+with 139 masked residuals rather than 256; 129 old differences are cleared
+and 12 new positions recorded. Both calls and six of seven linked fields
+have their original offsets. The angle constant is displaced by three bytes.
+The full owner remains nonexact: the ordered X comparisons, point register,
+and private drop argument allocation still differ. No existing exact unit
+includes this source. Evidence: `.analysis/gpt-web-20261214-next10/band-selected-cold.log`,
+`band-direct.log`, `band-new-residuals.txt` and `band-strict.log`.

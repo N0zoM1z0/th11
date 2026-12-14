@@ -13,15 +13,14 @@ void __stdcall ClearSecondaryActorsInHorizontalBand(
     {
         SecondaryActorManagerView *actor = node->actor;
         SecondaryActorNode *next = node->next;
-        SecondaryActorStateView &state = actor->state;
-        if (state.flags & 0x800)
+        if (actor->state.flags & 0x800)
         {
-            const CameraVector &point = state.world.position;
+            const CameraVector &point = actor->state.world.position;
             if (point.x > center->x - halfWidth &&
                 point.x < center->x + halfWidth &&
                 point.y < center->y)
             {
-                SecondaryCounterView &counter = state.counter;
+                SecondaryCounterView &counter = actor->state.counter;
                 if (counter.flags & 1)
                 {
                     counter.scaled = static_cast<int>(
