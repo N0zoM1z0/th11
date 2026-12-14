@@ -350,3 +350,15 @@ stack and manager layouts and actual reference readers. All 55-, 43-
 and 51-byte contributions, including both fields, pass scoped cold
 strict comparison. Evidence: `.analysis/gpt-web-origin11-20261213/
 manager-operands-cold.log` and `operand-adapter-refs.txt`.
+
+### Remaining manager argument adapters (2026-12-14)
+
+The independent retained entries at 0x40FDA0 and 0x40FDB0 select the
+current VM from manager +4, then tail-transfer to the float argument
+reader (0x45D550) or the float destination reader (0x45D740). The former
+preserves the supplied ECX index; the latter selects operand zero in ECX
+and passes the VM in EDX. A separate variable-input caller with the real
+VM readers retains both private ABIs without register constraints.
+Both complete cold primary-TU contributions (8 and 10 bytes) pass with
+one REL32 field each. Original nominal class and TU remain indeterminate.
+Evidence: `.analysis/gpt-web-20261214/{read-secondary-manager-real-argument,secondary-manager-float-destination}.json`.

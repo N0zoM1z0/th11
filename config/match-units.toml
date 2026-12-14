@@ -27629,3 +27629,31 @@ symbol = "?ReadSecondaryManagerRealValue@@YGMPAUSecondaryManager@@HM@Z"
 target_address = 0x0040FDF0
 size = 51
 linkages = [{ offset = 36, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x0045D670 }]
+
+[units.read-secondary-manager-real-argument]
+artifact_kind = "linked-pe"
+source = "src/SecondaryManagerArgumentAdapters.cpp"
+inputs = []
+support_sources = ["probes/secondary-manager-argument-adapters-context.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "probes/secondary-vm-readers-context.cpp"]
+output_dir = "build/match-linked/SecondaryManagerArgumentAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryManagerArgumentAdaptersProbe@16"
+functions = ["ReadSecondaryManagerRealArgument"]
+symbol = "?ReadSecondaryManagerRealArgument@@YGMPAUSecondaryManager@@H@Z"
+target_address = 0x0040FDA0
+size = 8
+linkages = [{ offset = 4, type = "REL32", symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z", target = 0x0045D550 }]
+
+[units.secondary-manager-float-destination]
+artifact_kind = "linked-pe"
+source = "src/SecondaryManagerArgumentAdapters.cpp"
+inputs = []
+support_sources = ["probes/secondary-manager-argument-adapters-context.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "probes/secondary-vm-readers-context.cpp"]
+output_dir = "build/match-linked/SecondaryManagerArgumentAdapters"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryManagerArgumentAdaptersProbe@16"
+functions = ["SecondaryManagerFloatDestination"]
+symbol = "?SecondaryManagerFloatDestination@@YGPAMPAUSecondaryManager@@@Z"
+target_address = 0x0040FDB0
+size = 10
+linkages = [{ offset = 6, type = "REL32", symbol = "?SecondaryFloatDestination@@YGPAMPAUSecondaryVm@@H@Z", target = 0x0045D740 }]

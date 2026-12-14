@@ -1476,3 +1476,5 @@ EnableReplayAuxiliaryChains,0x00420BC0,function
 SecondaryManagerIntegerDestination,0x0040FD60,function
 ReadSecondaryManagerIntegerValue,0x0040FDC0,function
 ReadSecondaryManagerRealValue,0x0040FDF0,function
+ReadSecondaryManagerRealArgument,0x0040FDA0,function
+SecondaryManagerFloatDestination,0x0040FDB0,function

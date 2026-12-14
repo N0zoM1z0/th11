@@ -1475,3 +1475,5 @@ EnableReplayAuxiliaryChains
 SecondaryManagerIntegerDestination
 ReadSecondaryManagerIntegerValue
 ReadSecondaryManagerRealValue
+ReadSecondaryManagerRealArgument
+SecondaryManagerFloatDestination
