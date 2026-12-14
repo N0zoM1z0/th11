@@ -643,3 +643,18 @@ owner passes cold replay. No exact credit yet. Evidence:
 `.analysis/gpt-web-20261214-next2/mode2-selected-strict.json` and
 `mode2-affected-cold.log`; the trial logs in the same directory retain the
 rejected loop and floating-point variants.
+
+### Mode 3: null lookup result and complete field replay (2026-12-14)
+
+The failed VM lookup clears its ID by converting the null result to the
+32-bit ID value. Keeping that data flow separate from the zero-valued column
+counter restores the original lookup and early-return register scheduling.
+The complete 356-byte cold contribution now has all 18 independently reviewed
+linked fields, including seven call fields. Strict replay leaves 19 bytes,
+down from 28 masked differences. The loop-entry saved-register schedule,
+row-stride temporary and final column-limit registers remain open.
+
+The seven affected exact units pass in six cold contexts. Evidence:
+`.analysis/gpt-web-20261214-next3/mode3-selected-strict.json`,
+`mode3-affected-cold.log` (first four completed contexts),
+`mode3-affected-mode1-cold.log` and `mode3-affected-radius-cold.log`.

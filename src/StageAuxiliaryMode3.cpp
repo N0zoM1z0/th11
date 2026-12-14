@@ -31,7 +31,7 @@ int __stdcall UpdateSecondarySpecialMode3(StageAuxiliaryView *self)
     int column = 0;
     if (!vm)
     {
-        *id = column;
+        *id = reinterpret_cast<unsigned int>(vm);
         return -1;
     }
 
