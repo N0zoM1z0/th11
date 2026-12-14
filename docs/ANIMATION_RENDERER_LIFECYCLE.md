@@ -309,3 +309,13 @@ latter uses the existing StageEmbeddedVm destructor followed by ordinary
 operator delete, preserving its two original call fields and returning the
 saved address. Original nominal ownership remains indeterminate. All three
 pass the focused cold proof in `.analysis/gpt-web-20261214y/vm-cold.log`.
+
+### Independently retained renderer state controls (2026-12-14)
+
+Seven cache setters at 405D40 and 42B850..42B8A0 now match their complete
+13-byte bodies. They use the existing `AnimationRenderer` cache fields;
+unknown cache meanings remain offset-derived rather than invented. The
+same focused cold context establishes the time-scale write (405FD0), spell
+phase read (408360), and spell flag-3 setter (4107A0). All ten reviewed
+DIR32 fields replay with zero differences. Original nominal ownership is
+indeterminate. Evidence: `.analysis/gpt-web-20261214-next/controls-final-cold.log`.

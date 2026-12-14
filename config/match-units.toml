@@ -32090,3 +32090,163 @@ size = 16
 linkages = [
   { offset = 1, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00458C30 },
 ]
+
+[units.set-retained-renderer-cache-c4]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["SetRetainedRendererCacheC4"]
+symbol = "?SetRetainedRendererCacheC4@@YAXXZ"
+target_address = 0x00405D40
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.invalidate-retained-renderer-geometry]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["InvalidateRetainedRendererGeometry"]
+symbol = "?InvalidateRetainedRendererGeometry@@YAXXZ"
+target_address = 0x0042B850
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.invalidate-retained-renderer-point-filter]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["InvalidateRetainedRendererPointFilter"]
+symbol = "?InvalidateRetainedRendererPointFilter@@YAXXZ"
+target_address = 0x0042B860
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.invalidate-retained-renderer-cache-c4]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["InvalidateRetainedRendererCacheC4"]
+symbol = "?InvalidateRetainedRendererCacheC4@@YAXXZ"
+target_address = 0x0042B870
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.invalidate-retained-renderer-cache-c3]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["InvalidateRetainedRendererCacheC3"]
+symbol = "?InvalidateRetainedRendererCacheC3@@YAXXZ"
+target_address = 0x0042B880
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.set-retained-renderer-blend-seven]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["SetRetainedRendererBlendSeven"]
+symbol = "?SetRetainedRendererBlendSeven@@YAXXZ"
+target_address = 0x0042B890
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.invalidate-retained-renderer-cache-c1]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["InvalidateRetainedRendererCacheC1"]
+symbol = "?InvalidateRetainedRendererCacheC1@@YAXXZ"
+target_address = 0x0042B8A0
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.set-retained-animation-time-scale]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["SetRetainedAnimationTimeScale"]
+symbol = "?SetRetainedAnimationTimeScale@@YGXM@Z"
+target_address = 0x00405FD0
+size = 13
+linkages = [
+  { offset = 6, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+]
+
+[units.read-retained-spell-phase]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["ReadRetainedSpellPhase"]
+symbol = "?ReadRetainedSpellPhase@@YAHXZ"
+target_address = 0x00408360
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+]
+
+[units.set-retained-spell-flag3]
+artifact_kind = "linked-pe"
+source = "src/RetainedRendererStateControls.cpp"
+inputs = []
+support_sources = ["probes/retained-renderer-state-controls-context.cpp"]
+output_dir = "build/match-linked/RetainedRendererStateControls"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRendererStateControlsProbe@8"
+functions = ["SetRetainedSpellFlag3"]
+symbol = "?SetRetainedSpellFlag3@@YAXXZ"
+target_address = 0x004107A0
+size = 13
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+]
