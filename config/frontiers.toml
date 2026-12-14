@@ -1639,10 +1639,9 @@ residual = ["B-E", "10-12", "17-18", "5C-63", "65", "C5", "D0", "DB", "12C", "13
 [frontier.update-stage-auxiliary-mode4-effect-backlog]
 function = "UpdateStageAuxiliaryMode4Effect"
 unit = "update-stage-auxiliary-mode4-effect-backlog"
-candidate_size = 349
+candidate_size = 390
 target_sha256 = "ea32c4c42f607f8331e0817c0344c941a92feb9558064ca32ddf7b09bbd5959b"
-residual = ["0-1", "6-C", "11-39", "3C-68", "6B-6D", "6F-85", "8A-9F", "A2", "A6", "A9", "AB-B9", "BB-DD", "DF", "E1-E9", "EE-EF", "F1", "F3-F7", "FC-FD", "FF-114", "119-11C", "121-138", "13D-13E", "143-147", "14C-185"]
-
+residual = ["F8", "FB-FC", "FF"]
 [frontier.update-secondary-special-mode5-backlog]
 function = "UpdateSecondarySpecialMode5"
 unit = "update-secondary-special-mode5-backlog"

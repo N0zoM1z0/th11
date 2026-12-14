@@ -571,3 +571,17 @@ clearing context. Each preserves its separate spell flag reload across
 the two calls. Both complete linked field sets are verified; no shared
 body or original TU identity is asserted. Evidence:
 `.analysis/gpt-web-20261214af/radius-effects-cold.log`.
+
+### Mode 4 child selection and rounded translation (2026-12-14)
+
+The real clearing context now retains the native script table cursor,
+zero-ID branch, two VM lists and second child-pointer read after matching
+the script ID. The local/position sum rounds before the translation sum,
+which is copied into the clearing center. These separate values recover
+the native 0x24 frame. The original signed 32-bit script table address
+comparison is retained. The full 390-byte owner at 4073B0 replays all ten
+fields and leaves four strict residual bytes at F8, FB, FC and FF, where
+VC9 interchanges the Z addition and Y copy. Previously 349/390 bytes
+with 331 masked residuals. The sole existing exact dispatch consumer
+passes cold replay. Evidence: `.analysis/gpt-web-20261214af/mode4-strict.json`
+and `mode4-affected-cold.log`.

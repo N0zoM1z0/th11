@@ -30339,14 +30339,26 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageAuxiliaryMode4Effect.cpp"
 inputs = []
+support_sources = ["src/StageAuxiliaryMode3Effect.cpp", "src/StageAuxiliaryUpdate.cpp", "src/StageAuxiliaryMode3.cpp", "src/StageMesh.cpp", "src/SecondaryActorAnimation.cpp", "src/VmBindings.cpp", "src/Random.cpp", "probes/stage-mesh-context.cpp", "probes/stage-auxiliary-mode3-real-context.cpp", "src/SecondaryClearing.cpp", "src/StageAuxiliaryAreaDispatch.cpp", "src/StageAuxiliaryHorizontalBand.cpp", "src/StageAuxiliaryMode1Effect.cpp", "src/StageAuxiliaryRadiusClearing.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "probes/stage-auxiliary-clearing-context.cpp", "src/StageAuxiliaryModeUpdates.cpp"]
 output_dir = "build/match-linked/StageAuxiliaryMode4EffectBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateStageAuxiliaryMode4Effect@@YGHPAUStageAuxiliaryView@@@Z"
+entry = "StageAuxiliaryMode3RealProbe@8"
 functions = ["UpdateStageAuxiliaryMode4Effect"]
 symbol = "?UpdateStageAuxiliaryMode4Effect@@YGHPAUStageAuxiliaryView@@@Z"
 target_address = 0x004073B0
 size = 390
-linkages = []
+linkages = [
+  { offset = 0x7, type = "DIR32", symbol = "?g_StageAuxiliaryMode4ScriptIds@@3PAHA", target = 0x004A3DFC },
+  { offset = 0x23, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 0x3f, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 0x106, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 0x11c, type = "DIR32", symbol = "__real@406c000000000000", target = 0x00497F70 },
+  { offset = 0x12a, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+  { offset = 0x146, type = "REL32", symbol = "?ClearSceneProjectilesInRadius@@YGHPBUCameraVector@@MHH@Z", target = 0x0040AF90 },
+  { offset = 0x14c, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 0x168, type = "REL32", symbol = "?ClearSecondaryObjectsInRadius@@YGHPBUCameraVector@@MHH@Z", target = 0x00424FE0 },
+  { offset = 0x171, type = "DIR32", symbol = "?g_StageAuxiliaryMode4ScriptIds@@3PAHA", target = 0x004A3DFC, addend = 20 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.update-secondary-special-mode5-backlog]

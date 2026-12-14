@@ -27,11 +27,14 @@ typedef char StageMode4TranslationOffset[
 // embedded drawNode, not at its unrelated +0x14 binding-view pointer.
 int __stdcall UpdateStageAuxiliaryMode4Effect(StageAuxiliaryView *self)
 {
-    for (int scriptIndex = 0; scriptIndex < 5; ++scriptIndex)
+    for (const int *script = g_StageAuxiliaryMode4ScriptIds;
+        reinterpret_cast<int>(script) < reinterpret_cast<int>(g_StageAuxiliaryMode4ScriptIds + 5); ++script)
     {
         const unsigned int id = self->animationId040;
-        AnimationVmView *root = id ?
-            reinterpret_cast<AnimationVmView *>(FindBoundVm(id)) : 0;
+        const int scriptId = *script;
+        AnimationVmView *root;
+        if (!id) root = 0;
+        else root = reinterpret_cast<AnimationVmView *>(FindBoundVm(id));
         if (!root)
             self->animationId040 = 0;
 
@@ -39,24 +42,25 @@ int __stdcall UpdateStageAuxiliaryMode4Effect(StageAuxiliaryView *self)
         // fallback or replace this with the unrelated bound-VM child list.
         for (AnimationVmNode *node = &root->drawNode; node; node = node->next)
         {
-            AnimationVmView *child = node->vm;
-            if (static_cast<short>(child->scriptId) !=
-                g_StageAuxiliaryMode4ScriptIds[scriptIndex])
+            if (static_cast<short>(node->vm->scriptId) != scriptId)
                 continue;
+            AnimationVmView *child = static_cast<volatile AnimationVmNode *>(node)->vm;
             if (child)
             {
                 const StageMode4VmPlacement &placement =
                     *reinterpret_cast<const StageMode4VmPlacement *>(child);
                 CameraVector part = {
-                    static_cast<float>(placement.local.x + placement.position.x),
-                    static_cast<float>(placement.local.y + placement.position.y),
-                    static_cast<float>(placement.local.z + placement.position.z)
+                    static_cast<float>(static_cast<const volatile float &>(placement.local.x) + placement.position.x),
+                    static_cast<float>(static_cast<const volatile float &>(placement.local.y) + placement.position.y),
+                    static_cast<float>(static_cast<const volatile float &>(placement.local.z) + placement.position.z)
                 };
-                CameraVector center = {
-                    static_cast<float>(part.x + placement.translation.x),
-                    static_cast<float>(part.y + placement.translation.y),
-                    static_cast<float>(part.z + placement.translation.z)
+                const volatile CameraVector &roundedPart = part;
+                CameraVector sum = {
+                    static_cast<float>(placement.translation.x + roundedPart.x),
+                    static_cast<float>(placement.translation.y + roundedPart.y),
+                    static_cast<float>(placement.translation.z + roundedPart.z)
                 };
+                CameraVector center = sum;
                 center.x = static_cast<float>(center.x - 224.0);
                 center.y = static_cast<float>(center.y - 16.0);
 

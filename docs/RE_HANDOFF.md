@@ -125,6 +125,10 @@ extent and 28 masked residuals, down from 296. Both random draws, live
 mesh reads and rounded displacement boundaries are restored. Its sole
 exact dispatch consumer passes cold replay. See [stage auxiliary](STAGE_AUXILIARY.md).
 
+Mode 4 clearing at 4073B0 has its full 390-byte extent, ten reviewed
+fields and four strict residual bytes in Z-add/Y-copy scheduling. The
+existing exact dispatch consumer passes. See [stage auxiliary](STAGE_AUXILIARY.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`
