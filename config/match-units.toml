@@ -35109,3 +35109,79 @@ linkages = [
   { offset = 2, type = "REL32", symbol = "??1StageAuxiliaryView@@QAE@XZ", target = 0x00406260 },
   { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
+
+[units.release-retained-front-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedFrontStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-front-storage-release-context.cpp", "src/FrontLifetime.cpp", "probes/front-lifetime-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/FrameRuntime.cpp", "src/StageLifecycle.cpp", "src/ThreadInfLifecycle.cpp", "src/AnimationDocumentDestructor.cpp", "src/AsciiLifecycle.cpp"]
+normal_support_sources = []
+support_profiles = { "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/FrontLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/RetainedFrontStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedFrontStorageReleaseProbe@4"
+functions = ["ReleaseRetainedFrontStorage"]
+symbol = "?ReleaseRetainedFrontStorage@@YGPAUFrontInf@@PAU1@@Z"
+target_address = 0x00428E90
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1FrontInf@@QAE@XZ", target = 0x00428C30 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.release-retained-runtimechain-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeChainStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-runtimechain-storage-release-context.cpp", "src/RuntimeChainOwner.cpp", "probes/runtime-chain-owner-context.cpp", "src/FrameRuntime.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "src/RuntimeChainDrain.cpp"]
+normal_support_sources = []
+support_profiles = { "src/RuntimeChainOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/RetainedRuntimeChainStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeChainStorageReleaseProbe@4"
+functions = ["ReleaseRetainedRuntimeChainStorage"]
+symbol = "?ReleaseRetainedRuntimeChainStorage@@YGPAURuntimeChainOwner@@PAU1@@Z"
+target_address = 0x00445DB0
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1RuntimeChainOwner@@QAE@XZ", target = 0x004451B0 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.release-retained-huddialogue-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedHudDialogueStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-huddialogue-storage-release-context.cpp", "src/SecondaryDebugHudDialogue.cpp", "src/SecondaryDebugHudPrecleanup.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/StageLifecycle.cpp", "src/ChainRemove.cpp", "src/SecondaryActorAnimation.cpp", "probes/secondary-debug-hud-lifecycle-context.cpp"]
+normal_support_sources = []
+support_profiles = { "src/SecondaryDebugHudDialogue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/RetainedHudDialogueStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedHudDialogueStorageReleaseProbe@4"
+functions = ["ReleaseRetainedHudDialogueStorage"]
+symbol = "?ReleaseRetainedHudDialogueStorage@@YGPAUSecondaryHudDialogueOwnedView@@PAU1@@Z"
+target_address = 0x0041AF10
+size = 21
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?DestroySecondaryHudDialogue@@YGXPAUSecondaryHudDialogueOwnedView@@@Z", target = 0x00419F80 },
+  { offset = 10, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.release-retained-debughud-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedDebugHudStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-debughud-storage-release-context.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/SecondaryDebugHudPrecleanup.cpp", "src/SecondaryDebugHudDialogue.cpp", "src/StageLifecycle.cpp", "src/ChainRemove.cpp", "src/SecondaryActorAnimation.cpp", "probes/secondary-debug-hud-destructor-generic-context.cpp"]
+normal_support_sources = ["src/SecondaryDebugHudPrecleanup.cpp"]
+support_profiles = { "src/SecondaryDebugHudLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/RetainedDebugHudStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedDebugHudStorageReleaseProbe@4"
+functions = ["ReleaseRetainedDebugHudStorage"]
+symbol = "?ReleaseRetainedDebugHudStorage@@YGPAUSecondaryDebugHudOwned@@PAU1@@Z"
+target_address = 0x0041B340
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1SecondaryDebugHudOwned@@QAE@XZ", target = 0x0041AFC0 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]

@@ -518,3 +518,15 @@ still nonexact auxiliary destructor. Evidence:
 `.analysis/gpt-web-20261214-next15/owners-cold.log` (five passes) and
 `owners-ending-final-cold.log` (both ending entries after correcting the
 manifest's text-entry call offsets).
+
+### Retained front, HUD and chain releases (2026-12-14)
+
+Four independent release entries at 41AF10, 41B340, 428E90 and 445DB0
+now cold-replay exactly. They invoke the maintained HUD dialogue cleanup,
+HUD destructor, front destructor and runtime-chain destructor respectively,
+free the saved allocation and return its original address. All 75 bytes
+and eight native call fields agree. The adjacent replay-record release
+at 435ED0 instead emits 19/18 bytes in both tested contexts because the
+destructor receiver becomes EAX instead of stack; its trials remain private.
+Evidence: `.analysis/gpt-web-20261214-next16/owners-cold.log` and
+`owners-title-real.log`.
