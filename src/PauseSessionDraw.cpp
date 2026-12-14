@@ -74,6 +74,7 @@ void __stdcall DrawPauseNameEntry(PauseContinueMenuView *self, CameraVector posi
     CameraVector keyPosition = {leftMargin + 64.0f, 320.0f, 0.0f};
     for (int key = 0; key < 91; ++key)
     {
+        ascii = static_cast<AsciiManagerObject * volatile &>(g_AsciiManager);
         ascii->color = RowColor(self->pause.keyboard.current == key);
         int glyph;
         if (key < 88) glyph = static_cast<signed char>(g_MenuScoreNameKeys[key]);
@@ -87,9 +88,8 @@ void __stdcall DrawPauseNameEntry(PauseContinueMenuView *self, CameraVector posi
         }
         else
             keyPosition.x = static_cast<float>(keyPosition.x + 18.0);
-        ascii = g_AsciiManager;
     }
-    ascii->color = 0xffffffffu;
+    static_cast<AsciiManagerObject * volatile &>(g_AsciiManager)->color = 0xffffffffu;
 }
 
 // 0x42C150: pause, continue, and game-over share the replay and ranking views.

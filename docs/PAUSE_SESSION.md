@@ -87,3 +87,21 @@ callee. No canonical context was changed.
 Review: `.analysis/pause-session-draw-code-20261204.txt` and
 `.analysis/pause-session-draw-entry-review-20261204.txt`. Complete comparisons:
 `.analysis/pause-session-draw-final-{parent,leaf}-20261204-full-replay-20261201.json`.
+
+### Pause drawing: real caller and per-key ASCII state (2026-12-14)
+
+Both draw frontiers now use the same focused real pause callback, formatter
+and VM lookup context. The name editor reads the active ASCII manager for
+each key and again for the final white-color reset. This restores the EDI
+session receiver and native stack frame; its candidate grows from 355 to
+358 of 360 bytes, reducing masked residuals from 268 to 144. All 19 native
+fields pair with the candidate's field identities. The 1193-byte parent
+now has a 1177-byte candidate (previously 1161), with 837 instead of 875
+masked residuals. Its 13 calls, 64 external field identities and six local
+fields are reviewed, and the 17-byte selector map matches exactly. The
+backdrop zero-register choice and ranking record arithmetic still prevent
+exact code generation. Neither source owner has an existing exact consumer.
+Evidence: `.analysis/gpt-web-20261214-next11/pause-selected-cold.log` and
+`draw-pause-*-reviewed-fields.txt` in the same directory. Strict extent
+checks reject both candidates; the explicit frontier residual sets include
+all new difference positions.
