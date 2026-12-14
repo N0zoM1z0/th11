@@ -461,3 +461,16 @@ vector. A value-first reset setter and real dynamic LTCG callers recover the
 native private register interfaces. All fourteen cold strict comparisons pass
 in one scoped context, including all owned bytes and fields. Evidence:
 `.analysis/gpt-web-20261214-next3/leaves-final-cold.log`.
+
+### Retained gameplay flag and power operations (2026-12-14)
+
+Eleven independent entries now have complete C++ owners in
+`RetainedGameplayFlagQueries.cpp`. The GameInf flag queries use the established
+bit fields, the actor/state predicates preserve their separate low-byte and
+high-bit tests, and the player shape accessor uses the established physical
+collision view. The two power subtraction entries remain distinct: 433D80
+clamps below zero and returns zero on both paths, while 433DA0 subtracts the
+configured unit without a clamp. The game clock reset clears its two adjacent
+counters. All eleven complete contributions and eight linked fields pass a
+single scoped cold replay. The original nominal owners remain indeterminate.
+Evidence: `.analysis/gpt-web-20261214-next4/leaves-final-cold.log`.

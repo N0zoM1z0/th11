@@ -32670,3 +32670,187 @@ target_address = 0x0041A050
 size = 13
 linkages = [
 ]
+
+[units.read-retained-game-flag2]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ReadRetainedGameFlag2"]
+symbol = "?ReadRetainedGameFlag2@@YAIXZ"
+target_address = 0x0040BA30
+size = 15
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+]
+
+[units.read-retained-game-draw-or-update-gate]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ReadRetainedGameDrawOrUpdateGate"]
+symbol = "?ReadRetainedGameDrawOrUpdateGate@@YAIXZ"
+target_address = 0x0040BA40
+size = 19
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+]
+
+[units.read-retained-game-freeze-time]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ReadRetainedGameFreezeTime"]
+symbol = "?ReadRetainedGameFreezeTime@@YAIXZ"
+target_address = 0x0040BA80
+size = 14
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+]
+
+[units.read-retained-player-collision-shape]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ReadRetainedPlayerCollisionShape"]
+symbol = "?ReadRetainedPlayerCollisionShape@@YAPAUSecondaryCollisionShapeView@@XZ"
+target_address = 0x004231D0
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+]
+
+[units.decrease-retained-power-unit]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["DecreaseRetainedPowerUnit"]
+symbol = "?DecreaseRetainedPowerUnit@@YAXXZ"
+target_address = 0x00433DA0
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryPatternPowerUnit@@3HA", target = 0x004A574C },
+  { offset = 7, type = "DIR32", symbol = "?g_SecondaryPatternPower@@3HA", target = 0x004A56E8 },
+]
+
+[units.decrease-retained-power-clamped]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["DecreaseRetainedPowerClamped"]
+symbol = "?DecreaseRetainedPowerClamped@@YGHH@Z"
+target_address = 0x00433D80
+size = 21
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_SecondaryPatternPower@@3HA", target = 0x004A56E8 },
+  { offset = 10, type = "DIR32", symbol = "?g_SecondaryPatternPower@@3HA", target = 0x004A56E8 },
+]
+
+[units.reset-retained-game-clock]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ResetRetainedGameClock"]
+symbol = "?ResetRetainedGameClock@@YGXPAURuntimeGameClockView@@@Z"
+target_address = 0x00420D40
+size = 9
+linkages = [
+]
+
+[units.read-retained-actor-flag5-clear]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ReadRetainedActorFlag5Clear"]
+symbol = "?ReadRetainedActorFlag5Clear@@YGIPBUSecondaryActorManagerView@@@Z"
+target_address = 0x0041A210
+size = 15
+linkages = [
+]
+
+[units.read-retained-actor-flag0-clear]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ReadRetainedActorFlag0Clear"]
+symbol = "?ReadRetainedActorFlag0Clear@@YGIPBUSecondaryActorManagerView@@@Z"
+target_address = 0x0041A220
+size = 12
+linkages = [
+]
+
+[units.read-retained-actor-state-mask]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ReadRetainedActorStateMask"]
+symbol = "?ReadRetainedActorStateMask@@YGHPBUSecondaryActorStateView@@@Z"
+target_address = 0x00433F50
+size = 26
+linkages = [
+]
+
+[units.read-retained-actor-manager-mask]
+artifact_kind = "linked-pe"
+source = "src/RetainedGameplayFlagQueries.cpp"
+inputs = []
+support_sources = ["probes/retained-gameplay-flag-queries-context.cpp", "probes/retained-gameplay-flag-public-context.cpp"]
+normal_support_sources = ["probes/retained-gameplay-flag-public-context.cpp"]
+output_dir = "build/match-linked/RetainedGameplayFlagQueries"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedGameplayFlagQueriesProbe@20"
+functions = ["ReadRetainedActorManagerMask"]
+symbol = "?ReadRetainedActorManagerMask@@YGHPBUSecondaryActorManagerView@@@Z"
+target_address = 0x00433F70
+size = 26
+linkages = [
+]

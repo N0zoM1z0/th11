@@ -109,6 +109,8 @@ ClearRetainedSpawnArguments
 ClearRetainedThreeWords
 ClearSecondaryHostActorsByGroup
 ColorRetainedAnimationVertices
+DecreaseRetainedPowerClamped
+DecreaseRetainedPowerUnit
 DeleteRetainedEmbeddedVm
 DeleteRetainedScreenEffect
 DeleteRetainedScreenEffectIfPresent
@@ -137,7 +139,14 @@ LockRetainedActorTracking
 PlayRetainedPreparedMusic
 ReadRetainedActorAnimationFile
 ReadRetainedActorCount
+ReadRetainedActorFlag0Clear
+ReadRetainedActorFlag5Clear
+ReadRetainedActorManagerMask
 ReadRetainedActorProgram
+ReadRetainedActorStateMask
+ReadRetainedGameDrawOrUpdateGate
+ReadRetainedGameFlag2
+ReadRetainedGameFreezeTime
 ReadRetainedHudAnimationFile
 ReadRetainedHudDialoguePresent
 ReadRetainedHudFlag4
@@ -145,6 +154,7 @@ ReadRetainedHudFlag5
 ReadRetainedHudOwnerMarker
 ReadRetainedInputPressedMask
 ReadRetainedInputReleasedMask
+ReadRetainedPlayerCollisionShape
 ReadRetainedPlayerDamageMode
 ReadRetainedPlayerSpecialFlag
 ReadRetainedPlayerSpecialFlagCopy
@@ -155,6 +165,7 @@ RecomposeSecondaryHostMotion
 RegisterRetainedPbgFile
 ReleaseRetainedTextureStorage
 ReleaseRetainedWorldBuffer
+ResetRetainedGameClock
 ResetSecondaryHostVector
 ResumeRetainedGameplayChains
 RetainedActorEffectIsActive
