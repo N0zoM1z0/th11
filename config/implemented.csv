@@ -1485,3 +1485,6 @@ ResetRetainedFogTweenTimer
 ReadRetainedFogTweenDuration
 SetRetainedStageTimer
 RestartRetainedScreenEffectTimer
+AdvanceRetainedAuxiliaryMotion
+UpdateRetainedAuxiliaryMotion
+InstallRetainedAuxiliaryMotion

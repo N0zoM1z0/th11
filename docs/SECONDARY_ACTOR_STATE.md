@@ -392,3 +392,22 @@ Copy/snapshot exact consumers pass after both drop and emitter changes;
 four other shared consumers remain pending. Evidence:
 .analysis/gpt-web-20261211-resume15/emitter-context.log,
 emitter-cold-disasm.txt, emitter-strict.txt and emitter-affected.log.
+
+### Retained auxiliary effect motion owner family (2026-12-14)
+
+The independent auxiliary-effect update at 40E4A0 reads the motion record
+at VM+400, calls 40E990, and copies the resulting position to VM+3E8.
+The sibling setup at 40E4E0 allocates a 0x34-byte record, copies all thirteen
+words from its input, stores the new allocation and initializes the VM
+position. The allocation and the advance/compose calls independently identify
+the same SecondaryMotionView layout used by the actor motion owners.
+The scoped natural C++ link reproduces the complete 44-byte update and
+64-byte setup, with one reviewed REL32 each. The real 96-byte 40E990
+advance-plus-compose owner is restored as source, not yet exact: the
+100-byte contribution dynamically aligns ESP, whereas native reserves
+eight bytes and saves EBX. Both motion modes, all four call sites and
+the two return paths remain present. Separate angle locals, an aligned
+local and alternate independent caller sequences failed to close the
+frame gap. Original nominal class and TU ownership remain indeterminate.
+Evidence: `.analysis/gpt-web-20261214c/aux-motion-build.log` and
+`aux-motion-final-cold.log` in the same directory.

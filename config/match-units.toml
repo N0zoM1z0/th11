@@ -27774,3 +27774,58 @@ symbol = "?RestartRetainedScreenEffectTimer@@YGXPAUSecondaryHudScreenEffect@@@Z"
 target_address = 0x00448A50
 size = 59
 linkages = [{ offset = 38, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 }]
+
+[units.advance-retained-auxiliary-motion]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/RetainedAuxiliaryMotion.cpp"
+inputs = []
+support_sources = ["probes/retained-auxiliary-motion-context.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp", "src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/RetainedAuxiliaryMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAuxiliaryMotionProbe@12"
+functions = ["AdvanceRetainedAuxiliaryMotion"]
+symbol = "?AdvanceRetainedAuxiliaryMotion@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x0040E990
+size = 96
+linkages = [
+  { offset = 32, type = "REL32", symbol = "?SetPolar@SecondaryVector2@@QAEXMM@Z", target = 0x00459AA0 },
+  { offset = 42, type = "REL32", symbol = "?ComposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00459590 },
+  { offset = 79, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
+  { offset = 87, type = "REL32", symbol = "?ComposeSecondaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x00459590 },
+]
+
+[units.update-retained-auxiliary-motion]
+artifact_kind = "linked-pe"
+source = "src/RetainedAuxiliaryMotion.cpp"
+inputs = []
+support_sources = ["probes/retained-auxiliary-motion-context.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp", "src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/RetainedAuxiliaryMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAuxiliaryMotionProbe@12"
+functions = ["UpdateRetainedAuxiliaryMotion"]
+symbol = "?UpdateRetainedAuxiliaryMotion@@YGHPAUAnimationVmView@@@Z"
+target_address = 0x0040E4A0
+size = 44
+linkages = [
+  { offset = 10, type = "REL32", symbol = "?AdvanceRetainedAuxiliaryMotion@@YGXPAUSecondaryMotionView@@@Z", target = 0x0040E990 },
+]
+
+[units.install-retained-auxiliary-motion]
+artifact_kind = "linked-pe"
+source = "src/RetainedAuxiliaryMotion.cpp"
+inputs = []
+support_sources = ["probes/retained-auxiliary-motion-context.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/SecondaryMotionPolar.cpp", "src/SecondaryMotionQuantize.cpp"]
+output_dir = "build/match-linked/RetainedAuxiliaryMotion"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAuxiliaryMotionProbe@12"
+functions = ["InstallRetainedAuxiliaryMotion"]
+symbol = "?InstallRetainedAuxiliaryMotion@@YGHPAUAnimationVmView@@PBUSecondaryMotionView@@@Z"
+target_address = 0x0040E4E0
+size = 64
+linkages = [
+  { offset = 5, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+]
