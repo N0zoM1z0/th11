@@ -34995,3 +34995,117 @@ target_address = 0x004414E0
 size = 8
 linkages = [
 ]
+
+[units.release-retained-ending-storage-text]
+artifact_kind = "linked-pe"
+source = "src/RetainedEndingStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-ending-storage-release-context.cpp", "src/EndingSequenceLifetime.cpp", "src/EndingSequenceInitialization.cpp", "src/EndingTextPlayer.cpp", "probes/ending-sequence-context.cpp", "src/ChainRegistration.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/ThreadInfLifecycle.cpp", "src/FrameRuntime.cpp", "src/ResourceFile.cpp", "src/LogBuffer.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "probes/ending-lifetime-context.cpp"]
+normal_support_sources = []
+support_profiles = { "src/EndingSequenceInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/EndingTextPlayer.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/ending-sequence-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVmPositioned.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVmFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageMesh.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/FrameRuntime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/LogBuffer.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/ending-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+output_dir = "build/match-linked/RetainedEndingStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedEndingStorageReleaseProbe@12"
+functions = ["ReleaseRetainedEndingText"]
+symbol = "?ReleaseRetainedEndingText@@YGPAUEndingTextPlayerView@@PAU1@@Z"
+target_address = 0x0040F060
+size = 19
+linkages = [
+  { offset = 3, type = "REL32", symbol = "??1EndingTextPlayerView@@QAE@XZ", target = 0x0040EA90 },
+  { offset = 9, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.release-retained-ending-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedEndingStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-ending-storage-release-context.cpp", "src/EndingSequenceLifetime.cpp", "src/EndingSequenceInitialization.cpp", "src/EndingTextPlayer.cpp", "probes/ending-sequence-context.cpp", "src/ChainRegistration.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/ThreadInfLifecycle.cpp", "src/FrameRuntime.cpp", "src/ResourceFile.cpp", "src/LogBuffer.cpp", "src/ChainRemove.cpp", "src/AnimationDocumentDestructor.cpp", "probes/ending-lifetime-context.cpp"]
+normal_support_sources = []
+support_profiles = { "src/EndingSequenceInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/EndingTextPlayer.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/ending-sequence-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVmPositioned.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVmFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageMesh.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ThreadInfLifecycle.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/FrameRuntime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/LogBuffer.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationDocumentDestructor.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/ending-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+output_dir = "build/match-linked/RetainedEndingStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedEndingStorageReleaseProbe@12"
+functions = ["ReleaseRetainedEndingSequence"]
+symbol = "?ReleaseRetainedEndingSequence@@YGPAUEndingSequenceView@@PAU1@@Z"
+target_address = 0x0040F0E0
+size = 21
+linkages = [
+  { offset = 4, type = "REL32", symbol = "??1EndingSequenceView@@QAE@XZ", target = 0x0040EEC0 },
+  { offset = 10, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.release-retained-bullet-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedBulletStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-bullet-storage-release-context.cpp", "src/Bullet.cpp", "probes/bullet-manager-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageLifecycle.cpp", "src/AnimationDocument.cpp", "src/LogBuffer.cpp", "probes/animation-document-load-context.cpp", "src/MenuControllerSupport.cpp"]
+normal_support_sources = []
+support_profiles = { "src/Bullet.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+output_dir = "build/match-linked/RetainedBulletStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedBulletStorageReleaseProbe@8"
+functions = ["ReleaseRetainedBulletManager"]
+symbol = "?ReleaseRetainedBulletManager@@YGPAUBulletInf@@PAU1@@Z"
+target_address = 0x004087E0
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1BulletInf@@QAE@XZ", target = 0x004085F0 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.release-retained-item-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedItemStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-item-storage-release-context.cpp", "src/Item.cpp", "probes/item-manager-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageLifecycle.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmRendererOwner.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp"]
+normal_support_sources = []
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"], "src/Item.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+output_dir = "build/match-linked/RetainedItemStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedItemStorageReleaseProbe@8"
+functions = ["ReleaseRetainedItemManager"]
+symbol = "?ReleaseRetainedItemManager@@YGPAUItemInf@@PAU1@@Z"
+target_address = 0x00423510
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1ItemInf@@QAE@XZ", target = 0x00423330 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.release-retained-popup-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedPopupStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-popup-storage-release-context.cpp", "src/ReplayFileBrowserLifetime.cpp", "probes/numeric-popup-lifetime-context.cpp", "src/SmollScoreStorage.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageLifecycle.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp"]
+normal_support_sources = []
+support_profiles = { "probes/numeric-popup-lifetime-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SmollScoreStorage.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplayFileBrowserSetup.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationVm.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+output_dir = "build/match-linked/RetainedPopupStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedPopupStorageReleaseProbe@8"
+functions = ["ReleaseRetainedNumericPopup"]
+symbol = "?ReleaseRetainedNumericPopup@@YGPAUNumericPopupStorage@@PAU1@@Z"
+target_address = 0x00437FE0
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1NumericPopupStorage@@QAE@XZ", target = 0x00437E40 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
+
+[units.release-retained-stage-aux-storage]
+artifact_kind = "linked-pe"
+source = "src/RetainedStageAuxStorageRelease.cpp"
+inputs = []
+support_sources = ["probes/retained-stage-aux-storage-release-context.cpp", "src/StageAuxiliaryLifecycle.cpp", "probes/stage-auxiliary-constructor-context.cpp", "src/StageLifecycle.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "src/ChainRemove.cpp", "src/ChainDispatch.cpp", "src/VmBindings.cpp", "src/RuntimeGameRewards.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "probes/runtime-game-rewards-context.cpp", "probes/secondary-actor-animation-context.cpp", "probes/stage-mesh-context.cpp", "probes/vm-bindings-context.cpp", "probes/chain-remove-context.cpp"]
+normal_support_sources = []
+support_profiles = { "src/StageAuxiliaryLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/RetainedStageAuxStorageRelease"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedStageAuxStorageReleaseProbe@8"
+functions = ["ReleaseRetainedStageAuxiliary"]
+symbol = "?ReleaseRetainedStageAuxiliary@@YGPAUStageAuxiliaryView@@PAU1@@Z"
+target_address = 0x004064B0
+size = 18
+linkages = [
+  { offset = 2, type = "REL32", symbol = "??1StageAuxiliaryView@@QAE@XZ", target = 0x00406260 },
+  { offset = 8, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]

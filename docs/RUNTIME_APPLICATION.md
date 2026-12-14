@@ -503,3 +503,18 @@ entry returns the observed spell clock word used by HUD drawing. All six
 complete contributions and 13 linked fields pass scoped cold replay in
 the real lifetime context. Original nominal ownership is indeterminate.
 Evidence: `.analysis/gpt-web-20261214-next11/owner-leaves-cold.log`.
+
+### Retained game-object storage release entries (2026-12-14)
+
+Six complete physical entries now match: 4064B0 auxiliary stage, 4087E0
+bullet manager, 40F060 ending text, 40F0E0 ending sequence, 423510 item
+manager and 437FE0 numeric popup storage. Each invokes its maintained
+real destructor, passes the original allocation to operator delete and
+returns the saved address. The focused independent caller families
+preserve their native private receiver interfaces without modifying the
+existing destructor sources or recipes. All 112 bytes and twelve call
+fields pass scoped cold replay. This proves the wrapper bodies, not the
+still nonexact auxiliary destructor. Evidence:
+`.analysis/gpt-web-20261214-next15/owners-cold.log` (five passes) and
+`owners-ending-final-cold.log` (both ending entries after correcting the
+manifest's text-entry call offsets).
