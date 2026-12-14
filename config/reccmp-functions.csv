@@ -73,6 +73,7 @@ AnimationRendererUpdatePriority08,0x00455130,function
 AnimationRendererUpdatePriority26,0x00455120,function
 ApplyRetainedAnimationScale,0x00459AC0,function
 BulletPolarVector::SetPolar,0x0040B9D0,function
+ClampRetainedControllerGauge,0x00424690,function
 ClearRetainedActorEffectCounts,0x004103C0,function
 ClearRetainedEightWords,0x0040E050,function
 ClearRetainedHostObjectId,0x00410850,function
@@ -86,6 +87,7 @@ ClearSecondaryHostActorsByGroup,0x00412900,function
 ColorRetainedAnimationVertices,0x004519D0,function
 ConstructRetainedActorRecord,0x00408320,function
 CopyRetainedHostObjectPosition,0x00410800,function
+CopyRetainedStageFog,0x004058D0,function
 DecreaseRetainedPlayerLives,0x00433D30,function
 DecreaseRetainedPowerClamped,0x00433D80,function
 DecreaseRetainedPowerUnit,0x00433DA0,function
@@ -161,6 +163,8 @@ ReadRetainedSpellFlag3,0x004107E0,function
 ReadRetainedSpellPhase,0x00408360,function
 ReadRetainedStageTimerFraction,0x00405AC0,function
 ReadRetainedStageTimerFractionCopy,0x00406140,function
+ReadRetainedStageVectorDuration,0x004055C0,function
+ReadRetainedStageVectorMode,0x00406030,function
 ReadRetainedSubroutineCount,0x0040D0A0,function
 ReadRetainedSubroutineName,0x0040D070,function
 ReadRetainedSubroutineTable,0x004106D0,function
@@ -242,6 +246,8 @@ SetRetainedAnimationRotationX,0x004196A0,function
 SetRetainedAnimationTimeScale,0x00405FD0,function
 SetRetainedAsciiColor,0x0040DE00,function
 SetRetainedAsciiDrawModeNine,0x00402120,function
+SetRetainedFogTweenMode,0x004058C0,function
+SetRetainedFogTweenTarget,0x004058E0,function
 SetRetainedHostObject054,0x00410820,function
 SetRetainedHostObject05c,0x00410830,function
 SetRetainedHostObject060,0x00410840,function
@@ -267,6 +273,8 @@ SetRetainedRendererBlendSeven,0x0042B890,function
 SetRetainedRendererCacheC4,0x00405D40,function
 SetRetainedSpellFlag3,0x004107A0,function
 SetRetainedStageVector,0x00406010,function
+SetRetainedStageVectorDuration,0x00405CF0,function
+SetRetainedStageVectorMode,0x00405CE0,function
 SetRetainedVectorComponents4231B0,0x004231B0,function
 SetRetainedVmEvent,0x0040BB30,function
 SetRetainedVmRotationZ,0x0040BA60,function
@@ -276,7 +284,9 @@ SetRetainedVmScaleY,0x00405D00,function
 SetRetainedVmTranslationX,0x00438540,function
 SetRetainedVmTranslationY,0x00438530,function
 SetSecondaryHostSlot,0x00417AD0,function
+StopRetainedFogTween,0x004059C0,function
 SubtractRetainedNormalizedAngle,0x00405F60,function
+SubtractRetainedScriptTime,0x0040FE70,function
 SubtractRetainedStageVector,0x00405F40,function
 SumRetainedRecordFirstBytes,0x00459390,function
 SwitchAnimationVmScript,0x0044AE60,function

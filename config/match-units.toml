@@ -34038,3 +34038,165 @@ linkages = [
   { offset = 14, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
   { offset = 19, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
 ]
+
+[units.read-retained-stage-vector-duration]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["ReadRetainedStageVectorDuration"]
+symbol = "?ReadRetainedStageVectorDuration@@YGHPBUStageVectorTween@@@Z"
+target_address = 0x004055C0
+size = 4
+linkages = [
+]
+
+[units.set-retained-fog-tween-mode]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["SetRetainedFogTweenMode"]
+symbol = "?SetRetainedFogTweenMode@@YGXPAUStageFogTween@@H@Z"
+target_address = 0x004058C0
+size = 7
+linkages = [
+]
+
+[units.copy-retained-stage-fog]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["CopyRetainedStageFog"]
+symbol = "?CopyRetainedStageFog@@YGXPAUStageFogView@@PBU1@@Z"
+target_address = 0x004058D0
+size = 16
+linkages = [
+]
+
+[units.set-retained-fog-tween-target]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["SetRetainedFogTweenTarget"]
+symbol = "?SetRetainedFogTweenTarget@@YGXPBUStageFogView@@PAUStageFogTween@@@Z"
+target_address = 0x004058E0
+size = 19
+linkages = [
+]
+
+[units.stop-retained-fog-tween]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["StopRetainedFogTween"]
+symbol = "?StopRetainedFogTween@@YGXPAUStageFogTween@@@Z"
+target_address = 0x004059C0
+size = 11
+linkages = [
+]
+
+[units.set-retained-stage-vector-mode]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["SetRetainedStageVectorMode"]
+symbol = "?SetRetainedStageVectorMode@@YGXPAUStageVectorTween@@H@Z"
+target_address = 0x00405CE0
+size = 4
+linkages = [
+]
+
+[units.set-retained-stage-vector-duration]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["SetRetainedStageVectorDuration"]
+symbol = "?SetRetainedStageVectorDuration@@YGXHPAUStageVectorTween@@@Z"
+target_address = 0x00405CF0
+size = 4
+linkages = [
+]
+
+[units.read-retained-stage-vector-mode]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["ReadRetainedStageVectorMode"]
+symbol = "?ReadRetainedStageVectorMode@@YGHPBUStageVectorTween@@@Z"
+target_address = 0x00406030
+size = 4
+linkages = [
+]
+
+[units.subtract-retained-script-time]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["SubtractRetainedScriptTime"]
+symbol = "?SubtractRetainedScriptTime@@YGXPAUSecondaryManager@@M@Z"
+target_address = 0x0040FE70
+size = 14
+linkages = [
+]
+
+[units.clamp-retained-controller-gauge]
+artifact_kind = "linked-pe"
+source = "src/RetainedTweenAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-tween-script-context.cpp", "probes/retained-tween-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-tween-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedTweenScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedTweenScriptProbe@32"
+functions = ["ClampRetainedControllerGauge"]
+symbol = "?ClampRetainedControllerGauge@@YAXXZ"
+target_address = 0x00424690
+size = 19
+linkages = [
+  { offset = 7, type = "DIR32", symbol = "?g_SecondaryControllerGauge@@3HA", target = 0x004A5744 },
+  { offset = 14, type = "DIR32", symbol = "?g_SecondaryControllerGauge@@3HA", target = 0x004A5744 },
+]

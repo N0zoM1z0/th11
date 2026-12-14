@@ -532,3 +532,16 @@ natural destination-first vector copy preserves the native ECX destination
 and EAX source. All complete contributions and the single linked root
 field pass scoped cold replay. Original nominal classes remain open.
 Evidence: `.analysis/gpt-web-20261214-next8/leaves-final-cold.log`.
+
+### Retained tween and script controls (2026-12-14)
+
+Ten independent entries now cold-replay exactly in
+`RetainedTweenAndScriptControls.cpp`. The fog record and tween-target
+copies preserve the complete 28-byte physical record and the target's
+observed offset. The vector and fog mode/duration accessors use the
+existing tween layouts, with the native argument order recovered through
+LTCG. The script-time subtraction updates the current VM, and the controller
+gauge clamp changes the signed gauge only below -1024. All ten complete
+contributions and both linked gauge fields pass scoped cold replay.
+Original nominal owners remain open. Evidence:
+`.analysis/gpt-web-20261214-next10/leaves-cold.log`.
