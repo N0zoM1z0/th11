@@ -13,19 +13,7 @@ extern const char g_FrontAsciiInitializationError[];
 extern const char g_RuntimeMusicFormatName[], g_RuntimeMusicInitializationError[];
 int __cdecl LoadFrontDocuments();
 
-namespace
-{
-__forceinline AsciiManagerObject *CreateFrontAsciiManager()
-{
-    AsciiManagerObject *ascii = new AsciiManagerObject;
-    if (InitializeAsciiManager(ascii))
-    {
-        delete ascii;
-        return 0;
-    }
-    return ascii;
-}
-}
+AsciiManagerObject *__cdecl CreateAsciiManager();
 
 // 0x4289E0: the resource worker uses the published HUD and consumes no argument.
 unsigned int __cdecl LoadFrontResources()
@@ -35,7 +23,7 @@ unsigned int __cdecl LoadFrontResources()
     if (!self->animation) goto failed;
     self->drawChain->flags |= 2;
     self->animationState = 1;
-    if (!CreateFrontAsciiManager())
+    if (!CreateAsciiManager())
     {
         AppendLog(&g_RuntimeLog.buffer, g_FrontAsciiInitializationError);
         goto failed;
@@ -54,8 +42,8 @@ unsigned int __cdecl LoadFrontResources()
         if (!(reinterpret_cast<unsigned char *>(&g_MainRuntime)[0x200] & 0x10))
             PrepareRuntimeMusicArchive(&g_SoundManagerQueue);
         else
-            strcpy(reinterpret_cast<RuntimeSoundOwnerView *>(&g_SoundManagerQueue)->archiveName,
-                "thbgm.dat");
+            memcpy(reinterpret_cast<RuntimeSoundOwnerView *>(&g_SoundManagerQueue)->archiveName,
+                g_RuntimeMusicArchiveName, sizeof("thbgm.dat"));
     }
     LoadFrontDocuments();
     self->updateChain->flags |= 2;

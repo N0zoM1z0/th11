@@ -136,3 +136,16 @@ INT3 bytes before InitializeFront. Evidence:
 `.analysis/front-resources-extents-20261130.txt`. This also establishes another
 caller of InitializeAsciiManager at 0x428A38, in addition to the previously
 known 0x4013F0 factory.
+
+### Shared resource factory and archive name (2026-12-14)
+
+The worker now calls the maintained CreateAsciiManager factory rather
+than a duplicate inline body. /Ob2 on its real support TU inlines the
+factory and retains the original allocation, initialization and cleanup
+calls. The prepared archive path is copied from the same immutable
+ten-byte archive name used by FileExists; that query now links its
+actual normal-COFF producer. The complete candidate remains 338/340
+bytes, with 77/97 operand-sensitive keys and 35 fields. The ASCII
+initializer receiver and HUD register lifetime remain open. No existing
+exact context consumes the changed worker source.
+Evidence: `.analysis/gpt-web-20261214m/front-shared-archive-diag.log`.
