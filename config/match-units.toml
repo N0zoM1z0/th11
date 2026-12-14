@@ -27173,7 +27173,6 @@ size = 23
 linkages = []
 
 [units.add-animation-pair]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RetainedVectorOperations.cpp"
 inputs = []

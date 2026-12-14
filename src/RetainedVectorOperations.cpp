@@ -49,7 +49,10 @@ SecondaryVector2 *__stdcall ScaleAnimationPair(SecondaryVector2 *output,
 SecondaryVector2 *__stdcall AddAnimationPair(SecondaryVector2 *output,
     const SecondaryVector2 *left, const SecondaryVector2 *right)
 {
-    output->x = left->x + right->x;
-    output->y = left->y + right->y;
+    // The other retained pair-add entry has the same ordered x87 reads.
+    const volatile SecondaryVector2 *l = left;
+    const volatile SecondaryVector2 *r = right;
+    output->x = r->x + l->x;
+    output->y = r->y + l->y;
     return output;
 }
