@@ -29,6 +29,7 @@ __forceinline void PauseRequiredChains(SecondaryGameplayChainsView *self)
 int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
 {
     if ((Hud()->flags & 0x200) && Hud()->transitionFrame < 120) return 1;
+    SecondaryHostSpawnArguments arguments;
     if (self->time.current == 0)
     {
         EndRuntimeGameStageBonus();
@@ -57,7 +58,6 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
             g_SecondaryGameplayFrame0 = 0;
             g_SecondaryGameplayFrame1 = 0;
             UpdateSecondaryReplayStage();
-            SecondaryHostSpawnArguments arguments;
             memset(&arguments, 0, sizeof(arguments));
             CreateSecondaryHostActor("main", &arguments);
             InitializeSecondaryDebugHudAnimations();
@@ -97,7 +97,6 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
         g_SecondaryGameplayFrame0 = 0;
         g_SecondaryGameplayFrame1 = 0;
         UpdateSecondaryReplayStage();
-        SecondaryHostSpawnArguments arguments;
         memset(&arguments, 0, sizeof(arguments));
         CreateSecondaryHostActor("main", &arguments);
         InitializeSecondaryDebugHudAnimations();
@@ -125,7 +124,10 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
     }
     if (self->time.current == 5) g_SecondaryGameplayAudioState = 2;
     StageResourceView *stage = g_StageSecondary;
-    if (stage && (stage->flags2ff0 & 8)) delete stage;
+    if (stage && (stage->flags2ff0 & 8))
+    {
+        if (g_StageSecondary) delete stage;
+    }
     if (self->flags & 4)
     {
         self->flags |= 0x80;
@@ -152,7 +154,7 @@ int __stdcall UpdateSecondaryGameplay(SecondaryGameplayView *self)
         unsigned int index = (static_cast<unsigned int>(g_MeshEffectSelection0) * 3u +
             static_cast<unsigned int>(g_MeshEffectSelection1)) * 0x68d4u;
         int *record = reinterpret_cast<int *>(g_SecondaryGameplayStatistics + index + 0x594);
-        if (*record < 215999999) ++*record;
+        if (*record < 215999999) ++*static_cast<volatile int *>(record);
     }
     if (!Hud()->dialogue && self->time.current >= 90)
         UpdateSecondaryGameplayGauges(&g_SecondaryHostSelectionState);

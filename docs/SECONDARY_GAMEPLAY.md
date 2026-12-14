@@ -7,7 +7,7 @@ LTCG ownership, native product closure and runtime behavior remain separate.
 
 | Owner | Target extent | Current complete candidate | Status |
 | --- | --- | --- | --- |
-| UpdateSecondaryGameplay | 420390/1149 | 1143;240 masked residual bytes | Source, non-exact |
+| UpdateSecondaryGameplay | 420390/1149 | 1149;115 fields; zero differences | Exact |
 | UpdateSecondaryEclDebug | 40D600/1212 | 1153;785 differing replayed bytes | Source, non-exact |
 | SecondaryGameplayUpdateCallback | 420840/7 | Normal callback has7-byte shape | Source; no leaf acceptance unit |
 | LoadSecondaryDebugScript entry | 40D4F0/10 | Prototype only | Reviewed boundary; source still open |
@@ -319,3 +319,22 @@ body pass strict cold replay. The existing runtime mode setter also passes;
 27 other exact consumers of this shared source remain to be revalidated.
 Evidence: `.analysis/gpt-web-20261214ac/gauge-strict.json`,
 `gauge-final-cold.log` and `gauge-mode-cold.log`.
+
+### Complete exact gameplay update (2026-12-14)
+
+The two initialization branches use one spawn-argument local. This retains
+the original shared 0x50-byte packet in the 0x54-byte frame while allowing
+the saturated frame counter to use the observed in-memory increment. The
+completed-stage deletion path rechecks the global stage owner before
+deleting the captured stage, preserving the native second null test. These
+ordinary C++ changes close the remaining six-byte extent gap and all 240
+masked residual positions. The cold primary owner at 420390 replays all
+1,149 bytes and 115 independently reviewed fields exactly, including 62
+direct calls. Its dependent gauge primary context also cold-replays exactly
+after the shared gameplay source change. The other 27 exact consumers of
+the changed gameplay/support sources remain pending; the mode setter was
+validated separately before this gameplay-only edit. Existing field aliases
+for game-state counters are retained, not asserted to be distinct original
+objects. Evidence: `.analysis/gpt-web-20261214ac/gameplay-strict.json`,
+`gameplay-final-cold.log`, `gameplay-gauge-regression-cold.log` and
+`gameplay-fields.txt`.

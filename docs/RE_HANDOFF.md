@@ -98,10 +98,10 @@ remains nonexact (854 bytes, 25 strict residuals, all 69 fields replay). Five sh
 consumers pass scoped cold replay after refreshing the stale DrawWorld
 flush symbol; the two 215-support-source consumers remain pending. See [stage drawing](STAGE_DRAWING.md).
 
-`UpdateSecondaryGameplay` now calls nine actual maintained owners and
-reads the replay mode from the correct root at 4A8EB8. The real-callee
-1143/1149-byte frontier has 240 masked residuals (previously 672); all 62
-direct calls pair. Wider exact consumers remain pending. See
+`UpdateSecondaryGameplay` at 420390 is now exact across all 1,149 bytes
+and 115 fields (62 calls). The shared spawn packet, owner recheck and
+in-memory statistics increment close the final six-byte extent gap. Its
+gauge consumer also passes scoped cold replay; wider consumers remain pending. See
 [gameplay](SECONDARY_GAMEPLAY.md).
 
 `UpdateSecondaryGameplayGauges` at 420A70 is now exact (212 bytes, six
