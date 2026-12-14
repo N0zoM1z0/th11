@@ -133,3 +133,12 @@ corroborate the natural C++ implementation. A dynamic renderer caller
 keeps the real flush routine live. All 54 bytes and both reviewed address
 fields match. The original nominal class and TU remain open.
 Evidence: `.analysis/gpt-web-20261214j/fog-strict.json`.
+
+### Retained runtime worker destruction (2026-12-14)
+
+The independent 429010 entry invokes the non-deleting ThreadInf base
+destructor on the worker embedded in MainRuntime at +7F0. An ordinary
+qualified destructor call emits the base vtable store and real
+StopRuntimeThread call. The complete 23-byte owner matches all four
+address fields. The original exit registration and nominal TU remain open.
+Evidence: `.analysis/gpt-web-20261214m/worker-strict.json`.
