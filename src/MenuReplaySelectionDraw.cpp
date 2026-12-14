@@ -85,8 +85,9 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
     const int &selected = *reinterpret_cast<const int *>(
         reinterpret_cast<const unsigned char *>(self) + 0x59d4);
 
-    const int state = self->page.state;
-    if (state == 4)
+    switch (self->page.state)
+    {
+    case 4:
     {
         float position[3] = {58.0f, 80.0f, 0.0f};
         const ReplayDisplayHeader *header = ReplayHeader(menu.records[selected]);
@@ -117,20 +118,22 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
                         "%s  ---------", g_MenuReplayStageNames[stage]);
                 else
                 {
-                    const ReplayStageScoreView *next = stage < 6 ?
-                        static_cast<const ReplayStageScoreView *>(record->stages[stage + 1].stageHeader) : 0;
-                    int score = next ? next->score : header->score;
-                    int digit = next ? next->digit : header->scoreDigit;
-                    AsciiManagerPrint(ReplayText(), position, "%s  %.8d%d",
-                        g_MenuReplayStageNames[stage], score, digit);
+                    const ReplayStageScoreView *next;
+                    if (stage < 6 && (next = static_cast<const ReplayStageScoreView *>(record->stages[stage + 1].stageHeader)))
+                        AsciiManagerPrint(ReplayText(), position, "%s  %.8d%d",
+                            g_MenuReplayStageNames[stage], next->score, next->digit);
+                    else
+                        AsciiManagerPrint(ReplayText(), position, "%s  %.8d%d",
+                            g_MenuReplayStageNames[stage], header->score, header->scoreDigit);
                 }
                 position[1] = static_cast<float>(position[1] + 18.0);
             }
         }
         g_AsciiManager->color = 0xffffffffu;
         g_AsciiManager->unknown18494 = 0;
+        break;
     }
-    else if (state == 2)
+    case 2:
     {
         AsciiManagerObject *ascii = g_AsciiManager;
         ascii->unknown18494 = 1;
@@ -138,8 +141,8 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
         int index = group * 25;
         if (index < index + 25)
         {
-            TitleMenuRecordView *const *record = &menu.records[index];
             int number = index + 1;
+            TitleMenuRecordView *const *record = &menu.records[index];
             do
             {
                 ascii->color = ReplayRowColor(self->page.selection.current == index % 25);
@@ -167,6 +170,8 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
         }
         ascii->color = 0xffffffffu;
         ascii->unknown18494 = 0;
+        break;
+    }
     }
     return 1;
 }

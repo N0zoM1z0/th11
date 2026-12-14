@@ -454,3 +454,22 @@ On that path the compiler knows `g_MenuEntryMode` is 1, so the block jumps
 past the reload and its `idle = 0` store is not tail-merged with the
 input-reset store. Writing the demo test as an independent `if` produced
 identical code.
+
+### Replay selection draw: state switch and distinct score sources (2026-12-14)
+
+The real menu dispatcher and ASCII formatting context now preserves the
+private EDI menu receiver and the native unaligned frame. Use a switch for
+states 2 and 4, and keep separate draw expressions for the next-stage score
+and the final replay score. This lets VC9 share the formatted-call suffix
+while keeping the correct score/digit load order. Initialize the displayed
+record number before the slot cursor. The complete cold candidate is
+1179/1183 bytes with 144 masked residuals (previously 1229/1183 and 834).
+All 52 native field identities pair, with 45 at their native offsets;
+five of seven calls are already in their native positions. The remaining
+four-byte frame/layout difference, stage-header stride and list-latch
+scheduling still prevent strict extent and field replay. The 31 new
+residual positions and 721 cleared positions are recorded explicitly.
+The sibling page-0F frontier remains at 964 bytes and three differences
+after a fresh cold compile. No existing exact unit consumes this source.
+Evidence: `.analysis/gpt-web-20261214-next7/menu-selected-cold.log`,
+`menu-fields.txt`, `menu-new-residuals.txt`, and `menu0f-affected-cold.log`.
