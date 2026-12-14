@@ -1376,3 +1376,18 @@ to 639 bytes and 203/208 keys. Strict comparison replays all seven fields
 and reports 27 differences, confined to the x87 rotation at +95..127.
 No canonical exact context is changed. Evidence:
 `.analysis/gpt-web-20261214n/laser-collision-real-factory-strict.json`.
+
+### Infinite rectangle result lifetime (2026-12-14)
+
+Separate the protected return value from the sampling hit counter, and
+capture the completed hit count before processing the retained runs.
+This preserves the original result while the line-fragment requests
+are allocated. Link the real drop polar body as normal COFF and the
+animation registry/lookup producers in this frontier. The complete
+candidate improves from 1212/1226 to 1224/1226 bytes and 205/351 to
+208/351 operand-sensitive aligned instruction keys, retaining 26 address
+fields and one common GS exit. Separate two-component half-size variants,
+a direct initial point output and moving both counters inside the
+unprotected scope do not improve it. No canonical exact unit consumes
+the changed source. Strict extent comparison still rejects the candidate.
+Evidence: `.analysis/gpt-web-20261214o/rect-selected-diag.log`.

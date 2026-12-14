@@ -30,9 +30,12 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
     const CameraVector *size, int generateDrops, int respectProtection)
 {
     int samples = 0;
-    int hits = 0;
-    if (!respectProtection || !(params.flags & 8))
+    int result;
+    if (respectProtection && (params.flags & 8))
+        result = 0;
+    else
     {
+        int hits = 0;
         CameraVector origin = position;
         float distance = 8.0f;
         unsigned char removed[256];
@@ -78,7 +81,8 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
                 distance = distance + 16.0;
             } while (distance + 8.0 < unknown058);
         }
-        if (hits)
+        result = hits;
+        if (result)
         {
             int cursor = 0;
             while (cursor < samples && removed[cursor]) ++cursor;
@@ -134,5 +138,5 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
             }
         }
     }
-    return hits;
+    return result;
 }
