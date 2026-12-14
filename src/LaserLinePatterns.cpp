@@ -56,8 +56,8 @@ void LaserLineInf::Unknown40()
         params.position.y = -params.position.y;
         params.angle = -angle;
         params.speed = patterns[4].words[0].f;
-        CreateSecondaryHostObject(&params, 0);
         reflected = 1;
+        CreateSecondaryHostObject(&params, 0);
     }
     if ((patterns[4].words[7].i & 2) && tip.y > 448.0)
     {
@@ -65,8 +65,8 @@ void LaserLineInf::Unknown40()
         params.position.y = 896.0 - params.position.y;
         params.angle = -angle;
         params.speed = patterns[4].words[0].f;
-        CreateSecondaryHostObject(&params, 0);
         reflected = 1;
+        CreateSecondaryHostObject(&params, 0);
     }
     if ((patterns[4].words[7].i & 4) && tip.x < -192.0f)
     {
@@ -74,8 +74,8 @@ void LaserLineInf::Unknown40()
         params.position.x = -params.position.x - 384.0;
         params.angle = NormalizeAngle(static_cast<float>(-angle - static_cast<double>(3.1415927f)));
         params.speed = patterns[4].words[0].f;
-        CreateSecondaryHostObject(&params, 0);
         reflected = 1;
+        CreateSecondaryHostObject(&params, 0);
     }
     if ((patterns[4].words[7].i & 8) && tip.x > 192.0f)
     {
@@ -83,8 +83,8 @@ void LaserLineInf::Unknown40()
         params.position.x = 384.0 - params.position.x;
         params.angle = NormalizeAngle(static_cast<float>(-angle - static_cast<double>(3.1415927f)));
         params.speed = patterns[4].words[0].f;
-        CreateSecondaryHostObject(&params, 0);
         reflected = 1;
+        CreateSecondaryHostObject(&params, 0);
     }
     if (reflected)
     {

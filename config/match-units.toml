@@ -22602,9 +22602,9 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/LaserLinePatterns.cpp"
 inputs = []
-support_sources = ["probes/laser-line-patterns-context.cpp", "src/StageTimer.cpp", "src/MeshEffects.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "src/LaserInitialPolar.cpp"]
-normal_support_sources = ["src/LaserInitialPolar.cpp"]
-output_dir = "build/match-linked/LaserLinePatterns"
+support_sources = ["probes/laser-line-patterns-context.cpp", "src/StageTimer.cpp", "src/MeshEffects.cpp", "src/Laser.cpp", "src/StageLifecycle.cpp", "src/LaserInitialPolar.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/LaserInitialPolar.cpp", "src/AngleMath.cpp"]
+output_dir = "build/match-linked/LaserLineReflection"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "LaserLinePatternsProbe@4"
 functions = ["LaserLineInf::Unknown40"]
@@ -22632,7 +22632,6 @@ linkages = [
   { offset = 597, type = "REL32", target = 0x424df0, symbol = "?CreateSecondaryHostObject@@YGHPBXH@Z" },
   { offset = 628, type = "REL32", target = 0x44a1e0, symbol = "?QueueMeshEffectSound@@YGXH@Z" },
 ]
-frontier = true
 
 [units.laser-line-draw]
 artifact_kind = "linked-pe"

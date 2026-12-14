@@ -1324,3 +1324,18 @@ operand-sensitive aligned keys, 27 address fields and 13 calls. Changes
 to the count and speed selection expressions did not improve the
 remaining four-byte extent gap. No canonical exact unit consumes this
 source. Evidence: `.analysis/gpt-web-20261214j/laser-host-patterns-diag.log`.
+
+### Exact line reflection (2026-12-14)
+
+The complete 639-byte slot-16 reflection owner at 425850 now matches.
+Set the reflection-attempt flag before each child creation instead of after
+it. VC9 then preserves the flag in EBX over the factory call, restores the
+native stack offsets, and emits all 187 original instructions. The real
+NormalizeAngle implementation is linked as normal COFF in the reflection
+context; this keeps the caller's double-pi constant publicly identifiable.
+All 19 address fields and the entire owned span pass strict comparison.
+The existing angular-step context is unchanged. All seven pre-existing
+exact consumers of LaserLinePatterns.cpp pass scoped cold replay in six
+contexts, as does the new reflection unit.
+Evidence: `.analysis/gpt-web-20261214k/reflect-real-angle-coff-strict.json`,
+`reflection-cold.log` and `reflection-*-cold.log`.
