@@ -187,3 +187,11 @@ natural source and a complete 38-byte frontier with 14 remaining byte
 differences; the normal fastcall caller preserves its ECX/EDX interface.
 Original nominal ownership is indeterminate. Evidence:
 `.analysis/gpt-web-20261214w/aligned-string-cold.log`.
+
+The retained resource registration entry at `0x4421B0` now has independent
+natural C++ source and a cold exact 39-byte owner with four linked fields.
+The success-first branch opens the next 16-byte session and increments the
+published resource count only after success; the failure branch returns AL=0.
+The focused context includes the real Pbg session open and directory owners.
+Original nominal ownership is indeterminate. Evidence:
+`.analysis/gpt-web-20261214x/pbg-cold.log`.

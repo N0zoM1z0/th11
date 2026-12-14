@@ -78,6 +78,7 @@ InitializeRetainedDirect3DInterface,0x00446AB0,function
 PlayRetainedPreparedMusic,0x00449FB0,function
 ReadAnimationFileTexture,0x0042B650,function
 RecomposeSecondaryHostMotion,0x00459670,function
+RegisterRetainedPbgFile,0x004421B0,function
 ReleaseRetainedTextureStorage,0x00454AE0,function
 ReleaseRetainedWorldBuffer,0x0042B810,function
 ResetSecondaryHostVector,0x004198C0,function

@@ -14,13 +14,13 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Confirmed authored code bytes | 282,874 |
 | Classified exclusions | 1,531 |
 | Reviewed, origin indeterminate | 1,401 |
-| Source-present mappings | 1,552 |
+| Source-present mappings | 1,553 |
 | Source-present with authored origin | 629 |
 | Source-present origin review pending | 0 |
-| Source-present origin indeterminate | 906 |
+| Source-present origin indeterminate | 907 |
 | Authored source-present exact backlog | 216 |
-| Canonical exact functions | 1,228 |
-| Canonical exact codegen bytes | 143,701 |
+| Canonical exact functions | 1,229 |
+| Canonical exact codegen bytes | 143,740 |
 | Canonical exact functions with authored origin | 413 |
 | Canonical exact authored bytes | 93,206 |
 

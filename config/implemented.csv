@@ -107,6 +107,7 @@ InitializeRetainedAuxiliaryStorage
 InitializeRetainedDirect3DInterface
 PlayRetainedPreparedMusic
 RecomposeSecondaryHostMotion
+RegisterRetainedPbgFile
 ReleaseRetainedTextureStorage
 ReleaseRetainedWorldBuffer
 ResetSecondaryHostVector
