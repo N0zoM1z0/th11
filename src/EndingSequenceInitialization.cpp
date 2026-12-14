@@ -8,6 +8,7 @@
 #include "ResourceFile.hpp"
 #include "ErrorLog.hpp"
 #include <new>
+#include <stddef.h>
 #include <string.h>
 
 extern unsigned int g_ReplayStageBonus;
@@ -15,6 +16,19 @@ extern char g_SecondaryProgramFilename[];
 
 namespace
 {
+// The saved statistics trailer begins at +0x2ddd4. The twelve ending
+// records occupy its +0x16..+0x21 bytes, followed by the completion byte.
+struct EndingStatisticsView
+{
+    unsigned char unknown000[0x2ddea];
+    unsigned char endingFlags[12];
+    unsigned char completion;
+};
+typedef char EndingFlagsOffset[(offsetof(EndingStatisticsView, endingFlags) == 0x2ddea) ? 1 : -1];
+typedef char EndingCompletionOffset[(offsetof(EndingStatisticsView, completion) == 0x2ddf6) ? 1 : -1];
+enum { EndingSeen = 1, EndingDifficultyFlag = 0x10 };
+
+
 struct EndingChainElement : ChainElement
 {
     EndingChainElement()
@@ -60,13 +74,13 @@ int __stdcall InitializeEndingSequence(EndingSequenceView *self)
     self->ending = 3 * g_MeshEffectSelection0 + g_MeshEffectSelection1;
     if (!g_ReplayStageBonus) self->ending += 6;
     int ending = self->ending;
-    unsigned char *statistics = g_SecondaryGameplayStatistics;
-    if (!statistics[0x2ddea + ending]) self->stateFlags |= 1;
-    if (!statistics[0x2ddf6]) self->stateFlags |= 2;
-    statistics[0x2ddea + self->ending] = 1;
+    EndingStatisticsView *statistics = reinterpret_cast<EndingStatisticsView *>(g_SecondaryGameplayStatistics);
+    if (!statistics->endingFlags[ending]) self->stateFlags |= 1;
+    if (!statistics->completion) self->stateFlags |= 2;
+    statistics->endingFlags[self->ending] = EndingSeen;
     if (g_SecondaryActorDifficulty >= 1)
-        statistics[0x2ddea + self->ending] |= 0x10;
-    if (self->ending >= 6) statistics[0x2ddf6] = 1;
+        statistics->endingFlags[self->ending] |= EndingDifficultyFlag;
+    if (self->ending >= 6) statistics->completion = 1;
 
     const char *filename = g_EndingScriptFilenames[self->ending];
     g_SecondaryProgramFilename[0] = 0;

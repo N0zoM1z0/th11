@@ -375,3 +375,24 @@ animation signal producers and preserves the native private argument
 interfaces. All four fields and the complete extent pass scoped cold
 replay; no original entry reference or nominal TU has been established.
 Evidence: `.analysis/gpt-web-20261213z/ending-load-copy-{review.txt,cold.log,strict.json}`.
+
+### 2026-12-14: typed ending statistics cells
+
+The 559-byte initializer now uses a physical EndingStatisticsView. The
+statistics trailer at +0x2DDD4 (also used by the statistics writer and
+EndingStatisticsTrailer) contains twelve ending flag bytes at +0x16 and the
+completion byte at +0x22. The typed view verifies their absolute offsets
+at compile time. It preserves the original nonzero test, index snapshot,
+subsequent index reloads, assignment of 1 and difficulty-dependent OR of
+0x10. The menu's unlock path independently fills sixteen bytes starting at
+the same ending-flag array; the meaning of the remaining trailer bytes is
+not established.
+
+The full cold owner remains 559 bytes, 27 strictly replayed fields and
+one differing byte at +322 (the commuted SIB in the first flag test).
+Reference, pointer, offset, helper and aggregate source alternatives did
+not close that difference. All thirteen affected exact units passed in
+three cold contexts. No exact credit is added.
+Evidence: `.analysis/gpt-web-20261214/ending-typed-final-strict.json`,
+`ending-typed-final-build.log`, `ending-typed-affected-cold.log` and
+the `ending-new-*-strict.json` trials in the same directory.
