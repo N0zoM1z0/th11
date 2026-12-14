@@ -1814,3 +1814,15 @@ its ordinary free-function facade to inline to the actual sprite-binding
 member. Both reviewed calls and all 31 bytes match with the native EAX VM,
 EDI document and stacked sprite index. Original nominal ownership is open.
 Evidence: `.analysis/gpt-web-20261214l/sprite-reset-strict.json`.
+
+### Retained tween and node initialization entries (2026-12-14)
+
+The five independent 8-byte entries at 401F70 through 401FB0 clear
+duration at +44, +34, +44, +24 and +24. They correspond to the
+physical tween layouts already used by ResetAnimationVm; the
+identical vector and scalar variants do not distinguish their original
+nominal owners. The 401FC0 entry initializes an animation list node
+with its owner, then clears next and previous. Separate assignments
+recover the native link order, unlike the chained-assignment trial.
+All six independently rooted linked contributions match without
+address fields. Evidence: `.analysis/gpt-web-20261214o/vm-init-cold.log`.

@@ -28276,3 +28276,87 @@ symbol = "?ReadRetainedMusicDecoder@@YGPAUMusicDecoderView@@PAUMusicSoundBaseVie
 target_address = 0x0044AAC0
 size = 4
 linkages = []
+
+[units.clear-retained-stage-vector-tween]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationVmInitializers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-vm-initializers-context.cpp"]
+output_dir = "build/match-linked/ClearRetainedStageVectorTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ClearRetainedStageVectorTweenProbe@4"
+functions = ["ClearRetainedStageVectorTween"]
+symbol = "?ClearRetainedStageVectorTween@@YGXPAUStageVectorTween@@@Z"
+target_address = 0x00401F70
+size = 8
+linkages = []
+
+[units.clear-retained-float-pair-tween]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationVmInitializers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-vm-initializers-context.cpp"]
+output_dir = "build/match-linked/ClearRetainedFloatPairTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ClearRetainedFloatPairTweenProbe@4"
+functions = ["ClearRetainedFloatPairTween"]
+symbol = "?ClearRetainedFloatPairTween@@YGXPAUAnimationFloatPairTween@@@Z"
+target_address = 0x00401F80
+size = 8
+linkages = []
+
+[units.clear-retained-int-vector-tween]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationVmInitializers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-vm-initializers-context.cpp"]
+output_dir = "build/match-linked/ClearRetainedIntVectorTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ClearRetainedIntVectorTweenProbe@4"
+functions = ["ClearRetainedIntVectorTween"]
+symbol = "?ClearRetainedIntVectorTween@@YGXPAUAnimationIntVectorTween@@@Z"
+target_address = 0x00401F90
+size = 8
+linkages = []
+
+[units.clear-retained-int-scalar-tween]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationVmInitializers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-vm-initializers-context.cpp"]
+output_dir = "build/match-linked/ClearRetainedIntScalarTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ClearRetainedIntScalarTweenProbe@4"
+functions = ["ClearRetainedIntScalarTween"]
+symbol = "?ClearRetainedIntScalarTween@@YGXPAUAnimationIntScalarTween@@@Z"
+target_address = 0x00401FA0
+size = 8
+linkages = []
+
+[units.clear-retained-float-scalar-tween]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationVmInitializers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-vm-initializers-context.cpp"]
+output_dir = "build/match-linked/ClearRetainedFloatScalarTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ClearRetainedFloatScalarTweenProbe@4"
+functions = ["ClearRetainedFloatScalarTween"]
+symbol = "?ClearRetainedFloatScalarTween@@YGXPAUAnimationFloatScalarTween@@@Z"
+target_address = 0x00401FB0
+size = 8
+linkages = []
+
+[units.reset-retained-animation-vm-node]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationVmInitializers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-vm-initializers-context.cpp"]
+output_dir = "build/match-linked/ResetRetainedAnimationVmNode"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "ResetRetainedAnimationVmNodeProbe@8"
+functions = ["ResetRetainedAnimationVmNode"]
+symbol = "?ResetRetainedAnimationVmNode@@YGXPAUAnimationVmNode@@PAUAnimationVmView@@@Z"
+target_address = 0x00401FC0
+size = 11
+linkages = []
