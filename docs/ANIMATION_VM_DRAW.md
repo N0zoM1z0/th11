@@ -226,3 +226,15 @@ bytes) are exact with no address fields. Target-attested span reviews
 confirm CC boundaries and no observed incoming or foreign interior
 references. Evidence: `.analysis/gpt-web-20261213y/vm-access-*-review.txt`
 and `vm-access-cold.log`.
+
+### Retained XY rotation/translation entries (2026-12-14)
+
+The independent entries at 450350 and 450390 both take a destination pair,
+local X/Y, sine/cosine and origin X/Y. They store the rotated-and-translated
+pair with no intermediate float rounding. Under the default pinned VC9
+floating-point profile the natural two assignments produce the original
+56-byte x87 sequence in both separately rooted links. The /fp:fast control
+instead emits two non-popping multiplies and is four bytes shorter.
+All bytes match with no address fields. The original two nominal owners
+remain indeterminate.
+Evidence: `.analysis/gpt-web-20261214f/rotate-retained-animation-point*-strict.json`.

@@ -27893,3 +27893,31 @@ relocations = [
   { offset = 19, type = "DIR32", symbol = "?g_SecondaryPlayerValue@@3HA", target = 0x004A56F0 },
   { offset = 27, type = "DIR32", symbol = "?g_SecondaryPlayerValue@@3HA", target = 0x004A56F0 },
 ]
+
+[units.rotate-retained-animation-point]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationPointRotation.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-point-rotation-context.cpp"]
+output_dir = "build/match-linked/RotateRetainedAnimationPoint"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationPointRotationProbe@28"
+functions = ["RotateRetainedAnimationPoint"]
+symbol = "?RotateRetainedAnimationPoint@@YGXPAUAnimationFloatPair@@MMMMMM@Z"
+target_address = 0x00450350
+size = 56
+linkages = []
+
+[units.rotate-retained-animation-point-copy]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationPointRotation.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-point-rotation-context.cpp"]
+output_dir = "build/match-linked/RotateRetainedAnimationPointCopy"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationPointRotationCopyProbe@28"
+functions = ["RotateRetainedAnimationPointCopy"]
+symbol = "?RotateRetainedAnimationPointCopy@@YGXPAUAnimationFloatPair@@MMMMMM@Z"
+target_address = 0x00450390
+size = 56
+linkages = []

@@ -1492,3 +1492,5 @@ InitializeRetainedAnimationMatrix
 SuspendRetainedAnimationTree
 ResumeRetainedAnimationTree
 DecreaseRetainedPlayerValue
+RotateRetainedAnimationPoint
+RotateRetainedAnimationPointCopy
