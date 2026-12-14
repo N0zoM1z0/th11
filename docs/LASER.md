@@ -1339,3 +1339,17 @@ exact consumers of LaserLinePatterns.cpp pass scoped cold replay in six
 contexts, as does the new reflection unit.
 Evidence: `.analysis/gpt-web-20261214k/reflect-real-angle-coff-strict.json`,
 `reflection-cold.log` and `reflection-*-cold.log`.
+
+### Real drop polar producer in the beam-clear context (2026-12-14)
+
+Both whole-beam clear frontiers now link SecondaryDropPolar.cpp as normal
+COFF, so the real drop allocator's polar call no longer relies on an
+unresolved anchor. The ordinary COFF boundary preserves the existing
+caller layout; /GL alone adds a byte to each owner. The selected line
+owner retains 469 bytes and 140/142 aligned instructions; the infinite
+owner retains 626 bytes and 188/192. The line has 13 strict byte
+differences; the infinite owner's angle field is still displaced by one
+byte. Five changes to the Y-coordinate update did not improve the latter.
+No canonical exact unit uses these changed frontier contexts.
+Evidence: `.analysis/gpt-web-20261214l/laser-*-clear-selected-diag.log`
+and the corresponding strict logs.
