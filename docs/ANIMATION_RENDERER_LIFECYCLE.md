@@ -302,3 +302,10 @@ the measured VM rotation/dirty flag and three-channel color layouts. All
 four owners and the sole renderer-root field pass cold strict replay.
 Original nominal classes and source partition remain indeterminate.
 Evidence: `.analysis/gpt-web-20261214v/render-helpers-cold.log`.
+
+The retained VM X/Z rotation getters at 419680/419690 and independent
+embedded VM deleting entry at 429800 now match 4, 4 and 41 bytes. The
+latter uses the existing StageEmbeddedVm destructor followed by ordinary
+operator delete, preserving its two original call fields and returning the
+saved address. Original nominal ownership remains indeterminate. All three
+pass the focused cold proof in `.analysis/gpt-web-20261214y/vm-cold.log`.
