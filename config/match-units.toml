@@ -28360,3 +28360,48 @@ symbol = "?ResetRetainedAnimationVmNode@@YGXPAUAnimationVmNode@@PAUAnimationVmVi
 target_address = 0x00401FC0
 size = 11
 linkages = []
+
+[units.read-from-surface-frontier]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SurfaceBuffer.cpp"
+inputs = ["src/SurfaceBuffer.hpp"]
+support_sources = ["probes/surface-buffer-context.cpp"]
+output_dir = "build/match-linked/SurfaceBufferTransfer"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SurfaceBufferTransferProbe@16"
+functions = ["ReadFromSurface"]
+symbol = "?ReadFromSurface@SurfaceBufferView@@QAE_NPAUIDirect3DSurface9@@@Z"
+target_address = 0x00444010
+size = 201
+linkages = [{ offset = 148, type = "REL32", symbol = "_memcpy", target = 0x0046D630 }]
+
+[units.write-to-surface-frontier]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SurfaceBuffer.cpp"
+inputs = ["src/SurfaceBuffer.hpp"]
+support_sources = ["probes/surface-buffer-context.cpp"]
+output_dir = "build/match-linked/SurfaceBufferTransfer"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SurfaceBufferTransferProbe@16"
+functions = ["WriteToSurface"]
+symbol = "?WriteToSurface@SurfaceBufferView@@QAE_NPAUIDirect3DSurface9@@@Z"
+target_address = 0x004440E0
+size = 217
+linkages = [{ offset = 164, type = "REL32", symbol = "_memcpy", target = 0x0046D630 }]
+
+[units.blend-to-surface-frontier]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SurfaceComposite.cpp"
+inputs = ["src/SurfaceComposite.hpp"]
+support_sources = ["probes/surface-composite-context.cpp"]
+output_dir = "build/match-linked/SurfaceComposite"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SurfaceCompositeProbe@24"
+functions = ["BlendToSurface"]
+symbol = "?BlendToSurface@SurfaceCompositeView@@QAE_NPAUIDirect3DSurface9@@HHHH@Z"
+target_address = 0x004441C0
+size = 657
+linkages = []

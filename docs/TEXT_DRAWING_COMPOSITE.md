@@ -144,3 +144,12 @@ accumulator remains at 30 bytes with six differing scheduling bytes; varying
 parameter order did not resolve those differences. Evidence:
 `.analysis/gpt-web-20261213x/pixel-fill-affected-cold.log` and
 `fill-text-background-4444-final-strict.json`.
+
+### Shared physical workspace (2026-12-14)
+
+SurfaceCompositeView now uses the existing TextSurfaceView layout, rather
+than redeclaring the DIB handle and buffer fields. This retains its full
+686-byte candidate and all original arithmetic and byte-write ordering.
+The new focused 657-byte target frontier has no address fields; its three
+COM calls are indirect. Frame alignment and register lifetimes remain open.
+Evidence: `.analysis/gpt-web-20261214o/blend-to-surface-frontier-final-diag.log`.

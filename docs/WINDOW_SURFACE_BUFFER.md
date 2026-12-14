@@ -121,3 +121,18 @@ and write-path register selection remain open. Explicit free stdcall inputs
 and /EHsc retain those same results. A direct-pitch version gives201/201 but
 removes the observed cached pitch; a nested-success flow gives212/212. None
 is exact. Avoid repeating these contexts without new target evidence.
+
+### Shared text workspace and reproducible transfer frontiers (2026-12-14)
+
+The two transfer method views now inherit the established physical
+TextSurfaceView, using its bitmap, pixels and pitch fields. The unsigned
+row-byte conversion preserves the original memcpy size contract.
+The complete focused read/write frontiers declare their independently
+reviewed memcpy fields. A dynamic caller that invokes both methods
+without tail forwarding preserves the unaligned stack convention and
+reproduces the historical 202/205-byte candidates (native 201/217).
+The separate tail-forwarding callers instead generate aligned 213/216-byte
+contributions. Changing local record layout, rectangle initialization,
+row loop or load order does not improve the selected context. No canonical
+exact consumer uses the changed method views.
+Evidence: `.analysis/gpt-web-20261214o/*-surface-frontier-final-diag.log`.

@@ -3,7 +3,7 @@
 bool SurfaceCompositeView::BlendToSurface(IDirect3DSurface9 *surface,
     int x, int y, int copyWidth, int copyHeight)
 {
-    if (!hasBuffer)
+    if (!bitmap)
         return false;
     D3DSURFACE_DESC description;
     surface->GetDesc(&description);
@@ -15,8 +15,8 @@ bool SurfaceCompositeView::BlendToSurface(IDirect3DSurface9 *surface,
     D3DLOCKED_RECT locked;
     if (surface->LockRect(&locked, &area, 0) != D3D_OK)
         return false;
-    unsigned int sourcePitch = rowBytes;
-    unsigned char *source = pixels;
+    unsigned int sourcePitch = static_cast<unsigned int>(pitch);
+    unsigned char *source = static_cast<unsigned char *>(pixels);
     int destinationPitch = locked.Pitch;
     if (description.Format == format)
     {
