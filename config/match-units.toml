@@ -31325,3 +31325,67 @@ symbol = "?SetRetainedVmRotationZ@@YGXPAUAnimationVmView@@M@Z"
 target_address = 0x0040BA60
 size = 17
 linkages = []
+
+[units.retained-enemy-is-active]
+artifact_kind = "linked-pe"
+source = "src/RetainedSecondarySceneFlags.cpp"
+inputs = []
+support_sources = ["probes/retained-secondary-scene-flags-context.cpp"]
+output_dir = "build/match-linked/RetainedSecondarySceneFlags"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSecondarySceneFlagsProbe@4"
+functions = ["RetainedEnemyIsActive"]
+symbol = "?RetainedEnemyIsActive@@YAHXZ"
+target_address = 0x00406840
+size = 15
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_MeshEffectEnemy@@3PAUMeshEffectEnemyView@@A", target = 0x004A8D64 },
+]
+
+[units.set-retained-player-damage-mode]
+artifact_kind = "linked-pe"
+source = "src/RetainedSecondarySceneFlags.cpp"
+inputs = []
+support_sources = ["probes/retained-secondary-scene-flags-context.cpp"]
+output_dir = "build/match-linked/RetainedSecondarySceneFlags"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSecondarySceneFlagsProbe@4"
+functions = ["SetRetainedPlayerDamageMode"]
+symbol = "?SetRetainedPlayerDamageMode@@YAXXZ"
+target_address = 0x00407620
+size = 16
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+]
+
+[units.read-retained-player-special-flag]
+artifact_kind = "linked-pe"
+source = "src/RetainedSecondarySceneFlags.cpp"
+inputs = []
+support_sources = ["probes/retained-secondary-scene-flags-context.cpp"]
+output_dir = "build/match-linked/RetainedSecondarySceneFlags"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSecondarySceneFlagsProbe@4"
+functions = ["ReadRetainedPlayerSpecialFlag"]
+symbol = "?ReadRetainedPlayerSpecialFlag@@YAIXZ"
+target_address = 0x00407650
+size = 18
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+]
+
+[units.read-retained-player-special-flag-copy]
+artifact_kind = "linked-pe"
+source = "src/RetainedSecondarySceneFlags.cpp"
+inputs = []
+support_sources = ["probes/retained-secondary-scene-flags-context.cpp"]
+output_dir = "build/match-linked/RetainedSecondarySceneFlags"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedSecondarySceneFlagsProbe@4"
+functions = ["ReadRetainedPlayerSpecialFlagCopy"]
+symbol = "?ReadRetainedPlayerSpecialFlagCopy@@YAIXZ"
+target_address = 0x004106B0
+size = 18
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+]

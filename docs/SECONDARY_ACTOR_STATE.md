@@ -411,3 +411,10 @@ local and alternate independent caller sequences failed to close the
 frame gap. Original nominal class and TU ownership remain indeterminate.
 Evidence: `.analysis/gpt-web-20261214c/aux-motion-build.log` and
 `aux-motion-final-cold.log` in the same directory.
+
+The four retained scene-state entries at 406840, 407620, 407650 and 4106B0
+now pass cold exact replay (15/16/18/18 bytes). The first tests the enemy's
+active field, the second sets the player's damage mode, and the latter two
+read the same player flag bit. The original physical global roots and all
+four linked fields are verified; nominal ownership is undetermined.
+Evidence: `.analysis/gpt-web-20261214aa/scene-flags-cold.log`.

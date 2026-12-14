@@ -84,6 +84,8 @@ InitializeRetainedAuxiliaryStorage,0x0040E070,function
 InitializeRetainedDirect3DInterface,0x00446AB0,function
 PlayRetainedPreparedMusic,0x00449FB0,function
 ReadAnimationFileTexture,0x0042B650,function
+ReadRetainedPlayerSpecialFlag,0x00407650,function
+ReadRetainedPlayerSpecialFlagCopy,0x004106B0,function
 RecomposeSecondaryHostMotion,0x00459670,function
 RegisterRetainedPbgFile,0x004421B0,function
 ReleaseRetainedTextureStorage,0x00454AE0,function
@@ -124,6 +126,7 @@ BeginSecondaryPlayerDeath,0x004327D0,function
 BeginSecondaryStackFrame,0x0045DCE0,function
 BeginSecondaryStageTransition,0x00405130,function
 BindAnimationFileScript,0x0044ADA0,function
+RetainedEnemyIsActive,0x00406840,function
 RetainedTimerChanged42F3D0,0x0042F3D0,function
 SecondaryHostBulletPolarVector::SetPolar,0x004197B0,function
 SecondaryVector2SetPolar,0x00459AA0,function
@@ -136,6 +139,7 @@ SetRetainedIntScalarDuration,0x0044F360,function
 SetRetainedIntScalarInitial,0x0044F3A0,function
 SetRetainedIntScalarMode,0x0044F390,function
 SetRetainedIntScalarTarget,0x0044F3B0,function
+SetRetainedPlayerDamageMode,0x00407620,function
 SetRetainedVectorComponents4231B0,0x004231B0,function
 SetRetainedVmRotationZ,0x0040BA60,function
 SetRetainedVmScale,0x00401EE0,function
