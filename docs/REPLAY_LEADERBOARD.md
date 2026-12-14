@@ -188,3 +188,23 @@ storage release at 4378B0 corroborates the layout. A dynamic ordinary caller
 preserves the ESI receiver, and the complete 45-byte contribution matches
 both free calls at +8 and +30 and every non-address byte. Original nominal
 ownership remains unknown. Evidence: `.analysis/gpt-web-20261214h/buffers-strict.json`.
+
+### Typed decoded record headers (2026-12-14)
+
+The loader now expresses the common 12-byte record header as signature,
+version, checksum and length, with a distinct score-record header carrying
+its table index at +0x0c. The seed record does not have that index. Compile-time
+layout checks and the existing archive types replace anonymous byte-offset
+loads and literal archive sizes. The native version/checksum/length check
+order and the final length reload are unchanged.
+
+The cold 381-byte loader replays all eight declared REL32 fields and retains
+exactly the previous 29 non-field differences. The 96-byte factory passes its
+focused cold replay. Both wide consumers (`apply-menu-joystick-bindings` and
+`clear-scene-projectiles`) also pass the strict byte/field comparator in
+incremental diagnostic links with the changed TU freshly compiled and cached
+other objects; these are not new cold receipts. The pre-existing nonexact
+`load-front-resources` owner fails the same complete-contribution-size check
+before and after this change. No exact promotion is claimed for the loader
+or front-resource owner. Logs: `.analysis/gpt-web-20261214-next/loader-typed-strict.log`,
+`loader-consumers.log`, `front-resources-baseline.log`.

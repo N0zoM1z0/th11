@@ -21,6 +21,23 @@ struct ReplayLeaderboardFileHeader
 typedef char ReplayLeaderboardFileHeaderSize[
     (sizeof(ReplayLeaderboardFileHeader) == 0x18) ? 1 : -1];
 
+// Both decoded record families share the same 12-byte on-disk header.
+// Only the score record has a table index immediately after that header.
+struct ReplayLeaderboardRecordHeader
+{
+    unsigned short signature, version;
+    unsigned int checksum, length;
+};
+struct ReplayLeaderboardScoreHeader
+{
+    ReplayLeaderboardRecordHeader record;
+    unsigned int index;
+};
+typedef char ReplayLeaderboardRecordHeaderSize[
+    (sizeof(ReplayLeaderboardRecordHeader) == 0x0c) ? 1 : -1];
+typedef char ReplayLeaderboardScoreIndexOffset[
+    (offsetof(ReplayLeaderboardScoreHeader, index) == 0x0c) ? 1 : -1];
+
 __forceinline void ResetReplayLeaderboardFileHeader(ReplayLeaderboardRuntimeView *state)
 {
     state->sourceFile = static_cast<unsigned char *>(malloc(sizeof(ReplayLeaderboardFileHeader)));
@@ -68,10 +85,10 @@ int __stdcall LoadReplayLeaderboardRecords(ReplayLeaderboardRuntimeView *self)
     {
         if (header->signature == 0x31314854 && header->version == 4)
         {
-            ScatterXorBlocks(self->sourceFile + 0x18, header->packedSize, 0xAC, 0x35,
+            ScatterXorBlocks(self->sourceFile + sizeof(ReplayLeaderboardFileHeader), header->packedSize, 0xAC, 0x35,
                 0x10, header->packedSize);
             header = reinterpret_cast<ReplayLeaderboardFileHeader *>(self->sourceFile);
-            unsigned char *payload = self->sourceFile + 0x18;
+            unsigned char *payload = self->sourceFile + sizeof(ReplayLeaderboardFileHeader);
             self->decodedFile = static_cast<unsigned char *>(malloc(header->decodedSize * 4));
             header = reinterpret_cast<ReplayLeaderboardFileHeader *>(self->sourceFile);
             DecompressArchiveData(header->decodedSize, payload, header->packedSize, self->decodedFile);
@@ -80,28 +97,30 @@ int __stdcall LoadReplayLeaderboardRecords(ReplayLeaderboardRuntimeView *self)
             unsigned char *record = self->decodedFile;
             while (remaining > 0)
             {
-                unsigned short signature = *reinterpret_cast<unsigned short *>(record);
+                const ReplayLeaderboardRecordHeader &fields =
+                    *reinterpret_cast<const ReplayLeaderboardRecordHeader *>(record);
+                unsigned short signature = fields.signature;
                 if (signature == 0x5243)
                 {
-                    if (!*reinterpret_cast<unsigned short *>(record + 2) &&
-                        reinterpret_cast<ReplayPayloadChecksumView *>(record)->SumPayloadBytes(0x68d4) ==
-                            *reinterpret_cast<unsigned int *>(record + 4) &&
-                        *reinterpret_cast<unsigned int *>(record + 8) == 0x68d4)
+                    if (!fields.version &&
+                        reinterpret_cast<ReplayPayloadChecksumView *>(record)->SumPayloadBytes(sizeof(ReplayScoreArchiveView)) ==
+                            fields.checksum &&
+                        fields.length == sizeof(ReplayScoreArchiveView))
                     {
-                        unsigned int index = *reinterpret_cast<unsigned int *>(record + 0x0c);
-                        memcpy(&self->scores[index], record, 0x68d4);
+                        unsigned int index = reinterpret_cast<const ReplayLeaderboardScoreHeader *>(record)->index;
+                        memcpy(&self->scores[index], record, sizeof(ReplayScoreArchiveView));
                     }
                 }
                 else if (signature == 0x5453)
                 {
-                    if (!*reinterpret_cast<unsigned short *>(record + 2) &&
-                        reinterpret_cast<ReplayPayloadChecksumView *>(record)->SumPayloadBytes(0x448) ==
-                            *reinterpret_cast<unsigned int *>(record + 4) &&
-                        *reinterpret_cast<unsigned int *>(record + 8) == 0x448)
-                        memcpy(&self->seed, record, 0x448);
+                    if (!fields.version &&
+                        reinterpret_cast<ReplayPayloadChecksumView *>(record)->SumPayloadBytes(sizeof(ReplaySeedArchiveView)) ==
+                            fields.checksum &&
+                        fields.length == sizeof(ReplaySeedArchiveView))
+                        memcpy(&self->seed, record, sizeof(ReplaySeedArchiveView));
                 }
                 else break;
-                unsigned int length = *reinterpret_cast<unsigned int *>(record + 8);
+                unsigned int length = fields.length;
                 remaining = static_cast<int>(static_cast<unsigned int>(remaining) - length);
                 if (remaining < 0) break;
                 record += length;
