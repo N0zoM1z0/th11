@@ -38,9 +38,9 @@ count new exact credit from this checkpoint.
 All `state*`, `dispatch*`, `spell*` and `global*` evidence names below are
 relative to `.analysis/gpt-6.2-sol-dispatch/`.
 
-Two independent projectile angle copies (`0x433C80`, `0x4354F0`) now
-have cold exact proofs, 31 and 52 bytes respectively. The pointer-output
-copy at `0x433CA0` is source-present but still 24/35 bytes. See
+All three projectile angle copies (`0x433C80`, `0x433CA0`, `0x4354F0`)
+have exact proofs (31, 35 and 52 bytes); the strict Oracle passes the
+pointer-output copy again on 2026-12-14. See
 [SECONDARY_PROJECTILES](SECONDARY_PROJECTILES.md).
 
 The independent leaderboard storage release at `0x4378B0` is now exact
@@ -54,6 +54,29 @@ The 738-byte runtime session initializer at `0x4298C0` now passes strict
 comparison across all 40 fields and every byte; see [runtime application](RUNTIME_APPLICATION.md).
 The D3D tick worker startup and callback at `0x4430F0`/`0x443200` are also
 exact (70 and 18 bytes); see [thread lifetime](THREADINF_LIFECYCLE.md).
+
+## Backlog triage (2026-12-14)
+
+The authored backlog is 221 functions and 194,265 bytes. 126 of them
+(75,672 bytes) have no manifest unit, so nothing has ever compiled or compared
+them; list them with `report-exact-backlog.py --no-unit` and size them with
+`probe-ltcg-backlog.py --source F --no-unit` before writing units. The other 95
+are measured in `config/frontiers.toml` (144 linked frontiers, built cold on
+2026-12-14). `check-frontier.py --show NAME` lists their residual instructions.
+Closest authored frontiers after link-field masking:
+`initialize-ending-sequence` (1 of 559 bytes), `draw-menu-page0f` (3/964),
+`pause-secondary-gameplay-player-frontier` (5/31), `release-runtime-session`
+(8/431), `emit-secondary-actor-effects` (9/457) and
+`initialize-replay-segment-storage` (9/63).
+
+`runtime-game-screen-position` (`0x4208B0`) matches every masked byte. Strict
+acceptance is blocked by the Oracle: six DIR32 fields address its
+function-local static vector and guard, which have no public or static MAP
+symbol under `/GL`. Its three `__real@` constants are public and can be
+declared. Accepting it needs a new, tested lane that authenticates
+function-local static data, for example from the PDB module symbols.
+`replay-append-write-segment` has no linked extent in its build, so it has no
+frontier entry.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 

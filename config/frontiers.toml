@@ -1,0 +1,1014 @@
+# Source-present TH11 functions that are not exact yet, checked by
+# scripts/check-frontier.py. `unit` names the manifest unit whose linked graph
+# builds the function; symbol/address/size default to that unit's own owner.
+# residual: hex byte offsets (ranges) that differ from the original after the
+# candidate's link-resolved fields are masked. Record changes with --update or
+# --add rather than by hand. A residual measurement grants no exact credit.
+
+[frontier.commit-pause-menu-score]
+function = "CommitPauseMenuScore"
+unit = "commit-pause-menu-score"
+candidate_size = 31
+target_sha256 = "b068b4dc5dfa11017547e791dd4988631aab0885fcc897d22a8541cda8105447"
+residual = ["C", "11-12", "17-19", "1E-20"]
+
+[frontier.initialize-replay-segment-storage]
+function = "InitializeReplaySegmentStorage"
+unit = "initialize-replay-segment-storage"
+candidate_size = 63
+target_sha256 = "082522a22445d6c15957e6cb7dc940a3a974a0d961133d758707d4b4ac61f00b"
+residual = ["19-21"]
+
+[frontier.pause-secondary-gameplay-player-frontier]
+function = "PauseSecondaryGameplayPlayer"
+unit = "pause-secondary-gameplay-player-frontier"
+candidate_size = 31
+target_sha256 = "99c01ae6f046a2d1e2c16553a850506465958e0b0d182f503dc96c0b18b789f7"
+residual = ["0", "2", "8", "13", "1D"]
+
+[frontier.load-animation-document-immediate]
+function = "LoadAnimationDocumentImmediate"
+unit = "load-animation-document-immediate"
+candidate_size = 73
+target_sha256 = "330d46a9142b24e1d20b5d08fca9323b01855940135dfe4d21f81dcc64e03d82"
+residual = ["0-9", "E", "13-18", "1D-27", "2A-2E", "30-36", "3B-48"]
+
+[frontier.create-hint-manager]
+function = "CreateHintManager"
+unit = "create-hint-manager"
+candidate_size = 69
+target_sha256 = "7e2a609e08d213dba8cbf8ebbbe8a4735f817deb889fd2f6f0bb3356ca1e0dad"
+residual = ["0-6", "B-15", "1A-1C", "29", "40-48"]
+
+[frontier.apply-secondary-player-death-penalty]
+function = "ApplySecondaryPlayerDeathPenalty"
+unit = "apply-secondary-player-death-penalty"
+candidate_size = 102
+target_sha256 = "d48b26aca1f1912fc1855cb957d0f966972a7b6df2a009279b9f5e6d406e023f"
+residual = ["5-7", "C-13", "2F", "40-41"]
+
+[frontier.runtime-sound-read-thread]
+function = "RuntimeSoundReadThread"
+unit = "runtime-sound-read-thread"
+candidate_size = 112
+target_sha256 = "8520e3f889d906d25c4a1d159f0050b81e35b00ba2b36faec90839c2645d7760"
+residual = ["1-7", "C-10", "17-19", "1E-1F", "24-27", "29-35", "3A-3E", "43-48", "4D-55", "5A-5B", "60", "65", "6A-6F"]
+
+[frontier.update-ending-sequence]
+function = "UpdateEndingSequence"
+unit = "update-ending-sequence"
+candidate_size = 114
+target_sha256 = "221b504351fc6f809fa6460404b27d28288e104e5f5bab7e71ff84417261c803"
+residual = ["D", "26", "2C", "31", "3D", "46-50", "55-59", "5B-61", "63-66", "6B-6E", "70-73"]
+
+[frontier.update-bullet-initial-speed]
+function = "UpdateBulletInitialSpeed"
+unit = "update-bullet-initial-speed"
+candidate_size = 121
+target_sha256 = "5a46774d6d93f4613eee312f8217e3f386349cd594d71d552044c8c813c46a1e"
+residual = ["1-17", "1C-27", "2C-51", "56-5C", "61-6E", "70-71", "76-78"]
+
+[frontier.animation-document-acquire-trace-frontier]
+function = "AcquireAnimationDocument"
+unit = "animation-document-acquire-trace-frontier"
+candidate_size = 127
+target_sha256 = "3785c97ef46124a4b0472227f0111e1ceb9ecd695a947381148df048c44b8615"
+residual = ["26-29", "2E-3C", "3E-41", "46-4E", "53-61", "66-6E", "73", "78-7E"]
+
+[frontier.animation-document-primary-all-callers-frontier]
+function = "AcquireAnimationDocument"
+unit = "animation-document-primary-all-callers-frontier"
+candidate_size = 127
+target_sha256 = "3785c97ef46124a4b0472227f0111e1ceb9ecd695a947381148df048c44b8615"
+residual = ["26-29", "2E-3C", "3E-41", "46-4E", "53-61", "66-6E", "73", "78-7E"]
+
+[frontier.animation-document-real-callers-frontier]
+function = "AcquireAnimationDocument"
+unit = "animation-document-real-callers-frontier"
+candidate_size = 126
+target_sha256 = "3785c97ef46124a4b0472227f0111e1ceb9ecd695a947381148df048c44b8615"
+residual = ["26-28", "2D-3C", "3E-40", "45-46", "48-4D", "52-60", "65-6D", "72", "77-7D"]
+
+[frontier.clear-secondary-dialogue-actors]
+function = "ClearSecondaryDialogueActors"
+unit = "clear-secondary-dialogue-actors"
+candidate_size = 121
+target_sha256 = "d4dbf061e37ec7b96cf34173971453ec6407b628501faef99bfb892727f64d47"
+residual = ["0-3", "8-12", "14-29", "2B-47", "4C-57", "5C-61", "64", "66-70", "75-7C"]
+
+[frontier.replay-header-storage-initialization]
+function = "InitializeReplayHeaderStorage"
+unit = "replay-header-storage-initialization"
+candidate_size = 137
+target_sha256 = "6b152ef2025d01c06fe11cc7e93a56b122795fa3c368095ca4a9584c84466f91"
+residual = ["C-D", "12-16", "18-2C", "31-35", "3A-3E", "43-48", "4D-4F", "51-60", "62-78"]
+
+[frontier.release-runtime-scene-owners]
+function = "ReleaseRuntimeSceneOwners"
+unit = "release-runtime-scene-owners"
+candidate_size = 139
+target_sha256 = "a6ce60aba97801eb7275911bee2ff05b96dfb7a0f85a1cd1a13e1b16ea6f8356"
+residual = ["0-2", "7-8", "D", "11-16", "1B-1C", "21-25", "2A-2F", "34-35", "3A-3E", "43-48", "4D-4E", "53-58", "5D-61", "66-67", "6C-70", "75", "8A-8C"]
+
+[frontier.decode-secondary-hud-best-time]
+function = "DecodeSecondaryHudBestTime"
+unit = "decode-secondary-hud-best-time"
+candidate_size = 151
+target_sha256 = "413e27acdde3f8e1328b501cc91e35a3724fdbe007c02dea661c5f2186548723"
+residual = ["55-5F", "61-62"]
+
+[frontier.stage-special-mode5-initialization-frontier]
+function = "InitializeSecondarySpecialMode5"
+unit = "stage-special-mode5-initialization-frontier"
+candidate_size = 159
+target_sha256 = "c153306222881c293cef97bf5dff91c5902323e64ad423591a90aab96d626680"
+residual = ["8", "26", "2E", "30", "36", "39", "3F", "42", "45", "4A", "65", "6F", "81", "83-84"]
+
+[frontier.read-secondary-float-argument]
+function = "ReadSecondaryFloatArgument"
+unit = "read-secondary-float-argument"
+candidate_size = 179
+target_sha256 = "531a2a868d5c2054f0fae8c3cb6722b535dd640d438f65d33cc382d7f3e7de66"
+residual = ["13-30", "35-44", "49-72", "74-77", "79-7E", "80-81", "85", "88-9A", "A0-B2"]
+
+[frontier.update-pause-session]
+function = "PauseContinueMenuView::Update"
+unit = "update-pause-session"
+candidate_size = 171
+target_sha256 = "8705be7f52faa028bbcc2cf4c5f708008e0efcfec18a7601d823d5a8d5ccfe77"
+residual = ["0-A", "F-11", "16-17", "1C-20", "25-27", "29-2C", "32-34", "39-3E", "43-49", "4E-51", "56-59", "5E-61", "66-6A", "6F-72", "77-78", "7A-7F", "90-94", "9C-9F", "A4-A7", "AB-AE"]
+
+[frontier.start-secondary-dialogue]
+function = "StartSecondaryDialogue"
+unit = "start-secondary-dialogue"
+candidate_size = 188
+target_sha256 = "3d803d21b5207c8c9f9c7d3af6620179d0f6ae3c4329d2491771ac4925f34188"
+residual = ["E-F", "25", "2A-34", "39", "3F-4F", "51", "56-6C", "6E-7C", "81-91", "96", "9B-9E", "A3-A5", "A7-BB"]
+
+[frontier.title-replay-recording-factory]
+function = "CreateReplayRecording"
+unit = "title-replay-recording-factory"
+candidate_size = 195
+target_sha256 = "f14016cab990f5549a74e104665ff2fd66c556b3734001dc0400410d9a3c3bbc"
+residual = ["74-7C", "81-8B", "90-91", "96-C6"]
+
+[frontier.set-animation-color-tween]
+function = "SetAnimationColorTween"
+unit = "set-animation-color-tween"
+candidate_size = 216
+target_sha256 = "d1b9d0f6778198294ee8e78e0103fca4d2101429ce297bec3c5ebb7bdd813bdc"
+residual = ["4-1A", "1D-2A", "2D-2E", "32-33", "37-3D", "3F-53", "5D", "63", "69", "6F", "76", "7C"]
+
+[frontier.set-animation-color2-tween]
+function = "SetAnimationColor2Tween"
+unit = "set-animation-color2-tween"
+candidate_size = 216
+target_sha256 = "382a417f974829adb848520bee5e08d8453f85c37e0776cf8adbac7d3ac129f5"
+residual = ["4-1B", "1D-2A", "2D-2E", "32-33", "37-53", "5D", "63", "69", "6F", "76", "7C"]
+
+[frontier.present-frame]
+function = "PresentFrame"
+unit = "present-frame"
+candidate_size = 233
+target_sha256 = "6c89dbcc083c1310cf6d21c780546d0b1c896a19ff6ac1bb265fe1dcc2963ce2"
+residual = ["0-6", "B-F", "14-1D", "22-37", "39-3E", "43-44", "49", "4E-54", "59-61", "66-69", "6E", "73-86", "8C", "91", "96-9B", "A0", "A2-A3", "A8", "B2", "B7-B8", "BD", "C1", "C6-CA", "CF-D2", "D7-D8", "DD-E0", "E2-E8"]
+
+[frontier.allocate-secondary-death-effect]
+function = "AllocateSecondaryDeathEffect"
+unit = "allocate-secondary-death-effect"
+candidate_size = 228
+target_sha256 = "43f775e44e570e1656d075b3d3acb7ae4b3a2ad1783d346a80930449e655abe6"
+residual = ["97", "9B", "A3", "B6", "BB-BC", "C1-D4", "D6-D8", "DD-E4"]
+
+[frontier.laser-line-acceleration]
+function = "LaserLineInf::Unknown2c"
+unit = "laser-line-acceleration"
+candidate_size = 237
+target_sha256 = "a7c50da8a26349523ad0b69eec4f4aa9936dedc7de22565624625d73e334e3eb"
+residual = ["0-F", "12-15", "18-1E", "20-22", "27-31", "36-40", "45-48", "4A-4E", "50-7C", "7F", "81", "88", "8B", "8E-9A", "9F-AD", "AF-C3", "C8-CF", "D1-D2", "D7-E2", "E7-EC"]
+
+[frontier.hint-manager-constructor]
+function = "HintInf::HintInf"
+unit = "hint-manager-constructor"
+candidate_size = 241
+target_sha256 = "92c715ce27132bfefd42623031ce6572157ecf64c9a10b8bbba5f3384fc228fa"
+residual = ["13-14", "16-17", "19-1A", "1D", "20", "22-23", "25-26", "29", "2B-2C", "2E-2F", "32", "34-35", "37-38", "3B", "3D-3E", "40-41", "44", "46-47", "49-4A", "4D", "4F-50", "52-53", "56", "58-59", "5B-5C", "5E-5F", "64-65", "68", "6E", "73-74", "79-7A", "80", "85-86", "8B-8C", "92", "97-98", "9D-9E", "A4", "A9-AA", "AF-B0", "B6", "BB-BC", "C1-C2", "C8", "CD-CE", "D2-E0", "E2-E3"]
+
+[frontier.initialize-primary-stage-scripts-frontier]
+function = "InitializePrimaryStageScripts"
+unit = "initialize-primary-stage-scripts-frontier"
+candidate_size = 246
+target_sha256 = "968dc65dd83196735f11d798b81a14f96d26c80061dea6bed0d625cb767f4816"
+residual = ["2", "25-27", "29-41", "5F", "69", "73", "A3", "A7", "B4", "C3", "C9", "D6", "E0-E6", "E9", "EE-F8"]
+
+[frontier.update-bullet-manager]
+function = "BulletUpdateManagerView::Update"
+unit = "update-bullet-manager"
+candidate_size = 258
+target_sha256 = "84000a70eac26ebe690f14f446654f29567cfc57b97643b81403b6122c24715a"
+residual = ["46", "60-63", "68-9E", "A3-AB", "B0-BD", "C2-C9", "CB-D7", "DC-F2", "F4-F9", "FB-101"]
+
+[frontier.stage-special-activation-frontier]
+function = "ActivateSecondaryPlayerSpecial"
+unit = "stage-special-activation-frontier"
+candidate_size = 244
+target_sha256 = "e87e96a8927b71490feb196151d36a1ab11f137d4c9ab5e6f706088507a81a6e"
+residual = ["0-2", "7-24", "26-35", "3A-3D", "42-6C", "71-75", "77-7D", "82", "87-88", "8D-99", "9E-9F", "A4-AB", "B0-B5", "BD-C0", "C5-C9", "CE-D2", "D7-D9", "DB", "F4-10B"]
+
+[frontier.convert-items-to-drops]
+function = "ConvertItemsToDrops"
+unit = "convert-items-to-drops"
+candidate_size = 308
+target_sha256 = "5b8218f09687aa377ef70d2ae697410b107ba6ed81c9b02a96257edd33953a51"
+residual = ["68-73", "92-9D", "BC-C7", "FF-10A"]
+
+[frontier.reset-stage-mesh]
+function = "ResetStageMesh"
+unit = "reset-stage-mesh"
+candidate_size = 325
+target_sha256 = "26cd5d5278a32437778f240a25248dc597c3373330e3a664c2f58855f5f67c1d"
+residual = ["F3-F8", "117-11B"]
+
+[frontier.load-front-resources]
+function = "LoadFrontResources"
+unit = "load-front-resources"
+candidate_size = 338
+target_sha256 = "effe40d4aea6334502db89ec9ce51cf358a09d31bbeab0c63c414df142a3a57d"
+residual = ["0-3", "8-9", "1A", "23", "28", "34", "51", "55-56", "5B-64", "69-6A", "6F-72", "74-78", "7D", "82", "87-8C", "91-99", "9B", "9D", "A2", "A7-AD", "B2-B3", "B6-C4", "C7", "CC", "D1", "D6-DA", "DF", "E4", "E9-EC", "F1", "F6", "FB", "100-105", "10A-10F", "114-116", "11B-11C", "121-123", "128", "12D-12E", "133-135", "13A", "13F-146", "14B-153"]
+
+[frontier.update-bullet-velocity-tween]
+function = "UpdateBulletVelocityTween"
+unit = "update-bullet-velocity-tween"
+candidate_size = 370
+target_sha256 = "d7c338da551d22ef3564ef9930e1fce6624f21da46eaad323d5fccdf7bfb8b4f"
+residual = ["0-10", "12-17", "19-69", "6B-6C", "71-72", "74-7A", "7C-8D", "91-A0", "A5-AE", "B0", "B2", "B4-B6", "B8-EE", "F0-10E", "113-144", "146-147", "14C-156", "159-171"]
+
+[frontier.destroy-runtime-hint-manager]
+function = "DestroyRuntimeHintManager"
+unit = "destroy-runtime-hint-manager"
+candidate_size = 362
+target_sha256 = "713e3870989f37501757544fd679de2288628b9cabaa4c37e2c84a6baf502de8"
+residual = ["144-14F", "154-158", "15D-15E", "166"]
+
+[frontier.clear-secondary-actors-in-radius]
+function = "ClearSecondaryActorsInRadius"
+unit = "clear-secondary-actors-in-radius"
+candidate_size = 377
+target_sha256 = "c69f07777cbd573d9892f110fbcbd10708345cb7d09c41272bd27559e4ec79b1"
+residual = ["A-14", "19-1C", "1E", "20", "2E", "35", "37", "3F", "49", "55", "8F", "94", "9D", "A3", "AD", "B4", "BA", "BE", "C5", "C7", "D3", "D5", "DD", "E7-EB", "F0-FC", "101-10E", "113-120", "125-134", "139-13C", "141-14E", "153-158", "15D-15E", "163-17C"]
+
+[frontier.load-replay-leaderboard-records]
+function = "LoadReplayLeaderboardRecords"
+unit = "load-replay-leaderboard-records"
+candidate_size = 381
+target_sha256 = "4b5cbabbf38d52674865af65d7571dee0fb2909cdab127caa47c3f662992e645"
+residual = ["56-60", "68", "6B", "83", "8A", "AF", "B2", "BD-BE", "C1", "CC", "D3", "156", "159", "15F", "161", "168", "16B", "171"]
+
+[frontier.secondary-replay-stage-lifecycle]
+function = "UpdateSecondaryReplayStage"
+unit = "secondary-replay-stage-lifecycle"
+candidate_size = 389
+target_sha256 = "ad17ac29951d9b1e3094085487f6479c6290887f9fd6eb3550d77e19c65ae61a"
+residual = ["0-2", "7-11", "14-1F", "21-3A", "3D", "42-48", "4D-4E", "53", "58-5F", "64-67", "6C-71", "76-7B", "80-A1", "A6-A9", "AB-AC", "B1-B6", "BB-BE", "C3-C7", "CC-CF", "D4-E7", "EC-F1", "F3-F9", "FE-105", "10A-111", "113-11C", "11F-128", "12D-133", "138-142", "147-14B", "150-16A", "16F-170", "175", "17A-184"]
+
+[frontier.auxiliary-scene-radius-frontier]
+function = "CullStageAuxiliaryActorsInRadius"
+unit = "auxiliary-scene-radius-frontier"
+candidate_size = 391
+target_sha256 = "da25b18deb546fb9ba95bbefbecb15d165a48988363309501f21d3df928f03c0"
+residual = ["7", "C", "38", "42", "46", "5C-5D", "66", "70", "A3", "D7", "FA", "125-126", "12B-12C", "131-136", "13B-13C", "141-149", "14E-157", "15C-177", "17C-18A"]
+
+[frontier.release-runtime-session]
+function = "ReleaseRuntimeSession"
+unit = "release-runtime-session"
+candidate_size = 431
+target_sha256 = "f872ced52d1a14aa0470c428aa53666401a48348f5fd0271c0c3481723921bac"
+residual = ["0", "5-B"]
+
+[frontier.auxiliary-actor-radius-frontier]
+function = "ClearSecondaryActorsForSceneRadius"
+unit = "auxiliary-actor-radius-frontier"
+candidate_size = 441
+target_sha256 = "5f4ad049b4d23827c398a8c21f3f1f3149f3637bcfd6269887c8df71865ec46d"
+residual = ["A", "F", "2E", "35", "55", "8F", "F8", "10E", "122-12A", "12F-140", "145-148", "14A", "14E", "150", "155-156", "15B-15C", "161-164", "169-16A", "16F-172", "174-177", "17C-17D", "182-18A", "18F-198", "19D-19E", "1A3-1C0"]
+
+[frontier.begin-load-animation-document-frontier]
+function = "BeginLoadAnimationDocument"
+unit = "begin-load-animation-document-frontier"
+candidate_size = 450
+target_sha256 = "c01a4feefe1ab5b9943d8cc94f76ba26afc727a755ee8bb0bccb425b9e4fdb18"
+residual = ["52", "94", "A5-E4", "E7-118", "11D-11E", "120-127", "12C-132", "135-136", "13B-14D", "152", "154-16E", "170-177", "17C-18F", "194", "199", "19E-1B0", "1B5-1C5"]
+
+[frontier.laser-infinite-initialize]
+function = "LaserInfiniteInf::Initialize"
+unit = "laser-infinite-initialize"
+candidate_size = 457
+target_sha256 = "46dd2c07ab772dde6cf0d72ec2e5a605648b9c6a38341f0948bb04968c589a81"
+residual = ["154-164", "169-17C", "181-1B0", "1B3-1C8"]
+
+[frontier.emit-secondary-actor-effects]
+function = "EmitSecondaryActorEffects"
+unit = "emit-secondary-actor-effects"
+candidate_size = 457
+target_sha256 = "eedcbb1200b6ab13c1316c61dfd56e54898b16e72be68e392a153e7508afd180"
+residual = ["A9", "B9-BB", "BD-C1"]
+
+[frontier.secondary-debug-hud-precleanup-frontier]
+function = "PrepareSecondaryDebugHudDestruction"
+unit = "secondary-debug-hud-precleanup-frontier"
+candidate_size = 466
+target_sha256 = "de14fbb5e5563e02b7fbc70d54f766f202fe435d53901f2360c0d68207950c90"
+residual = ["BF-C1", "C5-C9", "CB", "E6", "128", "135", "141", "145-146", "14B-162", "167-1D3"]
+
+[frontier.laser-line-clear]
+function = "LaserLineClearView::ClearBeam"
+unit = "laser-line-clear"
+candidate_size = 469
+target_sha256 = "e18f19168e3ffbaab25a790c04cfc17197480ea4338c838d74b9fde44616567b"
+residual = ["156-162"]
+
+[frontier.initialize-ending-sequence]
+function = "InitializeEndingSequence"
+unit = "initialize-ending-sequence"
+candidate_size = 559
+target_sha256 = "99e6bae433ebfadae8dc944dc2629d78cfb7a856b75b327f31b95b6ab7263956"
+residual = ["142"]
+
+[frontier.laser-infinite-clear]
+function = "LaserInfiniteClearView::ClearBeam"
+unit = "laser-infinite-clear"
+candidate_size = 626
+target_sha256 = "79977b5e1fcf09c048dbf89877b04dfd37d7ee6a9f056ae584b487e742bd9bc2"
+residual = ["1CA-1D0", "1D5-1D8", "1FE", "202"]
+
+[frontier.laser-player-collision]
+function = "CheckLaserPlayerCollision"
+unit = "laser-player-collision"
+candidate_size = 639
+target_sha256 = "250504d9edb86d3c9aa13093f6e0ceb2e99d57c71a1ed08c5c5fe53b7bfc2462"
+residual = ["5F", "61-65", "67-69", "6B-6D", "6F-75", "77", "79-7F"]
+
+[frontier.secondary-gameplay-statistics-writer]
+function = "SaveSecondaryGameplayStatisticsFile"
+unit = "secondary-gameplay-statistics-writer"
+candidate_size = 641
+target_sha256 = "d770470150c120625a49db00adc4b178276dcbb13bfd5255ead08fb3067b56d0"
+residual = ["E9-F4", "F6-11B", "11D-12A", "130", "132-13B", "13D-141", "143-14E", "153", "158", "15D-161", "166", "16B", "170-17C", "181-185", "18A-198", "19D-1B0", "1B5-1BC", "1C1-1C3", "1C8-1C9", "1CF-1D4", "1D9-1DA", "1DF-1E0", "1E5", "1EB-1FF", "204-20A", "20F-211", "216-217", "21D-222", "227-228", "22D-22E", "233", "238-23F", "244-245", "24B-250", "255-256", "25B-25C", "261-266", "26B-26F", "274-280"]
+
+[frontier.show-runtime-game-reward]
+function = "ShowRuntimeGameReward"
+unit = "show-runtime-game-reward"
+candidate_size = 672
+target_sha256 = "a9486e2fda0ca475065643af7e8a835282713022545ef1cf3ef0a2c0c0f1a1b5"
+residual = ["3-9", "B-F", "14-17", "19-1D", "22-36", "38-39", "3E-50", "52-5E", "60-64", "69-6E", "73-88", "8A", "8F-AD", "B2-B3", "B8-C6", "C8", "CD-D6", "DB-DD", "E2-124", "126-12B", "130-148", "14D-152", "155-166", "16B-17F", "182-185", "187-18C", "191-1A7", "1AC-1AE", "1B0-1B1", "1B4-1C5", "1CA-1E0", "1E5-1E7", "1E9-1EA", "1ED-1FE", "203-219", "21E-220", "222-223", "226-237", "23C-252", "257-259", "25B-25C", "25F-270", "275-282", "298-29F"]
+
+[frontier.check-secondary-oriented-field-collision]
+function = "CheckSecondaryOrientedFieldCollision"
+unit = "check-secondary-oriented-field-collision"
+candidate_size = 683
+target_sha256 = "dc5ab043bd3e1ba2942e597099915392b850968c2e9ecd8df89a3e015aafc048"
+residual = ["0-5", "A-E", "10-28", "2A-2F", "31", "36-44", "46", "4B-51", "53-55", "57-59", "5B-8E", "93-C0", "C2-DE", "E0-EC", "EE-FC", "101-1CF", "1D4-222", "227-268", "26A-26C", "26E-27F", "281-283", "285-2AA"]
+
+[frontier.update-runtime-hint-manager]
+function = "UpdateRuntimeHintManager"
+unit = "update-runtime-hint-manager"
+candidate_size = 672
+target_sha256 = "fe7a86a31354fc5f0baca9b9e451fbfe55758f0e7e291f0f25bf11f77eac9670"
+residual = ["52", "7F-82", "87-9E", "A3-E6", "EA-137", "139-13A", "13C-160", "165-17B", "17D-1C6", "1CB-202", "207-22A", "22C-23B", "23E-244", "247-24D", "252-27A", "27C-296", "298-2A8"]
+
+[frontier.secondary-dialogue-initialization]
+function = "SecondaryDialogueInstance::SecondaryDialogueInstance"
+unit = "secondary-dialogue-initialization"
+candidate_size = 697
+target_sha256 = "f34a7b3f8c20862d0ca85799dbb7374e22daceab0428677bfaf42cd793bb5605"
+residual = ["2-7", "A-15", "18-1C", "21-2E", "33-A0", "A5-B1", "B6-B8", "BD-C9", "CE-D1", "D6-DF", "E4-EB", "149", "150", "155-162", "1DC", "1E0", "1E9", "1EF", "1F3", "1F7", "1FD", "204", "20A", "211", "215", "219", "21F", "226", "22D", "231", "238", "23C", "24A-24B", "251", "255-257", "25B-25D", "25F-263", "265-267", "269-26D", "26F-271", "273-277", "27A-27B", "28D-29F", "2A1-2A8", "2AA", "2AF", "2B2", "2B5"]
+
+[frontier.secondary-debug-hud-destructor-frontier]
+function = "SecondaryDebugHudOwned::~SecondaryDebugHudOwned"
+unit = "secondary-debug-hud-destructor-frontier"
+candidate_size = 725
+target_sha256 = "3be1fa54991c5df994fee3f1cc9fd160bc80757c80391fde523dc00ecb71c263"
+residual = ["24-25", "27-30", "37", "40", "45-4A", "4F-55", "5A-5D", "62-66", "6B-6C", "71-77", "7C-7D", "82-83", "88-90", "95-98", "9A-9B", "A0-A3", "A8-AC", "B1-B2", "B7-BD", "C2-C3", "C8-C9", "CE-D9", "DF-E4", "E9-EC", "F1-F5", "FA-FB", "100-101", "103-106", "10B-10C", "111-112", "117-11B", "11D-123", "125", "12A-12D", "130-139", "13E-158", "15D-16D", "16F-186", "18B-1B0", "1B2-1B6", "1BB-1CE", "1D1-1F2", "1F4-1FC", "1FE-205", "207-213", "218-21D", "222-225", "22A-22E", "230-243", "248", "24D-251", "253-257", "259-260", "265", "26A-26F", "271-27D", "282-2A4", "2A6-2D8"]
+
+[frontier.draw-small-score-popups]
+function = "DrawSmallScorePopups"
+unit = "draw-small-score-popups"
+candidate_size = 843
+target_sha256 = "ac2e9f056d81c205c02626bf626610242980894c64cb429b3c5b6238d8beebae"
+residual = ["0-A", "F-23", "28-2C", "31", "36", "3B-3E", "43-54", "59-68", "6A-75", "7A-7D", "82-9A", "9F-A2", "A7-A8", "AD-B0", "B2-B7", "BC-BD", "BF", "C1-C8", "CA-CE", "D0-D8", "DA-DB", "DD-F5", "FA-FC", "FE-108", "10A", "132", "138", "13D-148", "14A", "14C-15F", "163", "165-1A1", "1A4", "1A7-1AC", "1AE-1B2", "1B4-1C0", "1C2-1C6", "1C8-1D4", "1D6-1D7", "1D9-1E7", "1EA-21D", "21F-231", "233-25F", "261-272", "274-27C", "27E-286", "288-290", "292-29A", "29C-2A1", "2A3-2B3", "2B6-2B9", "2BB-2BF", "2C1-2CF", "2D4", "2D9", "2DE", "2E3", "2E8-2E9", "2EE-2F2", "2F7-2FB", "2FD-2FE", "300-319", "326", "32B-33B", "33D-342", "344-34C"]
+
+[frontier.spawn-secondary-player-drop]
+function = "SpawnSecondaryPlayerDrop"
+unit = "spawn-secondary-player-drop"
+candidate_size = 851
+target_sha256 = "0f7a9966c0e7d4b79ae8504d36e647b6dac76ef914841fc2006782f219272fba"
+residual = ["4", "C-19", "1B-1F", "21", "36-3A", "50", "52", "58", "5A", "5D", "60", "63", "66", "6F", "7B", "84", "C2", "E8", "115", "11C", "127", "12C-12E", "133-145", "14A-14D", "152-155", "157-15B", "15D-165", "175", "185", "18A-18C", "191-194", "196-197", "19A-1A1", "1A6-1A7", "1AA-1AE", "1B3-1B9", "1BE-1C6", "1C8-1CC", "1CE-1D1", "1D6-1F9", "1FB-201", "203-20F", "211-215", "217-21B", "21D-221", "223-234", "236-23A", "23C-24C", "24E-252", "254-263", "265-275", "277-27B", "27D-27E", "281-285", "287-28B", "28D-293", "295-2BC", "2C1-2C6", "2C8-2CC", "2CE-2D9", "2DB-2DF", "2E1-2E5", "2E7-2EF", "2F1", "2F6-2F9", "2FB-2FF", "301-305", "307-30B", "30D", "311-315", "317-32B", "32D-32E", "330", "335-33F"]
+
+[frontier.spawn-secondary-projectile]
+function = "SpawnSecondaryProjectile"
+unit = "spawn-secondary-projectile"
+candidate_size = 843
+target_sha256 = "4b909a3b893fde2c34c79100a07d598022e18f0f5a9a6fb7d160395907fae27d"
+residual = ["2", "4-3C", "3E-4D", "4F-69", "6E-73", "75-91", "93-AD", "B0-B1", "B6-CC", "D0-DC", "DE-DF", "E1-E7", "E9-104", "109-11E", "123", "128-135", "13A-13B", "140-14B", "150-159", "15E-15F", "164-17A", "17F", "184-187", "18C-199", "19E-19F", "1A4-1A5", "1AA-1AF", "1B1", "1B3-1BB", "1BD-1C0", "1C5-1E7", "1EA-1F3", "1F9-20D", "20F-214", "219-21F", "221-226", "228-23B", "240-258", "25A-25B", "25D-26B", "270-27E", "283-28E", "291-2AC", "2AE-30E", "313-317", "31C-31D", "322-32C", "331-33E", "340-354"]
+
+[frontier.secondary-host-bullet-beam-field]
+function = "UpdateSecondaryBulletBeamField"
+unit = "secondary-host-bullet-beam-field"
+candidate_size = 875
+target_sha256 = "67542c274b5e0cf67c8c1feab46b1b21b2c72833e5fbfca947a0115ab11d7b21"
+residual = ["10", "2B", "43", "47", "4B", "52", "56", "5A", "67", "71", "75-7A", "7C-7E", "82-83", "92-94", "B0-B6", "BB-CC", "CE-DE", "E0", "E5-ED", "F2-FB", "100-105", "10A-116", "118-11B", "11D-11E", "123-12B", "130-139", "13E-147", "14C-15E", "163-16B", "170-177", "179", "182-19A", "19F-1CF", "1D3", "1D5", "1D7-1E8", "1EB-1EF", "1F4-1F7", "1F9-1FD", "1FF-203", "206-21D", "222-232", "234-239", "23E-247", "24C-24F", "254-274", "277-27C", "27F-287", "28A-2A8", "2AB-2AC", "2B1-2BB", "2C0-2C8", "2CD-2D0", "2D2-2D6", "2DA-2F4", "2F6-2FC", "300", "302", "30A-317", "31C-32A", "32C-339", "33E-347", "34C-398"]
+
+[frontier.secondary-program-browser]
+function = "UpdateSecondaryProgramBrowser"
+unit = "secondary-program-browser"
+candidate_size = 928
+target_sha256 = "3b0cec6a04c310913af57dfce5f67c8ca8f1b9a70927a975f624756d6dccc430"
+residual = ["36", "5D", "7C", "D3", "E3", "F5", "101", "156", "19A", "1EF", "210", "2E0-2E3", "2E5-2F4", "2F7-323", "325-32D", "32F-331", "333", "338-351", "353-36C", "370-375", "37B-37E", "382", "386-38A", "38C-397", "39C-3A5"]
+
+[frontier.draw-menu-page0f]
+function = "DrawMenuPage0F"
+unit = "draw-menu-page0f"
+candidate_size = 964
+target_sha256 = "e43827e9b85d353fa95cad825e692f1ed905805f03b67e413d26a880f02cc59f"
+residual = ["233", "235", "23A"]
+
+[frontier.update-bullet-record]
+function = "UpdateBulletRecord"
+unit = "update-bullet-record"
+candidate_size = 1020
+target_sha256 = "d5706ec51aa1b0b2ffcd3466f77aa17bea834c109fbde51a51a50ac011aeb925"
+residual = ["3-B", "10-2E", "30-42", "47-4A", "4C-6C", "71", "74-C7", "CC-CF", "D1-F1", "F6", "F9-143", "145-14E", "150-159", "172", "253", "267", "273", "27D", "27F", "283", "285", "287-28C", "28E", "291", "296", "298", "2A0", "2A9", "2AF", "2BF", "2EB", "2FE", "302", "309", "30E", "313", "332", "336", "342", "348", "34D-352", "355-358", "35D-362", "365-36B", "36F-375", "37A-37E", "382-388", "38D-391", "394-39A", "39C-3AA", "3AC-3B2", "3B7-3CA", "3CC-3D5", "3D7-3DB", "3E0-3E6", "3EB", "3EF", "3F4-3FB"]
+
+[frontier.menu-practice-stage]
+function = "UpdateMenuPage08"
+unit = "menu-practice-stage"
+candidate_size = 1044
+target_sha256 = "f8028dfad7c56f8308ff0732f2b437c8e3f56d93e030218a06b4e3cae4ee6618"
+residual = ["0-1", "3-16", "1B", "20-21", "23-26", "28-39", "3B-3C", "3E-50", "55-56", "5B-71", "76-84", "86", "8B-99", "9C-9F", "A4-B1", "B6-C5", "CA", "D0", "D6-DC", "E1-E8", "ED-F9", "FE-109", "10B-10D", "112-117", "11C-125", "12A-12C", "12E-130", "132-137", "139-13A", "13F-140", "145-14C", "151-154", "156-158", "15D-16E", "170-17B", "180-185", "18A-18C", "191-192", "197-198", "19D-1A1", "1A6-1B1", "1B6-1C0", "1C5-1CA", "1CF-1D5", "1DA-1E8", "1ED-1F3", "1F8-1FA", "1FD-202", "207-20D", "212", "215-219", "21B-21F", "225-22B", "230-235", "237-23E", "243-249", "24E-25C", "261-267", "26C-26D", "26F-277", "279-27A", "27F-285", "28A-295", "297-298", "29D-2A7", "2AC-2B1", "2B5-2B7", "2B9-2BA", "2BF-2C6", "2CB-2D2", "2D7-2DE", "2E3-2EA", "2EF-2F4", "2FC-302", "307-30E", "313-31A", "31F-323", "325-32E", "333-33B", "340-342", "348-34C", "34E-352", "357-360", "364-369", "36E-36F", "371-375", "37A-37B", "380-389", "38E-393", "398", "39D", "3A2", "3A7-3AB", "3B0", "3B2-3B6", "3B9-3CD", "3D3", "3D8-3DB", "3E0-3E7", "3EC-3EF", "3F4-3FA", "3FC-3FE", "400-413"]
+
+[frontier.menu-difficulty-selection]
+function = "UpdateMenuPage05"
+unit = "menu-difficulty-selection"
+candidate_size = 1044
+target_sha256 = "d118acf4b9c565d1c5b038d19ddd8b85908e2f7f39f792ede8609921fc23959c"
+residual = ["1-B", "10-25", "27-2A", "2F-36", "3B-3C", "41-49", "4E-4F", "54-63", "68-6A", "6C-70", "75-81", "86-8E", "93-9E", "A3-A8", "AA-AF", "B2", "B7-C7", "CC-D8", "DD-E2", "E4-EC", "F1-100", "103-105", "10A-115", "117-128", "12D-130", "135-13B", "140-143", "148-14B", "150-156", "15B-167", "16C-170", "175-184", "189-18A", "18F", "194-196", "198-19C", "19F-1A2", "1A7-1A8", "1AB-1AC", "1B1-1B5", "1BA-1BE", "1C1-1CF", "1D1-1D6", "1D8-1E1", "1E6-1E9", "1EE-1F7", "1FA-1FF", "201-20E", "211-212", "219", "226-237", "23C-243", "248-252", "254-257", "259-262", "265-274", "276-27C", "27F-28D", "292-29F", "2A1-2B9", "2BE-2DE", "2E0-2EB", "2EE-2FC", "301-306", "30B-314", "316-318", "31A-31F", "322-326", "328-32A", "32C-330", "335-33A", "33F-340", "345-34C", "356", "35B-35C", "35E", "363-364", "369-374", "376-37C", "37E", "383-385", "38A-39A", "39C-3A1", "3A3-3A6", "3AB-3AD", "3B0", "3B5-3B9", "3BB", "3C0-3C5", "3CA-3CB", "3D0-3DB", "3DD-3DE", "3E3", "3E8-3EB", "3F0-3FB", "3FD-3FF", "414-41F"]
+
+[frontier.secondary-global-int-read]
+function = "SecondaryActorManagerView::ReadGlobalInt"
+unit = "secondary-global-int-read"
+candidate_size = 1204
+target_sha256 = "2f2ca13c7d123114cb35fea9a1aa418b0b203e68cd3085673049aa9b665d331c"
+residual = ["F", "24E", "253-25A", "25C", "261-266", "26B-272", "274", "279-281", "283", "288-28D", "28F-293", "298-29C", "2A1-2A9", "2AB-2B2", "2B7-2C1", "2C6-2D1", "2D6-2E1", "2E6-2EE", "2F3-2FB", "300-308", "30D-314", "319-321", "326-327", "32C-335", "33A-33D", "33F-343", "345", "34A", "34F-357", "359", "35E-366", "368", "36D-375", "377", "37C-384", "386", "38B-391", "394-39F"]
+
+[frontier.menu-controller]
+function = "UpdateMenuController"
+unit = "menu-controller"
+candidate_size = 1196
+target_sha256 = "d96fbe780c8162f0e023d7dac1fa38c264031680f33883db2130853ca14278c7"
+residual = ["B-15", "1A-1C", "21-24", "26-29", "2E-34", "36-38", "3D-3E", "43-49", "4E-50", "55", "5A-6B", "70", "75-76", "7B-8C", "91-AE", "B3", "B8-BC", "C1-C3", "C5-CB", "D0", "D6-D9", "DE-DF", "E4", "E9-EE", "F3", "F8", "FD-FE", "103-107", "10C-10E", "110-111", "116-11E", "120-124", "129-133", "137-13F", "144-146", "14B-14C", "151-154", "156-158", "15D", "162", "167", "169-16B", "170", "175", "17A-17B", "180-181", "186-191", "193-1AB", "1B0-1B1", "1B6-1BC", "1C3", "1CE", "1D9", "1E3", "1E8-1F0", "1F5-1F7", "1F9-218", "21A-224", "229-22A", "22E-230", "235-23D", "242-247", "24C-24E", "251-252", "257-258", "25C-26D", "26F-272", "277-27E", "283-284", "289-28D", "28F-292", "294-299", "29E-2A7", "2AC", "2B1-2BA", "2BC-2C2", "2C7-2DD", "2E2", "2E4-2EA", "2EF-2F9", "2FE-306", "30B-317", "31C-324", "329-339", "33C-350", "353-35D", "362-369", "36E-374", "376", "37B", "37E-37F", "385-389", "38E-391", "396-398", "39D-3A8", "3AD", "3B2", "3B4-3B5", "3BA-3BD", "3C2-3C5", "3CA-3CD", "3D4-3D7", "3DC-3DF", "3E4-3E6", "3EC-3FB", "3FE-401", "406-410", "415-426", "42B-43B", "43D-44C", "44E-452", "454", "457", "45C-46B", "4AC-4C7"]
+
+[frontier.laser-infinite-rectangle-clear]
+function = "LaserInfiniteRectangleClearView::ClearRectangle"
+unit = "laser-infinite-rectangle-clear"
+candidate_size = 1224
+target_sha256 = "d61b7811bbc46de25f5977ffe571845e503bd7ccaffeb462e9b2f721685504f2"
+residual = ["15-22", "24-36", "38-3C", "41-59", "5B-66", "6B-78", "7D-8D", "8F-92", "96", "98", "9C", "A8", "AD", "B9", "C3", "CE", "DA", "E5-F2", "F4-FD", "FF", "101-103", "105-10B", "10D-116", "118", "11A-11C", "11E-124", "126-12E", "130", "132-134", "136-146", "148-14F", "154-160", "162-173", "17B-184", "186-1E3", "1E8-1ED", "1F2-1F3", "1F8-205", "20A-20F", "214-217", "219", "21E-22C", "231-243", "248-259", "25E-265", "267", "269-290", "295-2A2", "2A7-2BA", "2BC-307", "30C-318", "31B-363", "365", "368-36D", "36F-370", "375-37A", "37F-380", "385-389", "38B-39F", "3A7-3AB", "3AE-3AF", "3B1", "3B3-3BF", "3C1-3C3", "3C5", "3C9-3CB", "3CD-3CF", "3D1-3D9", "3DB", "3DD-3F2", "3F4-3FC", "3FE", "400-410", "412-41D", "422-429", "42B-43A", "43D-443", "445-449", "44C-450", "452-45D", "45F", "464-465", "46B-46F", "471-475", "477", "47C-483", "488-4AC", "4AE-4C9"]
+
+[frontier.menu-character-selection]
+function = "UpdateMenuPage06"
+unit = "menu-character-selection"
+candidate_size = 1224
+target_sha256 = "bab2659c857fc271d747091a74088cec333fbb9daaea96402c5d195d32a9e3e5"
+residual = ["1-F", "11", "1B-1C", "21-26", "28", "50", "56", "63", "6D", "72", "79", "80", "8A", "AD", "B2", "BC", "C3", "C8", "CF", "D6", "DC", "E2", "EA", "FA", "FC", "107", "10E", "119-122", "127-136", "13B-140", "145-155", "157-159", "15E-164", "166-176", "17B-17E", "183-189", "18E-191", "196-199", "19E-1A4", "1A9-1B3", "1B6", "1BB-1BF", "1C1-1C5", "1CA-1CD", "1CF", "1F0", "213", "218-228", "22D-232", "237-238", "23D-246", "248-259", "276-277", "279", "27B-280", "285-288", "28F-290", "295-29E", "2A1-2A6", "2A8-2B5", "2B8-2BD", "2BF-2C8", "2CB-2D4", "2D9-2DE", "2E3-2E4", "2E9-2F2", "2F4-30A", "30D-30F", "325", "32B-32C", "331-332", "337-33A", "341-342", "347-350", "353-358", "35A-368", "36C-36E", "393", "3A6", "3AE", "3B8", "3C2", "3C9", "3D2", "3D4-3D5", "3DA-3DB", "3E0", "3E5-3EA", "3EC-400", "405", "409-40C", "40E-418", "41A", "41F-422", "424-42D", "431-432", "437", "43B-43E", "440-445", "44A-44B", "44E", "453-455", "45A-45F", "461-471", "473-475", "47A-47D", "47F", "484-489", "48E-495", "49A", "49F-4A0", "4A5-4A9", "4AB-4AF", "4B1-4B3", "4C8-4CB"]
+
+[frontier.laser-line-commands]
+function = "LaserLineInf::Unknown00"
+unit = "laser-line-commands"
+candidate_size = 1232
+target_sha256 = "fad2d9d10e84e3842bdc6d4ce86ff8919eac96b5606b79ffa27df0ba60485e03"
+residual = ["D", "33", "44", "53", "60", "66", "6F", "75", "79-82", "84-8B", "90-92", "97-A3", "A8-AD", "B0-B3", "B6-B9", "BB-D0", "D5-DB", "DD-DF", "E1-E5", "EA-F4", "F9-FD", "FF", "101-10A", "10D-113", "118-12B", "12E-131", "134-13D", "142-146", "148-14D", "14F-154", "159-16F", "171-17E", "180-185", "18A-191", "193-19F", "1A1-1A5", "1AA-1AD", "1B0-1B3", "1B5-1BD", "1BF-1C5", "1C7-1DF", "1E2-1F8", "1FA-204", "206-208", "20A-213", "215-247", "24C-25A", "25C-291", "296-2B0", "2B2-2DB", "2E0-2E7", "2EC-2FB", "300-310", "315-320", "323", "325-336", "338-33F", "341-346", "348-370", "375-38A", "38F-396", "398-39A", "39D", "39F-3B5", "3BA-3C1", "3C3-3FA", "3FF-42D", "42F-434", "436-43B", "43D-45D", "462-4AB", "4C0-4C4", "4C7", "4CB", "4CF-4D3"]
+
+[frontier.process-runtime-hint-records]
+function = "ProcessRuntimeHintRecords"
+unit = "process-runtime-hint-records"
+candidate_size = 1359
+target_sha256 = "d26ff868b41c47e8d4cd436090aac51772072a762dcd7865d314e7525f683adb"
+residual = ["F", "1E", "34", "D6-D7", "DC-E6", "E8-E9", "ED-F0", "F9", "104", "10A-110", "112-11D", "11F-124", "126-12D", "12F", "135", "145", "14E", "156", "158", "15A", "15C", "164-171", "174-186", "18B-198", "19A-1B5", "1BA-1CA", "1CC-1DA", "1DF-1E4", "1E6-1EE", "1F0-1FB", "1FD-205", "20A-20B", "210-220", "225-234", "236-25D", "262-263", "268-26F", "271-276", "278-287", "289-295", "29A-2AE", "2B0-2B4", "2B7", "2B9-2BB", "2BD-2C0", "2C5-2C6", "2CB-2D5", "2D7-2E3", "2E8-2ED", "2F2-2FF", "301-304", "306-309", "30B", "30D", "311-318", "31D-326", "329-344", "347-35B", "35D-383", "386-38B", "390-391", "393-3A3", "3A5-3A8", "3AA-3B0", "3B2-3B3", "3B8-3BC", "3BE-3C8", "3CA-3D4", "3D7-3DC", "3DE-3E1", "3E4-3F8", "3FA-414", "419-423", "426-435", "437-441", "444-447", "449-44B", "450-453", "455-460", "462-48D", "48F-4BC", "4BE", "4C3-4C8", "4CA-4D5", "4D8-4EC", "4EE-4F2", "4F5-4F8", "4FB-52D", "532-55A"]
+
+[frontier.secondary-replay-initialization]
+function = "InitializeSecondaryReplay"
+unit = "secondary-replay-initialization"
+candidate_size = 1370
+target_sha256 = "3f40d333b8a8da1463046474d9db5d7d2ee0e3ef2bfc30bf6c8f4af2a12af0d4"
+residual = ["11", "13E", "143-149", "14B-151", "156-157", "2E7-2E9", "2EE-2FA", "2FF-303", "308-320", "325-327", "32C", "331-343", "348-350", "353-355", "35A-361", "364-368", "36B-36F", "372-385", "387", "38D-393", "399-39F", "3A4-3AC", "3B1-3B2", "3B7", "3B9", "3BE-3C5", "3CA-3CB", "3D0-3D3", "3D8-3DF", "3E4-3E9", "3EE-3F3", "3F8-3FA", "3FC", "402-403", "405", "40B", "410-41C", "422-426", "42B", "430-443", "445-465", "46A-472", "474-476", "47B-480", "485-498", "49A-4BA", "4BF-4C7", "4C9-4CB", "4D0-4D8", "4DD-4F0", "4F2-50B", "50D", "512-51E", "523-53E", "543-544", "549-54A", "54C-563"]
+
+[frontier.update-menu-page0f]
+function = "UpdateMenuPage0F"
+unit = "update-menu-page0f"
+candidate_size = 1416
+target_sha256 = "49215f4bcea86e451a133ead5467aa8e2a2807960043ecea513c6fe14a4ea126"
+residual = ["19", "D5-D7", "DA-DC", "E0-E9", "EE-F5", "FA-100", "105-106", "10B-111", "116-11D", "122-123", "128-133", "135", "13A-143", "146-149", "14E-153", "158-15B", "15D-161", "163-166", "168-16F", "171-175", "177-189", "18B-18F", "191-193", "198-1A3", "1A5-1A6", "1A9-1B0", "1B5-1B8", "1BD-1C1", "1C3-1C8", "1CA-1CD", "1CF-1D9", "1DB-1EA", "1EF-21E", "223-234", "237-247", "24A", "24F-254", "259-261", "264-265", "26A-270", "275-278", "27D-283", "288-289", "28E-292", "297-29E", "2A3-2A6", "2AB-2AE", "2B3-2D8", "2DD-2E0", "2E5-2E8", "2ED-315", "31A-31E", "320-324", "326-327", "32C-32D", "332-33A", "33C-346", "348-350", "355-359", "35B-35F", "364-36C", "36E-376", "378-382", "384-394", "398-39D", "39F", "3A4-3B2", "3B5-3D9", "3DB-3E9", "3EE-3F7", "3FC-3FD", "402-404", "406-40F", "414-41F", "424-42C", "431-432", "437-43B", "43D-441", "443-459", "45E-463", "468-469", "46E-474", "476-47C", "47F-483", "486-488", "48D-48E", "492-494", "497", "49C-4A0", "4A2-4AC", "4AF-4B2", "4B5-4B8", "4BB-4BE", "4C1-4C7", "4CC-4D1", "4D6-4DC", "4E1-4E6", "4EB-4EE", "4F3", "4F8-4FF", "504-505", "50A-50D", "514", "519-51D", "522-525", "529-537", "53C-53D", "542-54F", "551-554", "559-56B", "570-573", "580-587"]
+
+[frontier.laser-line-rectangle-clear]
+function = "LaserLineRectangleClearView::ClearRectangle"
+unit = "laser-line-rectangle-clear"
+candidate_size = 1438
+target_sha256 = "a56f11ce9feaeb2b19f2f480053bc655ae40608e7fe1026c64a51bcf0b037edf"
+residual = ["8", "16", "1A-3A", "3F-62", "64-65", "6A-73", "78-9B", "9D-A8", "AA-AE", "B0-B2", "B4-BF", "C1-C7", "CC", "CE-D6", "DC-100", "102-119", "11B-124", "127", "129-148", "14D-15D", "162-163", "165-188", "18A-195", "199-1B8", "1BA-1DB", "1E0-1E5", "1EA-1EB", "1F0-1F4", "1F6-1FD", "202-207", "20C-21E", "223-234", "239-242", "247-248", "24D-265", "267-269", "26B-26F", "271-273", "275-276", "278-291", "296-2B8", "2BA-2CA", "2CF-2DE", "2E0-2E7", "2E9", "2EE-2FC", "2FE-332", "336", "338-33C", "33E-353", "355-357", "359-363", "365-387", "389", "38C-392", "397-3A0", "3A2-3B0", "3B2-3F6", "3FB-457", "459-476", "479-4CD", "4CF-4D1", "4D3-4F7", "4F9-500", "503-517", "519-525", "52B-532", "537-54F", "551-55E", "560-56F", "574", "579-57A", "57F-582", "584-5A2"]
+
+[frontier.menu-partner-selection]
+function = "UpdateMenuPage07"
+unit = "menu-partner-selection"
+candidate_size = 1480
+target_sha256 = "1669c6fa81a0874cafcc89988632c4154dd81c421ee3b16a9fc28aaeef055edd"
+residual = ["0-19", "1E-1F", "24-33", "38-39", "3E-42", "44-4A", "4C-9E", "A2-A5", "A8-AB", "AD-B1", "B3-107", "10C-115", "118-11B", "11E-16E", "171-195", "19A", "19C-19D", "1A2-1B0", "1B5-1C0", "1C5-1C7", "1CC-1DC", "1DF-1E0", "1E5-1E6", "1EB-205", "20B-212", "217-218", "21D-21E", "223-233", "235-240", "242-249", "24E-250", "255-25C", "261-26F", "271-279", "27E-280", "285-28E", "293-295", "297", "29B-2A0", "2A2-2AB", "2B0-2B2", "2B7-2BB", "2BD-2C2", "2C4-2CB", "2D0-2E9", "2EE-2F2", "2F7-2FE", "303-306", "30B-30E", "313-319", "31E-31F", "321-32A", "32F-330", "336-33A", "33C-340", "345-349", "34E-35A", "35F-362", "367", "36C-37A", "37F-384", "389-396", "398-39B", "39D-39E", "3A0", "3A2-3A5", "3A8-3AA", "3AF-3B1", "3B4", "3B9-3C7", "3C9-3CE", "3D3-3D9", "3DE", "3E3-3F9", "3FB-413", "415-41B", "41D-430", "432-43C", "442-445", "44A-44F", "451-452", "457-45A", "45F-463", "465-469", "46E-477", "47C-47D", "482", "487-48E", "493-498", "49D-4A7", "4A9-4B1", "4B6-4B7", "4BC", "4C1-4C2", "4C7-4CD", "4CF-4D1", "4D6-4D7", "4DC-4E7", "4E9-4EA", "4F3-4F4", "4F9-4FA", "4FF-502", "50B", "510", "515-516", "51B-51F", "524", "529-53A", "53C-53F", "544-549", "54E-55B", "55D-561", "563-56A", "570-57A", "57F", "584", "589-58E", "593-598", "59D-59F", "5A4-5AA", "5AC-5B3", "5C8-5EB"]
+
+[frontier.laser-line-radius-clear]
+function = "LaserLineRadiusClearView::ClearRadius"
+unit = "laser-line-radius-clear"
+candidate_size = 1574
+target_sha256 = "9dcacc2d881220178448599807d316dd838c45cab8813aa181eea55ff62cace9"
+residual = ["8", "16", "26", "28", "30-3A", "3F-6B", "70-7A", "7F-82", "86-89", "8B-8D", "92-A4", "A6", "A8-105", "10A-11A", "11F-157", "159-183", "188-194", "199-1A5", "1AA-1B6", "1BB-1C3", "1C8-1D5", "1D7", "1DD", "1E1-1E5", "1EA-1EF", "1F4-1F5", "1FA-215", "21A-224", "229-235", "23A-244", "249-255", "25A-265", "26A-26B", "270-271", "276-278", "27D-281", "286-28F", "292-2A0", "2A5-2B6", "2BB-2BC", "2C1-2C2", "2C7-2CA", "2D0-2D2", "2D6", "2D8-2E1", "2E3-2EF", "2F1-2FA", "2FC-301", "303-315", "31A-34A", "34F-367", "369-36B", "370-377", "37A-38D", "38F-408", "40A-42E", "431-436", "438", "43A", "43C-444", "448-44B", "44D-462", "464-466", "468-474", "479-484", "486-488", "48A-48C", "48E-490", "492", "494", "497-4C6", "4C9-4D1", "4D4-4E0", "4E2", "4E4", "4E6", "4E8-519", "51B-51F", "52B", "535", "53B", "53D", "53F", "549", "54F", "551", "553", "55D", "561", "563", "565-567", "56A-56C", "56E-57C", "57F-587", "589-58E", "590-594", "596", "59B-5A2", "5A7-5BD", "5BF-5C7", "5C9-5CC", "5CE-5DF", "5E4", "5E9-5EA", "5EF-5F0", "5F2-625"]
+
+[frontier.menu-primary]
+function = "UpdateMenuPage01"
+unit = "menu-primary"
+candidate_size = 1608
+target_sha256 = "66f47b963547b2c220d756b83c7ab47e5e19e2930f77f05c075a586e5f3e1e4a"
+residual = ["9-10", "12", "135-13E", "143-147", "51F", "521"]
+
+[frontier.secondary-debug-hud-animation-init-frontier]
+function = "InitializeSecondaryDebugHudAnimations"
+unit = "secondary-debug-hud-animation-init-frontier"
+candidate_size = 1635
+target_sha256 = "5a8cb8bb6756be10e053bf6983f044c4a4454773cfd793848fc7d36c121e1241"
+residual = ["2", "13", "3F", "4E", "55-5F", "61-6B", "6D-7B", "7E-8F", "94-9F", "A1", "A3-B8", "BA-BF", "C4-C9", "CB-CF", "D1-DA", "DD-E1", "E6-EA", "EC-F1", "F6-FA", "FC-107", "10C-10D", "112-117", "11C-11D", "122-124", "129-130", "135-139", "13C-13D", "143-14E", "153-154", "159-15A", "15F", "164-17B", "180-184", "189-18A", "18F-190", "192-195", "19A-19D", "1A2-1A3", "1A8-1B8", "1BD-1BE", "1C3-1C4", "1C9", "1CE-1D6", "1D8-1E3", "1E8-1EC", "1F1-1F2", "1F7-1F8", "1FA-1FD", "202-205", "20A-210", "215-21D", "222-232", "237-238", "23D-23E", "243", "248-24D", "251-261", "266-267", "26C-270", "272-27B", "27F-288", "28A-290", "292-2C8", "2CE-2D3", "2D8-2D9", "2DE-2DF", "2E4-2E9", "2EE-2FF", "304-305", "30A-312", "317-31D", "322-32E", "330-334", "339-33B", "340-341", "346-347", "34C", "351-356", "35A-366", "368-36A", "36F-373", "378-379", "37E-380", "385-386", "38B-38C", "391-392", "397-39E", "3A3-3A4", "3A7-3AC", "3B1-3B9", "3BE-3BF", "3C4-3C5", "3CA", "3CF-3D4", "3D6-3E6", "3EB-3EC", "3F1-3F3", "3F5-3FE", "402-40B", "40D-413", "415-450", "456-461", "466-467", "46C-46D", "472-473", "478-483", "485", "487-49C", "49E-4DB", "4DD-4EC", "4EE-4F6", "4FB-4FC", "4FF-504", "509-511", "516-517", "51C-51D", "522", "527-52C", "52E-53E", "543-544", "549-54B", "54D-556", "55A-563", "565-56B", "56D-5A8", "5AE-5B9", "5BE-5BF", "5C4-5C5", "5CA-5CB", "5D0-5D3", "5D5-5D8", "5DA-5FC", "5FE-662"]
+
+[frontier.cull-stage-object-frontier]
+function = "CullStageObject"
+unit = "cull-stage-object-frontier"
+candidate_size = 1643
+target_sha256 = "dda0d9eadfa043556c48075fa5a93bea014527307eab8805c6bff1f88054ed6b"
+residual = ["10A-115", "117", "11A-120", "122-128", "12A-12B", "12D-131", "133-13D", "141"]
+
+[frontier.laser-infinite-radius-clear]
+function = "LaserInfiniteRadiusClearView::ClearRadius"
+unit = "laser-infinite-radius-clear"
+candidate_size = 1604
+target_sha256 = "e39fef3a748d276c4614c56853a83201b26320e7d1442d3f2e78a6617f9982c3"
+residual = ["14-31", "33-37", "3C-5F", "61", "63-64", "69-73", "78-7B", "7D-86", "8B-90", "92-95", "97-AA", "AC-BA", "BC-C3", "C5-F8", "FA", "FC", "FE-106", "10B-113", "115-11F", "124-136", "138-151", "153-1AC", "1B1-1C1", "1C6-1D6", "1DB-1EB", "1F0-1FA", "1FC-21D", "222-231", "236-23F", "244-249", "24E-257", "25C-26C", "271-281", "286-292", "297-2A3", "2A8-2BA", "2BF-2CA", "2CF-2D0", "2D5-2D6", "2DB-2DD", "2E2-2E3", "2E5-2E6", "2EB-2F0", "2F5-2FE", "303-30F", "314-320", "325-331", "336-33E", "340-351", "356-367", "36C-375", "37A-37C", "37F-3A2", "3A7-3B4", "3B9-3EC", "3EE-3FB", "3FD-434", "439-45B", "45D-48F", "491", "495", "497-49D", "49F-4A1", "4A3", "4A5-4D1", "4D3-4D5", "4DA-4E8", "4ED-501", "506-514", "519-52F", "531-532", "537-53C", "541-546", "548-54E", "550", "555-56B", "56D", "56F-572", "575-581", "586-5A8", "5AA-5D0", "5D2-5E2", "5E5", "5EA-5EF", "5F1", "5F6-5FD", "5FF-614", "616-62A", "62F-66B"]
+
+[frontier.update-stage]
+function = "UpdateStage"
+unit = "update-stage"
+candidate_size = 1677
+target_sha256 = "9750a06079f55d978dc5035d9ed45598bb16ec614b08ba64c0b7746f9812ec42"
+residual = ["16C-16D", "172-177", "179-17D", "182-186", "18B-18F", "191-19E", "1A0-1AF", "1B4-1BD", "1C2-1CF", "1E8", "289", "28B", "291", "296", "298", "29A", "29C", "29F", "324-327", "329-33B", "340-34D", "34F-352", "357-35B", "35D-36A", "36C-36D", "372-38F", "5DF", "5E3", "5E8", "5EA", "5EC", "5F1", "614"]
+
+[frontier.update-stage-real-interpreter-animation-oy]
+function = "UpdateStage"
+unit = "update-stage-real-interpreter-animation-oy"
+candidate_size = 1677
+target_sha256 = "9750a06079f55d978dc5035d9ed45598bb16ec614b08ba64c0b7746f9812ec42"
+residual = ["19A", "1A1-1B0", "1B5-1BE", "1C3-1CA", "1CC-1CE", "1E8", "289", "28B", "291", "296", "298", "29A", "29C", "373-385", "387-38F", "5DF", "5E3", "5E8", "5EA", "5EC"]
+
+[frontier.update-stage-real-interpreter-graph]
+function = "UpdateStage"
+unit = "update-stage-real-interpreter-graph"
+candidate_size = 1677
+target_sha256 = "9750a06079f55d978dc5035d9ed45598bb16ec614b08ba64c0b7746f9812ec42"
+residual = ["19A", "1A1-1B0", "1B5-1BE", "1C3-1CA", "1CC-1CE", "1E8", "289", "28B", "291", "296", "298", "29A", "29C", "373-385", "387-38F", "5DF", "5E3", "5E8", "5EA", "5EC"]
+
+[frontier.update-stage-real-mesh-callee]
+function = "UpdateStage"
+unit = "update-stage-real-mesh-callee"
+candidate_size = 1677
+target_sha256 = "9750a06079f55d978dc5035d9ed45598bb16ec614b08ba64c0b7746f9812ec42"
+residual = ["19A", "1A1-1B0", "1B5-1BE", "1C3-1CA", "1CC-1CE", "1E8", "289", "28B", "291", "296", "298", "29A", "29C", "373-385", "387-38F", "5DF", "5E3", "5E8", "5EA", "5EC", "614"]
+
+[frontier.update-stage-real-script-mesh-callees]
+function = "UpdateStage"
+unit = "update-stage-real-script-mesh-callees"
+candidate_size = 1677
+target_sha256 = "9750a06079f55d978dc5035d9ed45598bb16ec614b08ba64c0b7746f9812ec42"
+residual = ["19A", "1A1-1B0", "1B5-1BE", "1C3-1CA", "1CC-1CE", "1E8", "289", "28B", "291", "296", "298", "29A", "29C", "373-385", "387-38F", "5DF", "5E3", "5E8", "5EA", "5EC"]
+
+[frontier.secondary-spell-stage-init-frontier]
+function = "InitializeSecondarySpellStage"
+unit = "secondary-spell-stage-init-frontier"
+candidate_size = 1800
+target_sha256 = "37f8dfb72cabf133631bf659e024c547bbaa539ee47831687ffaf3b81a072a3f"
+residual = ["76", "9F", "B5", "B7", "C3-CF", "D1", "D3-D5", "D7", "119", "121", "123-125", "127", "1A2", "1A7", "1A9-1B4", "1B9-1BC", "1C1-1D2", "1D7-1DD", "1DF-1E6", "1EB-1EC", "1F1-206", "20B-211", "213", "218", "21D-225", "227-22F", "234-237", "23C-248", "24A-267", "269-26B", "270-277", "27C-27F", "284-29F", "309-30A", "310-312", "31A-32C", "35C", "36D", "3A2-3A5", "3A7-3A8", "3D0-3D3", "3D5-3D6", "3E6-3F1", "3F6-3FC", "401-40A", "40F-415", "41A-426", "428-42F", "434-435", "43A-443", "448-454", "456-45D", "462-468", "46D-473", "478-484", "486-48D", "492", "497-4A0", "4A5-4B1", "4B3-4BA", "4BF-4C0", "4C5-4D1", "4D6-4DE", "4E3-4E9", "4EE-4FA", "4FC-503", "508-509", "50E-517", "51C-528", "52A-531", "536-537", "53C-548", "54D-556", "55B-561", "566-579", "57E-57F", "584-58D", "592-59E", "5A0-5A7", "5AC-5BE", "5C0-5C1", "5C6-5CD", "5D2-5D7", "5DA", "5DF-5E0", "5E5-5EC", "5EE-5F0", "5F3", "5F8-5F9", "5FE-609", "60E-617", "61C-621", "624", "629-62A", "62F-636", "638-63A", "63D", "642-64C", "651-658", "65D-665", "66A-66B", "670-67B", "67E", "683-684", "689-695", "69A-6A3", "6A8-6B0", "6B5-6B6", "6BB-6C6", "6C9", "6CE-6D6", "6DB-6DF", "6E4-6EB", "708-70F"]
+
+[frontier.replay-writer-main]
+function = "WritePauseMenuReplay"
+unit = "replay-writer-main"
+candidate_size = 1877
+target_sha256 = "bf63264ef8311f05d3c704c4d29a359cc18da6e890d116c37d624b50e8052e6a"
+residual = ["279-27E", "281-297", "299-2C5", "2C7-2D7", "2DC-301", "303-321", "323-330", "335-33F", "341-368", "36A", "36D-374", "379-384", "389-399", "39E-3AD", "3B2-3CE", "3D3", "3D8-3E5", "3EA-3FE", "403-405", "40A-40B", "410-416", "41B-41C", "421-422", "427", "42C-42D", "42F-447", "44C-44E", "453-454", "459-45F", "464-465", "46A-46B", "470-479", "47E-486", "48B-495", "49A-49F", "4A4-4AD", "4AF", "4B4", "4CB-4CC", "4D1-4D2", "4D7-4E0", "4E5-4F8", "4FA-502", "507-508", "50D-520", "525-526", "52B-52C", "531-53B", "540-541", "546-547", "54C-564", "569-56A", "56F-574", "579-57A", "57F-593", "5A1", "5A3-5A5", "5AA-5AB", "5B0-5B7", "5BC-5BD", "5C2-5CE", "5D3-5D4", "5D9-5E7", "5EC-5ED", "5F2-60B", "60D-614", "619-62E", "633-63A", "63F-641", "646-647", "64C-652", "657-658", "65D-65E", "663-66B", "670", "675-680", "685-69E", "6A0-6A8", "6AD-6C4", "6C9-6D0", "6D5-6D7", "6DC-6DD", "6E2-6E8", "6ED-6EE", "6F3-6F4", "6F9-6FA", "6FF-700", "705-70F", "714-715", "71A-720", "725-726", "72B-72C", "731-735", "737-754"]
+
+[frontier.spawn-bullet-from-record]
+function = "SpawnBulletFromRecord"
+unit = "spawn-bullet-from-record"
+candidate_size = 2008
+target_sha256 = "d296b89237f66da582792c553fa1487996dc8d91ef12a69ec4d50ff727af67d2"
+residual = ["D-1B", "2A", "4F", "6E", "8A", "A6", "C7-CA", "CC-E9", "EB-F0", "F3-124", "126-142", "144-146", "14B-14F", "151-17F", "184-187", "18C-19A", "19F-1C2", "1C4-1C9", "1CE-1DB", "1DD-1E2", "1E7-20C", "20E-213", "218-221", "223-22C", "231-240", "245-266", "268-26B", "270-277", "27C-289", "28E-28F", "294-2B2", "2B4-2B7", "2BC-2C3", "2C8-2D5", "2DA-2DB", "2E0-2E5", "2E7-30B", "310-317", "31C-336", "339-33C", "341-348", "34D-35A", "35F-360", "365", "36A-38F", "394-3A1", "3A6-3A7", "3AC-3D2", "3D4-3E1", "3E6-3F2", "3F4-3FD", "3FF-406", "408-40F", "411-42E", "433-437", "439-441", "443-44B", "44D-451", "453-458", "45A", "45F-463", "465-46F", "474-478", "47A-47E", "480-484", "486-48A", "48C-4AE", "4B1-4B3", "4B6-4C0", "4C2-4C3", "4C5-4C6", "5B3-5B8", "5BD-5C5", "5C7-5C9", "5CB-5CE", "5D3-5D6", "5D8-5DB", "6A4-6AC", "6B1-6CB", "6D1-6EF", "6F1-6F2", "6F6-6FF", "701-702", "706-713", "716-71B", "71D-72A", "72C-72F", "731-737", "73A-73C", "740-747", "74B-753", "756", "75B-75F", "764-79E", "7D4-7D7"]
+
+[frontier.runtime-application-entry]
+function = "WinMain"
+unit = "runtime-application-entry"
+candidate_size = 2176
+target_sha256 = "aa40595214a883dff8a71b6ff032e6252034b9d00a9ecd57699c997b0dd7c3f5"
+residual = ["B8", "C6", "E7", "125", "158-15A", "15D", "160", "162-176", "21F", "230", "249", "2E0", "2ED", "30F-310", "344", "35E", "363", "374", "37C-37E", "383-385", "38A", "38F-391", "396", "39B-3A5", "3A7-3A8", "3AD-3B1", "3B3-3BC", "3BE-3BF", "3C4-3C5", "3C8-3CE", "3D1-3D6", "3DB", "3E0-3E2", "3E7-3E9", "3EC", "3F1", "3F6-3F9", "3FE-40A", "40D-40E", "411-412", "417-418", "41D-41E", "421-425", "42A-42B", "430-433", "438-43B", "440-441", "446-447", "44C-452", "45A-45D", "462-46A", "46D-470", "475-476", "47B", "480", "485", "48A-48F", "494-4A4", "4A6-4A9", "4AB", "4B0", "4B5-4B6", "4BB-4BD", "4C2-4C4", "4C9-4CA", "4CD-4D1", "4D3", "4D8-4E1", "4E4-4E5", "4EA-4F7", "4F9-4FA", "4FC-503", "505-515", "517-51E", "520-52B", "52D-534", "536-539", "53E-545", "54A-54E", "553-554", "559-55A", "55F", "564-56A", "583-584", "589-58B", "59D", "5C3-5C8", "5CD-5CF", "5D4-5D6", "5DB-5E1", "5E6-5E7", "5EC", "5F1", "5F6-5F7", "5FC-5FE", "603-606", "608-60A", "60F-616", "61B-61C", "61E", "623", "628-62A", "62F", "634-635", "63A", "63F-640", "645", "64A", "64F-650", "655-65A", "65F-660", "665-669", "66E-67A", "67F", "684", "689", "68E-695", "69A-69B", "6A0-6A3", "6A8-6A9", "6AE-6BB", "6C0", "6C5-6D2", "6D7", "6DC-6DF", "6E1-6E9", "6EE", "6F3-6F6", "6F8-700", "705", "70A-70D", "70F-717", "71C", "721-728", "72D", "732-739", "73E-73F", "744-746", "74B-74C", "751-754", "759-763", "768", "76D-76E", "773-774", "779", "77E-782", "787-78C", "791-792", "797-79A", "79C-7B6", "7BB-7C1", "7C6-7CC", "7D1-7DA", "7DF-7E0", "7E2-7E4", "7E9", "7EE-7F1", "7F6", "7FB-7FC", "802-809", "80E", "813", "815-81F", "824-825", "82A-832", "837-83A", "83C-840", "845-850", "855", "85A-85F", "864-875", "87A-890"]
+
+[frontier.menu-player-data]
+function = "UpdateMenuPage0A"
+unit = "menu-player-data"
+candidate_size = 2488
+target_sha256 = "b3391a8a8ac97e04b959993d9805793e0cabcd6fc98e5f8ada16bcd26bdaafc7"
+residual = ["2", "4-1E", "23-26", "28-49", "4B", "4D-60", "62-6A", "6C-72", "74-78", "7A-82", "87-8D", "8F-D4", "D9", "DE-E6", "EB", "F0-FF", "105-118", "11D-129", "12E-14F", "154-15C", "15E-171", "176-196", "19B-1B3", "1B8-1CF", "1D4-1EB", "1F0-207", "20C-223", "228-23F", "244-25B", "260-277", "27C-28F", "291-298", "29D-2A1", "2A5-2B2", "2B4-2B5", "2B8-2BF", "2C1-2D0", "2D5-2D8", "2DD-2E3", "2E8-2EB", "2EE-2F2", "2F4", "2F9-2FC", "301-304", "309-30F", "314-317", "31A-31E", "320", "325-328", "32B-32F", "331-334", "336-338", "33D-33E", "340", "342-348", "34A-34B", "350-359", "35E-363", "365-370", "372", "374-37A", "37D-37F", "383-388", "38A-393", "397-398", "39D-39F", "3A4-3C0", "3C2-3C3", "3C8-3CC", "3D1-3D9", "3DE-3E1", "3E4-3E7", "3E9-3EA", "3EF-3F0", "3F5-3F9", "3FE-406", "40B-40E", "411-414", "416-417", "41C-424", "427-429", "42C-42D", "432-443", "445-44E", "450-460", "465-47C", "481-489", "48B-48C", "491-49B", "4A0-4A5", "4A8-4AC", "4B1-4B6", "4BB-4C4", "4C6-4D1", "4D6-4E1", "4E6-4F5", "4F8-4FD", "502-514", "519-524", "52A-52F", "534-53C", "53F", "543-54B", "54D-54E", "553-55A", "55F-560", "565-568", "56A", "56F", "574-576", "57B", "580-58A", "58C-58F", "594", "599-59B", "5A0-5A2", "5A7-5A9", "5AE-5AF", "5B4-5B6", "5BB", "5C0-5C2", "5C7-5C8", "5CD-5CF", "5D4-5D5", "5DA-5DC", "5E1", "5E6-5E8", "5ED-5EE", "5F3-5F5", "5FA-5FB", "600-602", "607", "60C-60E", "613-614", "619-61B", "620-621", "626-628", "62D", "632-634", "639-63A", "63F-641", "646-647", "64C-64E", "653", "658-65A", "65F-660", "665-667", "66C-66D", "672-674", "679", "67E-680", "685-686", "68B-68D", "692-693", "698-69A", "69F", "6A4-6A6", "6AB-6AC", "6B1-6B3", "6B8-6B9", "6BE-6C0", "6C5", "6CA-6CC", "6D1-6D2", "6D7-6DA", "6DC", "6E1", "6E6-6E7", "6EC", "6F1-6FD", "700-712", "717-718", "71D-722", "727-728", "72D-72F", "734-739", "73E-73F", "744-746", "74B-74F", "755-756", "75B-75D", "762-767", "76D-776", "77B-782", "787-788", "78D-791", "796-797", "79C-7A0", "7A2-7A8", "7AB-7AC", "7B1", "7B7", "7BD", "7C0", "7C6", "7C8", "7CD", "7CF-7D2", "7D7-7D9", "7DB-7DC", "7E1-7E2", "7E7", "7EC-7F2", "7F7-7FA", "7FF-800", "805-806", "80B-812", "815-817", "81B-81C", "821-822", "826", "82B-833", "836-839", "83E-847", "84C-862", "867-86C", "871-876", "87B-880", "885-88A", "88F-894", "899-89E", "8A3-8A8", "8AD-8AF", "8B2", "8B8", "8BD-8C1", "8C3-8DF", "8E5", "8E9-8EA", "8ED-905", "907-90E", "910-913", "915-91D", "920-93B", "93E-957", "959-96D", "973-978", "97D-983", "988-98C", "990-9B7"]
+
+[frontier.update-item-manager]
+function = "UpdateItemManager"
+unit = "update-item-manager"
+candidate_size = 2512
+target_sha256 = "ae1556cb5b75adb12040bfdc48f2a363668261cd96714c0531fcbe14711c399e"
+residual = ["8", "D-F", "12", "15", "17", "19-2E", "37", "43", "53", "56-57", "5E", "60", "72", "7C", "82", "92-99", "A2", "A8", "AE", "B2-B5", "BA-C9", "CE-F9", "FE-106", "108-119", "11B-124", "129-12D", "12F-132", "135-139", "13B-13C", "141-14F", "151-15B", "15D-165", "167-16F", "171-179", "17B-190", "192-196", "198-19A", "19F-1B2", "1B4-1C8", "1CA-21D", "21F-222", "225-239", "23E-258", "25A-262", "264-297", "29C-2C0", "2C5-2CA", "2CD-2D8", "2DA-2F1", "2F6-2F9", "2FE-301", "303-304", "309-30C", "311-312", "315-31A", "31C-326", "32C-344", "349-362", "367-36A", "36F-372", "377-385", "387-38C", "38E-394", "396-3B9", "3BB-3BE", "3C1-3C2", "3C7-3DB", "3E0-3E9", "3EB-3F8", "3FA-40D", "40F-42C", "42E-430", "436-438", "43D-440", "445-44A", "44C-474", "477-47E", "480-484", "486-488", "48D-48F", "493-49D", "49F-4A1", "4A6-4AC", "4B1-4C0", "4C5-528", "52B-53B", "53D-57A", "57C-57E", "583", "588", "58D-596", "59B", "5A0-5A9", "5B0-5B3", "5B6-5B9", "5BE-5BF", "5C4-5C5", "5CA-5D1", "5D3-5D4", "5D9-5E6", "5EB-5F4", "5F9", "5FE-5FF", "602-607", "60C-610", "613-617", "61C-61D", "622-623", "628-62B", "630-636", "63B-63D", "642-644", "649", "64E-665", "667-67F", "681-686", "68B-68C", "691-696", "69B", "6A0-6A2", "6A7-6C1", "6C3-6D5", "6D7", "6D9-6DC", "6E1-6E2", "6E7-6EC", "6F1-6F6", "6FB-6FD", "6FF-707", "70C-70E", "710-720", "722-728", "72D-72E", "733-735", "737-73A", "73F-741", "746-74B", "74D-756", "75B-760", "765-767", "769-76A", "76F", "774-779", "77E", "783-787", "789", "78B-78E", "793-79B", "7A1", "7A6-7A9", "7AB", "7AD-7AE", "7B3-7B6", "7BB-7BC", "7BF-7C9", "7CF-7D0", "7D2", "7D7-7D8", "7DD-7E5", "7E7-7E9", "7EE-7F9", "7FE-800", "805", "80A-812", "814", "819-81C", "821-82A", "82C-82F", "834-835", "838-84D", "852-853", "856-85F", "861-86B", "86D", "86F-870", "875-88B", "88D-8B9", "8BB-8C9", "8CB-8DB", "8DD-8EC", "8EE-8FD", "8FF-90E", "911-91C", "922-931", "936-93C", "941-97B", "980-98E", "9D0-9EF"]
+
+[frontier.menu-music-room]
+function = "UpdateMenuPage0D"
+unit = "menu-music-room"
+candidate_size = 2680
+target_sha256 = "e1ebefa6a2753cd9fcebc81deda7c1ea3d70b3632e60b172a5a95e7ad0362914"
+residual = ["8", "B-1F", "21-24", "29-2C", "2E-34", "36-52", "56-5A", "5C-5E", "63-64", "69-71", "76-77", "7C-81", "83-8B", "90-9E", "A3-AA", "AF-B2", "B4-B7", "BC-EE", "F6", "FB-106", "10B-113", "119-125", "12A-12C", "12E-13A", "13F-146", "14B-14E", "150-17E", "180-184", "186-18F", "199", "19E", "1A0", "1AB", "1AE", "1B3", "1B8", "1DA", "1E6", "1EA", "1EC-205", "20A-20F", "214-215", "217-22C", "22E-248", "24A-251", "253-26C", "271-278", "27D-280", "285-28E", "293-2B0", "2B5-2C0", "2C7-2D0", "2D6-2E0", "2E2-30A", "30F-31E", "323-332", "337-342", "347-35B", "35D-399", "39B-3A0", "3A5", "3A9-3AC", "3AF", "3B3-3B7", "3B9", "3C1-3C4", "3C7-3CE", "3D1-3D4", "3D6-3EA", "3EC-404", "409-40A", "40F-432", "437-43A", "43C-441", "443-448", "44A-466", "468-46A", "46F-472", "474-47C", "47E-487", "48A-48E", "490-493", "496-498", "49D-4A1", "4A3-4CE", "4D0-4D7", "4DC-4DD", "4E2-4F9", "4FB-501", "503-505", "50A-50B", "50D-527", "529-53D", "542-558", "55B-55C", "561-56A", "56F-576", "57B-57E", "583-586", "58B-591", "596-5A2", "5A4-5A6", "5AB-5B0", "5B3-5C8", "5CD-5D2", "5D6-5E0", "5E5-5E6", "5EB-5FC", "601-612", "617-618", "61E-659", "65B-665", "669", "66B-671", "673", "675", "677-679", "67E-692", "697-698", "69D-69E", "6A0-6D8", "6DD-705", "707", "70B-716", "718", "71D-725", "728-731", "734-739", "73B-73D", "740-744", "749", "74E-75C", "75E-7B3", "7B5-7CB", "7D0-7D9", "7DE-7E0", "7E4-7EE", "7F0-80D", "812-815", "81A", "81F-823", "828-83B", "83D-83F", "844-84C", "84E-857", "859-867", "86C-86D", "872-879", "87E", "883", "888-88C", "891", "896", "89B-89C", "8A1-8AE", "8B0-8C6", "8C8-8CC", "8CE-8D5", "8DA-8ED", "8F2-8FD", "8FF-902", "907-916", "918-91D", "920-929", "92E-940", "943-945", "94A-95C", "95F-9A5", "9AA-9C2", "9C6-9D9", "9DB", "9E0-9E9", "9EB-9F3", "9F5-9F9", "9FB-9FD", "A00-A0C", "A0E-A19", "A1E-A23", "A28-A2E", "A33-A38", "A3D", "A49-A4D", "A52-A56", "A5B-A67", "A6C-A77"]
+
+[frontier.execute-stage-script-frontier]
+function = "ExecuteStageScript"
+unit = "execute-stage-script-frontier"
+candidate_size = 2736
+target_sha256 = "d951cf093a150f968fe4c8d64859134e3fd47a5a187258d8f2015101be2cd44a"
+residual = ["65", "8B", "F5", "F9", "107", "109-111", "114-117", "11A-11C", "121-122", "126-131", "133-136", "139-142", "146-15B", "15D-15F", "161-163", "165-16B", "16D-16E", "173-174", "179-180", "182-18A", "18C-194", "196-19B", "19D-19E", "1A2-1A4", "1A8-1B0", "1B4-1BA", "1BC-1C4", "1C6-1D7", "1D9-1DA", "1DF-1E1", "1E3-1E7", "1E9-1EB", "1EF-203", "205-20C", "20E-221", "225-23A", "23C-242", "244-24A", "24C-24D", "252-27D", "281-287", "289-291", "293-2A4", "2A6-2A7", "2AC-2AE", "2B0-2B4", "2B6-2B8", "2BC-2D0", "2D2-2D9", "2DB-2FC", "2FF-316", "318-357", "359-37B", "37D", "385-38C", "390-392", "394-39D", "39F-3A0", "3A3", "3AB-3AE", "3B0", "3B2-3B4", "3B6-3C9", "3CC-3D8", "3DD-3EE", "3F0-3F5", "3F7-3F9", "3FC-401", "404-407", "409-412", "414-41C", "41E-444", "449", "44B", "44F-4B8", "4BA-4BB", "4BE-4F3", "4F6-503", "50D", "517", "521", "53F", "54C", "55F", "566", "56D", "574", "57B", "582", "589", "59C", "5A3", "5AA", "5B1", "5B8", "5BF", "5C6", "5CD", "5D4", "5DB", "5F0", "66C", "691", "71B-739", "73D-73F", "760", "788", "7F3", "7FA", "7FC-80F", "811", "817", "82A", "831", "833-846", "848", "84E", "8B9", "8BD", "900", "904", "922", "928", "92C", "93D", "941", "98E", "992", "9E7", "9EB"]
+
+[frontier.execute-bullet-pattern-commands]
+function = "ExecuteBulletPatternCommands"
+unit = "execute-bullet-pattern-commands"
+candidate_size = 2788
+target_sha256 = "4e0824470199c5f0bd87862d2af9fb7f698d980dc8b15001f8d8a058d8c471d8"
+residual = ["1B", "2F", "31-36", "3B-3D", "3F", "41-5D", "60-63", "65-77", "79-7E", "80-84", "87-92", "94-97", "9B-9D", "A0-A9", "AB-B2", "B7-B9", "BE-D0", "D5-DA", "DC-DF", "E2-EA", "EC-116", "118-119", "11E-12E", "132-138", "13D-14F", "153", "155", "159-162", "167-16A", "16D-170", "173-17E", "180-181", "186-188", "18B-19B", "1A0-1A3", "1A5-1AE", "1B3-1B9", "1BC-1BF", "1C2-1C5", "1C8-1D3", "1D5-1D6", "1DB-1DD", "1E0-209", "20B-20C", "211-212", "214-21C", "21E-227", "22C-234", "236-237", "239-249", "24D-253", "258-263", "265-266", "26A-26D", "26F-272", "275-289", "28B-28C", "290-29C", "29E-2A2", "2A4-2AA", "2AD-2B1", "2B3-2B8", "2BA-2BE", "2C1-2CA", "2CC-2CD", "2D1-2D4", "2D6-308", "30A", "30F-316", "318-319", "31D-323", "328-329", "32E-333", "338-345", "347-34B", "34E", "353-355", "35A-362", "364-369", "36C", "371-37F", "384-38C", "38E-392", "394-398", "39A-3A3", "3A8-3AB", "3AD-3C5", "3C8-3CE", "3D1-3D4", "3D7-3DD", "3E0-3E3", "3E5-3E9", "3EB-3EF", "3F2-3F6", "3F8-3FA", "3FF-401", "404-414", "419-425", "427-42F", "434-436", "438-43C", "43E-44B", "44D-453", "455-458", "45A-45E", "460-467", "469-46C", "46F-47F", "484-486", "489-499", "49E-4A0", "4A2-4A6", "4A8-4AC", "4AE-4AF", "4B4-4BB", "4BD-4D1", "4D3-55A", "55C-56B", "570-580", "585-587", "589-58B", "58D-591", "593-5A7", "5A9-5BC", "5BE-5C7", "5C9-602", "607-628", "62A-62E", "630-632", "635-64D", "64F-652", "655-675", "677-6CA", "6CC-6E3", "6E8-737", "73C-743", "748-74F", "754-75B", "760-767", "76C-773", "778-796", "79B-7B0", "7B2-7C5", "7CA-7CD", "7CF", "7D3-7DE", "7E3-7E4", "7E9-7EE", "7F3-804", "806-809", "80E-810", "815-81D", "81F-827", "82C-83A", "83F-847", "849-851", "854-85E", "860-86A", "86F-871", "873-883", "885-89B", "89D-8A4", "8A6-8A8", "8AB-8B3", "8B6-8BF", "8C1-8C9", "8CC-8CD", "8D0-8DA", "8DC-8E1", "8E3-8F8", "8FD-905", "907-908", "90D-911", "916-92A", "92C-92F", "934-943", "945", "94A-959", "95E-960", "965-968", "96A-977", "97A-97E", "981-99C", "99E-9A1", "9A4-9A7", "9AA-9AD", "9B0-9B8", "9BB-9C9", "9CE-9D5", "9D7-9DD", "9DF-9F0", "9F2", "9F6-A05", "A09-A0B", "A0F-A18", "A1D-A21", "A23-A25", "A29", "A2B", "A2F-A31", "A35-A46", "A4B-A67", "A7C-A84", "A87", "A8B", "A93", "A9B", "AA3", "ABB", "AE4-AEB"]
+
+[frontier.pause-continue-menu]
+function = "UpdatePauseContinueMenu"
+unit = "pause-continue-menu"
+candidate_size = 3028
+target_sha256 = "44af957024d5cc8bec94d05ac8003821fbe640fef4231f68767b73ebcf9475f0"
+residual = ["2", "D", "12", "1E-1F", "36", "46", "B6", "C0", "CA-CB", "DB-DC", "E2-E5", "E7-EC", "F1-101", "106-107", "109-10B", "110-113", "115-11F", "121-126", "12B-135", "13A-13E", "140-14A", "14F-153", "158-15F", "164-165", "16A-16E", "173-17A", "17F-194", "199-19E", "1A3-1A4", "1A9-1BF", "1C4", "1C9-1CE", "1D3-1D7", "1D9-1E2", "1E7", "1EC-204", "209-20E", "213-214", "219-228", "22D-246", "248", "24A-25D", "262-265", "268", "26D-26F", "274-277", "27A-29D", "29F-2A2", "2A4-2AF", "2B4-2B5", "2BA-2C2", "2C7-2D9", "2DB-2E3", "2E6-2F5", "2FA-304", "309-323", "328-32E", "333-33A", "33F-340", "345-34B", "350-357", "35C-35D", "362-36A", "36D-36E", "373-38B", "390-399", "39B-3AE", "3B0-3B7", "3BA-3D1", "3D6-3DA", "3DF-3E6", "3EB-3F8", "3FD-404", "409-40C", "411-414", "419-422", "424-42E", "430-444", "449-47D", "482-48D", "490-4A6", "4A8-4AA", "4AF-4B9", "4BE-4CD", "4D0-4E0", "4E5-4ED", "4F2-4F4", "4F9-514", "519-520", "522-52C", "531-532", "537-554", "559-55C", "561-56B", "570-58F", "591-595", "59A-59D", "5A2-5A8", "5AD-5AE", "5B3-5B7", "5BC-5C3", "5C8-5CB", "5D0-5D3", "5D8-5E5", "5E7-5FF", "604-607", "60C-60F", "614-63E", "643-64C", "64E-64F", "654-655", "65A-669", "66B-677", "67C-67F", "681-699", "69E-69F", "6A3", "6A8-6A9", "6AE-6AF", "6B1-6BD", "6C2-6D6", "6DC-6E6", "6EB-6F2", "6F7-71F", "721-738", "73A-73F", "741-74E", "753-75D", "762-766", "768-773", "779-782", "787-788", "78D-79A", "79F-7A2", "7A5-7AD", "7B2-7BA", "7BF-7CE", "7D3-7D4", "7D9-7E6", "7E8-7F7", "7FC-81B", "820-833", "835-83A", "83D-840", "843-84D", "852-856", "85B-862", "867-868", "86D-871", "876-87D", "882-885", "88A-88B", "88D", "892-893", "895-8B9", "8BE-8C1", "8C6-8C9", "8CE-8F8", "8FD-909", "90E", "913-91C", "91E-928", "92A-938", "93A-93B", "93D-948", "94D-969", "96B-96C", "971-977", "97C-97F", "981-9B5", "9B7-9B8", "9BB", "9BF-9C3", "9C6-9CA", "9CC-9DD", "9E2-9E6", "9EB-9EC", "9F1-9F9", "9FB-A01", "A06-A2E", "A30-A32", "A34-A56", "A58-A5E", "A63-A6F", "A74-A8A", "A8C-AAB", "AB0-ABB", "AC0-ACA", "ACF-ADC", "ADE-AE4", "AE7", "AEC-B0A", "B0F-B1D", "B22", "B25-B29", "B2C-B33", "B38-B3D", "B3F-B4E", "B53-B59", "B5E-B62", "B64-B69", "B6E-B78", "B7D-B81", "B83-B84", "B89-B97", "B9C-BA3", "BD4-C77"]
+
+[frontier.pause-menu]
+function = "UpdatePauseMenu"
+unit = "pause-menu"
+candidate_size = 3320
+target_sha256 = "c1b2a5778fe5ba147fae6857b9946753ac9ee64dc0d060b2e364eee63d16a0b6"
+residual = ["E-18", "1A-29", "2E-39", "3E-4B", "4E-61", "65-AC", "B0-B1", "B4", "B6-C8", "CC-F5", "F7-106", "10B-11B", "120-130", "135-139", "13E-145", "14A-14B", "150-154", "159-160", "165-17A", "17F-184", "189-18A", "18F-191", "193-196", "199-19E", "1A3-1B0", "1B5-1BB", "1C0-1C1", "1C3-1C6", "1CB-1CF", "1D2-1DA", "1DC-1E0", "1E5", "1EA-1F8", "1FD", "202-205", "207-217", "21C", "221-226", "228-229", "22E-235", "237-245", "24A-254", "259-262", "264", "269-26E", "270-275", "27A", "27F-287", "289-28B", "290-2B6", "2BB-2BC", "2C1-2C8", "2CB-2CC", "2D1-2DD", "2E2", "2E7-2EF", "2F2-2F3", "2F8-327", "32D-342", "344-352", "357-35D", "362-384", "389-3A3", "3A9-3B5", "3B8-3DF", "3E4-3E9", "3EF-3F0", "3F5-405", "40A-410", "415-421", "426-429", "42B-42C", "431-436", "43B-445", "44A-452", "457-461", "466-46A", "46C-481", "486-491", "493-49F", "4A1-4B3", "4B6-4BE", "4C3-4C4", "4C9-4D4", "4D6-4FB", "4FD-51B", "51D-522", "527-531", "536-53A", "53F-546", "54B-54C", "551-555", "55A-561", "566-57B", "580-585", "58A-58B", "590", "592-59B", "5A0-5B8", "5BD", "5C2-5C8", "5CA-5D7", "5DC", "5E1-5EB", "5ED-5F6", "5FB-5FC", "601-621", "623-62B", "630-636", "63B-640", "642-661", "666-684", "689-69C", "69E-6AB", "6B0-6BE", "6C3-6CF", "6D4-6DE", "6E3-6EF", "6F4-6FD", "702-707", "70C-716", "71B-733", "738-73B", "73E", "743-746", "74B-75A", "75C-770", "774-77B", "77F-788", "78D", "793-79B", "7A0-7A7", "7A9-7B7", "7BC-7BF", "7C1-7C5", "7C7-7CE", "7D0-7DA", "7DF-7E3", "7E8-7EF", "7F4-7F5", "7FA-7FE", "803-80A", "80F-81B", "820", "825-82E", "830-838", "83D-86E", "870-878", "87B-87E", "883-887", "88C-88E", "890-893", "899-8A5", "8AA-8B1", "8B6-8BA", "8BF-8C2", "8C7-8DC", "8DF-8EC", "8EF-8F2", "8F4", "8F9-92D", "932-957", "95C-966", "96B-96F", "971-973", "976-989", "98B-98C", "991-993", "998-9B7", "9BC-9C6", "9C9-9CE", "9D0-9D2", "9D7-A00", "A03-A0C", "A0E-A12", "A14", "A19-A1E", "A25-A26", "A38-A3F", "A41-A46", "A48-A52", "A57-A5B", "A60-A67", "A6C-A6D", "A72-A76", "A7B-A7F", "A81", "A87-A8A", "A8F-A92", "A97-AA4", "AA6-ABE", "AC3-AC6", "ACB-ACE", "AD3-AE5", "AE7-AFD", "B02-B0C", "B0E", "B13-B14", "B19-B20", "B23-B2A", "B2D-B44", "B47-B4F", "B52-B5B", "B60-B69", "B6F-B81", "B86-B8F", "B94-B95", "B9B", "B9D-BA2", "BA4-BA7", "BAC-BBA", "BBF-BC7", "BCC-BDB", "BE0-BE1", "BE6-C04", "C09-C10", "C15-C2E", "C30-C34", "C36-C41", "C46-C50", "C52-C54", "C59-C5A", "C5F-C66", "C68-C6A", "C6F-C72", "C74-C80", "C85-CF7"]
+
+[frontier.run-secondary-dialogue-frontier]
+function = "RunSecondaryDialogue"
+unit = "run-secondary-dialogue-frontier"
+candidate_size = 7008
+target_sha256 = "9d53f04f1d27ff59ef789978c80d2a74edeb8c33f1a1e5472ef12144a56f8258"
+residual = ["105-108", "10B-10F", "112", "11E", "15E", "163-167", "16A", "176", "32B", "32D-32E", "333-334", "336", "40B", "40D-40E", "413-416", "423", "429-42A", "441", "457", "45D", "48D-48E", "493-498", "49A-4A3", "4A6-4A7", "4AC-4B3", "4B5-4B6", "4BB-4C8", "4CA-4CC", "4D1-4DD", "4DF-4E0", "4E5-4EC", "4EE-4EF", "4F5", "506", "508", "528", "52D", "537-538", "53D-548", "54B-54C", "551-558", "55A-55C", "561-56D", "572-579", "57B-587", "589-592", "598", "5AA", "5AC", "5B3-5B4", "5B9-5C3", "5C8-5CF", "5D1-5DB", "5E0-5E9", "5EC-5ED", "5F2-5F9", "5FB-5FC", "602", "611", "613", "623", "62D-62E", "633-63F", "641-642", "647-64E", "650-652", "657-663", "668-66F", "671-678", "67D-680", "685-699", "69B-69D", "69F-6A0", "6A5-6BE", "6C3-6DC", "6E1-6F1", "6F3-6F6", "6F8-6FF", "704-705", "70A-70F", "711-717", "71A-71F", "721-725", "727-730", "732-737", "739-73E", "741-760", "765-766", "76B-79B", "79D-7C1", "7C6-7D8", "7DD-7E6", "7EB-7F4", "7FC", "804", "80A-80D", "812-815", "81A-822", "827-82A", "82F-832", "837-846", "84B-85C", "861-865", "86A-86D", "872-87B", "87E-885", "88A-8A8", "8AD-8BE", "8C3-8C9", "8CE-8D7", "8DA-8E1", "8E6-8F0", "8F3-8F6", "8F9-90E", "913-916", "91B-91E", "923-92D", "92F-931", "934", "939-94A", "950-953", "958-95B", "960-975", "97A-998", "99D-9AE", "9B3-9B9", "9BE-9D1", "9D6-9E4", "9E7-9EA", "9ED-9F8", "9FA-A08", "A0D-A11", "A16-A1A", "A1F-A24", "A27-A2F", "A32-A33", "A38-A46", "A48-A49", "A4E-A52", "A57-A5A", "A5F-A6A", "A6D-A74", "A79-A97", "A9C-AAD", "AB2-AB8", "ABD-AC6", "AC9-AD0", "AD5-ADF", "AE2-AE5", "AE8-B0A", "B0C-B13", "B18-B1E", "B20-B38", "B3A-B3C", "B41", "B46-B59", "B5E", "B63-B70", "B72-B79", "B7E", "B83-B9B", "BA0", "BA5-BB2", "BB4-BB7", "BB9-BBB", "BC0", "BC5-BD8", "BDD", "BE2-BE8", "BED-BFB", "C00-C01", "C06-C1C", "C21-C2F", "C31-C38", "C3D", "C42-C49", "C4E-C5F", "C64", "C69-C70", "C75-C7E", "C80-C89", "C8E", "C93-C9C", "CA1-CAF", "CB1-CB5", "CBA", "CBF-CC6", "CCB-CDF", "CE4", "CE9-CF0", "CF5-CFE", "D00-D06", "D0B", "D10-D16", "D1B-D31", "D36-D4D", "D52", "D57-D5A", "D5C-D5E", "D63-D6E", "D70-D77", "D7C", "D81-D88", "D8D-D97", "D99-DA1", "DA6", "DAB-DB4", "DB9-DC6", "DC8-DD0", "DD5", "DDA-DE1", "DE6-DEF", "DF1-DFA", "DFF", "E04-E0B", "E10-E24", "E29", "E2E-E34", "E39-E3E", "E40-E4F", "E54-E6B", "E70", "E75-E7C", "E81-E93", "E95", "E9A", "E9F-EA6", "EAB-EBF", "EC4", "EC9-ED2", "ED7-EEB", "EED-EEE", "EF3", "EF8-EFF", "F04-F18", "F1D", "F22-F29", "F2E-F40", "F42", "F47", "F4C", "F52", "F57-F58", "F5A-F6D", "F72-F84", "F86-F89", "F8E", "F93-F9A", "F9F-FAB", "FAD-FB3", "FB8", "FBD-FC4", "FC9-FDD", "FE2", "FE7-FF0", "FF5-1002", "1004-1009", "100E", "1013-101A", "1020-1028", "102A-1030", "1035", "103A-1041", "1046-1051", "1053-1057", "105C", "1061-1067", "106C-1082", "1087-109B", "10A0", "10A5-10AC", "10B1-10C2", "10C7", "10CC-10D3", "10D8-10E1", "10E3-10E9", "10EE", "10F3-10FC", "1102-1115", "111A", "111F-1126", "112B-113C", "1141", "1146-114D", "1153-115D", "115F-1163", "1168", "116D-1173", "1178-118F", "1194-1196", "1198-11AD", "11B2", "11B7-11BC", "11BE", "11C3-11D4", "11DE-11E5", "11EA-11FA", "1200", "1205-1218", "121D", "1222-1229", "122E-123F", "1244", "1249-1250", "1255-1269", "126E", "1273-127D", "1282-129A", "129C-129E", "12A8-12AF", "12B4-12C8", "12CD", "12D2-12D9", "12DE-12E8", "12EB-12EF", "12F1-12F2", "12F7", "12FC-1312", "1317", "131C-131E", "1320-1321", "1323", "1328-1333", "1335-133A", "133C", "1341", "1346-134D", "1352-1366", "136B", "1370-1376", "137C-1395", "1397", "1399-139B", "13A0-13AD", "13B0-13B4", "13B7", "13BC", "13C1-13C8", "13CE", "13D1-13D4", "13D6", "13DD", "13EB-13F2", "13F7-1401", "1403-140B", "1410", "1415-1426", "142B-142E", "1430-1436", "1438-143F", "1444", "1449-145B", "1460-1461", "1463-1468", "146A-1471", "1476", "147B-148D", "1492-14A3", "14A8", "14AD-14BC", "14BE-14C0", "14C5-14D2", "14D5-14D9", "14DC", "14E1", "14E6-14ED", "14F3", "14F6-14F9", "14FB", "1502", "1510-1517", "151C-1526", "1528-1530", "1535", "153A-154B", "1550-1553", "1555-155B", "155D-1564", "1569", "156E-1580", "1585-1586", "1588-158D", "158F-1596", "159B", "15A0-15B2", "15B8-15C8", "15CD", "15D2-15D6", "15D8-15E7", "15EC-15ED", "15F2-15F6", "15F8-15FB", "1600-1601", "1606-1613", "1615-161F", "1624", "1627-1631", "1636-1638", "163B-1649", "164E", "1650-1651", "1656-165F", "1662-166A", "166D-1677", "167C-1684", "1689", "168E-16A0", "16A5-16AA", "16AF-16BA", "16BC-16BD", "16C2-16C3", "16C8-16D7", "16DC-16E7", "16EC-16FB", "1700-170A", "170F-171E", "1723-172E", "1733-1742", "1747-1752", "1757-175D", "175F-1766", "176B-1775", "177A-1789", "178E-1799", "179E-17AD", "17B2-17BE", "17C3", "17C8-17C9", "17CE-17D3", "17D8-17D9", "17DE-17E6", "17EB-17EC", "17F1-17F7", "17FC-1814", "1819-181A", "181F-1825", "182A-183B", "183D", "1842-1845", "184A-1854", "1859-1868", "186D-1876", "187B-1882", "1887", "188C-1893", "1898-18A5", "18AA-18AB", "18B0-18B2", "18B4-18B7", "18BC-18C5", "18CA", "18CF-18E0", "18E5-18E8", "18EA-18EC", "18F1-18FA", "1900", "1905", "1907-1916", "191B-191F", "1924-192B", "1930", "1935-1936", "193B-193E", "1941-1955", "1957-195C", "1961-1962", "1967-1983", "1985-1986", "1988-1998", "199B-199C", "19A1-19A8", "19AD", "19B2-19B3", "19B5-19B9", "19BE", "19C3-19CA", "19CF-19D0", "19D5-19DC", "19E1-19E7", "19EC-19F1", "19F6", "19FB-19FC", "1A01-1A02", "1A07-1A13", "1A18-1A1C", "1A1E-1A21", "1A23-1A2F", "1A31-1A3C", "1A41", "1A46", "1A4B-1A4E", "1A50-1A51", "1A56-1A5D", "1A62-1A65", "1A6A-1A70", "1A75-1A78", "1A7D-1A87", "1A8C-1A8E", "1A93-1A96", "1A9B-1AA2", "1AA4-1AA6", "1B44-1B5F"]
+
+[frontier.run-secondary-script-frontier]
+function = "RunSecondaryScript"
+unit = "run-secondary-script-frontier"
+candidate_size = 7085
+target_sha256 = "3f85bacd0a17fd57300c4d7765b9e43fb0e00dc7a15fe9b9334843fd57700af3"
+residual = ["9-10", "15", "1C", "26", "31", "34", "37", "3E", "44", "4B", "5E", "61", "68", "6F", "74", "81", "88", "8A", "8D", "9A", "A1", "A3", "A5", "A9", "AE", "B3", "C1", "C6", "D1", "D6", "DF", "E4", "EA", "F3", "FE", "104", "10D", "11B", "125", "12B", "134", "142", "14F", "155", "15E", "16C", "17A", "180", "189", "197", "19C", "19F", "1A6", "1AC", "1B2", "1BC", "1C1", "1C6", "1D3", "1DA", "1E0", "1E7", "1ED", "1F6", "202", "209", "210-211", "215", "222", "229", "22F", "236", "23C", "245", "251", "258", "25E", "263", "269", "26E", "273", "276", "27A", "28B", "28D", "28F", "295", "29C", "2A8", "2AD", "2B5", "2BB", "2CB", "2D5", "2DA", "2E1", "2E3", "2EF", "2F4", "2FB", "2FE", "300", "307", "30E", "313-314", "318", "31F", "321", "328", "338", "342", "349", "350", "35C", "361", "368", "36D", "374", "37B", "382", "38B", "394", "399", "39F", "3A9", "3B0", "3B5", "3BC", "3C1", "3CA", "3D6", "3DB", "3E8", "3EF", "3F4", "3FB", "400", "406", "40F", "413", "41A", "41E", "423", "42A", "42F", "435", "43F", "446", "44B", "452", "457", "460", "46C", "471", "47E", "485", "48A", "491", "496", "49C", "4A5", "4A9", "4B0", "4B4", "4B9", "4C0", "4C5", "4CB", "4D5", "4DC", "4E1", "4E8", "4ED-4EE", "4F6-4F7", "502-503", "507", "50D", "510", "512", "514", "51A-51B", "51D", "520", "527", "52A", "52C", "52E", "532", "538-53A", "53C-544", "546-54A", "54C-555", "55A-570", "572-57C", "57E-58F", "594-599", "59B-5A6", "5A8-5B2", "5B4-5BB", "5BD-5C5", "5CA", "5CD-5D4", "5D6-5E4", "5E9-624", "629-62D", "62F-65D", "662-671", "673", "675-67F", "684-686", "689-68A", "68C-6CE", "6D0-6DB", "6DD-704", "706", "708-711", "713-71B", "720-74D", "750-765", "767", "769-78C", "78E-7A0", "7A2", "7A4-7AC", "7AF-7B7", "7BC-7E7", "7E9-7EB", "7ED-7FA", "7FD-806", "808-853", "858-87A", "87C-886", "889-89D", "89F", "8A1-8C4", "8C6-8EF", "8F4-90D", "90F-919", "91B-92B", "92D", "92F", "934-937", "939", "93B-96E", "974", "976-979", "97B-97E", "981-99A", "99F-9B8", "9BA-9C4", "9C6-9D6", "9D8", "9DA", "9DF-9E2", "9E4", "9E6-9F7", "9F9-A03", "A05-A0C", "A0E-A15", "A17-A19", "A1E-A22", "A25-A32", "A35-A51", "A53-A5D", "A5F-A6F", "A71", "A73", "A78-A7B", "A7D", "A7F-A8F", "A91-A9B", "A9D-AB2", "AB7-ABB", "ABE-ACB", "ACE-AEA", "AEC-AF6", "AF8-B08", "B0A", "B0C", "B11-B14", "B16", "B18-B29", "B2B-B35", "B37-B3E", "B40-B47", "B49-B4B", "B50-B54", "B57-B64", "B67-B83", "B85-B8F", "B91-BA1", "BA3", "BA5", "BAA-BAD", "BAF", "BB1-BCD", "BD0-BDE", "BE3-C10", "C12-C1C", "C1E-C2E", "C30", "C32", "C37-C3A", "C3C", "C3E-C4F", "C51-C5B", "C5D-C64", "C66-C6D", "C6F-C71", "C76-C7A", "C7D-C8A", "C8D-C91", "C93-CA9", "CAB-CB5", "CB7-CBC", "CBE", "CC2-CCB", "CD0-CD4", "CD7-CE5", "CE7-CF0", "CF5-D1A", "D1C-D22", "D24-D38", "D3A", "D3C-D62", "D64-DA3", "DA8-DB6", "DB8-DCD", "DCF-DF2", "DF4-DF6", "DF9-E42", "E47-E49", "E4C-E4D", "E4F-EE1", "EE6-EE8", "EEB-EEC", "EEE-F80", "F85-F87", "F8A-F8B", "F8D-FC2", "FC5-FC9", "FCC-1003", "1005", "1007", "100B-1037", "103C-107F", "1081", "1083-10BA", "10BC", "10BE", "10C2-10EE", "10F3-1131", "1133-1141", "1143-115F", "1164-1189", "118B-119C", "119F", "11A4-11A7", "11A9", "11AB-11C8", "11CA-11DB", "11DE", "11E3-11E8", "11EA-120D", "1212-1237", "1239-124A", "124D", "1252-1255", "1257", "1259-1276", "1278-1289", "128C", "1291-1296", "1298-12BB", "12C0-12E5", "12E7-12F8", "12FB", "1300-1303", "1305", "1307-1324", "1326-1337", "133A", "133F-1347", "1349-1351", "1354-1361", "1366-138B", "138D-139E", "13A1", "13A6-13A9", "13AB", "13AD-13CA", "13CC-13DD", "13E0", "13E5-13ED", "13EF-13F7", "13FA-1407", "140C-1431", "1433-1444", "1447", "144C-144F", "1451", "1453-1470", "1472-1483", "1486", "148B-1493", "1495-149D", "14A0-14AD", "14B2-14E7", "14EC-1503", "1508-1521", "1523-152D", "152F-1554", "1556", "1558-1559", "155E-1566", "156B-156F", "1574-1587", "158C-158F", "1591-1595", "1597-15A5", "15A7-15B1", "15B3-15BA", "15BD-15C9", "15CC-15D0", "15D3-15D7", "15DA-15DE", "15E3-15F0", "15F5-15F8", "15FA-15FE", "1600-160E", "1610-161A", "161C-1623", "1626-1632", "1635-1639", "163C-1640", "1643-1647", "164C-1659", "165E-1661", "1663-1667", "1669-1677", "1679-1683", "1685-168D", "168F-169C", "169E-16A3", "16A5-16AA", "16AC-16B0", "16B5-16C2", "16C7-16CA", "16CC-16CE", "16D1-16D3", "16D8-16DB", "16DE-16E3", "16E8-16EC", "16F1-16F7", "16F9-16FC", "1701-1705", "170A-170F", "1711-1717", "171C-1721", "1723-1728", "172A-172E", "1733-1739", "173C-173E", "1743-175B", "1760-1773", "1775-1779", "177E-1782", "1787-178F", "1794-179D", "179F-17A1", "17A4-17A6", "17AB-17B1", "17B4-17B6", "17BB-17C3", "17C8-17DC", "17E1-17F1", "17F6-1800", "1805-180C", "180F", "1814-1819", "181C-1824", "1826-1833", "1838-1859", "185B", "185D", "185F-186A", "186F-187A", "187C-1884", "1887", "1889-188A", "188E-18D0", "18D5-1901", "1903", "1905-190C", "1911-1914", "1916", "1918-191F", "1924-195D", "195F-1973", "1978-19A7", "19AC-19B4", "19B9-19BA", "19BF-19CD", "19D2-19E1", "19E6", "19EB-19F0", "19F5-1A02", "1A04-1A5F", "1B54-1B72", "1B7A", "1B7C-1B81", "1B84-1BB4"]
+
+[frontier.animation-execution-isolated]
+function = "ExecuteAnimationVm"
+unit = "animation-execution-isolated"
+candidate_size = 11960
+target_sha256 = "e0e14c1a09a6145943c86cd90c590392cb063f95741b48108a528f79676793eb"
+residual = ["8", "D-15", "17-18", "1B-1C", "20", "2C-2D", "39", "4B", "52", "55", "5A", "61", "64", "66-7B", "80-88", "8D-92", "94-AB", "B0-B6", "B8-BC", "C1-D1", "D6-E8", "EA-10E", "11B", "11D", "134", "13E", "148", "14B", "157", "15A-15B", "15F", "161", "164", "167", "16A", "170", "173", "179", "17C", "182", "185", "18B", "191", "197", "19E", "1A0-1A2", "1A7-1AE", "1B0", "1B2-1B7", "1B9-1BC", "1BE-1C2", "1C4-1C8", "1CA-1CE", "1D0-1D7", "1D9-1E0", "1E2-1E9", "1EB-1F5", "1F7-1FA", "1FC-208", "20D-21F", "224-229", "22B-22E", "230-240", "245-258", "25D-272", "274-280", "285-297", "29C-2A1", "2A3-2A6", "2A8-2B8", "2BD-2D0", "2D5-2EB", "2ED-2F0", "2F2-2FE", "303-315", "31A-31F", "321-324", "326-336", "33B-34E", "353-369", "36B-36E", "370-37C", "381-393", "398-39D", "39F-3A2", "3A4-3B4", "3B9-3CC", "3D1-3E7", "3E9-3EB", "3EE-3FA", "3FF-411", "416-41B", "41D-41F", "422-432", "437-44A", "44F-46F", "474-486", "48B-490", "492-4A4", "4A9-4BC", "4C1-4D7", "4D9-4E2", "4E7-506", "50B-512", "514-515", "518-529", "52E-53D", "53F-542", "547-557", "559-55F", "564-56A", "56D-578", "57D-585", "58A-598", "59D-5AC", "5B1-5D2", "5D7-5F9", "5FF-60D", "610-612", "617-61A", "61D-61F", "624-639", "63E-649", "64B-65F", "664-686", "68B-693", "695-69F", "6A4-6A9", "6AB-6AC", "6B1", "6B3-6B5", "6B7-6BB", "6BD-6C1", "6C3-6C5", "6C9-6D8", "6DA-6E6", "6E8-710", "715-717", "719-726", "72B-730", "735-73F", "744-747", "749-766", "768-778", "77D-787", "789-78E", "793-7A5", "7AA-7BB", "7C0-7C5", "7CA-7D4", "7D9-7ED", "7F1-806", "809-80E", "810-812", "814-821", "823-849", "84E-864", "869-872", "877-87D", "880-886", "888-88E", "891-8A4", "8A6", "8A8-8AC", "8B1-8C9", "8CE-8CF", "8D1-8D5", "8DA", "8DF-8E6", "8E8-900", "905-91A", "91C-91D", "922-929", "92E", "933-946", "94B-974", "979-987", "989-993", "998-9B2", "9B6-9C6", "9CB-9D9", "9DD-9E5", "9E7-9ED", "9F2-9FB", "9FD-A03", "A08-A19", "A1E-A2C", "A30-A40", "A45-A53", "A57-A5F", "A61-A67", "A6C-A75", "A77-A7D", "A82-A93", "A98-AB9", "ABE", "AC0-AC7", "AC9", "ACB-AEA", "AEF-B21", "B26-B40", "B45-B5F", "B64-B6E", "B70-B96", "B9B-BB5", "BBA-BD4", "BD9-BE3", "BE5-C0B", "C10-C2A", "C2F-C56", "C5B-C6C", "C71-C7A", "C7C-C8B", "C8E-CC7", "CCC-CCF", "CD5-CDF", "CE4-CF7", "CFC-D06", "D08-D12", "D14-D19", "D1B-D59", "D5B", "D5D", "D62-D65", "D67", "D69-D71", "D73", "D75", "D7A-D7D", "D7F", "D81-D8D", "D92-D99", "D9B", "D9D-DE0", "DE5-DEA", "DEF-E2E", "E30-E32", "E34", "E36-E79", "E7E-EAC", "EB1-ED9", "EDC-F0C", "F0F-F45", "F4A-F4C", "F4E-F50", "F55-F59", "F5B-F5C", "F61-F68", "F6D-F73", "F78-F7F", "F84-F8B", "F90-F92", "F95-F9A", "F9D-FA2", "FA4-FA5", "FA9-FC8", "FCB-FD4", "FD7", "FD9-FE0", "FE3-FF2", "FF7-100A", "100F-1022", "1027-102E", "1030", "1032-1044", "1046-1052", "1056-1068", "106D-108D", "1092-10A5", "10AA-10B1", "10B4-10BC", "10BE-10C0", "10C5-10DB", "10E0-10FB", "1100-1104", "1106", "1108-111B", "1120-1132", "1137-115E", "1160-1169", "116C-117C", "117E-1184", "1186-118B", "118D-118E", "1192-1198", "119C-11A1", "11A3-11A7", "11A9-11AD", "11AF-11BB", "11BE-11C1", "11C4-11E5", "11EA-11FD", "1202-1212", "1214-1215", "121A-1250", "1253-125B", "1260-127D", "127F-1284", "1286-129A", "129F-12AE", "12B3-12CB", "12D0-12EF", "12F4-1305", "130A-1326", "132B-133D", "1342-1352", "1357-1360", "1362-136F", "1372-137A", "137E-1391", "1396-13AE", "13B3-13BA", "13BC-13C2", "13C7-13E6", "13EB-13FC", "1401-141D", "1422-142F", "1431", "1433-1434", "1439-1449", "144E-1456", "145A-146E", "1473-1486", "148B-149E", "14A3-14CA", "14CF-14D6", "14DB-14E2", "14E7-14EE", "14F3-14FD", "1502-1506", "150B-150F", "1514-1521", "1523-1537", "1539", "153B-1547", "1549", "154B-1550", "1555-1559", "155B-1562", "1564-157C", "1581-1594", "1599-15A7", "15A9", "15AB-15BE", "15C3-15CE", "15D0-15D6", "15DB-1602", "1607-1616", "161B-1635", "1637-164D", "1651", "1656-1676", "167B-168A", "168F-16B4", "16B9-16C9", "16CE-16D7", "16D9-16EC", "16EE-170C", "170F-1710", "1715-171E", "1720-172A", "172C-1731", "1735-1755", "1757-175B", "175D-1767", "1769-1772", "1775-1790", "1795-17A5", "17AA-17BC", "17BF-17D2", "17D4-17E7", "17EC-17FC", "1801-1813", "1816-1824", "1829-1835", "183A-1846", "184B-1855", "1858-185A", "185F-1863", "1866-186E", "1873-188F", "1894-1899", "189B-18A4", "18A6-18B3", "18B6-18C6", "18CB-18DD", "18E2-1904", "1909-1918", "191D-1939", "193B-193F", "1944-195C", "1961-1973", "1979-19A0", "19A5-19B8", "19BD-19CC", "19D1-19F4", "19F6-19F7", "19FC-1A0E", "1A13-1A2B", "1A30", "1A32-1A56", "1A5B-1A6E", "1A73-1A82", "1A87-1AAD", "1AB2-1AC1", "1AC6-1AD8", "1ADD-1B04", "1B09-1B1C", "1B21-1B30", "1B35-1B5B", "1B60-1B78", "1B7D-1B8F", "1B94-1BA4", "1BA6-1BBF", "1BC4-1BD1", "1BD3-1BD7", "1BDC-1BEB", "1BF1-1BF7", "1BF9-1C16", "1C1B-1C33", "1C38-1C4A", "1C4F-1C5F", "1C61-1C7A", "1C7F-1C8C", "1C8E-1C92", "1C97-1CA3", "1CA8-1CC0", "1CC5-1CD6", "1CDC-1CFE", "1D03-1D12", "1D17-1D3B", "1D40-1D52", "1D57-1D79", "1D7F", "1D81-1D8D", "1D92-1DB6", "1DBB-1DCD", "1DD2-1DF9", "1DFE-1E0C", "1E12-1E34", "1E36", "1E3B-1E4A", "1E4C-1E4D", "1E52-1E61", "1E63-1E69", "1E6C-1E77", "1E79-1E7B", "1E80-1E8F", "1E94-1EB8", "1EBD-1EC7", "1EC9-1ECF", "1ED4-1ED5", "1ED7-1EFD", "1F02-1F15", "1F1A-1F26", "1F2B-1F4A", "1F4C", "1F51-1F5C", "1F61", "1F66-1F79", "1F7E-1F89", "1F8E", "1F93-1FAC", "1FB1-1FC7", "1FC9-1FDC", "1FE1", "1FE6-1FF4", "1FF9", "1FFE-200B", "2010-2024", "2029-2038", "203D-2047", "204C-206E", "2073-2082", "2088", "208A-2091", "2096-20AF", "20B1-20B8", "20BD-20CC", "20D1-20DB", "20E0-20FC", "20FE-2102", "2107-210F", "2114-212D", "2132-213A", "213F-2156", "215B-2181", "2186-2195", "219A-21AB", "21AE-21B1", "21B6-221C", "221E-2251", "2253-2288", "228A-2293", "2298-22A0", "22A5-22B8", "22BD-22CF", "22D4-22FA", "22FF-2302", "2304-230D", "2311-2325", "232A-233C", "2341-2344", "2347-235D", "2362-2374", "2379-2399", "239E-23A0", "23A2-23B9", "23BE-23C5", "23CA-240F", "2414-2442", "2444-245D", "245F", "2464-2471", "2476-247A", "247C-2483", "2488-24A4", "24A9-24AF", "24B1", "24B6-24CA", "24CC-24CD", "24D2-24DD", "24DF-24EF", "24F1-253C", "253E-2547", "2549-257C", "257E-25B3", "25B5-25BA", "25BD-25C6", "25C8-25CC", "25CE", "25D0-25D9", "25DB-25F5", "25F7-2611", "2613-261B", "2620-2648", "264D-265E", "2660-2672", "2674", "2676", "2678", "267A-267C", "2681-2699", "269B-26A5", "26A7-26AB", "26B0-26BA", "26BD-26C3", "26C5-26CE", "26D3-26DE", "26E0-26FA", "26FF-270A", "270D-2711", "2713-2719", "271B-2722", "2724-272B", "2730-2737", "2739-274F", "2751-275A", "275F-2775", "277A-2784", "2787-2790", "2795-2799", "279B-27B5", "27B7-27D3", "27D8-27E5", "27E8-27EF", "27F1-2804", "2806-280D", "2810-281D", "281F-2846", "284B-2861", "2866-2889", "288D-28C9", "28CC", "28D0", "28D2-28E1", "28E3-28EA", "28EF-28F9", "28FB-2907", "2909", "290B-2914", "2919-292E", "2933-2943", "2945-2957", "2959-2969", "296B-29B1", "29B6-29D4", "29D9-29EC", "29EE-29F6", "29F9-29FC", "29FE-2A33", "2A35-2A42", "2A47-2A50", "2A52", "2A54", "2A59-2AC6", "2AC8-2ADF", "2AE1-2AE4", "2AE6-2AE9", "2AEE-2AF0", "2AF4-2B04", "2B09-2B17", "2B1B-2B21", "2B23-2B39", "2B3B-2B55", "2B57-2B69", "2B6B-2B6F", "2B71-2B87", "2B89-2B8D", "2B92-2B97", "2B99-2BB7", "2BBC-2BCA", "2BCD", "2BCF", "2BD1", "2BD6-2BEE", "2BF0-2BFA", "2BFC-2C10", "2C12-2C18", "2C1A-2C44", "2C46", "2C48-2C54", "2C5A-2C6B", "2C6D", "2C6F-2C77", "2C7C", "2C7E", "2C80-2CAB", "2CB0-2CB6", "2CB8", "2CBD-2CC5", "2CC7-2CCB", "2CD0-2CDD", "2CE2-2CFB", "2D00-2D08", "2D0D-2D17", "2EB8-2F17"]
+
+[frontier.animation-execution-tween-context]
+function = "ExecuteAnimationVm"
+unit = "animation-execution-tween-context"
+candidate_size = 11952
+target_sha256 = "e0e14c1a09a6145943c86cd90c590392cb063f95741b48108a528f79676793eb"
+residual = ["8", "D-15", "17-18", "1B-1C", "20", "2C-2D", "37", "39-3A", "3D-47", "4C-53", "55-63", "65-82", "87-8E", "93-95", "97-B1", "B6-B9", "BB-C2", "C7-D6", "DB-DD", "DF-13F", "141", "143-145", "147-14E", "150-15C", "15E-16D", "16F-176", "178-17F", "181-188", "18A-18E", "190-194", "196-19A", "19C-1A2", "1A7-1AE", "1B0", "1B2-1B7", "1B9-1BC", "1BE-1C2", "1C4-1C8", "1CA-1CE", "1D0-1D7", "1D9-1E0", "1E2-1E9", "1EB-1F5", "1F7-1FA", "1FC-208", "20D-21F", "224-229", "22B-22E", "230-240", "245-258", "25D-272", "274-280", "285-297", "29C-2A1", "2A3-2A6", "2A8-2B8", "2BD-2D0", "2D5-2EB", "2ED-2F0", "2F2-2FE", "303-315", "31A-31F", "321-324", "326-336", "33B-34E", "353-369", "36B-36E", "370-37C", "381-393", "398-39D", "39F-3A2", "3A4-3B4", "3B9-3CC", "3D1-3E7", "3E9-3EB", "3EE-3FA", "3FF-411", "416-41B", "41D-41F", "422-432", "437-44A", "44F-46F", "474-486", "48B-490", "492-4A4", "4A9-4BC", "4C1-4D7", "4D9-4E1", "4E6-4E9", "4EB-4F2", "4F4-4F7", "4F9-505", "50A-515", "517-525", "527-528", "52D-53C", "53F-540", "545-54D", "54F-555", "55A-56A", "56D", "572", "577-57F", "584-593", "598-5B5", "5BA-5CB", "5CD-5D8", "5DD-5ED", "5F0", "5F5", "5FA-60B", "610-61B", "61D-621", "623-62D", "632-643", "645-650", "655-665", "668", "66D", "672-68D", "690-693", "695-69E", "6A0-6AE", "6B2-6D1", "6D6-6E6", "6EB", "6F0-6F8", "6FD-728", "72D-734", "736-73D", "742-74F", "754-756", "758-764", "769", "76E-776", "77B-797", "799-79C", "7A0-7A6", "7A8-7AF", "7B1-7B5", "7B7-7C6", "7C8-7CD", "7CF-7EA", "7EC-7F2", "7F7-7FD", "7FF-80F", "814-81B", "81D-81E", "823-830", "832-85B", "860-878", "87D", "882-886", "88B-892", "895-8AD", "8B2-8C7", "8C9-8CA", "8CF-8DC", "8E1", "8E6-8FC", "901-913", "915-92A", "92F-949", "94E-97C", "981-9A3", "9A8-9B9", "9BE-9C3", "9C5-9CF", "9D4-9E0", "9E2-9F6", "9FB-A1D", "A22-A33", "A38-A3D", "A3F-A49", "A4E-A5A", "A5C-A6F", "A74-A80", "A83-AA1", "AA6-AD8", "ADD-AF7", "AFC-B16", "B1B-B4D", "B52-B6C", "B71-B8B", "B90-BC2", "BC7-BE1", "BE6-C0D", "C12-C25", "C2A-C54", "C56-C60", "C62-C6E", "C73-C86", "C8B-C9E", "CA3-CDD", "CDF-CE4", "CE6-D04", "D09-D1C", "D21-D34", "D39-D87", "D8C-D8F", "D94-DC6", "DC8-DE9", "DEB-DFB", "DFE-E1C", "E1E", "E23-E2E", "E31-E51", "E56-E7C", "E7E", "E80-EA7", "EA9-EEA", "EEF-EF5", "EFA-F01", "F06-F10", "F15-F18", "F1D-F21", "F26-F2A", "F2F-F35", "F38-F4B", "F4D-F50", "F54-F6A", "F6D-F84", "F89-F9C", "FA1-FB4", "FB9-FD0", "FD2-FE1", "FE4-FEF", "FF3-FF5", "FFA-FFD", "FFF-1000", "1002-1004", "1006-1014", "1016-101A", "101F-1022", "1024-1035", "103A-1050", "1055-106B", "1070-1086", "1088", "108D-108F", "1092-10A5", "10AA-10B1", "10B4-10BC", "10C1-1115", "1117", "1119-1134", "1137-1144", "1146-1168", "116D-1180", "1185-1198", "119D-11B3", "11B5-11CC", "11CE-11D6", "11D9", "11DE-1213", "1215-1218", "121D-122C", "1231-1232", "1234-1249", "124E-1266", "1268-126D", "1272-1282", "1287-12A3", "12A8-12BA", "12BF-12D1", "12D6-12FC", "12FE", "1300-1310", "1315-1324", "132A-1339", "133B", "133D-1341", "1346-1365", "136A-137A", "137F-139B", "13A0-13B2", "13B7-13C7", "13CC-13EC", "13F1-13F3", "13F5-13F6", "13F8-13FE", "1400-1404", "1409-141C", "1421-1448", "144D-1454", "1459-145E", "1460", "1465-146C", "1471-147B", "1480-1482", "1484", "1489-148D", "1492-14CD", "14D2-14E7", "14E9-14F9", "14FE-1511", "1516-1533", "1535-153B", "1540-1552", "1557-155A", "155C-157E", "1583-1592", "1597-15B3", "15B5-15CC", "15D1-15DA", "15DD-15F1", "15F6-1605", "160A-1620", "1622-162C", "162E-163C", "163E-1643", "1648-1666", "1668-166F", "1671-1674", "1677-168B", "1690-16B6", "16B8-16BC", "16BE-16C2", "16C4-16DF", "16E1-16E6", "16E9-170F", "1714-1720", "1722-1724", "1729-172A", "172C-1753", "1755-1766", "176B-176D", "176F-1777", "1779-177B", "1780-179F", "17A2-17A3", "17A8-17B2", "17B7-17B9", "17BB-17BD", "17C1", "17C6-17D0", "17D2-17D3", "17D8-17E1", "17E4-17E5", "17EA-1806", "180B-1815", "1818-182A", "182C-183C", "1842-1854", "1859-1864", "1867-1868", "186C-187B", "1880-1885", "1887-1891", "1896-18AE", "18B1-18BC", "18C1-18C3", "18C5-18D0", "18D5-18E7", "18ED-1907", "1909-1914", "1919-192C", "1931-1942", "1947-1948", "194A", "194C-1971", "1976-1985", "1987-1988", "198D-19A5", "19AA-19D0", "19D5-19E8", "19ED-19FE", "1A03-1A25", "1A27-1A2D", "1A32-1A41", "1A46-1A58", "1A5D-1A84", "1A89-1A8C", "1A8E-1A9C", "1AA1-1AB2", "1AB7-1ACE", "1AD0-1AD3", "1AD5-1AE1", "1AE6-1AF8", "1AFA-1AFE", "1B03-1B15", "1B1A-1B45", "1B4A-1B5D", "1B62-1B6E", "1B70-1B73", "1B78-1BA2", "1BA7-1BBC", "1BBE-1BBF", "1BC4-1BD6", "1BDB-1C06", "1C0B-1C1E", "1C23-1C2F", "1C34-1C4C", "1C51-1C63", "1C68-1C8A", "1C8F-1CA0", "1CA5-1CCD", "1CD3-1CE4", "1CE9-1D01", "1D03-1D0B", "1D10-1D21", "1D26-1D4E", "1D53-1D62", "1D64-1D65", "1D6A-1D91", "1D96-1DA7", "1DAC-1DBA", "1DBC-1DD4", "1DDA-1DEB", "1DF0-1DF6", "1DF8-1E19", "1E1E-1E2F", "1E34-1E5C", "1E61-1E64", "1E66-1E73", "1E78-1EA1", "1EA6-1EB3", "1EB5-1EB9", "1EBE-1ECA", "1ECF-1EF0", "1EF5-1EFD", "1F02", "1F07-1F19", "1F1E-1F26", "1F2B", "1F30-1F35", "1F37-1F4B", "1F50-1F7B", "1F80", "1F85-1F93", "1F98", "1F9D-1FA9", "1FAE-1FC3", "1FC8-1FF1", "1FF7-2008", "200D-201A", "2020-2042", "2047-2058", "205D-206B", "2070-2086", "2088-208E", "2090", "2092", "2097-20A8", "20AD-20BB", "20C0-20E2", "20E7-20EF", "20F4-2107", "2109", "210B", "210D", "2112-211A", "211F-2135", "2137-2138", "213D-2155", "2157-2164", "2166-216A", "216F-217D", "2182-2198", "219D-21B5", "21B7-2253", "2255-227A", "227F-2286", "228B-2296", "2298-229E", "22A4-22B5", "22BA-22C5", "22C8", "22CA-22CB", "22CD", "22CF-22E3", "22E8-230E", "2313-2325", "232A-232B", "232D", "232F-2346", "234B-2355", "2357-235D", "2362-2382", "2387-239C", "239E-23A2", "23A7-23AE", "23B3-23D5", "23D7-23E9", "23EB-23F8", "23FD-2410", "2413-242B", "242D-2448", "244D-245A", "245F-246C", "2471-2474", "2476-247A", "247C-248D", "2492-249A", "249F-24AA", "24AC-24B6", "24BB-24F3", "24F5-2503", "2505", "2509-2520", "2522-2540", "2542", "2546-2578", "257A-25A0", "25A2-25B5", "25B7", "25B9-25C2", "25C4-25D5", "25D7-25E0", "25E2-25F3", "25F5-2602", "2607-2621", "2624-2626", "262B-263A", "263C-264D", "264F-265D", "2662-2670", "2673-2690", "2695-2699", "269B-26B1", "26B6-26C4", "26C6-26E0", "26E5-2705", "2707-2715", "271A-2729", "272B-273E", "2740-2748", "274D-2750", "2752-2762", "2767-277C", "2781-2784", "2787-27A2", "27A4-27BF", "27C4-27DF", "27E1-27EF", "27F1-27F5", "27F7-2805", "2808-2832", "2837-284D", "2852-2861", "2863-2872", "2874-28AE", "28B0-28B8", "28BA-28D0", "28D4-28D6", "28DB-28F5", "28F7-2900", "2905-291A", "291F-2923", "2925-293F", "2943", "2945-2967", "2969-2975", "2979", "297B-297F", "2981-298D", "298F", "2991-299D", "29A2-29C0", "29C5-29D8", "29DA-2A27", "2A2A-2A2E", "2A33-2A40", "2A45-2A7A", "2A7C-2A86", "2A89-2AA0", "2AA2-2AC6", "2AC8-2AD8", "2ADD-2AE2", "2AE4-2AF3", "2AF8-2B46", "2B48-2B5C", "2B5E", "2B60", "2B62", "2B64-2B7C", "2B81-2BA6", "2BAB-2BAF", "2BB1-2BB3", "2BB5-2BC0", "2BC5-2BDF", "2BE1-2BE5", "2BE7", "2BE9-2BEE", "2BF0-2C0D", "2C0F-2C1B", "2C1D", "2C1F-2C33", "2C35-2C43", "2C48-2C4E", "2C50-2C66", "2C6B", "2C6D", "2C6F-2C95", "2C97-2C9A", "2C9F-2CA7", "2CAC-2CBA", "2CBF-2CCD", "2CCF", "2CD4-2CED", "2CF2-2CFD", "2D02-2D0D", "2EB0-2F17"]
+
+[frontier.execute-secondary-actor-instruction-frontier]
+function = "ExecuteSecondaryActorInstruction"
+unit = "execute-secondary-actor-instruction-frontier"
+candidate_size = 16556
+target_sha256 = "bf83d5b8899e06c8a211892e5f0183b97d4893f58736d86810697dab8d66394e"
+residual = ["9E", "AA-B2", "B7-B9", "BD-C5", "C7-CA", "CD", "E1", "F5", "10D", "119", "12A", "188-189", "18B-19B", "1A0-1AF", "1B2", "1C6", "1DA", "5DD-5E0", "5E3", "5E9-5F1", "5F3", "5F5", "5F7", "9B8-9BB", "9BD-9BE", "9C3-9D7", "9E6", "9E8-9E9", "9ED-9F0", "9F3-A00", "A3D", "A49", "A4F", "A55-A56", "A5B", "A5D-A5E", "ABA", "ABF-AC2", "AC4-AC7", "AC9", "ACE-AD3", "AE3", "AE7", "B14", "B1D", "B2F", "B37-B4C", "B51-B52", "B54-B57", "B59-B5D", "B5F-B60", "B65-B68", "B6B-B6C", "B71-B74", "B77-B78", "B7D-B80", "B83-B84", "B8A", "B9E", "BA4", "BA7", "BAC", "BB2", "BB5", "C77-C8A", "C8C-C8E", "C90", "CF6-CFC", "10EB", "1102", "1116", "113B", "116A-116B", "116D", "116F", "117D-1182", "1184", "1188-1192", "1197-11A1", "11CB", "13D8", "13E4", "1439", "145D", "1467", "147D", "148F", "14AD", "14B1", "14BE", "14E4", "14ED", "14F3", "1541", "17B9", "17C5", "17D9", "17E5", "1816", "18A9", "18AD", "18BF", "18C3", "18CB", "18F3", "1909", "190D", "1915", "193D", "195B", "195F", "196C", "199B", "19E9", "1F10-1F27", "2181", "2187", "21A7-21B2", "21B4-21B9", "21BB-21BF", "21C4-21C5", "21C8-21D0", "21D2-21D7", "21D9-21DB", "21E0-21E4", "21E6-21EA", "21EC-21F0", "21F2-21F3", "21F6-21FA", "21FC-21FD", "2200-2204", "2206-2207", "220A-2215", "2217-2219", "221B", "221D-2224", "2226-222A", "222C-2230", "2232-2238", "223A-2240", "2245-224A", "224C-2252", "2257-225A", "225C-2260", "2262-2267", "2269-226E", "2270-2272", "2275-227A", "227C-2282", "2287-228D", "228F-2299", "229B-229D", "22A2-22AD", "22AF-22B4", "22B6", "22B8-22BA", "22BC-22C0", "22C2-22C6", "22C8-22D4", "22D6-22DA", "22DC-22E1", "22E3-22E7", "22E9-22F1", "22F3-22F9", "22FB-2300", "2302", "2304-2307", "2309", "230B-2310", "2312-232B", "232D-2331", "2333-2337", "2339-2345", "2347-234B", "234D-234F", "2354-2357", "2359-235D", "2362-2364", "2369-236E", "2370-2376", "237B-237E", "2380", "2382-2384", "2386-238F", "2394-2398", "239A-239E", "23A0-23A6", "23AB-23AF", "23B1-23B4", "23B6-23BC", "23C1-23C4", "23C6-23D1", "23D4-23D5", "23DA-23DB", "23DD", "23DF-23E3", "23E5-23EA", "23ED-23EE", "23F3-23F6", "23F8-23FB", "23FD-2403", "2408-240D", "240F-2414", "2417-2418", "241D-2424", "2426-242B", "242E-242F", "2434-244E", "2453-2454", "2456-245E", "2460", "2462-246A", "246C-246F", "2471-2477", "247C-2481", "2483-2488", "248B-248C", "2491-2494", "2496-249B", "249D-24A0", "24A2-24A8", "24AD-24B2", "24B4-24BF", "24C2-24C3", "24C8-24CB", "24CD-24D1", "24D3-24D8", "24DB-24DC", "24E1-24E4", "24E6-24EA", "24EC-24EE", "24F3-2500", "2502-2508", "250A-2511", "2513-2519", "251B-2521", "2526-2529", "252B-252F", "2531-2539", "253C-253D", "2542-2543", "2546-254A", "254C-2550", "2552-2556", "255B-255E", "2560-2561", "2563", "2565-256B", "2570-2573", "2575-2579", "257B-2583", "2586-2587", "258C-258D", "2590-2594", "2596-259A", "259C-25A0", "25A5-25A8", "25AA-25AD", "25AF-25B5", "25BA-25BD", "25BF", "25C1-25C3", "25C5-25CE", "25D3-25D7", "25D9-25DD", "25DF-25E5", "25EA-25EE", "25F0-25F3", "25F5-25FB", "2600-2602", "2607-261B", "261E-2625", "2628-262C", "262E-2632", "2637-263A", "263C-2649", "264B-264C", "2651-2667", "266A-2671", "2674-2678", "267A-267E", "2683-268E", "2690", "2692-2693", "2695-269B", "26A0-26A2", "26A7-26C6", "26C8-26CC", "26D1-26D4", "26D6-26E0", "26E2-26E3", "26E8-2707", "2709-270D", "2712-2719", "271B-271E", "2720-2726", "272B-272C", "2731-2734", "2736-273C", "273E-2742", "2744-274C", "274F-2750", "2755-2756", "2759-275C", "275E-2762", "2764-2768", "276A-276E", "2770-277A", "277C-277E", "2781-2782", "2787-2788", "278B-278E", "2790-2795", "279A-279B", "27A0-27A3", "27A5-27AB", "27AD-27B1", "27B3-27BB", "27BE-27BF", "27C4-27C5", "27C8-27CB", "27CD-27D0", "27D3-27D9", "27DB-27DF", "27E1-27E9", "27EC-27ED", "27F2-27F3", "27F6-27F9", "27FB-27FE", "2801-2804", "2807-280B", "280D-2811", "2813-2815", "2818-281D", "2822-2827", "2829-282E", "2831-2832", "2837-283E", "2840-2845", "2848-2849", "284E-2855", "2857-285C", "285F-2860", "2865-286C", "286E-2873", "2876-2877", "287C-2883", "2885-2893", "2898-2899", "289E-28A8", "28AD-28B8", "28BA-28C8", "28CD-28DC", "28DE-28E1", "28E3-28E8", "28ED-28F0", "28F2-28F4", "28F9-28FC", "28FE-2907", "290A-290B", "2910-2914", "2916-2918", "291B-291E", "2923-2927", "2929-292C", "292E-2932", "2934-2938", "293B-293C", "2941-2942", "2945-294A", "294C-294F", "2954-2958", "295A-295D", "295F-2961", "2964-2965", "296A-296E", "2970-2972", "2975-2978", "297D-2981", "2983-2986", "2988-298D", "2992-2995", "2997-2999", "299E-29A1", "29A3-29AC", "29AF-29B0", "29B5-29B6", "29B9-29BE", "29C1-29C5", "29C8-29C9", "29CE-29CF", "29D2-29D4", "29D7-29DA", "29DD-29E1", "29E4-29E5", "29EA-29EB", "29EE-29F0", "29F3-29F7", "29F9-29FB", "29FE-2A03", "2A08-2A0B", "2A0E-2A11", "2A16-2A19", "2A1C-2A1F", "2A24-2A29", "2A2C-2A2F", "2A34-2A39", "2A3C-2A3F", "2A44-2A47", "2A49-2A4B", "2A50-2A5B", "2A5D-2A65", "2A67-2A74", "2A76-2A78", "2A7D-2A8A", "2A8C-2A94", "2A96-2AA2", "2AA4-2AA7", "2AA9-2AAE", "2AB3-2AB6", "2AB9-2ABC", "2AC1-2AC4", "2AC6-2ACC", "2ACE-2AD1", "2AD3-2AD8", "2ADD-2AE0", "2AE2-2AE7", "2AEA-2AED", "2AF2-2AF5", "2AF7-2AF9", "2AFC-2AFF", "2B04-2B07", "2B09-2B0C", "2B0E-2B13", "2B18-2B1B", "2B1E-2B21", "2B26-2B2D", "2B2F-2B3E", "2B41-2B44", "2B49-2B4C", "2B4E-2B50", "2B53-2B56", "2B5B-2B6A", "2B6D-2B70", "2B75-2B78", "2B7A-2B7C", "2B7F-2B82", "2B87-2B8A", "2B8C-2B90", "2B92-2B97", "2B9A-2B9B", "2BA0-2BA3", "2BA5-2BA9", "2BAB-2BB0", "2BB3-2BB4", "2BB9-2BBC", "2BBE-2BC1", "2BC3-2BC5", "2BC8-2BCB", "2BD0-2BD5", "2BD8-2BDB", "2BE0-2BE6", "2BEB-2BEE", "2BF0-2BF4", "2BF6-2C02", "2C04-2C0F", "2C14-2C16", "2C18-2C1D", "2C23-2C25", "2C27-2C32", "2C34-2C37", "2C39-2C3C", "2C41-2C46", "2C4B-2C4D", "2C4F-2C5B", "2C60-2C62", "2C67-2C69", "2C6B-2C6F", "2C72-2C75", "2C7A-2C7C", "2C7F-2C82", "2C87-2C8C", "2C91-2C94", "2C99-2C9B", "2C9D-2CA2", "2CA7-2CA8", "2CAD-2CAF", "2CB4-2CB8", "2CBD", "2CC2-2CC4", "2CC6-2CC7", "2CCD", "2CEE-2CEF", "2CF4-2CFB", "2CFD-2D03", "2D05-2D2F", "2D3D", "2DC6-2DC9", "2DCC", "2DCE-2DD0", "2DD2", "2E8E", "2E94", "2E9E", "2EA4", "3082", "3088", "32AF", "32B5", "3449", "344D-3451", "3453-3454", "3459-345A", "346C", "3472", "3B29-3B2A", "3B2F-3B33", "3B39", "3B76-3B79", "3B7C-3B86", "3B88-3B89", "3B8D", "3C79", "3C83"]
+
+[frontier.pause-session-update-callback]
+function = "PauseSessionUpdateCallback"
+unit = "pause-session-update-callback"
+candidate_size = 10
+target_sha256 = "3f2c9059d284de1b2d815931591afaad2dd3aa302d05c7ebb7fb3619848cf16c"
+residual = ["0-3", "7-9"]
+
+[frontier.stage-update-callback]
+function = "StageUpdateCallback"
+unit = "stage-update-callback"
+candidate_size = 10
+target_sha256 = "16f17011106e87d88d4889f738a464cc891616c68efd3e6457c693e7abe975f9"
+residual = ["0-3", "7-9"]
+
+[frontier.draw-secondary-player-callback]
+function = "DrawSecondaryPlayerCallback"
+unit = "draw-secondary-player-callback"
+candidate_size = 7
+target_sha256 = "82c9a4d486e971b25fc7ca01dff0236b866685d7cd8ade9c1312f767ce417341"
+residual = ["2", "7-9"]
+
+[frontier.add-animation-pair]
+function = "AddAnimationPair"
+unit = "add-animation-pair"
+candidate_size = 16
+target_sha256 = "532280210ab0c4674c36dd0ff380a501bcdbd5ec4e41f98fe07115c82e45a011"
+residual = ["1", "3", "7", "A"]
+
+[frontier.settle-retained-spell-time-if-present]
+function = "SettleRetainedSpellTimeIfPresent"
+unit = "settle-retained-spell-time-if-present"
+candidate_size = 15
+target_sha256 = "4bfc00efed6f81edb2acfa16ae5e68871482cdd9c9e5f746c4f465479c4a35a6"
+residual = ["0-1", "7-9", "E-10"]
+
+[frontier.release-hint-manager-storage]
+function = "ReleaseHintManagerStorage"
+unit = "release-hint-manager-storage"
+candidate_size = 18
+target_sha256 = "15468f484537774c0c9c232844d70386c32697fc3f049e1b83d9a9e2ec27364a"
+residual = ["0-1", "6-7", "C-13"]
+
+[frontier.release-runtime-game-storage]
+function = "ReleaseRuntimeGameStorage"
+unit = "release-runtime-game-storage"
+candidate_size = 18
+target_sha256 = "3a34e0e072f8fd22d07179b4ce6fc0d0cdef3ca044acccac815db2537f0324ff"
+residual = ["0-1", "6-7", "C-13"]
+
+[frontier.scene-vm-execution]
+function = "SceneVmRegistryView::Execute"
+unit = "scene-vm-execution"
+candidate_size = 9
+target_sha256 = "cd6c669ee118dfe27071336a102628d59e193a889e39baaa8158e660a738601d"
+residual = ["3-4", "9-14"]
+
+[frontier.animation-extent-magnitude]
+function = "AnimationExtentMagnitude"
+unit = "animation-extent-magnitude"
+candidate_size = 26
+target_sha256 = "2adfa2b7a1da5fb03a1a0a04fa17a6e789ee836dd118c214adc24af036023eeb"
+residual = ["F", "11-1B"]
+
+[frontier.accumulate-text-pixel32]
+function = "AccumulateTextPixel32"
+unit = "accumulate-text-pixel32"
+candidate_size = 30
+target_sha256 = "dace09d6fbfcedab764751bd93e210382f9689d484f7c69af7bd09c7cf8fe217"
+residual = ["11-16"]
+
+[frontier.animation-execution-polar-point]
+function = "AnimationExecutionPolarPoint::Set"
+unit = "animation-execution-polar-point"
+candidate_size = 45
+target_sha256 = "ee204b7afd1b942c09db2fb55b55a65701e35832fd7d1b7a039a1b854eaeca35"
+residual = ["1-2", "4-8", "11-1A", "1E-2C"]
+
+[frontier.animation-distance-root]
+function = "AnimationDistanceRoot"
+unit = "animation-distance-root"
+candidate_size = 20
+target_sha256 = "047bb84bce80d39afbe47350d702c997c62f8435537d9b5c0d167ea7403612a0"
+residual = ["0-4", "A-1E"]
+
+[frontier.preload-runtime-sound-buffer]
+function = "PreloadRuntimeSoundBuffer"
+unit = "preload-runtime-sound-buffer"
+candidate_size = 34
+target_sha256 = "f3f89e8b0e625eb51a888635ff47d755fd06524937867b59361e9a3176aa8802"
+residual = ["C", "10", "13"]
+
+[frontier.stop-stage-draw-counter]
+function = "StopStageDrawCounter"
+unit = "stop-stage-draw-counter"
+candidate_size = 35
+target_sha256 = "86c71862c19cbe3fbccbdf40c9ecf4c79829f7f6094e5d7d28dcbe0e3c6067a0"
+residual = ["17", "1C"]
+
+[frontier.shutdown-retained-runtime-chain]
+function = "ShutdownRetainedRuntimeChain"
+unit = "shutdown-retained-runtime-chain"
+candidate_size = 46
+target_sha256 = "475157336a1b4e857b939551f3273ed703c4dea2f3ce111635ea11f99fe1f936"
+residual = ["22-25"]
+
+[frontier.draw-unrotated-animation-vm]
+function = "DrawUnrotatedAnimationVm"
+unit = "draw-unrotated-animation-vm"
+candidate_size = 53
+target_sha256 = "f32438b6cf3db8552bed16f81a2c76372bdd211ff9dbc92b191a1c4a94f59e1f"
+residual = ["0-3", "8-A", "F-11", "16", "1B", "20", "25-2B", "30-34"]
+
+[frontier.initialize-retained-chain-manager]
+function = "InitializeRetainedChainManager"
+unit = "initialize-retained-chain-manager"
+candidate_size = 57
+target_sha256 = "8cb11a4d86d1fd7647add5b18cd86a111d534f313c4f04ddd17467c829dc1c91"
+residual = ["6-8", "B", "E", "10-13", "15-16", "19-20"]
+
+[frontier.composite-runtime-overlay]
+function = "CompositeRuntimeOverlay"
+unit = "composite-runtime-overlay"
+candidate_size = 59
+target_sha256 = "64d700d8f2126f7949e2e69a7c46d5a8f127d06bd7d9d4c51a4d2fc796c98281"
+residual = ["9-A", "F"]
+
+[frontier.create-ascii-manager]
+function = "CreateAsciiManager"
+unit = "create-ascii-manager"
+candidate_size = 69
+target_sha256 = "a3de51345dd2bde433566f3931293b54020fe585c39edeb579a1aa25df85a619"
+residual = ["0", "11-15", "1A-20", "2B", "2E", "34", "3F", "42-43"]
+
+[frontier.runtime-game-screen-position]
+function = "RuntimeGameScreenPosition"
+unit = "runtime-game-screen-position"
+candidate_size = 69
+target_sha256 = "4d5814b149f579a1993ae117d85a86f8230d726b69131a766f01ade8dc3850f8"
+residual = []
+
+[frontier.composite-runtime-primary-surface]
+function = "CompositeRuntimePrimarySurface"
+unit = "composite-runtime-primary-surface"
+candidate_size = 73
+target_sha256 = "6f43388262e504dd68871cdfc4df991d0b9103a6001069386c01a2778a00f162"
+residual = ["9-A", "F"]
+
+[frontier.composite-runtime-secondary-surface]
+function = "CompositeRuntimeSecondarySurface"
+unit = "composite-runtime-secondary-surface"
+candidate_size = 73
+target_sha256 = "e87ee43423f3252ef8f63fd60112b4251a6f4ac2c9cebdacdfa307611edeb8cc"
+residual = ["9-A", "F"]
+
+[frontier.advance-retained-auxiliary-motion]
+function = "AdvanceRetainedAuxiliaryMotion"
+unit = "advance-retained-auxiliary-motion"
+candidate_size = 100
+target_sha256 = "0b0ba39b82c764cb96ddabde7d71ff4d407918d1d35a92bd53b2dffb625b9307"
+residual = ["0-23", "28-2D", "32-37", "39-46", "48", "4A", "4C", "4E-52", "57-5A", "5F-63"]
+
+[frontier.copy-runtime-text-line]
+function = "CopyRuntimeTextLine"
+unit = "copy-runtime-text-line"
+candidate_size = 98
+target_sha256 = "9c3562af9f5770c7977149441b40da6541c9aab923ed23cd591862576ae299bc"
+residual = ["0-1", "3-4", "7", "14-19", "25", "41", "49", "5D-60"]
+
+[frontier.draw-adaptive-animation-vm]
+function = "DrawAdaptiveAnimationVm"
+unit = "draw-adaptive-animation-vm"
+candidate_size = 97
+target_sha256 = "81c4cde6c55134df4dc2eee85e426da865341241ac9d86a3586dc7b477357893"
+residual = ["0-12", "17", "1C", "21-23", "28-2D", "32-39", "3E-3F", "41-47", "4C-53", "58-72"]
+
+[frontier.draw-animation-renderer-layer]
+function = "DrawAnimationRendererLayer"
+unit = "draw-animation-renderer-layer"
+candidate_size = 127
+target_sha256 = "0972e8f3ba3e56e04f90961df5daeb22f75952dcc6ef6678c4ceba4262596463"
+residual = ["4C", "4E"]
+
+[frontier.start-secondary-gameplay-audio-file]
+function = "StartSecondaryGameplayAudioFile"
+unit = "start-secondary-gameplay-audio-file"
+candidate_size = 135
+target_sha256 = "219b7520e47ace2d632067e38f34bb3c77810143810202e08445f8111078092c"
+residual = ["3D-5B", "60-68", "6D-79", "7E-86"]
+
+[frontier.queue-secondary-actor-sound]
+function = "QueueSecondaryActorSound"
+unit = "queue-secondary-actor-sound"
+candidate_size = 145
+target_sha256 = "2e1cd7f7e42408a82ba196c4c2b7114b33a2a871a1e52a5fe61cf728d11b830b"
+residual = ["1F", "24-25", "2B", "2F-40", "45-56", "5B-5D", "62-70", "78-79", "7E-80", "85-87", "8C-93"]
+
+[frontier.construct-secondary-debug-session]
+function = "SecondaryEclDebugOwner::SecondaryEclDebugOwner"
+unit = "construct-secondary-debug-session"
+candidate_size = 155
+target_sha256 = "65bcbf56734d8b5a25a47f381f05b45bf1fb6f079c74d09c0822826c94431116"
+residual = ["16-18", "1B-25", "29-2D", "2F-32", "36-3D", "40", "45-46", "4C", "51-52", "57-59", "5C-5F", "76-77"]
+
+[frontier.music-streaming-thread]
+function = "MusicStreamingThread"
+unit = "music-streaming-thread"
+candidate_size = 167
+target_sha256 = "0de9e3d3d18cbf37e2cfdbf70c77e1b4c0f661224bdf46e46c91cf918c7dd2dc"
+residual = ["47", "56", "75", "79", "7F", "83", "88-89", "8E-92", "94-98", "9A-B0"]
+
+[frontier.run-frame-tick-worker]
+function = "RunFrameTickWorker"
+unit = "run-frame-tick-worker"
+candidate_size = 181
+target_sha256 = "849ad39e5d8d28ee7c931b42cc25a244dd97522f99affcdb0be957d61286dbe8"
+residual = ["4C-4D", "52-53", "6B"]
+
+[frontier.read-from-surface-frontier]
+function = "ReadFromSurface"
+unit = "read-from-surface-frontier"
+candidate_size = 202
+target_sha256 = "839c4d134be51626653caf0fee246e8a1db933d5b9ee9383bd87867738f5d696"
+residual = ["2", "6-1E", "20-37", "39-79", "7B-83", "85-8A", "8D-94", "99-AA", "AC-C9"]
+
+[frontier.write-to-surface-frontier]
+function = "WriteToSurface"
+unit = "write-to-surface-frontier"
+candidate_size = 205
+target_sha256 = "0778a45628f33b9f255bef8db105935f050521aa004a3f50d2bcf3b18255ed6f"
+residual = ["2", "6-44", "46-7C", "7E-85", "89-8E", "92-97", "9C-9D", "9F-D8"]
+
+[frontier.draw-animation-vm-by-mode]
+function = "DrawByMode"
+unit = "draw-animation-vm-by-mode"
+candidate_size = 260
+target_sha256 = "59685a072bb83d1ec625416587efc3751de2f03368c7aecbbd3c73525c1b8c3a"
+residual = ["6-27", "29-30", "35-36", "3B-40", "45-4B", "50-57", "5C-63", "68-6D", "72-79", "7E-8A", "8D-8E", "91-92", "97-A7", "A9-AA", "AF-B3", "BB-BE", "C3-CB", "104-113"]
+
+[frontier.switch-animation-vm-script]
+function = "SwitchAnimationVmScript"
+unit = "switch-animation-vm-script"
+candidate_size = 289
+target_sha256 = "ce2883f30203a3e89bfcac7052993e182d2b632fe8ae9050d71e3cc89d661517"
+residual = ["6-9", "B-1B", "1D-27", "29-3F", "41-4B", "50-53", "55-64", "67-6C", "6F-7F", "85-B9", "BB-EE", "F3-FE", "102-104", "106", "108-10B", "110", "115-117", "11A-11C"]
+
+[frontier.animation-surface-copy]
+function = "CopyAnimationTextureSurface"
+unit = "animation-surface-copy"
+candidate_size = 312
+target_sha256 = "823ad1d0dda4b8562f91e40ff623abcbaa22e87a07a819647a4a57c034886b00"
+residual = ["24", "49", "F3", "F5", "F7-F8", "101", "107", "109-138"]
+
+[frontier.update-animation-texture-region]
+function = "UpdateAnimationTextureRegion"
+unit = "update-animation-texture-region"
+candidate_size = 319
+target_sha256 = "a6a39a7e9edf7f105dde5c1065cc997c3c345d449439ac6d41f430acc9f8955a"
+residual = ["2", "10", "2B", "35", "3D", "4A", "4F", "5C", "62", "68", "73", "77", "7B", "86", "8A", "8F", "93", "99", "9D", "AD", "B9", "C1", "C5", "C9", "D1", "DE", "E6", "108", "10C", "118", "12B", "13B"]
+
+[frontier.laser-player-overlap]
+function = "ProbeLaserPlayerOverlap"
+unit = "laser-player-overlap"
+candidate_size = 555
+target_sha256 = "b84a4a25dd8e3d30914af332f098d0074d987777a22fae850d5750a0b48368ae"
+residual = ["5F", "61-65", "67-69", "6B-6D", "6F-75", "77", "79-7F"]
+
+[frontier.build-rotated-animation-vm-quad]
+function = "BuildRotatedAnimationVmQuad"
+unit = "build-rotated-animation-vm-quad"
+candidate_size = 479
+target_sha256 = "533c6a7313b871d255b105bac7cd0fc8047c0ad588f26ab196e9bc979241be3d"
+residual = ["0-3E", "40-60", "65-85", "87", "89", "8B", "8D-8F", "91", "93-A5", "A8-CB", "D0-E0", "E2", "E4-E8", "EA-EC", "F0-F6", "F8-FE", "103-104", "106-10A", "10C-10E", "110-13E", "140", "142-158", "15A-17C", "17E-180", "182-1A2", "1A4-1D5", "1D9-23A"]
+
+[frontier.blend-to-surface-frontier]
+function = "BlendToSurface"
+unit = "blend-to-surface-frontier"
+candidate_size = 686
+target_sha256 = "e394c8f4e96ce70bbb8c6ffe50bf18b387f46d5b3a380490b04530c8acef4b5d"
+residual = ["0-11", "13-18", "1B-26", "2F", "46", "4A", "4E", "52", "57", "60", "68", "70", "7C", "7E", "80", "82", "84", "86", "8A", "8D-8E", "96", "9F", "A6-B3", "B5-F9", "FB-10F", "111-120", "122-136", "138-164", "167-1F4", "1F6-220", "222-23D", "241-27E", "280-2AD"]
+
+[frontier.step-animation-float-pair-tween]
+function = "StepAnimationFloatPairTween"
+unit = "step-animation-float-pair-tween"
+candidate_size = 673
+target_sha256 = "1e66e98ddf27f95ac06ede610d91eb2f4d374ab769a81779b953989d32ca53f9"
+residual = ["11A", "11D"]
+
+[frontier.replay-compression-main]
+function = "CompressReplayData"
+unit = "replay-compression-main"
+candidate_size = 795
+target_sha256 = "3370c4936cdb723e70fcc3f3041eb4e4ded2b22da9297d7cee79e1a4e4c336e7"
+residual = ["4", "6", "B", "24", "31", "33", "51", "56-57", "6A-73", "75", "77", "99", "9B", "9F", "A9", "B3-BB", "BD", "BF", "CE", "E5", "F1", "115", "136", "138", "156", "15E", "160", "17C-188", "18B-18D", "18F", "193", "269", "26E-27D", "27F-289", "28B-28C", "291-2AF", "2B4-2BE", "2C1-2CA", "2CC", "2CE", "2D0", "30F", "313"]
+
+[frontier.draw-animation-vm]
+function = "DrawAnimationVm"
+unit = "draw-animation-vm"
+candidate_size = 1190
+target_sha256 = "3868939c6c5fb3fa521b5b9f9d15cf55ab2ac715c18ffee99a673962715f48fc"
+residual = ["0-7", "C-21", "26-2D", "32-33", "38-39", "3E-45", "4A-51", "56-57", "5C-5D", "62-69", "6E-75", "7A-7B", "80-81", "86-8D", "92-99", "9E-9F", "A4-A8", "AB", "B0-B6", "BB-BC", "C1-C6", "CB-CE", "D3-D4", "D9-DE", "E3-E6", "EB-EC", "F1-F6", "FB-FE", "103-104", "109-10B", "10D", "113", "119", "11F-123", "128-129", "12E-133", "138-139", "13E-143", "148-149", "14E-150", "153", "15B-161", "166-16D", "173-177", "179", "17F-182", "185-188", "18D-197", "19C-1A6", "1AB-1B3", "1B5", "1BA-1BB", "1C0-1C1", "1C6-1E0", "1E5-1F9", "1FE-20E", "213-214", "219-235", "23A-24E", "253", "255-25D", "262-267", "26C-278", "27D-2DC", "2E1-2F7", "2FC-311", "316-33C", "341-356", "358-367", "36C-37A", "37C-381", "383-392", "397-3AB", "3AE-3BF", "3C4-3CC", "3D1-3DA", "3DC-3E9", "3EE-3FB", "3FD-40E", "410-42E", "433-437", "439-441", "446-44A", "44C-454", "458-4A5"]
+
+[frontier.process-sound-queue-frontier]
+function = "ProcessSoundQueue"
+unit = "process-sound-queue-frontier"
+candidate_size = 1476
+target_sha256 = "e95f2ef9507400d1b99921a45af21abf36e4a46b44f822fb6386b8fe4e48edff"
+residual = ["2-7", "9", "24", "26", "46", "49", "4C", "4E-50", "55-56", "5B-73", "78-7E", "80-81", "86-88", "8D-93", "98-A4", "A9", "AE-B6", "BB", "C0-C6", "C8-CE", "D3-E4", "E9", "EE-F9", "FB-108", "10D-119", "11E-15B", "15D-163", "165", "16A-16C", "171-172", "177-17C", "17F-190", "195-1AD", "1AF-1BF", "1C1-1D2", "1D7-1DE", "1E3-1E9", "1EE-1F0", "1F2-1FA", "1FC-207", "209-20B", "20E-235", "23A", "23F-243", "248-261", "266", "26B-274", "279-287", "28C-28F", "294-2A2", "2A7-2A8", "2AD-2B3", "2B5-2C1", "2C3-2C9", "2CB-2E7", "2E9", "2EE-2F1", "2F3-304", "309-30A", "30C-31D", "322", "327-328", "32E-332", "337-338", "33D-341", "346-348", "34D", "34F-354", "359-35E", "363-369", "36F-374", "379-37C", "381-382", "387-38A", "38F-393", "398-399", "39E-3AB", "3B0-3B6", "3BB-3BF", "3C4-3CB", "3D0-3DB", "3E0-3FA", "3FF-461", "466", "468-472", "477-47C", "47E-493", "498-4A4", "4A9-4B3", "4B8-4BC", "4C1-4C4", "4C9", "4CB", "4D0-4D3", "4D8-4DA", "4DC-4E0", "4E2", "4E4", "4E6-4EA", "4EC-4F0", "4F2", "4F4", "4F6-500", "502-504", "506", "508", "50A-50B", "50E-510", "512-513", "518-528", "52D-53C", "541-55F", "561-565", "56A-579", "57E-57F", "581-586", "58B-58C", "591-592", "597", "59C-5A3", "5B4-5C3"]

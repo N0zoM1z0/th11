@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 from pathlib import Path
+import tomllib
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,50 @@ def rows(name: str) -> list[dict[str, str]]:
 def parse_address(value: str) -> int:
     """Parse a ledger address without depending on its hex formatting."""
     return int(value, 0)
+
+
+def residual_count(ranges: list[str]) -> int:
+    count = 0
+    for item in ranges:
+        low, _, high = item.partition("-")
+        count += int(high or low, 16) - int(low, 16) + 1
+    return count
+
+
+def frontier_measures(
+    authored_backlog: dict[int, int],
+) -> tuple[int, int, int, int, int]:
+    """Summarize the authored backlog's unit coverage and recorded residuals.
+
+    Each function counts once, at its best recorded frontier. This is triage
+    only: masked residuals never contribute to the exact totals.
+    """
+    with (CONFIG / "match-units.toml").open("rb") as stream:
+        units = tomllib.load(stream)["units"]
+    with (CONFIG / "frontiers.toml").open("rb") as stream:
+        frontiers = tomllib.load(stream).get("frontier", {})
+    built = {int(unit["target_address"]) for unit in units.values()}
+    without_unit = [address for address in authored_backlog if address not in built]
+    best: dict[int, int] = {}
+    for entry in frontiers.values():
+        unit = units[entry["unit"]]
+        address = int(entry.get("address", unit["target_address"]))
+        if address not in authored_backlog:
+            continue
+        differing = residual_count(entry["residual"])
+        best[address] = min(differing, best.get(address, differing))
+    measured_bytes = sum(authored_backlog[address] for address in best)
+    matched_bytes = sum(
+        max(authored_backlog[address] - differing, 0)
+        for address, differing in best.items()
+    )
+    return (
+        len(without_unit),
+        sum(authored_backlog[address] for address in without_unit),
+        len(best),
+        measured_bytes,
+        matched_bytes,
+    )
 
 
 def measures() -> dict[str, int]:
@@ -79,6 +124,18 @@ def measures() -> dict[str, int]:
         boundaries[parse_address(row["address"])]["state"] == "reviewed"
         for row in functions
     )
+    exact_addresses = {parse_address(row["address"]) for row in matches}
+    (
+        backlog_without_unit,
+        backlog_without_unit_bytes,
+        frontier_functions,
+        frontier_bytes,
+        frontier_matched_bytes,
+    ) = frontier_measures({
+        parse_address(row["address"]): int(row["size"], 0)
+        for row in authored
+        if parse_address(row["address"]) not in exact_addresses
+    })
     return {
         "functions": len(functions),
         "origin_reviewed": origin_reviewed,
@@ -103,6 +160,11 @@ def measures() -> dict[str, int]:
         "exact_bytes": exact_bytes,
         "authored_matches": len(authored_exact),
         "authored_exact_bytes": authored_exact_bytes,
+        "backlog_without_unit": backlog_without_unit,
+        "backlog_without_unit_bytes": backlog_without_unit_bytes,
+        "frontier_functions": frontier_functions,
+        "frontier_bytes": frontier_bytes,
+        "frontier_matched_bytes": frontier_matched_bytes,
     }
 
 
@@ -132,6 +194,16 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Canonical exact codegen bytes | {values['exact_bytes']:,} |
 | Canonical exact functions with authored origin | {values['authored_matches']:,} |
 | Canonical exact authored bytes | {values['authored_exact_bytes']:,} |
+
+Triage of the authored exact backlog (no exact credit):
+
+| Measure | Count |
+| --- | ---: |
+| Authored backlog functions without any unit | {values['backlog_without_unit']:,} |
+| Authored backlog bytes without any unit | {values['backlog_without_unit_bytes']:,} |
+| Authored backlog functions with a recorded frontier | {values['frontier_functions']:,} |
+| Their original bytes | {values['frontier_bytes']:,} |
+| Their bytes matching after link-field masking | {values['frontier_matched_bytes']:,} |
 
 The tracked-candidate denominator remains provisional because unresolved `.text`
 gaps can contain code, data, thunks, tables, and padding. While origin review,

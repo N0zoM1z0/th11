@@ -56,3 +56,25 @@ linked contributions use the separate VC9 Oracle described in
 `LINKED_ORACLE.md`. Authenticated owner-qualified compiler EH
 **address fields** are supported; standalone static owners, split
 ownership and independent EH-handler code remain open.
+
+## Backlog and frontier triage
+
+These tools are ported from TH10 and grant no exact credit.
+
+- `scripts/report-exact-backlog.py [--no-unit] [--source F] [--state S]`
+  lists source-present functions that are not exact, grouped by source, with
+  the manifest units that build them. `--no-unit` shows the functions that
+  have never been compiled or compared.
+- `scripts/probe-ltcg-backlog.py --source F [--no-unit] [--entry F=NAME]
+  [--support F=SUPPORT]` cold-links one source under the prevailing TH11
+  unit profile with anchored unresolved symbols. It then reports, for each
+  backlog function, the linked size and the matched comparable bytes once
+  link fields are masked. Use it to decide which source deserves a canonical
+  unit and to size the remaining gap.
+- `scripts/check-frontier.py` rebuilds the units named in
+  `config/frontiers.toml` and fails if a byte that matched before now
+  differs. Record improvements with `--update NAME`, add a frontier with
+  `--add NAME --unit UNIT --function F`, and list the differing instructions
+  with `--show`. Run it for the frontiers whose inputs you changed. A
+  frontier that reports `EXACT` still needs its fields declared and a strict
+  `compare-linked-function.py` pass.
