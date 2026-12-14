@@ -1759,3 +1759,16 @@ and no foreign interior references. Evidence: `.analysis/gpt-web-20261213v/`,
 `vm-array-44E{3D0,430,460}-review.txt`, `vm-array-cold.log` and the three
 `*-animation-vm-array-strict.json` reports. No existing exact recipe consumes
 the new source or probe.
+
+### Retained direct random-angle conversion (2026-12-14)
+
+The separate 42-byte owner at 458E00 consumes one RandomNext32 draw. Unlike
+the signed-unit helper, it divides the unsigned draw by 683565248.0 (the
+native float-rounded divisor widened to double) and subtracts float-rounded
+pi, then rounds the result to float. Both double constants were read from
+the original image; the source does not substitute multiplication by a
+reciprocal. An independent random-state call keeps the real RandomNext32
+receiver dynamic in the isolated LTCG family. The complete owner passes
+strict comparison with all four address fields. Original nominal class
+and TU are unknown.
+Evidence: `.analysis/gpt-web-20261214b/random-angle-strict.json`.
