@@ -55,19 +55,20 @@ int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self)
     float top = static_cast<float>((self->origin.y - radius) - 20.0);
     ResetStageMesh(mesh, left, top, diameter, diameter);
 
-    RenderVertex *vertex = mesh->vertices;
-    for (int row = 0; row < mesh->rows; ++row)
+    RenderVertex *vertex = reinterpret_cast<StageMeshView *>(self->bindings)->vertices;
+    for (int row = 0; row < reinterpret_cast<StageMeshView *>(self->bindings)->rows; ++row)
     {
-        const double squaredRadius = static_cast<double>(radius) * radius;
-        for (int column = 0; column < mesh->columns; ++column, ++position, ++vertex)
+        for (int column = 0; column < reinterpret_cast<StageMeshView *>(self->bindings)->columns; ++column, ++position, ++vertex)
         {
-            CameraVector direction = {
+            const double squaredRadius = static_cast<double>(radius) * radius;
+            CameraVector difference = {
                 static_cast<float>(position->x - center.x),
                 static_cast<float>(position->y - center.y),
                 static_cast<float>(position->z - center.z)
             };
-            const float xySquared = direction.x * direction.x +
-                direction.y * direction.y;
+            CameraVector direction = difference;
+            const volatile CameraVector &rounded = difference;
+            const float xySquared = rounded.x * rounded.x + rounded.y * rounded.y;
             const float remainder = static_cast<float>(squaredRadius - xySquared);
             // Native FCOM treats unordered/NaN as outside, too.
             if (remainder >= 0.0f)
@@ -78,7 +79,7 @@ int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self)
                 D3DXVec3Normalize(&direction, &direction);
                 direction.x *= magnitude;
                 direction.y *= magnitude;
-                direction.z *= magnitude;
+                static_cast<volatile float &>(direction.z) *= magnitude;
                 vertex->x = static_cast<float>(vertex->x + direction.x);
                 vertex->y = static_cast<float>(vertex->y + direction.y);
                 vertex->z = 0.0f;

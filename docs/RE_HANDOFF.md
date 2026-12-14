@@ -134,6 +134,11 @@ update at 4071A0 is 105/107 bytes with 40 masked residuals; the native
 signed division is recovered. The exact dispatch consumer also passes.
 See [stage auxiliary](STAGE_AUXILIARY.md).
 
+Mode 2 radial update at 407D10 has a full 665-byte real-callee
+candidate with 368 masked residuals (previously 621/665 and 562).
+Live mesh dimensions and rounded displacement copies are recovered;
+the exact dispatch consumer passes. See [stage auxiliary](STAGE_AUXILIARY.md).
+
 ## Backlog triage (2026-12-14)
 
 Every authored backlog function except `SecondaryProgramBaseConstructor`

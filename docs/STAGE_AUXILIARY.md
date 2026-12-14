@@ -598,3 +598,19 @@ still merges the two frame bounds into a single unsigned range check.
 Both the new exact mode 1 owner and the existing dispatch consumer pass
 scoped cold replay in `.analysis/gpt-web-20261214af/mode14-affected-cold.log`.
 The remaining mode 4 update is not exact.
+
+### Mode 2 live mesh dimensions and displacement value (2026-12-14)
+
+The radial update at 407D10 now uses the actual stage dispatch and
+VM/timer/mesh callees. The position cursor is captured before mesh reset,
+the vertex cursor afterward, and the row and column limits reload the
+current binding. A separate rounded subtraction value and normalization
+input, with the observed Z scaling retained, recover the native 0x44 frame
+and complete 665-byte extent. The selected cold candidate has 368 masked
+residuals (previously 621/665 bytes and 562 residuals). All eight direct
+call identities pair; the first six retain their original offsets, while
+ResetStageMesh and D3DXVec3Normalize remain displaced. The exact dispatch
+consumer passes scoped cold replay. Remaining differences concern position
+cursor and loop-counter allocation, argument preparation and x87 scheduling.
+Evidence: `.analysis/gpt-web-20261214ag/mode2-final.log` and
+`mode2-affected-cold.log`.

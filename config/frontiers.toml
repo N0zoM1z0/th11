@@ -1626,10 +1626,9 @@ residual = ["0", "5-6", "B-27", "2C-2D", "32-33", "38-4E", "53-58"]
 [frontier.update-secondary-special-mode2-backlog]
 function = "UpdateSecondarySpecialMode2"
 unit = "update-secondary-special-mode2-backlog"
-candidate_size = 621
+candidate_size = 665
 target_sha256 = "057db649d41f2f92a6f0dd46a34e650cb7cd5a550f0eb502c9d757d094f9b4b3"
-residual = ["6-10", "12-13", "18-19", "1E-2B", "30-37", "39-3F", "44-45", "4A-5F", "64-89", "8E-8F", "95-B2", "B7-C6", "C8-CA", "CF-D0", "D5-DC", "DE-E0", "E5-FC", "101-103", "105-107", "109-11A", "11F-125", "127-13B", "13D-145", "14A-16C", "170-177", "179-187", "189-196", "198-1A5", "1A7-1A9", "1AB-1D1", "1D5", "1D9-1DB", "1E0-1E4", "1E9-205", "207-211", "214", "216-22A", "22C-241", "243-298"]
-
+residual = ["62", "6E", "74", "77", "7D", "7F-86", "98-A4", "AC", "B4-BB", "BD-C7", "CC-CD", "D3-DD", "E3-EB", "ED", "EF", "F1-F9", "FF", "103", "105", "107", "109", "10B-117", "11C-11F", "121", "125", "127", "129-12A", "12C-135", "137", "13B", "13D-141", "146-149", "14B-159", "15B-161", "163-16B", "16E-183", "185-187", "18A-190", "19A", "19E", "1A1", "1A3", "1A8-1A9", "1AB-1AD", "1B0-1B1", "1B3-1B4", "1B7-1B9", "1BB", "1C0-1C3", "1C5-1FD", "202-206", "20B-218", "21A-21E", "220", "222-22A", "22C-22E", "232-23D", "240-26E", "271", "27C", "283", "28A"]
 [frontier.update-secondary-special-mode3-backlog]
 function = "UpdateSecondarySpecialMode3"
 unit = "update-secondary-special-mode3-backlog"
