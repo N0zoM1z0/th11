@@ -27705,7 +27705,6 @@ linkages = [
 ]
 
 [units.set-retained-fog-tween-duration]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RetainedStageTimerEntries.cpp"
 inputs = []
@@ -27714,7 +27713,7 @@ output_dir = "build/match-linked/RetainedStageTimerEntries"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "RetainedStageTimerEntriesProbe@24"
 functions = ["SetRetainedFogTweenDuration"]
-symbol = "?SetRetainedFogTweenDuration@@YGXPAUStageFogTween@@H@Z"
+symbol = "?SetRetainedFogTweenDuration@@YGXHPAUStageFogTween@@@Z"
 target_address = 0x00405900
 size = 7
 linkages = []

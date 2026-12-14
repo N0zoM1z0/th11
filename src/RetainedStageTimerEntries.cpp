@@ -1,7 +1,7 @@
 #include "StageTweenTypes.hpp"
 #include "SecondaryHud.hpp"
 
-void __stdcall SetRetainedFogTweenDuration(StageFogTween *self, int duration)
+void __stdcall SetRetainedFogTweenDuration(int duration, StageFogTween *self)
 {
     self->duration = duration;
 }

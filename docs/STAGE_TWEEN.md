@@ -393,3 +393,14 @@ receiver and value registers are interchanged), so it has a source mapping
 and a frontier, not an exact match. Four alternative independent caller
 orders preserve this gap. Original nominal class/TU attribution is open.
 Evidence: `.analysis/gpt-web-20261214b/*retained*-strict.json`.
+
+### Exact retained fog duration setter (2026-12-14)
+
+Declaring the standalone setter with the duration argument first and
+updating its independent probe consistently gives the native private EAX
+receiver and ECX value. This is the same useful source-order control as
+the retained scalar tween setter at 44ED70; it does not establish the
+original nominal declaration order. The complete seven-byte 405900 owner
+now matches. All five units of the retained timer family pass cold replay.
+Evidence: `.analysis/gpt-web-20261214e/set-retained-fog-tween-duration-value-first.json`
+and `timers-cold.log`.
