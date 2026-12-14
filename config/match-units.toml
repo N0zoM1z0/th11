@@ -31778,3 +31778,71 @@ symbol = "?ScaleRetainedStageVector428830@@YGXPBUCameraVector@@PAU1@M@Z"
 target_address = 0x00428830
 size = 31
 linkages = []
+
+[units.set-retained-normalized-angle]
+artifact_kind = "linked-pe"
+source = "src/RetainedAngleOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-angle-operations-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/RetainedAngleOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAngleOperationsProbe@12"
+functions = ["SetRetainedNormalizedAngle"]
+symbol = "?SetRetainedNormalizedAngle@@YGPAMPAMM@Z"
+target_address = 0x00405AE0
+size = 20
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
+]
+
+[units.subtract-retained-normalized-angle]
+artifact_kind = "linked-pe"
+source = "src/RetainedAngleOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-angle-operations-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/RetainedAngleOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAngleOperationsProbe@12"
+functions = ["SubtractRetainedNormalizedAngle"]
+symbol = "?SubtractRetainedNormalizedAngle@@YGPAMPAMM@Z"
+target_address = 0x00405F60
+size = 30
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
+]
+
+[units.add-retained-normalized-angle]
+artifact_kind = "linked-pe"
+source = "src/RetainedAngleOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-angle-operations-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/RetainedAngleOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAngleOperationsProbe@12"
+functions = ["AddRetainedNormalizedAngle"]
+symbol = "?AddRetainedNormalizedAngle@@YGPAMPAMM@Z"
+target_address = 0x00405F80
+size = 30
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
+]
+
+[units.set-retained-normalized-angle-copy]
+artifact_kind = "linked-pe"
+source = "src/RetainedAngleOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-angle-operations-context.cpp", "src/AngleMath.cpp"]
+normal_support_sources = ["src/AngleMath.cpp"]
+output_dir = "build/match-linked/RetainedAngleOperations"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAngleOperationsProbe@12"
+functions = ["SetRetainedNormalizedAngleCopy"]
+symbol = "?SetRetainedNormalizedAngleCopy@@YGPAMPAMM@Z"
+target_address = 0x00433BC0
+size = 20
+linkages = [
+  { offset = 9, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
+]

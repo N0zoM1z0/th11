@@ -6,6 +6,7 @@ AcquireSecondaryProjectileTarget
 ActivateSecondaryPlayerSpecial
 AddAngles
 AddAssignSecondaryIntegerPair
+AddRetainedNormalizedAngle
 AddRetainedStageVectorInPlace
 AddSecondaryActorScore
 AddSecondaryCollisionValue
@@ -146,6 +147,8 @@ SetRetainedIntScalarDuration
 SetRetainedIntScalarInitial
 SetRetainedIntScalarMode
 SetRetainedIntScalarTarget
+SetRetainedNormalizedAngle
+SetRetainedNormalizedAngleCopy
 SetRetainedPlayerDamageMode
 SetRetainedStageVector
 SetRetainedVectorComponents4231B0
@@ -154,6 +157,7 @@ SetRetainedVmScale
 SetRetainedVmScaleX
 SetRetainedVmScaleY
 SetSecondaryHostSlot
+SubtractRetainedNormalizedAngle
 SubtractRetainedStageVector
 SumRetainedRecordFirstBytes
 SwitchAnimationVmScript

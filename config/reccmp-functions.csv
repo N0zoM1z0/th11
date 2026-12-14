@@ -7,6 +7,7 @@ AcquireSecondaryProjectileTarget,0x00417E70,function
 ActivateSecondaryPlayerSpecial,0x00406510,function
 AddAngles,0x00458E30,function
 AddAssignSecondaryIntegerPair,0x00433DD0,function
+AddRetainedNormalizedAngle,0x00405F80,function
 AddRetainedStageVectorInPlace,0x00406080,function
 AddSecondaryActorScore,0x0040CEB0,function
 AddSecondaryCollisionValue,0x0040BAA0,function
@@ -152,6 +153,8 @@ SetRetainedIntScalarDuration,0x0044F360,function
 SetRetainedIntScalarInitial,0x0044F3A0,function
 SetRetainedIntScalarMode,0x0044F390,function
 SetRetainedIntScalarTarget,0x0044F3B0,function
+SetRetainedNormalizedAngle,0x00405AE0,function
+SetRetainedNormalizedAngleCopy,0x00433BC0,function
 SetRetainedPlayerDamageMode,0x00407620,function
 SetRetainedStageVector,0x00406010,function
 SetRetainedVectorComponents4231B0,0x004231B0,function
@@ -160,6 +163,7 @@ SetRetainedVmScale,0x00401EE0,function
 SetRetainedVmScaleX,0x00405D20,function
 SetRetainedVmScaleY,0x00405D00,function
 SetSecondaryHostSlot,0x00417AD0,function
+SubtractRetainedNormalizedAngle,0x00405F60,function
 SubtractRetainedStageVector,0x00405F40,function
 SumRetainedRecordFirstBytes,0x00459390,function
 SwitchAnimationVmScript,0x0044AE60,function

@@ -547,3 +547,10 @@ two bytes. Other residuals are entry/loop register scheduling. The sole
 existing exact consumer, dispatch-stage-auxiliary-effect, passes scoped
 cold replay. Evidence: `.analysis/gpt-web-20261214ae/mode3-final.log` and
 `mode3-affected-cold.log`.
+
+Four independent normalized-angle operations at 405AE0, 405F60, 405F80
+and 433BC0 now pass their complete 20/30/30/20-byte cold comparisons. The
+ordinary source assignments, additions and subtractions retain the float
+rounding boundary and call the real NormalizeAngle at 458ED0. All four call
+fields replay. Original nominal ownership is unknown. Evidence:
+`.analysis/gpt-web-20261214ae/angles-cold.log`.
