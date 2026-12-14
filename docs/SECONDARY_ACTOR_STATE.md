@@ -433,3 +433,16 @@ completion (41F750, 18), set player bit 2 (407630, 28), and unsigned random
 remainder (448FD0, 16). Their four linked fields bind the maintained global
 owners and RandomNext32. Original nominal ownership remains unknown.
 Evidence: `.analysis/gpt-web-20261214af/state-cold.log`.
+
+### Independent player and HUD state entries (2026-12-14)
+
+Nine retained owners now match their complete extents: 406170 tests the spell
+age, 407610 reads the player damage mode, 408350 returns the actor animation
+file, 410680 locks actor tracking, 410710 tests the HUD dialogue pointer,
+419FF0/41A000 read the HUD marker and retained file, and 41A010/41A040 set HUD
+state bits. The bit-4 setter also clears the separate word at +4454, as in the
+stage-clear path. They use the existing physical player, spell and HUD views;
+unknown original class ownership is not inferred. The two ECX predicates use
+ordinary fastcall declarations with a separately compiled caller. The scoped
+cold replay passes all nine owners, including seven DIR32 fields and 122 total
+bytes. Evidence: `.analysis/gpt-web-20261214-next2/state-leaves-cold.log`.
