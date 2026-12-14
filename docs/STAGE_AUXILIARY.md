@@ -206,8 +206,8 @@ tint +2328 **before** testing whether the VM is missing:
 The grayscale uses the observed OR/shift packing with opaque alpha, **not**
 a saturating byte pack; signed integer division truncates toward zero.
 A missing animation clears player flags bit2, queues positional sound 0x33
-using the real player X position, resets the effect with code 10 and refreshes
-the player emitters, returning -1.
+using the real player X position, awards 10 power and refreshes the player
+emitters using a fresh player-root read, returning -1.
 
 With an active VM the function copies the real player position to the
 auxiliary origin and calls the existing animation-position helper. It starts
@@ -671,3 +671,27 @@ all bytes replay exactly. The mode 1 sibling and the other three directly
 affected exact owners pass cold replay. Evidence:
 `.analysis/gpt-web-20261214-next4/mode4-selected-strict.json`,
 `mode14-cold.log` and `mode4-affected-cold.log`.
+
+### Mode 5: real power award, timer initialization and full call graph (2026-12-14)
+
+The missing-VM path at 40784D calls the independently exact
+`AddRuntimeGamePower(10)` at 420A00, not the earlier provisional
+ResetSecondaryStageEffect declaration. It reloads the player singleton after
+that call before resetting the emitters. The active path retains the ID
+address across signaling and release. Directly initialize the second timer
+when its flag is clear, then publish fraction/current/previous as 1/1/0.
+This avoids the redundant zero stores from the old SetFrame sequence.
+
+Link the maintained mode dispatcher, animation lookup and positioning,
+clearing, timer, damage-region, power-award and emitter-reset bodies, with
+independent caller inputs. Capturing the live stage root before the first
+gray packing calculation recovers the full 636-byte extent with 19 masked
+residual bytes (previously 551 bytes and 535 residuals). All 13 actual call
+identities and offsets pair; 25 of 26 reviewed linked fields have their
+native offsets. The first stage-root operand is at +48 instead of +49, so
+strict field replay rejects the nonexact owner. Remaining differences are
+first-tint register allocation, emitter reset receiver and release argument
+staging. The affected exact auxiliary dispatcher passes scoped cold replay.
+Evidence: `.analysis/gpt-web-20261214-next5/mode5-field-review.txt`,
+`mode5-final-cold.log`, `mode5-capture-volatile.log`, and
+`mode5-affected-cold.log` in the same directory.

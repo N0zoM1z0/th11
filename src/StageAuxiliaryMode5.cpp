@@ -4,6 +4,7 @@
 #include "SecondaryPlayerController.hpp"
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryDamage.hpp"
+#include "RuntimeGameRewards.hpp"
 
 // Original source identity is open; these are the already maintained global
 // pointer types for the secondary player and stage-effect event owner.
@@ -12,7 +13,6 @@ struct MeshEffectEventView;
 extern MeshEffectEventView *g_MeshEffectEvent;
 
 void __stdcall EndSecondarySpecialState(int value);
-void __stdcall ResetSecondaryStageEffect(int type);
 void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self);
 int __stdcall UpdateStageAuxiliaryMode5Effect(StageAuxiliaryView *self);
 
@@ -42,16 +42,19 @@ static __forceinline unsigned int RepeatGrayWithOpaqueAlpha(int shade)
 // VM/player synchronization, finite-duration damage region and final cleanup.
 int __stdcall UpdateSecondarySpecialMode5(StageAuxiliaryView *self)
 {
-    AnimationVmView *vm = FindAnimationVmById(
-        g_RenderBatch, AnimationVmId(self->animationId040));
+    unsigned int *id = &self->animationId040;
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(*id));
     if (!vm)
-        self->animationId040 = 0;
+        *id = 0;
 
     if (self->timer028.current > 1)
     {
         int numerator = static_cast<int>(
             static_cast<unsigned int>(self->timer028.current) * 96u);
-        g_StagePrimary->tint = RepeatGrayWithOpaqueAlpha(numerator / 30 + 32);
+        int shade = numerator / 30 + 32;
+        // Capture the live stage root before packing the three gray components.
+        StageResourceView *stage = static_cast<StageResourceView * volatile &>(g_StagePrimary);
+        stage->tint = RepeatGrayWithOpaqueAlpha(shade);
     }
     else if (self->timer014.current >= 890)
     {
@@ -69,17 +72,18 @@ int __stdcall UpdateSecondarySpecialMode5(StageAuxiliaryView *self)
     else
         g_StagePrimary->tint = 0xff202020;
 
-    SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
     if (!vm)
     {
+        SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
         player->flags &= ~4u;
         QueueSecondaryActorSound(0x33, player->position.x);
-        ResetSecondaryStageEffect(10);
+        AddRuntimeGamePower(10);
         ResetSecondaryPlayerEmitters(
-            reinterpret_cast<SecondaryDamageReferencesView *>(player));
+            reinterpret_cast<SecondaryDamageReferencesView *>(g_SecondaryPlayerControllerInstance));
         return -1;
     }
 
+    SecondaryPlayerControllerView *player = g_SecondaryPlayerControllerInstance;
     self->origin = player->position;
     PositionSecondaryAnimationVm(vm, &player->position);
 
@@ -90,9 +94,18 @@ int __stdcall UpdateSecondarySpecialMode5(StageAuxiliaryView *self)
         player->mode = 1;
         if (self->timer028.current == 0)
         {
-            self->timer028.SetFrame(0);
-            self->timer028.fraction = 1.0f;
-            self->timer028.current = 1;
+            StageTimerView &timer = self->timer028;
+            if (!(timer.flags & 1))
+            {
+                timer.fraction = 0.0f;
+                timer.current = 0;
+                timer.previous = -999999;
+                timer.scale = &g_AnimationTimeScale;
+                timer.flags |= 1;
+            }
+            timer.fraction = 1.0f;
+            timer.current = 1;
+            timer.previous = 0;
             QueueMeshEffectSound(0x26);
             AllocateSecondaryDamageRegion(
                 reinterpret_cast<SecondaryDamageReferencesView *>(player),
@@ -103,7 +116,7 @@ int __stdcall UpdateSecondarySpecialMode5(StageAuxiliaryView *self)
     if (self->timer028.current > 0)
     {
         player->flags &= ~4u;
-        SignalSecondaryAnimation(&self->animationId040);
+        SignalSecondaryAnimation(id);
         UpdateStageAuxiliaryMode5Effect(self);
         self->radius = static_cast<float>(self->radiusStep + self->radius);
         AdvanceStageTimer(&self->timer028);
@@ -111,8 +124,8 @@ int __stdcall UpdateSecondarySpecialMode5(StageAuxiliaryView *self)
         if (self->timer028.current > 30)
         {
             g_SecondaryPlayerControllerInstance->flags &= ~4u;
-            ReleaseSecondaryAnimation(AnimationVmId(self->animationId040));
-            self->animationId040 = 0;
+            ReleaseSecondaryAnimation(AnimationVmId(*id));
+            *id = 0;
             return -1;
         }
     }
