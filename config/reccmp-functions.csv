@@ -1492,3 +1492,4 @@ InstallRetainedAuxiliaryMotion,0x0040E4E0,function
 InitializeRetainedAnimationMatrix,0x00401F30,function
 SuspendRetainedAnimationTree,0x00456560,function
 ResumeRetainedAnimationTree,0x004565B0,function
+DecreaseRetainedPlayerValue,0x00433D10,function

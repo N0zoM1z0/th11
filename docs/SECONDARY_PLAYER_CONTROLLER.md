@@ -573,3 +573,13 @@ Ten item-manager/constructor exact consumers passed; six wider
 consumers remain pending. Evidence:
 .analysis/gpt-web-20261211-resume15/drop-{trials,refine,abi}.log,
 drop-cold-disasm.txt, drop-strict.txt and drop-affected.log.
+
+### Retained player-value decrement (2026-12-14)
+
+The independent 433D10 entry subtracts 10,000,000 from the shared player
+value at 4A56F0 and clamps against the separate lower limit at 4A5768.
+The already matched 424640 add routine uses the neighboring upper limit
+at 4A576C. The whole 32-byte COFF contribution and four DIR32 relocations
+replay exactly. The lower-limit symbol describes this observed operation;
+the original global declaration and nominal function name remain unknown.
+Evidence: `.analysis/gpt-web-20261214e/value-strict.json`.
