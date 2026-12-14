@@ -32,9 +32,12 @@ bool SurfaceCompositeView::BlendToSurface(IDirect3DSurface9 *surface,
                 for (column = 0; column < copyWidth; ++column)
                 {
                     int alpha = source[3];
-                    destination[0] += ((source[0] - destination[0]) * alpha) >> 8;
-                    destination[1] += ((source[1] - destination[1]) * alpha) >> 8;
-                    destination[2] += ((source[2] - destination[2]) * alpha) >> 8;
+                    int channel = destination[0];
+                    destination[0] = static_cast<unsigned char>(channel + (((source[0] - channel) * alpha) >> 8));
+                    channel = destination[1];
+                    destination[1] = static_cast<unsigned char>(channel + (((source[1] - channel) * alpha) >> 8));
+                    channel = destination[2];
+                    destination[2] = static_cast<unsigned char>(channel + (((source[2] - channel) * alpha) >> 8));
                     destination += 4;
                     source += 4;
                 }
@@ -72,16 +75,22 @@ bool SurfaceCompositeView::BlendToSurface(IDirect3DSurface9 *surface,
                 int column;
                 for (column = 0; column < copyWidth; ++column)
                 {
+                    // Store the high nibble before reading the low-channel source again.
+                    int high = destination[0] >> 4;
                     int alpha = source[1] >> 4;
-                    destination[0] = ((((source[0] >> 4) - (destination[0] >> 4))
-                        * alpha >> 4) + (destination[0] >> 4)) << 4;
-                    destination[0] |= (((source[0] & 15) - (destination[0] & 15))
-                        * alpha >> 4) + (destination[0] & 15);
-                    int outputAlpha = ((destination[1] >> 2) & 0x3c) + alpha;
+                    unsigned char packed = static_cast<unsigned char>((high + (((source[0] >> 4) - high) * alpha >> 4)) << 4);
+                    destination[0] = packed;
+                    int low = packed & 15;
+                    int delta = low + (((source[0] & 15) - low) * alpha >> 4);
+                    // Capture the old second byte before the low-nibble OR.
+                    int previous = destination[1];
+                    destination[0] |= static_cast<unsigned char>(delta);
+                    int outputAlpha = ((previous >> 2) & 0x3c) + alpha;
+                    int red = previous & 15;
+                    int sourceRed = source[1] & 15;
                     if (outputAlpha >= 16)
                         outputAlpha = 15;
-                    destination[1] = ((((source[1] & 15) - (destination[1] & 15))
-                        * alpha >> 4) + (destination[1] & 15)) | (outputAlpha << 4);
+                    destination[1] = static_cast<unsigned char>((red + ((sourceRed - red) * alpha >> 4)) | (outputAlpha << 4));
                     destination += 2;
                     source += 2;
                 }

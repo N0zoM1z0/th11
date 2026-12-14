@@ -153,3 +153,22 @@ than redeclaring the DIB handle and buffer fields. This retains its full
 The new focused 657-byte target frontier has no address fields; its three
 COM calls are indirect. Frame alignment and register lifetimes remain open.
 Evidence: `.analysis/gpt-web-20261214o/blend-to-surface-frontier-final-diag.log`.
+
+### Composite channel lifetime and independent paired caller (2026-12-14)
+
+Keep the old destination channel for each A8 blend. In A4, publish the
+high nibble, reread the source low nibble, capture the second destination
+byte before the low-nibble OR, and use that captured byte for the red and
+alpha calculations. These are the observed native read/write boundaries;
+no standard alpha-compositing formula is substituted. An independent
+non-tail caller composites two surfaces with independent dimensions and
+positions. The resulting cold primary owner uses an unaligned stack
+frame again, with 0x4C bytes rather than the native 0x44. Its full extent
+improves from 686/657 bytes to 663/657, and the diagnostic residual from
+563 to 531 (139 cleared positions, 107 new). All three indirect COM calls
+retain their roles and both full owners have no absolute linked fields.
+The private EAX argument still carries height instead of y, and the
+register and loop scheduling remain nonexact. None of the existing exact
+units consumes the modified source or probe. Evidence:
+`.analysis/gpt-web-20261214-next14/blend-final-cold.log`,
+`blend-final-disasm.txt`, `blend-new-residuals.txt`, and `blend-strict.log`.
