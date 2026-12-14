@@ -1636,13 +1636,6 @@ unit = "update-secondary-special-mode3-backlog"
 candidate_size = 356
 target_sha256 = "a5aae2ce6ec01716ada782198b97adcc1c0b1e8f1ab52bd1faadd456f258eb61"
 residual = ["B-E", "10-12", "17-18", "5C-63", "65", "C5", "D0", "DB", "12C", "137", "142", "145", "14B", "14D", "14F"]
-[frontier.update-stage-auxiliary-mode3-effect-backlog]
-function = "UpdateStageAuxiliaryMode3Effect"
-unit = "update-stage-auxiliary-mode3-effect-backlog"
-candidate_size = 214
-target_sha256 = "52f67cd1f3b39255d5b8b0c728719b6e3fb182a44489197b90f893e3a67444fd"
-residual = ["3", "8-9", "E-1C", "21-2C", "31-32", "37-38", "3D-41", "43-4E", "53-54", "59-5A", "5F-63", "65-71", "82", "86", "90", "99", "9D", "9F", "A1", "A8-A9", "AB", "AD", "B2-C8", "CF", "D3-D5"]
-
 [frontier.update-stage-auxiliary-mode4-effect-backlog]
 function = "UpdateStageAuxiliaryMode4Effect"
 unit = "update-stage-auxiliary-mode4-effect-backlog"

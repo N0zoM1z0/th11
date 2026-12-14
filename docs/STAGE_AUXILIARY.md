@@ -554,3 +554,13 @@ ordinary source assignments, additions and subtractions retain the float
 rounding boundary and call the real NormalizeAngle at 458ED0. All four call
 fields replay. Original nominal ownership is unknown. Evidence:
 `.analysis/gpt-web-20261214ae/angles-cold.log`.
+
+### Exact mode 3 clearing postpass (2026-12-14)
+
+The complete 212-byte owner at 406F90 is exact in the real mode 3 caller
+and clearing context. Independent clearing arguments retain the native
+private register interfaces rather than constant-only specializations.
+The four real calls, four spell-root references and six float/double
+literal references are verified. The existing uninitialized third extent
+component is preserved, not assigned an invented value. Scoped cold
+proof: `.analysis/gpt-web-20261214af/mode3-effect-cold.log`.
