@@ -27,6 +27,14 @@ static __forceinline StageMeshView *ReloadStageMesh(StageResourceView *self)
     return reinterpret_cast<StageMeshView *>(static_cast<volatile StageResourceView *>(self)->bindings);
 }
 
+static __forceinline void AddStageDisplacement(RenderVertex *vertex, const CameraVector &displacement)
+{
+    const volatile float &x = vertex->x;
+    const volatile float &y = vertex->y;
+    vertex->x = x + displacement.x;
+    vertex->y = y + displacement.y;
+}
+
 static __forceinline float StageSine(float angle)
 {
     return static_cast<float>(sin(static_cast<double>(angle)));
@@ -133,8 +141,7 @@ int __fastcall UpdateStage(StageResourceView *self)
                             displacement.y = offsetY;
                             if (row && column && row != StageMesh(self)->rows - 1 && column != StageMesh(self)->columns - 1)
                             {
-                                vertex->x += displacement.x;
-                                vertex->y += displacement.y;
+                                AddStageDisplacement(vertex, displacement);
                                 vertex->z = 0.0f;
                                 position->z = 0.0f;
                             }
@@ -190,8 +197,7 @@ int __fastcall UpdateStage(StageResourceView *self)
                             displacement.z *= magnitude;
                             displacement.x = static_cast<float>(StageSine(phaseX) * factor * 8.0 + displacement.x);
                             displacement.y = static_cast<float>(StageSine(phaseY) * factor * 8.0 + displacement.y);
-                            vertex->x += displacement.x;
-                            vertex->y += displacement.y;
+                            AddStageDisplacement(vertex, displacement);
                             vertex->z = 0.0f;
                             position->z = 0.0f;
                         }

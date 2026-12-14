@@ -64,8 +64,9 @@ consumers remain to be revalidated. See [renderer lifecycle](ANIMATION_RENDERER_
 and `.analysis/gpt-web-20261214s/`.
 
 `UpdateStage` now retains its complete 1,677-byte extent and replays all 53
-fields in the real script/mesh link, leaving 16 operand/stack-home bytes.
-The two row-head binding reloads are restored. Larger interpreter contexts
+fields in the real script/mesh link, leaving only four wave-row stack-home
+bytes. The row-head binding reloads and both vertex displacement additions
+are restored. Larger interpreter contexts
 and two 215-support-source consumers remain pending. See [stage update](STAGE_UPDATE.md).
 
 All three runtime surface compositors at `0x4293D0`, `0x429420` and

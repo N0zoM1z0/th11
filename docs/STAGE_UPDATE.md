@@ -6,10 +6,21 @@ text section and checked the full owners, branches, callers and neighbors.
 
 | Function | Reviewed target owner | Current primary contribution | State |
 | --- | ---: | ---: | --- |
-| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 16 byte differences after strict field replay |
+| `UpdateStage` (`0x00402AA0`) | 1,677 bytes through `0x0040312C` | 1,677 bytes | Nonexact; 4 byte differences after strict field replay |
 | `UpdateStageObjects` (`0x004040F0`) | 153 bytes through `0x00404188` | 148 bytes in the update link | Nonexact; missing stack alignment and a different loop entry |
 
 ## Current linked frontier
+
+The vertex displacement helper now preserves the native X/Y coordinate
+reads before addition, independently of the x87 scheduling change caused by
+the row-head reload. The real script/mesh cold link retains all 53 fields
+and all 1,677 bytes, with only four differences at +0x19A, +0x1E8,
++0x28B and +0x29C: each is the wave row counter's stack-home displacement
+(0x10 rather than 0x20). The mesh-only and isolated links also improve
+by twelve bytes. The two wide exact consumers and larger interpreter
+contexts remain pending. Evidence: `.analysis/gpt-web-20261214u/stage-add-strict.json`
+and `stage-add-real.log`.
+
 
 The 2026-12-14 checkpoint restores the independent binding-pointer read at
 the beginning of each wave/radial row. VC9 otherwise reuses the preceding
