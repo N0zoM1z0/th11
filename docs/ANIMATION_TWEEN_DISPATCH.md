@@ -500,3 +500,15 @@ remain indeterminate; no incoming entry references have been
 established. Evidence: `.analysis/gpt-web-origin3-20261213/
 complete-body-duplicates.json`, `tween-copies-cold.log` and the
 six strict reports.
+
+### Retained integer-vector scale (2026-12-14)
+
+The independent 44EEF0 entry multiplies the three signed integer
+components by a float and converts each result to integer. A natural
+aggregate returned by value reproduces the private EDI input, ESI hidden
+result and stack float. Its x87 schedule loads the next component before
+publishing the previous result, unlike the otherwise similar explicit
+output-pointer variant (48 bytes, 11 differences). The complete 48-byte
+owner, including three conversion calls, matches. The independently
+recovered physical vector layout does not establish nominal source ownership.
+Evidence: `.analysis/gpt-web-20261214h/vector-scale-strict.json`.

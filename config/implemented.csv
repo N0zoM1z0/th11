@@ -1500,3 +1500,4 @@ HasRetainedAnimationTextureTable
 AreRetainedAnimationDocumentsIdle
 FindRetainedAnimationChild
 ClearRetainedReplayLeaderboardBuffers
+ScaleRetainedAnimationIntVector
