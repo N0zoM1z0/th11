@@ -98,3 +98,18 @@ body to 265 keys, so that combination is not retained. Both exact callbacks
 pass the scoped cold replay. Strict comparison of the two frontier bodies
 still rejects their sizes. Evidence: `.analysis/gpt-web-20261213t/`,
 `hint-checkpoint-{cold,update,records}.log`.
+
+### Reuse the loaded hint record type (2026-12-14)
+
+The processing owner now operates on the same HintTextRecord created by
+LoadHints, rather than a second nominal record and link layout. Its time
+and alpha fields use the loader's existing declarations, and font height
+uses FormattedTextVmView::fontHeight. The intrusive unlink still updates
+both neighbors before clearing the record's links and releasing it.
+The cold processor retains 1359 bytes, 315/360 operand-sensitive
+instruction keys and 26 address fields; the update retains 672 bytes,
+152/202 keys and 14 fields. Both existing exact callbacks pass the
+affected cold replay. The original two missing processor field reads and
+the frame/scheduling differences remain unresolved.
+Evidence: `.analysis/gpt-web-20261214f/process-runtime-hint-records-typed-diag.log`,
+`update-runtime-hint-manager-typed-diag.log` and `hint-affected-cold.log`.

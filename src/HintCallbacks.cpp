@@ -1,4 +1,5 @@
 #include "HintCallbacks.hpp"
+#include "HintLoading.hpp"
 #include "AnimationExecution.hpp"
 #include "FormattedTextureText.hpp"
 #include "SecondaryActorInstructionControl.hpp"
@@ -24,40 +25,22 @@ struct HintVisualState
     int nextSlot;
 };
 
-struct HintRecordLink
+__forceinline void UnlinkHintRecord(HintTextRecord *record)
 {
-    void *data;
-    HintRecordLink *next, *previous;
-};
-
-struct HintVisualRecord
-{
-    CameraVector position;
-    HintRecordLink link;
-    unsigned int unknown018;
-    char text[64];
-    unsigned int unknown05c;
-    int count, alignment, base, duration, remaining;
-    unsigned int unknown074, unknown078;
-    float scale, width;
-    unsigned int color;
-
-    void Unlink()
-    {
-        if (link.next) link.next->previous = link.previous;
-        if (link.previous) link.previous->next = link.next;
-        link.next = 0;
-        link.previous = 0;
-    }
-};
+    HintRecordLink &link = record->link;
+    if (link.next) link.next->previous = link.previous;
+    if (link.previous) link.previous->next = link.next;
+    link.next = 0;
+    link.previous = 0;
+}
 
 typedef char HintVisualPositions[(offsetof(HintVisualState, positions) == 0x104) ? 1 : -1];
 typedef char HintVisualWidths[(offsetof(HintVisualState, widths) == 0x17c) ? 1 : -1];
 typedef char HintVisualSlot[(offsetof(HintVisualState, nextSlot) == 0x1a4) ? 1 : -1];
 typedef char HintVisualSize[(sizeof(HintVisualState) == sizeof(HintInf)) ? 1 : -1];
-typedef char HintRecordCount[(offsetof(HintVisualRecord, count) == 0x60) ? 1 : -1];
-typedef char HintRecordScale[(offsetof(HintVisualRecord, scale) == 0x7c) ? 1 : -1];
-typedef char HintRecordColor[(offsetof(HintVisualRecord, color) == 0x84) ? 1 : -1];
+typedef char HintRecordCount[(offsetof(HintTextRecord, count) == 0x60) ? 1 : -1];
+typedef char HintRecordScale[(offsetof(HintTextRecord, scale) == 0x7c) ? 1 : -1];
+typedef char HintRecordColor[(offsetof(HintTextRecord, color) == 0x84) ? 1 : -1];
 
 __forceinline AnimationVmView *HintVm(unsigned int &id)
 {
@@ -107,7 +90,7 @@ __forceinline unsigned char &HintAlpha(AnimationVmView *vm)
 __forceinline void SetHintFontSize(AnimationVmView *vm, unsigned char size)
 {
     vm->unknown40c[0x41d - 0x40c] = size;
-    vm->unknown40c[0x41c - 0x40c] = size;
+    reinterpret_cast<FormattedTextVmView *>(vm)->fontHeight = size;
 }
 }
 
@@ -118,19 +101,19 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
     while (node)
     {
         HintNode *next = node->next;
-        HintVisualRecord *record = static_cast<HintVisualRecord *>(node->data);
+        HintTextRecord *record = static_cast<HintTextRecord *>(node->data);
         if (!record->base || record->base == g_SecondaryHostSelectionState.selection)
             --record->count;
         if (record->count <= 0)
         {
             RetireHintVm(self->vmIds[self->nextSlot]);
-            record->position.y = static_cast<float>(record->position.y + record->scale * 8.0);
+            record->y = static_cast<float>(record->y + record->scale * 8.0);
             AnimationVmView *vm;
             if (record->scale <= 1.0f)
             {
                 AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
                 AnimationVmId id = file->CreatePositionedVmId(
-                    &record->position, self->nextSlot + 4, 22);
+                    reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 4, 22);
                 self->vmIds[self->nextSlot] = id.value;
                 vm = HintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, 15);
@@ -141,7 +124,7 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             {
                 AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
                 AnimationVmId id = file->CreatePositionedVmId(
-                    &record->position, self->nextSlot + 14, 22);
+                    reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 14, 22);
                 self->vmIds[self->nextSlot] = id.value;
                 vm = FindCreatedHintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, static_cast<unsigned char>(record->scale * 15.0));
@@ -153,7 +136,7 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             {
                 AnimationFileView *file = reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime)->animation;
                 AnimationVmId id = file->CreatePositionedVmId(
-                    &record->position, self->nextSlot + 14, 22);
+                    reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 14, 22);
                 self->vmIds[self->nextSlot] = id.value;
                 vm = FindCreatedHintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, 30);
@@ -190,10 +173,10 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             }
             vm->color = record->color;
             HintAlpha(vm) = 0;
-            vm->integerVariables[0] = record->duration;
-            vm->integerVariables[1] = reinterpret_cast<unsigned char *>(&record->color)[3];
+            vm->integerVariables[0] = record->time;
+            vm->integerVariables[1] = record->channels.alpha;
             self->nextSlot = (self->nextSlot + 1) % 10;
-            record->Unlink();
+            UnlinkHintRecord(record);
             ::operator delete(record);
         }
         node = next;
