@@ -12226,11 +12226,12 @@ source = "src/SecondaryDebugHudAnimationInitialization.cpp"
 inputs = ["src/AnimationVmIdCounter.hpp", "src/SecondaryDebugHudLifetime.hpp", "src/SecondaryActorRuntime.hpp",
           "src/SecondaryPlayerDeath.hpp", "src/AsciiLifecycle.hpp",
           "src/AnimationVmFactory.hpp", "src/MainRuntime.hpp",
-          "src/SecondaryDialogue.hpp", "src/VmBindings.hpp",
+          "src/GameInf.hpp", "src/VmBindings.hpp",
           "probes/secondary-debug-hud-animation-init-context.cpp"]
 support_sources = ["src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp",
                    "src/AnimationVm.cpp", "src/SecondaryPlayerDeath.cpp",
-                   "probes/secondary-debug-hud-animation-init-context.cpp"]
+                   "probes/secondary-debug-hud-animation-init-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SceneVmExecution.cpp"]
+normal_support_sources = ["src/SceneVmExecution.cpp"]
 output_dir = "build/match-linked/SecondaryDebugHudAnimationInitFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDebugHudAnimationInitProbe@24"

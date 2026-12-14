@@ -710,3 +710,17 @@ global references now have their shared source identities. The 16-byte
 extent and initial result-buffer/stack-home differences remain open.
 No existing exact unit consumes this source.
 Evidence: `.analysis/gpt-web-20261214c/hud-shared-globals-diag.log`.
+
+### Typed HUD event traversal and game identity (2026-12-14)
+
+The animation initializer now uses the actual GameInf mode and the
+AnimationVmView draw-node links when signalling retained animations.
+The earlier partial event/node view describes the same offsets; the
+initial lookup retains its two-list search and the event traversal
+still occurs only when the previous link is absent. The real scene
+execution member and registry lookup context are now linked.
+The complete candidate retains 1635 bytes, 380/402 aligned keys,
+87 address fields and 21 direct calls. Direct initial-ID assignment
+loses alignment; substituting a non-inlined lookup changes the native
+inline traversal. No exact unit consumes the changed initializer.
+Evidence: `.analysis/gpt-web-20261214q/hud-selected-diag.log`.

@@ -4,7 +4,7 @@
 #include "AsciiLifecycle.hpp"
 #include "AnimationVmFactory.hpp"
 #include "MainRuntime.hpp"
-#include "SecondaryDialogue.hpp"
+#include "GameInf.hpp"
 #include "VmBindings.hpp"
 #include "AnimationVmIdCounter.hpp"
 
@@ -124,14 +124,14 @@ __forceinline void SignalHudAnimation(unsigned int id, short event)
 {
     if (!id)
         return;
-    BoundVmView *vm = FindBoundVm(id);
+    AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(FindBoundVm(id));
     if (!vm)
         return;
 
-    reinterpret_cast<SecondaryActorAnimationView *>(vm)->event = event;
-    if (!vm->marker018)
-        for (BoundVmNodeView *node = vm->related; node; node = node->next)
-            reinterpret_cast<SecondaryActorAnimationView *>(node->vm)->event = event;
+    vm->event = event;
+    if (!vm->drawNode.previous)
+        for (AnimationVmNode *node = vm->drawNode.next; node; node = node->next)
+            node->vm->event = event;
 }
 
 // Native mode at 0x4C37D8 is a field of the real MainRuntime object.
@@ -203,7 +203,7 @@ void InitializeSecondaryDebugHudAnimations()
     BindAnimationScript(reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation),
                         0, EmbeddedVm(&hud->persistentVm));
 
-    if (g_StageVariant == 1 && g_SecondaryDialogueSession->mode == 0 &&
+    if (g_StageVariant == 1 && g_Game->mode == 0 &&
         g_ReplayStageBonus == 0)
         SpawnHudAnimation(HudFrontFile(hud), 0x2c);
 
