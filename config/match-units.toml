@@ -33094,3 +33094,216 @@ size = 33
 linkages = [
   { offset = 12, type = "REL32", symbol = "_memset", target = 0x0046A720 },
 ]
+
+[units.set-retained-ascii-draw-mode-nine]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["SetRetainedAsciiDrawModeNine"]
+symbol = "?SetRetainedAsciiDrawModeNine@@YGXPAUAsciiManagerObject@@@Z"
+target_address = 0x00402120
+size = 11
+linkages = [
+]
+
+[units.retained-stage-timer-remainder]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["RetainedStageTimerRemainder"]
+symbol = "?RetainedStageTimerRemainder@@YGHPBUStageTimerView@@H@Z"
+target_address = 0x004075F0
+size = 13
+linkages = [
+]
+
+[units.set-retained-primary-stage-tint]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["SetRetainedPrimaryStageTint"]
+symbol = "?SetRetainedPrimaryStageTint@@YIXI@Z"
+target_address = 0x00407670
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004A8D60 },
+]
+
+[units.read-retained-live-input-mask]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ReadRetainedLiveInputMask"]
+symbol = "?ReadRetainedLiveInputMask@@YGII@Z"
+target_address = 0x0040FC80
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8 },
+]
+
+[units.reset-retained-secondary-stack]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ResetRetainedSecondaryStack"]
+symbol = "?ResetRetainedSecondaryStack@@YGXPAUSecondaryStack@@@Z"
+target_address = 0x0040FD30
+size = 15
+linkages = [
+]
+
+[units.reset-retained-secondary-vm-stack]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ResetRetainedSecondaryVmStack"]
+symbol = "?ResetRetainedSecondaryVmStack@@YGXPAUSecondaryVm@@@Z"
+target_address = 0x0040FF90
+size = 15
+linkages = [
+]
+
+[units.read-retained-master-flag0]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ReadRetainedMasterFlag0"]
+symbol = "?ReadRetainedMasterFlag0@@YAIXZ"
+target_address = 0x0041A230
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+]
+
+[units.read-retained-replay-pressed-mask]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ReadRetainedReplayPressedMask"]
+symbol = "?ReadRetainedReplayPressedMask@@YGII@Z"
+target_address = 0x0041F480
+size = 12
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 292 },
+]
+
+[units.read-retained-replay-current-mask]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ReadRetainedReplayCurrentMask"]
+symbol = "?ReadRetainedReplayCurrentMask@@YGIPBUReplayInputRepeatView@@I@Z"
+target_address = 0x0041F4C0
+size = 13
+linkages = [
+]
+
+[units.retained-replay-mode-is-clear]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["RetainedReplayModeIsClear"]
+symbol = "?RetainedReplayModeIsClear@@YAHXZ"
+target_address = 0x00420D60
+size = 12
+linkages = [
+  { offset = 4, type = "DIR32", symbol = "?g_ReplayModeFlags@@3IA", target = 0x004C37E4 },
+]
+
+[units.read-retained-vm-marker]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ReadRetainedVmMarker"]
+symbol = "?ReadRetainedVmMarker@@YGHPBUAnimationVmView@@@Z"
+target_address = 0x00424630
+size = 8
+linkages = [
+]
+
+[units.clear-retained-selection-exclusion]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ClearRetainedSelectionExclusion"]
+symbol = "?ClearRetainedSelectionExclusion@@YGXPAUSecondaryDebugSelectionView@@@Z"
+target_address = 0x00441510
+size = 11
+linkages = [
+]
+
+[units.read-retained-animation-document-slot]
+artifact_kind = "linked-pe"
+source = "src/RetainedRuntimeAndScriptControls.cpp"
+inputs = []
+support_sources = ["probes/retained-runtime-script-context.cpp", "probes/retained-runtime-script-public-context.cpp"]
+normal_support_sources = ["probes/retained-runtime-script-public-context.cpp"]
+output_dir = "build/match-linked/RetainedRuntimeScript"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedRuntimeScriptProbe@40"
+functions = ["ReadRetainedAnimationDocumentSlot"]
+symbol = "?ReadRetainedAnimationDocumentSlot@@YGPAUAnimationDocumentView@@HPAUAnimationDocumentSlotsView@@@Z"
+target_address = 0x00441570
+size = 8
+linkages = [
+]

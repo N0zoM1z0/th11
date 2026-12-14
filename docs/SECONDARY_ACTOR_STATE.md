@@ -489,3 +489,17 @@ address. Direct initialization, rather than placement new with its
 additional null test, reproduces the native body. All twelve complete
 contributions and three linked fields pass scoped cold replay. Evidence:
 `.analysis/gpt-web-20261214-next5/leaves-final-cold.log`.
+
+### Retained runtime and script controls (2026-12-14)
+
+Thirteen retained entries in `RetainedRuntimeAndScriptControls.cpp` now
+have complete cold exact contributions. The runtime accessors set ASCII
+mode and stage tint, return the signed timer remainder, and distinguish
+the live input current mask from the replay input block's current and
+pressed masks. The two ECL stack clears retain their distinct physical
+receiver offsets. Other entries read the master flag, replay-mode
+predicate, signed VM marker and indexed animation document, and clear
+selection exclusions. These use the established physical layouts rather
+than inventing nominal owners. All thirteen contributions and their five
+linked fields pass the scoped cold comparison. Evidence:
+`.analysis/gpt-web-20261214-next6/leaves-cold.log`.
