@@ -114,3 +114,12 @@ still aligns after relocation. Complete comparison:
 `.analysis/present-frame-application-20261202-full-replay-20261201.json`.
 Earlier float temporaries changed rounding stores; `/fp:fast` shortened the
 body but did not close it. No artificial stack reservation was adopted.
+
+### Retained suspended-thread starter (2026-12-14)
+
+The independent 4594E0 entry is the suspended counterpart of the ordinary
+4594A0 starter. It stops the previous worker, records the callback, sets
+pending and clears stopRequested, and passes CREATE_SUSPENDED to the CRT
+thread creation routine. The complete 56-byte contribution matches with
+the real stop routine and both reviewed call fields. Original nominal
+ownership remains open. Evidence: `.analysis/gpt-web-20261214j/thread-strict.json`.
