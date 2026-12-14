@@ -293,3 +293,18 @@ DIR32 field with zero differences. All three existing lifetime exact
 units pass. The wide dispatcher diagnostic agrees, but its exact
 consumers still need cold replay. Evidence:
 .analysis/gpt-web-20261211-resume7/detach-strict.json and detach-cold.log.
+
+### Actor effect finish: real caller and late position capture (2026-12-14)
+
+Read the sound from the manager-relative settings and the X coordinate
+through the original manager, rather than keeping a derived position
+pointer live across the first call. Capture the position and effect
+pointers for the later drop/emission tail. The real state-update caller
+and maintained sound, positioned-VM, drop and emission callees recover
+156/156 bytes (previously 150) and six diagnostic differences instead of
+115. All eight native linked fields replay at their original offsets.
+The remaining differences are the script and kind loads into EAX rather
+than ECX, and the drop position argument in ECX instead of EAX. All six
+existing exact consumers pass scoped cold replay in five contexts.
+Evidence: `.analysis/gpt-web-20261214-next16/finish-selected-cold.log`,
+`finish-strict.json`, `finish-fields.txt` and `finish-*-cold.log`.

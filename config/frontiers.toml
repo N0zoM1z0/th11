@@ -1221,9 +1221,9 @@ residual = ["0-2", "7-B", "D-14", "19-26", "2B-34", "39-49", "4B-51", "56-77", "
 [frontier.finish-secondary-actor-effect-backlog]
 function = "FinishSecondaryActorEffect"
 unit = "finish-secondary-actor-effect-backlog"
-candidate_size = 150
+candidate_size = 156
 target_sha256 = "546f0618d6e7a6b5ff2da3d1504fb6b79ee931f77740ab8685cd6b435deb1eb1"
-residual = ["0-4", "6", "B-15", "17-1D", "22-33", "38-3F", "41-45", "4A-5B", "60-68", "6D-73", "78-7A", "7F-81", "86-8F", "92-9B"]
+residual = ["1F", "25", "30", "4D", "5F", "76"]
 
 [frontier.reset-secondary-state-with-effect-backlog]
 function = "ResetSecondaryStateWithEffect"

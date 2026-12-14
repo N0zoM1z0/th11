@@ -29489,14 +29489,25 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorEffectFinish.cpp"
 inputs = []
+support_sources = ["src/SecondaryActorEffects.cpp", "probes/secondary-actor-effects-context.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "probes/random-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDropPolar.cpp", "src/LaserInitialPolar.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorUpdate.cpp"]
+normal_support_sources = ["src/SecondaryEffectPolar.cpp", "probes/laser-clearing-context.cpp", "src/SecondaryDropPolar.cpp", "src/LaserInitialPolar.cpp"]
 output_dir = "build/match-linked/SecondaryActorEffectFinishBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?FinishSecondaryActorEffect@@YGHPAUSecondaryActorManagerView@@@Z"
+entry = "?UpdateSecondaryActorState@@YGHPAUSecondaryActorStateView@@@Z"
 functions = ["FinishSecondaryActorEffect"]
 symbol = "?FinishSecondaryActorEffect@@YGHPAUSecondaryActorManagerView@@@Z"
 target_address = 0x004127E0
 size = 156
-linkages = []
+linkages = [
+  { offset = 0x1a, type = "REL32", symbol = "?QueueSecondaryActorSound@@YGXHM@Z", target = 0x0044A260 },
+  { offset = 0x38, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 0x48, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
+  { offset = 0x64, type = "DIR32", symbol = "__real@400ccccd", target = 0x00498430 },
+  { offset = 0x6a, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
+  { offset = 0x79, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 0x83, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+  { offset = 0x89, type = "REL32", symbol = "?EmitSecondaryActorEffects@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z", target = 0x004101D0 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.reset-secondary-state-with-effect-backlog]

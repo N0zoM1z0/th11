@@ -11,22 +11,21 @@ void __stdcall EmitSecondaryActorEffects(SecondaryActorEffectView *effect,
 // Original source-level class and indexing contracts are still unresolved.
 int __stdcall FinishSecondaryActorEffect(SecondaryActorManagerView *self)
 {
-    SecondaryActorStateView &state = self->state;
-    int *settings = reinterpret_cast<int *>(state.unknown1544);
-    CameraVector *position = &state.world.position;
-
-    if (settings[0] >= 0)
-        QueueSecondaryActorSound(settings[0], position->x);
+    int *settings = reinterpret_cast<int *>(self->state.unknown1544);
+    int sound = settings[0];
+    if (sound >= 0)
+        QueueSecondaryActorSound(sound, self->state.world.position.x);
 
     if (settings[1] >= 0)
     {
         AnimationFileView *file = *reinterpret_cast<AnimationFileView **>(
             reinterpret_cast<unsigned char *>(g_SecondaryMaster) + 0x40 +
             static_cast<unsigned int>(settings[2]) * 4);
-        file->CreatePositionedVmId(position, settings[1], 3);
+        file->CreatePositionedVmId(&self->state.world.position, settings[1], 3);
     }
 
-    SecondaryActorEffectView *effect = &state.effect;
+    CameraVector *position = &self->state.world.position;
+    SecondaryActorEffectView *effect = &self->state.effect;
     if (effect->id > 0)
         SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, position, effect->id,
             0xffffffffu, -1.5707963705062866f, 2.200000047683716f);
