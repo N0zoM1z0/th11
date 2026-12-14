@@ -503,3 +503,16 @@ selection exclusions. These use the established physical layouts rather
 than inventing nominal owners. All thirteen contributions and their five
 linked fields pass the scoped cold comparison. Evidence:
 `.analysis/gpt-web-20261214-next6/leaves-cold.log`.
+
+### Retained replay and player controls (2026-12-14)
+
+Twelve retained owners now have complete cold exact contributions in
+`RetainedReplayAndPlayerControls.cpp`. The replay user label at 437060 copies
+four filename bytes and terminates the shared buffer; 437090 initializes the
+four-byte USER tag. The ECL table/name queries use the existing subroutine
+layout. The HUD setter retains separate fraction and threshold arguments;
+the VM script query sign-extends the stored short. Player lives, power unit,
+maximum power, stage flag 4, zero-word predicate and replay mode accessors
+preserve their independent native interfaces. All twelve contributions and
+ten linked fields pass the scoped cold comparison. The original nominal
+owners remain open. Evidence: `.analysis/gpt-web-20261214-next7/leaves-cold.log`.

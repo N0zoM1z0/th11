@@ -83,6 +83,7 @@ ClearRetainedVmFlag0,0x00405B00,function
 ClearSecondaryHostActorsByGroup,0x00412900,function
 ColorRetainedAnimationVertices,0x004519D0,function
 ConstructRetainedActorRecord,0x00408320,function
+DecreaseRetainedPlayerLives,0x00433D30,function
 DecreaseRetainedPowerClamped,0x00433D80,function
 DecreaseRetainedPowerUnit,0x00433DA0,function
 DeleteRetainedEmbeddedVm,0x00429800,function
@@ -101,11 +102,13 @@ GetRetainedActorCounter,0x004103F0,function
 GetRetainedAnimationRotationX,0x00419680,function
 GetRetainedAnimationRotationZ,0x00419690,function
 GetRetainedPlayerPosition,0x00406150,function
+GetRetainedReplayUserLabel,0x00437060,function
 GetRetainedTrackedActor,0x00410650,function
 InitializeRetainedActorEffect,0x004103A0,function
 InitializeRetainedAuxiliaryStorage,0x0040E070,function
 InitializeRetainedDebugSelection,0x0040DFC0,function
 InitializeRetainedDirect3DInterface,0x00446AB0,function
+InitializeRetainedReplayUserTag,0x00437090,function
 InvalidateRetainedRendererCacheC1,0x0042B8A0,function
 InvalidateRetainedRendererCacheC3,0x0042B880,function
 InvalidateRetainedRendererCacheC4,0x0042B870,function
@@ -140,11 +143,15 @@ ReadRetainedPlayerDamageMode,0x00407610,function
 ReadRetainedPlayerSpecialFlag,0x00407650,function
 ReadRetainedPlayerSpecialFlagCopy,0x004106B0,function
 ReadRetainedReplayCurrentMask,0x0041F4C0,function
+ReadRetainedReplayModeFlags,0x00420D50,function
 ReadRetainedReplayPressedMask,0x0041F480,function
+ReadRetainedSignedVmScript,0x00419740,function
 ReadRetainedSpellFlag0,0x00406160,function
 ReadRetainedSpellFlag3,0x004107E0,function
 ReadRetainedSpellPhase,0x00408360,function
 ReadRetainedSubroutineCount,0x0040D0A0,function
+ReadRetainedSubroutineName,0x0040D070,function
+ReadRetainedSubroutineTable,0x004106D0,function
 ReadRetainedVmMarker,0x00424630,function
 RecomposeSecondaryHostMotion,0x00459670,function
 RegisterRetainedPbgFile,0x004421B0,function
@@ -204,6 +211,7 @@ RetainedStageTimerComparisonView::Before,0x00407600,function
 RetainedStageTimerRemainder,0x004075F0,function
 RetainedTimerChanged42F3D0,0x0042F3D0,function
 RetainedVmHasInstruction,0x00405D50,function
+RetainedWordIsZero,0x0040FC90,function
 SaveRetainedSelection,0x0040DF00,function
 ScaleRetainedStageVector,0x00405A90,function
 ScaleRetainedStageVector428830,0x00428830,function
@@ -219,6 +227,7 @@ SetRetainedAsciiColor,0x0040DE00,function
 SetRetainedAsciiDrawModeNine,0x00402120,function
 SetRetainedHudFlag4,0x0041A010,function
 SetRetainedHudFlag5,0x0041A040,function
+SetRetainedHudGauge,0x004106F0,function
 SetRetainedHudResetWord,0x004106E0,function
 SetRetainedIntScalarControl1,0x0044F370,function
 SetRetainedIntScalarControl2,0x0044F380,function
@@ -226,9 +235,11 @@ SetRetainedIntScalarDuration,0x0044F360,function
 SetRetainedIntScalarInitial,0x0044F3A0,function
 SetRetainedIntScalarMode,0x0044F390,function
 SetRetainedIntScalarTarget,0x0044F3B0,function
+SetRetainedMaximumPower,0x00433ED0,function
 SetRetainedNormalizedAngle,0x00405AE0,function
 SetRetainedNormalizedAngleCopy,0x00433BC0,function
 SetRetainedPlayerDamageMode,0x00407620,function
+SetRetainedPowerUnit,0x00433EC0,function
 SetRetainedPrimaryStageTint,0x00407670,function
 SetRetainedRendererBlendSeven,0x0042B890,function
 SetRetainedRendererCacheC4,0x00405D40,function
@@ -1020,6 +1031,7 @@ ValidateSecondaryAnimationId,0x00419A20,function
 WritePauseMenuReplay,0x00436420,function
 WritePbgLowLevelFile,0x00441EB0,function
 WriteRetainedPlayerFlag2,0x00407630,function
+WriteRetainedStageFlag4,0x00441550,function
 WriteSecondaryState000A,0x00410030,function
 WriteSecondaryState000B,0x00410050,function
 WriteSecondaryState004,0x00410090,function
