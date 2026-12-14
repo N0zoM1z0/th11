@@ -30812,3 +30812,61 @@ symbol = "?SetRetainedIntScalarTarget@@YGXPAUAnimationIntScalarTween@@PBH@Z"
 target_address = 0x0044F3B0
 size = 6
 linkages = []
+
+[units.release-retained-world-buffer]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRenderHelpers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-render-helpers-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRenderHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRenderHelpersProbe@36"
+functions = ["ReleaseRetainedWorldBuffer"]
+symbol = "?ReleaseRetainedWorldBuffer@@YAXXZ"
+target_address = 0x0042B810
+size = 37
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
+
+[units.color-retained-animation-vertices]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRenderHelpers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-render-helpers-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRenderHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRenderHelpersProbe@36"
+functions = ["ColorRetainedAnimationVertices"]
+symbol = "?ColorRetainedAnimationVertices@@YGHHPBUAnimationVmView@@PAURenderVertex@@@Z"
+target_address = 0x004519D0
+size = 36
+linkages = []
+
+[units.set-retained-animation-rotation-x]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRenderHelpers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-render-helpers-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRenderHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRenderHelpersProbe@36"
+functions = ["SetRetainedAnimationRotationX"]
+symbol = "?SetRetainedAnimationRotationX@@YGXPAUAnimationVmView@@M@Z"
+target_address = 0x004196A0
+size = 17
+linkages = []
+
+[units.set-retained-animation-color-triple]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationRenderHelpers.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-render-helpers-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationRenderHelpers"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationRenderHelpersProbe@36"
+functions = ["SetRetainedAnimationColorTriple"]
+symbol = "?SetRetainedAnimationColorTriple@@YGXPAUAnimationColorTriple@@EEE@Z"
+target_address = 0x0044F350
+size = 15
+linkages = []

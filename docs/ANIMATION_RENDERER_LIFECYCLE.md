@@ -287,3 +287,18 @@ field identity, all five state callbacks pass. The wider frame/session and
 215-support-source consumers remain to be revalidated. No claim is made
 for separate EH-handler code or native product closure. Evidence: `.analysis/gpt-web-20261214s/renderer-strict.json`,
 `renderer-cold.log`, and `renderer-quad-order.log`.
+
+### Retained rendering helpers (2026-12-14)
+
+Four independently reviewed retained entries now have cold exact owners in
+`RetainedAnimationRenderHelpers.cpp`: world vertex buffer release (42B810,
+37 bytes), vertex color propagation (4519D0, 36 bytes), rotation-X setter
+(4196A0, 17 bytes) and BGR triple setter (44F350, 15 bytes). The release
+captures the renderer and clears its world-buffer pointer after COM Release.
+The color loop checks a signed count before entering and reloads the live
+VM color for each 28-byte vertex. Its guarded decrement loop preserves the
+original private EAX vertex / EDX VM / ECX count ABI. The other setters use
+the measured VM rotation/dirty flag and three-channel color layouts. All
+four owners and the sole renderer-root field pass cold strict replay.
+Original nominal classes and source partition remain indeterminate.
+Evidence: `.analysis/gpt-web-20261214v/render-helpers-cold.log`.

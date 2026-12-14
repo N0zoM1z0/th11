@@ -70,9 +70,11 @@ AnimationRendererUpdatePriority08,0x00455130,function
 AnimationRendererUpdatePriority26,0x00455120,function
 BulletPolarVector::SetPolar,0x0040B9D0,function
 ClearSecondaryHostActorsByGroup,0x00412900,function
+ColorRetainedAnimationVertices,0x004519D0,function
 DestroySecondaryHostMesh,0x004029A0,function
 ReadAnimationFileTexture,0x0042B650,function
 RecomposeSecondaryHostMotion,0x00459670,function
+ReleaseRetainedWorldBuffer,0x0042B810,function
 ResetSecondaryHostVector,0x004198C0,function
 RestoreRuntimeStageSelection,0x0042B660,function
 CrossCameraVectors,0x0042B680,function
@@ -113,6 +115,8 @@ RetainedTimerChanged42F3D0,0x0042F3D0,function
 SecondaryHostBulletPolarVector::SetPolar,0x004197B0,function
 SecondaryVector2SetPolar,0x00459AA0,function
 SelectSecondaryHostCamera,0x00401EA0,function
+SetRetainedAnimationColorTriple,0x0044F350,function
+SetRetainedAnimationRotationX,0x004196A0,function
 SetRetainedIntScalarControl1,0x0044F370,function
 SetRetainedIntScalarControl2,0x0044F380,function
 SetRetainedIntScalarDuration,0x0044F360,function
