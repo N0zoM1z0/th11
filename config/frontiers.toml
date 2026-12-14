@@ -1457,9 +1457,9 @@ residual = ["28-36", "3B-3F", "44-49", "4E-4F", "51-54", "59-5A", "5F-60", "65-6
 [frontier.load-secondary-program-selection-backlog]
 function = "LoadSecondaryProgramSelection"
 unit = "load-secondary-program-selection-backlog"
-candidate_size = 278
+candidate_size = 277
 target_sha256 = "d0f84fea583151b35dd5405b013853a8c85d4d09f96e05fb4a217b88e5bac4f6"
-residual = ["79", "7C-7D", "82-84", "86-8A", "8C-8D", "92-9D", "9F-A3", "A8-AB", "AD-B1", "B3-B4", "B9-C5", "C7-CB", "CD-D8", "DA-E3", "E5-F2", "F6-FA", "FC-100", "103-10A", "10F-112", "114-115"]
+residual = ["9F-A2", "DB", "DD-DE", "E0", "ED", "EF-F3", "F5-F8"]
 
 [frontier.update-secondary-projectiles-backlog]
 function = "UpdateSecondaryProjectiles"

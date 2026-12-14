@@ -589,3 +589,19 @@ native REL32 fields exact after cold replay. The factory has medium-confidence
 game origin; its original incoming entry and TU are not established.
 Evidence: `.analysis/gpt-web-origin9-20261213/browser-factory-cold.log`
 and `browser-factory-final-strict.json`.
+
+### Canonical real-resource loader frontier (2026-12-14)
+
+The historical 277-byte/18-residual resource-linked diagnostic is now
+reproducible from `load-secondary-program-selection-backlog` itself. The
+primary loader links the maintained archive, resource, program, manager
+and worker bodies instead of a standalone unresolved loader. All ten
+native linked fields are reviewed; nine have the native offset and the
+program vptr is displaced by two bytes. The other differences remain the
+selection-index register and GS cookie reload scheduling. Eight selection
+variants and four allocation/constructor variants produced no better
+candidate, so the existing natural C++ is retained. This updates the
+canonical frontier, not the previously documented historical best or
+exact credit. No existing exact compilation recipe or source was changed.
+Evidence: `.analysis/gpt-web-20261214-next12/loader-real-cold.log`,
+`loader-fields.txt` and `loader-strict.log`.
