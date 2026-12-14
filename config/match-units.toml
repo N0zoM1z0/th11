@@ -28030,3 +28030,37 @@ linkages = [
   { offset = 25, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
   { offset = 36, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
 ]
+
+[units.start-retained-music-fade]
+artifact_kind = "linked-pe"
+source = "src/RetainedMusicFadeStart.cpp"
+inputs = []
+support_sources = ["probes/retained-music-fade-start-context.cpp"]
+output_dir = "build/match-linked/RetainedMusicFadeStart"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedMusicFadeStartProbe@16"
+functions = ["StartRetainedMusicFade"]
+symbol = "?StartRetainedMusicFade@@YGXPAUMusicControllerView@@M@Z"
+target_address = 0x0044AA60
+size = 31
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "__real@404e000000000000", target = 0x00497E98 },
+  { offset = 18, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+]
+
+[units.start-retained-prepared-music-fade]
+artifact_kind = "linked-pe"
+source = "src/RetainedMusicFadeStart.cpp"
+inputs = []
+support_sources = ["probes/retained-music-fade-start-context.cpp"]
+output_dir = "build/match-linked/RetainedMusicFadeStart"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedMusicFadeStartProbe@16"
+functions = ["StartRetainedPreparedMusicFade"]
+symbol = "?StartRetainedPreparedMusicFade@@YGXPAURuntimeSoundOwnerView@@M@Z"
+target_address = 0x0044AA80
+size = 43
+linkages = [
+  { offset = 24, type = "DIR32", symbol = "__real@404e000000000000", target = 0x00497E98 },
+  { offset = 29, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+]

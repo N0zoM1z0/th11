@@ -489,3 +489,14 @@ replay in 18 compilation contexts. See
 `.analysis/gpt-web-origin5-20261213/sound-native-fields.json`,
 `sound-selected-diag.log`, `sound-selected-strict.log` and
 `sound-affected-*.log`.
+
+### Retained music fade starters (2026-12-14)
+
+The independent 44AA60 and 44AA80 entries set fade mode one and
+initialize both fade frame counts from seconds times double 60.0.
+The latter obtains the controller from the existing RuntimeSoundOwnerView
+music field and skips an absent controller. Natural chained assignment
+preserves the native countdown-first store order. The complete 31- and
+43-byte contributions match all four address fields. Original nominal
+class and TU ownership remain open.
+Evidence: `.analysis/gpt-web-20261214i/start-retained-*-fade-strict.json`.

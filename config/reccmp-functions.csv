@@ -1502,3 +1502,5 @@ AreRetainedAnimationDocumentsIdle,0x00454960,function
 FindRetainedAnimationChild,0x004568C0,function
 ClearRetainedReplayLeaderboardBuffers,0x004377D0,function
 ScaleRetainedAnimationIntVector,0x0044EEF0,function
+StartRetainedMusicFade,0x0044AA60,function
+StartRetainedPreparedMusicFade,0x0044AA80,function

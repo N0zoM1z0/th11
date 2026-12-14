@@ -1501,3 +1501,5 @@ AreRetainedAnimationDocumentsIdle
 FindRetainedAnimationChild
 ClearRetainedReplayLeaderboardBuffers
 ScaleRetainedAnimationIntVector
+StartRetainedMusicFade
+StartRetainedPreparedMusicFade
