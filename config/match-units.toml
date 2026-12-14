@@ -28232,3 +28232,17 @@ linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
   { offset = 11, type = "REL32", symbol = "?SettleSecondarySpellStageTime@@YGXXZ", target = 0x0040C310 },
 ]
+
+[units.query-retained-laser-circles]
+artifact_kind = "linked-pe"
+source = "src/RetainedLaserCircleQuery.cpp"
+inputs = []
+support_sources = ["probes/retained-laser-circle-query-context.cpp"]
+output_dir = "build/match-linked/RetainedLaserCircleQuery"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedLaserCircleQueryProbe@12"
+functions = ["QueryRetainedLaserCircles"]
+symbol = "?QueryRetainedLaserCircles@@YGHPAVLaserInf@@PBUCameraVector@@M@Z"
+target_address = 0x00425070
+size = 56
+linkages = []

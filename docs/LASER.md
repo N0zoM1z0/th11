@@ -1353,3 +1353,14 @@ byte. Five changes to the Y-coordinate update did not improve the latter.
 No canonical exact unit uses these changed frontier contexts.
 Evidence: `.analysis/gpt-web-20261214l/laser-*-clear-selected-diag.log`
 and the corresponding strict logs.
+
+### Retained circle query aggregation (2026-12-14)
+
+The independent 425070 owner walks the manager's linked list, captures
+next before each virtual call, skips state one, and sums slot-nine
+point/radius query results. The already exact line/infinite ProbeCircle
+owners establish the virtual argument types. A separate partial virtual
+view avoids changing the shared LaserDataInf declaration before all
+slots are recovered. The full 56-byte contribution matches without
+address fields. Original nominal ownership remains open.
+Evidence: `.analysis/gpt-web-20261214n/laser-query-strict.json`.

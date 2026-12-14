@@ -1512,3 +1512,4 @@ ResetRetainedAnimationSprite
 ResetRetainedGameplayState
 DestroyRetainedRuntimeWorker
 SettleRetainedSpellTimeIfPresent
+QueryRetainedLaserCircles
