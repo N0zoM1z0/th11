@@ -126,3 +126,18 @@ update owner remains 672/681 bytes with its previous 518 residuals. Both
 existing exact callbacks pass scoped cold replay. Evidence:
 `.analysis/gpt-web-20261214-next15/hint-selected-cold.log`,
 `hint-fields.txt`, `hint-new-residuals.txt`, and `hint-affected-cold.log`.
+
+### Explicit zero-ID lookup branch (2026-12-14)
+
+The update owner at 421860 now expresses the zero-ID path separately from
+its two-list lookup. This preserves the subsequent alpha calculation's
+native entry offset and the rounded distance/fringe instruction sequence
+much more closely. The cold primary candidate is 683/681 bytes with 315
+masked residuals, replacing 672 bytes and 518 residuals (221 cleared,
+18 new positions). All 14 native field identities pair, nine at their
+native offsets. Stack slot placement, the null-lookup join and first-fringe
+integer multiplication remain different; strict extent replay rejects it.
+The record processor remains at 1364/1371 bytes and 921 residuals, and both
+exact callbacks pass scoped cold replay. Evidence:
+`.analysis/gpt-web-20261214-next17/hint-update-final-cold.log`,
+`hint-update-fields.txt`, `hint-update-new-residuals.txt`.

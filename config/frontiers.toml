@@ -372,9 +372,9 @@ residual = ["0-5", "A-E", "10-28", "2A-2F", "31", "36-44", "46", "4B-51", "53-55
 [frontier.update-runtime-hint-manager]
 function = "UpdateRuntimeHintManager"
 unit = "update-runtime-hint-manager"
-candidate_size = 672
+candidate_size = 683
 target_sha256 = "fe7a86a31354fc5f0baca9b9e451fbfe55758f0e7e291f0f25bf11f77eac9670"
-residual = ["52", "7F-82", "87-9E", "A3-E6", "EA-137", "139-13A", "13C-160", "165-17B", "17D-1C6", "1CB-202", "207-22A", "22C-23B", "23E-244", "247-24D", "252-27A", "27C-296", "298-2A8"]
+residual = ["52", "7F-82", "87-9E", "A3-D0", "D2-D6", "E3", "F1", "F5", "FB", "FF", "103", "10D", "111", "117", "11B", "11F", "127", "12F", "13E", "142", "164", "178", "182", "186", "191", "19D", "1A3", "1B4", "1BB", "1C0-1C2", "1C4", "1CD-1D1", "1D6-1E9", "1EB-20D", "212-24A", "24C-258", "25D-299", "29B-2AA"]
 
 [frontier.secondary-dialogue-initialization]
 function = "SecondaryDialogueInstance::SecondaryDialogueInstance"

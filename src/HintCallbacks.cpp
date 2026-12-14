@@ -196,7 +196,11 @@ int __stdcall UpdateRuntimeHintManager(HintInf *storage)
     for (int index = 0; index < 10; ++index)
     {
         unsigned int id = self->vmIds[index];
-        AnimationVmView *vm = id ? reinterpret_cast<AnimationVmView *>(FindBoundVm(id)) : 0;
+        AnimationVmView *vm;
+        if (id)
+            vm = reinterpret_cast<AnimationVmView *>(FindBoundVm(id));
+        else
+            vm = 0;
         if (!vm) self->vmIds[index] = 0;
         if (vm && vm->alphaTween.duration == 0)
         {
