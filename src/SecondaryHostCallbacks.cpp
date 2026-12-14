@@ -30,3 +30,9 @@ SecondaryHostCallback g_SecondaryHostUpdateCallbacks[] = {
     0,
     SampleSecondaryHostArcDamage,
 };
+
+// Opcode 1BD installs the collision sampler through the table at 0x4A3DA0.
+SecondaryHostCallback g_SecondaryHostDrawCallbacks[] = {
+    0,
+    SampleSecondaryHostArcCollision,
+};

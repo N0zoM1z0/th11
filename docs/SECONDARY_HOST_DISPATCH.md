@@ -132,6 +132,15 @@ operands relative to the independently exact unit. Four affected exact units
 passed in three contexts. See `dispatch32-cold-arc-{comparison,affected}.log`
 and `dispatch32-arc-table-xrefs.txt`.
 
+The second table is now bound to `SampleSecondaryHostArcCollision`, with
+its actual `int __fastcall` return contract at `hook1638`. The updater
+ignores that return, as the native caller does. The original PE table words
+at 0x4A3D98 are null, 0x417EF0, null, 0x418050. The callback table, dispatcher
+and updater each compile with pinned VC9 /GL. Both arc owners pass cold
+strict comparison. The wide dispatcher cold link was terminated before
+completion; its full post-change extent and the broader shared-header
+consumer replay remain open. Logs: `.analysis/gpt-web-20261214r/`.
+
 Two targeted compiler hypotheses preceding this review are rejected. Replacing
 the union-based integer pop wrapper with a typed int-pointer implementation leaves
 the full Run result7,013/5,821, frame120 and both missing call sites unchanged.

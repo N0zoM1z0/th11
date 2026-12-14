@@ -115,10 +115,12 @@ differ. See [dispatcher evidence](SECONDARY_HOST_DISPATCH.md).
   `1C0` window while changing preceding layout (`dispatch31-cold-delta.log`).
   Other residuals include `100`'s EDI/ESI and X spill, tween scratch homes,
   `133`'s offset register and `114`'s emitter staging.
-- **`1BC/1BD`**: `1BC` uses the real `[null, SampleSecondaryHostArcDamage]`
-  table at `0x4A3D98`. The next table at `0x4A3DA0` selects the collision
-  sampler, which returns EAX=0. Resolve the current void `hook1638` type before
-  binding it; don't cast the callback. Keep the shared-header change separate.
+- **`1BC/1BD`**: both real tables are now bound; `hook1638` has the native
+  `int __fastcall` contract, and its caller ignores the result. Both arc
+  owners passed strict cold replay; the changed dispatcher, updater and table
+  TUs compile. The wide dispatcher build was terminated; its full linked
+  comparison and the broader shared-header consumer replay remain pending.
+  See `.analysis/gpt-web-20261214r/`.
 
 Build and compare the full dispatcher with:
 

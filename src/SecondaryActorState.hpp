@@ -111,7 +111,7 @@ struct SecondaryActorStateView
     float meshPhaseX, meshPhaseY;
     int (__fastcall *hook1630)(SecondaryActorStateView *self);
     int (__fastcall *hook1634)(SecondaryActorStateView *self);
-    void (__fastcall *hook1638)(SecondaryActorStateView *self);
+    int (__fastcall *hook1638)(SecondaryActorStateView *self);
 };
 
 struct SecondaryActorManagerView : SecondaryManager

@@ -45,7 +45,7 @@ void __stdcall SelectSecondaryHostStageLabel(int label);
 void __stdcall ShowSecondaryHostScore(int score, const CameraVector *position, int value);
 extern int (__fastcall *g_SecondaryHostCallbacks[])(SecondaryActorStateView *self);
 extern int (__fastcall *g_SecondaryHostUpdateCallbacks[])(SecondaryActorStateView *self);
-extern void (__fastcall *g_SecondaryHostDrawCallbacks[])(SecondaryActorStateView *self);
+extern int (__fastcall *g_SecondaryHostDrawCallbacks[])(SecondaryActorStateView *self);
 
 typedef char SecondaryHostPatternSize[(sizeof(SecondaryHostPattern) == 0x18) ? 1 : -1];
 typedef char SecondaryHostPatternsSize[(sizeof(SecondaryHostPatterns) == 0x1b0) ? 1 : -1];
