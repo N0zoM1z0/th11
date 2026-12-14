@@ -126,3 +126,16 @@ bytes. The 21-byte target remains a frontier; neither alternative receives
 exact credit. Existing accepted factory recipes remain unchanged.
 Evidence: `.analysis/gpt-web-20261213u/leaf-review.txt` and
 `wrapper-{build,normal-caller-build}.log`.
+
+### Script-switch aligned frame (2026-12-14)
+
+The in-place switch now links the genuine ExecuteAnimationVm interpreter
+in its focused diagnostic. Keeping the mirrored scale in a double
+temporary before narrowing restores the aligned frame and full 289-byte
+extent, improving operand-sensitive alignment from 56/70 to 61/70.
+All four address fields are present but shifted; strict field comparison
+still rejects the candidate. The remaining gaps are callee saves, timer
+sentinel register reuse and store scheduling. The affected exact
+ChangeSecondaryAnimationScript caller passes cold replay.
+Evidence: `.analysis/gpt-web-20261214n/switch-selected-diag.log`
+and `switch-affected-cold.log`.

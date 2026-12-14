@@ -1998,9 +1998,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmScriptSwitch.cpp"
 inputs = []
-support_sources = ["probes/animation-vm-script-switch-context.cpp"]
+support_sources = ["probes/animation-vm-script-switch-context.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/AnimationVmScriptSwitch"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+support_profiles = { "src/AnimationExecution.cpp" = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 entry = "AnimationVmScriptSwitchProbe@12"
 functions = ["SwitchAnimationVmScript"]
 symbol = "?SwitchAnimationVmScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z"

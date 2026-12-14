@@ -13,7 +13,8 @@ void __stdcall SwitchAnimationVmScript(AnimationFileView *file, int scriptId, An
     if (vm->flags.value & 0x200)
     {
         vm->flags.value = (vm->flags.value | 8u) ^ 0x200u;
-        vm->scale.x = static_cast<float>(vm->scale.x * -1.0);
+        const double scale = vm->scale.x;
+        vm->scale.x = static_cast<float>(scale * -1.0);
     }
     vm->flags.halves.low = 7;
     vm->spriteIndex = -1;
