@@ -622,3 +622,24 @@ linked fields replay with zero differences. The state transition preserves
 its timer initialization guard and signed frame publication; mode 1
 preserves the independent spell-mask reads between the two calls.
 Evidence: `.analysis/gpt-web-20261214ag/finish-state-mode1-cold.log`.
+
+### Mode 2: next-column lifetime and radial squares (2026-12-14)
+
+The complete `UpdateSecondarySpecialMode2` (407D10) now has 53 strict residual
+bytes, down from 368 masked differences. The next column index is computed
+once, published after advancing both mesh cursors, and reused for the loop
+condition. The stack-backed counter reproduces the native EBX position
+cursor, ESI vertex cursor and 0x44 aligned frame. Plain float snapshots of
+the already rounded difference X/Y, rather than repeated volatile loads,
+recover the native x87 square/add chain. Expressing the diameter as twice the
+radius also restores the native x87 operand encoding.
+
+The complete cold owner is 665 bytes. All 17 fields now replay at native
+offsets, including ResetStageMesh and D3DXVec3Normalize, the two previously
+shifted calls. The remaining differences are the initial position-copy
+registers, vector temporary copy scheduling, normalization argument registers,
+one Y addition, and mesh-limit registers. The sole affected exact dispatch
+owner passes cold replay. No exact credit yet. Evidence:
+`.analysis/gpt-web-20261214-next2/mode2-selected-strict.json` and
+`mode2-affected-cold.log`; the trial logs in the same directory retain the
+rejected loop and floating-point variants.

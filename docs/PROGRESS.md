@@ -32,7 +32,7 @@ Triage of the authored exact backlog (no exact credit):
 | Authored backlog bytes without any unit | 38 |
 | Authored backlog functions with a recorded frontier | 203 |
 | Their original bytes | 185,660 |
-| Their bytes matching after link-field masking | 76,218 |
+| Their bytes matching after link-field masking | 76,533 |
 
 The tracked-candidate denominator remains provisional because unresolved `.text`
 gaps can contain code, data, thunks, tables, and padding. While origin review,

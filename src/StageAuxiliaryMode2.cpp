@@ -50,7 +50,7 @@ int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self)
         static_cast<float>(static_cast<double>(self->origin.y) + 16.0),
         self->origin.z
     };
-    float diameter = static_cast<float>(radius + radius + 40.0);
+    float diameter = static_cast<float>(2.0 * radius + 40.0);
     float left = static_cast<float>((self->origin.x - radius) - 20.0);
     float top = static_cast<float>((self->origin.y - radius) - 20.0);
     ResetStageMesh(mesh, left, top, diameter, diameter);
@@ -58,7 +58,8 @@ int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self)
     RenderVertex *vertex = reinterpret_cast<StageMeshView *>(self->bindings)->vertices;
     for (int row = 0; row < reinterpret_cast<StageMeshView *>(self->bindings)->rows; ++row)
     {
-        for (int column = 0; column < reinterpret_cast<StageMeshView *>(self->bindings)->columns; ++column, ++position, ++vertex)
+        volatile int column = 0;
+        if (reinterpret_cast<StageMeshView *>(self->bindings)->columns > 0) do
         {
             const double squaredRadius = static_cast<double>(radius) * radius;
             CameraVector difference = {
@@ -67,8 +68,8 @@ int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self)
                 static_cast<float>(position->z - center.z)
             };
             CameraVector direction = difference;
-            const volatile CameraVector &rounded = difference;
-            const float xySquared = rounded.x * rounded.x + rounded.y * rounded.y;
+            const float dx = difference.x, dy = difference.y;
+            const float xySquared = dx * dx + dy * dy;
             const float remainder = static_cast<float>(squaredRadius - xySquared);
             // Native FCOM treats unordered/NaN as outside, too.
             if (remainder >= 0.0f)
@@ -87,7 +88,12 @@ int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self)
             }
             else
                 reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0;
-        }
+            const int next = column + 1;
+            ++position;
+            ++vertex;
+            column = next;
+            if (next >= reinterpret_cast<StageMeshView *>(self->bindings)->columns) break;
+        } while (true);
     }
     return 0;
 }
