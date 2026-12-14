@@ -81,6 +81,8 @@ DeleteRetainedStageResourceIfPresent,0x00402A80,function
 DestroyRetainedEmbeddedVm,0x00402150,function
 DestroyRetainedSecondaryProgram,0x00411040,function
 DestroySecondaryHostMesh,0x004029A0,function
+DisableRetainedPolarMotion4021F0,0x004021F0,function
+DisableRetainedPolarMotion4104C0,0x004104C0,function
 EnableRetainedStageTint,0x00405EC0,function
 GetRetainedAnimationRotationX,0x00419680,function
 GetRetainedAnimationRotationZ,0x00419690,function
@@ -137,6 +139,7 @@ RetainedStageTimerComparisonView::AtOrAfter,0x00405AB0,function
 RetainedStageTimerComparisonView::Before,0x00407600,function
 RetainedTimerChanged42F3D0,0x0042F3D0,function
 ScaleRetainedStageVector,0x00405A90,function
+ScaleRetainedStageVector428830,0x00428830,function
 ScaleRetainedStageVectorInPlace,0x004060A0,function
 SecondaryHostBulletPolarVector::SetPolar,0x004197B0,function
 SecondaryVector2SetPolar,0x00459AA0,function

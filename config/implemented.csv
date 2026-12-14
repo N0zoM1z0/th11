@@ -111,6 +111,8 @@ DeleteRetainedStageResourceIfPresent
 DestroyRetainedEmbeddedVm
 DestroyRetainedSecondaryProgram
 DestroySecondaryHostMesh
+DisableRetainedPolarMotion4021F0
+DisableRetainedPolarMotion4104C0
 EnableRetainedStageTint
 GetRetainedAnimationRotationX
 GetRetainedAnimationRotationZ
@@ -131,6 +133,7 @@ RetainedStageTimerComparisonView::AtOrAfter
 RetainedStageTimerComparisonView::Before
 RetainedTimerChanged42F3D0
 ScaleRetainedStageVector
+ScaleRetainedStageVector428830
 ScaleRetainedStageVectorInPlace
 SecondaryHostBulletPolarVector::SetPolar
 SecondaryVector2SetPolar

@@ -216,3 +216,10 @@ in-place addition observes the source before the destination; the in-place
 scale retains the scalar in x87. No linked fields occur. The original
 nominal class and TU remain unknown. All five pass the scoped cold proof
 in `.analysis/gpt-web-20261214ab/vector-cold.log`.
+
+The independently retained scaling copy at 428830 now passes its complete
+31-byte cold replay with the same physical vector layout and private source/
+output ABI as 405A90. Two separately retained polar-mode clear entries at
+4021F0 and 4104C0 also match the five-byte motion flag operation. Nominal
+ownership remains unknown; all three have zero linked fields. Evidence:
+`.analysis/gpt-web-20261214ad/motion-copies-cold.log`.

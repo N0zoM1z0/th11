@@ -31690,3 +31690,45 @@ symbol = "?At@RetainedStageTimerComparisonView@@QBEHH@Z"
 target_address = 0x00407A20
 size = 15
 linkages = []
+
+[units.disable-retained-polar-motion-4021f0]
+artifact_kind = "linked-pe"
+source = "src/RetainedMotionVectorCopies.cpp"
+inputs = []
+support_sources = ["probes/retained-motion-vector-copies-context.cpp"]
+output_dir = "build/match-linked/RetainedMotionVectorCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedMotionVectorCopiesProbe@20"
+functions = ["DisableRetainedPolarMotion4021F0"]
+symbol = "?DisableRetainedPolarMotion4021F0@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x004021F0
+size = 5
+linkages = []
+
+[units.disable-retained-polar-motion-4104c0]
+artifact_kind = "linked-pe"
+source = "src/RetainedMotionVectorCopies.cpp"
+inputs = []
+support_sources = ["probes/retained-motion-vector-copies-context.cpp"]
+output_dir = "build/match-linked/RetainedMotionVectorCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedMotionVectorCopiesProbe@20"
+functions = ["DisableRetainedPolarMotion4104C0"]
+symbol = "?DisableRetainedPolarMotion4104C0@@YGXPAUSecondaryMotionView@@@Z"
+target_address = 0x004104C0
+size = 5
+linkages = []
+
+[units.scale-retained-stage-vector-428830]
+artifact_kind = "linked-pe"
+source = "src/RetainedMotionVectorCopies.cpp"
+inputs = []
+support_sources = ["probes/retained-motion-vector-copies-context.cpp"]
+output_dir = "build/match-linked/RetainedMotionVectorCopies"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedMotionVectorCopiesProbe@20"
+functions = ["ScaleRetainedStageVector428830"]
+symbol = "?ScaleRetainedStageVector428830@@YGXPBUCameraVector@@PAU1@M@Z"
+target_address = 0x00428830
+size = 31
+linkages = []
