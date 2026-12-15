@@ -277,6 +277,25 @@ an earlier script pointer did not invert that allocation: it changed the
 owner extent and branch layout. See `c2-dispatcher.trace` and `series-h.log`
 in `.analysis/gpt-6.2-sol-boss190/`.
 
+## The `154` table drift starts before the blocking tests (2026-12-15)
+
+Adding `/Z7` to the primary dispatcher TU gives a PDB line map without
+changing any of its 16,556 linked bytes. The read-only C2 trace identifies
+four consecutive scratch choices: the `14E` frame-limit reload (`ECX`), the
+`155` owner load (`EDX`), the `153` HUD pointer (`EAX`), and the `154` master
+pointer (`ECX`). Native uses `EDX`, `ECX`, `EDX`, and `EAX` respectively.
+The last two choices trade a five-byte `A1` load for a six-byte `MOV`, then
+trade it back, displacing the `154` entry by one byte without moving the
+next case. The target selector cell at `+0x3E8C` therefore cannot pass strict
+replay yet.
+
+Investigate the scratch allocation at `14E` and `155` before changing the
+blocking predicates. Member forms of the slot setter and hoisting the script
+pointer did not recover the native sequence. The traced link agrees with
+both ordinary links over the complete function. See `blocking-register-review.txt`,
+`c2-localhud.trace`, `dispatch-pdb-lines.txt`, and `slot-abi-controls.log`
+in `.analysis/gpt-6.2-sol-boss190/`.
+
 ## Dispatcher stack homes and the VC9 literal pool (2026-12-15)
 
 The same 16,556-byte candidate enters `QSortColors` with 22 stack colors. The
