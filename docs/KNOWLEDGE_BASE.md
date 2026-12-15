@@ -620,8 +620,14 @@ reference leaves the dispatcher byte-identical after field normalization.
 The free-function spelling is not the cause of the EAX affinity. Joining
 `SecondaryHostMotion.cpp` to the dispatcher TU, or placing the neighboring
 actor updater before or after it in the same TU, changes their MAP/PDB
-object ownership but not the normalized code of any of those owners. A
-fixed-index array view of the four contiguous motion records also leaves
+object ownership but not the normalized code of any of those owners. On the 137-byte frontier,
+combining eleven real actor/motion sources before or after the dispatcher
+likewise preserves all 16,556 bytes after replay. Adding the real global
+reader methods to that family does change codegen: the body grows by
+140 bytes and no selector stays at its native offset, while `133` still
+uses EAX. See `resume/actor-tu-context.log` and
+`resume/tu-and-trace-strict.log`. A fixed-index array view of the four
+contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
 instead adds 32 bytes and moves every selector entry. Out-of-line position
 constructors with no argument or a specialized preset reference also reproduce
@@ -656,6 +662,18 @@ keeps the offset in EAX across the call. Neither spelling produces the
 native `MOV EAX,ESI` with the actor position as the destination. See
 `resume/reset-result.log` and `resume-133-rvo-placement.txt` under
 `.analysis/gpt-6.2-sol-boss190/`.
+
+A destination-terminated three-word copy isolates register preservation
+from argument placement. Its linked reset still takes EAX, but advances it
+as a cursor. The caller now emits the native `LEA ESI`, `MOV EAX,ESI`,
+ESI-based Y/Z loads, and EAX mode masks, with all 195 selector offsets
+unchanged. The copy itself is a 30-byte loop rather than the original
+27-byte straight-line body, and the caller still orders the zero-vector
+scratch registers differently. Counting three words instead unrolls to
+the exact reset body and reproduces the old EAX lifetime in the caller.
+This control isolates a callee-clobber effect without changing the incoming
+register, unlike the earlier stack-argument control. See
+`resume/reset-copy-forms.log` and `resume-133-reset-to-end.txt`.
 
 ## `112`'s file lookup changes the later record and packet schedules
 
@@ -735,6 +753,16 @@ therefore moves the reader value ahead of the field only in the latter.
 `Lower`, register allocation, and x87 stack mapping retain that order.
 Both instrumented links reproduce their full normalized owners. See
 `front200-190-fact-hash-proof.txt` and `front200-190-lower-stage-proof.txt`.
+
+The same reversal in the 137-byte beam/merge candidate comes from a
+Y key of `0x28025` against reader key `0x2843D` (symbol 1057). The
+nearby 144-byte candidate keeps the identical reader symbols for X/Y/Z,
+but changes the Y field key to `0x20025` and Z from `0x24025` to
+`0x2C025`; both Y and Z then differ. The field keys can move as well as
+the reader keys, so a change in temporary numbering is not required to
+reverse an add. The read-only traces reproduce the ordinary linked
+bytes after field replay. See `c2-beam137facts.trace`,
+`c2-beam144facts.trace`, and `resume/tu-and-trace-strict.log`.
 
 Bind the Y-component pointer before the three displacement reads in
 `128`, then use the ordinary world-component assignments in `191`.
