@@ -792,6 +792,17 @@ the warm primary relink also retains the 309-byte exact position updater.
 See `front174-beam-strict-sets.txt`, `front174-beam-scalar-ownership.log`,
 and `position-front174-primary-diagnostic.log`.
 
+The beam fix initially shortened `133` by four bytes on the 141-byte
+baseline: VC9 loaded local X first and used `[EAX]` for the add. Compute the
+sum in a named float before binding the offset motion record. This restores
+the original 201-byte window and, with the `156` output cursor retained,
+recovers every selector offset. The new diagnostic is **137 masked / 160
+strict**, with all 770 fields replayed. Against cold 174 it fixes 48 strict
+offsets and adds eight: two saved-register stores in `114` and the six-byte
+Y-add reversal in `128`. The EAX-versus-ESI allocation in `133` is unchanged.
+See `resume/recombine-beam-strict.log` and `resume/front137-strict-offsets.txt`
+under `.analysis/gpt-6.2-sol-boss190/`.
+
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
 Moving `133`'s position merge and motion reset into a force-inlined helper

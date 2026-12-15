@@ -24,7 +24,7 @@ All evidence names below are relative to `.analysis/gpt-6.2-sol-boss190/`.
 | Tracked 210 | `spell-210-cold-confirm.json` and `spell-210-cold-affected.log`. The old support objects under `spell-210-cold-root` were lost with its `/tmp` root. |
 | Local 184 | Cold **184 / 214** with no new differing offsets. `front184-cold-oracle.json` replays 770 fields; exit `1` is the measured byte mismatch, not a field failure. The ratchet passed against the tracked 210 before the cold artifacts were lost. |
 | Flagged-beam 174 | Cold **174 / 200** in the recovered combined snapshot. All 195 selectors agree and all 770 fields replay. Branch-owned beam position in `0x19D` restores the shared X load after `FNSTSW`. See `resume/front174-strict.json` and `resume/front174-ratchet.log`. |
-| `front148-layout-prior-128-with-cursor` | Best diagnostic: **141 / 168**, with only dispatcher-local changes. New strict offsets `+0xA0A` and `+0xA10` in `0x114` prevent promotion. The `0x19D` fix does not combine directly with this candidate; it shifts `0x133`, two aligned loops, and the decoder. See `front141-local-strict-sets.txt` and `front141-beam-flagged-branch-copy.log`. |
+| `resume-recombine-beam-combined-x-first-cursor` | Best diagnostic: **137 / 160**, with all 195 selectors and 770 fields. Name the merged X in `0x133` to combine the `0x19D` beam fix with the former **141 / 168** candidate. Strict regressions against 174 are `+0xA0A`, `+0xA10` in `0x114` and `+0xD00..0xD05` in `0x128`. See `resume/recombine-beam-strict.log` and `resume/front137-strict-offsets.txt`. |
 
 `UpdateSecondaryActorPosition` (`0x411610`) again matches **309 bytes and
 both fields** with the tracked dispatcher (`resume/position-exact.json`).
@@ -43,7 +43,7 @@ verified build root and regenerate progress only when promoting.
   pointer a one-unit EAX preference. Forcing a stack argument changes
   the callee's ABI and is not a solution. See the
   [register trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi).
-- **`0x114` is the promotion gate for the smaller diagnostic.** The typed
+- **`0x114` and `0x128` are the promotion gates for 137.** The typed
   slot repairs the factory setup, but the returned ID, saved script and
   saved file land in the wrong registers. Swapping snapshots does not
   change C2's register choices. Also open: install setup in `0x103` and
