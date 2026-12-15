@@ -649,6 +649,27 @@ frontier. Draft replay leaves 243 differences. See
 `spell-210-packet-copy-raw-delta.txt` in
 `.analysis/gpt-6.2-sol-boss190/`.
 
+## `114`'s factory result and snapshots compete for three registers (2026-12-15)
+
+Reading and clearing the installed slot through `AnimationVmId`, then
+snapshotting the script and file after creation, recovers `114`'s setup and
+load order. Its full 111-byte window has six register-operand differences:
+VC9 assigns the new ID, script and file to EAX/ECX/EDX; native uses
+EDX/EAX/ECX. The read-only C2 trace shows priority 28 for all three. The
+new ID prefers EAX by one cost unit, then interference removes EAX from
+the script and file candidates. The name-tagged and traced links reproduce
+all 16,556 bytes of the ordinary diagnostic build.
+
+That source first shortened `133` and displaced several subsequent loop
+entries. Naming the counter record after the spell factory call in `156`
+restores all 195 selectors and brings the decoder back to its shape in the
+210-residual control. The resulting candidate has 174 masked differences
+and 204 after replaying the 770 fields. The only normalized byte changes
+against the 210-residual control are in `114` and `128`; the latter's Y
+addition regresses by six bytes. See `c2-front212animation.trace`,
+`front174-case-shapes.txt`, and `front174-strict-partition.txt` in
+`.analysis/gpt-6.2-sol-boss190/`.
+
 ## Taking the VM reader's index address changes the dispatcher ABI
 
 At `45D550`, the native float reader saves the incoming ECX value with

@@ -221,10 +221,13 @@ frontier (243 differences after draft replay). The `11D` angle and speed fix
 the shared stack homes; the `191` position lifetime restores the five lost
 bytes, and `118` uses the same vector sum. Packet vector assignment then
 restores `199`. See [the coupled codegen finding](KNOWLEDGE_BASE.md#11ds-selected-speed-restores-the-tween-stack-homes-2026-12-15).
+The 210-residual cold build supersedes the stopped 247 build. The newer
+`front210-114-decode-late-counter` diagnostic leaves 174 masked differences
+and 204 after field replay; its `114` window has six register bytes left.
 The largest remaining gaps are the `133` reset register lifetime and the
-animation creation schedules (`114`, `103`, `112`, `10D`). The 210-residual
-cold build supersedes the stopped 247 build; see `spell-210-cold-*` and
-`spell-index-first-cold-oracle.json` in `.analysis/gpt-6.2-sol-boss190/`.
+animation creation schedules (`103`, `112`, `10D`). See `spell-210-cold-*`,
+`spell-index-first-cold-oracle.json`, and `front174-case-shapes.txt` in
+`.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
 
