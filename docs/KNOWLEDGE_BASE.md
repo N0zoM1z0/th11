@@ -681,8 +681,11 @@ Promoting the lifetime object to primary in a warm link with the tracked
 `ComposeSecondaryMotion` and the `0.5` load. The dispatcher keeps the same
 extent, destinations and residual offsets. See `front162-position-two-windows.log`
 and `position-tracked-primary-diagnostic.log` in
-`.analysis/gpt-6.2-sol-boss190/`. The cold position-owner proof is in progress
-with the 210 dispatcher source; do not infer it from the warm link.
+`.analysis/gpt-6.2-sol-boss190/`. The cold primary-TU comparison with the 210
+source also matches all 309 bytes and two fields (`position-cold-exact.json`).
+The lifetime TU's four existing exact owners pass in its narrow cold context.
+The new source and tracking stay in the snapshot pending the shared-consumer
+replay.
 
 ## `11D`'s selected speed restores the tween stack homes (2026-12-15)
 

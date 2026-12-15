@@ -216,13 +216,14 @@ lookup and recovers `191` and `118`. It leaves 152 masked and 179 strict
 differences, with only two new `114` offsets against the tracked ratchet.
 Work on those registers and the `133` live range. See
 `front152-whole-owner-delta.txt` and `front162-c2-choice-delta.txt`.
-The directly called motion updater, `UpdateSecondaryActorPosition`
-(`0x411610`), now matches all 309 bytes and two fields in a warm primary-TU
-link, with the tracked dispatcher unchanged. Its cold proof uses the 210
-source in `position-cold-root`; inspect `position-cold-oracle.json` and
-its exit marker before crediting it. `position-affected-units.txt` records
-its scoped exact consumers. The 417 checkpoint also leaves the cached
-`RunSecondaryScript` frontier unchanged (`run-secondary-script-417-relink.log`).
+The motion updater `UpdateSecondaryActorPosition` (`0x411610`) matches all
+309 bytes and two fields in the cold primary-TU link with the 210 source
+(`position-cold-exact.json`). Its four primary sibling owners also pass.
+The source and tracking are staged only in `position-cold-root`; its
+shared-consumer replay is queued after the earlier 210 replay. Check
+`position-cold-shared-consumers.log` and its exit before promotion. The
+417 checkpoint leaves the cached `RunSecondaryScript` frontier unchanged
+(`run-secondary-script-417-relink.log`).
 These artifacts are in `.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
