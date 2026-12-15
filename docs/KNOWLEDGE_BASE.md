@@ -602,9 +602,12 @@ The full 201-byte windows pair those six fields, the reset call and the
 shared exit. The earlier apparent addend mismatch came from pairing loads
 by their destination register. The missing two-byte `MOV EAX,ESI` is
 balanced by two longer absolute loads into other registers, so the
-matching extent hides the register-lifetime gap. See
-`.analysis/gpt-6.2-sol-dispatch/motion26-reset-field-reviewed.txt`,
-`motion18-regprefs-observations.txt`, and `motion18-member.log`.
+matching extent hides the register-lifetime gap. The trace on the later
+232-residual candidate again has ESI available, but prefers EAX
+at signed cost -3 over ESI at 0. The traced link reproduces all
+16,556 bytes of that candidate. See `c2-spell232color.trace` in
+`.analysis/gpt-6.2-sol-boss190/` and the earlier `motion18-member.log` in
+`.analysis/gpt-6.2-sol-dispatch/`.
 
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
@@ -637,9 +640,13 @@ restores the indexed X load and all 195 selector destinations. The same
 helper in `118` restores that case. Retaining a typed factory result and the
 post-call selection values in `114` then fixes `128` and part of `1AC`, while
 leaving `114` unchanged. The incremental build has 232 masked differences and
-265 after replaying all 770 fields. See `spell-11d-short-branch-deltas.txt`,
-`spell-247-strict-partition.txt`, and
-`spell-247-emitter-114-return-buffer-draft-strict.log` in
+265 after replaying all 770 fields. Using ordinary vector assignment in the
+beam and line packet helpers instead of `memcpy` then restores the two `199`
+indexed addresses without changing the packet bodies. This candidate has
+210 masked differences, all at offsets already recorded by the 502-byte
+frontier. Draft replay leaves 243 differences. See
+`spell-11d-short-branch-deltas.txt`, `spell-247-strict-partition.txt`, and
+`spell-210-packet-copy-raw-delta.txt` in
 `.analysis/gpt-6.2-sol-boss190/`.
 
 ## Taking the VM reader's index address changes the dispatcher ABI

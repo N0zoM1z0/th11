@@ -214,16 +214,17 @@ three affected narrow slot units passed cold replay; the full dispatcher
 cold build is in `slot-name-last-cold-build.log`.
 
 The private cold `spell-name-index-first` candidate has 359 masked
-differences and 396 after draft replay of all 770 fields. The newer
-incremental `spell-247-emitter-114-return-buffer` keeps all 195 selectors
-aligned and leaves 232 masked differences (265 after draft replay). The
-selected angle and speed in `11D` fix the shared stack homes. The `191`
-position lifetime restores its five lost bytes, and `118` uses the same
-vector sum. See [the coupled codegen finding](KNOWLEDGE_BASE.md#11ds-selected-speed-restores-the-tween-stack-homes-2026-12-15).
+differences and 396 after the cold Oracle replays all 770 draft fields.
+`spell-232-packet-store-position-assignment` keeps all 195 selectors aligned
+and has 210 masked differences, with no new offsets against the tracked
+frontier (243 differences after draft replay). The `11D` angle and speed fix
+the shared stack homes; the `191` position lifetime restores the five lost
+bytes, and `118` uses the same vector sum. Packet vector assignment then
+restores `199`. See [the coupled codegen finding](KNOWLEDGE_BASE.md#11ds-selected-speed-restores-the-tween-stack-homes-2026-12-15).
 The largest remaining gaps are the `133` reset register lifetime and the
-animation creation schedules (`114`, `103`, `112`, `10D`). The preceding
-247-residual candidate is being cold-checked; see `spell-11d-118-cold-*` in
-`.analysis/gpt-6.2-sol-boss190/`.
+animation creation schedules (`114`, `103`, `112`, `10D`). The 210-residual
+cold build supersedes the stopped 247 build; see `spell-210-cold-*` and
+`spell-index-first-cold-oracle.json` in `.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
 
