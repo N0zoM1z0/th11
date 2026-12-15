@@ -211,9 +211,11 @@ isolates the `133` pointer at register choice 89: the private reset call
 favors EAX by one cost unit. Nonvirtual reset members produce identical
 code; the stack-call control gives ESI but changes the ABI. Moving `112`'s
 file lookup before the script addition leaves two operand bytes in that
-case but changes `191` and `19C`, so the whole dispatcher is worse. Work
-on the reset live range and the coupled animation/packet schedules. See
-`front162-c2-choice-delta.txt` and `front162-reset-and-file-normalized.txt`.
+case. The subsequent `front160-191-world-components` link retains the
+lookup and recovers `191` and `118`. It leaves 152 masked and 179 strict
+differences, with only two new `114` offsets against the tracked ratchet.
+Work on those registers and the `133` live range. See
+`front152-whole-owner-delta.txt` and `front162-c2-choice-delta.txt`.
 The directly called motion updater, `UpdateSecondaryActorPosition`
 (`0x411610`), now matches all 309 bytes and two fields in a warm primary-TU
 link, with the tracked dispatcher unchanged. Its cold proof uses the 210

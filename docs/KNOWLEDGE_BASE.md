@@ -641,6 +641,14 @@ lead, but compare the relocated record and packet windows before merging
 it. See `front162-112-file-before-script-controlled.txt`,
 `front162-typed-animation-bank.log`, and `front162-reset-and-file-normalized.txt`.
 
+Using an output-reference sum in `191`'s relative branch and separate
+component assignments in its world branch keeps the typed-master version
+of `112` and restores both the `191` window and the remote `118` X sum.
+`19C` gives back eight bytes, but the whole owner improves to 152 masked
+and 179 after all 770 fields are replayed. All 195 selectors agree. Only
+two `114` register operands (`+0xA0A`, `+0xA10`) are new against the tracked
+ratchet. See `front152-whole-owner-delta.txt` and `front152-draft-strict.log`.
+
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
 Moving `133`'s position merge and motion reset into a force-inlined helper
