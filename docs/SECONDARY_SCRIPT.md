@@ -73,6 +73,26 @@ expression before restoring the saved frame. Its independent 41-byte linked
 function is exact, and the same 22-unit, four-context cold replay passed after
 this change as well.
 
+## The float reader uses the typed-pop result without initializing a fallback
+
+`ReadSecondaryFloatArgument` (`0x45D550`) has a single extra store in the
+179-byte build: it explicitly copies the operand index into the result slot.
+The native `PUSH ECX` already reserves that slot, and its `-1.0f` operand
+reads the result of an unchecked typed pop. This is also the form used by
+TH10's `EclVmContext::ReadFloat`. Valid stack operands must already have pushed
+an item. In the emitted native code, an underflow leaves the bytes from
+`PUSH ECX` in the slot; it is not a separate source-level fallback.
+
+Declare `float result` in the pop branch and let `PopFloat` fill it. This
+preserves EAX VM / ECX index / ST0 return and cold-matches **all 175 bytes**
+with both `__ftol2_sse` calls and the `-1.0f` constant replayed. Explicit
+fallbacks retain extra stores or branches. Using the index's own address
+instead makes VC9 pass the index on the stack, moving dispatcher call sites.
+The clean candidate is in `$HOME/th11-reader175`; evidence under
+`.analysis/gpt-6.2-sol-boss190/resume/` is `reader175-narrow-oracle.json`,
+`reader175-source.patch`, and `dispatch-float-reader-fallback.log`. The
+maintained source and exact ledger are unchanged while affected owners replay.
+
 ## Script scheduler: preserve the first-thread flag and unlink order
 
 In `UpdateSecondaryScripts` (`0x45D420`), use an integer first-thread flag.
