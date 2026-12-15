@@ -378,18 +378,42 @@ combination retains the full flash block but matches fewer instructions
 elsewhere. See `resume/actor-flash-th10-full-window.txt` and
 `resume/actor-flash-word-combine-replay.txt`.
 
-The full field inventory now pairs all 124 emitted fields with their native
-roles. The target has two additional absolute loads: the spell and enemy
-pointers in the second damage gate. The linked reference-status predicate
-helps C2 reuse their earlier values. Compiling the predicate separately as
-normal COFF restores both loads, but worsens the surrounding registers and
-control flow. Explicit volatile reloads in the updater increase the frame to
-`0x64`. A volatile status read in the predicate restores only the enemy reload
-and changes that 32-byte callee; a volatile root-pointer read preserves the
-callee's bytes but restores neither load. Factoring the gates into inline
-helpers also leaves both loads missing. See `resume/actor-damage-read-effects.log`.
-The class-returning tween still replays all 883 bytes and four fields, and the
-dispatcher still has 200 strict differences after all 770 fields replay.
+The 4,202-byte flash control emits 124 of the 126 native field roles. Both
+missing loads are in the second damage gate. Testing bit 0 of the saved
+spell flag word in both gates, instead of saving the already-masked result,
+restores the second test and the enemy-pointer reload. The 4,218-byte
+variant keeps the `0x5C` frame and all 32 bytes of the reference-status
+predicate. C2 keeps the spell pointer in EDI, however, so the second gate
+still does not load it from the global. Changing the spell layout view does
+not change that result. See `resume/actor-two-guard-mask-assembly.txt`.
+
+A volatile diagnostic can restore both second-gate pointers. The missing
+field then moves to the first gate: C2 reuses the earlier reference pointer
+to check its flags after the status call. Explicitly reloading that pointer
+restores all 126 roles. This alone is not a source fix: the late spell load
+changes VC9's stack packing. The read-only trace shows a 12-byte tween
+return sharing the eight-byte-aligned squared-radius slot. Reserving one
+caller-owned vector for both tween results and the mesh center removes
+that conflict and brings the frame back to `0x5C`.
+
+The combined 4,202-byte diagnostic preserves the exact 425-byte flash
+block, replays the 883-byte class-returning tween and its four fields, and
+leaves the dispatcher body unchanged. In the mesh, write the normalize call
+in each alpha branch so VC9 can merge the call while retaining separate
+argument setup. Reuse one float for the squared distance, remainder, and
+falloff. Together these recover the native push order in the alpha tail and
+raise the all-field diagnostic to 4,210 bytes and 935 of 1,108 matched
+instructions in call windows. The magnitude slot and other stack homes
+still differ. See `resume/actor-damage-first-reference-role.log`,
+`resume/actor-full-field-window-replay.txt`, `resume/actor-all-fields-mesh-scratch.log`,
+and `c2-actor-stack-flash-all-fields.trace`.
+
+The clean flash-only cold build reaches 4,181 bytes in the real dispatcher
+family without changing its replayed dispatcher body. The source-only
+updater backlog instead grows from 4,223 to 4,256 bytes and adds 240 newly
+differing offsets. Keep the maintained source until the two contexts can
+be reconciled. See `resume/flash425-cold-window.txt` and
+`resume/flash425-backlog-delta-audit.txt`.
 
 Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
 `actor-flash-zero-first-prefix.txt`, `actor-damage-fields-flash-zero-first.txt`,
