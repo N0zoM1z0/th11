@@ -203,9 +203,12 @@ Scoped consumer replay is in `spell-210-cold-affected.log`. The newer
 strict differences, with four new offsets against the tracked frontier.
 It retains all 195 selectors and replays all 770 fields. Its `114` window
 has six register bytes left; the named `133` masks recover eight `19C` bytes
-without changing the `133` code. Continue with the `133` reset register
-lifetime and the animation creation schedules (`103`, `112`, `10D`). See
-`front162-normalized-delta.txt` and the [coupled codegen finding](KNOWLEDGE_BASE.md#114s-factory-result-and-snapshots-compete-for-three-registers-2026-12-15).
+without changing the `133` code. The [C2 trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi)
+isolates the actual `133` pointer at register choice 89: the private reset
+call gives it a one-unit EAX preference. The stack-call control gives ESI
+but changes the ABI. Continue with that live range and the related animation
+creation schedules (`103`, `112`, `10D`). See `front162-normalized-delta.txt`
+and `front162-c2-choice-delta.txt`.
 The 417 checkpoint leaves the cached `RunSecondaryScript` frontier unchanged
 in the scoped diagnostic relink (`run-secondary-script-417-relink.log`).
 These checkpoint artifacts are in `.analysis/gpt-6.2-sol-boss190/`.

@@ -590,28 +590,29 @@ In the current dispatcher, `ResetSecondaryHostVector` receives its
 position in EAX and leaves EAX unchanged, matching the native 27-byte
 callee. The caller then reuses EAX for the offset motion flags, where
 native keeps the position in ESI and frees EAX for the zero-vector loads
-and masks. A read-only VC9 trace finds the position feeding both the
-call's EAX copy and the later mask address. The allocator has EAX, ESI
-and EDI available and selects EAX. The trace reproduces the ordinary
-link; it rules out an unavailable ESI. Spelling the same reset as a
-vector member keeps the 27-byte callee and the EAX allocation in the
-caller.
+and masks. Comparing the same primary object against the register and stack
+versions of the reset callee identifies the actual pointer group: selection
+89, priority 90. In the ordinary link, a one-unit physical affinity favors
+EAX over the available ESI and EDI. In the stack-call control, EAX is not
+eligible, ESI wins, and the two mask temporaries switch from ECX to EAX.
+These are the only three changed register choices out of 494. The similarly
+named `_offset$72391` retains its separate three-unit EAX affinity in both
+links; it is not the group responsible for this case.
 
 Both copies read the zero vector at addends `0, 4, 8` in the same order.
 The full 201-byte windows pair those six fields, the reset call and the
 shared exit. The earlier apparent addend mismatch came from pairing loads
 by their destination register. The missing two-byte `MOV EAX,ESI` is
 balanced by two longer absolute loads into other registers, so the
-matching extent hides the register-lifetime gap. The trace on the later
-232-residual candidate again has ESI available, but prefers EAX
-at signed cost -3 over ESI at 0. The traced link reproduces all
-16,556 bytes of that candidate. In the later dispatcher context, `nothrow`,
-`__cdecl`, and `__fastcall` controls all retain the 27-byte callee and the EAX
-lifetime in the caller. Disabling global optimization for the callee makes
-the caller preserve ESI, but only by passing the pointer on the stack to a
-36-byte `RET 4` body. That is not the native call. See
-`c2-spell232color.trace`, `front174-reset-callee-contracts.log`, and
-`front210-reset-callee-opt.txt` in `.analysis/gpt-6.2-sol-boss190/`.
+matching extent hides the register-lifetime gap. The traced register-call
+link reproduces all 16,556 bytes of the ordinary 162-residual candidate.
+The `nothrow`, `__cdecl`, and `__fastcall` controls preserve the 27-byte
+callee and its EAX pointer. Taking its address, even as a template argument,
+keeps the direct call but drops the private register ABI: the caller pushes
+ESI and the callee uses `RET 4`. Passing an inline policy that calls the reset
+instead preserves the register ABI and the original mismatch. See
+`front162-c2-choice-delta.txt`, `front162-reset-address-taken-shape.txt`,
+and `front162-133-inline-policy.log` in `.analysis/gpt-6.2-sol-boss190/`.
 
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
