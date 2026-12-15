@@ -227,7 +227,29 @@ grows the dispatcher to 16,588 bytes. Keep the class as a diagnostic until
 its real type and exact-caller impact are resolved; the canonical tween
 producer has not changed. See `c2-actor-stack-class-return-gl-angle.trace`,
 `resume/actor-class-tween-replay{,-gl-angle}.log`, and
-`resume/actor-tween-class-gl-dispatch-digest.txt`.
+`resume/actor-tween-class-gl-dispatch-digest.txt`. Grouping the two phase
+seeds in a `SecondaryVector2` puts the pair result back at `ESP+0x30`, but
+only by inserting a separate eight-byte phase color above it. The frame
+remains `0x64`; the angle and scalar slots still differ. See
+`c2-actor-stack-class-phase-pair.trace`.
+
+### Direction-dependent animation replacement
+
+TH10's direction selection initializes the script offset before the velocity
+comparisons and switches on the previous direction. In TH11's aligned updater
+this restores the native zero initialization in EDI, the LEA for `-1`, and
+the case order. Passing the old ID as an `AnimationVmId` value read from the
+slot lets EDI keep the script offset across the two calls; passing the word
+through the converting constructor instead keeps the slot address in EDI
+and spills the script offset. The typed read also restores the one-instruction
+stack push. The byte flag test and naming the factory result each recover
+another instruction in this window.
+
+The best window controls match 47 of 62 native instructions after masking
+addresses and branch destinations. The release scheduling, factory setup,
+and frame are still different; the whole updater remains 4,214 bytes.
+Evidence: `resume/actor-direction-th10.log` and
+`resume/actor-direction-publication.log` under `.analysis/gpt-6.2-sol-boss190/`.
 
 ### Mesh staging (2026-12-13)
 

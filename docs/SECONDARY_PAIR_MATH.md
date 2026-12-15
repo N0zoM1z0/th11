@@ -48,6 +48,14 @@ result snapshot gives 673 bytes/364 differences, a local timer setter gives
 `.analysis/secondary-pair-tween-current-20261203jb-full-replay-20261201.json`;
 controls: `.analysis/secondary-pair-tween-storage-controls-20261203jc.log`.
 
+The actor's class-returning 3D tween does not transfer directly to this
+pair tween. In the same aligned graph, returning a non-POD two-float
+class gives 669 bytes and grows the caller from 4,214 to 4,278 bytes.
+Using the timer-reference form recovers the 673-byte pair extent but not
+its instructions; the caller still grows. Keep the explicit output buffer
+while working on the pair body. Evidence:
+`.analysis/gpt-6.2-sol-boss190/resume/actor-pair-class-values.log`.
+
 ## Independently reviewed small owners
 
 All twelve full spans have complete PE decoding, actual adjacent bytes,
