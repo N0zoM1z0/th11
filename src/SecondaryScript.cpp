@@ -156,7 +156,19 @@ __declspec(noinline) int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, i
             return *reinterpret_cast<int *>(self->stack.data + self->stack.frame + reference);
         if (reference == -1)
         {
-            PopInt(&self->stack, &index);
+            SecondaryStack *stack = &self->stack;
+            int top = stack->top;
+            if (top - 4 >= 0)
+            {
+                // The VM stores the value DWORD immediately above its type tag.
+                top -= 4;
+                stack->top = top;
+                index = *reinterpret_cast<int *>(stack->data + top);
+                top -= 4;
+                stack->top = top;
+                if (stack->data[top] == 'f')
+                    index = static_cast<int>(*reinterpret_cast<float *>(&index));
+            }
             return index;
         }
         return self->owner->ReadGlobalInt(reference);

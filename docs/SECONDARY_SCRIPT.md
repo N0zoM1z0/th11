@@ -18,7 +18,7 @@ diagnostics below retain their recorded independent context.
 | RunSecondaryScript | 45B860 | 7,093 | 7,085 B, 1,310 aligned / 1,768 of 1,834 register-normalized with the real math callees (2026-11-27); not exact |
 | EnterSecondaryScriptFrame | 45B610 | 584 | 572 /546 |
 | UpdateSecondaryScripts | 45D420 | 142 | 155 /142 |
-| ReadSecondaryIntArgument | 45D4B0 | 146 | 124 /125 |
+| ReadSecondaryIntArgument | 45D4B0 | 146 | 146 /2 (focused VC9 context; 2026-12-15) |
 | ReadSecondaryFloatArgument | 45D550 | 175 | 179 B /67 instructions; native66; nonexact |
 | ReadSecondaryIntReference | 45D600 | 100 | Exact; one field |
 | ReadSecondaryFloatReference | 45D670 | 145 | Exact; three fields |
@@ -37,6 +37,26 @@ diagnostics below retain their recorded independent context.
 | SecondaryStackTop | 45B5E0 | 7 | Exact; no fields |
 | SetTop | 45B5F0 | 7 | Exact; no fields |
 | SecondaryScriptTable | 45B600 | 7 | Exact; no fields |
+
+## 2026-12-15: integer argument typed-pop cursor
+
+`ReadSecondaryIntArgument` now spells out its `-1` reference pop at the
+argument boundary instead of routing through the generic `PopInt` wrapper.
+The source retains the native order: check the first DWORD, decrement and
+publish `stack.top`, read the value, decrement and publish the type-tag cursor,
+then convert only an `f`-tagged value to integer. If the first DWORD is absent,
+the original argument index is retained, matching the generic pop's failure
+contract.
+
+The dedicated `read-secondary-int-argument-backlog` link remains exactly
+146 bytes and reduces the residual from four bytes to two, at offsets `0x52`
+and `0x53`. The only remaining difference is the equivalent compiler choice
+`sub esi, 4` versus native `add esi, -4`; no bytes are patched. All 22 exact
+units whose primary translation unit is `SecondaryScript.cpp` passed cold
+replay across four contexts. The large actor-dispatcher incremental diagnostic
+was also relinked with the updated `SecondaryScript.cpp` support object: its
+16,556-byte extent and 2,540 residual offsets are unchanged. That reused-object
+link is diagnostic only, not a cold receipt or exact acceptance.
 
 ## 2026-11-27: interpreter source forms and context
 

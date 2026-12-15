@@ -1515,7 +1515,7 @@ function = "ReadSecondaryIntArgument"
 unit = "read-secondary-int-argument-backlog"
 candidate_size = 146
 target_sha256 = "30d4d55c2ea34903114b45f4b9f02e9f64beb8cee47b63fc967bcfc6d84a1acd"
-residual = ["51-52", "55", "5C"]
+residual = ["52-53"]
 
 [frontier.start-secondary-thread-backlog]
 function = "StartSecondaryThread"
