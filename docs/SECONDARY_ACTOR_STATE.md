@@ -409,11 +409,13 @@ still differ. See `resume/actor-damage-first-reference-role.log`,
 and `c2-actor-stack-flash-all-fields.trace`.
 
 The clean flash-only cold build reaches 4,181 bytes in the real dispatcher
-family without changing its replayed dispatcher body. The source-only
-updater backlog instead grows from 4,223 to 4,256 bytes and adds 240 newly
-differing offsets. Keep the maintained source until the two contexts can
-be reconciled. See `resume/flash425-cold-window.txt` and
-`resume/flash425-backlog-delta-audit.txt`.
+family, leaves the replayed dispatcher body unchanged, and passes all 27
+affected exact units. The source-only updater backlog instead grows from
+4,223 to 4,256 bytes and adds 240 newly differing offsets. None of the six
+proper subsets of the three flash edits preserves that residual set. Keep
+the maintained source until the two contexts can be reconciled. See
+`resume/flash425-affected-cold.log`, `resume/flash425-backlog-delta-audit.txt`,
+and `resume/actor-flash-backlog-subsets.log`.
 
 Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
 `actor-flash-zero-first-prefix.txt`, `actor-damage-fields-flash-zero-first.txt`,
