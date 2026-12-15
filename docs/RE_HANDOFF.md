@@ -204,11 +204,13 @@ strict differences, with four new offsets against the tracked frontier.
 It retains all 195 selectors and replays all 770 fields. Its `114` window
 has six register bytes left; the named `133` masks recover eight `19C` bytes
 without changing the `133` code. The [C2 trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi)
-isolates the actual `133` pointer at register choice 89: the private reset
-call gives it a one-unit EAX preference. The stack-call control gives ESI
-but changes the ABI. Continue with that live range and the related animation
-creation schedules (`103`, `112`, `10D`). See `front162-normalized-delta.txt`
-and `front162-c2-choice-delta.txt`.
+isolates the `133` pointer at register choice 89: the private reset call
+favors EAX by one cost unit. Nonvirtual reset members produce identical
+code; the stack-call control gives ESI but changes the ABI. Moving `112`'s
+file lookup before the script addition leaves two operand bytes in that
+case but changes `191` and `19C`, so the whole dispatcher is worse. Work
+on the reset live range and the coupled animation/packet schedules. See
+`front162-c2-choice-delta.txt` and `front162-reset-and-file-normalized.txt`.
 The 417 checkpoint leaves the cached `RunSecondaryScript` frontier unchanged
 in the scoped diagnostic relink (`run-secondary-script-417-relink.log`).
 These checkpoint artifacts are in `.analysis/gpt-6.2-sol-boss190/`.

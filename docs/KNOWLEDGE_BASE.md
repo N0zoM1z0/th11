@@ -614,6 +614,30 @@ instead preserves the register ABI and the original mismatch. See
 `front162-c2-choice-delta.txt`, `front162-reset-address-taken-shape.txt`,
 and `front162-133-inline-policy.log` in `.analysis/gpt-6.2-sol-boss190/`.
 
+Nonvirtual reset members on either `CameraVector` or the enclosing motion
+record also emit the same 27-byte EAX/RET callee. Even returning the motion
+reference leaves the dispatcher byte-identical after field normalization.
+The free-function spelling is not the cause of the EAX affinity. See
+`front162-reset-members.log` and `front162-reset-and-file-normalized.txt`.
+
+## `112`'s file lookup changes the later record and packet schedules
+
+Load the animation file after decoding the offset but before adding the
+base script. That reduces the 119-byte `112` window from 19 to two masked
+operand differences: the native ID load and store use ECX, not EAX. A
+straight named file lookup also changes `191` and `156` by −5 and +5 bytes,
+respectively, shifting every intervening entry despite the unchanged full
+extent.
+
+An indexed member view on the master keeps all 195 destinations fixed.
+It produces the same complete normalized body as a scalar factory result
+paired with a shared `191` position and named component assignments.
+Neither version improves the full owner: `191` and `19C` absorb the savings,
+leaving 186 masked differences versus 162. Keep the lookup ordering as a
+lead, but compare the relocated record and packet windows before merging
+it. See `front162-112-file-before-script-controlled.txt`,
+`front162-typed-animation-bank.log`, and `front162-reset-and-file-normalized.txt`.
+
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
 Moving `133`'s position merge and motion reset into a force-inlined helper
