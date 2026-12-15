@@ -284,6 +284,18 @@ Evidence under `.analysis/gpt-6.2-sol-boss190/`:
 `resume/actor-y-external-const-windows.log`. The main source still uses the
 literal; the external constant and alternate vector return are not promoted.
 
+The four pair-tween calls in this control occupy their native offsets.
+In the first 266 bytes, replay of all six call fields leaves only the
+processed-guard branch displacement at `+0x1C`. Beyond that, naming the
+local and offset motion receivers across the vector-tween/advance and
+compose branches improves the complete window comparison to 846 of 1,108
+instructions, with the frame and pair home retained. Inlining the vector
+difference as a separate expression reduces that to 827. The named-motion
+control still has 124 fields and all 67 calls; its dispatcher retains 195
+selectors and 200 strict differences. See
+`resume/actor-y-external-const-pair-prefix.txt` and
+`resume/actor-motion-tween-frame-windows.log`.
+
 ### Mesh staging (2026-12-13)
 
 Before `ResetStageMesh`, the native updater copies the world vector into
