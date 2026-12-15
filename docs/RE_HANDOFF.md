@@ -200,11 +200,12 @@ or `19C`. A private animation-file view in the dispatcher preserves the
 link and affected replay with the position updater are staged in
 `front184-position-cold-root`; this supersedes the queued 200 replay.
 See `front184-normalized-delta.txt` and `front184-local-initializer-strict.log`.
-The best warm candidate overall leaves 141 masked and 168 strict
-(`front143-170-owner-time-helper`). Two `114` offsets are still new
-against the tracked ratchet. Saving the file before the script removes
-one of them without changing any C2 register choices, so snapshot order
-alone does not fix the saved-script register. `133` remains the largest
+The best warm body (141 masked / 168 strict) now also builds with only
+dispatcher-local changes. Its only new strict offsets versus 184 are
+`+0xA0A` and `+0xA10` in `114` (`front141-local-strict-sets.txt`). Saving
+the file before the script repairs one of the two new offsets but creates
+other differences; the C2 register choices themselves stay fixed.
+`133` remains the largest
 gap: the reset call favors EAX by one cost unit, whereas native retains
 the offset in ESI. See `front141-normalized-delta.txt`,
 `front143-144-c2-reproduction.txt`, and the

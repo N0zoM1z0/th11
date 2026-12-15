@@ -737,6 +737,16 @@ free accessor flips eight X-add bytes in `118`; the private member
 preserves the 184 result and leaves the shared state header unchanged.
 See `front184-normalized-delta.txt` and `front184-local-initializer-strict.log`.
 
+The typed `114` slot can now reproduce the best 141 masked / 168 strict
+body without the shared-header change. On the private-view 184 baseline,
+combining the typed slot with the early Y pointer leaves six `128`
+differences. Revert that pointer and advance the decoded-output cursor in
+`156` together: either change alone shifts other entries, but the pair
+restores every selector and the whole normalized 141 body. Strict replay
+repairs 48 offsets against 184 and introduces only `+0xA0A` and `+0xA10`,
+both in `114`. See `front148-motion-decoder-recombine.log` and
+`front141-local-strict-sets.txt`.
+
 Read-only C2 traces reproduce both the 143-residual link and its `114`
 file-first variant. All 494 choices and physical costs are identical,
 including the `133` EAX preference. The reordered snapshots exchange the
