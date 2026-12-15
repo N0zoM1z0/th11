@@ -158,6 +158,37 @@ Using memcpy bit transport instead gives7,381/6,120 and frame1B0, still with a
 merged unary84 push and shared82/87 destination. Neither changes public source.
 No broad behavior harness or runtime comparison was run.
 
+## 2026-12-15: record reset and beam layout
+
+In the layout candidate, opcode `164` uses a distinct manager reload for the
+destination read. With that source form, `190` can clear the typed indexed
+record while continuing to use the byte-relative base for the default stores. VC9 now multiplies in EAX
+and forms the base with `LEA ESI,[EAX+EBX]`; the full 159-byte reset and the
+adjacent `164`, `19B`, and `191` windows agree after pairing their fields and
+branches. Typed clearing by itself copied the stride to ECX and expanded
+`191`. TH10's typed slot reset suggested the spelling, but TH11's own offsets,
+fields and default stores were checked against the original PE.
+
+The new allocation initially expanded `19D/1B0` by six bytes because VC9
+loaded local X separately in both projection arms. Reusing the beam position
+helper keeps one X load across the comparison, restores the 554-byte case, and
+retains `1C0`'s alignment and full 75-byte loop. Both beam cases still load X
+earlier than native. The decoder's entry is restored, but its saved instruction
+reload and inner load order still differ.
+
+In a cold source snapshot using the committed `SecondaryScript.cpp`, the full
+16,556-byte owner has 502 masked differences (previously 2,540). The selector
+and both nested tables agree; the only displaced table destination is `154`,
+one byte early after the blocking HUD test. The target and candidate each have
+465 REL32 and 305 DIR32 fields, with 754 positions and types paired. Strict
+comparison still rejects the incomplete manifest. The separate cold build with
+the experimental float reader instead passes its index on the stack and uses
+`RET 4`; that changes the dispatcher to 16,252 bytes. Keep the register-reader
+context when testing dispatcher codegen.
+
+Evidence in `.analysis/gpt-6.2-sol-boss190/`: `clean-cold-compare.log`,
+`clean-cold-fields.log`, `clean-cold-strict.log`, `series-c.log`, `series-d.log`.
+
 ## Motion source inside the large owner
 
 `src/SecondaryActorInstructionMotion.inc` implements all28 values118..133,
