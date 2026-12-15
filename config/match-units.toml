@@ -31085,21 +31085,25 @@ target_address = 0x0045B610
 size = 584
 linkages = []
 
-# No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
-[units.update-secondary-scripts-backlog]
-frontier = true
+# Reuse the interpreter frontier's real actor callers for the scheduler's native EDI ABI.
+[units.update-secondary-scripts]
 artifact_kind = "linked-pe"
 source = "src/SecondaryScript.cpp"
-inputs = ["src/SecondaryScript.hpp"]
-support_sources = ["probes/secondary-script-context.cpp"]
-output_dir = "build/match-linked/SecondaryScript"
+inputs = ["src/SecondaryHud.hpp", "src/ChainRegistration.hpp"]
+support_sources = ["src/SecondaryAngleMath.cpp", "src/SecondaryUnaryCosine.cpp", "src/SecondaryUnarySine.cpp", "probes/secondary-script-push-context.cpp", "src/SecondaryGameplay.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryActorManagerAdapter.cpp", "src/SecondaryEclDebug.cpp", "src/ScreenEffectInitialization.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/StageTween.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryGameplaySupport.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp", "src/SecondaryHostOperandData.cpp"]
+output_dir = "build/match-linked/RunSecondaryScriptFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryScriptProbe@32"
+entry = "SecondaryHudOwnersProbe@12"
 functions = ["UpdateSecondaryScripts"]
 symbol = "?UpdateSecondaryScripts@@YGHPAUSecondaryManager@@M@Z"
 target_address = 0x0045D420
 size = 142
-linkages = []
+normal_support_sources = ["src/SecondaryGameplayCallbacks.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHostOperandData.cpp"]
+linkages = [
+  { offset = 0x24, type = "REL32", symbol = "?RunSecondaryScript@@YGHPAUSecondaryVm@@M@Z", target = 0x0045B860 },
+  { offset = 0x3D, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+  { offset = 0x68, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
 [units.read-secondary-int-argument-backlog]

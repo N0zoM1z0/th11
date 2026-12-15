@@ -54,7 +54,7 @@ in `0x128` (`+0xD00..0xD05`). See `resume/recombine-beam-strict.log` and
 | Related owner | Where to resume |
 | --- | --- |
 | `UpdateSecondaryActorState` (`0x411750`) | 4,151-byte cold candidate for 4,230 native. In the aligned diagnostic, the adapter split preserves ESI timer and EBX/EDI pair inputs; the frame is still `0x6C` instead of `0x5C`. Resolve the shared `ESP+0x30` result home next. [Actor state notes](SECONDARY_ACTOR_STATE.md). |
-| `UpdateSecondaryScripts` (`0x45D420`) | All 142 bytes and three calls pass the cold primary-TU Oracle in the clean candidate. The scheduler-only source edit and ledger are pending affected replay; keep the separate reader experiment out. [Script notes](SECONDARY_SCRIPT.md#script-scheduler-preserve-the-first-thread-flag-and-unlink-order). |
+| `UpdateSecondaryScripts` (`0x45D420`) | Exact, 142 bytes / three fields. All affected exact consumers pass. Keep the separate reader experiment out of these builds. [Script notes](SECONDARY_SCRIPT.md#script-scheduler-preserve-the-first-thread-flag-and-unlink-order). |
 | `InitializeSecondarySpellStage` (`0x40C650`) | 1,800 / 1,808 bytes with 101 fields in the recorded context. Late factory result homes and separate case-1/shared overlay tails remain open. [Spell stage notes](SECONDARY_SPELL_STAGE.md). |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate with 135 paired field roles; some field offsets and destinations still move. First remote-X master load uses EAX instead of EDX. [Global reads](SECONDARY_GLOBALS.md). |
 

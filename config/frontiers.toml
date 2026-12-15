@@ -1495,13 +1495,6 @@ candidate_size = 569
 target_sha256 = "af47bfeea34dfacbb75f8f51d4defe6473c1297faafebea9ed9f7fca3f440501"
 residual = ["2", "4-9", "B", "D-33", "35-37", "39", "3B", "3E-3F", "44-46", "49-4B", "4D-6E", "71-76", "78-79", "7B-A0", "A2-B0", "B5-EC", "F8-10F", "114-14A", "14C-156", "158-168", "16A-18C", "18E-196", "19A-1BD", "1BF-1D8", "1DA-1F3", "1F5-1FF", "204-216", "21B-229", "22B-247"]
 
-[frontier.update-secondary-scripts-backlog]
-function = "UpdateSecondaryScripts"
-unit = "update-secondary-scripts-backlog"
-candidate_size = 155
-target_sha256 = "38a8c7a0a93177b27f47b25d09cc7c95931bff61f1936467081c6dc0f8725300"
-residual = ["0-29", "2E-47", "4C-72", "77-88", "8A-9A"]
-
 [frontier.read-secondary-int-argument-backlog]
 function = "ReadSecondaryIntArgument"
 unit = "read-secondary-int-argument-backlog"

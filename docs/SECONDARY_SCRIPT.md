@@ -17,7 +17,7 @@ diagnostics below retain their recorded independent context.
 | --- | --- | ---: | --- |
 | RunSecondaryScript | 45B860 | 7,093 | 7,085 B, 1,310 aligned / 1,768 of 1,834 register-normalized with the real math callees (2026-11-27); not exact |
 | EnterSecondaryScriptFrame | 45B610 | 584 | 572 /546 |
-| UpdateSecondaryScripts | 45D420 | 142 | 155 /142 |
+| UpdateSecondaryScripts | 45D420 | 142 | Exact; three call fields |
 | ReadSecondaryIntArgument | 45D4B0 | 146 | 146 /2 (focused VC9 context; 2026-12-15) |
 | ReadSecondaryFloatArgument | 45D550 | 175 | 179 B /67 instructions; native66; nonexact |
 | ReadSecondaryIntReference | 45D600 | 100 | Exact; one field |
@@ -85,9 +85,12 @@ cold `RunSecondaryScriptFrontier` primary-TU context. The narrower independent
 script probe realigns the stack and grows the scheduler to 158 bytes. In the
 wide dispatcher relink, the exact scheduler preserves the old updater body
 and its unaligned frame, so the scheduler's register and store differences
-were not responsible for that frame. The source checkpoint awaits the exact
-consumer replay and excludes the unrelated float-reader experiment.
-Evidence: `actor-scheduler-cold-exact.json` and `actor-script-scheduler-primary.log`
+were not responsible for that frame. All 72 affected exact units passed in
+37 contexts, separate from the scheduler's own cold proof. The cold dispatcher
+retains all 195 selectors and the same 200 strict residual bytes after replaying
+all 770 fields. The unrelated float-reader experiment was not part of these
+builds. Evidence: `actor-scheduler-cold-exact.json`,
+`actor-scheduler-cold-affected.log`, and `actor-scheduler-cold-dispatch-offsets.txt`
 in `.analysis/gpt-6.2-sol-boss190/resume/`.
 
 ## 2026-11-27: interpreter source forms and context

@@ -338,7 +338,7 @@ void __stdcall StopSecondaryThreads(SecondaryManager *self)
 }
 int __stdcall UpdateSecondaryScripts(SecondaryManager *self, float delta)
 {
-    bool first = true;
+    int first = 1;
     for (SecondaryThread *node = &self->threads; node;)
     {
         SecondaryThread *next = node->next;
@@ -347,14 +347,15 @@ int __stdcall UpdateSecondaryScripts(SecondaryManager *self, float delta)
         if (first)
         {
             if (result) return -1;
-            first = false;
+            first = 0;
         }
         else if (result)
         {
             delete self->current;
             if (node->next) node->next->previous = node->previous;
             if (node->previous) node->previous->next = node->next;
-            node->next = node->previous = 0;
+            node->next = 0;
+            node->previous = 0;
             delete node;
         }
         node = next;
