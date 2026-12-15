@@ -669,6 +669,19 @@ replay. The eight `19C` bytes are the only normalized changes; field positions
 and selector destinations are unchanged. See `front143-normalized-delta.txt`
 and `front143-draft-strict.log`.
 
+An inline time-subtraction helper taking the manager in `170` lets VC9
+reuse EBX for the manager load and the following current-VM load. Those
+are the only two changed normalized bytes: the 123-byte arm now agrees,
+and the full diagnostic is 141 masked / 168 strict (`front141-normalized-delta.txt`).
+
+Read-only C2 traces reproduce both the 143-residual link and its `114`
+file-first variant. All 494 choices and physical costs are identical,
+including the `133` EAX preference. The reordered snapshots exchange the
+values assigned the ECX and EDX choices without changing the allocator's
+choice sequence. That restores the saved-file store but not the saved-script
+store. See `front143-144-c2-reproduction.txt` and
+`front143-144-c2-choice-differences.txt`.
+
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
 Moving `133`'s position merge and motion reset into a force-inlined helper

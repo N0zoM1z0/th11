@@ -192,14 +192,15 @@ The 25 affected exact units passed in 21 cold contexts. See
 `spell-210-cold-affected.log`. Keep the committed VM reader in comparisons:
 the dirty `SecondaryScript.cpp` experiment stacks the index and uses `RET 4`.
 
-The best warm candidate (`front151-133-mask-flag-reference-pair`) leaves
-143 masked and 170 strict differences, including two new `114` offsets
-against the tracked 210 ratchet. Saving the file before the script in
-`front143-114-file-first-snapshot` removes one of those offsets but adds
-one difference elsewhere. `133` is still the largest gap: the private
-reset call favors EAX by one cost unit, whereas native keeps the offset
-in ESI. Work on that lifetime and the outstanding `114` scratch register.
-See `front143-vs-tracked210.txt`, `front143-draft-strict.log`, and the
+The best warm candidate (`front143-170-owner-time-helper`) leaves 141
+masked and 168 strict differences. Its inline manager-time helper restores
+the two final register bytes in `170`. Two `114` offsets are still new
+against the tracked ratchet. Saving the file before the script removes
+one of them without changing any C2 register choices, so snapshot order
+alone does not fix the saved-script register. `133` remains the largest
+gap: the reset call favors EAX by one cost unit, whereas native retains
+the offset in ESI. See `front141-normalized-delta.txt`,
+`front143-144-c2-reproduction.txt`, and the
 [C2 trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi).
 The motion updater `UpdateSecondaryActorPosition` (`0x411610`) matches all
 309 bytes and two fields in the cold primary-TU link with the 210 source
