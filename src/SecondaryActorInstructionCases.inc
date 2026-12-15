@@ -274,13 +274,15 @@ case 0x114:
 {
     ReleaseSecondaryAnimation(AnimationVmId(self->animationIds[0]));
     self->animationIds[0] = 0;
-    unsigned int id = CreateSecondaryEmitterAnimationVmId(
-        File(Selection(self).file), self->scriptBase, 7).value;
+    AnimationVmId id;
+    id = CreateSecondaryEmitterAnimationVmId(File(Selection(self).file), self->scriptBase, 7);
+    const int savedScript = self->scriptBase;
+    const int savedFile = Selection(self).file;
     self->flags &= ~0x10000u;
-    self->animationIds[0] = id;
+    self->animationIds[0] = id.value;
     self->direction = 0;
-    Selection(self).savedScript = self->scriptBase;
-    Selection(self).savedFile = Selection(self).file;
+    Selection(self).savedScript = savedScript;
+    Selection(self).savedFile = savedFile;
     break;
 }
 case 0x10d:
@@ -317,22 +319,7 @@ case 0x113:
 }
 case 0x133:
 {
-    SecondaryMotionView &offset = self->offset;
-    const float offsetX = offset.position.x;
-    self->local.position.x = offsetX + self->local.position.x;
-    self->local.position.y = offset.position.y + self->local.position.y;
-    self->local.position.z = offset.position.z + self->local.position.z;
-    ResetSecondaryHostVector(&offset.position);
-    self->offset.speed = 0.0f;
-    self->local.speed = 0.0f;
-    memcpy(&self->offset.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
-    memcpy(&self->local.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
-    SecondaryMotionModeBits &offsetMode = offset.modes;
-    SecondaryMotionModeBits &localMode = self->local.modes;
-    offsetMode.polar = 0;
-    localMode.polar = 0;
-    offsetMode.elliptical = 0;
-    localMode.elliptical = 0;
+    MergeOffsetMotion(self);
     self->localTween.duration = 0;
     self->offsetTween.duration = 0;
     self->pairTweens[0].duration = 0;
@@ -352,12 +339,7 @@ case 0x11a:
     if (Present(x)) motion->position.x = x;
     if (Present(y)) motion->position.y = y;
     motion->flags &= ~1u;
-    CameraVector position = {
-        self->offset.position.x + self->local.position.x,
-        self->offset.position.y + self->local.position.y,
-        self->offset.position.z + self->local.position.z
-    };
-    self->world.position = position;
+    self->world.position = AddPacketPosition(self->offset.position, self->local.position);
     UpdateSecondaryActorPosition(self);
     break;
 }
@@ -443,13 +425,18 @@ case 0x11f:
     SecondaryVector2 target;
     if (tween->mode != 7)
     {
-        if (Present(angle))
         {
-            if (self->flags & 0x8000) angle = MirroredAngle(angle);
+            float selectedAngle;
+            selectedAngle = Present(angle)
+                ? ((self->flags & 0x8000) ? MirroredAngle(angle) : angle)
+                : motion->angle;
+            target.x = selectedAngle;
         }
-        else angle = motion->angle;
-        target.x = angle;
-        target.y = Present(speed) ? speed : motion->speed;
+        {
+            float selectedSpeed;
+            selectedSpeed = Present(speed) ? speed : motion->speed;
+            target.y = selectedSpeed;
+        }
     }
     else
     {
@@ -1109,11 +1096,12 @@ case 0x167:
 {
     // Capacity hypothesis: native storage starts 132 bytes below its GS cookie.
     // Original array type/capacity is unproved; no bounds or terminator are added.
+    int i = 0;
     unsigned char decodedName[128];
     const unsigned char *encoded = reinterpret_cast<const unsigned char *>(instruction) + 0x20;
     unsigned char key = 0x77, step = 7;
     int length = reinterpret_cast<const SecondaryValue *>(instruction)[7].integer;
-    for (int i = 0; i < length; ++i)
+    for (; i < length; ++i)
     {
         decodedName[i] = encoded[i] ^ key;
         key = static_cast<unsigned char>(key + step);

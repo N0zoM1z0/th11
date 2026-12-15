@@ -182,50 +182,31 @@ large contexts, so removing it needs those exact units replayed.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
-The tracked `src/SecondaryActorInstructions.cpp` covers all 154 handled
-opcodes and the complete 16,556-byte extent. Placing the script last in the
-slot setter's source signature restores the `154` destination without
-changing the physical ABI. All 195 selectors now agree. The cold frontier
-has 417 masked differences; the strict Oracle replays all 770 fields and
-leaves 462 differing bytes. The 25 affected dispatcher consumers and three
-narrow slot units pass cold replay (`slot-name-last-cold-affected.log` and
-`slot-name-last-cold-slot-contexts.log`). See `slot-name-last-cold-oracle.json`
-and the [slot allocation finding](KNOWLEDGE_BASE.md#the-154-table-drift-starts-before-the-blocking-tests-2026-12-15).
-Keep the committed VM reader in comparisons: the dirty `SecondaryScript.cpp`
-experiment changes its index ABI to a stacked input and `RET 4`.
+The tracked dispatcher now has 210 masked and 243 strict differences in
+its complete 16,556-byte body. All 195 selector destinations agree, and
+all 770 fields replay. The `11D` angle/speed lifetimes recover the shared
+stack homes, and typed packet assignment restores the `199` indexed stores.
+No matching offset regressed against the previous 417-residual checkpoint.
+The 25 affected exact units passed in 21 cold contexts. See
+`spell-210-promotion-ratchet.log`, `spell-210-cold-confirm.json`, and
+`spell-210-cold-affected.log`. Keep the committed VM reader in comparisons:
+the dirty `SecondaryScript.cpp` experiment stacks the index and uses `RET 4`.
 
-The private 210-residual checkpoint passes the cold ratchet and the cold
-Oracle replays all 770 fields, leaving 243 differences. The `11D` angle and
-speed restore the shared stack homes; the `191` position lifetime restores
-five lost bytes. Typed packet assignment restores the indexed `199` stores.
-Scoped consumer replay is in `spell-210-cold-affected.log`. Adding just
-the named `133` masks and the `156` counter reference to that cold source
-produces an incremental 202-masked/235-strict candidate, with no new offsets
-and the same manifest. See `front210-mask-counter-normalized-delta.txt`.
-The newer `front170-133-shared-named-masks` diagnostic leaves 162 masked and 192
-strict differences, with four new offsets against the tracked frontier.
-It retains all 195 selectors and replays all 770 fields. Its `114` window
-has six register bytes left; the named `133` masks recover eight `19C` bytes
-without changing the `133` code. The [C2 trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi)
-isolates the `133` pointer at register choice 89: the private reset call
-favors EAX by one cost unit. Nonvirtual reset members produce identical
-code; the stack-call control gives ESI but changes the ABI. Moving `112`'s
-file lookup before the script addition leaves two operand bytes in that
-case. The subsequent `front160-191-world-components` link retains the
-lookup and recovers `191` and `118`. Advancing the decoded-output pointer
-in `156` restores one SIB byte, and an inline flag-word pair in `133`
-restores eight bytes in `19C`. The best diagnostic leaves 143 masked and
-170 strict differences, with only two new `114` offsets against the
-tracked ratchet. Work on those registers and the `133` live range. See
-`front143-normalized-delta.txt` and `front162-c2-choice-delta.txt`.
+The best warm candidate (`front151-133-mask-flag-reference-pair`) leaves
+143 masked and 170 strict differences, including two new `114` offsets
+against the tracked 210 ratchet. Saving the file before the script in
+`front143-114-file-first-snapshot` removes one of those offsets but adds
+one difference elsewhere. `133` is still the largest gap: the private
+reset call favors EAX by one cost unit, whereas native keeps the offset
+in ESI. Work on that lifetime and the outstanding `114` scratch register.
+See `front143-vs-tracked210.txt`, `front143-draft-strict.log`, and the
+[C2 trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi).
 The motion updater `UpdateSecondaryActorPosition` (`0x411610`) matches all
 309 bytes and two fields in the cold primary-TU link with the 210 source
 (`position-cold-exact.json`). Its four primary sibling owners also pass.
-The source and tracking are staged only in `position-cold-root`; its
-shared-consumer replay is queued after the earlier 210 replay. Check
-`position-cold-shared-consumers.log` and its exit before promotion. The
-417 checkpoint leaves the cached `RunSecondaryScript` frontier unchanged
-(`run-secondary-script-417-relink.log`).
+The source and tracking remain in `position-cold-root` while the related
+consumer replay runs. Check `position-cold-shared-consumers.log` and its
+exit marker before promotion.
 These artifacts are in `.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:

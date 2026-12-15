@@ -118,13 +118,13 @@ __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorState
     if (offset.z > 0.89999997615814209)
     {
         const CameraVector position = AddPacketPosition(local, offset);
-        memcpy(&output, &position, sizeof(position));
+        output = position;
         output.z = 0.0f;
     }
     else
     {
         const CameraVector position = AddPacketPosition(local, world);
-        memcpy(&output, &position, sizeof(position));
+        output = position;
     }
 }
 
@@ -139,18 +139,38 @@ __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateVi
     {
         const CameraVector position = { static_cast<float>(localX + offset.x),
             local.y + offset.y, local.z + offset.z };
-        memcpy(&output, &position, sizeof(position));
+        output = position;
         output.z = 0.0f;
     }
     else
     {
         const CameraVector position = { static_cast<float>(localX + world.x),
             local.y + world.y, local.z + world.z };
-        memcpy(&output, &position, sizeof(position));
+        output = position;
     }
 }
 
 // The emitter and its caller use the same bullet-manager singleton.
+__forceinline void MergeOffsetMotion(SecondaryActorStateView *self)
+{
+    const float offsetX = self->offset.position.x;
+    SecondaryMotionView &offset = self->offset;
+    self->local.position.x = offsetX + self->local.position.x;
+    self->local.position.y = offset.position.y + self->local.position.y;
+    self->local.position.z = offset.position.z + self->local.position.z;
+    ResetSecondaryHostVector(&offset.position);
+    self->offset.speed = 0.0f;
+    self->local.speed = 0.0f;
+    memcpy(&self->offset.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
+    memcpy(&self->local.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
+    SecondaryMotionModeBits &offsetMode = offset.modes;
+    SecondaryMotionModeBits &localMode = self->local.modes;
+    offsetMode.polar = 0;
+    localMode.polar = 0;
+    offsetMode.elliptical = 0;
+    localMode.elliptical = 0;
+}
+
 __forceinline float &BulletSpawnCutoff()
 {
     return *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(g_BulletManager) + 0x60);
