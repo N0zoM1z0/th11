@@ -199,11 +199,15 @@ Oracle replays all 770 fields, leaving 243 differences. The `11D` angle and
 speed restore the shared stack homes; the `191` position lifetime restores
 five lost bytes. Typed packet assignment restores the indexed `199` stores.
 Scoped consumer replay is in `spell-210-cold-affected.log`. The newer
-`front210-114-decode-late-counter` diagnostic leaves 174 masked differences
-and 204 after field replay; its `114` window has six register bytes left.
-Continue with the `133` reset register lifetime and the related animation
-creation schedules (`103`, `112`, `10D`). See `front174-strict-partition.txt`
-and [the coupled codegen finding](KNOWLEDGE_BASE.md#11ds-selected-speed-restores-the-tween-stack-homes-2026-12-15).
+`front170-133-shared-named-masks` diagnostic leaves 162 masked and 192
+strict differences, with four new offsets against the tracked frontier.
+It retains all 195 selectors and replays all 770 fields. Its `114` window
+has six register bytes left; the named `133` masks recover eight `19C` bytes
+without changing the `133` code. Continue with the `133` reset register
+lifetime and the animation creation schedules (`103`, `112`, `10D`). See
+`front162-normalized-delta.txt` and the [coupled codegen finding](KNOWLEDGE_BASE.md#114s-factory-result-and-snapshots-compete-for-three-registers-2026-12-15).
+The 417 checkpoint leaves the cached `RunSecondaryScript` frontier unchanged
+in the scoped diagnostic relink (`run-secondary-script-417-relink.log`).
 These checkpoint artifacts are in `.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:

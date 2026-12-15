@@ -605,9 +605,13 @@ balanced by two longer absolute loads into other registers, so the
 matching extent hides the register-lifetime gap. The trace on the later
 232-residual candidate again has ESI available, but prefers EAX
 at signed cost -3 over ESI at 0. The traced link reproduces all
-16,556 bytes of that candidate. See `c2-spell232color.trace` in
-`.analysis/gpt-6.2-sol-boss190/` and the earlier `motion18-member.log` in
-`.analysis/gpt-6.2-sol-dispatch/`.
+16,556 bytes of that candidate. In the later dispatcher context, `nothrow`,
+`__cdecl`, and `__fastcall` controls all retain the 27-byte callee and the EAX
+lifetime in the caller. Disabling global optimization for the callee makes
+the caller preserve ESI, but only by passing the pointer on the stack to a
+36-byte `RET 4` body. That is not the native call. See
+`c2-spell232color.trace`, `front174-reset-callee-contracts.log`, and
+`front210-reset-callee-opt.txt` in `.analysis/gpt-6.2-sol-boss190/`.
 
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
@@ -669,6 +673,15 @@ against the 210-residual control are in `114` and `128`; the latter's Y
 addition regresses by six bytes. See `c2-front212animation.trace`,
 `front174-case-shapes.txt`, and `front174-strict-partition.txt` in
 `.analysis/gpt-6.2-sol-boss190/`.
+
+Binding `114`'s flag word through a reference restores all six `128` bytes
+but reverses one `191` sum, adding two bytes there. Naming the two bit masks
+in `133` then removes eight differences in `19C` and changes no normalized
+bytes in `133` itself. The resulting incremental owner has 162 masked and
+192 strict differences with all 195 selectors and 770 fields replayed.
+Four offsets are new against the tracked frontier: two in `114` and two in
+`191`. See `front170-residual-map.txt` and `front162-normalized-delta.txt`
+in the same evidence directory.
 
 ## Taking the VM reader's index address changes the dispatcher ABI
 
