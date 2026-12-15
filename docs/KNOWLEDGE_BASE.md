@@ -715,16 +715,17 @@ the tracked ratchet. This is a route to keeping the `112` improvement
 without first solving the `114` scratch registers. See
 `front190-normalized-delta.txt` and `front190-draft-strict.log`.
 
-The `128` Y-load reversal is already present when VC9 enters `Color`.
-The 200 candidate's adjacent `_fmov` tuples read the position field then
-the reader's stack home; the 190 candidate reads them in the opposite
-order. `X87MapGFxToSTx` preserves each order, and by entry to `Schedule`
-the second load has already been folded into `FADD`. The 494 allocator
-choices differ only in two EAX/ECX decisions, not in any floating choice.
-The instrumented links reproduce both complete normalized owners. Trace
-before register allocation to find the cause; changing late x87 scheduling
-or reversing C++ add operands does not address this case. See
-`front200-190-color-x87-stage-proof.txt` and `front200-190-c2-delta.txt`.
+The `128` Y-load reversal is already present when VC9 enters `Lower`.
+The 200 candidate's adjacent `OPCONVERT` tuples read the position field
+then the reader's stack home; the 190 candidate reads them in the opposite
+order. `Lower` converts those same tuples to `_fmov` without reordering
+them. Pre-allocation `Peeps`, `Color`, and `X87MapGFxToSTx` preserve their
+order, and the second load has been folded into `FADD` by `Schedule` entry.
+The 494 allocator choices differ only in two EAX/ECX decisions, not in any
+floating choice. The instrumented links reproduce both complete normalized
+owners. Look before machine lowering for the cause rather than changing
+late x87 scheduling. See `front200-190-lower-stage-proof.txt`,
+`front200-190-color-x87-stage-proof.txt`, and `front200-190-c2-delta.txt`.
 
 Read-only C2 traces reproduce both the 143-residual link and its `114`
 file-first variant. All 494 choices and physical costs are identical,
