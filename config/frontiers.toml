@@ -124,13 +124,6 @@ candidate_size = 159
 target_sha256 = "c153306222881c293cef97bf5dff91c5902323e64ad423591a90aab96d626680"
 residual = ["8", "26", "2E", "30", "36", "39", "3F", "42", "45", "4A", "65", "6F", "81", "83-84"]
 
-[frontier.read-secondary-float-argument]
-function = "ReadSecondaryFloatArgument"
-unit = "read-secondary-float-argument"
-candidate_size = 179
-target_sha256 = "531a2a868d5c2054f0fae8c3cb6722b535dd640d438f65d33cc382d7f3e7de66"
-residual = ["13-30", "35-44", "49-72", "74-77", "79-7E", "80-81", "85", "88-9A", "A0-B2"]
-
 [frontier.update-pause-session]
 function = "PauseContinueMenuView::Update"
 unit = "update-pause-session"

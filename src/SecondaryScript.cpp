@@ -177,9 +177,6 @@ __declspec(noinline) int __stdcall ReadSecondaryIntArgument(SecondaryVm *self, i
 }
 __declspec(noinline) float __stdcall ReadSecondaryFloatArgument(SecondaryVm *self, int index)
 {
-    // A failed typed pop retains the incoming index bit pattern.
-    SecondaryValue result;
-    result.integer = index;
     if (self->instruction->references & ReferenceMask(index))
     {
         // Compare the actual operand in place before converting its value.
@@ -188,8 +185,10 @@ __declspec(noinline) float __stdcall ReadSecondaryFloatArgument(SecondaryVm *sel
             return *reinterpret_cast<float *>(self->stack.data + self->stack.frame + static_cast<int>(reference));
         if (reference == -1.0f)
         {
-            PopFloat(&self->stack, &result.real);
-            return result.real;
+            // A stack operand consumes a value already pushed by the script.
+            float result;
+            PopFloat(&self->stack, &result);
+            return result;
         }
         return self->owner->ReadGlobalFloat(static_cast<int>(reference));
     }

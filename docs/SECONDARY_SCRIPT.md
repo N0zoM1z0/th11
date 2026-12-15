@@ -19,7 +19,7 @@ diagnostics below retain their recorded independent context.
 | EnterSecondaryScriptFrame | 45B610 | 584 | 572 /546 |
 | UpdateSecondaryScripts | 45D420 | 142 | Exact; three call fields |
 | ReadSecondaryIntArgument | 45D4B0 | 146 | 146 /2 (focused VC9 context; 2026-12-15) |
-| ReadSecondaryFloatArgument | 45D550 | 175 | 179 B /67 instructions; native66; nonexact |
+| ReadSecondaryFloatArgument | 45D550 | 175 | Exact; two call fields and one constant field |
 | ReadSecondaryIntReference | 45D600 | 100 | Exact; one field |
 | ReadSecondaryFloatReference | 45D670 | 145 | Exact; three fields |
 | SecondaryIntDestination | 45D710 | 48 | Exact; no fields |
@@ -88,12 +88,12 @@ preserves EAX VM / ECX index / ST0 return and cold-matches **all 175 bytes**
 with both `__ftol2_sse` calls and the `-1.0f` constant replayed. Explicit
 fallbacks retain extra stores or branches. Using the index's own address
 instead makes VC9 pass the index on the stack, moving dispatcher call sites.
-The clean `$HOME/th11-reader175` cold wide link also retains the identical
-replayed dispatcher body: 195 selectors, 770 fields, and 200 differences.
-Evidence under `.analysis/gpt-6.2-sol-boss190/resume/` is
-`reader175-narrow-oracle.json`, `reader175-dispatch-digest.txt`,
-`reader175-source.patch`, and `dispatch-float-reader-fallback.log`. The
-maintained source and exact ledger are unchanged while affected owners replay.
+The clean build in `$HOME/th11-reader175` passed all 73 affected exact owners
+in 38 contexts. Its cold wide link retains the identical dispatcher body
+after replay: 195 selectors, 770 fields, and 200 differences. Evidence under
+`.analysis/gpt-6.2-sol-boss190/resume/` is `reader175-promote-oracle.json`,
+`reader175-affected-cold.log`, `reader175-dispatch-digest.txt`, and
+`dispatch-float-reader-fallback.log`.
 
 ## Script scheduler: preserve the first-thread flag and unlink order
 

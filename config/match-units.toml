@@ -25959,7 +25959,6 @@ size = 61
 linkages = []
 
 [units.read-secondary-float-argument]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryScript.cpp"
 inputs = ["src/SecondaryScript.hpp"]
