@@ -296,6 +296,38 @@ selectors and 200 strict differences. See
 `resume/actor-y-external-const-pair-prefix.txt` and
 `resume/actor-motion-tween-frame-windows.log`.
 
+### Real damage and transition callees recover the death branch
+
+Replace the unresolved damage, collision, transition, animation script,
+thread reset, counter and effect-finish calls with their maintained bodies
+in the aligned diagnostic. The frame stays `0x5C`, and the all-owner score
+rises from 848 to 865 of 1,108 address-masked instructions within call
+windows. The real counter, script change, auxiliary-thread release and
+main-thread reset each retain zero differences after their fields replay.
+The transition selector still has one field at a different offset.
+
+Use a bitwise `&` between the two pure Boolean death tests (depleted counter
+and the inhibit flag clear). VC9 emits the native `SETLE`, `SHR`, `NOT`,
+`AND` and branch, instead of the two branches from `&&`. Combined with
+named frame deltas and the first spell-pointer snapshot, the warm updater
+matches the entire 70-byte death-and-return window, with both calls replayed.
+The complete updater is still non-exact: 4,171 bytes and 884 of 1,108
+matched instructions in the call-window diagnostic. The dispatcher still
+has 200 strict differences after replaying its 770 fields.
+
+The real effect-finish body is 156 bytes with six register-byte differences
+after all eight fields replay. Three of the differences follow the drop
+allocator's private ABI: the native caller sends position in EAX and kind
+in ECX; the warm link chooses the reverse. Adding the maintained item,
+laser, and clearing callers does not change that assignment. A normal-COFF
+split for the reference-status predicate is also worse for the updater;
+keep its existing linked body.
+
+Evidence: `resume/actor-real-damage-graph.log`,
+`resume/actor-real-damage-producer-replay.txt`, `resume/actor-death-window-replay.txt`,
+and `resume/actor-damage-source-dispatch-strict.log` under
+`.analysis/gpt-6.2-sol-boss190/`.
+
 ### Mesh staging (2026-12-13)
 
 Before `ResetStageMesh`, the native updater copies the world vector into
