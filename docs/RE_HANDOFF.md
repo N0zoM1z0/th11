@@ -192,14 +192,13 @@ The 25 affected exact units passed in 21 cold contexts. See
 `spell-210-cold-affected.log`. Keep the committed VM reader in comparisons:
 the dirty `SecondaryScript.cpp` experiment stacks the index and uses `RET 4`.
 
-The isolated `front200-cold-root` reproduces 200 masked / 233 strict
-(`front200-cold-oracle.json`). A stronger warm candidate, 184 masked /
-214 strict, recovers the `112` file lookup without undoing `128`, `191`,
-or `19C`. A private animation-file view in the dispatcher preserves the
-184 result without changing `SecondaryActorState.hpp`. Its cold primary
-link and affected replay with the position updater are staged in
-`front184-position-cold-root`; this supersedes the queued 200 replay.
-See `front184-normalized-delta.txt` and `front184-local-initializer-strict.log`.
+The cold 200 masked / 233 strict proof is in `front200-cold-oracle.json`.
+The local 184/214 candidate recovers the `112` lookup without undoing
+`128`, `191`, or `19C`; its primary cold link is in flight. Separating
+`19D`'s beam-position result then reaches **174 masked / 200 strict**
+with no new differing offsets. The combined `front174-position-cold-root`
+snapshot is queued to replace the 184 affected replay, not to rerun it.
+See `front174-beam-strict-sets.txt` and `position-front174-primary-diagnostic.log`.
 The best warm body (141 masked / 168 strict) now also builds with only
 dispatcher-local changes. Its only new strict offsets versus 184 are
 `+0xA0A` and `+0xA10` in `114` (`front141-local-strict-sets.txt`). Saving

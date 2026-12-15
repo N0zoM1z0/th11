@@ -764,6 +764,23 @@ bytes unchanged, including argument setup and the saved-ID stores. The
 receiver spelling alone does not explain these schedules. See
 `front141-emitter-receiver-delta.txt`.
 
+## Separate the two beam-position lifetimes
+
+In `19D`, fill a branch-owned vector through component assignments and copy
+it to the flagged packet. Read local X inside each arm instead of binding
+it before the threshold test. VC9 shares the X load between the arms and
+places it after `FNSTSW`, as in the target. The 554-byte arm now differs
+only in the two operand bytes of the relative Z sum. The threshold field
+moves from `+0x305B` to the native `+0x3055`; its target is unchanged.
+
+Keep `1AD` on its existing helper. Giving it the same branch-owned result
+adds instructions and moves selector destinations. On the local 184
+baseline the flagged-only change gives 174 masked / 200 strict, fixing 14
+strict offsets with none new. All 195 selectors and 770 bindings replay;
+the warm primary relink also retains the 309-byte exact position updater.
+See `front174-beam-strict-sets.txt`, `front174-beam-scalar-ownership.log`,
+and `position-front174-primary-diagnostic.log`.
+
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
 Moving `133`'s position merge and motion reset into a force-inlined helper
