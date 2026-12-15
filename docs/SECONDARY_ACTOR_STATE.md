@@ -245,11 +245,44 @@ and spills the script offset. The typed read also restores the one-instruction
 stack push. The byte flag test and naming the factory result each recover
 another instruction in this window.
 
-The best window controls match 47 of 62 native instructions after masking
-addresses and branch destinations. The release scheduling, factory setup,
-and frame are still different; the whole updater remains 4,214 bytes.
-Evidence: `resume/actor-direction-th10.log` and
-`resume/actor-direction-publication.log` under `.analysis/gpt-6.2-sol-boss190/`.
+The combined byte test and factory result local match 48 of 62 native
+instructions after masking addresses and branch destinations. C2 shrinks
+the alpha color from four bytes to two once the script offset lives in
+EDI; total packed locals go from `0x60` to `0x5E`, so frame alignment
+still rounds the reservation to `0x64`. Evidence:
+`resume/actor-direction-byte-result.log` and
+`c2-actor-stack-direction-register.trace` under `.analysis/gpt-6.2-sol-boss190/`.
+
+### The shared Y-step constant restores the native frame
+
+An externally defined, non-volatile `const double` for the Y-wave step
+keeps VC9 from hoisting the radius subtraction and normalization out of
+the vertex loop. Direct Ghidra found the same double at `0x497FB8` used by
+this loop, two stage-camera calculations, and a laser angle comparison.
+The warm definition has the same eight bytes. Unlike the old, incorrect
+Y recurrence, this control still uses the pre-growth radius.
+
+Combined with the class-returning vector tween and direction changes,
+the updater now self-aligns with the native `0x5C` reservation and uses
+`ESP+0x30` for the pair output. C2 packs `0x5A` bytes of locals; the
+invariant Y argument no longer conflicts with the mesh's live scratch.
+The two-FPU-call back edge now has the native sequence, except the radius
+and Y-phase homes are swapped (`ESP+0x24` and `ESP+0x28` before pushes).
+The point cursor and falloff homes are also swapped. Declaration order
+alone did not change the frame or extent.
+
+This is a 4,203-byte warm diagnostic for the 4,230-byte owner: 124 fields,
+all 67 calls in native order, and 823 of 1,108 address-masked instructions
+matched within call windows, up from 700 in the direction control. The
+full dispatcher is identical after replay of 770 fields, with all 195
+selectors and the same 200 strict residuals. The read-only C2 trace
+reproduces both complete linked bodies.
+
+Evidence under `.analysis/gpt-6.2-sol-boss190/`:
+`c2-actor-stack-y-external-const.trace`, `resume/native-mesh-y-step-constant-xrefs.txt`,
+`resume/actor-y-external-const-byte-proof.txt`, and
+`resume/actor-y-external-const-windows.log`. The main source still uses the
+literal; the external constant and alternate vector return are not promoted.
 
 ### Mesh staging (2026-12-13)
 
