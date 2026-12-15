@@ -172,6 +172,39 @@ The updater and dispatcher keep the same address-masked bodies.
 Evidence: `resume/actor-actual-timer-relink.log` and
 `resume/actor-actual-timer-normalized-proof.txt`.
 
+### The pair result displacement comes from stack packing
+
+In the aligned direct-vertex diagnostic, C2 puts the 12-byte displacement,
+center, and writable delta at offsets `-0x0C`, `-0x20`, and `-0x2C` from
+aligned ESP before the frame allocation. The native homes are `-0x0C`,
+`-0x18`, and `-0x24`. The center itself asks for four-byte alignment;
+two unnamed 12-byte temporaries with eight-byte alignment share its color.
+VC9 rounds the color size up before placing it. The gap propagates to the
+squared-radius and pair-result colors. The latter already shares its color
+with all three VM factory return buffers, so naming the results or narrowing
+the pair's C++ scope does not fix the displacement.
+
+Changing the center's initial snapshot into a separate variable moves the
+aligned color to the beginning and reduces the frame to `0x64`, but leaves
+the pair at `ESP+0x38`. Sharing the local/offset tween result also gives
+`0x64` with the same pair home. Neither reproduces the native vector homes.
+
+Moving each by-value `StepStageVectorTween` call behind a diagnostic
+out-parameter wrapper removes both unnamed temporaries from the updater.
+The center and squared-radius colors move to `-0x18` and `-0x30`, and the
+tween results share the center color, as in the native storage layout.
+The frame is still `0x64` and the pair still starts at `ESP+0x38`, since
+scalar scratch extends the bottom of the frame. The wrapper also changes
+the call target, so it is not a source candidate. Test the actual vector
+tween return contract next without changing its exact producer or callers
+on the strength of this control alone.
+
+Evidence under `.analysis/gpt-6.2-sol-boss190/`:
+`c2-actor-stack-direct-vertex.trace`, `c2-vertex-center-snapshot.trace`,
+`c2-vertex-tween-out-control.trace`, `resume/actor-direct-vertex-factory-homes.txt`,
+and `resume/actor-tween-result-storage.log`. The traced links reproduce
+the full updater and dispatcher bodies.
+
 ### Mesh staging (2026-12-13)
 
 Before `ResetStageMesh`, the native updater copies the world vector into
