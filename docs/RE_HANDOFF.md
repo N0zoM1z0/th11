@@ -214,9 +214,14 @@ file lookup before the script addition leaves two operand bytes in that
 case but changes `191` and `19C`, so the whole dispatcher is worse. Work
 on the reset live range and the coupled animation/packet schedules. See
 `front162-c2-choice-delta.txt` and `front162-reset-and-file-normalized.txt`.
-The 417 checkpoint leaves the cached `RunSecondaryScript` frontier unchanged
-in the scoped diagnostic relink (`run-secondary-script-417-relink.log`).
-These checkpoint artifacts are in `.analysis/gpt-6.2-sol-boss190/`.
+The directly called motion updater, `UpdateSecondaryActorPosition`
+(`0x411610`), now matches all 309 bytes and two fields in a warm primary-TU
+link, with the tracked dispatcher unchanged. Its cold proof uses the 210
+source in `position-cold-root`; inspect `position-cold-oracle.json` and
+its exit marker before crediting it. `position-affected-units.txt` records
+its scoped exact consumers. The 417 checkpoint also leaves the cached
+`RunSecondaryScript` frontier unchanged (`run-secondary-script-417-relink.log`).
+These artifacts are in `.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
 

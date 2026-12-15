@@ -655,6 +655,27 @@ changes the first two pattern-store addresses in `199`, so keep it separate.
 See `motion-merge-raw-delta.txt`, `motion-merge-inline-self-draft-strict.log`,
 and `motion-world-remote-deltas.txt` in `.analysis/gpt-6.2-sol-boss190/`.
 
+## The dispatcher supplies `UpdateSecondaryActorPosition`'s private ESI entry
+
+The isolated lifetime probe produces a 310-byte position updater. Linking
+its real dispatcher callers instead gives the native 309-byte extent,
+ESI receiver and EBX world-position base. In that context the original
+source differs at 70 masked bytes, all in the vector arithmetic and copies.
+Name the world motion for the vector reads and X clamp, but keep the Y
+clamp and velocity destination on the actor. Writing the summed position
+and final local displacement through output references recovers the native
+x87 order and the reused `ESP+0x10` vector home. Returning both vectors by
+value instead can reproduce the instruction order but leaves eight extra
+stack bytes and shifts the two sets of home operands.
+
+Promoting the lifetime object to primary in a warm link with the tracked
+417-residual dispatcher matches all 309 bytes after replaying the call to
+`ComposeSecondaryMotion` and the `0.5` load. The dispatcher keeps the same
+extent, destinations and residual offsets. See `front162-position-two-windows.log`
+and `position-tracked-primary-diagnostic.log` in
+`.analysis/gpt-6.2-sol-boss190/`. The cold position-owner proof is in progress
+with the 210 dispatcher source; do not infer it from the warm link.
+
 ## `11D`'s selected speed restores the tween stack homes (2026-12-15)
 
 The TH10-style ternary selects a separate angle result rather than rewriting
