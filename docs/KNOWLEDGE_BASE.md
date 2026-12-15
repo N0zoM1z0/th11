@@ -959,6 +959,19 @@ Four offsets are new against the tracked frontier: two in `114` and two in
 `191`. See `front170-residual-map.txt` and `front162-normalized-delta.txt`
 in the same evidence directory.
 
+On the 137-residual beam/merge diagnostic, loading the file snapshot
+before the script gives the file ECX and gets its store at `+0xA10` back.
+The remaining newly differing offsets are `+0xA0A` and the six `128`
+Y-add bytes. The complete comparison has 161 strict differences across
+16,556 bytes, with 195 selectors and 770 fields rechecked. Using `memcpy`
+for the two snapshots or naming a default-constructed result gives the
+same linked body. It still loses an instruction byte in `114` and is not a
+replacement for the tracked source. Volatile reads of either snapshot or
+Y operand change the dispatcher as a whole, including two extra linked
+fields; do not use them to reverse a local addition. See
+`resume/strict-selection-recombine.log` and
+`resume/dispatcher-register-y-bank.log`.
+
 The `19C` improvement also works without the new `114` source. Starting at
 the cold 210-residual candidate, add the named masks and bind `156`'s counter
 through a reference. The masks alone shrink the owner by eight bytes; the

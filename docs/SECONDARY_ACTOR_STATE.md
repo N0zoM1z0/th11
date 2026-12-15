@@ -319,9 +319,14 @@ The real effect-finish body is 156 bytes with six register-byte differences
 after all eight fields replay. Three of the differences follow the drop
 allocator's private ABI: the native caller sends position in EAX and kind
 in ECX; the warm link chooses the reverse. Adding the maintained item,
-laser, and clearing callers does not change that assignment. A normal-COFF
-split for the reference-status predicate is also worse for the updater;
-keep its existing linked body.
+laser, and clearing callers does not change that assignment. Routing all
+21 native call sites through a TH10-style item-manager member, across the
+16 maintained caller TUs, retains the same six residual bytes and the
+851-byte allocator extent. The reduced member links specialize constants
+and misstate the real ABI. See `resume/native-spawn-drop-callers.txt` and
+`resume/actor-drop-member-all.log`. A normal-COFF split for the
+reference-status predicate is also worse for the updater; keep its existing
+linked body.
 
 Evidence: `resume/actor-real-damage-graph.log`,
 `resume/actor-real-damage-producer-replay.txt`, `resume/actor-death-window-replay.txt`,
