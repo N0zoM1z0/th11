@@ -205,6 +205,24 @@ Evidence under `.analysis/gpt-6.2-sol-boss190/`:
 and `resume/actor-tween-result-storage.log`. The traced links reproduce
 the full updater and dispatcher bodies.
 
+A non-POD return type provides a by-value alternative to the wrapper.
+In the warm link, a three-float class derived from `CameraVector` with
+an inline converting constructor removes the same caller-side vector
+copies. The class-returning producer has four byte differences in mode 17:
+VC9 reverses the Y and Z additions to the second control vector. A separate
+inline vector addition with X written `right.x + left.x` and Y/Z written
+`left + right`, called with target then control, restores all 883 producer
+bytes after replaying the four fields. This holds with both angle contexts.
+
+With the established `/GL` angle, the aligned updater is 4,214 bytes and
+still uses `ESP+0x38` rather than `ESP+0x30` for the pair result. The dispatcher
+retains all 195 selectors and the identical body after replaying 770 fields
+(174 masked / 200 strict differences). The normal-COFF angle control instead
+grows the dispatcher to 16,588 bytes. Keep the class as a diagnostic until
+its real type and exact-caller impact are resolved; the canonical tween
+producer has not changed. See `resume/actor-class-tween-replay{,-gl-angle}.log`
+and `resume/actor-tween-class-gl-dispatch-digest.txt`.
+
 ### Mesh staging (2026-12-13)
 
 Before `ResetStageMesh`, the native updater copies the world vector into

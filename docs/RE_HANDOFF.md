@@ -53,7 +53,7 @@ in `0x128` (`+0xD00..0xD05`). See `resume/recombine-beam-strict.log` and
 
 | Related owner | Where to resume |
 | --- | --- |
-| `UpdateSecondaryActorState` (`0x411750`) | 4,151 bytes cold vs. 4,230 native. The aligned diagnostic preserves native pair registers. A vector-tween output control identifies the two unnamed temporaries that shift the mesh vectors; the remaining frame gap is scalar scratch. [Actor state notes](SECONDARY_ACTOR_STATE.md#the-pair-result-displacement-comes-from-stack-packing). |
+| `UpdateSecondaryActorState` (`0x411750`) | 4,151 bytes cold vs. 4,230 native. The aligned diagnostic preserves native pair registers. A class return removes the two extra vector temporaries and replays all 883 tween bytes; the 4,214-byte updater still has an 8-byte frame gap. The dispatcher is unchanged in this warm control. [Actor state notes](SECONDARY_ACTOR_STATE.md#the-pair-result-displacement-comes-from-stack-packing). |
 | `UpdateSecondaryScripts` (`0x45D420`) | Exact, 142 bytes / three fields. All affected exact consumers pass. Keep the separate reader experiment out of these builds. [Script notes](SECONDARY_SCRIPT.md#script-scheduler-preserve-the-first-thread-flag-and-unlink-order). |
 | `InitializeSecondarySpellStage` (`0x40C650`) | 1,800 / 1,808 bytes with 101 fields in the recorded context. Late factory result homes and separate case-1/shared overlay tails remain open. [Spell stage notes](SECONDARY_SPELL_STAGE.md). |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate with 135 paired field roles; some field offsets and destinations still move. First remote-X master load uses EAX instead of EDX. [Global reads](SECONDARY_GLOBALS.md). |
