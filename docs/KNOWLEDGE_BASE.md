@@ -629,6 +629,14 @@ the 27-byte callee after replaying its three loads, yet both leave the caller
 using EAX and shorten `133` by four bytes. See `front162-same-tu-normalized.txt`,
 `front152-motion-bank-retry.log`, and `front151-133-constructor-native-delta.txt`.
 
+Four reset implementations (whole-vector intrinsic copy, a value snapshot,
+three component copies, and a destination reference) preserve the same
+27-byte reset and the entire normalized dispatcher. Scalar float stores
+do change the reset by 12 normalized bytes, but not the caller's register
+choice. Keep the existing aggregate assignment; changing how the callee
+copies the three words did not remove the caller's EAX affinity. See
+`front141-reset-dataflow-delta.txt`.
+
 ## `112`'s file lookup changes the later record and packet schedules
 
 Load the animation file after decoding the offset but before adding the
@@ -673,6 +681,12 @@ An inline time-subtraction helper taking the manager in `170` lets VC9
 reuse EBX for the manager load and the following current-VM load. Those
 are the only two changed normalized bytes: the 123-byte arm now agrees,
 and the full diagnostic is 141 masked / 168 strict (`front141-normalized-delta.txt`).
+The helper also combines with the earlier mask/counter pair on the tracked
+210-byte baseline. This version (`front202-170-time-helper`) repairs the
+eight `19C` bytes and the two `170` bytes with no newly differing offsets:
+200 masked, 233 strict, all 195 selector destinations, and the unmodified
+770-field canonical manifest. See `front200-normalized-delta.txt` and
+`front200-draft-strict.log`.
 
 Read-only C2 traces reproduce both the 143-residual link and its `114`
 file-first variant. All 494 choices and physical costs are identical,
@@ -681,6 +695,15 @@ values assigned the ECX and EDX choices without changing the allocator's
 choice sequence. That restores the saved-file store but not the saved-script
 store. See `front143-144-c2-reproduction.txt` and
 `front143-144-c2-choice-differences.txt`.
+
+TH10's corresponding animation-set arms use a file-object factory. In a
+TH11 diagnostic, moving the real factory body into an `AnimationFileView`
+member, declared either `__thiscall` or `__stdcall`, preserved the native
+112-byte normalized body, 11 field positions and `RET 0xC`. Calling that
+member from `103`, `10D`, `112` and `114` left all 16,556 normalized caller
+bytes unchanged, including argument setup and the saved-ID stores. The
+receiver spelling alone does not explain these schedules. See
+`front141-emitter-receiver-delta.txt`.
 
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 

@@ -192,9 +192,11 @@ The 25 affected exact units passed in 21 cold contexts. See
 `spell-210-cold-affected.log`. Keep the committed VM reader in comparisons:
 the dirty `SecondaryScript.cpp` experiment stacks the index and uses `RET 4`.
 
-The best warm candidate (`front143-170-owner-time-helper`) leaves 141
-masked and 168 strict differences. Its inline manager-time helper restores
-the two final register bytes in `170`. Two `114` offsets are still new
+The best no-regression warm candidate (`front202-170-time-helper`) leaves
+200 masked and 233 strict differences with the canonical field manifest.
+Its isolated cold primary build is in `front200-cold-root`.
+The best warm candidate overall leaves 141 masked and 168 strict
+(`front143-170-owner-time-helper`). Two `114` offsets are still new
 against the tracked ratchet. Saving the file before the script removes
 one of them without changing any C2 register choices, so snapshot order
 alone does not fix the saved-script register. `133` remains the largest
