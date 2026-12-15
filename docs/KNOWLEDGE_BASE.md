@@ -646,6 +646,17 @@ case, keeps EAX in `133`. The needed change is a separate value within
 `133`, not a live pointer across the switch. See
 `front141-motion-fixed-alias.log` and `front141-dispatch-motion-scope.log`.
 
+The 27-byte reset is also consistent with a `CameraVector` return buffer
+in EAX: a noinline by-value return of the preset emits the same body
+after replaying the three loads. But VC9 calls it with `ESP+0x24` for
+both ordinary assignment and placement initialization, then copies all
+three words into the actor. The case grows from 201 to 235 bytes. An
+out-of-line copy operator instead passes the preset in ECX and still
+keeps the offset in EAX across the call. Neither spelling produces the
+native `MOV EAX,ESI` with the actor position as the destination. See
+`resume/reset-result.log` and `resume-133-rvo-placement.txt` under
+`.analysis/gpt-6.2-sol-boss190/`.
+
 ## `112`'s file lookup changes the later record and packet schedules
 
 Load the animation file after decoding the offset but before adding the

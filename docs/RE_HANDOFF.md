@@ -23,23 +23,17 @@ All evidence names below are relative to `.analysis/gpt-6.2-sol-boss190/`.
 | --- | --- |
 | Tracked 210 | `spell-210-cold-confirm.json` and `spell-210-cold-affected.log`. The old support objects under `spell-210-cold-root` were lost with its `/tmp` root. |
 | Local 184 | Cold **184 / 214** with no new differing offsets. `front184-cold-oracle.json` replays 770 fields; exit `1` is the measured byte mismatch, not a field failure. The ratchet passed against the tracked 210 before the cold artifacts were lost. |
-| Flagged-beam 174 | Best no-regression warm candidate: **174 / 200**, all selectors and fields. Branch-owned beam position in `0x19D` restores the shared X load after `FNSTSW`. The combined warm link still matches the position updater. See `front174-beam-strict-sets.txt` and `position-front174-primary-diagnostic.log`. The cold build stopped on missing source files after its `/tmp` root was cleared. |
+| Flagged-beam 174 | Cold **174 / 200** in the recovered combined snapshot. All 195 selectors agree and all 770 fields replay. Branch-owned beam position in `0x19D` restores the shared X load after `FNSTSW`. See `resume/front174-strict.json` and `resume/front174-ratchet.log`. |
 | `front148-layout-prior-128-with-cursor` | Best diagnostic: **141 / 168**, with only dispatcher-local changes. New strict offsets `+0xA0A` and `+0xA10` in `0x114` prevent promotion. The `0x19D` fix does not combine directly with this candidate; it shifts `0x133`, two aligned loops, and the decoder. See `front141-local-strict-sets.txt` and `front141-beam-flagged-branch-copy.log`. |
 
-`UpdateSecondaryActorPosition` (`0x411610`) matched **309 bytes and two
-fields** in its earlier cold context (`position-cold-exact.json`), and its
-four primary siblings passed. It is not on main. The shared replay reached
-17 of 21 passing contexts, then failed to build the final four (`clear-scene-projectiles`,
-`emit-secondary-host-record`, `reset-secondary-host-vector`, and
-`set-animation-alpha-tween`) because its sources disappeared from `/tmp`.
-See `position-cold-shared-consumers.log` and `front174-cold-build.log`.
-
-Use the checked patches and instructions in `handoff/README.md` under the
-private evidence directory. Restore into a short **persistent** worktree,
-not `/tmp`, and reverify the position primary and affected contexts before
-promotion. The 174 candidate needs its own cold comparison and scoped
-replay; it shifts only the master lookup field (`+0xACA` to `+0xAC0`) and
-beam threshold field (`+0x305B` to `+0x3055`). Update the ratchet in the
+`UpdateSecondaryActorPosition` (`0x411610`) again matches **309 bytes and
+both fields** with the tracked dispatcher (`resume/position-exact.json`).
+The combined position + 174 snapshot is in `$HOME/th11-d174`, recovered
+with the checked patches in `handoff/README.md`. The serialized replay in
+`resume/combined-affected.log` covers the combined position primary and
+only the exact consumers of the three changed source files. Check its exit
+and results before promotion. Both snapshots use the committed script
+reader, not the separate worktree experiment. Update the ratchet in the
 verified build root and regenerate progress only when promoting.
 
 ## Next reconstruction work
