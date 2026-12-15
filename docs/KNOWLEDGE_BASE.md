@@ -688,6 +688,16 @@ The extra live value explains the improvement; it is not a source form
 of the native mask sequence. See `resume/reset-dual-values.log` and
 `resume/reset-discard-values.log`.
 
+Reading 35 retained links with the real 27-byte reset recovered only two
+normalized merge windows: 201 bytes in the full dispatcher/position family,
+and 197 in narrower contexts including `SecondaryHostVectorReset` and
+`BulletEmission`. In the latter the X add loads local X first and reads offset
+X through EAX. Making the reset the primary object still leaves its destination
+live in EAX rather than ESI. The useful discriminator is the call's register
+lifetime, not link order or the four-byte X-add difference. See
+`resume/dispatch-merge-context-inventory.log` and
+`resume/dispatch-merge-context-window.txt`.
+
 ## `112`'s file lookup changes the later record and packet schedules
 
 Load the animation file after decoding the offset but before adding the

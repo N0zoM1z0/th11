@@ -88,8 +88,10 @@ preserves EAX VM / ECX index / ST0 return and cold-matches **all 175 bytes**
 with both `__ftol2_sse` calls and the `-1.0f` constant replayed. Explicit
 fallbacks retain extra stores or branches. Using the index's own address
 instead makes VC9 pass the index on the stack, moving dispatcher call sites.
-The clean candidate is in `$HOME/th11-reader175`; evidence under
-`.analysis/gpt-6.2-sol-boss190/resume/` is `reader175-narrow-oracle.json`,
+The clean `$HOME/th11-reader175` cold wide link also retains the identical
+replayed dispatcher body: 195 selectors, 770 fields, and 200 differences.
+Evidence under `.analysis/gpt-6.2-sol-boss190/resume/` is
+`reader175-narrow-oracle.json`, `reader175-dispatch-digest.txt`,
 `reader175-source.patch`, and `dispatch-float-reader-fallback.log`. The
 maintained source and exact ledger are unchanged while affected owners replay.
 
