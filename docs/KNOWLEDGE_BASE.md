@@ -343,11 +343,14 @@ traced link reproduces the complete ordinary owner, including its fields and
 tables. The 4-byte groups at live `ESP+0x44` and `ESP+0x48` have weights 21 and
 20. Several native tween values need the other home, but the candidate group
 at `+0x18` also contains values whose native homes differ from one another.
-Changing only sort order cannot fix that grouping. Changing the angular and
-radial pairs to aggregate reader results or overwriting the raw operands on
-fallback changed case layout, so keep those controls private. See
-`c2-stack.trace`, `stack-traced-owner-check.txt`, `stack-uses.txt`, and
-`stack-shapes.log` in `.analysis/gpt-6.2-sol-boss190/`.
+Changing only sort order cannot fix that grouping. The 417-residual trace
+also shows why the spawn and tween problems are coupled: the `100` word-index
+spill contributes two uses to the weight-21 group at `ESP+0x44`. Native keeps
+that index in EDI. Removing the spill could put the weight-20 group first,
+though several tween values would still need to move between groups. The
+ordinary and traced 417 builds agree across the entire dispatcher. See
+`slot-stack-colored-word-review.txt` and `c2-slotstack.trace` in
+`.analysis/gpt-6.2-sol-boss190/`.
 
 The wide link pools the missing-operand sentinel and rounded half-pi, pi and
 full-turn doubles at addresses with neither MAP names nor PDB contributions.
@@ -590,6 +593,20 @@ balanced by two longer absolute loads into other registers, so the
 matching extent hides the register-lifetime gap. See
 `.analysis/gpt-6.2-sol-dispatch/motion26-reset-field-reviewed.txt`,
 `motion18-regprefs-observations.txt`, and `motion18-member.log`.
+
+## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
+
+Moving `133`'s position merge and motion reset into a force-inlined helper
+leaves `133`'s bytes unchanged. It does change the X-add operand order in
+`128/129`, recovering that 119-byte window and removing seven byte differences
+without moving any selector or linked field. The full incremental candidate
+has 410 masked differences and 455 after the 770-field replay.
+
+Using the existing vector-add helper to refresh world position in `118/11A`
+recovers its 181-byte window. That control also undoes the `128` gain and
+changes the first two pattern-store addresses in `199`, so keep it separate.
+See `motion-merge-raw-delta.txt`, `motion-merge-inline-self-draft-strict.log`,
+and `motion-world-remote-deltas.txt` in `.analysis/gpt-6.2-sol-boss190/`.
 
 ## Taking the VM reader's index address changes the dispatcher ABI
 
