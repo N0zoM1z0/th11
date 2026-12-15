@@ -198,8 +198,11 @@ The private 210-residual checkpoint passes the cold ratchet and the cold
 Oracle replays all 770 fields, leaving 243 differences. The `11D` angle and
 speed restore the shared stack homes; the `191` position lifetime restores
 five lost bytes. Typed packet assignment restores the indexed `199` stores.
-Scoped consumer replay is in `spell-210-cold-affected.log`. The newer
-`front170-133-shared-named-masks` diagnostic leaves 162 masked and 192
+Scoped consumer replay is in `spell-210-cold-affected.log`. Adding just
+the named `133` masks and the `156` counter reference to that cold source
+produces an incremental 202-masked/235-strict candidate, with no new offsets
+and the same manifest. See `front210-mask-counter-normalized-delta.txt`.
+The newer `front170-133-shared-named-masks` diagnostic leaves 162 masked and 192
 strict differences, with four new offsets against the tracked frontier.
 It retains all 195 selectors and replays all 770 fields. Its `114` window
 has six register bytes left; the named `133` masks recover eight `19C` bytes

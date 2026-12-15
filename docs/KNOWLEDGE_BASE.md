@@ -708,6 +708,16 @@ Four offsets are new against the tracked frontier: two in `114` and two in
 `191`. See `front170-residual-map.txt` and `front162-normalized-delta.txt`
 in the same evidence directory.
 
+The `19C` improvement also works without the new `114` source. Starting at
+the cold 210-residual candidate, add the named masks and bind `156`'s counter
+through a reference. The masks alone shrink the owner by eight bytes; the
+counter reference alone leaves every normalized byte unchanged. Together
+they change only eight bytes, all in `19C`, retaining all 195 selectors
+and the identical 770-field manifest. The incremental result is 202 masked
+and 235 after field replay, with no new masked offsets. See
+`front210-mask-counter-normalized-delta.txt` and
+`front210-masks-and-counter-draft-strict.log`.
+
 ## Taking the VM reader's index address changes the dispatcher ABI
 
 At `45D550`, the native float reader saves the incoming ECX value with
