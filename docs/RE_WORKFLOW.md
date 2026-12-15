@@ -46,6 +46,9 @@ or per-documentation-edit prerequisite.
 
 Use `.analysis/` for unresolved probes and generated dumps, `build/` for
 artifacts, `.tools/` for private tools, and `ghidra-project/` for the private DB.
+Use a short persistent path for isolated Wine builds. `/tmp` cleanup has
+removed snapshots during multi-hour replays. Keep recoverable source edits
+and manifest changes in the repository or its private evidence directory.
 Do not refresh the initial inventory over maintained mappings or exact rows.
 Export later candidates to a separate private location and reconcile changes.
 

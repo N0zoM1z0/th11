@@ -1,15 +1,18 @@
 # Complete secondary actor instruction dispatcher
 
-The native owner at `0x412E30` spans16,556 bytes including its dispatch data;
-its executable code interval is15,780 bytes. Its complete boundary, tables,
-control flow and call graph are reviewed. `src/SecondaryActorInstructions.cpp`
-now provides the ordinary state-member dispatcher and manager adapter, with four
-fragments covering all154 handled opcode values. The canonical VC9 `/GL` context
-includes the real VM readers, actor creation/lifetime/animation/update and pair
-access implementations. The current cold link matches the 16,556-byte extent,
-including 15,780 code bytes, and retains the native `0x310` frame. Code and
-address fields still differ. The original decoder capacity is still a hypothesis.
-`RunSecondaryScript` remains non-exact.
+The native owner at `0x412E30` spans 16,556 bytes, including 15,780 code
+bytes and its dispatch data. Its boundary, tables, control flow and call
+sites are reviewed. `src/SecondaryActorInstructions.cpp` implements the
+state-member dispatcher, with all 154 handled values in
+`src/SecondaryActorInstructionCases.inc`. The separate manager adapter is
+in `src/SecondaryActorManagerAdapter.cpp`.
+
+The tracked cold VC9 `/GL` candidate preserves the full extent, native
+`0x310` frame and all 195 selector destinations. All 770 fields replay, but
+the resulting body is not exact. The decoder capacity is still a hypothesis,
+and `RunSecondaryScript` is also nonexact. Use the [handoff](RE_HANDOFF.md)
+for the current ratchet, pending candidates and recovery steps. The entries
+below record earlier experiments and their results at the time.
 
 ## Full extent and entry contract
 

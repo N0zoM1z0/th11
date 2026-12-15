@@ -6,7 +6,19 @@ compiler, the game-specific Wine prefix, the Ghidra project and
 `.analysis/factory-runtime/` private and intact. Keep target reviews, compiler
 traces, trial source, comparison logs and receipts.
 
-## Latest cleanup (2026-12-13)
+## Latest cleanup (2026-12-15)
+
+Archived 1,042 inactive dispatcher trial-source directories and their 1,042
+warm build directories. The 36 MiB archive replaces 2.7 GiB of file data.
+Every archived member was compared to its original before removal. Reports,
+current trial sources, configured outputs and private inputs remain unpacked.
+The archive is local and ignored by Git.
+
+- Archive: `.analysis/archives/older-boss190-variants-20261215.tar.zst`
+- SHA-256: `5b44fd6aabc8c8866f01fbe2df099abe7a2fb863f981b008acde7bfc012b94ae`
+- Directory inventory: `.analysis/archives/older-boss190-variants-20261215.dirs`
+
+## Earlier cleanup (2026-12-13)
 
 Archived 392 older, unconfigured dispatcher probe directories (4,004 files).
 The 55 MiB archive replaces about 415 MiB of unpacked outputs. Each member
@@ -30,13 +42,18 @@ edit an old receipt to make a restored build appear current.
 
 ## Restore only the needed family
 
-From the repository root, find the exact path in the inventory and extract it
-from the corresponding archive. For example:
+Find the exact path in the inventory and extract just that directory. For the
+2026-12-15 archive, use a wildcard for its files because directory entries
+are not stored separately:
 
 ```bash
-rg -F 'build/probe-ltcg/gpt-6.2-sol-dispatch-stage-mesh23-fill/' .analysis/storage-handoff-verified-files-20261213.tsv
-tar -xJf .analysis/archives/older-dispatcher-probes-20261213.tar.xz build/probe-ltcg/gpt-6.2-sol-dispatch-stage-mesh23-fill
+rg -F '/164-binary-owner' .analysis/archives/older-boss190-variants-20261215.dirs
+tar --zstd -xf .analysis/archives/older-boss190-variants-20261215.tar.zst \
+  --wildcards 'build/probe-ltcg/gpt-6.2-sol-boss190/164-binary-owner/*'
 ```
+
+Older archives were made in previous workspaces and may not be present here.
+For `.tar.xz` archives, use `tar -xJf` with the recorded directory path.
 
 | Earlier archive under `.analysis/archives/` | Inventory |
 | --- | --- |
