@@ -354,7 +354,8 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
                 }
                 else color[3] = 0;
                 phaseX = NormalizeAngle(static_cast<float>(phaseX + 0.09817477315664291));
-                phaseY = NormalizeAngle(static_cast<float>(phaseY - 0.04908738657832146));
+                // After the first vertex, the local Y wave uses the pre-update radius.
+                phaseY = NormalizeAngle(static_cast<float>(radius - 0.04908738657832146));
             }
         }
         self->meshPhaseX = NormalizeAngle(static_cast<float>(self->meshPhaseX + 0.19634954631328583));

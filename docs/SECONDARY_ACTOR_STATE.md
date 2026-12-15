@@ -7,7 +7,7 @@ animation position helpers, now have strict proofs. See the generated
 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
-| UpdateSecondaryActorState | 411750 | 4230 | 4,125-byte wide cold contribution; non-exact |
+| UpdateSecondaryActorState | 411750 | 4230 | 4,151-byte wide cold contribution; non-exact |
 | SelectSecondaryActorTransition | 417B40 | 561 | Exact; 8 fields |
 | AdvanceSecondaryMotion | 459540 | 75 | Exact; 2 fields |
 | ComposeSecondaryMotion | 459590 | 215 | Source present; non-exact |
@@ -159,14 +159,14 @@ phase: `0x41227D` saves the radius at `ESP+0x28`, `0x412687` loads that same
 slot, and `0x4126A7` writes the new Y phase at `ESP+0x24`. The persistent
 actor phase still advances from its own field after the mesh loops.
 
-The corrected source gives a 4,151-byte warm wide owner with 67 calls and
-120 linked fields; the dispatcher body is unchanged after field replay.
-VC9 hoists the radius-based `NormalizeAngle` call to the inner-loop
-preheader in this build, whereas the native call stays at the back edge.
-The Y input is now modeled, but matching its call placement still depends
-on the math producer context. See `state-native-mesh-phase.txt`,
-`actor-phase-y-wide-owner-review.txt`, and `actor-phase-y-loop-placement.txt`
-in `.analysis/gpt-6.2-sol-boss190/resume/`.
+The corrected source gives a 4,151-byte cold wide owner with 67 calls and
+120 linked fields. All 26 affected exact units pass in 22 contexts. The
+cold dispatcher retains all 195 destinations and an identical full body
+after replay of its 770 fields. VC9 hoists the radius-based `NormalizeAngle`
+call to the inner-loop preheader, whereas the native call stays at the back
+edge. See `state-native-mesh-phase.txt`, `actor-phase-y-cold-owner.txt`,
+`actor-phase-y-cold-affected.log`, `actor-phase-y-cold-dispatch-offsets.txt`,
+and `actor-phase-y-loop-placement.txt` in `.analysis/gpt-6.2-sol-boss190/resume/`.
 
 ### Motion composition's nested quantization receiver
 
