@@ -620,6 +620,28 @@ changes the first two pattern-store addresses in `199`, so keep it separate.
 See `motion-merge-raw-delta.txt`, `motion-merge-inline-self-draft-strict.log`,
 and `motion-world-remote-deltas.txt` in `.analysis/gpt-6.2-sol-boss190/`.
 
+## `11D`'s selected speed restores the tween stack homes (2026-12-15)
+
+The TH10-style ternary selects a separate angle result rather than rewriting
+its operand. That fixes both exchanged entry homes in the TH11 dispatcher,
+but the first build was short in `11D`: the normal-speed arm lacked the native
+float store/reload. Naming its selected speed restores the full 509-byte case.
+`100`, `121`, `124`, and `12D` also have no byte differences after field replay
+in the resulting layout. Those cases use the same reallocated stack homes;
+no change to their motion operands was needed.
+
+The first matching `11D` layout still shortened `191` by five bytes: VC9
+loaded world X before forming the indexed record-local address. Sharing the
+position temporary across both `191` branches and using the vector sum helper
+restores the indexed X load and all 195 selector destinations. The same
+helper in `118` restores that case. Retaining a typed factory result and the
+post-call selection values in `114` then fixes `128` and part of `1AC`, while
+leaving `114` unchanged. The incremental build has 232 masked differences and
+265 after replaying all 770 fields. See `spell-11d-short-branch-deltas.txt`,
+`spell-247-strict-partition.txt`, and
+`spell-247-emitter-114-return-buffer-draft-strict.log` in
+`.analysis/gpt-6.2-sol-boss190/`.
+
 ## Taking the VM reader's index address changes the dispatcher ABI
 
 At `45D550`, the native float reader saves the incoming ECX value with

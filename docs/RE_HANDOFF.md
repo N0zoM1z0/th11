@@ -213,15 +213,17 @@ and leaves 462 byte differences (`slot-abi-name-last-draft-strict.log`). The
 three affected narrow slot units passed cold replay; the full dispatcher
 cold build is in `slot-name-last-cold-build.log`.
 
-The private cold `spell-name-index-first` candidate reduces the gap to 359
-masked differences and 396 after draft replay of all 770 fields. `156`'s
-early loop index restores `100`'s register roles and removes its index spill;
-only the two exchanged stack homes still differ in `100`. Continue with the
-`11D` tween: the TH10-style angle selection fixes those shared stack homes,
-but the normal-speed path lacks the native float store/reload and its case
-runs short. Compare the whole body before accepting either change. Evidence
-paths here are relative to `.analysis/gpt-6.2-sol-boss190/`; see
-`spell-index-first-cold-draft-strict.log` and `spell-11d-short-branch-deltas.txt`.
+The private cold `spell-name-index-first` candidate has 359 masked
+differences and 396 after draft replay of all 770 fields. The newer
+incremental `spell-247-emitter-114-return-buffer` keeps all 195 selectors
+aligned and leaves 232 masked differences (265 after draft replay). The
+selected angle and speed in `11D` fix the shared stack homes. The `191`
+position lifetime restores its five lost bytes, and `118` uses the same
+vector sum. See [the coupled codegen finding](KNOWLEDGE_BASE.md#11ds-selected-speed-restores-the-tween-stack-homes-2026-12-15).
+The largest remaining gaps are the `133` reset register lifetime and the
+animation creation schedules (`114`, `103`, `112`, `10D`). The preceding
+247-residual candidate is being cold-checked; see `spell-11d-118-cold-*` in
+`.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
 
