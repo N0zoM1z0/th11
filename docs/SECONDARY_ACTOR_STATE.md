@@ -408,14 +408,38 @@ still differ. See `resume/actor-damage-first-reference-role.log`,
 `resume/actor-full-field-window-replay.txt`, `resume/actor-all-fields-mesh-scratch.log`,
 and `c2-actor-stack-flash-all-fields.trace`.
 
+Put the squared radius inside the column loop. VC9 hoists it just past
+`columns > 0`, feeds the first iteration directly from x87, and reloads
+from the double slot on the backedge, as in the target. This also restores
+`ESP+0x18` for the point and `ESP+0x14` for falloff. A reference to the
+post-reset world position keeps ESI as the base of all three center loads.
+Together these changes give a 4,208-byte diagnostic with 945 of 1,108
+matched instructions in call windows and all 126 fields paired. The row
+check and the first displacement copy still schedule differently.
+
+The direct word-ID variant also replays the 18-byte raw animation loop,
+alongside the 70-byte death window, 425-byte flash block, and exact
+883-byte tween body. Sharing the loop count and Y phase instead recovers
+the mesh radius home `ESP+0x28`, but moves the point to `ESP+0x1C` and
+loses the raw-loop match. Extending the shared slot to the early motion
+receiver produces the same body; separate count/phase locals reach the
+same 4,224-byte extent with slightly better call-window matches. An
+explicit three-float scale or publication copy grows the frame to `0x64`
+or `0x74`, so it does not explain the target's Z multiplication in the
+`0x5C` frame. See `resume/actor-mesh-full-center-row-snapshot-windows.txt`,
+`resume/actor-mesh-combined-small-windows.txt`, and
+`resume/actor-mesh-combined-vector-triple.log`.
+
 The clean flash-only cold build reaches 4,181 bytes in the real dispatcher
 family, leaves the replayed dispatcher body unchanged, and passes all 27
-affected exact units. The source-only updater backlog instead grows from
-4,223 to 4,256 bytes and adds 240 newly differing offsets. None of the six
-proper subsets of the three flash edits preserves that residual set. Keep
-the maintained source until the two contexts can be reconciled. See
-`resume/flash425-affected-cold.log`, `resume/flash425-backlog-delta-audit.txt`,
-and `resume/actor-flash-backlog-subsets.log`.
+affected exact units. The recorded source-only backlog used an older
+artifact (4,223 bytes / 3,472 masked differences). A fresh baseline of the
+maintained source gives 4,224 bytes / 3,434 differences. The flash candidate
+still regresses this context: 4,256 bytes / 3,503 differences, including
+269 previously matching offsets. None of the six proper subsets preserves
+the recorded residual set either. See `resume/flash425-affected-cold.log`,
+`resume/flash425-backlog-fresh-delta.txt`, and
+`resume/actor-flash-backlog-subsets.log`.
 
 Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
 `actor-flash-zero-first-prefix.txt`, `actor-damage-fields-flash-zero-first.txt`,
