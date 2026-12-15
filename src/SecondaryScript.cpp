@@ -43,12 +43,12 @@ __forceinline int Add(int a, int b) { return static_cast<int>(static_cast<unsign
 inline int __stdcall PopSecondaryValue(SecondaryStack *stack, char requested, void *output)
 {
     if (stack->top - 4 < 0) return -1;
-    stack->top -= 4;
+    stack->top = Add(stack->top, -4);
     SecondaryValue *value = static_cast<SecondaryValue *>(output);
     value->bits = *reinterpret_cast<DWORD *>(stack->data + stack->top);
     if (requested)
     {
-        stack->top -= 4;
+        stack->top = Add(stack->top, -4);
         char type = static_cast<char>(stack->data[stack->top]);
         if (type != 'f')
         {

@@ -29,7 +29,7 @@ diagnostics below retain their recorded independent context.
 | StopSecondaryThreads | 45D870 | 31 | Exact; no fields |
 | FindSecondarySubroutine | 45DB10 | 126 | Exact; no fields |
 | PushSecondaryValue | 45DC30 | 71 | 70 /15 |
-| PopSecondaryValue | 45DC80 | 83 | 83 /2; ADD-negative versus SUB |
+| PopSecondaryValue | 45DC80 | 83 | Exact; both negative stack-cursor decrements |
 | BeginSecondaryStackFrame | 45DCE0 | 64 | Exact; no fields |
 | EndSecondaryStackFrame | 45DD20 | 41 | 41 /2 |
 | RelativeAddress | 45B5C0 | 15 | Exact; no fields |
@@ -57,6 +57,16 @@ replay across four contexts. The large actor-dispatcher incremental diagnostic
 was also relinked with the updated `SecondaryScript.cpp` support object: its
 16,556-byte extent and 2,540 residual offsets are unchanged. That reused-object
 link is diagnostic only, not a cold receipt or exact acceptance.
+
+### 2026-12-15: exact stack-pop cursor arithmetic
+
+`PopSecondaryValue` now routes both four-byte stack-cursor decrements through
+the existing unsigned `Add` helper. This preserves the natural C++ arithmetic
+while making VC9 emit the native `add reg, -4` encoding rather than `sub reg,
+4`. Its independent 83-byte linked function now has zero differing bytes,
+including its one external `__ftol2_sse` relocation. All 22 exact units sharing
+`SecondaryScript.cpp` passed targeted cold replay across four contexts after
+the change.
 
 ## 2026-11-27: interpreter source forms and context
 
