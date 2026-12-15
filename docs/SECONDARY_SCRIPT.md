@@ -73,6 +73,23 @@ expression before restoring the saved frame. Its independent 41-byte linked
 function is exact, and the same 22-unit, four-context cold replay passed after
 this change as well.
 
+## Script scheduler: preserve the first-thread flag and unlink order
+
+In `UpdateSecondaryScripts` (`0x45D420`), use an integer first-thread flag.
+VC9 then keeps the flag in EBP and the next-node snapshot in EBX, as in the
+native scheduler. Clear `next` before `previous` after unlinking the node;
+these two store operands were the last two differing bytes.
+
+The clean candidate passes all 142 bytes and three `REL32` bindings in the
+cold `RunSecondaryScriptFrontier` primary-TU context. The narrower independent
+script probe realigns the stack and grows the scheduler to 158 bytes. In the
+wide dispatcher relink, the exact scheduler preserves the old updater body
+and its unaligned frame, so the scheduler's register and store differences
+were not responsible for that frame. The source checkpoint awaits the exact
+consumer replay and excludes the unrelated float-reader experiment.
+Evidence: `actor-scheduler-cold-exact.json` and `actor-script-scheduler-primary.log`
+in `.analysis/gpt-6.2-sol-boss190/resume/`.
+
 ## 2026-11-27: interpreter source forms and context
 
 Unit `run-secondary-script-frontier` compiles `SecondaryScript.cpp` as the
