@@ -204,12 +204,14 @@ field positions/types out of 770; the fields still need strict bindings. See
   command-line limit). The dirty `SecondaryScript.cpp` experiment instead
   uses a stacked index and `RET 4`; keep it out of dispatcher comparisons.
 
-The separate private cold candidate has 470 masked differences and named
-bindings for all 25 angle and sentinel reads. The draft 770-field comparison
-stops at `154`'s displaced table cell. A later incremental control reaches
-468 without resolving that cell. See `operand-cold-compare.log`,
-`operand-constant-review.log`, and `operand-draft-strict.log`. All evidence
-paths in this section are relative to `.analysis/gpt-6.2-sol-boss190/`.
+The private cold candidate has 470 masked differences and named bindings for
+all 25 angle and sentinel reads. A later incremental candidate reaches 450:
+changing the `155` script snapshot and the `168` HUD reload together preserves
+layout and recovers `168` and `16E`. Its cold build is in
+`operand-hud-cold-build.log`. The `154` selector cell still fails the draft
+strict comparison. See `operand-hud-slot-draft-strict.log` and
+`operand-hud-slot-combined.log`. These evidence paths are relative to
+`.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
 

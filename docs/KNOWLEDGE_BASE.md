@@ -303,6 +303,27 @@ See `blocking-register-review.txt`, `c2-localhud.trace`, `c2-slotreads.trace`,
 `dispatch-pdb-lines.txt`, and `link-layout-reviewed.txt` in
 `.analysis/gpt-6.2-sol-boss190/`.
 
+## The `168` HUD reload and the `155` script snapshot restore layout together (2026-12-15)
+
+Reading the `168` integer before loading the HUD recovers the complete `168`
+and `16E` instruction sequences, but changes earlier code. C2 shares an X
+load across both projection arms in `1AC`, shortening that case by six bytes.
+The `1C0` loop then loses its five-byte alignment sequence. Swapping vector
+add operands in `1AC` alone does not reverse the sharing.
+
+Capture the owner and inline script pointer separately at `155`. This change
+also shortens the preceding laser and loop code on its own, but in combination
+with the late HUD read it restores the 462-byte `1AC` and 75-byte `1C0`
+windows. Both `168` and `16E` now match every byte after pairing their four
+fields. The combined incremental candidate with the mutable `147` index,
+branch-local spawn operands, and the named motion constants retains the full
+16,556-byte body with 450 masked differences and 756 of 770 aligned field
+positions/types. The `154` table cell still points one byte early.
+
+See `hud-remote-coupling.txt`, `hud-global-allocation.log`,
+`operand-hud-slot-combined.log`, and `hud-slot-window-review.txt` in
+`.analysis/gpt-6.2-sol-boss190/`.
+
 ## Dispatcher stack homes and the VC9 literal pool (2026-12-15)
 
 The same 16,556-byte candidate enters `QSortColors` with 22 stack colors. The
