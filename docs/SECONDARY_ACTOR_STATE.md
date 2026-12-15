@@ -215,13 +215,19 @@ inline vector addition with X written `right.x + left.x` and Y/Z written
 bytes after replaying the four fields. This holds with both angle contexts.
 
 With the established `/GL` angle, the aligned updater is 4,214 bytes and
-still uses `ESP+0x38` rather than `ESP+0x30` for the pair result. The dispatcher
+still uses `ESP+0x38` rather than `ESP+0x30` for the pair result. The C2
+trace now matches the native frame-relative vector and pair homes, but
+ends at `-0x60` with the last four-byte scalar color. Removing one color
+would let the three saved registers and locals fit the native aligned
+frame. Neither a word alpha nor a conditional-expression alpha removes
+that color. The dispatcher
 retains all 195 selectors and the identical body after replaying 770 fields
 (174 masked / 200 strict differences). The normal-COFF angle control instead
 grows the dispatcher to 16,588 bytes. Keep the class as a diagnostic until
 its real type and exact-caller impact are resolved; the canonical tween
-producer has not changed. See `resume/actor-class-tween-replay{,-gl-angle}.log`
-and `resume/actor-tween-class-gl-dispatch-digest.txt`.
+producer has not changed. See `c2-actor-stack-class-return-gl-angle.trace`,
+`resume/actor-class-tween-replay{,-gl-angle}.log`, and
+`resume/actor-tween-class-gl-dispatch-digest.txt`.
 
 ### Mesh staging (2026-12-13)
 
