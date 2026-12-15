@@ -268,6 +268,38 @@ the scene and mirrored cases their own indexes, does not change `100`.
 See `.analysis/gpt-6.2-sol-dispatch/spawn20-field-reviewed.txt` and
 `spawn20-index-ownership.log`.
 
+The 2026-12-15 layout candidate reproduces the same register decision. A
+pinned final-link C2 trace of `ExecuteInstruction` completed its color pass;
+the traced and ordinary links agree across all 16,556 dispatcher bytes.
+The candidate `_words` ranges can use ESI or EDI at equal cost, and C2 chooses
+ESI first. Interfering `_instruction` ranges then have only EDI left. Naming
+an earlier script pointer did not invert that allocation: it changed the
+owner extent and branch layout. See `c2-dispatcher.trace` and `series-h.log`
+in `.analysis/gpt-6.2-sol-boss190/`.
+
+## Dispatcher stack homes and the VC9 literal pool (2026-12-15)
+
+The same 16,556-byte candidate enters `QSortColors` with 22 stack colors. The
+traced link reproduces the complete ordinary owner, including its fields and
+tables. The 4-byte groups at live `ESP+0x44` and `ESP+0x48` have weights 21 and
+20. Several native tween values need the other home, but the candidate group
+at `+0x18` also contains values whose native homes differ from one another.
+Changing only sort order cannot fix that grouping. Changing the angular and
+radial pairs to aggregate reader results or overwriting the raw operands on
+fallback changed case layout, so keep those controls private. See
+`c2-stack.trace`, `stack-traced-owner-check.txt`, `stack-uses.txt`, and
+`stack-shapes.log` in `.analysis/gpt-6.2-sol-boss190/`.
+
+The wide link pools the missing-operand sentinel and rounded half-pi, pi and
+full-turn doubles at addresses with neither MAP names nor PDB contributions.
+TH11's original xrefs and eight-byte values identify all four literals. A
+separate normal-COFF data object with four named constants gives the 25 reads
+unique MAP bindings without changing the dispatcher layout or masked residual.
+Giving the same definitions external linkage under `/GL` is insufficient:
+the linker publishes pi and full-turn symbols but the actual reads still go
+to anonymous duplicates. See `native-shared-literals.txt`, `pool-variants.log`
+and `pool-peer.log` in the same directory.
+
 ## Case `114` needs a temporary factory result, not a directly initialized ID object (2026-12-12)
 
 The native `114` reset extracts a 32-bit ID from the factory's returned pointer.
