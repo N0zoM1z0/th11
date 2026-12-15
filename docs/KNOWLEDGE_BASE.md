@@ -289,12 +289,19 @@ trade it back, displacing the `154` entry by one byte without moving the
 next case. The target selector cell at `+0x3E8C` therefore cannot pass strict
 replay yet.
 
-Investigate the scratch allocation at `14E` and `155` before changing the
-blocking predicates. Member forms of the slot setter and hoisting the script
-pointer did not recover the native sequence. The traced link agrees with
-both ordinary links over the complete function. See `blocking-register-review.txt`,
-`c2-localhud.trace`, `dispatch-pdb-lines.txt`, and `slot-abi-controls.log`
-in `.analysis/gpt-6.2-sol-boss190/`.
+Testing the installed life threshold through a named slot reference removes
+one rotating choice from C2. It recovers the `EDX` reload and the `155`, `153`,
+and `154` instruction shapes. But it materializes the slot address with a
+separate `ADD`, lengthening `14E` from 85 to 86 bytes and putting the next cases
+one byte late. The useful next test is to keep the recovered scratch sequence
+with the original indexed store. Slot-setter member forms and hoisting the
+script pointer did not change that sequence. Moving the dispatcher object to
+the end of the link or moving the motion support object first also leaves the
+masked body and every field position unchanged.
+
+See `blocking-register-review.txt`, `c2-localhud.trace`, `c2-slotreads.trace`,
+`dispatch-pdb-lines.txt`, and `link-layout-reviewed.txt` in
+`.analysis/gpt-6.2-sol-boss190/`.
 
 ## Dispatcher stack homes and the VC9 literal pool (2026-12-15)
 

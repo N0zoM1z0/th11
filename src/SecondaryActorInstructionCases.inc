@@ -798,7 +798,8 @@ case 0x164:
     default: goto secondary_host_control_done;
     }
     float value = Real(self, index);
-    float *destination = SecondaryFloatDestination(self->owner->current, 0);
+    SecondaryActorManagerView *manager = self->owner;
+    float *destination = SecondaryFloatDestination(manager->current, 0);
     *destination = value;
     break;
 }
@@ -808,7 +809,7 @@ case 0x190:
     const size_t recordByteOffset = index * sizeof(SecondaryActorRecord);
     unsigned char *state = reinterpret_cast<unsigned char *>(self);
     unsigned char *recordBase = state + recordByteOffset;
-    memset(&RelativeHostRecord(recordBase), 0, sizeof(SecondaryHostRecord));
+    memset(Record(self, index), 0, sizeof(SecondaryHostRecord));
     RelativeHostRecord(recordBase).angle = 0.0f;
     RelativeHostRecord(recordBase).count1 = RelativeHostRecord(recordBase).count0 = 1;
     RelativeHostRecord(recordBase).speed = 2.0f;
@@ -1169,7 +1170,7 @@ case 0x1b0:
     ResetSecondaryHostEffectSnapshot(&packet);
     int *destination = 0;
     if (opcode.bits == 0x1b0) packet.patterns = Record(self, 0)->patterns;
-    StorePacketPosition(packet.position, self, 0);
+    StoreBeamPosition(packet.position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 2));
     packet.angle = NormalizeAngle(Real(self, 3));

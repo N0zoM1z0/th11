@@ -183,29 +183,33 @@ large contexts, so removing it needs those exact units replayed.
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
 `src/SecondaryActorInstructions.cpp` and `src/SecondaryActorInstructionCases.inc`
-cover all 154 handled opcodes. The cold contribution matches the 16,556-byte
-extent (15,780 code + 776 table bytes), ECX receiver, `0x310` frame, 4,003
-instructions, 467 calls, 135 ordered entries and 195 selector bytes. Strict
-comparison still rejects the field inventory; operands and destinations also
-differ. See [dispatcher evidence](SECONDARY_HOST_DISPATCH.md).
+cover all 154 handled opcodes. The cold contribution with the committed VM
+reader matches the complete 16,556-byte extent (15,780 code + 776 table bytes).
+It has 502 masked residual bytes, down from 2,540. There are 754 matching
+field positions/types out of 770; the fields still need strict bindings. See
+[dispatcher evidence](SECONDARY_HOST_DISPATCH.md#2026-12-15-record-reset-and-beam-layout).
 
-- **`190`** is the first layout problem to attack. Its stride/address sequence
-  is 160 bytes versus 159 native. That shift accounts for 110 of 126 displaced
-  fields by case-relative offset and type, not identity. Typed clearing gets the
-  two-input `LEA` but adds an ECX move and regresses `191`. See
-  `record33-lea-regprefs-observations.txt` and `record35-array-address.log`.
-- **`1AD/1B2`** keeps one X load across the elevation test. X is loaded too
-  early and the Y operands remain reversed. Preserve the recovered 75-byte
-  `1C0` window while changing preceding layout (`dispatch31-cold-delta.log`).
-  Other residuals include `100`'s EDI/ESI and X spill, tween scratch homes,
-  `133`'s offset register and `114`'s emitter staging.
-- **`1BC/1BD`**: both real tables are now bound; `hook1638` has the native
-  `int __fastcall` contract, and its caller ignores the result. Both arc
-  owners passed strict cold replay; the changed dispatcher, updater and table
-  TUs compile. The separate incremental link confirms the complete 16,556-byte
-  dispatcher, both real callback bindings and unchanged 2,540 masked residual
-  offsets. The full cold link and broader shared-header replay remain pending.
-  See `.analysis/gpt-web-20261214r/`.
+- `164`'s explicit manager reload and `190`'s typed clear restore both complete
+  windows. Sharing the beam X lifetime in `19D/1B0` restores the following case
+  offsets and preserves the complete 75-byte `1C0` window.
+- Only `154`'s switch destination is off by one byte. The C2 trace ties this
+  to scratch choices starting in `14E`, not to the blocking predicates. A
+  slot-reference control recovers the downstream choices but lengthens `14E`
+  by one byte. See [the allocator finding](KNOWLEDGE_BASE.md#the-154-table-drift-starts-before-the-blocking-tests-2026-12-15).
+  The decoder and the `100`, `114`, `133`, and beam windows still have operand
+  or scheduling gaps.
+- All 25 affected exact units passed in 21 contexts with the committed VM
+  reader. See `clean-cold-affected.log` (20 units) and `short-cold-affected.log`
+  (five units, recovered using a shorter path after the wide link hit Wine's
+  command-line limit). The dirty `SecondaryScript.cpp` experiment instead
+  uses a stacked index and `RET 4`; keep it out of dispatcher comparisons.
+
+The separate private cold candidate has 470 masked differences and named
+bindings for all 25 angle and sentinel reads. The draft 770-field comparison
+stops at `154`'s displaced table cell. A later incremental control reaches
+468 without resolving that cell. See `operand-cold-compare.log`,
+`operand-constant-review.log`, and `operand-draft-strict.log`. All evidence
+paths in this section are relative to `.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
 
