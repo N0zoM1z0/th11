@@ -865,9 +865,9 @@ extent, destinations and residual offsets. See `front162-position-two-windows.lo
 and `position-tracked-primary-diagnostic.log` in
 `.analysis/gpt-6.2-sol-boss190/`. The cold primary-TU comparison with the 210
 source also matches all 309 bytes and two fields (`position-cold-exact.json`).
-The lifetime TU's four existing exact owners pass in its narrow cold context.
-The new source and tracking stay in the snapshot pending the shared-consumer
-replay.
+The lifetime TU's four existing exact owners also pass in its narrow cold
+context. The tracked 174 dispatcher retains the exact position body in the
+combined cold family; all affected units passed (`resume/combined-affected.log`).
 
 ## `11D`'s selected speed restores the tween stack homes (2026-12-15)
 

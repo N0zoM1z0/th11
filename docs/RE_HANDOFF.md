@@ -9,39 +9,31 @@ for private files and archive restoration.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
-The tracked source is checkpoint `90212077`: **210 masked / 243 strict
-byte differences** across 16,556 bytes. All 195 selectors agree and 770
-fields replay. The 25 affected exact units passed in 21 cold contexts.
-The owner is not exact. Keep the committed `src/SecondaryScript.cpp` in
-all verification roots. The worktree has a separate reader experiment
-that passes the index on the stack and returns with `RET 4`; preserve it,
-but do not include it in these builds or commits.
+The tracked dispatcher now has **174 masked / 200 strict byte differences**
+across 16,556 bytes. All 195 selectors agree and all 770 fields replay.
+`UpdateSecondaryActorPosition` (`0x411610`) passes the strict Oracle for
+all 309 bytes and both fields. The combined change passed the scoped cold
+replay of 30 units in 23 contexts. The verified build is in `$HOME/th11-d174`;
+see `resume/front174-final-oracle.json`, `resume/front174-position-exact.json`,
+and `resume/combined-affected.log` under `.analysis/gpt-6.2-sol-boss190/`.
+These builds used the committed `src/SecondaryScript.cpp`. Keep the
+separate worktree reader experiment out of further dispatcher proofs.
 
-All evidence names below are relative to `.analysis/gpt-6.2-sol-boss190/`.
-
-| Candidate | Verified status |
-| --- | --- |
-| Tracked 210 | `spell-210-cold-confirm.json` and `spell-210-cold-affected.log`. The old support objects under `spell-210-cold-root` were lost with its `/tmp` root. |
-| Local 184 | Cold **184 / 214** with no new differing offsets. `front184-cold-oracle.json` replays 770 fields; exit `1` is the measured byte mismatch, not a field failure. The ratchet passed against the tracked 210 before the cold artifacts were lost. |
-| Flagged-beam 174 | Cold **174 / 200** in the recovered combined snapshot. All 195 selectors agree and all 770 fields replay. Branch-owned beam position in `0x19D` restores the shared X load after `FNSTSW`. See `resume/front174-strict.json` and `resume/front174-ratchet.log`. |
-| `resume-recombine-beam-combined-x-first-cursor` | Best diagnostic: **137 / 160**, with all 195 selectors and 770 fields. Name the merged X in `0x133` to combine the `0x19D` beam fix with the former **141 / 168** candidate. Strict regressions against 174 are `+0xA0A`, `+0xA10` in `0x114` and `+0xD00..0xD05` in `0x128`. See `resume/recombine-beam-strict.log` and `resume/front137-strict-offsets.txt`. |
-
-`UpdateSecondaryActorPosition` (`0x411610`) again matches **309 bytes and
-both fields** with the tracked dispatcher (`resume/position-exact.json`).
-The combined position + 174 snapshot is in `$HOME/th11-d174`, recovered
-with the checked patches in `handoff/README.md`. The serialized replay in
-`resume/combined-affected.log` covers the combined position primary and
-only the exact consumers of the three changed source files. Check its exit
-and results before promotion. Both snapshots use the committed script
-reader, not the separate worktree experiment. Update the ratchet in the
-verified build root and regenerate progress only when promoting.
+The best diagnostic, `resume-recombine-beam-combined-x-first-cursor`,
+has **137 masked / 160 strict** differences. Naming the merged X in
+`0x133` combines the tracked beam fix with the earlier typed-slot and
+output-cursor changes. All selectors and fields agree, but the diagnostic
+introduces two strict differences in `0x114` (`+0xA0A`, `+0xA10`) and six
+in `0x128` (`+0xD00..0xD05`). See `resume/recombine-beam-strict.log` and
+`resume/front137-strict-offsets.txt`.
 
 ## Next reconstruction work
 
 - **`0x133` is the largest gap.** Native retains the offset in ESI and
-  copies it to EAX for the 27-byte vector reset. C2 gives the caller's
-  pointer a one-unit EAX preference. Forcing a stack argument changes
-  the callee's ABI and is not a solution. See the
+  copies it to EAX for the 27-byte vector reset. A diagnostic copy loop
+  retains the EAX argument and restores the ESI lifetime by clobbering EAX,
+  but its callee is not exact. The exact unrolled reset still leaves C2
+  free to keep the pointer in EAX. See the
   [register trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi).
 - **`0x114` and `0x128` are the promotion gates for 137.** The typed
   slot repairs the factory setup, but the returned ID, saved script and
@@ -49,10 +41,10 @@ verified build root and regenerate progress only when promoting.
   change C2's register choices. Also open: install setup in `0x103` and
   `0x10D`, the instruction reload in `0x156`, and the x87 schedule in
   `0x1AD`. `0x19D` still has two Z-add operand differences in 174.
-- `0x128` changes when a remote edit renumbers the VM-call temporary.
-  `FactCanonSort` reorders its Y-add before machine lowering. Preserve the
-  selected source combination and recheck the whole owner after edits.
-  See `front200-190-fact-hash-proof.txt` and `front184-normalized-delta.txt`.
+- `FactCanonSort` reorders `0x128`'s Y-add before machine lowering. Both
+  field and reader keys can change when unrelated expressions move, so
+  recheck the whole owner after edits. See `c2-beam137facts.trace` and
+  `c2-beam144facts.trace`.
 
 | Related owner | Where to resume |
 | --- | --- |

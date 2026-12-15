@@ -304,8 +304,10 @@ case 0x112:
     ReleaseSecondaryAnimation(*id);
     id->value = 0;
     int offset = Integer(self, 1);
+    InstructionMasterView *master = reinterpret_cast<InstructionMasterView *>(g_SecondaryMaster);
+    AnimationFileView *file = master->AnimationFile(Selection(self).file);
     int script = AddInteger(AddInteger(self->scriptBase, offset), 5);
-    *id = CreateSecondaryEmitterAnimationVmId(File(Selection(self).file), script, 7);
+    *id = CreateSecondaryEmitterAnimationVmId(file, script, 7);
     AnimationVmView *vm = ClearMissingAnimationId(&id->value);
     FinishActorAnimationReplacement(self, &id->value, slot, vm);
     break;
@@ -347,11 +349,12 @@ case 0x128:
 case 0x129:
 {
     SecondaryMotionView *motion = instruction->opcode == 0x128 ? &self->local : &self->offset;
+    float *positionY = &motion->position.y;
     float x = Real(self, 0);
     float y = Real(self, 1);
     float z = Real(self, 2);
     motion->position.x += x;
-    motion->position.y += y;
+    *positionY += y;
     motion->position.z = z + motion->position.z;
     UpdateSecondaryActorPosition(self);
     break;
@@ -830,14 +833,18 @@ case 0x191:
     {
         const CameraVector &local = self->recordLocal[index];
         const CameraVector &offset = self->recordOffset[index];
-        CameraVector position = { offset.x + local.x, offset.y + local.y, offset.z + local.z };
+        CameraVector position;
+        SumRecordPosition(position, offset, local);
         Record(self, index)->position = position;
         Record(self, index)->position.z = 0.0f;
     }
     else
     {
         const CameraVector &local = self->recordLocal[index];
-        CameraVector position = {world.x + local.x, world.y + local.y, world.z + local.z};
+        CameraVector position;
+        position.x = local.x + world.x;
+        position.y = local.y + world.y;
+        position.z = local.z + world.z;
         Record(self, index)->position = position;
     }
     BulletSpawnCutoff() = *reinterpret_cast<float *>(&self->unknown1590);
@@ -1117,8 +1124,9 @@ case 0x167:
     Integer(self, 2);
     int value = Integer(self, 1);
     InitializeSecondarySpellStage(reinterpret_cast<const char *>(decodedName), id, value);
-    self->counter.flags |= 1;
-    self->counter.scaled = ScaleCounter(self->counter.value);
+    SecondaryCounterView &counter = self->counter;
+    counter.flags |= 1;
+    counter.scaled = ScaleCounter(counter.value);
     goto secondary_host_reset_frame;
 }
 case 0x14d:
@@ -1165,7 +1173,7 @@ case 0x1b0:
     ResetSecondaryHostEffectSnapshot(&packet);
     int *destination = 0;
     if (opcode.bits == 0x1b0) packet.patterns = Record(self, 0)->patterns;
-    StoreBeamPosition(packet.position, self, 0);
+    StoreFlaggedBeamPosition(packet.position, self, 0);
     packet.type = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.subtype = static_cast<short>(ReadSecondaryHostInteger(self, 2));
     packet.angle = NormalizeAngle(Real(self, 3));
@@ -1476,7 +1484,7 @@ case 0x170:
     else if (g_SecondaryActorDifficulty == 1) amount = static_cast<float>(ReadSecondaryHostInteger(self, 1));
     else if (g_SecondaryActorDifficulty == 2) amount = static_cast<float>(ReadSecondaryHostInteger(self, 2));
     else amount = static_cast<float>(ReadSecondaryHostInteger(self, 3));
-    self->owner->current->time -= amount;
+    SubtractSecondaryVmTime(self->owner, amount);
     break;
 }
 case 0x1b8:

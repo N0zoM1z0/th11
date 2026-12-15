@@ -110,6 +110,13 @@ __forceinline CameraVector AddPacketPosition(const CameraVector &base,
     return position;
 }
 
+__forceinline void SumRecordPosition(CameraVector &value, const CameraVector &a, const CameraVector &b)
+{
+    value.x = a.x + b.x;
+    value.y = a.y + b.y;
+    value.z = a.z + b.z;
+}
+
 __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorStateView *self, int index)
 {
     const CameraVector &world = self->world.position;
@@ -150,7 +157,38 @@ __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateVi
     }
 }
 
+__forceinline void StoreFlaggedBeamPosition(CameraVector &output, SecondaryActorStateView *self, int index)
+{
+    const CameraVector &world = self->world.position;
+    const CameraVector &local = RecordLocal(self, index);
+    const CameraVector &offset = RecordOffset(self, index);
+    CameraVector position;
+    if (offset.z > 0.89999997615814209)
+    {
+        position.x = local.x + offset.x;
+        position.y = offset.y + local.y;
+        position.z = offset.z + local.z;
+        output = position;
+        output.z = 0.0f;
+    }
+    else
+    {
+        position.x = local.x + world.x;
+        position.y = local.y + world.y;
+        position.z = local.z + world.z;
+        output = position;
+    }
+}
+
+
 // The emitter and its caller use the same bullet-manager singleton.
+__forceinline void ClearMotionModeBits(unsigned int &offset, unsigned int &local, unsigned int mode)
+{
+    const unsigned int retain = ~mode;
+    offset &= retain;
+    local &= retain;
+}
+
 __forceinline void MergeOffsetMotion(SecondaryActorStateView *self)
 {
     const float offsetX = self->offset.position.x;
@@ -163,12 +201,8 @@ __forceinline void MergeOffsetMotion(SecondaryActorStateView *self)
     self->local.speed = 0.0f;
     memcpy(&self->offset.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
     memcpy(&self->local.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
-    SecondaryMotionModeBits &offsetMode = offset.modes;
-    SecondaryMotionModeBits &localMode = self->local.modes;
-    offsetMode.polar = 0;
-    localMode.polar = 0;
-    offsetMode.elliptical = 0;
-    localMode.elliptical = 0;
+    ClearMotionModeBits(offset.flags, self->local.flags, 1u);
+    ClearMotionModeBits(offset.flags, self->local.flags, 2u);
 }
 
 __forceinline float &BulletSpawnCutoff()
@@ -180,6 +214,19 @@ __forceinline const AnimationVmId &AnimationId(const unsigned int &value)
 {
     return reinterpret_cast<const AnimationVmId &>(value);
 }
+
+__forceinline void SubtractSecondaryVmTime(SecondaryActorManagerView *manager, float amount)
+{
+    manager->current->time -= amount;
+}
+
+struct InstructionMasterView : SecondaryMasterView
+{
+    __forceinline AnimationFileView *AnimationFile(int index)
+    {
+        return reinterpret_cast<AnimationFileView **>(indexed01c + 0x24)[index];
+    }
+};
 
 __forceinline void FinishActorAnimationReplacement(SecondaryActorStateView *self,
     unsigned int *id, int slot, AnimationVmView *vm)

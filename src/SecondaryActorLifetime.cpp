@@ -112,38 +112,48 @@ void __stdcall DetachSecondaryActor(SecondaryActorManagerView *self)
     --master->count;
 }
 
+static __forceinline void SubtractInto(CameraVector &value, const CameraVector &a, const CameraVector &b)
+{
+    value.x = a.x - b.x;
+    value.y = a.y - b.y;
+    value.z = a.z - b.z;
+}
+
+static __forceinline CameraVector &SumInto(CameraVector &value, const CameraVector &a, const CameraVector &b)
+{
+    value.x = a.x + b.x;
+    value.y = a.y + b.y;
+    value.z = a.z + b.z;
+    return value;
+}
+
 void __stdcall UpdateSecondaryActorPosition(SecondaryActorStateView *self)
 {
-    CameraVector position = {
-        self->offset.position.x + self->local.position.x,
-        self->offset.position.y + self->local.position.y,
-        self->offset.position.z + self->local.position.z
-    };
+    SecondaryMotionView &world = self->world;
+    CameraVector position;
+    SumInto(position, self->offset.position, self->local.position);
     CameraVector velocity = {
-        position.x - self->world.position.x,
-        position.y - self->world.position.y,
-        position.z - self->world.position.z
+        position.x - world.position.x,
+        position.y - world.position.y,
+        position.z - world.position.z
     };
-    self->world.velocity = velocity;
-    ComposeSecondaryMotion(&self->world);
+    memcpy(&self->world.velocity, &velocity, sizeof(velocity));
+    ComposeSecondaryMotion(&world);
     if (self->flags & 0x2000)
     {
         double halfWidth = self->boundWidth * 0.5;
-        if (self->world.position.x < self->boundX - halfWidth)
-            self->world.position.x = static_cast<float>(self->boundX - halfWidth);
-        else if (self->world.position.x > self->boundX + halfWidth)
-            self->world.position.x = static_cast<float>(self->boundX + halfWidth);
+        if (world.position.x < self->boundX - halfWidth)
+            world.position.x = static_cast<float>(self->boundX - halfWidth);
+        else if (world.position.x > self->boundX + halfWidth)
+            world.position.x = static_cast<float>(self->boundX + halfWidth);
         double halfHeight = self->boundHeight * 0.5;
         if (self->world.position.y < self->boundY - halfHeight)
             self->world.position.y = static_cast<float>(self->boundY - halfHeight);
         else if (self->world.position.y > self->boundY + halfHeight)
             self->world.position.y = static_cast<float>(self->boundY + halfHeight);
-        CameraVector local = {
-            self->world.position.x - self->offset.position.x,
-            self->world.position.y - self->offset.position.y,
-            self->world.position.z - self->offset.position.z
-        };
-        self->local.position = local;
+        CameraVector local;
+        SubtractInto(local, world.position, self->offset.position);
+        memcpy(&self->local.position, &local, sizeof(local));
     }
 }
 

@@ -19,7 +19,7 @@ proof/gaps are recorded in [SECONDARY_ACTOR_STATE](SECONDARY_ACTOR_STATE.md).
 | SecondaryActorDestructor | 411480 | 384 | Source390/327; EH acceptance open |
 | SecondaryActorDeletingDestructor | 410420 | 31 | Generated30/20; aliases/ABI open |
 | DetachSecondaryActor | 410B60 | 82 | Source79/74 |
-| UpdateSecondaryActorPosition | 411610 | 309 | Source310/269 |
+| UpdateSecondaryActorPosition | 411610 | 309 | Exact; 2 fields |
 | TrackSecondaryActor | 410660 | 21 | Exact;1 field |
 | SecondaryActorReferenceStatus | 410690 | 32 | Exact;1 field |
 | ReleaseSecondaryAuxiliaryThreads | 40FE80 | 45 | Exact;2 fields |
@@ -69,10 +69,12 @@ and inlined base cleanup; source390 remains non-exact. Native receiver placement
 base inlining, associated unwind8/handler27 and scalar/vector deleting aliases
 remain open. Main-body similarity grants no EH exact credit.
 
-Position update preserves rounded vector sums/differences, the actual motion
-helper459590, double0.5 extent arithmetic, ordered boundary comparisons and
-recomputed local position. Its full310-byte candidate is compared against the
-entire309-byte target. Motion composition itself remains source-open.
+The position updater matches all 309 bytes in the cold VC9 RTM `/GL`
+family with real dispatcher callers. Form the sum and final local
+displacement through output references so both reuse the native vector
+home. The call to motion composition (`0x459590`) and the double `0.5`
+load both replay exactly. The call binding does not establish exactness
+of the motion-composition body.
 
 ## Pair interpolation and thread contracts
 

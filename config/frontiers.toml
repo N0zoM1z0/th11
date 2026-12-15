@@ -693,7 +693,7 @@ function = "ExecuteSecondaryActorInstruction"
 unit = "execute-secondary-actor-instruction-frontier"
 candidate_size = 16556
 target_sha256 = "bf83d5b8899e06c8a211892e5f0183b97d4893f58736d86810697dab8d66394e"
-residual = ["5DD-5E0", "5E3", "5E9-5F1", "5F3", "5F5", "5F7", "9B8-9BB", "9BD-9BE", "9C3-9D7", "9E6", "9E8-9E9", "9ED-9F0", "9F3-A00", "A3D", "A49", "A4F", "A55-A56", "A5B", "A5D-A5E", "ABA", "ABF-AC2", "AC4-AC7", "AC9", "ACE-AD3", "AE3", "AE7", "B14", "B1D", "B2F", "B37-B4C", "B51-B52", "B54-B57", "B59-B5D", "B5F-B60", "B65-B68", "B6B-B6C", "B71-B74", "B77-B78", "B7D-B80", "B83-B84", "B8A", "B9E", "BA4", "BA7", "BAC", "BB2", "BB5", "2D09-2D0E", "2D3D", "2DC6-2DC9", "2DCC", "2DCE-2DD0", "2DD2", "2E8E", "2E94", "2E9E", "2EA4", "2ED3-2EDA", "304F", "3053-3057", "3059-305A", "305F-3060", "3082", "3088", "32AF", "32B5", "3449", "344D-3451", "3453-3454", "3459-345A", "346C", "3472", "3C79", "3C83"]
+residual = ["5DD-5E0", "5E3", "5E9-5F1", "5F3", "5F5", "5F7", "9B8-9BB", "9BD-9BE", "9C3-9D7", "9E6", "9E8-9E9", "9ED-9F0", "9F3-A00", "A3D", "A49", "A4F", "A55-A56", "A5B", "A5D-A5E", "AE3", "AE7", "B14", "B1D", "B2F", "B37-B4C", "B51-B52", "B54-B57", "B59-B5D", "B5F-B60", "B65-B68", "B6B-B6C", "B71-B74", "B77-B78", "B7D-B80", "B83-B84", "B8A", "B9E", "BA4", "BA7", "BAC", "BB2", "BB5", "2D09-2D0E", "2D3D", "2DC6-2DC9", "2DCC", "2DCE-2DD0", "2DD2", "2E8E", "2E94", "2E9E", "2EA4", "3082", "3088", "32AF", "32B5", "3449", "344D-3451", "3453-3454", "3459-345A", "346C", "3472"]
 [frontier.pause-session-update-callback]
 function = "PauseSessionUpdateCallback"
 unit = "pause-session-update-callback"
@@ -1237,13 +1237,6 @@ unit = "clear-secondary-actors-in-horizontal-band-backlog"
 candidate_size = 312
 target_sha256 = "8421f829dd32b5e0106f36db97bf83ddfb04cda8e8445006026d11e80c5f14b9"
 residual = ["21", "27", "40", "4C", "61-72", "75-87", "89-AC", "AF-B0", "B2-C7", "C9-E4", "10A-110", "115-116"]
-[frontier.update-secondary-actor-position-backlog]
-function = "UpdateSecondaryActorPosition"
-unit = "update-secondary-actor-position-backlog"
-candidate_size = 310
-target_sha256 = "f22aa5117fe2b3976e76a87d35cc797a2da5cb200bfd0e59acea23c75f95f222"
-residual = ["9", "E", "10-48", "4A-4C", "4E-64", "69-6C", "6F-70", "72-75", "78-7C", "7E-80", "85-8A", "8C-A7", "A9-C2", "C4-C8", "CA-D9", "DB-E0", "E2-E5", "E7-FA", "FD-113", "116-135"]
-
 [frontier.update-secondary-actor-state-backlog]
 function = "UpdateSecondaryActorState"
 unit = "update-secondary-actor-state-backlog"
