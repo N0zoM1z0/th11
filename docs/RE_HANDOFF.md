@@ -192,9 +192,11 @@ The 25 affected exact units passed in 21 cold contexts. See
 `spell-210-cold-affected.log`. Keep the committed VM reader in comparisons:
 the dirty `SecondaryScript.cpp` experiment stacks the index and uses `RET 4`.
 
-The best no-regression warm candidate (`front202-170-time-helper`) leaves
-200 masked and 233 strict differences with the canonical field manifest.
-Its isolated cold primary build is in `front200-cold-root`.
+The isolated cold primary build in `front200-cold-root` reproduces the
+200 masked / 233 strict no-regression candidate on the canonical manifest
+(`front200-cold-oracle.json`). The 200-byte ratchet remains unpromoted;
+the affected replay with the position updater is queued in
+`front200-position-cold-root` behind the current position replay.
 The best warm candidate overall leaves 141 masked and 168 strict
 (`front143-170-owner-time-helper`). Two `114` offsets are still new
 against the tracked ratchet. Saving the file before the script removes

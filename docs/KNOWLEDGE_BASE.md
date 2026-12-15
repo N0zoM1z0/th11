@@ -637,6 +637,15 @@ choice. Keep the existing aggregate assignment; changing how the callee
 copies the three words did not remove the caller's EAX affinity. See
 `front141-reset-dataflow-delta.txt`.
 
+A fixed offset pointer shared with even one other motion arm does make
+VC9 preserve the pointer while copying it to EAX. However, VC9 assigns it
+EDI in the switch preamble and then reuses it throughout the surrounding
+motion arms. The dispatcher loses 64 bytes and no selector stays at its
+native offset. Sharing only the variable, with separate assignments per
+case, keeps EAX in `133`. The needed change is a separate value within
+`133`, not a live pointer across the switch. See
+`front141-motion-fixed-alias.log` and `front141-dispatch-motion-scope.log`.
+
 ## `112`'s file lookup changes the later record and packet schedules
 
 Load the animation file after decoding the offset but before adding the
@@ -685,8 +694,12 @@ The helper also combines with the earlier mask/counter pair on the tracked
 210-byte baseline. This version (`front202-170-time-helper`) repairs the
 eight `19C` bytes and the two `170` bytes with no newly differing offsets:
 200 masked, 233 strict, all 195 selector destinations, and the unmodified
-770-field canonical manifest. See `front200-normalized-delta.txt` and
-`front200-draft-strict.log`.
+770-field canonical manifest. The receipted cold primary link reproduces
+those numbers, and its entire normalized body is identical to both the
+warm candidate and the warm relink with the reconstructed position updater.
+That updater retains all 309 bytes and two fields. See
+`front200-cold-confirm.txt`, `front200-cold-oracle.json`, and
+`position-front200-primary-diagnostic.log`.
 
 Read-only C2 traces reproduce both the 143-residual link and its `114`
 file-first variant. All 494 choices and physical costs are identical,
