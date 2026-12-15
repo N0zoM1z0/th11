@@ -31,7 +31,7 @@ diagnostics below retain their recorded independent context.
 | PushSecondaryValue | 45DC30 | 71 | 70 /15 |
 | PopSecondaryValue | 45DC80 | 83 | Exact; both negative stack-cursor decrements |
 | BeginSecondaryStackFrame | 45DCE0 | 64 | Exact; no fields |
-| EndSecondaryStackFrame | 45DD20 | 41 | 41 /2 |
+| EndSecondaryStackFrame | 45DD20 | 41 | Exact; unsigned negative cursor decrement |
 | RelativeAddress | 45B5C0 | 15 | Exact; no fields |
 | SecondaryStackAbsoluteAddress | 45B5D0 | 3 | Exact; no fields |
 | SecondaryStackTop | 45B5E0 | 7 | Exact; no fields |
@@ -67,6 +67,11 @@ while making VC9 emit the native `add reg, -4` encoding rather than `sub reg,
 including its one external `__ftol2_sse` relocation. All 22 exact units sharing
 `SecondaryScript.cpp` passed targeted cold replay across four contexts after
 the change.
+
+`EndSecondaryStackFrame` now uses the same unsigned `Add(top, -4)` cursor
+expression before restoring the saved frame. Its independent 41-byte linked
+function is exact, and the same 22-unit, four-context cold replay passed after
+this change as well.
 
 ## 2026-11-27: interpreter source forms and context
 

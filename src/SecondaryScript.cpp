@@ -116,7 +116,7 @@ int __stdcall EndSecondaryStackFrame(SecondaryStack *self)
     int previous = self->frame;
     if (self->top - 4 >= 0)
     {
-        self->top -= 4;
+        self->top = Add(self->top, -4);
         self->frame = *reinterpret_cast<int *>(self->data + self->top);
     }
     self->top = previous;
