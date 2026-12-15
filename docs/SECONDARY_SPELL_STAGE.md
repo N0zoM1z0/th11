@@ -1136,8 +1136,26 @@ VM register assignments at each bind.
 Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
 `spell1808-narrow-cold-oracle.json`, `spell-stage-full-window-replay.log`,
 `spell-table-recovered-offset-audit.txt`, and `spell-stage-aligned-bind-bank.log`.
-The case-1 source variant is in the clean `$HOME/th11-spell1808` snapshot;
-the maintained source and frontier are unchanged.
+The clean `$HOME/th11-spell1808` snapshot also passed the cold replay of
+all eight affected exact owners. Its wide link gives the 1,808-byte
+initializer 344 differences after 101 fields; the dispatcher retains all
+195 selector destinations and the same replayed body (200 differences,
+770 fields). See `spell1808-affected-cold.log`,
+`spell1808-in-wide-cold-fields.log`, and `spell1808-dispatch-digest.txt`.
+
+Make the real binder a file member `AnimationFileView::BindAnimationScript(vm,
+scriptId)`, as suggested by TH10's loaded-file method. With the same private
+EDI file, EBX script, and EAX VM, VC9 now loads EBX before EAX at nine sites.
+The case-2 window is byte-exact in the warm narrow diagnostic, and the full
+initializer falls to **311 strict differences** after all 101 fields. A
+script-first free function or a rearranged inline wrapper does not reproduce
+that order. Separate scoped follower results restore the early call offsets
+but expand the local frame and displace the late cases. VC9 folds the
+TH10-style record copy back to a single advancing pointer, whereas retail
+advances both, and the surrounding prefix worsens. See
+`spell-stage-follower-binder-replay.log` and
+`spell-stage-follower-binder-bank.log`. The maintained source and frontier
+are unchanged; test the file member's wider callers before adopting it.
 
 ## Remaining adjacent record operations match complete owners
 

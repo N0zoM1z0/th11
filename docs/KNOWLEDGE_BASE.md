@@ -659,9 +659,13 @@ both ordinary assignment and placement initialization, then copies all
 three words into the actor. The case grows from 201 to 235 bytes. An
 out-of-line copy operator instead passes the preset in ECX and still
 keeps the offset in EAX across the call. Neither spelling produces the
-native `MOV EAX,ESI` with the actor position as the destination. See
-`resume/reset-result.log` and `resume-133-rvo-placement.txt` under
-`.analysis/gpt-6.2-sol-boss190/`.
+native `MOV EAX,ESI` with the actor position as the destination. A
+non-POD position result does elide the copy into the actor for both pointer
+and typed placement, but still uses EAX across the call. Its 27-byte callee
+schedules the three loads and stores differently (17 strict differences),
+and the dispatcher grows by four bytes. See `resume/reset-result.log`,
+`resume-133-rvo-placement.txt`, and `resume/dispatch-reset-class-return.log`
+under `.analysis/gpt-6.2-sol-boss190/`.
 
 A destination-terminated three-word copy isolates register preservation
 from argument placement. Its linked reset still takes EAX, but advances it
