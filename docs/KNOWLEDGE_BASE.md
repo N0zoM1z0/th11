@@ -715,17 +715,24 @@ the tracked ratchet. This is a route to keeping the `112` improvement
 without first solving the `114` scratch registers. See
 `front190-normalized-delta.txt` and `front190-draft-strict.log`.
 
-The `128` Y-load reversal is already present when VC9 enters `Lower`.
-The 200 candidate's adjacent `OPCONVERT` tuples read the position field
-then the reader's stack home; the 190 candidate reads them in the opposite
-order. `Lower` converts those same tuples to `_fmov` without reordering
-them. Pre-allocation `Peeps`, `Color`, and `X87MapGFxToSTx` preserve their
-order, and the second load has been folded into `FADD` by `Schedule` entry.
-The 494 allocator choices differ only in two EAX/ECX decisions, not in any
-floating choice. The instrumented links reproduce both complete normalized
-owners. Look before machine lowering for the cause rather than changing
-late x87 scheduling. See `front200-190-lower-stage-proof.txt`,
-`front200-190-color-x87-stage-proof.txt`, and `front200-190-c2-delta.txt`.
+The `128` reversal comes from `FactCanonSort` during the post-global
+`OptFuncExpr` pass, before machine lowering. Both candidates initially
+read the position Y first. The field's key is `0x28025` in both links.
+The reader temporary is symbol 830 in the 200 candidate (key `0x267DD`),
+but symbol 1056 in the 190 candidate (key `0x2841D`). Descending sort
+therefore moves the reader value ahead of the field only in the latter.
+`Lower`, register allocation, and x87 stack mapping retain that order.
+Both instrumented links reproduce their full normalized owners. See
+`front200-190-fact-hash-proof.txt` and `front200-190-lower-stage-proof.txt`.
+
+Bind the Y-component pointer before the three displacement reads in
+`128`, then use the ordinary world-component assignments in `191`.
+Together these restore both arms and keep the paired-mask gain in `19C`,
+without touching `114`. The 184 masked / 214 strict candidate repairs 16
+more offsets than the cold 200 baseline and introduces none. All 195
+selectors stay fixed; of the 770 fields, only the `112` master load moves
+(`+0xACA` to `+0xAC0`, same symbol and target). See
+`front184-normalized-delta.txt` and `front184-draft-strict.log`.
 
 Read-only C2 traces reproduce both the 143-residual link and its `114`
 file-first variant. All 494 choices and physical costs are identical,

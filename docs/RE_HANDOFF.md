@@ -197,6 +197,11 @@ The isolated cold primary build in `front200-cold-root` reproduces the
 (`front200-cold-oracle.json`). The 200-byte ratchet remains unpromoted;
 the affected replay with the position updater is queued in
 `front200-position-cold-root` behind the current position replay.
+The best no-regression warm link is now 184 masked / 214 strict. It
+recovers the `112` file lookup without undoing `128`, `191`, or `19C`.
+Keep its animation-file view local to the dispatcher before promotion;
+placing the accessor in `SecondaryActorState.hpp` widens the exact
+consumer scope considerably. See `front184-normalized-delta.txt`.
 The best warm candidate overall leaves 141 masked and 168 strict
 (`front143-170-owner-time-helper`). Two `114` offsets are still new
 against the tracked ratchet. Saving the file before the script removes
