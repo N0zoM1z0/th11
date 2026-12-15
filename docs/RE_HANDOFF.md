@@ -192,26 +192,27 @@ field positions/types out of 770; the fields still need strict bindings. See
 - `164`'s explicit manager reload and `190`'s typed clear restore both complete
   windows. Sharing the beam X lifetime in `19D/1B0` restores the following case
   offsets and preserves the complete 75-byte `1C0` window.
-- Only `154`'s switch destination is off by one byte. The C2 trace ties this
-  to scratch choices starting in `14E`, not to the blocking predicates. A
-  slot-reference control recovers the downstream choices but lengthens `14E`
-  by one byte. See [the allocator finding](KNOWLEDGE_BASE.md#the-154-table-drift-starts-before-the-blocking-tests-2026-12-15).
-  The decoder and the `100`, `114`, `133`, and beam windows still have operand
-  or scheduling gaps.
+- The tracked layout has one displaced switch destination, `154`. Placing
+  the script last in the slot setter's source signature removes that drift
+  in the private candidate without changing its physical call ABI. See
+  [the allocator finding](KNOWLEDGE_BASE.md#the-154-table-drift-starts-before-the-blocking-tests-2026-12-15).
+  The `100`, `114`, `133`, tween, and decoder windows still have operand or
+  scheduling gaps.
 - All 25 affected exact units passed in 21 contexts with the committed VM
   reader. See `clean-cold-affected.log` (20 units) and `short-cold-affected.log`
   (five units, recovered using a shorter path after the wide link hit Wine's
   command-line limit). The dirty `SecondaryScript.cpp` experiment instead
   uses a stacked index and `RET 4`; keep it out of dispatcher comparisons.
 
-The private cold candidate has 470 masked differences and named bindings for
-all 25 angle and sentinel reads. A later incremental candidate reaches 450:
-changing the `155` script snapshot and the `168` HUD reload together preserves
-layout and recovers `168` and `16E`. Its cold build is in
-`operand-hud-cold-build.log`. The `154` selector cell still fails the draft
-strict comparison. See `operand-hud-slot-draft-strict.log` and
-`operand-hud-slot-combined.log`. These evidence paths are relative to
-`.analysis/gpt-6.2-sol-boss190/`.
+The private cold `450` candidate binds all 25 angle and sentinel reads.
+Changing the `155` script snapshot and `168` HUD reload together recovers
+`168` and `16E` without moving later entries (`operand-hud-cold-compare.log`).
+The newer slot-signature candidate has 417 masked differences and all 195
+selector destinations align. The draft comparison replays all 770 fields
+and leaves 462 byte differences (`slot-abi-name-last-draft-strict.log`). The
+three affected narrow slot units passed cold replay; the full dispatcher
+cold build is in `slot-name-last-cold-build.log`. Evidence paths here are
+relative to `.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
 

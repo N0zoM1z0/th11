@@ -299,9 +299,21 @@ script pointer did not change that sequence. Moving the dispatcher object to
 the end of the link or moving the motion support object first also leaves the
 masked body and every field position unchanged.
 
-See `blocking-register-review.txt`, `c2-localhud.trace`, `c2-slotreads.trace`,
-`dispatch-pdb-lines.txt`, and `link-layout-reviewed.txt` in
-`.analysis/gpt-6.2-sol-boss190/`.
+Putting the script after the frame limit in the slot setter's source signature
+recovers the 85-byte window without changing the physical call ABI. In the
+450-byte-residual control and the reordered build, the indexed address still
+consumes the same scratch choice. At the following frame-limit reload, both
+traces start their search at EAX, but the reordered call skips ECX as well and
+takes EDX. The next three choices then match native. The 30-byte setter,
+including `RET 4`, matches in the wide link and in its independent cold slot
+context. The three exact slot units passed that scoped replay.
+
+All 195 selector destinations now align. The prospective replay resolves all
+770 fields and compares all 16,556 bytes, with 462 differences remaining
+(417 before field replay). See `slot-name-last-c2-review.txt`,
+`slot-abi-name-last-draft-strict.log`, and `slot-name-last-cold-slot-contexts.log`
+in `.analysis/gpt-6.2-sol-boss190/`. The earlier failed controls are in
+`blocking-register-review.txt`, `c2-slotreads.trace`, and `link-layout-reviewed.txt`.
 
 ## The `168` HUD reload and the `155` script snapshot restore layout together (2026-12-15)
 
