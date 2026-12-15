@@ -271,6 +271,16 @@ and Y-phase homes are swapped (`ESP+0x24` and `ESP+0x28` before pushes).
 The point cursor and falloff homes are also swapped. Declaration order
 alone did not change the frame or extent.
 
+The native Y-phase home is not dedicated to the mesh. Before the mesh block,
+`ESP+0x24` holds the saved actor pointer across the tween calls and then the
+remaining-ID count in both animation-position loops. The aligned warm control
+spills the actor pointer at `ESP+0x2C` and reuses the count's `ESP+0x24` slot
+for radius instead; Y phase is at `ESP+0x28`. The stack-home mismatch is
+already visible in the earlier motion spill. TH10 uses a
+single animation-ID cursor and count for both position loops, which gives a
+source-level way to test the shared lifetime without moving mesh declarations
+again. See `resume/actor-stack-mesh-home-windows.txt`.
+
 This is a 4,203-byte warm diagnostic for the 4,230-byte owner: 124 fields,
 all 67 calls in native order, and 823 of 1,108 address-masked instructions
 matched within call windows, up from 700 in the direction control. The
