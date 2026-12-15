@@ -731,8 +731,11 @@ Together these restore both arms and keep the paired-mask gain in `19C`,
 without touching `114`. The 184 masked / 214 strict candidate repairs 16
 more offsets than the cold 200 baseline and introduces none. All 195
 selectors stay fixed; of the 770 fields, only the `112` master load moves
-(`+0xACA` to `+0xAC0`, same symbol and target). See
-`front184-normalized-delta.txt` and `front184-draft-strict.log`.
+(`+0xACA` to `+0xAC0`, same symbol and target). Keep the file accessor
+on a private dispatcher view of `SecondaryMasterView`. The equivalent
+free accessor flips eight X-add bytes in `118`; the private member
+preserves the 184 result and leaves the shared state header unchanged.
+See `front184-normalized-delta.txt` and `front184-local-initializer-strict.log`.
 
 Read-only C2 traces reproduce both the 143-residual link and its `114`
 file-first variant. All 494 choices and physical costs are identical,

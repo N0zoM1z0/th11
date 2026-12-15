@@ -192,16 +192,14 @@ The 25 affected exact units passed in 21 cold contexts. See
 `spell-210-cold-affected.log`. Keep the committed VM reader in comparisons:
 the dirty `SecondaryScript.cpp` experiment stacks the index and uses `RET 4`.
 
-The isolated cold primary build in `front200-cold-root` reproduces the
-200 masked / 233 strict no-regression candidate on the canonical manifest
-(`front200-cold-oracle.json`). The 200-byte ratchet remains unpromoted;
-the affected replay with the position updater is queued in
-`front200-position-cold-root` behind the current position replay.
-The best no-regression warm link is now 184 masked / 214 strict. It
-recovers the `112` file lookup without undoing `128`, `191`, or `19C`.
-Keep its animation-file view local to the dispatcher before promotion;
-placing the accessor in `SecondaryActorState.hpp` widens the exact
-consumer scope considerably. See `front184-normalized-delta.txt`.
+The isolated `front200-cold-root` reproduces 200 masked / 233 strict
+(`front200-cold-oracle.json`). A stronger warm candidate, 184 masked /
+214 strict, recovers the `112` file lookup without undoing `128`, `191`,
+or `19C`. A private animation-file view in the dispatcher preserves the
+184 result without changing `SecondaryActorState.hpp`. Its cold primary
+link and affected replay with the position updater are staged in
+`front184-position-cold-root`; this supersedes the queued 200 replay.
+See `front184-normalized-delta.txt` and `front184-local-initializer-strict.log`.
 The best warm candidate overall leaves 141 masked and 168 strict
 (`front143-170-owner-time-helper`). Two `114` offsets are still new
 against the tracked ratchet. Saving the file before the script removes
