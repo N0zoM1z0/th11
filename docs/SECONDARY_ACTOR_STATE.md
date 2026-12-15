@@ -367,16 +367,27 @@ Putting the zero-count flash path before the decrement path moves the HUD
 flag load past both sound calls, as in the target. In the first 160 bytes of
 this block, after replaying the spell pointer, the only four differing bytes
 are branch displacements into the still-different threshold and decrement
-tails. Explicit separate threshold comparisons did not improve the combined
-body. The best warm updater remains 4,171 bytes, with 893 of 1,108 instructions
-matched in the call-window diagnostic and the native `0x5C` frame.
+tails. Replacing the numerical threshold selection with TH10-style repeated
+flag-word tests restores the separate comparisons in both tails. Put the
+zero-modulo idle path before its clear-bit alternative. The warm aligned
+updater now matches the entire **425-byte flash block**, including both sound
+calls, both spell-pointer fields, and the HUD-pointer field. Its complete
+owner is 4,202 bytes with the native `0x5C` frame and 958 of 1,108 matched
+instructions in the call-window diagnostic. The 4,218-byte scratch/ID
+combination retains the full flash block but matches fewer instructions
+elsewhere. See `resume/actor-flash-th10-full-window.txt` and
+`resume/actor-flash-word-combine-replay.txt`.
 
 The full field inventory now pairs all 124 emitted fields with their native
 roles. The target has two additional absolute loads: the spell and enemy
 pointers in the second damage gate. The linked reference-status predicate
 helps C2 reuse their earlier values. Compiling the predicate separately as
 normal COFF restores both loads, but worsens the surrounding registers and
-control flow. Explicit volatile reloads instead increase the frame to `0x64`.
+control flow. Explicit volatile reloads in the updater increase the frame to
+`0x64`. A volatile status read in the predicate restores only the enemy reload
+and changes that 32-byte callee; a volatile root-pointer read preserves the
+callee's bytes but restores neither load. Factoring the gates into inline
+helpers also leaves both loads missing. See `resume/actor-damage-read-effects.log`.
 The class-returning tween still replays all 883 bytes and four fields, and the
 dispatcher still has 200 strict differences after all 770 fields replay.
 
