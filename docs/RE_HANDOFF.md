@@ -213,10 +213,11 @@ code; the stack-call control gives ESI but changes the ABI. Moving `112`'s
 file lookup before the script addition leaves two operand bytes in that
 case. The subsequent `front160-191-world-components` link retains the
 lookup and recovers `191` and `118`. Advancing the decoded-output pointer
-in `156` then restores one SIB byte. The best diagnostic leaves 151 masked
-and 178 strict differences, with only two new `114` offsets against the
+in `156` restores one SIB byte, and an inline flag-word pair in `133`
+restores eight bytes in `19C`. The best diagnostic leaves 143 masked and
+170 strict differences, with only two new `114` offsets against the
 tracked ratchet. Work on those registers and the `133` live range. See
-`front151-normalized-delta.txt` and `front162-c2-choice-delta.txt`.
+`front143-normalized-delta.txt` and `front162-c2-choice-delta.txt`.
 The motion updater `UpdateSecondaryActorPosition` (`0x411610`) matches all
 309 bytes and two fields in the cold primary-TU link with the 210 source
 (`position-cold-exact.json`). Its four primary sibling owners also pass.

@@ -623,9 +623,11 @@ actor updater before or after it in the same TU, changes their MAP/PDB
 object ownership but not the normalized code of any of those owners. A
 fixed-index array view of the four contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
-instead adds 32 bytes and moves every selector entry. See
-`front162-reset-members.log`, `front162-same-tu-normalized.txt`, and
-`front152-motion-bank-retry.log`.
+instead adds 32 bytes and moves every selector entry. Out-of-line position
+constructors with no argument or a specialized preset reference also reproduce
+the 27-byte callee after replaying its three loads, yet both leave the caller
+using EAX and shorten `133` by four bytes. See `front162-same-tu-normalized.txt`,
+`front152-motion-bank-retry.log`, and `front151-133-constructor-native-delta.txt`.
 
 ## `112`'s file lookup changes the later record and packet schedules
 
@@ -659,6 +661,13 @@ byte at `+0x2D3D`. The full diagnostic is now 151 masked and 178 strict
 bytes away, with no new offsets relative to 152. The entry instruction
 reload and the post-call counter load still differ. See
 `front151-normalized-delta.txt` and `front151-draft-strict.log`.
+
+Passing the two flag words by reference to one inline mask helper in `133`
+then recovers eight bytes in the remote line-packet window `19C`, without
+changing `133`. The full residual is 143 masked and 170 after strict field
+replay. The eight `19C` bytes are the only normalized changes; field positions
+and selector destinations are unchanged. See `front143-normalized-delta.txt`
+and `front143-draft-strict.log`.
 
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
