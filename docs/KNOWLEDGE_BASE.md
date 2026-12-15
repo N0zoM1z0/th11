@@ -675,6 +675,15 @@ This control isolates a callee-clobber effect without changing the incoming
 register, unlike the earlier stack-argument control. See
 `resume/reset-copy-forms.log` and `resume-133-reset-to-end.txt`.
 
+A reset that returns the destination record can keep the 27-byte body
+while separating the input and result in the caller. Using the return
+value for one mode clear and the original record for the other restores
+`MOV EAX,ESI`, but leaves one clear using EAX as its base and changes the
+owner layout. Discarding the return value restores the old EAX lifetime.
+The extra live value explains the improvement; it is not a source form
+of the native mask sequence. See `resume/reset-dual-values.log` and
+`resume/reset-discard-values.log`.
+
 ## `112`'s file lookup changes the later record and packet schedules
 
 Load the animation file after decoding the offset but before adding the
@@ -802,6 +811,23 @@ member from `103`, `10D`, `112` and `114` left all 16,556 normalized caller
 bytes unchanged, including argument setup and the saved-ID stores. The
 receiver spelling alone does not explain these schedules. See
 `front141-emitter-receiver-delta.txt`.
+
+## Naming the layer base recovers the full `103` window
+
+After the second script read, resolve the animation file first and save
+`self->enabled` as `layerBase`. Add six in the factory argument. Naming
+the final layer instead leaves part of the wrong argument setup. With
+the `137` beam/slot source, the separate X form in `133` and indexed
+output in `156` retain all 195 selector offsets. All 232 bytes of `103`
+agree after replay within the 770-field dispatcher comparison.
+
+That diagnostic is 148 masked / 168 strict. It reverses the X-add in
+`128` and the world Y/Z adds in `191`, where the staged result stores
+also move. The Y/Z load order already differs before `Color`; `X87Map`
+does not introduce the reversal. Tracing reproduces both complete
+normalized bodies. See `resume/front148-layer-strict.log`,
+`resume/record191-trace-reproduction.log`, and `c2-record191-{137,148}.trace`
+under `.analysis/gpt-6.2-sol-boss190/`.
 
 ## Separate the two beam-position lifetimes
 

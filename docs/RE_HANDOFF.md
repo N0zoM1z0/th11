@@ -38,9 +38,14 @@ in `0x128` (`+0xD00..0xD05`). See `resume/recombine-beam-strict.log` and
 - **`0x114` and `0x128` are the promotion gates for 137.** The typed
   slot repairs the factory setup, but the returned ID, saved script and
   saved file land in the wrong registers. Swapping snapshots does not
-  change C2's register choices. Also open: install setup in `0x103` and
-  `0x10D`, the instruction reload in `0x156`, and the x87 schedule in
-  `0x1AD`. `0x19D` still has two Z-add operand differences in 174.
+  change C2's register choices. Also open: install setup in `0x10D`, the
+  instruction reload in `0x156`, and the x87 schedule in `0x1AD`. `0x19D`
+  still has two Z-add operand differences in 174.
+- **`0x103` matches in a separate diagnostic.** Name `layerBase` after
+  resolving the file, then add six at the factory call. The full replay
+  confirms the 232-byte arm in the 148 / 168 candidate, but the change
+  reverses arithmetic in `0x128` and `0x191`. See
+  `resume/front148-layer-strict.log` and `c2-record191-{137,148}.trace`.
 - `FactCanonSort` reorders `0x128`'s Y-add before machine lowering. Both
   field and reader keys can change when unrelated expressions move, so
   recheck the whole owner after edits. See `c2-beam137facts.trace` and
