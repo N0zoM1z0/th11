@@ -115,6 +115,25 @@ Evidence: `state46-ghidra-part-{a,b}.txt`, `state57-chain-opacity.log`,
 `state60-pair-return.log` and `state63-align-graph-*-observations.txt` in
 `.analysis/gpt-6.2-sol-dispatch/`.
 
+### Adding the native callers does not recover stack alignment
+
+Ghidra found two direct callers of `0x411750`: actor creation at `0x410A21`
+and the master tick at `0x41147`. Actor creation was already present in the
+wide dispatcher family. Adding the real master tick, then its callback and
+host registration with the extension loader, leaves all 4,125 masked bytes
+of the updater unchanged, including `SUB ESP, 0x60` without realignment.
+The tick matches all 105 bytes after replaying its two call fields when
+added alone or with the callback; host registration grows the tick to 123
+bytes in that diagnostic link. The dispatcher is identical to the tracked
+body after replaying all 770 fields in all three links.
+
+The missing inbound edge is therefore not sufficient to explain the frame.
+Investigate the lower `UpdateSecondaryScripts` call path and the updater's
+local stack homes rather than enlarging the master-side link further.
+Evidence: `state-native-current-callers.txt`, `relink-actor-graph-v3.log`,
+and `relink-actor-graph-strict-offsets.txt` under
+`.analysis/gpt-6.2-sol-boss190/resume/`.
+
 ### Mesh staging (2026-12-13)
 
 Before `ResetStageMesh`, the native updater copies the world vector into

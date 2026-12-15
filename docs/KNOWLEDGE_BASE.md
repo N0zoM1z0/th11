@@ -773,6 +773,14 @@ reverse an add. The read-only traces reproduce the ordinary linked
 bytes after field replay. See `c2-beam137facts.trace`,
 `c2-beam144facts.trace`, and `resume/tu-and-trace-strict.log`.
 
+On the tracked 174 / 200 source, changing just `114` to use a typed first
+animation slot and scalar result yields 138 masked / 161 strict, with all
+195 selectors and 770 fields. It introduces the same eight new strict
+offsets as the 137 / 160 recombination, including `128`'s Y-add. The merge
+and output cursor are therefore not required to reproduce that regression.
+The simpler `resume-dispatch-combo-01000` is a useful control for C2 traces;
+see `resume/dispatch-factorial.log` under `.analysis/gpt-6.2-sol-boss190/`.
+
 Bind the Y-component pointer before the three displacement reads in
 `128`, then use the ordinary world-component assignments in `191`.
 Together these restore both arms and keep the paired-mask gain in `19C`,
