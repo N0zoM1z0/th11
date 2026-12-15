@@ -701,6 +701,20 @@ That updater retains all 309 bytes and two fields. See
 `front200-cold-confirm.txt`, `front200-cold-oracle.json`, and
 `position-front200-primary-diagnostic.log`.
 
+On the 200 baseline, the typed `112` lookup plus the `191` component
+assignments still shorten `191` by five bytes. VC9 loads world X first
+and folds the indexed local X into the already calculated pointer. Take
+local X before binding the local vector, and read world X directly from
+`self->world.position.x` while keeping the world reference for Y and Z.
+This restores the complete 244-byte `191` arm and all 195 selector
+positions without changing `114`. The `112` arm recovers 17 bytes, but
+`128` flips six Y-add bytes and `19C` gives back eight. The paired mask
+helper in `133` recovers those `19C` bytes without changing `133`, for
+190 masked / 220 strict. Only `+0xD00..+0xD05` in `128` are new against
+the tracked ratchet. This is a route to keeping the `112` improvement
+without first solving the `114` scratch registers. See
+`front190-normalized-delta.txt` and `front190-draft-strict.log`.
+
 Read-only C2 traces reproduce both the 143-residual link and its `114`
 file-first variant. All 494 choices and physical costs are identical,
 including the `133` EAX preference. The reordered snapshots exchange the
