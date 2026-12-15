@@ -271,16 +271,6 @@ and Y-phase homes are swapped (`ESP+0x24` and `ESP+0x28` before pushes).
 The point cursor and falloff homes are also swapped. Declaration order
 alone did not change the frame or extent.
 
-The native Y-phase home is not dedicated to the mesh. Before the mesh block,
-`ESP+0x24` holds the saved actor pointer across the tween calls and then the
-remaining-ID count in both animation-position loops. The aligned warm control
-spills the actor pointer at `ESP+0x2C` and reuses the count's `ESP+0x24` slot
-for radius instead; Y phase is at `ESP+0x28`. The stack-home mismatch is
-already visible in the earlier motion spill. TH10 uses a
-single animation-ID cursor and count for both position loops, which gives a
-source-level way to test the shared lifetime without moving mesh declarations
-again. See `resume/actor-stack-mesh-home-windows.txt`.
-
 This is a 4,203-byte warm diagnostic for the 4,230-byte owner: 124 fields,
 all 67 calls in native order, and 823 of 1,108 address-masked instructions
 matched within call windows, up from 700 in the direction control. The
@@ -305,6 +295,34 @@ control still has 124 fields and all 67 calls; its dispatcher retains 195
 selectors and 200 strict differences. See
 `resume/actor-y-external-const-pair-prefix.txt` and
 `resume/actor-motion-tween-frame-windows.log`.
+
+### The animation-ID loops share a home with the mesh Y phase
+
+Native `ESP+0x24` holds the local-motion receiver across the tween calls, the
+remaining count in both animation-position loops, and finally the Y phase.
+The aligned warm control spills the receiver at `ESP+0x2C` and reuses the
+count's slot for radius, leaving Y phase at `ESP+0x28`. The mismatch is
+already visible before the mesh. TH10's common cursor and count are a
+better lead than moving the mesh declarations again.
+
+Passing the existing ID class through a typed cursor still builds an argument
+slot before `PositionSecondaryAnimationRaw`. A scalar ID removes that slot
+but shrinks the callee to 86 bytes. A plain one-word struct replays all 97
+callee bytes and both fields in the warm graph. Reading the struct directly
+from the ID array restores the push in ECX and matches the 18-byte loop from
+`0x412010` through the back edge after replaying its call. There is one extra
+alignment byte before the loop. The whole updater is still 4,171 bytes and
+has more damage-window differences. The dispatcher retains 200 strict
+differences after all 770 fields replay.
+
+Sharing the animation count and mesh phase through a scratch union restores
+`ESP+0x28` for radius and `ESP+0x24` for Y phase with the `0x5C` frame. VC9
+moves the count to `ESP+0x14` and expands its decrement. Both variants retain
+the exact 70-byte death window and pair all 124 emitted field roles. See
+`resume/actor-stack-mesh-home-windows.txt`,
+`resume/actor-raw-animation-exact-loop.txt`,
+`resume/actor-raw-animation-loop-replay.txt`, and
+`resume/actor-word-call-death-window.txt`.
 
 ### Real damage and transition callees recover the death branch
 
