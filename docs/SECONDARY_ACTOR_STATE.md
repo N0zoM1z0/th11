@@ -117,9 +117,9 @@ Evidence: `state46-ghidra-part-{a,b}.txt`, `state57-chain-opacity.log`,
 
 ### Adding the native callers does not recover stack alignment
 
-Ghidra found two direct callers of `0x411750`: actor creation at `0x410A21`
-and the master tick at `0x41147`. Actor creation was already present in the
-wide dispatcher family. Adding the real master tick, then its callback and
+The initial Ghidra xref query for `0x411750` reported actor creation
+(`0x410A21`) and the master tick (`0x41147`). Actor creation was already
+present in the wide dispatcher family. Adding the real master tick, then its callback and
 host registration with the extension loader, leaves all 4,125 masked bytes
 of the updater unchanged, including `SUB ESP, 0x60` without realignment.
 The tick matches all 105 bytes after replaying its two call fields when
@@ -149,6 +149,28 @@ See `c2-align-*.trace`, `resume/trace-actor-doublealign*.log`,
 `resume/actor-state-aligned-windows.txt` under `.analysis/gpt-6.2-sol-boss190/`.
 The traced links reproduce every byte of the four inspected owners: actor
 factory, state updater, script scheduler and dispatcher.
+
+The retained 12-byte adapter at `0x411600` provides a third call at `0x411606`.
+It is not defined as a function in Ghidra, so review its explicit span rather
+than relying on the first xref list. As `/GL` support, the real adapter keeps
+all 12 bytes but does not change the updater's alignment. As normal-COFF
+support, the adapter takes a stack input and grows to 18 bytes; C2 sees the
+updater as externally referenced (symbol flags `0x2030`) and realigns it.
+Unlike the normal-master control, this preserves the real `/GL` timer call:
+the master matches 105 bytes after replay of its two fields, and the pair
+calls keep the native EDI tween and EBX output. The result home is still
+`ESP+0x38` instead of `ESP+0x30`. The 4,274-byte updater in this diagnostic
+is not exact. See `resume/native-actor-tail-adapter.txt`,
+`resume/actor-adapter-pair-abi.txt`, and `c2-align-adapter-normal.trace`.
+
+The earlier normal-master control had reversed the pair registers because
+its ordinary call made `AdvanceStageTimer` take a stack input. Exposing
+only the state adapter does not change the timer's ESI entry. Substituting
+the maintained `StageTimer.cpp` body for the duplicate in `StageTween.cpp`
+also recovers all 83 timer bytes and four fields in both warm actor graphs.
+The updater and dispatcher keep the same address-masked bodies.
+Evidence: `resume/actor-actual-timer-relink.log` and
+`resume/actor-actual-timer-normalized-proof.txt`.
 
 ### Mesh staging (2026-12-13)
 
