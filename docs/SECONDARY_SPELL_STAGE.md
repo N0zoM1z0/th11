@@ -1106,6 +1106,39 @@ existing public ID type. Evidence:
 `.analysis/spell-init-empty-id-destructor-full-replay-20261201.json` and
 `.analysis/spell-init-empty-id-destructor-owner-comparison-20261201.txt`.
 
+## The case-1 fallthrough restores the entire initializer layout
+
+Spell indexes below two take the case-1 `0x0B` overlay; the others take
+`0x0A`. Test `spellIndex >= 2`, return from the `0x0A` branch, and leave
+`0x0B` in the fallthrough path. This preserves the signed condition and
+lets VC9 share the `0x0A` tail without moving case 1's `0x0B` call into it.
+TH10's `EnemyGameStateView::StartSpell` uses the same predicate with different
+script IDs. The narrow TH11 candidate grows from 1,800 to **1,808 bytes**,
+and all seven switch entries reach their native offsets. The cold primary-TU
+Oracle replays all 101 fields and reports **365 byte differences**; 303 are
+before the first case.
+
+The old masked frontier counted eight coincidental matches at displaced
+instructions. Seven were zero bytes of a VM byte-store displacement that
+lined up with the next script ID's immediate; the eighth was a byte of a
+displaced call that lined up with the result-slot address. The aligned
+candidate has 307 masked differences versus 802 before. Judge further
+changes against the restored layout, not the old offsets.
+
+Binding overlay results directly into the expired spell-index home can
+match the complete case-6 and case-7 windows, but it also hoists the input
+load into the prologue and worsens the whole owner to 418 strict differences.
+Doing the same with the duration home expands the body and changes the
+field inventory. Keep the existing slot declarations. The main remaining
+work is the early follower factory order and the order of the script and
+VM register assignments at each bind.
+
+Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
+`spell1808-narrow-cold-oracle.json`, `spell-stage-full-window-replay.log`,
+`spell-table-recovered-offset-audit.txt`, and `spell-stage-aligned-bind-bank.log`.
+The case-1 source variant is in the clean `$HOME/th11-spell1808` snapshot;
+the maintained source and frontier are unchanged.
+
 ## Remaining adjacent record operations match complete owners
 
 The three remaining entries from the 208-byte neighborhood now match their
