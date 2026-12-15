@@ -20,6 +20,15 @@ int __stdcall UpdateSceneProjectileBoundaryEffects(int effects);
 void __cdecl ClearSecondaryDialogueActors();
 using namespace SecondaryHostInstructions;
 
+namespace SecondaryHostMotionOperands
+{
+extern const double Missing;
+extern const double HalfPi;
+extern const double Pi;
+extern const double TwoPi;
+}
+
+
 // The host bullet-effects and circular-sampling owners use this same
 // two-float member at 0x4197B0, not the separate SecondaryVector2 polar copy.
 struct SecondaryHostBulletPolarVector
@@ -32,6 +41,18 @@ namespace
 {
 namespace DispatcherOperands
 {
+__forceinline bool Present(float value)
+{
+    return value > SecondaryHostMotionOperands::Missing;
+}
+__forceinline float MirroredAngle(float value)
+{
+    float difference = static_cast<float>(value - SecondaryHostMotionOperands::HalfPi);
+    float wrapped = NormalizeAngle(difference);
+    difference = static_cast<float>(SecondaryHostMotionOperands::HalfPi - wrapped);
+    return NormalizeAngle(difference);
+}
+
 __forceinline float Real(SecondaryActorStateView *self, int index)
 {
     SecondaryActorManagerView *manager = self->owner;
@@ -158,6 +179,10 @@ int __thiscall SecondaryActorStateView::ExecuteInstruction()
     int angleIndex;
     using DispatcherOperands::Integer;
     using DispatcherOperands::Real;
+    using DispatcherOperands::Present;
+    using DispatcherOperands::MirroredAngle;
+    using SecondaryHostMotionOperands::Pi;
+    using SecondaryHostMotionOperands::TwoPi;
     switch (opcode.selector)
     {
 #include "SecondaryActorInstructionCases.inc"

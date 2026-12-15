@@ -182,52 +182,29 @@ large contexts, so removing it needs those exact units replayed.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
-`src/SecondaryActorInstructions.cpp` and `src/SecondaryActorInstructionCases.inc`
-cover all 154 handled opcodes. The cold contribution with the committed VM
-reader matches the complete 16,556-byte extent (15,780 code + 776 table bytes).
-It has 502 masked residual bytes, down from 2,540. There are 754 matching
-field positions/types out of 770; the fields still need strict bindings. See
-[dispatcher evidence](SECONDARY_HOST_DISPATCH.md#2026-12-15-record-reset-and-beam-layout).
+The tracked `src/SecondaryActorInstructions.cpp` covers all 154 handled
+opcodes and the complete 16,556-byte extent. Placing the script last in the
+slot setter's source signature restores the `154` destination without
+changing the physical ABI. All 195 selectors now agree. The cold frontier
+has 417 masked differences; the strict Oracle replays all 770 fields and
+leaves 462 differing bytes. The 25 affected dispatcher consumers and three
+narrow slot units pass cold replay (`slot-name-last-cold-affected.log` and
+`slot-name-last-cold-slot-contexts.log`). See `slot-name-last-cold-oracle.json`
+and the [slot allocation finding](KNOWLEDGE_BASE.md#the-154-table-drift-starts-before-the-blocking-tests-2026-12-15).
+Keep the committed VM reader in comparisons: the dirty `SecondaryScript.cpp`
+experiment changes its index ABI to a stacked input and `RET 4`.
 
-- `164`'s explicit manager reload and `190`'s typed clear restore both complete
-  windows. Sharing the beam X lifetime in `19D/1B0` restores the following case
-  offsets and preserves the complete 75-byte `1C0` window.
-- The tracked layout has one displaced switch destination, `154`. Placing
-  the script last in the slot setter's source signature removes that drift
-  in the private candidate without changing its physical call ABI. See
-  [the allocator finding](KNOWLEDGE_BASE.md#the-154-table-drift-starts-before-the-blocking-tests-2026-12-15).
-  The `100`, `114`, `133`, tween, and decoder windows still have operand or
-  scheduling gaps.
-- All 25 affected exact units passed in 21 contexts with the committed VM
-  reader. See `clean-cold-affected.log` (20 units) and `short-cold-affected.log`
-  (five units, recovered using a shorter path after the wide link hit Wine's
-  command-line limit). The dirty `SecondaryScript.cpp` experiment instead
-  uses a stacked index and `RET 4`; keep it out of dispatcher comparisons.
-
-The private cold `450` candidate binds all 25 angle and sentinel reads.
-Changing the `155` script snapshot and `168` HUD reload together recovers
-`168` and `16E` without moving later entries (`operand-hud-cold-compare.log`).
-The newer slot-signature candidate has 417 masked differences and all 195
-selector destinations align. The draft comparison replays all 770 fields
-and leaves 462 byte differences (`slot-abi-name-last-draft-strict.log`). The
-three affected narrow slot units passed cold replay; the full dispatcher
-cold build is in `slot-name-last-cold-build.log`.
-
-The private cold `spell-name-index-first` candidate has 359 masked
-differences and 396 after the cold Oracle replays all 770 draft fields.
-`spell-232-packet-store-position-assignment` keeps all 195 selectors aligned
-and has 210 masked differences, with no new offsets against the tracked
-frontier (243 differences after draft replay). The `11D` angle and speed fix
-the shared stack homes; the `191` position lifetime restores the five lost
-bytes, and `118` uses the same vector sum. Packet vector assignment then
-restores `199`. See [the coupled codegen finding](KNOWLEDGE_BASE.md#11ds-selected-speed-restores-the-tween-stack-homes-2026-12-15).
-The 210-residual cold build supersedes the stopped 247 build. The newer
+The private 210-residual checkpoint passes the cold ratchet and the cold
+Oracle replays all 770 fields, leaving 243 differences. The `11D` angle and
+speed restore the shared stack homes; the `191` position lifetime restores
+five lost bytes. Typed packet assignment restores the indexed `199` stores.
+Scoped consumer replay is in `spell-210-cold-affected.log`. The newer
 `front210-114-decode-late-counter` diagnostic leaves 174 masked differences
 and 204 after field replay; its `114` window has six register bytes left.
-The largest remaining gaps are the `133` reset register lifetime and the
-animation creation schedules (`103`, `112`, `10D`). See `spell-210-cold-*`,
-`spell-index-first-cold-oracle.json`, and `front174-case-shapes.txt` in
-`.analysis/gpt-6.2-sol-boss190/`.
+Continue with the `133` reset register lifetime and the related animation
+creation schedules (`103`, `112`, `10D`). See `front174-strict-partition.txt`
+and [the coupled codegen finding](KNOWLEDGE_BASE.md#11ds-selected-speed-restores-the-tween-stack-homes-2026-12-15).
+These checkpoint artifacts are in `.analysis/gpt-6.2-sol-boss190/`.
 
 Build and compare the full dispatcher with:
 

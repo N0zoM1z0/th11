@@ -189,6 +189,22 @@ context when testing dispatcher codegen.
 Evidence in `.analysis/gpt-6.2-sol-boss190/`: `clean-cold-compare.log`,
 `clean-cold-fields.log`, `clean-cold-strict.log`, `series-c.log`, `series-d.log`.
 
+## 2026-12-15: slot call and complete dispatcher field replay
+
+The source order `(manager, slot, frameLimit, script)` keeps the native
+EAX slot, EDX manager, ECX script and stacked limit. It changes VC9's
+scratch choices around `14E` and restores the previously displaced `154`
+entry. The 30-byte slot setter remains exact, and the caller's full `14E`
+window agrees. Named double data binds the 25 motion sentinel and angle
+reads; it retains the native float-derived values.
+
+The cold 16,556-byte dispatcher keeps all 195 selector destinations and
+replays all 770 linked fields, leaving 462 byte differences (417 masked).
+The 25 exact dispatcher consumers in 21 contexts and the three narrow
+slot units passed scoped cold replay. See `slot-name-last-cold-oracle.json`,
+`slot-name-last-cold-affected.log`, and `slot-name-last-cold-slot-contexts.log`
+in `.analysis/gpt-6.2-sol-boss190/`.
+
 ## Motion source inside the large owner
 
 `src/SecondaryActorInstructionMotion.inc` implements all28 values118..133,

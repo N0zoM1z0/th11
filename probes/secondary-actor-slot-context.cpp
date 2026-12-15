@@ -6,7 +6,7 @@
 extern "C" void __stdcall SecondaryActorSlotProbe(RetainedSlotManagerView *self,
     int slot, int life, int limit, const char *script, const char *frameScript)
 {
-    SetSecondaryHostSlot(self, slot, script, limit);
+    SetSecondaryHostSlot(self, slot, limit, script);
     SetSecondaryHostLifeSlot(self, slot, life, limit, script, frameScript);
     self->SetFrameScript(slot, frameScript);
 }

@@ -30,8 +30,8 @@ float *__stdcall SecondaryHostFloatDestination(SecondaryActorStateView *self);
 void __stdcall SetSecondaryHostAnimationFlag2(unsigned int *id);
 void __stdcall ResetSecondaryStateWithEffect(SecondaryActorEffectView *self,
     const CameraVector *position);
-void __stdcall SetSecondaryHostSlot(SecondaryActorManagerView *self, int slot,
-    const char *script, int frameLimit);
+void __stdcall SetSecondaryHostSlot(SecondaryActorManagerView *self, int slot, int frameLimit,
+    const char *script);
 void __stdcall InitializeSecondarySpellStage(const char *spellName, int spellIndex, int duration);
 void __stdcall FinishSecondaryHostSpell();
 int __stdcall SecondaryHostDialogueStatus();

@@ -9,23 +9,23 @@ case 0x109:
 case 0x100:
 {
     words = SpawnWords(instruction);
-    const SecondaryValue *payload = SpawnPayload(instruction) + words;
     SecondaryHostSpawnArguments arguments;
     memset(&arguments, 0, sizeof(arguments));
     {
-        float x = self->world.position.x;
         if (!(self->flags & 0x400000))
         {
-            arguments.position.x = ReadSecondaryHostRealValue(self, 1, payload[0].real) + x;
+            float x = self->world.position.x;
+            arguments.position.x = x + ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real);
             float y = self->world.position.y;
-            arguments.position.y = ReadSecondaryHostRealValue(self, 2, payload[1].real) + y;
+            arguments.position.y = y + ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real);
         }
         else
         {
             CameraVector position;
-            position.x = ReadSecondaryHostRealValue(self, 1, payload[0].real) + x;
+            float x = self->world.position.x;
+            position.x = x + ReadSecondaryHostRealValue(self, 1, SpawnPayload(instruction)[words + 0].real);
             float y = self->world.position.y;
-            position.y = ReadSecondaryHostRealValue(self, 2, payload[1].real) + y;
+            position.y = y + ReadSecondaryHostRealValue(self, 2, SpawnPayload(instruction)[words + 1].real);
             position.z = self->world.position.z;
             SelectSecondaryHostCamera(&ProjectionRenderer(), 0);
             CameraView &camera = ProjectionRenderer().camera;
@@ -708,7 +708,12 @@ case 0x146:
     break;
 case 0x147:
 {
-    int index = EffectIndex(self, Integer(self, 0));
+    int index = Integer(self, 0);
+    if (self->flags & 0x80000)
+    {
+        if (index == 1) index += 9;
+        else if (index == 4) index = 11;
+    }
     int value = Integer(self, 1);
     reinterpret_cast<int *>(&self->effect)[index] = value;
     break;
@@ -1054,13 +1059,15 @@ case 0x14e:
     SecondaryActorManagerView *owner = self->owner;
     owner->state.slots[slot].lifeThreshold = life;
     if (life >= 0)
-        SetSecondaryHostSlot(owner, slot, reinterpret_cast<const char *>(instruction) + 0x20, limit);
+        SetSecondaryHostSlot(owner, slot, limit, reinterpret_cast<const char *>(instruction) + 0x20);
     break;
 }
 case 0x155:
 {
     int slot = ReadSecondaryHostInteger(self, 0);
-    self->owner->state.slots[slot].frameScript = reinterpret_cast<const char *>(instruction) + 0x18;
+    SecondaryActorManagerView *owner = self->owner;
+    const char *frameScript = reinterpret_cast<const char *>(instruction) + 0x18;
+    owner->state.slots[slot].frameScript = frameScript;
     break;
 }
 case 0x19a:
@@ -1443,8 +1450,12 @@ case 0x162:
     break;
 }
 case 0x168:
-    ControlHud()->value43fc = ReadSecondaryHostInteger(self, 0);
+{
+    const int value = ReadSecondaryHostInteger(self, 0);
+    int &field = ControlHud()->value43fc;
+    field = value;
     break;
+}
 case 0x16d:
     MarkSecondaryHostEffects();
     break;
