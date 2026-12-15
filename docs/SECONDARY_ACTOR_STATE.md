@@ -328,6 +328,30 @@ Evidence: `resume/actor-real-damage-graph.log`,
 and `resume/actor-damage-source-dispatch-strict.log` under
 `.analysis/gpt-6.2-sol-boss190/`.
 
+### Put the zero flash count first
+
+Putting the zero-count flash path before the decrement path moves the HUD
+flag load past both sound calls, as in the target. In the first 160 bytes of
+this block, after replaying the spell pointer, the only four differing bytes
+are branch displacements into the still-different threshold and decrement
+tails. Explicit separate threshold comparisons did not improve the combined
+body. The best warm updater remains 4,171 bytes, with 893 of 1,108 instructions
+matched in the call-window diagnostic and the native `0x5C` frame.
+
+The full field inventory now pairs all 124 emitted fields with their native
+roles. The target has two additional absolute loads: the spell and enemy
+pointers in the second damage gate. The linked reference-status predicate
+helps C2 reuse their earlier values. Compiling the predicate separately as
+normal COFF restores both loads, but worsens the surrounding registers and
+control flow. Explicit volatile reloads instead increase the frame to `0x64`.
+The class-returning tween still replays all 883 bytes and four fields, and the
+dispatcher still has 200 strict differences after all 770 fields replay.
+
+Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
+`actor-flash-zero-first-prefix.txt`, `actor-damage-fields-flash-zero-first.txt`,
+`actor-damage-fields-combined-source-normal-reference.txt`, and
+`actor-flash-zero-first-dispatch-strict.log`.
+
 ### Mesh staging (2026-12-13)
 
 Before `ResetStageMesh`, the native updater copies the world vector into
