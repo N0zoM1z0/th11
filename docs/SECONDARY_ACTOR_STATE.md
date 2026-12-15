@@ -127,12 +127,28 @@ added alone or with the callback; host registration grows the tick to 123
 bytes in that diagnostic link. The dispatcher is identical to the tracked
 body after replaying all 770 fields in all three links.
 
-The missing inbound edge is therefore not sufficient to explain the frame.
-Investigate the lower `UpdateSecondaryScripts` call path and the updater's
-local stack homes rather than enlarging the master-side link further.
-Evidence: `state-native-current-callers.txt`, `relink-actor-graph-v3.log`,
-and `relink-actor-graph-strict-offsets.txt` under
-`.analysis/gpt-6.2-sol-boss190/resume/`.
+The missing inbound edge alone does not explain the frame. A read-only C2
+trace shows that the wide actor factory inherits stack alignment and the
+updater inherits it in turn (`0x400110` to `0x700110`). With the real chain
+registration and a normal-COFF callback, C2 realigns the 123-byte master tick
+itself. Both of the updater's callers then belong to aligned regions, so the
+updater still omits its own `AND ESP, -8`. The exact script scheduler and the
+radius-based Y phase change leave the decision unchanged.
+
+Compiling the master tick itself as normal COFF for a diagnostic makes the
+updater align locally (`0x400110` to `0x580110`). With the Y phase fix, the
+updater is 4,242 bytes with 124 fields. Its EBP frame, EBX state pointer and
+`ESP+0x10` world pointer return, but it reserves `0x6C` instead of `0x5C` and
+passes the pair result in EDI instead of EBX. With the old Y-phase source,
+the aligned frame was `0x64`. The 106-byte normal-COFF tick
+is not a substitute for the established 105-byte `/GL` tick. The dispatcher
+remains identical after all 770 fields replay.
+
+See `c2-align-*.trace`, `resume/trace-actor-doublealign*.log`,
+`resume/relink-actor-normal-master-phase-y.log`, and
+`resume/actor-state-aligned-windows.txt` under `.analysis/gpt-6.2-sol-boss190/`.
+The traced links reproduce every byte of the four inspected owners: actor
+factory, state updater, script scheduler and dispatcher.
 
 ### Mesh staging (2026-12-13)
 
@@ -164,9 +180,12 @@ The corrected source gives a 4,151-byte cold wide owner with 67 calls and
 cold dispatcher retains all 195 destinations and an identical full body
 after replay of its 770 fields. VC9 hoists the radius-based `NormalizeAngle`
 call to the inner-loop preheader, whereas the native call stays at the back
-edge. See `state-native-mesh-phase.txt`, `actor-phase-y-cold-owner.txt`,
+edge. The real angle normalizer compiled as normal COFF keeps the call at
+that edge, but also grows the dispatcher to 16,588 bytes in the same link.
+See `state-native-mesh-phase.txt`, `actor-phase-y-cold-owner.txt`,
 `actor-phase-y-cold-affected.log`, `actor-phase-y-cold-dispatch-offsets.txt`,
-and `actor-phase-y-loop-placement.txt` in `.analysis/gpt-6.2-sol-boss190/resume/`.
+`actor-phase-y-loop-placement.txt`, and `actor-state-world-and-homes.log` in
+`.analysis/gpt-6.2-sol-boss190/resume/`.
 
 ### Motion composition's nested quantization receiver
 
@@ -176,10 +195,14 @@ and polar returns, and `0x1C` local frame for `ComposeSecondaryMotion`
 to the normal-COFF quantizer push EBX instead of copying EBX to ESI. The
 ellipse angle also rounds through `ESP+0x14` rather than `ESP+0x10` before
 normalization; in the polar tail, X and Y publish earlier than in the
-target. Moving the aligned quantizer back into `/GL` must account for
-C2's link-wide EBX restriction, not just the nested ESI target. See
-`native-compose-and-advance.txt` and `compose-wide-candidate.txt` in the
-same evidence directory.
+target. The `/GL` aligned quantizer recovers all 99 of its own bytes but
+grows the composer to 226 bytes and displaces all dispatcher selectors.
+An unaligned `/GL` quantizer control leaves the dispatcher unchanged and
+recovers the 215-byte composer extent, but the composer still differs at
+28 offsets after pairing all seven fields, and the quantizer shrinks to
+88 bytes. Keep the accepted quantizer source. See `native-compose-and-advance.txt`,
+`compose-wide-candidate.txt`, and `actor-compose-abi.log` in the same evidence
+directory.
 
 ## Pointer-return correction and exact helpers
 
