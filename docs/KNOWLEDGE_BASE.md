@@ -620,8 +620,12 @@ reference leaves the dispatcher byte-identical after field normalization.
 The free-function spelling is not the cause of the EAX affinity. Joining
 `SecondaryHostMotion.cpp` to the dispatcher TU, or placing the neighboring
 actor updater before or after it in the same TU, changes their MAP/PDB
-object ownership but not the normalized code of any of those owners. See
-`front162-reset-members.log` and `front162-same-tu-normalized.txt`.
+object ownership but not the normalized code of any of those owners. A
+fixed-index array view of the four contiguous motion records also leaves
+`133` unchanged. Turning the paired motion selectors into array subscripts
+instead adds 32 bytes and moves every selector entry. See
+`front162-reset-members.log`, `front162-same-tu-normalized.txt`, and
+`front152-motion-bank-retry.log`.
 
 ## `112`'s file lookup changes the later record and packet schedules
 
@@ -648,6 +652,13 @@ of `112` and restores both the `191` window and the remote `118` X sum.
 and 179 after all 770 fields are replayed. All 195 selectors agree. Only
 two `114` register operands (`+0xA0A`, `+0xA10`) are new against the tracked
 ratchet. See `front152-whole-owner-delta.txt` and `front152-draft-strict.log`.
+
+In `156`, keep the indexed input but advance a separate decoded-output
+pointer. VC9 still uses the same machine loop and restores the single SIB
+byte at `+0x2D3D`. The full diagnostic is now 151 masked and 178 strict
+bytes away, with no new offsets relative to 152. The entry instruction
+reload and the post-call counter load still differ. See
+`front151-normalized-delta.txt` and `front151-draft-strict.log`.
 
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
