@@ -187,6 +187,14 @@ See `state-native-mesh-phase.txt`, `actor-phase-y-cold-owner.txt`,
 `actor-phase-y-loop-placement.txt`, and `actor-state-world-and-homes.log` in
 `.analysis/gpt-6.2-sol-boss190/resume/`.
 
+In the aligned diagnostic with the normal-COFF angle helper, address the
+mesh color channels directly on the vertex view rather than through a
+separate byte pointer. VC9 then keeps ESI as the vertex base, uses it for X,
+Y, Z and alpha, and advances only that vertex cursor. The same change
+through an intermediate channel reference does not recover the lifetime.
+The complete contribution is 4,231 bytes and still has stack-home and x87
+operand differences. See `actor-mesh-color-owner.log` in the same directory.
+
 ### Motion composition's nested quantization receiver
 
 The current wide family gets the native EBX receiver, separate Cartesian
