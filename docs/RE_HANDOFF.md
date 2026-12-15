@@ -211,8 +211,17 @@ The newer slot-signature candidate has 417 masked differences and all 195
 selector destinations align. The draft comparison replays all 770 fields
 and leaves 462 byte differences (`slot-abi-name-last-draft-strict.log`). The
 three affected narrow slot units passed cold replay; the full dispatcher
-cold build is in `slot-name-last-cold-build.log`. Evidence paths here are
-relative to `.analysis/gpt-6.2-sol-boss190/`.
+cold build is in `slot-name-last-cold-build.log`.
+
+The private cold `spell-name-index-first` candidate reduces the gap to 359
+masked differences and 396 after draft replay of all 770 fields. `156`'s
+early loop index restores `100`'s register roles and removes its index spill;
+only the two exchanged stack homes still differ in `100`. Continue with the
+`11D` tween: the TH10-style angle selection fixes those shared stack homes,
+but the normal-speed path lacks the native float store/reload and its case
+runs short. Compare the whole body before accepting either change. Evidence
+paths here are relative to `.analysis/gpt-6.2-sol-boss190/`; see
+`spell-index-first-cold-draft-strict.log` and `spell-11d-short-branch-deltas.txt`.
 
 Build and compare the full dispatcher with:
 

@@ -277,6 +277,17 @@ an earlier script pointer did not invert that allocation: it changed the
 owner extent and branch layout. See `c2-dispatcher.trace` and `series-h.log`
 in `.analysis/gpt-6.2-sol-boss190/`.
 
+Declaring `156`'s loop index before its length and stream operands changes
+that earlier allocation. The `100` word index now stays in EDI, and the
+instruction reload uses ESI as in native. All four remaining `100` differences
+are the offsets of the saved instruction and receiver. The decoder also
+recovers its original loop entry. The cold candidate keeps all 195 selector
+destinations aligned, with 359 masked differences and 396 after draft replay
+of all 770 fields. Some motion cases gain new stack-home differences. See
+`spell-index-first-cold-draft-strict.log`,
+`spell-index-first-structural-delta.txt`, `spell-index-first-regression-map.txt`,
+and `c2-spellindexcolor.trace` in the same directory.
+
 ## The `154` table drift starts before the blocking tests (2026-12-15)
 
 Adding `/Z7` to the primary dispatcher TU gives a PDB line map without
@@ -344,13 +355,14 @@ tables. The 4-byte groups at live `ESP+0x44` and `ESP+0x48` have weights 21 and
 20. Several native tween values need the other home, but the candidate group
 at `+0x18` also contains values whose native homes differ from one another.
 Changing only sort order cannot fix that grouping. The 417-residual trace
-also shows why the spawn and tween problems are coupled: the `100` word-index
-spill contributes two uses to the weight-21 group at `ESP+0x44`. Native keeps
-that index in EDI. Removing the spill could put the weight-20 group first,
-though several tween values would still need to move between groups. The
-ordinary and traced 417 builds agree across the entire dispatcher. See
-`slot-stack-colored-word-review.txt` and `c2-slotstack.trace` in
-`.analysis/gpt-6.2-sol-boss190/`.
+shows a two-use `100` word-index spill in the weight-21 group. The early
+`156` index removes it, leaving weight 19 and actually exchanging `+0x44`
+and `+0x48`. The saved instruction gains three uses, taking its group from
+40 to 43 while the receiver group stays at 40. Those two entry homes exchange
+as well. That explains why the `100` spill disappears but `ESP+0x1C` and
+`ESP+0x20` are wrong. The name-tagged and traced links reproduce the entire
+ordinary 359-residual body. See `c2-slotstack.trace`, `c2-spellindexstack.trace`,
+and `c2-spellindexnamed.trace` in `.analysis/gpt-6.2-sol-boss190/`.
 
 The wide link pools the missing-operand sentinel and rounded half-pi, pi and
 full-turn doubles at addresses with neither MAP names nor PDB contributions.
