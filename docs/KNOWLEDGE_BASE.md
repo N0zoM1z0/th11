@@ -617,8 +617,11 @@ and `front162-133-inline-policy.log` in `.analysis/gpt-6.2-sol-boss190/`.
 Nonvirtual reset members on either `CameraVector` or the enclosing motion
 record also emit the same 27-byte EAX/RET callee. Even returning the motion
 reference leaves the dispatcher byte-identical after field normalization.
-The free-function spelling is not the cause of the EAX affinity. See
-`front162-reset-members.log` and `front162-reset-and-file-normalized.txt`.
+The free-function spelling is not the cause of the EAX affinity. Joining
+`SecondaryHostMotion.cpp` to the dispatcher TU, or placing the neighboring
+actor updater before or after it in the same TU, changes their MAP/PDB
+object ownership but not the normalized code of any of those owners. See
+`front162-reset-members.log` and `front162-same-tu-normalized.txt`.
 
 ## `112`'s file lookup changes the later record and packet schedules
 
