@@ -394,7 +394,9 @@ The original combined math TU with this alignment changed thirteen other
 exact owners. Isolate quantization in SecondaryMotionQuantize.cpp; keep
 its independent primary proof /GL and compile it as normal COFF support
 in the existing consumer contexts. This restores all forty affected exact
-units across twenty cold contexts. The full dispatcher frontier keeps the
-real /GL quantizer. The original TU partition is still unknown. Evidence:
+units across twenty cold contexts. The later dispatcher frontier also uses
+the normal-COFF quantizer; exposing the 64-byte alignment to C2 across that
+link prevents the native EBX receiver in other actor owners. The original
+TU partition is still unknown. Evidence:
 .analysis/gpt-web-20261211-motion-math-resume/split-primary-strict.json
 and split-normal-affected.log.

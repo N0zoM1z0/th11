@@ -150,6 +150,37 @@ calls and a 120-field inventory. It uses a `0x60` local frame without
 realigning ESP; the normalized Z component's scale store is still absent. See
 `state62-cold-mesh-window.log` and `state62-cold-updater-owner.log`.
 
+### Mesh Y phase uses the captured radius after the first vertex
+
+The native updater seeds the local Y phase from actor `+0x162C`. Each vertex
+then replaces it with `NormalizeAngle(radius - step)`, using the radius read
+before the mesh-growth check. This is not a recurrence on the previous Y
+phase: `0x41227D` saves the radius at `ESP+0x28`, `0x412687` loads that same
+slot, and `0x4126A7` writes the new Y phase at `ESP+0x24`. The persistent
+actor phase still advances from its own field after the mesh loops.
+
+The corrected source gives a 4,151-byte warm wide owner with 67 calls and
+120 linked fields; the dispatcher body is unchanged after field replay.
+VC9 hoists the radius-based `NormalizeAngle` call to the inner-loop
+preheader in this build, whereas the native call stays at the back edge.
+The Y input is now modeled, but matching its call placement still depends
+on the math producer context. See `state-native-mesh-phase.txt`,
+`actor-phase-y-wide-owner-review.txt`, and `actor-phase-y-loop-placement.txt`
+in `.analysis/gpt-6.2-sol-boss190/resume/`.
+
+### Motion composition's nested quantization receiver
+
+The current wide family gets the native EBX receiver, separate Cartesian
+and polar returns, and `0x1C` local frame for `ComposeSecondaryMotion`
+(`0x459590`). Its full PDB body is 213 bytes versus 215 native. Both calls
+to the normal-COFF quantizer push EBX instead of copying EBX to ESI. The
+ellipse angle also rounds through `ESP+0x14` rather than `ESP+0x10` before
+normalization; in the polar tail, X and Y publish earlier than in the
+target. Moving the aligned quantizer back into `/GL` must account for
+C2's link-wide EBX restriction, not just the nested ESI target. See
+`native-compose-and-advance.txt` and `compose-wide-candidate.txt` in the
+same evidence directory.
+
 ## Pointer-return correction and exact helpers
 
 The21-byte456520 helper returns the VM pointer in EAX: the complete state caller
