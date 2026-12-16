@@ -1264,13 +1264,21 @@ and `resume/spell-member-candidate-dispatch-strict.log`. Constructing the
 request from a separate integer just before the call displaces two unrelated
 dispatcher arms. Build it in place at the first integer reader instead.
 
-With the original free binder, the same request keeps the native initializer
-extent and table but leaves **309 field-replayed differences**, including 54
-in the switch. Seven of those positions were absent from the maintained
-residual, so keep that build as a control.
-These request variants are not maintained source yet. The file-member
-binder still needs its own alignment and publication order recovered, and
-its affected exact callers must pass before the API changes land.
+The same request with the existing free binder reaches **254 masked / 309
+field-replayed differences** in both cold contexts. It retains all seven
+case offsets and 101 fields; cases 6 and 7 and the table match over the final
+335 bytes. The other five cases account for 54 differences in the order of
+loading the binder's script and VM arguments. The seven new raw offsets
+against the short build were coincidental zero bytes: each old byte was the
+end of a displaced `MOV [ESI+0x41C],AL`, not part of the original `MOV EBX,imm32`.
+See `resume/spell-free-layout-coincidences.txt` and
+`resume/spell-request-free-cold.log`.
+
+The free-binder source candidate is in `$HOME/th11-spell-request-free-cold`.
+Its rollout can be checked without changing the shared VM binder declaration.
+The file-member variant still needs the binder's own alignment and field
+publication order recovered; six representative exact factory and adapter
+owners passed, but the header affects other exact contexts too.
 
 The best artifacts are under the matching
 `resume-spell-request-layout-union-single-kind-member-overlay-index-home/`

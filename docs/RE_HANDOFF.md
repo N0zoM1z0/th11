@@ -65,11 +65,12 @@ avoids `+0xA10` at 135 / 158. See
 | `InitializeSecondarySpellStage` (`0x40C650`) | Maintained: 1,800/1,808 bytes, 757 masked differences. The cold member-binder/request candidate in `$HOME/th11-spell-member-candidate` has 1,808 bytes and **200 masked / 255 field-replayed differences** in both the narrow and real dispatcher links. All 101 fields and the 909-byte switch suffix agree; the dispatcher digest is unchanged. [Evidence and recipe](SECONDARY_SPELL_STAGE.md#reuse-the-expired-spell-index-for-overlay-results). |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate with 135 paired field roles; some field offsets and destinations still move. First remote-X master load uses EAX instead of EDX. [Global reads](SECONDARY_GLOBALS.md). |
 
-For spell work, start from the retained union-request link, not the
-superseded 263-difference link. All remaining initializer differences are
-in `+0x000..+0x382`; the early factory result lifetimes and the `0x95` duration
-home are still open. The file-member binder is 191/204 bytes and has not been
-promoted. Check its affected exact consumers before changing the shared API.
+The free-binder request candidate in `$HOME/th11-spell-request-free-cold`
+replays at **309 differences** with the same full extent and switch offsets.
+Its 55 affected exact units are being checked separately from the member API
+(`resume/spell-request-free-affected.log`). The early factory result lifetimes
+and the `0x95` duration home are still open. The file-member binder is
+191/204 bytes and has not been promoted.
 
 Build only the named context and replay changed exact consumers rather than
 the whole cohort. See the [knowledge base](KNOWLEDGE_BASE.md) for older findings
