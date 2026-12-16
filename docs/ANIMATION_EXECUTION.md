@@ -2251,6 +2251,42 @@ and has five opcode 41 operand differences instead of two. See
 `resume/anm-op41-cleanup-primary{,-quad-replay}.log` and
 `resume/anm-layout-cc-{cleanup,arm-replay}.log`.
 
+### The native frame and cursor spill can coexist in the primary graph
+
+Give the two three-component tween functions constructed result types with
+ordinary base-value copies. Keep their actual definitions and the interpreter
+caller in the same link. Neither result type alone shrinks the frame, but
+together they give **`0xCC` with the cursor still in `[esp+0x18]`**. All 16
+reloads use the native slot. The 12,004-byte primary draft keeps the recovered
+cleanup and 20 selectors, all 415 decoded fields, and the full 108-byte
+mode-quad comparison. Opcode 41 still has its two text-rounding differences.
+
+The debugger reproduced the complete before and after bodies. Both allocate
+25 stack colors. The three stage-vector and two integer-color result buffers
+lower the shared twelve-byte color's alignment from eight to four. It moves
+from `-184` to `-176` in C2's stack layout, and final packing drops eight
+bytes. This reproduces the earlier [return-type alignment finding](KNOWLEDGE_BASE.md#tween-result-types-account-for-the-remaining-frame-alignment-2026-11-26)
+in the graph that already has the native VM/cursor registers and cleanup.
+
+The remaining mismatch is not only in the caller. Component-wise converting
+constructors grow the stage helper to 887 bytes. A base-value copy keeps
+883 bytes and all four fields; reversing its second mode-17 addition leaves
+only `+0x155` and `+0x158` different in the complete helper. The interpreter
+is unchanged by that reversal. Do not replace the exact stage helper with
+the new signature until both bodies and their callers are ready.
+
+Keeping the constructed color result instead of slicing it to
+`AnimationIntVector` recovers the native byte loads and store registers.
+Putting the normal position first recovers `JNE` and the order of the two
+interleaved position copies. The combined draft sends all five results to
+`+0x20`; native uses `+0x24`. Sharing the clock restore moves the saved scale
+from `+0x64` to `+0x7C` (native `+0x74`) without moving those results or the
+cursor. Pause placement is unchanged.
+
+Evidence: `resume/anm-constructed-return-{graph,color-audit,copy-callee-replay,windows}.log`,
+`resume/anm-stage-constructed-mode17.log` and
+`resume/anm-result-caller-{byte-loads,clock-homes}.log`.
+
 ### Rotation and velocity operand order is already fixed before lowering
 
 Swapping the written products in the post-update code leaves the linked
