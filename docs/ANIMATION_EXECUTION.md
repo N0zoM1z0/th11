@@ -2187,3 +2187,13 @@ event register and cursor slot are still wrong. The saved scale moves from
 Neither variant is ready to replace the maintained source. See
 `resume/anm-fan-{curve-home,event-local,primary-compose}.log`
 and `resume/anm-fan-curve-prefix-recovery.txt`.
+
+Both real draw factory bodies restore ESI result passing in opcodes 90/92.
+The primary graph and the wide graph with those bodies assign the same
+seven result homes, but only opcode 91 keeps its native home in the `0xCC`
+control. Holding the layer as a reference rather than a copied integer
+moves the file load after the first two pushes in opcodes 96 and 90, as
+native does. It does not fix their result homes, and opcode 97 still loads
+the file before pushing the script. The selector and home changes must be
+checked together. See `resume/anm-fan-real-factory-homes.txt` and
+`resume/anm-fan-child-operands.log`.
