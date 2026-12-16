@@ -90,8 +90,12 @@ Both records are in the same statistics file. The exact row accessor
 and the menu looks up 175 spells. Within each `0x68D4` row the history starts
 at `+0x664`: `0x664 + 175*0x90 = 0x68D4` exactly. Thus `+0x27B64` is the
 start of row 6's history, not separate storage. TH10 also uses row 6 for
-its shared history. This gives the prefix a typed layout to test without
-changing the singleton or the order of the selector rereads.
+its shared history. Direct row indexing and an inline row accessor both
+produce a 1,824-byte VC9 link with all 101 fields paired and every switch
+entry shifted by 16 bytes. Using the existing `g_SecondaryGameplayStatistics`
+symbol for the same file pointer gives the same replayed body. Keep the
+layout finding, but not the source replacement yet. See
+`resume/spell-candidate-statistics-rows.log`.
 
 The initializer clears stage flags bit5, then sets it only if
 the auxiliary owner at 4A8D64 is active and the selection pair is
@@ -1247,13 +1251,17 @@ A read-only watchpoint in the 1,820-byte link catches the first interference
 edge in block 14: `ComputeLiveOnDef` at C2 RVA `0x10804D` passes the entire
 live set (`0x7F`, slots 0–6) to `SbvOr` for a follower's conflict row.
 Moving the preceding flag writes out of line repeats the same operation;
-restricting the stage pointer also leaves the results in conflict. Trace how
-the live set reaches that instruction rather than treating the coloring
-heuristic or the factory's register contract as the cause.
+restricting the stage pointer also leaves the results in conflict.
 
-The debugger links reproduce the complete debugger-free bodies. See
-`c2-spell-id-home-{typed,menu}.trace` and `resume/trace-spell-factory-edge-source-controls.log`
-under `.analysis/gpt-6.2-sol-boss190/`.
+Tracing the alias lookup at C2 RVA `0x10800A` shows two operands in spell
+block 14 share virtual-register key `0xA0`. Each points to all five result
+slots, including `created`. In the menu's straight-line factory block,
+each call has a separate key and sees only its own result and two enclosing
+slots. The difference is already present in the alias lists, before stack
+coloring. The next question is which two source operations create `0xA0`.
+The traced owners reproduce the ordinary 1,820- and 2,416-byte links. See
+`c2-spell-id-home-{typed,menu}-stack-aliases.trace` and
+`resume/spell-candidate-stack-alias-trace.log`.
 
 ## Reuse the expired spell index for overlay results
 
