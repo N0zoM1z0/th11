@@ -25,9 +25,10 @@ unchanged. Opcode 56 still has 37 differences in its 315-byte arm, and opcode
   `resume/anm-scale-x-{cold,canonical-namespace,cold-frontiers,cold-primary-delta}.log`.
 - The private 12,004-byte [constructed-return graph](ANIMATION_EXECUTION.md#the-native-frame-and-cursor-spill-can-coexist-in-the-primary-graph)
   combines frame `0xCC`, cursor `[esp+0x18]`, and 20/104 native selector offsets.
-  Its best stage tween still differs at `+0x155/+0x158`; the maintained
-  883-byte stage tween is exact. Don't trade an exact callee for a better caller.
-  The private [opcode 41 arm](ANIMATION_EXECUTION.md#the-opcode-41-text-branch-needs-the-same-float-home-as-the-scene-branch)
+  The constructed stage tween now passes all 883 bytes and all nine cold
+  StageTween units in `$HOME/th11-stage-constructed-cold`. Its target-first
+  helper uses velocity first for X only; the other caller contexts have not
+  adopted the changed return type. The private [opcode 41 arm](ANIMATION_EXECUTION.md#the-opcode-41-text-branch-needs-the-same-float-home-as-the-scene-branch)
   still has two text-rounding operands left. The pause block is still misplaced.
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
@@ -35,10 +36,10 @@ unchanged. Opcode 56 still has 37 differences in its 315-byte arm, and opcode
 - The private [composed float-arm graph](ANIMATION_EXECUTION.md#the-float-arm-layout-and-the-native-frame-are-separate-constraints)
   reaches 12,052 bytes with native selector-class order and the exact stage
   tween. Explicit strip sums remove three 8-aligned stack colors. Constructed
-  tween returns remove the last one and recover frame `0xCC`, but break the
-  stage callee and leave pause early. Rebuild from the exact stage callee and
-  use the explicit-sum graph to isolate the last shared result color. Neither
-  the frame nor the extent establishes a full interpreter match.
+  tween returns remove the last one. `composed-exact-stage` keeps the exact
+  stage body and frame `0xCC`, but is still 12,036 bytes, saves the clock at
+  `+0x68` instead of `+0x74`, and places pause too early. Use this graph for
+  the next frame and layout probes.
 
 ## Actor dispatcher (`0x412E30`)
 

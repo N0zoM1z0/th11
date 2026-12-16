@@ -2541,10 +2541,18 @@ uses the native `0xCC` frame and cursor `+0x18`, but still saves scale at
 `+0x68`. Its opcode 100 is the native 466 bytes, yet three reader call fields
 are displaced by three bytes. Splitting either control into scalar locals
 removes a vector color at the cost of new spill homes and a shorter arm.
-The constructed stage tween also regresses its formerly exact 883-byte
-body: the four fields replay, but two pairs of mode-17 operands reverse.
-Keep the existing callee; the caller's frame is not enough to adopt that ABI.
-See `resume/anm-composed-{frame-model,explicit-frame-trace,explicit-return-window,tween-callee-delta}.log`.
+The first constructed stage tween regressed four mode-17 operand bytes.
+`AdvanceTweenVelocity(target, velocity)` with `velocity.x + target.x` but
+`target.y + velocity.y` and `target.z + velocity.z` fixes all four. Passing
+`velocity` first with the same component expressions does not. The
+constructed-return stage snapshot passes all nine pinned cold StageTween
+units (two contexts), including the complete 883-byte body and its four
+fields. Replacing just that object in `composed-exact-stage` also replays all
+883 bytes and leaves the complete 12,036-byte interpreter unchanged after
+checking linked field roles. This removes the stage-body conflict from the
+native-frame probe; unrelated caller contexts still use the existing API.
+See `resume/anm-stage-{target-first,constructed-cold}.log` and
+`resume/anm-composed-{exact-stage-warm,explicit-frame-trace,explicit-return-window}.log`.
 
 ### The first expression pass reverses the arithmetic operands
 
@@ -2553,10 +2561,14 @@ pass with the same source order: opcode 9 has the rounded reader value first,
 and opcode 13 has the destination first. Between `OptFuncExpr` entry (return
 RVA `0x124923`) and the call to `GlobalOptimize` (`0x124983`), the maintained
 graph reverses opcode 13, while the named-receiver graph reverses opcode 9.
-The later factoring pass receives those orders and keeps them. Compare
-`c2-anm-dst-{initial,global,entry}-*.trace`: the two operand keys at the initial
-entry are still zero, but the local IDs feeding the expressions already differ.
-The debugger reproduced each complete 11,976-byte body in all three traces.
+Hardware watchpoints locate both reversals at the first `FactCanonSort`
+write (`0x42B06`). In the named-receiver add it moves the destination key
+`0x2E025` ahead of the reader key `0x2C1DD`; in the maintained multiply it
+moves the reader key `0x2C6BD` ahead of the destination key `0x2C025`. The
+post-global factoring pass preserves those orders. The initial entry keys
+are still zero, but the local IDs already differ. See
+`c2-anm-dst-{initial,initial-watch,global,entry}-*.trace`, each reproduced
+against the complete 11,976-byte linked owner.
 
 Binding the opcode 9 read to a const reference restores that arm's two-byte
 delta, but makes opcode 13 and both strips worse. Naming the position reference
