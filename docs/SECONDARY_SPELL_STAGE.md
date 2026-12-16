@@ -1178,6 +1178,44 @@ links reproduce the actual linked bodies. Look at the caller-region
 alignment and the early VM field publication order, not another public
 signature change. See `resume/trace-spell-binder-alignment.log`.
 
+## Read spell inputs through the shared game-state object
+
+The initializer's selectors, difficulty, stage and progress are fields at
+`+0x30`, `+0x34`, `+0x40`, `+0x48` and `+0x50` of the address-exposed game
+state at `0x4A56E0`. Read them through that object rather than five detached
+symbols. In VC9 RTM `/GL`, this puts both duration stores before the score
+loads and restores the native compare and score-store schedule. Keeping the
+existing selector rereads after the unbounded name copy also preserves the
+order of the two score operands. Removing those rereads' volatile casts
+reverses the loads, introducing a difference at `+0x316` after replay even
+though the masked count is the same.
+
+Cold narrow and dispatcher links agree on all 1,800 initializer bytes after
+replaying the same 101 field roles. The maintained masked frontier falls
+from 802 to **757**; in the full field-replayed comparison, **48 positions
+are fixed** (1,089 to 1,041) with no new differences. The 185-byte run from
+the first child-search loop through the `0x95` factory argument setup now
+matches. The candidate is still eight bytes short and six table targets are
+still displaced. The dispatcher retains its 196 strict differences and its
+replayed digest. All eight affected exact owners pass in seven cold contexts.
+
+In the separate 1,808-byte file-member-binder diagnostic, the same game-state
+view gives **208 masked / 263 strict** differences, all seven native table
+offsets and 101 fields. This removes 778 positions with no new differences
+once address fields are replayed. The case-7 result home at `+0x699` still
+breaks the masked frontier, where the old link matched by coincidence.
+Wrapping index and duration in a by-value request
+is not the same as two independent stack arguments: it grows the initializer
+to 1,856 bytes and moves the dispatcher by four bytes.
+
+Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
+`spell-game-state-native-spans.txt`, `spell-gamestate-reads-field-replay.txt`,
+`spell-gamestate-reads-strict-offset-diff.txt`,
+`spell-gamestate-reads-dispatch-digest.txt`, `spell-gamestate-reads-affected-cold.log`,
+`spell-real-game-state-fields.log` and `spell-request-layout.log`. The clean
+source and cold receipts are in
+`$HOME/th11-spell-gamestate-reads`.
+
 ## Remaining adjacent record operations match complete owners
 
 The three remaining entries from the 208-byte neighborhood now match their

@@ -1,3 +1,4 @@
+#include "SecondaryActorInstructionControl.hpp"
 #include <string.h>
 #pragma intrinsic(strcpy)
 #include "SecondarySpellStage.hpp"
@@ -32,8 +33,6 @@ struct SpellRecordStatusView
 extern SpellRecordStatusView *g_StageSpellRecordStatus;  // 0x004A8EB8
 extern unsigned char *g_StageSpellRecordData;            // 0x004A8EBC
 extern AnimationFileView *g_StageSpellOverlayFile;       // 0x004C3808
-extern int g_StageSpellDifficulty;                      // 0x004A5728
-extern int g_StageSpellProgress;                         // 0x004A5730
 void __stdcall ResetAndBindStageAnimationVm(
     AnimationVmView *vm, AnimationFileView *file, int scriptId);
 
@@ -54,6 +53,26 @@ __forceinline void *operator new(size_t, StageSpellIdSlot &slot)
 
 namespace
 {
+// The spell inputs are fields of the shared game-state object at 0x004A56E0.
+struct SpellGameInputsView
+{
+    unsigned char unknown000[0x30];
+    int character, shot;
+    unsigned char unknown038[8];
+    int difficulty, unknown044, stage, unknown04c, progress;
+};
+
+typedef char SpellGameInputsCharacterOffset[offsetof(SpellGameInputsView, character) == 0x30 ? 1 : -1];
+typedef char SpellGameInputsShotOffset[offsetof(SpellGameInputsView, shot) == 0x34 ? 1 : -1];
+typedef char SpellGameInputsDifficultyOffset[offsetof(SpellGameInputsView, difficulty) == 0x40 ? 1 : -1];
+typedef char SpellGameInputsStageOffset[offsetof(SpellGameInputsView, stage) == 0x48 ? 1 : -1];
+typedef char SpellGameInputsProgressOffset[offsetof(SpellGameInputsView, progress) == 0x50 ? 1 : -1];
+
+__forceinline const SpellGameInputsView &SpellGameInputs()
+{
+    return reinterpret_cast<const SpellGameInputsView &>(g_SecondaryHostSelectionState);
+}
+
 __forceinline SecondarySpellStageView *StageOwner()
 {
     return reinterpret_cast<SecondarySpellStageView *>(g_MeshEffectSpell);
@@ -136,12 +155,12 @@ void __stdcall InitializeSecondarySpellStage(
     {
         unsigned char *records = g_StageSpellRecordData;
         const int spellOffset = spellIndex * 0x90;
-        const int category = g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1;
+        const int category = SpellGameInputs().character * 3 + SpellGameInputs().shot;
         CopyStageSpellName(reinterpret_cast<char *>(records +
             category * 0x68d4 + spellOffset + 0x66c), spellName);
         // The native re-reads the selectors after the unbounded name copy.
-        const int character = static_cast<const volatile int &>(g_MeshEffectSelection0);
-        const int shot = static_cast<const volatile int &>(g_MeshEffectSelection1);
+        const int character = static_cast<const volatile int &>(SpellGameInputs().character);
+        const int shot = static_cast<const volatile int &>(SpellGameInputs().shot);
         const int countCategory = character * 3 + shot;
         SpellAttemptRecordView *firstRecord = reinterpret_cast<SpellAttemptRecordView *>(
             records + countCategory * 0x68d4 + spellOffset + 0x66c);
@@ -154,7 +173,7 @@ void __stdcall InitializeSecondarySpellStage(
 
     stage->flags &= ~0x20u;
     if (reinterpret_cast<StageAuxiliaryView *>(g_MeshEffectEnemy)->effectActive &&
-        g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1 != 5)
+        SpellGameInputs().character * 3 + SpellGameInputs().shot != 5)
         stage->flags |= 0x20u;
     stage->flags &= ~0x40u;
     stage->activeFrames = 1;
@@ -193,14 +212,14 @@ void __stdcall InitializeSecondarySpellStage(
     SetStageSpellChildDuration(effectVm, 0x8a, duration);
 
     stage->scoreDuration = duration;
-    stage->score = (g_SecondaryActorDifficulty + g_StageSpellDifficulty) * 1000000;
+    stage->score = (SpellGameInputs().difficulty + SpellGameInputs().stage) * 1000000;
     stage->scoreInitial = stage->score;
     if (stage->scoreInitial >= 100000000)
         stage->scoreInitial = 99999999;
 
     CreateStageSpellId(created, g_SecondaryActorFiles->file, 0x95);
 
-    switch (g_StageSpellDifficulty)
+    switch (SpellGameInputs().stage)
     {
     case 1:
         BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 7);
@@ -235,7 +254,7 @@ void __stdcall InitializeSecondarySpellStage(
         CreateStageSpellOverlayVm(created, 0x13);
         return;
     case 6:
-        if (g_StageSpellProgress < 0x18)
+        if (SpellGameInputs().progress < 0x18)
         {
             ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 0x15);
             ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 0x16);
@@ -247,7 +266,7 @@ void __stdcall InitializeSecondarySpellStage(
         CreateStageSpellOverlayVm(created, 0x14);
         return;
     case 7:
-        if (g_StageSpellProgress < 0x18)
+        if (SpellGameInputs().progress < 0x18)
         {
             ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 0xb);
             ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 0xc);
