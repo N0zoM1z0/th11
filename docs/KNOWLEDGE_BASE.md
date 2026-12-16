@@ -974,26 +974,30 @@ The exact flagged `19D`/`1B0` window supplies a control. The second
 `FgDoLateFlowOpts` call (VC9 RTM C2 RVA `0x48BD0`, return site
 `0x125408`) moves the shared X load between `FNSTSW` and `TEST`.
 `LoFinishFinalLower` leaves it inside the branches; `FgCodeMotion` and the
-scheduler receive it already merged. `FgDoLateFlowOptsOnce` has both
-common-head and general head-merge paths; the exact inner path is open.
+scheduler receive it already merged. A data watchpoint on the first X
+load's predecessor records `FgTryHeadMerge` calling `FgDoHeadMerge`
+(`0x4B2F0`); its write at `0x4B394` changes the predecessor from the
+conditional jump to `FNSTSW`. The other X load disappears. Use the general
+head-merge path as the control. This is not the separate
+`FgTryCommonHeadMerge` path.
 
-Removing the double snapshot in `1AD` leaves different branch heads:
-relative starts with offset X, absolute starts with world X. Reading local
-X and Y through the record fields restores the relative X and Y operand
-order, but the absolute arm still loads world X first. The two branches
-retain separate X loads and the whole owner grows to 16,560 bytes. The
-absolute-branch source alternatives tested so far still load world X first.
-Debugger links reproduced the maintained and branch-local bodies.
+Removing the double snapshot in `1AD` starts the relative branch with
+offset X and the absolute branch with world X. Direct record-field reads
+restore the relative X and Y operand order. The absolute arm still loads
+world X first, even with the TH10-style scalar constructor, a two-vector
+constructor, or first-coordinate pointer views. With separate X loads the
+whole owner is 16,560 bytes. Debugger links reproduced the maintained and
+branch-local bodies.
 
 Retain the shared X snapshot and read just the relative local Y through
 `self->recordLocal[index]`. This restores the native Y load/add operands
-at `+0x346C` and `+0x3472`, with no new warm differences. All 195 selectors
-and 770 binding roles are unchanged: **133 masked / 156 strict**. The cold
-candidate and affected exact replay are staged in `$HOME/th11-dispatch-beam-y-cold`.
-See `resume/dispatch-unflagged-beam-y.log`,
-`resume/trace-unflagged-beam-finish.log`, and
-`c2-beam-{finish-baseline,late-branch-direct-local-xy}.trace` under
-`.analysis/gpt-6.2-sol-boss190/`.
+at `+0x346C` and `+0x3472`. The cold dispatcher comparison changes only
+those two bytes; all 195 selectors and 770 bindings are unchanged:
+**133 masked / 156 strict**. The affected exact replay runs in
+`$HOME/th11-dispatch-beam-y-cold`. See `resume/dispatch-beam-y-cold-audit.log`,
+`resume/dispatch-beam-value-construction.log`,
+`resume/dispatch-beam-field-origin.log`, and `c2-beam-x-predecessor.trace`
+under `.analysis/gpt-6.2-sol-boss190/`.
 
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 

@@ -39,11 +39,12 @@ saved-file register at `+0xA10`; it is not used.
   returned ID and saved script compete for EAX, and C2 swaps the Y operands
   in `0x128`. Also open: install setup in `0x10D`, the instruction reload
   in `0x156`, and the x87 schedule in `0x1AD`. In the exact flagged
-  control, the second `FgDoLateFlowOpts` merges the branch-head X load.
-  A [relative Y fix](KNOWLEDGE_BASE.md#unflagged-beam-get-the-same-leading-x-load-in-both-branches)
-  reaches 156 strict differences in the warm dispatcher. The cold proof
-  and affected replay are running in `$HOME/th11-dispatch-beam-y-cold`;
-  check `resume/dispatch-beam-y-cold.log` before taking the source change.
+  control, `FgTryHeadMerge` merges the branch-head X load. The unflagged
+  [relative Y fix](KNOWLEDGE_BASE.md#unflagged-beam-get-the-same-leading-x-load-in-both-branches)
+  reaches 156 strict differences in the cold dispatcher, with no new
+  differences. The one-line source change is uncommitted; check
+  `resume/dispatch-beam-y-cold.log` for the affected exact replays in
+  `$HOME/th11-dispatch-beam-y-cold` before committing it.
 - **`0x103` matches in a separate diagnostic.** Name `layerBase` after
   resolving the file, then add six at the factory call. The full replay
   confirms the 232-byte arm in the 148 / 168 candidate, but the change
