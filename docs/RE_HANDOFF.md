@@ -7,10 +7,9 @@ The [generated progress](PROGRESS.md) and `config/{functions,matches}.csv`
 are the source of record for exact owners. See [ARTIFACTS](ARTIFACTS.md)
 for private files and archive restoration.
 
-The only pending source change is the separate `src/SecondaryScript.cpp`
-reader experiment. Keep it intact and use committed source for exact replays.
-The request-slot and binder work described below is private trial source, not
-an uncommitted production patch.
+Keep the separate `src/SecondaryScript.cpp` reader experiment intact. Exact
+replays use the committed reader. The file-member binder remains private
+trial source.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
@@ -62,12 +61,11 @@ avoids `+0xA10` at 135 / 158. See
 | `UpdateSecondaryActorState` (`0x411750`) | 4,151 bytes maintained vs. 4,230 native. The 4,208-byte mesh diagnostic pairs all 126 fields and restores the point/falloff homes and guarded radius square in the `0x5C` frame. Its direct word-ID variant also replays the raw animation loop, death window, and flash block. The flash-only source change still regresses a fresh source-only baseline despite 27 affected exact units passing. Resolve the damage reloads and the remaining mesh stack/scheduling differences. [Actor state notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
 | `UpdateSecondaryScripts` (`0x45D420`) | Exact, 142 bytes / three fields. All affected exact consumers pass. [Script notes](SECONDARY_SCRIPT.md#script-scheduler-preserve-the-first-thread-flag-and-unlink-order). |
 | `ReadSecondaryFloatArgument` (`0x45D550`) | Exact, 175 bytes / three fields. All 73 affected exact owners pass in `$HOME/th11-reader175`; the dispatcher body is unchanged. Build from the committed source, not the separate worktree experiment. [Script notes](SECONDARY_SCRIPT.md#the-float-reader-uses-the-typed-pop-result-without-initializing-a-fallback). |
-| `InitializeSecondarySpellStage` (`0x40C650`) | Maintained: 1,800/1,808 bytes, 757 masked differences. The cold member-binder/request candidate in `$HOME/th11-spell-member-candidate` has 1,808 bytes and **200 masked / 255 field-replayed differences** in both the narrow and real dispatcher links. All 101 fields and the 909-byte switch suffix agree; the dispatcher digest is unchanged. [Evidence and recipe](SECONDARY_SPELL_STAGE.md#reuse-the-expired-spell-index-for-overlay-results). |
+| `InitializeSecondarySpellStage` (`0x40C650`) | Maintained: **1,808 bytes, 254 masked / 309 strict differences**. All 101 fields replay; cases 6 and 7 and the table match. The private member-binder candidate reaches **200 masked / 255 strict differences** and matches the 909-byte switch suffix. Both preserve the dispatcher digest. [Evidence and recipe](SECONDARY_SPELL_STAGE.md#reuse-the-expired-spell-index-for-overlay-results). |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate with 135 paired field roles; some field offsets and destinations still move. First remote-X master load uses EAX instead of EDX. [Global reads](SECONDARY_GLOBALS.md). |
 
-The free-binder request candidate in `$HOME/th11-spell-request-free-cold`
-replays at **309 differences** with the same full extent and switch offsets.
-Its 55 affected exact units are being checked separately from the member API
+The clean maintained build is in `$HOME/th11-spell-request-free-cold`;
+all 55 affected exact units passed in 45 contexts
 (`resume/spell-request-free-affected.log`). The early factory result lifetimes
 and the `0x95` duration home are still open. The file-member binder is
 191/204 bytes and has not been promoted.

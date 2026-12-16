@@ -51,6 +51,11 @@ __forceinline void *operator new(size_t, StageSpellIdSlot &slot)
     return &slot.id;
 }
 
+__forceinline void *operator new(size_t, SpellStartRequest &request)
+{
+    return request.overlayResult;
+}
+
 namespace
 {
 // The spell inputs are fields of the shared game-state object at 0x004A56E0.
@@ -95,15 +100,17 @@ __forceinline void BindStageSpellVm(
     BindAnimationScript(file, script, vm);
 }
 
+template <typename Storage>
 __forceinline AnimationVmId &CreateStageSpellId(
-    StageSpellIdSlot &slot, AnimationFileView *file, int script)
+    Storage &slot, AnimationFileView *file, int script)
 {
     return *new (slot) AnimationVmId(CreateAnimationVmId(file, script, 0x16));
 }
 
-__forceinline void CreateStageSpellOverlayVm(StageSpellIdSlot &created, int script)
+__forceinline void CreateStageSpellOverlayVm(SpellStartRequest &request, int script)
 {
-    CreateStageSpellId(created, SecondaryActorFile(0x48), script);
+    // The index is no longer needed on this overlay path.
+    CreateStageSpellId(request, SecondaryActorFile(0x48), script);
 }
 
 // The native searches the embedded draw-node list by the child VM's
@@ -132,7 +139,7 @@ __forceinline void SetStageSpellChildDuration(
 // arguments on the stack; the source signature leaves that private
 // calling convention for a real whole-caller LTCG compilation.
 void __stdcall InitializeSecondarySpellStage(
-    const char *spellName, int spellIndex, int duration)
+    const char *spellName, SpellStartRequest request, int duration)
 {
     SecondarySpellStageView *stage = StageOwner();
 
@@ -147,14 +154,14 @@ void __stdcall InitializeSecondarySpellStage(
     stage->time.fraction = 0.0f;
     stage->time.current = 0;
     stage->time.previous = -1;
-    stage->spellIndex = spellIndex;
+    stage->spellIndex = request.index;
     CopyStageSpellName(stage->name, spellName);
     stage->flags = (stage->flags & ~0x18u) | 3u;
 
     if (g_StageSpellRecordStatus->mode != 1)
     {
         unsigned char *records = g_StageSpellRecordData;
-        const int spellOffset = spellIndex * 0x90;
+        const int spellOffset = request.index * 0x90;
         const int category = SpellGameInputs().character * 3 + SpellGameInputs().shot;
         CopyStageSpellName(reinterpret_cast<char *>(records +
             category * 0x68d4 + spellOffset + 0x66c), spellName);
@@ -224,60 +231,66 @@ void __stdcall InitializeSecondarySpellStage(
     case 1:
         BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 7);
         BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 8);
-        if (spellIndex < 2)
+        if (request.index >= 2)
         {
-            CreateStageSpellOverlayVm(created, 0xb);
+            CreateStageSpellOverlayVm(request, 0xa);
             return;
         }
-        CreateStageSpellOverlayVm(created, 0xa);
+        CreateStageSpellOverlayVm(request, 0xb);
         return;
     case 2:
         BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 7);
         BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 8);
-        CreateStageSpellOverlayVm(created, 0xa);
+        CreateStageSpellOverlayVm(request, 0xa);
         return;
     case 3:
         BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 8);
         BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 9);
-        CreateStageSpellOverlayVm(created, 0xb);
+        CreateStageSpellOverlayVm(request, 0xb);
         return;
     case 4:
         BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 0xc);
         BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 0xd);
-        CreateStageSpellOverlayVm(created, 0xf);
+        CreateStageSpellOverlayVm(request, 0xf);
         return;
     case 5:
         BindStageSpellVm(&stage->vm0, SecondaryActorFile(0x48), 0x10);
         BindStageSpellVm(&stage->vm1, SecondaryActorFile(0x48), 0x11);
-        if (spellIndex < 0x7a)
+        if (request.index < 0x7a)
             return;
-        CreateStageSpellOverlayVm(created, 0x13);
+        CreateStageSpellOverlayVm(request, 0x13);
         return;
     case 6:
         if (SpellGameInputs().progress < 0x18)
         {
             ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 0x15);
             ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 0x16);
-            CreateStageSpellOverlayVm(created, 0x17);
+            CreateStageSpellOverlayVm(request, 0x17);
             return;
         }
         ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 0x12);
         ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 0x11);
-        CreateStageSpellOverlayVm(created, 0x14);
+        CreateStageSpellOverlayVm(request, 0x14);
         return;
     case 7:
         if (SpellGameInputs().progress < 0x18)
         {
             ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 0xb);
             ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 0xc);
-            CreateStageSpellOverlayVm(created, 0xd);
+            CreateStageSpellOverlayVm(request, 0xd);
             return;
         }
         ResetAndBindStageAnimationVm(&stage->vm0, SecondaryActorFile(0x48), 7);
         ResetAndBindStageAnimationVm(&stage->vm1, SecondaryActorFile(0x48), 8);
-        CreateStageSpellOverlayVm(created, 0xa);
+        CreateStageSpellOverlayVm(request, 0xa);
         return;
     default:
         return;
     }
+}
+
+void __stdcall InitializeSecondarySpellStage(const char *spellName, int spellIndex, int duration)
+{
+    SpellStartRequest request = {spellIndex};
+    InitializeSecondarySpellStage(spellName, request, duration);
 }

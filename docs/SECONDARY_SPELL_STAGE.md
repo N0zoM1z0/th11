@@ -82,8 +82,16 @@ and updates the +0x8E0 flags. Unless the record mode at global 4A8EB8+10
 is one, it records the spell name and increments a capped 99,999
 attempt count in two separate native records. The first record
 uses `(selection0*3+selection1)*0x68D4 + index*0x90 + 0x66C`;
-the second uses `index*0x90+0x27B64`. The native performs
-unbounded string copies; no new truncation or sanitization is added.
+the second uses `index*0x90+0x27B64`. The native copies through the NUL
+terminator without a bound check.
+
+Both records are in the same statistics file. The exact row accessor
+`0x40BC60` skips the eight-byte file header; the writer emits seven rows,
+and the menu looks up 175 spells. Within each `0x68D4` row the history starts
+at `+0x664`: `0x664 + 175*0x90 = 0x68D4` exactly. Thus `+0x27B64` is the
+start of row 6's history, not separate storage. TH10 also uses row 6 for
+its shared history. This gives the prefix a typed layout to test without
+changing the singleton or the order of the selector rereads.
 
 The initializer clears stage flags bit5, then sets it only if
 the auxiliary owner at 4A8D64 is active and the selection pair is
@@ -1279,9 +1287,14 @@ end of a displaced `MOV [ESI+0x41C],AL`, not part of the original `MOV EBX,imm32
 See `resume/spell-free-layout-coincidences.txt` and
 `resume/spell-request-free-cold.log`.
 
-The free-binder source candidate is in `$HOME/th11-spell-request-free-cold`.
-Its rollout can be checked without changing the shared VM binder declaration.
-The file-member variant still needs the binder's own alignment and field
+The free-binder layout is maintained. In `$HOME/th11-spell-request-free-cold`,
+the primary-TU Oracle verifies the complete declared extent and all 101
+fields, with 309 differences. All 55 affected exact units passed in 45 cold
+contexts, including the actor position updater and vector reset. See
+`resume/spell-request-free-bound-unit-oracle.json` and
+`resume/spell-request-free-affected.log`.
+
+The file-member variant still needs the binder's alignment and field
 publication order recovered; six representative exact factory and adapter
 owners passed, but the header affects other exact contexts too.
 

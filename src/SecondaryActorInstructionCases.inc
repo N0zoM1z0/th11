@@ -1114,16 +1114,16 @@ case 0x167:
         key = static_cast<unsigned char>(key + step);
         step = static_cast<unsigned char>(step + 0x10);
     }
-    int id = Integer(self, 0);
+    SpellStartRequest request = {Integer(self, 0)};
     switch (instruction->opcode)
     {
-    case 0x165: id = AddInteger(id, g_SecondaryActorDifficulty); break;
-    case 0x166: id = AddInteger(AddInteger(id, g_SecondaryActorDifficulty), -1); break;
-    case 0x167: id = AddInteger(AddInteger(id, g_SecondaryActorDifficulty), -2); break;
+    case 0x165: request.AddStageRank(g_SecondaryActorDifficulty); break;
+    case 0x166: request.AddStageRank(AddInteger(g_SecondaryActorDifficulty, -1)); break;
+    case 0x167: request.AddStageRank(AddInteger(g_SecondaryActorDifficulty, -2)); break;
     }
     Integer(self, 2);
     int value = Integer(self, 1);
-    InitializeSecondarySpellStage(reinterpret_cast<const char *>(decodedName), id, value);
+    InitializeSecondarySpellStage(reinterpret_cast<const char *>(decodedName), request, value);
     SecondaryCounterView &counter = self->counter;
     counter.flags |= 1;
     counter.scaled = ScaleCounter(counter.value);
