@@ -1269,12 +1269,14 @@ With ordinary reloads, bind the first result to a block-scoped reference
 before storing its ID, and discard the late `0x95` factory result. The warm
 member-binder link now rematerializes `ESP+0x1C` for all four early factories
 and uses `ESP+0x28` for the last. It retains all 1,808 bytes and 101 fields,
-with 197 masked and 252 field-replayed differences. The second through
-fourth factory calls still start one byte late; the first result reloads
-from its stack slot rather than through EAX. This is a register-schedule
-lead, not a replacement for the maintained prefix. See
-`resume/spell-native-result-home-control.txt` and
-`resume/spell-c2-first-publication-shapes.log`.
+with 197 masked and 252 field-replayed differences. Without the scope, C2
+adds the first two results' conflict at the second factory call. With the
+scope, the first temporary changes from `0x800604` to `0x820204` and all four
+can share one color. The second through fourth calls still start one byte
+late: the first result reloads from its stack slot rather than through EAX.
+See `resume/spell-native-result-home-control.txt`,
+`c2-spell-id-home-ordinary-both-stack-origins-pair1-2.trace`, and
+`c2-spell-id-home-first-scoped-stack-origins.trace`.
 
 ## Reuse the expired spell index for overlay results
 
@@ -1332,6 +1334,14 @@ replaying all 101 fields: **253 masked / 308 strict differences**, with no
 new offsets, and the dispatcher digest is unchanged. All eight affected
 exact units passed in seven contexts. See `resume/spell-duration-cold.log`
 and `resume/spell-duration-strict-offsets.txt`.
+
+The ordinary loads also let a scalar `int spellIndex` supply the expired
+storage for discarded overlay IDs. In `$HOME/th11-spell-scalar-cold`, the
+scalar initializer has the same 1,808 replayed bytes and 101 bindings as the
+union version, without the 14-byte forwarding overload. The dispatcher
+digest is unchanged. The affected replays are tracked in
+`resume/spell-scalar-affected.log`; the byte comparison is in
+`resume/spell-scalar-normalized-equality.txt`.
 
 The best artifacts are under the matching
 `resume-spell-request-layout-union-single-kind-member-overlay-index-home/`
