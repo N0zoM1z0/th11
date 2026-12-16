@@ -2993,7 +2993,29 @@ occupied when the first restore word is assigned, but the list starts at
 EDX, then wraps to EAX and ECX. Native starts one slot earlier, at ECX, and
 assigns all six loads in the same rotation. This points to the preceding
 allocation history rather than to how the timer assignment is spelled.
-See the byte-reproduced `c2-anm-event-copy-*-regorder.trace` runs.
+
+Two assignments advance the list between the timer save and restore:
+loading the cursor to save (`+0x3A8`) and sign-extending the event frame
+for `SetStageTimer`. In the joined-update control these choose EDX/ECX;
+in the control with all 203 scanner bytes matched, they choose ECX/EDX,
+so the restore starts at EAX instead of EDX. The post-call advance to the
+next instruction does not advance this list in either graph. Moving
+81 next to the save in source, naming the saved cursor, reading the
+frame early, and naming the live timer reference all failed to give 81
+its native starting slot. See `c2-anm-event-copy-*-between.trace` and
+`resume/anm-regorder-compose-{joined,event}.log`.
+
+TH10's publication order fixes this: write `Next(label)` to the VM before
+setting visibility. VC9 still emits the native visibility store before the
+cursor store, but now rotating `RegAssign` allocates EAX to the post-call
+`movzx` of the instruction length. The restore consequently starts at ECX.
+`event-restore-publish-th10-order-phase-exit` replays both the 203-byte
+opcode 63 and the 62-byte opcode 81, with all 104 selector offsets and
+415 field roles unchanged against its 12,068-byte control. The 12 restored
+register bytes in 81 are accompanied by 21 changed bytes elsewhere in the
+owner. Using a visibility bitfield restores the whole 1,212-byte update and
+still matches 81, but leaves ten differences in 63. See
+`resume/anm-regorder-{publication-audit,private-owner-delta}.log`.
 
 ### A common strip input fixes the arc's registers, at an entry cost
 
