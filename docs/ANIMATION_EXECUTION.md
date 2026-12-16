@@ -1974,3 +1974,32 @@ lifetimes rather than treating the curve-control frame as the cause.
 
 Evidence: `c2-anm-weight-wide.trace`, `c2-anm-register-{advance,countdown,normal-angle}.trace`,
 and `resume/anm-execution-strip-{live-windows.txt,lifetime-controls.log,polar-graphs.log}`.
+
+### A guarded countdown restores both strip backedges and keeps color in a register
+
+In the ordinary `for (left > 0)` form, VC9 keeps the count in EDI and spills
+color. Guarding entry with `left > 0` and using `do … while (--left)` gives
+both loops the native `sub [esp+0x10], 1` / `jnz` backedge. It frees EDI for
+color throughout the loop. The roles still rotate relative to native: the
+candidate uses EBX/ESI/EDI for VM/vertex/color, where native uses EDI/EBX/ESI.
+Advancing the vertex before world-position publication is a separate change;
+combining it with the countdown adds two instructions per loop and worsens
+operand scheduling, so the draft keeps the original publication order.
+
+Both cold primary loops now have the native **450 bytes and 113 instructions**
+from entry through backedge (previously 456 bytes and 116 instructions in the
+wide link). The two polar calls, angle call, numeric constants and backedge
+pair by role in both loops. After renaming the three GPR roles and ignoring
+absolute frame offsets, the cold loops align 101/113 and 91/113 instruction
+roles against native, up from the wide baseline's 90/113 and 80/113. The
+remaining mismatches in that comparison are x87 operand reversals, including
+V-offset addition and the two world sums. Mode 13 reverses some operands
+relative to mode 9, which is not expressed by the current shared helper.
+
+The complete draft is 11,928 bytes in the cold primary context and 11,936 in
+the dispatcher context; each still decodes 415 address fields, and the strict
+interpreter comparison still rejects its extent. The warm dispatcher, spell
+initializer and actor updater retain their normalized bodies and field roles.
+The draft is in `$HOME/th11-animation-strip-cold`, with the affected exact
+replay running there before source promotion. See `resume/anm-strip-countdown-`
+logs in the private evidence directory.
