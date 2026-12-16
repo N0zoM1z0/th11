@@ -2264,6 +2264,25 @@ on re-entry, loses the recovered selector layout. Moving its label after
 opcode 75 inside the switch leaves the linked body unchanged. See
 `resume/anm-layout-event-loops.log` and `resume/anm-vector-and-switch-contexts.log`.
 
+The newer `op56-clock-late-initial` graph pins down the next pass as well.
+Replaying the linked successor lists matches both complete C2 DFS orders
+(847 and 816 blocks). The first reverse postorder puts pause at block 40,
+before rewind at 344. `LgRemoveBreakBlocks1` detaches the pause chain and
+the cleanup chain as separate exits, then inserts both after the loop's
+conditional-jump timer latch. Moving the pause source next to rewind
+changes compiler block addresses, not those decisions or the linked code.
+The debugger relinks reproduce the complete interpreter in both controls.
+
+Publishing `Next(instruction)` and continuing directly in the arms through
+opcode 75 changes the latch rather than the pause label. It moves the
+pause call from `+0x539` to `+0xDF3` (native `+0xDF9`) and preserves the
+matching curve and UV windows. It also drags cleanup from `+0x500` to
+`+0xDBA`, losing native selector order. Naming the shared `return 1` does
+not separate those chains. The remaining layout problem is finding a real
+loop shape that puts rewind before pause without moving the cleanup exits.
+See `resume/anm-dfo-model.log` and
+`resume/anm-layout-{clock-native-break-moves,rewind-latch-trace,pre-rewind-audit}.log`.
+
 The primary transfer keeps the early cleanup and 20 selectors in 12,008
 bytes. It replays the complete 108-byte mode-quad helper and all eight
 fields, unlike the 124-byte wide helper. Pause still sits before opcode 86.
