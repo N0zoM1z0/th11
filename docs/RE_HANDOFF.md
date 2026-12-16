@@ -32,12 +32,13 @@ unchanged. Opcode 56 still has 37 differences in its 315-byte arm, and opcode
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- Splitting the clock restore in the shared-jump/early-cleanup probe
-  restores 20 native selector offsets without dropping the opcode 56/59
-  control stores. The frame stays `0xDC` and pause is still early. Compare
-  `switch-order-maintained-jump39-split-clock` with the constructed-return
-  graph before adopting the layout. Full TH10 case order did not recover
-  those offsets. See `resume/anm-th10-switch-order.log`.
+- The private [composed float-arm graph](ANIMATION_EXECUTION.md#the-float-arm-layout-and-the-native-frame-are-separate-constraints)
+  reaches 12,052 bytes with native selector-class order and the exact stage
+  tween. Explicit strip sums remove three 8-aligned stack colors. Constructed
+  tween returns remove the last one and recover frame `0xCC`, but break the
+  stage callee and leave pause early. Rebuild from the exact stage callee and
+  use the explicit-sum graph to isolate the last shared result color. Neither
+  the frame nor the extent establishes a full interpreter match.
 
 ## Actor dispatcher (`0x412E30`)
 

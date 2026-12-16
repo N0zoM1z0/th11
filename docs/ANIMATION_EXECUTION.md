@@ -2519,3 +2519,29 @@ one control component by component leave the two control homes unchanged.
 A value-returning reader moves the first control and the saved scale by
 four bytes, but still puts the scale ahead of both controls. See
 `resume/anm-control-color-order.log`.
+
+### The float-arm layout and the native frame are separate constraints
+
+Combining opcode 17's literal-store/shared-variable split with opcode 41's
+RNG join produces a 12,052-byte primary body with the native selector-class
+order (20 of 104 offsets match). It has 415 linked fields, including 259
+REL32s. Only 81 of 102 arm intervals have the native instruction shape;
+matching selector-class order does not put the unlabeled pause block back
+between opcode 75 and the first update. The same two arms on the maintained
+layout happen to produce 12,056 bytes, but still order the selector classes
+wrong. Opcode 41 retains two wrong stack operands after replaying its six
+fields and cursor edge. See `resume/anm-float-arm-composition{,-windows}.log`.
+
+The debugger reproduced the complete 12,052-byte body both with and without
+constructed tween return types. Changing just the return types leaves four
+8-aligned vector colors. Writing out the strip sums removes three; the
+last one shares a slot with the update result buffers and disappears only
+when the explicit sums and constructed returns are combined. That probe
+uses the native `0xCC` frame and cursor `+0x18`, but still saves scale at
+`+0x68`. Its opcode 100 is the native 466 bytes, yet three reader call fields
+are displaced by three bytes. Splitting either control into scalar locals
+removes a vector color at the cost of new spill homes and a shorter arm.
+The constructed stage tween also regresses its formerly exact 883-byte
+body: the four fields replay, but two pairs of mode-17 operands reverse.
+Keep the existing callee; the caller's frame is not enough to adopt that ABI.
+See `resume/anm-composed-{frame-model,explicit-frame-trace,explicit-return-window,tween-callee-delta}.log`.
