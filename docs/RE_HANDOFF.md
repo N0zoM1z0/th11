@@ -39,6 +39,11 @@ differences in 279 bytes.
   matches, and now matches all of opcodes 6, 40 and 102 after field and exit
   replay. Opcode 92 retains 14 differences; opcode 17 still lacks its
   trampoline. Keep the real constructed tween bindings in warm probes.
+- For the post-update strips, use `strip-operands-strip-word-guard` (51/61
+  differing bytes across the two 450-byte loops). It retains the strict
+  windows above and both UV arms. The arc still swaps vertex/color; trace
+  the vertex candidate before register selection, not just the stores.
+  [Evidence](ANIMATION_EXECUTION.md#the-composed-strip-loops-already-have-the-native-stack-homes).
 - `flip-axis-axis-word-post-integer` reaches 87/104 native selector offsets
   and matches both scale flips, but changes the post-update region and loses
   the X angular update match. Keep it as a layout control, not the main seed.

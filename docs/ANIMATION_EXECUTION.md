@@ -2772,3 +2772,38 @@ to EDI. Rebuilding in the full header overlay eliminates both anchors and
 reproduces the complete interpreter's instruction, field, and edge roles.
 Use the overlay for clock and strip experiments. See
 `resume/anm-update-arm-uv-{composed-controls,real-results}.log`.
+
+### The composed strip loops already have the native stack homes
+
+In `integer-publish-literal-join-direct-value`, both strip backedges close
+450-byte loops. All corresponding stack operands agree with native,
+including `[esp+0x10]` for the countdown. After replaying seven fields and
+checking the backedge in each loop, modes 9 and 13 differ by 57 and 81
+bytes. The mode 9 gap is x87 load/add ordering. Mode 13 additionally keeps
+vertex/color in ESI/EBX instead of EBX/ESI.
+
+Returning the advanced pointer from the inline emitter rather than updating
+a reference drops the counts to 51/66. The 28 changed linked bytes are all
+inside the two loops; the 415 field roles and all selector offsets stay put.
+Moving the arc vertex load before the angle step and scoping the countdown
+after its guard also recovers native entry scheduling. In
+`strip-operands-strip-word-guard`, using one selected word for flags and
+then color brings the counts to 51/61. Naming the three position subobjects
+further trades them to 36/67. Both guarded probes preserve opcodes
+6/40/91/93/94/100/102 and the 139-byte rewind/pause/X update window. They
+retain the same 12,052-byte extent and 44/104 native selector offsets.
+
+A byte-identical debugger link of `strip-operands-strip-word-guard` shows
+C2 choosing the two vertex candidates at costs 346 and 313, before the
+51-cost color candidates. Sharing only the source declarations does not
+reverse that order. Inspect the arc vertex candidate's constraints when it
+is first ranked rather than trying to coerce the color register at the store.
+See `resume/anm-strip-{composed-lifetimes,native-word-register-cost,composed-outside-audit,word-strict-windows}.log`
+and `c2-anm-register-extra-strip-operands-strip-word-guard.trace`.
+
+An independent, local opcode 17 remainder restores the `+0x10` publication
+spill, but only at the cost of merging the tail into opcode 7. The
+`fmodf` variable-join probe reaches 12,056 bytes without fixing that spill
+or the trampoline and worsens whole-owner shape differences from 169 to
+189. Do not select it on total size. See
+`resume/anm-op17-{real-next-shapes,fmodf-full-size-audit}.log`.
