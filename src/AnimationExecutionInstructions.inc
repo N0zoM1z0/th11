@@ -458,7 +458,8 @@
         {
             float target = ReadF(self, instruction, 2);
             self->uVelocityTween.duration = ReadI(self, instruction, 0);
-            self->uVelocityTween.control1 = self->uVelocityTween.control2 = 0.0f;
+            self->uVelocityTween.control1 = 0.0f;
+            self->uVelocityTween.control2 = 0.0f;
             self->uVelocityTween.mode = Words(instruction)[1];
             self->uVelocityTween.initial = self->uVelocity;
             self->uVelocityTween.target = target;
@@ -469,7 +470,8 @@
         {
             float target = ReadF(self, instruction, 2);
             self->vVelocityTween.duration = ReadI(self, instruction, 0);
-            self->vVelocityTween.control1 = self->vVelocityTween.control2 = 0.0f;
+            self->vVelocityTween.control1 = 0.0f;
+            self->vVelocityTween.control2 = 0.0f;
             self->vVelocityTween.mode = Words(instruction)[1];
             self->vVelocityTween.initial = self->vVelocity;
             self->vVelocityTween.target = target;

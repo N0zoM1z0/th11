@@ -2461,6 +2461,18 @@ passed, including three path-sensitive readers rebuilt in the canonical
 checkout. Both interpreter frontiers still fail the native extent check.
 See `resume/anm-scale-x-{cold,cold-window,cold-primary-delta,cold-wide-delta,canonical-namespace}.log`.
 
+### Reset the UV tween controls in publication order
+
+Opcodes 93 and 94 clear control 1 before control 2. A chained assignment
+cleared them in reverse order; writing the two real stores separately fixes
+both destinations. The cold primary and the wide joystick context retain
+the complete 115- and 119-byte arms. After replaying the three call fields
+per arm and checking both cursor edges, each arm has two differences left:
+it saves and reloads the target at `+0x14` instead of native `+0x10`.
+Three representative cold wide links and the cold primary preserve all
+instruction and field roles outside these arms; their dispatcher bodies
+also stay unchanged. See `resume/anm-uv-schedule-cold-{window,primary-delta,wide-audit}.log`.
+
 ### Mode 13 needs two count reads across the angle call
 
 In native mode 13, one read of the vertex count precedes `NormalizeAngle`

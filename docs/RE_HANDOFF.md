@@ -15,14 +15,15 @@ version. Private probe scripts and logs cited as `resume/...` below are under
 ## Animation VM (`0x44B4B0`)
 
 The cold primary is **11,976 bytes vs. 12,056 native**. The X scale update
-now matches all 32 bytes after field replay; the rest of the interpreter is
-unchanged. Opcode 56 still has 37 differences in its 315-byte arm, and opcode
-59 has ten stack-operand differences in 279 bytes.
+matches all 32 bytes after field replay. Each UV tween arm (93/94) now has just
+two operands left: the target spill is at `+0x14` instead of `+0x10`. Opcode 56
+still has 37 differences in 315 bytes; opcode 59 has ten stack-operand
+differences in 279 bytes.
 
-- All 42 affected exact units passed: 39 in `$HOME/th11-animation-scale-cold`
-  and three path-sensitive readers in the canonical checkout. Both interpreter
-  frontiers still fail the native extent check. See
-  `resume/anm-scale-x-{cold,canonical-namespace,cold-frontiers,cold-primary-delta}.log`.
+- The UV store-order checkpoint preserves all code and field roles outside
+  93/94 in the cold primary and three sampled cold wide links. All 42 affected
+  exact units passed; both interpreter frontiers still fail the native extent
+  check. See `resume/anm-uv-schedule-{cold,canonical,frontiers,cold-primary-delta,cold-wide-audit}.log`.
 - The private 12,004-byte [constructed-return graph](ANIMATION_EXECUTION.md#the-native-frame-and-cursor-spill-can-coexist-in-the-primary-graph)
   combines frame `0xCC`, cursor `[esp+0x18]`, and 20/104 native selector offsets.
   The constructed stage tween now passes all 883 bytes and all nine cold
