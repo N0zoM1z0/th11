@@ -2192,6 +2192,18 @@ home and the scheduling boundary are separate problems.
 Evidence: `resume/anm-op41-{arm-replay,clock-text-test,clock-float-homes,primary-transfer,late-flow}.log`
 and `c2-anm-range-late-41-text-{reference,fork}.trace`.
 
+The text spill is not forced by overlap with the result. In the asymmetric
+probe, `colorElemental` tries color 8 first for `_$S1` (the text bound) and
+accepts it without an interfering member. It never tries the result's
+color 6. A name-only probe identifies opcode 56's Z read as the value that
+creates color 8. Giving that read and the other tween targets vector storage
+does not remove the two wrong operands. A private `RandomStateView::Range`
+method also leaves the interpreter unchanged after field normalization; its
+whole 50-byte callee replays all three original fields. Neither change
+explains the original text rounding slot. See
+`resume/anm-op41-{color-membership,color-creator,vector-target-replay,member-rng-leaf-replay}.log`
+and `c2-anm-stack-range-vector-rename-chooser.trace`.
+
 ### The flow-graph walk separates pause placement from source order
 
 Moving the pause and the first rotation update together after opcode 75
@@ -2224,6 +2236,37 @@ unchanged. DFS still discovers pause through the event handler. The
 12,028-byte draft retains opcode 41's two operand differences.
 See `resume/anm-layout-op41-{shared-jump,cleanup-replay,cleanup-pause,cleanup-dfo,arm-replay}.log`
 and the direct Ghidra references in `resume/anm-cleanup-pause-incoming.txt`.
+Moving the event handler outside the switch loop, even with a frame recheck
+on re-entry, loses the recovered selector layout. Moving its label after
+opcode 75 inside the switch leaves the linked body unchanged. See
+`resume/anm-layout-event-loops.log` and `resume/anm-vector-and-switch-contexts.log`.
+
+The primary transfer keeps the early cleanup and 20 selectors in 12,008
+bytes. It replays the complete 108-byte mode-quad helper and all eight
+fields, unlike the 124-byte wide helper. Pause still sits before opcode 86.
+Use this graph for the two quad callers without expecting the helper's ABI
+to fix pause placement. Its `0xCC` counterpart also keeps 20 selectors in
+both links (12,004 primary / 12,020 wide). It leaves the cursor at `+0x14`
+and has five opcode 41 operand differences instead of two. See
+`resume/anm-op41-cleanup-primary{,-quad-replay}.log` and
+`resume/anm-layout-cc-{cleanup,arm-replay}.log`.
+
+### Rotation and velocity operand order is already fixed before lowering
+
+Swapping the written products in the post-update code leaves the linked
+12,028-byte interpreter unchanged after field normalization. At
+`FactCanonSort`, the X and Z velocity field keys are `0x28025`, ahead of
+the global scale's `0x2041D`; Y is `0x20025` and sorts behind it. Native uses
+the opposite load/multiply order for all three. Binding both actual vectors
+(`rotation` and `angularVelocity`) restores the native X/Y/Z order by
+changing the field keys to `0x20025`, `0x24025`, and `0x20025`. Binding
+only velocity does not fix them. The debugger reproduces all three full
+bodies; this is the same factor-key mechanism seen in actor opcode `0x128`.
+
+The vector references also change the later update layout: the 12,024-byte
+probe keeps 20 selector offsets but matches fewer instruction shapes in
+the update tail. Keep the base layout until the coupled effect is resolved.
+See `resume/anm-update-{factor-key-audit,velocity-views,velocity-view-scope}.log`.
 
 ### Mode 13 needs two count reads across the angle call
 
