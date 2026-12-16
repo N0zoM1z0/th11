@@ -164,7 +164,7 @@ __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateVi
     if (offset.z > 0.89999997615814209)
     {
         const CameraVector position = { static_cast<float>(localX + offset.x),
-            local.y + offset.y, local.z + offset.z };
+            self->recordLocal[index].y + offset.y, local.z + offset.z };
         output = position;
         output.z = 0.0f;
     }

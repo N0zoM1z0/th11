@@ -993,8 +993,8 @@ Retain the shared X snapshot and read just the relative local Y through
 `self->recordLocal[index]`. This restores the native Y load/add operands
 at `+0x346C` and `+0x3472`. The cold dispatcher comparison changes only
 those two bytes; all 195 selectors and 770 bindings are unchanged:
-**133 masked / 156 strict**. The affected exact replay runs in
-`$HOME/th11-dispatch-beam-y-cold`. See `resume/dispatch-beam-y-cold-audit.log`,
+**133 masked / 156 strict**. All 27 affected exact units passed in 23
+contexts in `$HOME/th11-dispatch-beam-y-cold`. See `resume/dispatch-beam-y-cold-audit.log`,
 `resume/dispatch-beam-value-construction.log`,
 `resume/dispatch-beam-field-origin.log`, and `c2-beam-x-predecessor.trace`
 under `.analysis/gpt-6.2-sol-boss190/`.
@@ -1014,6 +1014,27 @@ shifts `1AD` six bytes late. The `0x103` named-layer control also merges
 See `resume/dispatch-beam-layer-window-audit.log`,
 `resume/dispatch-beam-layer-graph.log`, and
 `resume/dispatch-beam-neighbor-heads.log` in the same private directory.
+
+Read world-branch X through the indexed local record in `191`, before
+using the vector reference for Y and Z. The install graph gets back
+191's five bytes, and `156` loses its five-byte drift. This gives
+193 native selectors and keeps `1AD` at zero differences across 510
+bytes and 15 fields. The two remaining displaced selectors come from
+the shared X load moving between `19D` and `1AC`.
+
+A second composition uses separate references to the local and offset
+arrays in `1AD` and branch-local position values in `19D`. It recovers
+all three packet extents but initially places them 16 bytes early. Name
+the `133` X **sum** before binding the offset motion. That restores four
+bytes in `133` and brings back the native six- and two-byte loop alignment
+regions in `142` and `143`. C2 also restores the `191` and `156` extents. All 195 selectors
+and 770 fields now replay in a 16,556-byte diagnostic. The line arm
+replays all 462 bytes; `1AD` has only two relative-Y operand differences.
+The whole owner still has 217 strict differences: the new offsets come
+from X/Y/Z add schedules in `118`, `128`, `191`, `19C` and `19D`.
+See `resume/dispatch-beam-record-index-x-audit.log` and
+`resume/dispatch-beam-align-with-motion.log`. Keep the 156-difference
+cold source until those schedules can coexist.
 
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 

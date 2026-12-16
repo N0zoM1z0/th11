@@ -13,11 +13,11 @@ trial source.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
-The uncommitted relative-Y change has a cold comparison of
-**133 masked / 156 strict differences** across 16,556 bytes. It repairs
-`+0x346C` and `+0x3472` without changing any other byte after replay, any
-of the 195 selectors, or any of the 770 bindings. Check the 27 affected
-exact replays in `resume/dispatch-beam-y-cold.log` before committing it.
+The maintained dispatcher has **133 masked / 156 strict differences**
+across 16,556 bytes. The relative-Y source repairs `+0x346C` and `+0x3472`
+without changing any other byte after replay, any of the 195 selectors,
+or any of the 770 bindings. All 27 affected exact units passed in 23
+contexts; see `resume/dispatch-beam-y-cold.log`.
 Use `DISPATCH_SUPPORT_BASE=$HOME/th11-dispatch-beam-y-cold/build/match-linked/ExecuteSecondaryActorInstructionFrontier`
 for warm probes. The earlier clean slot build is kept in
 `$HOME/th11-dispatch-slot-cold`.
@@ -34,11 +34,11 @@ for warm probes. The earlier clean slot build is kept in
   returned ID and saved script compete for EAX, and C2 swaps the Y operands
   in `0x128`. Also open: install setup in `0x10D`, the instruction reload
   in `0x156`, and the neighboring packet layouts. The private
-  `install-direct-branch` probe replays all **510 bytes / 15 fields**
-  of the `0x1AD`/`0x1B2` window. Only 160 selectors match in the whole
-  dispatcher: `0x19D` gains six bytes and `0x1AC` loses six, and
-  `0x191`/`0x156` exchange five. Preserve the cold candidate and resolve
-  these interactions before taking the [branch-head fix](KNOWLEDGE_BASE.md#unflagged-beam-get-the-same-leading-x-load-in-both-branches).
+  install probe replays all **510 bytes / 15 fields** of the `0x1AD`/`0x1B2`
+  window, with 193 selectors after the indexed `0x191` X read. A second
+  graph restores all 195 selectors and exact `0x1AC`, but has 217 strict
+  differences overall. Resolve the coupled X/Y/Z operand choices before
+  taking the [branch-head fix](KNOWLEDGE_BASE.md#unflagged-beam-get-the-same-leading-x-load-in-both-branches).
 - **`0x103` matches in a separate diagnostic.** Name `layerBase` after
   resolving the file, then add six at the factory call. The full replay
   confirms the 232-byte arm in the 148 / 168 candidate, but the change
