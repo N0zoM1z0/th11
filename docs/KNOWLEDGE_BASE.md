@@ -999,6 +999,22 @@ those two bytes; all 195 selectors and 770 bindings are unchanged:
 `resume/dispatch-beam-field-origin.log`, and `c2-beam-x-predecessor.trace`
 under `.analysis/gpt-6.2-sol-boss190/`.
 
+The wider install graph can recover the X schedule. In `0x10D`, name the
+master before clearing the slot, then snapshot the script and resolve the
+file through the master. With branch-local X/Y record reads in `1AD`, this
+changes the absolute arm's first load to local X, so C2 merges it after
+`FNSTSW`. The 510-byte `1AD`/`1B2` window matches after pairing all 15 fields,
+including the threshold moving to its native offset. The whole dispatcher
+is still 16,556 bytes but matches only 160 selectors. `19D` now has separate
+X loads (+6 bytes) while `1AC` acquires a shared one (−6); `191` loses five
+bytes that reappear in `156`. Swapping the flagged and line position
+helpers restores the line's length but leaves the flagged arm long and
+shifts `1AD` six bytes late. The `0x103` named-layer control also merges
+`1AD` X, but leaves ten bytes in that window and shifts two selectors.
+See `resume/dispatch-beam-layer-window-audit.log`,
+`resume/dispatch-beam-layer-graph.log`, and
+`resume/dispatch-beam-neighbor-heads.log` in the same private directory.
+
 ## Inlining the `133` merge changes the neighboring `128` body (2026-12-15)
 
 Moving `133`'s position merge and motion reset into a force-inlined helper

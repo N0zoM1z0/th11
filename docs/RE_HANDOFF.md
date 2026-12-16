@@ -13,19 +13,14 @@ trial source.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
-The dispatcher has **135 masked / 158 strict differences** across 16,556
-bytes. All 195 selectors agree and all 770 fields replay. Use the typed
-first slot and snapshot the file before the script in `0x114`: this repairs
-45 strict offsets while introducing seven (`+0xA0A` and
-`+0xD00..0xD05`). The `0x19D`/`0x1B0` and `0x1AC`/`0x1B1` windows and
-the full replayed spell initializer are unchanged.
-
-The clean build is in `$HOME/th11-dispatch-slot-cold`. Set
-`DISPATCH_SUPPORT_BASE=$HOME/th11-dispatch-slot-cold/build/match-linked/ExecuteSecondaryActorInstructionFrontier`
-for warm probes. See `resume/dispatch-slot-cold.log` and
-`resume/dispatch-slot-cold-oracle.json` under `.analysis/gpt-6.2-sol-boss190/`.
-A script-first diagnostic gains one more byte but adds a mismatching
-saved-file register at `+0xA10`; it is not used.
+The uncommitted relative-Y change has a cold comparison of
+**133 masked / 156 strict differences** across 16,556 bytes. It repairs
+`+0x346C` and `+0x3472` without changing any other byte after replay, any
+of the 195 selectors, or any of the 770 bindings. Check the 27 affected
+exact replays in `resume/dispatch-beam-y-cold.log` before committing it.
+Use `DISPATCH_SUPPORT_BASE=$HOME/th11-dispatch-beam-y-cold/build/match-linked/ExecuteSecondaryActorInstructionFrontier`
+for warm probes. The earlier clean slot build is kept in
+`$HOME/th11-dispatch-slot-cold`.
 
 ## Next reconstruction work
 
@@ -38,13 +33,12 @@ saved-file register at `+0xA10`; it is not used.
 - **`0x114` and `0x128` still need their register and operand order.** The
   returned ID and saved script compete for EAX, and C2 swaps the Y operands
   in `0x128`. Also open: install setup in `0x10D`, the instruction reload
-  in `0x156`, and the x87 schedule in `0x1AD`. In the exact flagged
-  control, `FgTryHeadMerge` merges the branch-head X load. The unflagged
-  [relative Y fix](KNOWLEDGE_BASE.md#unflagged-beam-get-the-same-leading-x-load-in-both-branches)
-  reaches 156 strict differences in the cold dispatcher, with no new
-  differences. The one-line source change is uncommitted; check
-  `resume/dispatch-beam-y-cold.log` for the affected exact replays in
-  `$HOME/th11-dispatch-beam-y-cold` before committing it.
+  in `0x156`, and the neighboring packet layouts. The private
+  `install-direct-branch` probe replays all **510 bytes / 15 fields**
+  of the `0x1AD`/`0x1B2` window. Only 160 selectors match in the whole
+  dispatcher: `0x19D` gains six bytes and `0x1AC` loses six, and
+  `0x191`/`0x156` exchange five. Preserve the cold candidate and resolve
+  these interactions before taking the [branch-head fix](KNOWLEDGE_BASE.md#unflagged-beam-get-the-same-leading-x-load-in-both-branches).
 - **`0x103` matches in a separate diagnostic.** Name `layerBase` after
   resolving the file, then add six at the factory call. The full replay
   confirms the 232-byte arm in the 148 / 168 candidate, but the change
