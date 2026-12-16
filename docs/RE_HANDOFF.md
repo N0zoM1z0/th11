@@ -34,13 +34,12 @@ differences in 279 bytes.
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- The private [composed float-arm graph](ANIMATION_EXECUTION.md#the-float-arm-layout-and-the-native-frame-are-separate-constraints)
-  reaches 12,052 bytes with native selector-class order and the exact stage
-  tween. Explicit strip sums remove three 8-aligned stack colors. Constructed
-  tween returns remove the last one. `composed-exact-stage` keeps the exact
-  stage body and frame `0xCC`, but is still 12,036 bytes, saves the clock at
-  `+0x68` instead of `+0x74`, and places pause too early. Use this graph for
-  the next frame and layout probes.
+- Use `clock-rgb-target-first-shared-2` for the next private layout probes.
+  The 12,052-byte graph keeps the exact constructed stage callee and now
+  recovers native clock and curve-control homes. Opcode 100 (466 bytes) and
+  both UV arms reach zero differences after replaying their fields and
+  checking their exits. Opcode 17's trampoline and the pause/update block
+  order are still open. [Evidence](ANIMATION_EXECUTION.md#shared-strip-state-and-one-restore-recover-the-curve-and-uv-arms).
 
 ## Actor dispatcher (`0x412E30`)
 

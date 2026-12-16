@@ -2619,8 +2619,11 @@ opcode 78's target before its initial color, `v` shares with the cursor and
 angle shares with the initial RGB. With the lower clock weight this predicts
 the native cursor, `v`, angle, both RGB78 slots, tween result, clock, curve
 controls, and quad. The two step slots and world-vector slots still differ.
-The next source test is to declare the actual strip state earlier without
-moving its initialization.
+Sharing the two actual strip locals at function scope moves `v` into the
+cursor color. The two angles also share one color, but it is opcode 78's
+**target** RGB in the compiled graph, not the initial RGB as in the model.
+Moving distinct declarations up without sharing them emits the old partition.
+See `resume/anm-position48-{strip-compose,color-trace,rgb-color-trace}.log`.
 
 Opcode 48 gives a second constraint on that model. Native publishes its
 normal position from `+0x9C` and its alternate position from `+0x40`, the
@@ -2629,11 +2632,33 @@ but uses `+0x84` and `+0x2C`. Its 301-byte arm omits a separate X rounding
 store and reload in each branch of the native 317-byte arm. In the model,
 reducing both position colors from seven uses to six and processing both
 RGB targets before both snapshots recovers 26 of 28 checked stack homes;
-the clock and first curve control still need to exchange positions. Test
-named X values before changing the vector copies or letting a different
-world vector take the alternate position's slot.
-See `resume/anm-strip-color-partition-model.log` and
-`resume/anm-op48-current-value-colors.txt`.
+the clock and first curve control still need to exchange positions. Naming
+X in both branches, or passing all three reads to a TH10-style constructor,
+produces the native 317-byte shape with six readers and both cursor edges.
+The named-X graph moves the normal vector to `+0x9C` and reduces both
+position color weights from seven to six, as confirmed in C2. Fourteen
+stack-operand bytes still differ across the arm. In the maintained primary
+and wide graphs the same source change moves more than 120 outside-arm
+records, so keep it in the private composition for now.
+See `resume/anm-position48-{value-probe,whole-delta,maintained-delta}.log`.
+
+### Shared strip state and one restore recover the curve and UV arms
+
+Combining named X in opcode 48, shared strip `v` and angle, and a single
+clock restore puts the clock at `+0x74` and the controls at `+0x68` and
+`+0x78` in a real-tween diagnostic link. The shared restore changes the
+clock color from four uses to three. The candidate `clock-rgb-target-first-shared-2`
+still shares angle with opcode 78's target; introducing its target object
+before filling it is byte-identical in the split-restore control.
+
+Opcode 100 now matches all 466 bytes after replaying its eleven calls and
+the cursor edge. Both UV arms also reach zero differences across their
+115/119 bytes and three calls each: the target spill is now at `+0x10`.
+The debugger reproduces the 12,052-byte interpreter byte for byte. The
+constructed stage callee still matches all 883 bytes with its four fields
+replayed. The whole interpreter remains open: opcode 17 still lacks its
+five-byte outgoing trampoline, and pause still displaces part of the update
+region. See `resume/anm-position48-clock-native-{trace,windows,audit}.log`.
 
 Check the actual update call targets before interpreting that experiment.
 Copying just the two constructed result headers next to the interpreter
