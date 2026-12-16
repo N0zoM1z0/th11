@@ -318,6 +318,18 @@ alone gives370 differences; independent coefficients alone give frame50/336.
 Neither isolated result is retained. Nominal class, constructor API and original
 TU remain hypotheses; layout stays12 bytes and tween4C.
 
+The current canonical AnimationTween link and the private constructed-result
+interpreter graph both reproduce 747 of 768 bytes after all 19 fields are
+replayed. Their only difference is `+0x2A5..+0x2B9`, before the ordinary
+interpolation path's first float-to-int conversion. The window contains the
+same eight instructions in a different order: native loads `initial.z` before
+loading the factor, issues both remaining integer subtracts before `FMULP`,
+and saves the Y difference before `FXCH`. The complete timer gate, mode 7/17,
+and mode 8 already agree. The constructed result type does not alter this gap,
+so resolving it can serve both the maintained helper and the interpreter's
+`0xCC` caller. See `resume/anm-int-vector-final-measure.log` under
+`.analysis/gpt-6.2-sol-boss190/`.
+
 A bounded static trace covers7/17/8/ordinary arithmetic after the timer gate.
 All12 mode8 float-to-int arguments and their X/Y/Z conversion sequence agree
 strictly; the ordinary path has three agreeing arguments. Output graphs agree
