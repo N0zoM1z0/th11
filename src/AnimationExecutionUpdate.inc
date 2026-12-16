@@ -20,8 +20,8 @@
     }
     if (self->scaleVelocity.x != 0.0f)
     {
+        self->scale.x += self->scaleVelocity.x * g_AnimationTimeScale;
         self->flags.value |= 0xc;
-        self->scale.x = self->scaleVelocity.x * g_AnimationTimeScale + self->scale.x;
     }
     self->uOffset = g_AnimationTimeScale * self->uVelocity + self->uOffset;
     if (self->uOffset >= 1.0) self->uOffset = static_cast<float>(self->uOffset - 1.0);

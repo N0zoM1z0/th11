@@ -14,17 +14,15 @@ version. Private probe scripts and logs cited as `resume/...` below are under
 
 ## Animation VM (`0x44B4B0`)
 
-The opcode 56/59 changes preserve the surrounding instruction and field roles
-in the maintained primary and wide graphs. The cold primary is **11,976 bytes
-vs. 12,056 native**. Opcode 56 has 37 remaining differences in its 315-byte arm;
-opcode 59 has ten stack-operand differences in 279 bytes. See the [opcode 56
-comparison](ANIMATION_EXECUTION.md#assign-the-two-opcode-56-control-vectors-directly)
-and [opcode 59 comparison](ANIMATION_EXECUTION.md#name-the-strip-base-to-preserve-both-loops-when-restoring-opcode-59).
+The cold primary is **11,976 bytes vs. 12,056 native**. The X scale update
+now matches all 32 bytes after field replay; the rest of the interpreter is
+unchanged. Opcode 56 still has 37 differences in its 315-byte arm, and opcode
+59 has ten stack-operand differences in 279 bytes.
 
-- All 42 affected exact units passed for opcode 59: 39 in
-  `$HOME/th11-animation-tween59-cold` and the three anonymous-namespace helpers
-  in the canonical checkout. The two interpreter frontiers still fail the
-  native extent check. See `resume/anm-tween59-{cold,cold-primary-window,canonical-namespace}.log`.
+- All 42 affected exact units passed: 39 in `$HOME/th11-animation-scale-cold`
+  and three path-sensitive readers in the canonical checkout. Both interpreter
+  frontiers still fail the native extent check. See
+  `resume/anm-scale-x-{cold,canonical-namespace,cold-frontiers,cold-primary-delta}.log`.
 - The private 12,004-byte [constructed-return graph](ANIMATION_EXECUTION.md#the-native-frame-and-cursor-spill-can-coexist-in-the-primary-graph)
   combines frame `0xCC`, cursor `[esp+0x18]`, and 20/104 native selector offsets.
   Its best stage tween still differs at `+0x155/+0x158`; the maintained
@@ -34,12 +32,12 @@ and [opcode 59 comparison](ANIMATION_EXECUTION.md#name-the-strip-base-to-preserv
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- Rebase the cleanup/jump-tail layout experiment on the maintained opcode 59
-  graph. The private `anm-layout-return.py` accepts
-  `ANM_LAYOUT_GRAPH=rotation-tween59-shared-strip-named-base` and
-  `ANM_LAYOUT_TAG_SUFFIX=-maintained59`; compare `cleanup-th10-first` and
-  `jump-tail-in-39-cleanup-first`. The optional warm experiments were stopped
-  before launch for handoff; their scripts are available, not their results.
+- Splitting the clock restore in the shared-jump/early-cleanup probe
+  restores 20 native selector offsets without dropping the opcode 56/59
+  control stores. The frame stays `0xDC` and pause is still early. Compare
+  `switch-order-maintained-jump39-split-clock` with the constructed-return
+  graph before adopting the layout. Full TH10 case order did not recover
+  those offsets. See `resume/anm-th10-switch-order.log`.
 
 ## Actor dispatcher (`0x412E30`)
 

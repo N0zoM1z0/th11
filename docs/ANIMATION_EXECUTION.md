@@ -2034,16 +2034,20 @@ stayed fixed: the register-held colors were removed from two other stack
 colors. Follow this packing interaction rather than introducing a struct that
 pins the three offsets.
 
-Replaying VC9's middle-pivot partition reproduces the complete 25-color sort
-in four saved traces, including the ties. In the `explicit-pair` trace,
-substituting just the wide graph's ratio for color 3 (`1333` → `2000`) changes
-sorted order from `control1, control2, savedScale` to `control2, savedScale,
-control1`; slots are allocated in reverse order. This was a replay of compiler
-records, not a source match. Color 3 holds opcode 78's initial RGB. In the
-wide graph it also holds the strip vertex pointer: the newer color 4 already
-contains a conflicting strip-color spill. In `explicit-pair` that spill is
-absent, so color 4 takes the pointer instead. Trace these two RGB colors when
-changing strip lifetimes. See `resume/anm-clock-sort-{wide,explicit-pair}.log`.
+Replaying VC9's middle-pivot partition and aligned allocation reproduces all
+25 slots in four saved traces. In `explicit-pair`, substituting the wide
+ratio for color 3 (`1333` → `2000`) puts the saved scale between the controls,
+but in the wrong order: `control2, savedScale, control1` in increasing ESP
+offsets. Exchanging the two equal-key control records and relaxing the
+remaining 8-aligned vector color to 4 predicts frame `0xCC` and all three
+native homes (`+0x68/+0x74/+0x78`). These are simulations of compiler records;
+no source variant has produced the combination yet.
+
+Color 3 holds opcode 78's initial RGB. In the wide graph it also holds the
+strip vertex pointer: the newer color 4 already contains a conflicting
+strip-color spill. In `explicit-pair` the spill is absent, so color 4 takes
+the pointer instead. Trace these two RGB colors when changing strip lifetimes.
+See `resume/anm-clock-sort-{wide,explicit-pair}.log`.
 
 Both explicit-sum variants still have two 450-byte strip bodies. The one with
 mode-specific arithmetic orders reaches 91/113 matching roles in mode 9 and
@@ -2273,10 +2277,12 @@ and has five opcode 41 operand differences instead of two. See
 Repeating the cleanup and shared-jump moves on the maintained opcode 59
 primary graph does not recover those 20 selectors. Cleanup alone leaves case
 2 at `+0x229A`; moving the jump into case 39 as well brings it to `+0x501`
-(native `+0x500`). The first two timer calls remain three bytes late, and the
-pause call still precedes opcode 86. Compare this control against the
-20-selector graph before moving more arms. See
-`resume/anm-tween59-layout-controls.log`.
+(native `+0x500`). The first timer call is three bytes late because the
+saved-scale store at `+0x36` uses `[esp+0x90]`, requiring a 32-bit displacement.
+The cursor and event instructions have the native lengths. Bring the save
+below `+0x80` before comparing the selector offsets again; the pause call
+still precedes opcode 86. See `resume/anm-tween59-layout-controls.log`
+and `resume/anm-layout-maintained-prefix.txt`.
 
 ### Assign the two opcode 56 control vectors directly
 
@@ -2288,8 +2294,12 @@ also puts the position-selector test before the duration store. After
 replaying the eleven symbol fields and the cursor back edge, the first
 `0x6F` bytes agree. The remaining 37 bytes belong to selection registers,
 receiver placement, and the float homes. Binding the tween after the mode
-store cuts that window to 19 differences but changes eight x87 instructions
-elsewhere in the interpreter, so keep that form separate.
+store cuts that window to 19 differences. In the older primary graph, the
+eight changed x87 instructions are not all regressions: opcode 13 improves
+from six differences to two, and the complete mode-13 strip goes from 103
+to 95. Opcode 9 goes from two to six because its load and add swap operands.
+Keep the late receiver private until opcode 9 is repaired on the maintained
+graph. See `resume/anm-op56-late-{arithmetic-replay,strip-field-delta}.log`.
 
 In the maintained primary and wide link graphs the direct form changes no
 instruction or field role outside opcode 56 after accounting for the arm's
@@ -2436,6 +2446,20 @@ both strips. With the scale-X store order also corrected, mode 9 climbs from
 51 to 92 differing bytes and mode 13 from 103 to 107, after replaying the
 seven fields per loop. Keep the rotation change out of the maintained graph.
 See `resume/anm-update-{factor-key-audit,velocity-views,products-global-delta,products-selective}.log`.
+
+### Put the X scale update before the refresh bits
+
+TH10's scale-first order makes VC9 emit the TH11 X multiply before setting
+bits `0xC`. The full 32-byte block at `0x44D8BC` then has zero differences
+after replaying the scale DIR32 and checking the skip edge, down from 12.
+Across the complete primary and wide interpreter bodies, only those two
+instructions change order: both sizes, all 104 selector roles, and all 415
+field roles are retained. The 16,556-byte dispatcher and its 770 fields are
+unchanged in the wide link. The cold primary and three sampled cold support
+graphs reproduce the two-instruction change. All 42 affected exact units
+passed, including three path-sensitive readers rebuilt in the canonical
+checkout. Both interpreter frontiers still fail the native extent check.
+See `resume/anm-scale-x-{cold,cold-window,cold-primary-delta,cold-wide-delta,canonical-namespace}.log`.
 
 ### Mode 13 needs two count reads across the angle call
 
