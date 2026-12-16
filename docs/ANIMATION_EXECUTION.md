@@ -1841,3 +1841,54 @@ existing exact owners in the same primary context (integer destination and
 integer reader) also pass cold replay. The other 37 affected exact owners
 in 30 contexts remain pending. Evidence: `.analysis/gpt-web-20261214ad/`
 `animation-float-strict.json` and `animation-float-final-cold.log`.
+
+### Spell-stage stack alignment changes the interpreter's private call ABI
+
+In the dispatcher link, adding `SecondarySpellStageState.cpp` changes
+`ExecuteAnimationVm` from 11,956 to 11,984 bytes. The controlling input is
+`UpdateSecondarySpellStageState`'s aligned `movement[2]` local: removing only
+`__declspec(align(8))` restores the baseline body after masking address fields.
+Deleting both calls to `ExecuteAnimationVm` from the spell updater does not
+restore it. Neither does detaching the updater's symbol or changing the object
+order. Adding the registry/script-switch, projectile ticks, renderer dispatch,
+or configuration-menu animation alone leaves the baseline interpreter intact.
+
+The difference is already visible at `MscProcessParams`: with the aligned
+updater, both existing child factories change symbol `+0xB4` from `0x9` to
+`0xB`, and `BindAnimationScript` changes from `0xFB` to `0x8B`. In assembly,
+the factories take the hidden result in EDI instead of native ESI, and the
+binder takes the script on the stack instead of native EBX. The interpreter
+keeps its same parameter metadata (`0x1`) and its frame and global register
+choices. The early and final double-alignment decisions for the interpreter,
+mode quad and binder also agree across the two graphs. The debugger links
+reproduce the complete linked interpreter and binder bytes; the changed
+factory ABI is not a consequence of a different final alignment flag on
+those owners. A hardware watchpoint locates the factory's descriptor write:
+`MdmAllowFlexParams` first sets `0x1` at RVA `0x1FEE98`; `MdmFlexParams` then
+passes the selected register to `MdmAllocateFlexParam`, which ORs in the
+encoding at `0x1FFA81`. At the allocation call site the physical register
+is already ESI (7) in the baseline and EDI (8) with the aligned updater.
+Trace the factory's physical-register selection upstream of that call next.
+
+Two other differences are now separated from that effect:
+
+- The current clean primary link has 11,952 bytes and fails the strict
+  12,056-byte extent check. Both cold contexts already emit all four
+  `SetStageTimer` calls. The older missing-timer-call result does not apply
+  to these graphs. Replacing the inline timer definition with the separate
+  definition and a TU-local tween helper is byte-neutral in the wide link
+  after field masking.
+- Native does spill its EBX cursor at `[esp+0x18]` before dispatch. Its VM is
+  in EDI and its frame is `0xCC`; both wide candidates instead use EBX for
+  the VM, EDI for the cursor, and a `0xDC` frame. The read-only C2 stack traces
+  show the same 25 colors and assigned offsets in both links, including the
+  seven separate child-result homes and the shared 48-byte quad home. Adding
+  the two real draw factories passes each hidden result in ESI and removes
+  the extra address setup in cases 90 and 92, but does not fix the frame or
+  the prologue.
+
+Evidence is under `.analysis/gpt-6.2-sol-boss190/`: `resume/anm-execution-`
+logs for the cold build, caller controls, object order and child homes, plus
+`c2-anm-abi-{wide,spell}.trace`, `c2-anm-abi-writer-{wide,spell}.trace`,
+`c2-anm-align-*.trace`, and `c2-anm-stack-{wide,render}.trace`. The 415 decoded fields in each candidate
+are diagnostic, not a strict field replay against the native owner.
