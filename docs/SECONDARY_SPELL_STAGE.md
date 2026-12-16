@@ -1154,8 +1154,29 @@ but expand the local frame and displace the late cases. VC9 folds the
 TH10-style record copy back to a single advancing pointer, whereas retail
 advances both, and the surrounding prefix worsens. See
 `spell-stage-follower-binder-replay.log` and
-`spell-stage-follower-binder-bank.log`. The maintained source and frontier
-are unchanged; test the file member's wider callers before adopting it.
+`spell-stage-follower-binder-bank.log`.
+
+Porting the member call to all 11 relevant translation units in the 170
+wide dispatcher graph lowers the initializer to **290 strict differences**
+with the same 1,808-byte extent, seven table offsets and 101 field roles.
+The dispatcher replays to the same digest. The 17 represented exact
+consumer entries retain their bodies and field targets in this warm relink.
+The member form eliminates seven of the eight displaced coincidences in
+the old masked frontier. The remaining offset, `+0x699`, is the case-7
+result home: VC9 still uses `ESP+0x1C` instead of `ESP+0x24` after the
+three pushes. Explicitly naming the expired index fixes that home but
+hoists its load and adds 57 newly differing offsets in the narrow graph;
+a separate result grows the extent to 1,820 bytes. Neither is promoted.
+See `resume/spell-direct-member-in-dispatch.log`,
+`resume/spell-direct-member-consumer-audit.txt`, and
+`resume/spell-binder-case7-home.log`.
+
+The member binder itself stays at 191 bytes versus 204 native. C2 marks
+it as inheriting an aligned caller (`0x200110`) rather than realigning
+locally; the animation VM realigns itself (`0x180110`). Both debugger
+links reproduce the actual linked bodies. Look at the caller-region
+alignment and the early VM field publication order, not another public
+signature change. See `resume/trace-spell-binder-alignment.log`.
 
 ## Remaining adjacent record operations match complete owners
 

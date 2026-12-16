@@ -387,6 +387,16 @@ predicate. C2 keeps the spell pointer in EDI, however, so the second gate
 still does not load it from the global. Changing the spell layout view does
 not change that result. See `resume/actor-two-guard-mask-assembly.txt`.
 
+The native enemy and spell globals have separate lifecycle writes; the
+reviewed references show no address escape. Retaining the real auxiliary,
+spell, and player lifecycle writers together in the aligned link still
+leaves 125 of 126 roles. The native status predicate has one direct caller.
+A normal member, const member, or explicit player receiver all compile back
+to the same 32-byte singleton load and predicate, but do not restore the
+late spell load. See `resume/actor-damage-global-xrefs.txt`,
+`resume/actor-real-singleton-writers.log`, and
+`resume/actor-reference-status-receiver.log`.
+
 A volatile diagnostic can restore both second-gate pointers. The missing
 field then moves to the first gate: C2 reuses the earlier reference pointer
 to check its flags after the status call. Explicitly reloading that pointer

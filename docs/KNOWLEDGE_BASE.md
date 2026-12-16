@@ -825,8 +825,16 @@ snapshots instead moves later selectors. In the reproduced 170 and 135
 links, C2 gives the Y field the same ID (`0x906`), but its factor key drops
 from `0x2E025` to `0x20025` while the reader's rises from `0x2843D` to
 `0x2845D`. `FactCanonSort` then moves the reader ahead of the field only
-in 135. See `resume/dispatch-primary-animation-layout-strict.txt`,
-`resume/trace-primary-layout-y-digests.txt`, and `c2-layout{170,135}facts.trace`.
+in 135. The nested field node hashes its base-address symbol, not its
+member ID. For this node shape, the 16-bit key is the local-symbol hash
+shifted by eight, plus the field opcode bias (`8`); the assignment proxy
+adds `0x1D`. The base changes from symbol `0x33F` to `0x420`, so the shift
+truncates the latter hash to zero. This predicts both the X and Y keys
+in the read-only trace. The component references, axis array view, and
+captured opcode tried in the same graph do not clear the whole-owner
+regression. See `resume/trace-displacement-factor-key-audit.txt`,
+`resume/trace-displacement-tree-digests.txt`, and
+`resume/dispatch-displacement-base-lifetimes.log`.
 
 Bind the Y-component pointer before the three displacement reads in
 `128`, then use the ordinary world-component assignments in `191`.
