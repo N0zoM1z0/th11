@@ -2934,3 +2934,22 @@ apply the single-read source to the current VM before adopting it. Opcode
 each graph and is independent of the scan register fix.
 See `resume/anm-event-restore-cache-scan.log` and
 `resume/anm-quad-schedule-event-replay.log`.
+
+### In the 12,056-byte probe, six arm sizes cancel
+
+The offset control is one byte long in each of 61/62, two long in 67, two
+short in 84, five short in 17, and three long in 46. This accounts for the
+native total size despite only 44 native selector offsets. The 67/84 pair
+trades accumulator encodings: the fan comparison uses EDX rather than
+EAX, and the ring allocation uses EAX rather than EDX. The analogous arc
+allocation (101) replays all 87 bytes, two calls and the cursor edge.
+
+The field survey pairs all 259 direct calls by selector class in both the
+offset and math controls. Each maps to one of 42 linked destinations with
+no target splits or merges. The unlabeled absolute operands resolve as
+addends of the animation zero vector or runtime displacement; the remaining
+local fields describe the dispatch table. Most call pairs are still name
+leads, not reviewed bindings. Use
+`resume/anm-quad-{schedule-selector-residual,owner-field-role-survey}.log` and
+`resume/anm-strip-mode-selector-cache.log` to separate width drift from call
+and selector roles.
