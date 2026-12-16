@@ -19,6 +19,13 @@ and `resume/combined-affected.log` under `.analysis/gpt-6.2-sol-boss190/`.
 These builds used the committed `src/SecondaryScript.cpp`. Keep the
 separate worktree reader experiment out of further dispatcher proofs.
 
+The clean `$HOME/th11-d170` candidate reaches **170 masked / 196 strict**
+by fixing the relative Z operand in the flagged `0x19D`/`0x1B0` and line
+`0x1AC`/`0x1B1` arms. Both complete arm windows replay, with no new strict
+offsets in the dispatcher. Promotion is pending the 27 affected exact units
+in `resume/dispatch-record-z-affected.log`. Do not include the separate
+reader experiment when staging the packet changes.
+
 The best diagnostic, `resume-recombine-beam-combined-x-first-cursor`,
 has **137 masked / 160 strict** differences. Naming the merged X in
 `0x133` combines the tracked beam fix with the earlier typed-slot and
@@ -39,8 +46,8 @@ in `0x128` (`+0xD00..0xD05`). See `resume/recombine-beam-strict.log` and
   slot repairs the factory setup, but the returned ID, saved script and
   saved file land in the wrong registers. Swapping snapshots does not
   change C2's register choices. Also open: install setup in `0x10D`, the
-  instruction reload in `0x156`, and the x87 schedule in `0x1AD`. `0x19D`
-  still has two Z-add operand differences in 174.
+  instruction reload in `0x156`, and the x87 schedule in `0x1AD`. The Z-add
+  differences in `0x19D` and `0x1AC` are fixed in the pending 170 candidate.
 - **`0x103` matches in a separate diagnostic.** Name `layerBase` after
   resolving the file, then add six at the factory call. The full replay
   confirms the 232-byte arm in the 148 / 168 candidate, but the change

@@ -868,6 +868,19 @@ the warm primary relink also retains the 309-byte exact position updater.
 See `front174-beam-strict-sets.txt`, `front174-beam-scalar-ownership.log`,
 and `position-front174-primary-diagnostic.log`.
 
+For the relative Z sum, access the two record arrays directly instead of
+reusing the vector references from the threshold and X/Y expressions.
+This restores both the flagged `19D`/`1B0` arm and the line `1AC`/`1B1`
+arm. Keep the line calculation separate from `19C`: changing their shared
+helper shifts the following selector by six bytes. Reversing the sum or
+splitting it into an assignment and `+=` did not change the flagged arm.
+The clean combined build at `$HOME/th11-d170` replays the full 554-byte
+flagged arm and 462-byte line arm (17 and 11 fields). Across the entire
+owner it fixes `+0x3082`, `+0x3088`, `+0x32AF`, and `+0x32B5` with no
+new strict differences: 170 masked / 196 strict, all 195 selectors and
+770 fields. See `resume/dispatch-record-z-cold-audit.txt` and
+`resume/dispatch-record-z-cold-oracle.json`.
+
 The beam fix initially shortened `133` by four bytes on the 141-byte
 baseline: VC9 loaded local X first and used `[EAX]` for the add. Compute the
 sum in a named float before binding the offset motion record. This restores
