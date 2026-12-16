@@ -38,7 +38,12 @@ saved-file register at `+0xA10`; it is not used.
 - **`0x114` and `0x128` still need their register and operand order.** The
   returned ID and saved script compete for EAX, and C2 swaps the Y operands
   in `0x128`. Also open: install setup in `0x10D`, the instruction reload
-  in `0x156`, and the x87 schedule in `0x1AD`.
+  in `0x156`, and the x87 schedule in `0x1AD`. In the exact flagged
+  control, the second `FgDoLateFlowOpts` merges the branch-head X load.
+  A [relative Y fix](KNOWLEDGE_BASE.md#unflagged-beam-get-the-same-leading-x-load-in-both-branches)
+  reaches 156 strict differences in the warm dispatcher. The cold proof
+  and affected replay are running in `$HOME/th11-dispatch-beam-y-cold`;
+  check `resume/dispatch-beam-y-cold.log` before taking the source change.
 - **`0x103` matches in a separate diagnostic.** Name `layerBase` after
   resolving the file, then add six at the factory call. The full replay
   confirms the 232-byte arm in the 148 / 168 candidate, but the change
