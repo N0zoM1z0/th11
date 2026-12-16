@@ -45,6 +45,17 @@ __forceinline IDirect3DDevice9 *Device()
 {
     return static_cast<IDirect3DDevice9 *>(g_MainRuntime.d3dDevice);
 }
+struct FanPolarDirection { AnimationPolarVector planar; float z; };
+
+__forceinline CameraVector FanPositionSum(const CameraVector &left, const CameraVector &right)
+{
+    CameraVector sum;
+    sum.x = left.x + right.x;
+    sum.y = right.y + left.y;
+    sum.z = right.z + left.z;
+    return sum;
+}
+
 __forceinline void OffsetFanVertex(RenderVertex &vertex, FanVmView *self)
 {
     CameraVector offset;
@@ -185,20 +196,22 @@ int __stdcall InitializeFanAnimationVm(AnimationVmView *vm)
     origin.x = self->position.x + self->offset.x;
     origin.y = self->offset.y + self->position.y;
     origin.z = self->offset.z + self->position.z;
-    *reinterpret_cast<CameraVector *>(&state->vertices[0].x) = origin;
-    state->vertices[0].rhw = 1.0f;
-    state->vertices[0].u = state->vertices[0].v = 0.5f;
+    RenderVertex *edge = state->vertices;
+    *reinterpret_cast<CameraVector *>(&edge->x) = origin;
+    edge->rhw = 1.0f;
+    edge->v = edge->u = 0.5f;
+    ++edge;
     float radialDelta = static_cast<float>(SignedFanRandom() * static_cast<double>(1.0f / 15.0f));
     for (int i = 1; i < 32; ++i)
     {
         if (angle >= static_cast<double>(pi))
             angle = static_cast<float>(angle - static_cast<double>(2.0f * pi));
-        RenderVertex &vertex = state->vertices[i];
+        RenderVertex &vertex = *edge;
         vertex.rhw = 1.0f;
-        AnimationPolarVector uv;
-        uv.SetPolar(angle, 0.5f);
-        vertex.u = static_cast<float>(uv.x + 0.5);
-        vertex.v = static_cast<float>(uv.y + 0.5);
+        FanPolarDirection uv;
+        uv.planar.SetPolar(angle, 0.5f);
+        vertex.u = static_cast<float>(uv.planar.x + 0.5);
+        vertex.v = static_cast<float>(uv.planar.y + 0.5);
         vertex.z = 0.0f;
         float radiusOffset = static_cast<float>(SignedFanRandom() * 8.0);
         state->radii[i] = static_cast<float>(radiusOffset + 80.0);
@@ -208,7 +221,11 @@ int __stdcall InitializeFanAnimationVm(AnimationVmView *vm)
         if (radialDelta < -1.0f / 15.0f) radialDelta = -1.0f / 15.0f;
         else if (radialDelta > 1.0f / 15.0f) radialDelta = 1.0f / 15.0f;
         reinterpret_cast<AnimationPolarVector *>(&vertex.x)->SetPolar(angle, state->radii[i]);
-        OffsetFanVertex(vertex, self);
+        CameraVector offset = FanPositionSum(self->offset, self->position);
+        vertex.x += offset.x;
+        vertex.y += offset.y;
+        vertex.z += offset.z;
+        ++edge;
         angle = static_cast<float>(angle + static_cast<double>(0.20268340408802032f));
     }
     return 0;

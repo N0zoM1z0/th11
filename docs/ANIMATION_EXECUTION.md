@@ -2100,10 +2100,12 @@ TH11 VC9 fan input to EBX, with no interpreter source change. Splitting the
 center U/V stores is byte-neutral; advancing the vertex before offsetting it
 or advancing separate radius/delta pointers does not recover the EBX input.
 The traversal-only initializer is 804 bytes in this wide link and 805 in
-the standalone fan context (native 805). The final fan draft below closes
-the remaining differences without changing the normalized interpreter.
+the standalone fan context. The [exact 805-byte initializer](ANIMATION_FAN.md#exact-initializer-restores-the-interpreters-native-cursor-allocation)
+closes the remaining callee differences without changing the normalized
+wide interpreter.
 
-With that fan callee, the **11,960-byte** wide interpreter keeps both inline
+The cold primary/wide interpreter bodies are **11,948 / 11,960 bytes**.
+With that fan callee, the wide interpreter keeps both inline
 450-byte strips and uses EDI for the VM, EBX for the cursor, and saves EBX
 at `[esp+0x18]`. Its former cursor home was EDI at `[esp+0x14]`.
 At `CmdSetConstraints` the 4,252-cost cursor now arrives with only ESI
@@ -2175,9 +2177,13 @@ Scoping the guarded loop counter recovers the initial EBX count and ESI flags;
 reading the vertex pointer before the denominator also restores the `0xCC`
 frame and the `+0x10` countdown home. That 12,056-byte wide probe (12,040 in
 the primary graph) still swaps mode 13 vertex/color registers and shifts the
-cursor spill to `+0x14`. Giving the flags and color one C++ variable does not
-change those allocations. See `resume/anm-fan-strip-normal-combined.log`,
-`resume/anm-strip-normal-angle-prefix.txt` and `c2-anm-stack-fan-normal-angle.trace`.
+cursor spill to `+0x14`. A split compile confirms that only `NormalizeAngle`
+needs the normal-COFF boundary to recover the frame; LTCG `AddAngles` is
+sufficient. Sharing the angle pair or UV pair between the two loops returns
+the cursor to `+0x18` but grows the frame back to `0xD4`. Sharing just `v`
+leaves the frame and cursor slots unchanged. See
+`resume/anm-split-angle-profiles.log`, `resume/anm-strip-{normal-angle-prefix,lifetime-liveness}.txt`
+and `c2-anm-stack-fan-normal-angle.trace`.
 
 In that graph, naming the opcode 100 tween and taking its initial-position
 selector before publishing the controls recovers **17 native selector offsets**.

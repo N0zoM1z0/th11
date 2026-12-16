@@ -1,9 +1,8 @@
 # Buffered drawing and randomized animation fan
 
-`AnimationFan.cpp` adds eight complete source mappings covering2,292 target
-bytes, including the805-byte initializer and598-byte update callback. Six
-functions have new complete cold exact proofs totaling889 bytes. Nine more
-boundaries/origins are reviewed; all nine origins remain indeterminate.
+`src/AnimationFan.cpp` contains the fan drawing and simulation owners.
+The initializer is exact; the update callback still differs around the polar
+calls and edge updates.
 
 Six complete functions were absent from the initial inventory. Explicit
 read-only Ghidra spans and independent PE/Capstone decoding recover them,
@@ -17,7 +16,7 @@ mutated or inventory regenerated over maintained rows.
 | DrawAnimationColoredFan | 451CC0 | 336 | Exact;16 fields |
 | IsAnimationVmActive | 452080 | 10 | Exact; no fields |
 | AnimationVectorLength | 452090 | 44 | Exact;1 field |
-| InitializeFanAnimationVm | 4520F0 | 805 | Source; candidate805 /417 diagnostic differences |
+| InitializeFanAnimationVm | 4520F0 | 805 | Exact; 46 fields |
 | UpdateFanAnimationVm | 452420 | 598 | Source; candidate614 /436 |
 | DrawFanAnimationVm | 452680 | 25 | Exact;2 fields |
 | AnimationPolarVector::SetPolar | 4526A0 | 30 | Actual boundary reviewed; body source open |
@@ -125,7 +124,7 @@ there across calls. The opaque C++ boundary cannot convey this private
 preservation; the update candidate uses different registers and a `0x1C`
 frame versus native `0x18`.
 
-## Exact initializer draft restores the interpreter's native cursor allocation
+## Exact initializer restores the interpreter's native cursor allocation
 
 Keeping a running vertex pointer, with indexed radius and delta arrays,
 changes `InitializeFanAnimationVm`'s receiver from EDI to the native EBX.
@@ -142,17 +141,16 @@ x87 operand bytes: the center loads position X before adding offset X,
 while the edge loads offset X before adding position X. Naming a center
 reference alone fixes the center but reverses the edge.
 
-The draft in `$HOME/th11-animation-fan-exact-cold` cold-replays all **805
-bytes and 46 fields** with zero differences. This includes both polar calls,
+The canonical unit `initialize-fan-animation-vm` cold-replays all **805
+bytes and 46 fields** with zero differences, including both polar calls,
 five RNG calls, both callback addresses and the exact constant values.
-All six existing exact owners whose primary source is `src/AnimationFan.cpp`
-also pass. Three draw manifests still used the old `__stdcall` decoration of
-`FlushRenderBatch`. The six call fields now bind the current symbol at the
-same `0x44FD10` target; all three owners also passed a separate canonical-path
-cold replay with the unchanged initializer source. The remaining affected
-contexts must pass before promoting the initializer. Evidence: private
-`resume/anm-fan-final-` logs, `resume/anm-fan-draw-flush-canonical-replay.log`,
-and `resume/anm-fan-local-{stack-tune,x-helpers,final-spelling}.log`.
+The initializer and its 32 affected exact neighbors passed in 24 contexts
+in `$HOME/th11-animation-fan-exact-cold`. Three draw comparisons also
+passed separately after updating their stale `FlushRenderBatch` symbol
+names at the unchanged native `0x44FD10` target. Evidence: private
+`resume/anm-fan-final-{affected,canonical-replay}.log`,
+`resume/anm-fan-final-canonical-oracle.json` and
+`resume/anm-fan-local-{stack-tune,x-helpers,final-spelling}.log`.
 
 ## Cold proofs, origins and remaining work
 
