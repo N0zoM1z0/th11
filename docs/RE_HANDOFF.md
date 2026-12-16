@@ -27,6 +27,11 @@ differences in 279 bytes.
 - The VM-first `BuildModeQuad` signature restores native argument preparation
   in both primary call sites without changing the 108-byte helper. All 42
   affected exact units passed. See `resume/anm-quad-schedule-{canonical,cold,maintained-owner-delta}.log`.
+- The ring countdown now spills only after the positive-count guard. All
+  42 affected exact units passed. The complete cold primary and wide VM
+  comparisons show only the expected 12/11 changed bytes at the guard;
+  all 104 selectors and 415 field roles are unchanged in both. See
+  `resume/anm-ring-guard-{canonical,cold,cold-owner-audit}.log`.
 - The private 12,004-byte [constructed-return graph](ANIMATION_EXECUTION.md#the-native-frame-and-cursor-spill-can-coexist-in-the-primary-graph)
   combines frame `0xCC`, cursor `[esp+0x18]`, and 20/104 native selector offsets.
   The constructed stage tween now passes all 883 bytes and all nine cold

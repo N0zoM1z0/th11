@@ -90,9 +90,9 @@
         float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
         unsigned int color = (self->flags.value & 0x8000) ? self->color2 : self->color;
         RenderVertex *vertex = self->vertices;
-        int left = count;
-        if (left > 0)
+        if (count > 0)
         {
+            int left = count;
             do
             {
                 EmitStripPair(self, vertex, color, angle, v);
