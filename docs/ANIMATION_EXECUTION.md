@@ -2928,12 +2928,15 @@ register swap continues into the timer save and timer call.
 In cached `event-fan-always-both-clock-native` and
 `event-handler-snapshot-event`, both incoming paths read the 16-bit event
 once before testing it. All 203 bytes now replay, including the missing
-label and no-event exits. Those graphs precede the late pause placement;
-apply the single-read source to the current VM before adopting it. Opcode
-81's 62-byte timer/cursor restore has the same 12 register differences in
-each graph and is independent of the scan register fix.
-See `resume/anm-event-restore-cache-scan.log` and
-`resume/anm-quad-schedule-event-replay.log`.
+label and no-event exits. The arm also matches in both newer quad and
+math graphs. There the pause stays put and the 444-byte tween publication
+still matches, but the X product reverses, shortening the 139-byte
+matching rewind/pause/X-update window to 69 bytes. Changing the multiply
+order in source doesn't change the emitted product. Opcode 81's 62-byte
+restore still has 12 register-byte differences after restoring the timer
+and cursor through separate snapshots. See
+`resume/anm-event-composed-schedule-audit.log` and
+`resume/anm-restore-timer-snapshot-audit.log`.
 
 ### In the 12,056-byte probe, six arm sizes cancel
 
@@ -2952,4 +2955,36 @@ local fields describe the dispatch table. Most call pairs are still name
 leads, not reviewed bindings. Use
 `resume/anm-quad-{schedule-selector-residual,owner-field-role-survey}.log` and
 `resume/anm-strip-mode-selector-cache.log` to separate width drift from call
-and selector roles.
+and selector roles. Snapshotting the ring's literal count gives 84 the
+right size, but C2 merges its input path differently: 84 still differs in
+32 bytes and 101 loses two bytes. Keep the direct reader for 101.
+
+### A common strip input fixes the arc's registers, at an entry cost
+
+Loading the vertex buffer once before either strip setup gives both loops
+native EBX vertex / ESI color. So does choosing the color once for both
+modes. The restricted shared-vertex variant leaves 57 differences in the
+450-byte arc loop (down from 76), but raises the ring from 51 to 69 and
+adds 12 bytes to the owner. Changing only the inline iteration helper to
+advance a vertex reference retains the 12,056-byte extent and reduces the
+arc to 66 differences, without changing its register roles. Both versions
+keep the 139-byte rewind/pause/X update and the 444-byte tween publication.
+See `resume/anm-quad-strip-iteration-{registers,audit}.log`.
+
+### The Y scale schedule depends on the interpreter graph
+
+The TH10-style scale write followed by the refresh bit gives the private
+12,056-byte graph native `fld clock; or refresh; fmul velocity`, without a
+rounded temporary. The preceding 768-byte update now differs only in the
+eight operand bytes of the Y translation add. In the maintained primary
+and sampled wide graphs the same edit still loads velocity first, and
+moves the refresh bit after the multiply. Keep it private.
+
+Giving the runtime translation delta a typed member doesn't recover the
+Y add. In a byte-identical C2 replay of that variant, the first factor
+sort puts the VM member ahead of the global delta at `0x42B06`. In the
+pointer-view variant, that pass leaves the delta first, yet the linked
+add still loads the VM member. Follow the pointer-view tuple after the
+first sort rather than changing the source order again.
+See `resume/anm-quad-translation-compose-audit.log` and
+`resume/anm-translation-factor-watch.log`.

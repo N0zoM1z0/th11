@@ -39,12 +39,15 @@ differences in 279 bytes.
   `angle`, reusing the cursor's `+0x18` slot.
 - Use `pre-tween-quad-receiver-first` as the private offset control. It has
   the native 12,056-byte extent, a [444-byte tween publication match](ANIMATION_EXECUTION.md#keep-the-constructed-values-through-tween-publication),
-  and only 20 differences in the preceding 768-byte update. It retains
-  the 139-byte rewind/pause/X update and the 6/40/91/93/94/100/102 windows.
-  Keep the real constructed tween bindings in warm links.
-- Bring the [single-read event scanner](ANIMATION_EXECUTION.md#loading-the-event-once-recovers-both-scan-register-roles)
-  into that graph. The cached 203-byte event arm matches; confirm the
-  late pause and update windows still hold in the composition.
+  and retains the 139-byte rewind/pause/X update and the
+  6/40/91/93/94/100/102 windows. `pre-tween-scale-y-write-first` drops the
+  preceding 768-byte update from 20 differences to eight, all in Y
+  translation. The maintained graphs don't reproduce the schedule. Trace
+  the Y add after factor sorting; keep the real tween callees bound.
+- The [single-read scanner](ANIMATION_EXECUTION.md#loading-the-event-once-recovers-both-scan-register-roles)
+  replays all 203 opcode 63 bytes in the newer graphs. The pause stays
+  put, but the X product reverses. Keep a separate event control until
+  it composes with the 139-byte window.
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
   extent of opcode 46 (93 bytes, six differences). The remaining jump and
@@ -56,9 +59,10 @@ differences in 279 bytes.
 - `update-publish-typed-normal-math` retains the same tween window and
   improves the two 450-byte strips to 45/61 differences, but is 12 bytes
   long. Nine extra bytes appear before the arc loop's first polar call.
-  The arc still swaps vertex/color; trace the vertex candidate before
-  register selection, not just the stores.
-  [Evidence](ANIMATION_EXECUTION.md#the-composed-strip-loops-already-have-the-native-stack-homes).
+  Sharing one pre-branch vertex load restores the arc's EBX/ESI roles,
+  but adds 12 bytes and worsens the ring. Keep both setups distinct and
+  trace where the shared input changes their live ranges.
+  [Evidence](ANIMATION_EXECUTION.md#a-common-strip-input-fixes-the-arcs-registers-at-an-entry-cost).
 - `flip-axis-axis-word-post-integer` reaches 87/104 native selector offsets
   and matches both scale flips, but changes the post-update region and loses
   the X angular update match. Keep it as a layout control, not the main seed.
