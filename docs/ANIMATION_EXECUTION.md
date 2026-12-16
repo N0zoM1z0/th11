@@ -2273,6 +2273,30 @@ strict differences and full replayed digest across 770 fields. See
 `resume/anm-op56-{window-replay,transfer-delta,transfer-dispatch-quad}.log`.
 The affected cold replay is staged in `$HOME/th11-animation-tween56-cold`.
 
+### Trace the color tween pointers from opcodes 57 and 78 into the setters
+
+Both native arms are 169 bytes. The blue literal reaches EAX before the
+variable-mask branch; both paths then save the result at `[esp+0x10]`.
+Green takes a diamond with separate stores to `[esp+0x14]`. The maintained
+primary link does this the other way around for opcode 78, and uses two
+diamonds in opcode 57, adding nine bytes. Before pushes, the native
+`(initial, target)` stack offsets are `(+0x64, +0x5C)` in opcode 57 and
+`(+0x20, +0x60)` in opcode 78.
+
+After duration and mode are pushed, ECX points to the target triple and
+EDX to the initial triple. The two 216-byte native setters read target
+through ECX and publish it at VM `+0xE8` / `+0x1E8`; they read initial
+through EDX and publish it at `+0xDC` / `+0x1DC`. The maintained link has
+**ECX initial / EDX target** on both sides of each call despite the
+source's target-first parameter list. Check home and scratch-register
+changes in the interpreter and replay the complete setters together;
+changing the argument order cannot be validated by the call alone.
+TH10 uses initial-first declarations and a four-byte color union, two
+independent inputs to test in the TH11 graph.
+
+See `resume/anm-color-tween-57-78-windows.txt` and
+`resume/anm-configure-color-bodies.txt` for the caller and callee comparisons.
+
 ### The native frame and cursor spill can coexist in the primary graph
 
 Give the two three-component tween functions constructed result types with
