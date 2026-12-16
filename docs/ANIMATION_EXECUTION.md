@@ -2598,6 +2598,31 @@ the tie and keeps the cursor at `+0x18` and quad at `+0xA8`. This identifies
 which lifetimes to inspect; it is not a compiled solution. See
 `resume/anm-clock-exact-stage-tie-model.log`.
 
+Sorting alone cannot fix the strips. The current partition joins each `v`
+with the math result and each angle with the cursor; native keeps those
+pairs apart. A backward color scan, rejecting conflicts in either direction,
+reproduces all measured memberships in five compiler traces. When the model
+processes strip `v` and angle before the scalar math results, and processes
+opcode 78's target before its initial color, `v` shares with the cursor and
+angle shares with the initial RGB. With the lower clock weight this predicts
+the native cursor, `v`, angle, both RGB78 slots, tween result, clock, curve
+controls, and quad. The two step slots and world-vector slots still differ.
+The next source test is to declare the actual strip state earlier without
+moving its initialization.
+
+Opcode 48 gives a second constraint on that model. Native publishes its
+normal position from `+0x9C` and its alternate position from `+0x40`, the
+second strip world vector's slot. The candidate keeps those memberships
+but uses `+0x84` and `+0x2C`. Its 301-byte arm omits a separate X rounding
+store and reload in each branch of the native 317-byte arm. In the model,
+reducing both position colors from seven uses to six and processing both
+RGB targets before both snapshots recovers 26 of 28 checked stack homes;
+the clock and first curve control still need to exchange positions. Test
+named X values before changing the vector copies or letting a different
+world vector take the alternate position's slot.
+See `resume/anm-strip-color-partition-model.log` and
+`resume/anm-op48-current-value-colors.txt`.
+
 Check the actual update call targets before interpreting that experiment.
 Copying just the two constructed result headers next to the interpreter
 left nested includes using the old declarations. The diagnostic linker
