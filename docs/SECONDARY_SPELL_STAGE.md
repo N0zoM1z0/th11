@@ -1252,22 +1252,25 @@ after the last index read on each switch path. This restores the native
 load. It also retains the native EAX name and `RET 8`. Making one eight-byte
 aggregate out of both arguments instead changed the dispatcher layout.
 
-Combined with case-1 fallthrough, the shared game-state view and the real
-file-member binder, the complete 1,808-byte initializer has **200 masked /
-255 field-replayed differences**, all in `+0x000..+0x382`. The seven switch
-arms and table occupy the matching 909-byte suffix. All 101 field roles
-replay, and the dispatcher retains all 195 selectors, all 770 fields and its
-196-difference digest. Constructing the request from a separate integer just
-before the call instead displaced two unrelated dispatcher arms. Building
-the request in place at the first integer reader avoids that coupling.
+With case-1 fallthrough, the shared game-state view and the file-member
+binder, two cold builds reproduce the warm result: **1,808 bytes, 200 masked /
+255 field-replayed differences**, all in `+0x000..+0x382`. All 101 field roles
+replay, and the 909-byte suffix from the first case through the table agrees.
+The narrow probe and the real dispatcher link have the same replayed
+initializer digest. The dispatcher retains all 195 selectors, 770 replayed
+fields and its 196-difference digest. The cold candidate is in
+`$HOME/th11-spell-member-candidate`; see `resume/spell-member-candidate-replay.log`
+and `resume/spell-member-candidate-dispatch-strict.log`. Constructing the
+request from a separate integer just before the call displaces two unrelated
+dispatcher arms. Build it in place at the first integer reader instead.
 
 With the original free binder, the same request keeps the native initializer
 extent and table but leaves **309 field-replayed differences**, including 54
 in the switch. Seven of those positions were absent from the maintained
 residual, so keep that build as a control.
-None of these request variants is maintained source yet. The member
-binder's own boundary and alignment and the affected cold contexts still
-need review before promotion.
+These request variants are not maintained source yet. The file-member
+binder still needs its own alignment and publication order recovered, and
+its affected exact callers must pass before the API changes land.
 
 The best artifacts are under the matching
 `resume-spell-request-layout-union-single-kind-member-overlay-index-home/`
