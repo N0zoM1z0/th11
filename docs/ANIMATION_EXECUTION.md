@@ -1951,3 +1951,26 @@ the unlabelled pause block after `75`. Moving C++ labels next to those arms
 leaves both positions unchanged. See `resume/anm-execution-real-quad-graphs.log`,
 `resume/anm-execution-tail-layout.txt`, `resume/anm-execution-pause-end-layout.log`
 and `c2-anm-register-{wide,spell,controls,fmod}.trace`.
+
+### The strip loops raise the VM's register priority
+
+The two largest individual VM contributions in `Spillcosts` are **+784** and
+**+672**. Both blocks contain two `AnimationExecutionPolarPoint::Set` calls
+followed by `AddAngles`, identifying the mode 9 and 13 strip loops. A hardware
+watchpoint on the two final `tagSYM` candidates records 1,451 VM writes and
+691 cursor writes at the four weighted update sites; their net adjustments
+there are +2,503 and +3,670. Other updates also feed the final scores, so those
+sums are not the full cost calculation.
+
+A guarded positive countdown in both loops lowers the VM score from 5,591 to
+5,367. Advancing the cursor immediately after each polar call instead of after
+world-position publication raises it to 6,039. Neither changes the instruction
+score (3,526) or its register. The actual polar-point body is byte-neutral
+for the interpreter when supplied as normal COFF; adding normal-COFF angle
+math changes the interpreter's extent but leaves both scores unchanged. The
+native loop retains color in ESI and the vertex in EBX; the wide candidate
+spills color and uses ESI for the vertex. Investigate those three simultaneous
+lifetimes rather than treating the curve-control frame as the cause.
+
+Evidence: `c2-anm-weight-wide.trace`, `c2-anm-register-{advance,countdown,normal-angle}.trace`,
+and `resume/anm-execution-strip-{live-windows.txt,lifetime-controls.log,polar-graphs.log}`.
