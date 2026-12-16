@@ -2078,9 +2078,8 @@ guarded link's later 3,526 cursor and the outlined link's 3,715 VM are
 consequences of that split, not the costs that decide who gets EBX.
 
 The out-of-line controls are not source candidates: native contains both
-vertex bodies inside `ExecuteAnimationVm`. They show that the register swap
-is achievable with this toolchain and that it depends on both vertex loops,
-not the frame size or helper spelling. The float destination helper keeps
+vertex bodies inside `ExecuteAnimationVm`. They isolate the vertex loops'
+pressure with the rest of the graph fixed. The float destination helper keeps
 its ESI VM / EDI operand ABI in both controls, so the swapped caller now
 reloads the VM from `[ebp+8]` for that call, as native does. The 11,128-byte
 control still lays out the opcode 2 cleanup and pause blocks late; those
@@ -2090,3 +2089,47 @@ operand orders but leaves the register ownership and both 450-byte loop
 extents unchanged. Evidence: `resume/anm-execution-strip-allocator-ablation.log`,
 `resume/anm-execution-strip-register-defer.log`, `resume/anm-strip-subobject-roles.log`,
 and `c2-anm-register-{guarded,outline-vertex}.trace`.
+
+### Fan vertex traversal restores EBX cursor ownership with both strips inline
+
+The native `InitializeFanAnimationVm` (`0x4520F0`) receives its VM in EBX.
+The maintained initializer instead receives EDI. Use a running vertex
+pointer from the center through the 31 edge vertices, while keeping radii
+and radial deltas indexed. This TH10-inspired spelling changes the actual
+TH11 VC9 fan input to EBX, with no interpreter source change. Splitting the
+center U/V stores is byte-neutral; advancing the vertex before offsetting it
+or advancing separate radius/delta pointers does not recover the EBX input.
+The initializer is 804 bytes in this wide link and 805 in the standalone fan
+context (native 805). Neither body has a strict exact match yet.
+
+With that fan callee, the **11,960-byte** wide interpreter keeps both inline
+450-byte strips and uses EDI for the VM, EBX for the cursor, and saves EBX
+at `[esp+0x18]`. Its former cursor home was EDI at `[esp+0x14]`.
+At `CmdSetConstraints` the 4,252-cost cursor now arrives with only ESI
+eligible and exits with an empty mask. A later 5,157-cost VM candidate gets
+EDI; a 3,528-cost cursor candidate gets EBX. A debugger link reproduces the
+full body byte-for-byte. This is a different path to the native allocation
+than outlining both strips: the cursor has to be reloaded across the real
+fan call.
+
+The 15 reloaded cursor sites coincide with 15 of the 16 native opcode
+regions. The missing one is opcode 41: VC9 duplicates `AnimationRandomRange`
+for the two RNGs and jumps into another arm's float-destination tail. Native
+joins the RNG inputs first and keeps its own destination, store and advance.
+The total of 415 decoded address fields hides those changed call roles.
+Mode 9 recovers native VM/vertex/color (EDI/EBX/ESI); mode 13 still assigns
+vertex/color to ESI/EBX. Composing named world sums gives 11,944 bytes, but
+its frame is `0xD4`, not the `0xCC` obtained with the old register allocation.
+Recheck stack colors and the RNG join in the new graph, not in the outlined
+control.
+
+Private evidence: `resume/anm-fan-entry-review.txt`,
+`resume/anm-fan-link-{th10-profile,compose}.log`,
+`resume/anm-fan-cursor-spill-audit.txt`, `resume/anm-fan-case41-reload.txt`, and
+`c2-anm-register-fan-th10-vertex.trace`. The traversal draft is being replayed
+in `$HOME/th11-animation-fan-cold` against the 32 affected exact units.
+Three fan draw comparisons initially failed in both baseline and draft:
+they still named the old `__stdcall` decoration of `FlushRenderBatch`.
+Rebinding only those six call fields to the current C++ symbol at the same
+native target (`0x44FD10`) restores strict zero-difference results for all
+three complete owners, with no address, addend or receipt edit.
