@@ -68,7 +68,9 @@ The clean spell/dispatcher build is in `$HOME/th11-spell-scalar-cold`.
 VC9 reuses the expired scalar spell index for the overlay IDs, so the request
 union and forwarding overload are gone with no change to either normalized
 owner. The early factory publications still need their register schedule.
-The file-member binder is 191/204 bytes and has not been promoted.
+The binder remains 191/204 bytes: C2 can choose local alignment with a
+byte-identical VM reset, but the final pass transfers it to callers.
+[Alignment evidence](SECONDARY_SPELL_STAGE.md#the-final-c2-pass-transfers-binder-alignment-to-its-callers).
 
 Build only the named context and replay changed exact consumers rather than
 the whole cohort. See the [knowledge base](KNOWLEDGE_BASE.md) for older findings

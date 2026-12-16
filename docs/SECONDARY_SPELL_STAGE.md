@@ -1188,6 +1188,8 @@ links reproduce the actual linked bodies. Look at the caller-region
 alignment and the early VM field publication order, not another public
 signature change. See `resume/trace-spell-binder-alignment.log`.
 
+### The final C2 pass transfers binder alignment to its callers
+
 The missing local alignment can be traced through two C2 passes. Copying the
 two-word prefix of the reset's preserved state separately in one direction
 and copying the complete twelve-byte object in the other raises
@@ -1196,10 +1198,13 @@ and copying the complete twelve-byte object in the other raises
 weighted callee, `CgNewDoubleAlignDecision` gives the binder local alignment
 (`0x180110`). `CgFinalDoubleAlignDecision` then makes it inherit alignment
 (`0x300110`), because all the caller edges it sees end up in aligned regions.
-The 191-byte binder remains 13 bytes short. Adding the real runtime-surfaces
-and primary-stage-script callers to the separate two-word preservation
-control does not change that final decision. Copying the whole packed
-object in both directions gives weight zero again.
+The positioned factory in `MeshEffects.cpp` is the only unaligned incoming
+region at final-pass entry in the wide control. The final pass marks its
+region aligned before transferring alignment out of the binder. Omitting
+that factory for diagnosis makes the binder inherit alignment already in the
+first pass. Adding real callers from the stage, laser, effect, and gameplay
+cleanup paths does not recover local alignment in the resulting links.
+Copying the whole packed object in both directions gives weight zero again.
 
 Reading the file ID before clearing the VM's mode bits recovers the native
 early publication order, although the ID still uses AX rather than CX.
@@ -1209,6 +1214,8 @@ with the 11,956-byte interpreter candidate and its 415 fields. Keep these
 as graph controls while identifying the missing unaligned caller path.
 See `resume/binder-reset-typed-snapshot-replay.txt`,
 `c2-bind-align-word-load-aggregate-store.trace`, and
+`resume/binder-omit-positioned-parent-trace.log`. The native inbound owners
+absent from the warm positioned-factory graph are listed in
 `resume/binder-positioned-caller-owners.txt`.
 
 ## Read spell inputs through the shared game-state object
