@@ -2311,7 +2311,7 @@ the initial channels first reduces the setters from 75/77 differences to
 Keep the changes private. See `resume/anm-color-api-replayed-baseline.txt`
 and `resume/anm-color-tween-{api-graph,real-member,transfer-delta}.log`.
 
-### Opcode 59 has a complete window but still couples the strip sums
+### Name the strip base to preserve both loops when restoring opcode 59
 
 Assign the rotation tween's two zero controls directly, as in opcode 56.
 In the maintained primary graph, this grows the arm from 269 to the
@@ -2321,17 +2321,29 @@ X/Y round through `+0x14/+0x10` instead of `+0x10/+0x14`, and the packed
 rotation target starts at `+0x20` instead of `+0x24`. The latter is also
 the open result home in the constructed-return graph.
 
-Outside the arm, the first-vertex X and Y sums flip in both strips: four
-instructions move toward native in mode 13 and four move away in mode 9.
-The 104 selector roles are unchanged. Read-only C2 relinks reproduce
-both complete bodies. The first position-sum key changes from `0x22225`
-to `0x2E225` in both strips, but the observed `FactCanonSort` visits leave
-each operand list unchanged. Compare operand provenance before those
-visits and through x87 lowering rather than blaming the sort itself.
-In the constructed-return graph the `0xCC` frame survives and the arm is
-still 279 bytes, but two zero-vector field offsets move. Keep both forms
-private. See `resume/anm-op59-{transfer-delta,constructed,strip-factor-keys}.log`
-and `resume/anm-op59-{transfer-residual,coupled-strip-order}.txt`.
+The assignment-only version trades ten repaired bytes in mode 13 for ten
+new differences in mode 9, after replaying each complete 450-byte strip
+with its seven fields. C2's first position-sum operand changes from the
+`position.x` descriptor `0x12208` to `otherPosition.x` (`0x1E208`) before
+`FactCanonSort`; the first translated-Y sum also arrives reversed. The
+same tuple nodes retain those inputs through `LoLowerTuple`.
+`X87StkRaiseAndMapSrcsToST0X` reverses the stack operands the same way in
+both builds. It is not the source of the divergence. See the byte-identical
+read-only relinks in `resume/anm-op59-{strip-factor-keys,x87}.log` and the
+corresponding `c2-anm-op59-*` traces.
+
+Name the first pair's position sum before adding its translation. Together
+with the direct control assignments, this keeps the native **279-byte**
+arm and its ten stack-operand differences without changing any instruction
+or field role outside the arm after branch displacement and alignment
+adjustments. It holds in both the maintained primary and wide graphs; all
+104 selector roles and 415 field roles remain. The primary quad replays
+all 108 bytes and eight fields unchanged. The wide actor dispatcher keeps
+its full 16,556-byte replay digest across 770 fields. A TH10-style vector
+constructor with all three reads as arguments is also neutral outside
+opcode 59, but the named-base form preserves explicit Z/Y/X read order.
+The affected cold replay is staged in `$HOME/th11-animation-tween59-cold`.
+See `resume/anm-op59-{final-read-delta,supported-owners,full-switch-strip-replay}.log`.
 
 ### The native frame and cursor spill can coexist in the primary graph
 

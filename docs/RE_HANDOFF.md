@@ -17,6 +17,13 @@ cold archive and canonical follow-up; both interpreter frontiers still
 miss the native extent. See `$HOME/th11-animation-tween56-cold` and
 [the comparison](ANIMATION_EXECUTION.md#assign-the-two-opcode-56-control-vectors-directly).
 
+The pending opcode 59 patch restores its 279-byte extent and all eleven
+field offsets, leaving ten stack-operand differences. Naming the first
+strip's base sum keeps the rest of both maintained owners unchanged.
+Check `resume/anm-tween59-cold.log` and `anm-tween59-canonical-namespace.log`
+before committing the two source files.
+[Opcode 59 evidence](ANIMATION_EXECUTION.md#name-the-strip-base-to-preserve-both-loops-when-restoring-opcode-59).
+
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
 The maintained dispatcher has **133 masked / 156 strict differences**
