@@ -58,13 +58,13 @@ differences in 279 bytes.
   leaves just the layer's ECX/EDX load and push in opcode 92 (two bytes)
   while keeping 91 exact. It reverses the X angular product, so use it as a
   separate control.
-- `update-publish-typed-normal-math` retains the same tween window and
-  improves the two 450-byte strips to 45/61 differences, but is 12 bytes
-  long. Nine extra bytes appear before the arc loop's first polar call.
-  Sharing one pre-branch vertex load restores the arc's EBX/ESI roles,
-  but adds 12 bytes and worsens the ring. Keep both setups distinct and
-  trace where the shared input changes their live ranges.
-  [Evidence](ANIMATION_EXECUTION.md#a-common-strip-input-fixes-the-arcs-registers-at-an-entry-cost).
+- `strip-operands-ring-early-vertex-refs-update1212` keeps the 1,212-byte
+  update and restores the arc's EBX/ESI roles without a shared load. The
+  450-byte strips differ by 67/59; the 143-byte callback/timer tail matches
+  after field and edge replay. The extra 12 bytes are in the ring seam
+  (+4), arc entry (+5), and table alignment (+3). Keep the native-size
+  seam as a control and trace the arc preheader before changing count
+  arithmetic. [Evidence](ANIMATION_EXECUTION.md#moving-the-ring-vertex-read-changes-the-arc-register-assignment).
 - `flip-axis-axis-word-post-integer` reaches 87/104 native selector offsets
   and matches both scale flips, but changes the post-update region and loses
   the X angular update match. Keep it as a layout control, not the main seed.

@@ -3011,6 +3011,15 @@ See `resume/anm-quad-update-1212{,-neighbors}.log`,
 `resume/anm-quad-position-translation-audit.log` and
 `resume/anm-translation-{factor-watch,global-watch,backend}.log`.
 
+The explicit comparison at the post-global sort confirms the key change:
+the 56 reference makes the destination key `0x20025`, below the absolute
+delta's `0x2055D`. The single-read event graph raises it to `0x24025` and
+reverses the pair. In that graph, naming the entire translation receiver
+before reading any component restores the X and Y adds (49→33 update
+bytes), with all 203 event bytes still matching. Naming only Y, or naming
+the angular operands, does not change the result. See
+`resume/anm-1212-strip-operands.log` and `resume/anm-event1212-address-audit.log`.
+
 ### Opcode 41 can take ownership of opcode 46's exit
 
 The earlier folded-result source for 17/46 still produces a 112-byte 17
@@ -3022,3 +3031,27 @@ with six residual bytes. That variant grows 41 to 142 bytes rather than
 138, so keep it as an edge ownership control.
 See `resume/anm-quad-op46-tail-target.log` and
 `resume/anm-quad-op41-math-audit.log`.
+
+### Moving the ring vertex read changes the arc register assignment
+
+In the direct 1,212-byte-update graph, read the ring vertex buffer before
+calculating its angle step, as in TH10. This alone changes the *other*
+loop to the native EBX vertex / ESI color, without a shared load or a new
+mode test. The two 450-byte loops go from 67/86 differences to 61/66.
+Naming the position and displacement views in the inline emitter trades
+that to 67/59 and also restores the **143-byte callback/timer tail** (six
+fields and four edges). A named seam texture coordinate restores the
+same tail without changing the assignments in it. The standing 1,212-byte
+update and 139-byte rewind/pause window survive both changes.
+
+The owner is still 12 bytes long. The ring seam grows by four because
+the first V addition needs a different x87 stack sequence, the arc entry
+adds five around its loop preheader, and the table begins after three
+more alignment bytes. The earlier offset control matches the entire
+62-byte seam and 143-byte timer tail at native offsets. Reversing either
+sum in source or spelling the arc guard as a jump to the real render exit
+does not eliminate the gap. The maintained primary does not benefit from
+the earlier vertex read: its strips go from 51/103 to 61/103. See
+`resume/anm-1212-strip-operands-followup.log`,
+`resume/anm-1212-render-tail-strict.log`, and
+`resume/anm-render-finish-1212-audit.log`.
