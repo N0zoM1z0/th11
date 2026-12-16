@@ -3,17 +3,33 @@
 Tracked source, probes, ledgers, scripts and notes are the durable project.
 Start at [RE_HANDOFF](RE_HANDOFF.md). Keep `resources/th11.exe`, the pinned
 compiler, the game-specific Wine prefix, the Ghidra project and
-`.analysis/factory-runtime/` private and intact. Keep target reviews, compiler
-traces, trial source, comparison logs and receipts.
+`.analysis/factory-runtime/` private and intact. Keep the reviews, source and
+proof needed for current work; unsuccessful runs do not need a complete
+binary cache or another copy of every header.
 
-## Latest cleanup (2026-12-16)
+## Focus cleanup (2026-12-16)
+
+Removed stale and unconfigured linked binaries outside the current dependency
+chain, retired warm-probe binaries, header copies identical to tracked source,
+and two temporary archive member lists. The workspace reclaimed **2.61 GiB**.
+Unique trial source, logs and receipts were left in place, along with the
+current dispatcher, spell and updater inputs. The local inventory and removal
+summary are `.analysis/storage/th11-focus-retention-audit.tsv` and
+`.analysis/storage/th11-focus-pruned-20261216.tsv`.
+
+A historical receipt may now sit beside missing outputs. Cold-build only the
+named unit you need; an old receipt does not make the cache current. If reviving
+a retired warm trial, restore missing unchanged headers from the Git revision
+in the removal summary. Keep its altered headers and source. For active work
+use the support roots named in [RE_HANDOFF](RE_HANDOFF.md), not the retired
+in-tree fallback.
+
+## Archive of retired trials (2026-12-16)
 
 Archived retired dispatcher and spell trial copies and the old `clean-root`
 build tree. The archive holds 739 MiB of file data in 16 MiB; removing the
-verified unpacked copies freed 1.06 GiB of allocated space. The trial logs,
-current spell and dispatcher comparison bases, configured outputs and private
-inputs remain unpacked. The archive stays in this workspace; Git does not
-transfer it or the warm trial directories.
+verified unpacked copies freed 1.06 GiB of allocated space. The archive stays
+in this workspace; Git does not transfer it or the warm trial directories.
 
 - Archive: `.analysis/archives/retired-boss190-handoff-20261216.tar.zst`
 - SHA-256: `d86b501393df0d942f9692878ca2aebef464ba1ff456caf903ff076cc514cf01`
@@ -47,11 +63,11 @@ expiring reflogs or pruning objects.
 
 ## Keep unpacked
 
-Keep configured exact and frontier outputs, the active family's trial inputs,
-and any paths that a running replay or private probe reuses. Path presence
-does not establish receipt freshness. Before pruning again, check active jobs
-and `config/match-units.toml` for configured ancestors and descendants. Never
-edit an old receipt to make a restored build appear current.
+Keep the active verified exact and frontier outputs, trial inputs, and all
+objects reused by active warm links. Before pruning, check running jobs,
+`config/match-units.toml`, and the active links' `objects.txt` inventories.
+Keep the original receipts intact rather than editing them to mark a restored
+build current.
 
 ## Restore only the needed family
 
