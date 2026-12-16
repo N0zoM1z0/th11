@@ -1188,6 +1188,29 @@ links reproduce the actual linked bodies. Look at the caller-region
 alignment and the early VM field publication order, not another public
 signature change. See `resume/trace-spell-binder-alignment.log`.
 
+The missing local alignment can be traced through two C2 passes. Copying the
+two-word prefix of the reset's preserved state separately in one direction
+and copying the complete twelve-byte object in the other raises
+`ResetAnimationVm`'s alignment weight from zero to one while preserving its
+303 bytes and sole relocation. With the real interpreter as the other
+weighted callee, `CgNewDoubleAlignDecision` gives the binder local alignment
+(`0x180110`). `CgFinalDoubleAlignDecision` then makes it inherit alignment
+(`0x300110`), because all the caller edges it sees end up in aligned regions.
+The 191-byte binder remains 13 bytes short. Adding the real runtime-surfaces
+and primary-stage-script callers to the separate two-word preservation
+control does not change that final decision. Copying the whole packed
+object in both directions gives weight zero again.
+
+Reading the file ID before clearing the VM's mode bits recovers the native
+early publication order, although the ID still uses AX rather than CX.
+The warm links preserve all
+101 spell and 770 dispatcher field roles and the non-field bytes, along
+with the 11,956-byte interpreter candidate and its 415 fields. Keep these
+as graph controls while identifying the missing unaligned caller path.
+See `resume/binder-reset-typed-snapshot-replay.txt`,
+`c2-bind-align-word-load-aggregate-store.trace`, and
+`resume/binder-positioned-caller-owners.txt`.
+
 ## Read spell inputs through the shared game-state object
 
 The initializer's selectors, difficulty, stage and progress are fields at
