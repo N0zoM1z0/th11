@@ -61,14 +61,14 @@ avoids `+0xA10` at 135 / 158. See
 | `UpdateSecondaryActorState` (`0x411750`) | 4,151 bytes maintained vs. 4,230 native. The 4,208-byte mesh diagnostic pairs all 126 fields and restores the point/falloff homes and guarded radius square in the `0x5C` frame. Its direct word-ID variant also replays the raw animation loop, death window, and flash block. The flash-only source change still regresses a fresh source-only baseline despite 27 affected exact units passing. Resolve the damage reloads and the remaining mesh stack/scheduling differences. [Actor state notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
 | `UpdateSecondaryScripts` (`0x45D420`) | Exact, 142 bytes / three fields. All affected exact consumers pass. [Script notes](SECONDARY_SCRIPT.md#script-scheduler-preserve-the-first-thread-flag-and-unlink-order). |
 | `ReadSecondaryFloatArgument` (`0x45D550`) | Exact, 175 bytes / three fields. All 73 affected exact owners pass in `$HOME/th11-reader175`; the dispatcher body is unchanged. Build from the committed source, not the separate worktree experiment. [Script notes](SECONDARY_SCRIPT.md#the-float-reader-uses-the-typed-pop-result-without-initializing-a-fallback). |
-| `InitializeSecondarySpellStage` (`0x40C650`) | Maintained: **1,808 bytes, 254 masked / 309 strict differences**. All 101 fields replay; cases 6 and 7 and the table match. The private member-binder candidate reaches **200 masked / 255 strict differences** and matches the 909-byte switch suffix. Both preserve the dispatcher digest. [Evidence and recipe](SECONDARY_SPELL_STAGE.md#reuse-the-expired-spell-index-for-overlay-results). |
+| `InitializeSecondarySpellStage` (`0x40C650`) | Maintained: **1,808 bytes, 253 masked / 308 strict differences**. All 101 fields replay; the `0x95` result uses the native duration home, and cases 6 and 7 and the table match. The scoped warm member-binder candidate has **197 masked / 252 strict differences** and recovers all four early result homes, but their instruction schedule still differs. [Evidence](SECONDARY_SPELL_STAGE.md#discard-the-late-animation-result). |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate with 135 paired field roles; some field offsets and destinations still move. First remote-X master load uses EAX instead of EDX. [Global reads](SECONDARY_GLOBALS.md). |
 
-The clean maintained build is in `$HOME/th11-spell-request-free-cold`;
-all 55 affected exact units passed in 45 contexts
-(`resume/spell-request-free-affected.log`). The early factory result lifetimes
-and the `0x95` duration home are still open. The file-member binder is
-191/204 bytes and has not been promoted.
+The clean maintained build is in `$HOME/th11-spell-duration-cold`. All eight
+affected exact units passed in seven contexts, and the dispatcher digest is
+unchanged (`resume/spell-duration-cold.log`). The early factory publications
+still need their register schedule. The file-member binder is 191/204 bytes
+and has not been promoted.
 
 Build only the named context and replay changed exact consumers rather than
 the whole cohort. See the [knowledge base](KNOWLEDGE_BASE.md) for older findings

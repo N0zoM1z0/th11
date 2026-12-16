@@ -1308,16 +1308,30 @@ end of a displaced `MOV [ESI+0x41C],AL`, not part of the original `MOV EBX,imm32
 See `resume/spell-free-layout-coincidences.txt` and
 `resume/spell-request-free-cold.log`.
 
-The free-binder layout is maintained. In `$HOME/th11-spell-request-free-cold`,
-the primary-TU Oracle verifies the complete declared extent and all 101
-fields, with 309 differences. All 55 affected exact units passed in 45 cold
-contexts, including the actor position updater and vector reset. See
+The free-binder layout first landed from `$HOME/th11-spell-request-free-cold`
+with 309 differences after replaying all 101 fields. All 55 affected exact
+units passed in 45 cold contexts, including the actor position updater and
+vector reset. See
 `resume/spell-request-free-bound-unit-oracle.json` and
 `resume/spell-request-free-affected.log`.
 
 The file-member variant still needs the binder's alignment and field
 publication order recovered; six representative exact factory and adapter
 owners passed, but the header affects other exact contexts too.
+
+## Discard the late animation result
+
+Use ordinary selector loads and discard the `0x95` effect's returned ID.
+VC9 uses the expired duration's word (`ESP+0x28` after the three pushes)
+instead of rematerializing the earlier `ESP+0x1C` local. Naming difficulty and
+level before the score expression restores both score-load destinations;
+the two selector reloads after the name copy are unchanged.
+
+In `$HOME/th11-spell-duration-cold` both cold links fix only `+0x35C` after
+replaying all 101 fields: **253 masked / 308 strict differences**, with no
+new offsets, and the dispatcher digest is unchanged. All eight affected
+exact units passed in seven contexts. See `resume/spell-duration-cold.log`
+and `resume/spell-duration-strict-offsets.txt`.
 
 The best artifacts are under the matching
 `resume-spell-request-layout-union-single-kind-member-overlay-index-home/`

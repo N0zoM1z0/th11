@@ -166,8 +166,8 @@ void __stdcall InitializeSecondarySpellStage(
         CopyStageSpellName(reinterpret_cast<char *>(records +
             category * 0x68d4 + spellOffset + 0x66c), spellName);
         // The native re-reads the selectors after the unbounded name copy.
-        const int character = static_cast<const volatile int &>(SpellGameInputs().character);
-        const int shot = static_cast<const volatile int &>(SpellGameInputs().shot);
+        const int character = SpellGameInputs().character;
+        const int shot = SpellGameInputs().shot;
         const int countCategory = character * 3 + shot;
         SpellAttemptRecordView *firstRecord = reinterpret_cast<SpellAttemptRecordView *>(
             records + countCategory * 0x68d4 + spellOffset + 0x66c);
@@ -219,12 +219,14 @@ void __stdcall InitializeSecondarySpellStage(
     SetStageSpellChildDuration(effectVm, 0x8a, duration);
 
     stage->scoreDuration = duration;
-    stage->score = (SpellGameInputs().difficulty + SpellGameInputs().stage) * 1000000;
+    const int difficulty = SpellGameInputs().difficulty;
+    const int level = SpellGameInputs().stage;
+    stage->score = (difficulty + level) * 1000000;
     stage->scoreInitial = stage->score;
     if (stage->scoreInitial >= 100000000)
         stage->scoreInitial = 99999999;
 
-    CreateStageSpellId(created, g_SecondaryActorFiles->file, 0x95);
+    CreateAnimationVmId(g_SecondaryActorFiles->file, 0x95, 0x16);
 
     switch (SpellGameInputs().stage)
     {
