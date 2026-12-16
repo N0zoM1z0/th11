@@ -821,9 +821,12 @@ publication it gives 134 masked / 157 strict (script first) or 135 / 158
 (file first). Both still reverse the `128` Y sum. File first fixes
 `+0xA10`, but the returned ID still lands in EAX and introduces `+0xA0A`.
 Binding the factory result by reference and loading its word after the
-snapshots instead moves later selectors. See
-`resume/dispatch-primary-animation-layout-strict.txt` and
-`resume/dispatch-primary-animation-result-lifetime.log`.
+snapshots instead moves later selectors. In the reproduced 170 and 135
+links, C2 gives the Y field the same ID (`0x906`), but its factor key drops
+from `0x2E025` to `0x20025` while the reader's rises from `0x2843D` to
+`0x2845D`. `FactCanonSort` then moves the reader ahead of the field only
+in 135. See `resume/dispatch-primary-animation-layout-strict.txt`,
+`resume/trace-primary-layout-y-digests.txt`, and `c2-layout{170,135}facts.trace`.
 
 Bind the Y-component pointer before the three displacement reads in
 `128`, then use the ordinary world-component assignments in `191`.

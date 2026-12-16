@@ -135,6 +135,25 @@ __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorState
     }
 }
 
+__forceinline void StoreLinePacketPosition(CameraVector &output, SecondaryActorStateView *self, int index)
+{
+    const CameraVector &world = self->world.position;
+    const CameraVector &local = RecordLocal(self, index);
+    const CameraVector &offset = RecordOffset(self, index);
+    if (offset.z > 0.89999997615814209)
+    {
+        const CameraVector position = { local.x + offset.x, local.y + offset.y,
+            self->recordOffset[index].z + self->recordLocal[index].z };
+        output = position;
+        output.z = 0.0f;
+    }
+    else
+    {
+        const CameraVector position = AddPacketPosition(local, world);
+        output = position;
+    }
+}
+
 // The unflagged beam retains the same X input across the offset test.
 __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateView *self, int index)
 {
@@ -167,7 +186,7 @@ __forceinline void StoreFlaggedBeamPosition(CameraVector &output, SecondaryActor
     {
         position.x = local.x + offset.x;
         position.y = offset.y + local.y;
-        position.z = offset.z + local.z;
+        position.z = self->recordOffset[index].z + self->recordLocal[index].z;
         output = position;
         output.z = 0.0f;
     }

@@ -1198,7 +1198,7 @@ case 0x1b1:
 {
     LaserLineParams packet;
     if (opcode.bits == 0x1b1) memcpy(packet.commands, &Record(self, 0)->patterns, sizeof(packet.commands));
-    StorePacketPosition(packet.position, self, 0);
+    StoreLinePacketPosition(packet.position, self, 0);
     packet.spriteType = static_cast<short>(ReadSecondaryHostInteger(self, 0));
     packet.spriteColor = static_cast<short>(ReadSecondaryHostInteger(self, 1));
     packet.angle = Real(self, 2);
