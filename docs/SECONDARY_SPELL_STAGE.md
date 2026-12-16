@@ -1253,15 +1253,28 @@ live set (`0x7F`, slots 0–6) to `SbvOr` for a follower's conflict row.
 Moving the preceding flag writes out of line repeats the same operation;
 restricting the stage pointer also leaves the results in conflict.
 
-Tracing the alias lookup at C2 RVA `0x10800A` shows two operands in spell
-block 14 share virtual-register key `0xA0`. Each points to all five result
-slots, including `created`. In the menu's straight-line factory block,
-each call has a separate key and sees only its own result and two enclosing
-slots. The difference is already present in the alias lists, before stack
-coloring. The next question is which two source operations create `0xA0`.
-The traced owners reproduce the ordinary 1,820- and 2,416-byte links. See
-`c2-spell-id-home-{typed,menu}-stack-aliases.trace` and
-`resume/spell-candidate-stack-alias-trace.log`.
+The two operands with alias key `0xA0` are the volatile character and shot
+reloads after copying the character-specific record name. The C2 tuples
+feed the `0x68D4` row multiply and the attempt counter's `99999` comparison.
+Both operands point to all five result slots, including `created`. With
+ordinary selector loads, three of the four early results can share a stack
+color. Spelling those selectors as separate globals instead of game-state
+members gives the same interference graph. In the menu's straight-line
+factory block each call has a separate key and sees only its own result
+and two enclosing slots. The traced links reproduce the debugger-free
+owners. See `c2-spell-id-home-{typed,ordinary-both,detached-all}-stack-origins.trace`
+and `c2-spell-id-home-menu-stack-aliases.trace`.
+
+With ordinary reloads, bind the first result to a block-scoped reference
+before storing its ID, and discard the late `0x95` factory result. The warm
+member-binder link now rematerializes `ESP+0x1C` for all four early factories
+and uses `ESP+0x28` for the last. It retains all 1,808 bytes and 101 fields,
+with 197 masked and 252 field-replayed differences. The second through
+fourth factory calls still start one byte late; the first result reloads
+from its stack slot rather than through EAX. This is a register-schedule
+lead, not a replacement for the maintained prefix. See
+`resume/spell-native-result-home-control.txt` and
+`resume/spell-c2-first-publication-shapes.log`.
 
 ## Reuse the expired spell index for overlay results
 
