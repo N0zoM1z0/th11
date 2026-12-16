@@ -1217,7 +1217,12 @@ initializer reloads the same `ESP+0x1C` address before each of the first
 four calls. This is not peculiar to spells: `UpdateMenuPage0A` rematerializes
 the same result address at twelve sites. Its real VC9 menu link also emits
 those twelve `LEA ESI` instructions and uses one four-byte stack color for
-twelve distinct result temporaries.
+twelve distinct result temporaries. The menu, typed-spell diagnostic and
+cold spell link have the same complete `CreateAnimationVmId` body and the
+same three factory helper bodies after pairing their field symbols and
+addends. The stack-color difference survives that control; look at the
+caller's alias sets rather than changing the factory. See
+`resume/spell-factory-spine-role-control.txt`.
 
 The equivalent typed assignments in the initializer instead make the four
 results interfere with one another and the later `created` slot before
