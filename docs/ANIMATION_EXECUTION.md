@@ -2003,3 +2003,45 @@ initializer and actor updater retain their normalized bodies and field roles.
 The draft is in `$HOME/th11-animation-strip-cold`, with the affected exact
 replay running there before source promotion. See `resume/anm-strip-countdown-`
 logs in the private evidence directory.
+
+### Named world vectors restore the native frame without merging the curve controls
+
+With the guarded countdown, replacing the nested value-returning `Sum` calls
+in `EmitStripPair` with two named component-wise `CameraVector` sums per vertex
+keeps the two float rounding points. It restores the `0xCC` frame without
+folding the curve controls into the quad arrays. The C2 stack packer still has
+25 colors. Three of the four 12-byte colors that contained nested `Sum` results
+relax from eight- to four-byte alignment; their changed placement moves its
+final offset from −220 to −204. Replacing only the first vertex's sums relaxes
+one color but saves no space; replacing only the second relaxes two and gives
+a `0xD4` frame. The debugger reproduces all three complete links.
+
+The two quad arrays now share the native `[esp+0xA8]` home, and opcode 100's
+first control starts at native `+0x68`. The second control and saved scale
+are still reversed around `+0x74`: the candidate uses `+0x74` and `+0x80`,
+where native uses `+0x78` and `+0x74`. `StkColorCmp` compares the color class
+and integer weight/size ratio, returning equality for all three of these
+750-ratio locals. The countdown changed their order even though their ratios
+stayed fixed: the register-held colors were removed from two other stack
+colors. Follow this packing interaction rather than introducing a struct that
+pins the three offsets.
+
+Both explicit-sum variants still have two 450-byte strip bodies. The one with
+mode-specific arithmetic orders reaches 91/113 matching roles in mode 9 and
+94/113 in mode 13, compared with 101/113 and 91/113 for the countdown alone.
+Swapping U/V operands in the shared helper or marking its VM pointer
+`__restrict` does not change the countdown's normalized body. Both named-sum
+variants keep the same C2 VM/cursor priorities as the countdown (5,367/3,526),
+so their frame improvement does not explain the register swap.
+
+The same frame carries over to the primary `/Oy- /Ob2` graph. Its two quad
+calls use EAX for the VM and ECX for the `+0xA8` quad, as native does; the
+108-byte quad helper matches prospectively after replaying its eight fields.
+Adding the real VM-array functions to the wide graph is byte-neutral after
+field masking, both as a separate TU and merged into the interpreter TU.
+Merging the adjacent binder and tween bodies as well leaves that same
+11,912-byte interpreter. Keep the new frame candidates private while the
+countdown-only replay runs. Evidence: `resume/anm-execution-strip-explicit-`
+logs, `resume/anm-strip-explicit-frame-home-audit.txt`,
+`resume/anm-strip-primary-quad-bindings.txt`, `resume/anm-execution-strip-neighbor-tu.log`,
+and `c2-anm-stack-explicit-*.trace`.
