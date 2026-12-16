@@ -2586,3 +2586,24 @@ setters grow to 218 bytes and both RGB caller arms grow from 169 to 171, althoug
 the whole interpreter stays 11,976 bytes. The vector constructor variants keep
 the maintained parameter allocation; taking early channel snapshots does not
 recover the native register order. See `resume/anm-color-{support-only,param-trace,early-channel}.log`.
+
+### The native clock position needs both the right weight and a tie break
+
+In the byte-reproduced `0xCC` graph, the color sorter puts the clock at
+`+0x68`, control 2 at `+0x6C`, and control 1 at `+0x78`. Replaying the
+compiler's sort with the clock weight reduced from 4 to 3 puts it at the
+native `+0x74`, but leaves the controls exchanged. Changing just one of
+three RGB color weights from 4 to 5 in that lower-clock-weight model fixes
+the tie and keeps the cursor at `+0x18` and quad at `+0xA8`. This identifies
+which lifetimes to inspect; it is not a compiled solution. See
+`resume/anm-clock-exact-stage-tie-model.log`.
+
+Check the actual update call targets before interpreting that experiment.
+Copying just the two constructed result headers next to the interpreter
+left nested includes using the old declarations. The diagnostic linker
+then anchored the old tween symbols instead of binding real bodies. A
+no-source-change rebuild in that setup already moved the cursor from EBX
+to EDI. Rebuilding in the full header overlay eliminates both anchors and
+reproduces the complete interpreter's instruction, field, and edge roles.
+Use the overlay for clock and strip experiments. See
+`resume/anm-update-arm-uv-{composed-controls,real-results}.log`.
