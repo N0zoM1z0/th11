@@ -2380,7 +2380,11 @@ arms in that graph. The composed `flip-axis-axis-word-post-integer` reaches
 87 matching selector offsets and keeps the integer and child-copy matches.
 It does not replace the smaller-diff seed: the post-update region changes
 substantially and the X angular product reverses again. Keep it as a layout
-control. See `resume/anm-integer-flip-composition{,-audit}.log`.
+control. The existing `AnimationExecutionFlagBits` fields also give both
+49-byte matches in the newer native-render control; introducing a second
+bitfield type is unnecessary. Both forms disturb the ring seam and arc
+entry in that graph. See `resume/anm-integer-flip-composition{,-audit}.log`
+and `resume/anm-post-ring-flip-audit.log`.
 
 The primary transfer keeps the early cleanup and 20 selectors in 12,008
 bytes. It replays the complete 108-byte mode-quad helper and all eight
@@ -2964,11 +2968,32 @@ arms (84 and 101), 87 bytes each with two call fields and a cursor edge.
 The two source bodies are identical to the current offset control's,
 but they are separated in the numeric source and in that linked owner.
 This is a layout control, not a reason to restore numeric order: that
-owner is 12,040 bytes with no native selector offsets. In the same cache
-scan, none of the 62-byte opcode 81 restores beat the 12 register-byte
-residual. Follow the transfer and scratch-register allocation instead
-of trying another timer or cursor snapshot. See
-`resume/anm-arm-cache-leads.log` and `resume/anm-selector-cache-strict.log`.
+owner is 12,040 bytes with no native selector offsets. Moving 101 just
+before 84 in the joined-update graph gives 84 the full 87-byte match
+but makes 101 two bytes short. Moving 101 farther away did not fix 84.
+
+In the numeric control, resetting the three position-offset components
+in X/Y/Z order also matches all 73 bytes of 83, without breaking 84 or
+101. In the joined-update graph the same reset fixes the two store-order
+bytes in 83 but not its copy registers, and reverses the later Y
+translation add. The numeric layout supplies the register roles; the
+source assignment order supplies the reset order.
+
+None of the cached 62-byte opcode 81 restores beat the 12 register-byte
+residual. See `resume/anm-arm-cache-leads.log`,
+`resume/anm-selector-cache-strict.log`, and `resume/anm-selector-layout-windows.log`.
+
+### The timer restore inherits C2's rotating scratch-register order
+
+In both render controls, `Lower` expands the two 20-byte timer copies into
+five dword pairs each. The saved cursor at VM `+0x394` is a separate load,
+not a sixth copy word. The assignments for opcode 81 all take the rotating
+scratch-list path in `RegAssign` (`c2.dll+0xF7EAD`). No scratch register is
+occupied when the first restore word is assigned, but the list starts at
+EDX, then wraps to EAX and ECX. Native starts one slot earlier, at ECX, and
+assigns all six loads in the same rotation. This points to the preceding
+allocation history rather than to how the timer assignment is spelled.
+See the byte-reproduced `c2-anm-event-copy-*-regorder.trace` runs.
 
 ### A common strip input fixes the arc's registers, at an entry cost
 
