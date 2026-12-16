@@ -2183,7 +2183,14 @@ owner shrinks from 12,060 to 12,020 bytes and loses one matching selector.
 Keep the probe private; compare the interfering float lifetimes and the
 changed successor order before adopting it.
 
-Evidence: `resume/anm-op41-{arm-replay,clock-text-test,clock-float-homes,clock-shared-reference,primary-transfer}.log`.
+The second `FgDoLateFlowOpts` merges the remaining range calls in both
+probes. Afterward the text `fld` still precedes the RNG address load. By the
+end of scheduling, the reference probe has swapped the two. In the value
+probe a branch target separates them, so they stay in that order. The float
+home and the scheduling boundary are separate problems.
+
+Evidence: `resume/anm-op41-{arm-replay,clock-text-test,clock-float-homes,primary-transfer,late-flow}.log`
+and `c2-anm-range-late-41-text-{reference,fork}.trace`.
 
 ### The flow-graph walk separates pause placement from source order
 
@@ -2201,6 +2208,22 @@ order before trying another
 label move. The debugger links reproduced the complete interpreter bodies
 byte-for-byte. See `resume/anm-layout-{debug,dfo-parents,selector-topology}.log`
 and `c2-anm-layout-{composed,update-first}.trace`.
+
+Put the shared conditional-jump tail at the end of opcode 39 and place the
+cleanup cases first as in TH10. Together these changes restore the three
+cleanup selectors (`-1`, `1`, `2`) and the shared `return 1` epilogue to
+native offsets, reaching **20/104** matching selectors. After replaying the
+scale DIR32, the 41-byte cleanup differs only at `+0x503`: it restores the
+scale from `[esp+0x6C]`, not `[esp+0x74]`. The initial null check and the late
+callback both enter the recovered epilogue in the probe and in the target.
+
+The pause and first rotation update now occupy the next `0x62` bytes,
+displacing opcode 86. Moving pause next to opcode 75 in source, or spelling
+the two stop calls separately as in TH10, leaves the entire linked probe
+unchanged. DFS still discovers pause through the event handler. The
+12,028-byte draft retains opcode 41's two operand differences.
+See `resume/anm-layout-op41-{shared-jump,cleanup-replay,cleanup-pause,cleanup-dfo,arm-replay}.log`
+and the direct Ghidra references in `resume/anm-cleanup-pause-incoming.txt`.
 
 ### Mode 13 needs two count reads across the angle call
 
