@@ -228,7 +228,8 @@ __forceinline void EmitStripPair(AnimationExecutionView *self, RenderVertex *&ve
     reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
         static_cast<float>(self->scale.x * 0.5 + self->scale.y));
     vertex[0].z = 0.0f;
-    CameraVector world = Sum(Sum(self->position, self->otherPosition), self->translation);
+    CameraVector base = Sum(self->position, self->otherPosition);
+    CameraVector world = Sum(base, self->translation);
     vertex[0].x = vertex[0].x + world.x;
     vertex[0].y = world.y + vertex[0].y;
     vertex[0].z = static_cast<float>(world.z + 0.0);

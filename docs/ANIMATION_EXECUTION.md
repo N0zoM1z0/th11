@@ -2342,8 +2342,12 @@ all 108 bytes and eight fields unchanged. The wide actor dispatcher keeps
 its full 16,556-byte replay digest across 770 fields. A TH10-style vector
 constructor with all three reads as arguments is also neutral outside
 opcode 59, but the named-base form preserves explicit Z/Y/X read order.
-The affected cold replay is staged in `$HOME/th11-animation-tween59-cold`.
-See `resume/anm-op59-{final-read-delta,supported-owners,full-switch-strip-replay}.log`.
+All 42 affected exact units passed: 39 in `$HOME/th11-animation-tween59-cold`
+and three path-sensitive readers rebuilt in the canonical checkout. The cold
+primary reproduces the 279-byte arm, the eleven fields, and the ten remaining
+stack-operand differences. Neither interpreter frontier is exact. See
+`resume/anm-tween59-{cold,cold-primary-window,canonical-namespace}.log` and
+`resume/anm-op59-{final-read-delta,supported-owners,full-switch-strip-replay}.log`.
 
 ### The native frame and cursor spill can coexist in the primary graph
 
@@ -2376,6 +2380,16 @@ interleaved position copies. The combined draft sends all five results to
 `+0x20`; native uses `+0x24`. Sharing the clock restore moves the saved scale
 from `+0x64` to `+0x7C` (native `+0x74`) without moving those results or the
 cursor. Pause placement is unchanged.
+
+When comparing strip homes, subtract the eight outgoing `AddAngles` argument
+bytes from the operands before its call. In both native strips the frame
+homes are countdown `+0x10`, `v` `+0x18`, angle `+0x20`, angle step `+0x3C`,
+and V step `+0x4C`. The constructed-return probe instead shares the cursor
+home with the angle, and uses `+0x10` for `v` and `+0x14` for the countdown.
+Typing the color result moves all five vector outputs together; it also moves
+the opcode 78 target triple and the angle step from `+0x20` to `+0x30`.
+The native opcode 78 **initial** triple occupies `+0x20`, not its target.
+See `resume/anm-{strip-frame-slots-verified,result-input-color-packing}.txt`.
 
 Evidence: `resume/anm-constructed-return-{graph,color-audit,copy-callee-replay,windows}.log`,
 `resume/anm-stage-constructed-mode17.log` and

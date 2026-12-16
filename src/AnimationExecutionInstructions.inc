@@ -436,7 +436,8 @@
             float x = ReadF(self, instruction, 2);
             CameraVector target = {x, y, z};
             self->rotationTween.duration = ReadI(self, instruction, 0);
-            ZeroControls(self->rotationTween);
+            self->rotationTween.control1 = g_AnimationExecutionZero;
+            self->rotationTween.control2 = g_AnimationExecutionZero;
             self->rotationTween.mode = Words(instruction)[1];
             self->rotationTween.initial = self->rotation;
             self->rotationTween.target = target;
