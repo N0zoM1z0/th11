@@ -1053,6 +1053,19 @@ fields; do not use them to reverse a local addition. See
 `resume/strict-selection-recombine.log` and
 `resume/dispatcher-register-y-bank.log`.
 
+On the scalar-spell baseline, typing only the first `114` slot reproduces
+the file-first body without changing the shared actor header. In the cold
+`$HOME/th11-dispatch-slot-cold` link, `114` falls from 51 to seven strict
+differences in its 111 bytes. The only moved linkage is the master load,
+from `+0x9BF` to the native `+0x9B9`. The dispatcher moves from 196 to 158
+strict differences with all 195 selectors and 770 fields; the seven new
+offsets are the saved-script store at `+0xA0A` and six bytes of `128`'s Y
+sum. The 1,808-byte spell body has the same replayed digest. Naming
+`103`'s layer base and using ordinary Y access fixes all of `103` in the
+warm link, but reverses the X sum and reschedules `191`, so keep it private.
+See `resume/dispatch-slot-cold.log` and
+`resume/dispatch-scalar-publication-combine.log`.
+
 The `19C` improvement also works without the new `114` source. Starting at
 the cold 210-residual candidate, add the named masks and bind `156`'s counter
 through a reference. The masks alone shrink the owner by eight bytes; the

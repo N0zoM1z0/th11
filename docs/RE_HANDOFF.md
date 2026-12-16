@@ -13,25 +13,19 @@ trial source.
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
-The tracked dispatcher has **170 masked / 196 strict byte differences**
-across 16,556 bytes. All 195 selectors agree and all 770 fields replay.
-The complete 554-byte `0x19D`/`0x1B0` and 462-byte `0x1AC`/`0x1B1`
-windows now match. The change introduced no new strict differences and
-passed all 27 affected exact units across 23 cold contexts, including the
-27-byte vector reset and 309-byte position updater. The verified build is
-in `$HOME/th11-d170`; see `resume/dispatch-record-z-cold-oracle.json` and
-`resume/dispatch-record-z-affected.log` under
-`.analysis/gpt-6.2-sol-boss190/`. For warm dispatcher probes set
-`DISPATCH_SUPPORT_BASE=$HOME/th11-d170/build/match-linked/ExecuteSecondaryActorInstructionFrontier`.
-Do not substitute the older in-tree build.
+The dispatcher has **135 masked / 158 strict differences** across 16,556
+bytes. All 195 selectors agree and all 770 fields replay. Use the typed
+first slot and snapshot the file before the script in `0x114`: this repairs
+45 strict offsets while introducing seven (`+0xA0A` and
+`+0xD00..0xD05`). The `0x19D`/`0x1B0` and `0x1AC`/`0x1B1` windows and
+the full replayed spell initializer are unchanged.
 
-The best diagnostic, `resume-dispatch-primary-layout-direct-layout-typed-script-first`,
-has **134 masked / 157 strict** differences with all 195 selectors and
-770 fields. It combines the 170 packet code with typed `0x114` publication
-and the actual animation-selection fields. It still adds `+0xA0A`,
-`+0xA10`, and `+0xD00..0xD05` relative to 170. The file-first variant
-avoids `+0xA10` at 135 / 158. See
-`resume/dispatch-primary-animation-layout-strict.txt`.
+The clean build is in `$HOME/th11-dispatch-slot-cold`. Set
+`DISPATCH_SUPPORT_BASE=$HOME/th11-dispatch-slot-cold/build/match-linked/ExecuteSecondaryActorInstructionFrontier`
+for warm probes. See `resume/dispatch-slot-cold.log` and
+`resume/dispatch-slot-cold-oracle.json` under `.analysis/gpt-6.2-sol-boss190/`.
+A script-first diagnostic gains one more byte but adds a mismatching
+saved-file register at `+0xA10`; it is not used.
 
 ## Next reconstruction work
 
@@ -41,11 +35,10 @@ avoids `+0xA10` at 135 / 158. See
   but its callee is not exact. The exact unrolled reset still leaves C2
   free to keep the pointer in EAX. See the
   [register trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi).
-- **`0x114` and `0x128` still prevent promotion of typed publication.** The typed
-  slot repairs the factory setup, but the returned ID, saved script and
-  saved file land in the wrong registers. Swapping snapshots does not
-  change C2's register choices. Also open: install setup in `0x10D`, the
-  instruction reload in `0x156`, and the x87 schedule in `0x1AD`.
+- **`0x114` and `0x128` still need their register and operand order.** The
+  returned ID and saved script compete for EAX, and C2 swaps the Y operands
+  in `0x128`. Also open: install setup in `0x10D`, the instruction reload
+  in `0x156`, and the x87 schedule in `0x1AD`.
 - **`0x103` matches in a separate diagnostic.** Name `layerBase` after
   resolving the file, then add six at the factory call. The full replay
   confirms the 232-byte arm in the 148 / 168 candidate, but the change

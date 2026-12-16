@@ -272,17 +272,19 @@ case 0x106:
 }
 case 0x114:
 {
-    ReleaseSecondaryAnimation(AnimationVmId(self->animationIds[0]));
-    self->animationIds[0] = 0;
-    AnimationVmId id;
-    id = CreateSecondaryEmitterAnimationVmId(File(Selection(self).file), self->scriptBase, 7);
-    const int savedScript = self->scriptBase;
-    const int savedFile = Selection(self).file;
-    self->flags &= ~0x10000u;
-    self->animationIds[0] = id.value;
+    AnimationVmId &firstId = *reinterpret_cast<AnimationVmId *>(&self->animationIds[0]);
+    ReleaseSecondaryAnimation(firstId);
+    firstId.value = 0;
+    unsigned int id = CreateSecondaryEmitterAnimationVmId(
+        File(Selection(self).file), self->scriptBase, 7).value;
+    unsigned int &flags = self->flags;
+    const int file = Selection(self).file;
+    const int script = self->scriptBase;
+    flags &= ~0x10000u;
+    firstId.value = id;
     self->direction = 0;
-    Selection(self).savedScript = savedScript;
-    Selection(self).savedFile = savedFile;
+    Selection(self).savedScript = script;
+    Selection(self).savedFile = file;
     break;
 }
 case 0x10d:
