@@ -2834,3 +2834,13 @@ spill, but only at the cost of merging the tail into opcode 7. The
 or the trampoline and worsens whole-owner shape differences from 169 to
 189. Do not select it on total size. See
 `resume/anm-op17-{real-next-shapes,fmodf-full-size-audit}.log`.
+
+Sharing the accumulator with opcode 41 recovers both modulo input homes
+and the final `+0x10` publication, but moves the first rounded remainder
+to `+0x14`. The two byte-identical debugger replays show why swapping homes
+is not enough: the shared 15-weight result and strip `v` move color 6 from
+weight 120 to 131, ahead of the unchanged 125-weight color 7. The opcode 17
+arm is still 109 bytes and lacks its trampoline. The swap also disturbs the
+strict 40/91/93/94/100/102 windows, so keep the original partition as the
+baseline. See
+`resume/anm-op17-{shared-random-result,shared-random-regcolor,shared-random-affected-windows}.log`.
