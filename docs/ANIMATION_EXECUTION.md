@@ -3087,3 +3087,12 @@ register-byte differences. The earlier 1,212 update bytes now have 41
 operand differences and the 139-byte window drops to 69. Keep this as a
 native render-layout control, not a replacement for the 1,333-byte control.
 See `resume/anm-1333-restore-audit.log`.
+
+Both render controls also replay the complete **317-byte opcode 48**
+position arm and **279-byte opcode 59** rotation-tween arm. Opcode 48
+binds six real reader calls and both cursor exits. Opcode 59 binds five
+real calls, six zero-vector addends through the declared diagnostic
+anchor, and its cursor exit. The maintained guard build still has a
+301-byte 48 and ten differing bytes in 59. Keep these two windows in
+any composition that changes stack or register allocation. See
+`resume/anm-position-rotation-arm-windows.log`.
