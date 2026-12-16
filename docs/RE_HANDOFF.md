@@ -34,12 +34,13 @@ differences in 279 bytes.
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- Use `clock-rgb-target-first-shared-2` for the next private layout probes.
-  The 12,052-byte graph keeps the exact constructed stage callee and now
-  recovers native clock and curve-control homes. Opcode 100 (466 bytes) and
-  both UV arms reach zero differences after replaying their fields and
-  checking their exits. Opcode 17's trampoline and the pause/update block
-  order are still open. [Evidence](ANIMATION_EXECUTION.md#shared-strip-state-and-one-restore-recover-the-curve-and-uv-arms).
+- Use `op56-clock-late-initial` for the next private layout probes. This
+  12,052-byte graph names opcode 56's initial vector and reduces its arm
+  to nine register-operand differences, without moving outside code. It
+  retains the native clock and curve-control homes; opcode 100 and both
+  UV arms match after field and edge replay. Opcode 17's trampoline and
+  the pause/update block order are still open.
+  [Evidence](ANIMATION_EXECUTION.md#shared-strip-state-and-one-restore-recover-the-curve-and-uv-arms).
 
 ## Actor dispatcher (`0x412E30`)
 

@@ -2660,6 +2660,18 @@ replayed. The whole interpreter remains open: opcode 17 still lacks its
 five-byte outgoing trampoline, and pause still displaces part of the update
 region. See `resume/anm-position48-clock-native-{trace,windows,audit}.log`.
 
+In that graph, naming only opcode 56's initial-vector reference before the
+position choice moves the receiver `lea` to the native side of the branch.
+The 315-byte arm goes from 27 to nine differences after eleven fields and
+its cursor edge. All nine are the same register permutation in the two
+load paths and their shared write; no record or selector outside opcode 56
+changes. Opcodes 100, 93 and 94 keep their matching windows. Binding the
+whole tween instead shortens opcode 56 to 306 bytes, and copying through
+integer components changes six distant records. The reference also helps
+in both maintained graphs (37 to 19), but those graphs still exchange eight
+x87 instructions outside the arm. Keep `op56-clock-late-initial` private
+until those effects are resolved. See `resume/anm-op56-{clock-compose-audit,late-initial-maintained}.log`.
+
 Check the actual update call targets before interpreting that experiment.
 Copying just the two constructed result headers next to the interpreter
 left nested includes using the old declarations. The diagnostic linker
