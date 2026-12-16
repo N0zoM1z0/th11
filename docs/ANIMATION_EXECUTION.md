@@ -2099,8 +2099,9 @@ and radial deltas indexed. This TH10-inspired spelling changes the actual
 TH11 VC9 fan input to EBX, with no interpreter source change. Splitting the
 center U/V stores is byte-neutral; advancing the vertex before offsetting it
 or advancing separate radius/delta pointers does not recover the EBX input.
-The initializer is 804 bytes in this wide link and 805 in the standalone fan
-context (native 805). Neither body has a strict exact match yet.
+The traversal-only initializer is 804 bytes in this wide link and 805 in
+the standalone fan context (native 805). The final fan draft below closes
+the remaining differences without changing the normalized interpreter.
 
 With that fan callee, the **11,960-byte** wide interpreter keeps both inline
 450-byte strips and uses EDI for the VM, EBX for the cursor, and saves EBX
@@ -2126,10 +2127,23 @@ control.
 Private evidence: `resume/anm-fan-entry-review.txt`,
 `resume/anm-fan-link-{th10-profile,compose}.log`,
 `resume/anm-fan-cursor-spill-audit.txt`, `resume/anm-fan-case41-reload.txt`, and
-`c2-anm-register-fan-th10-vertex.trace`. The traversal draft is being replayed
-in `$HOME/th11-animation-fan-cold` against the 32 affected exact units.
-Three fan draw comparisons initially failed in both baseline and draft:
-they still named the old `__stdcall` decoration of `FlushRenderBatch`.
-Rebinding only those six call fields to the current C++ symbol at the same
-native target (`0x44FD10`) restores strict zero-difference results for all
-three complete owners, with no address, addend or receipt edit.
+`c2-anm-register-fan-th10-vertex.trace`.
+
+### Keep opcode 41's destination and advance in the same arm
+
+With the final fan callee, an explicit variable-destination check and
+cursor advance recover the fourth call and the last `[esp+0x18]` reload
+site. A full-word RNG flag test and a named `float` limit in each branch
+bring the arm to **138 bytes**, the native extent. The complete probe is
+**12,040 bytes** with 415 decoded fields. Its x87 spills still occur after
+the branch join rather than inside each branch as native does, and the arm
+ends with EDX, not ECX, advancing the cursor. A temporary for the encoded
+float instead spills too early. Keep the arm private until those schedules
+are resolved. See `resume/anm-fan-rng-join{,-local}.log`.
+
+Adding the named strip sums, opcode 17's literal-store split, and the
+reference-based opcode 100 initial selection reaches the full **12,056-byte**
+extent. None of the 104 table cells has the native destination offset;
+cleanup and pause are still late, and the frame is `0xD4`. The size match
+is a layout diagnostic, not a candidate for an exact manifest. See
+`resume/anm-fan-combine-{frontiers,region-deltas}.log`.
