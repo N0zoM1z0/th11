@@ -3096,3 +3096,12 @@ anchor, and its cursor exit. The maintained guard build still has a
 301-byte 48 and ten differing bytes in 59. Keep these two windows in
 any composition that changes stack or register allocation. See
 `resume/anm-position-rotation-arm-windows.log`.
+
+The same two links retain the complete native bodies of `ReadAnimationFloat`,
+`ReadAnimationInteger`, `AnimationIntegerDestination`, and `BuildModeQuad`
+under their existing linkage manifests: 971 bytes and 85 fields in all.
+The VM's 78, 76, 13, and two call sites respectively bind to those real
+bodies, including the three path-sensitive anonymous symbols. The older
+numeric switch control also keeps all three readers. This separates an
+argument-reader codegen change from an interpreter-only layout change.
+See `resume/anm-private-callee-owner-replay.log`.
