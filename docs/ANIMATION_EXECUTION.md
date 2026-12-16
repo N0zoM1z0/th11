@@ -1892,3 +1892,28 @@ logs for the cold build, caller controls, object order and child homes, plus
 `c2-anm-abi-{wide,spell}.trace`, `c2-anm-abi-writer-{wide,spell}.trace`,
 `c2-anm-align-*.trace`, and `c2-anm-stack-{wide,render}.trace`. The 415 decoded fields in each candidate
 are diagnostic, not a strict field replay against the native owner.
+
+### Curve controls can shrink the frame, but native does not share their storage
+
+In opcode 100, grouping the two curve controls in a `CameraVector[2]` or a
+named pair reduces the wide interpreter's frame from `0xDC` to native `0xCC`.
+C2 merges the 24-byte aggregate with the two 48-byte quad arrays: stack
+packing drops from 25 to 23 colors and its final offset changes from −216 to
+−200. The debugger reproduces all 11,984 bytes of the array control. Selecting
+`position` or `otherPosition` by reference as well yields 11,968 bytes and
+shortens the arm from 496 to 482 bytes without changing that frame. Native
+is still 12,056 bytes with a 466-byte arm and the opposite VM/cursor registers.
+
+The frame-size match is incidental. Native places the first control at
+`[esp+0x68]`, the saved time scale at `+0x74`, the second control at `+0x78`,
+and both quad arrays at `+0xA8`. The wide baseline uses `+0x88`, `+0x84`,
+`+0x78`, and `+0xB8`, respectively. Grouping the vectors instead puts the
+controls at `+0x84` and `+0x90`, sharing their storage with the quad at `+0x84`.
+Keep the separate vector lifetimes and investigate why C2 places the first
+one *above* rather than *below* the saved scale. Moving the declarations
+before or after the scale, or reversing their declaration order within the
+case, leaves the entire normalized baseline unchanged. The scalar first
+control grows the frame to `0xE4` and the arm to 502 bytes.
+
+Evidence: `resume/anm-execution-case100-*.{log,txt}` and
+`c2-anm-stack-{wide,controls,combined}.trace` in the same directory.
