@@ -2545,3 +2545,32 @@ The constructed stage tween also regresses its formerly exact 883-byte
 body: the four fields replay, but two pairs of mode-17 operands reverse.
 Keep the existing callee; the caller's frame is not enough to adopt that ABI.
 See `resume/anm-composed-{frame-model,explicit-frame-trace,explicit-return-window,tween-callee-delta}.log`.
+
+### The first expression pass reverses the arithmetic operands
+
+Both the maintained and named-receiver graphs enter VC9's initial expression
+pass with the same source order: opcode 9 has the rounded reader value first,
+and opcode 13 has the destination first. Between `OptFuncExpr` entry (return
+RVA `0x124923`) and the call to `GlobalOptimize` (`0x124983`), the maintained
+graph reverses opcode 13, while the named-receiver graph reverses opcode 9.
+The later factoring pass receives those orders and keeps them. Compare
+`c2-anm-dst-{initial,global,entry}-*.trace`: the two operand keys at the initial
+entry are still zero, but the local IDs feeding the expressions already differ.
+The debugger reproduced each complete 11,976-byte body in all three traces.
+
+Binding the opcode 9 read to a const reference restores that arm's two-byte
+delta, but makes opcode 13 and both strips worse. Naming the position reference
+inside opcode 56 keeps its 19 differing bytes and restores opcode 9, but changes 24
+instruction records outside opcode 56, including the translation Y-add and
+both strips. Neither probe belongs in the maintained source. Use the initial
+expression pass to distinguish future source variants before chasing x87
+scheduling. See `resume/anm-destination-pipeline-keys.log` and
+`resume/anm-tween56-position-ref-whole.log`.
+
+The RGB setter experiment confirms the ABI can also move in a support-only
+relink. Paired scalar control resets cause the initial flex-parameter scan to
+put duration in a register and the target pointer on the stack. Both 216-byte
+setters grow to 218 bytes and both RGB caller arms grow from 169 to 171, although
+the whole interpreter stays 11,976 bytes. The vector constructor variants keep
+the maintained parameter allocation; taking early channel snapshots does not
+recover the native register order. See `resume/anm-color-{support-only,param-trace,early-channel}.log`.
