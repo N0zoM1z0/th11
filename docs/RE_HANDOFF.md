@@ -39,6 +39,9 @@ differences in 279 bytes.
   and only 20 differences in the preceding 768-byte update. It retains
   the 139-byte rewind/pause/X update and the 6/40/91/93/94/100/102 windows.
   Keep the real constructed tween bindings in warm links.
+- Bring the [single-read event scanner](ANIMATION_EXECUTION.md#loading-the-event-once-recovers-both-scan-register-roles)
+  into that graph. The cached 203-byte event arm matches; confirm the
+  late pause and update windows still hold in the composition.
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
   extent of opcode 46 (93 bytes, six differences). The remaining jump and

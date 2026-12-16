@@ -2916,3 +2916,21 @@ fields; the sampled wide caller's instruction records are unchanged.
 `pre-tween-quad-receiver-first` leaves 20 differences in the 768-byte window.
 See `resume/anm-pre-tween-{schedule-audit,quad-owner-audit}.log` and
 `resume/anm-quad-receiver-first-maintained-audit.log`.
+
+### Loading the event once recovers both scan register roles
+
+The 203-byte opcode 63 scanner in `pre-tween-quad-receiver-first` differs
+by 29 bytes after replaying the timer call and all three exits. It tests
+AX, copies that event to DX, and uses ECX for the fallback label. Native
+loads the event directly into CX and keeps the fallback in EDX. The
+register swap continues into the timer save and timer call.
+
+In cached `event-fan-always-both-clock-native` and
+`event-handler-snapshot-event`, both incoming paths read the 16-bit event
+once before testing it. All 203 bytes now replay, including the missing
+label and no-event exits. Those graphs precede the late pause placement;
+apply the single-read source to the current VM before adopting it. Opcode
+81's 62-byte timer/cursor restore has the same 12 register differences in
+each graph and is independent of the scan register fix.
+See `resume/anm-event-restore-cache-scan.log` and
+`resume/anm-quad-schedule-event-replay.log`.
