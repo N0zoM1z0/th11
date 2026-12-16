@@ -2236,6 +2236,14 @@ unchanged. DFS still discovers pause through the event handler. The
 12,028-byte draft retains opcode 41's two operand differences.
 See `resume/anm-layout-op41-{shared-jump,cleanup-replay,cleanup-pause,cleanup-dfo,arm-replay}.log`
 and the direct Ghidra references in `resume/anm-cleanup-pause-incoming.txt`.
+The maintained primary and constructed-return links already reproduce the
+complete 59-byte setter, 20-byte rewind and 96-byte offset timer callees
+with all six fields replayed. The pause call itself uses the native ESI
+timer and stack float in both graphs. Its two incoming branches still
+select the flag-setting block and the shared call separately. Focus on
+layout and rotation liveness, not on another timer signature.
+See `resume/anm-native-pause-timer-graph.log`.
+
 Moving the event handler outside the switch loop, even with a frame recheck
 on re-entry, loses the recovered selector layout. Moving its label after
 opcode 75 inside the switch leaves the linked body unchanged. See
@@ -2283,9 +2291,11 @@ Both interpreter frontiers still fail the exact extent check. See
 Both native arms are 169 bytes. The blue literal reaches EAX before the
 variable-mask branch; both paths then save the result at `[esp+0x10]`.
 Green takes a diamond with separate stores to `[esp+0x14]`. The maintained
-primary link does this the other way around for opcode 78, and uses two
-diamonds in opcode 57, adding nine bytes. Before pushes, the native
-`(initial, target)` stack offsets are `(+0x64, +0x5C)` in opcode 57 and
+primary link has this same shape in both arms, but differs at 13 register
+or stack operands after replaying five call fields and the cursor edge.
+The constructed-return graph swaps the two read shapes in opcode 78 and
+uses two diamonds in opcode 57, adding nine bytes. Before pushes, the
+native `(initial, target)` offsets are `(+0x64, +0x5C)` in opcode 57 and
 `(+0x20, +0x60)` in opcode 78.
 
 After duration and mode are pushed, ECX points to the target triple and
@@ -2293,14 +2303,35 @@ EDX to the initial triple. The two 216-byte native setters read target
 through ECX and publish it at VM `+0xE8` / `+0x1E8`; they read initial
 through EDX and publish it at `+0xDC` / `+0x1DC`. The maintained link has
 **ECX initial / EDX target** on both sides of each call despite the
-source's target-first parameter list. Check home and scratch-register
-changes in the interpreter and replay the complete setters together;
-changing the argument order cannot be validated by the call alone.
-TH10 uses initial-first declarations and a four-byte color union, two
-independent inputs to test in the TH11 graph.
+source's target-first parameter list. TH10's initial-first declarations,
+four-byte color union and member receiver do not change that private ABI
+in TH11's VC9 link. They leave the 13 caller differences intact. Expanding
+the initial channels first reduces the setters from 75/77 differences to
+69/71 after their time-scale fields replay, without improving the caller.
+Keep the changes private. See `resume/anm-color-api-replayed-baseline.txt`
+and `resume/anm-color-tween-{api-graph,real-member,transfer-delta}.log`.
 
-See `resume/anm-color-tween-57-78-windows.txt` and
-`resume/anm-configure-color-bodies.txt` for the caller and callee comparisons.
+### Opcode 59 has a complete window but still couples the strip sums
+
+Assign the rotation tween's two zero controls directly, as in opcode 56.
+In the maintained primary graph, this grows the arm from 269 to the
+native **279 bytes**, with all eleven field offsets and the cursor edge
+replaying. The remaining ten byte differences are all stack operands:
+X/Y round through `+0x14/+0x10` instead of `+0x10/+0x14`, and the packed
+rotation target starts at `+0x20` instead of `+0x24`. The latter is also
+the open result home in the constructed-return graph.
+
+Outside the arm, the first-vertex X and Y sums flip in both strips: four
+instructions move toward native in mode 13 and four move away in mode 9.
+The 104 selector roles are unchanged. Read-only C2 relinks reproduce
+both complete bodies. The first position-sum key changes from `0x22225`
+to `0x2E225` in both strips, but the observed `FactCanonSort` visits leave
+each operand list unchanged. Compare operand provenance before those
+visits and through x87 lowering rather than blaming the sort itself.
+In the constructed-return graph the `0xCC` frame survives and the arm is
+still 279 bytes, but two zero-vector field offsets move. Keep both forms
+private. See `resume/anm-op59-{transfer-delta,constructed,strip-factor-keys}.log`
+and `resume/anm-op59-{transfer-residual,coupled-strip-order}.txt`.
 
 ### The native frame and cursor spill can coexist in the primary graph
 
