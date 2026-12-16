@@ -1996,13 +1996,21 @@ remaining mismatches in that comparison are x87 operand reversals, including
 V-offset addition and the two world sums. Mode 13 reverses some operands
 relative to mode 9, which is not expressed by the current shared helper.
 
-The complete draft is 11,928 bytes in the cold primary context and 11,936 in
-the dispatcher context; each still decodes 415 address fields, and the strict
-interpreter comparison still rejects its extent. The warm dispatcher, spell
-initializer and actor updater retain their normalized bodies and field roles.
-The draft is in `$HOME/th11-animation-strip-cold`, with the affected exact
-replay running there before source promotion. See `resume/anm-strip-countdown-`
-logs in the private evidence directory.
+The guarded countdown is maintained in `src/AnimationExecutionUpdate.inc`.
+The interpreter is 11,928 bytes in the cold primary context and 11,936 in the
+wide probe; each decodes 415 address fields, but the strict interpreter
+comparison still rejects the extent. The cold dispatcher retains its full
+16,556-byte body after replaying all 770 fields: same digest and 158 strict
+differences. The warm spell initializer and actor updater also retain their
+normalized bodies and field roles.
+
+All 42 affected exact units passed. The run in `$HOME/th11-animation-strip-cold`
+passed 39 directly. Three readers in the same context initially failed symbol
+lookup because the archive path changes VC9's anonymous-namespace suffix.
+Rebinding only those comparison names in the archive gave zero differences
+for all three, and a cold build at the canonical checkout path independently
+passed with the committed names. No receipt was edited. See the private
+`resume/anm-strip-countdown-` logs for the archived and canonical comparisons.
 
 ### Named world vectors restore the native frame without merging the curve controls
 
@@ -2040,8 +2048,45 @@ calls use EAX for the VM and ECX for the `+0xA8` quad, as native does; the
 Adding the real VM-array functions to the wide graph is byte-neutral after
 field masking, both as a separate TU and merged into the interpreter TU.
 Merging the adjacent binder and tween bodies as well leaves that same
-11,912-byte interpreter. Keep the new frame candidates private while the
-countdown-only replay runs. Evidence: `resume/anm-execution-strip-explicit-`
+11,912-byte interpreter. The frame changes remain private; only the
+countdown was replayed across its affected contexts. Evidence: `resume/anm-execution-strip-explicit-`
 logs, `resume/anm-strip-explicit-frame-home-audit.txt`,
 `resume/anm-strip-primary-quad-bindings.txt`, `resume/anm-execution-strip-neighbor-tu.log`,
 and `c2-anm-stack-explicit-*.trace`.
+
+### Outlining both strip loops crosses the register-allocation threshold
+
+Keeping both `EmitStripPair` calls inline with the guarded countdown gives
+VM/cursor priorities of **5,367 / 3,526**, so C2 assigns EBX/EDI. Making the
+same vertex emitter out of line in both render modes changes the priorities
+to **3,715 / 4,252** and restores the native EDI/EBX ownership, but the
+result still omits the cursor spill at `[esp+0x18]`. Outlining the entire world update also flips the
+pair; outlining just the position sums, or the vertex body in only one mode,
+does not. Writing both vertex bodies directly in the loops instead of using
+a force-inlined helper does not flip the pair either.
+
+Both graphs start `OrderGlobregs` with a 4,252-cost cursor. Pointer identity
+links it to the same named cursor at `ChoosePhysReg`: in the outlined graph
+that object receives EBX unchanged, whereas the inlined graph selects a
+later 3,526-cost object with the same source origin. `CmdSetConstraints`
+reduces the early cursor mask from EBX/EBP to EBX in both graphs and empties
+the early VM object's ESI mask. `InsertInList` then offers a new VM candidate
+for EBX at **5,367** in the guarded link, ahead of the cursor's 4,252. In
+the outlined link the competing VM candidate costs only **4,123**, so the
+original cursor takes EBX and the replacement VM candidate uses EDI. The
+guarded link's later 3,526 cursor and the outlined link's 3,715 VM are
+consequences of that split, not the costs that decide who gets EBX.
+
+The out-of-line controls are not source candidates: native contains both
+vertex bodies inside `ExecuteAnimationVm`. They show that the register swap
+is achievable with this toolchain and that it depends on both vertex loops,
+not the frame size or helper spelling. The float destination helper keeps
+its ESI VM / EDI operand ABI in both controls, so the swapped caller now
+reloads the VM from `[ebp+8]` for that call, as native does. The 11,128-byte
+control still lays out the opcode 2 cleanup and pause blocks late; those
+placements are separate from register ownership. Passing the actual
+transform, UV and scale subobjects to the inline emitter changes some x87
+operand orders but leaves the register ownership and both 450-byte loop
+extents unchanged. Evidence: `resume/anm-execution-strip-allocator-ablation.log`,
+`resume/anm-execution-strip-register-defer.log`, `resume/anm-strip-subobject-roles.log`,
+and `c2-anm-register-{guarded,outline-vertex}.trace`.

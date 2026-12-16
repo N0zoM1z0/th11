@@ -90,11 +90,15 @@
         float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
         unsigned int color = (self->flags.value & 0x8000) ? self->color2 : self->color;
         RenderVertex *vertex = self->vertices;
-        for (int left = count; left > 0; --left)
+        int left = count;
+        if (left > 0)
         {
-            EmitStripPair(self, vertex, color, angle, v);
-            v = vStep + v;
-            angle = AddAngles(angle, angleStep);
+            do
+            {
+                EmitStripPair(self, vertex, color, angle, v);
+                v = vStep + v;
+                angle = AddAngles(angle, angleStep);
+            } while (--left);
         }
         vertex[0] = self->vertices[0];
         vertex[0].v = v + self->vOffset;
@@ -111,10 +115,14 @@
         float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
         unsigned int color = (self->flags.value & 0x8000) ? self->color2 : self->color;
         RenderVertex *vertex = self->vertices;
-        for (int left = self->integerVariables[0]; left > 0; --left)
+        int left = self->integerVariables[0];
+        if (left > 0)
         {
-            EmitStripPair(self, vertex, color, angle, v);
-            v = vStep + v;
-            angle = AddAngles(angle, angleStep);
+            do
+            {
+                EmitStripPair(self, vertex, color, angle, v);
+                v = vStep + v;
+                angle = AddAngles(angle, angleStep);
+            } while (--left);
         }
     }
