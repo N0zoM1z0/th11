@@ -698,6 +698,14 @@ lifetime, not link order or the four-byte X-add difference. See
 `resume/dispatch-merge-context-inventory.log` and
 `resume/dispatch-merge-context-window.txt`.
 
+In the 170 packet graph, an explicit two-motion layout gives the same
+201-byte merge as binding separate references to the existing local and
+offset fields. Both retain EAX in `133`, preserve the exact `128` and `191`
+windows, and exchange six bytes between `19D` and `1AC`. A nonaliasing
+position-only helper shortens the merge to 197 bytes without freeing EAX;
+reloading Y/Z through the actor instead lengthens it to 203. None explains
+the split destination lifetime. See `resume/dispatch-merge-pair-layout.log`.
+
 ## `112`'s file lookup changes the later record and packet schedules
 
 Load the animation file after decoding the offset but before adding the
@@ -730,6 +738,18 @@ byte at `+0x2D3D`. The full diagnostic is now 151 masked and 178 strict
 bytes away, with no new offsets relative to 152. The entry instruction
 reload and the post-call counter load still differ. See
 `front151-normalized-delta.txt` and `front151-draft-strict.log`.
+
+TH10's `EnemyGameStateView::StartSpell` actually declares an unused fourth
+operand. Giving the TH11 initializer that signature in a warm VC9 link
+keeps argument 2's reader call, but LTCG omits the value at the call boundary.
+The initializer keeps its `RET 8`, 1,800-byte body, and all 101 field offsets,
+symbol/addend roles and non-field bytes from the three-operand build. This
+explains how the read can survive without affecting the callee. It does not
+resolve the TH11 source spelling: in the 170 dispatcher graph, putting both
+reads in the call and retaining the output cursor still moves six bytes
+from the line arm to the flagged arm. See
+`resume/dispatch-spell-unused-operand-initializer-audit.txt` and
+`resume/dispatch-spell-argument-cursor-packet-x.txt`.
 
 Passing the two flag words by reference to one inline mask helper in `133`
 then recovers eight bytes in the remote line-packet window `19C`, without
@@ -794,6 +814,16 @@ offsets as the 137 / 160 recombination, including `128`'s Y-add. The merge
 and output cursor are therefore not required to reproduce that regression.
 The simpler `resume-dispatch-combo-01000` is a useful control for C2 traces;
 see `resume/dispatch-factorial.log` under `.analysis/gpt-6.2-sol-boss190/`.
+
+Replacing the byte-backed animation selection with its three actual 32-bit
+members leaves the 170 packet candidate byte-identical. With typed `114`
+publication it gives 134 masked / 157 strict (script first) or 135 / 158
+(file first). Both still reverse the `128` Y sum. File first fixes
+`+0xA10`, but the returned ID still lands in EAX and introduces `+0xA0A`.
+Binding the factory result by reference and loading its word after the
+snapshots instead moves later selectors. See
+`resume/dispatch-primary-animation-layout-strict.txt` and
+`resume/dispatch-primary-animation-result-lifetime.log`.
 
 Bind the Y-component pointer before the three displacement reads in
 `128`, then use the ordinary world-component assignments in `191`.
