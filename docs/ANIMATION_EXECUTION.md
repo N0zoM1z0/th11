@@ -3042,7 +3042,18 @@ Naming the position and displacement views in the inline emitter trades
 that to 67/59 and also restores the **143-byte callback/timer tail** (six
 fields and four edges). A named seam texture coordinate restores the
 same tail without changing the assignments in it. The standing 1,212-byte
-update and 139-byte rewind/pause window survive both changes.
+update and 139-byte rewind/pause window survive both changes. C2 retains
+two separate vertex candidates: the arc still ranks at 313 but now
+selects EBX with an 800 penalty on the ESI alternative. This is not the
+631-weight shared-vertex allocation.
+
+Declare the ring countdown inside the positive-count guard. The compiler
+then tests and branches before the countdown spill. In
+`render-finish-ring-guard-before-spill-refs1212` the 121-byte ring setup
+matches in place, extending the update to **1,333 consecutive bytes** at
+`0x44D814..0x44DD48` (25 fields, 39 branch roles across the two windows).
+Both maintained warm links make the same three-instruction reorder with
+no other owner differences; their stack homes are still not native.
 
 The owner is still 12 bytes long. The ring seam grows by four because
 the first V addition needs a different x87 stack sequence, the arc entry
@@ -3054,4 +3065,14 @@ does not eliminate the gap. The maintained primary does not benefit from
 the earlier vertex read: its strips go from 51/103 to 61/103. See
 `resume/anm-1212-strip-operands-followup.log`,
 `resume/anm-1212-render-tail-strict.log`, and
-`resume/anm-render-finish-1212-audit.log`.
+`resume/anm-render-finish-1212-audit.log` and
+`resume/anm-1212-ring-preheader-audit.log`.
+
+A real saved-timer snapshot in opcode 81 makes the whole owner 12,056
+bytes again. In `event-restore-restore-by-value-1333`, ring setup, seam,
+arc setup and callback/timer all match at native offsets, with the two
+loops at 63/49 differences. Opcode 81 itself still has the same 12
+register-byte differences. The earlier 1,212 update bytes now have 41
+operand differences and the 139-byte window drops to 69. Keep this as a
+native render-layout control, not a replacement for the 1,333-byte control.
+See `resume/anm-1333-restore-audit.log`.

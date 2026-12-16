@@ -58,13 +58,13 @@ differences in 279 bytes.
   leaves just the layer's ECX/EDX load and push in opcode 92 (two bytes)
   while keeping 91 exact. It reverses the X angular product, so use it as a
   separate control.
-- `strip-operands-ring-early-vertex-refs-update1212` keeps the 1,212-byte
-  update and restores the arc's EBX/ESI roles without a shared load. The
-  450-byte strips differ by 67/59; the 143-byte callback/timer tail matches
-  after field and edge replay. The extra 12 bytes are in the ring seam
-  (+4), arc entry (+5), and table alignment (+3). Keep the native-size
-  seam as a control and trace the arc preheader before changing count
-  arithmetic. [Evidence](ANIMATION_EXECUTION.md#moving-the-ring-vertex-read-changes-the-arc-register-assignment).
+- `render-finish-ring-guard-before-spill-refs1212` extends the joined
+  update to **1,333 consecutive bytes** through the ring setup. It keeps
+  native EBX/ESI in both loops (67/59 residuals) and matches the 143-byte
+  callback/timer tail. The extra 12 bytes are ring seam (+4), arc entry
+  (+5), and alignment (+3). `event-restore-restore-by-value-1333` fixes
+  those spans at native offsets, but loses the exact preceding update.
+  [Evidence](ANIMATION_EXECUTION.md#moving-the-ring-vertex-read-changes-the-arc-register-assignment).
 - `flip-axis-axis-word-post-integer` reaches 87/104 native selector offsets
   and matches both scale flips, but changes the post-update region and loses
   the X angular update match. Keep it as a layout control, not the main seed.
