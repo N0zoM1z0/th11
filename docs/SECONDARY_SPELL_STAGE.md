@@ -1213,8 +1213,33 @@ Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
 `spell-gamestate-reads-strict-offset-diff.txt`,
 `spell-gamestate-reads-dispatch-digest.txt`, `spell-gamestate-reads-affected-cold.log`,
 `spell-real-game-state-fields.log` and `spell-request-layout.log`. The clean
-source and cold receipts are in
-`$HOME/th11-spell-gamestate-reads`.
+source and cold receipts are in `$HOME/th11-spell-gamestate-reads`.
+
+### The follower gap is stack interference, not a different factory ABI
+
+The native factory preserves its hidden ESI result pointer, but the native
+initializer reloads the same `ESP+0x1C` address before each of the first
+four calls. This is not peculiar to spells: `UpdateMenuPage0A` rematerializes
+the same result address at twelve sites. Its real VC9 menu link also emits
+those twelve `LEA ESI` instructions and uses one four-byte stack color for
+twelve distinct result temporaries.
+
+The equivalent typed assignments in the initializer instead make the four
+results interfere with one another and the later `created` slot before
+`ColorStackElements` runs. The result temporaries have the same raw stack
+flags as the menu's (`0x800604`), but occupy five four-byte locals, including
+`created`, and grow the owner to 1,820 bytes. Removing `created` and using
+ordinary discarded returns at every later site still makes the temporaries
+interfere and grows the body to 1,828. Moving either or both name-copy regions
+out of line does not recover the shared stack home. Inspect the packed
+liveness inputs around the first factory block rather than trying more
+scoped declarations or a different factory ABI.
+
+Read-only C2 relinks reproduce the full 1,808-, 1,820-, 1,828- and 2,416-byte
+spell and menu bodies. See `c2-spell-id-home-{shared,typed,unshared,menu}.trace`
+and the `resume/` files `trace-spell-factory-home-blocks.log`,
+`spell-vm-factory-result-sites.txt` and `spell-comparable-caller-factory-homes.txt`
+under `.analysis/gpt-6.2-sol-boss190/`.
 
 ## Remaining adjacent record operations match complete owners
 
