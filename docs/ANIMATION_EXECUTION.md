@@ -2844,3 +2844,44 @@ arm is still 109 bytes and lacks its trampoline. The swap also disturbs the
 strict 40/91/93/94/100/102 windows, so keep the original partition as the
 baseline. See
 `resume/anm-op17-{shared-random-result,shared-random-regcolor,shared-random-affected-windows}.log`.
+
+The stack-packing tuples identify the first rounded value as an anonymous
+weight-2 element in presort color 7 in both links. The later publication
+writes the named result in color 6. They do not conflict; the packer scans
+existing colors in reverse creation order and takes 7 for the temporary.
+Moving color 6 ahead in the final slot sort therefore changes which store
+is wrong, not their relative ownership. See
+`resume/anm-op17-{modulo-stack-tuple-trace,modulo-pack-choice,result-color-conflicts}.log`.
+
+### Separate the encoded operand from the result of the atan lookup
+
+The `op46-output-folded-literal-first` probe moves three bytes from opcode
+46 (96 to the native 93) to opcode 17 (109 to 112, native 114). Giving the
+variable lookup its own encoded-pointer local leaves the store in 46
+using EAX and lets 17 keep a local move-and-jump after its literal exit.
+The two exits are in native order, but the literal store still uses ESI
+without the two-byte move to EAX. The variable move sets EAX instead of
+EDI and jumps before 46's argument moves. Opcode 46 still has six byte
+differences after all three call fields and the cursor edge: two spill
+operands and the order of the two argument moves.
+
+This preserves the 139-byte rewind/pause/X update and the 6/40/91/93/94/100/102
+windows, but changes 27 outside-arm instruction records. Use it as an edge
+control, not the main seed. Joining the literal stores in source collapses
+17 to 79 bytes; spelling the calls separately over-merges 46 into another
+arm. See `resume/anm-op17-112-byte-{literal-first.txt,whole-audit.log}` and
+`resume/anm-op46-{previous-probe-scan,output-common-publish,output-merge-competitor}.log`.
+
+### Position tween loads tie before physical register selection
+
+Opcode 56's nine remaining differences are the three snapshot registers in
+both load paths and the shared publication. The debugger reproduces the
+full owner with explicit word copies in XYZ or ZXY source order. C2 gives
+all three candidates priority 28 and assigns EAX, ECX and EDX in candidate
+order. Loading Z first therefore fixes all three stores and each field's
+register, but emits the loads in ZXY order; native emits XYZ in both paths.
+Declaration order alone does not change candidate order. The already
+matching curve arm uses XYZ registers and is not a candidate for the same
+rotation. Keep the late initial receiver and investigate candidate rank
+before scheduling rather than permuting the source loads. See
+`resume/anm-op56-{initial-copy,load-order,initial-word-trace,initial-register-trace}.log`.
