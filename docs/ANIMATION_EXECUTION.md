@@ -2259,6 +2259,14 @@ and has five opcode 41 operand differences instead of two. See
 `resume/anm-op41-cleanup-primary{,-quad-replay}.log` and
 `resume/anm-layout-cc-{cleanup,arm-replay}.log`.
 
+Repeating the cleanup and shared-jump moves on the maintained opcode 59
+primary graph does not recover those 20 selectors. Cleanup alone leaves case
+2 at `+0x229A`; moving the jump into case 39 as well brings it to `+0x501`
+(native `+0x500`). The first two timer calls remain three bytes late, and the
+pause call still precedes opcode 86. Compare this control against the
+20-selector graph before moving more arms. See
+`resume/anm-tween59-layout-controls.log`.
+
 ### Assign the two opcode 56 control vectors directly
 
 Two direct assignments from `g_AnimationExecutionZero` recover opcode 56's
@@ -2409,8 +2417,14 @@ bodies; this is the same factor-key mechanism seen in actor opcode `0x128`.
 
 The vector references also change the later update layout: the 12,024-byte
 probe keeps 20 selector offsets but matches fewer instruction shapes in
-the update tail. Keep the base layout until the coupled effect is resolved.
-See `resume/anm-update-{factor-key-audit,velocity-views,velocity-view-scope}.log`.
+the update tail. In the maintained opcode 59 graph, using those references
+only as inputs and writing directly to `self->rotation` preserves the native
+Y/Z flag-before-result stores. The three angle updates then have native
+instruction shapes, but the change reschedules the return-vector copy and
+both strips. With the scale-X store order also corrected, mode 9 climbs from
+51 to 92 differing bytes and mode 13 from 103 to 107, after replaying the
+seven fields per loop. Keep the rotation change out of the maintained graph.
+See `resume/anm-update-{factor-key-audit,velocity-views,products-global-delta,products-selective}.log`.
 
 ### Mode 13 needs two count reads across the angle call
 
