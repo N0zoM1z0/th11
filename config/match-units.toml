@@ -5968,7 +5968,7 @@ linkages = [
   { offset = 0x2D94, type = "DIR32", target = 0x4A5720, symbol = "?g_SecondaryActorDifficulty@@3HA" },
   { offset = 0x2DA4, type = "REL32", target = 0x45D4B0, symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z" },
   { offset = 0x2DB4, type = "REL32", target = 0x45D4B0, symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z" },
-  { offset = 0x2DC2, type = "REL32", target = 0x40C650, symbol = "?InitializeSecondarySpellStage@@YGXPBDTSpellStartRequest@@H@Z" },
+  { offset = 0x2DC2, type = "REL32", target = 0x40C650, symbol = "?InitializeSecondarySpellStage@@YGXPBDHH@Z" },
   { offset = 0x2DEB, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
   { offset = 0x2DF5, type = "REL32", target = 0x40CD60, symbol = "?FinishSecondarySpellStage@@YGXXZ" },
   { offset = 0x2E06, type = "DIR32", target = 0x4A8D6C, symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A" },
@@ -12381,7 +12381,7 @@ output_dir = "build/match-linked/SecondarySpellStageInitializationCallees"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SpellInitCalleesProbe@40"
 functions = ["InitializeSecondarySpellStage"]
-symbol = "?InitializeSecondarySpellStage@@YGXPBDTSpellStartRequest@@H@Z"
+symbol = "?InitializeSecondarySpellStage@@YGXPBDHH@Z"
 target_address = 0x0040C650
 size = 1808
 linkages = [

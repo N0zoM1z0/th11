@@ -64,11 +64,11 @@ avoids `+0xA10` at 135 / 158. See
 | `InitializeSecondarySpellStage` (`0x40C650`) | Maintained: **1,808 bytes, 253 masked / 308 strict differences**. All 101 fields replay; the `0x95` result uses the native duration home, and cases 6 and 7 and the table match. The scoped warm member-binder candidate has **197 masked / 252 strict differences** and recovers all four early result homes, but their instruction schedule still differs. [Evidence](SECONDARY_SPELL_STAGE.md#discard-the-late-animation-result). |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate with 135 paired field roles; some field offsets and destinations still move. First remote-X master load uses EAX instead of EDX. [Global reads](SECONDARY_GLOBALS.md). |
 
-The clean maintained build is in `$HOME/th11-spell-duration-cold`. All eight
-affected exact units passed in seven contexts, and the dispatcher digest is
-unchanged (`resume/spell-duration-cold.log`). The early factory publications
-still need their register schedule. The file-member binder is 191/204 bytes
-and has not been promoted.
+The clean spell/dispatcher build is in `$HOME/th11-spell-scalar-cold`.
+VC9 reuses the expired scalar spell index for the overlay IDs, so the request
+union and forwarding overload are gone with no change to either normalized
+owner. The early factory publications still need their register schedule.
+The file-member binder is 191/204 bytes and has not been promoted.
 
 Build only the named context and replay changed exact consumers rather than
 the whole cohort. See the [knowledge base](KNOWLEDGE_BASE.md) for older findings

@@ -14,7 +14,6 @@
 #include "SmollScoreRuntime.hpp"
 #include "StageScript.hpp"
 #include "SecondaryStageProgress.hpp"
-#include "SecondarySpellStage.hpp"
 
 void __stdcall FinishSecondarySpellStage();
 int __stdcall UpdateSceneProjectileBoundaryEffects(int effects);

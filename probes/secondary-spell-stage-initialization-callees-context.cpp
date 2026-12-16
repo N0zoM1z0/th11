@@ -10,8 +10,7 @@ extern "C" int __stdcall SpellInitCalleesProbe(const char *name, int index,
     int duration, RenderBatchView *renderer, AnimationFileView *file,
     AnimationVmId id, int script, int flags, int sound, const CameraVector *position)
 {
-    SpellStartRequest request = {index};
-    InitializeSecondarySpellStage(name, request, duration);
+    InitializeSecondarySpellStage(name, index, duration);
     AnimationVmView *vm = FindAnimationVmById(renderer, id);
     if (vm)
     {

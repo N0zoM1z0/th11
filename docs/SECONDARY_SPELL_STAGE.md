@@ -1339,8 +1339,10 @@ The ordinary loads also let a scalar `int spellIndex` supply the expired
 storage for discarded overlay IDs. In `$HOME/th11-spell-scalar-cold`, the
 scalar initializer has the same 1,808 replayed bytes and 101 bindings as the
 union version, without the 14-byte forwarding overload. The dispatcher
-digest is unchanged. The affected replays are tracked in
-`resume/spell-scalar-affected.log`; the byte comparison is in
+digest is unchanged. Of the 55 affected exact units, 19 have unchanged cold
+inputs and passed the strict Oracle against their existing receipts; the
+remaining 36 passed fresh cold replay in 29 contexts. See
+`resume/spell-scalar-affected.log` and
 `resume/spell-scalar-normalized-equality.txt`.
 
 The best artifacts are under the matching

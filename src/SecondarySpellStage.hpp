@@ -39,20 +39,6 @@ typedef char SpellStageClockStartOffset[(offsetof(SecondarySpellStageView, clock
 typedef char SpellStageRecordCodeOffset[(offsetof(SecondarySpellStageView, recordCode) == 0x90c) ? 1 : -1];
 typedef char SpellStagePositionOffset[(offsetof(SecondarySpellStageView, position) == 0x910) ? 1 : -1];
 
-union SpellStartRequest
-{
-    int index;
-    unsigned char overlayResult[sizeof(int)];
-
-    void AddStageRank(int delta)
-    {
-        index = static_cast<int>(static_cast<unsigned int>(index) + delta);
-    }
-};
-
-typedef char SpellStartRequestSize[(sizeof(SpellStartRequest) == 4) ? 1 : -1];
-
-void __stdcall InitializeSecondarySpellStage(const char *spellName, SpellStartRequest request, int duration);
 void __stdcall InitializeSecondarySpellStage(const char *spellName, int spellIndex, int duration);
 int __stdcall UpdateSecondarySpellStageState(SecondarySpellStageView *self);
 int __stdcall DrawSecondarySpellStage(SecondarySpellStageView *self);
