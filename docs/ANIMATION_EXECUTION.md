@@ -2162,6 +2162,29 @@ cleanup and pause are still late, and the frame is `0xD4`. The size match
 is a layout diagnostic, not a candidate for an exact manifest. See
 `resume/anm-fan-combine-{frontiers,region-deltas}.log`.
 
+### The opcode 41 text branch needs the same float home as the scene branch
+
+TH10 reads the upper bound separately in the two RNG branches. In TH11's
+VC9 link, a named bound in the scene arm and a `const float &` bound in the
+text arm preserve both branch-local roundings and let C2 share the real
+`AnimationRandomRange` call. Advancing through the interpreter's existing
+common edge restores ECX for the cursor update. With both bounds by value,
+C2 instead schedules the text RNG address four bytes too late; binding both
+bounds by reference collapses the arm to 130 bytes.
+
+The asymmetric form reproduces the **138-byte** arm except for two operand
+bytes, after replaying six symbol fields and the reviewed back edge. At
+`+0x43` and `+0x4C`, text rounds through `[esp+0x14]` instead of the scene
+arm's `[esp+0x10]`, which native uses in both arms. This residual survives
+both maintained link graphs and the composed primary link. Reusing the
+output as the text bound instead loses the two branch-local roundings.
+The common advance also changes layout outside opcode 41: the wide composed
+owner shrinks from 12,060 to 12,020 bytes and loses one matching selector.
+Keep the probe private; compare the interfering float lifetimes and the
+changed successor order before adopting it.
+
+Evidence: `resume/anm-op41-{arm-replay,clock-text-test,clock-float-homes,clock-shared-reference,primary-transfer}.log`.
+
 ### The flow-graph walk separates pause placement from source order
 
 Moving the pause and the first rotation update together after opcode 75
@@ -2229,3 +2252,11 @@ just the angle does not do that. Native places the saved scale **between**
 the controls at `+0x74`. The debugger reproduced both full bodies; see
 `resume/anm-clock-scope{,-single-local,-c2}.log` and
 `c2-anm-stack-clock-{split,shared}.trace`.
+
+The target accesses in `+0x68..+0x83` belong to the control vectors and
+saved scale, apart from color-tween addresses computed after two pushes.
+Swapping the declarations, using an inline output reader, and publishing
+one control component by component leave the two control homes unchanged.
+A value-returning reader moves the first control and the saved scale by
+four bytes, but still puts the scale ahead of both controls. See
+`resume/anm-control-color-order.log`.
