@@ -2271,7 +2271,12 @@ selectors still name the same blocks. The primary quad replays all 108
 bytes and eight fields unchanged; the wide dispatcher keeps its same 156
 strict differences and full replayed digest across 770 fields. See
 `resume/anm-op56-{window-replay,transfer-delta,transfer-dispatch-quad}.log`.
-The affected cold replay is staged in `$HOME/th11-animation-tween56-cold`.
+The cold primary link grows from 11,948 to 11,964 bytes and reproduces
+that arm comparison and the unchanged external instruction and field roles.
+All 42 affected exact units passed: 39 in `$HOME/th11-animation-tween56-cold`
+and the three path-sensitive reader symbols in a canonical-path rebuild.
+Both interpreter frontiers still fail the exact extent check. See
+`resume/anm-tween56-{cold,cold-primary-roles,canonical-namespace}.log`.
 
 ### Trace the color tween pointers from opcodes 57 and 78 into the setters
 

@@ -11,12 +11,11 @@ Keep the separate `src/SecondaryScript.cpp` reader experiment intact. Exact
 replays use the committed reader. The file-member binder remains private
 trial source.
 
-The opcode 56 control assignments in `src/AnimationExecutionInstructions.inc`
-are being cold-replayed in `$HOME/th11-animation-tween56-cold` (44 units,
-35 contexts, including the two interpreter frontiers). Check
-`resume/anm-tween56-cold.log` before committing the source. Both warm graphs
-recover the 315-byte arm without changing code outside it apart from branch
-and alignment adjustments. [Comparison](ANIMATION_EXECUTION.md#assign-the-two-opcode-56-control-vectors-directly).
+The opcode 56 control assignments recover the 315-byte arm and leave
+37 strict window differences. All 42 affected exact units passed in the
+cold archive and canonical follow-up; both interpreter frontiers still
+miss the native extent. See `$HOME/th11-animation-tween56-cold` and
+[the comparison](ANIMATION_EXECUTION.md#assign-the-two-opcode-56-control-vectors-directly).
 
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
@@ -58,7 +57,7 @@ for warm probes. The earlier clean slot build is kept in
 
 | Related owner | Where to resume |
 | --- | --- |
-| `ExecuteAnimationVm` (`0x44B4B0`) | Cold primary: 11,948 vs. 12,056 native. The [exact fan initializer](ANIMATION_FAN.md#exact-initializer-restores-the-interpreters-native-cursor-allocation) restores EDI VM / EBX cursor and `[esp+0x18]` in both cold graphs. All 33 affected exact units pass in `$HOME/th11-animation-fan-exact-cold`; the dispatcher keeps its 158 strict differences and replayed digest. A private [opcode 41 probe](ANIMATION_EXECUTION.md#the-opcode-41-text-branch-needs-the-same-float-home-as-the-scene-branch) replays the 138-byte arm except for two text-side float operands (`+0x14` instead of `+0x10`). The 12,004-byte constructed-return probe combines the native `0xCC` frame and `[esp+0x18]` cursor with 20/104 selector offsets and the exact quad comparison. It is private: the stage tween helper still has two strict differences in its best form, the vector-result homes differ, and pause precedes opcode 86. [Frame evidence](ANIMATION_EXECUTION.md#the-native-frame-and-cursor-spill-can-coexist-in-the-primary-graph). |
+| `ExecuteAnimationVm` (`0x44B4B0`) | Cold primary: 11,964 vs. 12,056 native. The [exact fan initializer](ANIMATION_FAN.md#exact-initializer-restores-the-interpreters-native-cursor-allocation) restores EDI VM / EBX cursor and `[esp+0x18]` in both cold graphs. All 33 affected exact units pass in `$HOME/th11-animation-fan-exact-cold`; the dispatcher keeps its 158 strict differences and replayed digest. A private [opcode 41 probe](ANIMATION_EXECUTION.md#the-opcode-41-text-branch-needs-the-same-float-home-as-the-scene-branch) replays the 138-byte arm except for two text-side float operands (`+0x14` instead of `+0x10`). The 12,004-byte constructed-return probe combines the native `0xCC` frame and `[esp+0x18]` cursor with 20/104 selector offsets and the exact quad comparison. It is private: the stage tween helper still has two strict differences in its best form, the vector-result homes differ, and pause precedes opcode 86. [Frame evidence](ANIMATION_EXECUTION.md#the-native-frame-and-cursor-spill-can-coexist-in-the-primary-graph). |
 | `UpdateSecondaryActorState` (`0x411750`) | 4,151 bytes maintained vs. 4,230 native. The 4,208-byte mesh diagnostic pairs all 126 fields and restores the point/falloff homes and guarded radius square in the `0x5C` frame. Its direct word-ID variant also replays the raw animation loop, death window, and flash block. The flash-only source change still regresses a fresh source-only baseline despite 27 affected exact units passing. Resolve the damage reloads and the remaining mesh stack/scheduling differences. [Actor state notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
 | `UpdateSecondaryScripts` (`0x45D420`) | Exact, 142 bytes / three fields. All affected exact consumers pass. [Script notes](SECONDARY_SCRIPT.md#script-scheduler-preserve-the-first-thread-flag-and-unlink-order). |
 | `ReadSecondaryFloatArgument` (`0x45D550`) | Exact, 175 bytes / three fields. All 73 affected exact owners pass in `$HOME/th11-reader175`; the dispatcher body is unchanged. Build from the committed source, not the separate worktree experiment. [Script notes](SECONDARY_SCRIPT.md#the-float-reader-uses-the-typed-pop-result-without-initializing-a-fallback). |

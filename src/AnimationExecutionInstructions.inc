@@ -332,7 +332,8 @@
         case 56:
         {
             self->positionTween.duration = ReadI(self, instruction, 0);
-            ZeroControls(self->positionTween);
+            self->positionTween.control1 = g_AnimationExecutionZero;
+            self->positionTween.control2 = g_AnimationExecutionZero;
             self->positionTween.mode = Words(instruction)[1];
             CameraVector initial;
             if (!(self->flags.value & 0x100))
