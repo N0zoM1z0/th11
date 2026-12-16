@@ -37,21 +37,23 @@ differences in 279 bytes.
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- Use `pre-tween-quad-receiver-first` as the private offset control. It has
-  the native 12,056-byte extent, a [444-byte tween publication match](ANIMATION_EXECUTION.md#keep-the-constructed-values-through-tween-publication),
-  and retains the 139-byte rewind/pause/X update and the
-  6/40/91/93/94/100/102 windows. `pre-tween-scale-y-write-first` drops the
-  preceding 768-byte update from 20 differences to eight, all in Y
-  translation. The maintained graphs don't reproduce the schedule. Trace
-  the Y add after factor sorting; keep the real tween callees bound.
+- Keep `pre-tween-quad-receiver-first` as the native-size offset control.
+  `pre-tween-position56-read-ref-strip-scale-y` matches the [1,212-byte
+  joined update](ANIMATION_EXECUTION.md#naming-the-opcode-56-source-position-joins-1212-update-bytes)
+  at native offsets, along with 139 bytes of rewind/pause/X update and
+  6/40/91/93/94/100/101/102. It is 12 bytes long and worsens the strip
+  loops from 51/66 to 61/76 differences. The maintained source doesn't
+  reproduce the Y scale schedule. Keep the real tween callees bound.
 - The [single-read scanner](ANIMATION_EXECUTION.md#loading-the-event-once-recovers-both-scan-register-roles)
   replays all 203 opcode 63 bytes in the newer graphs. The pause stays
   put, but the X product reverses. Keep a separate event control until
   it composes with the 139-byte window.
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
-  extent of opcode 46 (93 bytes, six differences). The remaining jump and
-  spill roles still differ, and 27 outside-arm records change.
+  extent of opcode 46 (93 bytes, six differences). In the quad graph C2
+  moves both variable exits into 41. Giving 41 separate stores restores
+  46's own call field but expands 41 from 138 to 142 bytes. Use that as
+  an edge-ownership control.
 - The [front-copy probe](ANIMATION_EXECUTION.md#opcode-92-keeps-only-the-layer-register-difference)
   leaves just the layer's ECX/EDX load and push in opcode 92 (two bytes)
   while keeping 91 exact. It reverses the X angular product, so use it as a

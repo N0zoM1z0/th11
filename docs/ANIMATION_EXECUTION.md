@@ -2969,9 +2969,19 @@ adds 12 bytes to the owner. Changing only the inline iteration helper to
 advance a vertex reference retains the 12,056-byte extent and reduces the
 arc to 66 differences, without changing its register roles. Both versions
 keep the 139-byte rewind/pause/X update and the 444-byte tween publication.
-See `resume/anm-quad-strip-iteration-{registers,audit}.log`.
 
-### The Y scale schedule depends on the interpreter graph
+In byte-identical C2 traces the separate ring and arc vertex candidates
+rank at 346 and 313 before their color candidates (51). Sharing one
+vertex load creates a single candidate at 631, and both color lifetimes
+move to ESI. Hoisting only the color without adding a mode guard keeps
+51 differences in the ring and drops the arc to 56, but shortens the
+owner by 20 bytes. Hoisting only the vertex leaves 58/52 and disturbs
+opcode 91 and the six curve-vector operands in 100. The inline iteration
+reference variant keeps those two arms exact. See
+`resume/anm-quad-strip-iteration-{registers,audit}.log`,
+`resume/anm-quad-register-global.log` and `resume/anm-quad-strip-open-audit.log`.
+
+### Naming the opcode 56 source position joins 1,212 update bytes
 
 The TH10-style scale write followed by the refresh bit gives the private
 12,056-byte graph native `fld clock; or refresh; fmul velocity`, without a
@@ -2983,8 +2993,32 @@ moves the refresh bit after the multiply. Keep it private.
 Giving the runtime translation delta a typed member doesn't recover the
 Y add. In a byte-identical C2 replay of that variant, the first factor
 sort puts the VM member ahead of the global delta at `0x42B06`. In the
-pointer-view variant, that pass leaves the delta first, yet the linked
-add still loads the VM member. Follow the pointer-view tuple after the
-first sort rather than changing the source order again.
-See `resume/anm-quad-translation-compose-audit.log` and
-`resume/anm-translation-factor-watch.log`.
+pointer-view variant, that pass leaves the delta first. After global
+propagation turns it into an absolute load at `0x110CF2`, the next factor
+sort puts the VM member (`0x2C025`) ahead of the delta (`0x2055D`). The
+swapped tuple is already in that order at `Lower`, before x87 stack mapping.
+
+Naming only the ordinary source position in opcode 56 restores the Y
+add in `pre-tween-position56-read-ref-strip-scale-y`. It leaves the nine
+opcode 56 differences unchanged. The joined update at
+`0x44D814..0x44DCCF` now matches all **1,212 bytes**, with 24 fields and 35
+branch roles at native owner offsets. The 139-byte rewind/pause window
+and 6/40/91/93/94/100/101/102 also survive. The complete owner is still
+12 bytes long: the strip setup and finalization change, and the two
+450-byte loop gaps grow from 51/66 to 61/76. Naming both position choices
+loses the translation fix, as does composing the single-read event lane.
+See `resume/anm-quad-update-1212{,-neighbors}.log`,
+`resume/anm-quad-position-translation-audit.log` and
+`resume/anm-translation-{factor-watch,global-watch,backend}.log`.
+
+### Opcode 41 can take ownership of opcode 46's exit
+
+The earlier folded-result source for 17/46 still produces a 112-byte 17
+in the quad graph. But 46 shrinks to 46 bytes because both variable
+paths now enter the RNG arm's publication tail in 41. The whole owner
+loses one REL32. Giving 41 distinct literal and resolved stores through
+an encoded reference restores the third call field and the 93-byte 46
+with six residual bytes. That variant grows 41 to 142 bytes rather than
+138, so keep it as an edge ownership control.
+See `resume/anm-quad-op46-tail-target.log` and
+`resume/anm-quad-op41-math-audit.log`.
