@@ -2885,3 +2885,34 @@ matching curve arm uses XYZ registers and is not a candidate for the same
 rotation. Keep the late initial receiver and investigate candidate rank
 before scheduling rather than permuting the source loads. See
 `resume/anm-op56-{initial-copy,load-order,initial-word-trace,initial-register-trace}.log`.
+
+### Keep the constructed values through tween publication
+
+The native update tests the position flag as a dword and lays out the
+normal-position branch first. It also reads the three low bytes of each
+integer-color result from the hidden stack buffer, not from dwords loaded
+through the returned pointer. The private `update-publish-typed-normal`
+composition keeps the constructed color values instead of slicing them into
+`AnimationIntVector`. Binding a const reference to the result also works
+with the constructed callee. It does not restore the native loads with the
+maintained POD return type.
+
+The nine contiguous tween-publication spans at `0x44DB14..0x44DCCF` now
+match all **444 bytes** after ten call fields. The complete owner is 12,056
+bytes with all 24 post-dispatch calls and render checks at native offsets.
+The 139-byte rewind/pause/X update and the 6/40/91/93/94/100/102 windows
+still match. The alternate `update-publish-typed-normal-math` also retains
+both math-edge arms and reduces shape differences to 106, but accumulates
+nine extra bytes between `NormalizeAngle` and the first arc polar call.
+Keep the native-extent version as the offset control. See
+`resume/anm-update-native-publish-{composed-audit,compositions,math-windows,late-offsets}.log`.
+
+In the preceding 768-byte update window, only the Y scale load/flag order,
+the Y translation operands, and the quad argument preparation differ after
+14 fields. Putting the VM first in the C++ `BuildModeQuad` signature moves
+the output `lea` before the VM `mov` at both primary call sites. LTCG keeps
+the native EAX/ECX argument roles and all 108 helper bytes after eight
+fields; the sampled wide caller's instruction records are unchanged.
+`pre-tween-quad-receiver-first` leaves 20 differences in the 768-byte window.
+See `resume/anm-pre-tween-{schedule-audit,quad-owner-audit}.log` and
+`resume/anm-quad-receiver-first-maintained-audit.log`.

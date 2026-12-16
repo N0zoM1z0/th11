@@ -34,10 +34,11 @@ differences in 279 bytes.
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- Use `strip-operands-strip-word-guard` for private whole-owner probes. It
-  retains all 139 rewind/pause/X update bytes and the 6/40/91/93/94/100/102
-  windows from `integer-publish-literal-join-direct-value`. Keep the real
-  constructed tween bindings in warm links.
+- Use `pre-tween-quad-receiver-first` as the private offset control. It has
+  the native 12,056-byte extent, a [444-byte tween publication match](ANIMATION_EXECUTION.md#keep-the-constructed-values-through-tween-publication),
+  and only 20 differences in the preceding 768-byte update. It retains
+  the 139-byte rewind/pause/X update and the 6/40/91/93/94/100/102 windows.
+  Keep the real constructed tween bindings in warm links.
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
   extent of opcode 46 (93 bytes, six differences). The remaining jump and
@@ -46,9 +47,11 @@ differences in 279 bytes.
   leaves just the layer's ECX/EDX load and push in opcode 92 (two bytes)
   while keeping 91 exact. It reverses the X angular product, so use it as a
   separate control.
-- The post-update strips in the main probe differ by 51/61 bytes across
-  the two 450-byte loops. The arc still swaps vertex/color; trace the
-  vertex candidate before register selection, not just the stores.
+- `update-publish-typed-normal-math` retains the same tween window and
+  improves the two 450-byte strips to 45/61 differences, but is 12 bytes
+  long. Nine extra bytes appear before the arc loop's first polar call.
+  The arc still swaps vertex/color; trace the vertex candidate before
+  register selection, not just the stores.
   [Evidence](ANIMATION_EXECUTION.md#the-composed-strip-loops-already-have-the-native-stack-homes).
 - `flip-axis-axis-word-post-integer` reaches 87/104 native selector offsets
   and matches both scale flips, but changes the post-update region and loses
