@@ -7,6 +7,33 @@ compiler, the game-specific Wine prefix, the Ghidra project and
 proof needed for current work; unsuccessful runs do not need a complete
 binary cache or another copy of every header.
 
+## Handoff cleanup (2026-12-16)
+
+Compressed 11,216 retired compiler and linker outputs from five historical
+`$HOME/th11-*` snapshots. All members were compared byte-for-byte with the
+unpacked files before removal. This reclaimed **1.50 GiB net**. Kept source,
+logs, receipts, and the build families referenced by existing `objects.txt`
+files. The current opcode 56/59 archives and the dispatcher and spell support
+roots in the handoff remain unpacked.
+
+- Archive: `.analysis/archives/th11-handoff-retired-cold-cache-20261216.tar.zst`
+- SHA-256: `2a55fe7766926a60013d1b309ae8e71be07c9274e066a2a4e77f7f6e884af3e7`
+- File list: `.analysis/storage/th11-handoff-retired-cold-cache-20261216.files`
+- Roots: `th11-scheduler142`, `th11-flash425`, `th11-d174`,
+  `th11-actor-phase-y`, `th11-animation-fan-cold`, all relative to `$HOME`.
+
+Restore a needed family using its prefix from the file list, for example:
+
+```bash
+archive=.analysis/archives/th11-handoff-retired-cold-cache-20261216.tar.zst
+tar --zstd --keep-old-files -xf "$archive" -C "$HOME" --wildcards \
+  'th11-scheduler142/build/match-linked/RunSecondaryScriptFrontier/*'
+```
+
+Check the prefix against the inventory before extracting. Use a scratch root
+instead if the family already has new outputs. Historical receipts were not
+changed.
+
 ## Focus cleanup (2026-12-16)
 
 Removed stale and unconfigured linked binaries outside the current dependency
