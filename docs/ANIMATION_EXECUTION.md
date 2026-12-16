@@ -2147,3 +2147,43 @@ extent. None of the 104 table cells has the native destination offset;
 cleanup and pause are still late, and the frame is `0xD4`. The size match
 is a layout diagnostic, not a candidate for an exact manifest. See
 `resume/anm-fan-combine-{frontiers,region-deltas}.log`.
+
+### The flow-graph walk separates pause placement from source order
+
+Moving the pause and the first rotation update together after opcode 75
+makes the pause call adjacent to the rewind in the tuple stream before
+`FgWeightFlowGraph`. `FgDFOReorderLoopRecog` puts it back after the switch;
+the final 12,056-byte body is identical after masking fields. In both
+controls `GrInitDFOWalk` first reaches the pause through the event path, not
+through opcode 75. Splitting the `2` selector from the `-1`/`1` fallthrough
+also leaves the body unchanged. Moving the entire cleanup arm to the
+TH10 source position moves it ahead of pause but still after the switch.
+In the composed baseline and the pause relocation control, DFS reaches the
+cleanup return through the switch's 84th outgoing arc. Follow that successor
+order before trying another
+label move. The debugger links reproduced the complete interpreter bodies
+byte-for-byte. See `resume/anm-layout-{debug,dfo-parents,selector-topology}.log`
+and `c2-anm-layout-{composed,update-first}.trace`.
+
+### Mode 13 needs two count reads across the angle call
+
+In native mode 13, one read of the vertex count precedes `NormalizeAngle`
+and the other follows color selection. With the LTCG angle leaf in the wide
+link, VC9 treats the call as not modifying the count and collapses those
+reads. Linking the already exact normal-COFF angle functions restores both.
+Scoping the guarded loop counter recovers the initial EBX count and ESI flags;
+reading the vertex pointer before the denominator also restores the `0xCC`
+frame and the `+0x10` countdown home. That 12,056-byte wide probe (12,040 in
+the primary graph) still swaps mode 13 vertex/color registers and shifts the
+cursor spill to `+0x14`. Giving the flags and color one C++ variable does not
+change those allocations. See `resume/anm-fan-strip-normal-combined.log`,
+`resume/anm-strip-normal-angle-prefix.txt` and `c2-anm-stack-fan-normal-angle.trace`.
+
+In that graph, naming the opcode 100 tween and taking its initial-position
+selector before publishing the controls recovers **17 native selector offsets**.
+The first two timer calls shift back to `+0x8B` and `+0xD3`; the saved scale,
+event register and cursor slot are still wrong. The saved scale moves from
+`+0x80` to `+0x70` (native `+0x74`) and the frame grows back to `0xD4`.
+Neither variant is ready to replace the maintained source. See
+`resume/anm-fan-{curve-home,event-local,primary-compose}.log`
+and `resume/anm-fan-curve-prefix-recovery.txt`.
