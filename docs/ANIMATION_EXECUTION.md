@@ -2959,6 +2959,17 @@ and selector roles. Snapshotting the ring's literal count gives 84 the
 right size, but C2 merges its input path differently: 84 still differs in
 32 bytes and 101 loses two bytes. Keep the direct reader for 101.
 
+The older `switch-order-numeric-jump39` link replays **both** allocation
+arms (84 and 101), 87 bytes each with two call fields and a cursor edge.
+The two source bodies are identical to the current offset control's,
+but they are separated in the numeric source and in that linked owner.
+This is a layout control, not a reason to restore numeric order: that
+owner is 12,040 bytes with no native selector offsets. In the same cache
+scan, none of the 62-byte opcode 81 restores beat the 12 register-byte
+residual. Follow the transfer and scratch-register allocation instead
+of trying another timer or cursor snapshot. See
+`resume/anm-arm-cache-leads.log` and `resume/anm-selector-cache-strict.log`.
+
 ### A common strip input fixes the arc's registers, at an entry cost
 
 Loading the vertex buffer once before either strip setup gives both loops
