@@ -1917,3 +1917,37 @@ control grows the frame to `0xE4` and the arm to 502 bytes.
 
 Evidence: `resume/anm-execution-case100-*.{log,txt}` and
 `c2-anm-stack-{wide,controls,combined}.trace` in the same directory.
+
+### Separate the opcode 17 literal store from the shared variable lookup
+
+Opcode 17 retains the address of operand zero through `__CIfmod`. Its literal
+path stores directly and advances the cursor; only its variable path joins
+opcodes 27, 45 and 46 at `0x44D6E5`, after their common destination test. The
+wide baseline sends both paths through that test and emits 74 bytes where
+native emits 114. Capturing the operand and sharing just the variable lookup
+recovers a 109-byte arm and keeps all 415 decoded fields in the complete
+11,988-byte candidate. Giving the arm its own lookup adds an extra call instead.
+The shared-lookup candidate is private: it still has the wrong register/stack
+homes and does not match the full native extent. See `resume/anm-execution-fmod-`
+logs and `resume/anm-execution-native-float-destinations.txt`.
+
+The current wide C2 trace identifies the VM and cursor by following each
+`ChoosePhysReg` candidate back to its original named symbol. At RVA `0x36C41`,
+the high-priority VM candidate scores **5,591** and chooses EBX; the cursor
+scores **3,526** and chooses EDI. Splitting the opcode 17 paths changes neither
+score. The curve-control pair with its smaller frame scores 5,487 / 3,532,
+while the aligned spell updater changes the scores to 6,091 / 3,454 without
+changing the frame. All four debugger links reproduce the complete interpreter.
+The local frame and destination fixes do not reverse the allocation; follow
+weighted live ranges across the VM-update/dispatch boundary next.
+
+Adding the real rotated quad or replacing the split drawing TUs with
+`AnimationVmRendererOwner.cpp` leaves the wide interpreter's masked body
+unchanged, even when the two calls use the renderer's mode-quad entry. Swapping
+in the cold primary compiler profile changes the body but not the register
+allocation. Native orders all selector groups as in the wide candidate except
+the `-1`/`1` and `2` cleanup group, which it puts before `86`; native also puts
+the unlabelled pause block after `75`. Moving C++ labels next to those arms
+leaves both positions unchanged. See `resume/anm-execution-real-quad-graphs.log`,
+`resume/anm-execution-tail-layout.txt`, `resume/anm-execution-pause-end-layout.log`
+and `c2-anm-register-{wide,spell,controls,fmod}.trace`.
