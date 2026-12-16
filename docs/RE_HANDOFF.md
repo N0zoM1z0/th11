@@ -7,6 +7,11 @@ The [generated progress](PROGRESS.md) and `config/{functions,matches}.csv`
 are the source of record for exact owners. See [ARTIFACTS](ARTIFACTS.md)
 for private files and archive restoration.
 
+The only pending source change is the separate `src/SecondaryScript.cpp`
+reader experiment. Keep it intact and use committed source for exact replays.
+The request-slot and binder work described below is private trial source, not
+an uncommitted production patch.
+
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
 The tracked dispatcher has **170 masked / 196 strict byte differences**
@@ -17,8 +22,9 @@ passed all 27 affected exact units across 23 cold contexts, including the
 27-byte vector reset and 309-byte position updater. The verified build is
 in `$HOME/th11-d170`; see `resume/dispatch-record-z-cold-oracle.json` and
 `resume/dispatch-record-z-affected.log` under
-`.analysis/gpt-6.2-sol-boss190/`. Continue building from the committed
-`src/SecondaryScript.cpp`, not the separate worktree experiment.
+`.analysis/gpt-6.2-sol-boss190/`. For warm dispatcher probes set
+`DISPATCH_SUPPORT_BASE=$HOME/th11-d170/build/match-linked/ExecuteSecondaryActorInstructionFrontier`.
+Do not substitute the older in-tree build.
 
 The best diagnostic, `resume-dispatch-primary-layout-direct-layout-typed-script-first`,
 has **134 masked / 157 strict** differences with all 195 selectors and
@@ -56,11 +62,15 @@ avoids `+0xA10` at 135 / 158. See
 | `UpdateSecondaryActorState` (`0x411750`) | 4,151 bytes maintained vs. 4,230 native. The 4,208-byte mesh diagnostic pairs all 126 fields and restores the point/falloff homes and guarded radius square in the `0x5C` frame. Its direct word-ID variant also replays the raw animation loop, death window, and flash block. The flash-only source change still regresses a fresh source-only baseline despite 27 affected exact units passing. Resolve the damage reloads and the remaining mesh stack/scheduling differences. [Actor state notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
 | `UpdateSecondaryScripts` (`0x45D420`) | Exact, 142 bytes / three fields. All affected exact consumers pass. [Script notes](SECONDARY_SCRIPT.md#script-scheduler-preserve-the-first-thread-flag-and-unlink-order). |
 | `ReadSecondaryFloatArgument` (`0x45D550`) | Exact, 175 bytes / three fields. All 73 affected exact owners pass in `$HOME/th11-reader175`; the dispatcher body is unchanged. Build from the committed source, not the separate worktree experiment. [Script notes](SECONDARY_SCRIPT.md#the-float-reader-uses-the-typed-pop-result-without-initializing-a-fallback). |
-| `InitializeSecondarySpellStage` (`0x40C650`) | The shared game-state view fixes 48 field-replayed positions without regressions in the maintained 1,800-byte actor link; 757 masked differences remain and the dispatcher digest is unchanged. Case-1 fallthrough plus the file-member binder and game-state view reaches 1,808 bytes and 263 strict differences, with all seven native switch targets and 101 fields, but still breaks the masked frontier at the case-7 result home `+0x699`. [Spell stage notes](SECONDARY_SPELL_STAGE.md#read-spell-inputs-through-the-shared-game-state-object). |
+| `InitializeSecondarySpellStage` (`0x40C650`) | Maintained: 1,800/1,808 bytes, 757 masked differences; all eight affected exact owners pass in `$HOME/th11-spell-gamestate-reads`. Best warm link: 1,808 bytes, **200 masked / 255 field-replayed differences**, all before case 1; all 101 fields and the complete 909-byte switch suffix agree. The four-byte request fixes `+0x699` and preserves the dispatcher digest. [Trial and recipe](SECONDARY_SPELL_STAGE.md#reuse-the-expired-spell-index-for-overlay-results). |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate with 135 paired field roles; some field offsets and destinations still move. First remote-X master load uses EAX instead of EDX. [Global reads](SECONDARY_GLOBALS.md). |
 
-For the main dispatcher, build only the named context and use the strict
-linked Oracle; replay changed exact consumers rather than the whole cohort.
-The [knowledge base](KNOWLEDGE_BASE.md) indexes older findings. The previous
-handoff at `3d97f02c` retains subsystem checkpoints and historical replay
-notes; use current ledgers and receipts for their status.
+For spell work, start from the retained union-request link, not the
+superseded 263-difference link. All remaining initializer differences are
+in `+0x000..+0x382`; the early factory result lifetimes and the `0x95` duration
+home are still open. The file-member binder is 191/204 bytes and has not been
+promoted. Check its affected exact consumers before changing the shared API.
+
+Build only the named context and replay changed exact consumers rather than
+the whole cohort. See the [knowledge base](KNOWLEDGE_BASE.md) for older findings
+and use current ledgers and receipts for exact status.

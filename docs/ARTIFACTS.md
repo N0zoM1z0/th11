@@ -6,7 +6,20 @@ compiler, the game-specific Wine prefix, the Ghidra project and
 `.analysis/factory-runtime/` private and intact. Keep target reviews, compiler
 traces, trial source, comparison logs and receipts.
 
-## Latest cleanup (2026-12-15)
+## Latest cleanup (2026-12-16)
+
+Archived retired dispatcher and spell trial copies and the old `clean-root`
+build tree. The archive holds 739 MiB of file data in 16 MiB; removing the
+verified unpacked copies freed 1.06 GiB of allocated space. The trial logs,
+current spell and dispatcher comparison bases, configured outputs and private
+inputs remain unpacked. The archive stays in this workspace; Git does not
+transfer it or the warm trial directories.
+
+- Archive: `.analysis/archives/retired-boss190-handoff-20261216.tar.zst`
+- SHA-256: `d86b501393df0d942f9692878ca2aebef464ba1ff456caf903ff076cc514cf01`
+- Directory inventory: `.analysis/archives/retired-boss190-handoff-20261216.dirs`
+
+## Earlier cleanup (2026-12-15)
 
 Archived 1,042 inactive dispatcher trial-source directories and their 1,042
 warm build directories. The 36 MiB archive replaces 2.7 GiB of file data.
@@ -42,14 +55,15 @@ edit an old receipt to make a restored build appear current.
 
 ## Restore only the needed family
 
-Find the exact path in the inventory and extract just that directory. For the
-2026-12-15 archive, use a wildcard for its files because directory entries
-are not stored separately:
+Find the exact path in the inventory and extract just that directory. The
+`.tar.zst` archives store files rather than directory entries; pass the
+inventory path followed by `/*` to tar. Restore into a scratch directory
+instead if the original path has since been rebuilt.
 
 ```bash
-rg -F '/164-binary-owner' .analysis/archives/older-boss190-variants-20261215.dirs
-tar --zstd -xf .analysis/archives/older-boss190-variants-20261215.tar.zst \
-  --wildcards 'build/probe-ltcg/gpt-6.2-sol-boss190/164-binary-owner/*'
+archive=.analysis/archives/retired-boss190-handoff-20261216
+dir=$(rg -Fx 'build/probe-ltcg/gpt-6.2-sol-boss190/resume-spell-request-layout-single-ordinary-request' "$archive.dirs")
+[ -n "$dir" ] && tar --zstd -xf "$archive.tar.zst" --wildcards "$dir/*"
 ```
 
 Older archives were made in previous workspaces and may not be present here.

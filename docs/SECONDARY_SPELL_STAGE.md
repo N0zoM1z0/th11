@@ -1125,13 +1125,12 @@ displaced call that lined up with the result-slot address. The aligned
 candidate has 307 masked differences versus 802 before. Judge further
 changes against the restored layout, not the old offsets.
 
-Binding overlay results directly into the expired spell-index home can
-match the complete case-6 and case-7 windows, but it also hoists the input
-load into the prologue and worsens the whole owner to 418 strict differences.
-Doing the same with the duration home expands the body and changes the
-field inventory. Keep the existing slot declarations. The main remaining
-work is the early follower factory order and the order of the script and
-VM register assignments at each bind.
+Binding overlay results directly over the old scalar `spellIndex` can
+match the complete case-6 and case-7 windows, but hoists the input load
+into the prologue and worsens that trial to 418 strict differences. Reusing
+the scalar duration likewise expands the body. The later
+[four-byte request trial](#reuse-the-expired-spell-index-for-overlay-results)
+fixes the index home without hoisting the load.
 
 Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
 `spell1808-narrow-cold-oracle.json`, `spell-stage-full-window-replay.log`,
@@ -1161,12 +1160,11 @@ wide dispatcher graph lowers the initializer to **290 strict differences**
 with the same 1,808-byte extent, seven table offsets and 101 field roles.
 The dispatcher replays to the same digest. The 17 represented exact
 consumer entries retain their bodies and field targets in this warm relink.
-The member form eliminates seven of the eight displaced coincidences in
-the old masked frontier. The remaining offset, `+0x699`, is the case-7
-result home: VC9 still uses `ESP+0x1C` instead of `ESP+0x24` after the
-three pushes. Explicitly naming the expired index fixes that home but
-hoists its load and adds 57 newly differing offsets in the narrow graph;
-a separate result grows the extent to 1,820 bytes. Neither is promoted.
+That link eliminates seven of the eight displaced coincidences in the old
+masked frontier. The one remaining offset, `+0x699`, is the case-7 result
+home: VC9 uses `ESP+0x1C` instead of `ESP+0x24` after the three pushes.
+Taking the scalar index's address adds 57 differing offsets in the narrow
+graph; a separate result grows the body to 1,820 bytes.
 See `resume/spell-direct-member-in-dispatch.log`,
 `resume/spell-direct-member-consumer-audit.txt`, and
 `resume/spell-binder-case7-home.log`.
@@ -1202,11 +1200,8 @@ replayed digest. All eight affected exact owners pass in seven cold contexts.
 In the separate 1,808-byte file-member-binder diagnostic, the same game-state
 view gives **208 masked / 263 strict** differences, all seven native table
 offsets and 101 fields. This removes 778 positions with no new differences
-once address fields are replayed. The case-7 result home at `+0x699` still
-breaks the masked frontier, where the old link matched by coincidence.
-Wrapping index and duration in a by-value request
-is not the same as two independent stack arguments: it grows the initializer
-to 1,856 bytes and moves the dispatcher by four bytes.
+once address fields are replayed. In that diagnostic, `+0x699` still
+breaks the masked frontier. A later one-word request removes that regression.
 
 Evidence under `.analysis/gpt-6.2-sol-boss190/resume/`:
 `spell-game-state-native-spans.txt`, `spell-gamestate-reads-field-replay.txt`,
@@ -1235,11 +1230,51 @@ out of line does not recover the shared stack home. Inspect the packed
 liveness inputs around the first factory block rather than trying more
 scoped declarations or a different factory ABI.
 
-Read-only C2 relinks reproduce the full 1,808-, 1,820-, 1,828- and 2,416-byte
-spell and menu bodies. See `c2-spell-id-home-{shared,typed,unshared,menu}.trace`
-and the `resume/` files `trace-spell-factory-home-blocks.log`,
-`spell-vm-factory-result-sites.txt` and `spell-comparable-caller-factory-homes.txt`
+A read-only watchpoint in the 1,820-byte link catches the first interference
+edge in block 14: `ComputeLiveOnDef` at C2 RVA `0x10804D` passes the entire
+live set (`0x7F`, slots 0–6) to `SbvOr` for a follower's conflict row.
+Moving the preceding flag writes out of line repeats the same operation;
+restricting the stage pointer also leaves the results in conflict. Trace how
+the live set reaches that instruction rather than treating the coloring
+heuristic or the factory's register contract as the cause.
+
+The debugger links reproduce the complete debugger-free bodies. See
+`c2-spell-id-home-{typed,menu}.trace` and `resume/trace-spell-factory-edge-source-controls.log`
 under `.analysis/gpt-6.2-sol-boss190/`.
+
+## Reuse the expired spell index for overlay results
+
+Keep the spell index and duration as separate four-byte arguments. In the
+best warm link, the caller reads and adjusts the index in a `SpellStartRequest`
+union; the initializer uses its storage as the factory's result buffer only
+after the last index read on each switch path. This restores the native
+`ESP+0x24` overlay home after the three pushes without hoisting the index
+load. It also retains the native EAX name and `RET 8`. Making one eight-byte
+aggregate out of both arguments instead changed the dispatcher layout.
+
+Combined with case-1 fallthrough, the shared game-state view and the real
+file-member binder, the complete 1,808-byte initializer has **200 masked /
+255 field-replayed differences**, all in `+0x000..+0x382`. The seven switch
+arms and table occupy the matching 909-byte suffix. All 101 field roles
+replay, and the dispatcher retains all 195 selectors, all 770 fields and its
+196-difference digest. Constructing the request from a separate integer just
+before the call instead displaced two unrelated dispatcher arms. Building
+the request in place at the first integer reader avoids that coupling.
+
+With the original free binder, the same request keeps the native initializer
+extent and table but leaves **309 field-replayed differences**, including 54
+in the switch. Seven of those positions were absent from the maintained
+residual, so keep that build as a control.
+None of these request variants is maintained source yet. The member
+binder's own boundary and alignment and the affected cold contexts still
+need review before promotion.
+
+The best artifacts are under the matching
+`resume-spell-request-layout-union-single-kind-member-overlay-index-home/`
+directories in `.analysis/gpt-6.2-sol-boss190/` and
+`build/probe-ltcg/gpt-6.2-sol-boss190/`. The recipe is
+`resume/spell-request-layout.py --single-word --union-index --caller=kind-member overlay-index-home`;
+`resume/spell-natural-request-strict-replay.log` contains the complete comparison.
 
 ## Remaining adjacent record operations match complete owners
 
