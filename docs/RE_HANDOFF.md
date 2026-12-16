@@ -11,6 +11,13 @@ Keep the separate `src/SecondaryScript.cpp` reader experiment intact. Exact
 replays use the committed reader. The file-member binder remains private
 trial source.
 
+The opcode 56 control assignments in `src/AnimationExecutionInstructions.inc`
+are being cold-replayed in `$HOME/th11-animation-tween56-cold` (44 units,
+35 contexts, including the two interpreter frontiers). Check
+`resume/anm-tween56-cold.log` before committing the source. Both warm graphs
+recover the 315-byte arm without changing code outside it apart from branch
+and alignment adjustments. [Comparison](ANIMATION_EXECUTION.md#assign-the-two-opcode-56-control-vectors-directly).
+
 ## Main frontier: actor instruction dispatcher (`0x412E30`)
 
 The maintained dispatcher has **133 masked / 156 strict differences**

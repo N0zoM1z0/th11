@@ -2251,6 +2251,28 @@ and has five opcode 41 operand differences instead of two. See
 `resume/anm-op41-cleanup-primary{,-quad-replay}.log` and
 `resume/anm-layout-cc-{cleanup,arm-replay}.log`.
 
+### Assign the two opcode 56 control vectors directly
+
+Two direct assignments from `g_AnimationExecutionZero` recover opcode 56's
+315-byte extent, up from 300. Passing the tween by reference to
+`ZeroControls` gives VC9 a reason to form ESI while it is still writing the
+controls; the original writes those fields through EDI. The direct form
+also puts the position-selector test before the duration store. After
+replaying the eleven symbol fields and the cursor back edge, the first
+`0x6F` bytes agree. The remaining 37 bytes belong to selection registers,
+receiver placement, and the float homes. Binding the tween after the mode
+store cuts that window to 19 differences but changes eight x87 instructions
+elsewhere in the interpreter, so keep that form separate.
+
+In the maintained primary and wide link graphs the direct form changes no
+instruction or field role outside opcode 56 after accounting for the arm's
+15-byte growth and the resulting one-byte alignment change. All 104
+selectors still name the same blocks. The primary quad replays all 108
+bytes and eight fields unchanged; the wide dispatcher keeps its same 156
+strict differences and full replayed digest across 770 fields. See
+`resume/anm-op56-{window-replay,transfer-delta,transfer-dispatch-quad}.log`.
+The affected cold replay is staged in `$HOME/th11-animation-tween56-cold`.
+
 ### The native frame and cursor spill can coexist in the primary graph
 
 Give the two three-component tween functions constructed result types with
