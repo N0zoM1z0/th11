@@ -2278,10 +2278,36 @@ opcode 75 changes the latch rather than the pause label. It moves the
 pause call from `+0x539` to `+0xDF3` (native `+0xDF9`) and preserves the
 matching curve and UV windows. It also drags cleanup from `+0x500` to
 `+0xDBA`, losing native selector order. Naming the shared `return 1` does
-not separate those chains. The remaining layout problem is finding a real
-loop shape that puts rewind before pause without moving the cleanup exits.
-See `resume/anm-dfo-model.log` and
+not separate those chains. See `resume/anm-dfo-model.log` and
 `resume/anm-layout-{clock-native-break-moves,rewind-latch-trace,pre-rewind-audit}.log`.
+
+### Dispatch entries can move pause without moving cleanup
+
+Moving only the opcode 69 entry after rewind, with a jump back to its hide
+and event handler, gives native rewind and pause offsets but displaces the
+entire event scan. Moving the opcode 81 restore and opcode 28–39 comparison
+entries just after that entry restores the early scan and cleanup offsets
+while keeping pause after rewind. Moving the complete restore/comparison
+bodies instead of just their entries generates the same 12,052 bytes and
+415 field records. This isolates switch traversal from the physical position
+of the handler source.
+
+Use `phase-exit-late-stop-compare-group` as the private layout seed. Selector
+classes retain native order, and 26 of 104 offsets match. The complete
+69-byte rewind and pause window matches after four fields and the cursor
+edge are replayed. It starts five bytes early because preceding arms differ
+in length. Opcode 56 retains nine register differences, and 100/93/94 keep
+their zero-difference windows. The following X angular update still loads
+the velocity before the clock instead of the reverse.
+
+The first offset drift is opcode 91: its body is 87 rather than 96 bytes
+because the Z store is shared with opcode 92 and its exit is a short jump.
+Three explicit float assignments recover the extent and the next group of
+selector offsets, but use x87 rather than the original integer loads and
+stores. Direct bitwise copies merge still more of the arm with opcode 92.
+Resolve that publication before chasing the accumulated offsets.
+See `resume/anm-layout-late-stop-{byte-control,composed-audit,selector-deltas}.log`
+and `resume/anm-layout-late-stop-op91.txt`.
 
 The primary transfer keeps the early cleanup and 20 selectors in 12,008
 bytes. It replays the complete 108-byte mode-quad helper and all eight

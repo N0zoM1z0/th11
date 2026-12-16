@@ -34,17 +34,15 @@ differences in 279 bytes.
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- Use `op56-clock-late-initial` for the next private layout probes. This
-  12,052-byte graph names opcode 56's initial vector and reduces its arm
-  to nine register-operand differences, without moving outside code. It
-  retains the native clock and curve-control homes; opcode 100 and both
-  UV arms match after field and edge replay. Opcode 17's trampoline is open.
-  [Evidence](ANIMATION_EXECUTION.md#shared-strip-state-and-one-restore-recover-the-curve-and-uv-arms).
-- VC9's loop pass moves both cleanup and pause after the same latch. The
-  private direct-continuation graph `phase-exit-pre-rewind-latches` moves
-  pause near native without losing the matched curve or UV arms, but drags
-  cleanup with it. Separate those exits before adopting a loop rewrite.
-  [Trace](ANIMATION_EXECUTION.md#the-flow-graph-walk-separates-pause-placement-from-source-order).
+- Use `phase-exit-late-stop-compare-group` for the next private probes. This
+  12,052-byte graph keeps early cleanup and places pause after rewind. The
+  full 69-byte window, opcode 100 and both UV arms match after field/edge
+  replay; opcode 56 retains nine register differences. Keep the real
+  constructed tween bindings during warm relinks.
+- The first selector drift now comes from opcode 91's shared Z store and
+  short jump (87 versus 96 bytes). Restore its integer load/store order
+  without losing the layout. Opcode 17's trampoline is still open.
+  [Evidence](ANIMATION_EXECUTION.md#dispatch-entries-can-move-pause-without-moving-cleanup).
 
 ## Actor dispatcher (`0x412E30`)
 
