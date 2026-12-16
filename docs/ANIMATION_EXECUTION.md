@@ -2143,6 +2143,18 @@ ends with EDX, not ECX, advancing the cursor. A temporary for the encoded
 float instead spills too early. Keep the arm private until those schedules
 are resolved. See `resume/anm-fan-rng-join{,-local}.log`.
 
+Seeding the maximum with the instruction's literal and overwriting it
+only on a variable read recovers the branch-local stores. Its 146-byte
+arm puts **all seven address fields eight bytes later** than native. It
+spills and reloads the initial literal, which the native branch carries on
+the x87 stack. The 138-byte draft instead merges the stores after selection.
+The two C2 debugger links reproduce both complete bodies; the branch-local
+versus joined spill is visible after `X87MapGFxToSTx`. A named bit copy,
+aggregate request, or reuse of the maximum for the result did not recover
+both the field offsets and the store order. See
+`resume/anm-op41-rounding.log`, `resume/anm-op41-rounding-aggregate.log`,
+and `c2-anm-layout-41-{current,default}.trace`.
+
 Adding the named strip sums, opcode 17's literal-store split, and the
 reference-based opcode 100 initial selection reaches the full **12,056-byte**
 extent. None of the 104 table cells has the native destination offset;
@@ -2203,3 +2215,17 @@ native does. It does not fix their result homes, and opcode 97 still loads
 the file before pushing the script. The selector and home changes must be
 checked together. See `resume/anm-fan-real-factory-homes.txt` and
 `resume/anm-fan-child-operands.log`.
+
+### Separate clock restores move the saved scale ahead of both controls
+
+Writing the restore in each timer exit, instead of leaving C2 to duplicate
+it, changes the saved scale's stack-color weight from **3 to 4**. Its ratio
+rises from 750 to 1,000, so it sorts before both curve controls. The `0xCC`
+probe moves the save from `+0x80` to `+0x68` and recovers 17 selector offsets,
+but spills the cursor at `+0x14`. Sharing just the angle step or just the UV
+step between the strips recovers `+0x18` and one more selector offset, but
+grows the frame to `0xD4` and moves the saved scale to `+0x6C`. Sharing
+just the angle does not do that. Native places the saved scale **between**
+the controls at `+0x74`. The debugger reproduced both full bodies; see
+`resume/anm-clock-scope{,-single-local,-c2}.log` and
+`c2-anm-stack-clock-{split,shared}.trace`.
