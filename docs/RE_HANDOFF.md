@@ -37,8 +37,12 @@ differences in 279 bytes.
 - Use `integer-publish-literal-join-direct-value` for private whole-owner probes.
   It retains the 139-byte rewind/pause/X update match and the 91/100/93/94
   matches, and now matches all of opcodes 6, 40 and 102 after field and exit
-  replay. Opcode 92 retains 14 differences; opcode 17 still lacks its
-  trampoline. Keep the real constructed tween bindings in warm probes.
+  replay. Opcode 17 still lacks its trampoline. Keep the real constructed
+  tween bindings in warm probes.
+- The [front-copy probe](ANIMATION_EXECUTION.md#opcode-92-keeps-only-the-layer-register-difference)
+  leaves just the layer's ECX/EDX load and push in opcode 92 (two bytes)
+  while keeping 91 exact. It reverses the X angular product, so use it as a
+  separate control.
 - For the post-update strips, use `strip-operands-strip-word-guard` (51/61
   differing bytes across the two 450-byte loops). It retains the strict
   windows above and both UV arms. The arc still swaps vertex/color; trace

@@ -2328,6 +2328,33 @@ change comes from whole-owner codegen; the angular update source is
 unchanged. See `resume/anm-child-front-word-live.log` and
 `resume/anm-child-front-ordered-audit.log`.
 
+### Opcode 92 keeps only the layer register difference
+
+A conversion to `const int &layer` **after** the script read makes C2 push
+layer and script before reading the file, as native does. Here the source
+field is unsigned, so the reference binds a converted temporary; a true
+unsigned reference emits different code and can let the position tails
+merge again. Copying X/Y together with an eight-byte `memcpy` and Z as a
+separate word recovers all six position load/store instructions. Opcode 91
+still matches all 96 bytes; opcode 92 has two differences (`+0x11`, `+0x13`)
+after four fields and its cursor edge. Both encode the same choice of ECX
+rather than EDX for the layer load and push. The inline factory and
+lookup wrappers reproduce that choice byte for byte.
+
+The debugger reproduces the full 12,052-byte owner. `RewriteAsGlobregs`
+turns the layer output into a global-register candidate; `ChoosePhysReg`
+sees ECX, EDX and ESI eligible and picks ECX, and `RewriteAsReal` writes
+that descriptor into the operand. The layer is not reassigned by the
+late copy scheduler. See `resume/anm-front-native-{position-followup,compose,local-assign,inline-args}.log`
+and the `ARG_CHOOSE` row in the associated `argwatch` trace.
+
+Keep this as a separate control. The `front-native-xy-memcpy-strip-operands-strip-word-guard-refs`
+probe retains the reviewed integer/random/curve/UV windows and has 30/62
+strip differences, but matches only the 69-byte rewind/pause prefix: the
+scale field in the X angular product moves six bytes later. None of the
+local X multiplication rewrites restore the 139-byte window alongside the
+front copy. See `resume/anm-front-native-{reference-strict-windows,pause-compose,order-regions}.log`.
+
 ### Preserve the random callback and integer-store joins
 
 Opcode 102 evaluates the random offset, adds the first operand to that
