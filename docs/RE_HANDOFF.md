@@ -34,12 +34,15 @@ differences in 279 bytes.
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- `child-publish-front-word-live-ordered` keeps the recovered layout and
-  prevents VC9's late Z-store merge. Opcode 91 matches all 96 bytes and the
-  rewind/pause/X angular update matches all 139 after field and exit replay.
-  Opcode 92 retains 14 differences in 144 bytes. Match-unit status is
-  unchanged; keep the real constructed tween bindings in warm probes.
-  [Evidence](ANIMATION_EXECUTION.md#dispatch-entries-can-move-pause-without-moving-cleanup).
+- Use `integer-publish-literal-join-direct-value` for private whole-owner probes.
+  It retains the 139-byte rewind/pause/X update match and the 91/100/93/94
+  matches, and now matches all of opcodes 6, 40 and 102 after field and exit
+  replay. Opcode 92 retains 14 differences; opcode 17 still lacks its
+  trampoline. Keep the real constructed tween bindings in warm probes.
+- `flip-axis-axis-word-post-integer` reaches 87/104 native selector offsets
+  and matches both scale flips, but changes the post-update region and loses
+  the X angular update match. Keep it as a layout control, not the main seed.
+  [Evidence](ANIMATION_EXECUTION.md#preserve-the-random-callback-and-integer-store-joins).
 
 ## Actor dispatcher (`0x412E30`)
 

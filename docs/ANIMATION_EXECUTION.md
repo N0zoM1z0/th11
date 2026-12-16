@@ -1928,8 +1928,13 @@ native emits 114. Capturing the operand and sharing just the variable lookup
 recovers a 109-byte arm and keeps all 415 decoded fields in the complete
 11,988-byte candidate. Giving the arm its own lookup adds an extra call instead.
 The shared-lookup candidate is private: it still has the wrong register/stack
-homes and does not match the full native extent. See `resume/anm-execution-fmod-`
-logs and `resume/anm-execution-native-float-destinations.txt`.
+homes and does not match the full native extent. Relinking the observed VC9
+`__ftol2_sse`, `__CIfmod`, `__CIacos` and `__CIatan` archive bodies instead
+of the diagnostic anchors leaves the full interpreter and destination
+helper unchanged after field normalization. That rules out those bindings
+as the source of the 109-byte layout in this graph. See
+`resume/anm-real-crt-full-owner-audit.log` and
+`resume/anm-execution-native-float-destinations.txt`.
 
 The current wide C2 trace identifies the VM and cursor by following each
 `ChoosePhysReg` candidate back to its original named symbol. At RVA `0x36C41`,
@@ -2322,6 +2327,33 @@ edges, including the global-before-velocity multiplication. This last
 change comes from whole-owner codegen; the angular update source is
 unchanged. See `resume/anm-child-front-word-live.log` and
 `resume/anm-child-front-ordered-audit.log`.
+
+### Preserve the random callback and integer-store joins
+
+Opcode 102 evaluates the random offset, adds the first operand to that
+same local, and passes it to the transform without a separate callback
+snapshot. The private `random-sprite-accumulate-offset` graph matches all
+220 bytes, nine fields and the cursor exit. No instruction or field role
+outside opcode 102 changes in the composed graph. In the maintained
+primary and wide, however, the same change reshapes outside code and leaves
+five spill-operand differences in the arm. Keep this source private.
+See `resume/anm-random-sprite-{whole,maintained}-audit.log`.
+
+Opcode 6's literal branch goes directly to opcode 40's integer publication,
+while its resolved branch retains its own destination call. Giving the
+shared write a value assigned directly by each RNG branch keeps the native
+per-branch remainder moves and the common zero value. A separate RNG result
+copied into the shared local sinks the moves into the join and shrinks opcode
+40 to 132 bytes. `integer-publish-literal-join-direct-value` matches all 62
+and 134 bytes of 6/40 and retains the 91, 102, rewind/update, curve and UV
+matches. See `resume/anm-integer-{publication-rng-roles,direct-value-audit}.log`.
+
+The TH10 two-bit axis flag word also gives both complete 49-byte scale-flip
+arms in that graph. The composed `flip-axis-axis-word-post-integer` reaches
+87 matching selector offsets and keeps the integer and child-copy matches.
+It does not replace the smaller-diff seed: the post-update region changes
+substantially and the X angular product reverses again. Keep it as a layout
+control. See `resume/anm-integer-flip-composition{,-audit}.log`.
 
 The primary transfer keeps the early cleanup and 20 selectors in 12,008
 bytes. It replays the complete 108-byte mode-quad helper and all eight
