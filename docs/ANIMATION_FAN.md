@@ -147,10 +147,12 @@ bytes and 46 fields** with zero differences. This includes both polar calls,
 five RNG calls, both callback addresses and the exact constant values.
 All six existing exact owners whose primary source is `src/AnimationFan.cpp`
 also pass. Three draw manifests still used the old `__stdcall` decoration of
-`FlushRenderBatch`; the draft binds those six call fields to the current
-symbol at the same `0x44FD10` target. The remaining affected contexts must
-pass before promoting the draft. Evidence: private `resume/anm-fan-final-`
-logs and `resume/anm-fan-local-{stack-tune,x-helpers,final-spelling}.log`.
+`FlushRenderBatch`. The six call fields now bind the current symbol at the
+same `0x44FD10` target; all three owners also passed a separate canonical-path
+cold replay with the unchanged initializer source. The remaining affected
+contexts must pass before promoting the initializer. Evidence: private
+`resume/anm-fan-final-` logs, `resume/anm-fan-draw-flush-canonical-replay.log`,
+and `resume/anm-fan-local-{stack-tune,x-helpers,final-spelling}.log`.
 
 ## Cold proofs, origins and remaining work
 
