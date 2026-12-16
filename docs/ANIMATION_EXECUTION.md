@@ -2034,6 +2034,17 @@ stayed fixed: the register-held colors were removed from two other stack
 colors. Follow this packing interaction rather than introducing a struct that
 pins the three offsets.
 
+Replaying VC9's middle-pivot partition reproduces the complete 25-color sort
+in four saved traces, including the ties. In the `explicit-pair` trace,
+substituting just the wide graph's ratio for color 3 (`1333` → `2000`) changes
+sorted order from `control1, control2, savedScale` to `control2, savedScale,
+control1`; slots are allocated in reverse order. This was a replay of compiler
+records, not a source match. Color 3 holds opcode 78's initial RGB. In the
+wide graph it also holds the strip vertex pointer: the newer color 4 already
+contains a conflicting strip-color spill. In `explicit-pair` that spill is
+absent, so color 4 takes the pointer instead. Trace these two RGB colors when
+changing strip lifetimes. See `resume/anm-clock-sort-{wide,explicit-pair}.log`.
+
 Both explicit-sum variants still have two 450-byte strip bodies. The one with
 mode-specific arithmetic orders reaches 91/113 matching roles in mode 9 and
 94/113 in mode 13, compared with 101/113 and 91/113 for the countdown alone.
