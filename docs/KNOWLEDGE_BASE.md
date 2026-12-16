@@ -692,6 +692,21 @@ This control isolates a callee-clobber effect without changing the incoming
 register, unlike the earlier stack-argument control. See
 `resume/reset-copy-forms.log` and `resume-133-reset-to-end.txt`.
 
+At the current 158-difference dispatcher, `MscRecordInterProcRegInfo`
+(RVA `0xBCC30`) publishes the callee mask after switch lowering and just
+before emission. `LoAddCallScratchRegs` consumes it for the actual reset
+call at RVA `0x1E3DDD`: the 27-byte reset adds ECX and EDX as scratch,
+not EAX. Returning the destination pointer and discarding it gives the
+same scratch set, the same 27-byte body, and the same full dispatcher
+replay. Advancing the destination in the 30-byte loop adds EAX to the
+call's scratch set and recovers the ESI lifetime. Its dispatcher has
+123 strict differences with all 770 fields and 195 selectors, but the
+reset itself no longer matches. The debugger links reproduce both owners.
+See `resume/dispatch-slot-reset-call-scratch.log`,
+`resume/dispatch-slot-reset-discard-call-scratch-verified.log`, and
+`resume/dispatch-slot-reset-scratch-strict.txt`. Keep the exact leaf and
+change the caller's lifetime rather than its return annotation.
+
 A reset that returns the destination record can keep the 27-byte body
 while separating the input and result in the caller. Using the return
 value for one mode clear and the original record for the other restores
