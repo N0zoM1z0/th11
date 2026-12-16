@@ -24,6 +24,9 @@ differences in 279 bytes.
   93/94 in the cold primary and three sampled cold wide links. All 42 affected
   exact units passed; both interpreter frontiers still fail the native extent
   check. See `resume/anm-uv-schedule-{cold,canonical,frontiers,cold-primary-delta,cold-wide-audit}.log`.
+- The VM-first `BuildModeQuad` signature restores native argument preparation
+  in both primary call sites without changing the 108-byte helper. All 42
+  affected exact units passed. See `resume/anm-quad-schedule-{canonical,cold,maintained-owner-delta}.log`.
 - The private 12,004-byte [constructed-return graph](ANIMATION_EXECUTION.md#the-native-frame-and-cursor-spill-can-coexist-in-the-primary-graph)
   combines frame `0xCC`, cursor `[esp+0x18]`, and 20/104 native selector offsets.
   The constructed stage tween now passes all 883 bytes and all nine cold

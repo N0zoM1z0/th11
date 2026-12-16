@@ -264,7 +264,7 @@ parent position and translation. The code remains natural C++; no ASM, padding
 or placeholder bytes were introduced.
 
 The quad-mode helper is expressed as the natural C++ free function
-`void __fastcall BuildModeQuad(CameraVector *quad, AnimationVmView *vm)`.
+`void __fastcall BuildModeQuad(AnimationVmView *vm, CameraVector *quad)`.
 Its current geometry-supported extent and private registers are described
 above; the previous anchor-only 100-byte result is superseded.
 

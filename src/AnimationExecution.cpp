@@ -15,7 +15,7 @@ AnimationVmView *__stdcall ClearMissingAnimationId(unsigned int *id);
 int __stdcall OffsetSecondaryTimer(StageTimerView *self, float amount);
 void __stdcall RewindSecondaryTimer(StageTimerView *self, int frame);
 
-__declspec(noinline) void __fastcall BuildModeQuad(CameraVector *quad, AnimationVmView *vm)
+__declspec(noinline) void __fastcall BuildModeQuad(AnimationVmView *vm, CameraVector *quad)
 {
     switch ((vm->flags.value >> 22) & 15)
     {

@@ -40,7 +40,7 @@
     if (self->flags2 & 4)
     {
         CameraVector quad[4];
-        BuildModeQuad(quad, self);
+        BuildModeQuad(self, quad);
         InlineUv(&self->uv[0], &quad[0]);
         InlineUv(&self->uv[1], &quad[1]);
         InlineUv(&self->uv[2], &quad[2]);

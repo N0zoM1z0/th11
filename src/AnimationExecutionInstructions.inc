@@ -498,7 +498,7 @@
         case 98:
         {
             CameraVector quad[4];
-            BuildModeQuad(quad, self);
+            BuildModeQuad(self, quad);
             SetAnimationUv(&self->uv[0], &quad[0]);
             SetAnimationUv(&self->uv[1], &quad[1]);
             SetAnimationUv(&self->uv[2], &quad[2]);
