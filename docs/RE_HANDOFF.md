@@ -34,14 +34,11 @@ differences in 279 bytes.
   For the frame work, compare actual homes after removing outgoing argument
   space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
   `angle`, reusing the cursor's `+0x18` slot.
-- Use `phase-exit-late-stop-compare-group` for the next private probes. This
-  12,052-byte graph keeps early cleanup and places pause after rewind. The
-  full 69-byte window, opcode 100 and both UV arms match after field/edge
-  replay; opcode 56 retains nine register differences. Keep the real
-  constructed tween bindings during warm relinks.
-- The first selector drift now comes from opcode 91's shared Z store and
-  short jump (87 versus 96 bytes). Restore its integer load/store order
-  without losing the layout. Opcode 17's trampoline is still open.
+- `child-publish-front-word-live-ordered` keeps the recovered layout and
+  prevents VC9's late Z-store merge. Opcode 91 matches all 96 bytes and the
+  rewind/pause/X angular update matches all 139 after field and exit replay.
+  Opcode 92 retains 14 differences in 144 bytes. Match-unit status is
+  unchanged; keep the real constructed tween bindings in warm probes.
   [Evidence](ANIMATION_EXECUTION.md#dispatch-entries-can-move-pause-without-moving-cleanup).
 
 ## Actor dispatcher (`0x412E30`)

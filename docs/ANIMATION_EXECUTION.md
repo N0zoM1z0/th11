@@ -2300,14 +2300,28 @@ in length. Opcode 56 retains nine register differences, and 100/93/94 keep
 their zero-difference windows. The following X angular update still loads
 the velocity before the clock instead of the reverse.
 
-The first offset drift is opcode 91: its body is 87 rather than 96 bytes
-because the Z store is shared with opcode 92 and its exit is a short jump.
-Three explicit float assignments recover the extent and the next group of
-selector offsets, but use x87 rather than the original integer loads and
-stores. Direct bitwise copies merge still more of the arm with opcode 92.
-Resolve that publication before chasing the accumulated offsets.
+In that graph the first offset drift is opcode 91: its body is 87 rather
+than 96 bytes because the Z store is shared with opcode 92 and its exit is
+a short jump. Both integer stores are present at epilogue entry. A C2
+hardware watchpoint catches `FgTryTailMerge` unlinking the opcode 91 store
+at `+0x4A95C` during `dop2_FinalFlowOpts`: both copies had already been
+assigned EDX. The debugger link reproduces the full owner byte for byte.
 See `resume/anm-layout-late-stop-{byte-control,composed-audit,selector-deltas}.log`
-and `resume/anm-layout-late-stop-op91.txt`.
+and `resume/anm-child-z-write.log`.
+
+The private `child-publish-front-word-live-ordered` graph copies the draw
+position as a vector and the front position through three individual word
+snapshots. The front Z store uses EAX, so it no longer absorbs the draw
+store. Opcode 91 strictly matches all 96 bytes after four call fields and
+its translation-copy edge. Opcode 92 retains 14 differences across all
+144 bytes: ten in the front factory argument schedule and four register
+operands in X/Y publication. The graph reaches 51 native selector offsets
+and preserves the curve and UV arm matches. It also matches all 139 bytes
+from rewind through the first angular update after six fields and three
+edges, including the global-before-velocity multiplication. This last
+change comes from whole-owner codegen; the angular update source is
+unchanged. See `resume/anm-child-front-word-live.log` and
+`resume/anm-child-front-ordered-audit.log`.
 
 The primary transfer keeps the early cleanup and 20 selectors in 12,008
 bytes. It replays the complete 108-byte mode-quad helper and all eight
