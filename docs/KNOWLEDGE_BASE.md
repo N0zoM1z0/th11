@@ -626,7 +626,20 @@ likewise preserves all 16,556 bytes after replay. Adding the real global
 reader methods to that family does change codegen: the body grows by
 140 bytes and no selector stays at its native offset, while `133` still
 uses EAX. See `resume/actor-tu-context.log` and
-`resume/tu-and-trace-strict.log`. A fixed-index array view of the four
+`resume/tu-and-trace-strict.log`.
+
+With the maintained 170-masked dispatcher, passing the offset as a separate
+inline merge parameter or passing the zero preset as a second, `const`
+reference argument to the reset leaves the whole dispatcher unchanged. In the
+second control VC9 propagates the preset address out of the private call:
+the reset still takes only EAX and its complete 27 bytes agree after replaying
+the three preset loads. Both dispatcher links replay all 770 fields and have
+the same 196 strict differences and digest as the cold baseline. Splitting
+the merge into position and reset phases instead changes two selector
+positions without recovering the ESI lifetime. See `resume/merge133-ghidra.txt`,
+`resume/case133-split-strict.log` and `resume/case133-caller-split.log`.
+
+A fixed-index array view of the four
 contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
 instead adds 32 bytes and moves every selector entry. Out-of-line position
