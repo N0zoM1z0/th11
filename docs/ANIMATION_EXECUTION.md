@@ -3169,6 +3169,30 @@ other owner change. See `resume/anm-strip-u-receiver-audit.log`,
 `resume/anm-strip-shared-uv-owner-delta.log` and
 `c2-anm-strip-u-watch-strip-u-receiver-shared-uv.trace`.
 
+### Four arm sizes account for all selector drift in the shared-UV graph
+
+In `strip-u-receiver-shared-uv`, 61 and 62 are one byte long each;
+17 is five bytes short and 46 is three bytes long. These are the only
+extent differences between adjacent selector entries. The cumulative
+`+2` displaces 52 entries and `−3` displaces seven, even though the
+owner and table end are both at native offsets. The existing axis
+bitfield view reproduces both 49-byte arms and raises the native
+selector count from 44 to 89. It also lengthens the render seam and
+arc entry, to 12,068 bytes overall. Separate one-bit flip fields give
+58-byte arms and do not resolve this trade. See
+`resume/anm-selector-drift-interval-audit.log` and
+`resume/anm-axis-render-composition-audit.log`.
+
+In the axis-corrected graph, the separated modulo and atan outputs
+still let C2 merge 46 into 41, losing one call field. Giving 41 a local
+encoded receiver restores the third field and the 93-byte 46 with six
+remaining differences. It leaves 17 at 112 bytes and grows 41 to 142
+bytes. All 124 bytes and 14 fields of the real float-destination helper
+replay in the unmodified caller controls, with its native ESI/EDI ABI and
+15 actual VM call sites. The argument order in 46 is a caller schedule
+problem. See `resume/anm-axis-math-compose-audit.log` and
+`resume/anm-float-destination-caller-binding.log`.
+
 ### The sprite-binding calls reach the native body through a thunk
 
 Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`
