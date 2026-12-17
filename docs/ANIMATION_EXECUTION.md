@@ -3183,6 +3183,26 @@ arc entry, to 12,068 bytes overall. Separate one-bit flip fields give
 `resume/anm-selector-drift-interval-audit.log` and
 `resume/anm-axis-render-composition-audit.log`.
 
+A local copy of `AnimationVmFlags` with a named reference to its word
+reproduces the same two arms without the bitfield version's extra render
+code. `axis-independent-aggregate-masked-reference` is 12,056 bytes
+with 89 native selector entries. The full ring setup, seam, arc setup
+and timer tail replay two bytes early, and two table-alignment bytes
+make up the extent. Its loops have 53/43 operand-byte differences;
+keep the 34/32 control for strip work. The same source reproduces both
+49-byte flips in the maintained primary and wide warm links while
+retaining their exact fan/reset and X-scale windows.
+
+The byte-reproduced register trace explains the one-byte difference:
+C2 writes ECX/EDX through `RegAssignDsts` in the original word expression;
+the axis bitfield form passes through `SubsumePseudos` and
+`RewriteAsReal` and ends with EAX in both arms. Its V-offset hash local
+is `0x17FE`, compared with `0x17F8` before the change. The referenced
+word form allocates `0x17FC`: the low two ordinal bits again contribute
+zero to the based sort key, unlike the `0x8000` contribution of `0x17FE`.
+See `resume/anm-axis-aggregate-bits-audit.log`, the `c2-anm-axis-flip-watch-*`
+traces, and the `c2-anm-seam-origin-*-axis-delta.trace` hash tables.
+
 In the axis-corrected graph, the separated modulo and atan outputs
 still let C2 merge 46 into 41, losing one call field. Giving 41 a local
 encoded receiver restores the third field and the 93-byte 46 with six

@@ -71,6 +71,16 @@ differences in 279 bytes.
   reload in 67. All 42 affected exact units passed. Both cold VM owners
   reproduce their warm controls, including all 415 field roles and 104
   selectors. See `resume/anm-fan-reset-{cold,canonical,cold-owner-audit,cold-windows}.log`.
+- The pending 61/62 edit copies the flags aggregate and changes its named
+  word. Both 49-byte arms replay in maintained warm primary and wide.
+  The 42 affected units are in cold replay in
+  `$HOME/th11-animation-axis-aggregate-cold` and the canonical checkout.
+  Check `resume/anm-axis-aggregate-{cold,canonical,worker}.exit` and the
+  complete owner comparison before committing the source. The private
+  `axis-independent-aggregate-masked-reference` graph is 12,056 bytes
+  with 89 native selectors; its otherwise matching render setup/tail
+  spans are two bytes early. The math exit pair is the remaining
+  source of extent drift before update in that graph.
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
   extent of opcode 46 (93 bytes, six differences). In the quad graph C2
