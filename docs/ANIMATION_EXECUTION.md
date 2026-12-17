@@ -3091,6 +3091,32 @@ for that earlier update. The hide-bit change does not fix the maintained
 primary or wide event arms. See `resume/anm-event-{flags-published-audit,hide-bit-composition,hide-bit-owner-delta,hide-update-readers}.log`
 and the byte-reproduced `c2-anm-seam-origin-*-hash-table.trace` runs.
 
+### A named render-mode receiver fixes the fan reload
+
+Binding the opcode 67 write and test to the same `AnimationExecutionFlagBits`
+reference keeps ECX for the script word but moves the flags reload from local
+scratch assignment to `Globregs`/`Color`, which chooses EAX. That saves two
+bytes in the mask and compare. A byte-reproduced C2 trace sees the reload
+become a global candidate at `RewriteAsGlobregs` and receive EAX at
+`RewriteAsReal`; the unnamed control receives EDX in `RegAssignDsts`.
+
+The private fan-receiver graph matches all 248 bytes of 67/84/101 in the
+same link and retains 63/81. The same windows replay with the real pinned
+`malloc.obj` in place of its diagnostic anchor, and the actual linked
+fan initializer replays all 805 bytes and 46 fields in both links. The
+receiver moves the V-offset hash local from `0x17F8` to `0x17F9`, so this
+control no longer has native seam alignment. Keep the stop-hide graph
+for that comparison. See `resume/anm-hide-fan-{composed-audit,real-crt-audit,support-owner}.log`
+and `c2-anm-fan-check-*-watch.trace`.
+
+The maintained warm primary also matches 67/84/101. In the wide context
+67 has the native mask and compare but reloads its cursor from `[ebp-0x10]`
+instead of `[esp+0x18]`, making the arm one byte shorter. Clearing opcode
+83's three translation components in X/Y/Z order then matches all 73
+bytes in both contexts. The primary UV and rotation-tween residuals and
+both X-scale matches are unchanged. See `resume/anm-fan-reset-maintained-audit.log`
+and `resume/anm-fan-reset-wide-short-arm.log`.
+
 ### A common strip input fixes the arc's registers, at an entry cost
 
 Loading the vertex buffer once before either strip setup gives both loops
