@@ -3213,6 +3213,17 @@ replay in the unmodified caller controls, with its native ESI/EDI ABI and
 problem. See `resume/anm-axis-math-compose-audit.log` and
 `resume/anm-float-destination-caller-binding.log`.
 
+The atan output block has three native incoming jumps. Opcodes 27 and
+45 enter at `46+0x29`, before the destination test; 17 enters at `46+0x38`,
+after loading its encoded operand into EDI. Both 27 and 45 replay in full
+in the aggregate-axis graph and the local-RNG-receiver math control. The
+folded result moves both entries into 41 and makes the 45 jump three bytes
+longer. Moving the atan operand earlier likewise fails to retain the
+native shared entries. None of 1,403 readable cached dispatch graphs has
+a 114-byte 17. Compare 27 and 45 together with 17/41/46 in codegen probes,
+not just whether 46 has three calls. See
+`resume/anm-axis-math-shared-entries.log` and `resume/anm-op17-native-size-cache.log`.
+
 ### The sprite-binding calls reach the native body through a thunk
 
 Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`
