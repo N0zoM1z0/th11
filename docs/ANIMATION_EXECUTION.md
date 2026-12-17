@@ -3256,6 +3256,13 @@ home. That makes the two inlining sites a useful test for vector expression
 lowering, rather than a reason to add different arithmetic to the two modes.
 See `resume/anm-strip-add-orders.log` and `resume/anm-event-render-strip-remaining.log`.
 
+Of 37 readable cached variants in this strip family, only
+`strip-operands-uv-reference` matches three of the four U adds, including
+both arc adds. Naming the UV array changes more than U in that older graph:
+full loop comparison leaves 49/67 bytes and the loops are not at native
+offsets. Try the named array in the stop-hide graph before drawing an
+owner-wide conclusion. See `resume/anm-strip-u-cache-audit.log`.
+
 A real saved-timer snapshot in opcode 81 makes the whole owner 12,056
 bytes again. In `event-restore-restore-by-value-1333`, ring setup, seam,
 arc setup and callback/timer all match at native offsets, with the two

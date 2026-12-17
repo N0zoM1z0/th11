@@ -16,7 +16,7 @@ version. Private probe scripts and logs cited as `resume/...` below are under
 
 The cold primary is **11,976 bytes vs. 12,056 native**. The X scale update
 matches all 32 bytes after field replay. Each UV tween arm (93/94) now has just
-two operands left: the target spill is at `+0x14` instead of `+0x10`. Opcode 56
+two operands left: the candidate spills at `+0x14`, native at `+0x10`. Opcode 56
 still has 37 differences in 315 bytes; opcode 59 has ten stack-operand
 differences in 279 bytes.
 
@@ -58,6 +58,10 @@ differences in 279 bytes.
   Its earlier update still has 41 differences. Compare these two controls
   when changing global expression order; see the
   [stop-hide bitfield](ANIMATION_EXECUTION.md#the-stop-hide-bitfield-joins-both-event-arms-with-the-native-render-layout).
+  The 57/47 remaining strip bytes are entirely reversed x87 add operands.
+  An older UV-array view restores three of the four U adds; try it on the
+  stop-hide graph and check both complete loops and the surrounding update.
+  See `resume/anm-strip-add-orders.log` and `resume/anm-strip-u-cache-audit.log`.
 - The current `src/AnimationExecutionInstructions.inc` edit binds the mode
   bitfield once in 67 and clears translation X/Y/Z in order in 83. In the
   warm primary, 67/83/84/101 all replay; the wide frame's one-byte-short
