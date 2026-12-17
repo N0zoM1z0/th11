@@ -3119,6 +3119,23 @@ bytes in both contexts. The primary UV and rotation-tween residuals and
 both X-scale matches are unchanged. See `resume/anm-fan-reset-maintained-audit.log`
 and `resume/anm-fan-reset-wide-short-arm.log`.
 
+### The sprite-binding calls reach the native body through a thunk
+
+Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`
+wrapper, which tail-jumps to the 389-byte `SpriteBindingFileView` owner. The
+support owner matches all 389 bytes after replaying its one constant field.
+Both VM call sites already put the VM in EAX, the sprite in ECX and the file
+in EDX, as in the target. The original calls the body directly; the wrapper
+is the only extra hop. `anm-vm-direct-sprite-binder.py` tests using the actual
+file view at those two source call sites without changing the callee.
+
+The same two controls also retain the constructed stage tween's 883-byte
+body with all four fields and three real VM call sites. The complete argument
+readers account for 167 of the 185 name-only call leads in the first survey;
+those 167 differ only by the anonymous namespace's source-path salt. See
+`resume/anm-vm-binder-tail-binding.log`, `resume/anm-render-support-callee-replay.log`,
+and `resume/anm-render-owner-callee-verification.log`.
+
 ### A common strip input fixes the arc's registers, at an entry cost
 
 Loading the vertex buffer once before either strip setup gives both loops
