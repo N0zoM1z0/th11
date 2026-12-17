@@ -3119,6 +3119,25 @@ bytes in both contexts. The primary UV and rotation-tween residuals and
 both X-scale matches are unchanged. See `resume/anm-fan-reset-maintained-audit.log`
 and `resume/anm-fan-reset-wide-short-arm.log`.
 
+### The fan check can use its flag receiver without shifting the seam
+
+Keep the named receiver in 67, but test the masked flags word rather than
+extracting `bits22`. A word view of the receiver, a four-byte copy, and
+binding `self->flags` before writing the bitfield all reproduce 67/84/101
+without the 12-byte render growth. Each 12,056-byte graph retains both
+63/81 arms, the ring setup, seam, arc setup and callback/timer tail at
+native offsets, and all 415 field roles. A mask followed by a shift still
+produces the long layout. See `resume/anm-fan-word-layout-audit.log`.
+
+The separate X/Y/Z clears in 83 compose with the word test, as do the
+native 93/94 arms. In `fan-render-copy-reset-uv`, an explicit UV array
+view leaves 59/40 strip differences, all accounted for by eight/six
+reversed additions. The native-sized graph still has 49 differences in
+the 1,212-byte update. The complementary `fan-render-word-reset-stop-mask`
+matches the 139-byte pause/X window, the same event/fan/reset/UV arms,
+and all but the eight bytes of the reversed U-wrap multiply in the update;
+it is 12,068 bytes. Keep both controls. See `resume/anm-fan-render-compose-audit.log`.
+
 ### The sprite-binding calls reach the native body through a thunk
 
 Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`
@@ -3126,8 +3145,12 @@ wrapper, which tail-jumps to the 389-byte `SpriteBindingFileView` owner. The
 support owner matches all 389 bytes after replaying its one constant field.
 Both VM call sites already put the VM in EAX, the sprite in ECX and the file
 in EDX, as in the target. The original calls the body directly; the wrapper
-is the only extra hop. `anm-vm-direct-sprite-binder.py` tests using the actual
-file view at those two source call sites without changing the callee.
+is the only extra hop. Calling the actual file view in both source call
+sites now produces direct edges to that complete 389-byte body in both
+controls. The two complete VM comparisons differ only in those bindings:
+all non-address bytes, 104 table entries and 413 other field roles are
+unchanged. Opcodes 3 and 102 still replay all 325 bytes and 12 fields.
+See `resume/anm-direct-binder-full-owner-delta.log`.
 
 The same two controls also retain the constructed stage tween's 883-byte
 body with all four fields and three real VM call sites. The complete argument
