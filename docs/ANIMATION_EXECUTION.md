@@ -2356,6 +2356,15 @@ exact, and does not restore the other three schedules in the combined
 probe. A named file value makes no further improvement. See
 `resume/anm-fan-render-child-windows.log` and `resume/anm-child-layer-compose-audit.log`.
 
+Both aggregate-axis math links retain the four complete 112-byte factory
+bodies and the 23-byte node insertion body, with all 44 declared fields
+and ten direct VM calls. The remaining binding difference is the ID
+lookup chain: the same links contain the specialized 15-byte clear and
+86-byte lookup instead of 21 and 79 bytes. Retain the actual dynamic
+renderer caller when testing that chain; changing the VM's layer
+argument cannot restore its receiver. See
+`resume/anm-axis-child-callee-replay.log`.
+
 Keep this as a separate control. The `front-native-xy-memcpy-strip-operands-strip-word-guard-refs`
 probe retains the reviewed integer/random/curve/UV windows and has 30/62
 strip differences, but matches only the 69-byte rewind/pause prefix: the
