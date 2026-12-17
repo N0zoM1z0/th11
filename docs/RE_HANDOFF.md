@@ -52,9 +52,12 @@ differences in 279 bytes.
 - `event-restore-publish-th10-order-phase-once-render` combines exact
   63/81 arms, the 139-byte rewind/pause/X window and the 1,333-byte
   joined update through ring setup. The 12,068-byte owner still exceeds
-  native by 12 bytes at the seam, arc entry and table alignment. The
-  matching-size render control remains useful for those spans. See
-  [scratch-register evidence](ANIMATION_EXECUTION.md#the-timer-restore-inherits-c2s-rotating-scratch-register-order).
+  native by 12 bytes at the seam, arc entry and table alignment.
+  `event-restore-event-flags-hide-bit-event-published` preserves exact
+  63/81 and matches those render spans at native offsets in 12,056 bytes.
+  Its earlier update still has 41 differences. Compare these two controls
+  when changing global expression order; see the
+  [stop-hide bitfield](ANIMATION_EXECUTION.md#the-stop-hide-bitfield-joins-both-event-arms-with-the-native-render-layout).
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
   extent of opcode 46 (93 bytes, six differences). In the quad graph C2

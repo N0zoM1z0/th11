@@ -3073,6 +3073,24 @@ update and uses `+0x14` for both countdowns instead of native `+0x10`.
 Fix the seam's factor order before treating loop alignment as an independent
 source problem. See `resume/anm-seam-{global-audit,upstream-audit,align-offsets}.log`.
 
+### The stop-hide bitfield joins both event arms with the native render layout
+
+Writing opcode 69's visibility bit as `FlagBits(self).bit00 = 0` keeps
+its seven native bytes, but moves the hash local for VM `+0x58` from
+`0x17F5` to `0x17F8`. This restores the seam's native factor order without
+reverting the single-read event scanner or TH10-style cursor publication.
+Changing the pause or resume bit alone does not do this.
+
+`event-restore-event-flags-hide-bit-event-published` is 12,056 bytes. It
+matches 63/81 and the complete ring setup, seam, arc setup and callback/timer
+spans at native offsets. It also matches 48/59 and all 313 bytes of the
+49/53/54 rotation and scale readers. The strip loops retain 57/47 differing
+bytes. The earlier joined update now has 41 differences, and rewind/pause/X
+replays only its first 69 bytes. Keep the 12,068-byte graph as the comparison
+for that earlier update. The hide-bit change does not fix the maintained
+primary or wide event arms. See `resume/anm-event-{flags-published-audit,hide-bit-composition,hide-bit-owner-delta,hide-update-readers}.log`
+and the byte-reproduced `c2-anm-seam-origin-*-hash-table.trace` runs.
+
 ### A common strip input fixes the arc's registers, at an entry cost
 
 Loading the vertex buffer once before either strip setup gives both loops
