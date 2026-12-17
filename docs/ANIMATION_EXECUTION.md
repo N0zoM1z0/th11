@@ -3045,10 +3045,23 @@ first vertex copy and use the field as an `fadd` memory operand. This is
 where the 66-byte seam becomes the native 62-byte seam. The field's
 `OPBASED` carries the same member offset in both graphs, but its VM base
 local has ID `0x17F5` in the larger graph and `0x17F4` in the render control.
-`OptNodeComplexity` includes the base in the field key. Local UV spelling,
-scoped V counters and a typed UV pair did not change the seam extent;
-trace the creation of the VM base local. See the
-`c2-anm-dst-global-keys-*.trace` and `c2-anm-op59-x87-*.trace` reproductions.
+`OptNodeComplexity` includes the base in the field key. For this symbol
+kind, its ordinal contributes the low byte of `id << 6`, shifted left
+another eight bits by the based operand. That accounts for `0x4000`.
+
+`HshBuildTable` creates both locals through `SymMakeHashVar` for the
+same address expression, VM parameter plus `0x58`. In the larger graph
+an earlier 16-bit equality-to-zero assertion on the event local appears
+as an extra entry at `0x15B8`. The hash-entry lists differ elsewhere too,
+but the three entries immediately before the V-offset address match in
+order and are still shifted by one. This explains why spelling changes
+at the seam need not change its sort key. Restoring the entry's field test
+and using the field predicate at opcode 63 recovers the 62-byte seam in one
+12,052-byte graph, but the event arms shrink to 195/56 bytes and the joined
+update no longer follows the same exits. Keep it as a control. See
+`resume/anm-seam-{hash-table-delta,entry-owner-audit}.log` and the
+byte-reproduced `c2-anm-seam-origin-*-hash-neighbors.trace` and
+`c2-anm-seam-origin-*-event-assertion-fixed.trace`.
 
 The arc's extra jump and three-byte fill align its loop to owner offset
 `+0x2B30`. Binding the two seam sources by reference grows the seam by
