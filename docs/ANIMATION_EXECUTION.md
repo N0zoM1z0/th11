@@ -2348,6 +2348,14 @@ that descriptor into the operand. The layer is not reassigned by the
 late copy scheduler. See `resume/anm-front-native-{position-followup,compose,local-assign,inline-args}.log`
 and the `ARG_CHOOSE` row in the associated `argwatch` trace.
 
+The later `fan-render-copy-reset-uv` graph has the same ten outgoing
+argument differences in 90/92/95/96/97. All seven child arms retain their
+full extents and 26 real call fields. The signed layer reference after
+the script read cuts 90 and 96 to the same two ECX/EDX bytes, keeps 88/91
+exact, and does not restore the other three schedules in the combined
+probe. A named file value makes no further improvement. See
+`resume/anm-fan-render-child-windows.log` and `resume/anm-child-layer-compose-audit.log`.
+
 Keep this as a separate control. The `front-native-xy-memcpy-strip-operands-strip-word-guard-refs`
 probe retains the reviewed integer/random/curve/UV windows and has 30/62
 strip differences, but matches only the 69-byte rewind/pause prefix: the
@@ -3137,6 +3145,15 @@ the 1,212-byte update. The complementary `fan-render-word-reset-stop-mask`
 matches the 139-byte pause/X window, the same event/fan/reset/UV arms,
 and all but the eight bytes of the reversed U-wrap multiply in the update;
 it is 12,068 bytes. Keep both controls. See `resume/anm-fan-render-compose-audit.log`.
+
+In a byte-identical C2 replay of `fan-render-copy-reset-uv`, the four
+vertex U adds already reach `Lower` in the emitted order: `uOffset` first
+in the ring, UV first in the arc. `FactCanonSort` moves the second ring
+add toward native (`uOffset` key `0x28025` over UV `0x20025`) and the
+first arc add away from native (UV `0x2A225` over `uOffset` `0x28025`).
+The other two preserve their input order. Compare how the shared UV
+receiver is represented at the two inlining sites before tuning x87
+mapping. See `c2-anm-strip-u-watch-fan-render-copy-reset-uv.trace`.
 
 ### The sprite-binding calls reach the native body through a thunk
 
