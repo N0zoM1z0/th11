@@ -3245,6 +3245,17 @@ the earlier vertex read: its strips go from 51/103 to 61/103. See
 `resume/anm-render-finish-1212-audit.log` and
 `resume/anm-1212-ring-preheader-audit.log`.
 
+In the later stop-hide control, the two native-sized loops have no
+remaining register, stack-home or instruction-order differences other than
+reversed `fld`/`fadd` operand pairs: nine per loop account for all 57/47
+bytes. The exact 1,333-byte update control has ten and eleven such pairs
+(67/63 bytes). Both agree on the instruction count, all seven fields per
+loop, and the backedges. The target orders the first translated X differently
+in modes 9 and 13, even though both copies use the same member and stack
+home. That makes the two inlining sites a useful test for vector expression
+lowering, rather than a reason to add different arithmetic to the two modes.
+See `resume/anm-strip-add-orders.log` and `resume/anm-event-render-strip-remaining.log`.
+
 A real saved-timer snapshot in opcode 81 makes the whole owner 12,056
 bytes again. In `event-restore-restore-by-value-1333`, ring setup, seam,
 arc setup and callback/timer all match at native offsets, with the two
