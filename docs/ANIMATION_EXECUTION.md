@@ -3103,11 +3103,13 @@ become a global candidate at `RewriteAsGlobregs` and receive EAX at
 The private fan-receiver graph matches all 248 bytes of 67/84/101 in the
 same link and retains 63/81. The same windows replay with the real pinned
 `malloc.obj` in place of its diagnostic anchor, and the actual linked
-fan initializer replays all 805 bytes and 46 fields in both links. The
-receiver moves the V-offset hash local from `0x17F8` to `0x17F9`, so this
-control no longer has native seam alignment. Keep the stop-hide graph
-for that comparison. See `resume/anm-hide-fan-{composed-audit,real-crt-audit,support-owner}.log`
-and `c2-anm-fan-check-*-watch.trace`.
+fan initializer replays all 805 bytes and 46 fields in both links. At
+`HshBuildTable` the bitfield test adds a right shift by 22 before masking
+with 15; the word test only masks with `0x3C00000`. Both eventually emit
+mask-and-compare, but the extra hash entry moves the V-offset local from
+`0x17F8` to `0x17F9` and loses native seam alignment. Keep the stop-hide
+graph for that comparison. See `resume/anm-hide-fan-{composed-audit,real-crt-audit,support-owner}.log`,
+`resume/anm-fan-receiver-hash-delta.log`, and `c2-anm-fan-check-*-watch.trace`.
 
 The maintained warm primary also matches 67/84/101. In the wide context
 67 has the native mask and compare but reloads its cursor from `[ebp-0x10]`

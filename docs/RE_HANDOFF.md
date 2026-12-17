@@ -58,6 +58,13 @@ differences in 279 bytes.
   Its earlier update still has 41 differences. Compare these two controls
   when changing global expression order; see the
   [stop-hide bitfield](ANIMATION_EXECUTION.md#the-stop-hide-bitfield-joins-both-event-arms-with-the-native-render-layout).
+- The current `src/AnimationExecutionInstructions.inc` edit binds the mode
+  bitfield once in 67 and clears translation X/Y/Z in order in 83. In the
+  warm primary, 67/83/84/101 all replay; the wide frame's one-byte-short
+  cursor reload is the remaining gap in 67 there. The 42 affected cold
+  units are replaying in `$HOME/th11-animation-fan-reset-cold` and the
+  canonical checkout. Check `resume/anm-fan-reset-{canonical,cold,worker}.exit`
+  and the cold/warm owner audit before committing the source.
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
   extent of opcode 46 (93 bytes, six differences). In the quad graph C2
