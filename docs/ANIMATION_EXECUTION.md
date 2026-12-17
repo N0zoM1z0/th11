@@ -3249,6 +3249,15 @@ variable path. That path jumps into 41. Combine the distinction between
 encoded and selected output pointers with a dedicated literal store;
 aim to keep the variable call in 46. See `resume/anm-op17-near-length-classes.log`.
 
+Use opcode 29 as a frame-allocation check when changing the math tail.
+It retains its 68-byte extent, both float-reader calls and the jump to
+shared condition handling in the aggregate-axis graph, but stores the
+left/right operands at `+0x14/+0x18` rather than native `+0x18/+0x14`.
+The best cached two-byte lead puts the left operand at `+0x0C`, not
+`+0x18`. Among 947 cached links with a 68-byte 29 and near-native 17/46
+extents, none has the native pair of homes in 29. See
+`resume/anm-case29-role-audit.log` and `resume/anm-math-stack-home-coupling.log`.
+
 ### The sprite-binding calls reach the native body through a thunk
 
 Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`

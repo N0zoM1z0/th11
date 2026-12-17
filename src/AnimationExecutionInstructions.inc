@@ -269,13 +269,25 @@
             Byte(self, 0x378) = static_cast<unsigned char>(ReadI(self, instruction, 2));
             break;
         case 61:
-            self->flags.value = (self->flags.value ^ 0x200) | 8;
+        {
+            AnimationVmFlags flags = self->flags;
+            unsigned int &word = flags.value;
+            word ^= 0x200u;
+            word |= 8u;
+            self->flags = flags;
             self->scale.x = static_cast<float>(self->scale.x * -1.0);
             break;
+        }
         case 62:
-            self->flags.value = (self->flags.value ^ 0x400) | 8;
+        {
+            AnimationVmFlags flags = self->flags;
+            unsigned int &word = flags.value;
+            word ^= 0x400u;
+            word |= 8u;
+            self->flags = flags;
             self->scale.y = static_cast<float>(self->scale.y * -1.0);
             break;
+        }
         case 49:
             self->rotation.x = ReadF(self, instruction, 0);
             self->rotation.y = ReadF(self, instruction, 1);
