@@ -9,9 +9,11 @@ source change. For exact status, use [generated progress](PROGRESS.md) and
 
 `src/SecondaryScript.cpp` contains a separate uncommitted reader experiment.
 Preserve it; use the committed reader in exact comparisons. Private logs
-cited as `resume/...` are under `.analysis/gpt-6.2-sol-boss190/`. Git does not
-transfer these logs, cold snapshots, or warm binaries. See [ARTIFACTS](ARTIFACTS.md)
-for selective restoration.
+cited as `resume/...` are under `.analysis/gpt-6.2-sol-boss190/`. During the
+pause, generated binaries were removed from both this checkout and the cold
+snapshots named below. Those paths identify the historical contexts; rebuild
+only the family you need. See [ARTIFACTS](ARTIFACTS.md) for the retained private
+inputs and how to restore them.
 
 ## Continue with `ExecuteAnimationVm` (`0x44B4B0`)
 
@@ -21,8 +23,9 @@ At `554ec0a5`, both 49-byte axis flips (61/62) match in both links. The primary
 also preserves 67/83/84/101 and the 32-byte X scale update; the wide 67 cursor
 reload remains one byte short. All **42 affected exact units** passed. Both
 complete cold owners reproduce their warm controls, including all 415 field
-roles and all 104 selectors. Resume from `$HOME/th11-animation-axis-aggregate-cold`.
-See `resume/anm-axis-aggregate-{canonical,cold,cold-owner-audit,cold-windows}.log`.
+roles and all 104 selectors. The cold context was
+`$HOME/th11-animation-axis-aggregate-cold`. See
+`resume/anm-axis-aggregate-{canonical,cold,cold-owner-audit,cold-windows}.log`.
 
 ### Next: close the shared math exits before composing render fixes
 
@@ -65,7 +68,7 @@ constructed-return graph is not the maintained ABI.
 
 | Owner | Next useful work |
 | --- | --- |
-| `ExecuteSecondaryActorInstruction` (`0x412E30`) | 16,556 bytes, 156 strict differences. Use `DISPATCH_SUPPORT_BASE=$HOME/th11-dispatch-beam-y-cold/build/match-linked/ExecuteSecondaryActorInstructionFrontier`. In `0x133`, keep the exact vector reset and recover the caller's ESI lifetime. [Compiler trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi). |
+| `ExecuteSecondaryActorInstruction` (`0x412E30`) | 16,556 bytes, 156 strict differences. Rebuild the dispatcher family from `$HOME/th11-dispatch-beam-y-cold` before using it as `DISPATCH_SUPPORT_BASE`. In `0x133`, keep the exact vector reset and recover the caller's ESI lifetime. [Compiler trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi). |
 | `UpdateSecondaryActorState` (`0x411750`) | 4,151/4,230 bytes. The 4,208-byte mesh probe recovers falloff homes and guarded radius square. Resolve damage reloads and mesh scheduling next. [Notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
 | `InitializeSecondarySpellStage` (`0x40C650`) | 1,808 bytes, 308 strict differences after 101 fields. Keep the free binder and recover the early publication schedule. [Notes](SECONDARY_SPELL_STAGE.md#discard-the-late-animation-result); cold base `$HOME/th11-spell-scalar-cold`. |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate, 135 paired field roles. The first remote-X master load still uses EAX instead of EDX. [Notes](SECONDARY_GLOBALS.md). |

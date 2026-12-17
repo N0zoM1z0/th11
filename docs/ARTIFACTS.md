@@ -7,7 +7,24 @@ compiler, the game-specific Wine prefix, the Ghidra project and
 proof needed for current work; unsuccessful runs do not need a complete
 binary cache or another copy of every header.
 
-## Handoff cleanup (2026-12-17)
+## Paused workspace (2026-12-17)
+
+The build caches in this checkout and the `$HOME/th11-*` snapshots were
+pruned, including the most recent cold outputs. Keep the private target,
+compiler, Wine prefix, Ghidra project, trial sources and proof summaries.
+The three binary-only archives listed in the next two sections were deleted;
+the two mixed archives with private trial source were kept.
+
+Local trial inputs formerly under `build/` are in
+`.analysis/paused-20261217/trial-inputs/`, with their former paths preserved
+below that directory. The private index
+`.analysis/storage/th11-paused-git-copies-20261217.tsv` records the original
+path, reachable Git blob ID and file mode of each removed Git copy. Restore
+only what you need: copy the relocated trial input back, or write the recorded
+`git cat-file blob <id>` to its old path and restore its mode. Old receipts
+and logs are unchanged; cold-build only the named family before comparing it.
+
+## Handoff cleanup (2026-12-17; historical)
 
 Archived **18,763** retired compiler/linker files and reclaimed **2.36 GiB**
 net. Both archives passed decompression, member-list and byte comparisons
@@ -20,15 +37,12 @@ active warm controls, shared object inputs and the current
 | `th11-warm-retired-20261217.tar.zst` | Repository root | `d762c1ae9afbd52d8dca3109253ffdbe377b574e064b220cecb749a415b721c2` |
 | `th11-cold-retired-20261217.tar.zst` | `$HOME` | `44b690bbb7a14810143c568974b5b599227fa5bed5649e54f7a476238c14184b` |
 
-The file lists are `.analysis/storage/th11-{warm,cold}-retired-20261217.files`.
-The cold archive contains outputs from the older `th11-animation-*-cold`
-snapshots for scale, quad scheduling, ring guard, UV scheduling and fan reset.
-Select a family using its path prefix in the corresponding inventory and
-extract with `tar --zstd --keep-old-files -xf ARCHIVE -C ROOT --wildcards 'PREFIX/*'`.
-Restore a mixed or rebuilt family to a scratch directory instead of combining
-its old and new outputs.
+The retained file lists are
+`.analysis/storage/th11-{warm,cold}-retired-20261217.files`. The cold archive
+covered the older scale, quad scheduling, ring guard, UV scheduling and fan
+reset snapshots.
 
-## Handoff cleanup (2026-12-16)
+## Handoff cleanup (2026-12-16; historical)
 
 Compressed 11,216 retired compiler and linker outputs from five historical
 `$HOME/th11-*` snapshots. All members were compared byte-for-byte with the
@@ -43,17 +57,8 @@ roots in the handoff remain unpacked.
 - Roots: `th11-scheduler142`, `th11-flash425`, `th11-d174`,
   `th11-actor-phase-y`, `th11-animation-fan-cold`, all relative to `$HOME`.
 
-Restore a needed family using its prefix from the file list, for example:
-
-```bash
-archive=.analysis/archives/th11-handoff-retired-cold-cache-20261216.tar.zst
-tar --zstd --keep-old-files -xf "$archive" -C "$HOME" --wildcards \
-  'th11-scheduler142/build/match-linked/RunSecondaryScriptFrontier/*'
-```
-
-Check the prefix against the inventory before extracting. Use a scratch root
-instead if the family already has new outputs. Historical receipts were not
-changed.
+The inventory still identifies the families that were removed. Historical
+receipts were not changed.
 
 ## Focus cleanup (2026-12-16)
 
@@ -109,13 +114,12 @@ expiring reflogs or pruning objects.
 - Inventory: `.analysis/storage-handoff-verified-files-20261213.tsv`
 - Summary: `.analysis/storage-handoff-summary-20261213.json`
 
-## Keep unpacked
+## When work resumes
 
-Keep the active verified exact and frontier outputs, trial inputs, and all
-objects reused by active warm links. Before pruning, check running jobs,
-`config/match-units.toml`, and the active links' `objects.txt` inventories.
-Keep the original receipts intact rather than editing them to mark a restored
-build current.
+Keep the trial inputs and objects reused by active warm links. Before pruning
+outputs from a working tree, check running jobs, `config/match-units.toml`,
+and the active links' `objects.txt` inventories. Keep the original receipts
+intact rather than editing them to mark a restored build current.
 
 ## Restore only the needed family
 
