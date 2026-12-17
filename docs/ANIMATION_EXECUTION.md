@@ -3152,8 +3152,14 @@ view leaves 59/40 strip differences, all accounted for by eight/six
 reversed additions. The native-sized graph still has 49 differences in
 the 1,212-byte update. The complementary `fan-render-word-reset-stop-mask`
 matches the 139-byte pause/X window, the same event/fan/reset/UV arms,
-and all but the eight bytes of the reversed U-wrap multiply in the update;
-it is 12,068 bytes. Keep both controls. See `resume/anm-fan-render-compose-audit.log`.
+and all but the eight bytes of the reversed Y-translation add in the
+update. Both UV-wrap products already match. The owner is still 12,068
+bytes. The residual starts at owner `+0x24D2`: native loads the
+runtime delta before adding `vm+0x3EC`; this link does the reverse. The
+source differs from the fully matching update control only in opcodes
+67 and 83, so test those changes separately before rewriting the update.
+See `resume/anm-fan-render-compose-audit.log` and
+`resume/anm-stop-mask-update-eight-bytes.log`.
 
 In a byte-identical C2 replay of `fan-render-copy-reset-uv`, the four
 vertex U adds already reach `Lower` in the emitted order: `uOffset` first
@@ -3232,6 +3238,16 @@ native shared entries. None of 1,403 readable cached dispatch graphs has
 a 114-byte 17. Compare 27 and 45 together with 17/41/46 in codegen probes,
 not just whether 46 has three calls. See
 `resume/anm-axis-math-shared-entries.log` and `resume/anm-op17-native-size-cache.log`.
+
+The closest cached sizes recover different parts of 17. The 111-byte
+`op46-output-literal-publication-separate` uses the native `mov eax,esi`
+and `fstp [eax]` on the literal path, but emits a far conditional jump
+instead of a local trampoline. The 116-byte `op46-quad-literal-result`
+keeps both initial roundings at `+0x10` and a local trampoline, but
+carries the reloaded float over the test and spills it again on the
+variable path. That path jumps into 41. Combine the distinction between
+encoded and selected output pointers with a dedicated literal store;
+aim to keep the variable call in 46. See `resume/anm-op17-near-length-classes.log`.
 
 ### The sprite-binding calls reach the native body through a thunk
 

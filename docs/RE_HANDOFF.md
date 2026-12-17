@@ -64,7 +64,8 @@ differences in 279 bytes.
   reverses in `FactCanonSort`; both second U adds match. The shared receiver
   regresses the maintained primary, so keep the probe private. Compare
   `fan-render-word-reset-stop-mask` for the 139-byte pause/X window and the
-  joined update (eight U-multiply differences, but a 12-byte-long owner).
+  joined update (eight Y-translation add differences, but a 12-byte-long
+  owner). Both UV-wrap products match in that control.
 - Binding the mode bitfield once in 67 and clearing translation X/Y/Z in
   order in 83 reproduces 321 bytes across 67/83/84/101 in the cold primary.
   The wide link matches 83/84/101 but still uses a one-byte-short cursor
