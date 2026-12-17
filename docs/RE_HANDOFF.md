@@ -58,10 +58,13 @@ differences in 279 bytes.
   Its earlier update still has 41 differences. Compare these two controls
   when changing global expression order; see the
   [stop-hide bitfield](ANIMATION_EXECUTION.md#the-stop-hide-bitfield-joins-both-event-arms-with-the-native-render-layout).
-  The 57/47 remaining strip bytes are entirely reversed x87 add operands.
-  An older UV-array view restores three of the four U adds; try it on the
-  stop-hide graph and check both complete loops and the surrounding update.
-  See `resume/anm-strip-add-orders.log` and `resume/anm-strip-u-cache-audit.log`.
+  `strip-u-receiver-shared-uv` keeps the native-sized render graph and
+  exact 63/67/81/83/84/93/94/101. Only 34/32 strip bytes remain, from six/four
+  operand reversals. The C2 watch shows where the first U in each loop
+  reverses in `FactCanonSort`; both second U adds match. The shared receiver
+  regresses the maintained primary, so keep the probe private. Compare
+  `fan-render-word-reset-stop-mask` for the 139-byte pause/X window and the
+  joined update (eight U-multiply differences, but a 12-byte-long owner).
 - Binding the mode bitfield once in 67 and clearing translation X/Y/Z in
   order in 83 reproduces 321 bytes across 67/83/84/101 in the cold primary.
   The wide link matches 83/84/101 but still uses a one-byte-short cursor

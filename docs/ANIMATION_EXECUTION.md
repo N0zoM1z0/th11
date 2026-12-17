@@ -3155,6 +3155,20 @@ The other two preserve their input order. Compare how the shared UV
 receiver is represented at the two inlining sites before tuning x87
 mapping. See `c2-anm-strip-u-watch-fan-render-copy-reset-uv.trace`.
 
+Passing one UV array address to both strip calls improves the complete
+loops to **34/32** bytes in `strip-u-receiver-shared-uv`. The whole-owner
+comparison changes 59 non-address bytes, all inside the loops. All 415
+field roles, 104 selectors and the native-sized render setup survive. In
+the byte-reproduced compiler trace, both inlining sites now give the first
+UV operand the same `0x28125` key, narrowly above `uOffset`'s `0x28025`.
+Both second U adds match. A shared array reference produces the same body;
+sharing position or translation receivers does not improve it. The
+maintained primary gets worse (53/97 to 82/107), so keep the change in the
+12,056-byte graph. The direct sprite binder also composes there with no
+other owner change. See `resume/anm-strip-u-receiver-audit.log`,
+`resume/anm-strip-shared-uv-owner-delta.log` and
+`c2-anm-strip-u-watch-strip-u-receiver-shared-uv.trace`.
+
 ### The sprite-binding calls reach the native body through a thunk
 
 Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`
