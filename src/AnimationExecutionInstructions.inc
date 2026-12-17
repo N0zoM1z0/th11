@@ -479,12 +479,17 @@
             break;
         }
         case 67:
-            FlagBits(self).bits22 = static_cast<unsigned int>(Words(instruction)[0]);
-            if ((self->flags.value & 0x3c00000) == 0x2800000) InitializeFanAnimationVm(self);
+        {
+            AnimationExecutionFlagBits &flags = FlagBits(self);
+            flags.bits22 = static_cast<unsigned int>(Words(instruction)[0]);
+            if (flags.bits22 == 10) InitializeFanAnimationVm(self);
             break;
+        }
         case 83:
             self->position = self->translation;
-            self->translation.x = self->translation.y = self->translation.z = 0.0f;
+            self->translation.x = 0.0f;
+            self->translation.y = 0.0f;
+            self->translation.z = 0.0f;
             break;
         case 84:
             self->flags.value = (self->flags.value & ~0x1800000u) | 0x2400000;

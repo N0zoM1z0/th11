@@ -62,13 +62,12 @@ differences in 279 bytes.
   An older UV-array view restores three of the four U adds; try it on the
   stop-hide graph and check both complete loops and the surrounding update.
   See `resume/anm-strip-add-orders.log` and `resume/anm-strip-u-cache-audit.log`.
-- The current `src/AnimationExecutionInstructions.inc` edit binds the mode
-  bitfield once in 67 and clears translation X/Y/Z in order in 83. In the
-  warm primary, 67/83/84/101 all replay; the wide frame's one-byte-short
-  cursor reload is the remaining gap in 67 there. The 42 affected cold
-  units are replaying in `$HOME/th11-animation-fan-reset-cold` and the
-  canonical checkout. Check `resume/anm-fan-reset-{canonical,cold,worker}.exit`
-  and the cold/warm owner audit before committing the source.
+- Binding the mode bitfield once in 67 and clearing translation X/Y/Z in
+  order in 83 reproduces 321 bytes across 67/83/84/101 in the cold primary.
+  The wide link matches 83/84/101 but still uses a one-byte-short cursor
+  reload in 67. All 42 affected exact units passed. Both cold VM owners
+  reproduce their warm controls, including all 415 field roles and 104
+  selectors. See `resume/anm-fan-reset-{cold,canonical,cold-owner-audit,cold-windows}.log`.
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
   extent of opcode 46 (93 bytes, six differences). In the quad graph C2
