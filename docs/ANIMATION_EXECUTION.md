@@ -5,6 +5,9 @@ interpreter, events, all nine tween updates and both generated-strip paths.
 Its 12,056-byte owner ends at `0x0044E3C7` and includes a 104-entry dispatch
 table. It remains non-exact. Original class identities and TU layout are unknown.
 
+[RE_HANDOFF.md](RE_HANDOFF.md) lists the current cold links and next work.
+The dated sections below report their own checkpoint measurements.
+
 ## Shared child translation (2026-12-06)
 
 This checkpoint landed in `68044e6`; all 27 affected exact units passed in
@@ -1664,10 +1667,9 @@ and target in that order before resetting its timer. The ordinary
 field initialization restores EAX VM, ECX duration, DL mode and the
 two stack byte arguments in the independent dynamic caller. The
 complete 118-byte primary-TU cold proof replays the sole time-scale
-field with zero differences. Three existing random-helper units pass;
-wider shared-source consumers and the actual interpreter allocation
-remain to be checked. Evidence: .analysis/gpt-web-20261211-resume17/
-alpha2-fields.log, alpha2-strict.json and alpha2-cold.log.
+field with zero differences. The same run covered three random-helper
+units. Evidence: `.analysis/gpt-web-20261211-resume17/alpha2-fields.log`,
+`alpha2-strict.json` and `alpha2-cold.log`.
 
 ### 2026-12-11: exact primary alpha tween initialization
 
@@ -1678,11 +1680,10 @@ interpreter context. The complete 132-byte primary-TU cold proof
 replays the sole time-scale field with zero differences. Seven existing
 exact units (including the independent alpha2 setter, vector reset,
 related-node insertion and four random helpers) pass. The wider
-alpha2 caller still produces 120 bytes with mode on the stack rather
-than the native DL; its canonical independent proof remains exact.
-Other shared-source consumers are pending. Evidence:
-.analysis/gpt-web-20261211-resume17/alpha-primary-fields.log,
-alpha-primary-strict.json and alpha-primary-affected.log.
+alpha2 caller in that graph produces 120 bytes with mode on the stack;
+the independent proof still matches with mode in DL. Evidence:
+`.analysis/gpt-web-20261211-resume17/alpha-primary-fields.log`,
+`alpha-primary-strict.json` and `alpha-primary-affected.log`.
 
 ### 2026-12-11: grouped integer color tween vectors
 
@@ -1695,11 +1696,11 @@ of47. Strict comparison still reports95/99 differing byte positions:
 the color pointer registers and load/store scheduling remain open.
 The two canonical frontiers are set-animation-color-tween and
 set-animation-color2-tween. The primary alpha setter stays exact;
-seven other scoped exact units also pass. The cold dispatcher remains
-16548/4021/467 with all reader counts. Other shared-source consumers
-remain pending. Evidence: .analysis/gpt-web-20261211-resume17/
-color{,-refine}.log, set-animation-color{,2}-tween-strict.json,
-color-affected.log and color-boss-metrics.txt.
+seven other scoped exact units also pass. The cold dispatcher stays at
+16,548 bytes with unchanged reader counts. Evidence:
+`.analysis/gpt-web-20261211-resume17/color{,-refine}.log`,
+`set-animation-color{,2}-tween-strict.json`, `color-affected.log` and
+`color-boss-metrics.txt`.
 
 ### 2026-12-11: RGB channel expansion order
 
@@ -1710,10 +1711,9 @@ from31 to33 of47. Complete one-field cold comparisons improve from
 95/99 to75/77 differing positions (primary/secondary). Swapping both
 color parameters at the real interpreter callers, forcing volatile
 reads, and interleaving control stores did not improve this version.
-The alpha owners and seven scoped existing units remain exact; other
-shared contexts are pending. Evidence: .analysis/gpt-web-20261211-resume18/
-color-{rgb,order,controls}.log, set-animation-color{,2}-tween-strict.json
-and color-affected.log.
+The same scoped alpha and dependency replay passed. Evidence:
+`.analysis/gpt-web-20261211-resume18/color-{rgb,order,controls}.log`,
+`set-animation-color{,2}-tween-strict.json` and `color-affected.log`.
 
 ### 2026-12-13: real scene-registry execution back edge
 
@@ -1838,9 +1838,9 @@ the original four-instruction scheduling difference. The full 540-byte owner
 (448 code bytes and 92 switch-table bytes) passes strict replay of all 45
 fields, including the table base and each of its 23 case destinations. Both
 existing exact owners in the same primary context (integer destination and
-integer reader) also pass cold replay. The other 37 affected exact owners
-in 30 contexts remain pending. Evidence: `.analysis/gpt-web-20261214ad/`
-`animation-float-strict.json` and `animation-float-final-cold.log`.
+integer reader) also passed that cold replay, which was limited to this
+context. Evidence: `.analysis/gpt-web-20261214ad/animation-float-strict.json`
+and `animation-float-final-cold.log`.
 
 ### Spell-stage stack alignment changes the interpreter's private call ABI
 
@@ -1872,8 +1872,8 @@ Trace the factory's physical-register selection upstream of that call next.
 
 Two other differences are now separated from that effect:
 
-- The current clean primary link has 11,952 bytes and fails the strict
-  12,056-byte extent check. Both cold contexts already emit all four
+- The clean primary link in this experiment had 11,952 bytes and failed the
+  strict 12,056-byte extent check. Both cold contexts already emitted all four
   `SetStageTimer` calls. The older missing-timer-call result does not apply
   to these graphs. Replacing the inline timer definition with the separate
   definition and a TU-local tween helper is byte-neutral in the wide link
@@ -2360,10 +2360,12 @@ Both aggregate-axis math links retain the four complete 112-byte factory
 bodies and the 23-byte node insertion body, with all 44 declared fields
 and ten direct VM calls. The remaining binding difference is the ID
 lookup chain: the same links contain the specialized 15-byte clear and
-86-byte lookup instead of 21 and 79 bytes. Retain the actual dynamic
-renderer caller when testing that chain; changing the VM's layer
-argument cannot restore its receiver. See
-`resume/anm-axis-child-callee-replay.log`.
+86-byte lookup instead of 21 and 79 bytes. Linking the real
+`FindRetainedAnimationPosition` restores both native bodies and replays
+all 27 bytes of the caller. The complete 12,056-byte VM, 415 field roles
+and all 104 selectors are unchanged after replay, including the seven
+child arms. This fixes lookup specialization, not the outgoing layer
+schedule. See `resume/anm-retained-renderer-lookup-{callees,full-owner,windows}.log`.
 
 Keep this as a separate control. The `front-native-xy-memcpy-strip-operands-strip-word-guard-refs`
 probe retains the reviewed integer/random/curve/UV windows and has 30/62
@@ -3154,12 +3156,13 @@ the 1,212-byte update. The complementary `fan-render-word-reset-stop-mask`
 matches the 139-byte pause/X window, the same event/fan/reset/UV arms,
 and all but the eight bytes of the reversed Y-translation add in the
 update. Both UV-wrap products already match. The owner is still 12,068
-bytes. The residual starts at owner `+0x24D2`: native loads the
-runtime delta before adding `vm+0x3EC`; this link does the reverse. The
-source differs from the fully matching update control only in opcodes
-67 and 83, so test those changes separately before rewriting the update.
-See `resume/anm-fan-render-compose-audit.log` and
-`resume/anm-stop-mask-update-eight-bytes.log`.
+bytes. The residual starts at owner `+0x24D2`: native loads the runtime delta
+before adding `vm+0x3EC`; this link does the reverse. Reverting only the
+opcode 83 clear order recovers all 1,212 update bytes with 24 fields and 35
+branch roles, but swaps the X/Z store operands in 83. Reverting only the fan
+receiver leaves the update unchanged. The reverse chain and paired clears
+recover 83 but put the Y add back in the wrong order. See `resume/anm-stop-mask-update-eight-bytes.log` and
+`resume/anm-translation-join-reset-order-audit.log`.
 
 In a byte-identical C2 replay of `fan-render-copy-reset-uv`, the four
 vertex U adds already reach `Lower` in the emitted order: `uOffset` first
@@ -3257,6 +3260,15 @@ The best cached two-byte lead puts the left operand at `+0x0C`, not
 `+0x18`. Among 947 cached links with a 68-byte 29 and near-native 17/46
 extents, none has the native pair of homes in 29. See
 `resume/anm-case29-role-audit.log` and `resume/anm-math-stack-home-coupling.log`.
+
+Separating the source stores in `math-natural-suffix-separate-mod-output`
+preserves the 27/45 entrances into 46. The latter is 93 bytes with
+only four differing bytes: the setup loads the VM into ESI before moving
+the encoded operand to EDI, the reverse of native. Opcode 41 stays at 138
+bytes with its four spill differences. But 17 now contains its own
+variable lookup and grows to 144 bytes. Keep this as a stack-home and
+argument-order control, not as the layout seed. See
+`resume/anm-math-natural-suffix-{audit,entries}.log`.
 
 ### The sprite-binding calls reach the native body through a thunk
 

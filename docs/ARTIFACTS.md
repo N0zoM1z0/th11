@@ -7,6 +7,27 @@ compiler, the game-specific Wine prefix, the Ghidra project and
 proof needed for current work; unsuccessful runs do not need a complete
 binary cache or another copy of every header.
 
+## Handoff cleanup (2026-12-17)
+
+Archived **18,763** retired compiler/linker files and reclaimed **2.36 GiB**
+net. Both archives passed decompression, member-list and byte comparisons
+before unpacked files were removed. Trial source, logs, historical receipts,
+active warm controls, shared object inputs and the current
+`$HOME/th11-animation-axis-aggregate-cold` family stayed unpacked.
+
+| Archive under `.analysis/archives/` | Extract at | SHA-256 |
+| --- | --- | --- |
+| `th11-warm-retired-20261217.tar.zst` | Repository root | `d762c1ae9afbd52d8dca3109253ffdbe377b574e064b220cecb749a415b721c2` |
+| `th11-cold-retired-20261217.tar.zst` | `$HOME` | `44b690bbb7a14810143c568974b5b599227fa5bed5649e54f7a476238c14184b` |
+
+The file lists are `.analysis/storage/th11-{warm,cold}-retired-20261217.files`.
+The cold archive contains outputs from the older `th11-animation-*-cold`
+snapshots for scale, quad scheduling, ring guard, UV scheduling and fan reset.
+Select a family using its path prefix in the corresponding inventory and
+extract with `tar --zstd --keep-old-files -xf ARCHIVE -C ROOT --wildcards 'PREFIX/*'`.
+Restore a mixed or rebuilt family to a scratch directory instead of combining
+its old and new outputs.
+
 ## Handoff cleanup (2026-12-16)
 
 Compressed 11,216 retired compiler and linker outputs from five historical

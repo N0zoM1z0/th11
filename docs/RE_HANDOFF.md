@@ -1,134 +1,71 @@
 # TH11 reconstruction handoff
 
-Follow [AGENTS](../AGENTS.md), the [workflow](RE_WORKFLOW.md), and the
-[Oracles](ORACLES.md). Use the original Japanese 1.00a `resources/th11.exe`,
-VC9 RTM 21022, and direct `scripts/ghidra.py`. Serialize compiler and analyzer
-jobs. Use [generated progress](PROGRESS.md) and `config/{functions,matches}.csv`
-for exact status, not byte-window counts in these notes. Private caches and
-selective restoration are documented in [ARTIFACTS](ARTIFACTS.md).
+Start with [AGENTS.md](../AGENTS.md), [the workflow](RE_WORKFLOW.md) and
+[the Oracles](ORACLES.md). Use the original Japanese v1.00a
+`resources/th11.exe`, pinned VC9 RTM 21022, and direct `scripts/ghidra.py`.
+Serialize Wine/compiler and Ghidra jobs. Replay only exact units affected by a
+source change. For exact status, use [generated progress](PROGRESS.md) and
+`config/{functions,matches}.csv`, not diagnostic byte-window counts.
 
-The dirty `src/SecondaryScript.cpp` is a separate reader experiment. Keep it
-intact. Exact comparisons that compile that reader must use the committed
-version. Private probe scripts and logs cited as `resume/...` below are under
-`.analysis/gpt-6.2-sol-boss190/`; they are not in Git.
+`src/SecondaryScript.cpp` contains a separate uncommitted reader experiment.
+Preserve it; use the committed reader in exact comparisons. Private logs
+cited as `resume/...` are under `.analysis/gpt-6.2-sol-boss190/`. Git does not
+transfer these logs, cold snapshots, or warm binaries. See [ARTIFACTS](ARTIFACTS.md)
+for selective restoration.
 
-## Animation VM (`0x44B4B0`)
+## Continue with `ExecuteAnimationVm` (`0x44B4B0`)
 
-The cold primary is **11,976 bytes vs. 12,056 native**. The X scale update
-matches all 32 bytes after field replay. Each UV tween arm (93/94) now has just
-two operands left: the candidate spills at `+0x14`, native at `+0x10`. Opcode 56
-still has 37 differences in 315 bytes; opcode 59 has ten stack-operand
-differences in 279 bytes.
+The native owner is **12,056 bytes**, including its 104-entry table. The current
+cold primary/wide candidates are **11,976 / 11,540 bytes**, neither exact.
+At `554ec0a5`, both 49-byte axis flips (61/62) match in both links. The primary
+also preserves 67/83/84/101 and the 32-byte X scale update; the wide 67 cursor
+reload remains one byte short. All **42 affected exact units** passed. Both
+complete cold owners reproduce their warm controls, including all 415 field
+roles and all 104 selectors. Resume from `$HOME/th11-animation-axis-aggregate-cold`.
+See `resume/anm-axis-aggregate-{canonical,cold,cold-owner-audit,cold-windows}.log`.
 
-- The UV store-order checkpoint preserves all code and field roles outside
-  93/94 in the cold primary and three sampled cold wide links. All 42 affected
-  exact units passed; both interpreter frontiers still fail the native extent
-  check. See `resume/anm-uv-schedule-{cold,canonical,frontiers,cold-primary-delta,cold-wide-audit}.log`.
-- The VM-first `BuildModeQuad` signature restores native argument preparation
-  in both primary call sites without changing the 108-byte helper. All 42
-  affected exact units passed. See `resume/anm-quad-schedule-{canonical,cold,maintained-owner-delta}.log`.
-- The ring countdown now spills only after the positive-count guard. All
-  42 affected exact units passed. The complete cold primary and wide VM
-  comparisons show only the expected 12/11 changed bytes at the guard;
-  all 104 selectors and 415 field roles are unchanged in both. See
-  `resume/anm-ring-guard-{canonical,cold,cold-owner-audit}.log`.
-- The private 12,004-byte [constructed-return graph](ANIMATION_EXECUTION.md#the-native-frame-and-cursor-spill-can-coexist-in-the-primary-graph)
-  combines frame `0xCC`, cursor `[esp+0x18]`, and 20/104 native selector offsets.
-  The constructed stage tween now passes all 883 bytes and all nine cold
-  StageTween units in `$HOME/th11-stage-constructed-cold`. Its target-first
-  helper uses velocity first for X only; the other caller contexts have not
-  adopted the changed return type. The private [opcode 41 arm](ANIMATION_EXECUTION.md#the-opcode-41-text-branch-needs-the-same-float-home-as-the-scene-branch)
-  still has two text-rounding operands left. The pause block is still misplaced.
-  For the frame work, compare actual homes after removing outgoing argument
-  space; `resume/anm-strip-frame-slots-verified.txt` shows native `v`, not
-  `angle`, reusing the cursor's `+0x18` slot.
-- Keep `pre-tween-quad-receiver-first` as the native-size offset control.
-  `pre-tween-position56-read-ref-strip-scale-y` matches the [1,212-byte
-  joined update](ANIMATION_EXECUTION.md#naming-the-opcode-56-source-position-joins-1212-update-bytes)
-  at native offsets, along with 139 bytes of rewind/pause/X update and
-  6/40/91/93/94/100/101/102. It is 12 bytes long and worsens the strip
-  loops from 51/66 to 61/76 differences. The maintained source doesn't
-  reproduce the Y scale schedule. Keep the real tween callees bound.
-- `event-restore-publish-th10-order-phase-once-render` combines exact
-  63/81 arms, the 139-byte rewind/pause/X window and the 1,333-byte
-  joined update through ring setup. The 12,068-byte owner still exceeds
-  native by 12 bytes at the seam, arc entry and table alignment.
-  `event-restore-event-flags-hide-bit-event-published` preserves exact
-  63/81 and matches those render spans at native offsets in 12,056 bytes.
-  Its earlier update still has 41 differences. Compare these two controls
-  when changing global expression order; see the
-  [stop-hide bitfield](ANIMATION_EXECUTION.md#the-stop-hide-bitfield-joins-both-event-arms-with-the-native-render-layout).
-  `strip-u-receiver-shared-uv` keeps the native-sized render graph and
-  exact 63/67/81/83/84/93/94/101. Only 34/32 strip bytes remain, from six/four
-  operand reversals. The C2 watch shows where the first U in each loop
-  reverses in `FactCanonSort`; both second U adds match. The shared receiver
-  regresses the maintained primary, so keep the probe private. Compare
-  `fan-render-word-reset-stop-mask` for the 139-byte pause/X window and the
-  joined update (eight Y-translation add differences, but a 12-byte-long
-  owner). Both UV-wrap products match in that control.
-- Binding the mode bitfield once in 67 and clearing translation X/Y/Z in
-  order in 83 reproduces 321 bytes across 67/83/84/101 in the cold primary.
-  The wide link matches 83/84/101 but still uses a one-byte-short cursor
-  reload in 67. All 42 affected exact units passed. Both cold VM owners
-  reproduce their warm controls, including all 415 field roles and 104
-  selectors. See `resume/anm-fan-reset-{cold,canonical,cold-owner-audit,cold-windows}.log`.
-- Copying the flags aggregate and changing its named word reproduces both
-  49-byte axis-flip arms (61/62) in cold primary and wide. All 42 affected
-  exact units passed; both complete cold VM owners reproduce their warm
-  controls with 415 field roles and 104 selectors. Relative to the fan/reset
-  checkpoint, the two shorter arms shift later selectors and change x87
-  operand order in 9/13 and alignment in the update. See
-  `resume/anm-axis-aggregate-{cold,canonical,cold-owner-audit,cold-windows}.log`.
-  The private `axis-independent-aggregate-masked-reference` graph is 12,056
-  bytes with 89 native selectors. Its otherwise matching render setup/tail
-  spans are two bytes early; the math exit pair causes that drift.
-- The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
-  restores the local variable exit in opcode 17 (112/114 bytes) and the
-  extent of opcode 46 (93 bytes, six differences). In the quad graph C2
-  moves both variable exits into 41. Giving 41 separate stores restores
-  46's own call field but expands 41 from 138 to 142 bytes. Use that as
-  an edge-ownership control.
-- The [front-copy probe](ANIMATION_EXECUTION.md#opcode-92-keeps-only-the-layer-register-difference)
-  leaves just the layer's ECX/EDX load and push in opcode 92 (two bytes)
-  while keeping 91 exact. It reverses the X angular product, so use it as a
-  separate control.
-- `render-finish-ring-guard-before-spill-refs1212` extends the joined
-  update to **1,333 consecutive bytes** through the ring setup. It keeps
-  native EBX/ESI in both loops (67/59 residuals) and matches the 143-byte
-  callback/timer tail. The extra 12 bytes are ring seam (+4), arc entry
-  (+5), and alignment (+3). `event-restore-restore-by-value-1333` fixes
-  those spans at native offsets, but loses the exact preceding update.
-  [Evidence](ANIMATION_EXECUTION.md#moving-the-ring-vertex-read-changes-the-arc-register-assignment).
-- `flip-axis-axis-word-post-integer` reaches 87/104 native selector offsets
-  and matches both scale flips, but changes the post-update region and loses
-  the X angular update match. Keep it as a layout control, not the main seed.
-  [Evidence](ANIMATION_EXECUTION.md#preserve-the-random-callback-and-integer-store-joins).
+### Next: close the shared math exits before composing render fixes
 
-## Actor dispatcher (`0x412E30`)
+Use `axis-independent-aggregate-masked-reference`: 12,056 bytes and 89 native
+selector offsets, with both flips exact. After the math exits, the matching
+render setup and tail begin two bytes early. Native 17/27/41/45/46 are
+114/74/138/43/93 bytes. 27 and 45 enter `46+0x29`; only 17 enters `46+0x38`,
+with the encoded operand in EDI. Check all five windows together.
 
-Maintained: **133 masked / 156 strict differences**, 16,556 bytes. The
-relative-Y change repairs `+0x346C` and `+0x3472` without moving any of the 195
-selectors or 770 fields. All 27 affected exact units passed in 23 contexts.
-Use `DISPATCH_SUPPORT_BASE=$HOME/th11-dispatch-beam-y-cold/build/match-linked/ExecuteSecondaryActorInstructionFrontier`.
-See `resume/dispatch-beam-y-cold.log`.
+- `axis-math-local-rng-receiver-aggregate-axis` keeps three calls in 46, but
+  gives 112/142/93 bytes in 17/41/46. `math-natural-suffix-separate-mod-output`
+  matches both 27/45 entrances, keeps 41 at 138 bytes, and leaves only four
+  bytes in 46 (reversed ESI/EDI argument setup). It grows 17 to 144 bytes by
+  emitting a separate lookup. Keep that as a control, not the main seed.
+- The encoded/selected-pointer variants either move the shared lookup into
+  41 or grow 46; none recovered the 17 trampoline and the full 46 together.
+  Opcode 29 is a useful spill check: the aggregate-axis link swaps its two
+  native float homes. See `resume/anm-math-{natural-suffix-audit,natural-suffix-entries,output-pointer-audit,stack-home-coupling}.log`.
+- The folded graph has 15 destination-call candidates in the compiler tuple
+  snapshot at epilog entry but 14 direct calls in the byte-reproduced PE.
+  Trace the actual operands through final emission before attributing the
+  loss to a specific pass. See `resume/anm-retained-lookup-math-trace.log`.
 
-- **`0x133`:** Native keeps the offset in ESI across the 27-byte vector reset.
-  An EAX-clobbering copy loop restores the caller lifetime but breaks the exact
-  reset. Keep the exact leaf and investigate the caller's lifetime or compiler
-  scratch-mask inference. [Register trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi).
-- **`0x114`/`0x128`:** Keep the file-first snapshot in `0x114` until the script
-  register is resolved. C2's factor keys control the Y-add in `0x128`; recheck
-  the complete owner after changing nearby reader or field expressions.
-- The `0x1AD`/`0x1B2` install probe replays a 510-byte, 15-field window. The
-  private 195-selector composition regresses to 217 strict differences.
-  Don't promote it from the selector count alone.
-  [Install and branch-head evidence](KNOWLEDGE_BASE.md#unflagged-beam-get-the-same-leading-x-load-in-both-branches).
+### Keep these complementary controls
 
-## Other open owners
+| Control | What to preserve |
+| --- | --- |
+| `strip-u-receiver-shared-uv` | Two complete 450-byte strip loops with only 34/32 operand bytes left. Both second U adds match. The first U reversals occur in `FactCanonSort`, not in x87 mapping. The receiver change regresses the maintained primary. |
+| `event-restore-publish-th10-order-phase-once-render` | Exact event arms 63/81, 139-byte pause/X window and 1,333-byte update through ring setup. The owner is 12 bytes long. |
+| `translation-join-original-reset` | Exact 1,212-byte update with 24 fields and 35 branch roles. Keeps the fan fix, but 83 reverses its X/Z clears. Reverse-chain and paired clears fix 83 and bring back the eight Y-translation add differences. Both UV-wrap products match. |
+| `retained-renderer-lookup-axis-independent-aggregate-masked-reference` | The real renderer caller restores the 21-byte clear and 79-byte lookup without changing the normalized VM, including the child-arm schedules. Keep the actual caller while investigating the separate layer register differences. |
+
+See [animation evidence](ANIMATION_EXECUTION.md) for the compiler and target
+traces. The maintained primary's 93/94 still spill at `+0x14` rather than
+`+0x10` (two bytes each); 56 and 59 retain 37 and ten differences in their
+315/279-byte windows. Keep the real tween callees bound; the private
+constructed-return graph is not the maintained ABI.
+
+## Other difficult owners
 
 | Owner | Next useful work |
 | --- | --- |
-| `UpdateSecondaryActorState` (`0x411750`) | 4,151/4,230 bytes. The 4,208-byte mesh probe recovers falloff homes and guarded radius square. Resolve damage reloads and mesh scheduling before adopting the flash or word-ID changes. [Notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
-| `InitializeSecondarySpellStage` (`0x40C650`) | 1,808 bytes, 308 strict differences after 101 fields. The private member-binder graph reaches 252 strict but changes callers. Keep the free binder and recover the early publication schedule first. [Evidence](SECONDARY_SPELL_STAGE.md#discard-the-late-animation-result); cold base `$HOME/th11-spell-scalar-cold`. |
+| `ExecuteSecondaryActorInstruction` (`0x412E30`) | 16,556 bytes, 156 strict differences. Use `DISPATCH_SUPPORT_BASE=$HOME/th11-dispatch-beam-y-cold/build/match-linked/ExecuteSecondaryActorInstructionFrontier`. In `0x133`, keep the exact vector reset and recover the caller's ESI lifetime. [Compiler trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi). |
+| `UpdateSecondaryActorState` (`0x411750`) | 4,151/4,230 bytes. The 4,208-byte mesh probe recovers falloff homes and guarded radius square. Resolve damage reloads and mesh scheduling next. [Notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
+| `InitializeSecondarySpellStage` (`0x40C650`) | 1,808 bytes, 308 strict differences after 101 fields. Keep the free binder and recover the early publication schedule. [Notes](SECONDARY_SPELL_STAGE.md#discard-the-late-animation-result); cold base `$HOME/th11-spell-scalar-cold`. |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate, 135 paired field roles. The first remote-X master load still uses EAX instead of EDX. [Notes](SECONDARY_GLOBALS.md). |
-| `ReadSecondaryIntArgument` (`0x45D4B0`) | 146-byte draft, two differences at the stack decrement (`add esi,-4` vs. native `sub esi,4`). Keep the exact float reader and the underflow behavior. [Script notes](SECONDARY_SCRIPT.md). |
