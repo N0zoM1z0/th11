@@ -3030,6 +3030,36 @@ fix 81. See `resume/anm-regorder-phase-once-render.log`,
 `resume/anm-regorder-joined1333-audit.log`, `resume/anm-regorder-render-bit-audit.log`,
 and `resume/anm-regorder-maintained-combined-window.log`.
 
+### The ring seam's four bytes come from the second factor sort
+
+Both ring-seam additions enter the first expression pass as `v + vOffset`.
+Both controls have `vOffset` first at global-optimizer entry. In the next
+`FactCanonSort`, the 12,068-byte graph gives `vOffset` key `0x24025` and `v`
+key `0x21E1E`, so the field stays first. The 12,056-byte render control
+instead gives `vOffset` key `0x20025` and `v` key `0x21A3E`, so the sort
+puts `v` first. A trace through `Lower` and `processEgFADD` confirms the
+operand roles before x87 stack mapping. In the larger graph VC9 first
+loads the field, then duplicates the running coordinate and exchanges
+stack entries; in the render control it can duplicate `v` before the
+first vertex copy and use the field as an `fadd` memory operand. This is
+where the 66-byte seam becomes the native 62-byte seam. The field's
+`OPBASED` carries the same member offset in both graphs, but its VM base
+local has ID `0x17F5` in the larger graph and `0x17F4` in the render control.
+`OptNodeComplexity` includes the base in the field key. Local UV spelling,
+scoped V counters and a typed UV pair did not change the seam extent;
+trace the creation of the VM base local. See the
+`c2-anm-dst-global-keys-*.trace` and `c2-anm-op59-x87-*.trace` reproductions.
+
+The arc's extra jump and three-byte fill align its loop to owner offset
+`+0x2B30`. Binding the two seam sources by reference grows the seam by
+another two bytes, but arc entry still lands at `+0x2B30`; the fill
+shrinks by two. Folding the preceding V-wrap stores into one moves the
+unaligned loop past that boundary and drops the jump and fill completely.
+That control still matches both event arms, but lengthens the previous
+update and uses `+0x14` for both countdowns instead of native `+0x10`.
+Fix the seam's factor order before treating loop alignment as an independent
+source problem. See `resume/anm-seam-{global-audit,upstream-audit,align-offsets}.log`.
+
 ### A common strip input fixes the arc's registers, at an entry cost
 
 Loading the vertex buffer once before either strip setup gives both loops
