@@ -3017,6 +3017,19 @@ owner. Using a visibility bitfield restores the whole 1,212-byte update and
 still matches 81, but leaves ten differences in 63. See
 `resume/anm-regorder-{publication-audit,private-owner-delta}.log`.
 
+Applying the single-read scanner and word publication together to the
+by-value render graph (`event-restore-publish-th10-order-phase-once-render`)
+matches 63, 81, the 139-byte rewind/pause/X window and all 1,333 bytes
+through the ring setup. It grows back to 12,068 bytes: seam +4, arc
+setup +5, and alignment +3. It also keeps the full 48 and 59 matches.
+Writing the advanced label back to the local before setting the visibility
+bit keeps the 12,056-byte render layout and exact 81, with only two
+cursor-register operands wrong in 63, but loses the joined update. The same
+single-read/TH10-order pair on the maintained primary/wide graphs does not
+fix 81. See `resume/anm-regorder-phase-once-render.log`,
+`resume/anm-regorder-joined1333-audit.log`, `resume/anm-regorder-render-bit-audit.log`,
+and `resume/anm-regorder-maintained-combined-window.log`.
+
 ### A common strip input fixes the arc's registers, at an entry cost
 
 Loading the vertex buffer once before either strip setup gives both loops

@@ -49,10 +49,12 @@ differences in 279 bytes.
   6/40/91/93/94/100/101/102. It is 12 bytes long and worsens the strip
   loops from 51/66 to 61/76 differences. The maintained source doesn't
   reproduce the Y scale schedule. Keep the real tween callees bound.
-- The [single-read scanner](ANIMATION_EXECUTION.md#loading-the-event-once-recovers-both-scan-register-roles)
-  replays all 203 opcode 63 bytes in the newer graphs. The pause stays
-  put, but the X product reverses. Keep a separate event control until
-  it composes with the 139-byte window.
+- `event-restore-publish-th10-order-phase-once-render` combines exact
+  63/81 arms, the 139-byte rewind/pause/X window and the 1,333-byte
+  joined update through ring setup. The 12,068-byte owner still exceeds
+  native by 12 bytes at the seam, arc entry and table alignment. The
+  matching-size render control remains useful for those spans. See
+  [scratch-register evidence](ANIMATION_EXECUTION.md#the-timer-restore-inherits-c2s-rotating-scratch-register-order).
 - The [math edge control](ANIMATION_EXECUTION.md#separate-the-encoded-operand-from-the-result-of-the-atan-lookup)
   restores the local variable exit in opcode 17 (112/114 bytes) and the
   extent of opcode 46 (93 bytes, six differences). In the quad graph C2
