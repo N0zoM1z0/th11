@@ -471,10 +471,20 @@ The int scalar step uses the same form but VC9 avoids that spill here
 (324/332 bytes, 97/120); operand-order and `int * weight` variants did not
 change it.
 
-Previous family measurements: int vector 768/768 bytes (254/274 instructions
+The two event/render controls and the fan/reset control preserve the exact
+331-byte float scalar body and its four fields. Both VM calls bind to that
+body at native field offsets `+0x27F2` and `+0x2811`. In the same graph the
+int scalar calls already sit at native `+0x2717` and `+0x27D3`. Its body
+still lacks the double `1-t` spill and uses EDX, not ESI, to carry the initial
+integer across the factor call. The spill accounts for the four-byte frame
+increase, and the longer Hermite block pushes its entry branch into the
+near encoding. See `resume/anm-float-scalar-render-support-replay.log` and
+`resume/anm-int-scalar-hermite.txt`.
+
+Earlier family measurements: int vector 768/768 bytes (254/274 instructions
 aligned; final-add register scheduling remains), float pair 673/673 (217/221;
-one mode-8 scaling schedule), int scalar 321/332, float scalar 324/331. None
-is exact yet. The scalar setter 44ED70 is an uncalled dead copy with the
+one mode-8 scaling schedule), int scalar 321/332, float scalar 324/331. The
+scalar setter 44ED70 was an uncalled copy with the
 EAX-this/ECX-value convention; it needs its real inlined use in this TU.
 Using it inline only for the scalar step's `duration = 0` makes LTCG
 constant-propagate the zero into the copy (`mov [eax+24],0`), so native must
