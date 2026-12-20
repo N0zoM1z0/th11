@@ -210,6 +210,33 @@ real operand lifetime or interference rather than reshaping declarations.
 Logs: `.analysis/script-run-dec20/entry-register-origins.log`,
 `type-offset-and-gt-controls.log`, and `type-offset-and-gt-owner.log`.
 
+## Share the time and geometry scratch with trace
+
+The native time adjustment (83) and squared-distance arm (86) both use the
+`+0x20` home already seen in the trace and angle arms. In 83 this is the double
+previous time, spilled before pushing the read-helper argument (so its store
+addresses `+0x24`). In 86 it is the first float coordinate; the two double
+squares use `+0x10` and `+0x18`. Direct Ghidra span reviews confirm these uses.
+
+Expanding all six floating comparison arms and spelling the reversed but
+equivalent relations restores the native widths of 68 and trace in one link.
+The same relation changes in the template do not. This gives a 7,093-byte
+owner, but shifts three arms: 83 and 86 grow six bytes each, while 52 shrinks
+by twelve. Sharing the actual time and coordinate homes with the existing
+trace/angle scratch restores all three of those widths. In the resulting
+7,081-byte link, **59 is the only arm with a different width**: its right
+operand is at `+0x7C` instead of `+0x80`, shortening four displacements.
+
+The 7,081-byte link retains all 89 selector bytes, the order and targets of
+all 130 direct calls, and all 63 local fields. It is a better layout control,
+not a closer positioned byte match: only 29 selector entry offsets agree.
+The byte-identical C2 relink still packs 67 colors, but the trace type offset
+has its own four-byte color and the frame shrinks to `0x118`. Its home is
+`+0x28` instead of native `+0x30`; all four shared numeric uses get native
+`+0x20`. The next shape needs to grow the frame and recover 59 without
+moving the 68 right/left operands both onto the same side of the disp8 limit.
+Evidence: `.analysis/script-run-dec20/relation-{shared-owner,native-spill-homes,stack-colors}.log`.
+
 ## Changed-source proof and limits
 
 Recursive current linked/COFF contracts select27 prior exact units depending on
