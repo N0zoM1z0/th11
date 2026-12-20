@@ -129,6 +129,8 @@ The current wide `RunSecondaryScript` baseline is 7,085 bytes against 7,093
 native, with 191 linked fields. All 89 selector bytes agree, but only 22
 opcode entry offsets agree. A warm relink of the committed reader reproduced
 the entire baseline body byte for byte from the cold scalar-tween snapshot.
+The later 13-difference dispatcher cold context preserves all 7,085 bytes
+after field normalization and all 191 field roles.
 
 * In opcode 84, separating the converted-float result from the raw integer
   result and rereading the stack top restores both push sites and the native
@@ -235,7 +237,14 @@ has its own four-byte color and the frame shrinks to `0x118`. Its home is
 `+0x28` instead of native `+0x30`; all four shared numeric uses get native
 `+0x20`. The next shape needs to grow the frame and recover 59 without
 moving the 68 right/left operands both onto the same side of the disp8 limit.
-Evidence: `.analysis/script-run-dec20/relation-{shared-owner,native-spill-homes,stack-colors}.log`.
+The byte-identical stack trace identifies three neighboring equal-weight colors:
+68 right (`+0x78`), 59 right (`+0x7C`), and 68 left (`+0x80`). Native uses
+`+0x84`, `+0x80`, and `+0x7C` for those roles respectively. Growing the frame
+alone will not recover the layout. Sharing a second numeric scratch between the
+83 conversion input and 87's X endpoint gives 58 native selector offsets, but
+trades the width gap for multiple shifted arithmetic windows.
+Evidence: `.analysis/script-run-dec20/relation-{shared-owner,native-spill-homes,stack-colors}.log`,
+`relation-second-native-scratch.log`, and `relation-59-68-slot-order.txt`.
 
 ## Changed-source proof and limits
 
