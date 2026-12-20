@@ -190,6 +190,26 @@ the EAX-to-ESI entry. The diagnostic checks the order and targets of all 130
 calls and all 63 local fields; a matching arm does not repair the full owner.
 The owner and the independent reader are unchanged in maintained source.
 
+## The VM register choice is already fixed before scheduling
+
+In a byte-identical debugger relink of `next-composite-home-trace-both`,
+follow the `self->time` load and the first instruction-difficulty read back
+through C2's operand nodes. The global VM color is selected at priority 463
+and gets ESI. ESI and EDI both have cost `-1` at that decision; the later
+instruction color (priority 94) gets EDI. Native makes the opposite assignment
+while still receiving the VM in EAX. Rearranging the two register saves is not
+enough: the allocation is already wrong before final scheduling.
+
+Declaring `typeOffset` outside the trace arm, initializing it at switch entry,
+or carrying it in a one-field struct leaves the `+4` trace and `+12` comparison
+widths. Direct scalar expansion of 68 also leaves both gaps. A named comparison
+result gains one byte in the full positioned difference count (3,128 to 3,127),
+with the same shifted arm offsets; an array or aggregate moves size between
+six otherwise width-matching arithmetic arms. These controls favor changing a
+real operand lifetime or interference rather than reshaping declarations.
+Logs: `.analysis/script-run-dec20/entry-register-origins.log`,
+`type-offset-and-gt-controls.log`, and `type-offset-and-gt-owner.log`.
+
 ## Changed-source proof and limits
 
 Recursive current linked/COFF contracts select27 prior exact units depending on
