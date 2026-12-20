@@ -17,18 +17,19 @@ inputs and how to restore them.
 
 ## Current owner: `ExecuteSecondaryActorInstruction` (`0x412E30`)
 
-The maintained cold baseline in `$HOME/th11-dispatch-child-cold` is
-16,556 bytes with 156 strict differences, 195 native selectors and 770
-replayed fields. The warm composition restores `103` and `191` while
-keeping `19D` and `1AC` exact; it leaves 137 differences. The cold source
-snapshot is `$HOME/th11-dispatch-record-cold`. See the private
-`.analysis/dispatch-child/CONTINUE.md` for the replay status and
+The cold and warm dispatcher agree at 137 strict differences, down from
+156, across all 16,556 bytes, 195 native selectors and 770 replayed fields.
+The source restores the full `103` and `191` windows while retaining `19D`
+and `1AC`. The measured frontier has 117 masked differences, and all 27
+affected exact units passed cold replay in `$HOME/th11-dispatch-record-cold`.
+See `.analysis/dispatch-child/CONTINUE.md` and
 [the compiler trace](KNOWLEDGE_BASE.md#naming-the-layer-base-recovers-the-full-103-window).
 
-`133` is the largest residual. Keep the exact 27-byte vector reset;
-the caller still reuses EAX instead of preserving the destination in
-ESI. The next useful test needs to preserve the real reset and alter the
-caller's lifetime, not the helper ABI.
+`133` accounts for 77 of the remaining bytes. Keep the exact 27-byte vector
+reset and find a caller lifetime that holds its destination in ESI across
+the call. In parallel, the `19C` Y-add control shows that correcting one
+packet's operand order can split `19D`'s shared X load; preserve the late
+head merge rather than snapshotting X before the comparison.
 
 ## Animation VM checkpoint: `ExecuteAnimationVm` (`0x44B4B0`)
 
