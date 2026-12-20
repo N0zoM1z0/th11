@@ -15,7 +15,22 @@ snapshots named below. Those paths identify the historical contexts; rebuild
 only the family you need. See [ARTIFACTS](ARTIFACTS.md) for the retained private
 inputs and how to restore them.
 
-## Continue with `ExecuteAnimationVm` (`0x44B4B0`)
+## Current owner: `ExecuteSecondaryActorInstruction` (`0x412E30`)
+
+The maintained cold baseline in `$HOME/th11-dispatch-child-cold` is
+16,556 bytes with 156 strict differences, 195 native selectors and 770
+replayed fields. The warm composition restores `103` and `191` while
+keeping `19D` and `1AC` exact; it leaves 137 differences. The cold source
+snapshot is `$HOME/th11-dispatch-record-cold`. See the private
+`.analysis/dispatch-child/CONTINUE.md` for the replay status and
+[the compiler trace](KNOWLEDGE_BASE.md#naming-the-layer-base-recovers-the-full-103-window).
+
+`133` is the largest residual. Keep the exact 27-byte vector reset;
+the caller still reuses EAX instead of preserving the destination in
+ESI. The next useful test needs to preserve the real reset and alter the
+caller's lifetime, not the helper ABI.
+
+## Animation VM checkpoint: `ExecuteAnimationVm` (`0x44B4B0`)
 
 The native owner and maintained cold primary are both **12,056 bytes**,
 including the 104-entry table. The maintained build reproduces the warm
@@ -69,7 +84,6 @@ constructed-return graph is not the maintained ABI.
 
 | Owner | Next useful work |
 | --- | --- |
-| `ExecuteSecondaryActorInstruction` (`0x412E30`) | 16,556 bytes, 156 strict differences. Rebuild the dispatcher family from `$HOME/th11-dispatch-beam-y-cold` before using it as `DISPATCH_SUPPORT_BASE`. In `0x133`, keep the exact vector reset and recover the caller's ESI lifetime. [Compiler trace](KNOWLEDGE_BASE.md#case-133-keeps-its-reset-argument-in-eax-instead-of-preserving-it-in-esi). |
 | `UpdateSecondaryActorState` (`0x411750`) | 4,151/4,230 bytes. The 4,208-byte mesh probe recovers falloff homes and guarded radius square. Resolve damage reloads and mesh scheduling next. [Notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
 | `InitializeSecondarySpellStage` (`0x40C650`) | 1,808 bytes, 308 strict differences after 101 fields. Keep the free binder and recover the early publication schedule. [Notes](SECONDARY_SPELL_STAGE.md#discard-the-late-animation-result); cold base `$HOME/th11-spell-scalar-cold`. |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate, 135 paired field roles. The first remote-X master load still uses EAX instead of EDX. [Notes](SECONDARY_GLOBALS.md). |
