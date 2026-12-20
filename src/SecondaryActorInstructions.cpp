@@ -166,7 +166,6 @@ __forceinline void StoreLinePacketPosition(CameraVector &output, SecondaryActorS
 // The unflagged beam retains the same X input across the offset test.
 __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateView *self, int index)
 {
-    const CameraVector &world = self->world.position;
     const CameraVector &local = RecordLocal(self, index);
     const CameraVector &offset = RecordOffset(self, index);
     if (offset.z > 0.89999997615814209)
@@ -178,7 +177,7 @@ __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateVi
     }
     else
     {
-        const CameraVector position = AddPacketPosition(self->recordLocal[index], world);
+        const CameraVector position = AddPacketPosition(self->recordLocal[index], self->world.position);
         output = position;
     }
 }
@@ -210,6 +209,12 @@ __forceinline void ClearMotionModeBits(unsigned int &offset, unsigned int &local
     const unsigned int retain = ~mode;
     offset &= retain;
     local &= retain;
+}
+
+__forceinline void TranslateAxis(float &current, float delta)
+{
+    const double &previous = current;
+    current = static_cast<float>(previous + delta);
 }
 
 __forceinline void MergeOffsetMotion(SecondaryActorStateView *self)

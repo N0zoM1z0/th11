@@ -151,15 +151,15 @@ without changing `1AC`. The entire 119-byte `128/129` arm now matches with
 its four fields, and every normalized byte outside it agrees with the
 26-difference control.
 
-The new cold candidate has **13 strict differences**, all 195 native
+The maintained cold owner has **13 strict differences**, all 195 native
 selector positions, and 770 reviewed fields. The remaining bytes are the
 six post-factory register operands in `114` and seven instruction-address
 operands in the shared `156` arm. A byte-identical debugger link shows that
 C2 globally colors the `114` result first, then saved script, then file:
 EAX, ECX, EDX instead of EDX, EAX, ECX. A longer or differently ordered
 packet arm is not needed to investigate that choice. The vector reset and
-wide spell initializer are unchanged. The remaining affected consumers of
-the 13-difference source are being replayed.
+wide spell initializer are unchanged. All 27 affected exact units passed:
+the reset in the primary context and 26 units in the 22 remaining contexts.
 
 Both accesses in `156` reach the same virtual instruction base before
 register allocation. In the 221-byte candidate its local range and the

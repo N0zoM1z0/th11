@@ -357,8 +357,8 @@ case 0x129:
     float x = Real(self, 0);
     float y = Real(self, 1);
     float z = Real(self, 2);
-    motion->position.x += x;
-    motion->position.y += y;
+    TranslateAxis(motion->position.x, x);
+    TranslateAxis(motion->position.y, y);
     motion->position.z = z + motion->position.z;
     UpdateSecondaryActorPosition(self);
     break;

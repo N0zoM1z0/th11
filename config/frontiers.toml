@@ -679,7 +679,7 @@ function = "ExecuteSecondaryActorInstruction"
 unit = "execute-secondary-actor-instruction-frontier"
 candidate_size = 16556
 target_sha256 = "bf83d5b8899e06c8a211892e5f0183b97d4893f58736d86810697dab8d66394e"
-residual = ["9E6", "9E8", "9EE", "9FE", "A0A", "A10", "CF6-CFC", "D00-D05", "2D09-2D0E", "2D3D", "32D4-32DB"]
+residual = ["9E6", "9E8", "9EE", "9FE", "A0A", "A10", "2D09-2D0E", "2D3D"]
 [frontier.pause-session-update-callback]
 function = "PauseSessionUpdateCallback"
 unit = "pause-session-update-callback"
