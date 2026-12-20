@@ -155,6 +155,30 @@ with only 22 native entry offsets. The source and ledger stay unchanged.
 Local logs and scripts are under `.analysis/script-run-dec20/`, including
 `result-window-replay-composed.log` and `vm-color.log`.
 
+## Most remaining width shifts come from operand storage
+
+The arithmetic arms distinguish two uses of a popped operand. Float arithmetic
+51/53/55/57 writes back to the left operand before pushing it. For integer
+54/56/58, the converted second operand reaches the arithmetic in EAX without
+being stored into its stack home first. Returning that value while retaining
+its raw operand object for the final push restores all three native widths.
+In 78, publishing the original value directly instead of passing it through
+`PushInt` restores the native 44-byte width.
+
+In the combined probe, opcode 84's separate converted result retains the
+native `0x120` frame and moves the right operand of 59 over the disp8 limit,
+restoring 12 bytes there. This brings 40 of the 89 opcode entries
+to their native offsets (counting entries that share code). The 7,109-byte
+owner has 193 linked fields. Only 68 and 30 have non-native physical widths:
+68's left operand is at `0x80` instead of `0x7C`, adding 12 bytes across four
+operands, and the trace arm is four bytes long. An overlapping result in 84
+fixes 68's length but shrinks the frame to `0x118` and makes 59 short instead.
+
+Start from `next-composite-unary-split-result-top-reload` in the local runner.
+The first register divergence is still the EAX-to-ESI receiver move; a native
+frame and dispatch layout are not enough to remove it. The owner and the
+independent reader are unchanged in maintained source.
+
 ## Changed-source proof and limits
 
 Recursive current linked/COFF contracts select27 prior exact units depending on
