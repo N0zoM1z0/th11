@@ -48,8 +48,12 @@ Before the fix, `FactCanonSort` left the upper Z center-first, with keys
 `0x28025` and `0x2023D`; upper Y was already half-first. Delaying lower Z
 alone left a 1,647-byte body. The byte-identical traces linked in
 `.analysis/stage-cull-dec20/corner-{factors-base-ids,hash-origin}.log`
-locate the separate center load before x87 stack mapping. The successful
-controls are in `corner-coordinate-hash-views.log` and
+locate the separate center load before x87 stack mapping. The exact control
+still uses center-Z base `0x416` and field key `0x28025`. The other operand
+is now a local (`0x102A0`) fed by the promoted reference, so the fix does not
+depend on moving that center base. Eye X likewise no longer presents two
+based fields to the final sort. Both debugger relinks
+reproduce all 1,643 bytes; see `cull-exact-key-summary.log` and
 `half-depth-reference-eye-x.log` in the same directory.
 
 The cold `cull-stage-object` build matches all 1,643 bytes and 11 fields.
