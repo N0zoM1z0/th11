@@ -2481,6 +2481,16 @@ the initial channels first reduces the setters from 75/77 differences to
 Keep the changes private. See `resume/anm-color-api-replayed-baseline.txt`
 and `resume/anm-color-tween-{api-graph,real-member,transfer-delta}.log`.
 
+The full native setter spans confirm that neither RGB pointer is read until
+both control vectors have been cleared. The linked setter instead reads
+`target.red` before even storing the duration. Replacing the packed pointer
+arguments with references or byte spans preserves both complete setter bodies
+and the 68-byte VM diagnostic. Explicitly interleaving the six component
+stores also preserves the caller, but worsens the setters. The gap is in
+lowering the setters' color snapshots, not the callers' stack-slot spelling
+alone. See `.analysis/anm-resume/color-tween-setters-reviewed.txt` and
+`color-tween-{operand-spans,copy-lifetimes}.log` in the same directory.
+
 ### Name the strip base to preserve both loops when restoring opcode 59
 
 Assign the rotation tween's two zero controls directly, as in opcode 56.

@@ -514,9 +514,13 @@ grows the composer to 226 bytes and displaces all dispatcher selectors.
 An unaligned `/GL` quantizer control leaves the dispatcher unchanged and
 recovers the 215-byte composer extent, but the composer still differs at
 28 offsets after pairing all seven fields, and the quantizer shrinks to
-88 bytes. Keep the accepted quantizer source. See `native-compose-and-advance.txt`,
-`compose-wide-candidate.txt`, and `actor-compose-abi.log` in the same evidence
-directory.
+88 bytes. Keep the accepted quantizer source. The narrow quantizer context
+keeps all 99 bytes but emits a 231-byte stack-entry composer. Real member
+receivers and a motion-reference parameter leave that code unchanged, so
+changing only the declaration does not recover the native EBX entry.
+See `native-compose-and-advance.txt`, `compose-wide-candidate.txt`, and
+`actor-compose-abi.log` in the same evidence directory, and
+`.analysis/dispatch-child/compose-narrow-receivers.log` for the narrow controls.
 
 ## Pointer-return correction and exact helpers
 
