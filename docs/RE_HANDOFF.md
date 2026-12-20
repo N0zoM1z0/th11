@@ -40,8 +40,10 @@ Its 17/46 are 112/93 bytes versus native 114/93. 27 and 45 enter `46+0x29`;
 17 must enter `46+0x38` with EDI, not EAX. `compose-shared-right` has the
 same 29/41 matches with the old 109/96-byte 17/46 layout. See
 [the comparison and RNG evidence](ANIMATION_EXECUTION.md#the-compare-and-rng-arms-now-replay-together).
-Keep `axis-independent-aggregate-masked-reference` for its render setup and
-tail, which match two bytes early. Check the math exits and render together.
+Keep `seam-role-vm-render-view` as the whole-owner layout control (97 native
+selectors). Its 112/95 split restores the 1,333-byte update and the later
+render setup and exits at native offsets. Check both math layouts and the
+render windows together.
 
 - `axis-math-local-rng-receiver-aggregate-axis` keeps three calls in 46, but
   gives 112/142/93 bytes in 17/41/46. `math-natural-suffix-separate-mod-output`
@@ -62,7 +64,7 @@ tail, which match two bytes early. Check the math exits and render together.
 
 | Control | What to preserve |
 | --- | --- |
-| `bind-direct-math-strip` | Composes the current math windows and direct binder with two 450-byte strip loops at 28/20 differing bytes (five/three reversed x87 additions). Ring setup, seam, arc setup and timer tail replay two bytes early. The `receiver-join-self-to-vm` control keeps 97 native selectors and places those four render windows at their native offsets, but 46 grows to 95 bytes. |
+| `seam-role-vm-render-view` | Keeps all 415 fields and 15 destination calls. The 1,333-byte update, 62-byte seam, 142-byte arc setup and 143-byte timer tail match at native offsets. Keep `bind-direct-math-strip` for the tighter 28/20 strip operands. [Composed evidence](ANIMATION_EXECUTION.md#the-native-1333-byte-update-composes-with-the-math-windows-and-render-exits). |
 | `event-restore-publish-th10-order-phase-once-render` | Exact event arms 63/81, 139-byte pause/X window and 1,333-byte update through ring setup. The owner is 12 bytes long. |
 | `translation-join-original-reset` | Exact 1,212-byte update with 24 fields and 35 branch roles. Keeps the fan fix, but 83 reverses its X/Z clears. Reverse-chain and paired clears fix 83 and bring back the eight Y-translation add differences. Both UV-wrap products match. |
 | `retained-renderer-lookup-axis-independent-aggregate-masked-reference` | The real renderer caller restores the 21-byte clear and 79-byte lookup without changing the normalized VM, including the child-arm schedules. Keep the actual caller while investigating the separate layer register differences. |

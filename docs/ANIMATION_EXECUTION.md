@@ -3372,6 +3372,32 @@ those 167 differ only by the anonymous namespace's source-path salt. See
 `resume/anm-vm-binder-tail-binding.log`, `resume/anm-render-support-callee-replay.log`,
 and `resume/anm-render-owner-callee-verification.log`.
 
+### The native 1,333-byte update composes with the math windows and render exits
+
+`seam-role-vm-render-view` keeps the 12,056-byte extent, 415 decoded
+fields and 97 native selector offsets. At `0x44D814..0x44DD48`, the
+1,212-byte update and 121-byte ring setup match in place after replaying
+25 fields and 39 branch roles. The 62-byte ring seam, 142-byte arc setup
+and 143-byte callback/timer tail also match at native offsets. The
+112/95-byte 17/46 control keeps all 15 destination calls and the matching
+27/29/41/45 windows; 93/94 still match. Opcode 83 has two reversed X/Z
+clear operands and the strip bodies keep 47/49 operand-byte differences.
+Keep the 28/20 strip control for those two bodies.
+
+Using the word clear in 69 restores all three pre-tween products without
+changing the update expressions. The chained reset in 83 also restores
+the Y translation operands; separating or reversing the clears fixes 83
+but reverses that later addition again. At the ring seam, reading both V
+offsets through the original VM receiver recovers the two vertex-copy
+schedules and removes the following arc-entry jump and alignment. Naming
+only the shared source vertex buffer gives the right sizes but not the
+seam instructions or the final clock add.
+
+The complete-owner diagnostic now leaves 842 differing code bytes and
+seven selector bytes after provisional field replay, down from 3,555/15
+in `bind-direct-math-strip`. These are diagnostic bindings, not an exact
+claim. See `.analysis/anm-resume/{seam-roles-update,seam-roles-audit,seam-composed-owner-survey}.log`.
+
 ### A common strip input fixes the arc's registers, at an entry cost
 
 Loading the vertex buffer once before either strip setup gives both loops
