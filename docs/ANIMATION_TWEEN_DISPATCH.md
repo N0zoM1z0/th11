@@ -485,8 +485,14 @@ int scalar calls already sit at native `+0x2717` and `+0x27D3`. Its body
 still lacks the double `1-t` spill and uses EDX, not ESI, to carry the initial
 integer across the factor call. The spill accounts for the four-byte frame
 increase, and the longer Hermite block pushes its entry branch into the
-near encoding. See `resume/anm-float-scalar-render-support-replay.log` and
-`resume/anm-int-scalar-hermite.txt`.
+near encoding. In the current composed VM, casting the integer channels
+explicitly leaves the 324-byte scalar unchanged. Naming just the double
+`1-t` makes it 343 bytes and shifts the Hermite constant field two bytes
+past native; naming both complements restores that field offset but
+leaves the arm seven bytes too long. The ordinary path still uses EDX in the
+controls that retain its full shape. See
+`.analysis/anm-resume/{int-scalar-review,int-scalar-complement,int-scalar-convert}.log`
+and `resume/anm-int-scalar-hermite.txt`.
 
 Earlier family measurements: int vector 768/768 bytes (254/274 instructions
 aligned; final-add register scheduling remains), float pair 673/673 (217/221;
@@ -496,6 +502,18 @@ EAX-this/ECX-value convention; it needs its real inlined use in this TU.
 Using it inline only for the scalar step's `duration = 0` makes LTCG
 constant-propagate the zero into the copy (`mov [eax+24],0`), so native must
 also have a use with a variable duration (probably the script setter path).
+
+### A progress reference recovers the integer Hermite block
+
+Binding the mode-8 progress to `const float &t` restores the double `1-t`
+spill and the native 332-byte size of `StepAnimationIntScalarTween`. All
+six fields replay in the maintained and constructed-return contexts, and
+both complete VM owners are unchanged after field replay. Five bytes still
+differ in the default path: C2 keeps the initial value in EDX across the
+factor call and subtracts it from EAX, instead of keeping it in ESI and
+subtracting it from EDX. Giving the step, factor, or both a real member
+receiver does not change this assignment. See
+`.analysis/anm-resume/{int-scalar-grouped,int-scalar-member,canonical-int-scalar-warm}.log`.
 
 ### Exact scalar duration setter (2026-12-11)
 
