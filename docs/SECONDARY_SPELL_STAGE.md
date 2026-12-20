@@ -1429,9 +1429,10 @@ fields. Strict differences drop from 301 to **195**: 115 disappear and nine
 appear, including the two name-copy SIB bytes. Fourteen linked fields move
 without changing roles. The narrow cold build and the warm link using the
 maintained 13-difference dispatcher both reproduce the same normalized
-initializer body. The warm link also retains the dispatcher's full body and
-770 fields. The scoped cold consumer replay is still running; the source
-has not been adopted yet.
+initializer body. The cold dispatcher context reproduces that same initializer
+and retains the dispatcher's full body and 770 fields. All eight affected exact
+units passed in seven contexts. The typed handle source is now maintained;
+the initializer is still inexact.
 
 Evidence in `.analysis/dispatch-child/`: `spell-195-narrow-fields-cold.log`,
 `spell-195-typed-clean-wide.log`, `spell-195-clean-prefix.txt`, and

@@ -38,21 +38,6 @@ void __stdcall ResetAndBindStageAnimationVm(
 
 namespace
 {
-struct StageSpellIdSlot
-{
-    AnimationVmId id;
-};
-}
-
-// Reuse caller-owned storage for the factory result. There is no placement
-// deallocator because the storage belongs to the initializer's stack frame.
-__forceinline void *operator new(size_t, StageSpellIdSlot &slot)
-{
-    return &slot.id;
-}
-
-namespace
-{
 // The spell inputs are fields of the shared game-state object at 0x004A56E0.
 struct SpellGameInputsView
 {
@@ -93,13 +78,6 @@ __forceinline void BindStageSpellVm(
     bytes[0x41d] = 0x10;
     bytes[0x41c] = 0x10;
     BindAnimationScript(file, script, vm);
-}
-
-template <typename Storage>
-__forceinline AnimationVmId &CreateStageSpellId(
-    Storage &slot, AnimationFileView *file, int script)
-{
-    return *new (slot) AnimationVmId(CreateAnimationVmId(file, script, 0x16));
 }
 
 __forceinline void CreateStageSpellOverlayVm(int script)
@@ -180,24 +158,26 @@ void __stdcall InitializeSecondarySpellStage(
     stage->flags &= ~0x40u;
     stage->activeFrames = 1;
 
-    StageSpellIdSlot created;
-    stage->followerIds[0] = CreateStageSpellId(created,
-        reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 1).value;
-    stage->followerIds[1] = CreateStageSpellId(created, g_StageSpellOverlayFile, 0x4a).value;
-    stage->followerIds[2] = CreateStageSpellId(created,
-        reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 2).value;
+    AnimationVmId *followers = reinterpret_cast<AnimationVmId *>(stage->followerIds);
+    {
+        const AnimationVmId id = CreateAnimationVmId(
+            reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 1, 0x16);
+        followers[0] = id;
+    }
+    followers[1] = CreateAnimationVmId(g_StageSpellOverlayFile, 0x4a, 0x16);
+    followers[2] = CreateAnimationVmId(
+        reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 2, 0x16);
 
     AnimationVmView *nameVm = FindAnimationVmById(
-        g_RenderBatch, AnimationVmId(stage->followerIds[1]));
+        g_RenderBatch, followers[1]);
     if (!nameVm)
-        stage->followerIds[1] = 0;
+        followers[1].value = 0;
     FormatRightAlignedTextureText(
         reinterpret_cast<FormattedTextVmView *>(nameVm),
         0xffffffu, 0, 0, 0, spellName);
     QueueMeshEffectSound(14);
 
-    stage->positionVmId = CreateStageSpellId(created,
-        g_SecondaryActorFiles->file, 0x8b).value;
+    stage->positionVmId = CreateAnimationVmId(g_SecondaryActorFiles->file, 0x8b, 0x16).value;
     stage->position = g_SecondaryMaster->Slot(0)->state.world.position;
     PositionSecondaryAnimation(AnimationVmId(stage->positionVmId),
         &stage->position);
