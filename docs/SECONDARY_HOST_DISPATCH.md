@@ -56,6 +56,25 @@ related one-byte-short table control, a byte-identical debugger relink
 shows the indexed file load choosing ECX, the factory result choosing EDX,
 and the first velocity copy choosing EAX; the event operand need not change.
 
+A private indexed member that reads the actor's active file, combined with
+passing the typed ID in `113`, restores both `113` and `133` at their native
+entries and the native ECX factory-result publication in `112`. The motion
+receiver itself can stay unchanged. In this body `191` reads world X too
+early and loses five bytes; the two unflagged packet arms exchange six
+bytes when C2 keeps the wrong local X on the x87 stack. Direct world X
+recovers the `191` width and 193 selector positions, but neither packet
+repair composes with that change. See `slot-112-indexed-member-composition.log`
+and `indexed-event-packets-composed.log`.
+
+In the separate all-selector table control, `FactCanonSort` explains why
+`128`'s Y and Z adds change. The late index leaves the base symbols of the
+position X/Y/Z operands at `0x420`, `0x1E70`, and `0x1E77`. Their keys
+become `0x20025`, `0x20025`, and `0x2C025`. That puts Y behind its delta
+and Z ahead of its delta before lowering, the reverse of native. The
+debugger relinks reproduce both complete 16,556-byte bodies. Reordering
+operands in C++ did not fix the base-symbol allocation; see
+`native-133-motion-factor-trace.log` and `native-133-motion-base-symbols.log`.
+
 ## Full extent and entry contract
 
 The complete interval is412E30..416EDB; four CC bytes separate the next owner
