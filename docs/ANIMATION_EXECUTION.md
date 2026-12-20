@@ -3304,6 +3304,32 @@ The pinned VC9 controls were rebuilt from source after the cache retirement.
 See `.analysis/anm-resume/{rebuild,op29-op41-replay,transfer-audit,owner-field-survey}.log`;
 the preserved trial inputs are under `.analysis/anm-resume/trials/`.
 
+### VC9 folds the modulo and trigonometric exits into the RNG arm late
+
+The TH10-style whole assignment, using the TH11 readers and resolver,
+produces a 114-byte opcode 17 in `th10-math-whole-expressions`. After
+replaying all three calls, the first `0x50` bytes match, including both
+roundings to `+0x10`. Both outgoing moves also use the native registers
+(EAX for the literal store, EDI for the variable call), but the branch is
+inverted and the variable edge enters opcode 41 instead of 46. The owner
+is 12,020 bytes with 414 fields. Giving RNG separate literal and resolved
+stores does not recover the native split: 27 acquires the common suffix
+and 17 expands to 146 bytes. Use the 114-byte arm as a control for the
+operand lifetime, not as the new owner baseline.
+
+Debugger relinks reproduced the full owner bytes in both controls. In
+the whole-expression link, 18 real destination call tuples survive
+`dop2_CodegenFinish`. The final `FgDoLateFlowOpts` reduces them to 14 and
+encoding retains those 14. `FgMdInstrsMatch` returns equal for the three
+27/45/46 pairs with 41 inside `FgDoCommonTailMerge`, and for the 17/41 pair
+inside `FgTryTailMerge`. The explicitly shared 112/93-byte graph has 15
+calls before and after this pass. The real lookup body also matches all
+124 bytes when reconstructed as a member, without changing the call
+schedule; this is a caller-flow problem, not a missing lookup ABI.
+
+Use `.analysis/anm-resume/{th10-math-audit,trace-late-math-pairs,member-abi}.log`
+and `c2-anm-late-math-*.trace` under `.analysis/gpt-6.2-sol-boss190/`.
+
 ### A UV snapshot improves both strips without reopening the math arms
 
 In the 112/93-byte math-exit graph above, taking the first sprite U

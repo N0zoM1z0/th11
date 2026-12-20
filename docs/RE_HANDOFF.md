@@ -52,16 +52,17 @@ tail, which match two bytes early. Check the math exits and render together.
   41 or grow 46; none recovered the 17 trampoline and the full 46 together.
   Opcode 29 is a useful spill check: the aggregate-axis link swaps its two
   native float homes. See `resume/anm-math-{natural-suffix-audit,natural-suffix-entries,output-pointer-audit,stack-home-coupling}.log`.
-- The folded graph has 15 destination-call candidates in the compiler tuple
-  snapshot at epilog entry but 14 direct calls in the byte-reproduced PE.
-  Trace the actual operands through final emission before attributing the
-  loss to a specific pass. See `resume/anm-retained-lookup-math-trace.log`.
+- `th10-math-whole-expressions` recovers the 114-byte 17 with its first
+  `0x50` bytes matching, but its outgoing paths are reversed and the
+  variable edge enters 41. Byte-reproduced VC9 traces locate the 18-to-14
+  call reduction in final `FgDoLateFlowOpts`. Keep the 112/93-byte graph as
+  the primary math control. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).
 
 ### Keep these complementary controls
 
 | Control | What to preserve |
 | --- | --- |
-| `vertex-world-y-ref` | Composes the current math windows with two 450-byte strip loops at 28/20 differing bytes (five/three reversed x87 additions). Ring setup, seam, arc setup and timer tail still replay two bytes early. Keep `strip-u-receiver-shared-uv` for the native-offset render setup and tail. |
+| `bind-direct-math-strip` | Composes the current math windows and direct binder with two 450-byte strip loops at 28/20 differing bytes (five/three reversed x87 additions). Ring setup, seam, arc setup and timer tail replay two bytes early. The `receiver-join-self-to-vm` control keeps 97 native selectors and places those four render windows at their native offsets, but 46 grows to 95 bytes. |
 | `event-restore-publish-th10-order-phase-once-render` | Exact event arms 63/81, 139-byte pause/X window and 1,333-byte update through ring setup. The owner is 12 bytes long. |
 | `translation-join-original-reset` | Exact 1,212-byte update with 24 fields and 35 branch roles. Keeps the fan fix, but 83 reverses its X/Z clears. Reverse-chain and paired clears fix 83 and bring back the eight Y-translation add differences. Both UV-wrap products match. |
 | `retained-renderer-lookup-axis-independent-aggregate-masked-reference` | The real renderer caller restores the 21-byte clear and 79-byte lookup without changing the normalized VM, including the child-arm schedules. Keep the actual caller while investigating the separate layer register differences. |
