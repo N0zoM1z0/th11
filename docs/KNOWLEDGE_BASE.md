@@ -668,6 +668,18 @@ motion pointer, reference, or `memcpy` destination also retain the old
 caller. See `.analysis/dispatch-child/merge-reset-124-clobber-fields.log`,
 `merge-reset-ctor-124.log`, and `merge-reset-124-motion-return.log`.
 
+The 30-byte clobber was not necessary. Defining the reset `inline` while
+retaining `__declspec(noinline)` restores the same ESI lifetime without
+changing the 27-byte body or the EAX input. The free function preserves
+its existing decorated symbol and has a complete public PDB contribution
+in the dispatcher's TU. A method defined in its class does the same;
+moving the identical method body out of line restores the old caller.
+The aligned dispatcher replays all 770 fields at 89 differences, with
+only the two velocity copies left in `133`. The operands themselves are
+right, but they still rotate ECX/EDX/EAX. See
+`.analysis/dispatch-child/merge-reset-inline-free-124.log`,
+`merge-reset-static-member-124.log`, and `merge-velocity-89.log`.
+
 A fixed-index array view of the four
 contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
