@@ -174,10 +174,21 @@ owner has 193 linked fields. Only 68 and 30 have non-native physical widths:
 operands, and the trace arm is four bytes long. An overlapping result in 84
 fixes 68's length but shrinks the frame to `0x118` and makes 59 short instead.
 
-Start from `next-composite-unary-split-result-top-reload` in the local runner.
-The first register divergence is still the EAX-to-ESI receiver move; a native
-frame and dispatch layout are not enough to remove it. The owner and the
-independent reader are unchanged in maintained source.
+The stack-packing trace compares byte-identical debugger relinks of the
+separate and overlapping 84 results. The separate result does not create
+another color: both layouts have 67. Instead, removing the seven-use `_slot`
+changes the order of the 4- and 8-byte colors and the gaps between them. Most
+arithmetic homes move four bytes to the other side of their native slots.
+This accounts for the 59/68 width trade; rewriting those comparisons in
+isolation did not fix it.
+
+In `next-composite-home-trace-both`, sharing a numeric operand between trace
+and 87 moves 87's end-Y spill to the native `0x20`. After six linked fields and
+one loop exit are replayed, only the five VM-register operands differ in the
+111-byte arm. The full 7,109-byte candidate still has the two width gaps and
+the EAX-to-ESI entry. The diagnostic checks the order and targets of all 130
+calls and all 63 local fields; a matching arm does not repair the full owner.
+The owner and the independent reader are unchanged in maintained source.
 
 ## Changed-source proof and limits
 
