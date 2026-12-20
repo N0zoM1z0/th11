@@ -6037,7 +6037,7 @@ linkages = [
   { offset = 0x3408, type = "REL32", target = 0x424DF0, symbol = "?CreateSecondaryHostObject@@YGHPBXH@Z" },
   { offset = 0x3419, type = "REL32", target = 0x410880, symbol = "?ResetSecondaryHostEffectSnapshot@@YIPAUSecondaryHostEffectSnapshot@@PAU1@@Z" },
   { offset = 0x3420, type = "REL32", target = 0x417D90, symbol = "?SecondaryHostIntegerDestination@@YGPAHPAUSecondaryActorStateView@@@Z" },
-  { offset = 0x3455, type = "DIR32", target = 0x4984F0, symbol = "__real@3fecccccc0000000" },
+  { offset = 0x344F, type = "DIR32", target = 0x4984F0, symbol = "__real@3fecccccc0000000" },
   { offset = 0x34EA, type = "REL32", target = 0x417D80, symbol = "?ReadSecondaryHostInteger@@YGHPAUSecondaryActorStateView@@H@Z" },
   { offset = 0x34FE, type = "REL32", target = 0x417D80, symbol = "?ReadSecondaryHostInteger@@YGHPAUSecondaryActorStateView@@H@Z" },
   { offset = 0x3519, type = "REL32", target = 0x45D550, symbol = "?ReadSecondaryFloatArgument@@YGMPAUSecondaryVm@@H@Z" },

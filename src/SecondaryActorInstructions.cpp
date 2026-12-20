@@ -166,18 +166,16 @@ __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateVi
     const CameraVector &world = self->world.position;
     const CameraVector &local = RecordLocal(self, index);
     const CameraVector &offset = RecordOffset(self, index);
-    const double localX = local.x;
     if (offset.z > 0.89999997615814209)
     {
-        const CameraVector position = { static_cast<float>(localX + offset.x),
+        const CameraVector position = { self->recordLocal[index].x + offset.x,
             self->recordLocal[index].y + offset.y, local.z + offset.z };
         output = position;
         output.z = 0.0f;
     }
     else
     {
-        const CameraVector position = { static_cast<float>(localX + world.x),
-            local.y + world.y, local.z + world.z };
+        const CameraVector position = AddPacketPosition(local, world);
         output = position;
     }
 }
