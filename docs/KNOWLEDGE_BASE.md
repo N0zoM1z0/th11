@@ -655,6 +655,19 @@ field replay. See
 `resume/case133-caller-split.log` and
 `.analysis/dispatch-child/merge-reset-preset-128.log`.
 
+On the 124-difference packet graph, a range-copy control that returns
+its one-past destination makes VC9 keep the destination in ESI. The first
+57 bytes of `133` now match, including the call setup, and both flag
+masks use their native registers. The six velocity loads still rotate
+through ECX/EDX/EAX rather than EAX/ECX/EDX. Replaying their reviewed fields
+leaves 42 differences in `133` and 89 in the dispatcher. The reset itself
+grows to 30 bytes to advance EAX, so this does not replace the exact reset.
+An in-place preset constructor reproduces the 27-byte reset but still
+uses EAX for the caller's live pointer. Returns of the unchanged
+motion pointer, reference, or `memcpy` destination also retain the old
+caller. See `.analysis/dispatch-child/merge-reset-124-clobber-fields.log`,
+`merge-reset-ctor-124.log`, and `merge-reset-124-motion-return.log`.
+
 A fixed-index array view of the four
 contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
