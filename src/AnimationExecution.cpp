@@ -1,7 +1,7 @@
 #include "AnimationExecution.hpp"
 #include "AnimationProjectedQuad.hpp"
 #include "AnimationQuad.hpp"
-#include "AnimationSpriteBinding.hpp"
+#include "AnimationSpriteBindingFile.hpp"
 #include "AnimationFan.hpp"
 #include "SecondaryEmitterAnimation.hpp"
 

@@ -226,7 +226,7 @@
             int sprite;
             if (self->spriteTransform) sprite = self->spriteTransform(self, ReadI(self, instruction, 0));
             else sprite = ReadI(self, instruction, 0);
-            self->BindAnimationSprite(reinterpret_cast<AnimationDocumentView *>(self->file), sprite);
+            reinterpret_cast<SpriteBindingFileView *>(self->file)->BindAnimationSprite(self, sprite);
             self->spriteFrame = self->time.current;
             break;
         }
@@ -247,7 +247,7 @@
                 unsigned int count = ReadI(self, instruction, 1);
                 sprite = Add(static_cast<int>(RandomNext32(&g_TextRandomState) % count), first);
             }
-            self->BindAnimationSprite(reinterpret_cast<AnimationDocumentView *>(self->file), sprite);
+            reinterpret_cast<SpriteBindingFileView *>(self->file)->BindAnimationSprite(self, sprite);
             self->spriteFrame = self->time.current;
             break;
         }

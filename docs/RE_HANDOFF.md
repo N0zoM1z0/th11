@@ -26,6 +26,10 @@ complete cold owners reproduce their warm controls, including all 415 field
 roles and all 104 selectors. The cold context was
 `$HOME/th11-animation-axis-aggregate-cold`. See
 `resume/anm-axis-aggregate-{canonical,cold,cold-owner-audit,cold-windows}.log`.
+The current cold primary keeps that extent and now calls the 389-byte sprite
+binder directly in 3/102; only two of its 415 fields change. All 91 affected
+exact units passed, with the three path-salted leaves rerun at the canonical
+path. See `.analysis/anm-resume/binder-cold*.log`.
 
 ### Next: close the shared math exits before composing render fixes
 

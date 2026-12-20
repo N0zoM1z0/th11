@@ -3323,19 +3323,21 @@ maintained primary does not take the paired strip improvement when the U
 snapshot is transferred by itself. Keep the composed graph as the next render
 control. See `.analysis/anm-resume/{strip-provenance-replay,vertex-audit,strip-transfer-audit}.log`.
 
-### The sprite-binding calls reach the native body through a thunk
+### The VM now calls the sprite binder directly
 
-Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`
-wrapper, which tail-jumps to the 389-byte `SpriteBindingFileView` owner. The
-support owner matches all 389 bytes after replaying its one constant field.
-Both VM call sites already put the VM in EAX, the sprite in ECX and the file
-in EDX, as in the target. The original calls the body directly; the wrapper
-is the only extra hop. Calling the actual file view in both source call
-sites now produces direct edges to that complete 389-byte body in both
-controls. The two complete VM comparisons differ only in those bindings:
-all non-address bytes, 104 table entries and 413 other field roles are
-unchanged. Opcodes 3 and 102 still replay all 325 bytes and 12 fields.
-See `resume/anm-direct-binder-full-owner-delta.log`.
+Opcodes 3 and 102 call `SpriteBindingFileView::BindAnimationSprite` without
+the five-byte VM wrapper, matching native call sites `0x44BCFF` and
+`0x44BDDB`. Both already pass VM in EAX, sprite in ECX and file in EDX.
+In the 11,976-byte cold primary, only REL32 fields `+0x81F` and `+0x8FD`
+change; all other bytes and field roles, including the 104 table entries,
+are unchanged. The binder continues to match all 389 bytes after replaying
+its one constant field. In the diagnostic render controls, both arms still
+replay all 325 bytes and 12 fields.
+
+All 91 affected exact units passed: 88 in `$HOME/th11-binder-link-cold` with
+the committed script reader, and the three path-salted interpreter leaves
+in the canonical checkout. See `.analysis/anm-resume/binder-cold*.log` and
+`resume/anm-direct-binder-full-owner-delta.log`.
 
 The same two controls also retain the constructed stage tween's 883-byte
 body with all four fields and three real VM call sites. The complete argument
