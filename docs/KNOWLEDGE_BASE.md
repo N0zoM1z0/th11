@@ -937,9 +937,21 @@ Z spill (26 bytes). Other coordinate spellings did not fix that world
 path without shifting the packet arms again. Debugger relinks reproduce both
 complete dispatchers. At `Color` exit the maintained link reads local Y/Z
 before world Y/Z, while the composition reads world first; `X87Map`
-keeps that order. See `.analysis/dispatch-child/` logs
-`layer-103-compare`, `review-moved-fields`, `compose-record-axes`, and
-`record-world-phase-window`.
+keeps that order. Anchoring the two additions on the unique
+`EmitSecondaryHostRecord` call places the reversal earlier, in
+`FactCanonSort`. For Y, the decisive local/world keys are
+`0x0103FFF6`/`0x0103FF76` in the maintained graph and
+`0x01030016`/`0x0103FF96` in the composition. Both low words increased by
+`0x20`, which wraps the local key. Z does the same.
+
+Inlining the single-use destination read in `19B` preserves the source
+read before it and does not change that arm's bytes. In the composed
+`103`/`128` graph it restores all of `191`, including the two field adds
+and the Y store. The warm owner has 137 strict differences with 195 native
+selectors and all 770 fields replayed. The seven remaining `128` differences
+are in X, where the old graph had six in Y. See `.analysis/dispatch-child/`
+logs `record-emit-anchor`, `record-key-scope`, `record-key-137-replay`,
+and `review-moved-fields`.
 
 Reading the saved script first in `114` brings the dispatcher to 155
 strict differences, but exchanges two wrong operand bytes for a new
