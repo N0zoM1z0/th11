@@ -86,20 +86,27 @@ local-X load above its elevation branch, making that arm six bytes short;
 `1AD` gains the same six bytes by duplicating its X load. The whole size
 therefore stays 16,556 even though six selector positions change.
 
-Binding relative offset X to a promoted reference in `StorePacketPosition`
-restores all selector positions and the entire 510-byte `1AD/1B2` arm.
-In combination with the indexed table in `112`, `10D` now matches its full
-102 bytes, five fields and shared exit to `0x41346D`, while `133` still
-matches all 201 bytes at its native entry. The 471-byte `19C` is the right
-size but starts the relative X/Y additions with offset instead of local,
-and starts absolute X with local instead of world. This control has 79
-strict differences after all 770 fields replay; retain it privately. Fixing
-`19C`'s 12 operand differences would make this combination better than the
-maintained owner. In `118`, reversing the addition arguments only moves the
-same operand problem to another coordinate.
+In the first native-layout control, promoting relative offset X restores
+the packet widths, but `19C` loads the wrong operand first for relative X/Y
+and absolute X. Direct indexed offset Y gives C2 a separate field producer
+and fixes relative Y without moving the remaining additions. Reading indexed
+local X in the absolute sum fixes that load order but makes `1AD` six bytes
+long again. Passing the indexed local record to `1AD`'s absolute sum restores
+its shared X load. Finally, promote **local** X in `19C`'s relative sum;
+that puts the local coordinate on the x87 stack first and folds the offset
+into `fadd`.
 
-Evidence: `.analysis/dispatch-child/slot-75-native-114-10d-ghidra.log`,
-`slot-75-fixed-native-role-summary.log`, and `slot-75-fixed-packet-world-compose.log`.
+The resulting cold candidate has **67 strict differences** over 16,556 bytes,
+all 195 native selector positions and 770 reviewed fields. It matches all of
+`10D` (102 bytes), `133` (201), `19C/1AF` (471) and `1AD/1B2` (510). Compared
+with the 79-difference control, only the 12 operand bytes in `19C` change. The 27-byte reset still passes and the wide
+spell initializer is unchanged. Affected caller replay is pending. The
+remaining `112` gap includes the early file load and fused script sum;
+inlining wrapped arithmetic fuses the sum but swaps one byte of width
+between `11D` and `121` and disturbs the velocity-copy rotation.
+
+Evidence in `.analysis/dispatch-child/`: `slot-67-strict-cold.log`,
+`slot-79-packet-factor-lowering.log`, and `slot-67-launch-wrap-windows.log`.
 
 ## Full extent and entry contract
 
