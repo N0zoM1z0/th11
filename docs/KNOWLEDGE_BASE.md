@@ -977,6 +977,18 @@ all selector offsets, but puts the load before the depth comparison instead
 of after `FNSTSW`. That is also the remaining scheduling error in `1AD`.
 See `.analysis/dispatch-child/packet-19c-{aggregate-19d-window,19d-x-double-window}.log`.
 
+On the 128-byte counter graph, passing `self->recordLocal[index]` directly to
+`AddPacketPosition` restores the whole 471-byte `19C` instruction window
+under field masking. The six-byte X head merge moves from `19D` to `1AC`.
+Tracing the four packet creation calls in byte-identical relinks shows why:
+by Lower, `19D`'s shared local X has moved from first to second in both
+adds, while `1AC`'s local X now leads both. The corresponding factor keys
+move from `0x2E225` to `0x20225` and from `0x2C325` to `0x2E325`.
+Reading the flagged packet's indexed local X directly repairs its relative
+branch but leaves world X first in the absolute arm. The useful next target
+is that remaining branch head, not another double snapshot. See
+`.analysis/dispatch-child/packet-128-{exact-line-3019,exact-line-3243,x-source-good,x-source-split}.log`.
+
 Reading the saved script first in `114` brings the dispatcher to 155
 strict differences, but exchanges two wrong operand bytes for a new
 wrong register at `+0xA10`. The script/file load order is native in that
