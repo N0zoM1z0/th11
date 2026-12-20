@@ -123,6 +123,38 @@ frame to128 and still keeps the wrong VM register. Neither establishes original
 class ownership. Removing the explicit reference-index mask gives7,041/5,843
 and does not solve allocation; the maintained well-defined wrapping is retained.
 
+## Recover the two missing result calls before tuning stack slots
+
+The current wide `RunSecondaryScript` baseline is 7,085 bytes against 7,093
+native, with 191 linked fields. All 89 selector bytes agree, but only 22
+opcode entry offsets agree. A warm relink of the committed reader reproduced
+the entire baseline body byte for byte from the cold scalar-tween snapshot.
+
+* In opcode 84, separating the converted-float result from the raw integer
+  result and rereading the stack top restores both push sites and the native
+  107-byte width. Three linked calls and two common-loop exits can be replayed;
+  38 bytes still differ, including the choice of result slot and scheduling
+  in the raw path. Overlapping the result storage with a union does not remove
+  those differences.
+* Opcode 87 can recover the native 111-byte width and its own destination call
+  without losing the X-push-before-Y-read order. Changing the publication in
+  **82** to a copy of the rounded float keeps C2 from folding the two tails.
+  In 87, replay of its six calls and one loop exit leaves just seven bytes:
+  five VM-register operands and the two uses of the end-Y spill (`0x18`
+  instead of `0x20`). Copying in 87 itself uses an integer store instead of
+  the native x87 store. Widening the result in 82 is another way to split the
+  tails; a local result union in 87 instead introduces a long spill and reload.
+* A stack pointer cached across switch arms moves the VM to EDI, but C2
+  changes the private entry from EAX to a stack argument. The first general
+  register pick changes from ESI to EBP in byte-identical debugger relinks.
+  A case-local stack alias leaves the baseline unchanged. Recover EDI while
+  retaining native `mov edi, eax`; the register name alone is not the fix.
+
+The native-width probes compose, but their complete owner is 7,121 bytes
+with only 22 native entry offsets. The source and ledger stay unchanged.
+Local logs and scripts are under `.analysis/script-run-dec20/`, including
+`result-window-replay-composed.log` and `vm-color.log`.
+
 ## Changed-source proof and limits
 
 Recursive current linked/COFF contracts select27 prior exact units depending on
