@@ -3573,8 +3573,19 @@ retains the VM's non-field bytes and selector offsets. The changed calls
 bind to the new members, and all three complete 112-byte bodies still
 match after replaying eleven fields each. VC9 gives the receiver the same
 private stack argument as the free factory. No source migration is needed:
-this does not recover the later file load or the layer register in 90/92.
-See `.analysis/anm-resume/child-member-audit.log`.
+this does not recover the later file load or the layer register in 90/92
+(`.analysis/anm-resume/child-member-audit.log`).
+
+In the 68-byte control, byte-identical relinks trace the actual layer and
+file loads just before each factory call. Opcodes 92/96/97 select ECX for
+layer in global allocation, with zero cost for both ECX and EDX. Exact 95
+reaches local allocation for both loads and gets the native EDX layer and
+EAX file. Taking 90's script by reference makes its file load local in EAX
+and fixes its push order, but its layer becomes a global ECX value and 92
+regresses. Local argument aggregates and additional script/layer reference
+combinations did not compose these two schedules. See
+`.analysis/anm-resume/child-factory-{90,92,95,96,97}-trace.log` and
+`child-homes-owner.log`.
 
 ### The VM now calls the sprite binder directly
 
