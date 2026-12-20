@@ -3398,6 +3398,27 @@ symbol binding in the explicitly selected RNG graph.
 
 See `.analysis/anm-resume/{child-subset-audit,child-closed-owner-survey,child-closed-update-audit,child-closed-render,rng-output-receiver}.log`.
 
+### The shared sample home fixes 29 and the formal VM receiver fixes the update
+
+Putting only the RNG output into the interpreter's existing float scratch
+slot also gives opcode 29 its native comparison spill operands. Opcode 29
+now matches all 68 bytes after its two calls and branch edges are replayed.
+`rng-scratch-output-only` keeps the 138-byte RNG arm and all 104 selector
+offsets, and leaves 138 differing owner code bytes. Using the scratch slot
+only for the RNG input also fixes 29, but folds 41's destination lookup into
+46 and shortens 41 to 111 bytes.
+
+Use `vm->translation.x` rather than the derived `self` view for just the
+X add. A reference to the X field in `self` makes the same local change;
+reversing the source operands or copying them to locals does not. The
+entire 1,212-byte update now matches at its native offset, including 24
+fields and 35 branch roles. Keep `last-x-formal-vm-member` as the matching
+update control: its strip bodies regress to 34/38, leaving 155 differing
+owner code bytes. The outer update source can change x87 scheduling even
+inside the expanded strip helper.
+
+See `.analysis/anm-resume/{rng-scratch-audit,rng-scratch-owner-survey,last-x-audit,last-x-render,last-x-owner-survey}.log`.
+
 ### The VM now calls the sprite binder directly
 
 Opcodes 3 and 102 call `SpriteBindingFileView::BindAnimationSprite` without

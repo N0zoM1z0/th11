@@ -33,24 +33,23 @@ path. See `.analysis/anm-resume/binder-cold*.log`.
 
 ### Next: keep the matching math exits while recovering RNG and update order
 
-Start from `child-subset-96-only` under `.analysis/anm-resume/trials/`.
+Start from `rng-scratch-output-only` under `.analysis/anm-resume/trials/`.
 The 12,056-byte owner has all 104 native selector offsets, 415 decoded
-fields and 15 destination calls. Opcodes 17/27/45/46 match in full, including
-the three shared entries. The complete-owner diagnostic has 142 differing
-code bytes and no table differences. See [the composed child and update
-windows](ANIMATION_EXECUTION.md#child-argument-lifetimes-cut-the-remaining-owner-differences-to-142).
+fields and 15 destination calls. Opcodes 17/27/29/45/46 match in full,
+including the three shared entries. The complete-owner diagnostic has
+138 differing code bytes and no table differences. See [the scratch home
+and update controls](ANIMATION_EXECUTION.md#the-shared-sample-home-fixes-29-and-the-formal-vm-receiver-fixes-the-update).
 
 - Preserve 41's independent 138-byte scope. The current text RNG receiver
   moves four bytes early and leaves result home `+0x14` instead of `+0x10`.
   Transferring the earlier exact 41 source folds its output into 46 and
-  truncates it to 103 bytes. Four spill bytes remain in 29. Use
-  `transfer-compose-axis-math-local-rng-receiver-aggregate-axis` for their
-  jointly matching windows.
-- The full update has eight reversed X-translation operand bytes left.
-  The ring/seam/arc/timer setup and exits match, and the two strip bodies
-  retain 20/27 differences. The signed layer snapshots give 92 and 96 just
-  two register differences each. Keep `seam-role-vm-render-view` as the
-  separate 1,333-byte update control.
+  truncates it to 103 bytes. Use
+  `transfer-compose-axis-math-local-rng-receiver-aggregate-axis` for the
+  earlier independent RNG match.
+- `last-x-formal-vm-member` matches the full 1,212-byte update in place,
+  but its 34/38 strip bodies are worse than `rng-scratch-output-only`'s
+  20/27. The ring/seam/arc/timer setup and exits match in both. The signed
+  layer snapshots give 92 and 96 just two register differences each.
 - Whole-expression controls can lose calls in final `FgDoLateFlowOpts`.
   The explicit modulo destination selection keeps the native variable
   trampoline and literal-store order. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).
