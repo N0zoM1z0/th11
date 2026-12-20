@@ -686,7 +686,7 @@ function = "ExecuteSecondaryActorInstruction"
 unit = "execute-secondary-actor-instruction-frontier"
 candidate_size = 16556
 target_sha256 = "bf83d5b8899e06c8a211892e5f0183b97d4893f58736d86810697dab8d66394e"
-residual = ["5DD-5E0", "5E3", "5E9-5F1", "5F3", "5F5", "5F7", "9E6", "9E8-9E9", "9EE-9EF", "9FE", "A0A", "A3D", "A49", "A4F", "A55-A56", "A5B", "A5D-A5E", "AE3", "AE7", "B14", "B1D", "B2F", "B37-B4C", "B51-B52", "B54-B57", "B59-B5D", "B5F-B60", "B65-B68", "B6B-B6C", "B71-B74", "B77-B78", "B7D-B80", "B83-B84", "B8A", "B9E", "BA4", "BA7", "BAC", "BB2", "BB5", "D00-D05", "2D09-2D0E", "2D3D", "2DC6-2DC9", "2DCC", "2DCE-2DD0", "2DD2", "2E8E", "2E94", "2E9E", "2EA4", "3449", "344D-3451", "3453-3454", "3459-345A"]
+residual = ["9E6", "9E8-9E9", "9EE-9EF", "9FE", "A0A", "A3D", "A49", "A4F", "A55-A56", "A5B", "A5D-A5E", "AE3", "AE7", "B14", "B1D", "B2F", "B37-B4C", "B51-B52", "B54-B57", "B59-B5D", "B5F-B60", "B65-B68", "B6B-B6C", "B71-B74", "B77-B78", "B7D-B80", "B83-B84", "B8A", "B9E", "BA4", "BA7", "BAC", "BB2", "BB5", "CF6-CFC", "2D09-2D0E", "2D3D", "2DC6-2DC9", "2DCC", "2DCE-2DD0", "2DD2", "2E8E", "2E94", "2E9E", "2EA4", "3449", "344D-3451", "3453-3454", "3459-345A"]
 [frontier.pause-session-update-callback]
 function = "PauseSessionUpdateCallback"
 unit = "pause-session-update-callback"

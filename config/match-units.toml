@@ -5572,7 +5572,7 @@ linkages = [
   { offset = 0x5A4, type = "REL32", target = 0x45D4B0, symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z" },
   { offset = 0x5BA, type = "REL32", target = 0x4562E0, symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z" },
   { offset = 0x5D8, type = "REL32", target = 0x45D4B0, symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z" },
-  { offset = 0x5E4, type = "DIR32", target = 0x4A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
+  { offset = 0x5DE, type = "DIR32", target = 0x4A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x600, type = "REL32", target = 0x455BC0, symbol = "?CreateSecondaryEmitterAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z" },
   { offset = 0x61B, type = "REL32", target = 0x45D4B0, symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z" },
   { offset = 0x634, type = "REL32", target = 0x456520, symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z" },

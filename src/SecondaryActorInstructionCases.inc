@@ -154,8 +154,9 @@ case 0x103:
     if (script >= 0)
     {
         script = Integer(self, 1);
-        *id = CreateSecondaryEmitterAnimationVmId(
-            File(Selection(self).file), script, AddInteger(self->enabled, 6));
+        AnimationFileView *file = File(Selection(self).file);
+        const int layerBase = self->enabled;
+        *id = CreateSecondaryEmitterAnimationVmId(file, script, AddInteger(layerBase, 6));
         if (slot == 0)
         {
             Selection(self).savedScript = Integer(self, 1);
@@ -351,12 +352,11 @@ case 0x128:
 case 0x129:
 {
     SecondaryMotionView *motion = instruction->opcode == 0x128 ? &self->local : &self->offset;
-    float *positionY = &motion->position.y;
     float x = Real(self, 0);
     float y = Real(self, 1);
     float z = Real(self, 2);
     motion->position.x += x;
-    *positionY += y;
+    motion->position.y += y;
     motion->position.z = z + motion->position.z;
     UpdateSecondaryActorPosition(self);
     break;
@@ -823,8 +823,7 @@ case 0x190:
 case 0x19b:
 {
     int source = Integer(self, 1);
-    int destination = Integer(self, 0);
-    *Record(self, destination) = *Record(self, source);
+    *Record(self, Integer(self, 0)) = *Record(self, source);
     break;
 }
 case 0x191:
