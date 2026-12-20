@@ -381,6 +381,18 @@ call-preparation blocks but does not recover ECX. Debugger and ordinary
 links agree over all 9,758 `.text` bytes. Trace:
 `.analysis/compiler-vc9/menu-page0f-column-base-20261204.txt`.
 
+The native score-name and pause-name keyboard loops use the same ECX
+remainder after calling `AsciiManagerPrint`. In the replay-save candidate,
+computing the selected color as yellow minus a conditional darkening
+amount restores all three remainder operands. This keeps the complete
+964-byte owner and all 50 fields, but the color block itself differs in
+25 bytes, so the source is not promoted. The debugger reproduces both
+complete bodies. The darkening form adds an EAX pick for the yellow
+base between the original EDX choice and the final remainder. Holding
+the column or selection in a named local, and sharing the cursor with
+the enclosing loop, does not create that pick. See
+`.analysis/menu0f-dec20/{native-keyboard-siblings,keyboard-color-mask,keyboard-register-cursor-r2}.*`.
+
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that
 guard recover both state-3 exits, including the active keyboard's two writes
