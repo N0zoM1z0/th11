@@ -27,9 +27,10 @@ and [the counter change](KNOWLEDGE_BASE.md#read-the-spell-counter-value-from-the
 
 `133` accounts for 77 of the remaining bytes. Keep the exact 27-byte vector
 reset and find a caller lifetime that holds its destination in ESI across
-the call. The private `19C` control matches the masked instruction window,
-but moves `19D`'s six-byte X head merge to `1AC`; the flagged world branch
-still needs to load local X first.
+the call. The line/flagged projection now reaches 124 differences in the
+cold primary, with `19C`, `19D` and `1AC` matching together; its scoped replay
+is in progress. The 116-byte unflagged diagnostic still regresses the Y add
+in `128`.
 
 ## Animation VM checkpoint: `ExecuteAnimationVm` (`0x44B4B0`)
 
@@ -86,5 +87,5 @@ constructed-return graph is not the maintained ABI.
 | Owner | Next useful work |
 | --- | --- |
 | `UpdateSecondaryActorState` (`0x411750`) | 4,151/4,230 bytes. The 4,208-byte mesh probe recovers falloff homes and guarded radius square. Resolve damage reloads and mesh scheduling next. [Notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
-| `InitializeSecondarySpellStage` (`0x40C650`) | 1,808 bytes, 308 strict differences after 101 fields. Keep the free binder and recover the early publication schedule. [Notes](SECONDARY_SPELL_STAGE.md#discard-the-late-animation-result); cold base `$HOME/th11-spell-scalar-cold`. |
+| `InitializeSecondarySpellStage` (`0x40C650`) | 1,808 bytes, 301 strict differences after 101 fields. Cold narrow and wide agree; all eight affected exact units passed. Next: recover the follower result setup and publication. [Notes](SECONDARY_SPELL_STAGE.md#keep-the-destination-returned-by-the-record-name-copy). |
 | `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate, 135 paired field roles. The first remote-X master load still uses EAX instead of EDX. [Notes](SECONDARY_GLOBALS.md). |
