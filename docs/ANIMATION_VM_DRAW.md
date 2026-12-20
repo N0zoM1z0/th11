@@ -1,11 +1,10 @@
 # VM submission and draw dispatch
 
-The complete1,112-byte submission body now has maintained source in
-`src/AnimationVmDraw.cpp`, along with its unrounded coordinate builder and
-three dispatch wrappers. These five mappings cover1,869 target bytes.
-Six additional boundary/origin reviews cover the five neighboring owners
-below and the existing CRT primitive. Five engine origins remain
-indeterminate; the verified CRT member is classified as a library exclusion.
+The 1,112-byte submission owner has maintained source in
+`src/AnimationVmDraw.cpp`, along with the unrounded coordinate builder and
+immediate wrappers. The rotated builder is in `src/AnimationVmRotation.cpp`;
+the adaptive wrapper now belongs to `src/AnimationVmRendererOwner.cpp`.
+The reviewed CRT rounding primitive is a library exclusion.
 
 | Function | Address | Target bytes | Current state |
 | --- | --- | ---: | --- |
@@ -13,7 +12,7 @@ indeterminate; the verified CRT member is classified as a library exclusion.
 | DrawUnrotatedAnimationVm | 4500B0 | 51 | Source present; non-exact |
 | BuildUnroundedAnimationVmQuad | 4500F0 | 537 | Exact linked proof |
 | DrawUnroundedAnimationVm | 450310 | 54 | Exact linked proof |
-| BuildRotatedAnimationVmQuad | 4503D0 | 571 | Reviewed boundary; source open |
+| BuildRotatedAnimationVmQuad | 4503D0 | 571 | Source present; non-exact |
 | DrawAdaptiveAnimationVm | 450610 | 115 | Source present; non-exact |
 | CRT _frnd | 489CED | 20 | Library origin; excluded |
 
@@ -175,11 +174,11 @@ The color25 and appender142 units were replayed because their canonical
 AnimationQuad caller context changed; both remain exact. Only these six
 units were cold-built, not the full cohort.
 
-Current source contributions are submission1,190 bytes/858 diagnostic
-differences, unrotated wrapper49/27, adaptive wrapper117/60 and state348/216.
-The unrotated frame and the opaque rotated callee's private register behavior
-remain concrete wrapper gaps. Submission still differs in CRT call/inlining,
-frame and operand scheduling; complete source is not byte equality.
+That checkpoint measured the submission at 1,190 bytes with 858 diagnostic
+differences. The unrotated wrapper's historical 49-byte result is a private
+control; the current canonical family gives 53 bytes as noted above.
+Submission still differs in CRT call/inlining, frame and operand scheduling.
+Use `config/frontiers.toml` for the recorded diagnostics in each current family.
 
 Canonical artifacts are `build/match-linked/AnimationQuad` and
 `build/match-linked/AnimationVmDraw`; rebuild selected units through

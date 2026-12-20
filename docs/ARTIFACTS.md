@@ -7,7 +7,31 @@ compiler, the game-specific Wine prefix, the Ghidra project and
 proof needed for current work; unsuccessful runs do not need a complete
 binary cache or another copy of every header.
 
-## Paused workspace (2026-12-17)
+## Agent handoff (2026-12-20)
+
+Packed 16,376 retired `.obj`, `.exe`, `.map`, and `.pdb` files into
+`.analysis/archives/th11-retired-builds-20261220.tar.zst`. Decompression and
+`tar --compare` passed before the unpacked copies were removed. The archive
+uses 272 MiB and freed **2.36 GiB net**. It does not contain source, receipts,
+or logs. It remains local and is not a Git artifact.
+
+- SHA-256: `29265ae0125a2a8c8b4f830f5d0039d4bad87d41501e015c1d2a22032adca5b1`
+- Member paths relative to `$HOME`:
+  `.analysis/storage/th11-retired-builds-20261220.files`
+- Scope: seven older cold snapshots and rejected slot, spell-binder and
+  animation VM trials. The current scalar replay, dispatcher and spell
+  baselines, aligned VM diagnostic, and VM equivalence comparison families
+  remain unpacked. The paused inputs and earlier archives are unchanged.
+
+To restore a single member, copy its exact path from the list and extract it
+in an empty scratch directory first:
+
+```bash
+archive="$PWD/.analysis/archives/th11-retired-builds-20261220.tar.zst"
+tar --zstd -xf "$archive" -C /path/to/empty/scratch -- 'exact/member/from/the/list'
+```
+
+## Paused workspace (2026-12-17; historical)
 
 The build caches in this checkout and the `$HOME/th11-*` snapshots were
 pruned, including the most recent cold outputs. Keep the private target,

@@ -1,91 +1,49 @@
 # TH11 reconstruction handoff
 
-Start with [AGENTS.md](../AGENTS.md), [the workflow](RE_WORKFLOW.md) and
-[the Oracles](ORACLES.md). Use the original Japanese v1.00a
-`resources/th11.exe`, pinned VC9 RTM 21022, and direct `scripts/ghidra.py`.
-Serialize Wine/compiler and Ghidra jobs. Replay only exact units affected by a
-source change. For exact status, use [generated progress](PROGRESS.md) and
-`config/{functions,matches}.csv`, not diagnostic byte-window counts.
+Use the original Japanese v1.00a `resources/th11.exe`, pinned VC9 RTM 21022,
+and direct `scripts/ghidra.py`. Read [AGENTS.md](../AGENTS.md),
+[RE_WORKFLOW.md](RE_WORKFLOW.md), and [ORACLES.md](ORACLES.md). Serialize Wine
+and Ghidra. Replay only changed owners and their affected exact consumers.
+The committed exact ledger is `config/matches.csv` at `HEAD`; the live ledger
+and [generated progress](PROGRESS.md) may include the pending change below.
 
-`src/SecondaryScript.cpp` contains a separate uncommitted reader experiment.
-Preserve it; use the committed reader in exact comparisons. Private logs
-cited as `resume/...` are under `.analysis/gpt-6.2-sol-boss190/`. During the
-pause, generated binaries were removed from both this checkout and the cold
-snapshots named below. Those paths identify the historical contexts; rebuild
-only the family you need. See [ARTIFACTS](ARTIFACTS.md) for the retained private
-inputs and how to restore them.
+## First: separate the two uncommitted changes
 
-## Current owner: `ExecuteSecondaryActorInstruction` (`0x412E30`)
+- **Integer scalar tween candidate.** `src/AnimationTween.{cpp,hpp}` moves
+  `AnimationIntScalarTweenFactor` to an inline definition while retaining
+  its out-of-line call. The cold primary matches the full 332-byte step
+  (six fields) and 39-byte factor (one field). All 16 narrow units and the
+  three canonical-path leaves passed. The two cold VM contexts retained
+  their previous code and field roles; their pre-existing masked frontier
+  reports do not indicate a regression.
+- **Finish the scoped scalar replay before committing.** Inspect
+  `.analysis/anm-resume/int-scalar-inline-factor-scoped-cold.{log,exit}`.
+  The running snapshot is `$HOME/th11-scalar-factor-inline-cold`; it uses
+  the committed reader. Require all 27 selected units in 23 contexts to
+  pass, check source and ledger parity with the snapshot, then stage only
+  the tween sources, `config/{functions.csv,match-units.toml,matches.csv}`
+  and `docs/PROGRESS.md`. See the [tween evidence](ANIMATION_TWEEN_DISPATCH.md#keep-the-factors-inline-definition-and-its-call)
+  and `.analysis/anm-resume/CONTINUE.md`.
+- **Independent script reader experiment.** Leave `src/SecondaryScript.cpp`
+  unstaged and use the committed reader in unrelated cold links. The two
+  diffs are backed up separately under `.analysis/handoff-20261220/`.
 
-The cold and warm dispatcher agree at 89 strict differences across all
-16,556 bytes, 195 native selectors and 770 replayed fields (69 masked).
-Defining the reset inline while keeping its call out of line recovers
-`133`'s ESI lifetime and mask registers. The reset still matches all 27
-bytes. All changes are inside `133`: 55 strict bytes repaired and 20 new
-raw offsets in its two still-mismatched velocity copies. The scoped cold
-replay passed in `$HOME/th11-dispatch-inline-reset-cold`.
+## Large owners
 
-`133` still differs by 42 bytes. Its local register cursor starts at ECX
-because of the preceding `112` factory result; `113` does not advance it.
-Work on those two real deliveries, not another spelling of the copy. The
-unflagged composition still regresses `128`'s Y add. See
-`.analysis/dispatch-child/CONTINUE.md`.
-
-## Animation VM checkpoint: `ExecuteAnimationVm` (`0x44B4B0`)
-
-The native owner and maintained cold primary are both **12,056 bytes**,
-including the 104-entry table. The maintained build reproduces the warm
-RNG donor over the complete extent and all 415 field roles; its selector
-positions still differ from native. Opcode 41 has the native extent and
-branches, with two text-bound spill differences. All 42 affected exact
-units passed, three at the canonical path. See [the maintained RNG change](ANIMATION_EXECUTION.md#the-maintained-rng-arm-reaches-its-native-138-bytes)
-and `.analysis/anm-resume/rng-cold*.log`.
-
-### Next: keep the matching math exits while recovering RNG and update order
-
-Start from `pair-compose-ring-first-base-other-x-direct` under
-`.analysis/anm-resume/trials/`. The 12,056-byte owner has all 104 native
-selector offsets, 415 decoded fields and 15 destination calls. Opcodes
-17/27/29/45/46 and 95 match in full. The complete-owner diagnostic has
-68 differing code bytes and no table differences. See [the composed
-render windows](ANIMATION_EXECUTION.md#writing-out-the-ring-loop-leaves-one-reversed-strip-addition).
-
-- Preserve 41's independent 138-byte scope and both input roundings. The
-  scene bound and the final result spill at `+0x14` instead of `+0x10`.
-  A separate result local can fold 41's destination into 46.
-- The full 1,212-byte update and ring/seam/arc/timer setup and exits match.
-  The arc strip matches all 450 bytes. The ring has just the reversed Z
-  displacement add (nine bytes). The signed layer snapshots leave 92 and
-  96 two register differences each.
-- `StepAnimationIntScalarTween` now has a cold exact 332-byte candidate,
-  including all six fields. The inline-defined factor keeps its 39 exact
-  bytes and out-of-line call. Both VM contexts are unchanged; scoped
-  consumers are pending in `$HOME/th11-scalar-factor-inline-cold`.
-  The 768-byte integer vector tween still differs by 21 bytes in its first
-  conversion schedule. [Tween evidence](ANIMATION_TWEEN_DISPATCH.md#keep-the-factors-inline-definition-and-its-call).
-- Whole-expression controls can lose calls in final `FgDoLateFlowOpts`.
-  The explicit modulo destination selection keeps the native variable
-  trampoline and literal-store order. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).
-
-### Keep these complementary controls
-
-| Control | What to preserve |
+| Owner | Verified baseline and next useful work |
 | --- | --- |
-| `seam-role-vm-render-view` | Keeps all 415 fields and 15 destination calls. The 1,333-byte update, 62-byte seam, 142-byte arc setup and 143-byte timer tail match at native offsets. Keep `bind-direct-math-strip` for the tighter 28/20 strip operands. [Composed evidence](ANIMATION_EXECUTION.md#the-native-1333-byte-update-composes-with-the-math-windows-and-render-exits). |
-| `event-restore-publish-th10-order-phase-once-render` | Exact event arms 63/81, 139-byte pause/X window and 1,333-byte update through ring setup. The owner is 12 bytes long. |
-| `translation-join-original-reset` | Exact 1,212-byte update with 24 fields and 35 branch roles. Keeps the fan fix, but 83 reverses its X/Z clears. Reverse-chain and paired clears fix 83 and bring back the eight Y-translation add differences. Both UV-wrap products match. |
-| `retained-renderer-lookup-axis-independent-aggregate-masked-reference` | The real renderer caller restores the 21-byte clear and 79-byte lookup without changing the normalized VM, including the child-arm schedules. Keep the actual caller while investigating the separate layer register differences. |
+| `ExecuteSecondaryActorInstruction` (`0x412E30`) | `228faddb`: 89 strict differences (69 masked) over 16,556 bytes, 195 selectors and 770 fields. The exact 27-byte reset now keeps the `133` destination in ESI. Its remaining 42 bytes are the velocity-copy register rotation. Trace the real `112` factory-result and `113` event ID deliveries; another spelling of the copy is unlikely to help. The private 81-byte packet composition regresses `128`'s Y add; a separate 88-byte `114` control leaves the publication register cycle. Cold baseline: `$HOME/th11-dispatch-inline-reset-cold`. |
+| `ExecuteAnimationVm` (`0x44B4B0`) | Maintained cold primary: 12,056 bytes and 415 fields, with non-native selector offsets. The separate `pair-compose-ring-first-base-other-x-direct` diagnostic has 104 native selectors, 68 differing code bytes, and no table differences. Start from `.analysis/anm-resume/trials/pair-compose-ring-first-base-other-x-direct/`. Keep its matching math exits, 1,212-byte update and 450-byte arc; its constructed tween return types are not the maintained ABI. Opcode 13's multiply order first diverges in `FactCanonSort`. |
+| `InitializeSecondarySpellStage` (`0x40C650`) | `1f062b62`: 301 strict differences over 1,808 bytes, seven table entries and 101 fields. Cold narrow and wide agree. First recover follower result storage and publication. The free binder's argument load order accounts for 54 suffix differences; the private file-member binder recovers that order but is still 191/204 bytes. A separate 298-byte position control moves the renderer field. Cold baseline: `$HOME/th11-spell-record-copy-cold`. |
+| `UpdateSecondaryActorState` (`0x411750`) | The dispatcher cold family yields 4,151/4,230 bytes. A private shared Y-step control returns both normalize calls to the mesh backedge without changing the dispatcher digest; its frame is `0x60`, not the native self-aligned `0x5C`. See [mesh evidence](SECONDARY_ACTOR_STATE.md#the-shared-y-step-constant-restores-the-native-frame). |
 
-See [animation evidence](ANIMATION_EXECUTION.md) for the compiler and target
-traces. The maintained primary's 93/94 still spill at `+0x14` rather than
-`+0x10` (two bytes each); 56 and 59 retain 37 and ten differences in their
-315/279-byte windows. Keep the real tween callees bound; the private
-constructed-return graph is not the maintained ABI.
+Use `.analysis/{dispatch-child,anm-resume}/CONTINUE.md` for current local
+experiments, [animation evidence](ANIMATION_EXECUTION.md#writing-out-the-ring-loop-leaves-one-reversed-strip-addition),
+and [spell evidence](SECONDARY_SPELL_STAGE.md#keep-the-destination-returned-by-the-record-name-copy).
+`resume/...` in older notes is under `.analysis/gpt-6.2-sol-boss190/`.
 
-## Other difficult owners
-
-| Owner | Next useful work |
-| --- | --- |
-| `UpdateSecondaryActorState` (`0x411750`) | 4,151/4,230 bytes. The 4,208-byte mesh probe recovers falloff homes and guarded radius square. Resolve damage reloads and mesh scheduling next. [Notes](SECONDARY_ACTOR_STATE.md#put-the-zero-flash-count-first). |
-| `InitializeSecondarySpellStage` (`0x40C650`) | 1,808 bytes, 301 strict differences after 101 fields. Cold narrow and wide agree; all eight affected exact units passed. Next: recover the follower result setup and publication. [Notes](SECONDARY_SPELL_STAGE.md#keep-the-destination-returned-by-the-record-name-copy). |
-| `ReadGlobalInt` (`0x416EE0`) | 1,204-byte candidate, 135 paired field roles. The first remote-X master load still uses EAX instead of EDX. [Notes](SECONDARY_GLOBALS.md). |
+[ARTIFACTS.md](ARTIFACTS.md) lists retained private inputs and archived build
+outputs. A historical receipt may outlive its binaries; restore or rebuild
+only the needed family. The active scalar snapshot, current dispatcher and
+spell baselines, VM diagnostic, target, compiler and analyzer project are
+not part of the storage cleanup.
