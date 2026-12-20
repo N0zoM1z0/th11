@@ -37,6 +37,12 @@ struct SecondaryHostBulletPolarVector
     void SetPolar(float angle, float magnitude);
 };
 
+// Its only call uses the dispatcher's private LTCG register convention.
+inline __declspec(noinline) void __stdcall ResetSecondaryHostVector(CameraVector *position)
+{
+    *position = g_AnimationExecutionZero;
+}
+
 namespace
 {
 namespace DispatcherOperands

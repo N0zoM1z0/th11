@@ -6,7 +6,6 @@
 extern CameraVector g_AnimationExecutionZero;
 void __stdcall ResetSecondaryHostVectorTimer(StageVectorTween *self);
 void __stdcall RecomposeSecondaryHostMotion(SecondaryMotionView *self);
-void __stdcall ResetSecondaryHostVector(CameraVector *self);
 float __stdcall SecondaryHostRandomAngle();
 float __stdcall AnimationExtentMagnitude(float value);
 float __stdcall NormalizeAngle(float value);

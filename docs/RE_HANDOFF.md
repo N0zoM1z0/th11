@@ -17,18 +17,19 @@ inputs and how to restore them.
 
 ## Current owner: `ExecuteSecondaryActorInstruction` (`0x412E30`)
 
-The cold and warm dispatcher agree at 124 strict differences across all
-16,556 bytes, 195 native selectors and 770 replayed fields. `19C`, `19D`
-and `1AC` match together. The measured frontier has 104 masked differences.
-All 27 affected exact units passed in `$HOME/th11-dispatch-line-position-cold`.
-See `.analysis/dispatch-child/CONTINUE.md`.
+The cold and warm dispatcher agree at 89 strict differences across all
+16,556 bytes, 195 native selectors and 770 replayed fields (69 masked).
+Defining the reset inline while keeping its call out of line recovers
+`133`'s ESI lifetime and mask registers. The reset still matches all 27
+bytes. All changes are inside `133`: 55 strict bytes repaired and 20 new
+raw offsets in its two still-mismatched velocity copies. The scoped cold
+replay passed in `$HOME/th11-dispatch-inline-reset-cold`.
 
-The isolated 89-difference candidate defines the reset inline but keeps
-its call out of line. The cold Oracle still matches all 27 reset bytes.
-It fixes `133`'s ESI lifetime and mask registers; the two velocity copies
-account for the remaining 42 bytes in the arm. No other arm changes.
-Affected exact replays are running in `$HOME/th11-dispatch-inline-reset-cold`.
-The unflagged composition still regresses the Y add in `128`.
+`133` still differs by 42 bytes. Its local register cursor starts at ECX
+because of the preceding `112` factory result; `113` does not advance it.
+Work on those two real deliveries, not another spelling of the copy. The
+unflagged composition still regresses `128`'s Y add. See
+`.analysis/dispatch-child/CONTINUE.md`.
 
 ## Animation VM checkpoint: `ExecuteAnimationVm` (`0x44B4B0`)
 
@@ -56,11 +57,12 @@ render windows](ANIMATION_EXECUTION.md#writing-out-the-ring-loop-leaves-one-reve
   The arc strip matches all 450 bytes. The ring has just the reversed Z
   displacement add (nine bytes). The signed layer snapshots leave 92 and
   96 two register differences each.
-- `StepAnimationIntScalarTween` now has the native 332-byte extent and
-  complete Hermite arm; five register bytes remain around the factor call.
-  All 45 affected exact units passed. The 768-byte integer vector tween
-  still differs by 21 bytes in its first conversion schedule. Keep both the
-  real caller and the constructed-return control. [Tween evidence](ANIMATION_TWEEN_DISPATCH.md#a-progress-reference-recovers-the-integer-hermite-block).
+- `StepAnimationIntScalarTween` now has a cold exact 332-byte candidate,
+  including all six fields. The inline-defined factor keeps its 39 exact
+  bytes and out-of-line call. Both VM contexts are unchanged; scoped
+  consumers are pending in `$HOME/th11-scalar-factor-inline-cold`.
+  The 768-byte integer vector tween still differs by 21 bytes in its first
+  conversion schedule. [Tween evidence](ANIMATION_TWEEN_DISPATCH.md#keep-the-factors-inline-definition-and-its-call).
 - Whole-expression controls can lose calls in final `FgDoLateFlowOpts`.
   The explicit modulo destination selection keeps the native variable
   trampoline and literal-store order. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).
