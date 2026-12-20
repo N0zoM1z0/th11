@@ -584,6 +584,17 @@ fields paired, without relying on the evaluation order of two reader calls.
 See `.analysis/gpt-6.2-sol-dispatch/rank17-selected-reviewed.txt` and
 `rank17-{arguments,readers}.log` in the same directory.
 
+## Read the spell counter value from the actor after setting its active bit
+
+In `156`/`15C`/`165`–`167`, use the counter reference for the flag and scaled
+stores, but read the unscaled value from `self->counter.value`. VC9 then sets
+the active bit before fetching the value, as native does. The final nine
+strict differences in the 221-byte arm disappear; its seven earlier bytes
+are unchanged. Both this form and using the actor for the flag store give
+the same normalized 16,556-byte owner: 128 strict differences, down from 137,
+with all 195 native selectors and 770 fields replayed. See
+`.analysis/dispatch-child/spell-counter-replay-128.log`.
+
 ## Case `133` keeps its reset argument in EAX instead of preserving it in ESI
 
 In the current dispatcher, `ResetSecondaryHostVector` receives its
