@@ -26,22 +26,19 @@ change passed its 91 affected units. See `.analysis/anm-resume/{math,binder}-col
 
 ### Next: keep the matching math exits while recovering RNG and update order
 
-Start from `child-97-strip-last-second-translate-z-ref` under
-`.analysis/anm-resume/trials/`. The 12,056-byte owner has all 104 native
-selector offsets, 415 decoded fields and 15 destination calls. Opcodes
-17/27/29/45/46 and 95 match in full. The complete-owner diagnostic has
-100 differing code bytes and no table differences. See [the composed
-update and strips](ANIMATION_EXECUTION.md#direct-displacement-members-compose-the-exact-update-with-tighter-strips).
+Start from `rng-lifetime-branch-input-scratch` under `.analysis/anm-resume/trials/`.
+The 12,056-byte owner has all 104 native selector offsets, 415 decoded
+fields and 15 destination calls. Opcodes 17/27/29/45/46 and 95 match in
+full. The complete-owner diagnostic has 93 differing code bytes and no
+table differences. See [the RNG bound lifetimes](ANIMATION_EXECUTION.md#branch-local-range-calls-leave-four-rng-spill-operands).
 
-- Preserve 41's independent 138-byte scope. The current text RNG receiver
-  moves four bytes early and leaves result home `+0x14` instead of `+0x10`.
-  Transferring the earlier exact 41 source folds its output into 46 and
-  truncates it to 103 bytes. Use
-  `transfer-compose-axis-math-local-rng-receiver-aggregate-axis` for the
-  earlier independent RNG match.
+- Preserve 41's independent 138-byte scope and both input roundings. The
+  scene bound and the final result spill at `+0x14` instead of `+0x10`.
+  A separate result local can fold 41's destination into 46.
 - The full 1,212-byte update and ring/seam/arc/timer setup and exits match.
-  The strips retain five reversed x87 add pairs (11/17 bytes). The signed
-  layer snapshots give 92 and 96 just two register differences each.
+  The strips retain 17/17 differing bytes; keep
+  `child-97-strip-last-second-translate-z-ref` for 11/17. The signed layer
+  snapshots leave 92 and 96 two register differences each.
 - Whole-expression controls can lose calls in final `FgDoLateFlowOpts`.
   The explicit modulo destination selection keeps the native variable
   trampoline and literal-store order. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).

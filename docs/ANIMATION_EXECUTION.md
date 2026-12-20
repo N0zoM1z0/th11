@@ -3454,10 +3454,25 @@ strip results and the exact timer tail; the layer change alone had
 regressed both. This owner is **100 code bytes** away, with all 104 selectors
 and 415 fields. See `.analysis/anm-resume/child-97-{strip-owner-survey,best-factory,best-update,best-render}.log`.
 
-The 41 probe with a shared scalar reference recovers both native RNG
-bound roundings and the receiver scheduling, but reloads and stores the
-bound again at the common entry, growing the arm to 146 bytes. The
-native-sized owner still uses the earlier independent RNG publication.
+### Branch-local range calls leave four RNG spill operands
+
+In `rng-lifetime-branch-input-scratch`, call the range helper in each RNG
+branch. Read the scene bound into the interpreter's shared scalar and the
+text bound into a local. VC9 merges the range calls but preserves the two
+roundings and the independent destination lookup. In the full 138-byte
+arm, all six fields and branch edges replay; only the scene bound and
+the output spill at `+0x14` rather than `+0x10` (four operand bytes). When
+the shared scalar takes the text bound instead, the two input differences
+follow it to the text branch. Giving both bounds the same lifetime folds
+the rounding; using a separate result local can fold the destination into
+46. Moving the scratch declaration or making the comparison operands
+local does not fix the RNG spill.
+
+The owner now has **93 differing code bytes**, with all selectors in
+place. The full update and surrounding render setup and exit windows
+still match, and the strips have 17 differing bytes each. Keep the 11/17
+strip graph as a separate control. See
+`.analysis/anm-resume/{rng-lifetime-audit,rng-four-owner-survey,rng-four-render,rng-spill-audit}.log`.
 
 See `.analysis/anm-resume/{strip-combine-owner-survey,strip-combine-render,strip-combine-update-audit,rng-round-build,rng-slot-build}.log`.
 
