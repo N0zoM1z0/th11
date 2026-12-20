@@ -35,6 +35,15 @@ body. The complete cold replay reproduces the warm bytes and also keeps the
 `.analysis/dispatch-child/beam-1ad-75-native.txt`, `beam-packet-isolated.log`,
 and `beam-75-wide-cold.log`.
 
+The slot-install residual is in the caller. In the same cold dispatcher
+image, the complete factory, slot release, missing-ID lookup, and event
+signal bodies all match after their 17 linked fields are replayed. The
+integer argument reader also has its native EDX/stack entry and 146-byte
+extent; its only mismatch after the `__ftol2_sse` field is the second
+pop decrement (`sub esi, 4` versus `add esi, -4`). Neither result requires
+changing the helpers' calling conventions. See `slot-75-helper-replay.log`
+and `slot-75-integer-reader.log` in the same evidence directory.
+
 ## Full extent and entry contract
 
 The complete interval is412E30..416EDB; four CC bytes separate the next owner
