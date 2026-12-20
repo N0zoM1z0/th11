@@ -989,6 +989,16 @@ branch but leaves world X first in the absolute arm. The useful next target
 is that remaining branch head, not another double snapshot. See
 `.analysis/dispatch-child/packet-128-{exact-line-3019,exact-line-3243,x-source-good,x-source-split}.log`.
 
+In the flagged world branch, return the sum through `AddPacketPosition`
+with direct local-record and world-position arguments. Together with the
+indexed relative X read, this makes both branches start with the same local
+X load after lowering. VC9 merges the load late in `19D` and leaves `1AC`'s
+heads split. The 471-byte `19C` window now matches after field replay, and
+`19D` and `1AC` still match. The complete warm dispatcher drops from 128 to
+124 strict differences, with all 195 selectors and 770 fields unchanged.
+The debugger reproduces all 16,556 bytes. See
+`.analysis/dispatch-child/packet-124-{clean-owner,x-source}.log`.
+
 Reading the saved script first in `114` brings the dispatcher to 155
 strict differences, but exchanges two wrong operand bytes for a new
 wrong register at `+0xA10`. The script/file load order is native in that
