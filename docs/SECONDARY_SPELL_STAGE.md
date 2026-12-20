@@ -1382,6 +1382,26 @@ directories in `.analysis/gpt-6.2-sol-boss190/` and
 `resume/spell-request-layout.py --single-word --union-index --caller=kind-member overlay-index-home`;
 `resume/spell-natural-request-strict-replay.log` contains the complete comparison.
 
+## Keep the destination returned by the record-name copy
+
+Calling `strcpy` directly for the stage name repairs the first copy's SIB
+byte. For the shared attempt record, use the destination returned by
+`strcpy` to reach the record's counter. The native name begins at offset
+zero in that record. This restores the second record's six remaining
+loop bytes, including ECX as the cursor and AL as the byte. It also swaps
+the later stage and difficulty loads; declaring the stage snapshot before
+the difficulty restores their native order. Reversing only the addition
+does not. The warm 1,808-byte initializer drops from 308 to 301 strict
+differences, with all seven table slots and 101 fields paired. The linked
+dispatcher still has 128 differences. See
+`.analysis/dispatch-child/spell-{record-copy-return-128,record-score-128}.log`.
+
+The ordinary factory-result control with a local scope for the first ID
+reloads `ESP+0x1C` at all four early calls. It keeps the native extent but
+reads the first result back through its stack slot instead of through EAX,
+and moves some later publications. It does not beat the shared placement
+slot. See `.analysis/dispatch-child/spell-prefix-ordinary-all-scoped-value.log`.
+
 ## Remaining adjacent record operations match complete owners
 
 The three remaining entries from the 208-byte neighborhood now match their
