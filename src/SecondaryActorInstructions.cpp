@@ -124,7 +124,7 @@ __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorState
     const CameraVector &offset = RecordOffset(self, index);
     if (offset.z > 0.89999997615814209)
     {
-        const CameraVector position = AddPacketPosition(local, offset);
+        const CameraVector position = AddPacketPosition(self->recordLocal[index], offset);
         output = position;
         output.z = 0.0f;
     }
@@ -178,13 +178,12 @@ __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateVi
 
 __forceinline void StoreFlaggedBeamPosition(CameraVector &output, SecondaryActorStateView *self, int index)
 {
-    const CameraVector &world = self->world.position;
     const CameraVector &local = RecordLocal(self, index);
     const CameraVector &offset = RecordOffset(self, index);
     CameraVector position;
     if (offset.z > 0.89999997615814209)
     {
-        position.x = local.x + offset.x;
+        position.x = self->recordLocal[index].x + offset.x;
         position.y = offset.y + local.y;
         position.z = self->recordOffset[index].z + self->recordLocal[index].z;
         output = position;
@@ -192,9 +191,7 @@ __forceinline void StoreFlaggedBeamPosition(CameraVector &output, SecondaryActor
     }
     else
     {
-        position.x = local.x + world.x;
-        position.y = local.y + world.y;
-        position.z = local.z + world.z;
+        position = AddPacketPosition(self->recordLocal[index], self->world.position);
         output = position;
     }
 }
