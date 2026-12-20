@@ -3270,6 +3270,40 @@ variable lookup and grows to 144 bytes. Keep this as a stack-home and
 argument-order control, not as the layout seed. See
 `resume/anm-math-natural-suffix-{audit,entries}.log`.
 
+### The compare and RNG arms now replay together
+
+`compose-shared-right` reproduces all 68 bytes of opcode 29 and all 138
+bytes of opcode 41, after replaying the two and six symbol fields and
+checking their edges to the shared condition and cursor blocks. In 29,
+put the second read in the existing float-result temporary; its stack
+home becomes `+0x14` and the first operand moves to native `+0x18`. In
+41, pass each read directly to its `AnimationRandomRange` call. VC9
+still shares the actual range call, but the two input roundings and the
+output now all use `+0x10`.
+
+Changing only 41 makes VC9 fold opcode 7's store into 41 and lose one
+`AnimationFloatDestination` call. Writing opcode 7 as a single assignment
+(`*FloatDestination(self, instruction) = ReadF(self, instruction, 1)`) keeps
+its reader-first order and separate lookup. The combined graph retains
+all 415 decoded fields, all 15 destination call sites, the 12,056-byte
+extent and the previous selector offsets. Relative to the axis baseline,
+the two arms each fix four operand bytes. The same-size render/update
+region also changes 76 non-address bytes, so preserve the previous render
+control. The maintained graph still misses two bytes in 29 after this
+source change, and importing 41/7 changes unrelated update code there.
+
+`transfer-compose-axis-math-local-rng-receiver-aggregate-axis` combines
+29 and 41 with a 112-byte 17 and a 93-byte 46. Both 27 and 45 replay into
+46, but the 17 trampoline still passes its encoded operand in EAX, not
+EDI. Opcode 46 also puts its output at `+0x14` and loads ESI before setting
+EDI. Use this graph to fix the two setup instructions without folding the
+lookup into 41. The complete-owner field survey pairs 415 fields and
+replays provisional bindings, but the owner still differs.
+
+The pinned VC9 controls were rebuilt from source after the cache retirement.
+See `.analysis/anm-resume/{rebuild,op29-op41-replay,transfer-audit,owner-field-survey}.log`;
+the preserved trial inputs are under `.analysis/anm-resume/trials/`.
+
 ### The sprite-binding calls reach the native body through a thunk
 
 Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`

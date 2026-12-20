@@ -29,11 +29,15 @@ roles and all 104 selectors. The cold context was
 
 ### Next: close the shared math exits before composing render fixes
 
-Use `axis-independent-aggregate-masked-reference`: 12,056 bytes and 89 native
-selector offsets, with both flips exact. After the math exits, the matching
-render setup and tail begin two bytes early. Native 17/27/41/45/46 are
-114/74/138/43/93 bytes. 27 and 45 enter `46+0x29`; only 17 enters `46+0x38`,
-with the encoded operand in EDI. Check all five windows together.
+Start from `transfer-compose-axis-math-local-rng-receiver-aggregate-axis`
+under `.analysis/anm-resume/trials/`. It keeps 12,056 bytes, 415 fields and all
+15 destination calls, with full window matches for 29/41 as well as 27/45.
+Its 17/46 are 112/93 bytes versus native 114/93. 27 and 45 enter `46+0x29`;
+17 must enter `46+0x38` with EDI, not EAX. `compose-shared-right` has the
+same 29/41 matches with the old 109/96-byte 17/46 layout. See
+[the comparison and RNG evidence](ANIMATION_EXECUTION.md#the-compare-and-rng-arms-now-replay-together).
+Keep `axis-independent-aggregate-masked-reference` for its render setup and
+tail, which match two bytes early. Check the math exits and render together.
 
 - `axis-math-local-rng-receiver-aggregate-axis` keeps three calls in 46, but
   gives 112/142/93 bytes in 17/41/46. `math-natural-suffix-separate-mod-output`
