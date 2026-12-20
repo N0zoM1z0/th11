@@ -3419,6 +3419,26 @@ inside the expanded strip helper.
 
 See `.analysis/anm-resume/{rng-scratch-audit,rng-scratch-owner-survey,last-x-audit,last-x-render,last-x-owner-survey}.log`.
 
+### Direct displacement members compose the exact update with tighter strips
+
+In `strip-combine-first-base-other-y`, read the translated X of the first
+vertex and all three translation components of the second vertex through
+`self` rather than the local translation reference. Reading the first
+vertex's Y displacement through `self->otherPosition.y` removes another
+reversed add. These changes keep the entire 1,212-byte update, the ring
+setup, seam, arc setup and callback/timer tail at zero differences. The
+complete 450-byte loops are down to 11 and 17 operand-byte differences;
+each still has seven verified fields and the native backedge. The owner
+has 115 code-byte differences, 415 fields and all 104 selectors in place.
+The remaining strip differences are five reversed `fld`/`fadd` pairs.
+
+The 41 probe with a shared scalar reference recovers both native RNG
+bound roundings and the receiver scheduling, but reloads and stores the
+bound again at the common entry, growing the arm to 146 bytes. The
+native-sized owner still uses the earlier independent RNG publication.
+
+See `.analysis/anm-resume/{strip-combine-owner-survey,strip-combine-render,strip-combine-update-audit,rng-round-build,rng-slot-build}.log`.
+
 ### The VM now calls the sprite binder directly
 
 Opcodes 3 and 102 call `SpriteBindingFileView::BindAnimationSprite` without

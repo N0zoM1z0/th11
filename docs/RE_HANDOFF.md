@@ -33,12 +33,12 @@ path. See `.analysis/anm-resume/binder-cold*.log`.
 
 ### Next: keep the matching math exits while recovering RNG and update order
 
-Start from `rng-scratch-output-only` under `.analysis/anm-resume/trials/`.
+Start from `strip-combine-first-base-other-y` under `.analysis/anm-resume/trials/`.
 The 12,056-byte owner has all 104 native selector offsets, 415 decoded
 fields and 15 destination calls. Opcodes 17/27/29/45/46 match in full,
 including the three shared entries. The complete-owner diagnostic has
-138 differing code bytes and no table differences. See [the scratch home
-and update controls](ANIMATION_EXECUTION.md#the-shared-sample-home-fixes-29-and-the-formal-vm-receiver-fixes-the-update).
+115 differing code bytes and no table differences. See [the composed
+update and strips](ANIMATION_EXECUTION.md#direct-displacement-members-compose-the-exact-update-with-tighter-strips).
 
 - Preserve 41's independent 138-byte scope. The current text RNG receiver
   moves four bytes early and leaves result home `+0x14` instead of `+0x10`.
@@ -46,9 +46,8 @@ and update controls](ANIMATION_EXECUTION.md#the-shared-sample-home-fixes-29-and-
   truncates it to 103 bytes. Use
   `transfer-compose-axis-math-local-rng-receiver-aggregate-axis` for the
   earlier independent RNG match.
-- `last-x-formal-vm-member` matches the full 1,212-byte update in place,
-  but its 34/38 strip bodies are worse than `rng-scratch-output-only`'s
-  20/27. The ring/seam/arc/timer setup and exits match in both. The signed
+- The full 1,212-byte update and ring/seam/arc/timer setup and exits match.
+  The strips retain five reversed x87 add pairs (11/17 bytes). The signed
   layer snapshots give 92 and 96 just two register differences each.
 - Whole-expression controls can lose calls in final `FgDoLateFlowOpts`.
   The explicit modulo destination selection keeps the native variable
