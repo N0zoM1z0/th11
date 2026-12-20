@@ -696,6 +696,17 @@ See `.analysis/dispatch-child/merge-velocity-local-hint-89.log` and
 `merge-velocity-history-tuples-89.log` (both debugger links reproduced the
 entire dispatcher).
 
+The retained artifacts confirm the two deliveries are distinct problems.
+In 746 dispatcher links with a recognizable `112` result load and `113`
+ID push, none loads the factory result into native ECX. A typed ID reference
+in `113` does break the EDI reuse: it loads ECX, and the velocity copies in
+`133` then start with EDX instead of ECX. The latter change is visible even
+though both arm lengths remain native. The full owner loses eight bytes and
+75 selector offsets, so the typed reference is a diagnostic, not a source
+fix. Native `113` pushes EDX and is followed by EAX-first copies. See
+`.analysis/dispatch-child/slot-retained-shapes.log` and
+`merge-89-event-slot-colors.log`.
+
 A fixed-index array view of the four
 contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
