@@ -135,7 +135,7 @@ int __stdcall StepAnimationIntScalarTween(AnimationIntScalarTween *self)
     }
     if (self->mode == 8)
     {
-        float t = self->time.fraction / self->duration;
+        const float &t = self->time.fraction / self->duration;
         return static_cast<int>(
             static_cast<float>((t - 1.0) * (t - 1.0) * (2.0 * t + 1.0)) * self->initial +
             static_cast<float>(t * t * (3.0 - 2.0 * t)) * self->target +

@@ -511,9 +511,16 @@ six fields replay in the maintained and constructed-return contexts, and
 both complete VM owners are unchanged after field replay. Five bytes still
 differ in the default path: C2 keeps the initial value in EDX across the
 factor call and subtracts it from EAX, instead of keeping it in ESI and
-subtracting it from EDX. Giving the step, factor, or both a real member
-receiver does not change this assignment. See
-`.analysis/anm-resume/{int-scalar-grouped,int-scalar-member,canonical-int-scalar-warm}.log`.
+subtracting it from EDX. A value snapshot of both channels gets ESI/EDX
+right, but hoists the target load before the factor call. Member receivers,
+a separate `/GL` factor object and the real VC9 `ftol2.obj` retain the
+five-byte gap.
+
+The cold primary reproduces the whole warm VM, including all 415 fields
+and 104 selectors. All 45 affected exact units passed: 42 in
+`$HOME/th11-scalar-hermite-cold` with the committed script reader, and three
+path-salted leaves at the canonical checkout. See
+`.analysis/anm-resume/{scalar-hermite-cold,scalar-hermite-cold-canonical,scalar-hermite-cold-owner,int-scalar-before-factor,int-scalar-real-ftol}.log`.
 
 ### Exact scalar duration setter (2026-12-11)
 

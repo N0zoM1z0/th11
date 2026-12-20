@@ -41,9 +41,11 @@ render windows](ANIMATION_EXECUTION.md#writing-out-the-ring-loop-leaves-one-reve
   The arc strip matches all 450 bytes. The ring has just the reversed Z
   displacement add (nine bytes). The signed layer snapshots leave 92 and
   96 two register differences each.
-- The related 768-byte `StepAnimationIntVectorTween` replays all 19 fields.
-  Only an eight-instruction scheduling window differs. Keep both the real
-  caller and its constructed-return control when changing that window.
+- `StepAnimationIntScalarTween` now has the native 332-byte extent and
+  complete Hermite arm; five register bytes remain around the factor call.
+  All 45 affected exact units passed. The 768-byte integer vector tween
+  still differs by 21 bytes in its first conversion schedule. Keep both the
+  real caller and the constructed-return control. [Tween evidence](ANIMATION_TWEEN_DISPATCH.md#a-progress-reference-recovers-the-integer-hermite-block).
 - Whole-expression controls can lose calls in final `FgDoLateFlowOpts`.
   The explicit modulo destination selection keeps the native variable
   trampoline and literal-store order. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).
