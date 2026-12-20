@@ -522,6 +522,22 @@ and 104 selectors. All 45 affected exact units passed: 42 in
 path-salted leaves at the canonical checkout. See
 `.analysis/anm-resume/{scalar-hermite-cold,scalar-hermite-cold-canonical,scalar-hermite-cold-owner,int-scalar-before-factor,int-scalar-real-ftol}.log`.
 
+### Keep the factor's inline definition and its call
+
+Defining `AnimationIntScalarTweenFactor` inline but retaining
+`__declspec(noinline)` makes the default path keep the initial value in ESI
+across the call, then load and subtract the target in EDX. The old
+out-of-line definition with `noinline` still gives the five-register-byte
+gap; ordinary `inline` without the attribute grows the step to 346 bytes.
+
+The cold `AnimationTween` family in `$HOME/th11-scalar-factor-inline-cold`
+matches the entire 332-byte step and 39-byte factor after replaying their
+six and one fields, respectively. All 16 exact units in that family pass.
+Both cold VM frontiers retain their complete prior code and linkage roles;
+the aligned VM diagnostic retains 104 native selectors and its 68-byte
+code gap. See `.analysis/anm-resume/int-scalar-inline-factor*.log` and the
+`int-scalar-inline-factor-cold-{step,factor}.json` proofs.
+
 ### Exact scalar duration setter (2026-12-11)
 
 The 44ED70 setter's value-first source signature restores the private
