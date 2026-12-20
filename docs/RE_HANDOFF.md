@@ -57,7 +57,7 @@ tail, which match two bytes early. Check the math exits and render together.
 
 | Control | What to preserve |
 | --- | --- |
-| `strip-u-receiver-shared-uv` | Two complete 450-byte strip loops with only 34/32 operand bytes left. Both second U adds match. The first U reversals occur in `FactCanonSort`, not in x87 mapping. The receiver change regresses the maintained primary. |
+| `vertex-world-y-ref` | Composes the current math windows with two 450-byte strip loops at 28/20 differing bytes (five/three reversed x87 additions). Ring setup, seam, arc setup and timer tail still replay two bytes early. Keep `strip-u-receiver-shared-uv` for the native-offset render setup and tail. |
 | `event-restore-publish-th10-order-phase-once-render` | Exact event arms 63/81, 139-byte pause/X window and 1,333-byte update through ring setup. The owner is 12 bytes long. |
 | `translation-join-original-reset` | Exact 1,212-byte update with 24 fields and 35 branch roles. Keeps the fan fix, but 83 reverses its X/Z clears. Reverse-chain and paired clears fix 83 and bring back the eight Y-translation add differences. Both UV-wrap products match. |
 | `retained-renderer-lookup-axis-independent-aggregate-masked-reference` | The real renderer caller restores the 21-byte clear and 79-byte lookup without changing the normalized VM, including the child-arm schedules. Keep the actual caller while investigating the separate layer register differences. |

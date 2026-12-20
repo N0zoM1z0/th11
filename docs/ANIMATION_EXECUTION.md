@@ -3304,6 +3304,25 @@ The pinned VC9 controls were rebuilt from source after the cache retirement.
 See `.analysis/anm-resume/{rebuild,op29-op41-replay,transfer-audit,owner-field-survey}.log`;
 the preserved trial inputs are under `.analysis/anm-resume/trials/`.
 
+### A UV snapshot improves both strips without reopening the math arms
+
+In the 112/93-byte math-exit graph above, taking the first sprite U
+coordinate by value before adding `uOffset` improves the complete ring and
+arc loops from 40/38 differing bytes to 28/23. A float reference to the
+same coordinate leaves both bodies unchanged. Naming `translation.y` as a
+reference while composing the first world vector trades arc X and Y operand
+order and reduces the arc to 20 differences. In `vertex-world-y-ref`, all
+remaining loop differences are reversed x87 add operands: five pairs in
+mode 9, three in mode 13. Both loops are still 450 bytes with seven verified
+fields each. The ring setup, seam, arc setup and callback/timer tail still
+match two bytes early. Neither the math windows nor any of the 415 decoded
+field roles or 104 selector positions changes from the math-exit control.
+
+Extracting a helper for the vertex metadata instead grows the loops. The
+maintained primary does not take the paired strip improvement when the U
+snapshot is transferred by itself. Keep the composed graph as the next render
+control. See `.analysis/anm-resume/{strip-provenance-replay,vertex-audit,strip-transfer-audit}.log`.
+
 ### The sprite-binding calls reach the native body through a thunk
 
 Both render controls call the five-byte `AnimationVmView::BindAnimationSprite`
