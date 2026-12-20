@@ -1399,8 +1399,19 @@ dispatcher still has 128 differences. See
 The ordinary factory-result control with a local scope for the first ID
 reloads `ESP+0x1C` at all four early calls. It keeps the native extent but
 reads the first result back through its stack slot instead of through EAX,
-and moves some later publications. It does not beat the shared placement
-slot. See `.analysis/dispatch-child/spell-prefix-ordinary-all-scoped-value.log`.
+and moves some later publications. Giving the shared placement slot
+separate names through union members emits the same 1,808 bytes as the
+maintained source. See `.analysis/dispatch-child/spell-prefix-ordinary-all-scoped-value.log`
+and `spell-301-result-union.log`.
+
+Copying the position's X word separately from the Y/Z pair before routing
+its animation brings the initializer to 298 differences across all 101
+fields; the dispatcher remains at 124. It fixes four offsets but adds
+`+0x283`: the second lookup's renderer field is still two bytes early, so
+this offset holds `MOV` rather than the last byte of the native address.
+Keep the original aggregate copy while fixing the earlier result setup.
+See `.analysis/dispatch-child/spell-301-position-pairs.log` and
+`spell-298-position-pair-delta.log`.
 
 ## Remaining adjacent record operations match complete owners
 
