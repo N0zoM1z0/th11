@@ -647,8 +647,13 @@ the reset still takes only EAX and its complete 27 bytes agree after replaying
 the three preset loads. Both dispatcher links replay all 770 fields and have
 the same 196 strict differences and digest as the cold baseline. Splitting
 the merge into position and reset phases instead changes two selector
-positions without recovering the ESI lifetime. See `resume/merge133-ghidra.txt`,
-`resume/case133-split-strict.log` and `resume/case133-caller-split.log`.
+positions without recovering the ESI lifetime. On the 128-byte graph, the
+pointer and reference forms of the preset still specialize to the same
+27-byte reset, with or without the truthful `noalias` annotation on the
+two-parameter copy. All four links preserve the 128-difference caller after
+field replay. See
+`resume/case133-caller-split.log` and
+`.analysis/dispatch-child/merge-reset-preset-128.log`.
 
 A fixed-index array view of the four
 contiguous motion records also leaves
@@ -998,6 +1003,16 @@ heads split. The 471-byte `19C` window now matches after field replay, and
 124 strict differences, with all 195 selectors and 770 fields unchanged.
 The debugger reproduces all 16,556 bytes. See
 `.analysis/dispatch-child/packet-124-{clean-owner,x-source}.log`.
+
+Applying the same world sum to the unflagged beam and naming the `133` X
+sum before binding the offset record recovers all four packet windows,
+including the full 510 bytes of `1AD`. Replaying the entire dispatcher
+moves only the unflagged threshold field from `+0x3455` to `+0x344F` and
+leaves 116 strict differences. This is a diagnostic: `128` gives back six
+Y-add bytes. The Y delta keeps key `0x2807D`, but the selected position Y
+falls from `0x2C025` to `0x28025`; the factor sort now puts the delta first.
+See `.analysis/dispatch-child/unflagged-116-{review,128-delta}.log` and
+`motion-rebase-{124,116}-trace.log`.
 
 Reading the saved script first in `114` brings the dispatcher to 155
 strict differences, but exchanges two wrong operand bytes for a new
