@@ -685,6 +685,17 @@ right, but they still rotate ECX/EDX/EAX. See
 `.analysis/dispatch-child/merge-reset-inline-free-124.log`,
 `merge-reset-static-member-124.log`, and `merge-velocity-89.log`.
 
+The velocity rotation is not a call-liveness conflict. At each of the
+first three copy loads, EAX/ECX/EDX are all free in C2's local register
+map and the temporary has no register hint. The allocator starts at its
+rotating search cursor. The last cursor write before `133` comes from
+the `112` factory-result load through EAX, leaving ECX next; `113`'s ID
+load into EDI does not advance that cursor. This ties the velocity order
+to those earlier delivery instructions, not the spelling of `memcpy`.
+See `.analysis/dispatch-child/merge-velocity-local-hint-89.log` and
+`merge-velocity-history-tuples-89.log` (both debugger links reproduced the
+entire dispatcher).
+
 A fixed-index array view of the four
 contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
