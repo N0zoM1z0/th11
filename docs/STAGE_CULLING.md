@@ -55,6 +55,23 @@ materialized separately. Each traced link matches its ordinary link across
 all 2,629 `.text` bytes. See `.analysis/cull-stage-corner-lowering-20261206.log`
 and `.analysis/cull-stage-corner-context-20261206.log`.
 
+The next trace identifies the earlier decision. Once C2 has assigned
+local and based-operand keys, `FactCanonSort` orders the upper Y sum
+half-first (`0x201FD` over `0x20025`), so the center can be an `FADD`
+memory operand. It leaves the upper Z sum center-first (`0x28025` over
+`0x2023D`), which accounts for the extra load and exchange. The cold
+1,643-byte baseline and the late-lower 1,647-byte control agree on both
+key pairs, and their debugger links reproduce their complete bodies.
+Changing when the lower result is stored cannot fix the upper add by
+itself. The field bases have IDs `0x40C` and `0x416`; the latter is
+allocated for `object + 0xC` by `HshBuildTable`. The preceding hash entries
+are an FP conversion, addition and conversion from the distance setup,
+and both links create them in the same order. Look for a genuine change in
+that setup or the field-base lifetime rather than swapping the operands
+again. See `.analysis/stage-cull-dec20/corner-{factors-base-ids,hash-origin}.log`
+and the `c2-cull-{factors-target-ids,hash-0x416}-*.trace` files under
+`.analysis/gpt-6.2-sol-boss190/`.
+
 ## DrawStageLayer: exact linked owner
 
 The dispatcher publishes the embedded perspective camera and applies it, then
