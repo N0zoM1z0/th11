@@ -133,9 +133,36 @@ The reset and wide spell checks pass. The 34-difference candidate supersedes
 
 See `.analysis/dispatch-child/slot-34-strict-cold.log`,
 `slot-67-launch-eager-112-role.log`, and `slot-34-position-trades.log`.
-Binding the Y output in `128`, or selecting the position instead of the
-motion object, repairs `1AC` but reintroduces the eight world-X operand
-bytes in `118`; neither is an improvement.
+
+## Share the planar axis update without losing the unflagged beam load
+
+Pass the X and Y updates in `128/129` through an in-place axis helper. The
+helper initially leaves `128`'s bytes unchanged but repairs the absolute X
+add in `1AC/1B1`, so the complete 462-byte line packet matches after all
+11 fields replay. The debugger relinks reproduce both 16,556-byte bodies;
+only the eight operand bytes in `1AC` change on strict comparison.
+
+Bind the old position to a promoted reference in that helper. Both axes
+now load position first and add the existing float delta spills. This
+first makes `1AD` six bytes longer: it reloads local X on both branches
+instead of carrying one load across the elevation test. Passing the actor's
+world field directly to the absolute beam sum restores the shared read,
+without changing `1AC`. The entire 119-byte `128/129` arm now matches with
+its four fields, and every normalized byte outside it agrees with the
+26-difference control.
+
+The new cold candidate has **13 strict differences**, all 195 native
+selector positions, and 770 reviewed fields. The remaining bytes are the
+six post-factory register operands in `114` and seven instruction-address
+operands in the shared `156` arm. A byte-identical debugger link shows that
+C2 globally colors the `114` result first, then saved script, then file:
+EAX, ECX, EDX instead of EDX, EAX, ECX. A longer or differently ordered
+packet arm is not needed to investigate that choice. The vector reset and
+wide spell initializer are unchanged. The 13-difference affected replay is
+queued behind the 34-difference replay.
+
+Evidence in `.analysis/dispatch-child/`: `slot-13-strict-cold.log`,
+`slot-26-line-world-x-trace.log`, and `slot-13-first-publication-trace.log`.
 
 ## Full extent and entry contract
 
