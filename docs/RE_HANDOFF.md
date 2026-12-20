@@ -12,6 +12,11 @@ exact units that compile the tween implementation passed, and both VM
 contexts retained their previous code and linkage roles. See the
 [tween evidence](ANIMATION_TWEEN_DISPATCH.md#keep-the-factors-inline-definition-and-its-call).
 
+`CullStageObject` now matches all 1,643 bytes and 11 fields. The promoted
+half-depth and eye-X references recover both x87 load orders; the late
+lower-Z write reuses the upper rounding slot. `DrawStageLayer` and
+`DrawStage` remain exact. See [stage culling](STAGE_CULLING.md).
+
 The independent `src/SecondaryScript.cpp` experiment remains unstaged.
 Use the committed reader in unrelated links. The experiment is backed up
 under `.analysis/handoff-20261220/`.
@@ -25,7 +30,6 @@ under `.analysis/handoff-20261220/`.
 | `RunSecondaryScript` (`0x45B860`) | The 7,085/7,093-byte cold baseline has all 89 selector bytes but only 22 native entry offsets. The 7,109-byte composite has the native frame, both formerly missing calls, and 40 native entry offsets. Only 68's left spill (+12 bytes) and the trace arm (+4) remain off in physical width. The receiver still enters ESI rather than EDI; a cross-arm stack cache changes its calling convention. See [interpreter evidence](SECONDARY_INTERPRETER_CODEGEN.md#recover-the-two-missing-result-calls-before-tuning-stack-slots). |
 | `InitializeSecondarySpellStage` (`0x40C650`) | `1f062b62`: 301 strict differences over 1,808 bytes, seven table entries and 101 fields. Cold narrow and wide agree. First recover follower result storage and publication. The free binder's argument load order accounts for 54 suffix differences; the private file-member binder recovers that order but is still 191/204 bytes. A separate 298-byte position control moves the renderer field. Cold baseline: `$HOME/th11-spell-record-copy-cold`. |
 | `UpdateSecondaryActorState` (`0x411750`) | The dispatcher cold family yields 4,151/4,230 bytes. A private shared Y-step control returns both normalize calls to the mesh backedge without changing the dispatcher digest; its frame is `0x60`, not the native self-aligned `0x5C`. See [mesh evidence](SECONDARY_ACTOR_STATE.md#the-shared-y-step-constant-restores-the-native-frame). |
-| `CullStageObject` (`0x403950`) | The cold owner still has 46 strict differences over 1,643 bytes and 11 fields. The late lower-Z control fixes the second write but is four bytes long. [`FactCanonSort` evidence](STAGE_CULLING.md#cullstageobject-current-code-generation) ties the first Z load to C2's synthesized `object + 0xC` base; trace its distance-setup inputs next. |
 
 Use `.analysis/{dispatch-child,anm-resume}/CONTINUE.md` for current local
 experiments, [animation evidence](ANIMATION_EXECUTION.md#writing-out-the-ring-loop-leaves-one-reversed-strip-addition),

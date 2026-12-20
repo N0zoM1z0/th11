@@ -2,7 +2,7 @@
 
 | Native owner | Full extent | Cold VC9 RTM `/GL` comparison |
 | --- | ---: | --- |
-| `CullStageObject` (`0x403950`) | 1,643 bytes | 11 fields replay, 46 byte differences |
+| `CullStageObject` (`0x403950`) | 1,643 bytes | 11 fields replay, zero byte differences |
 | `DrawStageLayer` (`0x404190`) | 727 bytes | 29 fields replay, zero byte differences |
 
 The reviewed ranges end at `0x403FBA` and `0x404466`, respectively (inclusive).
@@ -34,43 +34,30 @@ Unordered X or Y values update neither bound. The final intersection accepts
 all four edges (X 32..416, Y 16..464). VC9 unrolls the simple 12-iteration
 bounds loop into the native two groups of six.
 
-The remaining differences are confined to `0x403A5A..0x403A91`. Native folds
-the center Z read into `fadd` and computes lower Z after storing the second
-corner's X and Y, reusing the upper calculation's rounding slot. The retained
-candidate reads center Z early and spills the lower value into another slot.
-Moving the lower expression to its first use recovers its schedule but
-leaves four extra bytes in the upper calculation. Relinking the same culler
-object with the exact layer's full renderer closure leaves the same 46-byte
-gap; the abbreviated link was not the cause. See
-`.analysis/cull-stage-real-renderer-20261205-full-replay-20261201.json`,
-`.analysis/cull-stage-z-lifetimes-20261204.log` and
-`.analysis/cull-stage-after-layer-strict-20261205.json`.
+Bind the already rounded half-depth to a promoted reference for the
+upper corner and compute lower Z at its first store. This keeps the half
+extent on the x87 stack and folds center Z into `fadd`; lower Z then reuses
+the upper corner's rounding slot. A `double` value local produced a
+different schedule. The promoted reference restores all corner writes but
+reverses eye X at `+0x26`: C2 loads the eye offset before the camera
+position. Bind the camera-position X as a promoted reference in the eye
+sum as well. That restores the native load order while preserving the
+single float rounding of the result.
 
-Read-only VC9 traces of the baseline and the late-lower control show a
-separate load for the center-Z operand feeding the first corner's add at
-`Lower` exit, before x87 stack mapping. Moving lower Z later does not remove
-that load. Constructors for the first two corners enlarge the owner to 1,723
-bytes. Keep the direct stores and investigate why the center-Z operand is
-materialized separately. Each traced link matches its ordinary link across
-all 2,629 `.text` bytes. See `.analysis/cull-stage-corner-lowering-20261206.log`
-and `.analysis/cull-stage-corner-context-20261206.log`.
+Before the fix, `FactCanonSort` left the upper Z center-first, with keys
+`0x28025` and `0x2023D`; upper Y was already half-first. Delaying lower Z
+alone left a 1,647-byte body. The byte-identical traces linked in
+`.analysis/stage-cull-dec20/corner-{factors-base-ids,hash-origin}.log`
+locate the separate center load before x87 stack mapping. The successful
+controls are in `corner-coordinate-hash-views.log` and
+`half-depth-reference-eye-x.log` in the same directory.
 
-The next trace identifies the earlier decision. Once C2 has assigned
-local and based-operand keys, `FactCanonSort` orders the upper Y sum
-half-first (`0x201FD` over `0x20025`), so the center can be an `FADD`
-memory operand. It leaves the upper Z sum center-first (`0x28025` over
-`0x2023D`), which accounts for the extra load and exchange. The cold
-1,643-byte baseline and the late-lower 1,647-byte control agree on both
-key pairs, and their debugger links reproduce their complete bodies.
-Changing when the lower result is stored cannot fix the upper add by
-itself. The field bases have IDs `0x40C` and `0x416`; the latter is
-allocated for `object + 0xC` by `HshBuildTable`. The preceding hash entries
-are an FP conversion, addition and conversion from the distance setup,
-and both links create them in the same order. Look for a genuine change in
-that setup or the field-base lifetime rather than swapping the operands
-again. See `.analysis/stage-cull-dec20/corner-{factors-base-ids,hash-origin}.log`
-and the `c2-cull-{factors-target-ids,hash-0x416}-*.trace` files under
-`.analysis/gpt-6.2-sol-boss190/`.
+The cold `cull-stage-object` build matches all 1,643 bytes and 11 fields.
+Both exact consumers, `DrawStageLayer` and `DrawStage`, also pass their
+full linked comparisons. The layer's five `FlushRenderBatch` bindings
+now name the current producer symbol; their offsets, target address and
+caller bytes are unchanged. See `cull-exact-primary.json`,
+`cull-exact-layer.json`, and `cull-exact-stage-caller.json`.
 
 ## DrawStageLayer: exact linked owner
 
@@ -107,6 +94,5 @@ consumers also passed (`.analysis/stage-layer-exact-consumers-20261205.log`).
 
 ## Focused build and comparison
 
-    scripts/repo-python scripts/replay-exact-units.py --unit draw-stage-layer
-    scripts/repo-python scripts/build-match-unit.py --unit cull-stage-object-frontier
-    scripts/repo-python scripts/compare-linked-function.py --unit cull-stage-object-frontier
+    scripts/repo-python scripts/replay-exact-units.py --file src/StageCulling.cpp
+    scripts/repo-python scripts/compare-linked-function.py --unit cull-stage-object

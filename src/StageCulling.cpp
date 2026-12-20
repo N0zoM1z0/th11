@@ -8,7 +8,8 @@ struct ProjectionVector : D3DVECTOR
 
     static ProjectionVector __fastcall Sum(const CameraVector &a, const CameraVector &b)
     {
-        return ProjectionVector(a.x + b.x, a.y + b.y, a.z + b.z);
+        const double &x = a.x;
+        return ProjectionVector(static_cast<float>(x + b.x), a.y + b.y, a.z + b.z);
     }
 
     ProjectionVector __fastcall operator-(const ProjectionVector &b) const
@@ -58,11 +59,12 @@ int __fastcall CullStageObject(const StageObjectDrawView *object,
 
     corners[0].x = static_cast<float>(object->position.x + halfExtents.x);
     corners[0].y = static_cast<float>(object->position.y + halfExtents.y);
-    const float upperZ = object->position.z + halfExtents.z;
-    const float lowerZ = object->position.z - halfExtents.z;
+    const double &halfDepth = static_cast<double>(halfExtents.z);
+    const float upperZ = static_cast<float>(halfDepth + object->position.z);
     corners[0].z = upperZ;
     corners[1].x = static_cast<float>(object->position.x + halfExtents.x);
     corners[1].y = static_cast<float>(object->position.y + halfExtents.y);
+    const float lowerZ = object->position.z - halfExtents.z;
     corners[1].z = lowerZ;
     corners[2].x = static_cast<float>(object->position.x + halfExtents.x);
     corners[2].y = static_cast<float>(object->position.y - halfExtents.y);
