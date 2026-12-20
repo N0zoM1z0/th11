@@ -529,6 +529,10 @@ Defining `AnimationIntScalarTweenFactor` inline but retaining
 across the call, then load and subtract the target in EDX. The old
 out-of-line definition with `noinline` still gives the five-register-byte
 gap; ordinary `inline` without the attribute grows the step to 346 bytes.
+Byte-identical debugger relinks show why: the out-of-line definition
+publishes EAX/ECX scratch, whereas the inline definition uses the default
+set including EDX. The initial value can no longer stay in EDX across
+the call (`int-scalar-inline-scratch-trace.log`).
 
 The cold `AnimationTween` family in `$HOME/th11-scalar-factor-inline-cold`
 matches the entire 332-byte step and 39-byte factor after replaying their
