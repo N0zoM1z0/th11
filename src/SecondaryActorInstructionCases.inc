@@ -1127,7 +1127,7 @@ case 0x167:
     InitializeSecondarySpellStage(reinterpret_cast<const char *>(decodedName), id, value);
     SecondaryCounterView &counter = self->counter;
     counter.flags |= 1;
-    counter.scaled = ScaleCounter(counter.value);
+    counter.scaled = ScaleCounter(self->counter.value);
     goto secondary_host_reset_frame;
 }
 case 0x14d:
