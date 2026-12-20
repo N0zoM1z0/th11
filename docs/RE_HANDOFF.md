@@ -26,19 +26,22 @@ change passed its 91 affected units. See `.analysis/anm-resume/{math,binder}-col
 
 ### Next: keep the matching math exits while recovering RNG and update order
 
-Start from `rng-lifetime-branch-input-scratch` under `.analysis/anm-resume/trials/`.
+Start from `rng-strip-view-second-via-vm` under `.analysis/anm-resume/trials/`.
 The 12,056-byte owner has all 104 native selector offsets, 415 decoded
 fields and 15 destination calls. Opcodes 17/27/29/45/46 and 95 match in
-full. The complete-owner diagnostic has 93 differing code bytes and no
+full. The complete-owner diagnostic has 89 differing code bytes and no
 table differences. See [the RNG bound lifetimes](ANIMATION_EXECUTION.md#branch-local-range-calls-leave-four-rng-spill-operands).
 
 - Preserve 41's independent 138-byte scope and both input roundings. The
   scene bound and the final result spill at `+0x14` instead of `+0x10`.
   A separate result local can fold 41's destination into 46.
 - The full 1,212-byte update and ring/seam/arc/timer setup and exits match.
-  The strips retain 17/17 differing bytes; keep
+  The strips retain 13/17 differing bytes; keep
   `child-97-strip-last-second-translate-z-ref` for 11/17. The signed layer
   snapshots leave 92 and 96 two register differences each.
+- The related 768-byte `StepAnimationIntVectorTween` replays all 19 fields.
+  Only an eight-instruction scheduling window differs. Keep both the real
+  caller and its constructed-return control when changing that window.
 - Whole-expression controls can lose calls in final `FgDoLateFlowOpts`.
   The explicit modulo destination selection keeps the native variable
   trampoline and literal-store order. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).

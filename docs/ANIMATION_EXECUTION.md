@@ -3468,11 +3468,12 @@ the rounding; using a separate result local can fold the destination into
 46. Moving the scratch declaration or making the comparison operands
 local does not fix the RNG spill.
 
-The owner now has **93 differing code bytes**, with all selectors in
-place. The full update and surrounding render setup and exit windows
-still match, and the strips have 17 differing bytes each. Keep the 11/17
-strip graph as a separate control. See
-`.analysis/anm-resume/{rng-lifetime-audit,rng-four-owner-survey,rng-four-render,rng-spill-audit}.log`.
+The first such owner has **93 differing code bytes**. Composing the same
+arms with `strip-view-second-via-vm` brings `rng-strip-view-second-via-vm`
+to **89**: all 415 fields are at native offsets, all 104 selectors match,
+and the update, render setup and exit windows still replay. The strips
+retain 13/17 differing bytes. Keep the 11/17 strip graph as a separate
+control. See `.analysis/anm-resume/{rng-lifetime-audit,rng-spill-audit,rng-strip-compose-owner,rng-strip-best-update,rng-strip-best-render}.log`.
 
 See `.analysis/anm-resume/{strip-combine-owner-survey,strip-combine-render,strip-combine-update-audit,rng-round-build,rng-slot-build}.log`.
 

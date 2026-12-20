@@ -327,8 +327,13 @@ loading the factor, issues both remaining integer subtracts before `FMULP`,
 and saves the Y difference before `FXCH`. The complete timer gate, mode 7/17,
 and mode 8 already agree. The constructed result type does not alter this gap,
 so resolving it can serve both the maintained helper and the interpreter's
-`0xCC` caller. See `resume/anm-int-vector-final-measure.log` under
-`.analysis/gpt-6.2-sol-boss190/`.
+`0xCC` caller. The 21-byte gap reproduces in the cold maintained VM and
+in `rng-strip-view-second-via-vm`. Reordering the pure delta calculations
+or binding the factor by reference keeps the gap. Calculating the delta
+before the factor moves that call from `+0x285` to `+0x2AC`; updating the
+vector in place instead moves the three conversion calls. Neither is a
+replacement for the existing 768-byte control. See
+`.analysis/anm-resume/color-factor-{controls,audit,inplace-audit,partial-audit}.log`.
 
 A bounded static trace covers7/17/8/ordinary arithmetic after the timer gate.
 All12 mode8 float-to-int arguments and their X/Y/Z conversion sequence agree
