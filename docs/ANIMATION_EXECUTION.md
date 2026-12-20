@@ -3523,6 +3523,30 @@ The arc sorts that temporary first; the ring does not. Changing the written
 operand order does not address these keys. See
 `.analysis/anm-resume/{pair-compose-owner,pair-compose-update,pair-compose-math,three-pairs-composed-render,ring-z-factor-relink}.log`.
 
+### The aligned selector table survives both tween return models
+
+Holding the VM source fixed, the current stage tween body with a constructed
+result reproduces the 68-byte residual. Reverting just the stage result to
+`CameraVector` keeps the 12,056-byte extent, all 104 native selector positions,
+and all 415 field offsets, but changes the three vector copy schedules and
+stack homes throughout the VM (506 differing bytes). Keeping the stage
+result constructed and reverting just the color result to `AnimationIntVector`
+shortens the post-switch update by four bytes; the selector positions still
+match. The caller then reads all three 32-bit channels through EAX rather than
+loading the low bytes directly from the hidden stack result. This isolates the
+caller materialization problem from the stage tween's arithmetic. See
+`.analysis/anm-resume/return-context-owner.log`.
+
+### Opcode 13's operand order depends on the child arms
+
+Taking the script result by reference in all three child arms (90, 95 and
+97, with signed layer references in 90 and 95) restores the complete 74-byte
+multiply arm without editing it. Taking one or two of those arms does not
+restore the multiply. The three-arm version preserves the 104 selector
+positions, but increases the full-owner residual from 68 to 119 bytes, so
+retain it separately. See
+`.analysis/anm-resume/multiply-donor-{op13,survey,child-survey}.log`.
+
 ### The alternate position copy can fix 56's register assignment
 
 In `snapshot-branch-copy-zxy`, a normal vector copy on the position path
