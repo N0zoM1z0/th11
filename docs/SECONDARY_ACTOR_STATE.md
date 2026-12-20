@@ -284,7 +284,19 @@ Evidence under `.analysis/gpt-6.2-sol-boss190/`:
 `resume/actor-y-external-const-windows.log`. The main source still uses the
 literal; the external constant and alternate vector return are not promoted.
 
-The four pair-tween calls in this control occupy their native offsets.
+The same data boundary works on the current 89-byte dispatcher family,
+without changing the angle helper's compilation lane. An inline definition
+with an out-of-line `NormalizeAngle` call does not, by itself, stop the
+hoist. Reading the real double through normal-COFF data restores both
+normalization calls to the inner-loop backedge; the linked field reads the
+same eight bytes as `0x497FB8`. The frame shrinks from `0x68` to `0x60`,
+not yet the native self-aligned `0x5C`, and the body is 4,125 of 4,230 bytes.
+The dispatcher retains all 195 selectors and the same full-body digest
+with 770 fields replayed. See
+`.analysis/dispatch-child/actor-mesh-{angle-summary,shared-step,shared-step-strict-dispatch}.log`.
+
+The four pair-tween calls in the 4,203-byte control occupy their native
+offsets.
 In the first 266 bytes, replay of all six call fields leaves only the
 processed-guard branch displacement at `+0x1C`. Beyond that, naming the
 local and offset motion receivers across the vector-tween/advance and

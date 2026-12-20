@@ -3557,6 +3557,18 @@ positions, but increases the full-owner residual from 68 to 119 bytes, so
 retain it separately. See
 `.analysis/anm-resume/multiply-donor-{op13,survey,child-survey}.log`.
 
+The byte-identical C2 relinks already enter the global expression pass
+with opposite multiply operand lists. At `FactCanonSort` the aligned
+68-byte graph has destination `0x1C008` before the scale local `0x1BFA0`;
+the child-reference graph has scale `0x1D480` before destination `0x1A008`.
+The sort leaves both lists unchanged. Direct Ghidra confirms the native
+exit loads `[EAX]` and multiplies by `[ESP+0x10]`. Compound assignment,
+reference and value locals, and inlined update/result helpers in opcode 13
+itself all leave the same five differing bytes. Investigate where the
+keys and operand list first diverge, rather than rewriting the final
+multiply. See `.analysis/anm-resume/multiply13-factor-trace-r2.log` and
+`multiply13-local-shapes.log`.
+
 ### The alternate position copy can fix 56's register assignment
 
 In `snapshot-branch-copy-zxy`, a normal vector copy on the position path
