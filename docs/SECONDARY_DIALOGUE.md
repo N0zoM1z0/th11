@@ -164,6 +164,32 @@ tests, volatile fields, fabricated returns or private ABI declarations are used.
 The dialogue context changed four prior inputs and added15. Only the earlier
 adapter exact unit was affected; its cold11-byte/one-field replay remained zero.
 The source-open HUD caller and complete byte/codegen differences remain next work.
+## Recover the portrait switch widths before tuning text registers
+
+A fresh cold link using the 13-difference actor dispatcher gives
+`RunSecondaryDialogue` 7,008 bytes and 455 linked fields. Seven of the 27
+primary entries are at their native offsets. The two short text arms already
+have their native lengths (88 and 91 bytes). After replaying five fields in
+each, the remaining differences are the flag/color/argument schedule after
+text decode. Naming the flags, speaker, color or VM at the call sites and
+inside the helper leaves those bytes unchanged.
+
+The stage switch inside opcode 14 is 28 bytes long relative to native. In
+stages 1–5, four later sprite calls per stage load the master in ECX instead
+of EAX; this makes each absolute load one byte longer. Stage 6 has eight of
+those loads. Stage 7 already has the native width. Snapshotting the actual
+file argument before computing the sprite index recovers twelve of the 28
+bytes without changing the call counts. Keeping a local view of each child
+and its next node in the event loop then yields a **6,980-byte** exploratory
+link, but it still has shifted case entries and 455 fields. The portrait
+switch and the event loops must align independently; matching total size
+is not sufficient to adopt either change.
+
+Private evidence: `.analysis/dialogue-resume/` contains the direct span
+review `native-text15-16.txt`, cold comparison `native-cold-case-widths.log`,
+`op14-width-causes.log`, `portrait-master-registers.log`, and the composed
+results in `signal-loop-shapes.log`.
+
 ## Session-state phase flag (0042F540)
 
 The controller caller at 42BF30 queries the dialogue session's state
