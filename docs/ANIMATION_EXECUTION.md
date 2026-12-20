@@ -3495,6 +3495,22 @@ code bytes**, with all 415 field offsets and all 104 selectors in place.
 Writing out both loops leaves 29 strip differences; the one-loop form keeps
 the better arc schedule. See `.analysis/anm-resume/{pair-compose-owner,pair-compose-update,pair-compose-math,three-pairs-composed-render,ring-z-base-render}.log`.
 
+### The alternate position copy can fix 56's register assignment
+
+In `snapshot-branch-copy-zxy`, a normal vector copy on the position path
+and a Z/X/Y word copy on the alternate path give both paths the native
+ECX/EDX/EAX axis assignment. The first path and the three shared stores
+now match; the six remaining bytes are the alternate path's Z/X/Y load
+order, rather than native X/Y/Z. The 315-byte arm retains its eleven
+fields and cursor edge. This form increases the whole owner's differences
+from 68 to 89 by changing the render schedule, so keep it separate.
+
+The debugger relinks reproduced both VM bodies, but the prior triple-load
+watchpoint selected opcode 100 in these graphs. Its equal-priority register
+choices do not explain 56's assignment. Use the decoded alternate loads
+and shared stores to identify 56 before tracing its allocation. See
+`.analysis/anm-resume/{snapshot-branch-audit,snapshot-branch-owner,snapshot-branch-trace}.log`.
+
 ### The VM now calls the sprite binder directly
 
 Opcodes 3 and 102 call `SpriteBindingFileView::BindAnimationSprite` without
