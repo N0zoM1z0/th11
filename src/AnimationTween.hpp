@@ -9,7 +9,12 @@ int __stdcall StepAnimationIntScalarTween(AnimationIntScalarTween *self);
 AnimationFloatPair __stdcall StepAnimationFloatPairTween(AnimationFloatPairTween *self);
 float __stdcall StepAnimationFloatScalarTween(AnimationFloatScalarTween *self);
 float __stdcall AnimationIntVectorTweenFactor(AnimationIntVectorTween *self);
-float __stdcall AnimationIntScalarTweenFactor(AnimationIntScalarTween *self);
+inline __declspec(noinline) float __stdcall AnimationIntScalarTweenFactor(AnimationIntScalarTween *self)
+{
+    float progress = self->time.fraction / self->duration;
+    unsigned int curve = static_cast<unsigned int>(self->mode) - 1;
+    return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
+}
 float __stdcall AnimationFloatPairTweenFactor(AnimationFloatPairTween *self);
 float __stdcall AnimationFloatScalarTweenFactor(AnimationFloatScalarTween *self);
 void __stdcall ResetAnimationScalarTweenTime(AnimationScalarTweenTimeView *self);

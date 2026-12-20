@@ -536,10 +536,13 @@ the call (`int-scalar-inline-scratch-trace.log`).
 
 The cold `AnimationTween` family in `$HOME/th11-scalar-factor-inline-cold`
 matches the entire 332-byte step and 39-byte factor after replaying their
-six and one fields, respectively. All 16 exact units in that family pass.
-Both cold VM frontiers retain their complete prior code and linkage roles;
-the aligned VM diagnostic retains 104 native selectors and its 68-byte
-code gap. See `.analysis/anm-resume/int-scalar-inline-factor*.log` and the
+six and one fields, respectively. All 46 exact units that compile
+`AnimationTween.cpp` passed: 16 in the narrow family, 27 in the scoped
+replay, and three path-salted leaves at the canonical checkout. The only
+other source caller of the factor is the narrow probe. Both cold VM
+frontiers retain their prior code and linkage roles; the aligned VM
+diagnostic retains 104 native selectors and its 68-byte code gap. See
+`.analysis/anm-resume/int-scalar-inline-factor*.log` and the
 `int-scalar-inline-factor-cold-{step,factor}.json` proofs.
 
 ### Exact scalar duration setter (2026-12-11)

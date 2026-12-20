@@ -4,29 +4,17 @@ Use the original Japanese v1.00a `resources/th11.exe`, pinned VC9 RTM 21022,
 and direct `scripts/ghidra.py`. Read [AGENTS.md](../AGENTS.md),
 [RE_WORKFLOW.md](RE_WORKFLOW.md), and [ORACLES.md](ORACLES.md). Serialize Wine
 and Ghidra. Replay only changed owners and their affected exact consumers.
-The committed exact ledger is `config/matches.csv` at `HEAD`; the live ledger
-and [generated progress](PROGRESS.md) may include the pending change below.
+See [generated progress](PROGRESS.md) for the canonical ledger totals.
 
-## First: separate the two uncommitted changes
+`StepAnimationIntScalarTween` now matches all 332 bytes and six fields;
+the inline-defined factor still has its own exact 39-byte body. All 46
+exact units that compile the tween implementation passed, and both VM
+contexts retained their previous code and linkage roles. See the
+[tween evidence](ANIMATION_TWEEN_DISPATCH.md#keep-the-factors-inline-definition-and-its-call).
 
-- **Integer scalar tween candidate.** `src/AnimationTween.{cpp,hpp}` moves
-  `AnimationIntScalarTweenFactor` to an inline definition while retaining
-  its out-of-line call. The cold primary matches the full 332-byte step
-  (six fields) and 39-byte factor (one field). All 16 narrow units and the
-  three canonical-path leaves passed. The two cold VM contexts retained
-  their previous code and field roles; their pre-existing masked frontier
-  reports do not indicate a regression.
-- **Finish the scoped scalar replay before committing.** Inspect
-  `.analysis/anm-resume/int-scalar-inline-factor-scoped-cold.{log,exit}`.
-  The running snapshot is `$HOME/th11-scalar-factor-inline-cold`; it uses
-  the committed reader. Require all 27 selected units in 23 contexts to
-  pass, check source and ledger parity with the snapshot, then stage only
-  the tween sources, `config/{functions.csv,match-units.toml,matches.csv}`
-  and `docs/PROGRESS.md`. See the [tween evidence](ANIMATION_TWEEN_DISPATCH.md#keep-the-factors-inline-definition-and-its-call)
-  and `.analysis/anm-resume/CONTINUE.md`.
-- **Independent script reader experiment.** Leave `src/SecondaryScript.cpp`
-  unstaged and use the committed reader in unrelated cold links. The two
-  diffs are backed up separately under `.analysis/handoff-20261220/`.
+The independent `src/SecondaryScript.cpp` experiment remains unstaged.
+Use the committed reader in unrelated links. The experiment is backed up
+under `.analysis/handoff-20261220/`.
 
 ## Large owners
 

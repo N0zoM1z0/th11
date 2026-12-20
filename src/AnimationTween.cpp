@@ -233,12 +233,6 @@ float __stdcall AnimationIntVectorTweenFactor(AnimationIntVectorTween *self)
     unsigned int curve = static_cast<unsigned int>(self->mode) - 1;
     return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
 }
-float __stdcall AnimationIntScalarTweenFactor(AnimationIntScalarTween *self)
-{
-    float progress = self->time.fraction / self->duration;
-    unsigned int curve = static_cast<unsigned int>(self->mode) - 1;
-    return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
-}
 float __stdcall AnimationFloatPairTweenFactor(AnimationFloatPairTween *self)
 {
     float progress = self->time.fraction / self->duration;
