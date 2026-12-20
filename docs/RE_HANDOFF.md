@@ -17,20 +17,17 @@ inputs and how to restore them.
 
 ## Current owner: `ExecuteSecondaryActorInstruction` (`0x412E30`)
 
-The cold and warm dispatcher agree at 128 strict differences across all
-16,556 bytes, 195 native selectors and 770 replayed fields. The `156` group
-now sets its counter's active bit before loading the value, restoring nine
-bytes without moving any fields. The measured frontier has 108 masked
-differences. All 27 affected exact units passed cold replay in
-`$HOME/th11-dispatch-spell-counter-cold`. See `.analysis/dispatch-child/CONTINUE.md`
-and [the counter change](KNOWLEDGE_BASE.md#read-the-spell-counter-value-from-the-actor-after-setting-its-active-bit).
+The cold and warm dispatcher agree at 124 strict differences across all
+16,556 bytes, 195 native selectors and 770 replayed fields. `19C`, `19D`
+and `1AC` match together. The measured frontier has 104 masked differences.
+All 27 affected exact units passed in `$HOME/th11-dispatch-line-position-cold`.
+See `.analysis/dispatch-child/CONTINUE.md`.
 
-`133` accounts for 77 of the remaining bytes. Keep the exact 27-byte vector
-reset and find a caller lifetime that holds its destination in ESI across
-the call. The line/flagged projection now reaches 124 differences in the
-cold primary, with `19C`, `19D` and `1AC` matching together; its scoped replay
-is in progress. The 116-byte unflagged diagnostic still regresses the Y add
-in `128`.
+`133` accounts for 77 of the remaining bytes. A private copy control holds
+the destination in ESI and matches the call setup and masks, but grows the
+27-byte reset to 30 and rotates the velocity scratch registers. Keep the
+exact reset while recovering the caller's lifetime. The 116-byte unflagged
+diagnostic still regresses the Y add in `128`.
 
 ## Animation VM checkpoint: `ExecuteAnimationVm` (`0x44B4B0`)
 
