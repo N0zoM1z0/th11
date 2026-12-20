@@ -161,8 +161,19 @@ packet arm is not needed to investigate that choice. The vector reset and
 wide spell initializer are unchanged. The remaining affected consumers of
 the 13-difference source are being replayed.
 
+Both accesses in `156` reach the same virtual instruction base before
+register allocation. In the 221-byte candidate its local range and the
+length result both get EAX, allowing `mov eax,[eax+0x1c]`. Moving the length
+load before the caption address keeps that same base live across the load;
+C2 gives the length EDX instead. The caption address then stays in EAX and
+needs a register copy on the positive-length path. This explains why the
+length-first arm grows to 222 bytes even though its C2 tuple order is closer
+to native. The next useful source shape must separate the two base lifetimes,
+not just reorder the length load and LEA.
+
 Evidence in `.analysis/dispatch-child/`: `slot-13-strict-cold.log`,
-`slot-26-line-world-x-trace.log`, and `slot-13-first-publication-trace.log`.
+`slot-26-line-world-x-trace.log`, `slot-13-first-publication-trace.log`,
+and `slot-13-spell-name-colors.log` (byte-identical debugger relinks).
 
 ## Full extent and entry contract
 
