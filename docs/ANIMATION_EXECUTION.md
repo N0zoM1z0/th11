@@ -3376,6 +3376,28 @@ of `+0x10`. Reusing the earlier independently matching RNG source makes 41
 103 bytes by folding it into 46 again. An additional four spill-operand
 bytes remain in 29. See `.analysis/anm-resume/{modulo-late-audit,math-close-audit,closed-math-owner-survey,closed-math-render,closed-math-update-audit}.log`.
 
+### Child argument lifetimes cut the remaining owner differences to 142
+
+`child-subset-96-only` combines the signed layer snapshots in 92 and 96
+with an eight-byte XY copy and separate Z copy for the front child. Each
+of those two arms keeps its complete extent and now differs only in the
+layer load and push register. Applying the same argument form to 90 also
+makes 90 closer, but regresses 92's schedule. The XY copy without the 92
+layer snapshot lets C2 merge other child paths, including shortening 92.
+
+The candidate retains the matching 17/27/45/46 windows, all 104 native
+selector offsets, 415 fields and the 12,056-byte extent. The XYZ reset in
+83 now matches, as do 93/94. The 1,212-byte update has only the eight
+reversed X-translation operand bytes left. Both strip loops improve to
+20/27, and the ring setup, seam, arc setup and timer tail still match in
+place. The full-owner diagnostic leaves 142 code-byte differences with
+zero table differences. The native-sized 41 and its four-byte text RNG
+scheduling shift are unchanged; rebuilding the actual 50-byte range
+helper as a member or with the scalar parameter first changes only the
+symbol binding in the explicitly selected RNG graph.
+
+See `.analysis/anm-resume/{child-subset-audit,child-closed-owner-survey,child-closed-update-audit,child-closed-render,rng-output-receiver}.log`.
+
 ### The VM now calls the sprite binder directly
 
 Opcodes 3 and 102 call `SpriteBindingFileView::BindAnimationSprite` without
