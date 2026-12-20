@@ -17,12 +17,13 @@ inputs and how to restore them.
 
 ## Continue with `ExecuteAnimationVm` (`0x44B4B0`)
 
-The native owner is **12,056 bytes**, including its 104-entry table. The
-maintained cold primary is **12,012 bytes** after the math-exit change; it
-reproduces the complete warm donor with all 415 field roles. All 42 affected
-exact units passed, three at the canonical path. The maintained owner also
-calls the native 389-byte sprite binder directly in 3/102. That earlier
-change passed its 91 affected units. See `.analysis/anm-resume/{math,binder}-cold*.log`.
+The native owner and maintained cold primary are both **12,056 bytes**,
+including the 104-entry table. The maintained build reproduces the warm
+RNG donor over the complete extent and all 415 field roles; its selector
+positions still differ from native. Opcode 41 has the native extent and
+branches, with two text-bound spill differences. All 42 affected exact
+units passed, three at the canonical path. See [the maintained RNG change](ANIMATION_EXECUTION.md#the-maintained-rng-arm-reaches-its-native-138-bytes)
+and `.analysis/anm-resume/rng-cold*.log`.
 
 ### Next: keep the matching math exits while recovering RNG and update order
 

@@ -703,21 +703,23 @@
         }
         case 41:
         {
-            RandomStateView *random;
-            float maximum;
-            if (reinterpret_cast<unsigned char *>(&self->flags.value)[3] & 0x40)
+            float result;
+            if (self->flags.value & 0x40000000u)
             {
-                maximum = ReadF(self, instruction, 1);
-                random = &g_AnimationSceneRandomState;
+                result = ReadF(self, instruction, 1);
+                const float &limit = result;
+                result = AnimationRandomRange(&g_AnimationSceneRandomState, limit);
             }
             else
             {
-                maximum = ReadF(self, instruction, 1);
-                random = &g_TextRandomState;
+                const float limit = ReadF(self, instruction, 1);
+                result = AnimationRandomRange(&g_TextRandomState, limit);
             }
-            float result = AnimationRandomRange(random, maximum);
-            *FloatDestination(self, instruction) = result;
-            break;
+            float *destination = Floats(instruction);
+            if (instruction->variables & 1)
+                destination = AnimationFloatDestination(self, destination);
+            *destination = result;
+            goto animation_next;
         }
         case 42:
         {

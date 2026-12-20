@@ -3477,6 +3477,29 @@ control. See `.analysis/anm-resume/{rng-lifetime-audit,rng-spill-audit,rng-strip
 
 See `.analysis/anm-resume/{strip-combine-owner-survey,strip-combine-render,strip-combine-update-audit,rng-round-build,rng-slot-build}.log`.
 
+### The maintained RNG arm reaches its native 138 bytes
+
+Opcode 41 now makes the two range calls in their respective branches and
+writes through its own destination lookup. VC9 shares the range call late
+without combining the two bound roundings. The maintained cold VM grows
+from 12,012 to 12,056 bytes. Its full owner reproduces the warm donor with
+all 415 field roles and 104 selector positions. The 138-byte arm differs
+from native only at `+0x43` and `+0x4C`: the text bound uses `ESP+0x14`
+where native uses `ESP+0x10`. The scene bound and result homes match.
+
+In a byte-identical compiler trace, opcode 56's Z temporary creates the
+text bound's stack color. The text bound accepts that color before trying
+the result color even though it has no conflicts with the latter. Giving
+56 a vector home changes that arm but does not fix the text spill. Sharing
+the text scratch with comparison operands instead folds 41 to 130 or 103
+bytes. The maintained two-byte result does not transfer to the diagnostic
+owner, which still has four differing bytes in 41.
+
+All 42 affected exact units passed: 39 in `$HOME/th11-rng-branch-cold`
+and three in the canonical checkout. The VM build completed; the frontier's
+empty linkage list cannot accept its 415 decoded fields. See
+`.analysis/anm-resume/{rng-cold,rng-cold-canonical,rng-cold-primary-full,rng-canonical-z-chooser-relink}.log`.
+
 ### Writing out the ring loop leaves one reversed strip addition
 
 In `pair-compose-ring-first-base-other-x-direct`, the ring loop spells out
@@ -3493,7 +3516,12 @@ The 1,212-byte update, all four render setup and exit windows, and the
 recovered math arms still match. The complete diagnostic has **68 differing
 code bytes**, with all 415 field offsets and all 104 selectors in place.
 Writing out both loops leaves 29 strip differences; the one-loop form keeps
-the better arc schedule. See `.analysis/anm-resume/{pair-compose-owner,pair-compose-update,pair-compose-math,three-pairs-composed-render,ring-z-base-render}.log`.
+the better arc schedule. Byte-identical C2 relinks locate the reversal in
+post-global `FactCanonSort`: the field has key `0x28025` in both modes, but
+the base-Z temporary has `0x2321E` in the ring and `0x2815F` in the arc.
+The arc sorts that temporary first; the ring does not. Changing the written
+operand order does not address these keys. See
+`.analysis/anm-resume/{pair-compose-owner,pair-compose-update,pair-compose-math,three-pairs-composed-render,ring-z-factor-relink}.log`.
 
 ### The alternate position copy can fix 56's register assignment
 
@@ -3505,11 +3533,24 @@ order, rather than native X/Y/Z. The 315-byte arm retains its eleven
 fields and cursor edge. This form increases the whole owner's differences
 from 68 to 89 by changing the render schedule, so keep it separate.
 
-The debugger relinks reproduced both VM bodies, but the prior triple-load
-watchpoint selected opcode 100 in these graphs. Its equal-priority register
-choices do not explain 56's assignment. Use the decoded alternate loads
-and shared stores to identify 56 before tracing its allocation. See
-`.analysis/anm-resume/{snapshot-branch-audit,snapshot-branch-owner,snapshot-branch-trace}.log`.
+The first debugger pass found opcode 100 rather than 56. In 56, the
+normal branch holds `self->position` in a temporary base and loads offsets
+0/4/8, so a direct displacement search misses those reads. Watching the
+three load outputs after that base is formed confirms the mechanism: all
+three allocation priorities stay 28, but the Z/X/Y alternate copy changes
+the assignment order from X/Y/Z to Z/X/Y. The first branch still loads
+X/Y/Z at that point. Both instrumented relinks reproduce their full bodies.
+See `.analysis/anm-resume/{snapshot-branch-audit,snapshot-tuple-list,snapshot-tuple-watch}.log`.
+
+### A file receiver does not fix the child argument schedule
+
+Using actual `AnimationFileView` methods for 88/95/96/97 or for 90/92
+retains the VM's non-field bytes and selector offsets. The changed calls
+bind to the new members, and all three complete 112-byte bodies still
+match after replaying eleven fields each. VC9 gives the receiver the same
+private stack argument as the free factory. No source migration is needed:
+this does not recover the later file load or the layer register in 90/92.
+See `.analysis/anm-resume/child-member-audit.log`.
 
 ### The VM now calls the sprite binder directly
 
