@@ -14,6 +14,27 @@ and `RunSecondaryScript` is also nonexact. Use the [handoff](RE_HANDOFF.md)
 for the current ratchet, pending candidates and recovery steps. The entries
 below record earlier experiments and their results at the time.
 
+## Use local and world references for the unflagged beam position
+
+`StoreBeamPosition` only feeds `1AD/1B2`. Use the indexed local X and Y for
+its relative branch, and add the existing `local` and `world` references
+in the absolute branch. The promoted X snapshot had forced the X load
+above the elevation test. The new shape preserves both position copies
+and the relative Z overwrite, and matches the entire 510-byte interval.
+Passing the actor fields directly to `AddPacketPosition` instead of the
+references changes register allocation and shifts unrelated selectors.
+
+Direct Ghidra review of `0x416241..0x41643E` places the elevation compare at
+`0x41627D`. Its linked double operand therefore moves from `+0x3455` to
+native `+0x344F`, still bound to `0x4984F0`. The full dispatcher retains
+all 195 native selector positions and 770 fields, with 75 strict
+residual bytes instead of 89. No byte outside `1AD/1B2` changes after
+replay, and the wide spell initializer retains its 1,808-byte, 101-field
+body. The complete cold replay reproduces the warm bytes and also keeps the
+27-byte `ResetSecondaryHostVector` exact. Private evidence:
+`.analysis/dispatch-child/beam-1ad-75-native.txt`, `beam-packet-isolated.log`,
+and `beam-75-wide-cold.log`.
+
 ## Full extent and entry contract
 
 The complete interval is412E30..416EDB; four CC bytes separate the next owner
@@ -88,11 +109,11 @@ The effect reset is still 60 bytes versus 58 native: its drop call takes
 kind in EAX and origin in ECX, while native retains the origin in EDI and
 takes kind in ECX. Both pass the effect record on the stack to the emitter.
 
-The unflagged beam packet (`1AD/1B2`) now uses one promoted local X input
-across the elevation test. VC9 keeps X in the x87 stack and removes the
-second six-byte load, while preserving both branch-local position copies
-and the relative Z overwrite. The packet matches the native 510-byte extent
-and entry offset. Pairing its 14 calls, five branches and threshold leaves
+The first 510-byte match in size for the unflagged beam packet (`1AD/1B2`)
+used one promoted local X input across the elevation test. VC9 kept X on
+the x87 stack and removed the second six-byte load while preserving the
+branch-local position copies and the relative Z overwrite. Pairing its
+14 calls, five branches and threshold left
 one misplaced X load (case `+0x36` instead of `+0x44`) and two differing Y
 operand bytes. Named boolean staging materializes the predicate and adds
 instructions; using the same X lifetime in the other packet arms changes
