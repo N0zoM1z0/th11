@@ -3432,6 +3432,14 @@ each still has seven verified fields and the native backedge. The owner
 has 115 code-byte differences, 415 fields and all 104 selectors in place.
 The remaining strip differences are five reversed `fld`/`fadd` pairs.
 
+In `child-97-strip-last-second-translate-z-ref`, a signed layer temporary
+in 97 also makes C2 match all 129 bytes of the neighboring opcode 95. The
+three calls and cursor edge replay, and 97 itself retains nine operand
+bytes. A reference to Z in the second strip translation keeps the 11/17
+strip results and the exact timer tail; the layer change alone had
+regressed both. This owner is **100 code bytes** away, with all 104 selectors
+and 415 fields. See `.analysis/anm-resume/child-97-{strip-owner-survey,best-factory,best-update,best-render}.log`.
+
 The 41 probe with a shared scalar reference recovers both native RNG
 bound roundings and the receiver scheduling, but reloads and stores the
 bound again at the common entry, growing the arm to 146 bytes. The

@@ -33,11 +33,11 @@ path. See `.analysis/anm-resume/binder-cold*.log`.
 
 ### Next: keep the matching math exits while recovering RNG and update order
 
-Start from `strip-combine-first-base-other-y` under `.analysis/anm-resume/trials/`.
-The 12,056-byte owner has all 104 native selector offsets, 415 decoded
-fields and 15 destination calls. Opcodes 17/27/29/45/46 match in full,
-including the three shared entries. The complete-owner diagnostic has
-115 differing code bytes and no table differences. See [the composed
+Start from `child-97-strip-last-second-translate-z-ref` under
+`.analysis/anm-resume/trials/`. The 12,056-byte owner has all 104 native
+selector offsets, 415 decoded fields and 15 destination calls. Opcodes
+17/27/29/45/46 and 95 match in full. The complete-owner diagnostic has
+100 differing code bytes and no table differences. See [the composed
 update and strips](ANIMATION_EXECUTION.md#direct-displacement-members-compose-the-exact-update-with-tighter-strips).
 
 - Preserve 41's independent 138-byte scope. The current text RNG receiver
