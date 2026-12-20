@@ -44,6 +44,18 @@ pop decrement (`sub esi, 4` versus `add esi, -4`). Neither result requires
 changing the helpers' calling conventions. See `slot-75-helper-replay.log`
 and `slot-75-integer-reader.log` in the same evidence directory.
 
+Passing the file-table value directly in `112` can restore all 201 bytes
+of `133` at its native entry, even with `113`'s two operand differences
+unchanged. The decisive control passes `files[Selection(self).file]` and
+the inline script-number sum. This keeps all 195 selector positions;
+replaying the moved master and zero-vector fields leaves 76 strict bytes
+across the full owner, instead of the maintained 75. It trades the `133`
+differences for a different argument schedule in `112` and new differences
+in `128`, so it stays private. See `slot-112-native-layout-133.log`. In the
+related one-byte-short table control, a byte-identical debugger relink
+shows the indexed file load choosing ECX, the factory result choosing EDX,
+and the first velocity copy choosing EAX; the event operand need not change.
+
 ## Full extent and entry contract
 
 The complete interval is412E30..416EDB; four CC bytes separate the next owner
