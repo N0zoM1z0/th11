@@ -17,19 +17,19 @@ inputs and how to restore them.
 
 ## Current owner: `ExecuteSecondaryActorInstruction` (`0x412E30`)
 
-The cold and warm dispatcher agree at 137 strict differences, down from
-156, across all 16,556 bytes, 195 native selectors and 770 replayed fields.
-The source restores the full `103` and `191` windows while retaining `19D`
-and `1AC`. The measured frontier has 117 masked differences, and all 27
-affected exact units passed cold replay in `$HOME/th11-dispatch-record-cold`.
-See `.analysis/dispatch-child/CONTINUE.md` and
-[the compiler trace](KNOWLEDGE_BASE.md#naming-the-layer-base-recovers-the-full-103-window).
+The cold and warm dispatcher agree at 128 strict differences across all
+16,556 bytes, 195 native selectors and 770 replayed fields. The `156` group
+now sets its counter's active bit before loading the value, restoring nine
+bytes without moving any fields. The measured frontier has 108 masked
+differences. All 27 affected exact units passed cold replay in
+`$HOME/th11-dispatch-spell-counter-cold`. See `.analysis/dispatch-child/CONTINUE.md`
+and [the counter change](KNOWLEDGE_BASE.md#read-the-spell-counter-value-from-the-actor-after-setting-its-active-bit).
 
 `133` accounts for 77 of the remaining bytes. Keep the exact 27-byte vector
 reset and find a caller lifetime that holds its destination in ESI across
-the call. In parallel, the `19C` Y-add control shows that correcting one
-packet's operand order can split `19D`'s shared X load; preserve the late
-head merge rather than snapshotting X before the comparison.
+the call. The private `19C` control matches the masked instruction window,
+but moves `19D`'s six-byte X head merge to `1AC`; the flagged world branch
+still needs to load local X first.
 
 ## Animation VM checkpoint: `ExecuteAnimationVm` (`0x44B4B0`)
 
