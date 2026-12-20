@@ -3349,6 +3349,33 @@ maintained primary does not take the paired strip improvement when the U
 snapshot is transferred by itself. Keep the composed graph as the next render
 control. See `.analysis/anm-resume/{strip-provenance-replay,vertex-audit,strip-transfer-audit}.log`.
 
+### Both modulo exits and the complete atan arm now match in place
+
+Separate the address selection from publication in opcode 17. Read both
+operands into the `fmodf` expression, select the literal address in the
+false reference case, and publish once through the selected destination.
+With opcode 46's own rounded result and separate RNG input selection,
+VC9 emits the literal store first and the `mov edi, esi` trampoline last.
+The latter enters `46+0x38` in place. Opcodes 27 and 45 enter `46+0x29`;
+all four windows (114/74/43/93 bytes) match after replaying their calls and
+outbound edges. Separate literal and variable stores instead duplicate
+the lookup and make 17 144 bytes.
+
+`math-close-29-left-reference` preserves those four windows and restores
+all **104 selector offsets**, the 12,056-byte extent, and all 415 decoded
+fields. The complete-owner diagnostic has 278 differing code bytes and no
+table differences. The ring setup, seam, arc setup and timer tail still
+match in place; the strip loops retain 31/44 differences. The first 768
+update bytes have 83 differences, but the final 444 bytes of tween
+publication still match.
+Keep `seam-role-vm-render-view` for the 1,333-byte matching update.
+
+Opcode 41 has the native 138-byte extent and six fields, but the text RNG
+receiver is set four bytes early and its result lands at `+0x14` instead
+of `+0x10`. Reusing the earlier independently matching RNG source makes 41
+103 bytes by folding it into 46 again. An additional four spill-operand
+bytes remain in 29. See `.analysis/anm-resume/{modulo-late-audit,math-close-audit,closed-math-owner-survey,closed-math-render,closed-math-update-audit}.log`.
+
 ### The VM now calls the sprite binder directly
 
 Opcodes 3 and 102 call `SpriteBindingFileView::BindAnimationSprite` without

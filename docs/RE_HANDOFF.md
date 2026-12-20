@@ -31,34 +31,28 @@ binder directly in 3/102; only two of its 415 fields change. All 91 affected
 exact units passed, with the three path-salted leaves rerun at the canonical
 path. See `.analysis/anm-resume/binder-cold*.log`.
 
-### Next: close the shared math exits before composing render fixes
+### Next: keep the matching math exits while recovering RNG and update order
 
-Start from `transfer-compose-axis-math-local-rng-receiver-aggregate-axis`
-under `.analysis/anm-resume/trials/`. It keeps 12,056 bytes, 415 fields and all
-15 destination calls, with full window matches for 29/41 as well as 27/45.
-Its 17/46 are 112/93 bytes versus native 114/93. 27 and 45 enter `46+0x29`;
-17 must enter `46+0x38` with EDI, not EAX. `compose-shared-right` has the
-same 29/41 matches with the old 109/96-byte 17/46 layout. See
-[the comparison and RNG evidence](ANIMATION_EXECUTION.md#the-compare-and-rng-arms-now-replay-together).
-Keep `seam-role-vm-render-view` as the whole-owner layout control (97 native
-selectors). Its 112/95 split restores the 1,333-byte update and the later
-render setup and exits at native offsets. Check both math layouts and the
-render windows together.
+Start from `math-close-29-left-reference` under `.analysis/anm-resume/trials/`.
+The 12,056-byte owner has all 104 native selector offsets, 415 decoded
+fields and 15 destination calls. Opcodes 17/27/45/46 match in full, including
+the three shared entries. The complete-owner diagnostic has 278 differing
+code bytes and no table differences. Keep this source arrangement when
+changing the RNG or condition arms. See [the matched math exits](ANIMATION_EXECUTION.md#both-modulo-exits-and-the-complete-atan-arm-now-match-in-place).
 
-- `axis-math-local-rng-receiver-aggregate-axis` keeps three calls in 46, but
-  gives 112/142/93 bytes in 17/41/46. `math-natural-suffix-separate-mod-output`
-  matches both 27/45 entrances, keeps 41 at 138 bytes, and leaves only four
-  bytes in 46 (reversed ESI/EDI argument setup). It grows 17 to 144 bytes by
-  emitting a separate lookup. Keep that as a control, not the main seed.
-- The encoded/selected-pointer variants either move the shared lookup into
-  41 or grow 46; none recovered the 17 trampoline and the full 46 together.
-  Opcode 29 is a useful spill check: the aggregate-axis link swaps its two
-  native float homes. See `resume/anm-math-{natural-suffix-audit,natural-suffix-entries,output-pointer-audit,stack-home-coupling}.log`.
-- `th10-math-whole-expressions` recovers the 114-byte 17 with its first
-  `0x50` bytes matching, but its outgoing paths are reversed and the
-  variable edge enters 41. Byte-reproduced VC9 traces locate the 18-to-14
-  call reduction in final `FgDoLateFlowOpts`. Keep the 112/93-byte graph as
-  the primary math control. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).
+- Preserve 41's independent 138-byte scope. The current text RNG receiver
+  moves four bytes early and leaves result home `+0x14` instead of `+0x10`.
+  Transferring the earlier exact 41 source folds its output into 46 and
+  truncates it to 103 bytes. Four spill bytes remain in 29. Use
+  `transfer-compose-axis-math-local-rng-receiver-aggregate-axis` for their
+  jointly matching windows.
+- The first 768 update bytes still differ by 83; the final 444-byte tween
+  publication and the ring/seam/arc/timer setup and exits match. Keep
+  `seam-role-vm-render-view` for the matching 1,333-byte update and
+  `bind-direct-math-strip` for the 28/20 strip operands.
+- Whole-expression controls can lose calls in final `FgDoLateFlowOpts`.
+  The explicit modulo destination selection keeps the native variable
+  trampoline and literal-store order. See [the late-flow trace](ANIMATION_EXECUTION.md#vc9-folds-the-modulo-and-trigonometric-exits-into-the-rng-arm-late).
 
 ### Keep these complementary controls
 
