@@ -920,6 +920,35 @@ normalized bodies. See `resume/front148-layer-strict.log`,
 `resume/record191-trace-reproduction.log`, and `c2-record191-{137,148}.trace`
 under `.analysis/gpt-6.2-sol-boss190/`.
 
+The current cold dispatcher still has 156 strict differences after all
+770 fields replay. In that context the same named layer base gets `103`
+back to 232 matching bytes, but `19D` grows by six bytes and `1AC` shrinks
+by six: the two arms exchange their shared X load. Using the unflagged
+beam position helper in `19D` restores all 195 selector positions, but
+moves the threshold field and regresses the packet bytes. Keep those
+changes as separate controls.
+
+Removing `128`'s separate Y pointer on top of the named layer base also
+restores all 195 selectors, and leaves `19D` and `1AC` matching in full.
+The complete replay now has 163 differences with one reviewed field move:
+the master address in `103` is back at `+0x5DE`. The new loss is in `191`:
+its world-path Y/Z add operands reverse and the Y store moves after the
+Z spill (26 bytes). Other coordinate spellings did not fix that world
+path without shifting the packet arms again. Debugger relinks reproduce both
+complete dispatchers. At `Color` exit the maintained link reads local Y/Z
+before world Y/Z, while the composition reads world first; `X87Map`
+keeps that order. See `.analysis/dispatch-child/` logs
+`layer-103-compare`, `review-moved-fields`, `compose-record-axes`, and
+`record-world-phase-window`.
+
+Reading the saved script first in `114` brings the dispatcher to 155
+strict differences, but exchanges two wrong operand bytes for a new
+wrong register at `+0xA10`. The script/file load order is native in that
+control; the ID, script and file registers still need to rotate together.
+Keep the 156-byte-difference maintained baseline rather than relaxing the
+frontier guard for that trade. See
+`.analysis/dispatch-child/{primary-residual-by-arm,install-primary-residual,install-frontier-guard}.log`.
+
 ## Separate the two beam-position lifetimes
 
 In `19D`, fill a branch-owned vector through component assignments and copy
