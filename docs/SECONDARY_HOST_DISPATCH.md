@@ -96,17 +96,36 @@ its shared X load. Finally, promote **local** X in `19C`'s relative sum;
 that puts the local coordinate on the x87 stack first and folds the offset
 into `fadd`.
 
-The resulting cold candidate has **67 strict differences** over 16,556 bytes,
-all 195 native selector positions and 770 reviewed fields. It matches all of
-`10D` (102 bytes), `133` (201), `19C/1AF` (471) and `1AD/1B2` (510). Compared
-with the 79-difference control, only the 12 operand bytes in `19C` change. The 27-byte reset still passes and the wide
-spell initializer is unchanged. Affected caller replay is pending. The
-remaining `112` gap includes the early file load and fused script sum;
-inlining wrapped arithmetic fuses the sum but swaps one byte of width
-between `11D` and `121` and disturbs the velocity-copy rotation.
+The 67-difference cold control matches all of `10D`, `133`, `19C/1AF` and
+`1AD/1B2`. Compared with the 79-difference control, only the 12 operand
+bytes in `19C` change. See `slot-67-strict-cold.log` and
+`slot-79-packet-factor-lowering.log` under `.analysis/dispatch-child/`.
 
-Evidence in `.analysis/dispatch-child/`: `slot-67-strict-cold.log`,
-`slot-79-packet-factor-lowering.log`, and `slot-67-launch-wrap-windows.log`.
+## Keep the early file load and fused script number in `112`
+
+Read the indexed file into a value before the factory call, but leave the
+wrapped script sum inline. This recovers the early file load, the fused
+`lea eax,[edx+eax+5]`, and the ECX result publication across the entire
+119-byte `112`. Without the separate file value, the inline sum instead
+moves the file load late and changes the `11D`/`121` widths. With it, the
+first `133` sum initially reverses and shortens by four bytes. Pass the typed
+VM ID in `113` and use the offset-position reference in `133`; both arms then
+match at their original entries. Pass local then offset to the world sum in
+`118/11A` to restore all three x87 load orders in this link.
+
+The resulting cold candidate has **34 strict differences** over 16,556
+bytes, all 195 native selector positions and 770 fields. `10D` (102 bytes),
+`112` (119), `113` (49), `133` (201), `118/11A` (181), `19C/1AF` (471), and
+`1AD/1B2` (510) all match. The remaining differences are in `114` (6),
+`128/129` (13), the shared `156` spell-init arm (7), and `1AC/1B1` (8).
+The reset and wide spell checks pass. The 34-difference candidate supersedes
+67 for the affected replay, which is still pending.
+
+See `.analysis/dispatch-child/slot-34-strict-cold.log`,
+`slot-67-launch-eager-112-role.log`, and `slot-34-position-trades.log`.
+Binding the Y output in `128`, or selecting the position instead of the
+motion object, repairs `1AC` but reintroduces the eight world-X operand
+bytes in `118`; neither is an improvement.
 
 ## Full extent and entry contract
 
