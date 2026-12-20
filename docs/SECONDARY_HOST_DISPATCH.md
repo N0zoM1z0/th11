@@ -75,6 +75,32 @@ debugger relinks reproduce both complete 16,556-byte bodies. Reordering
 operands in C++ did not fix the base-symbol allocation; see
 `native-133-motion-factor-trace.log` and `native-133-motion-base-symbols.log`.
 
+## Separate the fixed-script launch from packet position scheduling
+
+In `10D`, put the wrapped unsigned `scriptBase + 5` expression directly
+in the factory call. VC9 now loads the master into ECX, the script into
+EDX and the indexed file through EAX, in native order. Calling the inline
+`AddInteger` helper or naming the wrapped result before the call keeps the
+old register assignment. The direct expression alone gives `19C` a common
+local-X load above its elevation branch, making that arm six bytes short;
+`1AD` gains the same six bytes by duplicating its X load. The whole size
+therefore stays 16,556 even though six selector positions change.
+
+Binding relative offset X to a promoted reference in `StorePacketPosition`
+restores all selector positions and the entire 510-byte `1AD/1B2` arm.
+In combination with the indexed table in `112`, `10D` now matches its full
+102 bytes, five fields and shared exit to `0x41346D`, while `133` still
+matches all 201 bytes at its native entry. The 471-byte `19C` is the right
+size but starts the relative X/Y additions with offset instead of local,
+and starts absolute X with local instead of world. This control has 79
+strict differences after all 770 fields replay; retain it privately. Fixing
+`19C`'s 12 operand differences would make this combination better than the
+maintained owner. In `118`, reversing the addition arguments only moves the
+same operand problem to another coordinate.
+
+Evidence: `.analysis/dispatch-child/slot-75-native-114-10d-ghidra.log`,
+`slot-75-fixed-native-role-summary.log`, and `slot-75-fixed-packet-world-compose.log`.
+
 ## Full extent and entry contract
 
 The complete interval is412E30..416EDB; four CC bytes separate the next owner
