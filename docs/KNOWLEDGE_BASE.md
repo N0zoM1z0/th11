@@ -949,9 +949,14 @@ read before it and does not change that arm's bytes. In the composed
 `103`/`128` graph it restores all of `191`, including the two field adds
 and the Y store. The warm owner has 137 strict differences with 195 native
 selectors and all 770 fields replayed. The seven remaining `128` differences
-are in X, where the old graph had six in Y. See `.analysis/dispatch-child/`
-logs `record-emit-anchor`, `record-key-scope`, `record-key-137-replay`,
-and `review-moved-fields`.
+are in X, where the old graph had six in Y. In byte-identical relinks,
+the X field/delta keys change from `0x2E025`/`0x2843D` to
+`0x22025`/`0x2805D`. The later factor sort therefore selects the delta
+first in the new graph. Reversing the written add cannot fix this; a
+useful change must alter the field or delta's key while keeping the Y
+schedule. See `.analysis/dispatch-child/` logs `record-emit-anchor`,
+`record-key-scope`, `record-key-137-replay`, and
+`motion-rebase-key-summary`.
 
 Reading the saved script first in `114` brings the dispatcher to 155
 strict differences, but exchanges two wrong operand bytes for a new
