@@ -1413,6 +1413,30 @@ Keep the original aggregate copy while fixing the earlier result setup.
 See `.analysis/dispatch-child/spell-301-position-pairs.log` and
 `spell-298-position-pair-delta.log`.
 
+## Keep the follower handles typed through publication and lookup
+
+Treat the three follower words as `AnimationVmId` objects, including the
+ID passed to the name lookup. Use ordinary return values instead of the
+shared placement buffer. A block-scoped first result lets all four early
+factories reuse the native `[esp+0x1C]` return home, with an explicit `LEA ESI`
+before each call. The first return is still read from its stack home rather
+than through EAX, and the renderer lookup and position copy still schedule
+differently. Converting the name-lookup ID back to a word loses most of the
+improvement; the typed path matters beyond assigning the three results.
+
+The candidate retains 1,808 bytes, all seven case offsets and 101 reviewed
+fields. Strict differences drop from 301 to **195**: 115 disappear and nine
+appear, including the two name-copy SIB bytes. Fourteen linked fields move
+without changing roles. The narrow cold build and the warm link using the
+maintained 13-difference dispatcher both reproduce the same normalized
+initializer body. The warm link also retains the dispatcher's full body and
+770 fields. The scoped cold consumer replay is still running; the source
+has not been adopted yet.
+
+Evidence in `.analysis/dispatch-child/`: `spell-195-narrow-fields-cold.log`,
+`spell-195-typed-clean-wide.log`, `spell-195-clean-prefix.txt`, and
+`spell-native-followers-position.txt`.
+
 ## Remaining adjacent record operations match complete owners
 
 The three remaining entries from the 208-byte neighborhood now match their
