@@ -718,6 +718,21 @@ its file/script preparation and stack homes. The complete owner is
 and result storage next. See the direct Ghidra spans and
 `slot-publication-window-replay.log` in `.analysis/dispatch-child/`.
 
+Binding the selected file-table entry by const reference gives a different
+route to the native `112` suffix. The read through EAX after pushing the
+script advances C2's local search to ECX; `112` then loads its result from
+`[EAX]` into ECX and `113` reads its ID into EDX. The debugger reproduces
+the full linked body and shows all three picks. In the eager-file baseline,
+there is no late file-value pick and the result uses EAX.
+
+Keeping a separate offset-position reference restores the initial X add
+in `133` without undoing that rotation. After replaying 12 linked fields
+and three shared exits, the 33-byte `112` suffix and the complete 49- and
+201-byte `113`/`133` windows match. The file reference still splits the
+native indexed load into a LEA and a later load: `112` is two bytes long
+and the complete 16,552-byte owner has only 81 native selector positions.
+See `.analysis/dispatch-child/slot-publication-{cursor-trace,late-file-composed-replay}.log`.
+
 A fixed-index array view of the four
 contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
