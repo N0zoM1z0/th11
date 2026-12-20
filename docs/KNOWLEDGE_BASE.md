@@ -707,6 +707,17 @@ fix. Native `113` pushes EDX and is followed by EAX-first copies. See
 `.analysis/dispatch-child/slot-retained-shapes.log` and
 `merge-89-event-slot-colors.log`.
 
+Pair the typed `113` read with a named `AnimationVmId` factory result in
+`112`. The new `112` load uses ECX from a stack slot instead of native
+`[EAX]`; `113` now loads EDX and both velocity copies start with EAX.
+Replaying ten linked fields and both jumps to the shared exit gives all
+250 bytes of `113` and `133` in two variants. Both selectors are one byte
+early: naming the result reduces `112` from 119 to 118 bytes and changes
+its file/script preparation and stack homes. The complete owner is
+16,548 bytes, so retain the 16,556-byte baseline and work on `112`'s launch
+and result storage next. See the direct Ghidra spans and
+`slot-publication-window-replay.log` in `.analysis/dispatch-child/`.
+
 A fixed-index array view of the four
 contiguous motion records also leaves
 `133` unchanged. Turning the paired motion selectors into array subscripts
