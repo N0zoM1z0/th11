@@ -3477,6 +3477,24 @@ control. See `.analysis/anm-resume/{rng-lifetime-audit,rng-spill-audit,rng-strip
 
 See `.analysis/anm-resume/{strip-combine-owner-survey,strip-combine-render,strip-combine-update-audit,rng-round-build,rng-slot-build}.log`.
 
+### Writing out the ring loop leaves one reversed strip addition
+
+In `pair-compose-ring-first-base-other-x-direct`, the ring loop spells out
+the two vertex writes and binds its first U coordinate by reference. The
+arc still calls the inline pair emitter; there, reading the first translated
+X through the local `translation` view gives the native operand order.
+The complete 450-byte arc then matches after replaying seven fields and
+its backedge. In the ring, reading the first X displacement directly from
+`self->otherPosition.x` leaves just the reversed Z displacement add at
+`+0x164/+0x168` (nine bytes). Changing the order of that addition or naming
+its base Z alone does not fix it.
+
+The 1,212-byte update, all four render setup and exit windows, and the
+recovered math arms still match. The complete diagnostic has **68 differing
+code bytes**, with all 415 field offsets and all 104 selectors in place.
+Writing out both loops leaves 29 strip differences; the one-loop form keeps
+the better arc schedule. See `.analysis/anm-resume/{pair-compose-owner,pair-compose-update,pair-compose-math,three-pairs-composed-render,ring-z-base-render}.log`.
+
 ### The VM now calls the sprite binder directly
 
 Opcodes 3 and 102 call `SpriteBindingFileView::BindAnimationSprite` without
