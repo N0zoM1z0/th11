@@ -123,13 +123,13 @@ VM ID in `113` and use the offset-position reference in `133`; both arms then
 match at their original entries. Pass local then offset to the world sum in
 `118/11A` to restore all three x87 load orders in this link.
 
-The resulting cold candidate has **34 strict differences** over 16,556
+The maintained cold owner has **34 strict differences** over 16,556
 bytes, all 195 native selector positions and 770 fields. `10D` (102 bytes),
 `112` (119), `113` (49), `133` (201), `118/11A` (181), `19C/1AF` (471), and
 `1AD/1B2` (510) all match. The remaining differences are in `114` (6),
 `128/129` (13), the shared `156` spell-init arm (7), and `1AC/1B1` (8).
-The reset and wide spell checks pass. The 34-difference candidate supersedes
-67 for the affected replay, which is still pending.
+All 27 affected exact units pass, including the reset, and the wide spell
+initializer is unchanged.
 
 See `.analysis/dispatch-child/slot-34-strict-cold.log`,
 `slot-67-launch-eager-112-role.log`, and `slot-34-position-trades.log`.
@@ -158,8 +158,8 @@ operands in the shared `156` arm. A byte-identical debugger link shows that
 C2 globally colors the `114` result first, then saved script, then file:
 EAX, ECX, EDX instead of EDX, EAX, ECX. A longer or differently ordered
 packet arm is not needed to investigate that choice. The vector reset and
-wide spell initializer are unchanged. The 13-difference affected replay is
-queued behind the 34-difference replay.
+wide spell initializer are unchanged. The remaining affected consumers of
+the 13-difference source are being replayed.
 
 Evidence in `.analysis/dispatch-child/`: `slot-13-strict-cold.log`,
 `slot-26-line-world-x-trace.log`, and `slot-13-first-publication-trace.log`.

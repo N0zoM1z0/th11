@@ -130,13 +130,16 @@ __forceinline void StorePacketPosition(CameraVector &output, SecondaryActorState
     const CameraVector &offset = RecordOffset(self, index);
     if (offset.z > 0.89999997615814209)
     {
-        const CameraVector position = AddPacketPosition(self->recordLocal[index], offset);
+        const double &localX = local.x;
+        const CameraVector position = { static_cast<float>(localX + offset.x),
+            local.y + self->recordOffset[index].y, local.z + offset.z };
         output = position;
         output.z = 0.0f;
     }
     else
     {
-        const CameraVector position = AddPacketPosition(local, world);
+        const CameraVector position = { world.x + self->recordLocal[index].x,
+            local.y + world.y, local.z + world.z };
         output = position;
     }
 }
@@ -175,7 +178,7 @@ __forceinline void StoreBeamPosition(CameraVector &output, SecondaryActorStateVi
     }
     else
     {
-        const CameraVector position = AddPacketPosition(local, world);
+        const CameraVector position = AddPacketPosition(self->recordLocal[index], world);
         output = position;
     }
 }
@@ -211,12 +214,13 @@ __forceinline void ClearMotionModeBits(unsigned int &offset, unsigned int &local
 
 __forceinline void MergeOffsetMotion(SecondaryActorStateView *self)
 {
-    const float offsetX = self->offset.position.x;
+    CameraVector &position = self->offset.position;
+    const float offsetX = position.x;
     SecondaryMotionView &offset = self->offset;
     self->local.position.x = offsetX + self->local.position.x;
-    self->local.position.y = offset.position.y + self->local.position.y;
-    self->local.position.z = offset.position.z + self->local.position.z;
-    ResetSecondaryHostVector(&offset.position);
+    self->local.position.y = position.y + self->local.position.y;
+    self->local.position.z = position.z + self->local.position.z;
+    ResetSecondaryHostVector(&position);
     self->offset.speed = 0.0f;
     self->local.speed = 0.0f;
     memcpy(&self->offset.velocity, &g_AnimationExecutionZero, sizeof(CameraVector));
@@ -239,14 +243,6 @@ __forceinline void SubtractSecondaryVmTime(SecondaryActorManagerView *manager, f
 {
     manager->current->time -= amount;
 }
-
-struct InstructionMasterView : SecondaryMasterView
-{
-    __forceinline AnimationFileView *AnimationFile(int index)
-    {
-        return reinterpret_cast<AnimationFileView **>(indexed01c + 0x24)[index];
-    }
-};
 
 __forceinline void FinishActorAnimationReplacement(SecondaryActorStateView *self,
     unsigned int *id, int slot, AnimationVmView *vm)

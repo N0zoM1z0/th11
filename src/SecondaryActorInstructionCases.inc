@@ -295,7 +295,8 @@ case 0x10d:
     ReleaseSecondaryAnimation(*id);
     id->value = 0;
     *id = CreateSecondaryEmitterAnimationVmId(
-        File(Selection(self).file), AddInteger(self->scriptBase, 5), 7);
+        File(Selection(self).file),
+        static_cast<int>(5u + static_cast<unsigned int>(self->scriptBase)), 7);
     AnimationVmView *vm = ClearMissingAnimationId(&id->value);
     FinishActorAnimationReplacement(self, &id->value, slot, vm);
     break;
@@ -307,10 +308,11 @@ case 0x112:
     ReleaseSecondaryAnimation(*id);
     id->value = 0;
     int offset = Integer(self, 1);
-    InstructionMasterView *master = reinterpret_cast<InstructionMasterView *>(g_SecondaryMaster);
-    AnimationFileView *file = master->AnimationFile(Selection(self).file);
-    int script = AddInteger(AddInteger(self->scriptBase, offset), 5);
-    *id = CreateSecondaryEmitterAnimationVmId(file, script, 7);
+    const SecondaryMasterView *master = g_SecondaryMaster;
+    AnimationFileView *const *const files = reinterpret_cast<AnimationFileView *const *>(master->indexed01c + 0x24);
+    AnimationFileView *const file = files[Selection(self).file];
+    *id = CreateSecondaryEmitterAnimationVmId(file,
+        static_cast<int>(static_cast<unsigned int>(self->scriptBase) + static_cast<unsigned int>(offset) + 5u), 7);
     AnimationVmView *vm = ClearMissingAnimationId(&id->value);
     FinishActorAnimationReplacement(self, &id->value, slot, vm);
     break;
@@ -319,7 +321,7 @@ case 0x113:
 {
     int slot = Integer(self, 0);
     short event = static_cast<short>(Integer(self, 1));
-    SignalSecondaryAnimationEvent(AnimationVmId(self->animationIds[slot]), event);
+    SignalSecondaryAnimationEvent(AnimationId(self->animationIds[slot]), event);
     break;
 }
 case 0x133:
@@ -344,7 +346,7 @@ case 0x11a:
     if (Present(x)) motion->position.x = x;
     if (Present(y)) motion->position.y = y;
     motion->flags &= ~1u;
-    self->world.position = AddPacketPosition(self->offset.position, self->local.position);
+    self->world.position = AddPacketPosition(self->local.position, self->offset.position);
     UpdateSecondaryActorPosition(self);
     break;
 }
