@@ -75,6 +75,16 @@ debugger relinks reproduce both complete 16,556-byte bodies. Reordering
 operands in C++ did not fix the base-symbol allocation; see
 `native-133-motion-factor-trace.log` and `native-133-motion-base-symbols.log`.
 
+## Read the saved script before the file in `114`
+
+Snapshot the saved script before the file index after the factory returns.
+This restores the native read order, though VC9 still rotates the three
+result registers differently. The whole cold owner goes from 75 to 74 strict
+differences: two operand bytes recover and one new register operand differs,
+all within `114`. All 195 selector positions, 770 fields, and 27 affected
+exact units pass their checks. See `slot-74-cold-family.log` and
+`slot-74-affected.log` under `.analysis/dispatch-child/`.
+
 ## Separate the fixed-script launch from packet position scheduling
 
 In `10D`, put the wrapped unsigned `scriptBase + 5` expression directly

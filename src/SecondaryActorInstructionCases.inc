@@ -279,8 +279,8 @@ case 0x114:
     unsigned int id = CreateSecondaryEmitterAnimationVmId(
         File(Selection(self).file), self->scriptBase, 7).value;
     unsigned int &flags = self->flags;
-    const int file = Selection(self).file;
     const int script = self->scriptBase;
+    const int file = Selection(self).file;
     flags &= ~0x10000u;
     firstId.value = id;
     self->direction = 0;
