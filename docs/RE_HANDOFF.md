@@ -23,11 +23,12 @@ and `1AC` match together. The measured frontier has 104 masked differences.
 All 27 affected exact units passed in `$HOME/th11-dispatch-line-position-cold`.
 See `.analysis/dispatch-child/CONTINUE.md`.
 
-`133` accounts for 77 of the remaining bytes. A private copy control holds
-the destination in ESI and matches the call setup and masks, but grows the
-27-byte reset to 30 and rotates the velocity scratch registers. Keep the
-exact reset while recovering the caller's lifetime. The 116-byte unflagged
-diagnostic still regresses the Y add in `128`.
+The isolated 89-difference candidate defines the reset inline but keeps
+its call out of line. The cold Oracle still matches all 27 reset bytes.
+It fixes `133`'s ESI lifetime and mask registers; the two velocity copies
+account for the remaining 42 bytes in the arm. No other arm changes.
+Affected exact replays are running in `$HOME/th11-dispatch-inline-reset-cold`.
+The unflagged composition still regresses the Y add in `128`.
 
 ## Animation VM checkpoint: `ExecuteAnimationVm` (`0x44B4B0`)
 

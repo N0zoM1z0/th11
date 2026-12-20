@@ -674,9 +674,14 @@ changing the 27-byte body or the EAX input. The free function preserves
 its existing decorated symbol and has a complete public PDB contribution
 in the dispatcher's TU. A method defined in its class does the same;
 moving the identical method body out of line restores the old caller.
+The debugger reproduces both complete callers and reset bodies. The
+out-of-line definition publishes an ECX/EDX-only scratch mask. The inline
+definition does not publish that summary for this call, so its caller
+uses the default EAX/ECX/EDX scratch set and keeps the offset in ESI.
 The aligned dispatcher replays all 770 fields at 89 differences, with
-only the two velocity copies left in `133`. The operands themselves are
+only the two velocity copies left in `133`. Their relocated words are
 right, but they still rotate ECX/EDX/EAX. See
+`.analysis/dispatch-child/inline-reset-scratch-trace.log`,
 `.analysis/dispatch-child/merge-reset-inline-free-124.log`,
 `merge-reset-static-member-124.log`, and `merge-velocity-89.log`.
 
