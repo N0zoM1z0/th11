@@ -531,12 +531,8 @@
             break;
         }
         case 7:
-        {
-            float right = ReadF(self, instruction, 1);
-            float *destination = FloatDestination(self, instruction);
-            *destination = right;
+            *FloatDestination(self, instruction) = ReadF(self, instruction, 1);
             break;
-        }
         case 18:
         {
             int left = ReadI(self, instruction, 1);
@@ -610,12 +606,8 @@
             break;
         }
         case 27:
-        {
-            float right = ReadF(self, instruction, 2);
-            float left = ReadF(self, instruction, 1);
-            floatResult = static_cast<float>(fmod(left, right));
-            goto animation_float_destination;
-        }
+            *FloatDestination(self, instruction) = fmodf(ReadF(self, instruction, 1), ReadF(self, instruction, 2));
+            break;
         case 8:
         {
             int right = ReadI(self, instruction, 1);
@@ -681,10 +673,15 @@
         }
         case 17:
         {
-            float right = ReadF(self, instruction, 1);
-            float left = ReadF(self, instruction, 0);
-            floatResult = static_cast<float>(fmod(left, right));
-            goto animation_float_destination;
+            const float result = fmodf(ReadF(self, instruction, 0), ReadF(self, instruction, 1));
+            float *const encoded = Floats(instruction);
+            float *destination;
+            if (!(instruction->variables & 1))
+                destination = encoded;
+            else
+                destination = AnimationFloatDestination(self, encoded);
+            *destination = result;
+            break;
         }
         case 40:
         {
@@ -744,16 +741,16 @@
             break;
         }
         case 45:
-        {
-            float value = ReadF(self, instruction, 1);
-            floatResult = static_cast<float>(acos(value));
-            goto animation_float_destination;
-        }
+            *FloatDestination(self, instruction) = acosf(ReadF(self, instruction, 1));
+            break;
         case 46:
         {
             float value = ReadF(self, instruction, 1);
-            floatResult = static_cast<float>(atan(value));
-            goto animation_float_destination;
+            const float result = static_cast<float>(atan(value));
+            float *const encoded = Floats(instruction);
+            float *destination = (instruction->variables & 1) ? AnimationFloatDestination(self, encoded) : encoded;
+            *destination = result;
+            goto animation_next;
         }
         case 47:
         {
@@ -762,10 +759,6 @@
             *destination = AddAngles(value, 0.0f);
             break;
         }
-
-animation_float_destination:
-            *FloatDestination(self, instruction) = floatResult;
-            break;
 
         case 85: FlagBits(self).bit28 = static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])); break;
         case 68: self->persistent020 = static_cast<unsigned char>(Words(instruction)[0]); break;

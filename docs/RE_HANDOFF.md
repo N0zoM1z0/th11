@@ -17,19 +17,12 @@ inputs and how to restore them.
 
 ## Continue with `ExecuteAnimationVm` (`0x44B4B0`)
 
-The native owner is **12,056 bytes**, including its 104-entry table. The current
-cold primary/wide candidates are **11,976 / 11,540 bytes**, neither exact.
-At `554ec0a5`, both 49-byte axis flips (61/62) match in both links. The primary
-also preserves 67/83/84/101 and the 32-byte X scale update; the wide 67 cursor
-reload remains one byte short. All **42 affected exact units** passed. Both
-complete cold owners reproduce their warm controls, including all 415 field
-roles and all 104 selectors. The cold context was
-`$HOME/th11-animation-axis-aggregate-cold`. See
-`resume/anm-axis-aggregate-{canonical,cold,cold-owner-audit,cold-windows}.log`.
-The current cold primary keeps that extent and now calls the 389-byte sprite
-binder directly in 3/102; only two of its 415 fields change. All 91 affected
-exact units passed, with the three path-salted leaves rerun at the canonical
-path. See `.analysis/anm-resume/binder-cold*.log`.
+The native owner is **12,056 bytes**, including its 104-entry table. The
+maintained cold primary is **12,012 bytes** after the math-exit change; it
+reproduces the complete warm donor with all 415 field roles. All 42 affected
+exact units passed, three at the canonical path. The maintained owner also
+calls the native 389-byte sprite binder directly in 3/102. That earlier
+change passed its 91 affected units. See `.analysis/anm-resume/{math,binder}-cold*.log`.
 
 ### Next: keep the matching math exits while recovering RNG and update order
 

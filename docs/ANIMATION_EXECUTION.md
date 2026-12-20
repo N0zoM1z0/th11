@@ -3376,6 +3376,20 @@ of `+0x10`. Reusing the earlier independently matching RNG source makes 41
 103 bytes by folding it into 46 again. An additional four spill-operand
 bytes remain in 29. See `.analysis/anm-resume/{modulo-late-audit,math-close-audit,closed-math-owner-survey,closed-math-render,closed-math-update-audit}.log`.
 
+### The maintained VM now uses the native math-exit shapes
+
+The maintained source incorporates the direct assignment, modulo and
+inverse-trig forms for 7/17/27/45/46. The cold primary grows from 11,976
+to 12,012 bytes and reproduces the warm donor's entire owner, including
+all 415 field roles and 104 selector positions. Opcode 17 now has the
+native 114-byte extent and branch roles, but still has eight spill-operand
+differences; opcode 46 has six. No RNG or constructed-tween source was
+included.
+
+All 42 affected exact units passed: 39 in `$HOME/th11-math-exits-cold`
+and the three anonymous-namespace interpreter leaves in a canonical-path
+replay. See `.analysis/anm-resume/math-cold{,-owner-delta,-canonical-namespace}.log`.
+
 ### Child argument lifetimes cut the remaining owner differences to 142
 
 `child-subset-96-only` combines the signed layer snapshots in 92 and 96
