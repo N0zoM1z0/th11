@@ -958,6 +958,14 @@ schedule. See `.analysis/dispatch-child/` logs `record-emit-anchor`,
 `record-key-scope`, `record-key-137-replay`, and
 `motion-rebase-key-summary`.
 
+On the 137-byte graph, reading the line packet's offset Y directly from
+`recordOffset[index]` restores that add in `19C`. The rewritten aggregate
+also splits `19D`'s shared local X load into one load per branch, adding
+six bytes. A `double` X snapshot in `19D` shares the load again and restores
+all selector offsets, but puts the load before the depth comparison instead
+of after `FNSTSW`. That is also the remaining scheduling error in `1AD`.
+See `.analysis/dispatch-child/packet-19c-{aggregate-19d-window,19d-x-double-window}.log`.
+
 Reading the saved script first in `114` brings the dispatcher to 155
 strict differences, but exchanges two wrong operand bytes for a new
 wrong register at `+0xA10`. The script/file load order is native in that
