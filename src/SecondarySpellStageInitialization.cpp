@@ -149,7 +149,7 @@ void __stdcall InitializeSecondarySpellStage(
     stage->time.current = 0;
     stage->time.previous = -1;
     stage->spellIndex = spellIndex;
-    CopyStageSpellName(stage->name, spellName);
+    strcpy(stage->name, spellName);
     stage->flags = (stage->flags & ~0x18u) | 3u;
 
     if (g_StageSpellRecordStatus->mode != 1)
@@ -168,8 +168,9 @@ void __stdcall InitializeSecondarySpellStage(
         if (firstRecord->attempts < 99999) ++firstRecord->attempts;
         SpellAttemptRecordView *secondRecord = reinterpret_cast<SpellAttemptRecordView *>(
             records + spellOffset + 0x27b64);
-        CopyStageSpellName(secondRecord->name, spellName);
-        if (secondRecord->attempts < 99999) ++secondRecord->attempts;
+        char *name = strcpy(secondRecord->name, spellName);
+        SpellAttemptRecordView *record = reinterpret_cast<SpellAttemptRecordView *>(name);
+        if (record->attempts < 99999) ++record->attempts;
     }
 
     stage->flags &= ~0x20u;
@@ -213,8 +214,8 @@ void __stdcall InitializeSecondarySpellStage(
     SetStageSpellChildDuration(effectVm, 0x8a, duration);
 
     stage->scoreDuration = duration;
-    const int difficulty = SpellGameInputs().difficulty;
     const int level = SpellGameInputs().stage;
+    const int difficulty = SpellGameInputs().difficulty;
     stage->score = (difficulty + level) * 1000000;
     stage->scoreInitial = stage->score;
     if (stage->scoreInitial >= 100000000)
