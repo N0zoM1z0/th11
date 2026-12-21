@@ -1,9 +1,11 @@
-# Complete secondary dialogue interpreter
+# Secondary dialogue interpreter
 
-RunSecondaryDialogue at41D380 owns6980 bytes, with maintained source in
-SecondaryDialogue.cpp and its portrait/clear fragments. The original class,
-script-file format ownership and TU partition remain unproved. Source presence
-and compiler observations grant no exact credit.
+`RunSecondaryDialogue` at `0x41D380` owns 6,980 native bytes. Its maintained
+source is `src/SecondaryDialogue.cpp` and the portrait and clear fragments.
+The current cold primary contribution is 7,008 bytes with 455 fields and
+seven native primary switch entries. The 6,980-byte warm composition with
+matching opcode 2 and 24 windows is a separate diagnostic. The whole owner
+remains inexact, and its original class and TU partition are unknown.
 
 ## 2026-11-27: native selection switches
 
@@ -29,8 +31,10 @@ full array expression, which reproduces the native memory `cmp`/`inc`. The
 0x41F510 clear-value helper (`(value / 100) - (value / 100) % 10` of the
 game-state field at +0x10) now has source, so the interpreter passes the
 state in EAX as native does; the frontier also links the game-state address
-probe. Result: 1,313 aligned, 1,805 of 1,848 register-normalized. The helper
-itself still differs: native computes `% 10` with `idiv`.
+probe. The historical result was 1,313 aligned and 1,805 of 1,848
+register-normalized. The helper later became exact: the divisor reference
+recovers the native `idiv` remainder path in all 37 bytes. Its current unit
+is `secondary-dialogue-clear-value`.
 
 ## Exact child and sprite helpers
 
@@ -113,16 +117,17 @@ reload for stage7, HUD4450/4454 stores, signed99999 saturation and one common
 continue-menu operation. Stage7 keeps its three separate score calls. No
 allocation/null guard, annotation repair or menu policy is added.
 
-## Real dependencies and full compiler comparison
+## Earlier compiler comparisons
 
 SecondaryDialogueAnimation.cpp supplies the decoded-text41, child-ID70 and
 sprite helpers34/36. Complete Ghidra/PE reviews cover every byte, return,
 reference and neighbor. Decoder key77/step7 wraps while writing shared4C9A30
 until decoded zero; its capacity remains unknown. Missing-parent continuation
-and required-VM accesses retain the target's unchecked dereferences. These
-helpers have no independent leaf acceptance units. Their complete support
-replays differ2/0/0/0 bytes respectively; these observations do not grant
-primary-owner acceptance.
+and required-VM accesses retain the target's unchecked dereferences. An early
+support link differed by two bytes in the decoder. All four helpers now have
+independent exact units: `decode-secondary-dialogue-text`,
+`find-secondary-dialogue-child`, `bind-secondary-dialogue-sprite`, and
+`change-secondary-dialogue-sprite`.
 
 The cold diagnostic family includes the full existing gameplay/debug/host/actor
 cycle, real timer/motion, animation ID/finding/sprite/event, score and formatted
@@ -132,8 +137,9 @@ Only the existing real gameplay callback and the diagnostic entry use normal
 COFF. The entry supplies dynamic owner pointers for compilation and is never a
 runtime harness or evidence of the original TU partition.
 
-Current public-source contribution6948 includes all four27/7/7/5-cell tables,
-6734 reachable code bytes and30 alignment bytes. Frame13C differs from native140.
+The earlier 6,948-byte contribution included all four 27/7/7/5-cell tables,
+6,734 reachable code bytes and 30 alignment bytes. Its frame was `0x13C`
+instead of native `0x140`.
 All252 physical call sites, per-callee counts and46 acyclic per-opcode
 call/advance/return skeletons agree, including return0 versus return-1. The check
 omits loop reentry and does not prove predicates, operand identities or aliases.
@@ -157,13 +163,14 @@ continue-menu calls. Sharing their actual common operations recovers the native
 physical call counts. A positive guard/do-while variant gives6940/6483 and changes
 the native early-return layout; it is not adopted. Reordering the complete
 handlers by reviewed native entry order gives6948/5698; spelling the comparison
-with current time on the left recovers both native comparison forms and gives
-the maintained6948/5694 result. No inert padding, extra null
+with current time on the left recovered both native comparison forms and gave
+the 6,948-byte / 5,694-difference historical result. No inert padding, extra null
 tests, volatile fields, fabricated returns or private ABI declarations are used.
 
-The dialogue context changed four prior inputs and added15. Only the earlier
-adapter exact unit was affected; its cold11-byte/one-field replay remained zero.
-The source-open HUD caller and complete byte/codegen differences remain next work.
+In that earlier context, the affected adapter stayed exact over 11 bytes and
+one field. The HUD caller now has maintained source in `src/SecondaryHud.cpp`;
+its separate 4,716-byte owner remains inexact.
+
 ## Recover the portrait switch widths before tuning text registers
 
 A fresh cold link using the 13-difference actor dispatcher gives
@@ -288,6 +295,19 @@ result directly loses the opcode 2 match. The composition is still inexact,
 with 455 fields and 3,364 masked differences. See
 `.analysis/dialogue-resume/dialogue-best-window-composition-roles.log` and
 `dialogue-home-window-probes-roles.log`.
+
+Byte-identical debugger relinks show that the unscoped panel control already
+has all 79 native hidden-result addresses. The named panel ID increases the
+weight of its four-byte stack color from one to two without changing the
+80-color, `0x140` frame. Stack sorting moves the panel to `+0x20`, player
+script `0x47` to `+0xBC`, and two opcode 14 child results. Named words and
+inline publication preserve all 79 addresses but do not preserve the opcode 2
+match. See `dialogue-result-home-mapping.log`,
+`dialogue-hidden-result-addresses.log`, and `dialogue-panel-word-addresses.log`.
+The stage 2 portrait file reads share one early address virtual; both traces
+clear that base before stack packing, although final master-load registers
+differ. Compare the late lowering and scheduling rather than infer those
+registers from the early file-value colors.
 
 A separate diagnostic links the real clear/fade callees and makes the score
 callee opaque to LTCG. That keeps the HUD pointer across the score calls and

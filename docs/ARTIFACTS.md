@@ -7,6 +7,39 @@ compiler, the game-specific Wine prefix, the Ghidra project and
 proof needed for current work; unsuccessful runs do not need a complete
 binary cache or another copy of every header.
 
+## Current handoff (2026-12-21)
+
+Archived 8,636 retired `.obj`, `.exe`, `.map`, and `.pdb` files. The archive
+uses 145 MiB and reclaimed **1.27 GiB net**. Before removing the originals,
+we verified decompression, the complete member list, and `tar --compare`
+against the unpacked files. No trial source, logs, receipts, or tools were
+removed.
+
+- Archive: `.analysis/archives/th11-handoff-cache-20261221.tar.zst`
+- SHA-256: `45ca3ff3da0fef8efe597f94ca3fbc58d2f32e3100c1b1f46249088012c007dc`
+- Member paths relative to `$HOME`:
+  `.analysis/storage/th11-handoff-cache-20261221.files`
+- Scope: older non-primary outputs in the dispatcher line-position, inline
+  reset, slot-34 and slot-74 cold snapshots, and rejected dispatcher,
+  animation and dialogue warm variants. The dispatcher frontier support in
+  those four snapshots and objects referenced by link-input inventories were
+  excluded.
+
+Keep the current `$HOME/th11-dialogue-replay-root-cold`,
+`$HOME/th11-dispatch-slot-13-cold`, `$HOME/th11-spell-typed-followers-cold`,
+`$HOME/th11-scalar-factor-inline-cold`, and `$HOME/th11-dispatch-beam-75-cold`
+roots. The active dialogue composition and 68-difference animation VM
+comparison are still unpacked. The independent reader patch is in
+`.analysis/handoff-20261220/`; it was not archived or changed.
+
+For a retired member, use its exact path from the inventory and extract
+into an empty scratch directory first:
+
+```bash
+archive="$PWD/.analysis/archives/th11-handoff-cache-20261221.tar.zst"
+tar --zstd -xf "$archive" -C /path/to/empty/scratch -- 'exact/member/from/the/list'
+```
+
 ## Agent handoff (2026-12-20)
 
 Packed 16,376 retired `.obj`, `.exe`, `.map`, and `.pdb` files into
