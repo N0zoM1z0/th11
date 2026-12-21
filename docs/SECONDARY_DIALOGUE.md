@@ -232,6 +232,33 @@ Private evidence in `.analysis/dialogue-resume/`: the native span
 `clear-bonus-window-roles.log`, `replay-root-difficulty-field-audit.log`,
 and `portrait-event-window-roles.log`.
 
+### Preserve the entry and the matching switch arms
+
+The cold control already matches the 154-byte entry through `ret 4`, after
+replaying the backup input word, timer scale and `AdvanceStageTimer` call.
+The adjacent dispatch and common instruction-advance path also match locally
+through `+0xD7` after rebasing the main switch pointer. Its actual table is
+still at `+0x1AA8`, not native `+0x1A8C`. The full local bodies of opcodes
+4, 5, 6, 12, 18, 19, 20 and 26 match after replaying their fields and exit
+branches; only some already start at native offsets.
+
+The 731-byte opcode 17 has 27 local differences after replaying its 42
+fields and exit branches. In its two ordinary text paths, the native lookup
+pushes the ID from EDX before loading the renderer into EDX; the candidate
+loads the renderer first and pushes from EAX. The last two differing bytes
+are the reset order: native stores `line` (`+0x94`) before `initialized`
+(`+0x98`), while the source's chained assignment emits the reverse. The
+same order mismatch appears in opcodes 7, 8, 9 and both wait-reset paths in
+11. Opcodes 7 and 8 also pop the incoming x87 zero before their first flag
+call and reload it just before the first offset store. The candidate keeps
+the incoming zero live across those calls. In opcode 8, a six-byte branch
+into opcode 7's store on the final successful lookup, rather than the
+native two-byte local branch, makes up for the four missing x87 bytes.
+
+Evidence in `.analysis/dialogue-resume/`: `dialogue-entry-role-replay.log`,
+`dialogue-arm-local-replay.log`, `op17-text-schedule-aligned.log`,
+`dialogue-line-reset-order.log`, and `speech-reset-native-cold-schedule.log`.
+
 ## Session-state phase flag (0042F540)
 
 The controller caller at 42BF30 queries the dialogue session's state
