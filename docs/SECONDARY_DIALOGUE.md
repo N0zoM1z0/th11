@@ -197,9 +197,15 @@ keeps that pointer for the stage 7 mode test. Stage 6 reloads the pointer
 at `0x41EC9A` after publishing the score, before updating HUD `+0x4450`.
 These are `ReplayStateView::header` at `+0x18` and `mode` at `+0x10`;
 the player controller is the separate global at `0x4A8EB4`.
-In the 7,008-byte warm control, binding both operands to `g_SecondaryReplayCurrent`
-changes only the two field identities. All 455 field positions, switch entries
-and bytes outside those fields are unchanged. The cold direct-position and
+The corrected cold primary owner remains 7,008 bytes. At `+0x1855` and
+`+0x1937`, the operands now bind to `g_SecondaryReplayCurrent`; all 455
+field positions, switch entries and bytes outside those operands are unchanged.
+All 30 affected exact units in 24 contexts passed. The actor dispatcher
+retains its 13 strict differences, and the 7,085-byte script interpreter
+retains its normalized body and all 191 field roles. See
+`.analysis/dialogue-resume/replay-root-{primary,affected,script-equivalence}.log`.
+
+The cold direct-position and
 host-real-value contexts also preserve their full dialogue bodies outside the
 replay operands. The joystick context instead lengthens opcode 21 from 629
 to 641 bytes: it reloads replay state for stage 7 and adds a HUD reload.

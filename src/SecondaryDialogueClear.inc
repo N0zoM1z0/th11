@@ -15,9 +15,9 @@
                 EnterSecondaryStageClearMenu();
             else
             {
-                SecondaryControllerModeView *mode = g_SecondaryControllerMode;
+                ReplayStateView *replay = g_SecondaryReplayCurrent;
                 if (session->mode != 0 &&
-                    ((*reinterpret_cast<unsigned char **>(reinterpret_cast<unsigned char *>(mode) + 0x18))[10] & 1))
+                    (static_cast<const unsigned char *>(replay->header)[10] & 1))
                 {
 secondary_dialogue_continue:
                     EnterSecondaryContinueMenu();
@@ -48,7 +48,7 @@ secondary_dialogue_continue:
                     }
                     AddSecondaryActorScore(bonus);
                     HudInteger(hud, 0x4450) = AddInteger(HudInteger(hud, 0x4450), bonus);
-                    if (g_SecondaryControllerMode->mode == 1)
+                    if (g_SecondaryReplayCurrent->mode == 1)
                         goto secondary_dialogue_continue;
                     else
                     {
@@ -66,7 +66,7 @@ secondary_dialogue_continue:
                     AddSecondaryActorScore(Multiply(SecondaryDialogueClearValue(&g_SecondaryHostSelectionState), 1000));
                     AddSecondaryActorScore(Multiply(StateInteger(0x38), 40000000));
                     AddSecondaryActorScore(Multiply(StateInteger(8), 400000));
-                    if (mode->mode == 1)
+                    if (replay->mode == 1)
                         goto secondary_dialogue_continue;
                     else
                     {

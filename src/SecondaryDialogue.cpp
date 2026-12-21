@@ -1,4 +1,5 @@
 #include "SecondaryDialogue.hpp"
+#include "SecondaryReplayState.hpp"
 #include "StageMesh.hpp"
 #include <stdlib.h>
 #include <string.h>
