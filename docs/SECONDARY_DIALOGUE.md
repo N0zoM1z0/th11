@@ -190,6 +190,39 @@ review `native-text15-16.txt`, cold comparison `native-cold-case-widths.log`,
 `op14-width-causes.log`, `portrait-master-registers.log`, and the composed
 results in `signal-loop-shapes.log`.
 
+## Opcode 21 reads the replay state, not the player controller
+
+The original loads `0x4A8EB8` at `0x41EBB1` for the replay header flag and
+keeps that pointer for the stage 7 mode test. Stage 6 reloads the pointer
+at `0x41EC9A` after publishing the score, before updating HUD `+0x4450`.
+These are `ReplayStateView::header` at `+0x18` and `mode` at `+0x10`;
+the player controller is the separate global at `0x4A8EB4`.
+In the 7,008-byte warm control, binding both operands to `g_SecondaryReplayCurrent`
+changes only the two field identities. All 455 field positions, switch entries
+and bytes outside those fields are unchanged.
+
+The clear arm also calls `BeginRuntimeGameStageBonus` (`0x41F2B0`),
+`EnterSecondaryGameOverPracticeMenu` (`0x42D6B0`, twice), and
+`AdvanceRuntimeHudStageSelection` (`0x41F450`). Both opcode 22 calls go to
+`EnqueueMenuMusicFade` (`0x42A270`). Replacing all four provisional callee
+names with the real linked implementations in a warm probe leaves the
+instruction layout unchanged. In the composed 6,980-byte probe, advancing
+the draw node before setting its event gives opcode 23 its native 84-byte
+width and brings the main table to 11 native entry positions. Opcode 24 is
+still one byte short, opcode 21 is nine bytes short, and the full comparison
+still has 3,812 masked differences. The real callee bindings alone do not
+fix those gaps.
+
+For the next opcode 21 pass, look at the HUD pointer lifetime across the
+stage 6 score calls and the three additional reads of difficulty from
+`0x4A5720`. The native HUD pointer stays in EDI; the candidate reloads it
+after the second score call. Typing that HUD view or naming its fields does
+not recover the register. Reading difficulty through the game-state view at
+`+0x40` restores some of the native loads but also shifts other switch entries. The native span and
+warm evidence are in `.analysis/dialogue-resume/`:
+`native-record-clear-operand-roles.txt`, `replay-root-field-delta.log`,
+`real-clear-call-context.log`, and `clear-difficulty-reloads.log`.
+
 ## Session-state phase flag (0042F540)
 
 The controller caller at 42BF30 queries the dialogue session's state
