@@ -273,6 +273,30 @@ Evidence in `.analysis/dialogue-resume/`: `dialogue-entry-role-replay.log`,
 `dialogue-arm-local-replay.log`, `op17-text-schedule-aligned.log`,
 `dialogue-line-reset-order.log`, and `speech-reset-native-cold-schedule.log`.
 
+### Scope the panel result to recover the next factory arms
+
+Capturing the panel's `AnimationVmId` before publishing its word changes
+factory return-home allocation elsewhere in the switch. With the scoped wait
+timer, line-before-initialized resets, and a typed event store before advancing
+opcode 24's node, the warm `dialogue-compose-panel-wait-event24` keeps the
+6,980-byte extent and reaches 15 native primary entries. Opcodes 2 and 24
+match at their native entry offsets over 354 and 94 bytes respectively,
+including 19 and two replayed fields. Opcode 1 is now two bytes off, both in
+character 1's result home (`+0xBC` instead of `+0x10C`). The panel's own
+40-byte opcode 3 still uses a non-native result home; naming the character 1
+result directly loses the opcode 2 match. The composition is still inexact,
+with 455 fields and 3,364 masked differences. See
+`.analysis/dialogue-resume/dialogue-best-window-composition-roles.log` and
+`dialogue-home-window-probes-roles.log`.
+
+A separate diagnostic links the real clear/fade callees and makes the score
+callee opaque to LTCG. That keeps the HUD pointer across the score calls and
+restores the replay reload, pairing all 457 native fields. It still has 5,501
+positioned byte differences after field replay, and the HUD stays in ESI
+rather than EDI. This isolates the cross-call optimization without changing
+the maintained LTCG context. See `replay-root-followup.log` and
+`clear-score-opaque-hud-lifetime.log` in the same directory.
+
 ## Session-state phase flag (0042F540)
 
 The controller caller at 42BF30 queries the dialogue session's state
