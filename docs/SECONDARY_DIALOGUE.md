@@ -199,7 +199,15 @@ These are `ReplayStateView::header` at `+0x18` and `mode` at `+0x10`;
 the player controller is the separate global at `0x4A8EB4`.
 In the 7,008-byte warm control, binding both operands to `g_SecondaryReplayCurrent`
 changes only the two field identities. All 455 field positions, switch entries
-and bytes outside those fields are unchanged.
+and bytes outside those fields are unchanged. The cold direct-position and
+host-real-value contexts also preserve their full dialogue bodies outside the
+replay operands. The joystick context instead lengthens opcode 21 from 629
+to 641 bytes: it reloads replay state for stage 7 and adds a HUD reload.
+Its exact joystick owner still passes. The host-real-value and joystick
+contexts both emit a 6,976-byte dialogue body after the correction, but that
+layout has more masked differences than the 7,008-byte primary control.
+See `.analysis/dialogue-resume/replay-root-cold-support-equivalence.log` and
+`replay-root-menu-clear-delta.log`.
 
 The clear arm also calls `BeginRuntimeGameStageBonus` (`0x41F2B0`),
 `EnterSecondaryGameOverPracticeMenu` (`0x42D6B0`, twice), and
