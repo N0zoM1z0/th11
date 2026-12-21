@@ -211,17 +211,26 @@ the draw node before setting its event gives opcode 23 its native 84-byte
 width and brings the main table to 11 native entry positions. Opcode 24 is
 still one byte short, opcode 21 is nine bytes short, and the full comparison
 still has 3,812 masked differences. The real callee bindings alone do not
-fix those gaps.
+fix those gaps. In opcode 24 the missing byte is compiler alignment: the
+arm begins one byte late (`+0x74D` instead of `+0x74C`), but both backedges
+target `+0x790`. After field and exit-branch replay, the 58-byte prefix
+matches; the child loop still differs in register and store order.
 
-For the next opcode 21 pass, look at the HUD pointer lifetime across the
-stage 6 score calls and the three additional reads of difficulty from
-`0x4A5720`. The native HUD pointer stays in EDI; the candidate reloads it
-after the second score call. Typing that HUD view or naming its fields does
-not recover the register. Reading difficulty through the game-state view at
-`+0x40` restores some of the native loads but also shifts other switch entries. The native span and
-warm evidence are in `.analysis/dialogue-resume/`:
+Reading difficulty through the game-state view at `+0x40` for the second
+record write restores all five stage 6 bonus calculations: **128 bytes**
+match across the five local windows, after replaying ten fields. It does
+not restore their table entries to native offsets. The native HUD pointer
+stays in EDI across both score calls; the candidate reloads it after the
+second call even with a typed HUD view. Loading all three missing difficulty
+operands reaches the native field count of 457 (159 absolute operands,
+252 calls and 46 switch cells), but then the candidate reuses the original
+replay pointer where native reloads it. The extra HUD reload occupies the
+missing replay load's place in the count.
+
+Private evidence in `.analysis/dialogue-resume/`: the native span
 `native-record-clear-operand-roles.txt`, `replay-root-field-delta.log`,
-`real-clear-call-context.log`, and `clear-difficulty-reloads.log`.
+`clear-bonus-window-roles.log`, `replay-root-difficulty-field-audit.log`,
+and `portrait-event-window-roles.log`.
 
 ## Session-state phase flag (0042F540)
 
