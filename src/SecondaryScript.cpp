@@ -1,4 +1,5 @@
 #include "SecondaryScript.hpp"
+#include "SecondaryScriptPolar.hpp"
 #include <stdlib.h>
 #include <string.h>
 
@@ -405,16 +406,35 @@ template<int Op> __forceinline void FloatOperation(SecondaryStack *stack)
     float right, left;
     PopFloat(stack, &right);
     PopFloat(stack, &left);
-    if (Op == 51) PushFloat(stack, left + right);
-    else if (Op == 53) PushFloat(stack, left - right);
-    else if (Op == 55) PushFloat(stack, left * right);
-    else if (Op == 57) PushFloat(stack, left / right);
+    // Like the integer arithmetic, native pushes the updated left operand.
+    if (Op <= 57)
+    {
+        if (Op == 51) left = left + right;
+        else if (Op == 53) left = left - right;
+        else if (Op == 55) left = left * right;
+        else left = left / right;
+        PushSecondaryValue(stack, 'f', &left);
+    }
     else if (Op == 60) PushInt(stack, left == right);
     else if (Op == 62) PushInt(stack, left != right);
     else if (Op == 64) PushInt(stack, left < right);
     else if (Op == 66) PushInt(stack, left <= right);
     else if (Op == 68) PushInt(stack, left > right);
     else PushInt(stack, left >= right);
+}
+// Both referenced operand kinds return through these, so the value stays in a
+// register across the conditional read.
+__forceinline int TraceInteger(SecondaryVm *self, int argument, int value)
+{
+    if (self->instruction->references & ReferenceMask(argument))
+        return ReadSecondaryIntReference(self, value);
+    return value;
+}
+__forceinline float TraceReal(SecondaryVm *self, int argument, float value)
+{
+    if (self->instruction->references & ReferenceMask(argument))
+        return ReadSecondaryFloatReference(self, value);
+    return value;
 }
 // The native trace arm first separates the output format, then the stored value type.
 template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
@@ -425,17 +445,15 @@ template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
     char type = payload[length + 4 + typeOffset];
     if (type == 'f' || type == 'g')
     {
-        float value = reinterpret_cast<SecondaryValue *>(self->instruction)[length / 4 + valueWord].real;
-        if (self->instruction->references & ReferenceMask(argument))
-            value = ReadSecondaryFloatReference(self, value);
+        float value = TraceReal(self, argument,
+            reinterpret_cast<SecondaryValue *>(self->instruction)[length / 4 + valueWord].real);
         if (RealOutput) TraceSecondaryScript(static_cast<double>(value));
         else TraceSecondaryScript(static_cast<int>(value));
     }
     else
     {
-        int value = reinterpret_cast<SecondaryValue *>(self->instruction)[length / 4 + valueWord].integer;
-        if (self->instruction->references & ReferenceMask(argument))
-            value = ReadSecondaryIntReference(self, value);
+        int value = TraceInteger(self, argument,
+            reinterpret_cast<SecondaryValue *>(self->instruction)[length / 4 + valueWord].integer);
         if (RealOutput) TraceSecondaryScript(static_cast<double>(value));
         else TraceSecondaryScript(value);
     }
@@ -633,8 +651,9 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 78:
             {
                 int value = ReadSecondaryIntArgument(self, 0);
+                int pushed = value;
                 *SecondaryIntDestination(self) = Add(value, -1);
-                PushInt(&self->stack, value);
+                PushSecondaryValue(&self->stack, 'i', &pushed);
                 break;
             }
             case 79:
@@ -660,7 +679,7 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             }
             case 81:
             {
-                SecondaryVector2 vector;
+                SecondaryScriptPolarVector vector;
                 vector.SetPolar(NormalizeAngle(ReadSecondaryFloatArgument(self, 2)),
                     ReadSecondaryFloatArgument(self, 3));
                 *SecondaryFloatDestination(self, 0) = vector.x;
@@ -685,10 +704,9 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             {
                 double endX = ReadSecondaryFloatArgument(self, 2);
                 double endY = ReadSecondaryFloatArgument(self, 3);
-                float result = SecondaryAngleMath(
+                *SecondaryFloatDestination(self, 0) = SecondaryAngleMath(
                     static_cast<float>(endY - ReadSecondaryFloatArgument(self, 1)),
                     static_cast<float>(endX - ReadSecondaryFloatArgument(self, 0)));
-                *SecondaryFloatDestination(self, 0) = result;
                 break;
             }
             case 30: TraceInstruction(self); break;

@@ -293,6 +293,7 @@ ScaleRetainedStageVector428830,0x00428830,function
 ScaleRetainedStageVectorInPlace,0x004060A0,function
 SecondaryEmitterPolarVector::SetPolar,0x00433CD0,function
 SecondaryHostBulletPolarVector::SetPolar,0x004197B0,function
+SecondaryScriptPolarVector::SetPolar,0x0045D890,function
 SecondaryVector2::SetPolar,0x00459AA0,function
 SelectSecondaryHostCamera,0x00401EA0,function
 SetRetainedActorEffectSize,0x00410150,function

@@ -258,3 +258,25 @@ cold diagnostic. No unrelated unit or full cohort is replayed.
 The reviewed complete owner includes all tables, direct targets/multiplicities,
 callbacks and returns. Per-opcode CFG analysis distinguishes native sharing
 from extra candidate sharing. Original types and TU ownership remain open.
+
+## Arm shapes confirmed by block-length comparison (2026-12-22)
+
+The candidate's switch blocks are already in native order, so comparing each
+block's length with the target isolates source differences one arm at a time.
+Four shapes came out of that:
+
+- float arithmetic (`51/53/55/57`) writes the result into the left operand and
+  pushes it, like the integer arithmetic;
+- opcode `78` pushes a separate copy of the value taken before the decrement;
+- opcode `87` stores the angle result without a named local, which also stops
+  VC9 from tail-merging it with opcode `82`;
+- the trace arm reads each referenced operand through a by-value inline helper,
+  so the value stays in a register across the conditional read.
+
+Opcode `81` calls its own polar copy at `0x45D890`
+(`SecondaryScriptPolar.cpp`, exact). Remaining length differences are the
+popped integer's register in `54/56/58` (two bytes each) and `84` (the native
+arm duplicates the negate-and-push tail because the converted value never
+returns to memory), plus stack-slot width in `30` and `59`. The VM still lives
+in ESI where native uses EDI; loop-head spellings do not change that.
+
