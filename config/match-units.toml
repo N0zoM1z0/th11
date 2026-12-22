@@ -30859,6 +30859,7 @@ inputs = []
 output_dir = "build/match-linked/SecondaryHudBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "?UpdateSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
+support_sources = ["src/SecondaryDialogue.cpp", "src/MeshEffects.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/StageTimer.cpp", "src/AnimationExecution.cpp", "src/SecondaryDialogueAnimation.cpp"]
 functions = ["UpdateSecondaryHud"]
 symbol = "?UpdateSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
 target_address = 0x0041B380

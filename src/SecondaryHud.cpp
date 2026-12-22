@@ -348,21 +348,41 @@ secondary_hud_dialogue:
     {
         SecondaryActorManagerView *boss = master->Slot(0);
         bool spell = (SecondaryActorSpell()->flags & 1) != 0;
-        unsigned int state = (self->flags >> 1) & 3;
-        int time = boss->state.counter.unknown008;
         if (spell)
         {
-            if (state == 0 && time < 2000) { Event(&self->indicator) = 7; self->flags = (self->flags & ~4u) | 2; }
-            else if (state == 1 && time < 1000) { Event(&self->indicator) = 8; self->flags = (self->flags & ~2u) | 4; }
-            else if (state == 2 && time < 400) { Event(&self->indicator) = 9; self->flags |= 6; }
-            else if (state == 3 && time > 400) { Event(&self->indicator) = 10; self->flags &= ~6u; }
+            switch ((self->flags >> 1) & 3)
+            {
+            case 0:
+                if (boss->state.counter.unknown008 < 2000) { Event(&self->indicator) = 7; self->flags = (self->flags & ~4u) | 2; }
+                break;
+            case 1:
+                if (boss->state.counter.unknown008 < 1000) { Event(&self->indicator) = 8; self->flags = (self->flags & ~2u) | 4; }
+                break;
+            case 2:
+                if (boss->state.counter.unknown008 < 400) { Event(&self->indicator) = 9; self->flags |= 6; }
+                break;
+            case 3:
+                if (boss->state.counter.unknown008 > 400) { Event(&self->indicator) = 10; self->flags &= ~6u; }
+                break;
+            }
         }
         else
         {
-            if (state == 0 && time < 700) { Event(&self->indicator) = 7; self->flags = (self->flags & ~4u) | 2; }
-            else if (state == 1 && time < 400) { Event(&self->indicator) = 8; self->flags = (self->flags & ~2u) | 4; }
-            else if (state == 2 && time < 200) { Event(&self->indicator) = 9; self->flags |= 6; }
-            else if (state == 3 && time > 200) { Event(&self->indicator) = 10; self->flags &= ~6u; }
+            switch ((self->flags >> 1) & 3)
+            {
+            case 0:
+                if (boss->state.counter.unknown008 < 700) { Event(&self->indicator) = 7; self->flags = (self->flags & ~4u) | 2; }
+                break;
+            case 1:
+                if (boss->state.counter.unknown008 < 400) { Event(&self->indicator) = 8; self->flags = (self->flags & ~2u) | 4; }
+                break;
+            case 2:
+                if (boss->state.counter.unknown008 < 200) { Event(&self->indicator) = 9; self->flags |= 6; }
+                break;
+            case 3:
+                if (boss->state.counter.unknown008 > 200) { Event(&self->indicator) = 10; self->flags &= ~6u; }
+                break;
+            }
         }
         ExecuteAnimationVm(&self->indicator);
         VmFloat(&self->indicator, 0x3e8) = static_cast<float>(boss->state.world.position.x + 32.0 + 192.0);

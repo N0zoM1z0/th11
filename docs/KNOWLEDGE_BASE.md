@@ -6157,3 +6157,21 @@ candidate has the full native instruction sequence; 78 bytes differ in stack
 slot assignment. `/fp:fast` is wrong for it (879 bytes), and `/Ob2`, `/GS-`
 and `/Oy-` change nothing.
 
+## A frontier's link context decides aliasing and callee conventions (2026-12-23)
+
+`UpdateSecondaryHud` (`0x41B380`) was linked alone. Every callee was a data
+anchor, so VC9 passed `QueueMeshEffectSound`'s argument on the stack where the
+target uses ESI, and no code in the image took the address of
+`g_SecondaryHostSelectionState`, so the gauge value stayed cached across
+stores through `self`. Linking the implementations the function really calls
+(`SecondaryDialogue.cpp`, `MeshEffects.cpp`, `AnimationSpriteBinding.cpp`,
+`AnimationVmFactory.cpp`, `StageTimer.cpp`, `AnimationExecution.cpp`,
+`SecondaryDialogueAnimation.cpp`) restored both. With that context, reading the
+boss counter at each comparison and dispatching the indicator state with
+`switch ((flags >> 1) & 3)` brought the body from 4,568 to the native 4,716
+bytes.
+
+Before rewriting expressions in a large frontier, check that its unit links
+the real callees. Unexplained stack arguments, missing global reloads and a
+missing `and esp, -8` are the usual signs.
+
