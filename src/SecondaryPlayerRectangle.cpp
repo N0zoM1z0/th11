@@ -11,12 +11,15 @@ int __stdcall CheckSecondaryPlayerRectangle(const float *extent,
 {
     SecondaryPlayerControllerView *owner =
         reinterpret_cast<SecondaryPlayerControllerView *>(g_SecondaryActorReferences);
-    float left = static_cast<float>(position->x - extent[0] * 0.5);
-    float top = static_cast<float>(position->y - extent[1] * 0.5);
-    float right = static_cast<float>(position->x + extent[0] * 0.5);
-    float bottom = static_cast<float>(position->y + extent[1] * 0.5);
-    if (!(right < owner->minimum.x || bottom < owner->minimum.y ||
-        owner->maximum.x < left || owner->maximum.y < top))
+    struct Point { float x, y; } minimum, maximum;
+    double halfWidth = extent[0] * 0.5;
+    minimum.x = static_cast<float>(position->x - halfWidth);
+    double halfHeight = extent[1] * 0.5;
+    minimum.y = static_cast<float>(position->y - halfHeight);
+    maximum.x = static_cast<float>(position->x + halfWidth);
+    maximum.y = static_cast<float>(position->y + halfHeight);
+    if (!(maximum.x < owner->minimum.x || maximum.y < owner->minimum.y ||
+        owner->maximum.x < minimum.x || owner->maximum.y < minimum.y))
     {
         SecondaryGameplayHudView *hud =
             reinterpret_cast<SecondaryGameplayHudView *>(g_SecondaryActorHud);
@@ -30,12 +33,12 @@ int __stdcall CheckSecondaryPlayerRectangle(const float *extent,
     }
     else
     {
-        left = static_cast<float>(position->x - 24.0);
-        top = static_cast<float>(position->y - 24.0);
-        right = static_cast<float>(position->x + 24.0);
-        bottom = static_cast<float>(position->y + 24.0);
-        if (!(right < owner->minimum.x || bottom < owner->minimum.y ||
-            owner->maximum.x < left || owner->maximum.y < top)) return 2;
+        minimum.x = static_cast<float>(position->x - 24.0);
+        minimum.y = static_cast<float>(position->y - 24.0);
+        maximum.x = static_cast<float>(position->x + 24.0);
+        maximum.y = static_cast<float>(position->y + 24.0);
+        if (!(maximum.x < owner->minimum.x || maximum.y < owner->minimum.y ||
+            owner->maximum.x < minimum.x || owner->maximum.y < minimum.y)) return 2;
     }
     return 0;
 }

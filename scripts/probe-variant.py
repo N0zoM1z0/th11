@@ -80,7 +80,12 @@ class Unit:
         profile = [include if flag == "/Isrc" else flag for flag in self.unit["profile"]]
         ltcg_link.compile_source(directory / self.primary, obj, profile)
         linker, environment = ltcg_link.tool_environment()
-        supports = sorted(self.base.glob("support-*.obj"), key=lambda p: int(p.name.split("-")[1]))
+        # Name the objects from the unit: the output directory keeps stale ones
+        # whenever the support list is reordered.
+        normal = set(self.unit.get("normal_support_sources", []))
+        supports = [self.base / f"support-{index:02d}-{Path(source).stem}."
+                    f"{'normal' if source in normal else 'ltcg'}.obj"
+                    for index, source in enumerate(self.unit.get("support_sources", []))]
         anchor = self.base / "link-anchors.obj"
         aliases = self.base / "link-aliases.rsp"
         command = ltcg_link.link_command(

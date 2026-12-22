@@ -1142,3 +1142,14 @@ All 2,796 bytes of `0x409700` now match (strict linked comparison, unit
 
 The last two are worth trying elsewhere: when only operand order or a store
 schedule differs, change the access path of one operand, not the arithmetic.
+
+### Caller context for `UpdateBulletRecord` (2026-12-22)
+
+Without an outside caller, LTCG gives `ExecuteBulletPatternCommands` and
+`AddSecondaryCollisionValue` private register conventions, which shifts the
+whole update and spawn owners. Linking their normal-COFF caller probes keeps
+the native ECX and stack arguments. Writing the player rectangle check with two
+XY corners and `double` half extents then lets its callers keep the position in
+ESI. `UpdateBulletRecord` is now 1019 of 1019 bytes with 43 differences (from
+474); the rest is x87 operand order on the Y and Z adds and the register that
+`UpdateBulletInitialSpeed` receives.
