@@ -45,6 +45,10 @@ __forceinline float CommandAngle(BulletUpdateRecordView *self, const float &enco
     if (encoded >= 990.0) return AngleToSecondaryPlayer(&self->position);
     return encoded;
 }
+__forceinline float AimBulletAngle(CameraVector *position, double offset)
+{
+    return AddAngles(AngleToSecondaryPlayer(position), offset);
+}
 __forceinline void ChangeAppearance(BulletUpdateRecordView *self, const SecondaryHostPattern *command, bool signal)
 {
     Type(self) = static_cast<short>(command->value2);
@@ -74,8 +78,8 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
     while (Index(self) < 18)
     {
         const int index = Index(self);
-        const unsigned int &opcode = reinterpret_cast<const unsigned int &>(CommandArray(self).values[index].value4);
         SecondaryHostPattern *command = &CommandArray(self).values[index];
+        const unsigned int &opcode = reinterpret_cast<const unsigned int &>(command->value4);
         if (!opcode || (!command->value5 && self->patternFlags)) return;
         if (opcode == 0x80000000u)
         {
@@ -153,29 +157,27 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             break;
         case 0x80000:
         {
-            SecondaryHostRecord record;
-            memset(&record, 0, sizeof(record));
-            record.speed = command->real0;
-            record.speed2 = command->real1;
-            record.position = self->position;
+            SecondaryActorRecord record;
+            record.parameters.speed = command->real0;
+            record.parameters.speed2 = command->real1;
+            record.parameters.position = self->position;
+            const int detach = command->value2 & 0x80000000;
             unsigned int packed = command->value2;
-            record.kind = static_cast<short>((packed >> 24) & 0x7f);
-            *reinterpret_cast<unsigned int *>(&record.unknown20c) = packed & 0xff;
-            record.subtype = reinterpret_cast<const signed char *>(&command->value2)[1];
-            record.count0 = static_cast<short>(command->value3);
+            record.parameters.kind = static_cast<short>((packed >> 24) & 0x7f);
+            *reinterpret_cast<unsigned int *>(&record.parameters.unknown20c) = packed & 0xff;
+            record.parameters.type = reinterpret_cast<const unsigned char *>(&command->value2)[2];
+            record.parameters.subtype = reinterpret_cast<const signed char *>(&command->value2)[1];
+            record.parameters.count0 = static_cast<short>(command->value3);
             Index(self) = index + 1;
-            record.type = reinterpret_cast<const unsigned char *>(&command->value2)[2];
             ++command;
-            record.count1 = static_cast<short>(command->value2);
-            record.angle = command->real0;
-            record.angle2 = command->real1;
-            record.flags = command->value3;
-            record.value208 = -1;
-            record.patterns = CommandArray(self);
-            packed &= 0x80000000u;
-            EmitSecondaryHostRecord(&record);
+            record.parameters.count1 = static_cast<short>(command->value2);
+            record.parameters.angle = command->real0;
+            record.parameters.angle2 = command->real1;
+            record.parameters.flags = command->value3;
+            record.parameters.patterns = CommandArray(self);
+            EmitSecondaryHostRecord(&record.parameters);
             IncrementIndex(self);
-            if (!packed) continue;
+            if (detach == 0) continue;
             ClearSceneProjectile(reinterpret_cast<SceneClearProjectileView *>(self));
             break;
         }
@@ -198,7 +200,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             break;
         case 0x2000000:
         {
-            self->patternFlags |= opcode;
+            self->patternFlags |= 0x2000000u;
             Pattern(self, 9).vector.x = command->real0;
             Pattern(self, 9).vector.y = command->real1;
             if (command->value3 & 0x100)
@@ -223,8 +225,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
         }
         case 0x4000000:
             if (command->real0 >= 990.0)
-                self->angle = AddAngles(AngleToSecondaryPlayer(&self->position),
-                    static_cast<float>(command->real0 - 999.0));
+                self->angle = AimBulletAngle(&self->position, command->real0 - 999.0);
             else if (command->real0 >= -990.0)
                 self->angle = command->real0;
             if (command->real1 >= -990.0) self->speed = command->real1;

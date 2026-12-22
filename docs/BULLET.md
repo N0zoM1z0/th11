@@ -1119,3 +1119,28 @@ the value-opcode and other pointer lifetime controls likewise regress.
 Both existing exact consumers pass the affected cold replay.
 Evidence: `.analysis/gpt-web-20261214h/bullet-selected-diag.log`,
 `bullet-child-locals-diag.log` and `bullet-affected-cold.log`.
+
+## 2026-12-22: `ExecuteBulletPatternCommands` down to five instructions
+
+`0x409700` now differs in 1,306 bytes (from 2,195), 2,792 of 2,796 bytes, and
+five of 599 instructions once stack offsets are masked
+(`probe-variant.py --unit execute-bullet-pattern-commands --built --diff 40`).
+Most byte differences after `+0x4DA` follow from the four missing bytes.
+
+Source facts that closed the rest:
+
+- The command pointer is formed first and `opcode` is a reference through it.
+- The emit case declares a `SecondaryActorRecord`, whose constructor clears the
+  record and sets `value208 = -1`.
+- The detach bit is read into its own `int` before the packed value and tested
+  as `detach == 0`; `packed &= 0x80000000` yields `JNS` instead of `AND`/`JE`.
+- Byte two (`type`) is read before byte one (`subtype`) and before the index is
+  advanced.
+- The absolute-aim branch goes through an inline helper taking the offset as
+  `double`; that alone reproduces `SUB ESP,8` and the reload for `AddAngles`.
+- Case `0x2000000` sets the literal flag, which keeps `EAX`.
+
+Open: the low-byte mask compiles to `MOVZX EAX,AL` where the original has
+`MOV EBX,EAX` then `AND EAX,0xFF` (four bytes of the size gap together with the
+trailing alignment), and two loads in the tween initial/target copy are
+scheduled in a different order.
