@@ -18,7 +18,7 @@ namespace
 __forceinline float RandomBetween(const float &high, const float &low)
 {
     float range = high - low;
-    float unit = static_cast<float>(static_cast<double>(RandomNext32(&g_TextRandomState)) *
+    float unit = static_cast<float>(static_cast<float>(RandomNext32(&g_TextRandomState)) *
         2.3283064365386962890625e-10);
     float delta = unit * range;
     return low + delta;
@@ -50,15 +50,15 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
     {
     case 0: case 1:
         if (record->count0 & 1)
-            angle = static_cast<float>(((column + 1) / 2) * record->angle2 + 0.0);
+            angle = static_cast<float>(((column + 1) / 2) * record->angle2 + 0.0f);
         else
-            angle = static_cast<float>(record->angle2 * 0.5 + (column / 2) * record->angle2 + 0.0);
+            angle = static_cast<float>(record->angle2 * 0.5 + (column / 2) * record->angle2 + 0.0f);
         if (column & 1) angle = static_cast<float>(angle * -1.0);
         if (!kind) angle += aim;
         angle = record->angle + angle;
         break;
     case 2:
-        angle = static_cast<float>(aim + 0.0);
+        angle = static_cast<float>(aim + 0.0f);
     case 3:
     {
         float ring = static_cast<float>(column * 6.283185482025146484375 / record->count0 + angle);
@@ -66,7 +66,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
         break;
     }
     case 4:
-        angle = static_cast<float>(aim + 0.0);
+        angle = static_cast<float>(aim + 0.0f);
     case 5:
     {
         float half = static_cast<float>(3.1415927410125732421875 / record->count0 + angle);
@@ -80,7 +80,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
     case 7:
     {
         speed = RandomBetween(record->speed, record->speed2);
-        float ring = static_cast<float>(column * 6.283185482025146484375 / record->count0 + 0.0);
+        float ring = static_cast<float>(column * 6.283185482025146484375 / record->count0 + 0.0f);
         angle = record->angle2 * row + record->angle + ring;
         break;
     }
@@ -142,8 +142,9 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
     {
         bullet->animation.event = static_cast<unsigned short>(static_cast<short>(record->patterns.values[0].value2) + 7);
         bullet->state = 2;
-        CameraVector movement = { static_cast<float>(bullet->velocity.x * 4.0),
-            static_cast<float>(bullet->velocity.y * 4.0), static_cast<float>(bullet->velocity.z * 4.0) };
+        const CameraVector &velocity = bullet->velocity;
+        CameraVector movement = { static_cast<float>(velocity.x * 4.0),
+            static_cast<float>(velocity.y * 4.0), static_cast<float>(velocity.z * 4.0) };
         bullet->position.x -= movement.x;
         bullet->position.y -= movement.y;
         bullet->position.z -= movement.z;
