@@ -39,6 +39,7 @@ AnimationIntScalarTweenFactor,0x0044EE00,function
 AnimationIntVectorTweenDuration,0x0044E7B0,function
 AnimationIntVectorTweenFactor,0x0044EDD0,function
 AnimationIntegerDestination,0x0044B400,function
+AnimationPolarVector::SetPolar,0x004526A0,function
 AnimationRandomRange,0x0040B9F0,function
 AnimationRendererConstructor,0x004526F0,function
 AnimationRendererDestructor,0x00453130,function
@@ -291,7 +292,7 @@ ScaleRetainedStageVector,0x00405A90,function
 ScaleRetainedStageVector428830,0x00428830,function
 ScaleRetainedStageVectorInPlace,0x004060A0,function
 SecondaryHostBulletPolarVector::SetPolar,0x004197B0,function
-SecondaryVector2SetPolar,0x00459AA0,function
+SecondaryVector2::SetPolar,0x00459AA0,function
 SelectSecondaryHostCamera,0x00401EA0,function
 SetRetainedActorEffectSize,0x00410150,function
 SetRetainedAnimationColorTriple,0x0044F350,function

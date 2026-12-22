@@ -37,6 +37,7 @@ AnimationIntScalarTweenFactor
 AnimationIntVectorTweenDuration
 AnimationIntVectorTweenFactor
 AnimationIntegerDestination
+AnimationPolarVector::SetPolar
 AnimationRandomRange
 AnimationRendererConstructor
 AnimationRendererDestructor
@@ -285,7 +286,7 @@ ScaleRetainedStageVector
 ScaleRetainedStageVector428830
 ScaleRetainedStageVectorInPlace
 SecondaryHostBulletPolarVector::SetPolar
-SecondaryVector2SetPolar
+SecondaryVector2::SetPolar
 SelectSecondaryHostCamera
 SetRetainedActorEffectSize
 SetRetainedAnimationColorTriple

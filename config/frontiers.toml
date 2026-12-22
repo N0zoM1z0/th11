@@ -736,13 +736,6 @@ candidate_size = 30
 target_sha256 = "dace09d6fbfcedab764751bd93e210382f9689d484f7c69af7bd09c7cf8fe217"
 residual = ["11-16"]
 
-[frontier.animation-execution-polar-point]
-function = "AnimationExecutionPolarPoint::Set"
-unit = "animation-execution-polar-point"
-candidate_size = 45
-target_sha256 = "ee204b7afd1b942c09db2fb55b55a65701e35832fd7d1b7a039a1b854eaeca35"
-residual = ["1-2", "4-8", "11-1A", "1E-2C"]
-
 [frontier.animation-distance-root]
 function = "AnimationDistanceRoot"
 unit = "animation-distance-root"

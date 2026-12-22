@@ -11,8 +11,8 @@ struct AnimationColorVertex
 struct AnimationPolarVector
 {
     float x, y;
-    // Actual reviewed 4526A0 boundary; its paired FSINCOS body remains open.
-    AnimationPolarVector &SetPolar(float angle, float radius);
+    // 0x4526A0, the fan copy of the inline-assembly helper.
+    void SetPolar(float angle, float radius);
 };
 
 extern RandomStateView g_TextRandomState;

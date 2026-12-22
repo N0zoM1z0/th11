@@ -1834,25 +1834,23 @@ context whose probe calls both gives EDX and zero differences. So when a
 plain-ABI leaf misses as normal COFF only by register choice, retry it in a
 small linked context before changing its source.
 
-## The FSINCOS polar helpers are ZUN inline assembly (2026-11-28)
+## The FSINCOS polar helpers are ZUN inline assembly (2026-11-28, revised 2026-12-22)
 
-0x424670 (`SecondaryDropPolarVector::SetPolar`) and 0x4197B0 (the ECL
-`SecondaryHostPolarVector` target) are byte-identical 30-byte bodies:
+0x424670, 0x4197B0 and seven more copies are byte-identical 30-byte bodies:
 `push ecx; mov [esp], ecx; mov eax, [esp]; fld angle; fsincos; fmul r;
 fstp [eax]; fmul r; fstp [eax+4]; pop ecx; ret 8`. The store and reload of
-ECX is what VC9 emits for `mov eax, this` inside an `__asm` block, and TH10's
-reconstruction has exactly that asm for the same helper. Natural C++ with the
-`sin`/`cos` intrinsics cannot produce it, and project rules exclude inline
-assembly, so treat these copies as permanently non-exact rather than tuning
-them. The byte pattern `51 89 0c 24 8b 04 24 d9 44 24 08 d9 fb` occurs ten times:
-0x40B9D0, 0x4197B0, 0x419BB0, 0x424670, 0x4288B0, 0x433CD0, 0x44EF80,
-0x4526A0, 0x459AA0 and 0x45D890. Same-named COMDATs would have been merged
-into one, so the helper must be a `static` function in a shared header, and
-each copy marks one TU that uses it. The 4197B0 copy now has a natural
-C++ body with double-argument sin/cos and one final float store per component;
-its separate math calls are not exact, but its ECX/RET8 callers are retained. That makes the copies TU boundary
-evidence: 0x4288B0, for example, is the laser.cpp copy that the
-`LaserLineInf` slots call.
+ECX is what VC9 emits for `mov eax, this` inside an `__asm` block. The full
+list is 0x40B9D0, 0x4197B0, 0x419BB0 (two radii, `ret 0xC`), 0x424670,
+0x4288B0, 0x433CD0, 0x44EF80, 0x4526A0, 0x459AA0 and 0x45D890.
+
+Earlier notes treated these as permanently non-exact because project rules
+exclude assembly. That rule targets assembly used to force a match. Here the
+assembly is the original source, as in the TH06-TH10 reconstructions, so write
+it as `__asm` (operator decision, 2026-12-22). Keep it to these helpers.
+
+The copies are not merged, so each marks one TU that uses it. Callers built
+with `/GL` know the helper preserves EDX; link it as an LTCG input, not as a
+normal-COFF one, when a caller keeps a value in EDX across the call.
 
 ## `(x | x >> n) & 1` is a bitwise OR of one-bit members (2026-11-28)
 

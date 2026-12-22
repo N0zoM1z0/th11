@@ -1,11 +1,18 @@
 #include "SecondaryPlayerDrop.hpp"
-#include <math.h>
-#pragma intrinsic(sin, cos)
 
-// Complete native elliptical-independent two-argument, 30-byte 0x424670
-// polar helper. x87 FSINCOS scheduling remains an open codegen target.
+// 0x424670.
+// The native 30-byte body is inline x87 assembly: ECX is homed and reloaded
+// for `mov eax, this`, followed by one FSINCOS for both components.
 void SecondaryDropPolarVector::SetPolar(float angle, float speed)
 {
-    x = static_cast<float>(cos(angle) * speed);
-    y = static_cast<float>(sin(angle) * speed);
+    __asm
+    {
+        mov eax, this
+        fld angle
+        fsincos
+        fmul speed
+        fstp dword ptr [eax]
+        fmul speed
+        fstp dword ptr [eax + 4]
+    }
 }

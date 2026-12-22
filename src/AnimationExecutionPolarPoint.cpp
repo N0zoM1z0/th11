@@ -1,12 +1,18 @@
 #include "AnimationExecution.hpp"
-#include <math.h>
 
-#pragma optimize("y", on)
+// 0x44EF80.
+// The native 30-byte body is inline x87 assembly: ECX is homed and reloaded
+// for `mov eax, this`, followed by one FSINCOS for both components.
 void AnimationExecutionPolarPoint::Set(float angle, float radius)
 {
-    // Keep the ECX thiscall receiver in a volatile stack slot across CRT calls.
-    float * volatile output = &x;
-    output[0] = static_cast<float>(cos(static_cast<double>(angle)) * radius);
-    output[1] = static_cast<float>(sin(static_cast<double>(angle)) * radius);
+    __asm
+    {
+        mov eax, this
+        fld angle
+        fsincos
+        fmul radius
+        fstp dword ptr [eax]
+        fmul radius
+        fstp dword ptr [eax + 4]
+    }
 }
-#pragma optimize("y", off)
