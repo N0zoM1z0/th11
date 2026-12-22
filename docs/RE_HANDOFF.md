@@ -6,13 +6,13 @@ Use direct `scripts/ghidra.py`, not REA, and serialize Ghidra and Wine jobs.
 [ORACLES.md](ORACLES.md) describe the scoped comparison workflow.
 [PROGRESS.md](PROGRESS.md) is generated from the tracking ledgers.
 
-## Worktree and starting points
+## Starting points
 
-The only pending source edit at handoff is the independent
-`src/SecondaryScript.cpp` integer-reader experiment. Leave it unstaged and use
-its committed version in unrelated links. The backup is
-`.analysis/handoff-20261220/independent-reader.patch`. The scalar tween and
-stage culling checkpoints are already committed and verified.
+The worktree has no pending source edits. The `src/SecondaryScript.cpp` float
+reader rewrite left over from 2026-12-20 was measured and dropped on
+2026-12-22: it grew the exact 175-byte `ReadSecondaryFloatArgument` to 177
+bytes and left the integer reader's two-byte residual unchanged. The patch is
+kept at `.analysis/handoff-20261220/independent-reader.patch`.
 
 | Owner | Maintained evidence and next useful action |
 | --- | --- |
