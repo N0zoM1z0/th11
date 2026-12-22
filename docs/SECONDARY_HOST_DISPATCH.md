@@ -2412,3 +2412,30 @@ differ; strict whole-owner extent rejects. The adapter and three reader
 units pass scoped replay. Other consumers remain pending. Evidence:
 .analysis/gpt-web-20261211-resume18/spawn-{refine,typed}.log,
 spawn-cold-diagnostic.txt, spawn-cold-metrics.txt and spawn-affected.log.
+
+## 2026-12-22: the 13-byte residual, measured per cause
+
+Target `0x412E30`, VC9 RTM 21022, `/GL` frontier unit. Variants were relinked
+with `scripts/probe-variant.py` (primary TU only, about 5 s each); about 1,200
+spellings were measured.
+
+**`156` group (7 bytes).** The native arm shape appears only when `encoded` is
+defined before the counter is zeroed: `length` then loads through the reloaded
+instruction and `encoded` is `lea edx,[edi+0x20]` from the entry register. Every
+such spelling (declaration order, loop-scoped counter, cursor forms, helper
+locals) reproduces that arm but shrinks the frame from `0x310` to `0x308`: the
+`100` spawn arm then keeps `instruction` in EDI and spills `words`, while the
+original does the opposite. The only whole-function differences left are that
+swap, the resulting slot order and `114`. Diagnostics put the margin at about
+two register uses: two extra `words` uses, or removing `instruction` from both
+the `14E` and `155` address computations, restores `0x310`. No neutral
+spelling of the spawn arm, the declarations or a VM-chain read supplies it.
+With `instruction` read through `self->owner->current` for both `encoded` and
+`length`, the frame stays `0x310` and only this arm differs, so the shape is a
+question of which value supplies the arm's base, not of the decode loop.
+
+**`114` (6 bytes).** The original allocates result, script and file to
+EDX/EAX/ECX; the candidate uses EAX/ECX/EDX. Named `unsigned int` results,
+read order, flag-reference forms and inline publication helpers leave the order
+result-first. Forms without a named result (direct store of the returned ID)
+change the spawn-arm decision above and shrink the frame as well.
