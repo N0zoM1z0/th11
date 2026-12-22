@@ -3,7 +3,6 @@
 #include "MainRuntime.hpp"
 #include <math.h>
 
-#pragma intrinsic(sin, cos)
 
 namespace
 {
@@ -33,38 +32,54 @@ typedef char BillboardFlagsOffset[(offsetof(BillboardVmView, flags) == 0x404) ? 
 typedef char BillboardCameraOffset[(offsetof(BillboardRuntimeView, camera) == 0x54c) ? 1 : -1];
 }
 
+// The same body as d3dx9math.inl's D3DXMatrixIdentity.
+__forceinline void SetBillboardIdentity(D3DMATRIX &matrix)
+{
+    matrix._12 = matrix._13 = matrix._14 =
+    matrix._21 = matrix._23 = matrix._24 =
+    matrix._31 = matrix._32 = matrix._34 =
+    matrix._41 = matrix._42 = matrix._43 = 0.0f;
+    matrix._11 = matrix._22 = matrix._33 = matrix._44 = 1.0f;
+}
+
 // TH11 00450700..00450ACF (976 bytes). A camera-facing billboard uses the
 // projected size of one camera-right vector instead of perspective matrix
 // scale estimates; this is not the flat/unrotated VM quad path.
 int __stdcall BuildBillboardAnimationVmQuad(AnimationVmView *vm)
 {
     BillboardVmView *self = reinterpret_cast<BillboardVmView *>(vm);
-    BillboardRuntimeView *runtime = reinterpret_cast<BillboardRuntimeView *>(&g_MainRuntime);
-    PerspectiveCameraView *camera = runtime->camera;
+    float angle = self->angle;
+    float sine, cosine;
+    // Original inline x87 (TH08's sincos macro form): FSINCOS leaves cosine on top.
+    __asm
+    {
+        fld angle
+        fsincos
+        fstp cosine
+        fstp sine
+    }
 
     // Unit world axes with the VM's summed translation. The native code
     // projects an origin with this matrix before constructing any corners.
-    D3DMATRIX world = {};
-    world._11 = 1.0f;
-    world._22 = 1.0f;
-    world._33 = 1.0f;
-    world._44 = 1.0f;
+    CameraVector origin = {0.0f, 0.0f, 0.0f};
+    D3DMATRIX world;
+    SetBillboardIdentity(world);
     world._41 = self->offset.x + self->position.x + self->extraOffset.x;
     world._42 = self->offset.y + self->position.y + self->extraOffset.y;
     world._43 = self->offset.z + self->position.z + self->extraOffset.z;
 
-    CameraVector origin = {0.0f, 0.0f, 0.0f};
+    BillboardRuntimeView *runtime = reinterpret_cast<BillboardRuntimeView *>(&g_MainRuntime);
     CameraVector screenCenter;
-    D3DXVec3Project(&screenCenter, &origin, &camera->viewport,
-        &camera->projection, &camera->view, &world);
+    D3DXVec3Project(&screenCenter, &origin, &runtime->camera->viewport,
+        &runtime->camera->projection, &runtime->camera->view, &world);
     // Unordered (NaN) depth also rejects: native FCOM status checks are
     // positive ordered >=0 and <=1 tests, not an inverted ordered OR.
-    if (!(screenCenter.z >= 0.0f && screenCenter.z <= 1.0f))
+    if (screenCenter.z < 0.0f || screenCenter.z > 1.0f)
         return -1;
 
     CameraVector screenRight;
-    D3DXVec3Project(&screenRight, &camera->right, &camera->viewport,
-        &camera->projection, &camera->view, &world);
+    D3DXVec3Project(&screenRight, &runtime->camera->right, &runtime->camera->viewport,
+        &runtime->camera->projection, &runtime->camera->view, &world);
     CameraVector difference = {
         screenRight.x - screenCenter.x,
         screenRight.y - screenCenter.y,
@@ -73,11 +88,20 @@ int __stdcall BuildBillboardAnimationVmQuad(AnimationVmView *vm)
     float distanceSquared = difference.x * difference.x +
         difference.y * difference.y + difference.z * difference.z;
     float halfScale = static_cast<float>(AnimationDistanceRoot(distanceSquared) * 0.5);
-    float width = self->scaleX * halfScale * self->width;
+    float width = self->width * halfScale * self->scaleX;
     float height = halfScale * self->height * self->scaleY;
 
-    float cosine = static_cast<float>(cos(self->angle));
-    float sine = static_cast<float>(sin(self->angle));
+    float centerX = screenCenter.x;
+    float centerY = screenCenter.y;
+    g_AnimationQuad[0].z = g_AnimationQuad[1].z = g_AnimationQuad[2].z =
+        g_AnimationQuad[3].z = screenCenter.z;
+    __asm
+    {
+        fld angle
+        fsincos
+        fstp cosine
+        fstp sine
+    }
     float localX[4], localY[4];
     switch ((self->flags >> 18) & 3)
     {
@@ -113,11 +137,10 @@ int __stdcall BuildBillboardAnimationVmQuad(AnimationVmView *vm)
     // fallback, as in the rotated non-billboard corner builder.
     for (int i = 0; i < 4; ++i)
     {
-        g_AnimationQuad[i].x = screenCenter.x +
+        g_AnimationQuad[i].x = centerX +
             (cosine * localX[i] - sine * localY[i]);
-        g_AnimationQuad[i].y = screenCenter.y +
-            cosine * localY[i] + sine * localX[i];
-        g_AnimationQuad[i].z = screenCenter.z;
+        g_AnimationQuad[i].y = centerY +
+            (cosine * localY[i] + sine * localX[i]);
     }
     return 0;
 }

@@ -6130,3 +6130,30 @@ that instantiation preserves the original direct call with both arguments.
 An unqualified local pointer to the same member also reproduced the call in
 a private control, but the explicit instantiation records the real boundary
 more clearly. [Exact proof](OUTLINED_TEXT.md#exact-temporary-font-constructor-and-drawing-wrapper).
+
+## The floating-point model can differ per function (2026-12-22)
+
+`BuildRotatedAnimationVmQuad` (`0x4503D0`, 571 bytes) sits in a `/fp:fast`
+unit, but its x87 operation order only appears under precise semantics. Under
+`/fp:fast` the best candidate was 506 bytes with 432 differing bytes; wrapping
+the one function in `#pragma float_control(precise, on, push)` gave 573 bytes
+and 131 differences, and the remaining gap was source form. The match needs:
+
+- `float sine, cosine;` filled by inline `fld; fsincos; fstp cosine; fstp sine`
+  (the sincos macro form ZUN uses), not the `sin`/`cos` intrinsics;
+- corner offsets in two local arrays with chained assignments
+  (`localX[0] = localX[2] = ...`), which keeps the `fst`/`fstp` sharing;
+- `sine * localX[1] + cosine * localY[1]` in the second corner only; the other
+  corners add the cosine product first;
+- `first->z = second->z = third->z = fourth->z = z;`.
+
+When a whole floating-point body is reordered relative to the target, flip the
+model for that function before rewriting expressions.
+
+`BuildBillboardAnimationVmQuad` (`0x450700`, 976 bytes) uses the same shapes.
+It performs the FSINCOS twice, at entry and again before the flag switches, and
+copies `screenCenter.x/y` to two locals after storing the four depths. The
+candidate has the full native instruction sequence; 78 bytes differ in stack
+slot assignment. `/fp:fast` is wrong for it (879 bytes), and `/Ob2`, `/GS-`
+and `/Oy-` change nothing.
+

@@ -13536,7 +13536,6 @@ size = 276
 linkages = []
 
 [units.build-rotated-animation-vm-quad]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmRendererOwner.cpp"
 inputs = ["src/AnimationVmDraw.hpp", "src/AnimationVm.hpp", "src/AnimationQuad.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
@@ -13549,7 +13548,9 @@ functions = ["BuildRotatedAnimationVmQuad"]
 symbol = "?BuildRotatedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z"
 target_address = 0x004503D0
 size = 571
-linkages = []
+linkages = [
+  { offset = 0x72, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+]
 
 [units.animation-random-signed-range]
 artifact_kind = "linked-pe"
@@ -36364,3 +36365,20 @@ symbol = "?SetPolar@AnimationPolarVector@@QAEXMM@Z"
 target_address = 0x004526A0
 size = 30
 relocations = []
+
+# TH11 0x450700: camera-facing billboard corners, called by DrawBillboardAnimationVm.
+[units.build-billboard-animation-vm-quad]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationBillboardQuad.cpp"
+inputs = ["src/AnimationProjectedQuad.hpp", "src/PerspectiveCamera.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/animation-billboard-quad-context.cpp", "src/AnimationProjectedQuad.cpp"]
+normal_support_sources = ["probes/animation-billboard-quad-context.cpp"]
+output_dir = "build/match-linked/AnimationBillboardQuad"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationBillboardQuadProbe@8"
+functions = ["BuildBillboardAnimationVmQuad"]
+symbol = "?BuildBillboardAnimationVmQuad@@YGHPAUAnimationVmView@@@Z"
+target_address = 0x00450700
+size = 976
+linkages = []

@@ -19,8 +19,8 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Source-present origin review pending | 0 |
 | Source-present origin indeterminate | 1,122 |
 | Authored source-present exact backlog | 196 |
-| Canonical exact functions | 1,472 |
-| Canonical exact codegen bytes | 157,653 |
+| Canonical exact functions | 1,473 |
+| Canonical exact codegen bytes | 158,224 |
 | Canonical exact functions with authored origin | 433 |
 | Canonical exact authored bytes | 103,334 |
 
@@ -32,7 +32,7 @@ Triage of the authored exact backlog (no exact credit):
 | Authored backlog bytes without any unit | 38 |
 | Authored backlog functions with a recorded frontier | 193 |
 | Their original bytes | 179,228 |
-| Their bytes matching after link-field masking | 80,009 |
+| Their bytes matching after link-field masking | 80,208 |
 
 The tracked-candidate denominator remains provisional because unresolved `.text`
 gaps can contain code, data, thunks, tables, and padding. While origin review,

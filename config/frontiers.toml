@@ -881,13 +881,6 @@ candidate_size = 555
 target_sha256 = "b84a4a25dd8e3d30914af332f098d0074d987777a22fae850d5750a0b48368ae"
 residual = ["5F", "61-65", "67-69", "6B-6D", "6F-75", "77", "79-7F"]
 
-[frontier.build-rotated-animation-vm-quad]
-function = "BuildRotatedAnimationVmQuad"
-unit = "build-rotated-animation-vm-quad"
-candidate_size = 479
-target_sha256 = "533c6a7313b871d255b105bac7cd0fc8047c0ad588f26ab196e9bc979241be3d"
-residual = ["0-3E", "40-60", "65-85", "87", "89", "8B", "8D-8F", "91", "93-A5", "A8-CB", "D0-E0", "E2", "E4-E8", "EA-EC", "F0-F6", "F8-FE", "103-104", "106-10A", "10C-10E", "110-13E", "140", "142-158", "15A-17C", "17E-180", "182-1A2", "1A4-1D5", "1D9-23A"]
-
 [frontier.blend-to-surface-frontier]
 function = "BlendToSurface"
 unit = "blend-to-surface-frontier"
@@ -1654,3 +1647,10 @@ unit = "sum-retained-record-first-bytes"
 candidate_size = 38
 target_sha256 = "a8b0019233a584d017eccd3aece58e83e8d2dd8ff7d986dbdd002811dc302a7c"
 residual = ["0-D"]
+
+[frontier.build-billboard-animation-vm-quad]
+function = "BuildBillboardAnimationVmQuad"
+unit = "build-billboard-animation-vm-quad"
+candidate_size = 976
+target_sha256 = "1ed729fb3d8f48ded3883312c2293c2e938882cfb69ef0c077133a20aa3e2673"
+residual = ["15", "19", "1F", "23", "2D", "32", "3B", "74", "139", "143", "14C", "150", "158", "15C", "164", "168", "16C", "170", "184", "188", "19A", "1A1", "1B0", "1BA", "1C2", "1EA", "1F0", "1F4", "215", "21B", "21F", "223", "229", "22D", "235", "239", "23D", "241", "245", "24B", "25D", "261", "265", "26B", "26F", "273", "28E", "294", "298", "29C", "2A0", "2A4", "2AA", "2AE", "2B2", "2B6", "2BA", "2C2", "2D4", "2D8", "2DC", "2E2", "2E6", "2EA", "2F2", "2FA", "302", "308", "314", "340", "348", "35A", "36A", "372", "382", "396", "39C", "3B4"]
