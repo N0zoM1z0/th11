@@ -9,8 +9,8 @@
 
 int __stdcall AdvanceStageTimer(StageTimerView *self);
 
-// The separate 0x40B9D0 owner has the ordinary ECX/two-float boundary.
-// Its native FSINCOS body is not implemented by this declaration.
+// The separate 0x40B9D0 owner; link it through LTCG so callers see that it
+// preserves EDX.
 struct BulletPolarVector
 {
     float x, y;
@@ -58,9 +58,9 @@ int __stdcall UpdateBulletInitialSpeed(BulletUpdateRecordView *self)
         float speed = static_cast<float>(5.0 - self->patterns[0].timer.fraction * 5.0 * 0.0625);
         speed += self->speed;
         SetBulletVelocity(self, speed);
-        return AdvanceStageTimer(&self->patterns[0].timer);
     }
-    self->patternFlags ^= 1;
+    else
+        self->patternFlags ^= 1;
     return AdvanceStageTimer(&self->patterns[0].timer);
 }
 

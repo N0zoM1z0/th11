@@ -61,13 +61,6 @@ candidate_size = 114
 target_sha256 = "221b504351fc6f809fa6460404b27d28288e104e5f5bab7e71ff84417261c803"
 residual = ["D", "26", "2C", "31", "3D", "46-50", "55-59", "5B-61", "63-66", "6B-6E", "70-73"]
 
-[frontier.update-bullet-initial-speed]
-function = "UpdateBulletInitialSpeed"
-unit = "update-bullet-initial-speed"
-candidate_size = 121
-target_sha256 = "5a46774d6d93f4613eee312f8217e3f386349cd594d71d552044c8c813c46a1e"
-residual = ["1-17", "1C-27", "2C-51", "56-5C", "61-6E", "70-71", "76-78"]
-
 [frontier.animation-document-acquire-trace-frontier]
 function = "AcquireAnimationDocument"
 unit = "animation-document-acquire-trace-frontier"
@@ -430,8 +423,7 @@ function = "UpdateBulletRecord"
 unit = "update-bullet-record"
 candidate_size = 1019
 target_sha256 = "d5706ec51aa1b0b2ffcd3466f77aa17bea834c109fbde51a51a50ac011aeb925"
-residual = ["9A-A2", "AA-B2", "11F-127", "12F-137", "172", "287-28C"]
-
+residual = ["9A-A2", "AA-B2", "11F-127", "12F-137", "287-28C"]
 [frontier.menu-practice-stage]
 function = "UpdateMenuPage08"
 unit = "menu-practice-stage"
