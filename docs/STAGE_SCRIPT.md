@@ -507,3 +507,22 @@ ordinary const member calls retain ECX receiver, stacked frame, EAX result
 and RET4, using the same +4 current-frame field as the existing <= entry.
 All four pass `.analysis/gpt-web-20261214ac/timer-cold.log`; original
 nominal class and TU remain unknown.
+
+## 2026-12-22: `ExecuteStageScript` residual structure
+
+`0x404470` differs in 1,006 bytes but only 28 of 610 instructions once stack
+offsets are masked (`probe-variant.py --built --diff`). Measured causes:
+
+- Cases `10` and `11` do not share a function-level `bezierB`. The original
+  gives each case its own three vectors: `10` uses `esp+0x28/0x7C/0x34`, `11`
+  uses `esp+0x40/0x58/0x1C` (control1, endpoint, control2). Per-case locals
+  reproduce the original slot order exactly, but the frame grows from `0x98`
+  to `0xA0` with an unreferenced 8-byte hole after the returned-vector slot, so
+  the change is not applied yet. Removing case `17` shrinks that region by 4
+  bytes; double locals, helper signatures and result variables do not.
+- Case `9` loads the first three fog colour bytes early into EAX/ECX/EDX.
+  Inline setters with `int` channel parameters give the same instruction count
+  but spill the parameters and grow the frame. Byte locals keep the frame but
+  only permute loads.
+- The two tween result copies at `+0x7F9` and `+0x830` load `self` before the
+  three source dwords in the original and after two of them in the candidate.
