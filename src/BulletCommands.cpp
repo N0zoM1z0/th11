@@ -49,6 +49,12 @@ __forceinline float AimBulletAngle(CameraVector *position, double offset)
 {
     return AddAngles(AngleToSecondaryPlayer(position), offset);
 }
+__forceinline void AddBulletVector(CameraVector &to, const CameraVector &by)
+{
+    to.x += by.x;
+    to.y += by.y;
+    to.z += by.z;
+}
 __forceinline void ChangeAppearance(BulletUpdateRecordView *self, const SecondaryHostPattern *command, bool signal)
 {
     Type(self) = static_cast<short>(command->value2);
@@ -161,12 +167,12 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             record.parameters.speed = command->real0;
             record.parameters.speed2 = command->real1;
             record.parameters.position = self->position;
-            const int detach = command->value2 & 0x80000000;
             unsigned int packed = command->value2;
             record.parameters.kind = static_cast<short>((packed >> 24) & 0x7f);
-            *reinterpret_cast<unsigned int *>(&record.parameters.unknown20c) = packed & 0xff;
             record.parameters.type = reinterpret_cast<const unsigned char *>(&command->value2)[2];
             record.parameters.subtype = reinterpret_cast<const signed char *>(&command->value2)[1];
+            const int detach = command->value2 & 0x80000000;
+            *reinterpret_cast<int *>(&record.parameters.unknown20c) = static_cast<int>(packed) & 0xff;
             record.parameters.count0 = static_cast<short>(command->value3);
             Index(self) = index + 1;
             ++command;
@@ -205,9 +211,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             Pattern(self, 9).vector.y = command->real1;
             if (command->value3 & 0x100)
             {
-                Pattern(self, 9).vector.x += self->position.x;
-                Pattern(self, 9).vector.y = self->position.y + Pattern(self, 9).vector.y;
-                Pattern(self, 9).vector.z = self->position.z + Pattern(self, 9).vector.z;
+                AddBulletVector(Pattern(self, 9).vector, self->position);
             }
             Pattern(self, 9).speed = self->speed;
             Pattern(self, 9).vector.z = 0.0f;
@@ -215,7 +219,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             Pattern(self, 9).limit = command->value3 & 0xff;
             SetStageTimer(&self->patterns[9].timer, 0);
             Tween(self).initial = self->position;
-            Tween(self).target = Pattern(self, 9).vector;
+            Tween(self).target = reinterpret_cast<MotionPatternView *>(&self->patterns[9])->vector;
             memcpy(&Tween(self).control1, &g_AnimationExecutionZero, sizeof(CameraVector));
             memcpy(&Tween(self).control2, &g_AnimationExecutionZero, sizeof(CameraVector));
             Tween(self).duration = command->value2;

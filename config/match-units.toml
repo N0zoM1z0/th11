@@ -20488,7 +20488,6 @@ linkages = [
 ]
 
 [units.execute-bullet-pattern-commands]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletCommands.cpp"
 inputs = []

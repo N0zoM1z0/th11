@@ -1120,27 +1120,25 @@ Both existing exact consumers pass the affected cold replay.
 Evidence: `.analysis/gpt-web-20261214h/bullet-selected-diag.log`,
 `bullet-child-locals-diag.log` and `bullet-affected-cold.log`.
 
-## 2026-12-22: `ExecuteBulletPatternCommands` down to five instructions
+## 2026-12-22: `ExecuteBulletPatternCommands` is exact
 
-`0x409700` now differs in 1,306 bytes (from 2,195), 2,792 of 2,796 bytes, and
-five of 599 instructions once stack offsets are masked
-(`probe-variant.py --unit execute-bullet-pattern-commands --built --diff 40`).
-Most byte differences after `+0x4DA` follow from the four missing bytes.
-
-Source facts that closed the rest:
+All 2,796 bytes of `0x409700` now match (strict linked comparison, unit
+`execute-bullet-pattern-commands`, `/GL /GS-`). The source facts that mattered:
 
 - The command pointer is formed first and `opcode` is a reference through it.
 - The emit case declares a `SecondaryActorRecord`, whose constructor clears the
   record and sets `value208 = -1`.
-- The detach bit is read into its own `int` before the packed value and tested
-  as `detach == 0`; `packed &= 0x80000000` yields `JNS` instead of `AND`/`JE`.
-- Byte two (`type`) is read before byte one (`subtype`) and before the index is
-  advanced.
+- Field order is kind, type (byte two), subtype (byte one), the detach bit in
+  its own `int` tested as `detach == 0`, then the low byte through a signed mask
+  (`static_cast<int>(packed) & 0xff`), which gives `AND EAX,0xFF`.
+- `packed &= 0x80000000` yields `JNS` instead of the original `AND`/`JE`.
 - The absolute-aim branch goes through an inline helper taking the offset as
   `double`; that alone reproduces `SUB ESP,8` and the reload for `AddAngles`.
 - Case `0x2000000` sets the literal flag, which keeps `EAX`.
+- The self-relative offset is added through `AddBulletVector(to, const by&)`;
+  written inline, VC9 loads the position before the vector for X.
+- The tween target reads the vector through `self->patterns[9]`; through the
+  `Pattern(self, 9)` reference helper the initial Z store is scheduled earlier.
 
-Open: the low-byte mask compiles to `MOVZX EAX,AL` where the original has
-`MOV EBX,EAX` then `AND EAX,0xFF` (four bytes of the size gap together with the
-trailing alignment), and two loads in the tween initial/target copy are
-scheduled in a different order.
+The last two are worth trying elsewhere: when only operand order or a store
+schedule differs, change the access path of one operand, not the arithmetic.

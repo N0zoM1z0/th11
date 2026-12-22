@@ -144,7 +144,8 @@ def instructions(code: bytes, base: int) -> list[tuple[int, str, str]]:
             if item.address < offset < end:
                 end = offset
         text = f"{item.mnemonic} {item.op_str}"
-        key = re.sub(r"(e[bs]p(?: \+ e\w\w(?:\*\d)?)?) ([+-]) (?:0x[0-9a-f]+|\d)\]", r"\1 \2 S]", text)
+        # Only ESP slots: optimized code often holds an object pointer in EBP.
+        key = re.sub(r"(esp(?: \+ e\w\w(?:\*\d)?)?) ([+-]) (?:0x[0-9a-f]+|\d)\]", r"\1 \2 S]", text)
         key = re.sub(r"0x[0-9a-f]{6,}", "G", key)
         if item.mnemonic.startswith("j") or item.mnemonic == "call":
             key = item.mnemonic + " T"
