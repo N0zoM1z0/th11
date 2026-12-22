@@ -527,7 +527,7 @@ function = "UpdateMenuPage01"
 unit = "menu-primary"
 candidate_size = 1608
 target_sha256 = "66f47b963547b2c220d756b83c7ab47e5e19e2930f77f05c075a586e5f3e1e4a"
-residual = ["9-10", "12", "135-13E", "143-147", "51F", "521"]
+residual = ["51F", "521"]
 
 [frontier.secondary-debug-hud-animation-init-frontier]
 function = "InitializeSecondaryDebugHudAnimations"

@@ -19,6 +19,8 @@ includes are recompiled; edits to support sources need a real unit build).
 from __future__ import annotations
 
 import argparse
+import difflib
+import re
 import shutil
 import sys
 import tomllib
@@ -42,8 +44,12 @@ class Unit:
         if not (self.base / "source.exe").is_file():
             raise ValueError(f"build {name} once before probing variants")
         self.primary = Path(self.unit["source"]).name
-        target = PEImage(ROOT / "resources/th11.exe")
-        self.original = target.read_address(self.unit["target_address"], self.unit["size"])
+        self.target = PEImage(ROOT / "resources/th11.exe")
+        self.original = self.target.read_address(self.unit["target_address"], self.unit["size"])
+
+    def retarget(self, symbol: str, address: int, size: int) -> None:
+        self.unit = dict(self.unit, symbol=symbol, target_address=address, size=size)
+        self.original = self.target.read_address(address, size)
 
     def build(self, tag: str, edits=(), overlay: Path | None = None) -> Path:
         directory = PROBES / self.name / tag
@@ -101,6 +107,7 @@ class Unit:
         differing = {i for i in range(min(size, length))
                      if i not in masked and self.original[i] != candidate[i]}
         differing.update(range(min(size, length), max(size, length)))
+        self.candidate_base = start
         return length, differing, candidate
 
     def summary(self, tag: str, edits=(), baseline: set[int] | None = None) -> str:
@@ -119,16 +126,73 @@ class Unit:
         return text
 
 
+def instructions(code: bytes, base: int) -> list[tuple[int, str, str]]:
+    """(offset, comparison key, text) rows; stack offsets and targets masked.
+
+    Decoding stops at the first switch table that the code refers to.
+    """
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.skipdata = True
+    rows = []
+    end = len(code)
+    for item in md.disasm(code, 0):
+        if item.address >= end:
+            break
+        for value in re.findall(r"\[\w+(?:\*4)? \+ (0x[0-9a-f]+)\]", item.op_str):
+            offset = int(value, 16) - base
+            if item.address < offset < end:
+                end = offset
+        text = f"{item.mnemonic} {item.op_str}"
+        key = re.sub(r"(e[bs]p(?: \+ e\w\w(?:\*\d)?)?) ([+-]) (?:0x[0-9a-f]+|\d)\]", r"\1 \2 S]", text)
+        key = re.sub(r"0x[0-9a-f]{6,}", "G", key)
+        if item.mnemonic.startswith("j") or item.mnemonic == "call":
+            key = item.mnemonic + " T"
+        rows.append((item.address, key, text))
+    return rows
+
+
+def structural_diff(original: bytes, candidate: bytes, limit: int = 40,
+                    bases: tuple[int, int] = (0, 0)) -> str:
+    """Aligned instruction hunks that differ after masking layout-only operands."""
+    a, b = instructions(original, bases[0]), instructions(candidate, bases[1])
+    matcher = difflib.SequenceMatcher(None, [r[1] for r in a], [r[1] for r in b], autojunk=False)
+    lines, hunks, removed, added = [], 0, 0, 0
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        hunks += 1
+        removed += i2 - i1
+        added += j2 - j1
+        if hunks <= limit:
+            at = a[min(i1, len(a) - 1)][0]
+            lines.append(f"--- {tag} original +{at:X} candidate +{b[min(j1, len(b) - 1)][0]:X}")
+            lines += [f"  -{r[0]:05X} {r[2]}" for r in a[i1:i2][:14]]
+            lines += [f"  +{r[0]:05X} {r[2]}" for r in b[j1:j2][:14]]
+    lines.append(f"{hunks} hunks: {removed} original / {added} candidate instructions of {len(a)}")
+    return "\n".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--unit", required=True)
     parser.add_argument("--variant", type=Path, help="directory of edited src/ files")
     parser.add_argument("--tag", default="cli")
+    parser.add_argument("--diff", type=int, metavar="HUNKS", help="print an instruction-level diff")
+    parser.add_argument("--built", action="store_true", help="measure the unit's last real build")
+    parser.add_argument("--function", nargs=3, metavar=("SYMBOL", "ADDRESS", "SIZE"),
+                        help="measure another owner of the same image")
     args = parser.parse_args()
     unit = Unit(args.unit)
-    length, differing, _ = unit.measure(unit.build(args.tag, overlay=args.variant))
+    if args.function:
+        unit.retarget(args.function[0], int(args.function[1], 0), int(args.function[2], 0))
+    directory = unit.base if args.built else unit.build(args.tag, overlay=args.variant)
+    length, differing, candidate = unit.measure(directory)
     shown = ",".join(f"{o:X}" for o in sorted(differing)[:40])
     print(f"{length} bytes, {len(differing)} differ" + (f": {shown}" if differing else ""))
+    if args.diff is not None:
+        print(structural_diff(unit.original, candidate, args.diff,
+                              (unit.unit["target_address"], unit.candidate_base)))
     return 0
 
 

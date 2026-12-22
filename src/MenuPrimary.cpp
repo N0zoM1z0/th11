@@ -53,7 +53,6 @@ __forceinline void ClosePrimaryAnimations(MenuControllerView *self)
 
 int __stdcall UpdateMenuPage01(MenuControllerView *self)
 {
-    if (static_cast<unsigned int>(self->page.state) > 4) return 1;
     int closingSound;
     switch (self->page.state)
     {
@@ -98,7 +97,8 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
         if (self->page.time.current == 70)
         {
             self->page.primaryVmId = CreateAnimationVmId(self->page.file, 0, 0x16);
-            if (!FindAnimationVmById(g_RenderBatch, self->secondaryRootVmId))
+            const AnimationVmId &root = self->secondaryRootVmId;
+            if (!FindAnimationVmById(g_RenderBatch, root))
             {
                 self->secondaryRootVmId = AnimationVmId(0);
                 self->secondaryRootVmId = CreateAnimationVmId(self->page.secondaryFile, 0, 0x16);
@@ -142,12 +142,12 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
             case 0: case 1: case 2: case 3: case 4:
                 QueueMeshEffectSound(10);
                 ClosePrimaryAnimations(self);
-                return 1;
+                break;
             case 5:
                 QueueMeshEffectSound(10);
                 ClosePrimaryAnimations(self);
                 QueueMeshEffectSound(10);
-                return 1;
+                break;
             case 6:
                 closingSound = 10;
                 goto FinishClose;
@@ -157,12 +157,12 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
             FinishClose:
                 QueueMeshEffectSound(closingSound);
                 SetConfigurationMenuState(&self->page, 4);
-                return 1;
+                break;
             }
         }
         break;
     }
-    case 3: break;
+    case 3: default: break;
     case 4:
     {
         if (self->page.time.current < 20) break;
@@ -182,7 +182,7 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
             g_MenuPreferredDifficulty = 4;
             g_SecondaryActorDifficulty = 4;
             Select(selection, 0);
-            return 1;
+            break;
         case 2:
             g_StageResourceFlags |= 0x10;
         DifficultyPage:
@@ -199,27 +199,27 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
             }
             SelectMenuItem(difficulty, selection);
             g_SecondaryActorDifficulty = difficulty;
-            return 1;
+            break;
         }
         case 3:
             StopMenuAnimation(self, 0x4f);
             SetConfigurationMenuPage(&self->page, 11);
             PushConfigurationSelection(selection);
-            return 1;
+            break;
         case 4:
             StopMenuAnimation(self, 0x4f);
             SetConfigurationMenuPage(&self->page, 10);
             PushConfigurationSelection(selection);
-            return 1;
+            break;
         case 5:
             StopMenuAnimation(self, 0x4f);
             SetConfigurationMenuPage(&self->page, 13);
             PushConfigurationSelection(selection);
-            return 1;
+            break;
         case 6:
             SetConfigurationMenuPage(&self->page, 3);
             PushConfigurationSelection(selection);
-            return 1;
+            break;
         case 7:
             SetConfigurationMenuPage(&self->page, 2);
             break;

@@ -173,3 +173,21 @@ the exact signed-mask sequence. The maintained full body is now
 fields and a cold replay of every byte. The result covers only the shared
 selector, not the still nonexact 1608-byte menu page. The original nominal
 class/translation-unit identity remains unknown.
+
+## 2026-12-22: 2-byte residual
+
+`UpdateMenuPage01` now differs from `0x43A0A0` in two bytes (from 26). Two
+source facts closed the rest:
+
+- There is no separate range check. The `ja` and the early `push ebp` come from
+  the switch itself: `case 3: default: break;` and every arm leaves through
+  `break` to the single trailing `return 1`. With `return 1` inside the arms
+  VC9 rewrites some returns as `lea eax,[reg-n]`.
+- Title-animation creation reads `secondaryRootVmId` through a const reference;
+  without it two argument loads and one store are scheduled differently.
+
+The remaining bytes are the order of the two argument moves before
+`SelectMenuItem`: the original emits `mov ecx,esi; mov edx,ebp`, the candidate
+the reverse. Call-site spelling, clamp helpers and selection-pointer forms do
+not change it. Compiling the selector itself with `/GL` in this context gives it
+a private convention, so it stays a normal-COFF support object.
