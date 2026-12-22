@@ -36382,3 +36382,15 @@ symbol = "?BuildBillboardAnimationVmQuad@@YGHPAUAnimationVmView@@@Z"
 target_address = 0x00450700
 size = 976
 linkages = []
+
+[units.set-secondary-emitter-polar]
+artifact_kind = "coff"
+source = "src/SecondaryEmitterPolar.cpp"
+inputs = ["src/SecondaryEmitterMotion.hpp", "src/SecondaryPattern.hpp", "src/SecondaryProjectile.hpp", "src/SecondaryIntegerPair.hpp"]
+object = "build/match/SecondaryEmitterPolar.obj"
+profile = ["/TP", "/O2", "/Gy", "/MT", "/Isrc"]
+functions = ["SecondaryEmitterPolarVector::SetPolar"]
+symbol = "?SetPolar@SecondaryEmitterPolarVector@@QAEXMM@Z"
+target_address = 0x00433CD0
+size = 30
+relocations = []

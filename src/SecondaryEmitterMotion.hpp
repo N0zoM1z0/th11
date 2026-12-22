@@ -17,9 +17,9 @@ struct SecondaryEmitterMotionOwnerView
 struct SecondaryEmitterPolarVector
 {
     float x, y, z;
-    // Reviewed 433CD0: ECX destination, two stack floats, paired FSINCOS.
+    // 433CD0: ECX destination, two stack floats, paired FSINCOS.
     // The callers reserve a float3; this operation leaves z untouched.
-    // Its implementation remains open.
+    // Implemented in SecondaryEmitterPolar.cpp.
     void SetPolar(float angle, float radius);
 };
 

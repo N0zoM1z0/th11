@@ -285,6 +285,7 @@ SaveRetainedSelection
 ScaleRetainedStageVector
 ScaleRetainedStageVector428830
 ScaleRetainedStageVectorInPlace
+SecondaryEmitterPolarVector::SetPolar
 SecondaryHostBulletPolarVector::SetPolar
 SecondaryVector2::SetPolar
 SelectSecondaryHostCamera
