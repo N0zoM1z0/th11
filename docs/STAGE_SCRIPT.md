@@ -526,3 +526,13 @@ offsets are masked (`probe-variant.py --built --diff`). Measured causes:
   only permute loads.
 - The two tween result copies at `+0x7F9` and `+0x830` load `self` before the
   three source dwords in the original and after two of them in the candidate.
+
+### Access paths remove 17 of the 28 instructions (2026-12-22)
+
+Binding the destination to a reference before the producing call changes where
+VC9 loads the object pointer. `CameraVector &output = self->camera.view.position;
+output = StepStageVectorTween(...)` reproduces both tween result copies, and
+`float &horizontal/&vertical` for `phaseX/phaseY` keeps the following
+`state.instruction` load after the two stores. The candidate is now 928 bytes
+and 11 instructions from the original; all of them are the case `9` colour byte
+preload and the temporary slot it shifts.

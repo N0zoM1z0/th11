@@ -246,8 +246,9 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
             self->bindings = 0;
             self->unknown301c = 0xffffffff;
             self->radius = 192.0f;
-            float phase = NormalizeAngle(0.0f);
-            self->phaseY = self->phaseX = phase;
+            float &horizontal = self->phaseX;
+            float &vertical = self->phaseY;
+            vertical = horizontal = NormalizeAngle(0.0f);
             self->distortionMode = state.instruction->args.words[0];
             if (self->minimumRadius > 0.0f)
             {
@@ -266,9 +267,15 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
 
 ApplyTweens:
     if (state.targetTween.duration)
-        self->camera.view.targetOffset = StepStageVectorTween(&state.targetTween);
+    {
+        CameraVector &output = self->camera.view.targetOffset;
+        output = StepStageVectorTween(&state.targetTween);
+    }
     if (state.positionTween.duration)
-        self->camera.view.position = StepStageVectorTween(&state.positionTween);
+    {
+        CameraVector &output = self->camera.view.position;
+        output = StepStageVectorTween(&state.positionTween);
+    }
     if (state.fogTween.duration)
     {
         StageFogView *result = StepStageFogTweenInto(&state.fogTween, &fog);
