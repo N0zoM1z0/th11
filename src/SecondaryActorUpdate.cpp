@@ -247,13 +247,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
     }
     AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(self->animationIds[0]));
     if (!vm) self->animationIds[0] = 0;
-    else if (self->flashFrames)
-    {
-        vm->flags.value &= ~0x8000u;
-        if (self->flags & 0x80000) g_SecondaryActorHud->flags &= ~0x8000u;
-        self->flashFrames = static_cast<int>(static_cast<unsigned int>(self->flashFrames) - 1);
-    }
-    else
+    else if (!self->flashFrames)
     {
         SecondaryActorAnimationView *animation = reinterpret_cast<SecondaryActorAnimationView *>(vm);
         if (self->flags & 0x8000000)
@@ -271,10 +265,10 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
             animation->color = 0xff0000ff;
             self->flashFrames = 4;
             SecondaryActorSpellView *spell = SecondaryActorSpell();
-            bool low = false;
-            if ((self->flags & 0x4080000) && (!(spell->flags & 1) || !(spell->flags & 8)))
-                low = self->owner->state.counter.unknown008 < ((spell->flags & 1) ? 200 : 900);
-            if (low) QueueSecondaryActorSound(0x23, self->world.position.x);
+            if ((self->flags & 0x4080000) && (!(spell->flags & 1) || !(spell->flags & 8)) &&
+                (((spell->flags & 1) && self->owner->state.counter.unknown008 < 200) ||
+                 (!(spell->flags & 1) && self->owner->state.counter.unknown008 < 900)))
+                QueueSecondaryActorSound(0x23, self->world.position.x);
             else QueueSecondaryActorSound(0x13, self->world.position.x);
         }
         else if (self->frame.current % 4)
@@ -283,12 +277,19 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
         {
             SecondaryActorSpellView *spell = SecondaryActorSpell();
             if ((!(spell->flags & 1) || !(spell->flags & 8)) &&
-                self->owner->state.counter.unknown008 < ((spell->flags & 1) ? 100 : 500))
+                (((spell->flags & 1) && self->owner->state.counter.unknown008 < 100) ||
+                 (!(spell->flags & 1) && self->owner->state.counter.unknown008 < 500)))
             {
                 vm->flags.value |= 0x8000;
                 animation->color = 0xff0000ff;
             }
         }
+    }
+    else
+    {
+        vm->flags.value &= ~0x8000u;
+        if (self->flags & 0x80000) g_SecondaryActorHud->flags &= ~0x8000u;
+        self->flashFrames = static_cast<int>(static_cast<unsigned int>(self->flashFrames) - 1);
     }
     if (self->mesh)
     {
@@ -354,8 +355,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
                 }
                 else color[3] = 0;
                 phaseX = NormalizeAngle(static_cast<float>(phaseX + 0.09817477315664291));
-                // After the first vertex, the local Y wave uses the pre-update radius.
-                phaseY = NormalizeAngle(static_cast<float>(radius - 0.04908738657832146));
+                phaseY = NormalizeAngle(static_cast<float>(phaseY - 0.04908738657832146));
             }
         }
         self->meshPhaseX = NormalizeAngle(static_cast<float>(self->meshPhaseX + 0.19634954631328583));

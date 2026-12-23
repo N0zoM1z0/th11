@@ -43,14 +43,16 @@ __forceinline void Keyboard(SecondaryDebugSelectionView *selection)
         int current = selection->current;
         // Keep VC9's native constant-multiply quotient codegen, not IDIV.
         int remainder = current - (current / 13) * 13;
-        MoveSecondaryDebugSelection(selection, remainder == 0 ? 12 : -1);
+        if (remainder == 0) MoveSecondaryDebugSelection(selection, 12);
+        else MoveSecondaryDebugSelection(selection, -1);
     }
     if ((g_InputState.pressed & 0x80) || (g_InputState.repeat & 0x80))
     {
         int current = selection->current;
         // Keep VC9's native constant-multiply quotient codegen, not IDIV.
         int remainder = current - (current / 13) * 13;
-        MoveSecondaryDebugSelection(selection, remainder == 12 ? -12 : 1);
+        if (remainder == 12) MoveSecondaryDebugSelection(selection, -12);
+        else MoveSecondaryDebugSelection(selection, 1);
     }
     if (selection->previous != selection->current) QueueMeshEffectSound(12);
 }
@@ -82,7 +84,7 @@ __forceinline int &RuntimeMode()
 
 namespace
 {
-inline void RecordPracticeBestScore()
+__forceinline void RecordPracticeBestScore()
 {
     int *best = reinterpret_cast<int *>(g_SecondaryGameplayStatistics +
         (g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1) * 0x68d4 + 0x5a4 +

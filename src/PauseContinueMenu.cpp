@@ -82,13 +82,27 @@ __forceinline int &RuntimeMode()
 
 namespace
 {
-inline void RecordPracticeBestScore()
+__forceinline void RecordPracticeBestScore()
 {
     int *best = reinterpret_cast<int *>(g_SecondaryGameplayStatistics +
         (g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1) * 0x68d4 + 0x5a4 +
         (g_SecondaryActorDifficulty * 6 + g_StageVariant) * 8);
     if (g_SecondaryActorScore > *best)
         *best = g_SecondaryActorScore;
+}
+}
+
+namespace
+{
+__forceinline void OpenContinueChoices(PauseMenuView *self, PauseContinueMenuView *owner)
+{
+    self->root = CreateDefaultSecondaryDrawAnimationVmId(owner->file, 0x62);
+    self->state = 14;
+    self->selection.count = 4;
+    self->selection.wrapEnabled = 1;
+    Choose(0, &self->selection);
+    ClearSecondaryProjectileHit(&self->root.value);
+    SignalChoice(self);
 }
 }
 
@@ -108,11 +122,14 @@ void __stdcall UpdatePauseContinueMenu(PauseContinueMenuView *owner)
         }
         break;
     case 13:
-    {
+        // Each path opens its own choice menu; the target keeps two return temporaries.
         if (self->time.current < 10) break;
         CommitPauseMenuScore();
         if (g_StageResourceFlags & 0x10)
+        {
             RecordPracticeBestScore();
+            OpenContinueChoices(self, owner);
+        }
         else
         {
             PreparePauseContinueRecords(self);
@@ -123,16 +140,9 @@ void __stdcall UpdatePauseContinueMenu(PauseContinueMenuView *owner)
                 HideMenuAnimationTree(self->root);
                 return;
             }
+            OpenContinueChoices(self, owner);
         }
-        self->root = CreateDefaultSecondaryDrawAnimationVmId(owner->file, 0x62);
-        self->state = 14;
-        self->selection.count = 4;
-        self->selection.wrapEnabled = 1;
-        Choose(0, &self->selection);
-        ClearSecondaryProjectileHit(&self->root.value);
-        SignalChoice(self);
         break;
-    }
     case 14:
         Vertical(&self->selection);
         if (self->selection.previous != self->selection.current)

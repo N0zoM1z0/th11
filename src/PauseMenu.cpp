@@ -75,6 +75,16 @@ __forceinline void CancelToResume(PauseMenuView *self)
     self->state = 4;
     SetStageTimer(&self->time, 0);
 }
+__forceinline void TypeCharacter(PauseMenuView *self, char value, SecondaryDebugSelectionView *keyboard)
+{
+    if (self->namePosition < 8)
+    {
+        self->name[self->namePosition] = value;
+        ++self->namePosition;
+        if (self->namePosition >= 8) SelectMenuItem(90, keyboard);
+    }
+    else self->name[self->namePosition - 1] = value;
+}
 __forceinline int &RuntimeMode()
 {
     return *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x558);
@@ -126,7 +136,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
                 break;
             case 1:
                 SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x4e));
-                self->state = 5 - (g_Game->mode != 0);
+                self->state = g_Game->mode ? 4 : 5;
                 break;
             case 2:
                 SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x4f));
@@ -135,7 +145,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             case 3:
                 SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x50));
                 self->state = 5;
-                self->state = 5 - (g_Game->mode != 0);
+                self->state = g_Game->mode ? 4 : 5;
                 break;
             }
             SetStageTimer(&self->time, 0);
@@ -157,26 +167,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             SetStageTimer(&self->time, 0);
             Choose(1, &self->selection);
         }
-        if (self->openingKind) break;
-        if (g_InputState.pressed & 0x100) CancelToResume(self);
-        break;
-    case 4:
-        if (self->time.current < 12) break;
-        self->state = 0;
-        switch (self->selection.current)
-        {
-        case 0: ResumePauseMenu(self); break;
-        case 1:
-            SignalSecondaryAnimation(&self->backdrop.value);
-            SignalSecondaryAnimation(&self->root.value);
-            SetSecondaryGameplayRuntimeMode(&g_MainRuntime, 4);
-            break;
-        case 3:
-            SignalSecondaryAnimation(&self->backdrop.value);
-            SignalSecondaryAnimation(&self->root.value);
-            RuntimeMode() = 10 + (g_Game->mode != 0);
-            break;
-        }
+        if (!self->openingKind) goto checkCancel;
         break;
     case 5:
     case 7:
@@ -213,39 +204,15 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             }
             SetStageTimer(&self->time, 0);
         }
-        if (g_InputState.pressed & 0x100) CancelToResume(self);
-        break;
-    case 6:
-        if (self->time.current < 20) break;
-        switch (self->selection.current)
+    // The first menu shares the cancel test of the confirmation prompt.
+    checkCancel:
+        if (g_InputState.pressed & 0x100)
         {
-        case 0:
+            Choose(0, &self->selection);
+            SignalSecondaryAnimation(&self->backdrop.value);
             SignalSecondaryAnimation(&self->root.value);
             self->state = 4;
-            PopConfigurationSelection(&self->selection);
-            break;
-        case 1:
-            PopConfigurationSelection(&self->selection);
-            SignalChoice(self, 7);
-            self->state = 3;
             SetStageTimer(&self->time, 0);
-            return;
-        }
-        SetStageTimer(&self->time, 0);
-        break;
-    case 8:
-        if (self->time.current < 20) break;
-        self->state = 9;
-        SetStageTimer(&self->time, 0);
-        HideMenuAnimationTree(self->root);
-        PushConfigurationSelection(&self->selection);
-        self->selection.count = 25;
-        self->selection.wrapEnabled = 1;
-        Choose(0, &self->selection);
-        for (int i = 0; i < 25; ++i)
-        {
-            sprintf(filename, "th11_%.2d.rpy", i + 1);
-            self->replays[i] = CreateReplayPlayback(filename);
         }
         break;
     case 9:
@@ -300,6 +267,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         }
         break;
     case 10:
+    {
         if (self->time.current < 10) break;
         SecondaryDebugSelectionView *keyboard = &self->keyboard;
         keyboard->previous = keyboard->current;
@@ -311,31 +279,24 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         {
             int current = keyboard->current;
             // Use the native VC9 constant-multiply signed remainder form.
-        int remainder = current - (current / 13) * 13;
-            MoveSecondaryDebugSelection(keyboard, remainder == 0 ? 12 : -1);
+            int remainder = current - (current / 13) * 13;
+            if (remainder == 0) MoveSecondaryDebugSelection(keyboard, 12);
+            else MoveSecondaryDebugSelection(keyboard, -1);
         }
         if ((g_InputState.pressed & 0x80) || (g_InputState.repeat & 0x80))
         {
             int current = keyboard->current;
             // Use the native VC9 constant-multiply signed remainder form.
-        int remainder = current - (current / 13) * 13;
-            MoveSecondaryDebugSelection(keyboard, remainder == 12 ? -12 : 1);
+            int remainder = current - (current / 13) * 13;
+            if (remainder == 12) MoveSecondaryDebugSelection(keyboard, -12);
+            else MoveSecondaryDebugSelection(keyboard, 1);
         }
         if (keyboard->previous != keyboard->current) QueueMeshEffectSound(12);
         if (g_InputState.pressed & 0x80001)
         {
             int key = keyboard->current;
-            if (key < 88 || key == 88)
-            {
-                char value = key < 88 ? g_MenuScoreNameKeys[key] : ' ';
-                if (self->namePosition < 8)
-                {
-                    self->name[self->namePosition] = value;
-                    ++self->namePosition;
-                    if (self->namePosition >= 8) SelectMenuItem(90, keyboard);
-                }
-                else self->name[self->namePosition - 1] = value;
-            }
+            if (key < 88) TypeCharacter(self, g_MenuScoreNameKeys[key], keyboard);
+            else if (key == 88) TypeCharacter(self, ' ', keyboard);
             else if (key == 89)
             {
                 if (self->namePosition)
@@ -372,6 +333,58 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             }
             --self->namePosition;
             self->name[self->namePosition] = ' ';
+        }
+        break;
+    }
+    case 6:
+        if (self->time.current < 20) break;
+        switch (self->selection.current)
+        {
+        case 0:
+            SignalSecondaryAnimation(&self->root.value);
+            self->state = 4;
+            PopConfigurationSelection(&self->selection);
+            break;
+        case 1:
+            PopConfigurationSelection(&self->selection);
+            SignalChoice(self, 7);
+            self->state = 3;
+            SetStageTimer(&self->time, 0);
+            return;
+        }
+        SetStageTimer(&self->time, 0);
+        break;
+    case 8:
+        if (self->time.current < 20) break;
+        self->state = 9;
+        SetStageTimer(&self->time, 0);
+        HideMenuAnimationTree(self->root);
+        PushConfigurationSelection(&self->selection);
+        self->selection.count = 25;
+        self->selection.wrapEnabled = 1;
+        Choose(0, &self->selection);
+        for (int i = 1; i <= 25; ++i)
+        {
+            sprintf(filename, "th11_%.2d.rpy", i);
+            self->replays[i - 1] = CreateReplayPlayback(filename);
+        }
+        break;
+    case 4:
+        if (self->time.current < 12) break;
+        self->state = 0;
+        switch (self->selection.current)
+        {
+        case 0: ResumePauseMenu(self); break;
+        case 1:
+            SignalSecondaryAnimation(&self->backdrop.value);
+            SignalSecondaryAnimation(&self->root.value);
+            SetSecondaryGameplayRuntimeMode(&g_MainRuntime, 4);
+            break;
+        case 3:
+            SignalSecondaryAnimation(&self->backdrop.value);
+            SignalSecondaryAnimation(&self->root.value);
+            RuntimeMode() = 10 + (g_Game->mode != 0);
+            break;
         }
         break;
     }

@@ -963,3 +963,17 @@ of CRT localtime/time adapters at 423030/423040, 437080/437120 and
 entry addresses. All twelve contributions and twelve linked fields pass
 scoped cold replay. Their original nominal ownership remains open.
 Evidence: `.analysis/gpt-web-20261214-next13/leaves-cold.log`.
+
+## Direct callees linked (2026-12-23)
+
+The frontier linked 30 of its 39 direct callees as data anchors. Linking their
+implementations gives VC9 their real register use and aligns the call
+sequence. Three source corrections followed from the native listing:
+
+- The second mesh phase advances from itself (`phaseY - 0.0490...`), not from
+  the radius.
+- The flash sound thresholds test
+  `((flags & 1) && counter < 200) || (!(flags & 1) && counter < 900)`
+  (and 100/500 for the colour flash), not a conditional expression.
+- The animation branch is `if (!flashFrames)` with the countdown in `else`.
+
