@@ -7,6 +7,11 @@ struct AnimationIntVector
     int x, y, z;
 };
 
+struct AnimationTweenColorResult : AnimationIntVector
+{
+    AnimationTweenColorResult(AnimationIntVector value) : AnimationIntVector(value) {}
+};
+
 // Two-component value; reviewed hidden-result contract at 0x44E910/0x44DBEC.
 struct AnimationFloatPair
 {

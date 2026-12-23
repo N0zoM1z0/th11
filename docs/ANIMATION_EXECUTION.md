@@ -3811,3 +3811,22 @@ bodies, including the three path-sensitive anonymous symbols. The older
 numeric switch control also keeps all three readers. This separates an
 argument-reader codegen change from an interpreter-only layout change.
 See `resume/anm-private-callee-owner-replay.log`.
+
+## Maintained source now carries the 68-byte composition (2026-12-23)
+
+`StepStageVectorTween` and `StepAnimationIntVectorTween` return result classes
+(see [KNOWLEDGE_BASE](KNOWLEDGE_BASE.md#tween-returns-are-distinct-classes-built-from-the-arithmetic-value-2026-12-23)),
+so the earlier composed diagnostic no longer needs substitute headers. Its
+three source files are now `src/AnimationExecution*.{cpp,inc}`. The tween
+context measures 12,056/12,056 with 68 differing bytes (previously 9,912):
+
+| Area | Bytes |
+| --- | --- |
+| Ring emission, last Z add | 9 |
+| Opcodes 90/97/92/96 | 10/9/2/2 |
+| Opcode 56 register operands | 9 |
+| Opcodes 57, 78, 47 | 6 each |
+| Opcode 13 x87 operands | 5 |
+| Opcode 41 stack operands | 4 |
+
+The notes above on each of these still apply.

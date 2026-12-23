@@ -1,4 +1,10 @@
-// Instruction groups follow reviewed native entry order; fallthroughs stay atomic.
+        case -1:
+        case 1:
+            self->flags.value &= ~1u;
+        case 2:
+            self->instruction = 0;
+            g_AnimationTimeScale = savedScale;
+            return 1;
         case 4:
             SetStageTimer(&self->time, Words(instruction)[1]);
             self->instruction = reinterpret_cast<AnimationInstruction *>(self->scriptStart + Words(instruction)[0]);
@@ -15,16 +21,16 @@
             }
             break;
         }
-        case 69:
-            self->flags.value &= ~1u;
+        animation_stop_69:
+            FlagBits(self).bit00 = 0;
             // Continue through the same event/pause operation as instruction63.
         case 63:
-            if (!self->event)
+            event = self->event;
+            if (!event)
             {
                 self->flags.value |= 0x1000;
                 goto animation_pause;
             }
-            event = self->event;
 
         animation_event:
         {
@@ -45,107 +51,10 @@
             self->savedTime = self->time;
             self->savedInstruction = self->instruction;
             SetStageTimer(&self->time, label->frame);
-            AnimationInstruction *next = Next(label);
+            self->instruction = Next(label);
             self->flags.value |= 1;
-            self->instruction = next;
             continue;
         }
-        case 81:
-            self->time = self->savedTime;
-            self->instruction = self->savedInstruction;
-            continue;
-// Integer/float arguments and destinations retain their separate read order.
-        case 28:
-        {
-            int left = ReadI(self, instruction, 0);
-            int right = ReadI(self, instruction, 1);
-            if (left != right) goto animation_next;
-            goto animation_jump;
-        }
-        case 29:
-        {
-            float left = ReadF(self, instruction, 0);
-            float right = ReadF(self, instruction, 1);
-            if (!(left == right)) goto animation_next;
-            goto animation_jump;
-        }
-        case 30:
-        {
-            int left = ReadI(self, instruction, 0);
-            int right = ReadI(self, instruction, 1);
-            if (left == right) goto animation_next;
-            goto animation_jump;
-        }
-        case 31:
-        {
-            float left = ReadF(self, instruction, 0);
-            float right = ReadF(self, instruction, 1);
-            if (!(left != right)) goto animation_next;
-            goto animation_jump;
-        }
-        case 32:
-        {
-            int left = ReadI(self, instruction, 0);
-            int right = ReadI(self, instruction, 1);
-            if (left >= right) goto animation_next;
-            goto animation_jump;
-        }
-        case 33:
-        {
-            float left = ReadF(self, instruction, 0);
-            float right = ReadF(self, instruction, 1);
-            if (!(left < right)) goto animation_next;
-            goto animation_jump;
-        }
-        case 34:
-        {
-            int left = ReadI(self, instruction, 0);
-            int right = ReadI(self, instruction, 1);
-            if (left > right) goto animation_next;
-            goto animation_jump;
-        }
-        case 35:
-        {
-            float left = ReadF(self, instruction, 0);
-            float right = ReadF(self, instruction, 1);
-            if (!(left <= right)) goto animation_next;
-            goto animation_jump;
-        }
-        case 36:
-        {
-            int left = ReadI(self, instruction, 0);
-            int right = ReadI(self, instruction, 1);
-            if (left <= right) goto animation_next;
-            goto animation_jump;
-        }
-        case 37:
-        {
-            float left = ReadF(self, instruction, 0);
-            float right = ReadF(self, instruction, 1);
-            if (!(left > right)) goto animation_next;
-            goto animation_jump;
-        }
-        case 38:
-        {
-            int left = ReadI(self, instruction, 0);
-            int right = ReadI(self, instruction, 1);
-            if (left < right) goto animation_next;
-            goto animation_jump;
-        }
-        case 39:
-        {
-            float left = ReadF(self, instruction, 0);
-            float right = ReadF(self, instruction, 1);
-            if (!(left >= right)) goto animation_next;
-            goto animation_jump;
-        }
-        case -1:
-        case 1:
-            self->flags.value &= ~1u;
-        case 2:
-            self->instruction = 0;
-            g_AnimationTimeScale = savedScale;
-            return 1;
         case 86: FlagBits(self).bit29 = static_cast<unsigned int>(ReadI(self, instruction, 0)); break;
         case 88:
         {
@@ -159,7 +68,8 @@
         case 96:
         {
             int script = ReadI(self, instruction, 0);
-            AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            const int &layer = self->persistent020;
+            AnimationVmId childId = CreateAnimationVmId(self->file, script, layer);
             child = ClearMissingAnimationId(&childId.value);
             InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
             State(child)->otherPosition.x = ReadF(self, instruction, 1);
@@ -169,7 +79,8 @@
         case 97:
         {
             int script = ReadI(self, instruction, 0);
-            AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
+            const int &layer = self->persistent020;
+            AnimationVmId childId = CreateAnimationVmId(self->file, script, layer);
             child = ClearMissingAnimationId(&childId.value);
             float x = ReadF(self, instruction, 1);
             AnimationExecutionView *positionedChild = State(child);
@@ -195,10 +106,7 @@
         }
         animation_child_draw:
             InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
-            {
-                const CameraVector position = self->position;
-                child->otherPosition = position;
-            }
+            child->otherPosition = self->position;
             goto animation_child_translation;
         case 90:
         {
@@ -210,13 +118,19 @@
         case 92:
         {
             int script = ReadI(self, instruction, 0);
-            AnimationVmId childId = CreateFrontSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
+            const int &layer = self->persistent020;
+            AnimationVmId childId = CreateFrontSecondaryDrawAnimationVmId(self->file, script, layer);
             child = ClearMissingAnimationId(&childId.value);
             goto animation_child_front;
         }
         animation_child_front:
             InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
-            State(child)->otherPosition = self->position;
+            {
+                memcpy(&child->otherPosition, &self->position, sizeof(AnimationFloatPair));
+                unsigned int z;
+                memcpy(&z, &self->position.z, sizeof(z));
+                memcpy(&child->otherPosition.z, &z, sizeof(z));
+            }
         animation_child_translation:
             State(child)->translation = self->translation;
             break;
@@ -238,8 +152,9 @@
             {
                 int first = ReadI(self, instruction, 0);
                 unsigned int count = ReadI(self, instruction, 1);
-                int value = Add(static_cast<int>(RandomNext32(&g_TextRandomState) % count), first);
-                sprite = self->spriteTransform(self, value);
+                int offset = static_cast<int>(RandomNext32(&g_TextRandomState) % count);
+                offset = Add(offset, first);
+                sprite = self->spriteTransform(self, offset);
             }
             else
             {
@@ -316,18 +231,117 @@
             {
                 float z = ReadF(self, instruction, 2);
                 float y = ReadF(self, instruction, 1);
-                CameraVector value = {ReadF(self, instruction, 0), y, z};
+                float x = ReadF(self, instruction, 0);
+                CameraVector value = {x, y, z};
                 self->position = value;
             }
             else
             {
                 float z = ReadF(self, instruction, 2);
                 float y = ReadF(self, instruction, 1);
-                CameraVector value = {ReadF(self, instruction, 0), y, z};
+                float x = ReadF(self, instruction, 0);
+                CameraVector value = {x, y, z};
                 self->otherPosition = value;
             }
             break;
         case 75: RewindSecondaryTimer(&self->time, ReadI(self, instruction, 0)); break;
+        case 69: goto animation_stop_69;
+        case 81:
+        {
+            RestoreAnimationCheckpoint(self->savedTime, self->savedInstruction, self);
+            continue;
+        }
+// Integer/float arguments and destinations retain their separate read order.
+        case 28:
+        {
+            int left = ReadI(self, instruction, 0);
+            int right = ReadI(self, instruction, 1);
+            if (left != right) goto animation_next;
+            goto animation_jump;
+        }
+        case 29:
+        {
+            const float &left = ReadF(self, instruction, 0);
+            floatResult = ReadF(self, instruction, 1);
+            if (!(left == floatResult)) goto animation_next;
+            goto animation_jump;
+        }
+        case 30:
+        {
+            int left = ReadI(self, instruction, 0);
+            int right = ReadI(self, instruction, 1);
+            if (left == right) goto animation_next;
+            goto animation_jump;
+        }
+        case 31:
+        {
+            float left = ReadF(self, instruction, 0);
+            float right = ReadF(self, instruction, 1);
+            if (!(left != right)) goto animation_next;
+            goto animation_jump;
+        }
+        case 32:
+        {
+            int left = ReadI(self, instruction, 0);
+            int right = ReadI(self, instruction, 1);
+            if (left >= right) goto animation_next;
+            goto animation_jump;
+        }
+        case 33:
+        {
+            float left = ReadF(self, instruction, 0);
+            float right = ReadF(self, instruction, 1);
+            if (!(left < right)) goto animation_next;
+            goto animation_jump;
+        }
+        case 34:
+        {
+            int left = ReadI(self, instruction, 0);
+            int right = ReadI(self, instruction, 1);
+            if (left > right) goto animation_next;
+            goto animation_jump;
+        }
+        case 35:
+        {
+            float left = ReadF(self, instruction, 0);
+            float right = ReadF(self, instruction, 1);
+            if (!(left <= right)) goto animation_next;
+            goto animation_jump;
+        }
+        case 36:
+        {
+            int left = ReadI(self, instruction, 0);
+            int right = ReadI(self, instruction, 1);
+            if (left <= right) goto animation_next;
+            goto animation_jump;
+        }
+        case 37:
+        {
+            float left = ReadF(self, instruction, 0);
+            float right = ReadF(self, instruction, 1);
+            if (!(left > right)) goto animation_next;
+            goto animation_jump;
+        }
+        case 38:
+        {
+            int left = ReadI(self, instruction, 0);
+            int right = ReadI(self, instruction, 1);
+            if (left < right) goto animation_next;
+            goto animation_jump;
+        }
+        case 39:
+        {
+            float left = ReadF(self, instruction, 0);
+            float right = ReadF(self, instruction, 1);
+            if (!(left >= right)) goto animation_next;
+        }
+animation_jump:
+        // The native conditional jumps share one out-of-line timer call.
+#pragma inline_depth(0)
+        SetStageTimer(&self->time, Words(instruction)[3]);
+#pragma inline_depth(16)
+        self->instruction = reinterpret_cast<AnimationInstruction *>(self->scriptStart + Words(instruction)[2]);
+        continue;
         case 72: FlagBits(self).bit00 = Words(instruction)[0]; break;
         case 65:
         {
@@ -347,12 +361,14 @@
             self->positionTween.control1 = g_AnimationExecutionZero;
             self->positionTween.control2 = g_AnimationExecutionZero;
             self->positionTween.mode = Words(instruction)[1];
+            CameraVector &initialPosition = self->positionTween.initial;
+            const CameraVector &position = self->position;
             CameraVector initial;
             if (!(self->flags.value & 0x100))
-                initial = self->position;
+                initial = position;
             else
                 initial = self->otherPosition;
-            self->positionTween.initial = initial;
+            initialPosition = initial;
             float z = ReadF(self, instruction, 4);
             float y = ReadF(self, instruction, 3);
             float x = ReadF(self, instruction, 2);
@@ -405,12 +421,14 @@
         }
         case 57:
         {
+            AnimationColorTriple target;
             AnimationColorTriple initial = {Byte(self, 0x374), Byte(self, 0x375), Byte(self, 0x376)};
             int blue = ReadI(self, instruction, 4);
             int green = ReadI(self, instruction, 3);
             int red = ReadI(self, instruction, 2);
-            AnimationColorTriple target = {static_cast<unsigned char>(blue),
-                static_cast<unsigned char>(green), static_cast<unsigned char>(red)};
+            target.blue = static_cast<unsigned char>(blue);
+            target.green = static_cast<unsigned char>(green);
+            target.red = static_cast<unsigned char>(red);
             int duration = ReadI(self, instruction, 0);
             SetAnimationColorTween(self, &target, &initial, duration, static_cast<unsigned char>(Words(instruction)[1]));
             break;
@@ -424,12 +442,14 @@
         }
         case 78:
         {
+            AnimationColorTriple target;
             AnimationColorTriple initial = {Byte(self, 0x378), Byte(self, 0x379), Byte(self, 0x37a)};
             int blue = ReadI(self, instruction, 4);
             int green = ReadI(self, instruction, 3);
             int red = ReadI(self, instruction, 2);
-            AnimationColorTriple target = {static_cast<unsigned char>(blue),
-                static_cast<unsigned char>(green), static_cast<unsigned char>(red)};
+            target.blue = static_cast<unsigned char>(blue);
+            target.green = static_cast<unsigned char>(green);
+            target.red = static_cast<unsigned char>(red);
             int duration = ReadI(self, instruction, 0);
             SetAnimationColor2Tween(self, &target, &initial, duration, static_cast<unsigned char>(Words(instruction)[1]));
             break;
@@ -492,9 +512,9 @@
         }
         case 67:
         {
-            AnimationExecutionFlagBits &flags = FlagBits(self);
-            flags.bits22 = static_cast<unsigned int>(Words(instruction)[0]);
-            if (flags.bits22 == 10) InitializeFanAnimationVm(self);
+            AnimationVmFlags &flags = self->flags;
+            reinterpret_cast<AnimationExecutionFlagBits &>(flags).bits22 = static_cast<unsigned int>(Words(instruction)[0]);
+            if ((flags.value & 0x3c00000) == 0x2800000) InitializeFanAnimationVm(self);
             break;
         }
         case 83:
@@ -525,14 +545,17 @@
         case 99: Flag2Bits(self).bit02 = ReadI(self, instruction, 0); break;
         case 6:
         {
-            int right = ReadI(self, instruction, 1);
-            int *destination = IntegerDestination(self, instruction);
-            *destination = right;
+            integerValue = ReadI(self, instruction, 1);
+            integerOperand = Words(instruction);
+            if (!(instruction->variables & 1)) goto animation_publish_integer;
+            *AnimationIntegerDestination(self, integerOperand) = integerValue;
             break;
         }
         case 7:
+        {
             *FloatDestination(self, instruction) = ReadF(self, instruction, 1);
             break;
+        }
         case 18:
         {
             int left = ReadI(self, instruction, 1);
@@ -685,40 +708,40 @@
         }
         case 40:
         {
-            unsigned int result;
-            if (reinterpret_cast<unsigned char *>(&self->flags.value)[3] & 0x40)
+            if (self->flags.value & 0x40000000u)
             {
                 unsigned int maximum = ReadI(self, instruction, 1);
-                if (maximum) result = RandomNext32(&g_AnimationSceneRandomState) % maximum;
-                else result = 0;
+                if (maximum) integerValue = static_cast<int>(RandomNext32(&g_AnimationSceneRandomState) % maximum);
+                else integerValue = 0;
             }
             else
             {
                 unsigned int maximum = ReadI(self, instruction, 1);
-                if (maximum) result = RandomNext32(&g_TextRandomState) % maximum;
-                else result = 0;
+                if (maximum) integerValue = static_cast<int>(RandomNext32(&g_TextRandomState) % maximum);
+                else integerValue = 0;
             }
-            *IntegerDestination(self, instruction) = static_cast<int>(result);
+            integerOperand = IntegerDestination(self, instruction);
+animation_publish_integer:
+            *integerOperand = integerValue;
             break;
         }
         case 41:
         {
-            float result;
             if (self->flags.value & 0x40000000u)
             {
-                result = ReadF(self, instruction, 1);
-                const float &limit = result;
-                result = AnimationRandomRange(&g_AnimationSceneRandomState, limit);
+                floatResult = ReadF(self, instruction, 1);
+                const float &limit = floatResult;
+                floatResult = AnimationRandomRange(&g_AnimationSceneRandomState, limit);
             }
             else
             {
                 const float limit = ReadF(self, instruction, 1);
-                result = AnimationRandomRange(&g_TextRandomState, limit);
+                floatResult = AnimationRandomRange(&g_TextRandomState, limit);
             }
             float *destination = Floats(instruction);
             if (instruction->variables & 1)
                 destination = AnimationFloatDestination(self, destination);
-            *destination = result;
+            *destination = floatResult;
             goto animation_next;
         }
         case 42:

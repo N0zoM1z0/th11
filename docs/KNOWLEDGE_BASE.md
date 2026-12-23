@@ -6205,3 +6205,23 @@ for example `_instruction$ = -780`, so frame-size and stack-slot differences
 can be traced to named variables instead of being inferred from disassembly.
 Enregistered locals with no stack home do not appear. The listing shows our
 candidate only; map its offsets to the original through matched instructions.
+
+## Tween returns are distinct classes built from the arithmetic value (2026-12-23)
+
+The stage vector, stage fog and animation colour tweens each return a class
+that differs from the type the arithmetic produces:
+
+```cpp
+struct StageTweenResult : CameraVector
+{
+    StageTweenResult(CameraVector value) : CameraVector(value) {}
+};
+```
+
+The by-value base parameter matters. The callee stays exact (it computes into
+a temporary and publishes integer moves), and every caller sees a returned
+object with a constructor, which changes its copy and stack-slot decisions.
+Effects measured in callers: `ExecuteStageScript` 928 to 65 differing bytes,
+`ExecuteAnimationVm` 9,912 to 68. When a caller of an aggregate-returning
+helper has unexplained slot or scheduling differences, try this before
+changing the caller. See [STAGE_TWEEN](STAGE_TWEEN.md).

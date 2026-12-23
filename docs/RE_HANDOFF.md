@@ -65,7 +65,7 @@ Sizes are candidate/native bytes.
 | Function | State and next question |
 | --- | --- |
 | `ExecuteSecondaryActorInstruction` `0x412E30` | 16,556, **13** differ: register order in opcode `0x114` and seven operand bytes in `156`. [Notes](SECONDARY_HOST_DISPATCH.md). |
-| `ExecuteAnimationVm` `0x44B4B0` | Tween context 12,056/12,056, about 9,900 differ; selector positions are not native. A diagnostic reached 68 differences with constructed tween return types that are not the maintained ABI (`.analysis/anm-resume/CONTINUE.md`). [Notes](ANIMATION_EXECUTION.md). |
+| `ExecuteAnimationVm` `0x44B4B0` | 12,056/12,056, 68 differ (tween context): the ring's last Z add, opcodes 13/41/47/56/57/78/90/92/96/97. [Notes](ANIMATION_EXECUTION.md). |
 | `RunSecondaryScript` `0x45B860` | 7,069/7,093, native block order; popped-integer register and VM in ESI instead of EDI. [Notes](SECONDARY_INTERPRETER_CODEGEN.md). |
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980, call sequence aligned (252 calls); block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
 | `UpdateSecondaryHud` `0x41B380` | 4,716/4,716; register and stack-slot assignment. [Notes](SECONDARY_HUD.md). |

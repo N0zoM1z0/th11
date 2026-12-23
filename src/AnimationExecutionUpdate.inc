@@ -15,8 +15,8 @@
     }
     if (self->scaleVelocity.y != 0.0f)
     {
+        self->scale.y += self->scaleVelocity.y * g_AnimationTimeScale;
         self->flags.value |= 8;
-        self->scale.y = g_AnimationTimeScale * self->scaleVelocity.y + self->scale.y;
     }
     if (self->scaleVelocity.x != 0.0f)
     {
@@ -33,7 +33,7 @@
     {
         const CameraVector *delta = reinterpret_cast<CameraVector *>(
             reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x524);
-        self->translation.x += delta->x;
+        vm->translation.x += delta->x;
         self->translation.y = delta->y + self->translation.y;
         self->translation.z += delta->z;
     }
@@ -48,12 +48,12 @@
     }
     if (self->positionTween.duration)
     {
-        if ((reinterpret_cast<unsigned char *>(&self->flags.value)[1] % 2u)) self->otherPosition = StepStageVectorTween(&self->positionTween);
-        else self->position = StepStageVectorTween(&self->positionTween);
+        if (!(self->flags.value & 0x100u)) self->position = StepStageVectorTween(&self->positionTween);
+        else self->otherPosition = StepStageVectorTween(&self->positionTween);
     }
     if (self->colorTween.duration)
     {
-        AnimationIntVector color = StepAnimationIntVectorTween(&self->colorTween);
+        AnimationTweenColorResult color = StepAnimationIntVectorTween(&self->colorTween);
         Byte(self, 0x376) = static_cast<unsigned char>(color.z);
         Byte(self, 0x375) = static_cast<unsigned char>(color.y);
         Byte(self, 0x374) = static_cast<unsigned char>(color.x);
@@ -71,7 +71,7 @@
     }
     if (self->color2Tween.duration)
     {
-        AnimationIntVector color = StepAnimationIntVectorTween(&self->color2Tween);
+        AnimationTweenColorResult color = StepAnimationIntVectorTween(&self->color2Tween);
         Byte(self, 0x37a) = static_cast<unsigned char>(color.z);
         Byte(self, 0x379) = static_cast<unsigned char>(color.y);
         Byte(self, 0x378) = static_cast<unsigned char>(color.x);
@@ -79,23 +79,59 @@
     if (self->alpha2Tween.duration) Byte(self, 0x37b) = static_cast<unsigned char>(StepAnimationIntScalarTween(&self->alpha2Tween));
     if (self->uVelocityTween.duration) self->uVelocity = StepAnimationFloatScalarTween(&self->uVelocityTween);
     if (self->vVelocityTween.duration) self->vVelocity = StepAnimationFloatScalarTween(&self->vVelocityTween);
-    unsigned int mode = (self->flags.value >> 22) & 15;
+    unsigned int stripWord = self->flags.value;
+    const AnimationFloatPair *stripUv = self->uv;
+    unsigned int mode = (stripWord >> 22) & 15;
     if (mode == 9)
     {
-        float angle = self->rotation.z;
+        angle = self->rotation.z;
         int count = Subtract(self->integerVariables[0], 1);
         float denominator = static_cast<float>(count);
-        float angleStep = static_cast<float>(6.2831854820251465 / denominator);
-        float v = 0.0f;
-        float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
-        unsigned int color = (self->flags.value & 0x8000) ? self->color2 : self->color;
         RenderVertex *vertex = self->vertices;
+        float angleStep = static_cast<float>(6.2831854820251465 / denominator);
+        v = 0.0f;
+        float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
+        stripWord = (stripWord & 0x8000) ? self->color2 : self->color;
         if (count > 0)
         {
             int left = count;
             do
             {
-                EmitStripPair(self, vertex, color, angle, v);
+                const CameraVector &position = self->position;
+                const CameraVector &otherPosition = self->otherPosition;
+                const CameraVector &translation = self->translation;
+                vertex[0].color = stripWord;
+                vertex[0].rhw = 1.0f;
+                const float &spriteU = stripUv[0].x;
+                vertex[0].u = self->uOffset + spriteU;
+                vertex[0].v = v + self->vOffset;
+                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
+                    static_cast<float>(self->scale.x * 0.5 + self->scale.y));
+                vertex[0].z = 0.0f;
+                const CameraVector base = {position.x + self->otherPosition.x,
+                    position.y + otherPosition.y, position.z + otherPosition.z};
+                const float & component = translation.y;
+                const CameraVector world = {base.x + self->translation.x,
+                    component + base.y, base.z + translation.z};
+                vertex[0].x = vertex[0].x + world.x;
+                vertex[0].y = world.y + vertex[0].y;
+                vertex[0].z = static_cast<float>(world.z + 0.0);
+                ++vertex;
+                vertex[0].color = stripWord;
+                vertex[0].rhw = 1.0f;
+                vertex[0].u = self->uOffset + stripUv[1].x;
+                vertex[0].v = v + self->vOffset;
+                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
+                    static_cast<float>(self->scale.y - self->scale.x * 0.5));
+                vertex[0].z = 0.0f;
+                const CameraVector secondBase = {otherPosition.x + position.x,
+                    otherPosition.y + position.y, otherPosition.z + position.z};
+                const CameraVector secondWorld = {secondBase.x + self->translation.x,
+                    secondBase.y + self->translation.y, secondBase.z + self->translation.z};
+                vertex[0].x = vertex[0].x + secondWorld.x;
+                vertex[0].y = secondWorld.y + vertex[0].y;
+                vertex[0].z = static_cast<float>(secondWorld.z + 0.0);
+                ++vertex;
                 v = vStep + v;
                 angle = AddAngles(angle, angleStep);
             } while (--left);
@@ -108,19 +144,20 @@
     else if (mode == 13)
     {
         int count = self->integerVariables[0];
-        float angle = NormalizeAngle(static_cast<float>(self->rotation.z - self->rotation.x * 0.5));
+        angle = NormalizeAngle(static_cast<float>(self->rotation.z - self->rotation.x * 0.5));
         float denominator = static_cast<float>(Subtract(count, 1));
-        float angleStep = self->rotation.x / denominator;
-        float v = 0.0f;
-        float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
-        unsigned int color = (self->flags.value & 0x8000) ? self->color2 : self->color;
         RenderVertex *vertex = self->vertices;
-        int left = self->integerVariables[0];
-        if (left > 0)
+        float angleStep = self->rotation.x / denominator;
+        v = 0.0f;
+        float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
+        stripWord = (stripWord & 0x8000) ? self->color2 : self->color;
+        int remaining = self->integerVariables[0];
+        if (remaining > 0)
         {
+            int left = remaining;
             do
             {
-                EmitStripPair(self, vertex, color, angle, v);
+                vertex = EmitStripPair(self, vertex, stripWord, angle, v, stripUv);
                 v = vStep + v;
                 angle = AddAngles(angle, angleStep);
             } while (--left);

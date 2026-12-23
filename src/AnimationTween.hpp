@@ -4,7 +4,7 @@
 
 #include "AnimationTweenTypes.hpp"
 
-AnimationIntVector __stdcall StepAnimationIntVectorTween(AnimationIntVectorTween *self);
+AnimationTweenColorResult __stdcall StepAnimationIntVectorTween(AnimationIntVectorTween *self);
 int __stdcall StepAnimationIntScalarTween(AnimationIntScalarTween *self);
 AnimationFloatPair __stdcall StepAnimationFloatPairTween(AnimationFloatPairTween *self);
 float __stdcall StepAnimationFloatScalarTween(AnimationFloatScalarTween *self);

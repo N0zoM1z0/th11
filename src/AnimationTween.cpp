@@ -70,7 +70,7 @@ __forceinline AnimationFloatPair operator*(float scale, const AnimationFloatPair
 }
 }
 
-AnimationIntVector __stdcall StepAnimationIntVectorTween(AnimationIntVectorTween *self)
+AnimationTweenColorResult __stdcall StepAnimationIntVectorTween(AnimationIntVectorTween *self)
 {
     if (self->duration > 0)
     {

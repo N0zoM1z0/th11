@@ -218,34 +218,51 @@ __forceinline void InlineUv(AnimationFloatPair *output, const CameraVector *poin
     if (output->x < 0.0f) output->x = 0.0f;
     if (output->y < 0.0f) output->y = 0.0f;
 }
-__forceinline void EmitStripPair(AnimationExecutionView *self, RenderVertex *&vertex,
-    unsigned int color, float angle, float v)
+__forceinline void RestoreAnimationCheckpoint(StageTimerView saved, AnimationInstruction *resume, AnimationExecutionView *self)
 {
+    self->time = saved;
+    self->instruction = resume;
+}
+
+__forceinline RenderVertex *EmitStripPair(AnimationExecutionView *self, RenderVertex *vertex,
+    unsigned int color, float angle, float v, const AnimationFloatPair *uv)
+{
+    const CameraVector &position = self->position;
+    const CameraVector &otherPosition = self->otherPosition;
+    const CameraVector &translation = self->translation;
     vertex[0].color = color;
     vertex[0].rhw = 1.0f;
-    vertex[0].u = self->uOffset + self->uv[0].x;
+    const float spriteU = uv[0].x;
+    vertex[0].u = self->uOffset + spriteU;
     vertex[0].v = v + self->vOffset;
     reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
         static_cast<float>(self->scale.x * 0.5 + self->scale.y));
     vertex[0].z = 0.0f;
-    CameraVector base = Sum(self->position, self->otherPosition);
-    CameraVector world = Sum(base, self->translation);
+    const CameraVector base = {position.x + otherPosition.x,
+        position.y + otherPosition.y, position.z + otherPosition.z};
+    const float & component = translation.y;
+    const CameraVector world = {base.x + translation.x,
+        component + base.y, base.z + translation.z};
     vertex[0].x = vertex[0].x + world.x;
     vertex[0].y = world.y + vertex[0].y;
     vertex[0].z = static_cast<float>(world.z + 0.0);
     ++vertex;
     vertex[0].color = color;
     vertex[0].rhw = 1.0f;
-    vertex[0].u = self->uOffset + self->uv[1].x;
+    vertex[0].u = self->uOffset + uv[1].x;
     vertex[0].v = v + self->vOffset;
     reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
         static_cast<float>(self->scale.y - self->scale.x * 0.5));
     vertex[0].z = 0.0f;
-    CameraVector secondWorld = Sum(Sum(self->otherPosition, self->position), self->translation);
+    const CameraVector secondBase = {otherPosition.x + position.x,
+        otherPosition.y + position.y, otherPosition.z + position.z};
+    const CameraVector secondWorld = {secondBase.x + self->translation.x,
+        secondBase.y + self->translation.y, secondBase.z + self->translation.z};
     vertex[0].x = vertex[0].x + secondWorld.x;
     vertex[0].y = secondWorld.y + vertex[0].y;
     vertex[0].z = static_cast<float>(secondWorld.z + 0.0);
     ++vertex;
+    return vertex;
 }
 }
 
@@ -253,17 +270,17 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
 {
     register AnimationInstruction *instruction = State(vm)->instruction;
     register AnimationExecutionView *self = State(vm);
+    float v, angle;
+    int integerValue;
+    int *integerOperand;
+    float floatResult;
     AnimationVmView *child;
     if (!instruction) return 1;
     if (self->flags.value & 0x20000) return 0;
     float savedScale = g_AnimationTimeScale;
     if (self->flags.value & 0x20000000) g_AnimationTimeScale = 1.0f;
-    short event;
-    if (self->event)
-    {
-        event = self->event;
-        goto animation_event;
-    }
+    short event = self->event;
+    if (event) goto animation_event;
     while ((instruction = self->instruction),
            instruction->frame <= self->time.current)
     {
@@ -276,13 +293,7 @@ int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
 animation_next:
         self->instruction = Next(instruction);
         continue;
-animation_jump:
-        // The native conditional jumps share one out-of-line timer call.
-#pragma inline_depth(0)
-        SetStageTimer(&self->time, Words(instruction)[3]);
-#pragma inline_depth(16)
-        self->instruction = reinterpret_cast<AnimationInstruction *>(self->scriptStart + Words(instruction)[2]);
-        continue;
+
     }
     goto animation_update;
 animation_pause:
@@ -290,7 +301,18 @@ animation_pause:
 animation_update:
 #include "AnimationExecutionUpdate.inc"
     if (self->update && self->update(vm)) return 1;
-    Tick(&self->time);
+    int previous = self->time.current;
+    self->time.previous = previous;
+    if (*self->time.scale > static_cast<double>(0.99f) && *self->time.scale < 1.01f)
+    {
+        self->time.current = Add(previous, 1);
+        self->time.fraction = static_cast<float>(self->time.fraction + 1.0);
+    }
+    else
+    {
+        self->time.fraction = *self->time.scale + self->time.fraction;
+        self->time.current = static_cast<int>(self->time.fraction);
+    }
     g_AnimationTimeScale = savedScale;
     return 0;
 }
