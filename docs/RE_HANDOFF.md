@@ -65,7 +65,7 @@ Sizes are candidate/native bytes.
 | Function | State and next question |
 | --- | --- |
 | `ExecuteSecondaryActorInstruction` `0x412E30` | 16,556, **13** differ: register order in opcode `0x114` and seven operand bytes in `156`. [Notes](SECONDARY_HOST_DISPATCH.md). |
-| `ExecuteAnimationVm` `0x44B4B0` | 11,984/12,056, about 9,800 differ; selector positions are not native. A diagnostic reached 68 differences with constructed tween return types that are not the maintained ABI (`.analysis/anm-resume/CONTINUE.md`). [Notes](ANIMATION_EXECUTION.md). |
+| `ExecuteAnimationVm` `0x44B4B0` | Tween context 12,056/12,056, about 9,900 differ; selector positions are not native. A diagnostic reached 68 differences with constructed tween return types that are not the maintained ABI (`.analysis/anm-resume/CONTINUE.md`). [Notes](ANIMATION_EXECUTION.md). |
 | `RunSecondaryScript` `0x45B860` | 7,069/7,093, native block order; popped-integer register and VM in ESI instead of EDI. [Notes](SECONDARY_INTERPRETER_CODEGEN.md). |
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980, call sequence aligned (252 calls); block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
 | `UpdateSecondaryHud` `0x41B380` | 4,716/4,716; register and stack-slot assignment. [Notes](SECONDARY_HUD.md). |
@@ -73,7 +73,7 @@ Sizes are candidate/native bytes.
 | `UpdatePauseMenu` `0x42C8D0` | 3,200/3,212, **775** differ after the alignment fix. Not re-profiled since; start here. [Notes](PAUSE_MENU.md). |
 | `UpdatePauseContinueMenu` `0x42D9D0` / `GameOver` `0x42E6B0` | 3,188/3,192 and 3,184/3,208; call sequences aligned. |
 | `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
-| `ExecuteStageScript` `0x404470` | 2,736/2,736, 928 differ, all following one fog colour byte preload in case 9. [Notes](STAGE_SCRIPT.md). |
+| `ExecuteStageScript` `0x404470` | 2,736/2,736, 131 differ, all in case 9's fog colour conversion. Next: the fog tween result class. [Notes](STAGE_SCRIPT.md). |
 | `UpdateMenuPage0A` `0x43E790` | 2,448/2,448, 1,016 differ; promising after the alignment fix. |
 | `SpawnBulletFromRecord` `0x408F20` | 2,004/2,004, 928 differ: prologue ESI push against shrink-wrapping, manager load order. [Notes](BULLET.md). |
 | `InitializeSecondarySpellStage` `0x40C650` | 1,808/1,808, 164 differ: first follower publication and position routing. [Notes](SECONDARY_SPELL_STAGE.md). |

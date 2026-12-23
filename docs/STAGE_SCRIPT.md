@@ -92,13 +92,12 @@ sine values recover the oscillator scratch slots, leaving 39 byte differences
 with all 78 fields replayed. The remaining changes are the opcode 17 cursor
 reload and the order of the fog call's `push` and receiver adjustment.
 
-Do not adopt the return types yet. An aggregate base-copy constructor restores
-the 883-byte vector callee, but its best mode-17 source still reverses two
-operand bytes. The constructed fog callee also grows in its existing exact
-context (best control 763 versus 737 bytes). The canonical callee proofs
-remain unchanged. See `.analysis/stage-script-last-shapes-20261205.log`,
-`.analysis/stage-script-constructed-copy-parents-20261205.log` and
-`.analysis/stage-script-constructed-callee-shapes-20261205.log`.
+The vector return types are now maintained: `StepStageVectorTween` is exact
+with the classes described in [STAGE_TWEEN](STAGE_TWEEN.md), and with one
+endpoint local per Bezier opcode the interpreter is 2,736/2,736 with 131
+differing bytes, all in case 9's fog colour conversion. The fog tween still
+returns a POD-like `StageFogView` through a wrapper; its result class is the
+next thing to settle.
 
 ## Adjacent exact marker-seek helper
 
