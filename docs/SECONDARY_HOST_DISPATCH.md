@@ -75,6 +75,35 @@ debugger relinks reproduce both complete 16,556-byte bodies. Reordering
 operands in C++ did not fix the base-symbol allocation; see
 `native-133-motion-factor-trace.log` and `native-133-motion-base-symbols.log`.
 
+## Both open arms have a matching source form (2026-12-23)
+
+The two residual arms each have a natural form that emits the native
+instructions. Neither is applied, because each changes global allocation
+elsewhere in the owner.
+
+- `114`: store the factory result straight into the actor,
+  `self->animationIds[0] = CreateSecondaryEmitterAnimationVmId(...).value;`,
+  then `self->flags &= ~0x10000u;`, `self->direction = 0;` and the two
+  `Selection(self)` saves. Dropping the `id`, `flags`, `script` and `file`
+  locals gives the native EDX, EAX, ECX assignment. It renumbers later
+  symbols, which swaps the operand order of a few commutative `fadd` pairs.
+- `156`: compute `encoded` before the loop counter is initialized
+  (`encoded = ...; i = 0; length = ...;`). The pointer is then formed from
+  EDI and the length is reloaded from the stack, as in native. The extra
+  register use raises the priority of `instruction`, which takes EDI from
+  `words` in the `100/109` spawn arm. Two instruction reloads disappear, the
+  `instruction` stack color drops behind the 8-aligned vector color and the
+  frame shrinks from `0x310` to `0x308`.
+
+Making the final `switch` in `156` read `opcode.selector` removes one use of
+`instruction`, restores the spawn arm and the `0x310` frame, and leaves only
+that switch and the operand-order pairs wrong. So the decisive margin is one
+reference. Declaration order, a function-level loop counter, payload locals
+and spellings of the spawn payload index do not move it. A candidate source
+form must either add a `words` reference or remove an `instruction` reference
+without changing other code. `probe-variant.py --listing` shows the stack
+colors by local name.
+
 ## Read the saved script before the file in `114`
 
 Snapshot the saved script before the file index after the factory returns.
