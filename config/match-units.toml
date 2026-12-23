@@ -11390,7 +11390,7 @@ output_dir = "build/match-linked/StageTween"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "StageTweenProbe@24"
 functions = ["StepStageVectorTween"]
-symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z"
+symbol = "?StepStageVectorTween@@YG?AUStageTweenResult@@PAUStageVectorTween@@@Z"
 target_address = 0x405240
 size = 883
 linkages = [
@@ -11879,8 +11879,8 @@ linkages = [
   { offset = 0x77c, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045fce4 },
   { offset = 0x7a1, type = "REL32", symbol = "??0StageScriptMesh@@QAE@HHH@Z", target = 0x0040e530 },
   { offset = 0x7dc, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
-  { offset = 0x7f5, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", target = 0x00405240 },
-  { offset = 0x82c, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUCameraVector@@PAUStageVectorTween@@@Z", target = 0x00405240 },
+  { offset = 0x7f5, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUStageTweenResult@@PAUStageVectorTween@@@Z", target = 0x00405240 },
+  { offset = 0x82c, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUStageTweenResult@@PAUStageVectorTween@@@Z", target = 0x00405240 },
   { offset = 0x867, type = "REL32", symbol = "?StepStageFogTween@@YG?AUStageFogView@@PAUStageFogTween@@@Z", target = 0x004055d0 },
   { offset = 0x89b, type = "DIR32", local = true, target = 0x00404f04 },
   { offset = 0x8a4, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x00497e80 },

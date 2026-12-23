@@ -246,6 +246,31 @@ scripts/repo-python scripts/replay-exact-units.py \
 
 ## Code generation and exact proof
 
+### The vector tween uses real value classes (2026-12-23)
+
+`StepStageVectorTween` is exact (883/883, four fields) with D3DXVECTOR3-style
+classes in `src/StageTweenTypes.hpp`, replacing the free POD helpers and the
+two `const volatile` reads they needed in mode 17:
+
+- `TweenVector : CameraVector` is the arithmetic value. A constructor-form
+  `operator-` and `operator*` work, but `operator+` must assign the three
+  components to a default-constructed local; the constructor form misses the
+  Hermite branch by 39 bytes.
+- The function returns a different class, `StageTweenResult`, whose converting
+  constructor takes the base `CameraVector` **by value**. The callee then
+  publishes its result with three integer moves. A `const CameraVector &`
+  parameter gives 887 bytes, and returning `TweenVector` itself constructs
+  into the return slot (835 bytes).
+- Mode 7 is `return initial = previous + target;`. Mode 17 is
+  `initial = previous + control2; control2 = control2 + target;`.
+- The ordinary branch is `(target - initial) * factor + initial`, adding the
+  stored `CameraVector` through its own overload. That overload keeps one
+  `const volatile` read for the z component: every volatile-free spelling
+  tried leaves the last `fld`/`fadd` pair commuted (nine bytes).
+
+The return class also matters to callers. `ExecuteStageScript` drops from 928
+to 131 differing bytes with it and with one Bezier endpoint local per opcode.
+
 ### Inline definitions in the tween TU (2026-11-14)
 
 The native layout and call graph fit one model: `SetStageTimer`, the fog

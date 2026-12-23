@@ -33,7 +33,7 @@ typedef char StageScriptFogOffset[(offsetof(StageScriptStateView, fogTween) == 0
 typedef char StageScriptFogTimerOffset[(offsetof(StageFogTween, time) == 0x70) ? 1 : -1];
 typedef char StageScriptMeshSize[(sizeof(StageScriptMesh) == 0x18) ? 1 : -1];
 
-CameraVector __stdcall StepStageVectorTween(StageVectorTween *self);
+StageTweenResult __stdcall StepStageVectorTween(StageVectorTween *self);
 StageFogView __stdcall StepStageFogTween(StageFogTween *self);
 StageFogView *__stdcall StepStageFogTweenInto(StageFogTween *self, StageFogView *output);
 void __fastcall SeekStageScriptMarker(void *unused, int marker);

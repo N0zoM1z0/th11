@@ -3,6 +3,45 @@
 #include "Camera.hpp"
 #include "StageResource.hpp"
 
+// The tween's arithmetic value. Its user-provided constructor and per-member
+// sum are what shape the four interpolation modes.
+struct TweenVector : CameraVector
+{
+    TweenVector() {}
+    TweenVector(float nx, float ny, float nz) { x = nx; y = ny; z = nz; }
+    TweenVector operator+(const TweenVector &other) const
+    {
+        TweenVector result;
+        result.x = x + other.x;
+        result.y = y + other.y;
+        result.z = z + other.z;
+        return result;
+    }
+    // Sum with a stored vector. VC9 otherwise commutes the native z addition,
+    // and no volatile-free spelling found so far keeps its order.
+    TweenVector operator+(const CameraVector &other) const
+    {
+        TweenVector result;
+        result.x = x + other.x;
+        result.y = y + other.y;
+        const volatile float &otherZ = other.z;
+        result.z = otherZ + z;
+        return result;
+    }
+    TweenVector operator-(const TweenVector &other) const
+    { return TweenVector(x - other.x, y - other.y, z - other.z); }
+    TweenVector operator*(float scale) const
+    { return TweenVector(x * scale, y * scale, z * scale); }
+};
+
+// The vector tween returns a distinct class, built from a by-value base copy:
+// the callee publishes its arithmetic result with three integer moves and
+// callers keep a returned-object temporary.
+struct StageTweenResult : CameraVector
+{
+    StageTweenResult(CameraVector value) : CameraVector(value) {}
+};
+
 struct StageVectorTween
 {
     CameraVector initial, target, control1, control2;

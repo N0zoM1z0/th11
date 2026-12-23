@@ -95,30 +95,6 @@ float __stdcall StageFogTweenFactor(StageFogTween *self)
     return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
 }
 
-static __forceinline CameraVector ScaleTweenVector(const CameraVector &value, float scale)
-{
-    CameraVector result = {value.x * scale, value.y * scale, value.z * scale};
-    return result;
-}
-
-static __forceinline CameraVector ScaleTweenVectorScalarFirst(float scale, const CameraVector &value)
-{
-    CameraVector result = {scale * value.x, scale * value.y, scale * value.z};
-    return result;
-}
-
-static __forceinline CameraVector AddTweenVector(const CameraVector &left, const CameraVector &right)
-{
-    CameraVector result = {left.x + right.x, left.y + right.y, left.z + right.z};
-    return result;
-}
-
-static __forceinline CameraVector SubtractTweenVector(const CameraVector &left, const CameraVector &right)
-{
-    CameraVector result = {left.x - right.x, left.y - right.y, left.z - right.z};
-    return result;
-}
-
 static __forceinline void HermiteCoefficients(float progress, float &a, float &b, float &c, float &d)
 {
     a = static_cast<float>((2.0 * progress + 1.0) * ((progress - 1.0) * (progress - 1.0)));
@@ -127,7 +103,12 @@ static __forceinline void HermiteCoefficients(float progress, float &a, float &b
     d = static_cast<float>((progress - 1.0) * progress * progress);
 }
 
-CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
+static __forceinline TweenVector &TweenValue(CameraVector &value)
+{
+    return static_cast<TweenVector &>(value);
+}
+
+StageTweenResult __stdcall StepStageVectorTween(StageVectorTween *self)
 {
     if (self->duration > 0)
     {
@@ -137,27 +118,21 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
             SetStageTimer(&self->time, self->duration);
             self->duration = 0;
             if (self->mode != 7)
-                return self->target;
-            return self->initial;
+                return TweenValue(self->target);
+            return TweenValue(self->initial);
         }
     }
     if (self->mode == 7)
     {
-        CameraVector previous = self->initial;
-        CameraVector result = AddTweenVector(self->target, previous);
-        self->initial = result;
-        return result;
+        const TweenVector previous = TweenValue(self->initial);
+        return TweenValue(self->initial) = previous + TweenValue(self->target);
     }
     if (self->mode == 17)
     {
-        CameraVector previous = self->initial;
-        const volatile CameraVector &control = self->control2;
-        const volatile float &previousY = previous.y;
-        CameraVector result = {control.x + previous.x,
-            previousY + control.y, control.z + previous.z};
-        self->initial = result;
-        self->control2 = AddTweenVector(self->control2, self->target);
-        return result;
+        const TweenVector previous = TweenValue(self->initial);
+        TweenValue(self->initial) = previous + TweenValue(self->control2);
+        TweenValue(self->control2) = TweenValue(self->control2) + TweenValue(self->target);
+        return TweenValue(self->initial);
     }
     if (self->mode == 8)
     {
@@ -166,22 +141,11 @@ CameraVector __stdcall StepStageVectorTween(StageVectorTween *self)
         float b = static_cast<float>((3.0 - 2.0 * progress) * (progress * progress));
         float c = static_cast<float>((1.0 - progress) * (1.0 - progress) * progress);
         float d = static_cast<float>((progress - 1.0) * progress * progress);
-        return AddTweenVector(AddTweenVector(AddTweenVector(
-            ScaleTweenVector(self->initial, a), ScaleTweenVectorScalarFirst(b, self->target)),
-            ScaleTweenVectorScalarFirst(c, self->control1)), ScaleTweenVectorScalarFirst(d, self->control2));
+        return TweenValue(self->initial) * a + TweenValue(self->target) * b +
+            TweenValue(self->control1) * c + TweenValue(self->control2) * d;
     }
     float factor = StageVectorTweenFactor(self);
-    CameraVector difference = SubtractTweenVector(self->target, self->initial);
-    CameraVector scaled = ScaleTweenVector(difference, factor);
-    CameraVector result;
-    result.x = scaled.x;
-    result.x += self->initial.x;
-    result.y = scaled.y;
-    result.y += self->initial.y;
-    // Preserve the native x87 operand order; VC9 otherwise commutes this add.
-    const volatile float &initialZ = self->initial.z;
-    result.z = initialZ + scaled.z;
-    return result;
+    return (TweenValue(self->target) - TweenValue(self->initial)) * factor + self->initial;
 }
 
 // Expose the large aggregate result through caller-owned storage. The wrapper

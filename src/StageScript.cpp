@@ -80,7 +80,6 @@ static __forceinline float OscillatorSine(float time, double inversePeriod)
 int __stdcall ExecuteStageScript(StageResourceView *self)
 {
     StageScriptStateView &state = ScriptState(self);
-    CameraVector bezierB;
     StageFogView fog;
     for (;;)
     {
@@ -172,12 +171,13 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
         case 10:
         {
             const CameraVector control1 = ReadScriptVector(values + 2);
-            ScriptVector(bezierB, values + 5);
+            CameraVector endpoint;
+            ScriptVector(endpoint, values + 5);
             CameraVector control2 = { values[8], values[9], values[10] };
             state.positionTween.duration = words[0];
             state.positionTween.initial = self->camera.view.position;
             state.positionTween.control1 = control1;
-            state.positionTween.target = bezierB;
+            state.positionTween.target = endpoint;
             state.positionTween.mode = 8;
             state.positionTween.control2 = control2;
             ScriptTweenFrame(state.positionTween.time, -1);
@@ -186,12 +186,13 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
         case 11:
         {
             const CameraVector control1 = { values[2], values[3], values[4] };
-            ScriptVector(bezierB, values + 5);
+            CameraVector endpoint;
+            ScriptVector(endpoint, values + 5);
             CameraVector control2 = { values[8], values[9], values[10] };
             state.targetTween.duration = words[0];
             state.targetTween.initial = self->camera.view.targetOffset;
             state.targetTween.control1 = control1;
-            state.targetTween.target = bezierB;
+            state.targetTween.target = endpoint;
             state.targetTween.mode = 8;
             state.targetTween.control2 = control2;
             ScriptTweenFrame(state.targetTween.time, -1);
