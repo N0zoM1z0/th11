@@ -6175,3 +6175,22 @@ Before rewriting expressions in a large frontier, check that its unit links
 the real callees. Unexplained stack arguments, missing global reloads and a
 missing `and esp, -8` are the usual signs.
 
+
+## A forced 8-byte local in a leaf changes LTCG conventions up the call graph (2026-12-23)
+
+`PollJoystickButtons` carried `__declspec(align(8))` on its 0x110-byte state
+struct. The leaf is byte exact without it, and the native prologue still
+realigns. With the attribute, every linked graph that reached this function
+gave the menu page functions stack parameters; native passes them in
+registers. Removing it moved the recorded residuals without any other edit:
+`UpdatePauseMenu` 2,097 to 775, `UpdateMenuPage0A` 1,702 to 1,016,
+character selection 545 to 181, difficulty selection 742 to 386.
+
+When callers disagree with native about register parameters or saved
+registers and the callee source looks right, remove support TUs one group at a
+time (conventions are visible in each function's first instructions) and check
+forced alignments in the leaves that flip it. Other `__declspec(align(...))`
+uses remain in `JoystickInput.cpp` (no effect on
+`MergeJoystickInput` itself), `SecondarySpellStageState.cpp`,
+`SecondaryMotionQuantize.cpp` and several x87 leaf files. Their effect on
+larger graphs has not been measured.

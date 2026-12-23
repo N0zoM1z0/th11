@@ -5,7 +5,7 @@
 
 namespace
 {
-struct __declspec(align(8)) JoystickButtonStateView
+struct JoystickButtonStateView
 {
     DWORD unknown00[12];
     BYTE buttons[128];
