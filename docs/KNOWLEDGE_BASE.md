@@ -6225,3 +6225,11 @@ Effects measured in callers: `ExecuteStageScript` 928 to 65 differing bytes,
 `ExecuteAnimationVm` 9,912 to 68. When a caller of an aggregate-returning
 helper has unexplained slot or scheduling differences, try this before
 changing the caller. See [STAGE_TWEEN](STAGE_TWEEN.md).
+
+## Aligned leaf helpers must stay outside `/GL` in frontier links (2026-12-23)
+
+Linking a helper with a `__declspec(align(64))` local (the motion quantizer) or
+inline x87 assembly as `/GL` support spreads its frame requirements to callers:
+`ComposeSecondaryMotion` and the pair tween switched to stack arguments and the
+caller frontier went from 125 to 185 differing hunks. Listing the file in
+`normal_support_sources` keeps the native register conventions.

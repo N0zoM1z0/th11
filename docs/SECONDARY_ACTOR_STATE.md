@@ -977,3 +977,36 @@ sequence. Three source corrections followed from the native listing:
   (and 100/500 for the colour flash), not a conditional expression.
 - The animation branch is `if (!flashFrames)` with the countdown in `else`.
 
+
+## Source forms that align the frontier (2026-12-23)
+
+The frontier measures 4,184/4,230 bytes with 2,559 differing bytes and 52
+aligned instruction hunks (previously 3,309 and 125).
+
+Linking: `SecondaryMotionMath.cpp` and `SecondaryCounter.cpp` are `/GL`
+support; `SecondaryMotionQuantize.cpp` and `SecondaryMotionPolar.cpp` must be
+normal COFF. As `/GL` input, the quantizer's `align(64)` local moves
+`ComposeSecondaryMotion` and the pair tween to stack arguments.
+
+Source forms confirmed by the native listing:
+
+- `motion.velocity = StepStageVectorTween(&tween) - motion.position;` with a
+  free `operator-` on `CameraVector`. A named result adds three copies.
+- The scene displacement is added through `CameraVector &position`.
+- The script swap is two conditions that each read the enemy flag:
+  `active && !(flags & 0x2000000)`, else
+  `!active && (flags & 0x2000000)`.
+- The direction script selection is a `switch`.
+- The finish test is `(counter.value <= 0) & !(flags & 0x80)`, which yields
+  the native `setle`/`not`/`and`.
+- The time scale is copied to a local before each `UpdateSecondaryScripts`.
+- The animation slots are passed by value as existing `AnimationVmId` objects.
+- The two mesh phases are copied as one two-component vector (integer moves),
+  declared after the point cursor; vertex color channels are accessed through
+  `vertex->color` each time (no cached byte pointer); the squared radius is
+  computed inside the column loop, where VC9 hoists it.
+
+Open: the native code re-reads the spell and enemy globals for the second
+spell test; the pair and tween result slots sit 8 and 4 bytes higher; the
+selected script stays in EDI; `CreatePositionedVmId` and
+`FindAnimationVmById` take different registers.

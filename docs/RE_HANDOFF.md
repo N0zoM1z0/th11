@@ -69,7 +69,7 @@ Sizes are candidate/native bytes.
 | `RunSecondaryScript` `0x45B860` | 7,069/7,093, native block order; popped-integer register and VM in ESI instead of EDI. [Notes](SECONDARY_INTERPRETER_CODEGEN.md). |
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980, call sequence aligned (252 calls); block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
 | `UpdateSecondaryHud` `0x41B380` | 4,716/4,716; register and stack-slot assignment. [Notes](SECONDARY_HUD.md). |
-| `UpdateSecondaryActorState` `0x411750` | 4,260/4,230; tween result copied before the velocity subtraction, frame `0x6c` against `0x5c`. [Notes](SECONDARY_ACTOR_STATE.md). |
+| `UpdateSecondaryActorState` `0x411750` | 4,184/4,230, 2,559 differ; second spell test reload, stack slots, script register and two callee conventions. [Notes](SECONDARY_ACTOR_STATE.md). |
 | `UpdatePauseMenu` `0x42C8D0` | 3,200/3,212, **775** differ after the alignment fix. Not re-profiled since; start here. [Notes](PAUSE_MENU.md). |
 | `UpdatePauseContinueMenu` `0x42D9D0` / `GameOver` `0x42E6B0` | 3,188/3,192 and 3,184/3,208; call sequences aligned. |
 | `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
