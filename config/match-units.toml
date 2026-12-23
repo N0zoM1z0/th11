@@ -10955,7 +10955,7 @@ output_dir = "build/match-linked/SecondaryWideStepStageFogTween"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryHudOwnersProbe@12"
 functions = ["StepStageFogTween"]
-symbol = "?StepStageFogTween@@YG?AUStageFogView@@PAUStageFogTween@@@Z"
+symbol = "?StepStageFogTween@@YG?AUStageFogResult@@PAUStageFogTween@@@Z"
 target_address = 0x004055D0
 size = 737
 linkages = [
@@ -11881,7 +11881,7 @@ linkages = [
   { offset = 0x7dc, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
   { offset = 0x7f5, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUStageTweenResult@@PAUStageVectorTween@@@Z", target = 0x00405240 },
   { offset = 0x82c, type = "REL32", symbol = "?StepStageVectorTween@@YG?AUStageTweenResult@@PAUStageVectorTween@@@Z", target = 0x00405240 },
-  { offset = 0x867, type = "REL32", symbol = "?StepStageFogTween@@YG?AUStageFogView@@PAUStageFogTween@@@Z", target = 0x004055d0 },
+  { offset = 0x867, type = "REL32", symbol = "?StepStageFogTween@@YG?AUStageFogResult@@PAUStageFogTween@@@Z", target = 0x004055d0 },
   { offset = 0x89b, type = "DIR32", local = true, target = 0x00404f04 },
   { offset = 0x8a4, type = "DIR32", symbol = "__real@400921fb60000000", target = 0x00497e80 },
   { offset = 0x8b0, type = "DIR32", symbol = "__real@3f60000000000000", target = 0x004982d0 },

@@ -92,12 +92,20 @@ sine values recover the oscillator scratch slots, leaving 39 byte differences
 with all 78 fields replayed. The remaining changes are the opcode 17 cursor
 reload and the order of the fog call's `push` and receiver adjustment.
 
-The vector return types are now maintained: `StepStageVectorTween` is exact
-with the classes described in [STAGE_TWEEN](STAGE_TWEEN.md), and with one
-endpoint local per Bezier opcode the interpreter is 2,736/2,736 with 131
-differing bytes, all in case 9's fog colour conversion. The fog tween still
-returns a POD-like `StageFogView` through a wrapper; its result class is the
-next thing to settle.
+Both tween return classes are maintained; see
+[STAGE_TWEEN](STAGE_TWEEN.md). With one endpoint local per Bezier opcode and
+one sine result per oscillator case, the interpreter is 2,736/2,736 with 65
+differing bytes of two kinds:
+
+- The fog tween call emits `add ebx, 0xe8` before `push ecx`; native pushes
+  first.
+- The low scalar slots sit four bytes below native. Native leaves `ESP+0x10`
+  unused and puts its two scalars at `+0x14`/`+0x18` below the vector at
+  `+0x1c`; the candidate uses `+0x10`/`+0x14` and leaves the gap at `+0x30`.
+  The native layout is what an 8-aligned slot at `+0x1c` or `+0x14` would
+  give, but no `double` local form tried receives a stack home. Hoisting
+  scalar, pointer and camera references, and helper signature changes, do not
+  move the slots.
 
 ## Adjacent exact marker-seek helper
 

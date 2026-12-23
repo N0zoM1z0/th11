@@ -61,6 +61,11 @@ struct StageFogView
     StageFogView operator*(float scale) const;
 };
 
+struct StageFogResult : StageFogView
+{
+    StageFogResult(StageFogView value) : StageFogView(value) {}
+};
+
 struct StageFogTween
 {
     StageFogView initial, target, control1, control2;

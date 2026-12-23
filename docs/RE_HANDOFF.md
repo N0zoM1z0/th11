@@ -73,7 +73,7 @@ Sizes are candidate/native bytes.
 | `UpdatePauseMenu` `0x42C8D0` | 3,200/3,212, **775** differ after the alignment fix. Not re-profiled since; start here. [Notes](PAUSE_MENU.md). |
 | `UpdatePauseContinueMenu` `0x42D9D0` / `GameOver` `0x42E6B0` | 3,188/3,192 and 3,184/3,208; call sequences aligned. |
 | `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
-| `ExecuteStageScript` `0x404470` | 2,736/2,736, 131 differ, all in case 9's fog colour conversion. Next: the fog tween result class. [Notes](STAGE_SCRIPT.md). |
+| `ExecuteStageScript` `0x404470` | 2,736/2,736, 65 differ: the fog call's `push`/`add` order, and the low scalar slots 4 bytes below native. [Notes](STAGE_SCRIPT.md). |
 | `UpdateMenuPage0A` `0x43E790` | 2,448/2,448, 1,016 differ; promising after the alignment fix. |
 | `SpawnBulletFromRecord` `0x408F20` | 2,004/2,004, 928 differ: prologue ESI push against shrink-wrapping, manager load order. [Notes](BULLET.md). |
 | `InitializeSecondarySpellStage` `0x40C650` | 1,808/1,808, 164 differ: first follower publication and position routing. [Notes](SECONDARY_SPELL_STAGE.md). |

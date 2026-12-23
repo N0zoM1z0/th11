@@ -279,29 +279,29 @@ ApplyTweens:
     }
     if (state.fogTween.duration)
     {
-        StageFogView *result = StepStageFogTweenInto(&state.fogTween, &fog);
-        CameraFog(self) = *result;
+        CameraFog(self) = StepStageFogTween(&state.fogTween);
     }
 
     if (!state.oscillator)
         return 0;
-    float value;
     switch (state.oscillator)
     {
     case 1:
-        value = OscillatorSine(state.oscillatorTime.fraction, 1.0 / 512.0);
+    {
+        float value = OscillatorSine(state.oscillatorTime.fraction, 1.0 / 512.0);
         self->camera.view.eyeOffset.x = static_cast<float>(-50.0 * value);
         self->camera.view.up.x = static_cast<float>(-value * static_cast<double>(0.1f));
         AdvanceStageTimer(&state.oscillatorTime);
         if (state.oscillatorTime.current >= 512)
             SetStageTimer(&state.oscillatorTime, 0);
         return 0;
+    }
     case 5:
     {
         const double pi = static_cast<double>(3.1415927410125732f);
         double angle = state.oscillatorTime.fraction * pi;
         float phase = static_cast<float>((angle * 2.0) * (1.0 / 2048.0) - pi);
-        value = static_cast<float>(sin(static_cast<double>(phase)));
+        float value = static_cast<float>(sin(static_cast<double>(phase)));
         self->camera.view.eyeOffset.x = static_cast<float>(value * 70.0);
         float twice = NormalizeAngle(static_cast<float>(phase + phase));
         float other = static_cast<float>(sin(static_cast<double>(twice)));
@@ -313,21 +313,25 @@ ApplyTweens:
         return 0;
     }
     case 6:
-        value = OscillatorSine(state.oscillatorTime.fraction, 1.0 / 1024.0);
+    {
+        float value = OscillatorSine(state.oscillatorTime.fraction, 1.0 / 1024.0);
         self->camera.view.eyeOffset.x = static_cast<float>(-50.0 * value);
         self->camera.view.up.x = static_cast<float>(-value * static_cast<double>(0.1f));
         AdvanceStageTimer(&state.oscillatorTime);
         if (state.oscillatorTime.current >= 1024)
             SetStageTimer(&state.oscillatorTime, 0);
         return 0;
+    }
     case 7:
-        value = OscillatorSine(state.oscillatorTime.fraction, 1.0 / 512.0);
+    {
+        float value = OscillatorSine(state.oscillatorTime.fraction, 1.0 / 512.0);
         self->camera.view.eyeOffset.x = static_cast<float>(-15.0 * value);
         self->camera.view.up.x = static_cast<float>(-value * static_cast<double>(0.01f));
         AdvanceStageTimer(&state.oscillatorTime);
         if (state.oscillatorTime.current >= 512)
             SetStageTimer(&state.oscillatorTime, 0);
         return 0;
+    }
     default:
         return 0;
     }

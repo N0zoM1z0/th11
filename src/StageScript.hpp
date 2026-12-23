@@ -34,8 +34,7 @@ typedef char StageScriptFogTimerOffset[(offsetof(StageFogTween, time) == 0x70) ?
 typedef char StageScriptMeshSize[(sizeof(StageScriptMesh) == 0x18) ? 1 : -1];
 
 StageTweenResult __stdcall StepStageVectorTween(StageVectorTween *self);
-StageFogView __stdcall StepStageFogTween(StageFogTween *self);
-StageFogView *__stdcall StepStageFogTweenInto(StageFogTween *self, StageFogView *output);
+StageFogResult __stdcall StepStageFogTween(StageFogTween *self);
 void __fastcall SeekStageScriptMarker(void *unused, int marker);
 void __cdecl InitializePrimaryStageScripts();
 int __stdcall AdvanceStageTimer(StageTimerView *self);

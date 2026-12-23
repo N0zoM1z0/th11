@@ -270,6 +270,9 @@ two `const volatile` reads they needed in mode 17:
 
 The return class also matters to callers. `ExecuteStageScript` drops from 928
 to 131 differing bytes with it and with one Bezier endpoint local per opcode.
+The fog tween returns `StageFogResult`, built the same way. The interpreter
+then assigns the call directly to the camera fog, which removes the
+out-pointer wrapper and restores case 9's early colour-byte loads.
 
 ### Inline definitions in the tween TU (2026-11-14)
 
