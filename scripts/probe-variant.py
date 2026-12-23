@@ -22,6 +22,7 @@ import argparse
 import difflib
 import re
 import shutil
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -51,7 +52,8 @@ class Unit:
         self.unit = dict(self.unit, symbol=symbol, target_address=address, size=size)
         self.original = self.target.read_address(address, size)
 
-    def build(self, tag: str, edits=(), overlay: Path | None = None) -> Path:
+    def build(self, tag: str, edits=(), overlay: Path | None = None,
+              listing: bool = False) -> Path:
         directory = PROBES / self.name / tag
         if directory.exists():
             shutil.rmtree(directory)
@@ -92,7 +94,15 @@ class Unit:
             linker, environment, [obj, *supports], self.unit["entry"],
             directory / "source.exe", directory / "source.map", directory / "source.pdb",
             anchor if anchor.is_file() else None, aliases if aliases.is_file() else None)
-        linked = ltcg_link.run(command, environment=environment)
+        if listing:
+            # /GL code generation happens in the linker, which writes one
+            # <source>.asm per object into its working directory.
+            command.insert(command.index(str(linker)) + 1, "/d2:-FAs")
+            linked = subprocess.run(command, cwd=directory, env=environment, text=True,
+                                    errors="replace", stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT)
+        else:
+            linked = ltcg_link.run(command, environment=environment)
         if linked.returncode != 0:
             raise ValueError(f"{tag}: link failed\n{linked.stdout[-3000:]}")
         return directory
@@ -186,13 +196,16 @@ def main() -> int:
     parser.add_argument("--tag", default="cli")
     parser.add_argument("--diff", type=int, metavar="HUNKS", help="print an instruction-level diff")
     parser.add_argument("--built", action="store_true", help="measure the unit's last real build")
+    parser.add_argument("--listing", action="store_true",
+                        help="also write the /GL assembly listings (stack slots by local name)")
     parser.add_argument("--function", nargs=3, metavar=("SYMBOL", "ADDRESS", "SIZE"),
                         help="measure another owner of the same image")
     args = parser.parse_args()
     unit = Unit(args.unit)
     if args.function:
         unit.retarget(args.function[0], int(args.function[1], 0), int(args.function[2], 0))
-    directory = unit.base if args.built else unit.build(args.tag, overlay=args.variant)
+    directory = unit.base if args.built else unit.build(args.tag, overlay=args.variant,
+                                                        listing=args.listing)
     length, differing, candidate = unit.measure(directory)
     shown = ",".join(f"{o:X}" for o in sorted(differing)[:40])
     print(f"{length} bytes, {len(differing)} differ" + (f": {shown}" if differing else ""))

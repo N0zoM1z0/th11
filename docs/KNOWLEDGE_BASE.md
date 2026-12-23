@@ -6194,3 +6194,14 @@ uses remain in `JoystickInput.cpp` (no effect on
 `MergeJoystickInput` itself), `SecondarySpellStageState.cpp`,
 `SecondaryMotionQuantize.cpp` and several x87 leaf files. Their effect on
 larger graphs has not been measured.
+
+## VC9 `/GL` can still write assembly listings (2026-12-23)
+
+Code generation for a `/GL` unit happens in `link.exe`, and it accepts
+`/d2:-FAs`. The linker then writes one `<source>.asm` per object into its
+working directory. `probe-variant.py --listing` does this inside the probe
+directory. The header of each function lists every local with its stack offset,
+for example `_instruction$ = -780`, so frame-size and stack-slot differences
+can be traced to named variables instead of being inferred from disassembly.
+Enregistered locals with no stack home do not appear. The listing shows our
+candidate only; map its offsets to the original through matched instructions.
