@@ -34,7 +34,7 @@ For each coherent subsystem:
    `inputs` alone miss most header consumers); `--unit` and `--source` still
    work, and `--keep-going` reports every failure instead of stopping. Update
    ledgers/generated progress, check the diff, and make a concise checkpoint
-   commit with your agent prefix.
+   commit with a plain message (no agent prefix or trailer).
 
 Broad behavior tests, null/allocation-failure matrices, randomized/multiframe
 execution and caller regressions are not part of this loop. Use focused
