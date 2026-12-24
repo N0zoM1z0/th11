@@ -47,10 +47,10 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
     {
         int slot = g_MenuReplaySlot;
         page.selection.count = 25;
-        SelectMenuItem(slot % 25, &page.selection);
+        SelectMenuItem(&page.selection, slot % 25);
         SecondaryDebugSelectionView &group = owner.selections[2];
         group.count = 3;
-        SelectMenuItem(slot / 25, &group);
+        SelectMenuItem(&group, slot / 25);
         MenuField<int>(self, 0x2a4) = 1;
         g_MenuReplaySlot = 0;
         if (!FindAnimationVmById(g_RenderBatch, MenuAnimationId(self, 92)))

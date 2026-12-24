@@ -1,8 +1,22 @@
 # Pause menu and replay editing
 
-**Current state (2026-12-24):** non-exact, 3,200/3,212 candidate/native bytes with 775
-differing (`pause-menu` in [frontiers.toml](../config/frontiers.toml), which
-supersedes the checkpoint figures below).
+**Current state (2026-12-24):** exact. `UpdatePauseMenu` matches all 3,212
+bytes with every address field replayed (`pause-menu` in
+[match-units.toml](../config/match-units.toml)). The sections below record the
+target review and the earlier non-exact checkpoints.
+
+## Forms that closed the last differences
+
+- Keyboard wrapping tests the remainder for inequality first
+  (`remainder != 0`, then `remainder != 12`).
+- `TypeCharacter` takes the character by `const char &`.
+- The replay timestamp goes through `ReplaySaveMetadata *&` bound to
+  `replay->header`, and `Vertical` returns the comparison as `int`.
+- `SignalOpening` copies the root ID into a local before the lookup.
+- The confirmation arm stores `state == 7 ? 8 : 6`.
+- The shared selector is `__stdcall (selection, value)` compiled `/GL`; see
+  [KNOWLEDGE_BASE](KNOWLEDGE_BASE.md).
+- The link context includes the runtime mode setter's dynamic caller.
 
 ## Complete target owner
 

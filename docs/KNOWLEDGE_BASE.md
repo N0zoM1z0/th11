@@ -6230,3 +6230,40 @@ inline x87 assembly as `/GL` support spreads its frame requirements to callers:
 `ComposeSecondaryMotion` and the pair tween switched to stack arguments and the
 caller frontier went from 125 to 185 differing hunks. Listing the file in
 `normal_support_sources` keeps the native register conventions.
+
+## Register-argument moves follow the declared parameter order (2026-12-24)
+
+For a `/GL` callee with a private register convention, VC9 loads the register
+arguments from the last declared parameter to the first, whatever registers the
+linker then assigns. Two calls that differ only in the order of two `mov`
+instructions before the `call` point at the declaration, not the call site.
+
+The shared menu selector at `0x40DF10` takes its value in ECX and its
+selection in EDX, and native callers load ECX first. `__fastcall(value,
+selection)` loads EDX first; declaring
+`int __stdcall SelectMenuItem(SecondaryDebugSelectionView *, int value)` in a
+`/GL` object gives the same registers, a byte-exact 33-byte body and the native
+load order. That closed the last six bytes of `UpdatePauseMenu`.
+
+The same cause may sit behind other residuals recorded as argument or register
+order. Try the reversed declaration on a probe copy before working on the call
+site.
+
+## Pause menu forms (2026-12-24)
+
+All three pause menus share these source forms, read from native listings:
+
+- Keyboard wrapping is `if (remainder != 0) ... -1; else ... 12;` and the
+  mirror for `12`.
+- The name character is passed by `const char &`, so it loads after the bounds
+  check.
+- The replay timestamp is written through `ReplaySaveMetadata *&` bound to
+  `replay->header`, with the stage-eight arm first.
+- `FindAnimationVmById` receives a by-value copy of the root ID.
+- The confirmation arm stores `state == 7 ? 8 : 6`.
+- Arms that each create an animation keep separate statements. A shared
+  `__forceinline` helper reuses one hidden return slot.
+
+Link context mattered as much as source. The runtime mode setter needs its
+dynamic caller probe, the animation factory needs its own context, and the
+replay destructor and record helper need their definitions.

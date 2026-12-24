@@ -43,13 +43,14 @@ __forceinline void Exclude(SecondaryDebugSelectionView *selection, int value)
     SelectionExclusions *storage = reinterpret_cast<SelectionExclusions *>(selection);
     storage->excluded[storage->excludedCount++] = value;
 }
-__forceinline void Vertical(SecondaryDebugSelectionView *selection)
+__forceinline int Vertical(SecondaryDebugSelectionView *selection)
 {
     selection->previous = selection->current;
     if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
         MoveSecondaryDebugSelection(selection, -1);
     if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
         MoveSecondaryDebugSelection(selection, 1);
+    return selection->previous != selection->current;
 }
 __forceinline void SignalChoice(PauseMenuView *self, int base)
 {
@@ -57,7 +58,9 @@ __forceinline void SignalChoice(PauseMenuView *self, int base)
 }
 __forceinline void SignalOpening(PauseMenuView *self)
 {
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, self->root);
+    // The by-value copy gives the native load order before the lookup.
+    AnimationVmId id = self->root;
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
     if (vm)
     {
         reinterpret_cast<SecondaryActorAnimationView *>(vm)->event = 14;
@@ -75,13 +78,13 @@ __forceinline void CancelToResume(PauseMenuView *self)
     self->state = 4;
     SetStageTimer(&self->time, 0);
 }
-__forceinline void TypeCharacter(PauseMenuView *self, char value, SecondaryDebugSelectionView *keyboard)
+__forceinline void TypeCharacter(PauseMenuView *self, const char &value, SecondaryDebugSelectionView *keyboard)
 {
     if (self->namePosition < 8)
     {
         self->name[self->namePosition] = value;
         ++self->namePosition;
-        if (self->namePosition >= 8) SelectMenuItem(90, keyboard);
+        if (self->namePosition >= 8) SelectMenuItem(keyboard, 90);
     }
     else self->name[self->namePosition - 1] = value;
 }
@@ -118,8 +121,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         self->openingKind = 1;
         break;
     case 3:
-        Vertical(&self->selection);
-        if (self->selection.previous != self->selection.current)
+        if (Vertical(&self->selection))
         {
             SignalChoice(self, 7);
             QueueMeshEffectSound(12);
@@ -182,8 +184,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         }
         if (self->time.current < 30) break;
         if (self->time.current == 30) SignalChoice(self, 15);
-        Vertical(&self->selection);
-        if (self->selection.previous != self->selection.current)
+        if (Vertical(&self->selection))
         {
             SignalChoice(self, 15);
             QueueMeshEffectSound(12);
@@ -195,7 +196,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             {
             case 0:
                 SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x57));
-                self->state = (self->state == 7) * 2 + 6;
+                self->state = self->state == 7 ? 8 : 6;
                 break;
             case 1:
                 SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x58));
@@ -217,8 +218,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         break;
     case 9:
         if (self->time.current < 10) break;
-        Vertical(&self->selection);
-        if (self->selection.previous != self->selection.current) QueueMeshEffectSound(12);
+        if (Vertical(&self->selection)) QueueMeshEffectSound(12);
         if (g_InputState.pressed & 0x80001)
         {
             self->state = 10;
@@ -229,14 +229,16 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             if (self->saveMode && !(g_StageResourceFlags & 0x10))
             {
                 ReplayStateView *replay = g_SecondaryReplayCurrent;
-                _time64(reinterpret_cast<__time64_t *>(static_cast<unsigned char *>(replay->header) + 0xc));
-                static_cast<ReplaySaveMetadata *>(replay->header)->stage = 8;
+                ReplaySaveMetadata *&header = reinterpret_cast<ReplaySaveMetadata *&>(replay->header);
+                _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(header) + 0xc));
+                header->stage = 8;
             }
             else
             {
                 ReplayStateView *replay = g_SecondaryReplayCurrent;
-                _time64(reinterpret_cast<__time64_t *>(static_cast<unsigned char *>(replay->header) + 0xc));
-                static_cast<ReplaySaveMetadata *>(replay->header)->stage = g_StageVariant;
+                ReplaySaveMetadata *&header = reinterpret_cast<ReplaySaveMetadata *&>(replay->header);
+                _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(header) + 0xc));
+                header->stage = g_StageVariant;
             }
             strcpy(self->name, reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0);
             self->namePosition = 0;
@@ -280,16 +282,16 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             int current = keyboard->current;
             // Use the native VC9 constant-multiply signed remainder form.
             int remainder = current - (current / 13) * 13;
-            if (remainder == 0) MoveSecondaryDebugSelection(keyboard, 12);
-            else MoveSecondaryDebugSelection(keyboard, -1);
+            if (remainder != 0) MoveSecondaryDebugSelection(keyboard, -1);
+            else MoveSecondaryDebugSelection(keyboard, 12);
         }
         if ((g_InputState.pressed & 0x80) || (g_InputState.repeat & 0x80))
         {
             int current = keyboard->current;
             // Use the native VC9 constant-multiply signed remainder form.
             int remainder = current - (current / 13) * 13;
-            if (remainder == 12) MoveSecondaryDebugSelection(keyboard, -12);
-            else MoveSecondaryDebugSelection(keyboard, 1);
+            if (remainder != 12) MoveSecondaryDebugSelection(keyboard, 1);
+            else MoveSecondaryDebugSelection(keyboard, -12);
         }
         if (keyboard->previous != keyboard->current) QueueMeshEffectSound(12);
         if (g_InputState.pressed & 0x80001)

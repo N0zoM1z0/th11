@@ -15,4 +15,5 @@ void __stdcall StartMenuAnimation(MenuControllerView *self, int script);
 void __stdcall StopMenuAnimation(MenuControllerView *self, int script);
 void __stdcall SignalLockedMenuEntry(MenuControllerView *self, int script);
 int __cdecl IsMenuExtraUnlocked();
-int __fastcall SelectMenuItem(int value, SecondaryDebugSelectionView *selection);
+// LTCG passes the value in ECX and the selection in EDX.
+int __stdcall SelectMenuItem(SecondaryDebugSelectionView *selection, int value);

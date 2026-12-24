@@ -126,7 +126,7 @@ int __stdcall UpdateMenuPage05(MenuControllerView *self)
             int character = g_MenuSavedCharacterSelection;
             self->page.selection.wrapEnabled = 1;
             self->page.selection.count = 2;
-            SelectMenuItem(character, selection);
+            SelectMenuItem(selection, character);
             g_MeshEffectSelection0 = character;
             return 1;
         }

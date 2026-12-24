@@ -183,7 +183,7 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
                     save.name[save.cursor] = ' ';
                 advanceCursor:
                     ++save.cursor;
-                    if (save.cursor >= 8) SelectMenuItem(90, &keyboard);
+                    if (save.cursor >= 8) SelectMenuItem(&keyboard, 90);
                 }
                 else save.name[save.cursor - 1] = ' ';
             }

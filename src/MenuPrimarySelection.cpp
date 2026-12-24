@@ -3,7 +3,7 @@
 // Full native 0x40DF10..0x40DF30. The lower-bound mask maps naturally to
 // the target's SETL/DEC/AND sequence while keeping the true upper clamp and
 // the zero-count path independently observable.
-int __fastcall SelectMenuItem(int value, SecondaryDebugSelectionView *selection)
+int __stdcall SelectMenuItem(SecondaryDebugSelectionView *selection, int value)
 {
     const int count = selection->count;
     if (count)

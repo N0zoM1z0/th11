@@ -197,7 +197,7 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
                 g_MenuPreferredDifficulty = difficulty;
                 g_SecondaryActorDifficulty = difficulty;
             }
-            SelectMenuItem(difficulty, selection);
+            SelectMenuItem(selection, difficulty);
             g_SecondaryActorDifficulty = difficulty;
             break;
         }

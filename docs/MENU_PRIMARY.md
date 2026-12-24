@@ -74,7 +74,7 @@ and out-of-range state/selection exits remain complete return paths.
 | StopMenuAnimation4391C0 |80|EDI menu/ESI script; event1 then indexed ID clear|
 | SignalLockedMenuEntry439260 |83|ESI menu/EDI script; related draw-child event1D|
 | IsMenuExtraUnlocked439350 |64|Six ordered statistics byte tests; EAX0/1|
-| SelectMenuItem40DF10 |33|Standard ECX value/EDX selection; signed clamp and result|
+| SelectMenuItem40DF10 |33|ECX value/EDX selection from a `/GL` `__stdcall (selection, value)`; signed clamp and result|
 
 Every helper has complete fresh direct Ghidra flow/reference/neighbor review,
 no foreign interior entry or table. Start/locked helpers retain the actual ID
@@ -191,3 +191,18 @@ The remaining bytes are the order of the two argument moves before
 the reverse. Call-site spelling, clamp helpers and selection-pointer forms do
 not change it. Compiling the selector itself with `/GL` in this context gives it
 a private convention, so it stays a normal-COFF support object.
+
+## 2026-12-24: the selector is a `/GL` function with a private convention
+
+`SelectMenuItem` is declared `__stdcall (selection, value)` and compiled `/GL`.
+The linker passes the value in ECX and the selection in EDX, the 33-byte body is
+exact as a linked owner, and callers load ECX first as native does. This
+replaces the normal-COFF `__fastcall` hypothesis above and made
+`UpdatePauseMenu` exact.
+
+`UpdateMenuPage01` now measures 1,600/1,608 bytes with 166 differing. The
+argument order is native, but the compiler knows the selector preserves ECX and
+keeps the difficulty there across the call. Native keeps it in ESI and stores it
+after the call, as do the character and difficulty pages. About twenty call-site
+forms and several selector bodies (in place clamping moves the value to EAX) do
+not change this.

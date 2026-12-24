@@ -52,7 +52,7 @@ __forceinline void EnterNameCharacter(ScoreNameEntryView &entry,
     {
         entry.name[entry.cursor] = value;
         ++entry.cursor;
-        if (entry.cursor >= 8) SelectMenuItem(0x5a, &keyboard);
+        if (entry.cursor >= 8) SelectMenuItem(&keyboard, 0x5a);
     }
     else
         entry.name[entry.cursor - 1] = value;
@@ -108,7 +108,7 @@ int __stdcall UpdateMenuPage0E(MenuControllerView *self)
         {
             SetStageTimer(&page.time, 0);
             page.selection.wrapEnabled = 1;
-            SelectMenuItem(rank, &page.selection);
+            SelectMenuItem(&page.selection, rank);
             SecondaryDebugSelectionView &keyboard = title.replaySelection;
             int count = keyboard.count;
             if (count)

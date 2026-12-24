@@ -135,7 +135,7 @@ int __stdcall UpdateMenuPage06(MenuControllerView *self)
                 return 1;
             }
             int partner = g_MenuSavedPartnerSelection;
-            SelectMenuItem(partner, selection);
+            SelectMenuItem(selection, partner);
             g_MeshEffectSelection1 = partner;
             return 1;
         }

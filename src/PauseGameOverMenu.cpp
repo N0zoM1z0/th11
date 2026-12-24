@@ -5,14 +5,15 @@
 #include "SecondaryPlayerController.hpp"
 #include "MeshEffects.hpp"
 #include "VmBindings.hpp"
+#include "SecondaryReplayState.hpp"
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
 
+extern const char g_MenuScoreNameKeys[];
+
 namespace
 {
-const char NameCharacters[] =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=.,!?@:;[]()_/{}|~^#$%&*   ";
 struct ReplaySaveMetadata { unsigned char unknown000[0x68]; int stage; };
 
 __forceinline void Choose(int value, SecondaryDebugSelectionView *selection)
@@ -43,18 +44,28 @@ __forceinline void Keyboard(SecondaryDebugSelectionView *selection)
         int current = selection->current;
         // Keep VC9's native constant-multiply quotient codegen, not IDIV.
         int remainder = current - (current / 13) * 13;
-        if (remainder == 0) MoveSecondaryDebugSelection(selection, 12);
-        else MoveSecondaryDebugSelection(selection, -1);
+        if (remainder != 0) MoveSecondaryDebugSelection(selection, -1);
+        else MoveSecondaryDebugSelection(selection, 12);
     }
     if ((g_InputState.pressed & 0x80) || (g_InputState.repeat & 0x80))
     {
         int current = selection->current;
         // Keep VC9's native constant-multiply quotient codegen, not IDIV.
         int remainder = current - (current / 13) * 13;
-        if (remainder == 12) MoveSecondaryDebugSelection(selection, -12);
-        else MoveSecondaryDebugSelection(selection, 1);
+        if (remainder != 12) MoveSecondaryDebugSelection(selection, 1);
+        else MoveSecondaryDebugSelection(selection, -12);
     }
     if (selection->previous != selection->current) QueueMeshEffectSound(12);
+}
+__forceinline void TypeCharacter(PauseMenuView *self, const char &value, SecondaryDebugSelectionView *keyboard)
+{
+    if (self->namePosition < 8)
+    {
+        self->name[self->namePosition] = value;
+        ++self->namePosition;
+        if (self->namePosition >= 8) SelectMenuItem(keyboard, 90);
+    }
+    else self->name[self->namePosition - 1] = value;
 }
 __forceinline void SignalChoice(PauseMenuView *self)
 {
@@ -62,7 +73,8 @@ __forceinline void SignalChoice(PauseMenuView *self)
 }
 __forceinline void SignalOpening(PauseMenuView *self)
 {
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, self->root);
+    AnimationVmId id = self->root;
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
     if (vm)
     {
         reinterpret_cast<SecondaryActorAnimationView *>(vm)->event = 2;
@@ -171,10 +183,10 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
                 self->selection.count = 25;
                 self->selection.wrapEnabled = 1;
                 Choose(0, &self->selection);
-                for (int i = 0; i < 25; ++i)
+                for (int i = 1; i <= 25; ++i)
                 {
-                    sprintf(filename, "th11_%.2d.rpy", i + 1);
-                    self->replays[i] = CreateReplayPlayback(filename);
+                    sprintf(filename, "th11_%.2d.rpy", i);
+                    self->replays[i - 1] = CreateReplayPlayback(filename);
                 }
                 break;
             }
@@ -201,17 +213,19 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
             Choose(0, &self->keyboard);
             self->keyboard.count = 91;
             self->keyboard.wrapEnabled = 1;
-            MenuReplayView *replay = reinterpret_cast<MenuReplayView *>(g_SecondaryControllerMode);
-            ReplaySaveMetadata **header = reinterpret_cast<ReplaySaveMetadata **>(&replay->header);
-            if (!self->saveMode || (g_StageResourceFlags & 0x10))
+            if (self->saveMode && !(g_StageResourceFlags & 0x10))
             {
-                _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(*header) + 0xc));
-                (*header)->stage = g_StageVariant;
+                ReplayStateView *replay = g_SecondaryReplayCurrent;
+                ReplaySaveMetadata *&header = reinterpret_cast<ReplaySaveMetadata *&>(replay->header);
+                _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(header) + 0xc));
+                header->stage = 8;
             }
             else
             {
-                _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(*header) + 0xc));
-                (*header)->stage = 8;
+                ReplayStateView *replay = g_SecondaryReplayCurrent;
+                ReplaySaveMetadata *&header = reinterpret_cast<ReplaySaveMetadata *&>(replay->header);
+                _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(header) + 0xc));
+                header->stage = g_StageVariant;
             }
             strcpy(self->name, reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0);
             self->namePosition = 0;
@@ -243,7 +257,7 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
             }
             self->state = 22;
             SetStageTimer(&self->time, 0);
-            QueueMeshEffectSound(10);
+            QueueMeshEffectSound(11);
         }
         break;
     case 24:
@@ -255,25 +269,9 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
             {
                 int key = keyboard->current;
                 if (key < 88)
-                {
-                    if (self->namePosition < 8)
-                    {
-                        self->name[self->namePosition] = NameCharacters[key];
-                        ++self->namePosition;
-                        if (self->namePosition >= 8) SelectMenuItem(90, keyboard);
-                    }
-                    else self->name[self->namePosition - 1] = NameCharacters[key];
-                }
+                    TypeCharacter(self, g_MenuScoreNameKeys[key], keyboard);
                 else if (key == 88)
-                {
-                    if (self->namePosition < 8)
-                    {
-                        self->name[self->namePosition] = ' ';
-                        ++self->namePosition;
-                        if (self->namePosition >= 8) SelectMenuItem(90, keyboard);
-                    }
-                    else self->name[self->namePosition - 1] = ' ';
-                }
+                    TypeCharacter(self, ' ', keyboard);
                 else if (key == 89)
                 {
                     if (self->namePosition)
@@ -322,25 +320,9 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
                 if (self->unknown1f8) goto FinishRecordName;
                 int key = self->keyboard.current;
                 if (key < 88)
-                {
-                    if (self->namePosition < 8)
-                    {
-                        self->name[self->namePosition] = NameCharacters[key];
-                        ++self->namePosition;
-                        if (self->namePosition >= 8) SelectMenuItem(90, &self->keyboard);
-                    }
-                    else self->name[self->namePosition - 1] = NameCharacters[key];
-                }
+                    TypeCharacter(self, g_MenuScoreNameKeys[key], &self->keyboard);
                 else if (key == 88)
-                {
-                    if (self->namePosition < 8)
-                    {
-                        self->name[self->namePosition] = ' ';
-                        ++self->namePosition;
-                        if (self->namePosition >= 8) SelectMenuItem(90, &self->keyboard);
-                    }
-                    else self->name[self->namePosition - 1] = ' ';
-                }
+                    TypeCharacter(self, ' ', &self->keyboard);
                 else if (key == 89)
                 {
                     if (!self->namePosition) return;
@@ -389,6 +371,8 @@ FinishRecordName:
         switch (self->selection.current)
         {
         case 0:
+            SetSecondaryGameplayRuntimeMode(&g_MainRuntime, 4);
+            break;
         case 1:
             SetSecondaryGameplayRuntimeMode(&g_MainRuntime, 4);
             break;
