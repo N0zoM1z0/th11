@@ -104,6 +104,19 @@ form must either add a `words` reference or remove an `instruction` reference
 without changing other code. `probe-variant.py --listing` shows the stack
 colors by local name.
 
+### The `156` form changes priority, not reference count (2026-12-24)
+
+Computing `encoded` before `i = 0` leaves the number of `instruction`
+references unchanged. It frees EDI at that point, which raises the value of
+giving `instruction` that register. To keep the native `0x310` frame, one
+reference has to go elsewhere without changing code. Re-reading
+`self->owner->current->instruction` at each of the 61 single references
+restores the frame only in the first spawn arm, the `12c` fallthrough test,
+`14e`, `155`, the `156` name pointer and the `1AD/1B2` test, and each of those
+changes its own instructions. A payload pointer or an inline decode helper
+for `156` also changes code. Probes take about 12 seconds each, so whole-arm
+sweeps like this are cheap.
+
 ## Read the saved script before the file in `114`
 
 Snapshot the saved script before the file index after the factory returns.

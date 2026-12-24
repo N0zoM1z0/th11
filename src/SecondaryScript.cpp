@@ -68,6 +68,17 @@ __forceinline bool PopInt(SecondaryStack *stack, int *output)
 { return ::PopSecondaryValue(stack, 'i', output) == 0; }
 __forceinline bool PopFloat(SecondaryStack *stack, float *output)
 { return ::PopSecondaryValue(stack, 'f', output) == 0; }
+__forceinline int PopIntValue(SecondaryStack *stack, SecondaryValue *value)
+{
+    if (stack->top - 4 >= 0)
+    {
+        stack->top = Add(stack->top, -4);
+        value->bits = *reinterpret_cast<DWORD *>(stack->data + stack->top);
+        stack->top = Add(stack->top, -4);
+        if (static_cast<char>(stack->data[stack->top]) == 'f') return static_cast<int>(value->real);
+    }
+    return value->integer;
+}
 __forceinline void PushRaw(SecondaryStack *stack, DWORD value)
 {
     if (Add(stack->top, 4) < 4096)
@@ -370,9 +381,12 @@ namespace
 // Each operation owns its operand temporaries, as in the native dispatch arms.
 template<int Op> __forceinline void IntegerOperation(SecondaryStack *stack)
 {
-    int right, left;
+    int right;
     PopInt(stack, &right);
-    PopInt(stack, &left);
+    SecondaryValue operand;
+    int left;
+    if (Op >= 54 && Op <= 58) left = PopIntValue(stack, &operand);
+    else PopInt(stack, &left);
     // Native arithmetic pushes the updated left operand; predicates/bitwise
     // operations publish a distinct result object.
     if (Op <= 58)
@@ -382,7 +396,12 @@ template<int Op> __forceinline void IntegerOperation(SecondaryStack *stack)
         else if (Op == 54) left = static_cast<int>(static_cast<unsigned int>(left) * right);
         else if (Op == 56) left = left / right;
         else if (Op == 58) left = left % right;
-        PushSecondaryValue(stack, 'i', &left);
+        if (Op >= 54)
+        {
+            operand.integer = left;
+            PushSecondaryValue(stack, 'i', &operand);
+        }
+        else PushSecondaryValue(stack, 'i', &left);
     }
     else
     {
@@ -442,7 +461,8 @@ template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
 {
     unsigned char *payload = Payload(self->instruction);
     int length = *reinterpret_cast<int *>(payload);
-    char type = payload[length + 4 + typeOffset];
+    // Native adds the type offset to the length before the instruction base.
+    char type = reinterpret_cast<const char *>(self->instruction)[length + typeOffset + 0x14];
     if (type == 'f' || type == 'g')
     {
         float value = TraceReal(self, argument,
@@ -636,8 +656,9 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             case 77: IntegerOperation<77>(&self->stack); break;
             case 84:
             {
-                int value; PopInt(&self->stack, &value);
-                value = static_cast<int>(0u - static_cast<unsigned int>(value));
+                SecondaryValue value;
+                value.integer = static_cast<int>(0u -
+                    static_cast<unsigned int>(PopIntValue(&self->stack, &value)));
                 PushSecondaryValue(&self->stack, 'i', &value);
                 break;
             }

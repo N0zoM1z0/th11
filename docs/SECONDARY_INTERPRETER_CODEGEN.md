@@ -280,3 +280,20 @@ arm duplicates the negate-and-push tail because the converted value never
 returns to memory), plus stack-slot width in `30` and `59`. The VM still lives
 in ESI where native uses EDI; loop-head spellings do not change that.
 
+## Frame and popped-integer forms (2026-12-24)
+
+Three source forms bring `RunSecondaryScript` to the native length:
+
+- `54/56/58/84` take the converted value from a helper that returns it and
+  leaves the raw word in the operand object, which then carries the result.
+  VC9 drops the dead store of the converted value, as native does.
+- The polar result of `81` is a three-component vector with only `x` and `y`
+  written. The unused member restores the `0x120` frame.
+- The trace arm reads its type byte as
+  `instruction[length + typeOffset + 0x14]`, which adds the two indices before
+  the instruction base.
+
+The residue is stack-slot order, a few store/`lea` orders, the prologue push
+order and the point where the trace arm rematerializes its `0` and `1`.
+Operand declaration order, the negate spelling and the trace loop's
+declarations do not move it.
