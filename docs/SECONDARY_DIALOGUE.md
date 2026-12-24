@@ -466,3 +466,11 @@ script snapshots and position-copy trials do not improve the hidden-result
 and stack-slot differences. The constructor source and its exact consumers
 are unchanged.
 Evidence: `.analysis/gpt-web-20261214m/dialogue-real-cleanup-diag.log`.
+
+## Stage clear control flow (2026-12-24)
+
+The stage 6 and 7 arms test `replay->mode != 1` first and call
+`EnterSecondaryContinueMenu` in their `else` branches. VC9 then places the
+shared call where native has it, without a `goto`. Opcode `22` tests
+`g_StageVariant != 6` first. The remaining differences are register choices,
+global load order and the x87 zero in opcodes `7` to `9`.

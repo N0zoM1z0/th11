@@ -426,8 +426,8 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
 #include "SecondaryDialogueClear.inc"
             break;
         case 22:
-            if (g_StageVariant == 6) FadeSecondaryDialogueAudio(8.0f);
-            else FadeSecondaryDialogueAudio(2.0f);
+            if (g_StageVariant != 6) FadeSecondaryDialogueAudio(2.0f);
+            else FadeSecondaryDialogueAudio(8.0f);
             break;
         case 0:
             if (g_SecondaryHostSelectionState.selection)

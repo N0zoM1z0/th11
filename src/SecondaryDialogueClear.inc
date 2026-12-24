@@ -19,7 +19,6 @@
                 if (session->mode != 0 &&
                     (static_cast<const unsigned char *>(replay->header)[10] & 1))
                 {
-secondary_dialogue_continue:
                     EnterSecondaryContinueMenu();
                 }
                 else if (g_StageVariant == 6)
@@ -48,9 +47,7 @@ secondary_dialogue_continue:
                     }
                     AddSecondaryActorScore(bonus);
                     HudInteger(hud, 0x4450) = AddInteger(HudInteger(hud, 0x4450), bonus);
-                    if (g_SecondaryReplayCurrent->mode == 1)
-                        goto secondary_dialogue_continue;
-                    else
+                    if (g_SecondaryReplayCurrent->mode != 1)
                     {
                         hud->flags |= 0x10;
                         HudInteger(hud, 0x4454) = 0;
@@ -59,6 +56,8 @@ secondary_dialogue_continue:
                             ++records[g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1]
                                 .clearCounts[g_SecondaryActorDifficulty];
                     }
+                    else
+                        EnterSecondaryContinueMenu();
                 }
                 else if (g_StageVariant == 7)
                 {
@@ -66,9 +65,7 @@ secondary_dialogue_continue:
                     AddSecondaryActorScore(Multiply(SecondaryDialogueClearValue(&g_SecondaryHostSelectionState), 1000));
                     AddSecondaryActorScore(Multiply(StateInteger(0x38), 40000000));
                     AddSecondaryActorScore(Multiply(StateInteger(8), 400000));
-                    if (replay->mode == 1)
-                        goto secondary_dialogue_continue;
-                    else
+                    if (replay->mode != 1)
                     {
                         EnterSecondaryStageClearMenu();
                         SecondaryCharacterStatistics *all =
@@ -78,6 +75,8 @@ secondary_dialogue_continue:
                             ++all[g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1]
                                 .clearCounts[g_SecondaryActorDifficulty];
                     }
+                    else
+                        EnterSecondaryContinueMenu();
                 }
                 else
                 {
