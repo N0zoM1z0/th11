@@ -6,7 +6,7 @@ section and reconciled its full extent, instruction flow, callers and tables.
 
 | Function | Full target owner | Source contribution | State |
 | --- | ---: | ---: | --- |
-| `ExecuteStageScript` (`0x00404470`) | 2,736 bytes through `0x00404F1F` | 2,736 bytes | Nonexact; 1,026 diagnostic differences |
+| `ExecuteStageScript` (`0x00404470`) | 2,736 bytes through `0x00404F1F` | 2,736 bytes | Nonexact; 65 bytes differ (2026-12-24, `execute-stage-script-frontier`) |
 | SeekStageScriptMarker,0x00404F20 | 113 bytes through0x00404F90 | 113 bytes | Exact normal-COFF, 2 relocations |
 | BeginSecondaryStageTransition,0x00405130 | 159 bytes through0x004051CE | 159 bytes | Exact normal-COFF, 6 relocations |
 | BeginPrimaryStageTransition,0x004051D0 | 103 bytes through0x00405236 | 103 bytes | Exact normal-COFF, 3 relocations |

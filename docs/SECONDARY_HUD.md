@@ -1,5 +1,9 @@
 # Complete secondary HUD update
 
+**Current state (2026-12-24):** non-exact, 4,852/4,716 candidate/native bytes with 3,830
+differing (`update-secondary-hud-backlog` in [frontiers.toml](../config/frontiers.toml), which
+supersedes the checkpoint figures below).
+
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed
 boundaries and compiler observations are separate from exact acceptance; this

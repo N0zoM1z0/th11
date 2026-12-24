@@ -1,5 +1,9 @@
 # Large interpreter: operand storage, evaluation order and dispatch layout
 
+**Current state (2026-12-24):** non-exact, 7,069/7,093 candidate/native bytes with 5,071
+differing (`run-secondary-script-frontier` in [frontiers.toml](../config/frontiers.toml), which
+supersedes the checkpoint figures below).
+
 The current focus is the complete7,093-byte RunSecondaryScript owner at45B860.
 Its maintained source now recovers the native fixed120 stack allocation in the
 actual-caller context, all89 selector bytes and the physical order of all60

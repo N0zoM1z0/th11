@@ -1,5 +1,9 @@
 # Pause menu and replay editing
 
+**Current state (2026-12-24):** non-exact, 3,200/3,212 candidate/native bytes with 775
+differing (`pause-menu` in [frontiers.toml](../config/frontiers.toml), which
+supersedes the checkpoint figures below).
+
 ## Complete target owner
 
 Mapped-text-attested direct Ghidra code, references, explicit span, caller and

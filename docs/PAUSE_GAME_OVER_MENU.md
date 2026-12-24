@@ -1,5 +1,9 @@
 # TH11 game-over pause/replay menu (0x0042E6B0)
 
+**Current state (2026-12-24):** non-exact, 3,184/3,208 candidate/native bytes with 2,332
+differing (`update-pause-game-over-menu-backlog` in [frontiers.toml](../config/frontiers.toml), which
+supersedes the checkpoint figures below).
+
 The original Japanese TH11v1.00a game-over menu is maintained in
 `src/PauseGameOverMenu.cpp` under the descriptive name
 `UpdatePauseGameOverMenu`. Its owner and nominal class remain unproven.

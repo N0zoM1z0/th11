@@ -1,5 +1,9 @@
 # Continue/game-over follow-up menu
 
+**Current state (2026-12-24):** non-exact, 3,188/3,192 candidate/native bytes with 2,070
+differing (`pause-continue-menu` in [frontiers.toml](../config/frontiers.toml), which
+supersedes the checkpoint figures below).
+
 The full state machine remains source-present and non-exact; both its 365-byte
 `InsertPauseContinueScore` and 380-byte `PreparePauseContinueRecords`
 dependencies are now independently exact.

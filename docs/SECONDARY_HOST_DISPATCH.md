@@ -400,6 +400,11 @@ in `.analysis/gpt-6.2-sol-boss190/`.
 
 ## Motion source inside the large owner
 
+The four `SecondaryActorInstruction*.inc` fragments and the
+`probes/secondary-host-*-context.cpp` files named in this and the next few
+sections no longer exist. Their cases now live in
+`src/SecondaryActorInstructionCases.inc`.
+
 `src/SecondaryActorInstructionMotion.inc` implements all28 values118..133,
 covering16 physical primary targets and a4,517-byte union of entry intervals.
 This fragment is included inside the complete state-member switch in

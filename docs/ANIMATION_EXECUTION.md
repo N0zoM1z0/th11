@@ -1,5 +1,9 @@
 # Complete animation interpreter and update
 
+**Current state (2026-12-24):** non-exact, 12,056/12,056 candidate/native bytes with 68
+differing (`animation-execution-tween-context` in [frontiers.toml](../config/frontiers.toml), which
+supersedes the checkpoint figures below).
+
 `ExecuteAnimationVm` at `0x0044B4B0` has natural C++ source for the instruction
 interpreter, events, all nine tween updates and both generated-strip paths.
 Its 12,056-byte owner ends at `0x0044E3C7` and includes a 104-entry dispatch

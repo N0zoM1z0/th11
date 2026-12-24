@@ -17,12 +17,9 @@ compiler observations and useful failed approaches.
 - /GL stays with established owners. Public primary-TU acceptance requires cold
   receipts, full PE/MAP/PDB contribution identity, exhaustive fields and zero
   complete differences. Do not encode private registers or add inert storage.
-- Rebuild affected exact contexts through `config/match-units.toml`. Cache
-  retention is described in [ARTIFACTS](ARTIFACTS.md).
-  Historical build paths below may be archived rather than unpacked. Restore
-  only the required family using ARTIFACTS, or rebuild it from the retained
-  findings and drivers. Canonical exact and existing frontier outputs remain
-  unpacked; ARTIFACTS also records older frontier paths that have no cache.
+- Rebuild affected exact contexts through `config/match-units.toml`. No build
+  cache is kept, and older build paths named in these notes no longer exist;
+  [ARTIFACTS](ARTIFACTS.md) says where earlier experiment files are archived.
 - **Updated 2026-11-17:** linked field replay authenticates
   `eh_static = true` for the owner-named compiler CIL EH handler.
   The spell-stage factory (206 B), spell-stage destructor (317 B),

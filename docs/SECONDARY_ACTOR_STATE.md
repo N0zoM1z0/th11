@@ -7,7 +7,7 @@ animation position helpers, now have strict proofs. See the generated
 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
-| UpdateSecondaryActorState | 411750 | 4230 | 4,151-byte wide cold contribution; non-exact |
+| UpdateSecondaryActorState | 411750 | 4230 | 4,184 bytes, 2,559 differ (2026-12-24, `update-secondary-actor-state-backlog`) |
 | SelectSecondaryActorTransition | 417B40 | 561 | Exact; 8 fields |
 | AdvanceSecondaryMotion | 459540 | 75 | Exact; 2 fields |
 | ComposeSecondaryMotion | 459590 | 215 | Source present; non-exact |

@@ -5,6 +5,27 @@ Keep these private inputs intact: `resources/th11.exe`, `.tools/msvc900`,
 `.tools/wineprefix-msvc900`, `ghidra-project/` and
 `.analysis/factory-runtime/`. `build/` is disposable: every unit cold-builds.
 
+## Cleanup on 2026-12-24
+
+About 3.6 GB was released.
+
+- Deleted `build/` (3.3 GB, mostly source-variant probes).
+- Moved the 102 experiment folders under `.analysis/` (250 MB) into
+  `.analysis/archives/th11-analysis-runs-20261224.tar.zst` (3 MB, verified with
+  `tar -d`; SHA-256
+  `eed166b544a999965f1541f99a908149d1d963a52d0427d5b10c879eb22ec0e1`).
+  A `.analysis/<folder>/...` path cited by a note is inside that archive.
+- Compressed `.analysis/storage/th11-paused-git-copies-20261217.tsv` with zstd.
+- Deleted stale `reg*.tmp` registry files from the Wine prefix.
+
+Kept unpacked: the helper scripts at the top of `.analysis/`, `bullet/`,
+`helpers/`, `factory-runtime/`, `archives/` and `storage/`.
+
+```bash
+tar --zstd -xf .analysis/archives/th11-analysis-runs-20261224.tar.zst \
+    .analysis/gpt-6.2-sol-dispatch
+```
+
 ## Cleanup on 2026-12-23
 
 About 7.5 GB was released.
@@ -30,5 +51,5 @@ tar --zstd -xf .analysis/archives/th11-home-snapshots-20261223.tar.zst \
 Archives named by earlier handoffs (December 13 to 21) are no longer present.
 Historical notes and receipts may name binaries under `build/` or
 `$HOME/th11-*` that do not exist; rebuild the named unit instead. The index
-`.analysis/storage/th11-paused-git-copies-20261217.tsv` maps removed trial
+`.analysis/storage/th11-paused-git-copies-20261217.tsv.zst` maps removed trial
 copies to reachable Git blobs.

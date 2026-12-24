@@ -1,5 +1,9 @@
 # Secondary dialogue interpreter
 
+**Current state (2026-12-24):** non-exact, 7,008/6,980 candidate/native bytes with 4,022
+differing (`run-secondary-dialogue-frontier` in [frontiers.toml](../config/frontiers.toml), which
+supersedes the checkpoint figures below).
+
 `RunSecondaryDialogue` at `0x41D380` owns 6,980 native bytes. Its maintained
 source is `src/SecondaryDialogue.cpp` and the portrait and clear fragments.
 The current cold primary contribution is 7,008 bytes with 455 fields and
