@@ -68,7 +68,7 @@ Sizes are candidate/native bytes.
 | `ExecuteAnimationVm` `0x44B4B0` | 12,056/12,056, 68 differ (tween context): the ring's last Z add, opcodes 13/41/47/56/57/78/90/92/96/97. [Notes](ANIMATION_EXECUTION.md). |
 | `RunSecondaryScript` `0x45B860` | 7,069/7,093, native block order; popped-integer register and VM in ESI instead of EDI. [Notes](SECONDARY_INTERPRETER_CODEGEN.md). |
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980, call sequence aligned (252 calls); block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
-| `UpdateSecondaryHud` `0x41B380` | 4,716/4,716; register and stack-slot assignment. [Notes](SECONDARY_HUD.md). |
+| `UpdateSecondaryHud` `0x41B380` | 4,852/4,716; a shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryActorState` `0x411750` | 4,184/4,230, 2,559 differ; second spell test reload, stack slots, script register and two callee conventions. [Notes](SECONDARY_ACTOR_STATE.md). |
 | `UpdatePauseMenu` `0x42C8D0` | 3,200/3,212, **775** differ after the alignment fix. Not re-profiled since; start here. [Notes](PAUSE_MENU.md). |
 | `UpdatePauseContinueMenu` `0x42D9D0` / `GameOver` `0x42E6B0` | 3,188/3,192 and 3,184/3,208; call sequences aligned. |

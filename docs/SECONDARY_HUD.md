@@ -126,6 +126,37 @@ register flag comparisons, list/store scheduling and distance slot14/10. Full
 byte equality remains the criterion; size and matching call graphs grant no
 exact credit.
 
+## Linkage and source forms (2026-12-23)
+
+The frontier now links the screen-effect exact context plus the renderer
+dispatch and pause-entry sources, so every direct callee is a real owner. A
+smaller graph left four callees as data anchors, and with too few callers the
+screen-effect initializer took `self` in a register where the original pushes
+all six arguments.
+
+These forms match the original and are in the source:
+
+- the badge script is an `int`, the selection test is `>= 24`, and the badge
+  loop bound is the unsigned array count (`jb`);
+- the percentage is `value >= 10000 ? 100 : value * 100 / 10000`, and the bar
+  width uses a signed `tens * 4`;
+- the two gauge quads are written through inline setters that receive the VM;
+- the boss flags are read as one-bit fields, which gives two separate tests;
+- the indicator stage is an `if`/`else if` chain, not a `switch`;
+- the displayed boss bar clamps with `displayed > target`.
+
+With register names normalized, differing instructions fell from 529 to 250.
+
+One cause now dominates the allocation. The candidate keeps the constant `-2`
+in EDI for the effect timer's `flags &= ~1` and the later
+`self->flags &= ~1u`, so `self` loses EDI until the second half. Removing
+either clear in a diagnostic build makes the first 0x322 bytes follow the
+original. Bit-field members, `reinterpret_cast` bit views, bit-field setters,
+signed or `long` flag types, `volatile` and wider constant forms all keep the
+shared constant. Byte or word clears remove it but emit the wrong width. The
+remaining question is which source form keeps a 32-bit immediate at both
+sites.
+
 ## Drawing owner
 
 The separate complete2,378-byte drawing owner41C660 now has maintained source.

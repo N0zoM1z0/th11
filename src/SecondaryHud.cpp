@@ -13,6 +13,21 @@ __forceinline int Multiply(int left, int right)
 { return static_cast<int>(static_cast<unsigned int>(left) * right); }
 __forceinline float &VmFloat(AnimationVmView *vm, unsigned int offset)
 { return *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(vm) + offset); }
+// The gauge quads crop their texture through the two right-hand UVs.
+__forceinline void SetRightTextureU(AnimationVmView &vm, float u)
+{
+    vm.uv[1].x = u;
+    vm.uv[3].x = u;
+    vm.flags.value |= 8;
+}
+__forceinline void SetWidth(AnimationVmView &vm, float width)
+{
+    vm.flags.value |= 8;
+    vm.width = width;
+}
+struct HudBossFlagBits { unsigned int defeated : 1, unknown1 : 4, hidden : 1; };
+__forceinline HudBossFlagBits &BossFlags(SecondaryActorManagerView *boss)
+{ return reinterpret_cast<HudBossFlagBits &>(boss->state.flags); }
 __forceinline short &Event(void *vm)
 { return *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(vm) + 0x37c); }
 __forceinline unsigned char &Alpha(AnimationVmView *vm)
@@ -191,16 +206,13 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
             self->flags = (self->flags & ~0x100u) | 0xc0;
         }
     }
-    percent = g_SecondaryHostSelectionState.gaugeValue014 < 10000 ?
-        Multiply(g_SecondaryHostSelectionState.gaugeValue014, 100) / 10000 : 100;
+    percent = g_SecondaryHostSelectionState.gaugeValue014 >= 10000 ?
+        100 : Multiply(g_SecondaryHostSelectionState.gaugeValue014, 100) / 10000;
     int tens = percent / 10;
-    float offset = static_cast<float>(tens * 4.0 * 0.001953125 + (VmFloat(&self->gauges[1], 0x70) + 0.017578125));
-    VmFloat(&self->gauges[1], 0x78) = offset;
-    VmFloat(&self->gauges[1], 0x88) = offset;
-    self->gauges[1].flags.value |= 8;
-    VmFloat(&self->gauges[1], 0x4c) = static_cast<float>(Multiply(tens, 4) + 9.0);
-    self->gauges[2].flags.value |= 8;
-    VmFloat(&self->gauges[2], 0x4c) = 0.0f;
+    float offset = static_cast<float>(tens * 4.0 * 0.001953125 + (self->gauges[1].uv[0].x + 0.017578125));
+    SetRightTextureU(self->gauges[1], offset);
+    SetWidth(self->gauges[1], static_cast<float>(tens * 4 + 9.0));
+    SetWidth(self->gauges[2], 0.0f);
 
     SecondaryMasterView *master = g_SecondaryMaster;
     if (master)
@@ -244,7 +256,7 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
             self->bossTarget = static_cast<float>(value) / boss->state.counter.unknown004;
             if (self->bossDisplayed < self->bossTarget)
                 self->bossDisplayed = static_cast<float>(self->bossDisplayed + static_cast<double>(0.025f));
-            if (self->bossTarget < self->bossDisplayed) self->bossDisplayed = self->bossTarget;
+            if (self->bossDisplayed > self->bossTarget) self->bossDisplayed = self->bossTarget;
             if (self->flags & 8)
             {
                 if (g_SecondaryActorReferences->position.y >= 80.0f || g_SecondaryActorReferences->position.x > 0.0f)
@@ -262,16 +274,16 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
             }
             if (!self->title)
             {
-                short script = 0x69;
+                int script = 0x69;
                 switch (g_StageVariant)
                 {
-                case 1: if (g_SecondaryHostSelectionState.selection > 23) script = 0x6a; break;
+                case 1: if (g_SecondaryHostSelectionState.selection >= 24) script = 0x6a; break;
                 case 2: if (g_SecondaryHostSelectionState.selection < 24) goto secondary_hud_badges; script = 0x6b; break;
                 case 3: if (g_SecondaryHostSelectionState.selection < 24) goto secondary_hud_badges; script = 0x6c; break;
                 case 4: if (g_SecondaryHostSelectionState.selection < 24) goto secondary_hud_badges; script = 0x6d; break;
                 case 5: if (g_SecondaryHostSelectionState.selection < 24) goto secondary_hud_badges; script = 0x6e; break;
-                case 6: script = 0x6e + (g_SecondaryHostSelectionState.selection > 23); break;
-                case 7: script = 0x70 + (g_SecondaryHostSelectionState.selection > 23); break;
+                case 6: script = 0x6e + (g_SecondaryHostSelectionState.selection >= 24); break;
+                case 7: script = 0x70 + (g_SecondaryHostSelectionState.selection >= 24); break;
                 }
                 AnimationFileView *file = self->portraitFile;
                 LockAnimations();
@@ -284,7 +296,7 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
                 self->title = id.value;
             }
 secondary_hud_badges:
-            for (int i = 0; i < 10; ++i)
+            for (int i = 0; i < sizeof(self->badges) / sizeof(self->badges[0]); ++i)
             {
                 if (i < self->badgeCount)
                 {
@@ -295,7 +307,7 @@ secondary_hud_badges:
                         AnimationVmView *vm = AllocateSceneAnimationVm();
                         vm->flags.value |= 0x40000000;
                         vm->persistent020 = 0x16;
-                        InitializeSceneAnimationVm(vm, file, static_cast<short>(i + 0x2e));
+                        InitializeSceneAnimationVm(vm, file, i + 0x2e);
                         unsigned int id = PublishBadge(vm);
                         UnlockAnimations();
                         self->badges[i] = id;
@@ -344,44 +356,48 @@ secondary_hud_dialogue:
         }
         master = g_SecondaryMaster;
     }
-    if (master && master->Slot(0) && !(master->Slot(0)->state.flags & 0x20) && !(master->Slot(0)->state.flags & 1))
+    if (master && master->Slot(0) && !BossFlags(master->Slot(0)).hidden && !BossFlags(master->Slot(0)).defeated)
     {
         SecondaryActorManagerView *boss = master->Slot(0);
         bool spell = (SecondaryActorSpell()->flags & 1) != 0;
         if (spell)
         {
-            switch ((self->flags >> 1) & 3)
+            const unsigned int stage = (self->flags >> 1) & 3;
+            if (stage == 0)
             {
-            case 0:
                 if (boss->state.counter.unknown008 < 2000) { Event(&self->indicator) = 7; self->flags = (self->flags & ~4u) | 2; }
-                break;
-            case 1:
+            }
+            else if (stage == 1)
+            {
                 if (boss->state.counter.unknown008 < 1000) { Event(&self->indicator) = 8; self->flags = (self->flags & ~2u) | 4; }
-                break;
-            case 2:
+            }
+            else if (stage == 2)
+            {
                 if (boss->state.counter.unknown008 < 400) { Event(&self->indicator) = 9; self->flags |= 6; }
-                break;
-            case 3:
+            }
+            else if (stage == 3)
+            {
                 if (boss->state.counter.unknown008 > 400) { Event(&self->indicator) = 10; self->flags &= ~6u; }
-                break;
             }
         }
         else
         {
-            switch ((self->flags >> 1) & 3)
+            const unsigned int stage = (self->flags >> 1) & 3;
+            if (stage == 0)
             {
-            case 0:
                 if (boss->state.counter.unknown008 < 700) { Event(&self->indicator) = 7; self->flags = (self->flags & ~4u) | 2; }
-                break;
-            case 1:
+            }
+            else if (stage == 1)
+            {
                 if (boss->state.counter.unknown008 < 400) { Event(&self->indicator) = 8; self->flags = (self->flags & ~2u) | 4; }
-                break;
-            case 2:
+            }
+            else if (stage == 2)
+            {
                 if (boss->state.counter.unknown008 < 200) { Event(&self->indicator) = 9; self->flags |= 6; }
-                break;
-            case 3:
+            }
+            else if (stage == 3)
+            {
                 if (boss->state.counter.unknown008 > 200) { Event(&self->indicator) = 10; self->flags &= ~6u; }
-                break;
             }
         }
         ExecuteAnimationVm(&self->indicator);
