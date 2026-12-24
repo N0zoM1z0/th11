@@ -48,8 +48,8 @@
     }
     if (self->positionTween.duration)
     {
-        if (!(self->flags.value & 0x100u)) self->position = StepStageVectorTween(&self->positionTween);
-        else self->otherPosition = StepStageVectorTween(&self->positionTween);
+        if (!(self->flags.value & 0x100u)) self->position = self->positionTween.Step();
+        else self->otherPosition = self->positionTween.Step();
     }
     if (self->colorTween.duration)
     {
@@ -66,7 +66,7 @@
     }
     if (self->rotationTween.duration)
     {
-        self->rotation = StepStageVectorTween(&self->rotationTween);
+        self->rotation = self->rotationTween.Step();
         self->flags.value |= 4;
     }
     if (self->color2Tween.duration)

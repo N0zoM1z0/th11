@@ -1007,8 +1007,8 @@ StepMusicFadeMode2,0x0045AE20,function
 StepMusicFadeMode3,0x0045AE60,function
 StepMusicFadeMode4,0x0045AEA0,function
 StepSecondaryPairTween,0x004191F0,function
-StepStageFogTween,0x004055D0,function
-StepStageVectorTween,0x00405240,function
+StageFogTween::Step,0x004055D0,function
+StageVectorTween::Step,0x00405240,function
 StopMenuAnimation,0x004391C0,function
 StopMusicStream,0x0045AB70,function
 StopRuntimeThread,0x00459430,function

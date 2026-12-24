@@ -44,6 +44,7 @@ struct StageTweenResult : CameraVector
 
 struct StageVectorTween
 {
+    struct StageTweenResult Step();
     CameraVector initial, target, control1, control2;
     StageTimerView time;
     int duration, mode;
@@ -68,6 +69,7 @@ struct StageFogResult : StageFogView
 
 struct StageFogTween
 {
+    struct StageFogResult Step();
     StageFogView initial, target, control1, control2;
     StageTimerView time;
     int duration, mode;

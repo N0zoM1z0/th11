@@ -32,12 +32,6 @@ static __forceinline void ScriptVector(CameraVector &output, const float *values
     output.z = values[2];
 }
 
-static inline CameraVector ReadScriptVector(const float *values)
-{
-    CameraVector result = { values[0], values[1], values[2] };
-    return result;
-}
-
 static __forceinline void ScriptTweenFrame(StageTimerView &timer, int frame)
 {
     if (!(timer.flags & 1))
@@ -170,7 +164,8 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
         }
         case 10:
         {
-            const CameraVector control1 = ReadScriptVector(values + 2);
+            CameraVector control1;
+            ScriptVector(control1, values + 2);
             CameraVector endpoint;
             ScriptVector(endpoint, values + 5);
             CameraVector control2 = { values[8], values[9], values[10] };
@@ -270,16 +265,16 @@ ApplyTweens:
     if (state.targetTween.duration)
     {
         CameraVector &output = self->camera.view.targetOffset;
-        output = StepStageVectorTween(&state.targetTween);
+        output = state.targetTween.Step();
     }
     if (state.positionTween.duration)
     {
         CameraVector &output = self->camera.view.position;
-        output = StepStageVectorTween(&state.positionTween);
+        output = state.positionTween.Step();
     }
     if (state.fogTween.duration)
     {
-        CameraFog(self) = StepStageFogTween(&state.fogTween);
+        CameraFog(self) = state.fogTween.Step();
     }
 
     if (!state.oscillator)

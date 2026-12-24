@@ -1010,3 +1010,17 @@ Open: the native code re-reads the spell and enemy globals for the second
 spell test; the pair and tween result slots sit 8 and 4 bytes higher; the
 selected script stays in EDI; `CreatePositionedVmId` and
 `FindAnimationVmById` take different registers.
+
+## Direction, blink and mesh forms (2026-12-24)
+
+- The direction script is initialized after the direction is computed.
+- The blink test is `else if (current % 4 == 0) { ... } else` clear the bit,
+  so the clearing arm follows the colour arm.
+- The mesh centre is read through a `const CameraVector &` to the world
+  position.
+- The two sine terms are written into the displacement without a named
+  `wave` local.
+
+Open: the global load order before the second spell test, `test byte` against
+our `test dword` for the direction flag, two callee argument conventions and
+the x87 order of the displacement scale.

@@ -108,82 +108,82 @@ static __forceinline TweenVector &TweenValue(CameraVector &value)
     return static_cast<TweenVector &>(value);
 }
 
-StageTweenResult __stdcall StepStageVectorTween(StageVectorTween *self)
+StageTweenResult StageVectorTween::Step()
 {
-    if (self->duration > 0)
+    if (duration > 0)
     {
-        AdvanceStageTimer(&self->time);
-        if (self->time.current >= self->duration)
+        AdvanceStageTimer(&time);
+        if (time.current >= duration)
         {
-            SetStageTimer(&self->time, self->duration);
-            self->duration = 0;
-            if (self->mode != 7)
-                return TweenValue(self->target);
-            return TweenValue(self->initial);
+            SetStageTimer(&time, duration);
+            duration = 0;
+            if (mode != 7)
+                return TweenValue(target);
+            return TweenValue(initial);
         }
     }
-    if (self->mode == 7)
+    if (mode == 7)
     {
-        const TweenVector previous = TweenValue(self->initial);
-        return TweenValue(self->initial) = previous + TweenValue(self->target);
+        const TweenVector previous = TweenValue(initial);
+        return TweenValue(initial) = previous + TweenValue(target);
     }
-    if (self->mode == 17)
+    if (mode == 17)
     {
-        const TweenVector previous = TweenValue(self->initial);
-        TweenValue(self->initial) = previous + TweenValue(self->control2);
-        TweenValue(self->control2) = TweenValue(self->control2) + TweenValue(self->target);
-        return TweenValue(self->initial);
+        const TweenVector previous = TweenValue(initial);
+        TweenValue(initial) = previous + TweenValue(control2);
+        TweenValue(control2) = TweenValue(control2) + TweenValue(target);
+        return TweenValue(initial);
     }
-    if (self->mode == 8)
+    if (mode == 8)
     {
-        float progress = self->time.fraction / self->duration;
+        float progress = time.fraction / duration;
         float a = static_cast<float>((2.0 * progress + 1.0) * ((progress - 1.0) * (progress - 1.0)));
         float b = static_cast<float>((3.0 - 2.0 * progress) * (progress * progress));
         float c = static_cast<float>((1.0 - progress) * (1.0 - progress) * progress);
         float d = static_cast<float>((progress - 1.0) * progress * progress);
-        return TweenValue(self->initial) * a + TweenValue(self->target) * b +
-            TweenValue(self->control1) * c + TweenValue(self->control2) * d;
+        return TweenValue(initial) * a + TweenValue(target) * b +
+            TweenValue(control1) * c + TweenValue(control2) * d;
     }
-    float factor = StageVectorTweenFactor(self);
-    return (TweenValue(self->target) - TweenValue(self->initial)) * factor + self->initial;
+    float factor = StageVectorTweenFactor(this);
+    return (TweenValue(target) - TweenValue(initial)) * factor + initial;
 }
 
-StageFogResult __stdcall StepStageFogTween(StageFogTween *self)
+StageFogResult StageFogTween::Step()
 {
-    if (self->duration > 0)
+    if (duration > 0)
     {
-        AdvanceStageTimer(&self->time);
-        if (self->time.current >= self->duration)
+        AdvanceStageTimer(&time);
+        if (time.current >= duration)
         {
-            SetStageTimer(&self->time, self->duration);
-            self->duration = 0;
-            if (self->mode != 7)
-                return self->target;
-            return self->initial;
+            SetStageTimer(&time, duration);
+            duration = 0;
+            if (mode != 7)
+                return target;
+            return initial;
         }
     }
-    if (self->mode == 7)
+    if (mode == 7)
     {
-        StageFogView previous = self->initial;
-        StageFogView result = previous + self->target;
-        self->initial = result;
+        StageFogView previous = initial;
+        StageFogView result = previous + target;
+        initial = result;
         return result;
     }
-    if (self->mode == 17)
+    if (mode == 17)
     {
-        StageFogView previous = self->initial;
-        StageFogView result = previous + self->control2;
-        self->initial = result;
-        self->control2 = self->control2 + self->target;
+        StageFogView previous = initial;
+        StageFogView result = previous + control2;
+        initial = result;
+        control2 = control2 + target;
         return result;
     }
-    if (self->mode == 8)
+    if (mode == 8)
     {
-        float progress = self->time.fraction / self->duration;
+        float progress = time.fraction / duration;
         float a, b, c, d;
         HermiteCoefficients(progress, a, b, c, d);
-        return ((self->initial * a + self->target * b) + self->control1 * c) + self->control2 * d;
+        return ((initial * a + target * b) + control1 * c) + control2 * d;
     }
-    float factor = StageFogTweenFactor(self);
-    return (self->target - self->initial) * factor + self->initial;
+    float factor = StageFogTweenFactor(this);
+    return (target - initial) * factor + initial;
 }

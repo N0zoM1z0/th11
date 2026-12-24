@@ -6267,3 +6267,27 @@ All three pause menus share these source forms, read from native listings:
 Link context mattered as much as source. The runtime mode setter needs its
 dynamic caller probe, the animation factory needs its own context, and the
 replay destructor and record helper need their definitions.
+
+## A register argument set up after the stack pushes suggests a member function (2026-12-24)
+
+A hidden-return helper declared free, `StageFogResult __stdcall Step(Tween *)`,
+and the member `StageFogResult Tween::Step()` can compile to identical bodies
+under `/GL`, with the same private registers. Callers differ: for the member,
+`this` is evaluated last, so the return-buffer address is pushed before the
+register receiving `this` is adjusted (`push ecx; add ebx,0xe8; call`). The
+free function adjusts the register first.
+
+Both stage tween steppers are members. The change left their 883- and 737-byte
+bodies and the 68-byte animation VM residual unchanged, and aligned every
+instruction of `ExecuteStageScript`. Check other `add`/`lea`-versus-`push`
+order residuals against a member declaration.
+
+## Fill-style and value-returning vector reads allocate different slots (2026-12-24)
+
+In `ExecuteStageScript` opcode 10, `const CameraVector control1 =
+ReadScriptVector(values + 2);` left every low scalar slot four bytes below
+native. `CameraVector control1; ScriptVector(control1, values + 2);` produced
+the native frame and closed the last 60 bytes. The instruction sequence was
+identical either way. When a frame has the right size but a block of slots is
+shifted, try the other initialization form for a nearby aggregate, even one
+used in a different switch case.

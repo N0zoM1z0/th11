@@ -72,12 +72,12 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
     }
     if (self->localTween.duration)
     {
-        self->local.velocity = StepStageVectorTween(&self->localTween) - self->local.position;
+        self->local.velocity = self->localTween.Step() - self->local.position;
     }
     else AdvanceSecondaryMotion(&self->local);
     if (self->offsetTween.duration)
     {
-        self->offset.velocity = StepStageVectorTween(&self->offsetTween) - self->offset.position;
+        self->offset.velocity = self->offsetTween.Step() - self->offset.position;
     }
     else AdvanceSecondaryMotion(&self->offset);
     ComposeSecondaryMotion(&self->local);
@@ -208,11 +208,11 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
     }
     if (self->flags & 0x10000)
     {
-        int script = 0;
         int direction = self->world.velocity.x < static_cast<double>(-0.1f) ? -1 :
             self->world.velocity.x > static_cast<double>(0.1f) ? 1 : 0;
         if (self->direction != direction)
         {
+            int script = 0;
             switch (self->direction)
             {
             case -1: script = direction ? 2 : 3; break;
@@ -285,19 +285,21 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
                 QueueSecondaryActorSound(0x23, self->world.position.x);
             else QueueSecondaryActorSound(0x13, self->world.position.x);
         }
-        else if (self->frame.current % 4)
-            vm->flags.value &= ~0x8000u;
-        else if (self->flags & 0x4080000)
+        else if (self->frame.current % 4 == 0)
         {
-            SecondaryActorSpellView *spell = SecondaryActorSpell();
-            if ((!(spell->flags & 1) || !(spell->flags & 8)) &&
-                (((spell->flags & 1) && self->owner->state.counter.unknown008 < 100) ||
-                 (!(spell->flags & 1) && self->owner->state.counter.unknown008 < 500)))
+            if (self->flags & 0x4080000)
             {
-                vm->flags.value |= 0x8000;
-                animation->color = 0xff0000ff;
+                SecondaryActorSpellView *spell = SecondaryActorSpell();
+                if ((!(spell->flags & 1) || !(spell->flags & 8)) &&
+                    (((spell->flags & 1) && self->owner->state.counter.unknown008 < 100) ||
+                     (!(spell->flags & 1) && self->owner->state.counter.unknown008 < 500)))
+                {
+                    vm->flags.value |= 0x8000;
+                    animation->color = 0xff0000ff;
+                }
             }
         }
+        else vm->flags.value &= ~0x8000u;
     }
     else
     {
@@ -318,13 +320,14 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
         else if (self->meshProgress < 64.0f)
             alpha = static_cast<unsigned char>(static_cast<int>(
                 (self->meshProgress - 32.0) * 255.0 * 0.03125));
-        CameraVector center = self->world.position;
+        const CameraVector &position = self->world.position;
+        CameraVector center = position;
         float extent = static_cast<float>(radius * 2.0 + 40.0);
         ResetStageMesh(self->mesh, static_cast<float>((center.x - radius) - 20.0),
             static_cast<float>((center.y - radius) - 20.0), extent, extent);
-        center.x = static_cast<float>(self->world.position.x + 32.0 + 192.0);
-        center.y = static_cast<float>(self->world.position.y + 16.0);
-        center.z = self->world.position.z;
+        center.x = static_cast<float>(position.x + 32.0 + 192.0);
+        center.y = static_cast<float>(position.y + 16.0);
+        center.z = position.z;
         RenderVertex *vertex = self->mesh->vertices;
         for (int row = 0; row < self->mesh->rows; ++row)
         {
@@ -357,10 +360,8 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
                     delta.x = magnitude * delta.x;
                     delta.y = magnitude * delta.y;
                     delta.z = magnitude * delta.z;
-                    float wave = static_cast<float>(sin(static_cast<double>(phase.x)));
-                    delta.x = wave * factor * amplitude + delta.x;
-                    wave = static_cast<float>(sin(static_cast<double>(phase.y)));
-                    delta.y = wave * factor * amplitude + delta.y;
+                    delta.x = static_cast<float>(sin(static_cast<double>(phase.x))) * factor * amplitude + delta.x;
+                    delta.y = static_cast<float>(sin(static_cast<double>(phase.y))) * factor * amplitude + delta.y;
                     vertex->x = vertex->x + delta.x;
                     vertex->y = vertex->y + delta.y;
                     vertex->z = 0.0f;

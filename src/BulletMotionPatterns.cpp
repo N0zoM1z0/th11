@@ -193,7 +193,7 @@ int __stdcall UpdateBulletVelocityTween(BulletUpdateRecordView *self)
     {
         CameraVector previous = self->position;
         StageVectorTween *tween = reinterpret_cast<StageVectorTween *>(self->unknown8bc + 4);
-        CameraVector position = StepStageVectorTween(tween);
+        CameraVector position = tween->Step();
         CameraVector velocity = { position.x - previous.x, position.y - previous.y,
             position.z - previous.z };
         self->velocity = velocity;

@@ -8,10 +8,14 @@ Direct local Ghidra review attested the mapped text hash and reconciled full
 flows, returns, references and neighbors. The reviewed owners are contiguous,
 without embedded tables or external interior references.
 
+Both steppers are members of their tween types (2026-12-24). Their bodies match
+either way; the member declaration gives callers the native argument order. Text
+below that names `StepStageVectorTween` or `StepStageFogTween` refers to them.
+
 | Function | Address | Target bytes | Selected candidate bytes | State |
 | --- | --- | ---: | ---: | --- |
-| StepStageVectorTween | 00405240 | 883 | 883 | Exact linked unit (four reviewed fields; zero differences) |
-| StepStageFogTween | 004055D0 | 737 | 794 (StageTween family); 737 (wide proof) | Exact only in the separate wide secondary link (step-stage-fog-tween) |
+| StageVectorTween::Step | 00405240 | 883 | 883 | Exact linked unit (four reviewed fields; zero differences) |
+| StageFogTween::Step | 004055D0 | 737 | 794 (StageTween family); 737 (wide proof) | Exact only in the separate wide secondary link (step-stage-fog-tween) |
 | StageVectorTweenFactor | 00405960 | 39 | 39 | Exact linked unit |
 | StageFogTweenFactor | 00405990 | 45 | 45 | Exact linked unit |
 | SubtractStageFog | 004059D0 | 61 | 61 | Exact linked unit |

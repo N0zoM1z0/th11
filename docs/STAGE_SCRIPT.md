@@ -6,7 +6,7 @@ section and reconciled its full extent, instruction flow, callers and tables.
 
 | Function | Full target owner | Source contribution | State |
 | --- | ---: | ---: | --- |
-| `ExecuteStageScript` (`0x00404470`) | 2,736 bytes through `0x00404F1F` | 2,736 bytes | Nonexact; 65 bytes differ (2026-12-24, `execute-stage-script-frontier`) |
+| `ExecuteStageScript` (`0x00404470`) | 2,736 bytes through `0x00404F1F` | 2,736 bytes | Exact linked unit, 78 fields (`execute-stage-script`) |
 | SeekStageScriptMarker,0x00404F20 | 113 bytes through0x00404F90 | 113 bytes | Exact normal-COFF, 2 relocations |
 | BeginSecondaryStageTransition,0x00405130 | 159 bytes through0x004051CE | 159 bytes | Exact normal-COFF, 6 relocations |
 | BeginPrimaryStageTransition,0x004051D0 | 103 bytes through0x00405236 | 103 bytes | Exact normal-COFF, 3 relocations |
@@ -20,8 +20,8 @@ Three alignment bytes follow. Its18-entry instruction table occupies
 bytes. All25 apparent external interior references originate in these owned
 tables and resolve inside the primary code body. The next function starts at
 404F20 without intervening padding. The initial2,633-byte inventory extent was
-incomplete; the ledger includes both tables. `execute-stage-script-frontier`
-now declares all 78 native fields: 51 external fields and 27 local fields
+incomplete; the ledger includes both tables. `execute-stage-script`
+declares all 78 native fields: 51 external fields and 27 local fields
 (the two switch bases and 25 cells). The registration instruction at
 `0x404478` supplies the owner-named handler address `0x48A84C`. Handler and
 cleanup code are separate owners. The native fog call targets
@@ -29,6 +29,17 @@ cleanup code are separate owners. The native fog call targets
 The complete code and reference review is in
 `.analysis/stage-script-code-review-20261205.txt` and
 `.analysis/stage-script-eh-review-20261205.txt`.
+
+## 2026-12-24: exact
+
+Two source facts closed the last 65 bytes. The paragraphs below record earlier
+states.
+
+- The fog and vector tween steppers are members (`StageFogTween::Step`,
+  `StageVectorTween::Step`). Native pushes the return buffer before adjusting
+  the register that receives `this`.
+- Opcode 10 declares `control1` and fills it with `ScriptVector`. A
+  value-returning read left every low scalar slot four bytes below native.
 
 ## 2026-11-27: barrier-free source and remaining stack layout
 

@@ -1001,8 +1001,8 @@ StepMusicFadeMode2
 StepMusicFadeMode3
 StepMusicFadeMode4
 StepSecondaryPairTween
-StepStageFogTween
-StepStageVectorTween
+StageFogTween::Step
+StageVectorTween::Step
 StopMenuAnimation
 StopMusicStream
 StopRuntimeThread
