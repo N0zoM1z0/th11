@@ -30059,11 +30059,12 @@ source = "src/MenuJoystick.cpp"
 inputs = []
 output_dir = "build/match-linked/MenuJoystickBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?UpdateMenuPage04@@YGHPAUMenuControllerView@@@Z"
+entry = "MenuControllerProbe@4"
 functions = ["UpdateMenuPage04"]
 symbol = "?UpdateMenuPage04@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043B9D0
 size = 908
+support_sources = ["src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "probes/input-object-address-context.cpp"]
 linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
@@ -31063,6 +31064,7 @@ functions = ["SampleSecondaryActorDamage"]
 symbol = "?SampleSecondaryActorDamage@@YGHPBUCameraVector@@PBM@Z"
 target_address = 0x004347F0
 size = 1579
+support_sources = ["src/SecondaryActorUpdate.cpp", "src/StageTween.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorCounters.cpp", "src/StageMesh.cpp", "src/SecondaryActorThreads.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorEffectFinish.cpp", "src/SecondaryActorTransition.cpp", "src/SecondaryPairTween.cpp", "src/SecondaryDamageSound.cpp", "src/AnimationVmFactory.cpp", "src/MeshEffects.cpp", "src/SecondaryAnimationScriptSwitch.cpp", "src/AngleMath.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryScript.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryCounter.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp"]
 linkages = []
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryDamageSupport context; fields unreviewed.
@@ -31657,6 +31659,7 @@ functions = ["UpdateSecondaryProjectiles"]
 symbol = "?UpdateSecondaryProjectiles@@YGHPAUSecondaryDamageReferencesView@@@Z"
 target_address = 0x00434440
 size = 896
+support_sources = ["src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryClearing.cpp", "src/StageTween.cpp", "src/SecondaryPlayerSpecialActivation.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryPlayerDeath.cpp", "src/SecondaryPlayerDrop.cpp", "src/SecondaryPauseEntry.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryMotionPolar.cpp", "src/AngleMath.cpp", "src/SecondaryActorMotion.cpp", "src/AnimationExecution.cpp", "src/SecondaryPatternDispatch.cpp"]
 linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.

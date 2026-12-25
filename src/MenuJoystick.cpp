@@ -90,15 +90,14 @@ int __stdcall UpdateMenuPage04(MenuControllerView *self)
         }
         if (g_InputState.pressed & 0x80001)
         {
-            if (selection->current == 5)
+            switch (selection->current)
             {
+            case 5:
                 LoadBindings(self);
                 ApplyMenuJoystickBindings(self);
                 g_SoundManagerQueue.QueueEffect(10);
                 return 1;
-            }
-            if (selection->current == 6)
-            {
+            case 6:
                 g_JoystickBindings.fire = self->joystickBindings[0];
                 g_JoystickBindings.bomb = self->joystickBindings[1];
                 g_JoystickBindings.slow = self->joystickBindings[2];

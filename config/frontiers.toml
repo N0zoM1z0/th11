@@ -882,13 +882,6 @@ candidate_size = 112
 target_sha256 = "3af9f66e4fdf1e11ed9dfc9ef91c7e6125067d62c4cf6b0e1697cc4b61c817ce"
 residual = ["0-2", "4", "6-D", "12-13", "18-1A", "1C-1F", "24-2A", "35-37", "3C-3D", "40-43", "48-4F", "70-8B"]
 
-[frontier.update-menu-page04-backlog]
-function = "UpdateMenuPage04"
-unit = "update-menu-page04-backlog"
-candidate_size = 880
-target_sha256 = "d8da9bc766a8349e101f4c5df4a1b5ea7de41b2a894a5e497e19743624e14a33"
-residual = ["0", "2-14", "19-1C", "1E-38", "3B-3F", "41-4A", "50-57", "59-5A", "5F-61", "66-68", "6D-6F", "74-79", "7B-7D", "82-87", "89-8B", "90", "93-94", "98-9D", "9F-A6", "AB-BB", "C0-C9", "CE-D5", "D7-E1", "E6-E9", "EB", "ED-EE", "F0-FC", "101-104", "109-10E", "113-116", "11B-11E", "123-128", "12E-136", "13B-13E", "141-144", "149-15B", "160", "165-176", "178-17F", "184", "189-18B", "18D-197", "19C-19E", "1A3-1A5", "1AA-1B3", "1B8-1C1", "1C6-1D3", "1D5-1DC", "1E1-1E3", "1E6-1E9", "1EB-1EE", "1F0-1FA", "1FF-201", "206-208", "20D-216", "21B-224", "229-22F", "231-236", "23A-23D", "23F", "244-246", "24B-263", "265-269", "26B-275", "27A-283", "288-289", "28E-28F", "294-29D", "2A2-2A3", "2A8-2A9", "2AE-2AF", "2B4-2B5", "2BA-2BB", "2C0-2C1", "2C6-2C7", "2CC-2CD", "2D2-2D3", "2D8-2DA", "2DF-2E6", "2EB-2ED", "2F2-2F8", "2FA-314", "317-31C", "31E-328", "32D-33B", "33D-343", "348-34C", "351-359", "35B", "370-38B"]
-
 [frontier.assign-menu-joystick-button-backlog]
 function = "AssignMenuJoystickButton"
 unit = "assign-menu-joystick-button-backlog"
@@ -1598,3 +1591,10 @@ unit = "draw-secondary-hud-backlog"
 candidate_size = 2378
 target_sha256 = "5fc70f824128d20260cae3b05811df20392329981d5e43e799791203839f41a2"
 residual = ["40", "45", "47", "4F", "119", "124", "139", "161-163", "167-16B", "16D", "17A", "189", "18E", "194", "1EF", "1F4-1F6", "1F8-204", "206-208", "20B-20C", "211-218", "21D-23F", "242-251", "256", "25B-25C", "261-262", "267-275", "278-27A", "27F-287", "289-28C", "28E-2A9", "2AE-2B3", "2B8-2BE", "2C3-2C4", "2C9-2CA", "2CF-2D5", "2D7-2E1", "2E6", "2EB-2F0", "2F5-2F9", "2FE", "303-307", "309-32A", "32C-32F", "333-339", "33B-344", "346-347", "34C-34D", "350-35D", "35F-360", "365-366", "36B-370", "375-37A", "37F-383", "388-3B5", "3BA-3BE", "3C0-3C9", "3CC-3CE", "46D", "473-475", "47A-47B", "480-485", "48A-48F", "493-4A5", "713", "731", "747", "7DF", "87F", "885", "887-888"]
+
+[frontier.update-menu-page04-backlog]
+function = "UpdateMenuPage04"
+unit = "update-menu-page04-backlog"
+candidate_size = 908
+target_sha256 = "d8da9bc766a8349e101f4c5df4a1b5ea7de41b2a894a5e497e19743624e14a33"
+residual = ["4-B", "D", "ED-EF", "F2", "2E5-2E7", "2EA", "346-348", "34B", "36D-36F", "372"]
