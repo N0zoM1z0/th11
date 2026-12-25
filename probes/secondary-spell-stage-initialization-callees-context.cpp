@@ -19,6 +19,6 @@ extern "C" int __stdcall SpellInitCalleesProbe(const char *name, int index,
         BindAnimationScript(file, script, vm);
     }
     PositionSecondaryAnimation(id, position);
-    QueueMeshEffectSound(sound);
+    g_SoundManagerQueue.QueueEffect(sound);
     return CreateAnimationVmId(file, script, flags).value;
 }

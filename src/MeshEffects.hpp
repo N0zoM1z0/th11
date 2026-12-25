@@ -1,5 +1,6 @@
 #pragma once
 
+#include "SoundQueue.hpp"
 #include "StageMesh.hpp"
 
 // Partial physical views; the original gameplay class identities remain open.
@@ -31,4 +32,3 @@ int __stdcall InitializeColumnMeshEffect(MeshEffectControllerView *self);
 int __stdcall InitializeSquareMeshEffect(MeshEffectControllerView *self);
 int __fastcall SquareMeshVmCallback(AnimationVmView *vm);
 void __cdecl UpdateMeshEffectSpellState();
-void __stdcall QueueMeshEffectSound(int sound);

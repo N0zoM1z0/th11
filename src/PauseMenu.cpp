@@ -124,11 +124,11 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         if (Vertical(&self->selection))
         {
             SignalChoice(self, 7);
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
         }
         if (g_InputState.pressed & 0x80001)
         {
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             switch (self->selection.current)
             {
             case 0:
@@ -154,7 +154,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         }
         if (!self->openingKind && (g_InputState.pressed & 0x200000))
         {
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x50));
             self->state = 4;
             SetStageTimer(&self->time, 0);
@@ -163,7 +163,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         }
         if (g_InputState.pressed & 0x10000)
         {
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, 0x4e));
             self->state = 4;
             SetStageTimer(&self->time, 0);
@@ -187,11 +187,11 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         if (Vertical(&self->selection))
         {
             SignalChoice(self, 15);
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
         }
         if (g_InputState.pressed & 0x80001)
         {
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             switch (self->selection.current)
             {
             case 0:
@@ -218,7 +218,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
         break;
     case 9:
         if (self->time.current < 10) break;
-        if (Vertical(&self->selection)) QueueMeshEffectSound(12);
+        if (Vertical(&self->selection)) g_SoundManagerQueue.QueueEffect(12);
         if (g_InputState.pressed & 0x80001)
         {
             self->state = 10;
@@ -246,7 +246,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             int length = 8;
             while (length > 0 && self->name[length - 1] == ' ') --length;
             self->namePosition = length;
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             return;
         }
         if (g_InputState.pressed & 0x102)
@@ -265,7 +265,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             self->state = 4;
             Choose(1, &self->selection);
             SetStageTimer(&self->time, 0);
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
         }
         break;
     case 10:
@@ -293,7 +293,7 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
             if (remainder != 12) MoveSecondaryDebugSelection(keyboard, 1);
             else MoveSecondaryDebugSelection(keyboard, -12);
         }
-        if (keyboard->previous != keyboard->current) QueueMeshEffectSound(12);
+        if (keyboard->previous != keyboard->current) g_SoundManagerQueue.QueueEffect(12);
         if (g_InputState.pressed & 0x80001)
         {
             int key = keyboard->current;
@@ -305,13 +305,13 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
                 {
                     --self->namePosition;
                     self->name[self->namePosition] = ' ';
-                    QueueMeshEffectSound(11);
+                    g_SoundManagerQueue.QueueEffect(11);
                 }
                 return;
             }
             else if (key == 90)
             {
-                QueueMeshEffectSound(44);
+                g_SoundManagerQueue.QueueEffect(44);
                 sprintf(filename, "th11_%.2d.rpy", self->selection.current + 1);
                 DeletePauseMenuReplay(self->replays[self->selection.current]);
                 WritePauseMenuReplay(filename, self->name, 1);
@@ -322,11 +322,11 @@ void __stdcall UpdatePauseMenu(PauseMenuView *self)
                 strcpy(reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0, self->name);
                 return;
             }
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
         }
         if (g_InputState.pressed & 0x102)
         {
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             if (!self->namePosition)
             {
                 self->state = 9;

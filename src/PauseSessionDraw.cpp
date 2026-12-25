@@ -57,9 +57,9 @@ __forceinline const PauseRankingRow &RankingRow(int row)
 // keyboard at its fixed screen position.
 void __stdcall DrawPauseNameEntry(PauseContinueMenuView *self, CameraVector position)
 {
-    AsciiManagerPrint(TextView(g_AsciiManager), &position.x, "%s", self->pause.name);
+    AsciiManagerPrint(TextView(g_AsciiManager), &position.x, "%s", self->name);
 
-    const int cursor = self->pause.namePosition;
+    const int cursor = self->namePosition;
     position.x += cursor * 9;
     if (cursor == 8)
         position.x = static_cast<float>(position.x - 9.0);
@@ -75,7 +75,7 @@ void __stdcall DrawPauseNameEntry(PauseContinueMenuView *self, CameraVector posi
     for (int key = 0; key < 91; ++key)
     {
         ascii = static_cast<AsciiManagerObject * volatile &>(g_AsciiManager);
-        ascii->color = RowColor(self->pause.keyboard.current == key);
+        ascii->color = RowColor(self->keyboard.current == key);
         int glyph;
         if (key < 88) glyph = static_cast<signed char>(g_MenuScoreNameKeys[key]);
         else if (key == 88) glyph = 0x81;
@@ -97,7 +97,7 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
 {
     AsciiManagerObject *ascii = g_AsciiManager;
     RenderBatchView *renderer = g_RenderBatch;
-    PauseMenuView &pause = self->pause;
+    PauseMenuView &pause = *self;
     ascii->unknown18494 = 1;
     if (!FindAnimationVmById(renderer, pause.backdrop))
         pause.backdrop.value = 0;

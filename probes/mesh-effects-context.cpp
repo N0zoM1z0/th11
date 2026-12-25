@@ -43,5 +43,5 @@ extern "C" __declspec(dllexport) unsigned int __stdcall RandomProbe(RandomStateV
 
 extern "C" __declspec(dllexport) void __stdcall SoundQueueProbe(int sound)
 {
-    QueueMeshEffectSound(sound);
+    g_SoundManagerQueue.QueueEffect(sound);
 }

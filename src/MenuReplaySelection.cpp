@@ -84,13 +84,13 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
         if (ReplayNavigation(0x20)) MoveSecondaryDebugSelection(&row, 1);
         if (ReplayNavigation(0x40)) MoveSecondaryDebugSelection(&group, -1);
         if (ReplayNavigation(0x80)) MoveSecondaryDebugSelection(&group, 1);
-        if (group.previous != group.current) QueueMeshEffectSound(12);
-        if (row.previous != row.current) QueueMeshEffectSound(12);
+        if (group.previous != group.current) g_SoundManagerQueue.QueueEffect(12);
+        if (row.previous != row.current) g_SoundManagerQueue.QueueEffect(12);
         unsigned int pressed = g_InputState.pressed;
         if (pressed & 0x102)
         {
             SetConfigurationMenuState(&page, 5);
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             self->flags |= 4;
             return 1;
         }
@@ -99,7 +99,7 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
             SetConfigurationMenuState(&page, 4);
             replay.selectedRecord = group.current * 25 + row.current;
             PushConfigurationSelection(&row);
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             page.selection.count = 7;
             int count = row.count;
             if (count)
@@ -125,7 +125,7 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
         row.previous = row.current;
         if (ReplayNavigation(0x10)) MoveSecondaryDebugSelection(&row, -1);
         if (ReplayNavigation(0x20)) MoveSecondaryDebugSelection(&row, 1);
-        if (row.previous != row.current) QueueMeshEffectSound(12);
+        if (row.previous != row.current) g_SoundManagerQueue.QueueEffect(12);
         unsigned int pressed = g_InputState.pressed;
         if (pressed & 0x102)
         {
@@ -133,7 +133,7 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
             row.count = 25;
             row.excludedCount = 0;
             SetConfigurationMenuState(&page, 2);
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             return 1;
         }
         if (pressed & 0x80001)

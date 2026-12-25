@@ -100,7 +100,7 @@ void __stdcall FinishSecondarySpellStage()
                 reinterpret_cast<CompletionStatisticsView *>(g_SecondaryGameplayStatistics)->SharedRecords();
             IncrementCompletionRecord(second + stage->spellIndex);
         }
-        QueueMeshEffectSound(0x2d);
+        g_SoundManagerQueue.QueueEffect(0x2d);
     }
     else
     {

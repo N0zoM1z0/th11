@@ -16,5 +16,5 @@ extern "C" __declspec(dllexport) void __stdcall MenuIntroDynamicInputs(
     SetConfigurationMenuState(&self->page, state);
     StartMenuAnimation(self, script);
     CreateAnimationVmId(file, script, layer);
-    QueueMeshEffectSound(script);
+    g_SoundManagerQueue.QueueEffect(script);
 }

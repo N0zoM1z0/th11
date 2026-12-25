@@ -27,7 +27,7 @@ int __stdcall UpdateSecondarySpecialMode1(StageAuxiliaryView *self)
     {
         if (self->timer014.current == 200)
         {
-            QueueMeshEffectSound(0x26);
+            g_SoundManagerQueue.QueueEffect(0x26);
             QueueSecondarySpecialPulse();
             SignalSecondaryAnimation(&self->animationId040);
         }

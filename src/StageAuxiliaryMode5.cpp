@@ -106,7 +106,7 @@ int __stdcall UpdateSecondarySpecialMode5(StageAuxiliaryView *self)
             timer.fraction = 1.0f;
             timer.current = 1;
             timer.previous = 0;
-            QueueMeshEffectSound(0x26);
+            g_SoundManagerQueue.QueueEffect(0x26);
             AllocateSecondaryDamageRegion(
                 reinterpret_cast<SecondaryDamageReferencesView *>(player),
                 &self->origin, 32.0f, 20.0f, 30, 75);

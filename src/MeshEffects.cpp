@@ -45,39 +45,33 @@ struct MeshEffectSoundRecordView
 };
 
 extern MeshEffectSoundRecordView g_MeshEffectSoundRecords[];
-struct MeshEffectSoundQueueView
-{
-    int slots[12], pending[12], frames[12][128];
-};
-extern MeshEffectSoundQueueView g_MeshEffectSoundQueue;
-extern int g_MeshEffectSoundValues[];
-
-void __stdcall QueueMeshEffectSound(int sound)
+// Callers treat this as writing through the sound manager, so they reload
+// input globals after it, as native does.
+void SoundManagerQueueView::QueueEffect(int sound)
 {
     int value = g_MeshEffectSoundRecords[sound].value;
     int index;
-    int *slot = g_MeshEffectSoundQueue.slots;
-    for (index = 0; index < 12; ++index, ++slot)
+    for (index = 0; index < 12; ++index)
     {
-        if (*slot < 0)
+        if (effects.ids[index] < 0)
             break;
-        if (*slot == sound)
+        if (effects.ids[index] == sound)
         {
-            int count = g_MeshEffectSoundQueue.pending[index];
+            int count = effects.counts[index];
             if (count < 128)
             {
-                g_MeshEffectSoundQueue.frames[index][count] = 0;
-                ++g_MeshEffectSoundQueue.pending[index];
+                effects.pans[index][count] = 0;
+                ++effects.counts[index];
             }
             return;
         }
     }
     if (index < 12)
     {
-        g_MeshEffectSoundQueue.slots[index] = sound;
-        g_MeshEffectSoundValues[sound] = value;
-        g_MeshEffectSoundQueue.frames[index][0] = 0;
-        ++g_MeshEffectSoundQueue.pending[index];
+        effects.ids[index] = sound;
+        effectValues[sound] = value;
+        effects.pans[index][0] = 0;
+        ++effects.counts[index];
     }
 }
 
@@ -226,7 +220,7 @@ int __stdcall InitializeSquareMeshEffect(MeshEffectControllerView *self)
     self->parameter494 = 10.0f;
     MeshEffectActorView *actor = g_MeshEffectActor;
     self->origin = actor->position;
-    QueueMeshEffectSound(0x31);
+    g_SoundManagerQueue.QueueEffect(0x31);
     self->vmId = actor->file->CreatePositionedVmId(&self->origin, 0x25, 0x16);
     AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, self->vmId);
     if (!vm)

@@ -19,7 +19,7 @@ extern "C" int __stdcall RuntimeGameRewardsProbe(SecondaryActorHudView *hud,
     BindAnimationScript(file, script, vm);
     AllocateSceneAnimationVm();
     PublishSceneAnimationVm(vm);
-    QueueMeshEffectSound(sound);
+    g_SoundManagerQueue.QueueEffect(sound);
     UpdateSecondaryLivesDisplay(hud, lives, fragments);
     ShowRuntimeGameReward(hud, kind, value);
     AddRuntimeGameLife();

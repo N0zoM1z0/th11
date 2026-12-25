@@ -48,7 +48,7 @@ int __stdcall InitializeSecondaryEffect(MeshEffectActorView *owner)
     self->origin.x = 0.0f;
     self->origin.y = 224.0f;
     self->origin.z = 0.0f;
-    QueueMeshEffectSound(0x31);
+    g_SoundManagerQueue.QueueEffect(0x31);
     self->vmId = CreateAnimationVmId(Player()->file, 0x23, 0x16);
     SecondEffectVm(self) = CreateAnimationVmId(Player()->file, 0x24, 0x16).value;
     UpdateMeshEffectSpellState();
@@ -76,7 +76,7 @@ int __stdcall UpdateSecondaryEffect(MeshEffectControllerView *self)
     {
         if (frame == 180)
         {
-            QueueMeshEffectSound(0x26);
+            g_SoundManagerQueue.QueueEffect(0x26);
             QueueSecondarySpecialPulse();
             AllocateSecondaryDamageRegion(Player(), &self->origin, 32.0f, 10.0f, 30, 50);
         }

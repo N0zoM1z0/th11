@@ -49,7 +49,7 @@ void __stdcall UpdateSecondaryPlayerHorizontalWrap(SecondaryDamageReferencesView
                 {
                     owner->fireCount = 99;
                     owner->unknown924 = 0;
-                    QueueMeshEffectSound(47);
+                    g_SoundManagerQueue.QueueEffect(47);
                     ResetSecondaryPlayerEmitters(self);
                 }
                 Advance(owner);
@@ -82,7 +82,7 @@ void __stdcall UpdateSecondaryPlayerHorizontalWrap(SecondaryDamageReferencesView
                 {
                     owner->fireCount = 100;
                     owner->unknown924 = 0;
-                    QueueMeshEffectSound(48);
+                    g_SoundManagerQueue.QueueEffect(48);
                     ResetSecondaryPlayerEmitters(self);
                 }
                 Advance(owner);

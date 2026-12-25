@@ -100,7 +100,7 @@ void __cdecl AddRuntimeGameLife()
         g_SecondaryPlayerLives = 9;
     else
     {
-        QueueMeshEffectSound(0x2c);
+        g_SoundManagerQueue.QueueEffect(0x2c);
         ShowRuntimeGameReward(g_SecondaryActorHud, 4, 0);
     }
     UpdateSecondaryLivesDisplay(g_SecondaryActorHud, g_SecondaryPlayerLives, g_SecondaryLifeFragments);

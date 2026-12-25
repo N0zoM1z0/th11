@@ -397,7 +397,7 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             }
             else
             {
-                QueueMeshEffectSound(0);
+                g_SoundManagerQueue.QueueEffect(0);
                 SetStageTimer(&self->wait, 0);
                 self->line = self->initialized = 0;
             }

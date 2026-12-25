@@ -175,7 +175,7 @@ void __stdcall InitializeSecondarySpellStage(
     FormatRightAlignedTextureText(
         reinterpret_cast<FormattedTextVmView *>(nameVm),
         0xffffffu, 0, 0, 0, spellName);
-    QueueMeshEffectSound(14);
+    g_SoundManagerQueue.QueueEffect(14);
 
     stage->positionVmId = CreateAnimationVmId(g_SecondaryActorFiles->file, 0x8b, 0x16).value;
     stage->position = g_SecondaryMaster->Slot(0)->state.world.position;

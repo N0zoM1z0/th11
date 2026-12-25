@@ -13,12 +13,22 @@ There are no embedded tables or external interior references in these owners.
 | InitializeColumnMeshEffect | 406920 | 998 | 998 | Non-exact; EH |
 | InitializeSquareMeshEffect | 407BB0 | 342 | 343 | Non-exact; EH |
 | SquareMeshVmCallback | 408070 | 398 | 398 | Exact |
-| QueueMeshEffectSound | 44A1E0 | 125 | 126 | Non-exact |
+| SoundManagerQueueView::QueueEffect | 44A1E0 | 125 | 125 | Exact |
 | AnimationFileView::CreatePositionedVmId | 455B10 | 171 | 171 | Exact in the dispatcher family |
 
 These are complete compiler contributions and address-normalized diagnostics,
 not cropped comparisons. The two initializers have real C++ allocation cleanup;
 the linked Oracle's specialized EH acceptance remains open.
+
+## The queue at 44A1E0 is a sound manager member
+
+`SoundManagerQueueView::QueueEffect(int)` writes the manager at 4C3E80: the
+record value goes to the 128-entry table at +408 and the request to the
+12-slot effect queue at +620. LTCG passes `this` away entirely and the sound
+index in ESI. Modeling the queue and value table as separate globals gave a
+126-byte body, and it also let callers keep `g_InputState` cached across the
+call. With the member form the body is exact and callers reload input state as
+native does.
 
 ## Physical storage and initialization
 

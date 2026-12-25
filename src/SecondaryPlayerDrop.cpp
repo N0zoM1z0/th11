@@ -66,7 +66,7 @@ ordinary_found:
         if (kind == 5)
         {
             g_SecondaryActorFiles->file->CreatePositionedVmId(&entry->position, 0x73, 0x16);
-            QueueMeshEffectSound(0x34);
+            g_SoundManagerQueue.QueueEffect(0x34);
         }
         entry->kind = kind;
         entry->visibleKind = kind;

@@ -61,7 +61,7 @@ void LaserLineInf::Unknown00()
             patterns[1].words[5].i = command->value2;
             reinterpret_cast<LaserInitialPolarVector *>(&patterns[1].words[2])->SetPolar(
                 patterns[1].words[1].f, patterns[1].words[0].f);
-            if (unknown418 && Sound(this) >= 0) QueueMeshEffectSound(Sound(this));
+            if (unknown418 && Sound(this) >= 0) g_SoundManagerQueue.QueueEffect(Sound(this));
             ++unknown418;
             continue;
         }
@@ -71,7 +71,7 @@ void LaserLineInf::Unknown00()
             patterns[2].words[1].f = command->real1;
             SetStageTimer(&patterns[2].timer, 0);
             patterns[2].words[5].i = command->value2;
-            if (unknown418 && Sound(this) >= 0) QueueMeshEffectSound(Sound(this));
+            if (unknown418 && Sound(this) >= 0) g_SoundManagerQueue.QueueEffect(Sound(this));
             ++unknown418;
             continue;
         case 0x10:

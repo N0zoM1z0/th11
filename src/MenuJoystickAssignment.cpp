@@ -16,5 +16,5 @@ void __stdcall AssignMenuJoystickButton(MenuControllerView *self, int selection,
         self->joystickBindings[4] = self->joystickBindings[selection];
     self->joystickBindings[selection] = static_cast<short>(button);
     ApplyMenuJoystickBindings(self);
-    QueueMeshEffectSound(10);
+    g_SoundManagerQueue.QueueEffect(10);
 }

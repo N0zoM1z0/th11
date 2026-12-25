@@ -171,7 +171,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
             MoveSecondaryDebugSelection(selection, 1);
         if (selection->previous != selection->current)
         {
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
             if (selection->current < music->firstVisibleTrack)
                 music->firstVisibleTrack = selection->current;
             else if (selection->current >= music->firstVisibleTrack + 10)
@@ -236,7 +236,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
                 unsigned int id = music->commentVmIds[line].value;
                 if (id) SignalTree(reinterpret_cast<AnimationVmView *>(FindBoundVm(id)), 1);
             }
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             self->page.state = 3;
             self->page.time.SetFrame(-1);
         }

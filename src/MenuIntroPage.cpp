@@ -44,7 +44,7 @@ int __stdcall UpdateMenuIntroPage(MenuControllerView *self)
                         reinterpret_cast<SecondaryActorAnimationView *>(node->vm)->event = 6;
             }
             SetConfigurationMenuState(&self->page, 4);
-            QueueMeshEffectSound(0x20);
+            g_SoundManagerQueue.QueueEffect(0x20);
             SignalSecondaryAnimation(&self->secondaryRootVmId.value);
             return 1;
         }

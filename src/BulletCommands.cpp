@@ -107,7 +107,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             Pattern(self, 1).duration = command->value2;
             reinterpret_cast<BulletPolarVector *>(&Pattern(self, 1).vector)->SetPolar(
                 Pattern(self, 1).angle, Pattern(self, 1).speed);
-            if (Index(self) && Sound(self) >= 0) QueueMeshEffectSound(Sound(self));
+            if (Index(self) && Sound(self) >= 0) g_SoundManagerQueue.QueueEffect(Sound(self));
             break;
         case 8:
             self->patternFlags |= 8;
@@ -115,7 +115,7 @@ void __fastcall ExecuteBulletPatternCommands(BulletUpdateRecordView *self)
             Pattern(self, 2).angle = command->real1;
             SetStageTimer(&self->patterns[2].timer, 0);
             Pattern(self, 2).duration = command->value2;
-            if (Index(self) && Sound(self) >= 0) QueueMeshEffectSound(Sound(self));
+            if (Index(self) && Sound(self) >= 0) g_SoundManagerQueue.QueueEffect(Sound(self));
             break;
         case 0x10: case 0x20: case 0x40:
             self->patternFlags |= opcode;

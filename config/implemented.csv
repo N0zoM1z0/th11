@@ -732,7 +732,7 @@ PushSecondaryValue
 QuantizeSecondaryActorPosition
 QuantizeSecondaryMotionPosition
 QueryMusicBufferInterface
-QueueMeshEffectSound
+SoundManagerQueueView::QueueEffect
 QueueMusicWaveRequest
 QueuePauseOverlayRectangle
 QueueSecondaryActorSound

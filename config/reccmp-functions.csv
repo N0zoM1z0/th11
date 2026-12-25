@@ -738,7 +738,7 @@ PushSecondaryValue,0x0045DC30,function
 QuantizeSecondaryActorPosition,0x00410580,function
 QuantizeSecondaryMotionPosition,0x00459A30,function
 QueryMusicBufferInterface,0x0045AA20,function
-QueueMeshEffectSound,0x0044A1E0,function
+SoundManagerQueueView::QueueEffect,0x0044A1E0,function
 QueueMusicWaveRequest,0x0042A0D0,function
 QueuePauseOverlayRectangle,0x0042F400,function
 QueueSecondaryActorSound,0x0044A260,function

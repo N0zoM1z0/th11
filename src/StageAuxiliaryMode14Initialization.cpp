@@ -34,7 +34,7 @@ int __stdcall InitializeSecondarySpecialMode1(MeshEffectActorView *context)
         reinterpret_cast<SecondaryDamageReferencesView *>(player);
     self->radiusStep = 10.0f;
     self->origin = player->position;
-    QueueMeshEffectSound(0x31);
+    g_SoundManagerQueue.QueueEffect(0x31);
     self->animationId040 = playerFile->file->CreatePositionedVmId(
         &self->origin, 0x21, 0x16).value;
     PublishModeStartEvent();

@@ -41,7 +41,7 @@ __forceinline void SetBulletVelocity(BulletUpdateRecordView *self, float speed)
 __forceinline void QueuePatternSound(BulletUpdateRecordView *self)
 {
     int sound = *reinterpret_cast<int *>(self->unknown4bc + 8);
-    if (sound >= 0) QueueMeshEffectSound(sound);
+    if (sound >= 0) g_SoundManagerQueue.QueueEffect(sound);
 }
 
 __forceinline int IncrementPatternCount(int count)

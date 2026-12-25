@@ -38,8 +38,8 @@ effect queue620, track records pointer1F84,32 command slots at1F88 and cached
 filenames4108. Each command is10C bytes: opcode/value/step and256 text bytes.
 Enqueue considers only slots0..30; the shift can copy slot31 as a sentinel.
 The effect queue has12 IDs,12 counts and12 blocks of128 pan samples. This is
-the same physical storage already used by QueueMeshEffectSound, whose source
-and exact context are unchanged. New view names do not establish data ownership. The610 cell is named for the
+the same storage written by the `QueueEffect` member
+([MESH_EFFECTS](MESH_EFFECTS.md)). New view names do not establish data ownership. The610 cell is named for the
 dispatcher's nonzero gate; its underlying device/interface type remains open.
 
 Music controller prefix fields include buffer pointer array4, unsigned count10,

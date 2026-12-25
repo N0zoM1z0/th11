@@ -15,7 +15,7 @@ extern "C" __declspec(dllexport) int __stdcall ConfigurationMenuSupportProbe(int
     case 2: PopConfigurationSelection(selection); break;
     case 3: SignalAndExecuteConfigurationAnimation(id, event); break;
     case 4: return timer->Elapsed(period);
-    case 5: QueueMeshEffectSound(amount); break;
+    case 5: g_SoundManagerQueue.QueueEffect(amount); break;
     }
     return 0;
 }

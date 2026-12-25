@@ -147,7 +147,8 @@ The compile-only arbitrary-input support probe prevents period60, event3 and
 sound constants from specializing their shared interfaces. Timer ECX/stack
 period is retained. Explicit slot-pointer/index traversal in QueueMeshEffectSound
 restores its native ESI parameter, replacing EDX in the minimal indexed context.
-The complete queue itself remains124/native125 and non-exact. The zero48/95-byte
+The complete queue was later made exact as a sound manager member
+([MESH_EFFECTS](MESH_EFFECTS.md)). The zero48/95-byte
 support contributions receive no independent leaf acceptance units.
 
 A generic digit divisor followed by a separate integer remainder loses the

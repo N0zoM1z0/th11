@@ -1,9 +1,9 @@
 # Continue/game-over follow-up menu
 
-**Current state (2026-12-24):** non-exact, 3,204/3,192 candidate/native bytes with 1,558
-differing (`pause-continue-menu` in [frontiers.toml](../config/frontiers.toml), which
-supersedes the checkpoint figures below). It shares the source forms of the exact
-[pause menu](PAUSE_MENU.md).
+**Current state (2026-12-25):** exact, 3,192 bytes (`pause-continue-menu` in
+[match-units.toml](../config/match-units.toml)). The sections below are earlier
+checkpoints; [Source forms that closed the function](#source-forms-that-closed-the-function)
+records what was still missing.
 
 The full state machine remains source-present and non-exact; both its 365-byte
 `InsertPauseContinueScore` and 380-byte `PreparePauseContinueRecords`
@@ -426,3 +426,7 @@ The independent score insertion leaf remains 365/365 exact, and the
 private-ESI record preparer remains 380/380 exact. These leaf proofs do not
 promote either the 3192-byte continuation menu or the 3208-byte game-over
 menu to exact.
+
+## Source forms that closed the function
+
+The same as the [continue menu](PAUSE_CONTINUE_MENU.md#source-forms-that-closed-the-function).

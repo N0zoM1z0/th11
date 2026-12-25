@@ -135,7 +135,7 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
                 }
                 else
                 {
-                    QueueMeshEffectSound(0);
+                    g_SoundManagerQueue.QueueEffect(0);
                     SetStageTimer(&self->timers[2], 0);
                 }
                 break;
@@ -153,7 +153,7 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
                     g_TitleMenuInitializationState = 0;
                     break;
                 }
-                QueueMeshEffectSound(0);
+                g_SoundManagerQueue.QueueEffect(0);
                 SetStageTimer(&self->timers[2], 0);
                 self->nextLine = 0;
                 g_TitleMenuInitializationState = 0;

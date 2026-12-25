@@ -18,7 +18,7 @@ extern "C" int __stdcall EndingScriptProbe(EndingSequenceView *self,
 {
     AnimationVmView *vm = FindAnimationVmById(renderer, AnimationVmId(value));
     OffsetSecondaryTimer(timer, amount);
-    QueueMeshEffectSound(value);
+    g_SoundManagerQueue.QueueEffect(value);
     FormatTextureText(reinterpret_cast<FormattedTextVmView *>(vm), value, value,
         value, value, value, reinterpret_cast<const char *>(text->script));
     CreateAnimationVmId(file, value, value);

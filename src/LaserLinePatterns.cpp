@@ -23,7 +23,7 @@ void LaserLineInf::Unknown34()
     float magnitude;
     if (patterns[3].timer.current >= duration)
     {
-        if (params.commandSound >= 0) QueueMeshEffectSound(params.commandSound);
+        if (params.commandSound >= 0) g_SoundManagerQueue.QueueEffect(params.commandSound);
         ++patterns[3].words[7].i;
         if (patterns[3].words[7].i >= patterns[3].words[6].i) patternFlags &= ~0x10u;
         angle += patterns[3].words[1].f;
@@ -89,6 +89,6 @@ void LaserLineInf::Unknown40()
     if (reflected)
     {
         patternFlags &= ~0x100u;
-        if (params.commandSound >= 0) QueueMeshEffectSound(params.commandSound);
+        if (params.commandSound >= 0) g_SoundManagerQueue.QueueEffect(params.commandSound);
     }
 }

@@ -6291,3 +6291,32 @@ the native frame and closed the last 60 bytes. The instruction sequence was
 identical either way. When a frame has the right size but a block of slots is
 shifted, try the other initialization form for a nearby aggregate, even one
 used in a different switch case.
+
+## The static type of an object pointer orders inline `strcpy` operands (2026-12-25)
+
+An inline `strcpy` from a member to a global can end in `mov [eax+edx],cl`
+(source iterator as SIB base) or `mov [edx+eax],cl` (difference as base). No
+local rewrite of the copy moved it: array indexing, casts, helpers, extra
+locals, deleted switch cases and a merged translation unit all kept the second
+form. Declaring the receiver as a class derived from the one that owns the
+member flipped every such copy in the function. A copy that native keeps in the
+second form went through an inline helper taking the base pointer.
+
+In TH11 this is the pause session object, `PauseContinueMenuView :
+PauseMenuView`. When only SIB operand order differs, check whether the object
+pointer should have a derived type.
+
+## Which globals a callee writes through decides caller reloads (2026-12-25)
+
+`QueueEffect` wrote a sound table and queue declared as separate globals, and
+`/GL` proved that callers could keep `g_InputState.pressed` cached across it.
+As a member writing through the sound manager object, the same body compiles
+exactly and callers reload the input state. When native reloads a global after
+a call and the candidate does not, look at how the callee names its storage.
+
+## Small forms from the follow-up menus (2026-12-25)
+
+- `flag == 0 ? 14 : 10` keeps the result in EDX; `(flag == 0) * 4 + 10` moves
+  it to EAX.
+- `const int current = self->selection.current;` before `f(current + 0x5e)`
+  produces `lea ebx,[eax+0x5e]` instead of `add ebx,0x5e`.

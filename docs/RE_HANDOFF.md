@@ -1,6 +1,6 @@
 # TH11 reconstruction handoff
 
-Last rewritten 2026-12-24. Goal: byte-exact reconstruction of the whole game,
+Last rewritten 2026-12-25. Goal: byte-exact reconstruction of the whole game,
 one function at a time, large and hard functions first.
 
 ## Before you start
@@ -16,7 +16,7 @@ one function at a time, large and hard functions first.
 
 ## Where things stand
 
-[PROGRESS.md](PROGRESS.md) holds the generated counts (1,477 exact functions).
+[PROGRESS.md](PROGRESS.md) holds the generated counts (1,480 exact functions).
 `config/functions.csv` says what is exact; `config/frontiers.toml` records the
 remaining byte differences for 234 builds of non-exact functions. Those
 numbers are the last measurement and can lag behind later source or context
@@ -78,7 +78,6 @@ Sizes are candidate/native bytes, measured on `main`.
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980, 4,012 differ. Call sequence aligned (252 calls); block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
 | `UpdateSecondaryHud` `0x41B380` | 4,852/4,716; a shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryActorState` `0x411750` | Second spell test reload, stack slots, script register and two callee conventions. [Notes](SECONDARY_ACTOR_STATE.md). |
-| `UpdatePauseContinueMenu` `0x42D9D0` / `GameOver` `0x42E6B0` | 3,204/3,192 (1,558) and 3,228/3,208 (1,671). Same source forms as the exact pause menu; remaining are input-test registers, the record-name `strcpy` address order and block layout. [Notes](PAUSE_CONTINUE_MENU.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
 | `UpdateMenuPage0A` `0x43E790` | 2,448/2,448, 1,016 differ; promising after the alignment fix. |
 | `SpawnBulletFromRecord` `0x408F20` | 2,004/2,004, 928 differ: prologue ESI push against shrink-wrapping, manager load order. [Notes](BULLET.md). |
@@ -95,9 +94,9 @@ keeps ESI; about twenty call-site forms did not change it.
   native suggests the callee is a member. This made `ExecuteStageScript` exact.
 - **Declared parameter order** of `/GL` callees decides the order of register
   moves. This made `UpdatePauseMenu` exact.
-- `UpdatePauseContinueMenu`: a `Vertical` helper that returns the comparison,
-  as in `PauseMenu.cpp`, removes one hunk
-  (`.analysis/helpers/variants/cm4.py`, variant `ret`).
+- **Derived object types** reorder SIB operands of inline copies, and **how a
+  callee names its storage** decides whether callers reload globals. Together
+  they made both 3.2 KB follow-up pause menus exact.
 
 ## Private material on this machine
 

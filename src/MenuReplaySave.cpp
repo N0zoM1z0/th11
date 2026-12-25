@@ -111,12 +111,12 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
         slots.previous = slots.current;
         if (SaveMenuNavigation(0x10)) MoveSecondaryDebugSelection(&slots, -1);
         if (SaveMenuNavigation(0x20)) MoveSecondaryDebugSelection(&slots, 1);
-        if (slots.previous != slots.current) QueueMeshEffectSound(12);
+        if (slots.previous != slots.current) g_SoundManagerQueue.QueueEffect(12);
         const unsigned int pressed = g_InputState.pressed;
         if (pressed & 0x102)
         {
             SetConfigurationMenuState(&page, 4);
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
         }
         else if (pressed & 0x80001)
         {
@@ -137,7 +137,7 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
                 if (save.name[length - 1] != ' ') break;
             } while (--length > 0);
             save.cursor = length;
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             SetConfigurationMenuState(&page, 3);
         }
         break;
@@ -162,7 +162,7 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
             else
                 MoveSecondaryDebugSelection(&keyboard, -12);
         }
-        if (keyboard.previous != keyboard.current) QueueMeshEffectSound(12);
+        if (keyboard.previous != keyboard.current) g_SoundManagerQueue.QueueEffect(12);
 
         if (g_InputState.pressed & 0x80001)
         {
@@ -195,7 +195,7 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
             }
             else if (key == 90)
             {
-                QueueMeshEffectSound(44);
+                g_SoundManagerQueue.QueueEffect(44);
                 sprintf(filename, "th11_%.2d.rpy", page.selection.current + 1);
                 DeletePauseMenuReplay(title.records[page.selection.current]);
                 WritePauseMenuReplay(filename, save.name, 0);
@@ -204,12 +204,12 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
                 strcpy(reinterpret_cast<char *>(g_SecondaryGameplayStatistics + 0x2dde0), save.name);
                 SetConfigurationMenuState(&page, 2);
             }
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
         }
         if (g_InputState.pressed & 0x102)
         {
             if (!save.cursor) goto showSlots;
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             --save.cursor;
             save.name[save.cursor] = ' ';
         }

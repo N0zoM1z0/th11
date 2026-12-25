@@ -145,7 +145,7 @@ int __stdcall UpdateMenuPage0E(MenuControllerView *self)
                 keyboard.current % 13 == 0 ? 12 : -1);
             if (NameNavigation(0x80)) MoveSecondaryDebugSelection(&keyboard,
                 keyboard.current % 13 == 12 ? -12 : 1);
-            if (keyboard.previous != keyboard.current) QueueMeshEffectSound(12);
+            if (keyboard.previous != keyboard.current) g_SoundManagerQueue.QueueEffect(12);
         }
 
         if (g_InputState.pressed & 0x80001)
@@ -172,7 +172,7 @@ int __stdcall UpdateMenuPage0E(MenuControllerView *self)
                     SetConfigurationMenuState(&page, 3);
                 }
             }
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
         }
 
         if (g_InputState.pressed & 0x102)
@@ -180,12 +180,12 @@ int __stdcall UpdateMenuPage0E(MenuControllerView *self)
             if (nameMenu.entry.noNewScore)
             {
                 SetConfigurationMenuState(&page, 3);
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
                 return 1;
             }
             if (nameMenu.entry.cursor)
             {
-                QueueMeshEffectSound(11);
+                g_SoundManagerQueue.QueueEffect(11);
                 --nameMenu.entry.cursor;
                 nameMenu.entry.name[nameMenu.entry.cursor] = ' ';
                 return 1;

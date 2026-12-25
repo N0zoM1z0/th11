@@ -69,7 +69,10 @@ struct MusicControllerView : MusicSoundBaseView
 };
 struct SoundManagerQueueView
 {
-    unsigned char unknown000[0x610];
+    unsigned char unknown000[0x408];
+    // Value published for an effect when it takes a queue slot.
+    int effectValues[128];
+    unsigned char unknown608[0x610 - 0x608];
     int enabled;
     DWORD threadId;
     HANDLE thread;
@@ -79,6 +82,7 @@ struct SoundManagerQueueView
     SoundTrackRecord *records;
     SoundCommand commands[32];
     char filenames[16][256];
+    void QueueEffect(int sound);
 };
 struct SoundVolumeRecord { short value; unsigned char unknown002[6]; };
 

@@ -2,14 +2,14 @@
 #include "PauseMenu.hpp"
 #include "SecondaryEmitterAnimation.hpp"
 
-// Observed continuation of the pause storage; this is not an original class claim.
-struct PauseContinueMenuView
+// The pause session object: the pause menu plus the animation file that its
+// follow-up menus draw from. This is not an original class name.
+struct PauseContinueMenuView : PauseMenuView
 {
     PauseContinueMenuView();
     ~PauseContinueMenuView();
     int Update();
 
-    PauseMenuView pause;
     AnimationFileView *file;
 };
 typedef char PauseContinueFileOffset[(offsetof(PauseContinueMenuView, file) == 0x2dc) ? 1 : -1];

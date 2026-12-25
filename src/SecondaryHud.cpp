@@ -225,13 +225,13 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
                 {
                     Event(&self->digits[0]) = 9;
                     Event(&self->digits[1]) = 9;
-                    QueueMeshEffectSound(0x24);
+                    g_SoundManagerQueue.QueueEffect(0x24);
                 }
                 else if (self->seconds < 10)
                 {
                     Event(&self->digits[0]) = 8;
                     Event(&self->digits[1]) = 8;
-                    QueueMeshEffectSound(0x1b);
+                    g_SoundManagerQueue.QueueEffect(0x1b);
                 }
             }
             else if (self->seconds > self->previousSeconds)

@@ -10,6 +10,6 @@ extern "C" AnimationVmView *__stdcall SecondaryCollisionTransitionProbe(
     InitializeSceneAnimationVm(vm, file, script);
     PublishSceneAnimationVm(vm);
     BindAnimationScript(file, script, vm);
-    QueueMeshEffectSound(script);
+    g_SoundManagerQueue.QueueEffect(script);
     return FindAnimationVmById(renderer, id);
 }

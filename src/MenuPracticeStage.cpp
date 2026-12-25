@@ -53,11 +53,11 @@ int __stdcall UpdateMenuPage08(MenuControllerView *self)
             MoveSecondaryDebugSelection(selection, -1);
         if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
             MoveSecondaryDebugSelection(selection, 1);
-        if (selection->previous != selection->current) QueueMeshEffectSound(12);
+        if (selection->previous != selection->current) g_SoundManagerQueue.QueueEffect(12);
         if (g_InputState.pressed & 0x102)
         {
             SetConfigurationMenuState(&self->page, 4);
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             g_MenuPracticeStageSelection = selection->current;
             return 1;
         }
@@ -73,7 +73,7 @@ int __stdcall UpdateMenuPage08(MenuControllerView *self)
                 SetConfigurationMenuState(&self->page, 3);
                 sound = 10;
             }
-            QueueMeshEffectSound(sound);
+            g_SoundManagerQueue.QueueEffect(sound);
             g_MenuPracticeStageSelection = selection->current;
             g_MenuStageShortcut = 0;
             int kind = ReadMenuKeyboardSnapshot(g_MenuStageShortcutKeys);

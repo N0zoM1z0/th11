@@ -187,7 +187,7 @@ int __stdcall UpdateConfigurationAudioMenu(ConfigurationAudioMenuView *self)
             MoveSecondaryDebugSelection(selection, 1);
         if (selection->previous != selection->current)
         {
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
             SignalAndExecuteConfigurationAnimation(self->rootVmId, 3);
             SignalSecondaryAnimationEvent(self->rootVmId,
                 static_cast<short>(selection->current + 7));
@@ -195,7 +195,7 @@ int __stdcall UpdateConfigurationAudioMenu(ConfigurationAudioMenuView *self)
         if (g_InputState.pressed & 0x102)
         {
             if (selection->current == 4) goto CloseBack;
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             Select(selection, 4);
             SignalAndExecuteConfigurationAnimation(self->rootVmId, 3);
             SignalSecondaryAnimationEvent(self->rootVmId,
@@ -204,7 +204,7 @@ int __stdcall UpdateConfigurationAudioMenu(ConfigurationAudioMenuView *self)
         }
         if (selection->current == 1 &&
             reinterpret_cast<SecondaryDamageTimerView *>(&self->time)->Elapsed(60))
-            QueueMeshEffectSound(4);
+            g_SoundManagerQueue.QueueEffect(4);
         if ((g_InputState.pressed & 0x40) || (g_InputState.repeat & 0x40))
         {
             switch (selection->current)
@@ -249,13 +249,13 @@ int __stdcall UpdateConfigurationAudioMenu(ConfigurationAudioMenuView *self)
                 Setting(1) = 80;
                 Setting(2) = 0;
                 ApplyConfigurationAudioMenu(self);
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
                 return 1;
             case 2:
                 SignalClose(self->rootVmId, 6);
                 closingSound = 10;
             FinishClose:
-                QueueMeshEffectSound(closingSound);
+                g_SoundManagerQueue.QueueEffect(closingSound);
                 SetConfigurationMenuState(self, 4);
                 return 1;
             }

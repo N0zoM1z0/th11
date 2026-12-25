@@ -93,7 +93,7 @@ int __stdcall UpdateMenuPage06(MenuControllerView *self)
             MoveSecondaryDebugSelection(selection, 1);
         if (selection->previous != selection->current)
         {
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
             SignalAndExecuteConfigurationAnimation(MenuAnimationId(self, 0x7b), 3);
             SignalSecondaryAnimationEvent(MenuAnimationId(self, 0x7b),
                 static_cast<short>(selection->current + 7));
@@ -101,7 +101,7 @@ int __stdcall UpdateMenuPage06(MenuControllerView *self)
         if (g_InputState.pressed & 0x102)
         {
             SetConfigurationMenuState(&self->page, 4);
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             return 1;
         }
         if (g_InputState.pressed & 0x80001)
@@ -110,7 +110,7 @@ int __stdcall UpdateMenuPage06(MenuControllerView *self)
             SignalChild(self, selection->current + 0x79, 6);
             SignalChild(self, 0x78 - selection->current, 1);
             SignalChild(self, 0x7a - selection->current, 1);
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             SetConfigurationMenuState(&self->page, 3);
             return 1;
         }

@@ -24,13 +24,14 @@ __forceinline void Choose(int value, SecondaryDebugSelectionView *selection)
             value < 0 ? 0 : value;
     else selection->current = value;
 }
-__forceinline void Vertical(SecondaryDebugSelectionView *selection)
+__forceinline int Vertical(SecondaryDebugSelectionView *selection)
 {
     selection->previous = selection->current;
     if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
         MoveSecondaryDebugSelection(selection, -1);
     if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
         MoveSecondaryDebugSelection(selection, 1);
+    return selection->previous != selection->current;
 }
 __forceinline void Keyboard(SecondaryDebugSelectionView *selection)
 {
@@ -55,7 +56,7 @@ __forceinline void Keyboard(SecondaryDebugSelectionView *selection)
         if (remainder != 12) MoveSecondaryDebugSelection(selection, 1);
         else MoveSecondaryDebugSelection(selection, -12);
     }
-    if (selection->previous != selection->current) QueueMeshEffectSound(12);
+    if (selection->previous != selection->current) g_SoundManagerQueue.QueueEffect(12);
 }
 __forceinline void TypeCharacter(PauseMenuView *self, const char &value, SecondaryDebugSelectionView *keyboard)
 {
@@ -66,6 +67,17 @@ __forceinline void TypeCharacter(PauseMenuView *self, const char &value, Seconda
         if (self->namePosition >= 8) SelectMenuItem(keyboard, 90);
     }
     else self->name[self->namePosition - 1] = value;
+}
+// Start the replay name entry from the last saved name. It takes the plain
+// pause menu, which orders this copy differently from the later ones.
+__forceinline void BeginNameEntry(PauseMenuView *self)
+{
+    strcpy(self->name, reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0);
+    self->namePosition = 0;
+    if (strcmp(self->name, "        ")) MoveSecondaryDebugSelection(&self->keyboard, -1);
+    int length = 8;
+    while (length > 0 && self->name[length - 1] == ' ') --length;
+    self->namePosition = length;
 }
 __forceinline void SignalChoice(PauseMenuView *self)
 {
@@ -108,14 +120,14 @@ __forceinline void RecordPracticeBestScore()
 
 void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
 {
-    PauseMenuView *self = &owner->pause;
+    PauseContinueMenuView *self = owner;
     char filename[64];
     switch (self->state)
     {
     case 20:
         if (self->time.current >= 10 && (g_InputState.pressed & 0x80001))
         {
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
             self->state = 21;
             SignalOpening(self);
             SetStageTimer(&self->time, 0);
@@ -124,14 +136,17 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
     case 21:
         if (self->time.current < 10) break;
         CommitPauseMenuScore();
+        // As in the continue menu, each path opens and signals its own choice menu.
         if (g_StageResourceFlags & 0x10)
         {
             RecordPracticeBestScore();
-            self->root = CreateDefaultSecondaryDrawAnimationVmId(owner->file, self->saveMode ? 0x67 : 0x68);
+            self->root = CreateDefaultSecondaryDrawAnimationVmId(self->file, self->saveMode ? 0x67 : 0x68);
             self->state = 22;
             self->selection.count = 3;
             self->selection.wrapEnabled = 1;
             Choose(0, &self->selection);
+            ClearSecondaryProjectileHit(&self->root.value);
+            SignalChoice(self);
         }
         else
         {
@@ -143,27 +158,26 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
                 HideMenuAnimationTree(self->root);
                 return;
             }
-            self->root = CreateDefaultSecondaryDrawAnimationVmId(owner->file, 0x62);
+            self->root = CreateDefaultSecondaryDrawAnimationVmId(self->file, 0x62);
             self->state = 14;
             self->selection.count = 3;
             self->selection.wrapEnabled = 1;
             Choose(0, &self->selection);
+            ClearSecondaryProjectileHit(&self->root.value);
+            SignalChoice(self);
         }
-        ClearSecondaryProjectileHit(&self->root.value);
-        SignalChoice(self);
         break;
     case 22:
-        Vertical(&self->selection);
-        if (self->selection.previous != self->selection.current)
+        if (Vertical(&self->selection))
         {
             SignalChoice(self);
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
         }
         if (g_InputState.pressed & 0x80001)
         {
-            SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value,
-                self->selection.current + 0x5e));
-            QueueMeshEffectSound(10);
+            const int current = self->selection.current;
+            SignalPauseMenuChild(FindSecondaryDialogueChild(&self->root.value, current + 0x5e));
+            g_SoundManagerQueue.QueueEffect(10);
             self->state = 26;
             SetStageTimer(&self->time, 0);
             CommitPauseMenuScore();
@@ -173,7 +187,7 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
             case 2:
                 self->state = 26;
                 SetStageTimer(&self->time, 0);
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
                 break;
             case 1:
                 self->state = 23;
@@ -193,7 +207,7 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
         }
         if (g_InputState.pressed & 0x102)
         {
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             if (self->selection.current != 0)
             {
                 Choose(0, &self->selection);
@@ -204,8 +218,7 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
         break;
     case 23:
         if (self->time.current < 10) break;
-        Vertical(&self->selection);
-        if (self->selection.previous != self->selection.current) QueueMeshEffectSound(12);
+        if (Vertical(&self->selection)) g_SoundManagerQueue.QueueEffect(12);
         if (g_InputState.pressed & 0x80001)
         {
             self->state = 24;
@@ -227,13 +240,8 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
                 _time64(reinterpret_cast<__time64_t *>(reinterpret_cast<unsigned char *>(header) + 0xc));
                 header->stage = g_StageVariant;
             }
-            strcpy(self->name, reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0);
-            self->namePosition = 0;
-            if (strcmp(self->name, "        ")) MoveSecondaryDebugSelection(&self->keyboard, -1);
-            int length = 8;
-            while (length > 0 && self->name[length - 1] == ' ') --length;
-            self->namePosition = length;
-            QueueMeshEffectSound(10);
+            BeginNameEntry(self);
+            g_SoundManagerQueue.QueueEffect(10);
             return;
         }
         if (g_InputState.pressed & 0x102)
@@ -257,7 +265,7 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
             }
             self->state = 22;
             SetStageTimer(&self->time, 0);
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
         }
         break;
     case 24:
@@ -278,13 +286,13 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
                     {
                         --self->namePosition;
                         self->name[self->namePosition] = ' ';
-                        QueueMeshEffectSound(11);
+                        g_SoundManagerQueue.QueueEffect(11);
                     }
                     return;
                 }
                 else if (key == 90)
                 {
-                    QueueMeshEffectSound(44);
+                    g_SoundManagerQueue.QueueEffect(44);
                     sprintf(filename, "th11_%.2d.rpy", self->selection.current + 1);
                     DeletePauseMenuReplay(self->replays[self->selection.current]);
                     WritePauseMenuReplay(filename, self->name, 0);
@@ -295,11 +303,11 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
                     strcpy(reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0, self->name);
                     return;
                 }
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
             }
             if (g_InputState.pressed & 0x102)
             {
-                QueueMeshEffectSound(11);
+                g_SoundManagerQueue.QueueEffect(11);
                 if (!self->namePosition)
                 {
                     self->state = 23;
@@ -333,27 +341,30 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
                 {
                     unsigned int character = static_cast<unsigned int>(g_MeshEffectSelection0) * 3u + g_MeshEffectSelection1;
                     unsigned int row = static_cast<unsigned int>(g_SecondaryActorDifficulty) * 10u + self->selection.current;
-                    char *statistics = reinterpret_cast<char *>(g_SecondaryGameplayStatistics);
-                    strcpy(statistics + character * 0x68d4u + row * 0x1cu + 0x1e, self->name);
-                    strcpy(statistics + 0x2dde0, self->name);
+                    strcpy(reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + character * 0x68d4u + row * 0x1cu + 0x1e, self->name);
+                    strcpy(reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0, self->name);
                     goto FinishRecordName;
                 }
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
                 return;
             }
             if (g_InputState.pressed & 0x102)
             {
-                if (self->selection.current < 0) goto FinishRecordName;
-                if (self->namePosition)
+                if (self->selection.current >= 0)
                 {
-                    QueueMeshEffectSound(11);
-                    --self->namePosition;
-                    self->name[self->namePosition] = ' ';
+                    if (self->namePosition)
+                    {
+                        g_SoundManagerQueue.QueueEffect(11);
+                        --self->namePosition;
+                        self->name[self->namePosition] = ' ';
+                    }
+                    break;
                 }
+                goto FinishRecordName;
             }
             break;
 FinishRecordName:
-            self->root = CreateDefaultSecondaryDrawAnimationVmId(owner->file, 0x67);
+            self->root = CreateDefaultSecondaryDrawAnimationVmId(self->file, 0x67);
             ShowPauseMenuAnimationTree(self->root);
             self->state = 22;
             // Keep the native practice and regular selection resets distinct.

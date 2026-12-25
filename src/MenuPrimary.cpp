@@ -121,7 +121,7 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
             MoveSecondaryDebugSelection(selection, 1);
         if (selection->previous != selection->current)
         {
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
             UpdateSelectionAnimation(self, 7);
         }
         if (g_InputState.pressed & 0x102)
@@ -130,7 +130,7 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
             {
                 goto Quit;
             }
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             Select(selection, 7);
             UpdateSelectionAnimation(self, 7);
         }
@@ -140,13 +140,13 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
             switch (selection->current)
             {
             case 0: case 1: case 2: case 3: case 4:
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
                 ClosePrimaryAnimations(self);
                 break;
             case 5:
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
                 ClosePrimaryAnimations(self);
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
                 break;
             case 6:
                 closingSound = 10;
@@ -155,7 +155,7 @@ int __stdcall UpdateMenuPage01(MenuControllerView *self)
             Quit:
                 closingSound = 11;
             FinishClose:
-                QueueMeshEffectSound(closingSound);
+                g_SoundManagerQueue.QueueEffect(closingSound);
                 SetConfigurationMenuState(&self->page, 4);
                 break;
             }

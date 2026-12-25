@@ -77,22 +77,22 @@ __forceinline void InitializeSelection(SecondaryDebugSelectionView &selection)
 
 __forceinline ChainElement *&UpdateElement(PauseContinueMenuView *self)
 {
-    return *reinterpret_cast<ChainElement **>(&self->pause.unknown008[0]);
+    return *reinterpret_cast<ChainElement **>(&self->unknown008[0]);
 }
 
 __forceinline ChainElement *&DrawElement(PauseContinueMenuView *self)
 {
-    return *reinterpret_cast<ChainElement **>(&self->pause.unknown008[4]);
+    return *reinterpret_cast<ChainElement **>(&self->unknown008[4]);
 }
 }
 
 // 0x42BBF0
 PauseContinueMenuView::PauseContinueMenuView()
 {
-    InitializeSelection(pause.selection);
-    InitializeSelection(pause.keyboard);
+    InitializeSelection(selection);
+    InitializeSelection(keyboard);
     memset(this, 0, sizeof(*this));
-    pause.unknown000 |= 2;
+    unknown000 |= 2;
     g_SecondaryPauseSession = this;
 }
 
@@ -103,8 +103,8 @@ int __stdcall InitializePauseSession(PauseContinueMenuView *self)
         reinterpret_cast<ChainCallback>(PauseSessionUpdateCallback), 9, false);
     DrawElement(self) = RegisterPauseChain(self,
         reinterpret_cast<ChainCallback>(PauseSessionDrawCallback), 58, true);
-    self->pause.time.SetFrame(-1);
-    self->pause.secondaryTime.SetFrame(-1);
+    self->time.SetFrame(-1);
+    self->secondaryTime.SetFrame(-1);
     return 0;
 }
 
@@ -114,8 +114,8 @@ PauseContinueMenuView::~PauseContinueMenuView()
     UnregisterPauseChain(UpdateElement(this));
     UnregisterPauseChain(DrawElement(this));
     for (int i = 0; i < 25; ++i)
-        if (pause.replays[i])
-            delete pause.replays[i];
+        if (replays[i])
+            delete replays[i];
     g_SecondaryPauseSession = 0;
 }
 
@@ -135,7 +135,7 @@ PauseContinueMenuView *__cdecl CreatePauseSession()
 // 12..19 the continue menu and 20..26 the game-over menu.
 int PauseContinueMenuView::Update()
 {
-    switch (pause.state)
+    switch (state)
     {
     case 0:
         if (!(g_StageResourceFlags & 0x20)
@@ -144,7 +144,7 @@ int PauseContinueMenuView::Update()
             EnterSecondaryPauseMenu();
         break;
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11:
-        UpdatePauseMenu(&pause);
+        UpdatePauseMenu(this);
         break;
     case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19:
         UpdatePauseContinueMenu(this);
@@ -153,8 +153,8 @@ int PauseContinueMenuView::Update()
         UpdatePauseGameOverMenu(this);
         break;
     }
-    AdvanceStageTimer(&pause.time);
-    AdvanceStageTimer(&pause.secondaryTime);
+    AdvanceStageTimer(&time);
+    AdvanceStageTimer(&secondaryTime);
     return 1;
 }
 

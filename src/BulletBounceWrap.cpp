@@ -30,7 +30,7 @@ __forceinline BouncePatternView &Bounce(BulletUpdateRecordView *self)
 __forceinline void QueueBoundarySound(BulletUpdateRecordView *self)
 {
     int sound = *reinterpret_cast<int *>(self->unknown4bc + 8);
-    if (sound >= 0) QueueMeshEffectSound(sound);
+    if (sound >= 0) g_SoundManagerQueue.QueueEffect(sound);
 }
 }
 

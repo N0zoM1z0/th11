@@ -55,7 +55,7 @@ __forceinline void SavePauseAudioAndTime(PauseMenuView *pause, int audioState)
 void __stdcall EnterSecondaryContinueMenu()
 {
     PauseContinueMenuView *session = g_SecondaryPauseSession;
-    PauseMenuView *pause = &session->pause;
+    PauseMenuView *pause = session;
     pause->state = 2;
     ResetPauseEntryTimers(pause);
     DisablePauseSceneUpdate();
@@ -85,7 +85,7 @@ void __stdcall EnterSecondaryGameOverMenu()
     }
 
     PauseContinueMenuView *session = g_SecondaryPauseSession;
-    PauseMenuView *pause = &session->pause;
+    PauseMenuView *pause = session;
     pause->state = (g_StageResourceFlags & 0x10) ? 21 : 13;
     ResetPauseEntryTimers(pause);
     DisablePauseSceneUpdate();
@@ -107,7 +107,7 @@ void __stdcall EnterSecondaryGameOverMenu()
 void __stdcall EnterSecondaryPauseMenu()
 {
     PauseContinueMenuView *session = g_SecondaryPauseSession;
-    PauseMenuView *pause = &session->pause;
+    PauseMenuView *pause = session;
     pause->state = 1;
     ResetPauseEntryTimers(pause);
     DisablePauseSceneUpdate();
@@ -118,7 +118,7 @@ void __stdcall EnterSecondaryPauseMenu()
     pause->root = CreateDefaultSecondaryDrawAnimationVmId(
         session->file, g_SecondaryDialogueSession->mode == 0 ? 0x59 : 0x5a);
     ClearSecondaryProjectileHit(&pause->root.value);
-    QueueMeshEffectSound(0x20);
+    g_SoundManagerQueue.QueueEffect(0x20);
 
     if (g_StageVariant != 6 ||
         *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_SecondaryDialogueSession) + 0x14) >= 300)
@@ -138,7 +138,7 @@ void __stdcall EnterSecondaryGameOverPracticeMenu()
     }
 
     PauseContinueMenuView *session = g_SecondaryPauseSession;
-    PauseMenuView *pause = &session->pause;
+    PauseMenuView *pause = session;
     pause->state = 21;
     ResetPauseEntryTimers(pause);
     DisablePauseSceneUpdate();

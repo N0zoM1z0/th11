@@ -85,7 +85,7 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
         }
         if (data->difficulty.previous != data->difficulty.current)
         {
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
             StopMenuAnimation(self, data->difficulty.previous + 0x9e);
             StartMenuAnimation(self, data->difficulty.current + 0x9e);
             if (data->recordPage.current > 0)
@@ -107,7 +107,7 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
         }
         if (data->character.previous != data->character.current)
         {
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
             if (data->character.current / 3 != data->character.previous / 3)
             {
                 StopMenuAnimation(self, data->character.previous / 3 + 0x96);
@@ -127,7 +127,7 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
                 for (int row = 0; row < 10; ++row)
                     SignalSecondaryAnimation(&data->rowVmIds[row].value);
             else RefreshMenuPlayerDataRecords(self);
-            QueueMeshEffectSound(10);
+            g_SoundManagerQueue.QueueEffect(10);
         }
         if (data->difficulty.current == 4 && data->character.current == 3)
         {
@@ -182,7 +182,7 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
                 else
                 {
                     UnlockMenuPlayerDataEntries();
-                    QueueMeshEffectSound(44);
+                    g_SoundManagerQueue.QueueEffect(44);
                     g_MenuPlayerDataSequencePosition = 0;
                 }
             }
@@ -196,7 +196,7 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
         if (g_InputState.pressed & 0x102)
         {
             SetConfigurationMenuState(&self->page, 3);
-            QueueMeshEffectSound(11);
+            g_SoundManagerQueue.QueueEffect(11);
             StopMenuAnimation(self, data->difficulty.current + 0x9e);
             StopMenuAnimation(self, data->character.current + 0x98);
             StopMenuAnimation(self, data->character.current / 3 + 0x96);

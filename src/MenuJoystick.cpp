@@ -69,7 +69,7 @@ int __stdcall UpdateMenuPage04(MenuControllerView *self)
             MoveSecondaryDebugSelection(selection, 1);
         if (selection->previous != selection->current)
         {
-            QueueMeshEffectSound(12);
+            g_SoundManagerQueue.QueueEffect(12);
             SignalAndExecuteConfigurationAnimation(self->joystickRootVmId, 3);
             SignalSecondaryAnimationEvent(self->joystickRootVmId,
                 static_cast<short>(selection->current + 7));
@@ -94,7 +94,7 @@ int __stdcall UpdateMenuPage04(MenuControllerView *self)
             {
                 LoadBindings(self);
                 ApplyMenuJoystickBindings(self);
-                QueueMeshEffectSound(10);
+                g_SoundManagerQueue.QueueEffect(10);
                 return 1;
             }
             if (selection->current == 6)
@@ -108,7 +108,7 @@ int __stdcall UpdateMenuPage04(MenuControllerView *self)
                     reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x1cc) =
                     g_JoystickBindings;
             Back:
-                QueueMeshEffectSound(11);
+                g_SoundManagerQueue.QueueEffect(11);
                 SignalClose(self->joystickRootVmId, 6);
                 SetConfigurationMenuState(&self->page, 4);
                 return 1;
