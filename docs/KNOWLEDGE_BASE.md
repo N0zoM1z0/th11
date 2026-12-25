@@ -6336,3 +6336,22 @@ a call and the candidate does not, look at how the callee names its storage.
 - Open: the primary page keeps the difficulty in ESI across `SelectMenuItem`,
   although the callee preserves ECX. A non-/GL `__fastcall` selector reproduces
   that, but loads EDX before ECX, which contradicts the pause menus.
+
+## Frontiers without a link graph, and one shared private convention (2026-12-25)
+
+- `InitializeSecondaryPlayerController` had no support sources, so none of its
+  callees used their private registers. With the real callee sources it moved
+  from 1,492 to 1,553 of 1,557 bytes. Check for an empty `support_sources` list
+  before working on a large frontier's source.
+- The same function wrote the three collision widths to the configuration's
+  speed fields. The native stores go to configuration `+4/+8/+0xC`; the speeds
+  start at `+0x10`.
+- Its two failure paths share one `goto` label, its chain elements use an
+  inline constructor, and it reloads the configuration pointer for the pattern
+  capacity. The stack frame and the placement of the pattern-load arm still
+  differ.
+- `SpawnSecondaryPlayerDrop` takes its position in EAX and its kind in ECX in
+  the native image; our build swaps them. Parameter order, extra callers and a
+  member-function form leave the assignment unchanged, so it follows from the
+  callee body. The swap accounts for the residuals in `laser-line-clear`,
+  `laser-infinite-clear` and `emit-secondary-actor-effects`.

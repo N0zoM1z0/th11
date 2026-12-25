@@ -22,7 +22,9 @@ namespace
 {
 struct SecondaryPlayerConfigurationPrefix
 {
-    unsigned char unknown000[0x10];
+    unsigned char unknown000[4];
+    // Collision widths at +4/+8/+C, overwritten from the character tables.
+    float hitWidth, grazeWidth, itemWidth;
     float normal, focus, diagonal, focusDiagonal;
     int powerLevels, capacityUnit;
 };
@@ -37,21 +39,25 @@ static __forceinline SecondaryPlayerConfigurationPrefix *Config(
     return reinterpret_cast<SecondaryPlayerConfigurationPrefix *>(owner->configuration);
 }
 
+struct PlayerChainElement : ChainElement
+{
+    PlayerChainElement()
+    {
+        flags &= ~1u;
+        callback = 0;
+        unknown0c = 0;
+        auxiliaryCallback = 0;
+        priority = 0;
+        link.element = this;
+        link.next = 0;
+        link.previous = 0;
+    }
+};
+
 static __forceinline ChainElement *CreatePlayerChainElement(
     SecondaryPlayerControllerView *owner, ChainCallback callback)
 {
-    ChainElement *element = new ChainElement;
-    if (element)
-    {
-        element->flags &= ~1u;
-        element->callback = 0;
-        element->unknown0c = 0;
-        element->auxiliaryCallback = 0;
-        element->priority = 0;
-        element->link.element = element;
-        element->link.next = 0;
-        element->link.previous = 0;
-    }
+    ChainElement *element = new PlayerChainElement;
     element->callback = callback;
     element->unknown0c = 0;
     element->auxiliaryCallback = 0;
@@ -103,6 +109,7 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
         reinterpret_cast<unsigned char *>(owner) + 0x10) = document;
     if (!document)
     {
+    missing:
         AppendLog(&g_RuntimeLog.buffer, g_SecondaryPlayerDataMissingMessage);
         return -1;
     }
@@ -112,16 +119,9 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
         owner->configuration = g_SecondaryPlayerPreparedConfiguration;
         g_SecondaryPlayerPreparedConfiguration = 0;
     }
-    else
-    {
-        unsigned int shot = static_cast<unsigned int>(g_MeshEffectSelection0) * 3u +
-            static_cast<unsigned int>(g_MeshEffectSelection1);
-        if (LoadSecondaryProjectilePatterns(self, g_SecondaryPlayerPatternFilenames[shot]))
-        {
-            AppendLog(&g_RuntimeLog.buffer, g_SecondaryPlayerDataMissingMessage);
-            return -1;
-        }
-    }
+    else if (LoadSecondaryProjectilePatterns(self, g_SecondaryPlayerPatternFilenames[
+                 g_MeshEffectSelection1 + g_MeshEffectSelection0 * 3]))
+        goto missing;
 
     ChainElement *update = CreatePlayerChainElement(
         owner, reinterpret_cast<ChainCallback>(UpdateSecondaryPlayerCallback));
@@ -135,11 +135,12 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
     *reinterpret_cast<ChainElement **>(
         reinterpret_cast<unsigned char *>(owner) + 12) = draw;
 
-    ResetAnimationVm(&owner->animation);
-    owner->animation.unknown40c[0x10] = 16;
-    owner->animation.unknown40c[0x11] = 16;
-    BindAnimationScript(reinterpret_cast<AnimationFileView *>(document),
-                        0, &owner->animation);
+    AnimationFileView *const file = *reinterpret_cast<AnimationFileView **>(
+        reinterpret_cast<unsigned char *>(owner) + 0x10);
+    AnimationVmView *const animation = &owner->animation;
+    ResetAnimationVm(animation);
+    animation->unknown40c[0x10] = animation->unknown40c[0x11] = 16;
+    BindAnimationScript(file, 0, animation);
 
     owner->position.x = 0.0f;
     owner->position.y = 400.0f;
@@ -153,28 +154,26 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
     movement->normalDiagonalSpeed = static_cast<int>(preset->diagonal * speedScale);
     movement->focusedDiagonalSpeed = static_cast<int>(
         preset->focusDiagonal * speedScale);
-    g_SecondaryPlayerPatternCapacity = preset->powerLevels * preset->capacityUnit;
-    g_SecondaryPlayerPatternCapacityUnit = preset->capacityUnit;
+    g_SecondaryPlayerPatternCapacity = Config(owner)->powerLevels * Config(owner)->capacityUnit;
+    g_SecondaryPlayerPatternCapacityUnit = Config(owner)->capacityUnit;
 
     // The original timer begins at -1, with previous -2, then advances.
     ResetInitialPlayerTime(&owner->patternTime, -1);
 
-    unsigned int character = static_cast<unsigned int>(g_MeshEffectSelection0);
-    preset->normal = g_SecondaryPlayerHalfSizeX[character];
-    preset->diagonal = g_SecondaryPlayerHalfSizeZ[character];
-    preset->focus = g_SecondaryPlayerHalfSizeY[character];
+    Config(owner)->hitWidth = g_SecondaryPlayerHalfSizeX[g_MeshEffectSelection0];
+    Config(owner)->itemWidth = g_SecondaryPlayerHalfSizeZ[g_MeshEffectSelection0];
+    Config(owner)->grazeWidth = g_SecondaryPlayerHalfSizeY[g_MeshEffectSelection0];
 
-    owner->halfSize.x = static_cast<float>(preset->normal * 0.5);
-    owner->halfSize.y = owner->halfSize.x;
+    owner->halfSize.x = owner->halfSize.y = static_cast<float>(Config(owner)->hitWidth * 0.5);
     owner->halfSize.z = 5.0f;
-    // The original initializes preset->diagonal from table 004A7AB0 and
+    // The original initializes the diagonal field from table 004A7AB0 and
     // reloads that SAME table for the second collision extent at 0042FB50.
     // The focus/Y table is 004A7AC0 and must not be substituted here.
-    owner->size.x = static_cast<float>(g_SecondaryPlayerHalfSizeZ[character] * 0.5);
-    owner->size.y = owner->size.x;
+    owner->size.x = owner->size.y =
+        static_cast<float>(g_SecondaryPlayerHalfSizeZ[g_MeshEffectSelection0] * 0.5);
     owner->size.z = 5.0f;
-    owner->otherSize.x = static_cast<float>(g_SecondaryPlayerHalfDepth[character] * 0.5);
-    owner->otherSize.y = owner->otherSize.x;
+    owner->otherSize.x = owner->otherSize.y =
+        static_cast<float>(g_SecondaryPlayerHalfDepth[g_MeshEffectSelection0] * 0.5);
     owner->otherSize.z = 5.0f;
 
     // The original evaluates the extent before the position in the

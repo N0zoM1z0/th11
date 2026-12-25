@@ -30299,7 +30299,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuReplaySelection.cpp"
 inputs = []
-support_sources = ["src/MenuReplaySave.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
+support_sources = ["src/MenuReplaySave.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp", "src/SecondaryDebugThread.cpp", "probes/secondary-game-state-context.cpp", "probes/secondary-debug-thread-context.cpp", "src/FrameRuntime.cpp"]
 output_dir = "build/match-linked/MenuReplaySelectionBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuControllerProbe@4"
@@ -31625,11 +31625,13 @@ source = "src/SecondaryPlayerInitialization.cpp"
 inputs = []
 output_dir = "build/match-linked/SecondaryPlayerInitializationBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?InitializeSecondaryPlayerController@@YGHPAUSecondaryDamageReferencesView@@@Z"
+entry = "RuntimeGameCleanupProbe@44"
 functions = ["InitializeSecondaryPlayerController"]
 symbol = "?InitializeSecondaryPlayerController@@YGHPAUSecondaryDamageReferencesView@@@Z"
 target_address = 0x0042F8A0
 size = 1557
+support_sources = ["src/SecondaryPlayerStorageLifecycle.cpp", "src/RuntimeGameCleanup.cpp", "probes/runtime-game-cleanup-context.cpp", "src/StageLifecycle.cpp", "src/TitleMenuRecord.cpp", "src/PauseSession.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/Bullet.cpp", "src/Item.cpp", "src/Laser.cpp", "src/HintLifetime.cpp", "src/Hint.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/StageAuxiliaryLifecycle.cpp", "src/SecondarySpellStageLifecycle.cpp", "src/ChainRemove.cpp", "src/SoundQueue.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationDocumentDestructor.cpp", "src/MenuControllerSupport.cpp", "probes/animation-document-destructor-context.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/AnimationDocument.cpp", "src/ChainRegistration.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationTrace.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/VmBindings.cpp", "probes/secondary-game-state-context.cpp"]
+support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 linkages = []
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryPlayerMovement context; fields unreviewed.
