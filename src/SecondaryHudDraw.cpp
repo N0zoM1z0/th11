@@ -6,6 +6,7 @@
 #include "SecondaryActorRuntime.hpp"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 namespace
 {
@@ -47,6 +48,11 @@ __forceinline void Scale(AsciiManagerView *self, float value)
 { self->scale[0] = value; self->scale[1] = value; }
 }
 
+inline void DividePoints(div_t &result, int value, const int &divisor)
+{
+    result.quot = value / divisor;
+    result.rem = value % divisor;
+}
 int __stdcall DrawSecondaryHud(SecondaryHudView *self)
 {
     AsciiManagerView *ascii;
@@ -118,7 +124,11 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
     }
     if (self->bossDisplayed > 0.0f)
     {
-        float rectangle[4] = {41.0f, 23.0f, static_cast<float>(self->bossDisplayed * 330.0 + 41.0), 25.0f};
+        float rectangle[4];
+        rectangle[0] = 41.0f;
+        rectangle[2] = static_cast<float>(self->bossDisplayed * 330.0 + 41.0);
+        rectangle[1] = 23.0f;
+        rectangle[3] = 25.0f;
         DrawHudSolidRectangle(rectangle, 0xff000000);
         rectangle[0] = static_cast<float>(rectangle[0] - 1.0);
         rectangle[2] = static_cast<float>(rectangle[2] - 1.0);
@@ -129,7 +139,7 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
         {
             if (self->bars[i].fraction != 0.0f)
             {
-                float fraction = self->bossDisplayed > self->bars[i].fraction ? self->bars[i].fraction : self->bossDisplayed;
+                float fraction = self->bars[i].fraction < self->bossDisplayed ? self->bars[i].fraction : self->bossDisplayed;
                 rectangle[0] = 40.0f;
                 rectangle[2] = static_cast<float>(fraction * 330.0 + 40.0);
                 rectangle[1] = 22.0f;
@@ -198,11 +208,14 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
     ascii->unknown1849c = 1;
     Alpha(ascii, 0x18483) = Alpha(&self->gauges[0], 0x377);
     int percent = StateInteger(0x14) >= 10000 ? 100 : Multiply(StateInteger(0x14), 100) / 10000;
-    int bonus = StateInteger(0x74) / 100;
-    if (bonus > 899) bonus = 899;
+    const int stored = StateInteger(0x74) / 100;
+    int bonus = 899;
+    if (stored < 899) bonus = stored;
     bonus = Add(bonus, percent);
     int points = StateInteger(0x10) / 100;
-    points = static_cast<int>(static_cast<unsigned int>(points) - points % 10);
+    div_t split;
+    DividePoints(split, points, 10);
+    points -= split.rem;
     AsciiManagerPrint(ascii, position, "%.6d*%1.2f", points, bonus / 100.0);
     ascii = Ascii();
     ascii->color = 0xffffffff;

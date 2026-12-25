@@ -31357,14 +31357,16 @@ source = "src/SecondaryHudDraw.cpp"
 inputs = []
 output_dir = "build/match-linked/SecondaryHudDrawBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?DrawSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
+entry = "SecondaryHudDrawProbe@4"
 functions = ["DrawSecondaryHud"]
 symbol = "?DrawSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
 target_address = 0x0041C660
 size = 2378
+support_profiles = { "src/SecondaryHudFrontDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1", "/DANIMATION_VM_RENDERER_OWNER_HUD_PRIMARY=1"] }
+support_sources = ["src/AsciiFormatting.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "probes/secondary-hud-draw-context.cpp", "src/SecondaryHudFrontDraw.cpp", "probes/secondary-hud-front-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp", "src/AnimationVmFactory.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp"]
 linkages = []
 
-# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+# Backlog frontier in the HUD front-draw graph plus the ASCII, VM factory and mesh sources; fields unreviewed.
 [units.destroy-secondary-master-backlog]
 frontier = true
 artifact_kind = "linked-pe"
