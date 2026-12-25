@@ -29,6 +29,20 @@ template<typename T> __forceinline T &MenuField(MenuControllerView *self, unsign
     return *reinterpret_cast<T *>(reinterpret_cast<unsigned char *>(self) + offset);
 }
 
+__forceinline void Select(SecondaryDebugSelectionView *selection, int value)
+{
+    if (selection->count)
+        selection->current = selection->count <= value ? selection->count - 1 : value;
+    else
+        selection->current = value;
+}
+
+__forceinline void Exclude(SecondaryDebugSelectionView *selection, int value)
+{
+    int *excluded = reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(selection) + 0x90);
+    excluded[selection->excludedCount++] = value;
+}
+
 __forceinline bool ReplayNavigation(unsigned int button)
 {
     return (g_InputState.pressed & button) || (g_InputState.repeat & button);
@@ -41,6 +55,7 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
     ConfigurationAudioMenuView &page = self->page;
     TitleMenuView &owner = *reinterpret_cast<TitleMenuView *>(self);
     ReplaySelectionState &replay = MenuField<ReplaySelectionState>(self, 0x59d0);
+    if (static_cast<unsigned int>(page.state) > 5) return 1;
     switch (page.state)
     {
     case 0:
@@ -49,15 +64,15 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
         page.selection.count = 25;
         SelectMenuItem(&page.selection, slot % 25);
         SecondaryDebugSelectionView &group = owner.selections[2];
-        group.count = 3;
+        owner.selections[2].count = 3;
         SelectMenuItem(&group, slot / 25);
         MenuField<int>(self, 0x2a4) = 1;
         g_MenuReplaySlot = 0;
         if (!FindAnimationVmById(g_RenderBatch, MenuAnimationId(self, 92)))
         {
             StartMenuAnimation(self, 92);
-            owner.trackedAnimationId = CreateAnimationVmId(
-                reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 18, 22).value;
+            AnimationFileView *const footer = reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation);
+            owner.trackedAnimationId = CreateAnimationVmId(footer, 18, 22).value;
         }
         MenuAnimationId(self, 99) = CreateAnimationVmId(page.file, 99, 22);
         SetConfigurationMenuState(&page, 1);
@@ -77,9 +92,9 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
     case 2:
     {
         SecondaryDebugSelectionView &row = page.selection;
-        SecondaryDebugSelectionView &group = owner.selections[2];
         row.previous = row.current;
-        group.previous = group.current;
+        SecondaryDebugSelectionView &group = owner.selections[2];
+        group.previous = owner.selections[2].current;
         if (ReplayNavigation(0x10)) MoveSecondaryDebugSelection(&row, -1);
         if (ReplayNavigation(0x20)) MoveSecondaryDebugSelection(&row, 1);
         if (ReplayNavigation(0x40)) MoveSecondaryDebugSelection(&group, -1);
@@ -101,16 +116,11 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
             PushConfigurationSelection(&row);
             g_SoundManagerQueue.QueueEffect(10);
             page.selection.count = 7;
-            int count = row.count;
-            if (count)
-                row.current = count < 1 ? count - 1 : 0;
-            else
-                row.current = 0;
-            int *excluded = &MenuField<int>(self, 0xb4);
+            Select(&row, 0);
             for (int i = 0; i < 7; ++i)
             {
                 if (!owner.records[replay.selectedRecord]->stages[i + 1].stageHeader)
-                    excluded[row.excludedCount++] = i;
+                    Exclude(&row, i);
             }
             MoveSecondaryDebugSelection(&row, -1);
             MoveSecondaryDebugSelection(&row, 1);
@@ -130,8 +140,8 @@ int __stdcall UpdateMenuPage0B(MenuControllerView *self)
         if (pressed & 0x102)
         {
             PopConfigurationSelection(&row);
-            row.count = 25;
-            row.excludedCount = 0;
+            page.selection.count = 25;
+            page.selection.excludedCount = 0;
             SetConfigurationMenuState(&page, 2);
             g_SoundManagerQueue.QueueEffect(11);
             return 1;

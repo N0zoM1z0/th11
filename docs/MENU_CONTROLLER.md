@@ -540,3 +540,21 @@ existing exact consumers pass in four cold contexts, including both wide
 215-support contexts. Evidence: `.analysis/gpt-web-20261214-next13/menu0a-final-cold.log`,
 `menu0a-reviewed-fields.txt`, `menu0a-new-residuals.txt` and the three
 `menu0a-affected-*-cold.log` files.
+
+### Replay selection update is exact (2026-12-25)
+
+Unit `update-menu-page0-b-backlog` matches all 1,372 bytes. This supersedes the
+two earlier entries. The closing facts:
+
+- The state guard is an early `return 1` before the switch. It also lets VC9
+  save EBP/ESI/EDI only inside the switch, as native code does.
+- The seven-stage reset is `Select(&row, 0)`, and excluded stages are written
+  into the selection object's own array at `+0x90`.
+- The stage page resets `page.selection.count` and `excludedCount`, not the
+  row reference.
+- `group.previous` is stored through the group reference from
+  `owner.selections[2].current`.
+- The footer animation file is held in a local before the factory call.
+- The link context has `SecondaryDebugThread.cpp`, its dynamic-caller probe,
+  `FrameRuntime.cpp` and the game-state probe; together they give the callback
+  in EDI and the worker in EAX.
