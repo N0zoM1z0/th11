@@ -6355,3 +6355,17 @@ a call and the candidate does not, look at how the callee names its storage.
   member-function form leave the assignment unchanged, so it follows from the
   callee body. The swap accounts for the residuals in `laser-line-clear`,
   `laser-infinite-clear` and `emit-secondary-actor-effects`.
+
+## The footer animation file is a local (2026-12-25)
+
+Menu pages that create the footer from `g_AsciiManager->animation` hold the
+file pointer in a local before the factory call. Writing the cast inline as
+the argument rotates the scratch registers after the call. This one change
+closed `UpdateMenuPage0A` (79 bytes) and, together with the forms in
+[MENU_CONTROLLER](MENU_CONTROLLER.md), `UpdateMenuPage0B`.
+
+`RefreshMenuPlayerDataRecords` reads its counters through a per-character
+group at `statistics + 8 + character * 0x68D4` holding
+`spells[175]` of 0x90 bytes from `+0x6E4`. A struct of that shape brings the
+candidate from 715 to 753 of 750 bytes (579 differing). It is not applied yet:
+`MenuPlayerDataRecords.cpp` is a support source of several exact units.

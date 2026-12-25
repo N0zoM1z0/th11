@@ -49,8 +49,9 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
         if (!FindAnimationVmById(g_RenderBatch, MenuAnimationId(self, 0x5c)))
         {
             StartMenuAnimation(self, 0x5c);
-            MenuAnimationId(self, 0xc1) = CreateAnimationVmId(
-                reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 0x12, 0x16);
+            AnimationFileView *const footer =
+                reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation);
+            MenuAnimationId(self, 0xc1) = CreateAnimationVmId(footer, 0x12, 0x16);
         }
         Create(self, 0x64);
         SetConfigurationMenuState(&self->page, 1);

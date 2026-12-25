@@ -868,13 +868,6 @@ candidate_size = 207
 target_sha256 = "5704cb4ef454a29ae20fbda0735e626fedd532a7f649d967b0e31c865c939c5a"
 residual = ["0-4", "9-B", "10-1E", "23-2D", "2F-35", "37-3B", "3D-41", "43-4E", "50-51", "55-5A", "5D", "5F-63", "66-68", "6A-6B", "70-7D", "80-85", "87-A8", "AF-B8", "BC-BE", "C0-DE"]
 
-[frontier.refresh-menu-player-data-records-backlog]
-function = "RefreshMenuPlayerDataRecords"
-unit = "refresh-menu-player-data-records-backlog"
-candidate_size = 723
-target_sha256 = "f466e6f08180d03058bfea5a025474832e03b9c4d9db3cd5760c98714e9972bf"
-residual = ["15-17", "1A-52", "57-64", "6A", "6C-85", "8A-A6", "AA-AE", "B0-B9", "BE-E9", "EB", "EE-10E", "113-119", "11E-13C", "13F-145", "147-148", "14D-16F", "171-19A", "19C-19F", "1A4-1AF", "1B1-1B6", "1B8-1BA", "1BF-1CC", "1CE-1D0", "1D5-1E0", "1E5-1E8", "1EA", "1EC-1F8", "1FD-206", "208-209", "20E-24F", "254-265", "267-296", "29B-2A4", "2A9-2B9", "2BB-2C5", "2CA-2ED"]
-
 [frontier.draw-menu-page08-backlog]
 function = "DrawMenuPage08"
 unit = "draw-menu-page08-backlog"
@@ -902,13 +895,6 @@ unit = "draw-menu-page0-b-backlog"
 candidate_size = 1179
 target_sha256 = "88bccb4065e7ad2b698760ab8a1ca3bfcf0b289fc09548c6162e5d0eec658ab8"
 residual = ["5", "17", "31", "3E", "4F", "74", "78", "86", "18A", "1A6", "1AD", "1BC", "1C0", "1C6", "1F9", "1FB-201", "206-207", "20C-210", "215-221", "250", "25C", "260", "273", "277", "279", "2A1", "2BC", "2CF", "2D5", "2DD", "2EE", "2F2", "2F8", "3A1", "41C", "426", "42A", "43A-43D", "442-443", "448-456", "45B-465", "46A-48D", "48F-49E"]
-
-[frontier.draw-menu-page0-e-backlog]
-function = "DrawMenuPage0E"
-unit = "draw-menu-page0-e-backlog"
-candidate_size = 820
-target_sha256 = "3a5b3998c026b8ed4aa7533b84f9817541c60f94a32403f2348330a771b7eb03"
-residual = ["0-1C", "21-22", "27-28", "2E-34", "37-38", "3D-52", "54-5F", "61", "69-6F", "72-81", "83-97", "99-A1", "A6-A7", "AC-B8", "BD-C0", "C2-C9", "CC", "D0-D1", "D6-D7", "DC-DD", "E2-EC", "EE", "F3-101", "106-114", "118", "11C-120", "122-131", "136-139", "13E-140", "142-144", "149-166", "16B-171", "176-17D", "180-182", "187-199", "19B-1AF", "1B1-1B2", "1BD-1D3", "1DA", "1DC-1E0", "1E5-1E8", "1EA-1EF", "1F4-202", "204-209", "20E-21C", "221-225", "22A", "22F-23F", "244-245", "24A-24B", "250-255", "25A-28A", "28C-293", "298-2AF", "2B4-2BA", "2BF-2D9", "2DE-2E7", "2EC-2F7", "2FC-301", "306-32A", "32C-34B"]
 
 [frontier.initialize-column-mesh-effect-backlog]
 function = "InitializeColumnMeshEffect"
@@ -1509,13 +1495,6 @@ candidate_size = 908
 target_sha256 = "d8da9bc766a8349e101f4c5df4a1b5ea7de41b2a894a5e497e19743624e14a33"
 residual = ["4-B", "D", "ED-EF", "F2", "2E5-2E7", "2EA", "346-348", "34B", "36D-36F", "372"]
 
-[frontier.menu-player-data]
-function = "UpdateMenuPage0A"
-unit = "menu-player-data"
-candidate_size = 2448
-target_sha256 = "b3391a8a8ac97e04b959993d9805793e0cabcd6fc98e5f8ada16bcd26bdaafc7"
-residual = ["EE", "F7", "102", "104", "10A", "110", "11B", "11D", "136-145", "147", "152", "154", "15E", "169", "174", "176", "183", "18E", "199", "19D", "1A4", "1AB", "1B6", "1BA", "1C0", "1C7", "1D2", "1D6", "1DC", "1E3", "1EE", "1F2", "1F8", "1FF", "20A", "20E", "214", "21B", "226", "22A", "230", "237", "242", "246", "24C", "253", "25E", "262", "268", "26F", "27A", "27C", "2A8", "2AB", "2AE", "2BA", "2BD", "2C5", "2E4", "2E9", "310", "315", "321", "324"]
-
 [frontier.begin-secondary-collision-backlog]
 function = "BeginSecondaryCollision"
 unit = "begin-secondary-collision-backlog"
@@ -1585,3 +1564,17 @@ unit = "initialize-secondary-player-controller-backlog"
 candidate_size = 1553
 target_sha256 = "01b1248c5f438bc40de5696a20c9690826dc244ca4f73eb06be1ea8a7d6fce88"
 residual = ["2", "8", "18", "2E-30", "35-3D", "3F-40", "45-47", "4C-6A", "6C-6F", "74-75", "7A-81", "86-88", "8D-91", "96", "9B", "A0-BE", "C0-C2", "C7-D3", "D8-DD", "E2-F7", "F9-113", "115-117", "11C-128", "12D-136", "13B-14A", "14D", "152-161", "166-179", "17B", "17D-182", "187-189", "18B", "190-19B", "1A0-1AB", "1B0-1B9", "1BE-1CD", "1D2-1D6", "1D8-1D9", "1DE-1E3", "1E8-218", "21D-22A", "22C-22D", "232-234", "239-243", "248-24A", "24F-259", "25E-260", "265-272", "274-278", "27D-288", "28A-28E", "290-296", "29B-2A1", "2A6-2A8", "2AD-2BC", "2BE-2C9", "2CE-2D0", "2D5-2E0", "2E2-2E6", "2E8-319", "31D-32C", "32F", "333-334", "337-365", "367", "36B-37A", "37D", "381-382", "385-3A1", "3A5-3B1", "3B5-3B6", "3B8-3BB", "3BF-3C8", "3CB", "3CF-3D0", "3D3-401", "403", "407-416", "419", "41D-41E", "421-452", "455-464", "467", "46B-46C", "46F-49D", "49F-4A0", "4A3-4B2", "4B5", "4B9-4BA", "4BD-4EE", "4F1-500", "503-504", "507-508", "50B-539", "53B-53C", "53F-55A", "55C", "55F", "564-5D6", "5DB-5E2", "5E5-5F2", "5F5-604", "607-614"]
+
+[frontier.refresh-menu-player-data-records-backlog]
+function = "RefreshMenuPlayerDataRecords"
+unit = "refresh-menu-player-data-records-backlog"
+candidate_size = 715
+target_sha256 = "f466e6f08180d03058bfea5a025474832e03b9c4d9db3cd5760c98714e9972bf"
+residual = ["26", "28-3B", "3D-52", "57-64", "68", "6A", "6C-85", "8A-A6", "AA-AE", "B0-B9", "BE-E9", "EB", "EE-10E", "113-119", "11E-149", "14E-157", "159-16F", "171-19C", "1A1-1A7", "1A9-1B6", "1BB-1BC", "1BE-1C8", "1CA-1CC", "1D1-1D8", "1DA-1DB", "1E0-1E8", "1EA-1F0", "1F5-202", "207-210", "212-227", "229", "22B-247", "24C-273", "277-282", "284-28F", "294-29E", "2A3-2B3", "2B5", "2B7-2BE", "2C4", "2C6-2ED"]
+
+[frontier.draw-menu-page0-e-backlog]
+function = "DrawMenuPage0E"
+unit = "draw-menu-page0-e-backlog"
+candidate_size = 806
+target_sha256 = "3a5b3998c026b8ed4aa7533b84f9817541c60f94a32403f2348330a771b7eb03"
+residual = ["9", "13", "2C-31", "33-34", "39-50", "54-5B", "5F", "6B", "74", "76", "78", "7B", "7D", "7F-81", "83-96", "9B", "9D", "A2", "A7-A8", "AD-B9", "BF-CE", "D3-D4", "D9-DA", "DF-E8", "EA-EB", "F0-FE", "103-11D", "11F-134", "139-13A", "13F", "144-161", "166-16A", "16F-17A", "17F-1A5", "1AA-1AB", "1B0-1BB", "1BD-1BF", "1C1-1C7", "1CC-1D1", "1D6-1E0", "1E5-1FA", "1FF-20B", "20D", "215-217", "21C", "221-22F", "234-235", "23A-23B", "240-245", "24A-256", "258-285", "28A-2A1", "2A6-2AA", "2AF-2C2", "2C4-2C9", "2CE-2D7", "2DC-2E7", "2EC-2F1", "2F6-324", "326-34B"]
