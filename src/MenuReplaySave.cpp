@@ -49,6 +49,18 @@ __forceinline bool SaveMenuNavigation(unsigned char button)
     return (pressed & button) || (repeat & button);
 }
 
+__forceinline void TypeReplayName(ReplaySaveMenuFields &save, const char &value,
+    SecondaryDebugSelectionView &keyboard)
+{
+    if (save.cursor < 8)
+    {
+        save.name[save.cursor] = value;
+        ++save.cursor;
+        if (save.cursor >= 8) SelectMenuItem(&keyboard, 90);
+    }
+    else save.name[save.cursor - 1] = value;
+}
+
 __forceinline int ReplaySaveKeyColumn(int index)
 {
     int row = index / 13;
@@ -103,15 +115,15 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
         // Fall through to the opening delay.
     case 1:
         if (page.time.current > 6)
-            goto showSlots;
+            SetConfigurationMenuState(&page, 2);
         break;
     case 2:
     {
-        SecondaryDebugSelectionView &slots = page.selection;
-        slots.previous = slots.current;
-        if (SaveMenuNavigation(0x10)) MoveSecondaryDebugSelection(&slots, -1);
-        if (SaveMenuNavigation(0x20)) MoveSecondaryDebugSelection(&slots, 1);
-        if (slots.previous != slots.current) g_SoundManagerQueue.QueueEffect(12);
+        SecondaryDebugSelectionView *selection = &page.selection;
+        selection->previous = selection->current;
+        if (SaveMenuNavigation(0x10)) MoveSecondaryDebugSelection(selection, -1);
+        if (SaveMenuNavigation(0x20)) MoveSecondaryDebugSelection(selection, 1);
+        if (selection->previous != selection->current) g_SoundManagerQueue.QueueEffect(12);
         const unsigned int pressed = g_InputState.pressed;
         if (pressed & 0x102)
         {
@@ -120,17 +132,18 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
         }
         else if (pressed & 0x80001)
         {
-            SecondaryDebugSelectionView &keyboard = title.replaySelection;
-            save.selectedSlot = slots.current;
-            ResetReplaySaveSelection(keyboard);
+            save.selectedSlot = selection->current;
+            selection = &title.replaySelection;
+            ResetReplaySaveSelection(*selection);
             ReplayStateView *replay = g_SecondaryReplayCurrent;
-            keyboard.count = 91;
-            keyboard.wrapEnabled = 1;
-            _time64(&static_cast<ReplaySaveHeader *>(replay->header)->timestamp);
-            static_cast<ReplaySaveHeader *>(replay->header)->stage = 8;
+            title.replaySelection.count = 91;
+            title.replaySelection.wrapEnabled = 1;
+            ReplaySaveHeader *&header = reinterpret_cast<ReplaySaveHeader *&>(replay->header);
+            _time64(&header->timestamp);
+            header->stage = 8;
             strcpy(save.name, reinterpret_cast<const char *>(g_SecondaryGameplayStatistics + 0x2dde0));
             save.cursor = 0;
-            if (strcmp(save.name, "        ")) MoveSecondaryDebugSelection(&keyboard, -1);
+            if (strcmp(save.name, "        ")) MoveSecondaryDebugSelection(selection, -1);
             int length = 8;
             do
             {
@@ -168,25 +181,9 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
         {
             const int key = keyboard.current;
             if (key < 88)
-            {
-                if (save.cursor < 8)
-                {
-                    save.name[save.cursor] = g_MenuScoreNameKeys[key];
-                    goto advanceCursor;
-                }
-                save.name[save.cursor - 1] = g_MenuScoreNameKeys[key];
-            }
+                TypeReplayName(save, g_MenuScoreNameKeys[key], keyboard);
             else if (key == 88)
-            {
-                if (save.cursor < 8)
-                {
-                    save.name[save.cursor] = ' ';
-                advanceCursor:
-                    ++save.cursor;
-                    if (save.cursor >= 8) SelectMenuItem(&keyboard, 90);
-                }
-                else save.name[save.cursor - 1] = ' ';
-            }
+                TypeReplayName(save, ' ', keyboard);
             else if (key == 89)
             {
                 if (!save.cursor) break;
@@ -208,7 +205,11 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
         }
         if (g_InputState.pressed & 0x102)
         {
-            if (!save.cursor) goto showSlots;
+            if (!save.cursor)
+            {
+                SetConfigurationMenuState(&page, 2);
+                break;
+            }
             g_SoundManagerQueue.QueueEffect(11);
             --save.cursor;
             save.name[save.cursor] = ' ';
@@ -223,19 +224,15 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
             SignalSecondaryAnimation(&title.trackedAnimationId);
             SetConfigurationMenuPage(&page, 1);
             PopConfigurationSelection(&page.selection);
-            ReleaseReplaySaveRecord(reinterpret_cast<TitleMenuRecordView *>(g_SecondaryReplayCurrent));
+            TitleMenuRecordView *current = reinterpret_cast<TitleMenuRecordView *>(g_SecondaryReplayCurrent);
+            ReleaseReplaySaveRecord(current);
             QueueMusicWaveRequest(0, "bgm/th11_00.wav");
             StartSecondaryGameplayAudio(0, 0);
-            TitleMenuRecordView **record = title.records;
-            for (int remaining = 25; remaining; --remaining, ++record)
-                ReleaseReplaySaveRecord(*record);
+            for (int i = 0; i < 25; ++i)
+                ReleaseReplaySaveRecord(title.records[i]);
             memset(title.records, 0, sizeof(title.records));
         }
         break;
     }
-    return 1;
-
-showSlots:
-    SetConfigurationMenuState(&page, 2);
     return 1;
 }

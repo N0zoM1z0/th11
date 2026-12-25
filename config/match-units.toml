@@ -25098,7 +25098,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuReplaySave.cpp"
 inputs = []
-support_sources = ["src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
+support_sources = ["probes/replay-writer-context.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
 output_dir = "build/match-linked/MenuReplaySave"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuControllerProbe@4"
@@ -30409,6 +30409,7 @@ functions = ["UpdateMenuPage0E"]
 symbol = "?UpdateMenuPage0E@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043F6B0
 size = 1440
+support_sources = ["probes/stage-drawing-callees-context.cpp", "probes/secondary-game-state-context.cpp", "src/MenuReplaySave.cpp", "probes/replay-writer-context.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
 linkages = []
 
 # No-unit backlog frontier in the existing build/match-linked/MeshEffects context; fields unreviewed.
