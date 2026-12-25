@@ -817,7 +817,7 @@ target_address = 0x0042a810
 size = 344
 linkages = [
   { offset = 7, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268, addend = 0x0 },
-  { offset = 16, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 16, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
   { offset = 38, type = "DIR32", symbol = "__real@4f800000", target = 0x497f98, addend = 0x0 },
   { offset = 60, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x497e60, addend = 0x0 },
   { offset = 84, type = "DIR32", symbol = "__real@4f800000", target = 0x497f98, addend = 0x0 },
@@ -847,7 +847,7 @@ target_address = 0x0042A970
 size = 361
 linkages = [
   { offset = 8, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268 },
-  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10 },
   { offset = 98, type = "REL32", symbol = "_D3DXMatrixLookAtLH@16", target = 0x45f9d4 },
   { offset = 104, type = "DIR32", symbol = "__real@44e10000", target = 0x497fa0 },
   { offset = 129, type = "DIR32", symbol = "__real@41f00000", target = 0x497f9c },
@@ -893,7 +893,7 @@ target_address = 0x0042a300
 size = 54
 linkages = [
   { offset = 12, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268, addend = 0x0 },
-  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
 ]
 
 [units.stop-runtime-thread]
@@ -1240,7 +1240,7 @@ target_address = 0x447ea0
 size = 99
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268, addend = 0x0 },
-  { offset = 12, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 12, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
   { offset = 19, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 25, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0xec },
   { offset = 31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0xdc },
@@ -2480,7 +2480,7 @@ symbol = "?DrawAnimationVertexStrip@@YGHPAURenderBatchView@@PAUAnimationVmView@@
 target_address = 0x451a00
 size = 224
 linkages = [
-  { offset = 47, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 47, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
   { offset = 78, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 106, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 136, type = "REL32", symbol = "?ApplyAnimationVmDrawState@@YGXPAURenderBatchView@@PAUAnimationVmView@@@Z", target = 0x44f710, addend = 0x0 },
@@ -2502,12 +2502,12 @@ symbol = "?DrawAnimationVertexFan@@YGHPAURenderBatchView@@PAUAnimationVmView@@PB
 target_address = 0x451e10
 size = 224
 linkages = [
-  { offset = 16, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 16, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
   { offset = 30, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 60, type = "REL32", symbol = "?ApplyAnimationVmDrawState@@YGXPAURenderBatchView@@PAUAnimationVmView@@@Z", target = 0x44f710, addend = 0x0 },
   { offset = 91, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 111, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x4c3268, addend = 0x0 },
-  { offset = 116, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 116, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
   { offset = 121, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 141, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 163, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
@@ -3075,7 +3075,7 @@ symbol = "?ApplyAnimationVmWorldState@RenderBatchView@@QAEXPAUAnimationVmView@@@
 target_address = 0x44f4b0
 size = 600
 linkages = [
-  { offset = 0x21, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 0x21, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
   { offset = 0x4a, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 0x62, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 0x7a, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
@@ -3086,8 +3086,8 @@ linkages = [
   { offset = 0x1bc, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 0x1f7, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
   { offset = 0x21e, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8 },
-  { offset = 0x1b1, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
-  { offset = 0x1e1, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 0x1b1, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
+  { offset = 0x1e1, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x44fd10, addend = 0x0 },
   { offset = 0x45, type = "DIR32", symbol = "?ApplyAnimationVmWorldState@RenderBatchView@@QAEXPAUAnimationVmView@@@Z", target = 0x44f4b0, addend = 0x23c },
   { offset = 0x23c, type = "DIR32", symbol = "?ApplyAnimationVmWorldState@RenderBatchView@@QAEXPAUAnimationVmView@@@Z", target = 0x44f4b0, addend = 0x49 },
   { offset = 0x240, type = "DIR32", symbol = "?ApplyAnimationVmWorldState@RenderBatchView@@QAEXPAUAnimationVmView@@@Z", target = 0x44f4b0, addend = 0x61 },
@@ -16159,7 +16159,7 @@ size = 141
 linkages = [
   { offset = 5, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1AC },
   { offset = 15, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
-  { offset = 20, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 20, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
   { offset = 26, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1B0 },
   { offset = 31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
   { offset = 52, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x500 },
@@ -16185,7 +16185,7 @@ size = 141
 linkages = [
   { offset = 5, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1AC },
   { offset = 15, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
-  { offset = 20, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 20, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
   { offset = 26, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1AC },
   { offset = 31, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
   { offset = 52, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x500 },
@@ -16239,7 +16239,7 @@ size = 90
 linkages = [
   { offset = 2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1AC },
   { offset = 12, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
-  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
   { offset = 23, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1B4 },
   { offset = 28, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
   { offset = 49, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
@@ -16260,7 +16260,7 @@ target_address = 0x004293A0
 size = 33
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
-  { offset = 8, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 8, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
   { offset = 16, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x2EC },
   { offset = 27, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x2F0 },
 ]
@@ -16978,7 +16978,7 @@ linkages = [
   { offset = 13, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
   { offset = 23, type = "DIR32", symbol = "__real@44200000", target = 0x00498044 },
   { offset = 36, type = "DIR32", symbol = "__real@43f00000", target = 0x00498040 },
-  { offset = 45, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 45, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
   { offset = 52, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xDC },
   { offset = 57, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xE0 },
   { offset = 62, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
@@ -17080,7 +17080,7 @@ target_address = 0x00448180
 size = 517
 linkages = [
   { offset = 6, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
-  { offset = 11, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 11, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
   { offset = 228, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
   { offset = 257, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
   { offset = 278, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
@@ -17805,7 +17805,7 @@ target_address = 0x0042A340
 size = 54
 linkages = [
   { offset = 12, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
-  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
 ]
 
 [units.disable-runtime-depth-write]
@@ -17822,7 +17822,7 @@ target_address = 0x0042A380
 size = 54
 linkages = [
   { offset = 12, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
-  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 17, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
 ]
 
 [units.set-runtime-render-state]
@@ -17839,7 +17839,7 @@ target_address = 0x0042A3C0
 size = 34
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
-  { offset = 8, type = "REL32", symbol = "?FlushRenderBatch@@YGXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 8, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
 ]
 
 [units.stop-main-runtime-thread]
@@ -30247,11 +30247,13 @@ source = "src/DeviceInitialization.cpp"
 inputs = []
 output_dir = "build/match-linked/DeviceInitializationBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?InitializeD3DDevice@@YAHXZ"
+entry = "RuntimeApplicationProbe@20"
 functions = ["InitializeD3DDevice"]
 symbol = "?InitializeD3DDevice@@YAHXZ"
 target_address = 0x00446D30
 size = 1338
+support_sources = ["src/RuntimeApplication.cpp", "src/RuntimeFrameModes.cpp", "src/RuntimeFramePacing.cpp", "src/FrameLoop.cpp", "src/RuntimePresent.cpp", "src/FrameClock.cpp", "src/FrameRuntime.cpp", "src/Camera.cpp", "src/RenderBatch.cpp", "src/ChainDispatch.cpp", "src/ChainRemove.cpp", "probes/render-camera-context.cpp", "probes/runtime-application-context.cpp", "src/StartupPath.cpp", "src/WindowInitialization.cpp", "src/RuntimeConfiguration.cpp", "src/ExecutableChecksum.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/RuntimeInputInitialization.cpp", "src/AnimationRendererLifecycle.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp", "src/WholeFile.cpp", "src/RuntimeApplicationLog.cpp", "probes/runtime-application-entry-boundary.cpp", "src/RuntimeSessionRelease.cpp", "probes/runtime-session-release-context.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "src/TextSurface.cpp", "src/PbgResourceSessionOps.cpp"]
+support_profiles = { "src/RuntimeInputInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/AnimationRendererLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SoundQueue.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/MusicStream.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/PbgResourceSessionOps.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/RuntimeApplication.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"] }
 linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
@@ -31308,11 +31310,13 @@ source = "src/SecondaryDamage.cpp"
 inputs = []
 output_dir = "build/match-linked/SecondaryDamageBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?CheckSecondaryActorCollision@@YGHPBUCameraVector@@M@Z"
+entry = "BulletUpdateProbe@8"
 functions = ["SampleSecondaryActorDamage"]
 symbol = "?SampleSecondaryActorDamage@@YGHPBUCameraVector@@PBM@Z"
 target_address = 0x004347F0
 size = 1579
+support_sources = ["src/BulletRecordUpdate.cpp", "probes/secondary-actor-counters-context.cpp", "probes/bullet-command-caller-context.cpp", "probes/bullet-positioned-vm-context.cpp", "probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletPolar.cpp"]
+support_profiles = { "src/BulletCommands.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/GS-"] }
 linkages = []
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryDamageSupport context; fields unreviewed.

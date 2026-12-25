@@ -6369,3 +6369,27 @@ group at `statistics + 8 + character * 0x68D4` holding
 `spells[175]` of 0x90 bytes from `+0x6E4`. A struct of that shape brings the
 candidate from 715 to 753 of 750 bytes (579 differing). It is not applied yet:
 `MenuPlayerDataRecords.cpp` is a support source of several exact units.
+
+## Saved statistics layout and three more link contexts (2026-12-25)
+
+The saved statistics block is an eight-byte header followed by seven groups of
+`0x68D4` bytes (six characters and their total). Each group ends in 175
+spell-card histories of `0x90` bytes from `+0x664`: a 128-byte name, captures
+and attempts. `RefreshMenuPlayerDataRecords` now uses that shape and reaches its
+750-byte length with 119 differing bytes; EBP and EBX are still swapped between
+the statistics base and the record offset. Two points carried the last step:
+rows are indexed as `rowVmIds[row]`, and the colour test reads captures through
+a record reference while the printed values read them through the group.
+
+Three large frontiers had no link graph at all. Borrowing one moved
+`InitializeD3DDevice` to 1338/1338 (see
+[DEVICE_INITIALIZATION](DEVICE_INITIALIZATION.md)),
+`SampleSecondaryActorDamage` from 1514 to 1565 of 1579 bytes, and the two menu
+functions above by a few dozen bytes.
+
+For `SampleSecondaryActorDamage`, native spaces its query and projectile bounds
+12 bytes apart, so they are four three-component vectors. Writing them that way
+gives the native `0x54` frame and fewer differing blocks (112 to 100), but not
+the `and esp,-8` alignment. `double` half extents, `double` sine inputs and
+`double` scale temporaries did not produce it. The vector form is not applied:
+the source is a support of about twenty exact units.

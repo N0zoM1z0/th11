@@ -69,58 +69,65 @@ int __cdecl InitializeD3DDevice()
     presentation.AutoDepthStencilFormat = D3DFMT_D16;
     presentation.Flags = D3DPRESENTFLAG_LOCKABLE_BACKBUFFER;
     state.refreshChangeActive = 1;
-    bool refreshRetried = false;
+    int refreshRetried = 0;
     for (;;)
     {
-        if (!(state.compatibilityOptions & 2))
+        // Each creation failure falls through to the next device type. The
+        // reference device is also the direct choice when option 2 is set.
+        if (state.compatibilityOptions & 2)
+            goto reference;
+        if (FAILED(state.d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
+            state.window, D3DCREATE_HARDWARE_VERTEXPROCESSING, &presentation, &state.device)))
         {
-            if (SUCCEEDED(state.d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
-                state.window, D3DCREATE_HARDWARE_VERTEXPROCESSING, &presentation, &state.device)))
-            {
-                AppendLog(&g_RuntimeLog.buffer, g_DeviceLogHardware);
-                state.flags |= 1;
-                break;
-            }
             if (refreshRetried)
                 AppendLog(&g_RuntimeLog.buffer, g_DeviceLogHardwareUnavailable);
-            if (SUCCEEDED(state.d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
+            if (FAILED(state.d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL,
                 state.window, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &presentation, &state.device)))
+            {
+                if (refreshRetried)
+                    AppendLog(&g_RuntimeLog.buffer, g_DeviceLogHalUnavailable);
+            reference:
+                if (FAILED(state.d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_REF,
+                    state.window, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &presentation,
+                    &state.device)))
+                {
+                    if (!state.disableRefreshChange)
+                    {
+                        AppendLog(&g_RuntimeLog.buffer, g_DeviceLogRefreshFailed);
+                        presentation.FullScreen_RefreshRateInHz = 0;
+                        state.refreshChangeActive = 0;
+                        refreshRetried = 1;
+                        continue;
+                    }
+                    if (presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE)
+                    {
+                        presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+                        continue;
+                    }
+                    AppendErrorLog(&g_RuntimeLog, g_DeviceLogCreationFailed);
+                    if (state.d3d)
+                    {
+                        state.d3d->Release();
+                        state.d3d = 0;
+                    }
+                    return 1;
+                }
+                AppendLog(&g_RuntimeLog.buffer, g_DeviceLogReference);
+                state.flags &= ~1u;
+                checkTextureFormat = false;
+            }
+            else
             {
                 AppendLog(&g_RuntimeLog.buffer, g_DeviceLogSoftware);
                 state.flags &= ~1u;
-                break;
             }
-            if (refreshRetried)
-                AppendLog(&g_RuntimeLog.buffer, g_DeviceLogHalUnavailable);
         }
-        if (SUCCEEDED(state.d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_REF,
-            state.window, D3DCREATE_SOFTWARE_VERTEXPROCESSING, &presentation, &state.device)))
+        else
         {
-            AppendLog(&g_RuntimeLog.buffer, g_DeviceLogReference);
-            state.flags &= ~1u;
-            checkTextureFormat = false;
-            break;
+            AppendLog(&g_RuntimeLog.buffer, g_DeviceLogHardware);
+            state.flags |= 1;
         }
-        if (!state.disableRefreshChange)
-        {
-            AppendLog(&g_RuntimeLog.buffer, g_DeviceLogRefreshFailed);
-            presentation.FullScreen_RefreshRateInHz = 0;
-            state.refreshChangeActive = 0;
-            refreshRetried = true;
-            continue;
-        }
-        if (presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE)
-        {
-            presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
-            continue;
-        }
-        AppendErrorLog(&g_RuntimeLog, g_DeviceLogCreationFailed);
-        if (state.d3d)
-        {
-            state.d3d->Release();
-            state.d3d = 0;
-        }
-        return 1;
+        break;
     }
     state.presentation = presentation;
     CameraVector eye;

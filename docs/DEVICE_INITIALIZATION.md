@@ -7,7 +7,7 @@ exact proofs add463 owned bytes and30 independently reviewed fields.
 
 | Function | Complete target extent | Bytes | State |
 | --- | --- | ---: | --- |
-| `InitializeD3DDevice` | 0x00446D30..0x00447269 | 1,338 | Source present; non-exact |
+| `InitializeD3DDevice` | 0x00446D30..0x00447269 | 1,338 | Full length; 13 bytes differ |
 | `PrimeDeviceBackBuffers` | 0x00447E00..0x00447E9C | 157 | Exact |
 | `ResetMainViewport` | 0x00447EA0..0x00447F02 | 99 | Exact |
 | `AppendErrorLog` | 0x00458AF0..0x00458BBE | 207 | Exact |
@@ -108,10 +108,19 @@ wrapper with a float store/reload on return. The decompiler's fastcall label
 does not describe its actual input. This dependency has no new source mapping
 or byte credit. D3DX matrix calls use the reviewed target import thunks.
 
-The maintained initializer is a complete1,350-byte PDB contribution versus
-1,338 native bytes, with845 unequal unrelocated diagnostic positions. The
-earlier aggregate-eye form gave1,302. Frame alignment, allocation/scheduling
-and original vector/TU context remain open; neither candidate is exact.
+The maintained initializer is now 1,338 of 1,338 bytes with 13 differing
+bytes (2026-12-25). What closed the gap:
+
+- The link context is the runtime application graph, not the standalone owner.
+- `refreshRetried` is an `int`; `checkTextureFormat` stays a `bool`.
+- The three creation attempts are one nested `FAILED` chain, with option 2
+  jumping straight to the reference attempt. That reproduces the native block
+  order: the error return, then the reference, software and hardware successes.
+
+The remaining difference is one store order in the windowed branch: native code
+materializes the `SwapEffect` constant before storing the back-buffer format.
+Writing `SwapEffect` first fixes that store but moves the method-pointer load in
+the hardware `CreateDevice` call (27 differing bytes), so it is not used.
 
 ## Viewport and both back buffers
 
