@@ -66,12 +66,14 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
         if (self->page.time.current > 6)
         {
             SetConfigurationMenuState(&self->page, 2);
-            return 1;
         }
         break;
     case 2:
-        data->character.previous = data->character.current;
-        data->difficulty.previous = data->difficulty.current;
+    {
+        SecondaryDebugSelectionView *character = &data->character;
+        character->previous = character->current;
+        SecondaryDebugSelectionView *difficulty = &data->difficulty;
+        difficulty->previous = data->difficulty.current;
         data->recordPage.previous = data->recordPage.current;
         if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
         {
@@ -83,7 +85,7 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
             MoveSecondaryDebugSelection(&data->difficulty, 1);
             SignalAndExecuteConfigurationAnimation(MenuAnimationId(self, 0xa9), 2);
         }
-        if (data->difficulty.previous != data->difficulty.current)
+        if (difficulty->previous != difficulty->current)
         {
             g_SoundManagerQueue.QueueEffect(12);
             StopMenuAnimation(self, data->difficulty.previous + 0x9e);
@@ -164,7 +166,13 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
                     g_MenuPlayerDataKeyboardPressed[key] =
                         (g_MenuPlayerDataKeyboardPrevious[key] ^ g_MenuPlayerDataKeyboardCurrent[key]) &
                         g_MenuPlayerDataKeyboardCurrent[key];
-                if (g_MenuPlayerDataSequencePosition < 12)
+                if (g_MenuPlayerDataSequencePosition >= 12)
+                {
+                    UnlockMenuPlayerDataEntries();
+                    g_SoundManagerQueue.QueueEffect(44);
+                    g_MenuPlayerDataSequencePosition = 0;
+                }
+                else
                 {
                     int expected = g_MenuPlayerDataSequenceKeys[g_MenuPlayerDataSequencePosition];
                     if (g_MenuPlayerDataKeyboardPressed[expected] & 0x80)
@@ -178,12 +186,6 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
                         for (int key = 0; key < 57; ++key) any |= g_MenuPlayerDataKeyboardPressed[key];
                         if (any & 0x80) g_MenuPlayerDataSequencePosition = 0;
                     }
-                }
-                else
-                {
-                    UnlockMenuPlayerDataEntries();
-                    g_SoundManagerQueue.QueueEffect(44);
-                    g_MenuPlayerDataSequencePosition = 0;
                 }
             }
             ++g_MenuPlayerDataSequenceFrames;
@@ -204,11 +206,12 @@ int __stdcall UpdateMenuPage0A(MenuControllerView *self)
             StopMenuAnimation(self, 0xa8); StopMenuAnimation(self, 0xa9);
             StopMenuAnimation(self, 0xa3); StopMenuAnimation(self, 0xa4);
             StopMenuAnimation(self, 0xa5); StopMenuAnimation(self, 0xaa);
-            BoundVmListsView *lists = reinterpret_cast<BoundVmListsView *>(g_RenderBatch);
             for (int row = 0; row < 10; ++row)
-                SignalTree(FindMenuPlayerDataVm(lists, data->rowVmIds[row].value));
+                SignalTree(FindMenuPlayerDataVm(
+                    reinterpret_cast<BoundVmListsView *>(g_RenderBatch), data->rowVmIds[row].value));
         }
         break;
+    }
     case 3:
         if (self->page.time.current >= 6)
         {
