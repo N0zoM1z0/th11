@@ -45,8 +45,9 @@ __forceinline void HideUnavailableRecord(MenuControllerView *self, int offset, i
 
 __forceinline void SavePartner(SecondaryDebugSelectionView *selection)
 {
-    g_MeshEffectSelection1 = selection->current;
-    g_MenuSavedPartnerSelection = selection->current;
+    const int partner = selection->current;
+    g_MeshEffectSelection1 = partner;
+    g_MenuSavedPartnerSelection = partner;
 }
 }
 
