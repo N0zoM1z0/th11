@@ -31064,7 +31064,6 @@ functions = ["SampleSecondaryActorDamage"]
 symbol = "?SampleSecondaryActorDamage@@YGHPBUCameraVector@@PBM@Z"
 target_address = 0x004347F0
 size = 1579
-support_sources = ["src/SecondaryActorUpdate.cpp", "src/StageTween.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorCounters.cpp", "src/StageMesh.cpp", "src/SecondaryActorThreads.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorEffectFinish.cpp", "src/SecondaryActorTransition.cpp", "src/SecondaryPairTween.cpp", "src/SecondaryDamageSound.cpp", "src/AnimationVmFactory.cpp", "src/MeshEffects.cpp", "src/SecondaryAnimationScriptSwitch.cpp", "src/AngleMath.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryScript.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryCounter.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp"]
 linkages = []
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryDamageSupport context; fields unreviewed.
@@ -31659,7 +31658,6 @@ functions = ["UpdateSecondaryProjectiles"]
 symbol = "?UpdateSecondaryProjectiles@@YGHPAUSecondaryDamageReferencesView@@@Z"
 target_address = 0x00434440
 size = 896
-support_sources = ["src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryClearing.cpp", "src/StageTween.cpp", "src/SecondaryPlayerSpecialActivation.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryPlayerDeath.cpp", "src/SecondaryPlayerDrop.cpp", "src/SecondaryPauseEntry.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryMotionPolar.cpp", "src/AngleMath.cpp", "src/SecondaryActorMotion.cpp", "src/AnimationExecution.cpp", "src/SecondaryPatternDispatch.cpp"]
 linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
