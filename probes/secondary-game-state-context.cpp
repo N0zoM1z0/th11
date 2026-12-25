@@ -8,7 +8,8 @@ extern int g_SecondaryActorScore, g_SecondaryHudDisplayValue, g_SecondaryPattern
     g_SecondaryPlayerValue, g_MeshEffectSelection0, g_SecondaryHudCharacterIndex,
     g_MeshEffectSelection1, g_SecondaryHudPartnerIndex, g_SecondaryPlayerLives,
     g_SecondaryLifeFragments, g_MenuPreviousVariant, g_SecondaryPatternMaximumPower,
-    g_SecondaryCollisionCount;
+    g_SecondaryCollisionCount, g_SecondaryActorDifficulty, g_SecondaryPatternPowerUnit,
+    g_SecondaryPlayerValueMinimum, g_SecondaryPlayerValueMaximum;
 extern unsigned int g_ReplayStageBombs, g_ReplayStageCharacter, g_StageVariant,
     g_ReplayStageBonus, g_ReplayStageFlags, g_ReplayStageExtraScore,
     g_ReplayStatusMask, g_StageResourceFlags;
@@ -18,7 +19,7 @@ extern int g_SecondaryControllerGauge;
 // 0x4C37E4 is a field of the address-exposed main runtime object.
 extern unsigned int g_ReplayModeFlags;
 
-const void *g_SecondaryGameStateFields[24];
+const void *g_SecondaryGameStateFields[28];
 
 extern "C" __declspec(dllexport) void __stdcall ExposeSecondaryGameStateFields()
 {
@@ -47,4 +48,8 @@ extern "C" __declspec(dllexport) void __stdcall ExposeSecondaryGameStateFields()
     field[21] = &g_PauseRecordShotType;
     field[22] = &g_ReplayModeFlags;
     field[23] = &g_SecondaryControllerGauge;
+    field[24] = &g_SecondaryActorDifficulty;
+    field[25] = &g_SecondaryPatternPowerUnit;
+    field[26] = &g_SecondaryPlayerValueMinimum;
+    field[27] = &g_SecondaryPlayerValueMaximum;
 }

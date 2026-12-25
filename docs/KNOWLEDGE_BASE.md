@@ -6320,3 +6320,19 @@ a call and the candidate does not, look at how the callee names its storage.
   it to EAX.
 - `const int current = self->selection.current;` before `f(current + 0x5e)`
   produces `lea ebx,[eax+0x5e]` instead of `add ebx,0x5e`.
+
+## Menu pages: globals by reference and the game-state object (2026-12-25)
+
+- A saved selection passed to an inline restore helper as `const int &` is read
+  inside each branch. Passed by value, or read into a local first, VC9 hoists one
+  load above the preceding member store. This closed `UpdateMenuPage08`
+  (693 differing bytes to 0, together with the forms below).
+- `probes/secondary-game-state-context.cpp` must expose every named field of the
+  0x4A56E0..0x4A576F object. It had omitted `g_SecondaryActorDifficulty`, which
+  let VC9 delete two difficulty stores on the primary menu page.
+- A link context in which every caller passes the same global to
+  `SelectMenuItem` turns that argument into a direct global read inside the
+  callee. `probes/menu-selector-caller-context.cpp` keeps it dynamic.
+- Open: the primary page keeps the difficulty in ESI across `SelectMenuItem`,
+  although the callee preserves ECX. A non-/GL `__fastcall` selector reproduces
+  that, but loads EDX before ECX, which contradicts the pause menus.
