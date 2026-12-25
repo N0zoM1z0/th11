@@ -7,17 +7,23 @@
 #include "SecondaryActorRuntime.hpp"
 #include "SecondaryHud.hpp"
 
+extern unsigned char g_RuntimeStageSelections[];
+
 namespace
 {
-__forceinline int RestoredStage(SecondaryDebugSelectionView *selection)
+__forceinline void RestoreStage(SecondaryDebugSelectionView *selection, const int &value)
 {
     if (selection->count)
-    {
-        int value = g_MenuPracticeStageSelection;
-        return selection->count <= value ? selection->count - 1
+        selection->current = value >= selection->count ? selection->count - 1
             : value < 0 ? 0 : value;
-    }
-    return g_MenuPracticeStageSelection;
+    else
+        selection->current = value;
+}
+__forceinline bool StageNavigation(unsigned char button)
+{
+    const unsigned char &pressed = reinterpret_cast<const unsigned char &>(g_InputState.pressed);
+    const unsigned char &repeat = reinterpret_cast<const unsigned char &>(g_InputState.repeat);
+    return (pressed & button) || (repeat & button);
 }
 __forceinline void Create(MenuControllerView *self, int script)
 {
@@ -28,12 +34,12 @@ __forceinline void Create(MenuControllerView *self, int script)
 int __stdcall UpdateMenuPage08(MenuControllerView *self)
 {
     MenuPracticeStageView *stage = reinterpret_cast<MenuPracticeStageView *>(self);
-    if (static_cast<unsigned int>(self->page.state) <= 4)
+    if (static_cast<unsigned int>(self->page.state) > 4) return 1;
     switch (self->page.state)
     {
     case 0:
         stage->selection.count = 6;
-        stage->selection.current = RestoredStage(&stage->selection);
+        RestoreStage(&stage->selection, g_MenuPracticeStageSelection);
         Create(self, 0x68);
         Create(self, g_MeshEffectSelection0 + 0x69);
         SetConfigurationMenuState(&self->page, 1);
@@ -42,16 +48,15 @@ int __stdcall UpdateMenuPage08(MenuControllerView *self)
         if (self->page.time.current > 10)
         {
             SetConfigurationMenuState(&self->page, 2);
-            return 1;
         }
         break;
     case 2:
     {
         SecondaryDebugSelectionView *selection = &stage->selection;
         selection->previous = selection->current;
-        if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
+        if (StageNavigation(0x10))
             MoveSecondaryDebugSelection(selection, -1);
-        if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
+        if (StageNavigation(0x20))
             MoveSecondaryDebugSelection(selection, 1);
         if (selection->previous != selection->current) g_SoundManagerQueue.QueueEffect(12);
         if (g_InputState.pressed & 0x102)
@@ -81,27 +86,27 @@ int __stdcall UpdateMenuPage08(MenuControllerView *self)
             // explicit kind2 mapping. Preserve the observed digit-key choice.
             if (!kind)
             {
-                if (g_MenuStageShortcutKeys['1'] & 0x80) { g_MenuStageShortcut = 1; return 1; }
-                if (g_MenuStageShortcutKeys['2'] & 0x80) { g_MenuStageShortcut = 2; return 1; }
-                if (g_MenuStageShortcutKeys['3'] & 0x80) { g_MenuStageShortcut = 3; return 1; }
-                if (g_MenuStageShortcutKeys['4'] & 0x80) { g_MenuStageShortcut = 4; return 1; }
-                if (g_MenuStageShortcutKeys['5'] & 0x80) { g_MenuStageShortcut = 5; return 1; }
-                if (g_MenuStageShortcutKeys['6'] & 0x80) { g_MenuStageShortcut = 6; return 1; }
-                if (g_MenuStageShortcutKeys['7'] & 0x80) { g_MenuStageShortcut = 7; return 1; }
-                if (g_MenuStageShortcutKeys['8'] & 0x80) { g_MenuStageShortcut = 8; return 1; }
-                if (g_MenuStageShortcutKeys['9'] & 0x80) { g_MenuStageShortcut = 9; return 1; }
+                if (g_MenuStageShortcutKeys['1'] & 0x80) g_MenuStageShortcut = 1;
+                else if (g_MenuStageShortcutKeys['2'] & 0x80) g_MenuStageShortcut = 2;
+                else if (g_MenuStageShortcutKeys['3'] & 0x80) g_MenuStageShortcut = 3;
+                else if (g_MenuStageShortcutKeys['4'] & 0x80) g_MenuStageShortcut = 4;
+                else if (g_MenuStageShortcutKeys['5'] & 0x80) g_MenuStageShortcut = 5;
+                else if (g_MenuStageShortcutKeys['6'] & 0x80) g_MenuStageShortcut = 6;
+                else if (g_MenuStageShortcutKeys['7'] & 0x80) g_MenuStageShortcut = 7;
+                else if (g_MenuStageShortcutKeys['8'] & 0x80) g_MenuStageShortcut = 8;
+                else if (g_MenuStageShortcutKeys['9'] & 0x80) g_MenuStageShortcut = 9;
             }
             else
             {
-                if (g_MenuStageShortcutKeys[0x02] & 0x80) { g_MenuStageShortcut = 1; return 1; }
-                if (g_MenuStageShortcutKeys[0x03] & 0x80) { g_MenuStageShortcut = 2; return 1; }
-                if (g_MenuStageShortcutKeys[0x04] & 0x80) { g_MenuStageShortcut = 3; return 1; }
-                if (g_MenuStageShortcutKeys[0x05] & 0x80) { g_MenuStageShortcut = 4; return 1; }
-                if (g_MenuStageShortcutKeys[0x06] & 0x80) { g_MenuStageShortcut = 5; return 1; }
-                if (g_MenuStageShortcutKeys[0x07] & 0x80) { g_MenuStageShortcut = 6; return 1; }
-                if (g_MenuStageShortcutKeys[0x08] & 0x80) { g_MenuStageShortcut = 7; return 1; }
-                if (g_MenuStageShortcutKeys[0x09] & 0x80) { g_MenuStageShortcut = 8; return 1; }
-                if (g_MenuStageShortcutKeys[0x0a] & 0x80) { g_MenuStageShortcut = 9; return 1; }
+                if (g_MenuStageShortcutKeys[0x02] & 0x80) g_MenuStageShortcut = 1;
+                else if (g_MenuStageShortcutKeys[0x03] & 0x80) g_MenuStageShortcut = 2;
+                else if (g_MenuStageShortcutKeys[0x04] & 0x80) g_MenuStageShortcut = 3;
+                else if (g_MenuStageShortcutKeys[0x05] & 0x80) g_MenuStageShortcut = 4;
+                else if (g_MenuStageShortcutKeys[0x06] & 0x80) g_MenuStageShortcut = 5;
+                else if (g_MenuStageShortcutKeys[0x07] & 0x80) g_MenuStageShortcut = 6;
+                else if (g_MenuStageShortcutKeys[0x08] & 0x80) g_MenuStageShortcut = 7;
+                else if (g_MenuStageShortcutKeys[0x09] & 0x80) g_MenuStageShortcut = 8;
+                else if (g_MenuStageShortcutKeys[0x0a] & 0x80) g_MenuStageShortcut = 9;
             }
         }
         break;
@@ -118,7 +123,7 @@ int __stdcall UpdateMenuPage08(MenuControllerView *self)
             SetConfigurationMenuPage(&self->page, 2);
             int variant = stage->selection.current + 1;
             g_SecondaryGameplaySelectionEC8 = reinterpret_cast<SecondaryGameplaySelectionView *>(
-                g_MenuStageSelections + variant * 0x40);
+                g_RuntimeStageSelections + variant * 0x40);
             g_StageVariant = variant;
             g_MenuPreviousVariant = variant;
             EnqueueMenuMusicFade(6.0f);

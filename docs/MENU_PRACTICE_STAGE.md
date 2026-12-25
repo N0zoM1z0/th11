@@ -2,8 +2,8 @@
 
 `src/MenuPracticeStage.cpp` reconstructs the complete page08 state machine.
 `src/MenuPracticeStageSupport.cpp` supplies its transition overlay and music-fade
-operations. The 80-byte music-fade helper is exact in its own small linked
-context; the page and transition overlay remain frontiers.
+operations. The 1024-byte page and the 80-byte music-fade helper are exact;
+the transition overlay remains a frontier.
 
 ## Reviewed ownership
 
@@ -72,9 +72,26 @@ its source is still open; its position input is native EAX, with four stack
 slots including the hidden value-result pointer. Its direct script binding
 must not be replaced by the zero-position initializer456910.
 
+## Exact page (2026-12-25)
+
+Unit `menu-practice-stage` now matches all 1024 bytes and 79 linked fields.
+Five source and context facts closed it:
+
+- Up/down tests read the low byte of `pressed` and `repeat`.
+- The saved cursor is passed to the restore helper as `const int &`, so each
+  branch reads the global itself. Passing it by value hoists one load above the
+  count store.
+- Digit shortcuts are `if`/`else if` chains with one shared return.
+- The state guard is an early `return 1` before the switch.
+- `probes/secondary-game-state-context.cpp` exposes the game state, which keeps
+  the first animation-id store ahead of the character-selection load.
+
+The stage table root at 0x4A3828 binds to `g_RuntimeStageSelections`;
+`g_MenuStageSelections` already names record 7 in the pause-continue owner.
+
 ## Cold compilation
 
-The context is the frontier unit `menu-practice-stage` in `config/match-units.toml`.
+The context is the unit `menu-practice-stage` in `config/match-units.toml`.
 It retains VC9 RTM21022, /O2 /Ob1 /MT /EHsc /GL and the real controller callback
 route, with48 support sources and the same two established normal supports.
 Complete PE/MAP/PDB contributions and every address field are compared; no
