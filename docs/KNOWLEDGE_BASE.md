@@ -6428,3 +6428,10 @@ Pages 04 to 07 are exact as `switch (state) { ... } return 1;`, with no
 changed the prologue push order, and nested `return 1` changed tail merging.
 In page 05, the event helper at `0x439230` had its EAX and ECX inputs swapped
 until it was written as a member function.
+`UpdateConfigurationAudioMenu` (992 bytes) follows the same rule and is exact.
+In pages 0E and 0F the change leaves only the known SIB operand bytes in 0F.
+
+A strict comparison does not check that a symbol has the right address, because
+each unit derives its own bindings. `validate-tracking.py` does: it found that
+the partner page used `g_MenuStageSelections` (`0x4A39E8`) where native uses the
+start of the same table, `g_RuntimeStageSelections` (`0x4A3828`).

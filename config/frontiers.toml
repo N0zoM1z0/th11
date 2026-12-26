@@ -820,13 +820,6 @@ candidate_size = 386
 target_sha256 = "9231f9f3576b0d99323fad23ad14a7fc54541562d77e225c586730fa8da3d418"
 residual = ["2", "7-9", "C", "11-1D", "22", "27", "2C-38", "3D-72", "77-83", "88-8D", "92-C7", "CC-D8", "DD-E2", "E7-11C", "121-12D", "132-141", "146-152", "157-163", "168-16D", "16F-177", "17C-186"]
 
-[frontier.update-configuration-audio-menu-backlog]
-function = "UpdateConfigurationAudioMenu"
-unit = "update-configuration-audio-menu-backlog"
-candidate_size = 992
-target_sha256 = "b2a1683901b9dbcef444dcb80ae98e8e486fdf6e75320e7979929e54221ff93e"
-residual = ["7-E", "10"]
-
 [frontier.compute-executable-checksum-backlog]
 function = "ComputeExecutableChecksum"
 unit = "compute-executable-checksum-backlog"

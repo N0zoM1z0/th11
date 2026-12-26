@@ -11316,6 +11316,23 @@ target_address = 0x004399B0
 size = 1224
 linkages = []
 
+[units.execute-menu-animation-event3]
+artifact_kind = "linked-pe"
+source = "src/MenuDifficultySelectionSupport.cpp"
+inputs = ["src/MenuDifficultySelection.hpp"]
+support_sources = ["src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "probes/secondary-game-state-context.cpp"]
+normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
+output_dir = "build/probe-ltcg/MenuAnimationEvent3Owner"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuControllerProbe@4"
+functions = ["MenuAnimationOwner::ExecuteEvent3"]
+symbol = "?ExecuteEvent3@MenuAnimationOwner@@QAEXH@Z"
+target_address = 0x00439230
+size = 21
+linkages = [
+  { offset = 15, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+]
+
 [units.menu-difficulty-selection]
 artifact_kind = "linked-pe"
 source = "src/MenuDifficultySelection.cpp"
@@ -30628,7 +30645,6 @@ linkages = []
 
 # No-unit backlog frontier in the existing build/match-linked/ConfigurationAudioMenu context; fields unreviewed.
 [units.update-configuration-audio-menu-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ConfigurationAudioMenu.cpp"
 inputs = ["src/ConfigurationAudioMenu.hpp"]
@@ -30641,7 +30657,69 @@ functions = ["UpdateConfigurationAudioMenu"]
 symbol = "?UpdateConfigurationAudioMenu@@YGHPAUConfigurationAudioMenuView@@@Z"
 target_address = 0x0043A6F0
 size = 992
-linkages = []
+linkages = [
+  { offset = 22, type = "DIR32", local = true, target = 0x0043AABC },
+  { offset = 75, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 88, type = "REL32", symbol = "?ApplyConfigurationAudioMenu@@YGXPAUConfigurationAudioMenuView@@@Z", target = 0x0043AAD0 },
+  { offset = 100, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 125, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 142, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 162, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 190, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 198, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 209, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 217, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 225, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 236, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 254, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 269, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 289, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 295, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 321, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 373, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 393, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 423, type = "REL32", symbol = "?Elapsed@SecondaryDamageTimerView@@QBEHH@Z", target = 0x00433D60 },
+  { offset = 437, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 445, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 453, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 474, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 489 },
+  { offset = 482, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 489 },
+  { offset = 490, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 489 },
+  { offset = 499, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 488 },
+  { offset = 508, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 488 },
+  { offset = 517, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 488 },
+  { offset = 523, type = "REL32", symbol = "?ApplyConfigurationAudioMenu@@YGXPAUConfigurationAudioMenuView@@@Z", target = 0x0043AAD0 },
+  { offset = 531, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 539, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 559, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 489 },
+  { offset = 568, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 489 },
+  { offset = 576, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 489 },
+  { offset = 584, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 488 },
+  { offset = 593, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 488 },
+  { offset = 601, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 488 },
+  { offset = 607, type = "REL32", symbol = "?ApplyConfigurationAudioMenu@@YGXPAUConfigurationAudioMenuView@@@Z", target = 0x0043AAD0 },
+  { offset = 613, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 661, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 667, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 737, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 488 },
+  { offset = 744, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 489 },
+  { offset = 751, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 490 },
+  { offset = 757, type = "REL32", symbol = "?ApplyConfigurationAudioMenu@@YGXPAUConfigurationAudioMenuView@@@Z", target = 0x0043AAD0 },
+  { offset = 767, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 790, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 796, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 859, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 871, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 917, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 924, type = "REL32", symbol = "?PopConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x00459130 },
+  { offset = 947, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 954, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 972, type = "DIR32", local = true, target = 0x0043A70A },
+  { offset = 976, type = "DIR32", local = true, target = 0x0043A758 },
+  { offset = 980, type = "DIR32", local = true, target = 0x0043A7A1 },
+  { offset = 984, type = "DIR32", local = true, target = 0x0043AAAE },
+  { offset = 988, type = "DIR32", local = true, target = 0x0043AA66 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.initialize-d3-d-device-backlog]

@@ -157,7 +157,6 @@ void __stdcall SetConfigurationMenuPage(ConfigurationAudioMenuView *self, int pa
 
 int __stdcall UpdateConfigurationAudioMenu(ConfigurationAudioMenuView *self)
 {
-    if (static_cast<unsigned int>(self->state) > 4) return 1;
     int closingSound;
     switch (self->state)
     {
@@ -200,7 +199,7 @@ int __stdcall UpdateConfigurationAudioMenu(ConfigurationAudioMenuView *self)
             SignalAndExecuteConfigurationAnimation(self->rootVmId, 3);
             SignalSecondaryAnimationEvent(self->rootVmId,
                 static_cast<short>(selection->current + 7));
-            return 1;
+            break;
         }
         if (selection->current == 1 &&
             reinterpret_cast<SecondaryDamageTimerView *>(&self->time)->Elapsed(60))
@@ -250,14 +249,14 @@ int __stdcall UpdateConfigurationAudioMenu(ConfigurationAudioMenuView *self)
                 Setting(2) = 0;
                 ApplyConfigurationAudioMenu(self);
                 g_SoundManagerQueue.QueueEffect(10);
-                return 1;
+                break;
             case 2:
                 SignalClose(self->rootVmId, 6);
                 closingSound = 10;
             FinishClose:
                 g_SoundManagerQueue.QueueEffect(closingSound);
                 SetConfigurationMenuState(self, 4);
-                return 1;
+                break;
             }
         }
         break;
@@ -276,7 +275,7 @@ int __stdcall UpdateConfigurationAudioMenu(ConfigurationAudioMenuView *self)
             case 4:
                 SetConfigurationMenuPage(self, 1);
                 PopConfigurationSelection(&self->selection);
-                return 1;
+                break;
             }
         }
         break;
