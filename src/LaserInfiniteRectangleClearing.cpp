@@ -6,6 +6,7 @@
 #include <string.h>
 
 #include "LaserInitialPolarVector.hpp"
+#include "LaserLineSpawn.hpp"
 namespace
 {
 inline CameraVector *InfiniteRectangleSum(CameraVector *output,
@@ -19,9 +20,9 @@ inline CameraVector *InfiniteRectangleSum(CameraVector *output,
 inline CameraVector *InfiniteRectangleScale(CameraVector *output,
     const CameraVector &value, float scale)
 {
-    output->x = scale * value.x;
+    output->x = value.x * scale;
     output->y = value.y * scale;
-    output->z = scale * value.z;
+    output->z = value.z * scale;
     return output;
 }
 }
@@ -29,114 +30,100 @@ inline CameraVector *InfiniteRectangleScale(CameraVector *output,
 int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
     const CameraVector *size, int generateDrops, int respectProtection)
 {
+    if (respectProtection && (params.flags & 8)) return 0;
     int samples = 0;
-    int result;
-    if (respectProtection && (params.flags & 8))
-        result = 0;
-    else
+    int hits = 0;
+    CameraVector origin = position;
+    float distance = 8.0f;
+    unsigned char removed[256];
+    memset(removed, 0, sizeof(removed));
+    float halfWidth = static_cast<float>(size->x * 0.5);
+    float halfHeight = static_cast<float>(size->y * 0.5);
+    CameraVector minimum, maximum;
+    minimum.x = center->x - halfWidth;
+    minimum.y = center->y - halfHeight;
+    maximum.x = center->x + halfWidth;
+    maximum.y = halfHeight + center->y;
+    CameraVector step;
+    step.z = 0.0f;
+    reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
+    CameraVector initial;
+    InfiniteRectangleSum(&initial, step, position);
+    CameraVector point = initial;
+    point.z = 0.0f;
+    step.x = step.x + step.x;
+    step.y = step.y + step.y;
+    step.z = step.z + step.z;
+    if (16.0 < unknown058)
     {
-        int hits = 0;
-        CameraVector origin = position;
-        float distance = 8.0f;
-        unsigned char removed[256];
-        memset(removed, 0, sizeof(removed));
-        float halfWidth = static_cast<float>(size->x * 0.5);
-        float halfHeight = static_cast<float>(size->y * 0.5);
-        CameraVector minimum, maximum;
-        minimum.x = center->x - halfWidth;
-        minimum.y = center->y - halfHeight;
-        maximum.x = center->x + halfWidth;
-        maximum.y = halfHeight + center->y;
-        CameraVector step;
-        step.z = 0.0f;
-        reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
-        CameraVector initial;
-        InfiniteRectangleSum(&initial, step, position);
-        CameraVector point = initial;
-        point.z = 0.0f;
-        step.x = step.x + step.x;
-        step.y = step.y + step.y;
-        step.z = step.z + step.z;
-        if (16.0 < unknown058)
+        do
         {
-            do
+            if (!(minimum.x > point.x || maximum.x < point.x ||
+                minimum.y > point.y || maximum.y < point.y))
             {
-                if (!(minimum.x > point.x || maximum.x < point.x ||
-                    minimum.y > point.y || maximum.y < point.y))
-                {
-                    ++hits;
-                    removed[samples] = 1;
-                    if (generateDrops && !reinterpret_cast<SecondaryViewportPoint428850 *>(&point)->IsOutside(
-                        32.0f, 32.0f))
-                        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
-                            &point, 0xffffffff, -1.5707964f, 0.6f);
-                    if (!reinterpret_cast<SecondaryViewportPoint428850 *>(&point)->IsOutside(32.0f, 32.0f))
-                        reinterpret_cast<AnimationFileView *>(g_LaserManager->document)->CreatePositionedVmId(
-                            params.spriteColor * 2 + 2, &point, 0x16);
-                }
-                ++samples;
-                point.x = step.x + point.x;
-                point.y = step.y + point.y;
-                point.z = point.z + step.z;
-                distance = distance + 16.0;
-            } while (distance + 8.0 < unknown058);
+                ++hits;
+                removed[samples] = 1;
+                if (generateDrops && !reinterpret_cast<SecondaryViewportPoint428850 *>(&point)->IsOutside(
+                    32.0f, 32.0f))
+                    SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                        &point, 0xffffffff, -1.5707964f, 0.6f);
+                if (!reinterpret_cast<SecondaryViewportPoint428850 *>(&point)->IsOutside(32.0f, 32.0f))
+                    reinterpret_cast<AnimationFileView *>(g_LaserManager->document)->CreatePositionedVmId(
+                        params.spriteColor * 2 + 2, &point, 0x16);
+            }
+            ++samples;
+            point.x = step.x + point.x;
+            point.y = step.y + point.y;
+            point.z = point.z + step.z;
+            distance = distance + 16.0;
+        } while (distance + 8.0 < unknown058);
+    }
+    if (hits)
+    {
+        int cursor = 0;
+        while (cursor < samples && removed[cursor]) ++cursor;
+        if (cursor)
+            unknown058 = 0.0f;
+        else
+        {
+            int retained = 0;
+            while (cursor < samples && !removed[cursor])
+            {
+                ++cursor;
+                ++retained;
+            }
+            if (cursor < samples)
+                unknown058 = static_cast<float>(retained * 16.0);
         }
-        result = hits;
-        if (result)
+
+        while (cursor < samples)
         {
-            int cursor = 0;
             while (cursor < samples && removed[cursor]) ++cursor;
-            if (cursor)
-                unknown058 = 0.0f;
-            else
+            if (cursor >= samples) break;
+            int run = 0;
+            int first = cursor;
+            while (cursor < samples && !removed[cursor])
             {
-                int retained = 0;
-                while (cursor < samples && !removed[cursor])
-                {
-                    ++cursor;
-                    ++retained;
-                }
-                if (cursor < samples) unknown058 = static_cast<float>(retained * 16.0);
+                ++cursor;
+                ++run;
             }
-            while (cursor < samples)
-            {
-                while (cursor < samples && removed[cursor]) ++cursor;
-                if (cursor >= samples) break;
-                int first = cursor;
-                int run = 0;
-                while (cursor < samples && !removed[cursor])
-                {
-                    ++cursor;
-                    ++run;
-                }
-                LaserLineParams request;
-                float count = static_cast<float>(run);
-                float runLength = static_cast<float>(count * 16.0);
-                request.unknown010 = runLength;
-                request.value014 = runLength;
-                float leading = static_cast<float>(first);
-                CameraVector offset, result;
-                InfiniteRectangleScale(&offset, step, leading);
-                InfiniteRectangleSum(&result, origin, offset);
-                request.position = result;
-                request.spriteType = params.spriteType;
-                request.spriteColor = params.spriteColor;
-                request.speed = 8.0f;
-                request.angle = angle;
-                request.value01c = unknown05c;
-                request.unknown018 = static_cast<float>(params.lengthCap - leading * 16.0);
-                LaserInf *manager = g_LaserManager;
-                if (manager->count < 0x100)
-                {
-                    ++manager->nextId;
-                    if (manager->nextId < 0x10000) manager->nextId = 0x10000;
-                    LaserDataInf *laser = new LaserLineInf;
-                    laser->id = manager->nextId;
-                    manager->Append(laser);
-                    laser->Initialize(&request);
-                }
-            }
+            CameraVector offset;
+            InfiniteRectangleScale(&offset, step, static_cast<float>(first));
+            CameraVector start;
+            InfiniteRectangleSum(&start, origin, offset);
+            LaserLineParams request;
+            memset(&request, 0, sizeof(request));
+            request.position = start;
+            request.value014 = static_cast<float>(run * 16.0);
+            request.unknown010 = request.value014;
+            request.spriteType = params.spriteType;
+            request.spriteColor = params.spriteColor;
+            request.speed = 8.0f;
+            request.angle = angle;
+            request.value01c = unknown05c;
+            request.unknown018 = static_cast<float>(params.lengthCap - static_cast<float>(first) * 16.0);
+            SpawnLineLaser(g_LaserManager, &request);
         }
     }
-    return result;
+    return hits;
 }

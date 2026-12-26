@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "LaserInitialPolarVector.hpp"
+#include "LaserLineSpawn.hpp"
 
 extern SecondaryProjectileParameters g_SecondarySceneRetaliationProjectile;
 extern SecondaryPlayerControllerView *g_SecondaryPlayerControllerInstance;
@@ -38,9 +39,10 @@ inline CameraVector *RadiusScale(CameraVector *out, const CameraVector &value, f
 
 inline void RadiusAdd(CameraVector &value, const CameraVector &offset)
 {
-    value.x = value.x + offset.x;
-    value.y = offset.y + value.y;
-    value.z = offset.z + value.z;
+    CameraVector *out = &value;
+    out->x = out->x + offset.x;
+    out->y = out->y + offset.y;
+    out->z = out->z + offset.z;
 }
 }
 
@@ -48,16 +50,19 @@ int LaserLineRadiusClearView::ClearRadius(const CameraVector *center,
     float radius, int effects, int respectProtection)
 {
     if (respectProtection && *reinterpret_cast<const int *>(unknown438)) return 0;
-    CameraVector origin = position;
-    float distance = 8.0f;
-    int samples = 0;
     int hits = 0;
+    int samples = 0;
+    float distance = 8.0f;
+    CameraVector origin = position;
     unsigned char removed[256];
     memset(removed, 0, sizeof(removed));
     CameraVector step;
     step.z = 0.0f;
     reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
-    CameraVector initial = RadiusInitialSum(position, step);
+    CameraVector initial;
+    initial.x = position.x + step.x;
+    initial.y = position.y + step.y;
+    initial.z = position.z + step.z;
     CameraVector point = initial;
     point.z = 0.0f;
     step.x = step.x + step.x;
@@ -68,8 +73,8 @@ int LaserLineRadiusClearView::ClearRadius(const CameraVector *center,
     {
         do
         {
-            float distanceSquared = (center->x - point.x) * (center->x - point.x) +
-                (center->y - point.y) * (center->y - point.y);
+            float distanceSquared = (center->y - point.y) * (center->y - point.y) +
+                (center->x - point.x) * (center->x - point.x);
             // Ordered rejection keeps the native unordered hit path.
             if (!(distanceSquared > radius))
             {
@@ -101,29 +106,32 @@ int LaserLineRadiusClearView::ClearRadius(const CameraVector *center,
             distance = distance + 16.0;
         } while (distance + 8.0 <= unknown058);
     }
-    if (!hits) return hits;
-    if (hits >= samples)
+    if (hits)
     {
-        clearing = 1;
-        return hits;
-    }
+        if (hits >= samples)
+            clearing = 1;
+        else
+        {
     int cursor = 0;
     while (cursor < samples && removed[cursor]) ++cursor;
     if (cursor)
     {
-        float leading = static_cast<float>(cursor);
+        float leading = static_cast<float>(cursor); double scale = leading;
         CameraVector offset;
-        RadiusScale(&offset, step, leading);
+        RadiusScale(&offset, step, static_cast<float>(scale));
         RadiusAdd(position, offset);
         float length = static_cast<float>(unknown058 - leading * 16.0);
         unknown058 = length;
-        if (!(length > 24.0f))
+        if (length > 24.0f)
+        {
+            params.unknown010 = length;
+            unknown064 = static_cast<float>(leading * 16.0);
+        }
+        else
         {
             clearing = 1;
             return hits;
         }
-        params.unknown010 = length;
-        unknown064 = static_cast<float>(leading * 16.0);
     }
     int retained = 0;
     while (cursor < samples && !removed[cursor])
@@ -131,45 +139,35 @@ int LaserLineRadiusClearView::ClearRadius(const CameraVector *center,
         ++cursor;
         ++retained;
     }
-    if (cursor >= samples) return hits;
-    float length = static_cast<float>(retained * 16.0);
+    if (cursor < samples)
+    {
     params.unknown010 = params.unknown010 - (unknown058 - retained * 16.0);
-    unknown058 = length;
-    if (length < 24.0f) clearing = 1;
-    LaserInf *manager = g_LaserManager;
+    unknown058 = static_cast<float>(retained * 16.0);
+    if (unknown058 < 24.0f) clearing = 1;
     while (cursor < samples)
     {
         while (cursor < samples && removed[cursor]) ++cursor;
         if (cursor >= samples) break;
-        int first = cursor;
         int run = 0;
-        do
+        int first = cursor;
+        while (cursor < samples && !removed[cursor])
         {
             ++cursor;
             ++run;
-        } while (cursor < samples && !removed[cursor]);
-        float runLength = static_cast<float>(run * 16.0);
+        }
         LaserLineParams request = params;
-        request.unknown010 = runLength;
-        request.value014 = runLength;
-        if (runLength > 24.0f)
+        request.value014 = static_cast<float>(run * 16.0);
+        request.unknown010 = request.value014;
+        if (request.unknown010 > 24.0f)
         {
             CameraVector offset;
             RadiusScale(&offset, step, static_cast<float>(first));
             CameraVector result;
             RadiusSum(&result, origin, offset);
             request.position = result;
-            if (manager->count < 0x100)
-            {
-                ++manager->nextId;
-                if (manager->nextId < 0x10000) manager->nextId = 0x10000;
-                LaserDataInf *laser = new LaserLineInf;
-                laser->id = manager->nextId;
-                manager->Append(laser);
-                laser->Initialize(&request);
-                manager = g_LaserManager;
-            }
+            SpawnLineLaser(g_LaserManager, &request);
         }
     }
+    }}}
     return hits;
 }
