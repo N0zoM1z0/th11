@@ -1,5 +1,6 @@
 #include "SecondaryActorInstructionAnimation.hpp"
 #include "PerspectiveCamera.hpp"
+#include "SecondaryActorInstructionControl.hpp"
 
 namespace
 {
@@ -33,7 +34,7 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
     const SecondaryHostSpawnArguments *arguments)
 {
     // Capture the master before allocation and state update, as in the native factory.
-    SecondaryMasterView *volatile savedMaster = g_SecondaryMaster;
+    SecondaryMasterView *master = g_SecondaryMaster;
     SecondaryActorManagerView *actor = new SecondaryActorManagerView(script);
     actor->state.local.position = arguments->position;
     actor->state.unknown14ec = arguments->value00c;
@@ -41,7 +42,7 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
     actor->state.counter.unknown004 = arguments->value014;
     actor->state.effect.id = arguments->value010;
     CreationFlags(actor->state).mirrored = arguments->mirrored;
-    actor->main.difficulty = static_cast<unsigned char>(1u << g_SecondaryActorDifficulty);
+    actor->main.difficulty = static_cast<unsigned char>(1u << *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(&g_SecondaryHostSelectionState) + 0x40));
     *reinterpret_cast<SecondaryHostSpawnParameters *>(actor->state.unknown124) = arguments->parameters;
     StageTimerView &timer = actor->state.timer1558;
     if (!(timer.flags & 1))
@@ -55,9 +56,8 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
     timer.current = 2;
     timer.fraction = 2.0f;
     timer.previous = 1;
-    const unsigned int scene = arguments->flags;
+    CreationFlags(actor->state).scene = arguments->flags;
     actor->state.unknown11c = 0;
-    CreationFlags(actor->state).scene = scene;
     if (arguments->value014 >= 1000) actor->state.flags |= 0x4000000;
     UpdateSecondaryActorState(&actor->state);
     if (actor->state.flags & 0x80000)
@@ -67,7 +67,6 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
         else if (id == 4) id = 11;
         actor->state.effect.id = id;
     }
-    SecondaryMasterView *master = savedMaster;
     int *render = reinterpret_cast<int *>(actor->state.unknown1544);
     render[0] = (master->unknown074 & 1) + 2;
     render[1] = 0x51;
@@ -97,22 +96,19 @@ __declspec(noinline) SecondaryActorManagerView *__stdcall CreateSecondaryHostAct
     render[2] = 0;
     SecondaryActorNode *node = &actor->state.node;
     if (!master->first)
-    {
-        master->count = SecondaryHostInstructions::AddInteger(master->count, 1);
-        ++master->unknown074;
         master->first = node;
-        master->last = node;
-        return actor;
-    }
-    SecondaryActorNode *last = master->last;
-    if (last->next)
+    else
     {
-        node->next = last->next;
-        last->next->previous = node;
+        SecondaryActorNode *last = master->last;
+        if (last->next)
+        {
+            node->next = last->next;
+            last->next->previous = node;
+        }
+        last->next = node;
+        node->previous = last;
     }
-    last->next = node;
-    node->previous = last;
-    master->count = SecondaryHostInstructions::AddInteger(master->count, 1);
+    ++master->count;
     ++master->unknown074;
     master->last = node;
     return actor;

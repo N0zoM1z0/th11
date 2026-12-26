@@ -28,14 +28,13 @@ __forceinline void ResumeChains(void *object)
     if (self->update) self->update->flags &= ~2u;
     if (self->draw) self->draw->flags &= ~2u;
 }
-__forceinline void ResetSelection(SecondaryDebugSelectionView *self, int count)
+__forceinline void ResetSelection(SecondaryDebugSelectionView &selection)
 {
-    self->count = count;
-    self->wrapEnabled = 1;
-    const int currentCount = static_cast<const volatile int &>(self->count);
-    if (currentCount == 0) { self->current = 0; return; }
-    if (currentCount > 0) { self->current = 0; return; }
-    self->current = SecondaryHostInstructions::AddInteger(currentCount, -1);
+    const int count = selection.count;
+    if (count)
+        selection.current = count <= 0 ? count - 1 : 0;
+    else
+        selection.current = 0;
 }
 }
 
@@ -68,9 +67,15 @@ int __fastcall UpdateSecondaryEclDebug(SecondaryEclDebugView *self)
             }
             FindClose(find);
         }
-        ResetSelection(&self->selections[0], 3);
-        ResetSelection(&self->selections[1], count);
-        ResetSelection(&self->selections[2], 1);
+        self->selections[0].count = 3;
+        self->selections[0].wrapEnabled = 1;
+        ResetSelection(self->selections[0]);
+        self->selections[1].count = count;
+        self->selections[1].wrapEnabled = 1;
+        ResetSelection(self->selections[1]);
+        self->selections[2].count = 1;
+        self->selections[2].wrapEnabled = 1;
+        ResetSelection(self->selections[2]);
         self->state = 1;
         self->value6fc = 0.0f;
         self->value708 = 1000;
@@ -135,8 +140,7 @@ int __fastcall UpdateSecondaryEclDebug(SecondaryEclDebugView *self)
                     arguments.position.y = 0.0f;
                     arguments.position.z = 0.0f;
                     arguments.value014 = 10000;
-                    const char *script = g_SecondaryMaster->program->subroutines[selection->current].name;
-                    CreateSecondaryHostActor(script, &arguments);
+                    CreateSecondaryHostActor(g_SecondaryMaster->program->subroutines[selection->current].name, &arguments);
                     self->state = 4;
                 }
             }

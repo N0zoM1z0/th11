@@ -110,11 +110,10 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
             position[1] = 128.0f;
             for (int stage = 1; stage <= 7; ++stage)
             {
-                AsciiManagerObject *ascii = g_AsciiManager;
-                ascii->color = ReplayRowColor(self->page.selection.current == stage - 1);
+                g_AsciiManager->color = ReplayRowColor(self->page.selection.current == stage - 1);
                 const TitleMenuRecordView *record = menu.records[selected];
                 if (!record->stages[stage].stageHeader)
-                    AsciiManagerPrint(reinterpret_cast<AsciiManagerView *>(ascii), position,
+                    AsciiManagerPrint(ReplayText(), position,
                         "%s  ---------", g_MenuReplayStageNames[stage]);
                 else
                 {
@@ -135,8 +134,7 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
     }
     case 2:
     {
-        AsciiManagerObject *ascii = g_AsciiManager;
-        ascii->unknown18494 = 1;
+        g_AsciiManager->unknown18494 = 1;
         float position[3] = {58.0f, 80.0f, 0.0f};
         int index = group * 25;
         if (index < index + 25)
@@ -145,7 +143,7 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
             TitleMenuRecordView *const *record = &menu.records[index];
             do
             {
-                ascii->color = ReplayRowColor(self->page.selection.current == index % 25);
+                g_AsciiManager->color = ReplayRowColor(self->page.selection.current == index % 25);
                 if (*record)
                 {
                     const ReplayDisplayHeader *header = ReplayHeader(*record);
@@ -159,17 +157,16 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
                     }
                 }
                 else
-                    AsciiManagerPrint(reinterpret_cast<AsciiManagerView *>(ascii), position,
-                        g_MenuReplayListFormats[(group != 0) * 2 + 1], number);
+                    AsciiManagerPrint(ReplayText(), position,
+                        g_MenuReplayListFormats[group ? 3 : 1], number);
                 position[1] = static_cast<float>(position[1] + 15.0);
                 ++record;
                 ++number;
                 ++index;
-                ascii = g_AsciiManager;
             } while (index < (group + 1) * 25);
         }
-        ascii->color = 0xffffffffu;
-        ascii->unknown18494 = 0;
+        g_AsciiManager->color = 0xffffffffu;
+        g_AsciiManager->unknown18494 = 0;
         break;
     }
     }

@@ -6615,3 +6615,24 @@ with these changes. Each applies to other functions as well.
 
 If only stack offsets differ and no instruction does, a reused local was probably
 a separate object in the original (`pointPosition` in this function).
+
+## Address-taken globals and support-graph depth
+
+Two properties of the link, not of the function's own source, explained residuals
+that no local spelling could fix.
+
+- **A global whose address is taken anywhere in the program may alias any pointer
+  store.** In `CreateSecondaryHostActor` (0x4108F0) native reads the difficulty
+  only after the preceding `actor->` stores. With `g_SecondaryActorDifficulty` as
+  an isolated global VC9 hoists the read above them. Reading it as field `+0x40`
+  of `g_SecondaryHostSelectionState`, which is passed by pointer elsewhere, gives
+  the native order.
+- **Unresolved callees change exception handling.** `UpdateSecondaryEclDebug`
+  (0x40D600) needed three call levels in the support graph. With two, the actor
+  constructor called unresolved functions, VC9 assumed that they could throw, and
+  `CreateSecondaryHostActor` gained an EH frame and took its argument in ECX
+  instead of EBX. Check the callee's prologue when only one argument register
+  differs.
+- **An inline accessor that returns by value consumes a register rotation step.**
+  Returning a reference (`AnimationFileView *&HudFrontFile(...)`) removed the
+  whole shift in `InitializeSecondaryDebugHudAnimations` (0x41A6D0).
