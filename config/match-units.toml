@@ -6494,9 +6494,9 @@ linkages = [
 
 [units.draw-hud-solid-rectangle]
 artifact_kind = "linked-pe"
-source = "src/SecondaryHudDrawSupport.cpp"
-inputs = ["src/SecondaryHudDraw.hpp", "src/SecondaryHud.hpp"]
-support_sources = ["src/SecondaryHudDraw.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/StageMesh.cpp", "src/RenderBatch.cpp", "src/AnimationVmDraw.cpp", "src/AnimationImmediateDraw.cpp", "probes/secondary-hud-draw-context.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVmFactory.cpp", "probes/stage-mesh-context.cpp", "probes/animation-renderer-dispatch-context.cpp"]
+source = "src/SecondaryHudDraw.cpp"
+inputs = ["src/HudSolidRectangle.hpp", "src/SecondaryHudDraw.hpp", "src/SecondaryHud.hpp"]
+support_sources = ["src/SecondaryHudDrawSupport.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/StageMesh.cpp", "src/RenderBatch.cpp", "src/AnimationVmDraw.cpp", "src/AnimationImmediateDraw.cpp", "probes/secondary-hud-draw-context.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVmFactory.cpp", "probes/stage-mesh-context.cpp", "probes/animation-renderer-dispatch-context.cpp"]
 normal_support_sources = ["probes/secondary-hud-draw-context.cpp"]
 output_dir = "build/match-linked/SecondaryHudRectangle"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17419,7 +17419,7 @@ linkages = [
 [units.screen-effect-draw-0]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = []
+inputs = ["src/HudSolidRectangle.hpp", ]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17445,7 +17445,7 @@ linkages = [
 [units.screen-effect-draw-2]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = []
+inputs = ["src/HudSolidRectangle.hpp", ]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17465,7 +17465,7 @@ linkages = [
 [units.screen-effect-draw-4]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = []
+inputs = ["src/HudSolidRectangle.hpp", ]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17485,7 +17485,7 @@ linkages = [
 [units.screen-effect-draw-6]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = []
+inputs = ["src/HudSolidRectangle.hpp", ]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17503,7 +17503,7 @@ linkages = [
 [units.screen-effect-draw-7]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = []
+inputs = ["src/HudSolidRectangle.hpp", ]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -32625,20 +32625,161 @@ linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.draw-secondary-hud-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryHudDraw.cpp"
 inputs = []
+support_sources = ["probes/draw-secondary-hud-context.cpp", "src/AsciiFormatting.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "probes/secondary-hud-draw-context.cpp", "src/SecondaryHudFrontDraw.cpp", "probes/secondary-hud-front-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp", "src/AnimationVmFactory.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationVmRendererOwner.cpp", "src/SecondaryActorAnimation.cpp"]
 output_dir = "build/match-linked/SecondaryHudDrawBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryHudDrawProbe@4"
+entry = "DrawSecondaryHudProbe@12"
 functions = ["DrawSecondaryHud"]
 symbol = "?DrawSecondaryHud@@YGHPAUSecondaryHudView@@@Z"
 target_address = 0x0041C660
 size = 2378
 support_profiles = { "src/SecondaryHudFrontDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1", "/DANIMATION_VM_RENDERER_OWNER_HUD_PRIMARY=1"] }
-support_sources = ["src/AsciiFormatting.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "probes/secondary-hud-draw-context.cpp", "src/SecondaryHudFrontDraw.cpp", "probes/secondary-hud-front-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp", "src/AnimationVmFactory.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp"]
-linkages = []
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004A2088 },
+  { offset = 28, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 36, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 48, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 75, type = "DIR32", symbol = "??_C@_02DPKJAMEF@?$CFd?$AA@", target = 0x0049415C },
+  { offset = 81, type = "REL32", symbol = "_sprintf", target = 0x0046025C },
+  { offset = 119, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 125, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 137, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 144, type = "DIR32", symbol = "__real@4028000000000000", target = 0x00498240 },
+  { offset = 150, type = "DIR32", symbol = "__real@406c000000000000", target = 0x00497F70 },
+  { offset = 160, type = "DIR32", symbol = "__real@43480000", target = 0x0049838C },
+  { offset = 175, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 197, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 237, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 243, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 287, type = "DIR32", symbol = "__real@435e0000", target = 0x00498388 },
+  { offset = 299, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 309, type = "DIR32", symbol = "__real@43400000", target = 0x00497F00 },
+  { offset = 325, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 345, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 367, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 468, type = "DIR32", symbol = "??_C@_04JGLLJFAJ@?$CF3d?4?$AA@", target = 0x00494160 },
+  { offset = 479, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 485, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 491, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 497, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 526, type = "DIR32", symbol = "__real@43850000", target = 0x00498380 },
+  { offset = 538, type = "DIR32", symbol = "__real@43460000", target = 0x0049837C },
+  { offset = 595, type = "DIR32", symbol = "??_C@_05HGEDCCFP@?$CF?42ds?$AA@", target = 0x00494168 },
+  { offset = 600, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 606, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 612, type = "DIR32", symbol = "__real@435e0000", target = 0x00498388 },
+  { offset = 636, type = "DIR32", symbol = "__real@43500000", target = 0x00498378 },
+  { offset = 683, type = "REL32", symbol = "?DecodeSecondaryHudBestTime@@YGXPAH0@Z", target = 0x0041A250 },
+  { offset = 693, type = "DIR32", symbol = "??_C@_04JGLLJFAJ@?$CF3d?4?$AA@", target = 0x00494160 },
+  { offset = 704, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 710, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 716, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 739, type = "DIR32", symbol = "__real@43850000", target = 0x00498380 },
+  { offset = 744, type = "DIR32", symbol = "??_C@_05HGEDCCFP@?$CF?42ds?$AA@", target = 0x00494168 },
+  { offset = 754, type = "DIR32", symbol = "__real@43560000", target = 0x00498374 },
+  { offset = 763, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 770, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 841, type = "DIR32", symbol = "__real@42240000", target = 0x00498370 },
+  { offset = 866, type = "DIR32", symbol = "__real@4074a00000000000", target = 0x00498368 },
+  { offset = 872, type = "DIR32", symbol = "__real@4044800000000000", target = 0x00498360 },
+  { offset = 882, type = "DIR32", symbol = "__real@41b80000", target = 0x0049835C },
+  { offset = 892, type = "DIR32", symbol = "__real@41c80000", target = 0x00498358 },
+  { offset = 901, type = "REL32", symbol = "?DrawHudSolidRectangle@@YGXPBMI@Z", target = 0x00447F70 },
+  { offset = 951, type = "REL32", symbol = "?DrawHudSolidRectangle@@YGXPBMI@Z", target = 0x00447F70 },
+  { offset = 1023, type = "DIR32", symbol = "__real@42200000", target = 0x004981A0 },
+  { offset = 1041, type = "DIR32", symbol = "__real@4074a00000000000", target = 0x00498368 },
+  { offset = 1047, type = "DIR32", symbol = "__real@4044000000000000", target = 0x00498350 },
+  { offset = 1057, type = "DIR32", symbol = "__real@41b00000", target = 0x00498348 },
+  { offset = 1067, type = "DIR32", symbol = "__real@41c00000", target = 0x00497F88 },
+  { offset = 1076, type = "REL32", symbol = "?DrawHudSolidRectangle@@YGXPBMI@Z", target = 0x00447F70 },
+  { offset = 1111, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 1118, type = "REL32", symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z", target = 0x00451EF0 },
+  { offset = 1135, type = "DIR32", symbol = "__real@43fe0000", target = 0x00498344 },
+  { offset = 1141, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 1161, type = "DIR32", symbol = "__real@42400000", target = 0x004980D0 },
+  { offset = 1183, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 1197, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0 },
+  { offset = 1203, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 96 },
+  { offset = 1210, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 1216, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 1222, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 1232, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1244, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 1289, type = "DIR32", symbol = "??_C@_06OFNCMCPH@?$CF?49d?$CFd?$AA@", target = 0x00494170 },
+  { offset = 1296, type = "DIR32", symbol = "??_C@_07NJIKIJAG@?5?$CF?48d?$CFd?$AA@", target = 0x00494178 },
+  { offset = 1301, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 1307, type = "DIR32", symbol = "__real@43fe0000", target = 0x00498344 },
+  { offset = 1321, type = "DIR32", symbol = "__real@42900000", target = 0x00498340 },
+  { offset = 1377, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 92 },
+  { offset = 1384, type = "DIR32", symbol = "??_C@_06OFNCMCPH@?$CF?49d?$CFd?$AA@", target = 0x00494170 },
+  { offset = 1392, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 92 },
+  { offset = 1399, type = "DIR32", symbol = "??_C@_07NJIKIJAG@?5?$CF?48d?$CFd?$AA@", target = 0x00494178 },
+  { offset = 1405, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 1410, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 1416, type = "DIR32", symbol = "__real@44020000", target = 0x0049833C },
+  { offset = 1430, type = "DIR32", symbol = "__real@43000000", target = 0x00497F30 },
+  { offset = 1439, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 8 },
+  { offset = 1471, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 108 },
+  { offset = 1481, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 1491, type = "DIR32", symbol = "??_C@_03NIOBFDP@?$CFd?4?$AA@", target = 0x00494180 },
+  { offset = 1496, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 1502, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 1508, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 1525, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 8 },
+  { offset = 1531, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 108 },
+  { offset = 1537, type = "DIR32", symbol = "__real@44070000", target = 0x00498338 },
+  { offset = 1554, type = "DIR32", symbol = "__real@401c000000000000", target = 0x00498250 },
+  { offset = 1572, type = "DIR32", symbol = "??_C@_04FGGPOPMG@?$CF?42d?$AA@", target = 0x00494184 },
+  { offset = 1577, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 1585, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 1602, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 104 },
+  { offset = 1613, type = "DIR32", symbol = "__real@401c000000000000", target = 0x00498250 },
+  { offset = 1619, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 108 },
+  { offset = 1629, type = "DIR32", symbol = "__real@440a8000", target = 0x00498334 },
+  { offset = 1639, type = "DIR32", symbol = "??_C@_04KJHJIFOL@?1?$CFd?4?$AA@", target = 0x0049418C },
+  { offset = 1644, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 1650, type = "DIR32", symbol = "__real@44128000", target = 0x00498330 },
+  { offset = 1656, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 1669, type = "DIR32", symbol = "??_C@_02PLJDPFIO@00?$AA@", target = 0x00494194 },
+  { offset = 1675, type = "DIR32", symbol = "__real@401c000000000000", target = 0x00498250 },
+  { offset = 1685, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 1702, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 1710, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 1731, type = "DIR32", symbol = "__real@44020000", target = 0x0049833C },
+  { offset = 1741, type = "DIR32", symbol = "__real@43180000", target = 0x0049832C },
+  { offset = 1769, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 116 },
+  { offset = 1783, type = "DIR32", symbol = "??_C@_02DPKJAMEF@?$CFd?$AA@", target = 0x0049415C },
+  { offset = 1792, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 1798, type = "DIR32", symbol = "__real@42400000", target = 0x004980D0 },
+  { offset = 1804, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 1814, type = "DIR32", symbol = "__real@43e38000", target = 0x00498328 },
+  { offset = 1871, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 20 },
+  { offset = 1916, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 116 },
+  { offset = 1958, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 16 },
+  { offset = 2003, type = "DIR32", symbol = "__real@4059000000000000", target = 0x00497E50 },
+  { offset = 2023, type = "DIR32", symbol = "??_C@_0L@MPOFAPEP@?$CF?46d?$CK?$CF1?42f?$AA@", target = 0x00494198 },
+  { offset = 2028, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 2033, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 2069, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 2146, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 2153, type = "REL32", symbol = "?DrawByMode@ImmediateVmView@@QAEHPAURenderBatchView@@@Z", target = 0x00451EF0 },
+  { offset = 2170, type = "DIR32", symbol = "__real@43c50000", target = 0x00498324 },
+  { offset = 2182, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 2192, type = "DIR32", symbol = "__real@41800000", target = 0x00497FF0 },
+  { offset = 2197, type = "DIR32", symbol = "??_C@_01LFCBOECM@?4?$AA@", target = 0x004941A4 },
+  { offset = 2242, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 2248, type = "DIR32", symbol = "__real@43c90000", target = 0x00498320 },
+  { offset = 2254, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 2264, type = "DIR32", symbol = "__real@41b00000", target = 0x00498348 },
+  { offset = 2277, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 2301, type = "DIR32", symbol = "??_C@_04FGGPOPMG@?$CF?42d?$AA@", target = 0x00494184 },
+  { offset = 2306, type = "REL32", symbol = "?AsciiManagerPrint@@YAXPAUAsciiManagerView@@PBMPBDZZ", target = 0x004015A0 },
+  { offset = 2313, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 2370, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x0045FC2C },
+]
 
 # Backlog frontier in the HUD front-draw graph plus the ASCII, VM factory and mesh sources; fields unreviewed.
 [units.destroy-secondary-master-backlog]

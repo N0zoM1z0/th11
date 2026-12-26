@@ -6595,3 +6595,23 @@ should leave out the unrelated `CreateAnimationVmId` variants.
 
 `SpawnBulletFromRecord` (2,004 bytes) then matched by using `manager->bullets`
 directly instead of a `first` local and a vector `operator+=` for the offset.
+
+## Four source habits that closed DrawSecondaryHud
+
+`DrawSecondaryHud` (0x41C660, 2,378 bytes) went from 406 differing bytes to zero
+with these changes. Each applies to other functions as well.
+
+- **An inline callee also hides what it does to pointer arguments.** Native
+  reloads the four rectangle floats after `DrawHudSolidRectangle`; with an
+  ordinary definition VC9 knows the callee leaves them alone and folds
+  `41.0 - 1.0`. The definition is now inline in `HudSolidRectangle.hpp`.
+- **Single-bit flag tests can come from bitfields.** `flags & 0x10` and a one-bit
+  bitfield both emit `test byte ptr [flags], 0x10`, but the scheduler hoists the
+  masked form above preceding stores and leaves the bitfield test in place.
+- **Passing `AnimationVmId &` instead of `unsigned int &`** through the lookup and
+  release helpers removes a temporary and fixes the eax/ecx/edx rotation.
+- **`Manager()->field = value; local = Manager();`** loads the value before the
+  manager pointer. `local = Manager(); local->field = value;` does the opposite.
+
+If only stack offsets differ and no instruction does, a reused local was probably
+a separate object in the original (`pointPosition` in this function).

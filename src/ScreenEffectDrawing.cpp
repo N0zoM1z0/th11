@@ -1,8 +1,5 @@
 #include "ScreenEffectDrawing.hpp"
-#include "SecondaryHudDraw.hpp"
-#include "RenderBatch.hpp"
-#include "MainRuntime.hpp"
-#include <d3d9.h>
+#include "HudSolidRectangle.hpp"
 
 int __fastcall ScreenEffectDraw0(void *context)
 {

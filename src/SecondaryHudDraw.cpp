@@ -4,6 +4,7 @@
 #include "AnimationImmediateDraw.hpp"
 #include "AnimationImmediateDrawViews.hpp"
 #include "SecondaryActorRuntime.hpp"
+#include "HudSolidRectangle.hpp"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -34,10 +35,10 @@ __forceinline unsigned char &Alpha(void *object, unsigned int offset)
 { return reinterpret_cast<unsigned char *>(object)[offset]; }
 __forceinline unsigned int Color(AnimationVmView *vm)
 { return *reinterpret_cast<unsigned int *>(reinterpret_cast<unsigned char *>(vm) + 0x374); }
-__forceinline AnimationVmView *RequiredVm(unsigned int &id)
+__forceinline AnimationVmView *RequiredVm(AnimationVmId &id)
 {
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(id));
-    if (!vm) id = 0;
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
+    if (!vm) id.value = 0;
     return vm;
 }
 __forceinline int Multiply(int left, int right)
@@ -48,6 +49,12 @@ __forceinline void Scale(AsciiManagerView *self, float value)
 { self->scale[0] = value; self->scale[1] = value; }
 }
 
+struct StageFlagBits
+{
+    unsigned int low : 4;
+    unsigned int replay : 1;
+    unsigned int high : 27;
+};
 inline void DividePoints(div_t &result, int value, const int &divisor)
 {
     result.quot = value / divisor;
@@ -56,7 +63,7 @@ inline void DividePoints(div_t &result, int value, const int &divisor)
 int __stdcall DrawSecondaryHud(SecondaryHudView *self)
 {
     AsciiManagerView *ascii;
-    unsigned int &bonusId = reinterpret_cast<unsigned int &>(HudInteger(self, 0x43b4));
+    AnimationVmId &bonusId = reinterpret_cast<AnimationVmId &>(HudInteger(self, 0x43b4));
     if (!RequiredVm(bonusId))
         ascii = Ascii();
     else
@@ -79,12 +86,11 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
     if (self->trackedActive)
     {
         HudTextPosition position(222.0f, 192.0f, 0.0f);
-        AnimationVmView *tracked = RequiredVm(self->tracked);
+        AnimationVmView *tracked = RequiredVm(reinterpret_cast<AnimationVmId &>(self->tracked));
         if (!g_MeshEffectSpell)
         {
             self->trackedActive = 0;
-            ReleaseSecondaryAnimation(AnimationVmId(self->tracked));
-            self->tracked = 0;
+            ReleaseHudAnimation(reinterpret_cast<AnimationVmId &>(self->tracked));
         }
         else if (!tracked)
             self->trackedActive = 0;
@@ -104,8 +110,8 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
             position[0] = 222.0f;
             position[1] = 208.0f;
             ascii->color = 0xff808080;
-            Scale(ascii, 1.0f);
             Alpha(ascii, 0x18483) = Alpha(tracked, 0x377);
+            Scale(ascii, 1.0f);
             int bestSeconds, bestHundredths;
             DecodeSecondaryHudBestTime(&bestSeconds, &bestHundredths);
             AsciiManagerPrint(ascii, position, "%3d.", bestSeconds);
@@ -114,8 +120,8 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
             position[0] = 266.0f;
             position[1] = 214.0f;
             AsciiManagerPrint(ascii, position, "%.2ds", bestHundredths);
+            Scale(Ascii(), 1.0f);
             ascii = Ascii();
-            Scale(ascii, 1.0f);
             Alpha(ascii, 0x18483) = 0xff;
             ascii->unknown18498 = 0;
             ascii->unknown1849c = 0;
@@ -154,7 +160,7 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
     ascii->unknown18498 = 3;
     Alpha(ascii, 0x18483) = Alpha(&self->primary[0], 0x377);
     int score, lastDigit;
-    if (!(g_StageResourceFlags & 0x10))
+    if (!reinterpret_cast<StageFlagBits &>(g_StageResourceFlags).replay)
     {
         score = StateInteger(0);
         lastDigit = StateInteger(0x60);
@@ -200,9 +206,7 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
     position = HudTextPosition(520.0f, 152.0f, 0.0f);
     AsciiManagerPrint(ascii, position, "%d", StateInteger(0x74));
     ascii = Ascii();
-    position[0] = 48.0f;
-    position[1] = 455.0f;
-    position[2] = 0.0f;
+    HudTextPosition pointPosition(48.0f, 455.0f, 0.0f);
     ascii->color = 0xffffffff;
     ascii->unknown18498 = 2;
     ascii->unknown1849c = 1;
@@ -216,7 +220,7 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
     div_t split;
     DividePoints(split, points, 10);
     points -= split.rem;
-    AsciiManagerPrint(ascii, position, "%.6d*%1.2f", points, bonus / 100.0);
+    AsciiManagerPrint(ascii, pointPosition, "%.6d*%1.2f", points, bonus / 100.0);
     ascii = Ascii();
     ascii->color = 0xffffffff;
     Alpha(ascii, 0x18483) = 0xff;
@@ -227,11 +231,11 @@ int __stdcall DrawSecondaryHud(SecondaryHudView *self)
         !(*reinterpret_cast<unsigned int *>(g_SecondaryMaster->indexed01c + 0x20) & 1) && !self->dialogue)
     {
         for (int i = 0; i < 2; ++i) reinterpret_cast<ImmediateVmView *>(&self->digits[i])->DrawByMode(g_RenderBatch);
-        ascii = Ascii();
         position[0] = 394.0f;
         position[1] = 16.0f;
         position[2] = 0.0f;
-        ascii->color = Color(&self->digits[0]);
+        Ascii()->color = Color(&self->digits[0]);
+        ascii = Ascii();
         ascii->unknown18498 = 3;
         ascii->unknown1849c = 1;
         AsciiManagerPrint(ascii, position, ".");

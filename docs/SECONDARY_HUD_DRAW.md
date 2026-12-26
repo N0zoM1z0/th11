@@ -79,7 +79,7 @@ The four real point temporaries reproduce the native float/DWORD copy sequence.
 Initializing RHW/color in reverse3..0 order closes the remaining eight byte
 differences; this changes actual vertex stores without padding or byte patches.
 
-Canonical `draw-hud-solid-rectangle` cold-builds SecondaryHudDrawSupport.cpp as
+Canonical `draw-hud-solid-rectangle` cold-builds SecondaryHudDraw.cpp as
 the public primary /GL TU, with the real whole HUD/ASCII/batch/draw support and
 an ordinary function-pointer entry. All499 bytes and14 independently bound
 fields replay with zero differences through compare-linked-function.py. PE/MAP/
