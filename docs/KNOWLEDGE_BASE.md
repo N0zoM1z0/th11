@@ -6636,3 +6636,32 @@ that no local spelling could fix.
 - **An inline accessor that returns by value consumes a register rotation step.**
   Returning a reference (`AnimationFileView *&HudFrontFile(...)`) removed the
   whole shift in `InitializeSecondaryDebugHudAnimations` (0x41A6D0).
+
+## Operand order in the laser clears and the column mesh
+
+`LaserInfiniteRadiusClearView::ClearRadius` (0x427C00),
+`LaserInfiniteRectangleClearView::ClearRectangle` (0x427730) and
+`InitializeColumnMeshEffect` (0x406920) differed only in x87 operand order,
+stack slots and register rotation. These source shapes closed them:
+
+- **Share one squared-distance helper.** Two spelled-out distance expressions
+  with x and y swapped gave the wrong loads for the viewport constants after the
+  first call. One inline helper used at both sites fixed all of them.
+- **Write bounds as vector operations.** `half = size * 0.5`, `minimum = center -
+  half` and `maximum = center + half` through inline helpers put `half` in the
+  same stack slot as later temporary vectors, as native does. Scalar half sizes
+  get slots of their own. The unused z components disappear.
+- **A float with two definitions is not forwarded.** Initializing `skipped` at
+  its declaration and assigning it later makes `step * skipped` load the vector
+  component first. A single-definition float is forwarded into the inline
+  parameter and loads the scale first.
+- **Pointer locals in an inline helper change operand order elsewhere.** If one
+  commutative operation is reversed and nothing else differs, try
+  `const CameraVector *a = &left` in the shared sum helper, and vary whether
+  doubling and advancing use the helpers or plain statements.
+- **Test `point < minimum`, not `minimum > point`,** when native loads the point
+  first.
+- **`AnimationVmId(call(...).value)`** consumes one register rotation step
+  compared with assigning the returned id directly.
+- The mesh sample offsets need `MeshEffectSignedRange(4.0f)` for rows 0, 2 and 3
+  and the expression written out for row 1. No volatile references are needed.

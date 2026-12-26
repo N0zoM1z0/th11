@@ -13899,20 +13899,22 @@ linkages = []
 # Real player-chain pause and emitter-reset caller at 0x40D190.
 # Keep this a diagnostic until the private EBX callee ABI is verified.
 [units.pause-secondary-gameplay-player-frontier]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDebugPlayerPause.cpp"
 inputs = ["src/SecondaryGameplay.hpp", "src/SecondaryPlayerController.hpp",
           "probes/secondary-debug-player-pause-context.cpp"]
-support_sources = ["src/SecondaryEmitterReset.cpp", "probes/secondary-debug-player-pause-context.cpp"]
+support_sources = ["probes/pause-secondary-gameplay-player-frontier-context.cpp", "src/SecondaryEmitterReset.cpp", "probes/secondary-debug-player-pause-context.cpp", "src/AngleMath.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp"]
 output_dir = "build/match-linked/SecondaryDebugPlayerPauseFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryDebugPlayerPauseProbe@4"
+entry = "PauseSecondaryGameplayPlayerFrontierProbe@8"
 functions = ["PauseSecondaryGameplayPlayer"]
 symbol = "?PauseSecondaryGameplayPlayer@@YAXXZ"
 target_address = 0x0040D190
 size = 31
-linkages = []
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
+  { offset = 25, type = "REL32", symbol = "?ResetSecondaryPlayerEmitters@@YGXPAUSecondaryDamageReferencesView@@@Z", target = 0x00432CC0 },
+]
 
 # Native 468-byte precleanup called by the large 729-byte HUD destructor.
 # Genuine animation file/VM/dialogue lifetimes, no ASM or binary tables.
@@ -25108,34 +25110,33 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/LaserClearing.cpp"
 inputs = ["src/LaserClearing.hpp"]
-support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDropPolar.cpp"]
-normal_support_sources = ["src/LaserInitialPolar.cpp", "probes/laser-clearing-context.cpp", "src/SecondaryDropPolar.cpp"]
+support_sources = ["probes/laser-line-clear-context.cpp", "src/LaserInitialPolar.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDropPolar.cpp", "src/AnimationExecution.cpp", "src/AnimationRendererDispatch.cpp", "src/StageLifecycle.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/BulletPolar.cpp", "src/AnimationExtentMagnitude.cpp", "src/SecondaryHostBulletPolar.cpp", "src/SceneVmExecution.cpp"]
+normal_support_sources = ["probes/laser-clearing-context.cpp", "src/LaserInitialPolar.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/BulletPolar.cpp", "src/AnimationExtentMagnitude.cpp", "src/SecondaryHostBulletPolar.cpp", "src/SceneVmExecution.cpp"]
 output_dir = "build/match-linked/LaserClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "LaserClearingProbe@20"
+entry = "LaserLineClearProbe@20"
 functions = ["LaserLineClearView::ClearBeam"]
 symbol = "?ClearBeam@LaserLineClearView@@QAEHHH@Z"
 target_address = 0x00426DF0
 size = 469
 linkages = [
-  { offset = 33, type = "DIR32", target = 0x497fdc, symbol = "__real@41000000" },
-  { offset = 62, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
-  { offset = 164, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
-  { offset = 204, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
-  { offset = 229, type = "REL32", target = 0x455b10, symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@H@Z" },
-  { offset = 253, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
-  { offset = 263, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
-  { offset = 280, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
-  { offset = 297, type = "DIR32", target = 0x497ec0, symbol = "__real@0000000000000000" },
-  { offset = 312, type = "DIR32", target = 0x497eb8, symbol = "__real@407c000000000000" },
-  { offset = 325, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
-  { offset = 338, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
-  { offset = 357, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
-  { offset = 367, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z" },
-  { offset = 417, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
-  { offset = 431, type = "DIR32", target = 0x4981d0, symbol = "__real@4020000000000000" },
+  { offset = 33, type = "DIR32", symbol = "__real@41000000", target = 0x00497FDC },
+  { offset = 62, type = "REL32", symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z", target = 0x004288B0 },
+  { offset = 164, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+  { offset = 204, type = "DIR32", symbol = "?g_LaserManager@@3PAVLaserInf@@A", target = 0x004A8E94 },
+  { offset = 229, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@HPBUCameraVector@@H@Z", target = 0x00455B10 },
+  { offset = 253, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
+  { offset = 263, type = "DIR32", symbol = "__real@c068000000000000", target = 0x00497EC8 },
+  { offset = 280, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 297, type = "DIR32", symbol = "__real@0000000000000000", target = 0x00497EC0 },
+  { offset = 312, type = "DIR32", symbol = "__real@407c000000000000", target = 0x00497EB8 },
+  { offset = 325, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
+  { offset = 338, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 357, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 367, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
+  { offset = 417, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+  { offset = 431, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004981D0 },
 ]
-frontier = true
 
 [units.laser-infinite-clear]
 artifact_kind = "linked-pe"
@@ -30383,14 +30384,13 @@ linkages = [
 ]
 
 [units.settle-retained-spell-time-if-present]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RetainedSpellTimingDispatch.cpp"
 inputs = []
-support_sources = ["src/SecondarySpellStageTimeSettlement.cpp", "src/SecondarySpellRecordChecksum.cpp", "src/FrameClock.cpp", "src/RuntimePresent.cpp", "probes/runtime-present-context.cpp", "probes/retained-spell-timing-dispatch-context.cpp"]
+support_sources = ["probes/settle-retained-spell-time-if-present-context.cpp", "src/SecondarySpellStageTimeSettlement.cpp", "src/SecondarySpellRecordChecksum.cpp", "src/FrameClock.cpp", "src/RuntimePresent.cpp", "probes/runtime-present-context.cpp", "probes/retained-spell-timing-dispatch-context.cpp"]
 output_dir = "build/match-linked/RetainedSpellTimingDispatch"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RetainedSpellTimingDispatchProbe@4"
+entry = "SettleRetainedSpellTimeIfPresentProbe@8"
 functions = ["SettleRetainedSpellTimeIfPresent"]
 symbol = "?SettleRetainedSpellTimeIfPresent@@YGXXZ"
 target_address = 0x0040C480

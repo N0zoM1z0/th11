@@ -81,11 +81,12 @@ Sizes are candidate/native bytes, measured on `main`.
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980, 4,012 differ. Call sequence aligned (252 calls); block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
 | `UpdateSecondaryHud` `0x41B380` | 4,852/4,716; a shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
-| `UpdateMenuPage0A` `0x43E790` | 2,448/2,448, 1,016 differ; promising after the alignment fix. |
+| `LaserLineRectangleClearView::ClearRectangle` `0x426230` | 1,443/1,443, **2** differ: one commutative product in the first offset scale. See "Operand order in the laser clears" in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md). |
+| `LaserLineRadiusClearView::ClearRadius` `0x4267E0` | 1,540/1,540, **2** differ, same product. |
 
-Close to exact and smaller: `UpdateBulletRecord` (42, operand order of the y/z
-adds), `BuildBillboardAnimationVmQuad` (78, stack slots).
-Menu pages 01, 04, 05, 06 and 07 and the audio settings page are exact. Pages 0E and 0F are exact.
+Close to exact and smaller: `InitializeD3DDevice` (13), `DrawMenuPage0F` (3),
+`CreateSecondaryHostActor` (23), `DrawMenuPage0B` (63), `DrawStageOverlay` (25),
+`BuildBillboardAnimationVmQuad` (78, stack slots only).
 
 ## Ideas worth trying next
 

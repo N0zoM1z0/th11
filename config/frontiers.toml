@@ -19,13 +19,6 @@ candidate_size = 63
 target_sha256 = "082522a22445d6c15957e6cb7dc940a3a974a0d961133d758707d4b4ac61f00b"
 residual = ["19-21"]
 
-[frontier.pause-secondary-gameplay-player-frontier]
-function = "PauseSecondaryGameplayPlayer"
-unit = "pause-secondary-gameplay-player-frontier"
-candidate_size = 31
-target_sha256 = "99c01ae6f046a2d1e2c16553a850506465958e0b0d182f503dc96c0b18b789f7"
-residual = ["0", "2", "8", "13", "1D"]
-
 [frontier.apply-secondary-player-death-penalty]
 function = "ApplySecondaryPlayerDeathPenalty"
 unit = "apply-secondary-player-death-penalty"
@@ -208,13 +201,6 @@ candidate_size = 466
 target_sha256 = "de14fbb5e5563e02b7fbc70d54f766f202fe435d53901f2360c0d68207950c90"
 residual = ["BF-C1", "C5-C9", "CB", "E6", "128", "135", "141", "145-146", "14B-162", "167-1D3"]
 
-[frontier.laser-line-clear]
-function = "LaserLineClearView::ClearBeam"
-unit = "laser-line-clear"
-candidate_size = 469
-target_sha256 = "e18f19168e3ffbaab25a790c04cfc17197480ea4338c838d74b9fde44616567b"
-residual = ["156-162"]
-
 [frontier.initialize-ending-sequence]
 function = "InitializeEndingSequence"
 unit = "initialize-ending-sequence"
@@ -360,13 +346,6 @@ unit = "draw-secondary-player-callback"
 candidate_size = 7
 target_sha256 = "82c9a4d486e971b25fc7ca01dff0236b866685d7cd8ade9c1312f767ce417341"
 residual = ["2", "7-9"]
-
-[frontier.settle-retained-spell-time-if-present]
-function = "SettleRetainedSpellTimeIfPresent"
-unit = "settle-retained-spell-time-if-present"
-candidate_size = 15
-target_sha256 = "4bfc00efed6f81edb2acfa16ae5e68871482cdd9c9e5f746c4f465479c4a35a6"
-residual = ["0-1", "7-9", "E-10"]
 
 [frontier.release-hint-manager-storage]
 function = "ReleaseHintManagerStorage"
