@@ -82,13 +82,6 @@ candidate_size = 137
 target_sha256 = "6b152ef2025d01c06fe11cc7e93a56b122795fa3c368095ca4a9584c84466f91"
 residual = ["C-D", "12-16", "18-2C", "31-35", "3A-3E", "43-48", "4D-4F", "51-60", "62-78"]
 
-[frontier.release-runtime-scene-owners]
-function = "ReleaseRuntimeSceneOwners"
-unit = "release-runtime-scene-owners"
-candidate_size = 139
-target_sha256 = "a6ce60aba97801eb7275911bee2ff05b96dfb7a0f85a1cd1a13e1b16ea6f8356"
-residual = ["0-2", "7-8", "D", "11-16", "1B-1C", "21-25", "2A-2F", "34-35", "3A-3E", "43-48", "4D-4E", "53-58", "5D-61", "66-67", "6C-70", "75", "8A-8C"]
-
 [frontier.decode-secondary-hud-best-time]
 function = "DecodeSecondaryHudBestTime"
 unit = "decode-secondary-hud-best-time"
@@ -834,13 +827,6 @@ candidate_size = 71
 target_sha256 = "a283437148d7e34670c6a2d6b57d216a1bd318ba55be3a8e9b4ad31ffd75089f"
 residual = ["0-1C", "21", "26-37", "39-46"]
 
-[frontier.ensure-runtime-surfaces-backlog]
-function = "EnsureRuntimeSurfaces"
-unit = "ensure-runtime-surfaces-backlog"
-candidate_size = 206
-target_sha256 = "33e0c254190630b14523db42a8578d7c5dc7106647ddcd8c7403a1286c831989"
-residual = ["0-9", "C-11", "13-17", "19-2B", "C8-CA"]
-
 [frontier.update-scene-projectile-boundary-effects-backlog]
 function = "UpdateSceneProjectileBoundaryEffects"
 unit = "update-scene-projectile-boundary-effects-backlog"
@@ -1111,13 +1097,6 @@ unit = "clear-stage-auxiliary-horizontal-band-backlog"
 candidate_size = 294
 target_sha256 = "99b3bc8884750f9880a946581c29a78c0e5e860cdbdd1e9418c3e96a5f2c0c2c"
 residual = ["41-44", "46-49", "54-70", "72-75", "77-87", "89-8E", "95-97", "A6", "C6", "CC", "E0-E6", "EB-F0", "F5-FF", "101-113", "115", "117-118", "11D-12B"]
-
-[frontier.register-stage-auxiliary-chains-backlog]
-function = "RegisterStageAuxiliaryChains"
-unit = "register-stage-auxiliary-chains-backlog"
-candidate_size = 159
-target_sha256 = "303cd3e1190737a0890ef244d527538a31c1b38264c945d1e641f855d14106d3"
-residual = ["0-4", "9-1B", "1E", "20-26", "28-39", "3E-47", "4C-51", "56-6B", "6D-6E", "71", "73-84", "89-92", "97-AC"]
 
 [frontier.stage-auxiliary-view-destroy-stage-auxiliary-view-backlog]
 function = "StageAuxiliaryView::~StageAuxiliaryView"

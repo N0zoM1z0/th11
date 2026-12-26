@@ -25063,35 +25063,34 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeSceneOwners.cpp"
 inputs = ["src/RuntimeSceneOwners.hpp"]
-support_sources = ["probes/runtime-scene-owners-context.cpp", "src/TitleMenuLifecycle.cpp", "src/FrontLifetime.cpp", "src/EndingSequenceLifetime.cpp", "src/TitleMenuRecord.cpp"]
-normal_support_sources = ["probes/runtime-scene-owners-context.cpp"]
 support_profiles = { "src/EndingSequenceLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+support_sources = ["probes/release-runtime-scene-owners-context.cpp", "probes/runtime-scene-owners-context.cpp", "src/TitleMenuLifecycle.cpp", "src/FrontLifetime.cpp", "src/EndingSequenceLifetime.cpp", "src/TitleMenuRecord.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationVmPositioned.cpp", "src/AsciiLifecycle.cpp", "src/Bullet.cpp", "src/ChainRemove.cpp", "src/EndingTextPlayer.cpp", "src/FrameRuntime.cpp", "src/Front.cpp", "src/HintLifetime.cpp", "src/Item.cpp", "src/Laser.cpp", "src/MenuPracticeStageSupport.cpp", "src/PauseSession.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/RuntimeGameCleanup.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/SecondaryDebugHudFinalization.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/SecondaryGameplayStatisticsWriter.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/SecondarySpellStageLifecycle.cpp", "src/SoundQueue.cpp", "src/StageAuxiliaryLifecycle.cpp", "src/StageLifecycle.cpp", "src/AnimationVm.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["probes/runtime-scene-owners-context.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/RuntimeSceneOwners"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RuntimeSceneOwnersProbe"
+entry = "ReleaseRuntimeSceneOwnersProbe@4"
 functions = ["ReleaseRuntimeSceneOwners"]
 symbol = "?ReleaseRuntimeSceneOwners@@YAXXZ"
 target_address = 0x00429830
 size = 141
 linkages = [
-  { offset = 5, type = "DIR32", target = 0x4a8e88, symbol = "?g_Game@@3PAUGameInf@@A" },
-  { offset = 11, type = "DIR32", target = 0x4c3e00, symbol = "?g_TitleMenuThreadState@@3HA" },
-  { offset = 25, type = "REL32", target = 0x41fe10, symbol = "?DestroyRuntimeGameScene@@YGXPAUGameInf@@@Z" },
-  { offset = 31, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
-  { offset = 40, type = "DIR32", target = 0x4a8ecc, symbol = "?g_TitleMenu@@3PAUTitleMenuView@@A" },
-  { offset = 50, type = "REL32", target = 0x4396c0, symbol = "??1TitleMenuView@@QAE@XZ" },
-  { offset = 56, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
-  { offset = 65, type = "DIR32", target = 0x4a8e98, symbol = "?g_Front@@3PAUFrontInf@@A" },
-  { offset = 75, type = "REL32", target = 0x428c30, symbol = "??1FrontInf@@QAE@XZ" },
-  { offset = 81, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
-  { offset = 90, type = "DIR32", target = 0x4a8d78, symbol = "?g_EndingSequence@@3PAUEndingSequenceView@@A" },
-  { offset = 99, type = "REL32", target = 0x40eec0, symbol = "??1EndingSequenceView@@QAE@XZ" },
-  { offset = 105, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
-  { offset = 114, type = "DIR32", target = 0x4a8eb8, symbol = "?g_SecondaryReplayCurrent@@3PAUReplayStateView@@A" },
-  { offset = 124, type = "REL32", target = 0x435c50, symbol = "??1TitleMenuRecordView@@QAE@XZ" },
-  { offset = 130, type = "REL32", target = 0x45fd49, symbol = "??3@YAXPAX@Z" },
+  { offset = 5, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 11, type = "DIR32", symbol = "?g_TitleMenuThreadState@@3HA", target = 0x004C3E00 },
+  { offset = 25, type = "REL32", symbol = "?DestroyRuntimeGameScene@@YGXPAUGameInf@@@Z", target = 0x0041FE10 },
+  { offset = 31, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+  { offset = 40, type = "DIR32", symbol = "?g_TitleMenu@@3PAUTitleMenuView@@A", target = 0x004A8ECC },
+  { offset = 50, type = "REL32", symbol = "??1TitleMenuView@@QAE@XZ", target = 0x004396C0 },
+  { offset = 56, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+  { offset = 65, type = "DIR32", symbol = "?g_Front@@3PAUFrontInf@@A", target = 0x004A8E98 },
+  { offset = 75, type = "REL32", symbol = "??1FrontInf@@QAE@XZ", target = 0x00428C30 },
+  { offset = 81, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+  { offset = 90, type = "DIR32", symbol = "?g_EndingSequence@@3PAUEndingSequenceView@@A", target = 0x004A8D78 },
+  { offset = 99, type = "REL32", symbol = "??1EndingSequenceView@@QAE@XZ", target = 0x0040EEC0 },
+  { offset = 105, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+  { offset = 114, type = "DIR32", symbol = "?g_SecondaryReplayCurrent@@3PAUReplayStateView@@A", target = 0x004A8EB8 },
+  { offset = 124, type = "REL32", symbol = "??1TitleMenuRecordView@@QAE@XZ", target = 0x00435C50 },
+  { offset = 130, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
-frontier = true
 
 [units.laser-line-radius-clear]
 artifact_kind = "linked-pe"
@@ -31643,19 +31642,23 @@ linkages = []
 
 # No-unit backlog frontier in the existing build/match-linked/RuntimeSurfaces context; fields unreviewed.
 [units.ensure-runtime-surfaces-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeSurfaces.cpp"
 inputs = ["src/AnimationVm.hpp", "src/RuntimeSurfaces.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp"]
-support_sources = ["src/AnimationVm.cpp", "probes/runtime-surfaces-context.cpp"]
+support_sources = ["probes/ensure-runtime-surfaces-context.cpp", "src/AnimationVm.cpp", "probes/runtime-surfaces-context.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/RuntimeSurfaces"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "RuntimeSurfacesProbe@20"
+entry = "EnsureRuntimeSurfacesProbe@8"
 functions = ["EnsureRuntimeSurfaces"]
 symbol = "?EnsureRuntimeSurfaces@@YGXPAUMainRuntimeView@@@Z"
 target_address = 0x0042B530
 size = 206
-linkages = []
+linkages = [
+  { offset = 71, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 149, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 171, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.update-scene-projectile-boundary-effects-backlog]
@@ -33004,19 +33007,25 @@ linkages = [
 
 # No-unit backlog frontier in the existing build/match-linked/StageAuxiliaryStorageConstructor context; fields unreviewed.
 [units.register-stage-auxiliary-chains-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageAuxiliaryLifecycle.cpp"
 inputs = []
-support_sources = ["probes/stage-auxiliary-constructor-context.cpp", "src/StageLifecycle.cpp"]
+support_sources = ["probes/register-stage-auxiliary-chains-context.cpp", "probes/stage-auxiliary-constructor-context.cpp", "src/StageLifecycle.cpp", "src/ChainRegistration.cpp"]
 output_dir = "build/match-linked/StageAuxiliaryStorageConstructor"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "StageAuxiliaryConstructorProbe@8"
+entry = "RegisterStageAuxiliaryChainsProbe@8"
 functions = ["RegisterStageAuxiliaryChains"]
 symbol = "?RegisterStageAuxiliaryChains@@YGHPAUStageAuxiliaryView@@@Z"
 target_address = 0x004061B0
 size = 173
-linkages = []
+linkages = [
+  { offset = 11, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 66, type = "DIR32", symbol = "?StageAuxiliaryUpdateCallback@@YIHPAUStageAuxiliaryView@@@Z", target = 0x004064D0 },
+  { offset = 80, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00456B70 },
+  { offset = 90, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 143, type = "DIR32", symbol = "?StageAuxiliaryDrawCallback@@YIHPAX@Z", target = 0x004064E0 },
+  { offset = 157, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/StageAuxiliaryStorageConstructor context; fields unreviewed.
 [units.stage-auxiliary-view-destroy-stage-auxiliary-view-backlog]
