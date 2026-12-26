@@ -85,8 +85,7 @@ Sizes are candidate/native bytes, measured on `main`.
 
 Close to exact and smaller: `UpdateBulletRecord` (42, operand order of the y/z
 adds), `BuildBillboardAnimationVmQuad` (78, stack slots).
-Menu pages 01, 04, 05, 06 and 07 and the audio settings page are exact. Pages 0E and 0F are one and two
-SIB operand bytes away.
+Menu pages 01, 04, 05, 06 and 07 and the audio settings page are exact. Pages 0E and 0F are exact.
 
 ## Ideas worth trying next
 

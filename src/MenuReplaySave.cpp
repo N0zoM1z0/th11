@@ -44,9 +44,8 @@ struct ReplaySaveHeader
 
 __forceinline bool SaveMenuNavigation(unsigned char button)
 {
-    const unsigned char &pressed = reinterpret_cast<const unsigned char &>(g_InputState.pressed);
-    const unsigned char &repeat = reinterpret_cast<const unsigned char &>(g_InputState.repeat);
-    return (pressed & button) || (repeat & button);
+    return (reinterpret_cast<const unsigned char &>(g_InputState.pressed) & button) ||
+        (reinterpret_cast<const unsigned char &>(g_InputState.repeat) & button);
 }
 
 __forceinline void TypeReplayName(ReplaySaveMenuFields &save, const char &value,
@@ -124,13 +123,12 @@ int __stdcall UpdateMenuPage0F(MenuControllerView *self)
         if (SaveMenuNavigation(0x10)) MoveSecondaryDebugSelection(selection, -1);
         if (SaveMenuNavigation(0x20)) MoveSecondaryDebugSelection(selection, 1);
         if (selection->previous != selection->current) g_SoundManagerQueue.QueueEffect(12);
-        const unsigned int pressed = g_InputState.pressed;
-        if (pressed & 0x102)
+        if (g_InputState.pressed & 0x102)
         {
             SetConfigurationMenuState(&page, 4);
             g_SoundManagerQueue.QueueEffect(11);
         }
-        else if (pressed & 0x80001)
+        else if (g_InputState.pressed & 0x80001)
         {
             save.selectedSlot = selection->current;
             selection = &title.replaySelection;
