@@ -6573,4 +6573,5 @@ and `InitializeSecondarySpellStage`:
   `[difference+source]`. A reversed store in a candidate means that the total
   number of temporaries in the function is off, and the cause can be far away:
   adding or dropping `switch` cases at the end of the spell-stage initializer
-  flips a `strcpy` near its start.
+  flips a `strcpy` near its start. There, two `int` locals narrowed into the
+  byte pair at `+0x41c` give the native count; byte-typed locals do not.
