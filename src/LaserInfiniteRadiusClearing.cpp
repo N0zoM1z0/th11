@@ -23,6 +23,12 @@ __forceinline bool InfiniteRadiusInViewport(const CameraVector &point)
         static_cast<double>(point.y) - 32.0 >= 448.0);
 }
 
+__forceinline float InfiniteRadiusDistanceSquared(const CameraVector &left, const CameraVector &right)
+{
+    return (left.x - right.x) * (left.x - right.x) +
+        (left.y - right.y) * (left.y - right.y);
+}
+
 inline void InfiniteRadiusAdd(CameraVector &value, const CameraVector &offset)
 {
     CameraVector *out = &value;
@@ -77,16 +83,14 @@ int LaserInfiniteRadiusClearView::ClearRadius(const CameraVector *center,
     {
         do
         {
-            float distanceSquared = (center->y - point.y) * (center->y - point.y) +
-                (center->x - point.x) * (center->x - point.x);
+            float distanceSquared = InfiniteRadiusDistanceSquared(*center, point);
             if (!(distanceSquared > radius))
             {
                 ++hits;
                 removed[samples] = 1;
                 if ((effects & 1) && InfiniteRadiusInViewport(point))
                 {
-                    float dropDistanceSquared = (center->x - point.x) * (center->x - point.x) +
-                        (center->y - point.y) * (center->y - point.y);
+                    float dropDistanceSquared = InfiniteRadiusDistanceSquared(*center, point);
                     if (dropDistanceSquared <= radius)
                         SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
                             &point, 0xffffffff, -1.5707964f, 0.6f);
