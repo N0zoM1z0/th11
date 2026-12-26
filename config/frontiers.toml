@@ -1188,13 +1188,6 @@ candidate_size = 683
 target_sha256 = "fe7a86a31354fc5f0baca9b9e451fbfe55758f0e7e291f0f25bf11f77eac9670"
 residual = ["52", "D6", "E3", "F1", "F5", "FB", "FF", "103", "10D", "111", "117", "11B", "11F", "127", "12F", "13E", "142", "164", "178", "182", "186", "191", "19D", "1A3", "1B4", "1BB", "1C0-1C2", "1C4", "1CD-1D1", "1D6-1E9", "1EB-20D", "212-24A", "24C-258", "25D-299", "29B-2AA"]
 
-[frontier.initialize-column-mesh-effect-backlog]
-function = "InitializeColumnMeshEffect"
-unit = "initialize-column-mesh-effect-backlog"
-candidate_size = 998
-target_sha256 = "841803bc16d0b6f653449eb4e157441fcaeff4687b9b902a6cf4c04d9a266778"
-residual = ["8A", "8C-8F", "91", "9F", "A3", "A6", "BF", "165", "16B", "181", "185", "1A4", "1A8", "1B2", "1B8", "1C3", "1C7", "1D9", "1DF", "1E2", "1EC", "1F5", "1F9", "203", "207", "214", "218", "22A", "230", "233", "23D", "246", "24A", "254", "256-25A", "265", "269", "27B", "281", "28E", "292-2A1", "2A6-2AA", "2AD-2BA"]
-
 [frontier.laser-line-radius-clear]
 function = "LaserLineRadiusClearView::ClearRadius"
 unit = "laser-line-radius-clear"

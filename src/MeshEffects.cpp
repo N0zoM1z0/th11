@@ -84,14 +84,6 @@ static __forceinline void AddMeshEffectJitter(float &coordinate)
     coordinate += value;
 }
 
-template<int Scale>
-static __forceinline void AddMeshEffectSample(float &coordinate, unsigned int sample)
-{
-    float value = static_cast<float>(static_cast<float>(sample) * (2.0 / 4294967296.0) - 1.0);
-    value = static_cast<float>(value * static_cast<double>(Scale));
-    coordinate += value;
-}
-
 static __forceinline void SetMeshEffectTimer(StageTimerView &timer, int value)
 {
     if (!(timer.flags & 1))
@@ -154,6 +146,11 @@ static __forceinline float MeshEffectSignedUnit()
         (2.0 / 4294967296.0) - 1.0);
 }
 
+static __forceinline float MeshEffectSignedRange(float range)
+{
+    return static_cast<float>(MeshEffectSignedUnit() * static_cast<double>(range));
+}
+
 int __stdcall InitializeColumnMeshEffect(MeshEffectControllerView *self)
 {
     self->parameter490 = 32.0f;
@@ -161,7 +158,7 @@ int __stdcall InitializeColumnMeshEffect(MeshEffectControllerView *self)
     MeshEffectActorView *actor = g_MeshEffectActor;
     self->origin = actor->position;
     self->origin.y = static_cast<float>(self->origin.y - 32.0);
-    self->vmId = actor->file->CreatePositionedVmId(0x2b, &self->origin, 0x16);
+    self->vmId = AnimationVmId(actor->file->CreatePositionedVmId(0x2b, &self->origin, 0x16).value);
     CameraVector origin = self->origin;
     origin.x = static_cast<float>(origin.x - 60.0);
     origin.y = static_cast<float>(origin.y + 64.0);
@@ -180,19 +177,11 @@ int __stdcall InitializeColumnMeshEffect(MeshEffectControllerView *self)
     CameraVector *position = self->mesh->positions;
     for (int column = 0; column < self->mesh->columns; ++vertex, ++column)
     {
-        unsigned int sample = RandomNext32(&g_TextRandomState);
-        AddMeshEffectSample<4>(position->x, sample);
-        float jitter = MeshEffectSignedUnit();
-        position[self->mesh->columns].x += static_cast<float>(jitter * 4.0);
-        jitter = MeshEffectSignedUnit();
-        position[self->mesh->columns * 2].x += static_cast<float>(jitter * 4.0);
-        jitter = MeshEffectSignedUnit();
-        CameraVector *lastRow = position + self->mesh->columns * 3;
+        position->x += MeshEffectSignedRange(4.0f);
+        position[self->mesh->columns].x += static_cast<float>(MeshEffectSignedUnit() * 4.0);
+        position[self->mesh->columns * 2].x += MeshEffectSignedRange(4.0f);
+        position[self->mesh->columns * 3].x += MeshEffectSignedRange(4.0f);
         ++position;
-        float delta = static_cast<float>(jitter * 4.0);
-        const volatile float &oldX = lastRow->x;
-        const volatile float &rounded = delta;
-        lastRow->x = oldX + rounded;
         vertex[self->mesh->columns].color = column < self->mesh->columns - 1 ? 0xffff8080 : 0xffffffff;
         vertex[self->mesh->columns * 2].color = column < self->mesh->columns - 1 ? 0xffff8080 : 0xffffffff;
     }
