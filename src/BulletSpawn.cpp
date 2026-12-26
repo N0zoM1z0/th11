@@ -11,6 +11,7 @@ struct BulletPolarVector
 {
     float x, y;
     void SetPolar(float angle, float speed);
+    __forceinline void operator+=(const BulletPolarVector &other) { x += other.x; y += other.y; }
 };
 
 namespace
@@ -28,14 +29,13 @@ __forceinline float RandomBetween(const float &high, const float &low)
 int __stdcall SpawnBulletFromRecord(BulletInf *manager,
     SecondaryHostRecord *record, int column, int row, float aim)
 {
-    BulletUpdateRecordView *first = reinterpret_cast<BulletUpdateRecordView *>(manager->bullets);
     BulletUpdateRecordView *bullet = reinterpret_cast<BulletUpdateRecordView *>(manager->bulletCursor);
     int scanned;
     for (scanned = 0; scanned < 2000; ++scanned)
     {
         if (!bullet->state) break;
         ++bullet;
-        if (bullet->state == 5) bullet = first;
+        if (bullet->state == 5) bullet = reinterpret_cast<BulletUpdateRecordView *>(manager->bullets);
     }
     if (scanned >= 2000) return 1;
 
@@ -45,8 +45,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
         speed = record->speed - (record->speed - record->speed2) * row / record->count1;
     else
         speed = record->speed;
-    unsigned short kind = static_cast<unsigned short>(record->kind);
-    switch (kind)
+    switch (static_cast<unsigned short>(record->kind))
     {
     case 0: case 1:
         if (record->count0 & 1)
@@ -54,7 +53,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
         else
             angle = static_cast<float>(record->angle2 * 0.5 + (column / 2) * record->angle2 + 0.0f);
         if (column & 1) angle = static_cast<float>(angle * -1.0);
-        if (!kind) angle += aim;
+        if (!static_cast<unsigned short>(record->kind)) angle += aim;
         angle = record->angle + angle;
         break;
     case 2:
@@ -96,8 +95,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
     {
         BulletPolarVector offset;
         offset.SetPolar(bullet->angle, record->value20);
-        bullet->position.x += offset.x;
-        bullet->position.y = offset.y + bullet->position.y;
+        reinterpret_cast<BulletPolarVector &>(bullet->position) += offset;
     }
     bullet->position.z = 0.1f;
     const float &cutoff = *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(manager) + 0x60);
@@ -109,8 +107,8 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
             (bullet->position.y - player->position.y) * (bullet->position.y - player->position.y);
         if (cutoff > distance) return -1;
     }
-    bullet->flags |= 1;
     bullet->state = 1;
+    bullet->flags |= 1;
     bullet->clearTime.SetFrame(-1);
     bullet->timer478.SetFrame(-1);
     reinterpret_cast<BulletPolarVector *>(&bullet->velocity)->SetPolar(angle, speed);
@@ -123,7 +121,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
     bullet->animation.spriteTransform = TransformBulletSprite;
     bullet->animation.unknown430 = reinterpret_cast<unsigned int>(bullet);
     BindAnimationFileScript(reinterpret_cast<AnimationFileView *>(manager->document),
-        g_BulletTypes[record->type].script, &bullet->animation);
+        &bullet->animation, g_BulletTypes[record->type].script);
     bullet->flags &= ~0x10u;
     switch (g_BulletTypes[record->type].clearKind)
     {
@@ -136,8 +134,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
     bullet->drawLayer = g_BulletTypes[record->type].drawLayer;
     *reinterpret_cast<int *>(bullet->unknown4bc + 8) = record->value208;
     bullet->outsideGrace = 10;
-    float size = g_BulletTypes[record->type].collisionSize;
-    bullet->width = bullet->height = size;
+    bullet->width = bullet->height = g_BulletTypes[record->type].collisionSize;
     if (record->patterns.values[0].value4 == 2)
     {
         bullet->animation.event = static_cast<unsigned short>(static_cast<short>(record->patterns.values[0].value2) + 7);
@@ -160,7 +157,7 @@ int __stdcall SpawnBulletFromRecord(BulletInf *manager,
     ++bullet;
     if (bullet->state == 5)
     {
-        manager->bulletCursor = reinterpret_cast<BulletData *>(first);
+        manager->bulletCursor = manager->bullets;
         return 0;
     }
     manager->bulletCursor = reinterpret_cast<BulletData *>(bullet);

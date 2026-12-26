@@ -82,8 +82,6 @@ Sizes are candidate/native bytes, measured on `main`.
 | `UpdateSecondaryHud` `0x41B380` | 4,852/4,716; a shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
 | `UpdateMenuPage0A` `0x43E790` | 2,448/2,448, 1,016 differ; promising after the alignment fix. |
-| `SpawnBulletFromRecord` `0x408F20` | 2,004/2,004, 928 differ: prologue ESI push against shrink-wrapping, manager load order. [Notes](BULLET.md). |
-| `InitializeSecondarySpellStage` `0x40C650` | 1,808/1,808, **1** differs: the operand order of one store address (`+0x122`) in the second spell-name copy. [Notes](SECONDARY_SPELL_STAGE.md). |
 
 Close to exact and smaller: `UpdateBulletRecord` (42, operand order of the y/z
 adds), `BuildBillboardAnimationVmQuad` (78, stack slots).

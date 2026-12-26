@@ -65,7 +65,7 @@ __forceinline void ChangeAppearance(BulletUpdateRecordView *self, const Secondar
     self->animation.spriteTransform = TransformBulletSprite;
     self->animation.unknown430 = reinterpret_cast<unsigned int>(self);
     BindAnimationFileScript(reinterpret_cast<AnimationFileView *>(g_BulletManager->document),
-        g_BulletTypes[command->value2].script, &self->animation);
+        &self->animation, g_BulletTypes[command->value2].script);
     self->flags &= ~0x10u;
     switch (g_BulletTypes[Type(self)].clearKind)
     {

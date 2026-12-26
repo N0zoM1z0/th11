@@ -6579,3 +6579,19 @@ and `InitializeSecondarySpellStage`:
   initializer compared equal while loading `stage` before `difficulty`; only
   the binding check in `validate-tracking.py` showed two bases for one symbol.
   Run it before committing a new exact unit.
+
+## The scene executor is not part of the private call graph
+
+`BindAnimationFileScript` loads `ecx` with the scene registry before calling
+`SceneVmRegistryView::Execute` (`0x405D60`), although that member never uses
+`this`. The caller therefore sees the standard convention. Link
+`src/SceneVmExecution.cpp` without `/GL`, or leave it external; inside `/GL`
+its stack alignment spreads to every caller of the animation binder.
+
+`BindAnimationFileScript` takes `(file, vm, script)`, like `BindAnimationScript`.
+With several live callers of `InitializeSceneAnimationVm` in one link, the binder
+moves `file` from ECX to the stack. A context for one of its direct callers
+should leave out the unrelated `CreateAnimationVmId` variants.
+
+`SpawnBulletFromRecord` (2,004 bytes) then matched by using `manager->bullets`
+directly instead of a `first` local and a vector `operator+=` for the offset.

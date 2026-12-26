@@ -59,10 +59,10 @@ void __stdcall InitializeSceneAnimationVm(AnimationVmView *vm, AnimationFileView
     *reinterpret_cast<CameraVector *>(reinterpret_cast<unsigned char *>(vm) + 0x3f4) = SceneZeroVector();
     reinterpret_cast<unsigned char *>(vm)[0x41d] = 0x10;
     reinterpret_cast<unsigned char *>(vm)[0x41c] = 0x10;
-    BindAnimationFileScript(file, script, vm);
+    BindAnimationFileScript(file, vm, script);
 }
 
-void __stdcall BindAnimationFileScript(AnimationFileView *file, int script, AnimationVmView *vm)
+void __stdcall BindAnimationFileScript(AnimationFileView *file, AnimationVmView *vm, int script)
 {
     if (file->scripts[script] && !file->bindingDisabled)
     {

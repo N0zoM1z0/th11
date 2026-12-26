@@ -51,7 +51,7 @@ __forceinline void BindConversionAnimation(BulletUpdateRecordView *bullet, int t
     float rounded = scale;
     bullet->width = bullet->height = rounded;
     BindAnimationFileScript(reinterpret_cast<AnimationFileView *>(g_BulletManager->document),
-        g_BulletTypes[type].script, &bullet->animation);
+        &bullet->animation, g_BulletTypes[type].script);
 }
 
 __forceinline void FinishConversion(BulletUpdateRecordView *bullet)

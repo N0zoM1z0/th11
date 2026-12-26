@@ -46,7 +46,7 @@ int LaserLineInf::Initialize(void *request)
     reinterpret_cast<AnimationVmView *>(&vm)->spriteTransform = TransformLaserSprite;
     reinterpret_cast<AnimationVmView *>(&vm)->unknown430 = reinterpret_cast<unsigned int>(this);
     BindAnimationFileScript(reinterpret_cast<AnimationFileView *>(g_LaserManager->document),
-        g_BulletTypes[spriteType].script, first);
+        first, g_BulletTypes[spriteType].script);
     reinterpret_cast<AnimationVmView *>(&vm)->event = 2;
     ExecuteAnimationVm(first);
     if (params.flags & 1) first->flags.value = (first->flags.value & ~0x60u) | 0x10u;
