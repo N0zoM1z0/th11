@@ -22,7 +22,9 @@ void __stdcall ClearSecondaryActorsForSceneRadius(
         if (actor->state.flags & 0x800)
         {
             const CameraVector &point = actor->state.world.position;
-            SecondaryVector2 delta = {point.x - center->x, point.y - center->y};
+            CameraVector delta;
+            delta.x = point.x - center->x;
+            delta.y = point.y - center->y;
             const float expanded = static_cast<float>(radius + 16.0);
             const float distanceSquared = delta.x * delta.x + delta.y * delta.y;
 

@@ -201,7 +201,7 @@ case 0x110:
     {
         int script = Integer(self, 1);
         int file = Integer(self, 0);
-        File(file)->CreatePositionedVmId(&self->world.position, script, 8);
+        File(file)->CreatePositionedVmId(script, &self->world.position, 8);
     }
     else
     {

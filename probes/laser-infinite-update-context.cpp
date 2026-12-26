@@ -8,5 +8,5 @@ extern "C" int __stdcall LaserInfiniteUpdateProbe(LaserInfiniteInf *self)
 extern "C" AnimationVmId __stdcall LaserInfinitePositionedVmProbe(AnimationFileView *file,
     const CameraVector *position, int script, int layer)
 {
-    return file->CreatePositionedVmId(position, script, layer);
+    return file->CreatePositionedVmId(script, position, layer);
 }

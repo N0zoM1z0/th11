@@ -36,7 +36,7 @@ int __stdcall InitializeSecondarySpecialMode1(MeshEffectActorView *context)
     self->origin = player->position;
     g_SoundManagerQueue.QueueEffect(0x31);
     self->animationId040 = playerFile->file->CreatePositionedVmId(
-        &self->origin, 0x21, 0x16).value;
+        0x21, &self->origin, 0x16).value;
     PublishModeStartEvent();
     return 0;
 }
@@ -53,7 +53,7 @@ int __stdcall InitializeSecondarySpecialMode4(MeshEffectActorView *context)
     self->radiusStep = 10.0f;
     self->origin = player->position;
     AnimationFileView *file = playerFile->file;
-    self->animationId040 = file->CreatePositionedVmId(&self->origin, 0x2f, 0x16).value;
+    self->animationId040 = file->CreatePositionedVmId(0x2f, &self->origin, 0x16).value;
     PublishModeStartEvent();
     return 0;
 }

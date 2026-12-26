@@ -6540,3 +6540,21 @@ member store; the same arithmetic written in place moves them ahead of it.
 - **Remove old workarounds after fixing the context.** `volatile` reads and split
   temporaries in `HintCallbacks.cpp` and `SecondaryGlobalReads.cpp` imitated
   effects of the wrong context; the plain expressions match once it is right.
+
+## Motion helper, vector deltas and unnamed pi constants
+
+- `SpawnSecondaryProjectile` (853 bytes) matches when the free-slot search is a
+  counted loop holding the whole body, the motion advance is an inlined helper
+  taking `SecondaryMotionView &` (`src/SecondaryMotionStep.hpp`), and the VM
+  lookup clears its id through a reference. The motion reference alone removed
+  the last register and scheduling differences around the position updates.
+- The declared order of `CreatePositionedVmId` is `(script, position, layer)`.
+- Radius and band clears compute their offset in a three-component
+  `CameraVector`, although only x and y are used. The three functions with early
+  exits before their pushes need a non-recursive, looping probe caller.
+- `src/AngleMath.cpp` holds pi in an internal constant. Under `/GL` it absorbs
+  the caller's equal literal, which then has no MAP symbol. Binding such a field
+  to a neighbouring symbol plus an offset hides its value. Compiling the file
+  outside `/GL` changes the callers; `probes/angle-math-literal-context.cpp`
+  keeps `/GL` and yields `__real@400921fb60000000`. `emit-secondary-actor-effects`
+  was rebound this way after it had been recorded with a neighbour binding.

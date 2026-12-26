@@ -104,7 +104,7 @@ int LaserInfiniteInf::Update()
         else if (result == 2 && timer.current % 3 == 0)
         {
             g_SecondaryActorFiles->file->CreatePositionedVmId(
-                &g_SecondaryActorReferences->position, 156, 22);
+                156, &g_SecondaryActorReferences->position, 22);
             AddSecondaryCollisionValue(g_SecondaryActorCollisionValues[g_SecondaryActorDifficulty + 5]);
             QueueSecondaryActorSound(28, position.x);
             if (g_SecondaryCollisionCount < 99999999) ++g_SecondaryCollisionCount;

@@ -5,7 +5,7 @@
 extern "C" AnimationVmId __stdcall LaserClearPositionedVmProbe(AnimationFileView *file,
     const CameraVector *point, int script, int layer)
 {
-    return file->CreatePositionedVmId(point, script, layer);
+    return file->CreatePositionedVmId(script, point, layer);
 }
 
 extern "C" int __stdcall LaserClearDropProbe(SecondaryControllerDropManager *manager,

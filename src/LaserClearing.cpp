@@ -49,7 +49,7 @@ int LaserLineClearView::ClearBeam(int generateDrops, int respectProtection)
         {
             ++count;
             reinterpret_cast<AnimationFileView *>(g_LaserManager->document)->CreatePositionedVmId(
-                &point, params.spriteColor * 2 + 2, 0x16);
+                params.spriteColor * 2 + 2, &point, 0x16);
             if (generateDrops && !(point.x + 32.0 <= -192.0 || point.x - 32.0 >= 192.0 ||
                 point.y + 32.0 <= 0.0 || point.y - 32.0 >= 448.0))
                 SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
@@ -82,7 +82,7 @@ int LaserInfiniteClearView::ClearBeam(int generateDrops, int respectProtection)
                 point.y + 16.0 <= 0.0 || point.y - 16.0 >= 448.0))
             {
                 reinterpret_cast<AnimationFileView *>(g_LaserManager->document)->CreatePositionedVmId(
-                    &point, params.spriteColor * 2 + 2, 0x16);
+                    params.spriteColor * 2 + 2, &point, 0x16);
                 if (generateDrops && !(point.x + 32.0 <= -192.0 || point.x - 32.0 >= 192.0 ||
                     point.y + 32.0 <= 0.0 || point.y - 32.0 >= 448.0))
                     SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,

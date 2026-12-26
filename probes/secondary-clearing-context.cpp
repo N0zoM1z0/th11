@@ -12,7 +12,7 @@ extern "C" int __stdcall SecondaryClearingProbe(const CameraVector *position,
     ClearSecondaryActorsInRadius(position, radius, effects);
     total += ClearSecondaryObjectsInRadius(position, radius, mode, flags);
     total += ClearSecondaryObjects(mode, flags);
-    file->CreatePositionedVmId(position, mode, flags);
+    file->CreatePositionedVmId(mode, position, flags);
     BindAnimationScript(file, &projectile->animation, mode);
     return static_cast<int>(total);
 }

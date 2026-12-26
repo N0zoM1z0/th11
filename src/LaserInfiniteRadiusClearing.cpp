@@ -85,7 +85,7 @@ int LaserInfiniteRadiusClearView::ClearRadius(const CameraVector *center,
                 }
                 if (InfiniteRadiusInViewport(point, margin))
                     reinterpret_cast<AnimationFileView *>(g_LaserManager->document)->CreatePositionedVmId(
-                        &point, params.spriteColor * 2 + 2, 0x16);
+                        params.spriteColor * 2 + 2, &point, 0x16);
             }
             ++samples;
             point.x += step.x;

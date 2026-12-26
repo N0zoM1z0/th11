@@ -118,7 +118,7 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             if (record->scale <= 1.0f)
             {
                 self->vmIds[self->nextSlot] = HintRuntime().animation->CreatePositionedVmId(
-                    reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 4, 22);
+                    self->nextSlot + 4, reinterpret_cast<const CameraVector *>(&record->x), 22);
                 vm = HintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, 15);
                 AnimateHintScale(vm, record->scale, record->scale,
@@ -127,7 +127,7 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             else if (record->scale <= 2.0f)
             {
                 self->vmIds[self->nextSlot] = HintRuntime().animation->CreatePositionedVmId(
-                    reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 14, 22);
+                    self->nextSlot + 14, reinterpret_cast<const CameraVector *>(&record->x), 22);
                 vm = FindCreatedHintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, static_cast<unsigned char>(record->scale * 15.0));
                 AnimateHintScale(vm,
@@ -137,7 +137,7 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             else
             {
                 self->vmIds[self->nextSlot] = HintRuntime().animation->CreatePositionedVmId(
-                    reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 14, 22);
+                    self->nextSlot + 14, reinterpret_cast<const CameraVector *>(&record->x), 22);
                 vm = FindCreatedHintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, 30);
                 AnimateHintScale(vm,

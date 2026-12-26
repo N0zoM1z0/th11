@@ -103,13 +103,13 @@ active:
                 self->animation.event = 1;
                 if (self->clearScript >= 0)
                     g_SecondaryActorFiles->file->CreatePositionedVmId(
-                        &position, self->clearScript, 0x16);
+                        self->clearScript, &position, 0x16);
             }
             else if (collision == 2 && !(self->flags & 4))
             {
                 IncrementSecondaryCollisionCount();
                 self->flags |= 4;
-                g_SecondaryActorFiles->file->CreatePositionedVmId(&position, 0x9c, 0x16);
+                g_SecondaryActorFiles->file->CreatePositionedVmId(0x9c, &position, 0x16);
                 AddSecondaryCollisionValue(g_BulletGrazeValues[g_SecondaryActorDifficulty]);
                 QueueSecondaryActorSound(0x1c, position.x);
             }

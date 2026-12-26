@@ -72,7 +72,7 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
                             &point, 0xffffffff, -1.5707964f, 0.6f);
                     if (!reinterpret_cast<SecondaryViewportPoint428850 *>(&point)->IsOutside(32.0f, 32.0f))
                         reinterpret_cast<AnimationFileView *>(g_LaserManager->document)->CreatePositionedVmId(
-                            &point, params.spriteColor * 2 + 2, 0x16);
+                            params.spriteColor * 2 + 2, &point, 0x16);
                 }
                 ++samples;
                 point.x = step.x + point.x;

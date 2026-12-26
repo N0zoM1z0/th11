@@ -94,7 +94,7 @@ int LaserLineRadiusClearView::ClearRadius(const CameraVector *center,
                         &g_SecondarySceneRetaliationProjectile, &point, 0);
                 }
                 reinterpret_cast<AnimationFileView *>(g_LaserManager->document)->CreatePositionedVmId(
-                    &point, params.spriteColor * 2 + 2, 0x16);
+                    params.spriteColor * 2 + 2, &point, 0x16);
             }
             ++samples;
             RadiusAdd(point, step);

@@ -68,13 +68,6 @@ candidate_size = 126
 target_sha256 = "3785c97ef46124a4b0472227f0111e1ceb9ecd695a947381148df048c44b8615"
 residual = ["26-28", "2D-3C", "3E-40", "45-46", "48-4D", "52-60", "65-6D", "72", "77-7D"]
 
-[frontier.clear-secondary-dialogue-actors]
-function = "ClearSecondaryDialogueActors"
-unit = "clear-secondary-dialogue-actors"
-candidate_size = 121
-target_sha256 = "d4dbf061e37ec7b96cf34173971453ec6407b628501faef99bfb892727f64d47"
-residual = ["0-3", "8-12", "14-29", "2B-47", "4C-57", "5C-61", "64", "66-70", "75-7C"]
-
 [frontier.replay-header-storage-initialization]
 function = "InitializeReplayHeaderStorage"
 unit = "replay-header-storage-initialization"
@@ -194,26 +187,12 @@ candidate_size = 389
 target_sha256 = "ad17ac29951d9b1e3094085487f6479c6290887f9fd6eb3550d77e19c65ae61a"
 residual = ["0-2", "7-11", "14-1F", "21-3A", "3D", "42-48", "4D-4E", "53", "58-5F", "64-67", "6C-71", "76-7B", "80-A1", "A6-A9", "AB-AC", "B1-B6", "BB-BE", "C3-C7", "CC-CF", "D4-E7", "EC-F1", "F3-F9", "FE-105", "10A-111", "113-11C", "11F-128", "12D-133", "138-142", "147-14B", "150-16A", "16F-170", "175", "17A-184"]
 
-[frontier.auxiliary-scene-radius-frontier]
-function = "CullStageAuxiliaryActorsInRadius"
-unit = "auxiliary-scene-radius-frontier"
-candidate_size = 391
-target_sha256 = "da25b18deb546fb9ba95bbefbecb15d165a48988363309501f21d3df928f03c0"
-residual = ["7", "C", "38", "42", "46", "5C-5D", "66", "70", "A3", "D7", "FA", "125-126", "12B-12C", "131-136", "13B-13C", "141-149", "14E-157", "15C-177", "17C-18A"]
-
 [frontier.release-runtime-session]
 function = "ReleaseRuntimeSession"
 unit = "release-runtime-session"
 candidate_size = 431
 target_sha256 = "f872ced52d1a14aa0470c428aa53666401a48348f5fd0271c0c3481723921bac"
 residual = ["0", "5-B"]
-
-[frontier.auxiliary-actor-radius-frontier]
-function = "ClearSecondaryActorsForSceneRadius"
-unit = "auxiliary-actor-radius-frontier"
-candidate_size = 441
-target_sha256 = "5f4ad049b4d23827c398a8c21f3f1f3149f3637bcfd6269887c8df71865ec46d"
-residual = ["A", "F", "2E", "35", "55", "8F", "F8", "10E", "122-12A", "12F-140", "145-148", "14A", "14E", "150", "155-156", "15B-15C", "161-164", "169-16A", "16F-172", "174-177", "17C-17D", "182-18A", "18F-198", "19D-19E", "1A3-1C0"]
 
 [frontier.begin-load-animation-document-frontier]
 function = "BeginLoadAnimationDocument"
@@ -291,13 +270,6 @@ unit = "draw-small-score-popups"
 candidate_size = 843
 target_sha256 = "ac2e9f056d81c205c02626bf626610242980894c64cb429b3c5b6238d8beebae"
 residual = ["0-A", "F-23", "28-2C", "31", "36", "3B-3E", "43-54", "59-68", "6A-75", "7A-7D", "82-9A", "9F-A2", "A7-A8", "AD-B0", "B2-B7", "BC-BD", "BF", "C1-C8", "CA-CE", "D0-D8", "DA-DB", "DD-F5", "FA-FC", "FE-108", "10A", "132", "138", "13D-148", "14A", "14C-15F", "163", "165-1A1", "1A4", "1A7-1AC", "1AE-1B2", "1B4-1C0", "1C2-1C6", "1C8-1D4", "1D6-1D7", "1D9-1E7", "1EA-21D", "21F-231", "233-25F", "261-272", "274-27C", "27E-286", "288-290", "292-29A", "29C-2A1", "2A3-2B3", "2B6-2B9", "2BB-2BF", "2C1-2CF", "2D4", "2D9", "2DE", "2E3", "2E8-2E9", "2EE-2F2", "2F7-2FB", "2FD-2FE", "300-319", "326", "32B-33B", "33D-342", "344-34C"]
-
-[frontier.spawn-secondary-projectile]
-function = "SpawnSecondaryProjectile"
-unit = "spawn-secondary-projectile"
-candidate_size = 843
-target_sha256 = "4b909a3b893fde2c34c79100a07d598022e18f0f5a9a6fb7d160395907fae27d"
-residual = ["2", "4-3C", "3E-4D", "4F-69", "6E-73", "75-91", "93-AD", "B0-B1", "B6-CC", "D0-DC", "DE-DF", "E1-E7", "E9-104", "109-11E", "123", "128-135", "13A-13B", "140-14B", "150-159", "15E-15F", "164-17A", "17F", "184-187", "18C-199", "19E-19F", "1A4-1A5", "1AA-1AF", "1B1", "1B3-1BB", "1BD-1C0", "1C5-1E7", "1EA-1F3", "1F9-20D", "20F-214", "219-21F", "221-226", "228-23B", "240-258", "25A-25B", "25D-26B", "270-27E", "283-28E", "291-2AC", "2AE-30E", "313-317", "31C-31D", "322-32C", "331-33E", "340-354"]
 
 [frontier.secondary-host-bullet-beam-field]
 function = "UpdateSecondaryBulletBeamField"
@@ -806,20 +778,6 @@ candidate_size = 661
 target_sha256 = "c582c74577f5677bd2831f67324bc6414756e1983ec03b77cdb961158ce3e7a1"
 residual = ["0-2", "7-B", "D-14", "19-26", "2B-34", "39-49", "4B-51", "56-77", "7A-99", "9E-A1", "A3-B0", "B2-BC", "BE-D1", "D3-DF", "E1-EB", "EE-F0", "F4-F5", "FA-103", "108-10C", "10E-10F", "114-11B", "11E-127", "129-133", "136", "13C", "13E-145", "147-161", "166-176", "178-17D", "180-185", "187-18B", "18D-1AD", "1AF-1BB", "1BE-1C5", "1CA-1CC", "1D1-1D4", "1D7-1FA", "1FC-20B", "20D-247", "249-24B", "260", "265", "269-294"]
 
-[frontier.finish-secondary-actor-effect-backlog]
-function = "FinishSecondaryActorEffect"
-unit = "finish-secondary-actor-effect-backlog"
-candidate_size = 156
-target_sha256 = "546f0618d6e7a6b5ff2da3d1504fb6b79ee931f77740ab8685cd6b435deb1eb1"
-residual = ["1F", "25", "30", "4D", "5F", "76"]
-
-[frontier.clear-secondary-actors-in-horizontal-band-backlog]
-function = "ClearSecondaryActorsInHorizontalBand"
-unit = "clear-secondary-actors-in-horizontal-band-backlog"
-candidate_size = 312
-target_sha256 = "8421f829dd32b5e0106f36db97bf83ddfb04cda8e8445006026d11e80c5f14b9"
-residual = ["21", "27", "40", "4C", "61-72", "75-87", "89-AC", "AF-B0", "B2-C7", "C9-E4", "10A-110", "115-116"]
-
 [frontier.check-secondary-actor-collision-backlog]
 function = "CheckSecondaryActorCollision"
 unit = "check-secondary-actor-collision-backlog"
@@ -847,13 +805,6 @@ unit = "render-secondary-debug-overlay-backlog"
 candidate_size = 720
 target_sha256 = "d451efd210e33a987f44e56f057f2b281c6fc25fb80cd546ad751f126a9e9711"
 residual = ["5-6", "C", "E-10", "13-1E", "23-25", "2A-3C", "41-46", "4B-50", "55-67", "6C-6D", "72-78", "7D-83", "88", "8D-93", "98-9B", "A0-A1", "A6-B4", "B6-C1", "C6-C7", "C9-CF", "D4-D5", "DA-E0", "E5-E6", "EB-EC", "F1-F8", "FD-103", "108", "10D", "112-118", "11E", "123-13E", "143-144", "149-156", "15B-16B", "170-17B", "180", "185-18A", "18F-19B", "19D-1A3", "1A6-1AA", "1AF-1B5", "1BA", "1BF-1D7", "1DC-1DE", "1E3-1E8", "1ED-1F5", "1F7-201", "206-207", "209-20D", "212-213", "218-21E", "223-224", "229-239", "23B-241", "246", "24B-258", "25D-261", "263-26D", "272-275", "277-27D", "282-283", "288-291", "296-29E", "2A3-2A4", "2A9-2AB", "2B0-2BF", "2D0-30B"]
-
-[frontier.clear-secondary-host-actors-by-group-backlog]
-function = "ClearSecondaryHostActorsByGroup"
-unit = "clear-secondary-host-actors-by-group-backlog"
-candidate_size = 135
-target_sha256 = "ada9332ba385e19e4da14c1da5f2ef6bf24c8cdc74596bf7f7cd2b1ac3e9df36"
-residual = ["C-10", "3B", "41", "4C", "78-7C"]
 
 [frontier.update-secondary-ecl-debug-backlog]
 function = "UpdateSecondaryEclDebug"

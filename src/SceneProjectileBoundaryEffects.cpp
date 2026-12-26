@@ -77,7 +77,7 @@ int __stdcall UpdateSceneProjectileBoundaryEffects(int effects)
 
         AnimationVmView *vm = FindAnimationVmById(g_RenderBatch,
             reinterpret_cast<SecondaryActorFilesView *>(pool)->file->CreatePositionedVmId(
-                &projectile->position, 0x5d, 0x16));
+                0x5d, &projectile->position, 0x16));
         const SceneProjectileSprite *sprite =
             reinterpret_cast<const SceneProjectileSprite *>(
                 projectile->animation.unknown3ac);

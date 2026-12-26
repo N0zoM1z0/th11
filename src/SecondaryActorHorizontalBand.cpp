@@ -18,7 +18,7 @@ void __stdcall ClearSecondaryActorsInHorizontalBand(
             const CameraVector &point = actor->state.world.position;
             if (point.x >= center->x - halfWidth &&
                 point.x <= center->x + halfWidth &&
-                point.y < center->y)
+                actor->state.world.position.y < center->y)
             {
                 SecondaryCounterView &counter = actor->state.counter;
                 if (counter.flags & 1)

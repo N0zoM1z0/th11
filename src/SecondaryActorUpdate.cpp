@@ -237,7 +237,7 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
             {
                 IncrementSecondaryCollisionCount();
                 g_SecondaryActorFiles->file->CreatePositionedVmId(
-                    &g_SecondaryActorReferences->position, 0x9c, 0x16);
+                    0x9c, &g_SecondaryActorReferences->position, 0x16);
                 AddSecondaryCollisionValue(g_SecondaryActorGrazeValues[g_SecondaryActorDifficulty]);
                 QueueSecondaryActorSound(0x1c, g_SecondaryActorReferences->position.x);
             }

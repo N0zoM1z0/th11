@@ -66,7 +66,7 @@ ordinary_found:
         }
         if (type == 5)
         {
-            g_SecondaryActorFiles->file->CreatePositionedVmId(&entry->position, 0x73, 0x16);
+            g_SecondaryActorFiles->file->CreatePositionedVmId(0x73, &entry->position, 0x16);
             g_SoundManagerQueue.QueueEffect(0x34);
         }
         entry->kind = type;

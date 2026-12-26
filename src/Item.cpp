@@ -138,22 +138,22 @@ int __stdcall ConvertItemsToDrops(ItemInf *self)
         if (item->kind == 1)
         {
             SpawnSecondaryPlayerDrop(drops, 9, &item->position, 0xffffffff, -1.5707964f, 2.2f);
-            g_SecondaryActorFiles->file->CreatePositionedVmId(&item->position, 0x73, 0x16);
+            g_SecondaryActorFiles->file->CreatePositionedVmId(0x73, &item->position, 0x16);
         }
         else if (item->kind == 4)
         {
             SpawnSecondaryPlayerDrop(drops, 9, &item->position, 0xffffffff, -1.5707964f, 2.2f);
-            g_SecondaryActorFiles->file->CreatePositionedVmId(&item->position, 0x73, 0x16);
+            g_SecondaryActorFiles->file->CreatePositionedVmId(0x73, &item->position, 0x16);
         }
         else if (item->kind == 10)
         {
             SpawnSecondaryPlayerDrop(drops, 9, &item->position, 0xffffffff, -1.5707964f, 2.2f);
-            g_SecondaryActorFiles->file->CreatePositionedVmId(&item->position, 0x73, 0x16);
+            g_SecondaryActorFiles->file->CreatePositionedVmId(0x73, &item->position, 0x16);
         }
         else if (item->kind == 11)
         {
             SpawnSecondaryPlayerDrop(drops, 9, &item->position, 0xffffffff, -1.5707964f, 2.2f);
-            g_SecondaryActorFiles->file->CreatePositionedVmId(&item->position, 0x73, 0x16);
+            g_SecondaryActorFiles->file->CreatePositionedVmId(0x73, &item->position, 0x16);
         }
     }
     return 0;

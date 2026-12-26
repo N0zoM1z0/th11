@@ -124,7 +124,7 @@ void __cdecl UpdateMeshEffectSpellState()
     }
 }
 
-AnimationVmId AnimationFileView::CreatePositionedVmId(const CameraVector *position, int script, int layer)
+AnimationVmId AnimationFileView::CreatePositionedVmId(int script, const CameraVector *position, int layer)
 {
     if (g_MainRuntime.flags & 0x8000)
     {
@@ -161,7 +161,7 @@ int __stdcall InitializeColumnMeshEffect(MeshEffectControllerView *self)
     MeshEffectActorView *actor = g_MeshEffectActor;
     self->origin = actor->position;
     self->origin.y = static_cast<float>(self->origin.y - 32.0);
-    self->vmId = actor->file->CreatePositionedVmId(&self->origin, 0x2b, 0x16);
+    self->vmId = actor->file->CreatePositionedVmId(0x2b, &self->origin, 0x16);
     CameraVector origin = self->origin;
     origin.x = static_cast<float>(origin.x - 60.0);
     origin.y = static_cast<float>(origin.y + 64.0);
@@ -221,7 +221,7 @@ int __stdcall InitializeSquareMeshEffect(MeshEffectControllerView *self)
     MeshEffectActorView *actor = g_MeshEffectActor;
     self->origin = actor->position;
     g_SoundManagerQueue.QueueEffect(0x31);
-    self->vmId = actor->file->CreatePositionedVmId(&self->origin, 0x25, 0x16);
+    self->vmId = actor->file->CreatePositionedVmId(0x25, &self->origin, 0x16);
     AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, self->vmId);
     if (!vm)
         self->vmId = 0;

@@ -27,12 +27,14 @@ int __stdcall CullStageAuxiliaryActorsInRadius(
     if ((spell->flags & 1u) && spell->phase >= 0x9e && spell->phase <= 0xa1)
         radius = static_cast<float>(radius / 3.0);
 
-    for (int remaining = 2000; remaining; ++projectile, --remaining)
+    for (int index = 0; index < 2000; ++index, ++projectile)
     {
         if (!projectile->state || projectile->state == 3 || projectile->kind)
             continue;
 
-        SecondaryVector2 delta = {projectile->position.x - center->x, projectile->position.y - center->y};
+        CameraVector delta;
+        delta.x = projectile->position.x - center->x;
+        delta.y = projectile->position.y - center->y;
         const float expandedRadius = static_cast<float>(projectile->width * 0.5 + radius);
         const float distanceSquared = delta.x * delta.x + delta.y * delta.y;
         if (distanceSquared > expandedRadius * expandedRadius)

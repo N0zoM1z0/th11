@@ -5,5 +5,5 @@
 extern "C" __declspec(dllexport) unsigned int __stdcall BulletPositionedVmProbe(
     AnimationFileView *file, const CameraVector *position, int script, int layer)
 {
-    return file->CreatePositionedVmId(position, script, layer).value;
+    return file->CreatePositionedVmId(script, position, layer).value;
 }

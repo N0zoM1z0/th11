@@ -120,7 +120,7 @@ int LaserLineInf::Update()
             if (timer028.current % 3 == 0)
             {
                 g_SecondaryActorFiles->file->CreatePositionedVmId(
-                    &g_SecondaryActorReferences->position, 156, 22);
+                    156, &g_SecondaryActorReferences->position, 22);
                 QueueSecondaryActorSound(28, position.x);
                 AddSecondaryCollisionValue(g_SecondaryActorCollisionValues[g_SecondaryActorDifficulty]);
                 IncrementSecondaryCollisionCount();

@@ -122,7 +122,7 @@ struct AnimationFileView
     int bindingDisabled;
 
     // 0x00455B10; native callers pass this before the hidden result.
-    AnimationVmId CreatePositionedVmId(const CameraVector *position, int script, int layer);
+    AnimationVmId CreatePositionedVmId(int script, const CameraVector *position, int layer);
 };
 
 typedef char AnimationVmSize[(sizeof(AnimationVmView) == 0x434) ? 1 : -1];

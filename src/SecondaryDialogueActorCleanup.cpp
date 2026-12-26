@@ -16,7 +16,7 @@ void __cdecl ClearSecondaryDialogueActors()
             AnimationFileView *file = *reinterpret_cast<AnimationFileView **>(
                 reinterpret_cast<unsigned char *>(g_SecondaryMaster) + 0x40 +
                 static_cast<unsigned int>(settings[2]) * 4);
-            file->CreatePositionedVmId(&actor->state.world.position, settings[1], 3);
+            file->CreatePositionedVmId(settings[1], &actor->state.world.position, 3);
         }
         actor->state.flags |= 0x200000;
     }
@@ -42,7 +42,7 @@ void __stdcall ClearSecondaryHostActorsByGroup(int group)
             AnimationFileView *file = *reinterpret_cast<AnimationFileView **>(
                 reinterpret_cast<unsigned char *>(g_SecondaryMaster) + 0x40 +
                 static_cast<unsigned int>(settings[2]) * 4);
-            file->CreatePositionedVmId(&actor->state.world.position, settings[1], 3);
+            file->CreatePositionedVmId(settings[1], &actor->state.world.position, 3);
         }
         actor->state.flags |= 0x200000;
     }
