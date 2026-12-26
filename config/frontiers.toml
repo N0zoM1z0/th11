@@ -1179,13 +1179,6 @@ candidate_size = 1565
 target_sha256 = "56b190d0d28cfacf6d1b6794010cfe25e02adf6f4145ab065055361bdd8b5784"
 residual = ["0-5", "A-16", "18-1C", "1E-1F", "21-3A", "3F-43", "45-4E", "50-71", "73-75", "77-80", "82-86", "8B-95", "9A-9B", "A1-A3", "A5-AE", "B0-CA", "CC-F4", "F6-109", "10B-122", "126-187", "18C-18E", "192-1A5", "1A7-1A8", "1AD-1D1", "1D6-1E5", "1EA-20A", "20F-217", "21D-232", "237-263", "268-26E", "273-282", "287-28A", "28D-295", "29A-29E", "2A0-2A4", "2A9-2E4", "2E6-2F3", "2F8-306", "30B-311", "313-324", "329-32E", "333-34A", "34C-36A", "36F-370", "375-382", "384-3BD", "3BF-3D3", "3D7-3F8", "3FA-426", "428-446", "44B-456", "458", "45A-45B", "460-46B", "46F", "473-4A3", "4A8-4B4", "4B6-4E0", "4E2-4ED", "4EF-4FA", "4FC-50E", "510-52D", "52F-535", "537-575", "577-5EA", "5EF-600", "605-608", "60D-62A"]
 
-[frontier.load-animation-document-immediate]
-function = "LoadAnimationDocumentImmediate"
-unit = "load-animation-document-immediate"
-candidate_size = 73
-target_sha256 = "330d46a9142b24e1d20b5d08fca9323b01855940135dfe4d21f81dcc64e03d82"
-residual = ["0-9", "E", "13-18", "1D-27", "2A-2E", "30-36", "3B-48"]
-
 [frontier.handle-screenshot-hotkey-backlog]
 function = "HandleScreenshotHotkey"
 unit = "handle-screenshot-hotkey-backlog"
@@ -1199,13 +1192,6 @@ unit = "draw-menu-controller-backlog"
 candidate_size = 140
 target_sha256 = "3af9f66e4fdf1e11ed9dfc9ef91c7e6125067d62c4cf6b0e1697cc4b61c817ce"
 residual = ["7", "9", "B", "14", "1C-1D", "22-23", "26-2C", "31-32", "35-3C", "41-42", "45-4C", "51-52", "55-5C", "61-62", "64-6B"]
-
-[frontier.draw-secondary-effect-backlog]
-function = "DrawSecondaryEffect"
-unit = "draw-secondary-effect-backlog"
-candidate_size = 80
-target_sha256 = "8ad9c1c5e9ef7ef42e869a50689ce1d5ade1813d30d25afefb3fa15ecfbf3911"
-residual = ["15-25", "2A-31", "36-46", "4B-53"]
 
 [frontier.enter-secondary-continue-menu-backlog]
 function = "EnterSecondaryContinueMenu"
