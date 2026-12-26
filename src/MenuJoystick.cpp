@@ -39,7 +39,6 @@ __forceinline void SignalClose(AnimationVmId id, short event)
 
 int __stdcall UpdateMenuPage04(MenuControllerView *self)
 {
-    if (static_cast<unsigned int>(self->page.state) > 4) return 1;
     switch (self->page.state)
     {
     case 0:
@@ -96,7 +95,7 @@ int __stdcall UpdateMenuPage04(MenuControllerView *self)
                 LoadBindings(self);
                 ApplyMenuJoystickBindings(self);
                 g_SoundManagerQueue.QueueEffect(10);
-                return 1;
+                break;
             case 6:
                 g_JoystickBindings.fire = self->joystickBindings[0];
                 g_JoystickBindings.bomb = self->joystickBindings[1];
@@ -110,7 +109,7 @@ int __stdcall UpdateMenuPage04(MenuControllerView *self)
                 g_SoundManagerQueue.QueueEffect(11);
                 SignalClose(self->joystickRootVmId, 6);
                 SetConfigurationMenuState(&self->page, 4);
-                return 1;
+                break;
             }
         }
         break;

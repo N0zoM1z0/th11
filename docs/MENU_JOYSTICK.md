@@ -72,5 +72,5 @@ the canonical audio graph.
 
 ## Open work
 
-- In the wide context the page is 880/908 bytes (98/225 instructions aligned)
-  and the assignment helper 195/200 bytes (30/48).
+- `UpdateMenuPage04` is exact (908 bytes) without its state range guard. The
+  assignment helper is 195/200 bytes (30/48 instructions aligned).

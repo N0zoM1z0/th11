@@ -1,7 +1,7 @@
 #include "MenuDifficultySelection.hpp"
 #include "MenuPrimary.hpp"
 
-void __stdcall ExecuteMenuAnimationEvent3(MenuControllerView *self, int script)
+void MenuAnimationOwner::ExecuteEvent3(int script)
 {
-    SignalAndExecuteConfigurationAnimation(MenuAnimationId(self, script), 3);
+    SignalAndExecuteConfigurationAnimation(MenuAnimationId(this, script), 3);
 }

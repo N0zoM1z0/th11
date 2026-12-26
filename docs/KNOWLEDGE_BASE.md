@@ -6393,3 +6393,38 @@ gives the native `0x54` frame and fewer differing blocks (112 to 100), but not
 the `and esp,-8` alignment. `double` half extents, `double` sine inputs and
 `double` scale temporaries did not produce it. The vector form is not applied:
 the source is a support of about twenty exact units.
+
+## The quad drawer's FRNDINT is original inline assembly (2026-12-25)
+
+`DrawAnimationVm` is exact once the alignment step is written as inline x87,
+as in TH06/TH07. A `_frnd` call cannot produce inline FRNDINT in VC9, and no
+other function in the target contains the opcode outside the CRT. See
+[ANIMATION_VM_DRAW](ANIMATION_VM_DRAW.md). Two general forms came out of it:
+passing both operands of a float addition by reference to an inline helper
+keeps the destination loaded first, which `x += y` and `x = x + y` do not; and
+the direction of each bounds comparison decides the `test ah` mask and branch.
+
+## Header-defined callees hide their register effects (2026-12-26)
+
+VC9 `/GL` propagates a callee's real clobber set only when the callee is an
+ordinary `.cpp` definition. When it is an unexpanded `inline` or in-class
+function, callers assume that EAX, ECX and EDX are lost and that globals may
+have changed. `__declspec(noinline)` on a normal definition does not have this
+effect; `__declspec(noinline) inline` does, and it also stops expansion for
+constant arguments.
+
+`SelectMenuItem` (`0x40DF10`) preserves ECX and EDX, yet none of its native
+callers relies on that. Moving it into `MenuPrimary.hpp` as
+`__declspec(noinline) inline` made `UpdateMenuPage01` keep the difficulty in
+ESI, which about twenty call-site rewrites had failed to do. A small callee
+that preserves a scratch register nobody uses is a candidate for the same
+treatment.
+
+## Menu pages switch without a range guard (2026-12-26)
+
+Pages 04 to 07 are exact as `switch (state) { ... } return 1;`, with no
+`if (state > N) return 1;` in front and with nested early exits written as
+`break`. The compiler creates the range check itself. The explicit guard
+changed the prologue push order, and nested `return 1` changed tail merging.
+In page 05, the event helper at `0x439230` had its EAX and ECX inputs swapped
+until it was written as a member function.

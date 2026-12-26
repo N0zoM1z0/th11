@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+extern unsigned char g_RuntimeStageSelections[];
+
 namespace
 {
 __forceinline int Add(int value, int amount)
@@ -80,7 +82,7 @@ int __stdcall UpdateMenuController(MenuControllerView *self)
             MenuReplayHeaderView *header = replay->header;
             g_MeshEffectSelection0 = header->selection0;
             g_SecondaryGameplaySelectionEC8 = reinterpret_cast<SecondaryGameplaySelectionView *>(
-                g_MenuStageSelections + stage * 0x40);
+                g_RuntimeStageSelections + stage * 0x40);
             g_MeshEffectSelection1 = header->selection1;
             g_MenuPreviousDifficulty = g_SecondaryActorDifficulty;
             g_SecondaryActorDifficulty = header->difficulty;

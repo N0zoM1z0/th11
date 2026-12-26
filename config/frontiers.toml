@@ -770,12 +770,6 @@ unit = "replay-compression-main"
 candidate_size = 795
 target_sha256 = "3370c4936cdb723e70fcc3f3041eb4e4ded2b22da9297d7cee79e1a4e4c336e7"
 residual = ["44", "6A-73", "75", "77", "99", "9B", "9F", "A9", "B3-BB", "BD", "BF", "CE", "E5", "E7", "F1", "115", "136", "138", "156", "15E", "160", "17C-188", "18B-18D", "18F", "193", "1A3", "269", "26E-27D", "27F-289", "28B-28C", "291-2AF", "2B4-2BE", "2C1-2CA", "2CC", "2CE", "2D0"]
-[frontier.draw-animation-vm]
-function = "DrawAnimationVm"
-unit = "draw-animation-vm"
-candidate_size = 1190
-target_sha256 = "3868939c6c5fb3fa521b5b9f9d15cf55ab2ac715c18ffee99a673962715f48fc"
-residual = ["0-7", "C-21", "26-2D", "32-33", "38-39", "3E-45", "4A-51", "56-57", "5C-5D", "62-69", "6E-75", "7A-7B", "80-81", "86-8D", "92-99", "9E-9F", "A4-A8", "AB", "B0-B6", "BB-BC", "C1-C6", "CB-CE", "D3-D4", "D9-DE", "E3-E6", "EB-EC", "F1-F6", "FB-FE", "103-104", "109-10B", "10D", "113", "119", "11F-123", "128-129", "12E-133", "138-139", "13E-143", "148-149", "14E-150", "153", "15B-161", "166-16D", "173-177", "179", "17F-182", "185-188", "18D-197", "19C-1A6", "1AB-1B3", "1B5", "1BA-1BB", "1C0-1C1", "1C6-1E0", "1E5-1F9", "1FE-20E", "213-214", "219-235", "23A-24E", "253", "255-25D", "262-267", "26C-278", "27D-2DC", "2E1-2F7", "2FC-311", "316-33C", "341-356", "358-367", "36C-37A", "37C-381", "383-392", "397-3AB", "3AE-3BF", "3C4-3CC", "3D1-3DA", "3DC-3E9", "3EE-3FB", "3FD-40E", "410-42E", "433-437", "439-441", "446-44A", "44C-454", "458-4A5"]
 
 [frontier.process-sound-queue-frontier]
 function = "ProcessSoundQueue"
@@ -1474,13 +1468,6 @@ candidate_size = 2378
 target_sha256 = "5fc70f824128d20260cae3b05811df20392329981d5e43e799791203839f41a2"
 residual = ["40", "45", "47", "4F", "119", "124", "139", "161-163", "167-16B", "16D", "17A", "189", "18E", "194", "1EF", "1F4-1F6", "1F8-204", "206-208", "20B-20C", "211-218", "21D-23F", "242-251", "256", "25B-25C", "261-262", "267-275", "278-27A", "27F-287", "289-28C", "28E-2A9", "2AE-2B3", "2B8-2BE", "2C3-2C4", "2C9-2CA", "2CF-2D5", "2D7-2E1", "2E6", "2EB-2F0", "2F5-2F9", "2FE", "303-307", "309-32A", "32C-32F", "333-339", "33B-344", "346-347", "34C-34D", "350-35D", "35F-360", "365-366", "36B-370", "375-37A", "37F-383", "388-3B5", "3BA-3BE", "3C0-3C9", "3CC-3CE", "46D", "473-475", "47A-47B", "480-485", "48A-48F", "493-4A5", "713", "731", "747", "7DF", "87F", "885", "887-888"]
 
-[frontier.update-menu-page04-backlog]
-function = "UpdateMenuPage04"
-unit = "update-menu-page04-backlog"
-candidate_size = 908
-target_sha256 = "d8da9bc766a8349e101f4c5df4a1b5ea7de41b2a894a5e497e19743624e14a33"
-residual = ["4-B", "D", "ED-EF", "F2", "2E5-2E7", "2EA", "346-348", "34B", "36D-36F", "372"]
-
 [frontier.begin-secondary-collision-backlog]
 function = "BeginSecondaryCollision"
 unit = "begin-secondary-collision-backlog"
@@ -1515,34 +1502,6 @@ unit = "assign-menu-joystick-button-backlog"
 candidate_size = 210
 target_sha256 = "2e1274f8370cec677964a637fb9ca10e4521c02ec823c21d2eaf2f51c1c73ca0"
 residual = ["0-C", "E-4D", "4F-6C", "6E-8B", "8D-AA", "AC-BC", "C1-C3", "C8-D1"]
-
-[frontier.menu-primary]
-function = "UpdateMenuPage01"
-unit = "menu-primary"
-candidate_size = 1604
-target_sha256 = "66f47b963547b2c220d756b83c7ab47e5e19e2930f77f05c075a586e5f3e1e4a"
-residual = ["F", "196", "1D4", "31B", "36D", "439", "448", "503", "509", "50D", "513", "519", "51F-520", "525-527", "529", "52E-531", "533-53B", "53D-53F", "544-549", "54E-550", "555-55B", "55D-565", "567-569", "56E-573", "578-57A", "57F-585", "587-58F", "591-593", "598-59D", "5A2-5A4", "5A9-5AF", "5B1-5B9", "5BB-5BD", "5C2-5C4", "5C9-5CF", "5D1-5D9", "5DB-5DD", "5E2-5E8", "5EA-5EF", "644-647"]
-
-[frontier.menu-difficulty-selection]
-function = "UpdateMenuPage05"
-unit = "menu-difficulty-selection"
-candidate_size = 1052
-target_sha256 = "d118acf4b9c565d1c5b038d19ddd8b85908e2f7f39f792ede8609921fc23959c"
-residual = ["24", "58", "61", "6C", "72", "FF", "172", "174", "1CD", "337", "371", "377-37C", "37E", "380", "382-387", "389", "38E-390", "392", "397-39A", "39C-3AD", "3AF-3B1", "3B6-3B9", "3BB", "3C0-3C6", "3CB-3D0", "3D5-3D6", "3DB-3E9", "3EE", "3F3-3F6", "3FB-401", "403-407", "41C-41F"]
-
-[frontier.menu-character-selection]
-function = "UpdateMenuPage06"
-unit = "menu-character-selection"
-candidate_size = 1224
-target_sha256 = "bab2659c857fc271d747091a74088cec333fbb9daaea96402c5d195d32a9e3e5"
-residual = ["0-F", "11", "150", "162", "168", "202", "208", "213", "39B", "3A1", "3AE", "3D4-3D5", "3DA-3DB", "3E0", "3E5-3EA", "3EC-400", "405", "409-40C", "40E-418", "41A", "41F-422", "424-42D", "431-432", "437", "43B-43E", "440-445", "44A-44C", "451-455", "45A-461", "463-473", "478-47D", "482-487", "48C-493", "498", "49D", "4A2", "4A7-4B1", "4B3", "4C8-4CB"]
-
-[frontier.menu-partner-selection]
-function = "UpdateMenuPage07"
-unit = "menu-partner-selection"
-candidate_size = 1516
-target_sha256 = "1669c6fa81a0874cafcc89988632c4154dd81c421ee3b16a9fc28aaeef055edd"
-residual = ["D", "2FC", "3CD", "419", "42F", "43A", "4D3", "4F6", "50A", "510-511", "520-521", "526-527", "52C-52F", "538", "53D", "54C", "551", "556-55B", "55E-564", "567-569", "56E-573", "578-57D", "580-588", "58A-591", "596-59C", "59F-5A1", "5A6", "5AB", "5B0-5B2", "5B5", "5BA-5BF", "5C4-5C6", "5CB-5D0", "5D3-5D7"]
 
 [frontier.initialize-secondary-player-controller-backlog]
 function = "InitializeSecondaryPlayerController"

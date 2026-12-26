@@ -134,7 +134,7 @@ retains9 differences. Their canonical acceptance and receipts remain separate.
 
 ## Reproduction
 
-The context is the frontier unit `menu-primary` in `config/match-units.toml`. It includes
+The context is the unit `menu-primary` in `config/match-units.toml`. It includes
 the actual menu controller and normal callback, the shared animation/sound bodies,
 the real stage timer, and arbitrary-input support calls that preserve general
 helper interfaces. Diagnostic unresolved-symbol data anchors are never executed.
@@ -200,9 +200,8 @@ exact as a linked owner, and callers load ECX first as native does. This
 replaces the normal-COFF `__fastcall` hypothesis above and made
 `UpdatePauseMenu` exact.
 
-`UpdateMenuPage01` now measures 1,600/1,608 bytes with 166 differing. The
-argument order is native, but the compiler knows the selector preserves ECX and
-keeps the difficulty there across the call. Native keeps it in ESI and stores it
-after the call, as do the character and difficulty pages. About twenty call-site
-forms and several selector bodies (in place clamping moves the value to EAX) do
-not change this.
+The selector is defined in `MenuPrimary.hpp` as `__declspec(noinline) inline`.
+From a `.cpp` definition the compiler learned that the selector preserves ECX
+and kept the difficulty there across the call. With the header definition it
+uses ESI and stores after the call, as native does, and `UpdateMenuPage01` is
+exact (1,608 bytes).

@@ -550,7 +550,7 @@ EnterSecondaryScriptFrame
 EvaluateStageEasing
 ExecuteAnimationVm
 ExecuteDrawChain
-ExecuteMenuAnimationEvent3
+MenuAnimationOwner::ExecuteEvent3
 ExecuteSecondaryActorInstruction
 ExecuteSecondaryActorInstructionAdapter
 ExecuteStageScript

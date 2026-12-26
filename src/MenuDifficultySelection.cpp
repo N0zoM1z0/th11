@@ -41,15 +41,14 @@ __forceinline AnimationVmId ExtraChild(RenderBatchView *renderer, AnimationVmId 
 int __stdcall UpdateMenuPage05(MenuControllerView *self)
 {
     int script = 0x75 + (g_SecondaryActorDifficulty >= 4);
-    if (static_cast<unsigned int>(self->page.state) > 4) return 1;
     switch (self->page.state)
     {
     case 0:
         if (!FindAnimationVmById(g_RenderBatch, MenuAnimationId(self, 0x5c)))
         {
             StartMenuAnimation(self, 0x5c);
-            MenuDifficultyFooterId(self) = CreateAnimationVmId(
-                reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 0x12, 0x16);
+            AnimationFileView *file = reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation);
+            MenuDifficultyFooterId(self) = CreateAnimationVmId(file, 0x12, 0x16);
         }
         self->page.selection.count = g_MenuPreferredDifficulty < 4 ? 4 : 1;
         g_SecondaryActorDifficulty = g_MenuPreferredDifficulty;
@@ -65,7 +64,6 @@ int __stdcall UpdateMenuPage05(MenuControllerView *self)
         if (self->page.time.current > 6)
         {
             SetConfigurationMenuState(&self->page, 2);
-            return 1;
         }
         break;
     case 2:
@@ -80,7 +78,7 @@ int __stdcall UpdateMenuPage05(MenuControllerView *self)
             if (selection->previous != selection->current)
             {
                 g_SoundManagerQueue.QueueEffect(12);
-                ExecuteMenuAnimationEvent3(self, script);
+                static_cast<MenuAnimationOwner *>(self)->ExecuteEvent3(script);
                 SignalSecondaryAnimationEvent(MenuAnimationId(self, script),
                     static_cast<short>(selection->current + 7));
             }
@@ -90,7 +88,7 @@ int __stdcall UpdateMenuPage05(MenuControllerView *self)
             SetConfigurationMenuState(&self->page, 4);
             g_SoundManagerQueue.QueueEffect(11);
             StopMenuAnimation(self, script);
-            return 1;
+            break;
         }
         if (g_InputState.pressed & 0x80001)
         {
@@ -110,7 +108,6 @@ int __stdcall UpdateMenuPage05(MenuControllerView *self)
             }
             SetConfigurationMenuState(&self->page, 3);
             g_SoundManagerQueue.QueueEffect(10);
-            return 1;
         }
         break;
     case 3:
@@ -128,7 +125,6 @@ int __stdcall UpdateMenuPage05(MenuControllerView *self)
             self->page.selection.count = 2;
             SelectMenuItem(selection, character);
             g_MeshEffectSelection0 = character;
-            return 1;
         }
         break;
     case 4:

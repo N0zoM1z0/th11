@@ -1,6 +1,6 @@
 # TH11 reconstruction handoff
 
-Last rewritten 2026-12-25. Goal: byte-exact reconstruction of the whole game,
+Last updated 2026-12-26. Goal: byte-exact reconstruction of the whole game,
 one function at a time, large and hard functions first.
 
 ## Before you start
@@ -16,7 +16,7 @@ one function at a time, large and hard functions first.
 
 ## Where things stand
 
-[PROGRESS.md](PROGRESS.md) holds the generated counts (1,480 exact functions).
+[PROGRESS.md](PROGRESS.md) holds the generated counts for exact functions.
 `config/functions.csv` says what is exact; `config/frontiers.toml` records the
 remaining byte differences for 234 builds of non-exact functions. Those
 numbers are the last measurement and can lag behind later source or context
@@ -84,12 +84,16 @@ Sizes are candidate/native bytes, measured on `main`.
 | `InitializeSecondarySpellStage` `0x40C650` | 1,808/1,808, 164 differ: first follower publication and position routing. [Notes](SECONDARY_SPELL_STAGE.md). |
 
 Close to exact and smaller: `UpdateBulletRecord` (42, operand order of the y/z
-adds), `BuildBillboardAnimationVmQuad` (78, stack slots). `UpdateMenuPage01`
-(1,600/1,608, 166) keeps the difficulty in ECX across the selector where native
-keeps ESI; about twenty call-site forms did not change it.
+adds), `BuildBillboardAnimationVmQuad` (78, stack slots).
+Menu pages 01, 04, 05, 06 and 07 are exact. Pages 0E and 0F are one and two
+SIB operand bytes away.
 
 ## Ideas worth trying next
 
+- **Header functions.** If native callers never use the ECX or EDX that a small
+  callee preserves, define the callee `inline` in a header. This made page 01
+  exact and moves `UpdateSecondaryActorState` from 4,184 to 4,216 of 4,230
+  bytes in a private trial (`SecondaryActorReferenceStatus`).
 - **Member functions.** A `push` before a register-argument `add`/`lea` in
   native suggests the callee is a member. This made `ExecuteStageScript` exact.
 - **Declared parameter order** of `/GL` callees decides the order of register
@@ -116,5 +120,10 @@ repository contract.
   `block.py`, `chunks.py`, `calls.py`, `callers.py`, `pages.py` (parameter
   passing of menu pages), `ctxtry.py` and `conv.py` (add or drop support TUs
   temporarily), `refrontier.py`, `bullet/ctx3.py` and `bullet/callee.py`.
+
+- Also in `helpers/`: `ipa.py` (which callers use the scratch registers a callee
+  preserves), `vr.py` (variant sweep with an object cache), `mkexact.sh` (cold
+  build, compare and record a finished unit), `replay.sh` (cold build a context
+  and compare the named units).
 
 Earlier experiment folders are archived; see [ARTIFACTS.md](ARTIFACTS.md).

@@ -75,7 +75,7 @@ selection pointer across the call in the compiled candidate.
 
 ## Cold compilation
 
-The context is the frontier unit `menu-character-selection` in `config/match-units.toml`. It keeps
+The context is the unit `menu-character-selection` in `config/match-units.toml`. It keeps
 VC9 RTM21022 /O2 /Ob1 /MT /EHsc /GL, the real controller callback and53 support
 sources, with the same two established normal menu supports. It includes the
 complete partner/practice/player-data/music owners and the existing dialogue
@@ -127,3 +127,9 @@ owner, and42D9D0 has a maintained3192-byte continuation owner (still non-exact).
 The formerly open42E6B0 game-over menu now has maintained source and a reviewed
 3208-byte boundary, but remains non-exact; see [PAUSE_GAME_OVER_MENU](PAUSE_GAME_OVER_MENU.md).
 The counts and experiments above describe this topic's earlier checkpoint.
+
+## 2026-12-26: exact
+
+`UpdateMenuPage06` is exact (1,228 bytes). It has no state range guard, nested
+exits are `break`, and the confirm arm copies the saved character from
+`g_MeshEffectSelection0` after storing the selection there.

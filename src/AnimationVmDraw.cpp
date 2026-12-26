@@ -1,6 +1,7 @@
 #include "AnimationVmDraw.hpp"
-#include "CrtRounding.hpp"
 #include "MainRuntime.hpp"
+
+extern const float g_PixelCenterOffset;
 
 struct AnimationVmDrawRendererView : RenderBatchView
 {
@@ -62,6 +63,12 @@ typedef char DrawVmFlagsOffset[(offsetof(DrawVmView, flags) == 0x404) ? 1 : -1];
 typedef char DrawRendererGeometryOffset[(offsetof(DrawRendererView, geometry) == 0x4355c2) ? 1 : -1];
 typedef char DrawRendererTintOffset[(offsetof(DrawRendererView, tint) == 0x7bd88c) ? 1 : -1];
 
+// Shaking offset of the camera, applied in place to one scratch coordinate.
+__forceinline void AddOffset(float &value, const float &offset)
+{
+    value += offset;
+}
+
 __forceinline CameraVector *Corner(int index)
 {
     return reinterpret_cast<CameraVector *>(&g_AnimationQuad[index].x);
@@ -73,25 +80,42 @@ int AnimationVmDrawRendererView::DrawAnimationVm(AnimationVmView *vm, unsigned c
     RenderBatchView *renderer = this;
     DrawVmView *self = reinterpret_cast<DrawVmView *>(vm);
     DrawRendererView *state = reinterpret_cast<DrawRendererView *>(renderer);
-    g_AnimationQuad[0].x += renderer->cameraOffsetX;
+    AddOffset(g_AnimationQuad[0].x, renderer->cameraOffsetX);
     g_AnimationQuad[0].y = renderer->cameraOffsetY + g_AnimationQuad[0].y;
-    g_AnimationQuad[1].x += renderer->cameraOffsetX;
+    AddOffset(g_AnimationQuad[1].x, renderer->cameraOffsetX);
     g_AnimationQuad[1].y = renderer->cameraOffsetY + g_AnimationQuad[1].y;
-    g_AnimationQuad[2].x += renderer->cameraOffsetX;
+    AddOffset(g_AnimationQuad[2].x, renderer->cameraOffsetX);
     g_AnimationQuad[2].y = renderer->cameraOffsetY + g_AnimationQuad[2].y;
-    g_AnimationQuad[3].x += renderer->cameraOffsetX;
+    AddOffset(g_AnimationQuad[3].x, renderer->cameraOffsetX);
     g_AnimationQuad[3].y = renderer->cameraOffsetY + g_AnimationQuad[3].y;
     if (flags & 1)
     {
-        // _frnd is an attested existing CRT primitive, not a new approximation.
-        float left = static_cast<float>(_frnd(g_AnimationQuad[0].x) - 0.5f);
-        float right = static_cast<float>(_frnd(g_AnimationQuad[1].x) - 0.5f);
-        float top = static_cast<float>(_frnd(g_AnimationQuad[0].y) - 0.5f);
-        float bottom = static_cast<float>(_frnd(g_AnimationQuad[2].y) - 0.5f);
-        g_AnimationQuad[2].y = g_AnimationQuad[3].y = bottom;
-        g_AnimationQuad[0].y = g_AnimationQuad[1].y = top;
-        g_AnimationQuad[1].x = g_AnimationQuad[3].x = right;
-        g_AnimationQuad[0].x = g_AnimationQuad[2].x = left;
+        // Pixel alignment with the current x87 rounding mode. The compiler
+        // cannot emit FRNDINT from C, so this is the original inline block
+        // (the same idiom as the TH06/TH07 AnmManager).
+        __asm
+        {
+            fld g_AnimationQuad[0 * TYPE g_AnimationQuad].x
+            frndint
+            fsub g_PixelCenterOffset
+            fld g_AnimationQuad[1 * TYPE g_AnimationQuad].x
+            frndint
+            fsub g_PixelCenterOffset
+            fld g_AnimationQuad[0 * TYPE g_AnimationQuad].y
+            frndint
+            fsub g_PixelCenterOffset
+            fld g_AnimationQuad[2 * TYPE g_AnimationQuad].y
+            frndint
+            fsub g_PixelCenterOffset
+            fst g_AnimationQuad[2 * TYPE g_AnimationQuad].y
+            fstp g_AnimationQuad[3 * TYPE g_AnimationQuad].y
+            fst g_AnimationQuad[0 * TYPE g_AnimationQuad].y
+            fstp g_AnimationQuad[1 * TYPE g_AnimationQuad].y
+            fst g_AnimationQuad[1 * TYPE g_AnimationQuad].x
+            fstp g_AnimationQuad[3 * TYPE g_AnimationQuad].x
+            fst g_AnimationQuad[0 * TYPE g_AnimationQuad].x
+            fstp g_AnimationQuad[2 * TYPE g_AnimationQuad].x
+        }
     }
     g_AnimationQuad[0].u = self->corners[0].u + self->offsetU;
     g_AnimationQuad[0].v = self->corners[0].v + self->offsetV;
@@ -102,12 +126,12 @@ int AnimationVmDrawRendererView::DrawAnimationVm(AnimationVmView *vm, unsigned c
     g_AnimationQuad[3].u = self->corners[3].u + self->offsetU;
     g_AnimationQuad[3].v = self->corners[3].v + self->offsetV;
 
-    float maxX = g_AnimationQuad[1].x < g_AnimationQuad[0].x ? g_AnimationQuad[0].x : g_AnimationQuad[1].x;
-    if (maxX < g_AnimationQuad[2].x) maxX = g_AnimationQuad[2].x;
-    if (maxX < g_AnimationQuad[3].x) maxX = g_AnimationQuad[3].x;
-    float maxY = g_AnimationQuad[1].y < g_AnimationQuad[0].y ? g_AnimationQuad[0].y : g_AnimationQuad[1].y;
-    if (maxY < g_AnimationQuad[2].y) maxY = g_AnimationQuad[2].y;
-    if (maxY < g_AnimationQuad[3].y) maxY = g_AnimationQuad[3].y;
+    float maxX = g_AnimationQuad[0].x > g_AnimationQuad[1].x ? g_AnimationQuad[0].x : g_AnimationQuad[1].x;
+    if (g_AnimationQuad[2].x > maxX) maxX = g_AnimationQuad[2].x;
+    if (g_AnimationQuad[3].x > maxX) maxX = g_AnimationQuad[3].x;
+    float maxY = g_AnimationQuad[0].y > g_AnimationQuad[1].y ? g_AnimationQuad[0].y : g_AnimationQuad[1].y;
+    if (g_AnimationQuad[2].y > maxY) maxY = g_AnimationQuad[2].y;
+    if (g_AnimationQuad[3].y > maxY) maxY = g_AnimationQuad[3].y;
     float minX = g_AnimationQuad[0].x < g_AnimationQuad[1].x ? g_AnimationQuad[0].x : g_AnimationQuad[1].x;
     if (g_AnimationQuad[2].x < minX) minX = g_AnimationQuad[2].x;
     if (g_AnimationQuad[3].x < minX) minX = g_AnimationQuad[3].x;
@@ -116,9 +140,9 @@ int AnimationVmDrawRendererView::DrawAnimationVm(AnimationVmView *vm, unsigned c
     if (g_AnimationQuad[3].y < minY) minY = g_AnimationQuad[3].y;
     const D3DVIEWPORT9 &viewport =
         reinterpret_cast<DrawCameraRuntimeView *>(&g_MainRuntime)->camera->viewport;
-    if (static_cast<float>(viewport.X) > maxX || static_cast<float>(viewport.Y) > maxY ||
-        static_cast<float>(viewport.X + viewport.Width) < minX ||
-        static_cast<float>(viewport.Y + viewport.Height) < minY)
+    if (maxX < static_cast<float>(viewport.X) || maxY < static_cast<float>(viewport.Y) ||
+        minX > static_cast<float>(viewport.X + viewport.Width) ||
+        minY > static_cast<float>(viewport.Y + viewport.Height))
         return 0;
 
     if (state->texture != self->sprite->texture)

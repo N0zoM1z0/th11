@@ -556,7 +556,7 @@ EnterSecondaryScriptFrame,0x0045B610,function
 EvaluateStageEasing,0x00459730,function
 ExecuteAnimationVm,0x0044B4B0,function
 ExecuteDrawChain,0x00456E10,function
-ExecuteMenuAnimationEvent3,0x00439230,function
+MenuAnimationOwner::ExecuteEvent3,0x00439230,function
 ExecuteSecondaryActorInstruction,0x00412E30,function
 ExecuteSecondaryActorInstructionAdapter,0x00412E20,function
 ExecuteStageScript,0x00404470,function

@@ -8,4 +8,8 @@ static __forceinline AnimationVmId &MenuDifficultyFooterId(MenuControllerView *s
         reinterpret_cast<unsigned char *>(self) + 0x5c8);
 }
 
-void __stdcall ExecuteMenuAnimationEvent3(MenuControllerView *self, int script);
+// 0x439230 is a member: as a free function VC9 swaps its two registers.
+struct MenuAnimationOwner : MenuControllerView
+{
+    void ExecuteEvent3(int script);
+};

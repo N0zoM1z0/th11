@@ -71,7 +71,7 @@ harness is introduced for this exact-codegen work.
 
 ## Compiler context and gaps
 
-frontier unit `menu-difficulty-selection` retains VC9 RTM21022,
+The unit `menu-difficulty-selection` retains VC9 RTM21022,
 /O2 /Ob1 /MT /EHsc /GL, the real controller callback and55 supports with the same
 two normal menu supports. Missing callee/data anchors keep it diagnostic. Full
 public PDB contributions and all fields are replayed without cropping, normalized
@@ -109,3 +109,9 @@ owner, and42D9D0 has a maintained3192-byte continuation owner (still non-exact).
 The formerly open42E6B0 game-over menu now has maintained source and a reviewed
 3208-byte boundary, but remains non-exact; see [PAUSE_GAME_OVER_MENU](PAUSE_GAME_OVER_MENU.md).
 The counts and experiments above describe this topic's earlier checkpoint.
+
+## 2026-12-26: exact
+
+`UpdateMenuPage05` is exact (1,056 bytes). It has no state range guard, nested
+exits are `break`, the footer file pointer is a local, and the event helper at
+`0x439230` is a member function, which gives it native EAX/ECX inputs.

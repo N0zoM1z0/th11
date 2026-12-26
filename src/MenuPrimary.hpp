@@ -15,5 +15,16 @@ void __stdcall StartMenuAnimation(MenuControllerView *self, int script);
 void __stdcall StopMenuAnimation(MenuControllerView *self, int script);
 void __stdcall SignalLockedMenuEntry(MenuControllerView *self, int script);
 int __cdecl IsMenuExtraUnlocked();
-// LTCG passes the value in ECX and the selection in EDX.
-int __stdcall SelectMenuItem(SecondaryDebugSelectionView *selection, int value);
+// 0x40DF10, a header function that the original never expands, not even for
+// constant arguments. VC9 /GL keeps no register or memory summary for such a
+// call, and callers rely on that. The private convention passes the value in
+// ECX and the selection in EDX.
+__declspec(noinline) inline int __stdcall SelectMenuItem(
+    SecondaryDebugSelectionView *selection, int value)
+{
+    if (selection->count)
+        selection->current = value >= selection->count ? selection->count - 1 :
+            value < 0 ? 0 : value;
+    else selection->current = value;
+    return selection->current;
+}

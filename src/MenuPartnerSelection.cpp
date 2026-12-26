@@ -9,6 +9,8 @@
 #include "SecondaryHud.hpp"
 #include "VmBindings.hpp"
 
+extern unsigned char g_RuntimeStageSelections[];
+
 namespace
 {
 __forceinline void Select(SecondaryDebugSelectionView *selection, int value)
@@ -53,7 +55,6 @@ __forceinline void SavePartner(SecondaryDebugSelectionView *selection)
 
 int __stdcall UpdateMenuPage07(MenuControllerView *self)
 {
-    if (static_cast<unsigned int>(self->page.state) > 4) return 1;
     switch (self->page.state)
     {
     case 0:
@@ -110,7 +111,6 @@ int __stdcall UpdateMenuPage07(MenuControllerView *self)
         if (self->page.time.current > 6)
         {
             SetConfigurationMenuState(&self->page, 2);
-            return 1;
         }
         break;
     case 2:
@@ -133,7 +133,7 @@ int __stdcall UpdateMenuPage07(MenuControllerView *self)
         {
             SetConfigurationMenuState(&self->page, 4);
             g_SoundManagerQueue.QueueEffect(11);
-            return 1;
+            break;
         }
         if (g_InputState.pressed & 0x80001)
         {
@@ -178,24 +178,23 @@ int __stdcall UpdateMenuPage07(MenuControllerView *self)
                 if (g_SecondaryActorDifficulty < 4)
                 {
                     g_SecondaryGameplaySelectionEC8 = reinterpret_cast<SecondaryGameplaySelectionView *>(
-                        g_MenuStageSelections + 0x40);
+                        g_RuntimeStageSelections + 0x40);
                     g_StageVariant = 1;
                     g_MenuPreviousVariant = 1;
                 }
                 else
                 {
                     g_SecondaryGameplaySelectionEC8 = reinterpret_cast<SecondaryGameplaySelectionView *>(
-                        g_MenuStageSelections + 0x1c0);
+                        g_RuntimeStageSelections + 0x1c0);
                     g_StageVariant = 7;
                     g_MenuPreviousVariant = 7;
                 }
                 *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x558) = 7;
                 EnqueueMenuMusicFade(6.0f);
-                return 1;
+                break;
             }
             StopMenuAnimation(self, 0x62);
             SetConfigurationMenuPage(&self->page, 8);
-            return 1;
         }
         break;
     case 4:

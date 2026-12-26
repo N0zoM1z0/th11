@@ -2401,12 +2401,13 @@ linkages = [
 
 [units.floor-animation-coordinate]
 artifact_kind = "linked-pe"
-source = "src/AnimationQuad.cpp"
-inputs = ["src/AnimationQuad.hpp"]
-support_sources = ["probes/animation-vm-draw-context.cpp", "src/AnimationVmDraw.cpp", "src/RenderBatch.cpp"]
-output_dir = "build/match-linked/AnimationQuad"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AnimationVmDrawProbe@36"
+source = "src/AnimationVmRendererOwner.cpp"
+inputs = ["src/AnimationImmediateDrawViews.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationVm.hpp", "src/AnimationExecution.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp", "src/StageDrawing.hpp", "src/FrameLoop.hpp", "src/StageLayerDrawing.hpp", "src/SecondarySpellStage.hpp", "src/SecondaryActorRuntime.hpp", "src/AsciiLifecycle.hpp", "src/AsciiFormatting.hpp", "src/SecondaryHud.hpp", "src/SecondaryActorState.hpp", "src/SecondaryHudDraw.hpp", "src/SecondaryPattern.hpp", "src/ResourceFile.hpp", "src/InputBackend.hpp", "src/AnimationRendererDispatch.hpp", "src/AnimationVmDraw.hpp", "src/AnimationQuad.hpp", "src/AnimationProjectedQuad.hpp", "src/CrtRounding.hpp"]
+support_sources = ["probes/animation-world-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/AnimationExtentMagnitude.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp"]
+normal_support_sources = ["src/AnimationExtentMagnitude.cpp"]
+output_dir = "build/match-linked/AnimationWorldDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
+entry = "AnimationWorldDrawProbe@8"
 functions = ["FloorAnimationCoordinate"]
 symbol = "?FloorAnimationCoordinate@@YGMM@Z"
 target_address = 0x4520c0
@@ -2432,28 +2433,100 @@ linkages = [
 ]
 
 [units.draw-animation-vm]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmDraw.cpp"
 inputs = ["src/AnimationVmDraw.hpp", "src/AnimationVm.hpp", "src/AnimationQuad.hpp", "src/RenderBatch.hpp", "src/MainRuntime.hpp", "src/CrtRounding.hpp"]
-support_sources = ["probes/animation-vm-draw-context.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/AnimationVmDraw/DrawAnimationVm"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AnimationVmDrawProbe@36"
+entry = "SecondaryHudOwnersProbe@12"
 functions = ["DrawAnimationVm"]
 symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z"
 target_address = 0x0044F880
 size = 1112
-linkages = []
+support_sources = ["src/StageTween.cpp", "src/ScreenEffectInitialization.cpp", "src/SecondaryGameplay.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryActorManagerAdapter.cpp", "src/SecondaryEclDebug.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryGameplaySupport.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp", "src/SecondaryActor.cpp", "src/SecondaryActorEffectFinish.cpp", "src/SecondaryActorEffectReset.cpp", "src/SecondaryActorEffects.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryActorThreads.cpp", "src/SecondaryActorTransition.cpp", "src/SecondaryAnimationScriptSwitch.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/SecondaryClearing.cpp", "src/SecondaryCollision.cpp", "src/SecondaryCounter.cpp", "src/SecondaryDamage.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryDeathEffect.cpp", "src/SecondaryDebugOverlay.cpp", "src/SecondaryDebugScriptEntry.cpp", "src/SecondaryDebugScriptLoad.cpp", "src/SecondaryDebugThread.cpp", "src/SecondaryDialogueStateQuery.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryDrawPositioned.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDropPolar.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterPositioned.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryGameplayStatisticsWriter.cpp", "src/SecondaryHostLookup.cpp", "src/SecondaryHostMiscLeaves.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryHudDrawSupport.cpp", "src/SecondaryIntegerPair.cpp", "src/SecondaryIntegerPlayerPosition.cpp", "src/SecondaryMasterAccessors.cpp", "src/SecondaryMasterCallbacks.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterInitialization.cpp", "src/SecondaryMasterLifecycle.cpp", "src/SecondaryMasterPauseChains.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryMasterSlot040.cpp", "src/SecondaryMasterUpdate.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryPairAccess.cpp", "src/SecondaryPairTween.cpp", "src/SecondaryPattern.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPauseEntry.cpp", "src/SecondaryPlayerAnimationReset.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerDeath.cpp", "src/SecondaryPlayerDrop.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerInitialization.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryPlayerSpecialActivation.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/SecondaryPlayerWrapItems.cpp", "src/SecondaryProgram.cpp", "src/SecondaryProgramBrowser.cpp", "src/SecondaryProgramBrowserCallbacks.cpp", "src/SecondaryProgramBrowserDestruction.cpp", "src/SecondaryProgramBrowserDraw.cpp", "src/SecondaryProgramBrowserRegistration.cpp", "src/SecondaryProgramBrowserStorage.cpp", "src/SecondaryProgramBrowserThread.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryProgramManagerFactory.cpp", "src/SecondaryProgramSelection.cpp", "src/SecondaryProjectile.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryReplayInitialization.cpp", "src/SecondaryReplayLoad.cpp", "src/SecondaryReplayStageLifecycle.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "src/SecondarySpecialEffectSupport.cpp", "src/SecondaryStateAccessors.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
+linkages = [
+  { offset = 2, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 29, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 41, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 4 },
+  { offset = 47, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 4 },
+  { offset = 53, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 65, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 77, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 32 },
+  { offset = 83, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 32 },
+  { offset = 89, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 56 },
+  { offset = 101, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 56 },
+  { offset = 113, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 60 },
+  { offset = 119, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 60 },
+  { offset = 125, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 84 },
+  { offset = 137, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 84 },
+  { offset = 149, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 88 },
+  { offset = 155, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 88 },
+  { offset = 166, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 174, type = "DIR32", symbol = "?g_PixelCenterOffset@@3MB", target = 0x004973F8 },
+  { offset = 180, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 188, type = "DIR32", symbol = "?g_PixelCenterOffset@@3MB", target = 0x004973F8 },
+  { offset = 194, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 4 },
+  { offset = 202, type = "DIR32", symbol = "?g_PixelCenterOffset@@3MB", target = 0x004973F8 },
+  { offset = 208, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 60 },
+  { offset = 216, type = "DIR32", symbol = "?g_PixelCenterOffset@@3MB", target = 0x004973F8 },
+  { offset = 222, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 60 },
+  { offset = 228, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 88 },
+  { offset = 234, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 4 },
+  { offset = 240, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 32 },
+  { offset = 246, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 252, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 84 },
+  { offset = 258, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 264, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 56 },
+  { offset = 276, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 20 },
+  { offset = 288, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 24 },
+  { offset = 300, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 48 },
+  { offset = 312, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 52 },
+  { offset = 327, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 76 },
+  { offset = 342, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 80 },
+  { offset = 357, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 104 },
+  { offset = 372, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 108 },
+  { offset = 378, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 384, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 409, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 56 },
+  { offset = 432, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 84 },
+  { offset = 455, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 4 },
+  { offset = 461, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 32 },
+  { offset = 490, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 60 },
+  { offset = 513, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 88 },
+  { offset = 536, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 542, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 557, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 565, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 682, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 712, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 755, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 798, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 841, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 882, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 895, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 923, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 992, type = "REL32", symbol = "?ScaleAnimationColorChannel@@YGIEE@Z", target = 0x0044F490 },
+  { offset = 1011, type = "REL32", symbol = "?ScaleAnimationColorChannel@@YGIEE@Z", target = 0x0044F490 },
+  { offset = 1030, type = "REL32", symbol = "?ScaleAnimationColorChannel@@YGIEE@Z", target = 0x0044F490 },
+  { offset = 1049, type = "REL32", symbol = "?ScaleAnimationColorChannel@@YGIEE@Z", target = 0x0044F490 },
+  { offset = 1062, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 16 },
+  { offset = 1067, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 44 },
+  { offset = 1072, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 72 },
+  { offset = 1077, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 100 },
+  { offset = 1084, type = "REL32", symbol = "?ApplyAnimationVmDrawState@@YGXPAURenderBatchView@@PAUAnimationVmView@@@Z", target = 0x0044F710 },
+  { offset = 1089, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 1096, type = "REL32", symbol = "?AppendRenderQuad@@YGHPAURenderBatchView@@PBURenderVertex@@@Z", target = 0x0044FDA0 },
+]
 
 [units.draw-unrounded-animation-vm]
 artifact_kind = "linked-pe"
-source = "src/AnimationVmDraw.cpp"
-inputs = ["src/AnimationVmDraw.hpp", "src/CrtRounding.hpp"]
-support_sources = ["probes/animation-vm-draw-context.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp"]
-output_dir = "build/match-linked/AnimationVmDraw"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "AnimationVmDrawProbe@36"
+source = "src/AnimationVmRendererOwner.cpp"
+inputs = ["src/AnimationImmediateDrawViews.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationVm.hpp", "src/AnimationExecution.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp", "src/StageDrawing.hpp", "src/FrameLoop.hpp", "src/StageLayerDrawing.hpp", "src/SecondarySpellStage.hpp", "src/SecondaryActorRuntime.hpp", "src/AsciiLifecycle.hpp", "src/AsciiFormatting.hpp", "src/SecondaryHud.hpp", "src/SecondaryActorState.hpp", "src/SecondaryHudDraw.hpp", "src/SecondaryPattern.hpp", "src/ResourceFile.hpp", "src/InputBackend.hpp", "src/AnimationRendererDispatch.hpp", "src/AnimationVmDraw.hpp", "src/AnimationQuad.hpp", "src/AnimationProjectedQuad.hpp", "src/CrtRounding.hpp"]
+support_sources = ["probes/animation-world-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/AnimationExtentMagnitude.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp"]
+normal_support_sources = ["src/AnimationExtentMagnitude.cpp"]
+output_dir = "build/match-linked/AnimationWorldDraw"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
+entry = "AnimationWorldDrawProbe@8"
 functions = ["DrawUnroundedAnimationVm"]
 symbol = "?DrawUnroundedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
 target_address = 0x450310
@@ -8925,12 +8998,13 @@ linkages = [
 
 [units.select-menu-item]
 artifact_kind = "linked-pe"
-source = "src/MenuPrimarySelection.cpp"
+source = "src/MenuPrimary.cpp"
 inputs = ["src/MenuPrimary.hpp"]
-support_sources = ["probes/menu-selection-context.cpp"]
-output_dir = "build/match-linked/MenuSelection"
+support_sources = ["src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "probes/secondary-game-state-context.cpp", "probes/menu-selector-caller-context.cpp"]
+normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
+output_dir = "build/probe-ltcg/MenuPrimaryOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SelectMenuItemProbe@16"
+entry = "MenuControllerProbe@4"
 functions = ["SelectMenuItem"]
 symbol = "?SelectMenuItem@@YGHPAUSecondaryDebugSelectionView@@H@Z"
 target_address = 0x0040DF10
@@ -9536,7 +9610,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/PauseMenuSupport.cpp"
 inputs = []
-support_sources = ["src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/MenuReplaySave.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
+support_sources = ["src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/MenuReplaySave.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
 output_dir = "build/match-linked/PauseReplayDeletion"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuControllerProbe@4"
@@ -10380,7 +10454,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/ReplayRecordFactories.cpp"
 inputs = []
-support_sources = ["src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/MenuReplaySave.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
+support_sources = ["src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/MenuReplaySave.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
 output_dir = "build/match-linked/TitleReplayPlaybackFactory"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuControllerProbe@4"
@@ -10875,7 +10949,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/MenuPlayerDataSupport.cpp"
 inputs = ["src/MenuController.hpp"]
-support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/AnimationVmFactory.cpp", "src/RenderBatch.cpp", "src/StageMesh.cpp", "probes/menu-all-context.cpp"]
+support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/AnimationVmFactory.cpp", "src/RenderBatch.cpp", "src/StageMesh.cpp", "probes/menu-all-context.cpp"]
 output_dir = "build/match-linked/MenuAllMenuPlayerDataSupport"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuAllProbe@4"
@@ -10896,7 +10970,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/MenuPartnerSelectionSupport.cpp"
 inputs = ["src/MenuController.hpp"]
-support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/AnimationVmFactory.cpp", "src/RenderBatch.cpp", "src/StageMesh.cpp", "probes/menu-all-context.cpp"]
+support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/AnimationVmFactory.cpp", "src/RenderBatch.cpp", "src/StageMesh.cpp", "probes/menu-all-context.cpp"]
 output_dir = "build/match-linked/MenuAllMenuPartnerSelectionSupport"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuAllProbe@4"
@@ -10913,7 +10987,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/MenuPlayerDataSupport.cpp"
 inputs = ["src/MenuController.hpp"]
-support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/AnimationVmFactory.cpp", "src/RenderBatch.cpp", "src/StageMesh.cpp", "probes/menu-all-context.cpp"]
+support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/AnimationVmFactory.cpp", "src/RenderBatch.cpp", "src/StageMesh.cpp", "probes/menu-all-context.cpp"]
 output_dir = "build/match-linked/MenuAllMenuPlayerDataSupport"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuAllProbe@4"
@@ -10933,7 +11007,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/MenuPlayerDataSupport.cpp"
 inputs = ["src/MenuController.hpp"]
-support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/AnimationVmFactory.cpp", "src/RenderBatch.cpp", "src/StageMesh.cpp", "probes/menu-all-context.cpp"]
+support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/AnimationVmFactory.cpp", "src/RenderBatch.cpp", "src/StageMesh.cpp", "probes/menu-all-context.cpp"]
 output_dir = "build/match-linked/MenuAllMenuPlayerDataSupport"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuAllProbe@4"
@@ -11054,7 +11128,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/MenuJoystickDisplay.cpp"
 inputs = ["src/SecondaryHud.hpp", "src/MenuController.hpp", "src/SecondaryScriptPolar.hpp"]
-support_sources = ["src/ScreenEffectInitialization.cpp", "src/SecondaryGameplay.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryActorManagerAdapter.cpp", "src/SecondaryEclDebug.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/StageTween.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryGameplaySupport.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp", "src/SecondaryActor.cpp", "src/SecondaryActorEffectFinish.cpp", "src/SecondaryActorEffectReset.cpp", "src/SecondaryActorEffects.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryActorThreads.cpp", "src/SecondaryActorTransition.cpp", "src/SecondaryAnimationScriptSwitch.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/SecondaryClearing.cpp", "src/SecondaryCollision.cpp", "src/SecondaryCounter.cpp", "src/SecondaryDamage.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryDeathEffect.cpp", "src/SecondaryDebugOverlay.cpp", "src/SecondaryDebugScriptEntry.cpp", "src/SecondaryDebugScriptLoad.cpp", "src/SecondaryDebugThread.cpp", "src/SecondaryDialogueStateQuery.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryDrawPositioned.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDropPolar.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterPositioned.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryGameplayStatisticsWriter.cpp", "src/SecondaryHostLookup.cpp", "src/SecondaryHostMiscLeaves.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryHudDrawSupport.cpp", "src/SecondaryIntegerPair.cpp", "src/SecondaryIntegerPlayerPosition.cpp", "src/SecondaryMasterAccessors.cpp", "src/SecondaryMasterCallbacks.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterInitialization.cpp", "src/SecondaryMasterLifecycle.cpp", "src/SecondaryMasterPauseChains.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryMasterSlot040.cpp", "src/SecondaryMasterUpdate.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryPairAccess.cpp", "src/SecondaryPairTween.cpp", "src/SecondaryPattern.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPauseEntry.cpp", "src/SecondaryPlayerAnimationReset.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerDeath.cpp", "src/SecondaryPlayerDrop.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerInitialization.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryPlayerSpecialActivation.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/SecondaryPlayerWrapItems.cpp", "src/SecondaryProgram.cpp", "src/SecondaryProgramBrowser.cpp", "src/SecondaryProgramBrowserCallbacks.cpp", "src/SecondaryProgramBrowserDestruction.cpp", "src/SecondaryProgramBrowserDraw.cpp", "src/SecondaryProgramBrowserRegistration.cpp", "src/SecondaryProgramBrowserStorage.cpp", "src/SecondaryProgramBrowserThread.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryProgramManagerFactory.cpp", "src/SecondaryProgramSelection.cpp", "src/SecondaryProjectile.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryReplayInitialization.cpp", "src/SecondaryReplayLoad.cpp", "src/SecondaryReplayStageLifecycle.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "src/SecondarySpecialEffectSupport.cpp", "src/SecondaryStateAccessors.cpp", "src/AnimationBillboardQuad.cpp", "src/AnimationChunk.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationPixelHelpers.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationRendererLifecycle.cpp", "src/AnimationRendererPriority.cpp", "src/AnimationRendererStatePriority.cpp", "src/AnimationRendererUpdatePriority.cpp", "src/AnimationSprite.cpp", "src/AnimationSurfaceCopy.cpp", "src/AnimationSurfaceDispatch.cpp", "src/AnimationTexture.cpp", "src/AnimationTrace.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationVm.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmRotation.cpp", "src/StageCallbacks.cpp", "src/StageDrawing.cpp", "src/StageEasing.cpp", "src/StageResource.cpp", "src/StageScript.cpp", "src/StageUpdate.cpp", "src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/PauseContinueMenu.cpp", "src/PauseContinueMenuSupport.cpp", "src/PauseContinueRecords.cpp", "src/PauseGameOverMenu.cpp", "src/PauseMenu.cpp", "src/PauseMenuSupport.cpp", "src/PauseOverlayRectangle.cpp", "src/PauseRecordInsertion.cpp", "src/PauseSelectionComparisons.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTree.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/ReplayFileBrowserSetup.cpp", "src/SmollScoreStorage.cpp", "src/ReplayFrameRecording.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayLeaderboardInitialization.cpp", "src/ReplayLeaderboardRuntime.cpp", "src/ReplayPayloadChecksum.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/TextResources.cpp", "src/TextSurface.cpp", "probes/menu-all-context.cpp", "probes/wide-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
+support_sources = ["src/ScreenEffectInitialization.cpp", "src/SecondaryGameplay.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryActorManagerAdapter.cpp", "src/SecondaryEclDebug.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/StageTween.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryGameplaySupport.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp", "src/SecondaryActor.cpp", "src/SecondaryActorEffectFinish.cpp", "src/SecondaryActorEffectReset.cpp", "src/SecondaryActorEffects.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryActorThreads.cpp", "src/SecondaryActorTransition.cpp", "src/SecondaryAnimationScriptSwitch.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/SecondaryClearing.cpp", "src/SecondaryCollision.cpp", "src/SecondaryCounter.cpp", "src/SecondaryDamage.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryDeathEffect.cpp", "src/SecondaryDebugOverlay.cpp", "src/SecondaryDebugScriptEntry.cpp", "src/SecondaryDebugScriptLoad.cpp", "src/SecondaryDebugThread.cpp", "src/SecondaryDialogueStateQuery.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryDrawPositioned.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDropPolar.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterPositioned.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryGameplayStatisticsWriter.cpp", "src/SecondaryHostLookup.cpp", "src/SecondaryHostMiscLeaves.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryHudDrawSupport.cpp", "src/SecondaryIntegerPair.cpp", "src/SecondaryIntegerPlayerPosition.cpp", "src/SecondaryMasterAccessors.cpp", "src/SecondaryMasterCallbacks.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterInitialization.cpp", "src/SecondaryMasterLifecycle.cpp", "src/SecondaryMasterPauseChains.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryMasterSlot040.cpp", "src/SecondaryMasterUpdate.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryPairAccess.cpp", "src/SecondaryPairTween.cpp", "src/SecondaryPattern.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPauseEntry.cpp", "src/SecondaryPlayerAnimationReset.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerDeath.cpp", "src/SecondaryPlayerDrop.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerInitialization.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryPlayerSpecialActivation.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/SecondaryPlayerWrapItems.cpp", "src/SecondaryProgram.cpp", "src/SecondaryProgramBrowser.cpp", "src/SecondaryProgramBrowserCallbacks.cpp", "src/SecondaryProgramBrowserDestruction.cpp", "src/SecondaryProgramBrowserDraw.cpp", "src/SecondaryProgramBrowserRegistration.cpp", "src/SecondaryProgramBrowserStorage.cpp", "src/SecondaryProgramBrowserThread.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryProgramManagerFactory.cpp", "src/SecondaryProgramSelection.cpp", "src/SecondaryProjectile.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryReplayInitialization.cpp", "src/SecondaryReplayLoad.cpp", "src/SecondaryReplayStageLifecycle.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "src/SecondarySpecialEffectSupport.cpp", "src/SecondaryStateAccessors.cpp", "src/AnimationBillboardQuad.cpp", "src/AnimationChunk.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationPixelHelpers.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationRendererLifecycle.cpp", "src/AnimationRendererPriority.cpp", "src/AnimationRendererStatePriority.cpp", "src/AnimationRendererUpdatePriority.cpp", "src/AnimationSprite.cpp", "src/AnimationSurfaceCopy.cpp", "src/AnimationSurfaceDispatch.cpp", "src/AnimationTexture.cpp", "src/AnimationTrace.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationVm.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmRotation.cpp", "src/StageCallbacks.cpp", "src/StageDrawing.cpp", "src/StageEasing.cpp", "src/StageResource.cpp", "src/StageScript.cpp", "src/StageUpdate.cpp", "src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/PauseContinueMenu.cpp", "src/PauseContinueMenuSupport.cpp", "src/PauseContinueRecords.cpp", "src/PauseGameOverMenu.cpp", "src/PauseMenu.cpp", "src/PauseMenuSupport.cpp", "src/PauseOverlayRectangle.cpp", "src/PauseRecordInsertion.cpp", "src/PauseSelectionComparisons.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTree.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/ReplayFileBrowserSetup.cpp", "src/SmollScoreStorage.cpp", "src/ReplayFrameRecording.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayLeaderboardInitialization.cpp", "src/ReplayLeaderboardRuntime.cpp", "src/ReplayPayloadChecksum.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/TextResources.cpp", "src/TextSurface.cpp", "probes/menu-all-context.cpp", "probes/wide-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
 normal_support_sources = ["src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
 support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 output_dir = "build/match-linked/WideMenuJoystickDisplay"
@@ -11132,7 +11206,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SecondaryClearing.cpp"
 inputs = ["src/SecondaryHud.hpp", "src/MenuController.hpp", "src/SecondaryScriptPolar.hpp"]
-support_sources = ["src/ScreenEffectInitialization.cpp", "src/SecondaryGameplay.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryActorManagerAdapter.cpp", "src/SecondaryEclDebug.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/StageTween.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryGameplaySupport.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp", "src/SecondaryActor.cpp", "src/SecondaryActorEffectFinish.cpp", "src/SecondaryActorEffectReset.cpp", "src/SecondaryActorEffects.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryActorThreads.cpp", "src/SecondaryActorTransition.cpp", "src/SecondaryAnimationScriptSwitch.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/SecondaryCollision.cpp", "src/SecondaryCounter.cpp", "src/SecondaryDamage.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryDeathEffect.cpp", "src/SecondaryDebugOverlay.cpp", "src/SecondaryDebugScriptEntry.cpp", "src/SecondaryDebugScriptLoad.cpp", "src/SecondaryDebugThread.cpp", "src/SecondaryDialogueStateQuery.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryDrawPositioned.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDropPolar.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterPositioned.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryGameplayStatisticsWriter.cpp", "src/SecondaryHostLookup.cpp", "src/SecondaryHostMiscLeaves.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryHudDrawSupport.cpp", "src/SecondaryIntegerPair.cpp", "src/SecondaryIntegerPlayerPosition.cpp", "src/SecondaryMasterAccessors.cpp", "src/SecondaryMasterCallbacks.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterInitialization.cpp", "src/SecondaryMasterLifecycle.cpp", "src/SecondaryMasterPauseChains.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryMasterSlot040.cpp", "src/SecondaryMasterUpdate.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryPairAccess.cpp", "src/SecondaryPairTween.cpp", "src/SecondaryPattern.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPauseEntry.cpp", "src/SecondaryPlayerAnimationReset.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerDeath.cpp", "src/SecondaryPlayerDrop.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerInitialization.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryPlayerSpecialActivation.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/SecondaryPlayerWrapItems.cpp", "src/SecondaryProgram.cpp", "src/SecondaryProgramBrowser.cpp", "src/SecondaryProgramBrowserCallbacks.cpp", "src/SecondaryProgramBrowserDestruction.cpp", "src/SecondaryProgramBrowserDraw.cpp", "src/SecondaryProgramBrowserRegistration.cpp", "src/SecondaryProgramBrowserStorage.cpp", "src/SecondaryProgramBrowserThread.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryProgramManagerFactory.cpp", "src/SecondaryProgramSelection.cpp", "src/SecondaryProjectile.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryReplayInitialization.cpp", "src/SecondaryReplayLoad.cpp", "src/SecondaryReplayStageLifecycle.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "src/SecondarySpecialEffectSupport.cpp", "src/SecondaryStateAccessors.cpp", "src/AnimationBillboardQuad.cpp", "src/AnimationChunk.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationPixelHelpers.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationRendererLifecycle.cpp", "src/AnimationRendererPriority.cpp", "src/AnimationRendererStatePriority.cpp", "src/AnimationRendererUpdatePriority.cpp", "src/AnimationSprite.cpp", "src/AnimationSurfaceCopy.cpp", "src/AnimationSurfaceDispatch.cpp", "src/AnimationTexture.cpp", "src/AnimationTrace.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationVm.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmRotation.cpp", "src/StageCallbacks.cpp", "src/StageDrawing.cpp", "src/StageEasing.cpp", "src/StageResource.cpp", "src/StageScript.cpp", "src/StageUpdate.cpp", "src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/PauseContinueMenu.cpp", "src/PauseContinueMenuSupport.cpp", "src/PauseContinueRecords.cpp", "src/PauseGameOverMenu.cpp", "src/PauseMenu.cpp", "src/PauseMenuSupport.cpp", "src/PauseOverlayRectangle.cpp", "src/PauseRecordInsertion.cpp", "src/PauseSelectionComparisons.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTree.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/ReplayFileBrowserSetup.cpp", "src/SmollScoreStorage.cpp", "src/ReplayFrameRecording.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayLeaderboardInitialization.cpp", "src/ReplayLeaderboardRuntime.cpp", "src/ReplayPayloadChecksum.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/TextResources.cpp", "src/TextSurface.cpp", "probes/menu-all-context.cpp", "probes/wide-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
+support_sources = ["src/ScreenEffectInitialization.cpp", "src/SecondaryGameplay.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryActorManagerAdapter.cpp", "src/SecondaryEclDebug.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/StageTween.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryGameplaySupport.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp", "src/SecondaryActor.cpp", "src/SecondaryActorEffectFinish.cpp", "src/SecondaryActorEffectReset.cpp", "src/SecondaryActorEffects.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryActorThreads.cpp", "src/SecondaryActorTransition.cpp", "src/SecondaryAnimationScriptSwitch.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/SecondaryCollision.cpp", "src/SecondaryCounter.cpp", "src/SecondaryDamage.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryDeathEffect.cpp", "src/SecondaryDebugOverlay.cpp", "src/SecondaryDebugScriptEntry.cpp", "src/SecondaryDebugScriptLoad.cpp", "src/SecondaryDebugThread.cpp", "src/SecondaryDialogueStateQuery.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryDrawPositioned.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDropPolar.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterPositioned.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryGameplayStatisticsWriter.cpp", "src/SecondaryHostLookup.cpp", "src/SecondaryHostMiscLeaves.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryHudDrawSupport.cpp", "src/SecondaryIntegerPair.cpp", "src/SecondaryIntegerPlayerPosition.cpp", "src/SecondaryMasterAccessors.cpp", "src/SecondaryMasterCallbacks.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterInitialization.cpp", "src/SecondaryMasterLifecycle.cpp", "src/SecondaryMasterPauseChains.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryMasterSlot040.cpp", "src/SecondaryMasterUpdate.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryPairAccess.cpp", "src/SecondaryPairTween.cpp", "src/SecondaryPattern.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPauseEntry.cpp", "src/SecondaryPlayerAnimationReset.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerDeath.cpp", "src/SecondaryPlayerDrop.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerInitialization.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryPlayerSpecialActivation.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/SecondaryPlayerWrapItems.cpp", "src/SecondaryProgram.cpp", "src/SecondaryProgramBrowser.cpp", "src/SecondaryProgramBrowserCallbacks.cpp", "src/SecondaryProgramBrowserDestruction.cpp", "src/SecondaryProgramBrowserDraw.cpp", "src/SecondaryProgramBrowserRegistration.cpp", "src/SecondaryProgramBrowserStorage.cpp", "src/SecondaryProgramBrowserThread.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryProgramManagerFactory.cpp", "src/SecondaryProgramSelection.cpp", "src/SecondaryProjectile.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryReplayInitialization.cpp", "src/SecondaryReplayLoad.cpp", "src/SecondaryReplayStageLifecycle.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "src/SecondarySpecialEffectSupport.cpp", "src/SecondaryStateAccessors.cpp", "src/AnimationBillboardQuad.cpp", "src/AnimationChunk.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationPixelHelpers.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationRendererLifecycle.cpp", "src/AnimationRendererPriority.cpp", "src/AnimationRendererStatePriority.cpp", "src/AnimationRendererUpdatePriority.cpp", "src/AnimationSprite.cpp", "src/AnimationSurfaceCopy.cpp", "src/AnimationSurfaceDispatch.cpp", "src/AnimationTexture.cpp", "src/AnimationTrace.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationVm.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmRotation.cpp", "src/StageCallbacks.cpp", "src/StageDrawing.cpp", "src/StageEasing.cpp", "src/StageResource.cpp", "src/StageScript.cpp", "src/StageUpdate.cpp", "src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuJoystickDisplay.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/PauseContinueMenu.cpp", "src/PauseContinueMenuSupport.cpp", "src/PauseContinueRecords.cpp", "src/PauseGameOverMenu.cpp", "src/PauseMenu.cpp", "src/PauseMenuSupport.cpp", "src/PauseOverlayRectangle.cpp", "src/PauseRecordInsertion.cpp", "src/PauseSelectionComparisons.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTree.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/ReplayFileBrowserSetup.cpp", "src/SmollScoreStorage.cpp", "src/ReplayFrameRecording.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayLeaderboardInitialization.cpp", "src/ReplayLeaderboardRuntime.cpp", "src/ReplayPayloadChecksum.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/TextResources.cpp", "src/TextSurface.cpp", "probes/menu-all-context.cpp", "probes/wide-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
 normal_support_sources = ["src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
 support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 output_dir = "build/match-linked/WideSecondaryClearing"
@@ -11151,11 +11225,10 @@ linkages = [
 # Frontier contexts for open menu owners (formerly probes/*.json recipes).
 
 [units.menu-character-selection]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuCharacterSelection.cpp"
 inputs = ["src/MenuCharacterSelection.hpp"]
-support_sources = ["src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "probes/secondary-game-state-context.cpp"]
+support_sources = ["src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "probes/secondary-game-state-context.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/probe-ltcg/MenuCharacterSelectionOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -11164,7 +11237,68 @@ functions = ["UpdateMenuPage06"]
 symbol = "?UpdateMenuPage06@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043CBE0
 size = 1228
-linkages = []
+linkages = [
+  { offset = 23, type = "DIR32", local = true, target = 0x0043D098 },
+  { offset = 36, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 49, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 238, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 258, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 274, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 293, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 313, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 323, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 348, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 377, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 385, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 396, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 404, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 412, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 423, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 440, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 455, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 474, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 479, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 498, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 508, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 551, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 562, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 567, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 640, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 651, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 656, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 723, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 734, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 739, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 818, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 829, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 834, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 907, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 917, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 954, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 964, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 973, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 984, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 990, type = "DIR32", symbol = "?g_MenuSavedCharacterSelection@@3HA", target = 0x004C325C },
+  { offset = 995, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1027, type = "DIR32", symbol = "?g_MenuSavedPartnerSelection@@3HA", target = 0x004C3260 },
+  { offset = 1053, type = "DIR32", symbol = "?g_MenuSavedPartnerSelection@@3HA", target = 0x004C3260 },
+  { offset = 1077, type = "DIR32", symbol = "?g_MenuSavedPartnerSelection@@3HA", target = 0x004C3260 },
+  { offset = 1096, type = "DIR32", symbol = "?g_MenuSavedPartnerSelection@@3HA", target = 0x004C3260 },
+  { offset = 1105, type = "REL32", symbol = "?SelectMenuItem@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x0040DF10 },
+  { offset = 1112, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 1144, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1154, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1164, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1176, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 1181, type = "REL32", symbol = "?PopConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x00459130 },
+  { offset = 1186, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 1191, type = "DIR32", symbol = "?g_MenuSavedCharacterSelection@@3HA", target = 0x004C325C },
+  { offset = 1208, type = "DIR32", local = true, target = 0x0043CBFB },
+  { offset = 1212, type = "DIR32", local = true, target = 0x0043CD27 },
+  { offset = 1216, type = "DIR32", local = true, target = 0x0043CD4C },
+  { offset = 1220, type = "DIR32", local = true, target = 0x0043CF85 },
+  { offset = 1224, type = "DIR32", local = true, target = 0x0043D047 },
+]
 
 [units.menu-controller]
 frontier = true
@@ -11183,11 +11317,10 @@ size = 1224
 linkages = []
 
 [units.menu-difficulty-selection]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuDifficultySelection.cpp"
 inputs = ["src/MenuDifficultySelection.hpp"]
-support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "probes/secondary-game-state-context.cpp"]
+support_sources = ["src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "probes/secondary-game-state-context.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/probe-ltcg/MenuDifficultySelectionOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -11196,14 +11329,76 @@ functions = ["UpdateMenuPage05"]
 symbol = "?UpdateMenuPage05@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043C7C0
 size = 1056
-linkages = []
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 45, type = "DIR32", local = true, target = 0x0043CBCC },
+  { offset = 57, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 63, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 77, type = "REL32", symbol = "?StartMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391A0 },
+  { offset = 83, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 103, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 120, type = "DIR32", symbol = "?g_MenuPreferredDifficulty@@3HA", target = 0x004A3824 },
+  { offset = 145, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 150, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 166, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 186, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 207, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 224, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 242, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 267, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 302, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 310, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 321, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 329, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 337, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 348, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 365, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 374, type = "REL32", symbol = "?ExecuteEvent3@MenuAnimationOwner@@QAEXH@Z", target = 0x00439230 },
+  { offset = 394, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 399, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 418, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 428, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 437, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 474, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 489, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 551, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 569, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 580, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 585, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 669, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 713, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 781, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 791, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 835, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 845, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 850, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 863, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 868, type = "DIR32", symbol = "?g_MenuPreferredDifficulty@@3HA", target = 0x004A3824 },
+  { offset = 876, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 882, type = "DIR32", symbol = "?g_MenuSavedCharacterSelection@@3HA", target = 0x004C325C },
+  { offset = 908, type = "REL32", symbol = "?SelectMenuItem@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x0040DF10 },
+  { offset = 915, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 948, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 958, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 969, type = "REL32", symbol = "?SignalSecondaryAnimation@@YGXPAI@Z", target = 0x004070E0 },
+  { offset = 979, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 985, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1004, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1009, type = "DIR32", symbol = "?g_MenuPreferredDifficulty@@3HA", target = 0x004A3824 },
+  { offset = 1017, type = "REL32", symbol = "?PopConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x00459130 },
+  { offset = 1036, type = "DIR32", local = true, target = 0x0043C7F1 },
+  { offset = 1040, type = "DIR32", local = true, target = 0x0043C8B6 },
+  { offset = 1044, type = "DIR32", local = true, target = 0x0043C8DC },
+  { offset = 1048, type = "DIR32", local = true, target = 0x0043CAEE },
+  { offset = 1052, type = "DIR32", local = true, target = 0x0043CB63 },
+]
 
 [units.menu-music-room]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuMusicRoom.cpp"
 inputs = ["src/MenuMusicRoom.hpp"]
-support_sources = ["src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
+support_sources = ["src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/probe-ltcg/MenuMusicRoomOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -11215,11 +11410,10 @@ size = 2668
 linkages = []
 
 [units.menu-partner-selection]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuPartnerSelection.cpp"
 inputs = ["src/MenuPartnerSelection.hpp"]
-support_sources = ["src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "probes/secondary-game-state-context.cpp"]
+support_sources = ["src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "probes/secondary-game-state-context.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/probe-ltcg/MenuPartnerSelectionOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -11228,13 +11422,107 @@ functions = ["UpdateMenuPage07"]
 symbol = "?UpdateMenuPage07@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043D0B0
 size = 1516
-linkages = []
+linkages = [
+  { offset = 23, type = "DIR32", local = true, target = 0x0043D688 },
+  { offset = 36, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 48, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 54, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 180, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 300, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 431, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 445, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 458, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 464, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 486, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 501, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 519, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 529, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 546, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 556, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 561, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 567, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 581, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 614, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 621, type = "REL32", symbol = "?HideMenuAnimationTree@@YGXABUAnimationVmId@@@Z", target = 0x00456650 },
+  { offset = 626, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 632, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 646, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 679, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 686, type = "REL32", symbol = "?HideMenuAnimationTree@@YGXABUAnimationVmId@@@Z", target = 0x00456650 },
+  { offset = 691, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 697, type = "DIR32", symbol = "?g_SecondaryGameplayStatistics@@3PAEA", target = 0x004A8EBC },
+  { offset = 711, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 744, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 751, type = "REL32", symbol = "?HideMenuAnimationTree@@YGXABUAnimationVmId@@@Z", target = 0x00456650 },
+  { offset = 776, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 803, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 812, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 824, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 832, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 840, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 851, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 868, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 874, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 890, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 899, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 916, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 921, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 940, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 950, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 985, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 995, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 1000, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 1025, type = "REL32", symbol = "?FindSecondaryDialogueChild@@YG?AUAnimationVmId@@PAIH@Z", target = 0x00456870 },
+  { offset = 1035, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 1041, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 1130, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 1139, type = "DIR32", symbol = "__real@43c40000", target = 0x00498450 },
+  { offset = 1152, type = "DIR32", symbol = "__real@43f00000", target = 0x00498040 },
+  { offset = 1160, type = "REL32", symbol = "?StartMenuTransitionOverlay@@YGXMM@Z", target = 0x0040FCA0 },
+  { offset = 1175, type = "REL32", symbol = "?CreateSecondaryHudScreenEffect@@YGPAUSecondaryHudScreenEffect@@HHHHH@Z", target = 0x004489E0 },
+  { offset = 1189, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 1195, type = "DIR32", symbol = "?g_MenuSavedPartnerSelection@@3HA", target = 0x004C3260 },
+  { offset = 1200, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1212, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1222, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1247, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 1253, type = "DIR32", symbol = "?g_MenuSavedPartnerSelection@@3HA", target = 0x004C3260 },
+  { offset = 1258, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1264, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 1279, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1285, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1304, type = "DIR32", symbol = "?g_SecondaryGameplaySelectionEC8@@3PAUSecondaryGameplaySelectionView@@A", target = 0x004A8EC8 },
+  { offset = 1308, type = "DIR32", symbol = "?g_RuntimeStageSelections@@3PAEA", target = 0x004A3828, addend = 64 },
+  { offset = 1313, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 1318, type = "DIR32", symbol = "?g_MenuPreviousVariant@@3HA", target = 0x004A572C },
+  { offset = 1326, type = "DIR32", symbol = "?g_SecondaryGameplaySelectionEC8@@3PAUSecondaryGameplaySelectionView@@A", target = 0x004A8EC8 },
+  { offset = 1330, type = "DIR32", symbol = "?g_RuntimeStageSelections@@3PAEA", target = 0x004A3828, addend = 448 },
+  { offset = 1336, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 1342, type = "DIR32", symbol = "?g_MenuPreviousVariant@@3HA", target = 0x004A572C },
+  { offset = 1348, type = "DIR32", symbol = "__real@40c00000", target = 0x00498304 },
+  { offset = 1358, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1368 },
+  { offset = 1363, type = "REL32", symbol = "?EnqueueMenuMusicFade@@YGHM@Z", target = 0x0042A270 },
+  { offset = 1387, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1397, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1427, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 1443, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 1448, type = "DIR32", symbol = "?g_MenuSavedPartnerSelection@@3HA", target = 0x004C3260 },
+  { offset = 1453, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1463, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1473, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1480, type = "REL32", symbol = "?PopConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x00459130 },
+  { offset = 1496, type = "DIR32", local = true, target = 0x0043D0CB },
+  { offset = 1500, type = "DIR32", local = true, target = 0x0043D3A3 },
+  { offset = 1504, type = "DIR32", local = true, target = 0x0043D3C8 },
+  { offset = 1508, type = "DIR32", local = true, target = 0x0043D50F },
+  { offset = 1512, type = "DIR32", local = true, target = 0x0043D635 },
+]
 
 [units.menu-player-data]
 artifact_kind = "linked-pe"
 source = "src/MenuPlayerData.cpp"
 inputs = ["src/MenuPlayerData.hpp"]
-support_sources = ["src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageSupport.cpp"]
+support_sources = ["src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageSupport.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/probe-ltcg/MenuPlayerDataOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -11419,7 +11707,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/MenuPracticeStage.cpp"
 inputs = ["src/MenuPracticeStage.hpp"]
-support_sources = ["src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "probes/secondary-game-state-context.cpp"]
+support_sources = ["src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "probes/secondary-game-state-context.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/probe-ltcg/MenuPracticeStageOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -11546,11 +11834,10 @@ linkages = [
 ]
 
 [units.menu-primary]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuPrimary.cpp"
 inputs = ["src/MenuPrimary.hpp"]
-support_sources = ["src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "probes/secondary-game-state-context.cpp", "probes/menu-selector-caller-context.cpp"]
+support_sources = ["src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "probes/secondary-game-state-context.cpp", "probes/menu-selector-caller-context.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/probe-ltcg/MenuPrimaryOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -11559,13 +11846,130 @@ functions = ["UpdateMenuPage01"]
 symbol = "?UpdateMenuPage01@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043A0A0
 size = 1608
-linkages = []
+linkages = [
+  { offset = 24, type = "DIR32", local = true, target = 0x0043A694 },
+  { offset = 36, type = "REL32", symbol = "?IsMenuExtraUnlocked@@YAHXZ", target = 0x00439350 },
+  { offset = 70, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 114, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 127, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 146, type = "REL32", symbol = "?StartMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391A0 },
+  { offset = 156, type = "REL32", symbol = "?StartMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391A0 },
+  { offset = 177, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 185, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 203, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 215, type = "REL32", symbol = "?StartMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391A0 },
+  { offset = 221, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 235, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 253, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 265, type = "REL32", symbol = "?StartMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391A0 },
+  { offset = 278, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 304, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 325, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 330, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 356, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 369, type = "REL32", symbol = "?IsMenuExtraUnlocked@@YAHXZ", target = 0x00439350 },
+  { offset = 383, type = "REL32", symbol = "?SignalLockedMenuEntry@@YGXPAUMenuControllerView@@H@Z", target = 0x00439260 },
+  { offset = 393, type = "REL32", symbol = "?SignalLockedMenuEntry@@YGXPAUMenuControllerView@@H@Z", target = 0x00439260 },
+  { offset = 418, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 435, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 455, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 460, type = "REL32", symbol = "?IsMenuExtraUnlocked@@YAHXZ", target = 0x00439350 },
+  { offset = 478, type = "REL32", symbol = "?SignalLockedMenuEntry@@YGXPAUMenuControllerView@@H@Z", target = 0x00439260 },
+  { offset = 488, type = "REL32", symbol = "?SignalLockedMenuEntry@@YGXPAUMenuControllerView@@H@Z", target = 0x00439260 },
+  { offset = 518, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 526, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 537, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 545, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 553, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 564, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 582, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 597, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 617, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 622, type = "REL32", symbol = "?IsMenuExtraUnlocked@@YAHXZ", target = 0x00439350 },
+  { offset = 636, type = "REL32", symbol = "?SignalLockedMenuEntry@@YGXPAUMenuControllerView@@H@Z", target = 0x00439260 },
+  { offset = 646, type = "REL32", symbol = "?SignalLockedMenuEntry@@YGXPAUMenuControllerView@@H@Z", target = 0x00439260 },
+  { offset = 652, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 678, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 730, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 750, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 755, type = "REL32", symbol = "?IsMenuExtraUnlocked@@YAHXZ", target = 0x00439350 },
+  { offset = 769, type = "REL32", symbol = "?SignalLockedMenuEntry@@YGXPAUMenuControllerView@@H@Z", target = 0x00439260 },
+  { offset = 779, type = "REL32", symbol = "?SignalLockedMenuEntry@@YGXPAUMenuControllerView@@H@Z", target = 0x00439260 },
+  { offset = 785, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 807, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 813, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 884, type = "DIR32", local = true, target = 0x0043A6A8 },
+  { offset = 894, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 906, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 916, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 927, type = "REL32", symbol = "?SignalSecondaryAnimation@@YGXPAI@Z", target = 0x004070E0 },
+  { offset = 937, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 960, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 972, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 982, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 993, type = "REL32", symbol = "?SignalSecondaryAnimation@@YGXPAI@Z", target = 0x004070E0 },
+  { offset = 1003, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 1013, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 1043, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 1055, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 1103, type = "DIR32", local = true, target = 0x0043A6C8 },
+  { offset = 1109, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 1121, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 1134, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1144, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1151, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1157, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1173, type = "DIR32", symbol = "?g_MenuPreferredDifficulty@@3HA", target = 0x004A3824 },
+  { offset = 1178, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1248, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 1261, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1271, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1278, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1284, type = "DIR32", symbol = "?g_MenuPreferredDifficulty@@3HA", target = 0x004A3824 },
+  { offset = 1300, type = "DIR32", symbol = "?g_MenuPreferredDifficulty@@3HA", target = 0x004A3824 },
+  { offset = 1306, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1315, type = "REL32", symbol = "?SelectMenuItem@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x0040DF10 },
+  { offset = 1322, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1346, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1356, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1363, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1388, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1398, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1405, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1430, type = "REL32", symbol = "?StopMenuAnimation@@YGXPAUMenuControllerView@@H@Z", target = 0x004391C0 },
+  { offset = 1440, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1447, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1472, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1479, type = "REL32", symbol = "?PushConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x004590F0 },
+  { offset = 1504, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 1524, type = "DIR32", local = true, target = 0x0043A0BC },
+  { offset = 1528, type = "DIR32", local = true, target = 0x0043A1BA },
+  { offset = 1532, type = "DIR32", local = true, target = 0x0043A299 },
+  { offset = 1536, type = "DIR32", local = true, target = 0x0043A684 },
+  { offset = 1540, type = "DIR32", local = true, target = 0x0043A4D0 },
+  { offset = 1544, type = "DIR32", local = true, target = 0x0043A418 },
+  { offset = 1548, type = "DIR32", local = true, target = 0x0043A418 },
+  { offset = 1552, type = "DIR32", local = true, target = 0x0043A418 },
+  { offset = 1556, type = "DIR32", local = true, target = 0x0043A418 },
+  { offset = 1560, type = "DIR32", local = true, target = 0x0043A418 },
+  { offset = 1564, type = "DIR32", local = true, target = 0x0043A45A },
+  { offset = 1568, type = "DIR32", local = true, target = 0x0043A4A6 },
+  { offset = 1572, type = "DIR32", local = true, target = 0x0043A4AD },
+  { offset = 1576, type = "DIR32", local = true, target = 0x0043A4F3 },
+  { offset = 1580, type = "DIR32", local = true, target = 0x0043A4FF },
+  { offset = 1584, type = "DIR32", local = true, target = 0x0043A57E },
+  { offset = 1588, type = "DIR32", local = true, target = 0x0043A5DA },
+  { offset = 1592, type = "DIR32", local = true, target = 0x0043A604 },
+  { offset = 1596, type = "DIR32", local = true, target = 0x0043A62E },
+  { offset = 1600, type = "DIR32", local = true, target = 0x0043A658 },
+  { offset = 1604, type = "DIR32", local = true, target = 0x0043A678 },
+]
 
 [units.pause-continue-menu]
 artifact_kind = "linked-pe"
 source = "src/PauseContinueMenu.cpp"
 inputs = ["src/PauseContinueMenu.hpp"]
-support_sources = ["src/PauseMenu.cpp", "src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/PauseMenuSupport.cpp", "probes/pause-menu-context.cpp", "src/SecondaryGameplaySupport.cpp", "src/PauseContinueMenuSupport.cpp", "src/SecondaryDrawPublisher.cpp", "probes/pause-continue-menu-context.cpp", "probes/secondary-gameplay-mode-dynamic-context.cpp", "src/PauseGameOverMenu.cpp", "src/SecondaryEmitterAnimation.cpp", "probes/default-secondary-draw-real-context.cpp", "src/PauseContinueRecords.cpp", "src/TitleMenuRecord.cpp"]
+support_sources = ["src/PauseMenu.cpp", "src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/PauseMenuSupport.cpp", "probes/pause-menu-context.cpp", "src/SecondaryGameplaySupport.cpp", "src/PauseContinueMenuSupport.cpp", "src/SecondaryDrawPublisher.cpp", "probes/pause-continue-menu-context.cpp", "probes/secondary-gameplay-mode-dynamic-context.cpp", "src/PauseGameOverMenu.cpp", "src/SecondaryEmitterAnimation.cpp", "probes/default-secondary-draw-real-context.cpp", "src/PauseContinueRecords.cpp", "src/TitleMenuRecord.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/probe-ltcg/PauseContinueMenuOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -11743,7 +12147,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/PauseMenu.cpp"
 inputs = ["src/PauseMenu.hpp"]
-support_sources = ["src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/PauseMenuSupport.cpp", "probes/pause-menu-context.cpp", "src/SecondaryGameplaySupport.cpp", "src/PauseContinueMenu.cpp", "src/PauseGameOverMenu.cpp", "src/ReplayWriter.cpp", "src/ReplayRecordFactories.cpp", "probes/secondary-gameplay-mode-dynamic-context.cpp"]
+support_sources = ["src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/PauseMenuSupport.cpp", "probes/pause-menu-context.cpp", "src/SecondaryGameplaySupport.cpp", "src/PauseContinueMenu.cpp", "src/PauseGameOverMenu.cpp", "src/ReplayWriter.cpp", "src/ReplayRecordFactories.cpp", "probes/secondary-gameplay-mode-dynamic-context.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/match-linked/PauseMenuOwner"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -25346,7 +25750,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuReplaySave.cpp"
 inputs = []
-support_sources = ["probes/replay-writer-context.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
+support_sources = ["probes/replay-writer-context.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
 output_dir = "build/match-linked/MenuReplaySave"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuControllerProbe@4"
@@ -30303,7 +30707,6 @@ linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.update-menu-page04-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuJoystick.cpp"
 inputs = []
@@ -30314,8 +30717,71 @@ functions = ["UpdateMenuPage04"]
 symbol = "?UpdateMenuPage04@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043B9D0
 size = 908
-support_sources = ["src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "probes/input-object-address-context.cpp"]
-linkages = []
+support_sources = ["src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "probes/input-object-address-context.cpp"]
+linkages = [
+  { offset = 19, type = "DIR32", local = true, target = 0x0043BD48 },
+  { offset = 72, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 92, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 99, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC },
+  { offset = 113, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 2 },
+  { offset = 127, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 4 },
+  { offset = 141, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 6 },
+  { offset = 155, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 16 },
+  { offset = 169, type = "REL32", symbol = "?ApplyMenuJoystickBindings@@YGXPAUMenuControllerView@@@Z", target = 0x0043BD60 },
+  { offset = 194, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 211, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 231, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 258, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 266, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 277, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 285, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 293, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 8 },
+  { offset = 304, type = "REL32", symbol = "?MoveSecondaryDebugSelection@@YGHPAUSecondaryDebugSelectionView@@H@Z", target = 0x00459160 },
+  { offset = 322, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 337, type = "REL32", symbol = "?SignalAndExecuteConfigurationAnimation@@YGXUAnimationVmId@@F@Z", target = 0x00456280 },
+  { offset = 357, type = "REL32", symbol = "?SignalSecondaryAnimationEvent@@YGXUAnimationVmId@@F@Z", target = 0x00456230 },
+  { offset = 362, type = "REL32", symbol = "?PollJoystickButtons@@YAPAEXZ", target = 0x004575A0 },
+  { offset = 393, type = "REL32", symbol = "?AssignMenuJoystickButton@@YGXPAUMenuControllerView@@HH@Z", target = 0x0043C6F0 },
+  { offset = 398, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 12 },
+  { offset = 418, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC },
+  { offset = 432, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 2 },
+  { offset = 445, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 4 },
+  { offset = 459, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 6 },
+  { offset = 473, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 16 },
+  { offset = 487, type = "REL32", symbol = "?ApplyMenuJoystickBindings@@YGXPAUMenuControllerView@@@Z", target = 0x0043BD60 },
+  { offset = 537, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC },
+  { offset = 551, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 2 },
+  { offset = 564, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC },
+  { offset = 571, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 4 },
+  { offset = 584, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 6 },
+  { offset = 597, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 4 },
+  { offset = 603, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 460 },
+  { offset = 609, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 8 },
+  { offset = 615, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 464 },
+  { offset = 621, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 12 },
+  { offset = 627, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 16 },
+  { offset = 633, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 468 },
+  { offset = 639, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 472 },
+  { offset = 645, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 476 },
+  { offset = 655, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 667, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 673, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 735, type = "REL32", symbol = "?SetConfigurationMenuState@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x00439140 },
+  { offset = 752, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC },
+  { offset = 766, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 2 },
+  { offset = 780, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 4 },
+  { offset = 794, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 6 },
+  { offset = 808, type = "DIR32", symbol = "?g_JoystickBindings@@3UJoystickBindingsView@@A", target = 0x004C93DC, addend = 16 },
+  { offset = 822, type = "REL32", symbol = "?ApplyMenuJoystickBindings@@YGXPAUMenuControllerView@@@Z", target = 0x0043BD60 },
+  { offset = 832, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 863, type = "REL32", symbol = "?SetConfigurationMenuPage@@YGXPAUConfigurationAudioMenuView@@H@Z", target = 0x004390E0 },
+  { offset = 871, type = "REL32", symbol = "?PopConfigurationSelection@@YGXPAUSecondaryDebugSelectionView@@@Z", target = 0x00459130 },
+  { offset = 888, type = "DIR32", local = true, target = 0x0043B9E7 },
+  { offset = 892, type = "DIR32", local = true, target = 0x0043BA7D },
+  { offset = 896, type = "DIR32", local = true, target = 0x0043BAC5 },
+  { offset = 900, type = "DIR32", local = true, target = 0x0043BD3B },
+  { offset = 904, type = "DIR32", local = true, target = 0x0043BD1E },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.assign-menu-joystick-button-backlog]
@@ -30361,7 +30827,7 @@ functions = ["RefreshMenuPlayerDataRecords"]
 symbol = "?RefreshMenuPlayerDataRecords@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043F120
 size = 750
-support_sources = ["src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageSupport.cpp"]
+support_sources = ["src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageSupport.cpp"]
 linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
@@ -30470,7 +30936,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/MenuReplaySelection.cpp"
 inputs = []
-support_sources = ["src/MenuReplaySave.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp", "src/SecondaryDebugThread.cpp", "probes/secondary-game-state-context.cpp", "probes/secondary-debug-thread-context.cpp", "src/FrameRuntime.cpp"]
+support_sources = ["src/MenuReplaySave.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp", "src/SecondaryDebugThread.cpp", "probes/secondary-game-state-context.cpp", "probes/secondary-debug-thread-context.cpp", "src/FrameRuntime.cpp"]
 output_dir = "build/match-linked/MenuReplaySelectionBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuControllerProbe@4"
@@ -30661,7 +31127,7 @@ functions = ["UpdateMenuPage0E"]
 symbol = "?UpdateMenuPage0E@@YGHPAUMenuControllerView@@@Z"
 target_address = 0x0043F6B0
 size = 1440
-support_sources = ["probes/stage-drawing-callees-context.cpp", "probes/secondary-game-state-context.cpp", "src/MenuReplaySave.cpp", "probes/replay-writer-context.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
+support_sources = ["probes/stage-drawing-callees-context.cpp", "probes/secondary-game-state-context.cpp", "src/MenuReplaySave.cpp", "probes/replay-writer-context.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/PauseMenuSupport.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
 linkages = []
 
 # No-unit backlog frontier in the existing build/match-linked/MeshEffects context; fields unreviewed.
@@ -30701,7 +31167,7 @@ linkages = []
 artifact_kind = "linked-pe"
 source = "src/PauseGameOverMenu.cpp"
 inputs = []
-support_sources = ["src/PauseMenu.cpp", "src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimarySelection.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/PauseMenuSupport.cpp", "probes/pause-menu-context.cpp", "src/SecondaryGameplaySupport.cpp", "src/PauseContinueMenuSupport.cpp", "src/SecondaryDrawPublisher.cpp", "probes/pause-continue-menu-context.cpp", "probes/secondary-gameplay-mode-dynamic-context.cpp", "src/PauseContinueMenu.cpp", "src/SecondaryEmitterAnimation.cpp", "probes/default-secondary-draw-real-context.cpp", "src/PauseContinueRecords.cpp", "src/TitleMenuRecord.cpp"]
+support_sources = ["src/PauseMenu.cpp", "src/MenuDifficultySelection.cpp", "src/MenuCharacterSelection.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPracticeStage.cpp", "src/MenuPlayerData.cpp", "src/MenuMusicRoom.cpp", "src/MenuJoystickDisplay.cpp", "src/ConfigurationAudioMenu.cpp", "src/SoundQueue.cpp", "src/MusicStream.cpp", "probes/sound-queue-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryPlayerMovement.cpp", "src/SecondaryDamageSupport.cpp", "src/MeshEffects.cpp", "src/ConfigurationMenuSelection.cpp", "src/ConfigurationMenuAnimation.cpp", "probes/configuration-menu-support-context.cpp", "src/AnimationExecution.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/SecondaryActorAnimation.cpp", "src/MenuController.cpp", "src/MenuPrimarySupport.cpp", "src/StageTween.cpp", "probes/menu-primary-support-context.cpp", "src/MenuPrimary.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/JoystickButtons.cpp", "src/MenuMusicRoomSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStageSupport.cpp", "src/SecondaryDialogueAnimation.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/SecondaryDialogue.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/PauseMenuSupport.cpp", "probes/pause-menu-context.cpp", "src/SecondaryGameplaySupport.cpp", "src/PauseContinueMenuSupport.cpp", "src/SecondaryDrawPublisher.cpp", "probes/pause-continue-menu-context.cpp", "probes/secondary-gameplay-mode-dynamic-context.cpp", "src/PauseContinueMenu.cpp", "src/SecondaryEmitterAnimation.cpp", "probes/default-secondary-draw-real-context.cpp", "src/PauseContinueRecords.cpp", "src/TitleMenuRecord.cpp"]
 normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
 output_dir = "build/match-linked/PauseGameOverMenu"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -30873,7 +31339,7 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/PauseMenuSupport.cpp"
 inputs = []
-support_sources = ["src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/MenuPrimarySelection.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/MenuReplaySave.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
+support_sources = ["src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuPrimarySupport.cpp", "src/ConfigurationAudioMenu.cpp", "src/ConfigurationMenuSelection.cpp", "src/StageTimerSet.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/MenuScoreNameEntry.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayWriter.cpp", "src/TitleMenuRecord.cpp", "src/MenuReplaySave.cpp", "src/SecondaryActorAnimation.cpp", "src/MusicWaveRequest.cpp", "src/SecondaryGameplayAudio.cpp", "src/SoundQueue.cpp", "probes/menu-intro-page-context.cpp", "probes/stage-mesh-context.cpp", "src/MusicStream.cpp", "probes/music-wave-request-context.cpp", "probes/secondary-gameplay-audio-context.cpp", "probes/sound-queue-context.cpp"]
 output_dir = "build/match-linked/PauseReplayDeletion"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "MenuControllerProbe@4"

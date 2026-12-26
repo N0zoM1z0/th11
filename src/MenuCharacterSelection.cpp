@@ -45,7 +45,6 @@ __forceinline void SignalChild(MenuControllerView *self, int script, short event
 
 int __stdcall UpdateMenuPage06(MenuControllerView *self)
 {
-    if (static_cast<unsigned int>(self->page.state) > 4) return 1;
     switch (self->page.state)
     {
     case 0:
@@ -80,7 +79,6 @@ int __stdcall UpdateMenuPage06(MenuControllerView *self)
         if (self->page.time.current > 6)
         {
             SetConfigurationMenuState(&self->page, 2);
-            return 1;
         }
         break;
     case 2:
@@ -102,7 +100,7 @@ int __stdcall UpdateMenuPage06(MenuControllerView *self)
         {
             SetConfigurationMenuState(&self->page, 4);
             g_SoundManagerQueue.QueueEffect(11);
-            return 1;
+            break;
         }
         if (g_InputState.pressed & 0x80001)
         {
@@ -112,7 +110,6 @@ int __stdcall UpdateMenuPage06(MenuControllerView *self)
             SignalChild(self, 0x7a - selection->current, 1);
             g_SoundManagerQueue.QueueEffect(10);
             SetConfigurationMenuState(&self->page, 3);
-            return 1;
         }
         break;
     }
@@ -122,22 +119,21 @@ int __stdcall UpdateMenuPage06(MenuControllerView *self)
             StopMenuAnimation(self, 0x61);
             SetConfigurationMenuPage(&self->page, 7);
             SecondaryDebugSelectionView *selection = &self->page.selection;
-            int current = selection->current;
             int previous = g_MeshEffectSelection0;
-            g_MeshEffectSelection0 = current;
-            g_MenuSavedCharacterSelection = current;
+            const int current = selection->current;
+            g_MeshEffectSelection0 = selection->current;
+            g_MenuSavedCharacterSelection = g_MeshEffectSelection0;
             PushConfigurationSelection(selection);
             self->page.selection.count = 3;
             if (previous != current)
             {
                 Select(selection, 0);
                 g_MenuSavedPartnerSelection = 0;
-                return 1;
+                break;
             }
             int partner = g_MenuSavedPartnerSelection;
             SelectMenuItem(selection, partner);
             g_MeshEffectSelection1 = partner;
-            return 1;
         }
         break;
     case 4:

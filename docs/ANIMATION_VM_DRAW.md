@@ -47,6 +47,22 @@ fixed-nearest assumption or floor substitution is introduced. The current
 source still calls the CRT routine instead of reproducing the native inline
 FRNDINT codegen, so the submission function earns no exact credit.
 
+## Submission body is exact (2026-12-25)
+
+`DrawAnimationVm` matches all 1,112 bytes (unit `draw-animation-vm`). This
+supersedes the `_frnd` paragraphs above and below.
+
+- Pixel alignment is the original inline x87 block: four
+  `fld; frndint; fsub 0.5` followed by the `fst`/`fstp` corner copies. VC9 has no
+  intrinsic for FRNDINT, so native code proves inline assembly, and the block is
+  the same one TH06 and TH07 use in their `AnmManager`.
+- The horizontal camera offset is added through an inline helper taking
+  references, which loads the coordinate before the offset.
+- Bounds take the maximum with `>` and the minimum with `<`, then reject with
+  `maxX < X || maxY < Y || minX > X + Width || minY > Y + Height`.
+- The link context is the HUD owner graph; the three-file drawer context is too
+  small.
+
 ## Unrotated wrapper exact claim withdrawn (2026-11-26)
 
 The current canonical cold family emits a complete 53-byte public primary-TU
