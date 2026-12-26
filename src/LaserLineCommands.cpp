@@ -62,8 +62,7 @@ void LaserLineInf::Unknown00()
             reinterpret_cast<LaserInitialPolarVector *>(&patterns[1].words[2])->SetPolar(
                 patterns[1].words[1].f, patterns[1].words[0].f);
             if (unknown418 && Sound(this) >= 0) g_SoundManagerQueue.QueueEffect(Sound(this));
-            ++unknown418;
-            continue;
+            break;
         }
         case 8:
             patternFlags |= 8;
@@ -72,8 +71,7 @@ void LaserLineInf::Unknown00()
             SetStageTimer(&patterns[2].timer, 0);
             patterns[2].words[5].i = command->value2;
             if (unknown418 && Sound(this) >= 0) g_SoundManagerQueue.QueueEffect(Sound(this));
-            ++unknown418;
-            continue;
+            break;
         case 0x10:
         case 0x20:
         case 0x40:
@@ -91,7 +89,8 @@ void LaserLineInf::Unknown00()
         case 0x100:
             if (command->value2 <= 0) break;
             patternFlags |= operation;
-            patterns[4].words[0].f = command->real0 >= 0.0f ? command->real0 : speed;
+            if (command->real0 >= 0.0f) patterns[4].words[0].f = command->real0;
+            else patterns[4].words[0].f = speed;
             --command->value2;
             patterns[4].words[6].i = command->value2;
             patterns[4].words[5].i = 0;
@@ -109,7 +108,7 @@ void LaserLineInf::Unknown00()
             ResetAnimationVm(animation);
             reinterpret_cast<unsigned char *>(animation)[0x41d] = 16;
             reinterpret_cast<unsigned char *>(animation)[0x41c] = 16;
-            BindAnimationScript(file, script, animation);
+            BindAnimationScript(file, animation, script);
             break;
         }
         case 0x1000:
@@ -121,7 +120,8 @@ void LaserLineInf::Unknown00()
             break;
         case 0x4000:
             QueueSecondaryActorSound(command->value2, position.x);
-            break;
+            ++unknown418;
+            continue;
         case 0x20000:
             patternFlags |= operation;
             SetStageTimer(&patterns[6].timer, command->value2);

@@ -32,7 +32,7 @@ void __stdcall ResetAnimationVm(AnimationVmView *self)
     self->drawNode.Reset(self);
 }
 
-void __stdcall BindAnimationScript(AnimationFileView *file, int scriptId, AnimationVmView *self)
+void __stdcall BindAnimationScript(AnimationFileView *file, AnimationVmView *self, int scriptId)
 {
     if (file->scripts[scriptId] && !file->bindingDisabled)
     {

@@ -18,7 +18,7 @@ AnimationVmId SecondaryDrawFileView::CreatePositionedSecondaryDrawAnimationVmId(
     vm->persistent020 = 0;
     CameraVector &vmPosition = *reinterpret_cast<CameraVector *>(&vm->persistent3e8);
     vmPosition = *position;
-    BindAnimationScript(file, script, vm);
+    BindAnimationScript(file, vm, script);
     AnimationVmId id = PublishSecondaryDrawAnimationVm(vm);
     if (g_MainRuntime.flags & 0x8000)
     {
@@ -46,7 +46,7 @@ AnimationVmId SecondaryDrawFileView::CreateOffsetSecondaryDrawAnimationVmId(
     vmPosition.x = static_cast<float>(position->x + 32.0 + 192.0);
     vmPosition.y = static_cast<float>(position->y + 16.0);
     vmPosition.z = position->z;
-    BindAnimationScript(file, script, vm);
+    BindAnimationScript(file, vm, script);
     AnimationVmId id = PublishSecondaryDrawAnimationVm(vm);
     if (g_MainRuntime.flags & 0x8000)
     {

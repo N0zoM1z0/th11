@@ -7,7 +7,7 @@ namespace
 __forceinline void BindPlayerScript(SecondaryPlayerControllerView *player, int script)
 {
     SecondaryDamageReferencesView *view = reinterpret_cast<SecondaryDamageReferencesView *>(player);
-    BindAnimationScript(view->file, script, &player->animation);
+    BindAnimationScript(view->file, &player->animation, script);
 }
 }
 

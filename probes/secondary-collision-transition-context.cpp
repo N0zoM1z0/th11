@@ -9,7 +9,7 @@ extern "C" AnimationVmView *__stdcall SecondaryCollisionTransitionProbe(
     BeginSecondaryCollision(self);
     InitializeSceneAnimationVm(vm, file, script);
     PublishSceneAnimationVm(vm);
-    BindAnimationScript(file, script, vm);
+    BindAnimationScript(file, vm, script);
     g_SoundManagerQueue.QueueEffect(script);
     return FindAnimationVmById(renderer, id);
 }

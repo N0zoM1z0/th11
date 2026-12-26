@@ -30,7 +30,8 @@ __forceinline int SignedWrap(int index, int modulus)
 int __stdcall SpawnSecondaryPlayerDrop(SecondaryControllerDropManager *manager,
     const CameraVector *position, int kind, unsigned int color, float angle, float speed)
 {
-    if (kind != 8)
+    int type = kind;
+    if (type != 8)
     {
         SecondaryDropRecord *entry = &manager->records[0];
         int index = 0;
@@ -53,33 +54,33 @@ ordinary_found:
         const volatile int &power = g_SecondaryPatternPower;
         if (power >= g_SecondaryPatternMaximumPower)
         {
-            switch (kind)
+            switch (type)
             {
             case 1:
             case 4:
             case 10:
             case 11:
-                kind = 9;
+                type = 9;
                 break;
             }
         }
-        if (kind == 5)
+        if (type == 5)
         {
             g_SecondaryActorFiles->file->CreatePositionedVmId(&entry->position, 0x73, 0x16);
             g_SoundManagerQueue.QueueEffect(0x34);
         }
-        entry->kind = kind;
-        entry->visibleKind = kind;
+        entry->kind = type;
+        entry->visibleKind = type;
         int script;
         AnimationFileView *file;
-        if (kind == 10)
+        if (type == 10)
         {
             entry->visibleKind = 1;
             file = g_SecondaryActorFiles->file;
             ResetAnimationVm(&entry->animation);
             script = 0x61;
         }
-        else if (kind == 11)
+        else if (type == 11)
         {
             entry->visibleKind = 4;
             file = g_SecondaryActorFiles->file;
@@ -90,11 +91,11 @@ ordinary_found:
         {
             file = g_SecondaryActorFiles->file;
             ResetAnimationVm(&entry->animation);
-            script = kind + 0x60;
+            script = type + 0x60;
         }
         reinterpret_cast<unsigned char *>(&entry->animation)[0x41d] = 0x10;
         reinterpret_cast<unsigned char *>(&entry->animation)[0x41c] = 0x10;
-        BindAnimationScript(file, script, &entry->animation);
+        BindAnimationScript(file, &entry->animation, script);
         entry->animation.spriteIndex = static_cast<int>(color);
         return 0;
     }

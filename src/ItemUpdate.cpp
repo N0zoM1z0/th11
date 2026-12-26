@@ -74,7 +74,7 @@ int __stdcall UpdateItemManager(ItemInf *self)
                 ResetAnimationVm(&item->animation);
                 reinterpret_cast<unsigned char *>(&item->animation)[0x41d] = 0x10;
                 reinterpret_cast<unsigned char *>(&item->animation)[0x41c] = 0x10;
-                BindAnimationScript(file, script, &item->animation);
+                BindAnimationScript(file, &item->animation, script);
             }
             continue;
         }

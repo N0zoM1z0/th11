@@ -52,7 +52,7 @@ int __stdcall InitializeSecondaryEffect(MeshEffectActorView *owner)
     self->vmId = CreateAnimationVmId(Player()->file, 0x23, 0x16);
     SecondEffectVm(self) = CreateAnimationVmId(Player()->file, 0x24, 0x16).value;
     UpdateMeshEffectSpellState();
-    BindAnimationScript(Player()->file, 0x1a, PlayerAnimation());
+    BindAnimationScript(Player()->file, PlayerAnimation(), 0x1a);
     Player()->flags |= 2;
     ResetPlayerSpecialPosition();
     ++*reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_SecondaryMaster) + 0x14);
@@ -65,7 +65,7 @@ int __stdcall UpdateSecondaryEffect(MeshEffectControllerView *self)
     if (!FindAnimationVmById(g_RenderBatch, self->vmId))
     {
         self->vmId.value = 0;
-        BindAnimationScript(Player()->file, 0, PlayerAnimation());
+        BindAnimationScript(Player()->file, PlayerAnimation(), 0);
         Player()->flags &= ~2u;
         ResetPlayerSpecialPosition();
         EndSecondarySpecialState(0x28);

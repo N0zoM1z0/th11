@@ -58,7 +58,7 @@ void __stdcall BeginSecondaryPlayerDeath(SecondaryDamageReferencesView *self)
     owner->mode = 2;
     owner->stateTime.SetFrame(-1);
     SetTimer(&owner->statusTime, 180);
-    BindAnimationScript(self->file, 0, &owner->animation);
+    BindAnimationScript(self->file, &owner->animation, 0);
 
     RenderBatchView *renderer = g_RenderBatch;
     SecondaryPatternOwnerView *pattern = reinterpret_cast<SecondaryPatternOwnerView *>(self);

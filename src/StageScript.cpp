@@ -220,7 +220,7 @@ int __stdcall ExecuteStageScript(StageResourceView *self)
                 ResetAnimationVm(vm);
                 reinterpret_cast<unsigned char *>(vm)[0x41d] = 0x10;
                 reinterpret_cast<unsigned char *>(vm)[0x41c] = 0x10;
-                BindAnimationScript(file, script, vm);
+                BindAnimationScript(file, vm, script);
             }
             else
             {

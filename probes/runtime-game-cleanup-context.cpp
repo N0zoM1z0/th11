@@ -41,7 +41,7 @@ extern "C" void __stdcall RuntimeGameCleanupProbe(GameInf *self, void **owners,
     UnregisterChainElement(manager, element);
     EnqueueSoundCommand(sound, script, layer, text);
     reinterpret_cast<DirectPositionAnimationFileView *>(file)->CreateDirectPositionAnimationVmId(position, script, layer);
-    BindAnimationScript(file, script, vm);
+    BindAnimationScript(file, vm, script);
     PublishSceneAnimationVm(vm);
     AllocateSceneAnimationVm();
     DestroyRuntimeGameScene(self);

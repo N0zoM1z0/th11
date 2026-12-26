@@ -6,12 +6,12 @@ void __stdcall EnsureRuntimeSurfaces(MainRuntimeView *self)
     if (runtime.primarySurface)
         return;
     runtime.animation->textures[2].texture->GetSurfaceLevel(0, &runtime.primarySurface);
-    BindAnimationScript(runtime.animation, 81, runtime.primaryVm);
+    BindAnimationScript(runtime.animation, runtime.primaryVm, 81);
     if (!runtime.primarySurface)
         runtime.cameras[2] = runtime.cameras[0];
     runtime.animation->textures[3].texture->GetSurfaceLevel(0, &runtime.secondarySurface);
-    BindAnimationScript(runtime.animation, 82, runtime.secondaryVm);
-    BindAnimationScript(runtime.animation, 81, runtime.overlayVm);
+    BindAnimationScript(runtime.animation, runtime.secondaryVm, 82);
+    BindAnimationScript(runtime.animation, runtime.overlayVm, 81);
     runtime.device->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &runtime.backBuffer);
 }
 

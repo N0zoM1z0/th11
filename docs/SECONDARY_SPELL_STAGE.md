@@ -1481,3 +1481,24 @@ the real settlement, checksum, clock and presentation producers. Its
 address fields remain declared; no exact credit is assigned. The
 already canonical 368-byte settlement is unchanged.
 Evidence: `.analysis/gpt-web-20261214m/timing-dispatch-final-diag.log`.
+
+## One byte left in the initializer (2026-12-26)
+
+`InitializeSecondarySpellStage` went from 164 differing bytes to one: the store
+at `+0x122` is `[edx+ecx]` in native and `[ecx+edx]` in ours. It belongs to the
+second spell-name copy, whose returned destination is kept for the attempt
+counter. The changes that helped:
+
+- `BindAnimationScript(file, vm, script)` parameter order removed nine swaps.
+- The overlay file is the main runtime member at `+0x588`, not a global of its
+  own. That restored the store and load order around the second follower.
+- One helper creates an animation into an ID slot and one resolves a slot and
+  clears it when the animation is gone. All four IDs then share a stack word.
+
+The spell records are arrays: a `0x68D4`-byte block per character and shot with
+174 records from `+0x66C`, and the totals over all players in block 6.
+
+About 30 spellings of the last copy did not flip its operands: record pointers,
+array expressions, inline name and counter helpers, and dropped locals. Using
+the copy's result keeps the right registers; discarding it moves the source
+pointer to EAX.

@@ -6,6 +6,6 @@ extern "C" int __stdcall SecondaryPlayerDeathProbe(SecondaryDamageReferencesView
 {
     int result = UpdateSecondaryPlayerCallback(self);
     UpdateSecondaryLivesDisplay(hud, lives, fragments);
-    BindAnimationScript(file, script, vm);
+    BindAnimationScript(file, vm, script);
     return result;
 }

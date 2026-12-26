@@ -17,6 +17,6 @@ extern "C" int __stdcall ItemUpdateProbe(ItemInf *items, SecondaryDamageReferenc
     result += ExecuteAnimationVm(vm);
     result += AdvanceStageTimer(timer);
     result += SpawnSecondaryPlayerDrop(drops, position, kind, color, angle, x);
-    BindAnimationScript(file, kind, vm);
+    BindAnimationScript(file, vm, kind);
     return result;
 }

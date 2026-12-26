@@ -140,7 +140,7 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
     AnimationVmView *const animation = &owner->animation;
     ResetAnimationVm(animation);
     animation->unknown40c[0x10] = animation->unknown40c[0x11] = 16;
-    BindAnimationScript(file, 0, animation);
+    BindAnimationScript(file, animation, 0);
 
     owner->position.x = 0.0f;
     owner->position.y = 400.0f;

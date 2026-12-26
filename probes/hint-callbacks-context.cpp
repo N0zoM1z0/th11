@@ -23,7 +23,7 @@ extern "C" int __stdcall HintCallbacksProbe(HintInf *self, HintNode *node,
         reinterpret_cast<const AnimationFloatPair *>(position), script, static_cast<unsigned char>(layer));
     FormattedTextProbe(reinterpret_cast<FormattedTextVmView *>(vm), textVm,
         script, layer, script, layer, script, text, script, text);
-    BindAnimationScript(file, script, vm);
+    BindAnimationScript(file, vm, script);
     PublishSceneAnimationVm(vm);
     AllocateSceneAnimationVm();
     return 0;

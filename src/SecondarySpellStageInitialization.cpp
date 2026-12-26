@@ -9,6 +9,7 @@
 #include "AsciiLifecycle.hpp"
 #include "FormattedTextureText.hpp"
 #include "VmBindings.hpp"
+#include "MainRuntime.hpp"
 #include "MeshEffects.hpp"
 
 // Physical, independently owned globals. The literal addresses below
@@ -24,6 +25,14 @@ typedef char SpellAttemptRecordSize[(sizeof(SpellAttemptRecordView) == 0x90) ? 1
 typedef char SpellAttemptCountOffset[
     (offsetof(SpellAttemptRecordView, attempts) == 0x84) ? 1 : -1];
 
+// One player block per character and shot, then the totals over all of them.
+struct SpellPlayerRecordsView
+{
+    unsigned char unknown0000[0x66c];
+    SpellAttemptRecordView spells[0xae];
+    unsigned char unknown68dc[0x68d4 - 0x66c - 0xae * 0x90];
+};
+
 struct SpellRecordStatusView
 {
     unsigned char unknown000[0x10];
@@ -32,7 +41,13 @@ struct SpellRecordStatusView
 
 extern SpellRecordStatusView *g_StageSpellRecordStatus;  // 0x004A8EB8
 extern unsigned char *g_StageSpellRecordData;            // 0x004A8EBC
-extern AnimationFileView *g_StageSpellOverlayFile;       // 0x004C3808
+
+// The spell overlay file is the main runtime member at +0x588 (0x004C3808).
+__forceinline AnimationFileView *StageSpellOverlayFile()
+{
+    return *reinterpret_cast<AnimationFileView **>(
+        reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x588);
+}
 void __stdcall ResetAndBindStageAnimationVm(
     AnimationVmView *vm, AnimationFileView *file, int scriptId);
 
@@ -63,11 +78,11 @@ __forceinline SecondarySpellStageView *StageOwner()
     return reinterpret_cast<SecondarySpellStageView *>(g_MeshEffectSpell);
 }
 
-// The original copies all characters, including the terminator. The player
-// data file controls spell-name length; no bound check was present natively.
-__forceinline void CopyStageSpellName(char *output, const char *name)
+__forceinline void CountSpell(SpellPlayerRecordsView *player, int index)
 {
-    strcpy(output, name);
+    SpellAttemptRecordView *record = &player->spells[index];
+    if (record->attempts < 99999)
+        ++record->attempts;
 }
 
 __forceinline void BindStageSpellVm(
@@ -77,12 +92,26 @@ __forceinline void BindStageSpellVm(
     unsigned char *bytes = reinterpret_cast<unsigned char *>(vm);
     bytes[0x41d] = 0x10;
     bytes[0x41c] = 0x10;
-    BindAnimationScript(file, script, vm);
+    BindAnimationScript(file, vm, script);
 }
 
 __forceinline void CreateStageSpellOverlayVm(int script)
 {
     CreateAnimationVmId(SecondaryActorFile(0x48), script, 0x16);
+}
+
+// Resolves a retained child and clears the slot when the child is gone.
+__forceinline AnimationVmView *ResolveStageSpellVm(AnimationVmId &slot)
+{
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, slot);
+    if (!vm)
+        slot.value = 0;
+    return vm;
+}
+
+__forceinline void SetStageSpellVm(AnimationVmId &slot, AnimationFileView *file, int script)
+{
+    slot = CreateAnimationVmId(file, script, 0x16);
 }
 
 // The native searches the embedded draw-node list by the child VM's
@@ -132,23 +161,11 @@ void __stdcall InitializeSecondarySpellStage(
 
     if (g_StageSpellRecordStatus->mode != 1)
     {
-        unsigned char *records = g_StageSpellRecordData;
-        const int spellOffset = spellIndex * 0x90;
-        const int category = SpellGameInputs().character * 3 + SpellGameInputs().shot;
-        CopyStageSpellName(reinterpret_cast<char *>(records +
-            category * 0x68d4 + spellOffset + 0x66c), spellName);
-        // The native re-reads the selectors after the unbounded name copy.
-        const int character = SpellGameInputs().character;
-        const int shot = SpellGameInputs().shot;
-        const int countCategory = character * 3 + shot;
-        SpellAttemptRecordView *firstRecord = reinterpret_cast<SpellAttemptRecordView *>(
-            records + countCategory * 0x68d4 + spellOffset + 0x66c);
-        if (firstRecord->attempts < 99999) ++firstRecord->attempts;
-        SpellAttemptRecordView *secondRecord = reinterpret_cast<SpellAttemptRecordView *>(
-            records + spellOffset + 0x27b64);
-        char *name = strcpy(secondRecord->name, spellName);
-        SpellAttemptRecordView *record = reinterpret_cast<SpellAttemptRecordView *>(name);
-        if (record->attempts < 99999) ++record->attempts;
+        SpellPlayerRecordsView *players = reinterpret_cast<SpellPlayerRecordsView *>(g_StageSpellRecordData);
+        strcpy(players[SpellGameInputs().character * 3 + SpellGameInputs().shot].spells[spellIndex].name, spellName);
+        CountSpell(&players[SpellGameInputs().character * 3 + SpellGameInputs().shot], spellIndex);
+        strcpy(players[6].spells[spellIndex].name, spellName);
+        CountSpell(&players[6], spellIndex);
     }
 
     stage->flags &= ~0x20u;
@@ -159,38 +176,24 @@ void __stdcall InitializeSecondarySpellStage(
     stage->activeFrames = 1;
 
     AnimationVmId *followers = reinterpret_cast<AnimationVmId *>(stage->followerIds);
-    {
-        const AnimationVmId id = CreateAnimationVmId(
-            reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 1, 0x16);
-        followers[0] = id;
-    }
-    followers[1] = CreateAnimationVmId(g_StageSpellOverlayFile, 0x4a, 0x16);
-    followers[2] = CreateAnimationVmId(
-        reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 2, 0x16);
+    SetStageSpellVm(followers[0], reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 1);
+    SetStageSpellVm(followers[1], StageSpellOverlayFile(), 0x4a);
+    SetStageSpellVm(followers[2], reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 2);
 
-    AnimationVmView *nameVm = FindAnimationVmById(
-        g_RenderBatch, followers[1]);
-    if (!nameVm)
-        followers[1].value = 0;
+    AnimationVmView *nameVm = ResolveStageSpellVm(followers[1]);
     FormatRightAlignedTextureText(
         reinterpret_cast<FormattedTextVmView *>(nameVm),
         0xffffffu, 0, 0, 0, spellName);
     g_SoundManagerQueue.QueueEffect(14);
 
-    stage->positionVmId = CreateAnimationVmId(g_SecondaryActorFiles->file, 0x8b, 0x16).value;
+    SetStageSpellVm(reinterpret_cast<AnimationVmId &>(stage->positionVmId), g_SecondaryActorFiles->file, 0x8b);
     stage->position = g_SecondaryMaster->Slot(0)->state.world.position;
-    PositionSecondaryAnimation(AnimationVmId(stage->positionVmId),
+    PositionSecondaryAnimation(reinterpret_cast<AnimationVmId &>(stage->positionVmId),
         &stage->position);
 
-    AnimationVmView *effectVm = FindAnimationVmById(
-        g_RenderBatch, AnimationVmId(stage->positionVmId));
-    if (!effectVm)
-        stage->positionVmId = 0;
+    AnimationVmView *effectVm = ResolveStageSpellVm(reinterpret_cast<AnimationVmId &>(stage->positionVmId));
     SetStageSpellChildDuration(effectVm, 0x89, duration);
-    effectVm = FindAnimationVmById(
-        g_RenderBatch, AnimationVmId(stage->positionVmId));
-    if (!effectVm)
-        stage->positionVmId = 0;
+    effectVm = ResolveStageSpellVm(reinterpret_cast<AnimationVmId &>(stage->positionVmId));
     SetStageSpellChildDuration(effectVm, 0x8a, duration);
 
     stage->scoreDuration = duration;

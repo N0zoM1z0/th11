@@ -18,7 +18,7 @@ extern "C" int __stdcall SecondarySpellStageFinishProbe(SecondaryActorHudView *h
     BindAnimationSprite(document, script, vm);
     HideMenuAnimationTree(id);
     ShowPauseMenuAnimationTree(id);
-    BindAnimationScript(file, script, vm);
+    BindAnimationScript(file, vm, script);
     AllocateSceneAnimationVm();
     PublishSceneAnimationVm(vm);
     g_SoundManagerQueue.QueueEffect(sound);

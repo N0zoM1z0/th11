@@ -166,15 +166,15 @@ void InitializeSecondaryDebugHudAnimations()
         int i = 0;
         do
         {
-            BindAnimationScript(HudFrontFile(hud), i + 10, EmbeddedVm(&hud->mainVms[i]));
+            BindAnimationScript(HudFrontFile(hud), EmbeddedVm(&hud->mainVms[i]), i + 10);
             ++i;
         } while (i < 9);
 
         unsigned int overlayIndex = 0;
         do
         {
-            BindAnimationScript(HudFrontFile(hud), overlayIndex + 0x20,
-                                EmbeddedVm(&hud->overlayVms[overlayIndex]));
+            BindAnimationScript(HudFrontFile(hud),
+                                EmbeddedVm(&hud->overlayVms[overlayIndex]), overlayIndex + 0x20);
             ++overlayIndex;
         } while (overlayIndex < 4u);
 
@@ -182,7 +182,7 @@ void InitializeSecondaryDebugHudAnimations()
         do
         {
             AnimationFileView *asciiFile = reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation);
-            BindAnimationScript(asciiFile, i + 3, EmbeddedVm(&hud->auxiliaryVms[i]));
+            BindAnimationScript(asciiFile, EmbeddedVm(&hud->auxiliaryVms[i]), i + 3);
             ++i;
         } while (i < 2);
     }
@@ -200,8 +200,8 @@ void InitializeSecondaryDebugHudAnimations()
     if (g_StageResourceFlags & 0x20u)
         SpawnHudRetainedAnimation(HudFrontFile(hud), 0x46);
 
-    BindAnimationScript(reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation),
-                        0, EmbeddedVm(&hud->persistentVm));
+    BindAnimationScript(reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), EmbeddedVm(&hud->persistentVm),
+                        0);
 
     if (g_StageVariant == 1 && g_Game->mode == 0 &&
         g_ReplayStageBonus == 0)

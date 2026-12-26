@@ -42,7 +42,7 @@ __forceinline void SignalEmitter(RenderBatchView *renderer, unsigned int id)
 __forceinline void MoveScript(SecondaryDamageReferencesView *self, int script)
 {
     SecondaryPlayerControllerView *owner = reinterpret_cast<SecondaryPlayerControllerView *>(self);
-    BindAnimationScript(self->file, script, &owner->animation);
+    BindAnimationScript(self->file, &owner->animation, script);
 }
 __forceinline void SelectOffset(SecondaryEmitterObjectView *emitter, int selection)
 {

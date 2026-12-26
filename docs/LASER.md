@@ -199,22 +199,12 @@ resets the first VM, writes both layer bytes16 and binds the selected script.
 Only tags4/8 play the stored sound, and only after the first command and with
 a nonnegative sound ID.
 
-The canonical frontier `laser-line-commands` currently emits1,220 bytes, with all
-27 source fields resolved diagnostically and1,007 full-owner byte differences.
-A command-tag reference restores the native prefix's direct ECX load. Direct
-pattern fields avoid the extra cached pattern address, and per-case increments
-restore the individual command blocks. Remaining gaps include constant-one
-register sharing instead of native INC/immediate forms, integer temporary
-rotation, branch tail merging and float selection/store scheduling. A value tag
-and a command reference retain more prefix differences. This owner is not exact.
-
-The final private type controls did not close the gap. A signed tag gives
-1,220 bytes and 1,009 differences; a first-flag bitfield retains 1,220 bytes and
-1,007 differences. Accessing the counter through a signed view gives 1,260 bytes
-and 1,061 differences with either signed or unsigned
-index snapshots. Retain the current storage and signed bound until new evidence
-explains the compiler choice. These variants were not adopted. Reports are
-`.analysis/laser-line-commands-{signed-tag,first-flag-bitfield,signed-counter,signed-counter-unsigned-snapshot}-20261202h.log`.
+The owner is exact (2026-12-26): all 1,236 bytes and 27 fields. Three source
+forms closed it. Tags 4 and 8 leave through `break` to the shared increment, so
+the constant 1 no longer takes EBX. Tag 4000 increments and continues, which
+keeps a fourth back edge and stops VC9 hoisting `fldz` out of the loop. Tag 100
+selects its speed with `if`/`else`; a ternary adds a store and reload. Giving
+the `continue` to tag 800, 1000 or 20000 instead produces the same bytes.
 
 Adding the derived override changes a shared header. All43 existing exact
 consumers pass cold replay in five contexts (normal-COFF slots, laser manager,
@@ -228,13 +218,8 @@ new-owner cold build `.analysis/laser-line-commands-checkpoint-cold-20261202g.lo
 full diagnostic `.analysis/laser-line-commands-checkpoint-20261202g-full-replay-20261201.json`;
 strict rejection `.analysis/laser-line-commands-checkpoint-strict-20261202g.log`.
 
-2026-12-14: the command interpreter now uses `LaserLineParams::commands`
-and `commandSound` rather than addressing the unnamed union bytes at fixed
-offsets. The typed-member change preserves the current 1,232-byte candidate
-(1,196-byte code/table boundary; 27 address fields and 13 calls). Float
-selection and constant-one scheduling trials did not reach strict equality
-and were not adopted. Evidence: `.analysis/gpt-web-20261214c/line-commands-typed-fields-diag.log`
-and `line-commands-final-diag.log` in the same directory.
+The interpreter uses `LaserLineParams::commands` and `commandSound` rather than
+unnamed union bytes at fixed offsets.
 
 ## Line initialization and shared sprite callback (2026-12-02)
 
@@ -629,14 +614,10 @@ sound at `+0x40`, optional ID at `+0x48`, signed type/color at `+0x4C/+0x4E`
 and flags at `+0x50`. Flag 2 selects the first VM mode; flag 4 copies the ID.
 The live width becomes 2.0, and the separate field at `+0x644` is cleared.
 
-Real animation interpreter support changes the initial 434-byte candidate to
-457 bytes and restores the first 340 target bytes, including the aligned frame,
-saved pointers and both VM flag sequences. The remaining gap is tail zero-value
-sharing: native ESI supplies both the sound comparison and `+0x644` store,
-while the candidate uses TEST and an immediate store. One load also schedules
-on the opposite side of the parameter-pointer reload. Signed field, assignment
-order, local-zero and `/Ob2` controls did not recover this. A float-field view
-changes the store to x87 and is not adopted.
+The owner is exact (2026-12-26): all 455 bytes and 12 fields. Position is copied
+before the initial length, as in the line laser. The `+0x644` clear comes last,
+after the conditional ID copy; there it shares ESI with the sound comparison,
+where an earlier clear uses an immediate zero.
 
 Complete target evidence is
 `.analysis/laser-infinite-initialize-review-20261202ao.txt` and
@@ -646,7 +627,7 @@ The initial real-callee report is
 the final canonical cold report is
 `.analysis/laser-infinite-initialize-final-20261202br-full-replay-20261201.json`.
 Local controls use `tail-controls-20261202ar` and
-`followup-controls-20261202as`. Keep this initializer as a source frontier.
+`followup-controls-20261202as`.
 
 ## Complete infinite-laser Update and Draw (2026-12-02)
 

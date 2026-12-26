@@ -67,7 +67,7 @@ void __stdcall BeginSecondaryCollision(SecondaryCollisionReferencesView *self)
     // The nullable sound gate is independent of player mode.
     if (g_SecondaryCollisionSoundGate && !(g_SecondaryCollisionSoundGate->flags & 0x200)) g_SoundManagerQueue.QueueEffect(4);
     SetCollisionTimer(&owner->statusTime, 6);
-    BindAnimationScript(reinterpret_cast<SecondaryDamageReferencesView *>(self)->file, 0, &owner->animation);
+    BindAnimationScript(reinterpret_cast<SecondaryDamageReferencesView *>(self)->file, &owner->animation, 0);
     SecondaryActorSpellView *spell = SecondaryActorSpell();
     if (spell->flags & 1)
     {

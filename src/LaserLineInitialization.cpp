@@ -58,7 +58,7 @@ int LaserLineInf::Initialize(void *request)
     ResetAnimationVm(second);
     reinterpret_cast<unsigned char *>(second)[0x41d] = 16;
     reinterpret_cast<unsigned char *>(second)[0x41c] = 16;
-    BindAnimationScript(file, script, second);
+    BindAnimationScript(file, second, script);
     reinterpret_cast<AnimationVmView *>(&vm2)->event = 2;
     ExecuteAnimationVm(second);
     second->flags.value = (second->flags.value & ~0x60u) | 0x10u;

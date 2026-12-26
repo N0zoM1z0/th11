@@ -142,5 +142,5 @@ typedef char AnimationFileScriptOffset[(offsetof(AnimationFileView, scripts) == 
 typedef char AnimationFileTextureOffset[(offsetof(AnimationFileView, textures) == 0x120) ? 1 : -1];
 
 void __stdcall ResetAnimationVm(AnimationVmView *self);
-void __stdcall BindAnimationScript(AnimationFileView *file, int scriptId, AnimationVmView *self);
+void __stdcall BindAnimationScript(AnimationFileView *file, AnimationVmView *self, int scriptId);
 int __stdcall ExecuteAnimationVm(AnimationVmView *self);

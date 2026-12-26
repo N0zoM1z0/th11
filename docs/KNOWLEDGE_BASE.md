@@ -6351,9 +6351,13 @@ a call and the candidate does not, look at how the callee names its storage.
   capacity. The stack frame and the placement of the pattern-load arm still
   differ.
 - `SpawnSecondaryPlayerDrop` takes its position in EAX and its kind in ECX in
-  the native image; our build swaps them. Parameter order, extra callers and a
-  member-function form leave the assignment unchanged, so it follows from the
-  callee body. The swap accounts for the residuals in `laser-line-clear`,
+  the native image; ours has kind in EAX and position in ECX. With the real
+  `SetPolar` body in the link and a local copy of the kind, 169 of 851 bytes
+  differ, all from this one swap. VC9 hands out EAX, ECX and EDX from the last
+  register parameter to the first, except that a pointer used only briefly may
+  stay in ECX. Native therefore fits the order `(manager, kind, position, ...)`
+  with position moved to EDI; ours keeps position in ECX with either order. The
+  swap also accounts for the residuals in `laser-line-clear`,
   `laser-infinite-clear` and `emit-secondary-actor-effects`.
 
 ## The footer animation file is a local (2026-12-25)
@@ -6452,3 +6456,23 @@ Four findings from `UpdateSecondaryActorState`; details are in
   caller with an arbitrary value when native still passes it.
 - **x87 addition order can depend on unrelated locals.** `a + b` flipped when a
   distant local was added or removed, so fix the register differences first.
+
+## Parameter order, member globals and loop back edges (2026-12-26)
+
+- **`BindAnimationScript` takes `(file, vm, script)`.** Every native caller loads
+  the script into EBX before moving the VM into EAX. The old `(file, script, vm)`
+  order cost nine two-byte swaps in `InitializeSecondarySpellStage` alone. When
+  the same two `mov` instructions are swapped at every call to one callee, try
+  another declaration order before touching the callers.
+- **A global inside a larger object aliases with stores.** `0x4C3808` is the main
+  runtime (`0x4C3280`) at `+0x588`. Declared as its own pointer, it was loaded
+  ahead of earlier stores; read through `g_MainRuntime`, it stays behind them.
+  Check whether a stray global lies inside a known object when only its load
+  position differs.
+- **The number of `continue` statements changes loop optimization.**
+  `LaserLineInf::Unknown00` hoisted `fldz` out of the loop with three back edges
+  and not with four. In its jump-table cases, `++index; continue;` put the
+  constant 1 in EBX, while `break` to the shared increment did not.
+- **A zero can be shared by where it is stored.** `LaserInfiniteInf::Initialize`
+  clears `+0x644` after the conditional ID copy. Written earlier, the compiler
+  uses an immediate zero instead of ESI.

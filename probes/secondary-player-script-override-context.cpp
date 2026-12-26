@@ -7,7 +7,7 @@ extern "C" void __stdcall SecondaryPlayerScriptOverrideProbe(AnimationFileView *
     int script, AnimationVmView *vm)
 {
     if (file)
-        BindAnimationScript(file, script, vm);
+        BindAnimationScript(file, vm, script);
     else if (script)
         EnableSecondaryPlayerScriptOverride();
     else

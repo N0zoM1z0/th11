@@ -19,7 +19,7 @@ AnimationVmId DirectPositionAnimationFileView::CreateDirectPositionAnimationVmId
     vm->persistent020 = layer;
     vm->flags.value |= 0x40000000;
     memcpy(&vm->persistent3e8, position, sizeof(*position));
-    BindAnimationScript(this, script, vm);
+    BindAnimationScript(this, vm, script);
     AnimationVmId id = PublishSceneAnimationVm(vm);
     if (g_MainRuntime.flags & 0x8000)
     {

@@ -16,7 +16,7 @@ extern "C" int __stdcall SpellInitCalleesProbe(const char *name, int index,
     {
         FormatRightAlignedTextureText(reinterpret_cast<FormattedTextVmView *>(vm),
             flags, sound, index, duration, name);
-        BindAnimationScript(file, script, vm);
+        BindAnimationScript(file, vm, script);
     }
     PositionSecondaryAnimation(id, position);
     g_SoundManagerQueue.QueueEffect(sound);

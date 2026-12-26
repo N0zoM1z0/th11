@@ -5,7 +5,7 @@ extern "C" void __stdcall RuntimeSurfacesProbe(MainRuntimeView *first, MainRunti
     AnimationFileView *file, AnimationVmView *vm, int scriptId)
 {
     ResetAnimationVm(vm);
-    BindAnimationScript(file, scriptId, vm);
+    BindAnimationScript(file, vm, scriptId);
     EnsureRuntimeSurfaces(first);
     EnsureRuntimeSurfaces(second);
     ReleaseRuntimeSurfaces();

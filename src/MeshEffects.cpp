@@ -138,7 +138,7 @@ AnimationVmId AnimationFileView::CreatePositionedVmId(const CameraVector *positi
     vmPosition.x = static_cast<float>(position->x + 32.0 + 192.0);
     vmPosition.y = static_cast<float>(position->y + 16.0);
     vmPosition.z = position->z;
-    BindAnimationScript(this, script, vm);
+    BindAnimationScript(this, vm, script);
     AnimationVmId id = PublishSceneAnimationVm(vm);
     if (g_MainRuntime.flags & 0x8000)
     {

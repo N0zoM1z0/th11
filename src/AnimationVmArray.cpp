@@ -58,7 +58,7 @@ void __stdcall InitializeAnimationVmArray(AnimationFileView *file, AnimationVmVi
             ResetAnimationVm(vm);
             reinterpret_cast<unsigned char *>(vm)[0x41d] = 16;
             reinterpret_cast<unsigned char *>(vm)[0x41c] = 16;
-            BindAnimationScript(file, script, vm);
+            BindAnimationScript(file, vm, script);
             vm->unknown3a0 = static_cast<unsigned short>(vm->marker);
             ++script;
             ++vm;

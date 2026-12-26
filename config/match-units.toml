@@ -6395,7 +6395,7 @@ linkages = [
   { offset = 30, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
   { offset = 36, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x939 },
   { offset = 41, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
-  { offset = 101, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 101, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
   { offset = 110, type = "REL32", symbol = "?PublishSceneAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x004556E0 },
   { offset = 116, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
   { offset = 127, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8E8 },
@@ -6426,7 +6426,7 @@ linkages = [
   { offset = 72, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
   { offset = 80, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
   { offset = 95, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
-  { offset = 119, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 119, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
   { offset = 128, type = "REL32", symbol = "?PublishSceneAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x004556E0 },
   { offset = 134, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
   { offset = 145, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8E8 },
@@ -6454,7 +6454,7 @@ linkages = [
   { offset = 29, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x48b084 },
   { offset = 35, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x939 },
   { offset = 40, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x4569c0 },
-  { offset = 100, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x44acd0 },
+  { offset = 100, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x44acd0 },
   { offset = 109, type = "REL32", symbol = "?PublishSecondaryEmitterAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x455760 },
   { offset = 115, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x590 },
   { offset = 126, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8e8 },
@@ -6484,7 +6484,7 @@ linkages = [
   { offset = 71, type = "DIR32", symbol = "__real@4040000000000000", target = 0x497ee8 },
   { offset = 77, type = "DIR32", symbol = "__real@4068000000000000", target = 0x497ea0 },
   { offset = 92, type = "DIR32", symbol = "__real@4030000000000000", target = 0x497ee0 },
-  { offset = 116, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x44acd0 },
+  { offset = 116, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x44acd0 },
   { offset = 125, type = "REL32", symbol = "?PublishSecondaryEmitterAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x455760 },
   { offset = 131, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x590 },
   { offset = 142, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x4c3280, addend = 0x8e8 },
@@ -6859,7 +6859,7 @@ target_address = 0x00430DE0
 size = 50
 linkages = [
   { offset = 4, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
-  { offset = 21, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 21, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
 ]
 
 [units.disable-secondary-player-script-override]
@@ -6876,7 +6876,7 @@ target_address = 0x00430E20
 size = 47
 linkages = [
   { offset = 4, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
-  { offset = 18, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 18, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
 ]
 
 [units.reset-secondary-player-controller-state]
@@ -12864,7 +12864,7 @@ linkages = [
   { offset = 0x640, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
   { offset = 0x65D, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x9C0 },
   { offset = 0x68A, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
-  { offset = 0x6A3, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 0x6A3, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
   { offset = 0x6DB, type = "REL32", symbol = "?ReleaseVmBindingBlock@@YGXPAUVmBindingBlockView@@@Z", target = 0x00402300 },
   { offset = 0x6E1, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
   { offset = 0x6EC, type = "DIR32", symbol = "__real@42e00000", target = 0x004980A8 },
@@ -12951,7 +12951,7 @@ size = 249
 linkages = [
   { offset = 4, type = "DIR32", symbol = "?g_StagePrimary@@3PAUStageResourceView@@A", target = 0x004A8D60 },
   { offset = 135, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
-  { offset = 156, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 156, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
 ]
 
 # Independent 103-byte no-call primary stage transition timer leaf.
@@ -13008,7 +13008,7 @@ target_address = 0x00405B10
 size = 30
 linkages = [
   { offset = 4, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
-  { offset = 26, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 26, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
 ]
 
 # Two complete original vector setters recovered with a common VC9 /GL producer.
@@ -13434,40 +13434,40 @@ linkages = [
   { offset = 0x374, type = "DIR32", target = 0x0040CD44, local = true },
   { offset = 0x385, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x390, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x3AA, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x3AA, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x3B0, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x3BE, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x3D8, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x3D8, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x3EF, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x3FA, type = "REL32", target = 0x00455A00, symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z" },
   { offset = 0x408, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x413, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x42D, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x42D, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x433, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x441, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x45B, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x45B, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x466, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x471, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x48B, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x48B, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x490, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x49E, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x4B8, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x4B8, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x4BE, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x4CF, type = "REL32", target = 0x00455A00, symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z" },
   { offset = 0x4DC, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x4E7, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x501, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x501, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x507, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x515, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x52F, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x52F, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x535, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x546, type = "REL32", target = 0x00455A00, symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z" },
   { offset = 0x554, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x55F, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x577, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x577, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x57D, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x58B, type = "REL32", target = 0x00401FD0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 0x5A5, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 0x5A5, type = "REL32", target = 0x0044ACD0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 0x5C3, type = "DIR32", target = 0x004A56E0, symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", addend = 0x50 },
   { offset = 0x5CF, type = "DIR32", target = 0x004A8D7C, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
   { offset = 0x5DC, type = "REL32", target = 0x00405B10, symbol = "?ResetAndBindStageAnimationVm@@YGXPAUAnimationVmView@@PAUAnimationFileView@@H@Z" },
@@ -20882,7 +20882,7 @@ size = 67
 linkages = [
   { offset = 11, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
   { offset = 36, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
-  { offset = 57, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 57, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
 ]
 
 [units.update-item-manager]
@@ -20963,7 +20963,7 @@ linkages = [
   { offset = 27, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
   { offset = 33, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x939 },
   { offset = 40, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
-  { offset = 100, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 100, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
   { offset = 109, type = "REL32", symbol = "?PublishSecondaryDrawAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x004557E0 },
   { offset = 115, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
   { offset = 128, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8E8 },
@@ -20992,7 +20992,7 @@ linkages = [
   { offset = 71, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
   { offset = 77, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
   { offset = 92, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
-  { offset = 116, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 116, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
   { offset = 125, type = "REL32", symbol = "?PublishSecondaryDrawAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x004557E0 },
   { offset = 131, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
   { offset = 144, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8E8 },
@@ -24410,35 +24410,34 @@ symbol = "?Unknown00@LaserLineInf@@UAEXXZ"
 target_address = 0x00425370
 size = 1236
 linkages = [
-  { offset = 134, type = "DIR32", target = 0x425834, local = true },
-  { offset = 141, type = "DIR32", target = 0x425820, local = true },
-  { offset = 159, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
-  { offset = 204, type = "DIR32", target = 0x497ff8, symbol = "__real@c08ef00000000000" },
-  { offset = 225, type = "DIR32", target = 0x498420, symbol = "__real@408ef00000000000" },
-  { offset = 240, type = "REL32", target = 0x431d90, symbol = "?AngleToSecondaryPlayer@@YGMPBUCameraVector@@@Z" },
-  { offset = 271, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
-  { offset = 313, type = "REL32", target = 0x4288b0, symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z" },
-  { offset = 344, type = "REL32", target = 0x44a1e0, symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z" },
-  { offset = 393, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
-  { offset = 433, type = "REL32", target = 0x44a1e0, symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z" },
-  { offset = 587, type = "DIR32", target = 0x498418, symbol = "__real@c08f380000000000" },
-  { offset = 661, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
-  { offset = 735, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
-  { offset = 747, type = "DIR32", target = 0x4a3ec0, symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A" },
-  { offset = 767, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 788, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
-  { offset = 884, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
-  { offset = 910, type = "REL32", target = 0x44a260, symbol = "?QueueSecondaryActorSound@@YGXHM@Z" },
-  { offset = 953, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
-  { offset = 1022, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
-  { offset = 1121, type = "REL32", target = 0x406100, symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z" },
-  { offset = 1200, type = "DIR32", target = 0x425401, local = true },
-  { offset = 1204, type = "DIR32", target = 0x425426, local = true },
-  { offset = 1208, type = "DIR32", target = 0x4254d7, local = true },
-  { offset = 1212, type = "DIR32", target = 0x4255a8, local = true },
-  { offset = 1216, type = "DIR32", target = 0x4257e6, local = true },
+  { offset = 134, type = "DIR32", local = true, target = 0x00425834 },
+  { offset = 141, type = "DIR32", local = true, target = 0x00425820 },
+  { offset = 159, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 204, type = "DIR32", symbol = "__real@c08ef00000000000", target = 0x00497FF8 },
+  { offset = 225, type = "DIR32", symbol = "__real@408ef00000000000", target = 0x00498420 },
+  { offset = 240, type = "REL32", symbol = "?AngleToSecondaryPlayer@@YGMPBUCameraVector@@@Z", target = 0x00431D90 },
+  { offset = 271, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 313, type = "REL32", symbol = "?SetPolar@LaserInitialPolarVector@@QAEXMM@Z", target = 0x004288B0 },
+  { offset = 344, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 393, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 433, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 587, type = "DIR32", symbol = "__real@c08f380000000000", target = 0x00498418 },
+  { offset = 661, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 735, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
+  { offset = 747, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x004A3EC0 },
+  { offset = 767, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 788, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 884, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 910, type = "REL32", symbol = "?QueueSecondaryActorSound@@YGXHM@Z", target = 0x0044A260 },
+  { offset = 953, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 1022, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 1121, type = "REL32", symbol = "?SetStageTimer@@YGXPAUStageTimerView@@H@Z", target = 0x00406100 },
+  { offset = 1200, type = "DIR32", local = true, target = 0x00425401 },
+  { offset = 1204, type = "DIR32", local = true, target = 0x00425426 },
+  { offset = 1208, type = "DIR32", local = true, target = 0x004254D7 },
+  { offset = 1212, type = "DIR32", local = true, target = 0x004255A8 },
+  { offset = 1216, type = "DIR32", local = true, target = 0x004257E6 },
 ]
-frontier = true
 
 [units.laser-line-initialize]
 artifact_kind = "linked-pe"
@@ -24463,7 +24462,7 @@ linkages = [
   { offset = 159, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
   { offset = 205, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
   { offset = 247, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 274, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 274, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 296, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
   { offset = 385, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
   { offset = 401, type = "DIR32", target = 0x497f9c, symbol = "__real@41f00000" },
@@ -24691,20 +24690,19 @@ symbol = "?Initialize@LaserInfiniteInf@@UAEHPAX@Z"
 target_address = 0x004270F0
 size = 455
 linkages = [
-  { offset = 87, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 100, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
-  { offset = 116, type = "DIR32", target = 0x425330, symbol = "?TransformLaserSprite@@YIHPAUAnimationVmView@@H@Z" },
-  { offset = 128, type = "DIR32", target = 0x4a3ec0, symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A" },
-  { offset = 141, type = "REL32", target = 0x44ada0, symbol = "?BindAnimationFileScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
-  { offset = 159, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
-  { offset = 205, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
-  { offset = 247, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 274, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
-  { offset = 296, type = "REL32", target = 0x44b4b0, symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z" },
-  { offset = 359, type = "REL32", target = 0x44a260, symbol = "?QueueSecondaryActorSound@@YGXHM@Z" },
-  { offset = 383, type = "DIR32", target = 0x4981a8, symbol = "__real@40000000" },
+  { offset = 87, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 100, type = "DIR32", symbol = "?g_LaserManager@@3PAVLaserInf@@A", target = 0x004A8E94 },
+  { offset = 116, type = "DIR32", symbol = "?TransformLaserSprite@@YIHPAUAnimationVmView@@H@Z", target = 0x00425330 },
+  { offset = 128, type = "DIR32", symbol = "?g_BulletTypes@@3PAUBulletTypeRecord@@A", target = 0x004A3EC0 },
+  { offset = 141, type = "REL32", symbol = "?BindAnimationFileScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ADA0 },
+  { offset = 159, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
+  { offset = 205, type = "DIR32", symbol = "?g_LaserManager@@3PAVLaserInf@@A", target = 0x004A8E94 },
+  { offset = 247, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 274, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 296, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
+  { offset = 359, type = "REL32", symbol = "?QueueSecondaryActorSound@@YGXHM@Z", target = 0x0044A260 },
+  { offset = 383, type = "DIR32", symbol = "__real@40000000", target = 0x004981A8 },
 ]
-frontier = true
 
 [units.laser-infinite-draw]
 artifact_kind = "linked-pe"
@@ -24947,7 +24945,7 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryPlayerDrop.cpp"
 inputs = ["src/SecondaryPlayerDrop.hpp"]
-support_sources = ["probes/secondary-player-drop-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp"]
+support_sources = ["probes/secondary-player-drop-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDropPolar.cpp"]
 normal_support_sources = ["probes/laser-clearing-context.cpp"]
 output_dir = "build/match-linked/SecondaryPlayerDrop"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -24974,7 +24972,7 @@ linkages = [
   { offset = 417, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
   { offset = 430, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
   { offset = 441, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 465, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z" },
+  { offset = 465, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
   { offset = 700, type = "REL32", target = 0x424670, symbol = "?SetPolar@SecondaryDropPolarVector@@QAEXMM@Z" },
   { offset = 753, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
   { offset = 832, type = "DIR32", target = 0x424351, local = true },
@@ -27529,7 +27527,7 @@ linkages = [
   { offset = 27, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
   { offset = 33, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x939 },
   { offset = 40, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
-  { offset = 100, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 100, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
   { offset = 109, type = "REL32", symbol = "?PrependSecondaryDrawAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x00455860 },
   { offset = 115, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
   { offset = 128, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8E8 },
@@ -27558,7 +27556,7 @@ linkages = [
   { offset = 71, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
   { offset = 77, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
   { offset = 92, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
-  { offset = 116, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 116, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
   { offset = 125, type = "REL32", symbol = "?PrependSecondaryDrawAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x00455860 },
   { offset = 131, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
   { offset = 144, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8E8 },
@@ -28356,7 +28354,7 @@ target_address = 0x0044E460
 size = 77
 linkages = [
   { offset = 19, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
-  { offset = 40, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z", target = 0x0044ACD0 },
+  { offset = 40, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
 ]
 
 [units.load-bullet-animation-resource]
@@ -30606,7 +30604,7 @@ output_dir = "build/match-linked/AnimationVm"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "RuntimeSurfacesProbe@20"
 functions = ["BindAnimationScript"]
-symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@HPAUAnimationVmView@@@Z"
+symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z"
 target_address = 0x0044ACD0
 size = 204
 linkages = []
