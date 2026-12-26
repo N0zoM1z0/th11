@@ -30,6 +30,10 @@ inline CameraVector *SubtractPair(CameraVector *output, const CameraVector &left
     output->z = left.z - right.z;
     return output;
 }
+inline void SubtractBeam(float &output, const float &left, const float &right)
+{
+    output = left - right;
+}
 inline CameraVector *AddPair(CameraVector *output, const CameraVector &left, const CameraVector &right)
 {
     output->x = left.x + right.x;
@@ -44,16 +48,16 @@ int __stdcall CheckLaserPlayerCollision(const CameraVector *position,
 {
     SecondaryPlayerControllerView *player =
         reinterpret_cast<SecondaryPlayerControllerView *>(g_SecondaryActorReferences);
-    CameraVector difference = {player->position.x - position->x, player->position.y - position->y, player->position.z - position->z};
+    CameraVector difference;
+    difference.x = player->position.x - position->x;
+    SubtractBeam(difference.y, player->position.y, position->y);
+    difference.z = player->position.z - position->z;
     float rotation = -angle;
     float sine = BeamSine(rotation);
     float cosine = BeamCosine(rotation);
-    double relativeY = difference.y;
     CameraVector center;
-    center.x = difference.x * cosine - sine * relativeY;
-    double rotatedY = relativeY * cosine;
-    rotatedY += difference.x * sine;
-    center.y = rotatedY;
+    center.x = difference.x * cosine - sine * difference.y;
+    center.y = difference.y * cosine + difference.x * sine;
     center.z = difference.z;
     CameraVector scaledMinimum, scaledMaximum, minimum, maximum;
     SubtractPair(&minimum, center, *ScaledHalfSize(&scaledMinimum, player->halfSize, 16.0));

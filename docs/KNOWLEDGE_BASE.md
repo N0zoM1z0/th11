@@ -6673,3 +6673,10 @@ again before `RadiusScale`, and its last scale is written out per component with
 same first scale fixes +337, but it reorders the x87 values that live across the
 sample loop (+184, +2DF, +39B) or the `24.0f` reload (+55A), depending on how the
 step is doubled. No tested form satisfies both.
+
+In `CheckLaserPlayerCollision` the rotation is written plainly, but only the y
+difference goes through an inline helper that takes its output by reference.
+Taking the address of one operand changes its rank in every later commutative
+product, so `sine * difference.y` loads y first while `difference.x * cosine`
+still loads the cosine first. Writing both components the same way gives the
+wrong order for one of them.

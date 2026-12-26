@@ -215,13 +215,6 @@ candidate_size = 626
 target_sha256 = "79977b5e1fcf09c048dbf89877b04dfd37d7ee6a9f056ae584b487e742bd9bc2"
 residual = ["1CA-1D0", "1D5-1D8", "1FE", "202"]
 
-[frontier.laser-player-collision]
-function = "CheckLaserPlayerCollision"
-unit = "laser-player-collision"
-candidate_size = 639
-target_sha256 = "250504d9edb86d3c9aa13093f6e0ceb2e99d57c71a1ed08c5c5fe53b7bfc2462"
-residual = ["5F", "61-65", "67-69", "6B-6D", "6F-75", "77", "79-7F"]
-
 [frontier.secondary-gameplay-statistics-writer]
 function = "SaveSecondaryGameplayStatisticsFile"
 unit = "secondary-gameplay-statistics-writer"
