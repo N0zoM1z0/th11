@@ -21,6 +21,11 @@ __forceinline void RendererTextureEntryView::RecreateForReset()
     bytesPerPixel = TexturePresentation().BackBufferFormat == D3DFMT_X8R8G8B8 ? 4 : 2;
 }
 
+static inline void ReleaseEntry(RendererTextureFileView *file, int index)
+{
+    file->textures[index].texture->Release();
+}
+
 void __cdecl PrepareRendererForReset()
 {
     RendererTextureFileView **slot = RendererFiles();
@@ -33,7 +38,7 @@ void __cdecl PrepareRendererForReset()
             {
                 if (((*slot)->textures[i].flags & 1) && (*slot)->textures[i].texture)
                 {
-                    ((*slot)->textures + i)->texture->Release();
+                    ReleaseEntry(*slot, i);
                     (*slot)->textures[i].texture = 0;
                 }
             }

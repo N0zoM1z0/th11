@@ -36,6 +36,9 @@ __forceinline unsigned short NextSeedWord()
 }
 }
 
+struct ReplayScoreRecordCell { int index; int characterClass; unsigned char unknown08[0x88]; };
+struct ReplayScoreRecordArchive { unsigned char unknown000[0x6ec]; ReplayScoreRecordCell cells[35][5]; };
+
 // Full native 0x437550..0x437657: CR score archive initialization, 5x10
 // descending-score cells and a separate 35x5-character index name table.
 void __fastcall InitializeReplayScoreArchive(ReplayScoreArchiveView *self)
@@ -67,21 +70,13 @@ void __fastcall InitializeReplayScoreArchive(ReplayScoreArchiveView *self)
         } while (score > 0);
     }
 
-    unsigned char *record = self->bytes + 0x6f0;
-    for (; group < 175; group += 5, record += 0x2d0)
-    {
-        int idx = group;
-        *reinterpret_cast<int *>(record - 4) = idx;
-        *reinterpret_cast<int *>(record) = g_ReplayScoreCharacterClass[idx];
-        *reinterpret_cast<int *>(record + 0x8c) = idx + 1;
-        *reinterpret_cast<int *>(record + 0x90) = g_ReplayScoreCharacterClass[idx + 1];
-        *reinterpret_cast<int *>(record + 0x11c) = idx + 2;
-        *reinterpret_cast<int *>(record + 0x120) = g_ReplayScoreCharacterClass[idx + 2];
-        *reinterpret_cast<int *>(record + 0x1ac) = idx + 3;
-        *reinterpret_cast<int *>(record + 0x1b0) = g_ReplayScoreCharacterClass[idx + 3];
-        *reinterpret_cast<int *>(record + 0x23c) = idx + 4;
-        *reinterpret_cast<int *>(record + 0x240) = g_ReplayScoreCharacterClass[idx + 4];
-    }
+    ReplayScoreRecordArchive *archive = reinterpret_cast<ReplayScoreRecordArchive *>(self);
+    for (int row = 0; row < 35; ++row)
+        for (int column = 0; column < 5; ++column)
+        {
+            archive->cells[row][column].index = row * 5 + column;
+            archive->cells[row][column].characterClass = g_ReplayScoreCharacterClass[row * 5 + column];
+        }
 }
 
 // Full native 0x437660..0x437736: ST archive with 512 random sample words

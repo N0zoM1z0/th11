@@ -708,20 +708,6 @@ candidate_size = 1177
 target_sha256 = "589e5d0884efcc200ee0382555913e2197cfb1d59fa9ee2d314bc8ab2eec112c"
 residual = ["2F-44", "49-5E", "60-67", "69-7E", "80-81", "86-87", "8A-8F", "91-9E", "A0-A2", "A7-A9", "AE-AF", "B4-B8", "BA-C3", "C8-D9", "DB-EA", "ED-100", "105-10A", "10F-115", "11A-127", "12C-13C", "13F-142", "147-14E", "153", "158-15F", "164-16A", "16F-178", "17A-17F", "184-185", "18A-191", "194-197", "199-1AE", "1B0-1B4", "1B6-1B7", "1BC-1BD", "1C2-1C3", "1C8-1CF", "1D4-1D9", "1DE-1E7", "1EC-207", "20C-20D", "212", "217-222", "227-228", "22D-22F", "234-23A", "23F-24C", "251-261", "264-267", "26C-26E", "273-277", "27C-27D", "282-288", "28A-28B", "290-297", "29C-29D", "2A2-2B6", "2BB-2C6", "2C9-2CA", "2CF-2D0", "2D5-2DA", "2DF-300", "305-30C", "30E-30F", "314-31B", "320-32A", "32D-32F", "336", "33B-345", "347-348", "34A-356", "35B-360", "365-36C", "371-373", "375-376", "378-37C", "37E-394", "399-39A", "39F-3A0", "3A5-3AB", "3B0-3B5", "3B7", "3BC-3D5", "3DA-403", "408-409", "40E", "413-41F", "421-426", "42B-42F", "434-43F", "444-44F", "454-459", "45C-466", "468-475", "477", "488-48E", "490-4A8"]
 
-[frontier.prepare-renderer-for-reset-backlog]
-function = "PrepareRendererForReset"
-unit = "prepare-renderer-for-reset-backlog"
-candidate_size = 135
-target_sha256 = "4bf2e9ba7c11be4e297a3baba886f5dfc72165976211e0f8d51e370674a138c0"
-residual = ["4C", "4F"]
-
-[frontier.initialize-replay-score-archive-backlog]
-function = "InitializeReplayScoreArchive"
-unit = "initialize-replay-score-archive-backlog"
-candidate_size = 264
-target_sha256 = "448ebea70f2a074505b4eea246ec945ce967df1210302f0210ecf3baa28d9595"
-residual = ["9B", "BD"]
-
 [frontier.select-runtime-camera-backlog]
 function = "SelectRuntimeCamera"
 unit = "select-runtime-camera-backlog"

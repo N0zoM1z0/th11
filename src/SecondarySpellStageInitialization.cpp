@@ -85,13 +85,22 @@ __forceinline void CountSpell(SpellPlayerRecordsView *player, int index)
         ++record->attempts;
 }
 
+struct StageSpellVmPairView
+{
+    unsigned char unknown000[0x41c];
+    unsigned char unknown41c;
+    unsigned char unknown41d;
+};
+
 __forceinline void BindStageSpellVm(
     AnimationVmView *vm, AnimationFileView *file, int script)
 {
     ResetAnimationVm(vm);
-    unsigned char *bytes = reinterpret_cast<unsigned char *>(vm);
-    bytes[0x41d] = 0x10;
-    bytes[0x41c] = 0x10;
+    int first = 0x10;
+    int second = 0x10;
+    StageSpellVmPairView *pair = reinterpret_cast<StageSpellVmPairView *>(vm);
+    pair->unknown41d = static_cast<unsigned char>(second);
+    pair->unknown41c = static_cast<unsigned char>(first);
     BindAnimationScript(file, vm, script);
 }
 

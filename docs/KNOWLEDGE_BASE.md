@@ -6558,3 +6558,19 @@ member store; the same arithmetic written in place moves them ahead of it.
   outside `/GL` changes the callers; `probes/angle-math-literal-context.cpp`
   keeps `/GL` and yields `__real@400921fb60000000`. `emit-secondary-actor-effects`
   was rebound this way after it had been recorded with a neighbour binding.
+
+## Commutative operand order follows compiler temporaries
+
+VC9 picks the base/index order of `[reg+reg]` from internal temporary numbers.
+Three findings from `PrepareRendererForReset`, `InitializeReplayScoreArchive`
+and `InitializeSecondarySpellStage`:
+
+- An inline helper taking the object and the index as parameters can swap the
+  order without changing any other byte (`ReleaseEntry(*slot, i)`).
+- Hand-unrolled loops give the wrong order. A plain `cells[row][column]` nested
+  loop unrolls to the native bytes.
+- Every native `strcpy` loop that uses the difference form stores through
+  `[difference+source]`. A reversed store in a candidate means that the total
+  number of temporaries in the function is off, and the cause can be far away:
+  adding or dropping `switch` cases at the end of the spell-stage initializer
+  flips a `strcpy` near its start.
