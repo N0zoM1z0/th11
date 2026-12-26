@@ -14144,7 +14144,6 @@ linkages = [
 # /GL diagnostic only; compare the complete public owner, not a
 # cropped aligned subsequence or masked machine-code proxy.
 [units.secondary-debug-hud-animation-init-frontier]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDebugHudAnimationInitialization.cpp"
 inputs = ["src/AnimationVmIdCounter.hpp", "src/SecondaryDebugHudLifetime.hpp", "src/SecondaryActorRuntime.hpp",
@@ -14152,18 +14151,104 @@ inputs = ["src/AnimationVmIdCounter.hpp", "src/SecondaryDebugHudLifetime.hpp", "
           "src/AnimationVmFactory.hpp", "src/MainRuntime.hpp",
           "src/GameInf.hpp", "src/VmBindings.hpp",
           "probes/secondary-debug-hud-animation-init-context.cpp"]
-support_sources = ["src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp",
-                   "src/AnimationVm.cpp", "src/SecondaryPlayerDeath.cpp",
-                   "probes/secondary-debug-hud-animation-init-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SceneVmExecution.cpp"]
-normal_support_sources = ["src/SceneVmExecution.cpp"]
+support_sources = ["probes/secondary-debug-hud-animation-init-frontier-context.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryPlayerDeath.cpp", "probes/secondary-debug-hud-animation-init-context.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SceneVmExecution.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/BulletPolar.cpp", "src/AnimationExtentMagnitude.cpp", "src/LaserInitialPolar.cpp", "src/SecondaryHostBulletPolar.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/BulletPolar.cpp", "src/AnimationExtentMagnitude.cpp", "src/LaserInitialPolar.cpp", "src/SecondaryHostBulletPolar.cpp", "src/SceneVmExecution.cpp"]
 output_dir = "build/match-linked/SecondaryDebugHudAnimationInitFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryDebugHudAnimationInitProbe@24"
+entry = "SecondaryDebugHudAnimationInitFrontierProbe@8"
 functions = ["InitializeSecondaryDebugHudAnimations"]
 symbol = "?InitializeSecondaryDebugHudAnimations@@YAXXZ"
 target_address = 0x0041A6D0
 size = 1619
-linkages = []
+linkages = [
+  { offset = 9, type = "DIR32", symbol = "?g_SecondaryActorHud@@3PAUSecondaryActorHudView@@A", target = 0x004A8D84 },
+  { offset = 80, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 132, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 176, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 210, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 226, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 248, type = "DIR32", symbol = "?g_SecondaryLifeFragments@@3HA", target = 0x004A571C },
+  { offset = 254, type = "DIR32", symbol = "?g_SecondaryPlayerLives@@3HA", target = 0x004A5718 },
+  { offset = 264, type = "REL32", symbol = "?UpdateSecondaryLivesDisplay@@YGXPAUSecondaryActorHudView@@HH@Z", target = 0x0041A060 },
+  { offset = 270, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1368 },
+  { offset = 277, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 289, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 302, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 319, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 325, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 331, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 336, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
+  { offset = 364, type = "REL32", symbol = "?InitializeSceneAnimationVm@@YGXPAUAnimationVmView@@PAUAnimationFileView@@H@Z", target = 0x00456910 },
+  { offset = 373, type = "REL32", symbol = "?PublishSceneAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x004556E0 },
+  { offset = 379, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 390, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 398, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 404, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 425, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 431, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 437, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 442, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
+  { offset = 468, type = "REL32", symbol = "?InitializeSceneAnimationVm@@YGXPAUAnimationVmView@@PAUAnimationFileView@@H@Z", target = 0x00456910 },
+  { offset = 477, type = "REL32", symbol = "?PublishSceneAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x004556E0 },
+  { offset = 483, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 494, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 502, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 513, type = "DIR32", symbol = "?g_StageResourceFlags@@3IA", target = 0x004A5758 },
+  { offset = 526, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 547, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 553, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 559, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 564, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
+  { offset = 594, type = "REL32", symbol = "?InitializeSceneAnimationVm@@YGXPAUAnimationVmView@@PAUAnimationFileView@@H@Z", target = 0x00456910 },
+  { offset = 600, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 697, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 708, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 714, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 720, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 730, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 752, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 758, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
+  { offset = 771, type = "DIR32", symbol = "?g_Game@@3PAUGameInf@@A", target = 0x004A8E88 },
+  { offset = 782, type = "DIR32", symbol = "?g_ReplayStageBonus@@3IA", target = 0x004A573C },
+  { offset = 805, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 812, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 818, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 824, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 829, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
+  { offset = 859, type = "REL32", symbol = "?InitializeSceneAnimationVm@@YGXPAUAnimationVmView@@PAUAnimationFileView@@H@Z", target = 0x00456910 },
+  { offset = 868, type = "REL32", symbol = "?PublishSceneAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x004556E0 },
+  { offset = 874, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 881, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 887, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 893, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 899, type = "DIR32", symbol = "?g_ReplayModeFlags@@3IA", target = 0x004C37E4 },
+  { offset = 911, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 925, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 938, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 944, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 950, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 955, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
+  { offset = 983, type = "REL32", symbol = "?InitializeSceneAnimationVm@@YGXPAUAnimationVmView@@PAUAnimationFileView@@H@Z", target = 0x00456910 },
+  { offset = 989, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 1089, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 1106, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 1112, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 1118, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 1124, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 1255, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 1269, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 1282, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 1288, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 1294, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 1299, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
+  { offset = 1327, type = "REL32", symbol = "?InitializeSceneAnimationVm@@YGXPAUAnimationVmView@@PAUAnimationFileView@@H@Z", target = 0x00456910 },
+  { offset = 1333, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 1433, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 1450, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 1456, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 1462, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 1468, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+]
 
 # Exact 28-byte native HUD shutdown entry, with genuine C++ delete and
 # full sixteen-member owner destructor in the /GL link context.

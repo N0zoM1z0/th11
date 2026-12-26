@@ -19,9 +19,9 @@ __forceinline AnimationVmView *EmbeddedVm(StageEmbeddedVm *member)
     return reinterpret_cast<AnimationVmView *>(member);
 }
 
-__forceinline AnimationFileView *HudFrontFile(SecondaryDebugHudOwned *hud)
+inline AnimationFileView *&HudFrontFile(SecondaryDebugHudOwned *hud)
 {
-    return reinterpret_cast<AnimationFileView *>(hud->ownerMarker);
+    return *reinterpret_cast<AnimationFileView **>(&hud->ownerMarker);
 }
 
 __forceinline void PauseHudChain(ChainElement *node)
@@ -157,8 +157,7 @@ void InitializeSecondaryDebugHudAnimations()
 
     if (!hud->initialVmId)
     {
-        AnimationVmId initialId = CreateAnimationVmId(HudFrontFile(hud), 0, 0x16);
-        hud->initialVmId = initialId.value;
+        reinterpret_cast<AnimationVmId &>(hud->initialVmId) = CreateAnimationVmId(HudFrontFile(hud), 0, 0x16);
     }
 
     if (!(EmbeddedVm(&hud->mainVms[0])->flags.value & 1u))
