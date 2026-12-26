@@ -10,7 +10,7 @@ void __stdcall ResetSecondaryStateWithEffect(SecondaryActorEffectView *effect,
     const CameraVector *origin)
 {
     if (effect->id > 0)
-        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, origin, effect->id,
+        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, effect->id, origin,
             0xffffffffu, -1.5707963705062866f, 2.200000047683716f);
     EmitSecondaryActorEffects(effect, origin);
     effect->id = 0;

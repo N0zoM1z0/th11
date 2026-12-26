@@ -63,7 +63,7 @@ void __stdcall ClearSceneProjectiles(int filter);
 int __stdcall ClearSecondaryObjectsInRadius(const CameraVector *position, float radius, int mode, int flags);
 int __stdcall ClearSecondaryObjects(int mode, int flags);
 int __stdcall SpawnSecondaryPlayerDrop(SecondaryControllerDropManager *manager,
-    const CameraVector *position, int kind, unsigned int color, float angle, float speed);
+    int kind, const CameraVector *position, unsigned int color, float angle, float speed);
 void __stdcall EnterSecondaryContinueMenu();
 void __stdcall EnterSecondaryGameOverMenu();
 int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self);

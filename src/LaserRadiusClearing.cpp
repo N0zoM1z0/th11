@@ -79,8 +79,8 @@ int LaserLineRadiusClearView::ClearRadius(const CameraVector *center,
                     static_cast<double>(point.x) - 32.0 >= 192.0 ||
                     static_cast<double>(point.y) + 32.0 <= 0.0 ||
                     static_cast<double>(point.y) - 32.0 >= 448.0))
-                    SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &point,
-                        8, 0xffffffff, -1.5707964f, 0.6f);
+                    SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                        &point, 0xffffffff, -1.5707964f, 0.6f);
                 if ((effects & 2) && !(static_cast<double>(point.x) + 32.0 <= -192.0 ||
                     static_cast<double>(point.x) - 32.0 >= 192.0 ||
                     static_cast<double>(point.y) + 32.0 <= 0.0 ||

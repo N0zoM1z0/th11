@@ -161,8 +161,8 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
             else
                 kinds[4] = kinds[2] = 4;
             for (int i = 0; i < 7; ++i)
-                SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &owner->position,
-                    kinds[i], 0xffffff, static_cast<float>(i * static_cast<double>(3.1415927f) / 28.0 +
+                SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, kinds[i],
+                    &owner->position, 0xffffff, static_cast<float>(i * static_cast<double>(3.1415927f) / 28.0 +
                         angle - static_cast<double>(0.3926991f)), 3.0f);
             ResetSecondaryPlayerEmitters(self);
         }

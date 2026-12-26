@@ -159,13 +159,6 @@ candidate_size = 244
 target_sha256 = "e87e96a8927b71490feb196151d36a1ab11f137d4c9ab5e6f706088507a81a6e"
 residual = ["0-2", "7-24", "26-35", "3A-3D", "42-6C", "71-75", "77-7D", "82", "87-88", "8D-99", "9E-9F", "A4-AB", "B0-B5", "BD-C0", "C5-C9", "CE-D2", "D7-D9", "DB", "F4-10B"]
 
-[frontier.convert-items-to-drops]
-function = "ConvertItemsToDrops"
-unit = "convert-items-to-drops"
-candidate_size = 308
-target_sha256 = "5b8218f09687aa377ef70d2ae697410b107ba6ed81c9b02a96257edd33953a51"
-residual = ["68-73", "92-9D", "BC-C7", "FF-10A"]
-
 [frontier.reset-stage-mesh]
 function = "ResetStageMesh"
 unit = "reset-stage-mesh"
@@ -186,13 +179,6 @@ unit = "update-bullet-velocity-tween"
 candidate_size = 370
 target_sha256 = "d7c338da551d22ef3564ef9930e1fce6624f21da46eaad323d5fccdf7bfb8b4f"
 residual = ["0-10", "12-17", "19-69", "6B-6C", "71-72", "74-7A", "7C-8D", "91-A0", "A5-AE", "B0", "B2", "B4-B6", "B8-EE", "F0-10E", "113-144", "146-147", "14C-156", "159-171"]
-
-[frontier.clear-secondary-actors-in-radius]
-function = "ClearSecondaryActorsInRadius"
-unit = "clear-secondary-actors-in-radius"
-candidate_size = 377
-target_sha256 = "c69f07777cbd573d9892f110fbcbd10708345cb7d09c41272bd27559e4ec79b1"
-residual = ["A-14", "19-1C", "1E", "20", "2E", "35", "37", "3F", "49", "55", "8F", "94", "9D", "A3", "AD", "B4", "BA", "BE", "C5", "C7", "D3", "D5", "DD", "E7-EB", "F0-FC", "101-10E", "113-120", "125-134", "139-13C", "141-14E", "153-158", "15D-15E", "163-17C"]
 
 [frontier.load-replay-leaderboard-records]
 function = "LoadReplayLeaderboardRecords"
@@ -235,13 +221,6 @@ unit = "begin-load-animation-document-frontier"
 candidate_size = 450
 target_sha256 = "c01a4feefe1ab5b9943d8cc94f76ba26afc727a755ee8bb0bccb425b9e4fdb18"
 residual = ["52", "94", "A5-E4", "E7-118", "11D-11E", "120-127", "12C-132", "135-136", "13B-14D", "152", "154-16E", "170-177", "17C-18F", "194", "199", "19E-1B0", "1B5-1C5"]
-
-[frontier.emit-secondary-actor-effects]
-function = "EmitSecondaryActorEffects"
-unit = "emit-secondary-actor-effects"
-candidate_size = 457
-target_sha256 = "eedcbb1200b6ab13c1316c61dfd56e54898b16e72be68e392a153e7508afd180"
-residual = ["A9", "B9-BB", "BD-C1"]
 
 [frontier.secondary-debug-hud-precleanup-frontier]
 function = "PrepareSecondaryDebugHudDestruction"
@@ -834,25 +813,12 @@ candidate_size = 156
 target_sha256 = "546f0618d6e7a6b5ff2da3d1504fb6b79ee931f77740ab8685cd6b435deb1eb1"
 residual = ["1F", "25", "30", "4D", "5F", "76"]
 
-[frontier.reset-secondary-state-with-effect-backlog]
-function = "ResetSecondaryStateWithEffect"
-unit = "reset-secondary-state-with-effect-backlog"
-candidate_size = 71
-target_sha256 = "7dcdefcdc5f7b53f4655cdadfd907506d09b98a56ce3ab6b3110e9a83e3353c6"
-residual = ["0-11", "16-1E", "23-29", "2E-30", "35-37", "3A-46"]
-
 [frontier.clear-secondary-actors-in-horizontal-band-backlog]
 function = "ClearSecondaryActorsInHorizontalBand"
 unit = "clear-secondary-actors-in-horizontal-band-backlog"
 candidate_size = 312
 target_sha256 = "8421f829dd32b5e0106f36db97bf83ddfb04cda8e8445006026d11e80c5f14b9"
 residual = ["21", "27", "40", "4C", "61-72", "75-87", "89-AC", "AF-B0", "B2-C7", "C9-E4", "10A-110", "115-116"]
-[frontier.clear-scene-projectiles-in-radius-backlog]
-function = "ClearSceneProjectilesInRadius"
-unit = "clear-scene-projectiles-in-radius-backlog"
-candidate_size = 342
-target_sha256 = "02d9bd5acd038f44e954a3b9bbf28ae5de4e31ab9f082afdb1d34556f4515de2"
-residual = ["7", "34", "3E", "44-48", "4B-5C", "5E-67", "69-6D", "6F-73", "75-78", "7B-83", "88-91", "93-A1", "A6", "A9", "AB", "AD", "AF-B1", "B3-B5", "B7-B9", "BB-DD", "E2-E3", "E8-E9", "EB-F2", "F4", "F9-104", "109", "10E-116", "11B-124", "129-146", "14B-155"]
 
 [frontier.check-secondary-actor-collision-backlog]
 function = "CheckSecondaryActorCollision"
@@ -1069,13 +1035,6 @@ unit = "sample-secondary-special-damage4-backlog"
 candidate_size = 385
 target_sha256 = "a1a5d13054bda676f7ee958dd05816f3e7354007b0329a85685fbec73b3d4078"
 residual = ["9-E", "13-15", "1A-24", "2A-36", "38-39", "3B-9C", "9F-A3", "A5-A9", "AB-B3", "B5-B9", "BB-C3", "C5-C9", "CB-D3", "D5-E5", "E7-F1", "F3-F5", "F7-FB", "FD-137", "139-165", "16A-16E", "170-17A", "17F"]
-
-[frontier.clear-stage-auxiliary-horizontal-band-backlog]
-function = "ClearStageAuxiliaryHorizontalBand"
-unit = "clear-stage-auxiliary-horizontal-band-backlog"
-candidate_size = 294
-target_sha256 = "99b3bc8884750f9880a946581c29a78c0e5e860cdbdd1e9418c3e96a5f2c0c2c"
-residual = ["41-44", "46-49", "54-70", "72-75", "77-87", "89-8E", "95-97", "A6", "C6", "CC", "E0-E6", "EB-F0", "F5-FF", "101-113", "115", "117-118", "11D-12B"]
 
 [frontier.stage-auxiliary-view-destroy-stage-auxiliary-view-backlog]
 function = "StageAuxiliaryView::~StageAuxiliaryView"
@@ -1335,13 +1294,6 @@ unit = "sample-secondary-actor-damage-backlog"
 candidate_size = 1565
 target_sha256 = "56b190d0d28cfacf6d1b6794010cfe25e02adf6f4145ab065055361bdd8b5784"
 residual = ["0-5", "A-16", "18-1C", "1E-1F", "21-3A", "3F-43", "45-4E", "50-71", "73-75", "77-80", "82-86", "8B-95", "9A-9B", "A1-A3", "A5-AE", "B0-CA", "CC-F4", "F6-109", "10B-122", "126-187", "18C-18E", "192-1A5", "1A7-1A8", "1AD-1D1", "1D6-1E5", "1EA-20A", "20F-217", "21D-232", "237-263", "268-26E", "273-282", "287-28A", "28D-295", "29A-29E", "2A0-2A4", "2A9-2E4", "2E6-2F3", "2F8-306", "30B-311", "313-324", "329-32E", "333-34A", "34C-36A", "36F-370", "375-382", "384-3BD", "3BF-3D3", "3D7-3F8", "3FA-426", "428-446", "44B-456", "458", "45A-45B", "460-46B", "46F", "473-4A3", "4A8-4B4", "4B6-4E0", "4E2-4ED", "4EF-4FA", "4FC-50E", "510-52D", "52F-535", "537-575", "577-5EA", "5EF-600", "605-608", "60D-62A"]
-
-[frontier.spawn-secondary-player-drop]
-function = "SpawnSecondaryPlayerDrop"
-unit = "spawn-secondary-player-drop"
-candidate_size = 851
-target_sha256 = "0f7a9966c0e7d4b79ae8504d36e647b6dac76ef914841fc2006782f219272fba"
-residual = ["4", "C-19", "1B-1F", "36-3A", "50", "5A", "5D", "60", "63", "FD", "102-103", "108-114", "119-11B", "120-122", "125-12D", "137", "13A", "13C", "141", "165", "175", "18A-18C", "191-194", "196-197", "19A-1A1", "1A6-1A7", "1AA-1AD", "1B3", "1D6", "1D9-1E3", "1F5-207", "218", "231", "249", "28E", "296", "298-2BA", "318", "31D", "31F", "326", "328", "32D", "330"]
 
 [frontier.load-animation-document-immediate]
 function = "LoadAnimationDocumentImmediate"

@@ -51,8 +51,8 @@ void __stdcall EmitSecondaryActorEffects(SecondaryActorEffectView *effect,
             position.x = static_cast<float>(origin->x + position.x);
             position.y = static_cast<float>(origin->y + position.y);
             position.z = static_cast<float>(origin->z + 0.0);
-            SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &position,
-                category + 1, 0xffffffffu, -1.5707963705062866f, 2.200000047683716f);
+            SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, category + 1,
+                &position, 0xffffffffu, -1.5707963705062866f, 2.200000047683716f);
             float variation = EffectRandomAngle();
             float adjusted = static_cast<float>(angle + 1.57079637050628662109375 +
                 variation * 0.25);

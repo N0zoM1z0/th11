@@ -72,8 +72,8 @@ int LaserInfiniteRadiusClearView::ClearRadius(const CameraVector *center,
                     const float dropDy = center->y - point.y;
                     const float dropDistanceSquared = dx * dx + dropDy * dropDy;
                     if (dropDistanceSquared <= radius)
-                        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &point,
-                            8, 0xffffffff, -1.5707964f, 0.6f);
+                        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                            &point, 0xffffffff, -1.5707964f, 0.6f);
                 }
                 if ((effects & 2) && InfiniteRadiusInViewport(point, margin))
                 {

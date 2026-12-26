@@ -37,16 +37,17 @@ int __stdcall ClearSceneProjectilesInRadius(const CameraVector *position, float 
     {
         if (!projectile->state || projectile->state == 3) continue;
         if (filter && projectile->kind) continue;
-        float dx = projectile->position.x - position->x;
-        float dy = projectile->position.y - position->y;
+        CameraVector delta;
+        delta.x = projectile->position.x - position->x;
+        delta.y = projectile->position.y - position->y;
         float expanded = static_cast<float>(projectile->width * 0.5 + radius);
-        float distance = dx * dx + dy * dy;
+        float distance = delta.x * delta.x + delta.y * delta.y;
         // Native ordered rejection also leaves the unordered comparison on this path.
         if (distance > expanded * expanded) continue;
         ClearSceneProjectile(projectile);
         if (!SceneClearOutside(&projectile->position, 2.0f, 2.0f) && effects)
-            SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &projectile->position,
-                8, 0xffffffff, -1.5707964f, 0.6f);
+            SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                &projectile->position, 0xffffffff, -1.5707964f, 0.6f);
     }
     ClearSecondaryActorsInRadius(position, radius, effects);
     return 0;
@@ -75,7 +76,9 @@ void __stdcall ClearSecondaryActorsInRadius(const CameraVector *position, float 
         if (!(actor->state.flags & 0x800)) continue;
         CameraVector *point = &actor->state.world.position;
         // Keep both rounded displacement components in the same vector.
-        SecondaryVector2 delta = {point->x - position->x, point->y - position->y};
+        CameraVector delta;
+        delta.x = point->x - position->x;
+        delta.y = point->y - position->y;
         float expanded = static_cast<float>(radius + 16.0);
         float distance = delta.x * delta.x + delta.y * delta.y;
         // This owner accepts only ordered less/equal, unlike the scene-pool loop.
@@ -93,8 +96,8 @@ void __stdcall ClearSecondaryActorsInRadius(const CameraVector *position, float 
             if (point->x + 2.0 <= -192.0 || point->x - 2.0 >= 192.0 ||
                 point->y + 2.0 <= 0.0 || point->y - 2.0 >= 448.0) continue;
             if (effects)
-                SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, point,
-                    8, 0xffffffff, -1.5707964f, 0.6f);
+                SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                    point, 0xffffffff, -1.5707964f, 0.6f);
         }
     }
 }

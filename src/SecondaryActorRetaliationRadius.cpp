@@ -66,8 +66,8 @@ void __stdcall ClearSecondaryActorsForSceneRadius(
                             g_SecondaryPlayerControllerInstance),
                         &g_SecondarySceneRetaliationProjectile, &point, 0);
                     if (effects)
-                        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &point,
-                            8, 0xffffffffu, -1.5707963705062866f,
+                        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                            &point, 0xffffffffu, -1.5707963705062866f,
                             0.6000000238418579f);
                 }
             }

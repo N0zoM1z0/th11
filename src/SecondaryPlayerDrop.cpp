@@ -28,7 +28,7 @@ __forceinline int SignedWrap(int index, int modulus)
 // native switch table/alignment region. The separate physical pools and
 // failure/early return paths are retained without adding index guards.
 int __stdcall SpawnSecondaryPlayerDrop(SecondaryControllerDropManager *manager,
-    const CameraVector *position, int kind, unsigned int color, float angle, float speed)
+    int kind, const CameraVector *position, unsigned int color, float angle, float speed)
 {
     int type = kind;
     if (type != 8)
@@ -51,7 +51,7 @@ ordinary_found:
         entry->extra44c = 0.0f;
 
         // Read power after publishing the position, velocity and reset timer.
-        const volatile int &power = g_SecondaryPatternPower;
+        const int &power = g_SecondaryPatternPower;
         if (power >= g_SecondaryPatternMaximumPower)
         {
             switch (type)
@@ -102,17 +102,14 @@ ordinary_found:
     else
     {
         int head = manager->historyHead;
-        ++*reinterpret_cast<unsigned int *>(&manager->historyCount);
         SecondaryDropRecord *entry = &manager->records[150 + head];
-        int count = manager->historyCount;
+        int count = ++manager->historyCount;
         if (entry->state == 0)
         {
-            int group;
-            if (count >= 0x400) group = SignedWrap(head, 32) + 16;
-            else if (count >= 0x200) group = SignedWrap(head, 16) + 8;
-            else if (count >= 0x100) group = SignedWrap(head, 8) + 4;
-            else group = SignedWrap(head, 4);
-            entry->group = group;
+            if (count >= 0x400) entry->group = SignedWrap(head, 32) + 16;
+            else if (count >= 0x200) entry->group = SignedWrap(head, 16) + 8;
+            else if (count >= 0x100) entry->group = SignedWrap(head, 8) + 4;
+            else entry->group = SignedWrap(head, 4);
             entry->state = 5;
             entry->kind = 8;
             entry->visibleKind = 8;

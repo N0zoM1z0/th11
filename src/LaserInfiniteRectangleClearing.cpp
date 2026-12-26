@@ -68,8 +68,8 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
                     removed[samples] = 1;
                     if (generateDrops && !reinterpret_cast<SecondaryViewportPoint428850 *>(&point)->IsOutside(
                         32.0f, 32.0f))
-                        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &point,
-                            8, 0xffffffff, -1.5707964f, 0.6f);
+                        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                            &point, 0xffffffff, -1.5707964f, 0.6f);
                     if (!reinterpret_cast<SecondaryViewportPoint428850 *>(&point)->IsOutside(32.0f, 32.0f))
                         reinterpret_cast<AnimationFileView *>(g_LaserManager->document)->CreatePositionedVmId(
                             &point, params.spriteColor * 2 + 2, 0x16);

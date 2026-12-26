@@ -15860,15 +15860,15 @@ linkages = [
 ]
 
 [units.convert-items-to-drops]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/Item.cpp"
 inputs = []
-support_sources = ["probes/item-manager-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageLifecycle.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmRendererOwner.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp"]
+support_sources = ["probes/convert-items-to-drops-context.cpp", "probes/item-manager-context.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/StageLifecycle.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationVmRendererOwner.cpp", "src/SecondaryPlayerDrop.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryDropPolar.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/ItemConversion"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
 support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"] }
-entry = "ItemManagerProbe@40"
+entry = "ConvertItemsToDropsProbe@12"
 functions = ["ConvertItemsToDrops"]
 symbol = "?ConvertItemsToDrops@@YGHPAUItemInf@@@Z"
 target_address = 0x004240F0
@@ -15876,12 +15876,12 @@ size = 308
 linkages = [
   { offset = 38, type = "DIR32", symbol = "__real@400ccccd", target = 0x00498430 },
   { offset = 44, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
-  { offset = 119, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
-  { offset = 161, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
-  { offset = 203, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+  { offset = 119, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
+  { offset = 161, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
+  { offset = 203, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
   { offset = 213, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
   { offset = 232, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
-  { offset = 270, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+  { offset = 270, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
 ]
 
 # bullet.cpp manager lifetime (same template as item.cpp, /EHs).
@@ -24956,7 +24956,7 @@ linkages = [
   { offset = 325, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
   { offset = 338, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
   { offset = 357, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
-  { offset = 367, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z" },
+  { offset = 367, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z" },
   { offset = 417, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 431, type = "DIR32", target = 0x4981d0, symbol = "__real@4020000000000000" },
 ]
@@ -24992,7 +24992,7 @@ linkages = [
   { offset = 439, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
   { offset = 447, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
   { offset = 464, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
-  { offset = 479, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z" },
+  { offset = 479, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z" },
   { offset = 485, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
   { offset = 547, type = "DIR32", target = 0x4981d0, symbol = "__real@4020000000000000" },
   { offset = 593, type = "DIR32", target = 0x497ee0, symbol = "__real@4030000000000000" },
@@ -25003,40 +25003,39 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryPlayerDrop.cpp"
 inputs = ["src/SecondaryPlayerDrop.hpp"]
-support_sources = ["probes/secondary-player-drop-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDropPolar.cpp"]
-normal_support_sources = ["probes/laser-clearing-context.cpp"]
+support_sources = ["probes/spawn-secondary-player-drop-context.cpp", "probes/secondary-player-drop-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDropPolar.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["probes/laser-clearing-context.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/SecondaryPlayerDrop"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryPlayerDropProbe@24"
+entry = "SpawnSecondaryPlayerDropProbe@32"
 functions = ["SpawnSecondaryPlayerDrop"]
-symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z"
+symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z"
 target_address = 0x00424230
 size = 851
 linkages = [
-  { offset = 65, type = "DIR32", target = 0x497f10, symbol = "__real@c3400000" },
-  { offset = 118, type = "DIR32", target = 0x497f00, symbol = "__real@43400000" },
-  { offset = 162, type = "REL32", target = 0x424670, symbol = "?SetPolar@SecondaryDropPolarVector@@QAEXMM@Z" },
-  { offset = 215, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
-  { offset = 255, type = "DIR32", target = 0x4a56e8, symbol = "?g_SecondaryPatternPower@@3HA" },
-  { offset = 261, type = "DIR32", target = 0x4a5748, symbol = "?g_SecondaryPatternMaximumPower@@3HA" },
-  { offset = 278, type = "DIR32", target = 0x424578, local = true },
-  { offset = 285, type = "DIR32", target = 0x424570, local = true },
-  { offset = 302, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
-  { offset = 325, type = "REL32", target = 0x455b10, symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z" },
-  { offset = 333, type = "REL32", target = 0x44a1e0, symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z" },
-  { offset = 358, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
-  { offset = 379, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 396, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
-  { offset = 417, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 430, type = "DIR32", target = 0x4a8d68, symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A" },
-  { offset = 441, type = "REL32", target = 0x401fd0, symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z" },
-  { offset = 465, type = "REL32", target = 0x44acd0, symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z" },
-  { offset = 700, type = "REL32", target = 0x424670, symbol = "?SetPolar@SecondaryDropPolarVector@@QAEXMM@Z" },
-  { offset = 753, type = "DIR32", target = 0x4a7948, symbol = "?g_AnimationTimeScale@@3MA" },
-  { offset = 832, type = "DIR32", target = 0x424351, local = true },
-  { offset = 836, type = "DIR32", target = 0x424358, local = true },
+  { offset = 65, type = "DIR32", symbol = "__real@c3400000", target = 0x00497F10 },
+  { offset = 118, type = "DIR32", symbol = "__real@43400000", target = 0x00497F00 },
+  { offset = 162, type = "REL32", symbol = "?SetPolar@SecondaryDropPolarVector@@QAEXMM@Z", target = 0x00424670 },
+  { offset = 215, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 255, type = "DIR32", symbol = "?g_SecondaryPatternPower@@3HA", target = 0x004A56E8 },
+  { offset = 261, type = "DIR32", symbol = "?g_SecondaryPatternMaximumPower@@3HA", target = 0x004A5748 },
+  { offset = 278, type = "DIR32", local = true, target = 0x00424578 },
+  { offset = 285, type = "DIR32", local = true, target = 0x00424570 },
+  { offset = 302, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
+  { offset = 325, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
+  { offset = 333, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 358, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
+  { offset = 379, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 396, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
+  { offset = 417, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 430, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
+  { offset = 441, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 465, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 700, type = "REL32", symbol = "?SetPolar@SecondaryDropPolarVector@@QAEXMM@Z", target = 0x00424670 },
+  { offset = 753, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 832, type = "DIR32", local = true, target = 0x00424351 },
+  { offset = 836, type = "DIR32", local = true, target = 0x00424358 },
 ]
-frontier = true
 
 [units.laser-line-rectangle-clear]
 artifact_kind = "linked-pe"
@@ -25065,7 +25064,7 @@ linkages = [
   { offset = 517, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
   { offset = 523, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
   { offset = 538, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
-  { offset = 553, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z" },
+  { offset = 553, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z" },
   { offset = 576, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
   { offset = 598, type = "REL32", target = 0x455b10, symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z" },
   { offset = 604, type = "DIR32", target = 0x497ef0, symbol = "__real@42000000" },
@@ -25144,7 +25143,7 @@ linkages = [
   { offset = 463, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
   { offset = 482, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
   { offset = 497, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
-  { offset = 507, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z" },
+  { offset = 507, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z" },
   { offset = 513, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
   { offset = 541, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
   { offset = 556, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
@@ -25398,7 +25397,7 @@ linkages = [
   { offset = 483, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
   { offset = 489, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
   { offset = 504, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
-  { offset = 519, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z" },
+  { offset = 519, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z" },
   { offset = 529, type = "DIR32", target = 0x497ef0, symbol = "__real@42000000" },
   { offset = 548, type = "REL32", target = 0x428850, symbol = "?IsOutside@SecondaryViewportPoint428850@@QBEHMM@Z" },
   { offset = 571, type = "DIR32", target = 0x4a8e94, symbol = "?g_LaserManager@@3PAVLaserInf@@A" },
@@ -25445,7 +25444,7 @@ linkages = [
   { offset = 524, type = "DIR32", target = 0x4a8e90, symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A" },
   { offset = 543, type = "DIR32", target = 0x498384, symbol = "__real@3f19999a" },
   { offset = 558, type = "DIR32", target = 0x49842c, symbol = "__real@bfc90fdb" },
-  { offset = 568, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z" },
+  { offset = 568, type = "REL32", target = 0x424230, symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z" },
   { offset = 574, type = "DIR32", target = 0x497ee8, symbol = "__real@4040000000000000" },
   { offset = 605, type = "DIR32", target = 0x497ec8, symbol = "__real@c068000000000000" },
   { offset = 626, type = "DIR32", target = 0x497ea0, symbol = "__real@4068000000000000" },
@@ -26955,20 +26954,47 @@ linkages = [
 
 
 [units.emit-secondary-actor-effects]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorEffects.cpp"
 inputs = ["src/SecondaryActorState.hpp", "src/SecondaryEffectPolar.hpp"]
-support_sources = ["probes/secondary-actor-effects-context.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "probes/random-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp"]
-normal_support_sources = ["src/SecondaryEffectPolar.cpp", "probes/laser-clearing-context.cpp"]
+support_sources = ["probes/emit-secondary-actor-effects-context.cpp", "probes/secondary-actor-effects-context.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "probes/random-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryDropPolar.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/SecondaryEffectPolar.cpp", "probes/laser-clearing-context.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/SecondaryActorEffects"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryActorEffectsProbe@8"
+entry = "EmitSecondaryActorEffectsProbe@16"
 functions = ["EmitSecondaryActorEffects"]
 symbol = "?EmitSecondaryActorEffects@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z"
 target_address = 0x004101D0
 size = 457
-linkages = []
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004C2F00 },
+  { offset = 16, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00458C30 },
+  { offset = 34, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 40, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x00498028 },
+  { offset = 61, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x00497E48 },
+  { offset = 79, type = "DIR32", symbol = "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@", target = 0x00497E90, addend = -16 },
+  { offset = 130, type = "REL32", symbol = "?SetPolar@SecondaryEffectPolarVector@@QAEXMMM@Z", target = 0x00419BB0 },
+  { offset = 135, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004C2F00 },
+  { offset = 140, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00458C30 },
+  { offset = 158, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 164, type = "DIR32", symbol = "__real@3df0000000000000", target = 0x00498030 },
+  { offset = 174, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
+  { offset = 196, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 260, type = "DIR32", symbol = "__real@0000000000000000", target = 0x00497EC0 },
+  { offset = 270, type = "DIR32", symbol = "__real@400ccccd", target = 0x00498430 },
+  { offset = 280, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 290, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
+  { offset = 295, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004C2F00 },
+  { offset = 300, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00458C30 },
+  { offset = 318, type = "DIR32", symbol = "__real@4f800000", target = 0x00497F98 },
+  { offset = 324, type = "DIR32", symbol = "__real@3e00000000000000", target = 0x00498028 },
+  { offset = 331, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x00497E48 },
+  { offset = 345, type = "DIR32", symbol = "??_C@_0P@GHFPNOJB@bad?5allocation?$AA@", target = 0x00497E90, addend = -16 },
+  { offset = 359, type = "DIR32", symbol = "__real@3fd0000000000000", target = 0x00498448 },
+  { offset = 369, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x00498278 },
+  { offset = 387, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x00458ED0 },
+  { offset = 441, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
 
 
 [units.select-secondary-host-camera]
@@ -27150,19 +27176,32 @@ linkages = [
 ]
 
 [units.clear-secondary-actors-in-radius]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryClearing.cpp"
 inputs = ["src/SecondaryClearing.hpp"]
-support_sources = ["probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "probes/laser-clearing-callees-context.cpp"]
+support_sources = ["probes/clear-secondary-actors-in-radius-context.cpp", "probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/SecondaryDropPolar.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/SecondaryActorRadiusClear"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryClearingProbe@36"
+entry = "ClearSecondaryActorsInRadiusProbe@20"
 functions = ["ClearSecondaryActorsInRadius"]
 symbol = "?ClearSecondaryActorsInRadius@@YGXPBUCameraVector@@MH@Z"
 target_address = 0x00412990
 size = 381
-linkages = []
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 25, type = "DIR32", symbol = "__real@4000000000000000", target = 0x00497E68 },
+  { offset = 88, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+  { offset = 237, type = "DIR32", symbol = "__real@c068000000000000", target = 0x00497EC8 },
+  { offset = 255, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 273, type = "DIR32", symbol = "__real@0000000000000000", target = 0x00497EC0 },
+  { offset = 291, type = "DIR32", symbol = "__real@407c000000000000", target = 0x00497EB8 },
+  { offset = 311, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
+  { offset = 319, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 334, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 349, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
+  { offset = 355, type = "DIR32", symbol = "__real@4000000000000000", target = 0x00497E68 },
+]
 
 [units.position-secondary-damage-animation]
 artifact_kind = "linked-pe"
@@ -31792,24 +31831,31 @@ linkages = [
   { offset = 0x64, type = "DIR32", symbol = "__real@400ccccd", target = 0x00498430 },
   { offset = 0x6a, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
   { offset = 0x79, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
-  { offset = 0x83, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+  { offset = 0x83, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
   { offset = 0x89, type = "REL32", symbol = "?EmitSecondaryActorEffects@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z", target = 0x004101D0 },
 ]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.reset-secondary-state-with-effect-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorEffectReset.cpp"
 inputs = []
+support_sources = ["probes/reset-secondary-state-with-effect-context.cpp", "src/AngleMath.cpp", "src/AnimationVm.cpp", "src/MeshEffects.cpp", "src/Random.cpp", "src/SecondaryActorEffects.cpp", "src/SecondaryDropPolar.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryPlayerDrop.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/SecondaryActorEffectResetBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?ResetSecondaryStateWithEffect@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z"
+entry = "ResetSecondaryStateWithEffectProbe@16"
 functions = ["ResetSecondaryStateWithEffect"]
 symbol = "?ResetSecondaryStateWithEffect@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z"
 target_address = 0x00410190
 size = 58
-linkages = []
+linkages = [
+  { offset = 11, type = "DIR32", symbol = "__real@400ccccd", target = 0x00498430 },
+  { offset = 17, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
+  { offset = 30, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 40, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
+  { offset = 46, type = "REL32", symbol = "?EmitSecondaryActorEffects@@YGXPAUSecondaryActorEffectView@@PBUCameraVector@@@Z", target = 0x004101D0 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.clear-secondary-actors-in-horizontal-band-backlog]
@@ -31833,7 +31879,7 @@ linkages = [
   { offset = 0xf9, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
   { offset = 0xff, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
   { offset = 0x10e, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
-  { offset = 0x11d, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
+  { offset = 0x11d, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
 ]
 
 # Retain the dispatcher callers that select the native position receiver.
@@ -32000,19 +32046,32 @@ linkages = [
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryClearing context; fields unreviewed.
 [units.clear-scene-projectiles-in-radius-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryClearing.cpp"
 inputs = ["src/SecondaryClearing.hpp"]
-support_sources = ["probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp"]
+support_sources = ["probes/clear-scene-projectiles-in-radius-context.cpp", "probes/secondary-clearing-context.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/SecondaryDropPolar.cpp", "src/SecondaryPlayerDrop.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/SecondaryClearing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "SecondaryClearingProbe@36"
+entry = "ClearSceneProjectilesInRadiusProbe@24"
 functions = ["ClearSceneProjectilesInRadius"]
 symbol = "?ClearSceneProjectilesInRadius@@YGHPBUCameraVector@@MHH@Z"
 target_address = 0x0040AF90
 size = 334
-linkages = []
+linkages = [
+  { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 12, type = "DIR32", symbol = "?g_SceneClearPool@@3PAUSceneClearPoolView@@A", target = 0x004A8D68 },
+  { offset = 55, type = "DIR32", symbol = "__real@4008000000000000", target = 0x00498168 },
+  { offset = 150, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 210, type = "REL32", symbol = "?ClearSceneProjectile@@YGHPAUSceneClearProjectileView@@@Z", target = 0x0040AE90 },
+  { offset = 216, type = "DIR32", symbol = "__real@40000000", target = 0x004981A8 },
+  { offset = 233, type = "REL32", symbol = "?SceneClearOutside@@YGHPBUCameraVector@@MM@Z", target = 0x0040B8A0 },
+  { offset = 249, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 255, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
+  { offset = 270, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 285, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
+  { offset = 319, type = "REL32", symbol = "?ClearSecondaryActorsInRadius@@YGXPBUCameraVector@@MH@Z", target = 0x00412990 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.begin-secondary-collision-backlog]
@@ -32999,31 +33058,30 @@ linkages = [
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.clear-stage-auxiliary-horizontal-band-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageAuxiliaryHorizontalBand.cpp"
 inputs = []
-support_sources = ["src/SecondaryActorHorizontalBand.cpp", "src/SecondaryClearing.cpp", "probes/secondary-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorViewport.cpp", "src/AnimationRendererDispatch.cpp"]
-normal_support_sources = ["probes/laser-clearing-context.cpp", "src/SecondaryActorViewport.cpp"]
+support_sources = ["probes/clear-stage-auxiliary-horizontal-band-context.cpp", "src/SecondaryActorHorizontalBand.cpp", "src/SecondaryClearing.cpp", "probes/secondary-clearing-context.cpp", "src/SecondaryPlayerDrop.cpp", "probes/secondary-player-drop-context.cpp", "src/LaserClearing.cpp", "probes/laser-clearing-context.cpp", "probes/laser-clearing-callees-context.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorViewport.cpp", "src/AnimationRendererDispatch.cpp", "src/SecondaryDropPolar.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["probes/laser-clearing-context.cpp", "src/SecondaryActorViewport.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/StageAuxiliaryHorizontalBandBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?ClearStageAuxiliaryHorizontalBand@@YGHPBUCameraVector@@MH@Z"
+entry = "ClearStageAuxiliaryHorizontalBandProbe@20"
 functions = ["ClearStageAuxiliaryHorizontalBand"]
 symbol = "?ClearStageAuxiliaryHorizontalBand@@YGHPBUCameraVector@@MH@Z"
 target_address = 0x0040B0E0
 size = 300
 linkages = [
-  { offset = 0x1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
-  { offset = 0xe, type = "DIR32", symbol = "?g_SceneClearPool@@3PAUSceneClearPoolView@@A", target = 0x004A8D68 },
-  { offset = 0x39, type = "DIR32", symbol = "__real@4008000000000000", target = 0x00498168 },
-  { offset = 0xa8, type = "REL32", symbol = "?ClearSceneProjectile@@YGHPAUSceneClearProjectileView@@@Z", target = 0x0040AE90 },
-  { offset = 0xae, type = "DIR32", symbol = "__real@40000000", target = 0x004981A8 },
-  { offset = 0xbf, type = "REL32", symbol = "?SceneClearOutside@@YGHPBUCameraVector@@MM@Z", target = 0x0040B8A0 },
-  { offset = 0xcf, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
-  { offset = 0xd5, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
-  { offset = 0xe4, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
-  { offset = 0xf3, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@PBUCameraVector@@HIMM@Z", target = 0x00424230 },
-  { offset = 0x11f, type = "REL32", symbol = "?ClearSecondaryActorsInHorizontalBand@@YGXPBUCameraVector@@MH@Z", target = 0x00412B10 },
+  { offset = 1, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 14, type = "DIR32", symbol = "?g_SceneClearPool@@3PAUSceneClearPoolView@@A", target = 0x004A8D68 },
+  { offset = 57, type = "DIR32", symbol = "__real@4008000000000000", target = 0x00498168 },
+  { offset = 168, type = "REL32", symbol = "?ClearSceneProjectile@@YGHPAUSceneClearProjectileView@@@Z", target = 0x0040AE90 },
+  { offset = 174, type = "DIR32", symbol = "__real@40000000", target = 0x004981A8 },
+  { offset = 191, type = "REL32", symbol = "?SceneClearOutside@@YGHPBUCameraVector@@MM@Z", target = 0x0040B8A0 },
+  { offset = 207, type = "DIR32", symbol = "__real@3f19999a", target = 0x00498384 },
+  { offset = 213, type = "DIR32", symbol = "?g_SecondaryControllerDrops@@3PAUSecondaryControllerDropManager@@A", target = 0x004A8E90 },
+  { offset = 228, type = "DIR32", symbol = "__real@bfc90fdb", target = 0x0049842C },
+  { offset = 243, type = "REL32", symbol = "?SpawnSecondaryPlayerDrop@@YGHPAUSecondaryControllerDropManager@@HPBUCameraVector@@IMM@Z", target = 0x00424230 },
+  { offset = 287, type = "REL32", symbol = "?ClearSecondaryActorsInHorizontalBand@@YGXPBUCameraVector@@MH@Z", target = 0x00412B10 },
 ]
 
 # No-unit backlog frontier in the existing build/match-linked/StageAuxiliaryStorageConstructor context; fields unreviewed.

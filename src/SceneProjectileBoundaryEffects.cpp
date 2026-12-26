@@ -72,7 +72,7 @@ int __stdcall UpdateSceneProjectileBoundaryEffects(int effects)
         projectile->flags |= 8u;
         if (effects)
             SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops,
-                &projectile->position, 8, 0xffffffffu,
+                8, &projectile->position, 0xffffffffu,
                 -1.5707963705062866f, 0.6000000238418579f);
 
         AnimationVmView *vm = FindAnimationVmById(g_RenderBatch,

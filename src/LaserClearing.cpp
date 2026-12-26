@@ -52,8 +52,8 @@ int LaserLineClearView::ClearBeam(int generateDrops, int respectProtection)
                 &point, params.spriteColor * 2 + 2, 0x16);
             if (generateDrops && !(point.x + 32.0 <= -192.0 || point.x - 32.0 >= 192.0 ||
                 point.y + 32.0 <= 0.0 || point.y - 32.0 >= 448.0))
-                SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &point,
-                    8, 0xffffffff, -1.5707964f, 0.6f);
+                SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                    &point, 0xffffffff, -1.5707964f, 0.6f);
             AddClearPosition(&point, point, step);
             distance = distance + 16.0;
         } while (distance + 8.0 < unknown058);
@@ -85,8 +85,8 @@ int LaserInfiniteClearView::ClearBeam(int generateDrops, int respectProtection)
                     &point, params.spriteColor * 2 + 2, 0x16);
                 if (generateDrops && !(point.x + 32.0 <= -192.0 || point.x - 32.0 >= 192.0 ||
                     point.y + 32.0 <= 0.0 || point.y - 32.0 >= 448.0))
-                    SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, &point,
-                        8, 0xffffffff, -1.5707964f, 0.6f);
+                    SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, 8,
+                        &point, 0xffffffff, -1.5707964f, 0.6f);
             }
             AddClearCoordinate(point.x, step.x);
             AddClearCoordinate(point.y, step.y);

@@ -6506,6 +6506,20 @@ A playfield-to-window conversion (`x + 32 + 192`, `y + 16`, `z`) written as a
 helper that returns `Vector(x, y, z)` schedules its loads after an earlier
 member store; the same arithmetic written in place moves them ahead of it.
 
+## Parameter order, open callers and reversed loops
+
+- LTCG picks a private register for each parameter, but the caller evaluates arguments in declaration order. A swapped
+  EAX/ECX pair in every caller of one function means its parameters are declared in the wrong order.
+  `SpawnSecondaryPlayerDrop` is `(manager, kind, position, ...)`; the color tweens are `(vm, initial, target, ...)`.
+- The callee's own register choice comes from its body. In `SpawnSecondaryPlayerDrop`, assigning `entry->group`
+  directly in each branch, instead of through a local, moved all three register parameters to their native homes.
+- A constant that every linked caller passes is folded into the callee (`push -1` disappears). The probe needs one
+  extra call to each direct callee with arguments read from memory.
+- `sub reg,1; jne` with the counter loaded after the induction pointers is a compiler-reversed
+  `for (index = 0; index < N; ++index)`. A hand-written down-counter loads the constant first.
+- Early exits before the register pushes (shrink wrapping) disappear when the probe caller is recursive.
+- Small position deltas in the clearing functions are three-component vectors; the unused `z` still owns a frame word.
+
 ## Duplicate cases, missing defaults and deep alignment (2026-12-26)
 
 - **Merged duplicate cases still consume registers.** `ReadGlobalInt` missed two

@@ -27,7 +27,7 @@ int __stdcall FinishSecondaryActorEffect(SecondaryActorManagerView *self)
     CameraVector *position = &self->state.world.position;
     SecondaryActorEffectView *effect = &self->state.effect;
     if (effect->id > 0)
-        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, position, effect->id,
+        SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, effect->id, position,
             0xffffffffu, -1.5707963705062866f, 2.200000047683716f);
     EmitSecondaryActorEffects(effect, position);
     effect->id = 0;
