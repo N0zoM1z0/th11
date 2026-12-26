@@ -17,14 +17,14 @@ __forceinline void ConfigureColor(AnimationIntVectorTween *self,
     self->mode = mode;
     // Expand the packed channels in RGB order into BGR integer vectors.
     AnimationIntVector targetColor, initialColor;
-    targetColor.z = target->red;
-    targetColor.y = target->green;
-    targetColor.x = target->blue;
     initialColor.z = initial->red;
     initialColor.y = initial->green;
     initialColor.x = initial->blue;
-    self->target = targetColor;
+    targetColor.z = target->red;
+    targetColor.y = target->green;
+    targetColor.x = target->blue;
     self->initial = initialColor;
+    self->target = targetColor;
     ResetTime(&self->time);
 }
 }
@@ -44,12 +44,12 @@ void __stdcall InsertAnimationRelatedNode(AnimationVmNode *after, AnimationVmNod
 }
 
 void __stdcall SetAnimationColorTween(AnimationVmView *vm,
-    const AnimationColorTriple *target, const AnimationColorTriple *initial,
+    const AnimationColorTriple *initial, const AnimationColorTriple *target,
     int duration, unsigned char mode)
 { ConfigureColor(&State(vm)->colorTween, target, initial, duration, mode); }
 
 void __stdcall SetAnimationColor2Tween(AnimationVmView *vm,
-    const AnimationColorTriple *target, const AnimationColorTriple *initial,
+    const AnimationColorTriple *initial, const AnimationColorTriple *target,
     int duration, unsigned char mode)
 { ConfigureColor(&State(vm)->color2Tween, target, initial, duration, mode); }
 

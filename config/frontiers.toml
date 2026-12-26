@@ -117,20 +117,6 @@ candidate_size = 195
 target_sha256 = "f14016cab990f5549a74e104665ff2fd66c556b3734001dc0400410d9a3c3bbc"
 residual = ["74-7C", "81-8B", "90-91", "96-C6"]
 
-[frontier.set-animation-color-tween]
-function = "SetAnimationColorTween"
-unit = "set-animation-color-tween"
-candidate_size = 216
-target_sha256 = "d1b9d0f6778198294ee8e78e0103fca4d2101429ce297bec3c5ebb7bdd813bdc"
-residual = ["4-1A", "1D-2A", "2D-2E", "32-33", "37-3D", "3F-53", "5D", "63", "69", "6F", "76", "7C"]
-
-[frontier.set-animation-color2-tween]
-function = "SetAnimationColor2Tween"
-unit = "set-animation-color2-tween"
-candidate_size = 216
-target_sha256 = "382a417f974829adb848520bee5e08d8453f85c37e0776cf8adbac7d3ac129f5"
-residual = ["4-1B", "1D-2A", "2D-2E", "32-33", "37-53", "5D", "63", "69", "6F", "76", "7C"]
-
 [frontier.present-frame]
 function = "PresentFrame"
 unit = "present-frame"
@@ -200,13 +186,6 @@ unit = "update-bullet-velocity-tween"
 candidate_size = 370
 target_sha256 = "d7c338da551d22ef3564ef9930e1fce6624f21da46eaad323d5fccdf7bfb8b4f"
 residual = ["0-10", "12-17", "19-69", "6B-6C", "71-72", "74-7A", "7C-8D", "91-A0", "A5-AE", "B0", "B2", "B4-B6", "B8-EE", "F0-10E", "113-144", "146-147", "14C-156", "159-171"]
-
-[frontier.destroy-runtime-hint-manager]
-function = "DestroyRuntimeHintManager"
-unit = "destroy-runtime-hint-manager"
-candidate_size = 362
-target_sha256 = "713e3870989f37501757544fd679de2288628b9cabaa4c37e2c84a6baf502de8"
-residual = ["144-14F", "154-158", "15D-15E", "166"]
 
 [frontier.clear-secondary-actors-in-radius]
 function = "ClearSecondaryActorsInRadius"

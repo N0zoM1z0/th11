@@ -430,7 +430,7 @@ animation_jump:
             target.green = static_cast<unsigned char>(green);
             target.red = static_cast<unsigned char>(red);
             int duration = ReadI(self, instruction, 0);
-            SetAnimationColorTween(self, &target, &initial, duration, static_cast<unsigned char>(Words(instruction)[1]));
+            SetAnimationColorTween(self, &initial, &target, duration, static_cast<unsigned char>(Words(instruction)[1]));
             break;
         }
         case 58:
@@ -451,7 +451,7 @@ animation_jump:
             target.green = static_cast<unsigned char>(green);
             target.red = static_cast<unsigned char>(red);
             int duration = ReadI(self, instruction, 0);
-            SetAnimationColor2Tween(self, &target, &initial, duration, static_cast<unsigned char>(Words(instruction)[1]));
+            SetAnimationColor2Tween(self, &initial, &target, duration, static_cast<unsigned char>(Words(instruction)[1]));
             break;
         }
         case 79:

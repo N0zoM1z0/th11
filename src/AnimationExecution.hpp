@@ -23,10 +23,10 @@ void __stdcall ResetAnimationVectorTweenTime(StageVectorTween *self);
 void __stdcall InsertAnimationRelatedNode(AnimationVmNode *after, AnimationVmNode *node);
 void __stdcall SetAnimationScaleTween(AnimationVmView *vm,
     const AnimationFloatPair *initial, const AnimationFloatPair *target, int duration, unsigned char mode);
-void __stdcall SetAnimationColorTween(AnimationVmView *vm, const AnimationColorTriple *target,
-    const AnimationColorTriple *initial, int duration, unsigned char mode);
-void __stdcall SetAnimationColor2Tween(AnimationVmView *vm, const AnimationColorTriple *target,
-    const AnimationColorTriple *initial, int duration, unsigned char mode);
+void __stdcall SetAnimationColorTween(AnimationVmView *vm, const AnimationColorTriple *initial,
+    const AnimationColorTriple *target, int duration, unsigned char mode);
+void __stdcall SetAnimationColor2Tween(AnimationVmView *vm, const AnimationColorTriple *initial,
+    const AnimationColorTriple *target, int duration, unsigned char mode);
 void __stdcall SetAnimationAlphaTween(AnimationVmView *vm, int duration,
     unsigned char mode, unsigned char initial, unsigned char target);
 void __stdcall SetAnimationAlpha2Tween(AnimationVmView *vm, int duration,
