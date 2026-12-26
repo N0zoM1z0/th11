@@ -206,8 +206,8 @@ void __stdcall InitializeSecondarySpellStage(
     SetStageSpellChildDuration(effectVm, 0x8a, duration);
 
     stage->scoreDuration = duration;
-    const int level = SpellGameInputs().stage;
     const int difficulty = SpellGameInputs().difficulty;
+    const int level = SpellGameInputs().stage;
     stage->score = (difficulty + level) * 1000000;
     stage->scoreInitial = stage->score;
     if (stage->scoreInitial >= 100000000)

@@ -6575,3 +6575,7 @@ and `InitializeSecondarySpellStage`:
   adding or dropping `switch` cases at the end of the spell-stage initializer
   flips a `strcpy` near its start. There, two `int` locals narrowed into the
   byte pair at `+0x41c` give the native count; byte-typed locals do not.
+- Relocated fields hide which member of a global is read. The spell-stage
+  initializer compared equal while loading `stage` before `difficulty`; only
+  the binding check in `validate-tracking.py` showed two bases for one symbol.
+  Run it before committing a new exact unit.
