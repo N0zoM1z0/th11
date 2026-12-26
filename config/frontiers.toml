@@ -26,13 +26,6 @@ candidate_size = 31
 target_sha256 = "99c01ae6f046a2d1e2c16553a850506465958e0b0d182f503dc96c0b18b789f7"
 residual = ["0", "2", "8", "13", "1D"]
 
-[frontier.load-animation-document-immediate]
-function = "LoadAnimationDocumentImmediate"
-unit = "load-animation-document-immediate"
-candidate_size = 73
-target_sha256 = "330d46a9142b24e1d20b5d08fca9323b01855940135dfe4d21f81dcc64e03d82"
-residual = ["0-9", "E", "13-18", "1D-27", "2A-2E", "30-36", "3B-48"]
-
 [frontier.create-hint-manager]
 function = "CreateHintManager"
 unit = "create-hint-manager"
@@ -179,13 +172,6 @@ unit = "hint-manager-constructor"
 candidate_size = 241
 target_sha256 = "92c715ce27132bfefd42623031ce6572157ecf64c9a10b8bbba5f3384fc228fa"
 residual = ["13-14", "16-17", "19-1A", "1D", "20", "22-23", "25-26", "29", "2B-2C", "2E-2F", "32", "34-35", "37-38", "3B", "3D-3E", "40-41", "44", "46-47", "49-4A", "4D", "4F-50", "52-53", "56", "58-59", "5B-5C", "5E-5F", "64-65", "68", "6E", "73-74", "79-7A", "80", "85-86", "8B-8C", "92", "97-98", "9D-9E", "A4", "A9-AA", "AF-B0", "B6", "BB-BC", "C1-C2", "C8", "CD-CE", "D2-E0", "E2-E3"]
-
-[frontier.initialize-primary-stage-scripts-frontier]
-function = "InitializePrimaryStageScripts"
-unit = "initialize-primary-stage-scripts-frontier"
-candidate_size = 246
-target_sha256 = "968dc65dd83196735f11d798b81a14f96d26c80061dea6bed0d625cb767f4816"
-residual = ["2", "25-27", "29-41", "5F", "69", "73", "A3", "A7", "B4", "C3", "C9", "D6", "E0-E6", "E9", "EE-F8"]
 
 [frontier.update-bullet-manager]
 function = "BulletUpdateManagerView::Update"
@@ -812,13 +798,6 @@ candidate_size = 816
 target_sha256 = "d14606de62782de0b880c3b907dbcec6c0da21725c6fedcc4aafa6ca35b4e5b2"
 residual = ["F4-F6", "FB-101", "104-110", "112-115", "121-122", "124", "12A", "12C-12E", "131", "137-139", "13E-145", "153-156", "158", "15A-15C", "165", "16B", "170", "19F", "1D3-1D5", "1DA-200", "205-215", "21A", "21F-23C", "241-245", "247-254", "259-26D", "272-276", "278-288", "28D-291", "293-2A3", "2A8-2C1", "2C6-2C8", "2CD-2D7", "2DC-327", "32C-32F"]
 
-[frontier.draw-menu-controller-backlog]
-function = "DrawMenuController"
-unit = "draw-menu-controller-backlog"
-candidate_size = 112
-target_sha256 = "3af9f66e4fdf1e11ed9dfc9ef91c7e6125067d62c4cf6b0e1697cc4b61c817ce"
-residual = ["0-2", "4", "6-D", "12-13", "18-1A", "1C-1F", "24-2A", "35-37", "3C-3D", "40-43", "48-4F", "70-8B"]
-
 [frontier.tween-menu-music-position-backlog]
 function = "TweenMenuMusicPosition"
 unit = "tween-menu-music-position-backlog"
@@ -922,13 +901,6 @@ unit = "capture-screenshot-backlog"
 candidate_size = 542
 target_sha256 = "368b22159d48af66586dc124e0e1d862230dc61be09c5671951c8686ff25dc64"
 residual = ["2", "A-C", "E", "13-18", "1D-23", "2D", "44", "A3", "A7-A9", "BA", "C0-C6", "CC", "D1", "D6-E0", "E5-E8", "ED-F6", "FB-FE", "100", "105-108", "10D-111", "116", "11B", "120-126", "128", "12D-12E", "133-135", "137-141", "146-14D", "152-157", "159", "15E-166", "16B-176", "17B", "17D-1A5", "1AA-1F1", "1F6", "1FB-1FF", "204-21D"]
-
-[frontier.handle-screenshot-hotkey-backlog]
-function = "HandleScreenshotHotkey"
-unit = "handle-screenshot-hotkey-backlog"
-candidate_size = 157
-target_sha256 = "2738ff0807748e1555f5ffd59b03a1ca9102364aff27c8ebac294c7124028379"
-residual = ["2", "10", "14", "19-1A", "21-25", "39", "4B", "63", "70", "7C", "7E", "80-82", "87-91", "96-99", "9B-9C"]
 
 [frontier.create-secondary-host-actor-backlog]
 function = "CreateSecondaryHostActor"
@@ -1047,13 +1019,6 @@ candidate_size = 129
 target_sha256 = "780698f9affc682471959ed7f1049e916f1196f43ee19f90fa22738a2ef3346e"
 residual = ["0-7", "9-12", "17-18", "1D-23", "28-2C", "2E-32", "34-35", "3A-3E", "40-44", "46-4A", "4C", "51-55", "57-59", "5C-5E", "61-6B", "6E-71", "74-76", "80-81"]
 
-[frontier.enter-secondary-continue-menu-backlog]
-function = "EnterSecondaryContinueMenu"
-unit = "enter-secondary-continue-menu-backlog"
-candidate_size = 275
-target_sha256 = "0f8843afcdb56b8655c74308ba2b854e2665a29d21878b9dcbdf7d3a5cffed74"
-residual = ["3", "5", "A-E", "11-14", "16-17", "1C-5F", "64-71", "76-7E", "83-8C", "91-92", "97-A4", "A6-AB", "B0-BB", "C0-C1", "C6-C9", "CE-D7", "DC-DF", "E4", "E9-EA", "EF-F0", "F5-F9", "FB-FC", "101-105", "10A-10D", "10F-110"]
-
 [frontier.enter-secondary-game-over-menu-backlog]
 function = "EnterSecondaryGameOverMenu"
 unit = "enter-secondary-game-over-menu-backlog"
@@ -1081,13 +1046,6 @@ unit = "begin-secondary-player-death-backlog"
 candidate_size = 715
 target_sha256 = "41043e181027c8b72f2cb0884a366db6405083040b7d56cb11cbe7f18693c43c"
 residual = ["D-11", "16-1F", "24-25", "2A-2D", "32-37", "3C-3E", "43-44", "49-4A", "4F-55", "57-58", "5B-5F", "61-66", "6B-76", "78-7C", "7E-82", "84-88", "8A-8E", "90-94", "96-9A", "9C-A0", "A2", "A6-AA", "AC-B7", "B9-BD", "BF-C3", "C5-C9", "CB-CF", "D1-D6", "DB-DE", "E2-E9", "10B-10C", "121-127", "196-1B8", "1BB-1DE", "1E1-1FB", "1FD-227", "22C-23D", "23F-240", "245-246", "24B-268", "26A", "26F-275", "27A-27B", "280-293", "298-29C", "29E-2A0", "2A2", "2A4", "2A9-2AD", "2B2-2B3", "2B6-2CA"]
-
-[frontier.create-secondary-player-controller-backlog]
-function = "CreateSecondaryPlayerController"
-unit = "create-secondary-player-controller-backlog"
-candidate_size = 152
-target_sha256 = "3bd6d31c403cd69f76a7826d3bdb4bb9aff14967887bdbbec23c99b603868b78"
-residual = ["E-10", "15-1F", "22-27", "2C-38", "3B-41", "46-51", "55", "5A-63", "77", "83", "8A", "96"]
 
 [frontier.update-secondary-player-movement-backlog]
 function = "UpdateSecondaryPlayerMovement"
@@ -1200,13 +1158,6 @@ unit = "sample-secondary-special-damage4-backlog"
 candidate_size = 385
 target_sha256 = "a1a5d13054bda676f7ee958dd05816f3e7354007b0329a85685fbec73b3d4078"
 residual = ["9-E", "13-15", "1A-24", "2A-36", "38-39", "3B-9C", "9F-A3", "A5-A9", "AB-B3", "B5-B9", "BB-C3", "C5-C9", "CB-D3", "D5-E5", "E7-F1", "F3-F5", "F7-FB", "FD-137", "139-165", "16A-16E", "170-17A", "17F"]
-
-[frontier.draw-secondary-effect-backlog]
-function = "DrawSecondaryEffect"
-unit = "draw-secondary-effect-backlog"
-candidate_size = 82
-target_sha256 = "8ad9c1c5e9ef7ef42e869a50689ce1d5ade1813d30d25afefb3fa15ecfbf3911"
-residual = ["6", "11-19", "1B-25", "2A-31", "36-3D", "40-49", "4E-53"]
 
 [frontier.clear-stage-auxiliary-horizontal-band-backlog]
 function = "ClearStageAuxiliaryHorizontalBand"
@@ -1425,13 +1376,6 @@ candidate_size = 2378
 target_sha256 = "5fc70f824128d20260cae3b05811df20392329981d5e43e799791203839f41a2"
 residual = ["40", "45", "47", "4F", "119", "124", "139", "161-163", "167-16B", "16D", "17A", "189", "18E", "194", "1EF", "1F4-1F6", "1F8-204", "206-208", "20B-20C", "211-218", "21D-23F", "242-251", "256", "25B-25C", "261-262", "267-275", "278-27A", "27F-287", "289-28C", "28E-2A9", "2AE-2B3", "2B8-2BE", "2C3-2C4", "2C9-2CA", "2CF-2D5", "2D7-2E1", "2E6", "2EB-2F0", "2F5-2F9", "2FE", "303-307", "309-32A", "32C-32F", "333-339", "33B-344", "346-347", "34C-34D", "350-35D", "35F-360", "365-366", "36B-370", "375-37A", "37F-383", "388-3B5", "3BA-3BE", "3C0-3C9", "3CC-3CE", "46D", "473-475", "47A-47B", "480-485", "48A-48F", "493-4A5", "713", "731", "747", "7DF", "87F", "885", "887-888"]
 
-[frontier.begin-secondary-collision-backlog]
-function = "BeginSecondaryCollision"
-unit = "begin-secondary-collision-backlog"
-candidate_size = 565
-target_sha256 = "9a971d251a9213d05b78e9d0890e574834c488abfa14dba32b0b77867b0d43c9"
-residual = ["2-3", "8-11", "14", "16-17", "1C-22", "24-2A", "36", "38-41", "43-45", "4A-51", "53-58", "5D-5E", "60", "62-65", "6A-70", "72-73", "75-7E", "80", "85-8C", "91-93", "98-99", "9E-9F", "A4", "A9-B2", "B6-BF", "C5-CB", "D0-D1", "D6-D8", "DD-DE", "E3-E4", "E9-F3", "F8-103", "105-10C", "111-11F", "121-122", "127-128", "12C-13C", "141-143", "147-151", "153-160", "162-168", "16D", "172-173", "175-197", "199-19B", "19F-1A2", "1A4", "1A9-1B0", "1B3-1B5", "1B7-1BF", "1C1-1C4", "1C6-1CC", "1D1-1D2", "1D7-1E6", "1E8-1EB", "1ED-1F4", "1F6-204", "209-20F", "214-215", "21A-234"]
-
 [frontier.enter-secondary-pause-menu-backlog]
 function = "EnterSecondaryPauseMenu"
 unit = "enter-secondary-pause-menu-backlog"
@@ -1459,13 +1403,6 @@ unit = "assign-menu-joystick-button-backlog"
 candidate_size = 210
 target_sha256 = "2e1274f8370cec677964a637fb9ca10e4521c02ec823c21d2eaf2f51c1c73ca0"
 residual = ["0-C", "E-4D", "4F-6C", "6E-8B", "8D-AA", "AC-BC", "C1-C3", "C8-D1"]
-
-[frontier.initialize-secondary-player-controller-backlog]
-function = "InitializeSecondaryPlayerController"
-unit = "initialize-secondary-player-controller-backlog"
-candidate_size = 1553
-target_sha256 = "01b1248c5f438bc40de5696a20c9690826dc244ca4f73eb06be1ea8a7d6fce88"
-residual = ["2", "8", "18", "2E-30", "35-3D", "3F-40", "45-47", "4C-6A", "6C-6F", "74-75", "7A-81", "86-88", "8D-91", "96", "9B", "A0-BE", "C0-C2", "C7-D3", "D8-DD", "E2-F7", "F9-113", "115-117", "11C-128", "12D-136", "13B-14A", "14D", "152-161", "166-179", "17B", "17D-182", "187-189", "18B", "190-19B", "1A0-1AB", "1B0-1B9", "1BE-1CD", "1D2-1D6", "1D8-1D9", "1DE-1E3", "1E8-218", "21D-22A", "22C-22D", "232-234", "239-243", "248-24A", "24F-259", "25E-260", "265-272", "274-278", "27D-288", "28A-28E", "290-296", "29B-2A1", "2A6-2A8", "2AD-2BC", "2BE-2C9", "2CE-2D0", "2D5-2E0", "2E2-2E6", "2E8-319", "31D-32C", "32F", "333-334", "337-365", "367", "36B-37A", "37D", "381-382", "385-3A1", "3A5-3B1", "3B5-3B6", "3B8-3BB", "3BF-3C8", "3CB", "3CF-3D0", "3D3-401", "403", "407-416", "419", "41D-41E", "421-452", "455-464", "467", "46B-46C", "46F-49D", "49F-4A0", "4A3-4B2", "4B5", "4B9-4BA", "4BD-4EE", "4F1-500", "503-504", "507-508", "50B-539", "53B-53C", "53F-55A", "55C", "55F", "564-5D6", "5DB-5E2", "5E5-5F2", "5F5-604", "607-614"]
 
 [frontier.draw-menu-page0-e-backlog]
 function = "DrawMenuPage0E"
@@ -1501,3 +1438,38 @@ unit = "spawn-secondary-player-drop"
 candidate_size = 851
 target_sha256 = "0f7a9966c0e7d4b79ae8504d36e647b6dac76ef914841fc2006782f219272fba"
 residual = ["4", "C-19", "1B-1F", "36-3A", "50", "5A", "5D", "60", "63", "FD", "102-103", "108-114", "119-11B", "120-122", "125-12D", "137", "13A", "13C", "141", "165", "175", "18A-18C", "191-194", "196-197", "19A-1A1", "1A6-1A7", "1AA-1AD", "1B3", "1D6", "1D9-1E3", "1F5-207", "218", "231", "249", "28E", "296", "298-2BA", "318", "31D", "31F", "326", "328", "32D", "330"]
+
+[frontier.load-animation-document-immediate]
+function = "LoadAnimationDocumentImmediate"
+unit = "load-animation-document-immediate"
+candidate_size = 73
+target_sha256 = "330d46a9142b24e1d20b5d08fca9323b01855940135dfe4d21f81dcc64e03d82"
+residual = ["0-9", "E", "13-18", "1D-27", "2A-2E", "30-36", "3B-48"]
+
+[frontier.handle-screenshot-hotkey-backlog]
+function = "HandleScreenshotHotkey"
+unit = "handle-screenshot-hotkey-backlog"
+candidate_size = 156
+target_sha256 = "2738ff0807748e1555f5ffd59b03a1ca9102364aff27c8ebac294c7124028379"
+residual = ["10", "39", "4B", "63", "80", "89"]
+
+[frontier.draw-menu-controller-backlog]
+function = "DrawMenuController"
+unit = "draw-menu-controller-backlog"
+candidate_size = 140
+target_sha256 = "3af9f66e4fdf1e11ed9dfc9ef91c7e6125067d62c4cf6b0e1697cc4b61c817ce"
+residual = ["7", "9", "B", "14", "1C-1D", "22-23", "26-2C", "31-32", "35-3C", "41-42", "45-4C", "51-52", "55-5C", "61-62", "64-6B"]
+
+[frontier.draw-secondary-effect-backlog]
+function = "DrawSecondaryEffect"
+unit = "draw-secondary-effect-backlog"
+candidate_size = 80
+target_sha256 = "8ad9c1c5e9ef7ef42e869a50689ce1d5ade1813d30d25afefb3fa15ecfbf3911"
+residual = ["15-25", "2A-31", "36-46", "4B-53"]
+
+[frontier.enter-secondary-continue-menu-backlog]
+function = "EnterSecondaryContinueMenu"
+unit = "enter-secondary-continue-menu-backlog"
+candidate_size = 269
+target_sha256 = "0f8843afcdb56b8655c74308ba2b854e2665a29d21878b9dcbdf7d3a5cffed74"
+residual = ["D3", "D5-D7", "DC", "E1-E3", "E8-E9", "EE-F2", "F4-F8", "103-107", "109-112"]

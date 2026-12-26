@@ -10,7 +10,7 @@ section and reconciled its full extent, instruction flow, callers and tables.
 | SeekStageScriptMarker,0x00404F20 | 113 bytes through0x00404F90 | 113 bytes | Exact normal-COFF, 2 relocations |
 | BeginSecondaryStageTransition,0x00405130 | 159 bytes through0x004051CE | 159 bytes | Exact normal-COFF, 6 relocations |
 | BeginPrimaryStageTransition,0x004051D0 | 103 bytes through0x00405236 | 103 bytes | Exact normal-COFF, 3 relocations |
-| InitializePrimaryStageScripts,0x00405030 | 249 bytes through0x00405128 | 246 bytes in focused linked frontier (237 normal-COFF) | Source present; non-exact |
+| InitializePrimaryStageScripts,0x00405030 | 249 bytes through0x00405128 | exact in the linked cycle context | Source present; non-exact |
 | ResetAndBindStageAnimationVm,0x00405B10 | 30 bytes through0x00405B2D | 30 bytes | Exact linked-PE, 2 REL32 fields (see [STAGE_VM_BIND](STAGE_VM_BIND.md)) |
 | PackStageFog,0x00405B70 | 171 bytes through0x00405C1A | 171 bytes | Exact; defined inline in StageTween.cpp (see [STAGE_TWEEN](STAGE_TWEEN.md)) |
 

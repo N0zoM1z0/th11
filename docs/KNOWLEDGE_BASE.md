@@ -6476,3 +6476,32 @@ Four findings from `UpdateSecondaryActorState`; details are in
 - **A zero can be shared by where it is stored.** `LaserInfiniteInf::Initialize`
   clears `+0x644` after the conditional ID copy. Written earlier, the compiler
   uses an immediate zero instead of ESI.
+
+## The dead bottom frame word is stack alignment (2026-12-26)
+
+About twenty native functions reserve one frame word that no instruction uses,
+usually `[esp+0]`, and push every saved register at entry. No local variable
+explains it. The word is alignment padding that LTCG passes up the call graph:
+
+- `ExecuteAnimationVm` (`0x44B4B0`) needs an 8-byte aligned frame
+  (`and esp,-8`) and takes its argument on the stack. `BindAnimationScript`
+  aligns for it, and callers further up pad their own frames.
+- Two things must be in the link context to reproduce this. The first is
+  `AnimationExecution.cpp` plus a caller compiled **without** `/GL`
+  (`normal_support_sources`), which keeps the standard convention. The second
+  is a **self-recursive** probe caller: with a plain caller the padding
+  disappears, while recursion stands in for the native call cycles.
+- With both, `InitializeSecondaryPlayerController`,
+  `InitializePrimaryStageScripts`, `CreateSecondaryPlayerController` and
+  `BeginSecondaryCollision` match. Before that, no source form had any effect.
+- Keep the unit's earlier support sources when adding callees. Dropping them
+  removed the writers of `g_MeshEffectSelection0`, and the compiler stopped
+  reloading that global after stores.
+
+Many frontier units had no `support_sources` at all and were measured against
+standard-convention callees. Add the native callees to depth two and an
+independent caller before trying source changes there.
+
+A playfield-to-window conversion (`x + 32 + 192`, `y + 16`, `z`) written as a
+helper that returns `Vector(x, y, z)` schedules its loads after an earlier
+member store; the same arithmetic written in place moves them ahead of it.

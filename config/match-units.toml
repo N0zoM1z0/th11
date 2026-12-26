@@ -12936,14 +12936,14 @@ linkages = [
 # Non-exact exploration: real /GL callees can recover private ResetAnimationVm
 # and BindAnimationScript ABIs for the 249-byte stage initialization owner.
 [units.initialize-primary-stage-scripts-frontier]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageScriptInitialization.cpp"
 inputs = ["src/StageScript.hpp", "src/StageResource.hpp", "src/AnimationVm.hpp", "probes/stage-script-initialization-context.cpp", "src/AnimationVm.cpp"]
-support_sources = ["probes/stage-script-initialization-context.cpp", "src/AnimationVm.cpp"]
+support_sources = ["probes/primary-stage-scripts-cycle-context.cpp", "src/AnimationExecution.cpp", "src/AnimationVm.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/StageScriptInitializationFrontier"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "StageScriptInitializationProbe@0"
+entry = "PrimaryStageScriptsCycleProbe@4"
 functions = ["InitializePrimaryStageScripts"]
 symbol = "?InitializePrimaryStageScripts@@YAXXZ"
 target_address = 0x00405030
@@ -30774,9 +30774,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuControllerDraw.cpp"
 inputs = []
+support_sources = ["probes/draw-menu-controller-context.cpp", "src/AsciiFormatting.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuReplayRecordsDraw.cpp", "src/MenuReplaySaveDraw.cpp", "src/MenuReplaySelectionDraw.cpp", "src/MenuScoreNameDraw.cpp"]
 output_dir = "build/match-linked/MenuControllerDrawBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?DrawMenuController@@YIHPAUMenuControllerView@@@Z"
+entry = "DrawMenuControllerProbe@4"
 functions = ["DrawMenuController"]
 symbol = "?DrawMenuController@@YIHPAUMenuControllerView@@@Z"
 target_address = 0x00439E80
@@ -31657,9 +31658,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/ScreenshotHotkey.cpp"
 inputs = []
+support_sources = ["probes/handle-screenshot-hotkey-context.cpp", "src/AnimationSurfaceCopy.cpp", "src/AnimationSurfaceDispatch.cpp", "src/FileSystem.cpp", "src/LogBuffer.cpp", "src/RuntimeSceneTrace.cpp", "src/Screenshot.cpp"]
 output_dir = "build/match-linked/ScreenshotHotkeyBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?HandleScreenshotHotkey@@YGXXZ"
+entry = "HandleScreenshotHotkeyProbe@4"
 functions = ["HandleScreenshotHotkey"]
 symbol = "?HandleScreenshotHotkey@@YGXXZ"
 target_address = 0x00446880
@@ -31955,18 +31957,48 @@ linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.begin-secondary-collision-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryCollision.cpp"
 inputs = []
+support_sources = ["probes/begin-secondary-collision-context.cpp", "src/AnimationExecution.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/MeshEffects.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/SecondaryCollisionBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?BeginSecondaryCollision@@YGXPAUSecondaryCollisionReferencesView@@@Z"
+entry = "BeginSecondaryCollisionProbe@8"
 functions = ["BeginSecondaryCollision"]
 symbol = "?BeginSecondaryCollision@@YGXPAUSecondaryCollisionReferencesView@@@Z"
 target_address = 0x00432A90
 size = 546
-linkages = []
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
+  { offset = 32, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
+  { offset = 48, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 69, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+  { offset = 88, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 100, type = "REL32", symbol = "?PositionSecondaryAnimationRaw@@YGXUAnimationVmId@@PBUCameraVector@@@Z", target = 0x00456330 },
+  { offset = 118, type = "DIR32", symbol = "?g_SecondaryActorFiles@@3PAUSecondaryActorFilesView@@A", target = 0x004A8D68 },
+  { offset = 130, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 137, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 143, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 149, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 154, type = "REL32", symbol = "?AllocateSceneAnimationVm@@YGPAUAnimationVmView@@XZ", target = 0x004569C0 },
+  { offset = 184, type = "REL32", symbol = "?InitializeSceneAnimationVm@@YGXPAUAnimationVmView@@PAUAnimationFileView@@H@Z", target = 0x00456910 },
+  { offset = 193, type = "REL32", symbol = "?PublishSceneAnimationVm@@YG?AUAnimationVmId@@PAUAnimationVmView@@@Z", target = 0x004556E0 },
+  { offset = 199, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1424 },
+  { offset = 206, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2280 },
+  { offset = 212, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 218, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
+  { offset = 232, type = "REL32", symbol = "?PositionSecondaryAnimationRaw@@YGXUAnimationVmId@@PBUCameraVector@@@Z", target = 0x00456330 },
+  { offset = 257, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 305, type = "DIR32", symbol = "?g_SecondaryCollisionSoundGate@@3PAUSecondaryCollisionSoundGateView@@A", target = 0x004A8E88 },
+  { offset = 350, type = "REL32", symbol = "?QueueEffect@SoundManagerQueueView@@QAEXH@Z", target = 0x0044A1E0 },
+  { offset = 405, type = "DIR32", symbol = "__real@40c00000", target = 0x00498304 },
+  { offset = 444, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 450, type = "DIR32", symbol = "?g_MeshEffectSpell@@3PAUMeshEffectSpellView@@A", target = 0x004A8D6C },
+  { offset = 498, type = "DIR32", symbol = "?g_MeshEffectEnemy@@3PAUMeshEffectEnemyView@@A", target = 0x004A8D64 },
+  { offset = 509, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 515, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.check-secondary-actor-collision-backlog]
@@ -32385,9 +32417,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryPauseEntry.cpp"
 inputs = []
+support_sources = ["probes/enter-secondary-continue-menu-context.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationVmFactory.cpp", "src/PauseContinueMenuSupport.cpp", "src/PauseOverlayRectangle.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SoundQueue.cpp", "src/StageMesh.cpp"]
 output_dir = "build/match-linked/SecondaryPauseEntryBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?EnterSecondaryPauseMenu@@YGXXZ"
+entry = "EnterSecondaryContinueMenuProbe@0"
 functions = ["EnterSecondaryContinueMenu"]
 symbol = "?EnterSecondaryContinueMenu@@YGXXZ"
 target_address = 0x0042C760
@@ -32459,35 +32492,88 @@ linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.create-secondary-player-controller-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryPlayerFactory.cpp"
 inputs = []
+support_sources = ["probes/create-secondary-player-controller-context.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationVm.cpp", "src/ChainRegistration.cpp", "src/ChainRemove.cpp", "src/LogBuffer.cpp", "src/MenuControllerSupport.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPlayerInitialization.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/StageLifecycle.cpp"]
 output_dir = "build/match-linked/SecondaryPlayerFactoryBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?CreateSecondaryPlayerController@@YAPAUSecondaryPlayerControllerView@@XZ"
+entry = "CreateSecondaryPlayerControllerProbe@4"
 functions = ["CreateSecondaryPlayerController"]
 symbol = "?CreateSecondaryPlayerController@@YAPAUSecondaryPlayerControllerView@@XZ"
 target_address = 0x004301B0
 size = 152
-linkages = []
+linkages = [
+  { offset = 3, type = "DIR32", symbol = "??_GStageResourceView@@QAEPAXI@Z", target = 0x0048A990, addend = 379 },
+  { offset = 19, type = "DIR32", symbol = "___security_cookie", target = 0x004A2088 },
+  { offset = 42, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 67, type = "REL32", symbol = "??0SecondaryPlayerVmOwner@@QAE@XZ", target = 0x0042F760 },
+  { offset = 87, type = "REL32", symbol = "?InitializeSecondaryPlayerController@@YGHPAUSecondaryDamageReferencesView@@@Z", target = 0x0042F8A0 },
+  { offset = 101, type = "REL32", symbol = "??1SecondaryPlayerVmOwner@@QAE@XZ", target = 0x00430010 },
+  { offset = 107, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.initialize-secondary-player-controller-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryPlayerInitialization.cpp"
 inputs = []
+support_sources = ["probes/initialize-secondary-player-controller-context.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/RuntimeGameCleanup.cpp", "probes/runtime-game-cleanup-context.cpp", "src/StageLifecycle.cpp", "src/TitleMenuRecord.cpp", "src/PauseSession.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/Bullet.cpp", "src/Item.cpp", "src/Laser.cpp", "src/HintLifetime.cpp", "src/Hint.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/StageAuxiliaryLifecycle.cpp", "src/SecondarySpellStageLifecycle.cpp", "src/ChainRemove.cpp", "src/SoundQueue.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationDocumentDestructor.cpp", "src/MenuControllerSupport.cpp", "probes/animation-document-destructor-context.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/AnimationDocument.cpp", "src/ChainRegistration.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationTrace.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/VmBindings.cpp", "probes/secondary-game-state-context.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/SecondaryPlayerInitializationBacklog"
+support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RuntimeGameCleanupProbe@44"
+entry = "InitializeSecondaryPlayerControllerProbe@24"
 functions = ["InitializeSecondaryPlayerController"]
 symbol = "?InitializeSecondaryPlayerController@@YGHPAUSecondaryDamageReferencesView@@@Z"
 target_address = 0x0042F8A0
 size = 1557
-support_sources = ["src/SecondaryPlayerStorageLifecycle.cpp", "src/RuntimeGameCleanup.cpp", "probes/runtime-game-cleanup-context.cpp", "src/StageLifecycle.cpp", "src/TitleMenuRecord.cpp", "src/PauseSession.cpp", "src/SecondaryDebugHudLifetime.cpp", "src/Bullet.cpp", "src/Item.cpp", "src/Laser.cpp", "src/HintLifetime.cpp", "src/Hint.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/StageAuxiliaryLifecycle.cpp", "src/SecondarySpellStageLifecycle.cpp", "src/ChainRemove.cpp", "src/SoundQueue.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationDocumentDestructor.cpp", "src/MenuControllerSupport.cpp", "probes/animation-document-destructor-context.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/AnimationDocument.cpp", "src/ChainRegistration.cpp", "src/LogBuffer.cpp", "src/ErrorLog.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationTrace.cpp", "src/ResourceFile.cpp", "src/Archive.cpp", "src/ArchiveDecompress.cpp", "src/ArchiveLookup.cpp", "src/ByteCipher.cpp", "src/RuntimeCritical.cpp", "probes/resource-file-context.cpp", "probes/archive-read-context.cpp", "src/VmBindings.cpp", "probes/secondary-game-state-context.cpp"]
-support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
-linkages = []
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "?g_SecondaryPlayerAnimationPath0@@3QBDB", target = 0x00495404 },
+  { offset = 20, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 27, type = "DIR32", symbol = "?g_SecondaryPlayerAnimationPath1@@3QBDB", target = 0x00495410 },
+  { offset = 37, type = "REL32", symbol = "?AcquireAnimationDocument@@YGPAUAnimationDocumentView@@HPBD@Z", target = 0x00454360 },
+  { offset = 49, type = "DIR32", symbol = "?g_SecondaryPlayerDataMissingMessage@@3QBDB", target = 0x0049541C },
+  { offset = 54, type = "DIR32", symbol = "?g_RuntimeLog@@3UErrorLogBufferView@@A", target = 0x004A5940 },
+  { offset = 59, type = "REL32", symbol = "?AppendLog@@YAPBDPAULogBufferView@@PBDZZ", target = 0x00458A10 },
+  { offset = 80, type = "DIR32", symbol = "?g_SecondaryPlayerPreparedConfiguration@@3PAUSecondaryPatternConfigurationView@@A", target = 0x004C3240 },
+  { offset = 96, type = "DIR32", symbol = "?g_SecondaryPlayerPreparedConfiguration@@3PAUSecondaryPatternConfigurationView@@A", target = 0x004C3240 },
+  { offset = 103, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 109, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 121, type = "DIR32", symbol = "?g_SecondaryPlayerPatternFilenames@@3PAPBDA", target = 0x004A7A90 },
+  { offset = 128, type = "REL32", symbol = "?LoadSecondaryProjectilePatterns@@YGHPAUSecondaryDamageReferencesView@@PBD@Z", target = 0x00431C70 },
+  { offset = 139, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 197, type = "DIR32", symbol = "?UpdateSecondaryPlayerCallback@@YIHPAUSecondaryDamageReferencesView@@@Z", target = 0x00431C50 },
+  { offset = 214, type = "REL32", symbol = "?AddToUpdateChain@@YGHPAUChainElement@@H@Z", target = 0x00456B70 },
+  { offset = 224, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 282, type = "DIR32", symbol = "?DrawSecondaryPlayerCallback@@YIHPAUSecondaryDamageReferencesView@@@Z", target = 0x00431C60 },
+  { offset = 299, type = "REL32", symbol = "?AddToDrawChain@@YGHPAUChainElement@@H@Z", target = 0x00456C10 },
+  { offset = 313, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 336, type = "REL32", symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z", target = 0x0044ACD0 },
+  { offset = 356, type = "DIR32", symbol = "__real@43c80000", target = 0x004984E0 },
+  { offset = 389, type = "DIR32", symbol = "__real@4060000000000000", target = 0x00497ED8 },
+  { offset = 398, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 414, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 430, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 444, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 463, type = "DIR32", symbol = "?g_SecondaryPlayerPatternCapacity@@3HA", target = 0x004A5748 },
+  { offset = 478, type = "DIR32", symbol = "?g_SecondaryPlayerPatternCapacity@@3HA", target = 0x004A5748, addend = 4 },
+  { offset = 494, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 547, type = "DIR32", symbol = "__real@bf800000", target = 0x00497F20 },
+  { offset = 568, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 575, type = "DIR32", symbol = "?g_SecondaryPlayerHalfSizeX@@3QBMB", target = 0x004A7AA8 },
+  { offset = 590, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 597, type = "DIR32", symbol = "?g_SecondaryPlayerHalfSizeZ@@3QBMB", target = 0x004A7AB0 },
+  { offset = 612, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 619, type = "DIR32", symbol = "?g_SecondaryPlayerHalfSizeY@@3QBMB", target = 0x004A7AC0 },
+  { offset = 643, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 673, type = "DIR32", symbol = "__real@40a00000", target = 0x00497FC0 },
+  { offset = 684, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 691, type = "DIR32", symbol = "?g_SecondaryPlayerHalfSizeZ@@3QBMB", target = 0x004A7AB0 },
+  { offset = 724, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 731, type = "DIR32", symbol = "?g_SecondaryPlayerHalfDepth@@3QBMB", target = 0x004A7AB8 },
+  { offset = 1499, type = "DIR32", symbol = "__real@42f00000", target = 0x0049846C },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryPlayerMovement context; fields unreviewed.
 [units.update-secondary-player-movement-backlog]
@@ -32812,9 +32898,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondarySpecialEffectLifecycle.cpp"
 inputs = []
+support_sources = ["probes/draw-secondary-effect-context.cpp", "src/SecondaryClearing.cpp", "src/SecondaryPlayerDrop.cpp"]
 output_dir = "build/match-linked/SecondarySpecialEffectLifecycleBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?InitializeSecondaryEffect@@YGHPAUMeshEffectActorView@@@Z"
+entry = "DrawSecondaryEffectProbe@4"
 functions = ["DrawSecondaryEffect"]
 symbol = "?DrawSecondaryEffect@@YGHPAUMeshEffectControllerView@@@Z"
 target_address = 0x0045DF10

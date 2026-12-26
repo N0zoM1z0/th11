@@ -48,6 +48,9 @@ then update `matches.csv`, `functions.csv` and drop the frontier record.
   change aliasing, saved-register knowledge and calling conventions. Add the
   directly called implementations to `support_sources` and measure; adding
   everything can make a large interpreter much worse.
+- **An unused bottom frame word is alignment padding.** Use a self-recursive
+  probe caller and an aligned `ExecuteAnimationVm`; see "The dead bottom frame
+  word" in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
 - **Look for leaf attributes that leak upward.** A stray
   `__declspec(align(8))` in `PollJoystickButtons` forced stack parameters on
   menu pages; removing it cut hundreds of bytes from five frontiers. See the
@@ -77,7 +80,6 @@ Sizes are candidate/native bytes, measured on `main`.
 | `RunSecondaryScript` `0x45B860` | 7,093/7,093, **534** differ: stack-slot order, a few store/`lea` orders, prologue push order and how 0/1 are rematerialized after the trace loop. [Notes](SECONDARY_INTERPRETER_CODEGEN.md). |
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980, 4,012 differ. Call sequence aligned (252 calls); block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
 | `UpdateSecondaryHud` `0x41B380` | 4,852/4,716; a shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
-| `InitializeSecondaryPlayerController` `0x42F8A0` | A private trial reaches 1,555/1,557 with 8 differing blocks: placement of the shared failure block, one unused stack word and one sum order. Trials: `.analysis/s26/pinit2.py`. |
 | `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
 | `UpdateMenuPage0A` `0x43E790` | 2,448/2,448, 1,016 differ; promising after the alignment fix. |
 | `SpawnBulletFromRecord` `0x408F20` | 2,004/2,004, 928 differ: prologue ESI push against shrink-wrapping, manager load order. [Notes](BULLET.md). |

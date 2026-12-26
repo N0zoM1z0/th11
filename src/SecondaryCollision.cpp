@@ -14,6 +14,15 @@ typedef char SecondaryCollisionSoundFlagsOffset[(offsetof(SecondaryCollisionSoun
 
 namespace
 {
+struct CollisionVector : CameraVector
+{
+    CollisionVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+};
+// Playfield coordinates to window coordinates.
+__forceinline CollisionVector ScreenPosition(const CameraVector &p)
+{
+    return CollisionVector(static_cast<float>(p.x + 32.0 + 192.0), static_cast<float>(p.y + 16.0), p.z);
+}
 __forceinline void SetCollisionTimer(StageTimerView *time, int frame)
 {
     if (!(time->flags & 1))
@@ -54,10 +63,7 @@ void __stdcall BeginSecondaryCollision(SecondaryCollisionReferencesView *self)
 {
     SecondaryPlayerControllerView *owner = reinterpret_cast<SecondaryPlayerControllerView *>(self);
     owner->mode = 4;
-    CameraVector position;
-    position.x = static_cast<float>(owner->position.x + 32.0 + 192.0);
-    position.y = static_cast<float>(owner->position.y + 16.0);
-    position.z = owner->position.z;
+    CollisionVector position = ScreenPosition(owner->position);
     PositionSecondaryAnimationRaw(CreateAnimationVmId(g_SecondaryActorFiles->file, 0x4c, 0), &position);
     for (int remaining = 32; remaining; --remaining)
     {

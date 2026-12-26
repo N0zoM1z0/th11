@@ -39,6 +39,7 @@ static __forceinline SecondaryPlayerConfigurationPrefix *Config(
     return reinterpret_cast<SecondaryPlayerConfigurationPrefix *>(owner->configuration);
 }
 
+struct SecondaryPatternPowerView { int maximum, unit; };
 struct PlayerChainElement : ChainElement
 {
     PlayerChainElement()
@@ -76,20 +77,22 @@ static __forceinline void ResetInitialPlayerTime(StageTimerView *timer, int fram
         timer->scale = &g_AnimationTimeScale;
         timer->flags |= 1;
     }
-    timer->previous = frame - 1;
     timer->current = frame;
     timer->fraction = static_cast<float>(frame);
+    timer->previous = frame - 1;
 }
 
-static __forceinline CameraVector Minus(const CameraVector &a, const CameraVector &b)
+struct PlayerVector : CameraVector
 {
-    CameraVector result = {a.x - b.x, a.y - b.y, a.z - b.z};
-    return result;
+    PlayerVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+};
+static __forceinline PlayerVector Minus(const CameraVector &a, const CameraVector &b)
+{
+    return PlayerVector(a.x - b.x, a.y - b.y, a.z - b.z);
 }
-static __forceinline CameraVector Plus(const CameraVector &a, const CameraVector &b)
+static __forceinline PlayerVector Plus(const CameraVector &a, const CameraVector &b)
 {
-    CameraVector result = {a.x + b.x, a.y + b.y, a.z + b.z};
-    return result;
+    return PlayerVector(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 }
 
@@ -102,14 +105,13 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
     SecondaryPlayerMovementView *movement =
         reinterpret_cast<SecondaryPlayerMovementView *>(owner);
 
-    const char *animationName = g_MeshEffectSelection0 ?
-        g_SecondaryPlayerAnimationPath1 : g_SecondaryPlayerAnimationPath0;
+    const char *animationName = g_MeshEffectSelection0 == 0 ?
+        g_SecondaryPlayerAnimationPath0 : g_SecondaryPlayerAnimationPath1;
     AnimationDocumentView *document = AcquireAnimationDocument(7, animationName);
     *reinterpret_cast<AnimationDocumentView **>(
         reinterpret_cast<unsigned char *>(owner) + 0x10) = document;
     if (!document)
     {
-    missing:
         AppendLog(&g_RuntimeLog.buffer, g_SecondaryPlayerDataMissingMessage);
         return -1;
     }
@@ -121,7 +123,10 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
     }
     else if (LoadSecondaryProjectilePatterns(self, g_SecondaryPlayerPatternFilenames[
                  g_MeshEffectSelection1 + g_MeshEffectSelection0 * 3]))
-        goto missing;
+    {
+        AppendLog(&g_RuntimeLog.buffer, g_SecondaryPlayerDataMissingMessage);
+        return -1;
+    }
 
     ChainElement *update = CreatePlayerChainElement(
         owner, reinterpret_cast<ChainCallback>(UpdateSecondaryPlayerCallback));
@@ -154,8 +159,9 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
     movement->normalDiagonalSpeed = static_cast<int>(preset->diagonal * speedScale);
     movement->focusedDiagonalSpeed = static_cast<int>(
         preset->focusDiagonal * speedScale);
-    g_SecondaryPlayerPatternCapacity = Config(owner)->powerLevels * Config(owner)->capacityUnit;
-    g_SecondaryPlayerPatternCapacityUnit = Config(owner)->capacityUnit;
+    SecondaryPatternPowerView &power = *reinterpret_cast<SecondaryPatternPowerView *>(&g_SecondaryPlayerPatternCapacity);
+    power.maximum = Config(owner)->capacityUnit * Config(owner)->powerLevels;
+    power.unit = Config(owner)->capacityUnit;
 
     // The original timer begins at -1, with previous -2, then advances.
     ResetInitialPlayerTime(&owner->patternTime, -1);
@@ -188,9 +194,6 @@ int __stdcall InitializeSecondaryPlayerController(SecondaryDamageReferencesView 
     owner->fullMaximum = Plus(owner->otherSize, owner->position);
 
     ResetInitialPlayerTime(&owner->stateTime, 0);
-    owner->stateTime.previous = -1;
-    owner->stateTime.current = 0;
-    owner->stateTime.fraction = 0.0f;
 
     ResetInitialPlayerTime(&owner->statusTime, 120);
     movement->patternSlot = 0;
