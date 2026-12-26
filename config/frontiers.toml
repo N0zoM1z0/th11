@@ -515,13 +515,6 @@ candidate_size = 319
 target_sha256 = "a6a39a7e9edf7f105dde5c1065cc997c3c345d449439ac6d41f430acc9f8955a"
 residual = ["2", "10", "2B", "35", "3D", "4A", "4F", "5C", "62", "68", "73", "77", "7B", "86", "8A", "8F", "93", "99", "9D", "AD", "B9", "C1", "C5", "C9", "D1", "DE", "E6", "108", "10C", "118", "12B", "13B"]
 
-[frontier.laser-player-overlap]
-function = "ProbeLaserPlayerOverlap"
-unit = "laser-player-overlap"
-candidate_size = 555
-target_sha256 = "b84a4a25dd8e3d30914af332f098d0074d987777a22fae850d5750a0b48368ae"
-residual = ["5F", "61-65", "67-69", "6B-6D", "6F-75", "77", "79-7F"]
-
 [frontier.blend-to-surface-frontier]
 function = "BlendToSurface"
 unit = "blend-to-surface-frontier"

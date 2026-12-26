@@ -6680,3 +6680,15 @@ Taking the address of one operand changes its rank in every later commutative
 product, so `sine * difference.y` loads y first while `difference.x * cosine`
 still loads the cosine first. Writing both components the same way gives the
 wrong order for one of them.
+
+## Frame realignment depends on the caller
+
+VC9 LTCG emits `push ebp; mov ebp, esp; and esp, -8` for a function with double
+temporaries only when the function has one call site outside a loop, or a caller
+it cannot see. With a call in a loop, a recursive caller or two call sites, the
+same body gets a plain `sub esp` frame. `ProbeLaserPlayerOverlap` is 555 bytes and
+exact with a single straight call, and 552 bytes with every other probe.
+
+A function that realigns its frame natively therefore needs a probe with exactly
+one straight `/GL` call. A non-`/GL` caller also keeps the realignment, but it
+forces the standard calling convention, so register arguments are lost.
