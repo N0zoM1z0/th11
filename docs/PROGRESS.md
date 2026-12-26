@@ -18,11 +18,11 @@ inventory is provisional; reviewed boundary and origin states are counted below.
 | Source-present with authored origin | 629 |
 | Source-present origin review pending | 0 |
 | Source-present origin indeterminate | 1,124 |
-| Authored source-present exact backlog | 175 |
-| Canonical exact functions | 1,499 |
-| Canonical exact codegen bytes | 192,562 |
-| Canonical exact functions with authored origin | 454 |
-| Canonical exact authored bytes | 136,354 |
+| Authored source-present exact backlog | 173 |
+| Canonical exact functions | 1,502 |
+| Canonical exact codegen bytes | 192,842 |
+| Canonical exact functions with authored origin | 456 |
+| Canonical exact authored bytes | 136,538 |
 
 Triage of the authored exact backlog (no exact credit):
 
@@ -30,9 +30,9 @@ Triage of the authored exact backlog (no exact credit):
 | --- | ---: |
 | Authored backlog functions without any unit | 1 |
 | Authored backlog bytes without any unit | 38 |
-| Authored backlog functions with a recorded frontier | 172 |
-| Their original bytes | 146,208 |
-| Their bytes matching after link-field masking | 87,923 |
+| Authored backlog functions with a recorded frontier | 170 |
+| Their original bytes | 146,024 |
+| Their bytes matching after link-field masking | 87,835 |
 
 The tracked-candidate denominator remains provisional because unresolved `.text`
 gaps can contain code, data, thunks, tables, and padding. While origin review,
