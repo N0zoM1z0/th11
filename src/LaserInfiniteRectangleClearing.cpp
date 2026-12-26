@@ -12,11 +12,14 @@ namespace
 inline CameraVector *InfiniteRectangleSum(CameraVector *output,
     const CameraVector &left, const CameraVector &right)
 {
-    output->x = left.x + right.x;
-    output->y = left.y + right.y;
-    output->z = left.z + right.z;
+    const CameraVector *a = &left;
+    const CameraVector *b = &right;
+    output->x = a->x + b->x;
+    output->y = a->y + b->y;
+    output->z = a->z + b->z;
     return output;
 }
+
 inline CameraVector *InfiniteRectangleScale(CameraVector *output,
     const CameraVector &value, float scale)
 {
@@ -25,25 +28,49 @@ inline CameraVector *InfiniteRectangleScale(CameraVector *output,
     output->z = value.z * scale;
     return output;
 }
+
+inline CameraVector *InfiniteRectangleDifference(CameraVector *output,
+    const CameraVector &left, const CameraVector &right)
+{
+    output->x = left.x - right.x;
+    output->y = left.y - right.y;
+    output->z = left.z - right.z;
+    return output;
+}
+
+inline CameraVector *InfiniteRectangleHalf(CameraVector *output, const CameraVector &value)
+{
+    output->x = static_cast<float>(value.x * 0.5);
+    output->y = static_cast<float>(value.y * 0.5);
+    output->z = static_cast<float>(value.z * 0.5);
+    return output;
+}
+
+inline void InfiniteRectangleAdd(CameraVector &value, const CameraVector &offset)
+{
+    CameraVector *out = &value;
+    out->x = out->x + offset.x;
+    out->y = out->y + offset.y;
+    out->z = out->z + offset.z;
+}
 }
 
 int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
     const CameraVector *size, int generateDrops, int respectProtection)
 {
-    if (respectProtection && (params.flags & 8)) return 0;
     int samples = 0;
+    if (respectProtection && (params.flags & 8)) return 0;
     int hits = 0;
     CameraVector origin = position;
     float distance = 8.0f;
+    float skipped = 0.0f;
     unsigned char removed[256];
     memset(removed, 0, sizeof(removed));
-    float halfWidth = static_cast<float>(size->x * 0.5);
-    float halfHeight = static_cast<float>(size->y * 0.5);
     CameraVector minimum, maximum;
-    minimum.x = center->x - halfWidth;
-    minimum.y = center->y - halfHeight;
-    maximum.x = center->x + halfWidth;
-    maximum.y = halfHeight + center->y;
+    CameraVector half;
+    InfiniteRectangleHalf(&half, *size);
+    InfiniteRectangleDifference(&minimum, *center, half);
+    InfiniteRectangleSum(&maximum, *center, half);
     CameraVector step;
     step.z = 0.0f;
     reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
@@ -51,15 +78,13 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
     InfiniteRectangleSum(&initial, step, position);
     CameraVector point = initial;
     point.z = 0.0f;
-    step.x = step.x + step.x;
-    step.y = step.y + step.y;
-    step.z = step.z + step.z;
+    InfiniteRectangleSum(&step, step, step);
     if (16.0 < unknown058)
     {
         do
         {
-            if (!(minimum.x > point.x || maximum.x < point.x ||
-                minimum.y > point.y || maximum.y < point.y))
+            if (!(point.x < minimum.x || point.x > maximum.x ||
+                point.y < minimum.y || point.y > maximum.y))
             {
                 ++hits;
                 removed[samples] = 1;
@@ -72,9 +97,7 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
                         params.spriteColor * 2 + 2, &point, 0x16);
             }
             ++samples;
-            point.x = step.x + point.x;
-            point.y = step.y + point.y;
-            point.z = point.z + step.z;
+            InfiniteRectangleAdd(point, step);
             distance = distance + 16.0;
         } while (distance + 8.0 < unknown058);
     }
@@ -107,15 +130,16 @@ int LaserInfiniteRectangleClearView::ClearRectangle(const CameraVector *center,
                 ++cursor;
                 ++run;
             }
-            CameraVector offset;
-            InfiniteRectangleScale(&offset, step, static_cast<float>(first));
-            CameraVector start;
-            InfiniteRectangleSum(&start, origin, offset);
             LaserLineParams request;
             memset(&request, 0, sizeof(request));
-            request.position = start;
             request.value014 = static_cast<float>(run * 16.0);
             request.unknown010 = request.value014;
+            skipped = static_cast<float>(first);
+            CameraVector offset;
+            InfiniteRectangleScale(&offset, step, skipped);
+            CameraVector start;
+            InfiniteRectangleSum(&start, origin, offset);
+            request.position = start;
             request.spriteType = params.spriteType;
             request.spriteColor = params.spriteColor;
             request.speed = 8.0f;
