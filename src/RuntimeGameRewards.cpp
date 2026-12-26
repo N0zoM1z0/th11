@@ -86,10 +86,15 @@ void __stdcall ShowRuntimeGameReward(SecondaryActorHudView *hud, int kind, int v
         ClearRewardAnimation(&self->status);
         self->status = CreateAnimationVmId(self->file, 0x28, 22);
         break;
+    case 5:
+        break;
     case 6:
         ClearRewardAnimation(&self->message);
         self->message = CreateAnimationVmId(self->file, 0x29, 22);
         break;
+    default:
+        // Native dispatches without a range check.
+        __assume(0);
     }
 }
 

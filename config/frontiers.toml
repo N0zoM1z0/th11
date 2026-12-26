@@ -313,26 +313,12 @@ candidate_size = 641
 target_sha256 = "d770470150c120625a49db00adc4b178276dcbb13bfd5255ead08fb3067b56d0"
 residual = ["E9-F4", "F6-11B", "11D-12A", "130", "132-13B", "13D-141", "143-14E", "153", "158", "15D-161", "166", "16B", "170-17C", "181-185", "18A-198", "19D-1B0", "1B5-1BC", "1C1-1C3", "1C8-1C9", "1CF-1D4", "1D9-1DA", "1DF-1E0", "1E5", "1EB-1FF", "204-20A", "20F-211", "216-217", "21D-222", "227-228", "22D-22E", "233", "238-23F", "244-245", "24B-250", "255-256", "25B-25C", "261-266", "26B-26F", "274-280"]
 
-[frontier.show-runtime-game-reward]
-function = "ShowRuntimeGameReward"
-unit = "show-runtime-game-reward"
-candidate_size = 672
-target_sha256 = "a9486e2fda0ca475065643af7e8a835282713022545ef1cf3ef0a2c0c0f1a1b5"
-residual = ["3-9", "B-F", "14-17", "19-1D", "22-36", "38-39", "3E-50", "52-5E", "60-64", "69-6E", "73-88", "8A", "8F-AD", "B2-B3", "B8-C6", "C8", "CD-D6", "DB-DD", "E2-124", "126-12B", "130-148", "14D-152", "155-166", "16B-17F", "182-185", "187-18C", "191-1A7", "1AC-1AE", "1B0-1B1", "1B4-1C5", "1CA-1E0", "1E5-1E7", "1E9-1EA", "1ED-1FE", "203-219", "21E-220", "222-223", "226-237", "23C-252", "257-259", "25B-25C", "25F-270", "275-282", "298-29F"]
-
 [frontier.check-secondary-oriented-field-collision]
 function = "CheckSecondaryOrientedFieldCollision"
 unit = "check-secondary-oriented-field-collision"
 candidate_size = 683
 target_sha256 = "dc5ab043bd3e1ba2942e597099915392b850968c2e9ecd8df89a3e015aafc048"
 residual = ["0-5", "A-E", "10-28", "2A-2F", "31", "36-44", "46", "4B-51", "53-55", "57-59", "5B-8E", "93-C0", "C2-DE", "E0-EC", "EE-FC", "101-1CF", "1D4-222", "227-268", "26A-26C", "26E-27F", "281-283", "285-2AA"]
-
-[frontier.update-runtime-hint-manager]
-function = "UpdateRuntimeHintManager"
-unit = "update-runtime-hint-manager"
-candidate_size = 683
-target_sha256 = "fe7a86a31354fc5f0baca9b9e451fbfe55758f0e7e291f0f25bf11f77eac9670"
-residual = ["52", "7F-82", "87-9E", "A3-D0", "D2-D6", "E3", "F1", "F5", "FB", "FF", "103", "10D", "111", "117", "11B", "11F", "127", "12F", "13E", "142", "164", "178", "182", "186", "191", "19D", "1A3", "1B4", "1BB", "1C0-1C2", "1C4", "1CD-1D1", "1D6-1E9", "1EB-20D", "212-24A", "24C-258", "25D-299", "29B-2AA"]
 
 [frontier.secondary-dialogue-initialization]
 function = "SecondaryDialogueInstance::SecondaryDialogueInstance"
@@ -389,12 +375,6 @@ unit = "update-bullet-record"
 candidate_size = 1019
 target_sha256 = "d5706ec51aa1b0b2ffcd3466f77aa17bea834c109fbde51a51a50ac011aeb925"
 residual = ["9A-A2", "AA-B2", "11F-127", "12F-137", "287-28C"]
-[frontier.secondary-global-int-read]
-function = "SecondaryActorManagerView::ReadGlobalInt"
-unit = "secondary-global-int-read"
-candidate_size = 1204
-target_sha256 = "2f2ca13c7d123114cb35fea9a1aa418b0b203e68cd3085673049aa9b665d331c"
-residual = ["F", "24E", "253-25A", "25C", "261-266", "26B-272", "274", "279-281", "283", "288-28D", "28F-293", "298-29C", "2A1-2A9", "2AB-2B2", "2B7-2C1", "2C6-2D1", "2D6-2E1", "2E6-2EE", "2F3-2FB", "300-308", "30D-314", "319-321", "326-327", "32C-335", "33A-33D", "33F-343", "345", "34A", "34F-357", "359", "35E-366", "368", "36D-375", "377", "37C-384", "386", "38B-391", "394-39F"]
 
 [frontier.menu-controller]
 function = "UpdateMenuController"
@@ -409,13 +389,6 @@ unit = "laser-infinite-rectangle-clear"
 candidate_size = 1224
 target_sha256 = "d61b7811bbc46de25f5977ffe571845e503bd7ccaffeb462e9b2f721685504f2"
 residual = ["15-22", "24-36", "38-3C", "41-59", "5B-66", "6B-78", "7D-8D", "8F-92", "96", "98", "9C", "A8", "AD", "B9", "C3", "CE", "DA", "E5-F2", "F4-FD", "FF", "101-103", "105-10B", "10D-116", "118", "11A-11C", "11E-124", "126-12E", "130", "132-134", "136-146", "148-14F", "154-160", "162-173", "17B-184", "186-1E3", "1E8-1ED", "1F2-1F3", "1F8-205", "20A-20F", "214-217", "219", "21E-22C", "231-243", "248-259", "25E-265", "267", "269-290", "295-2A2", "2A7-2BA", "2BC-307", "30C-318", "31B-363", "365", "368-36D", "36F-370", "375-37A", "37F-380", "385-389", "38B-39F", "3A7-3AB", "3AE-3AF", "3B1", "3B3-3BF", "3C1-3C3", "3C5", "3C9-3CB", "3CD-3CF", "3D1-3D9", "3DB", "3DD-3F2", "3F4-3FC", "3FE", "400-410", "412-41D", "422-429", "42B-43A", "43D-443", "445-449", "44C-450", "452-45D", "45F", "464-465", "46B-46F", "471-475", "477", "47C-483", "488-4AC", "4AE-4C9"]
-
-[frontier.process-runtime-hint-records]
-function = "ProcessRuntimeHintRecords"
-unit = "process-runtime-hint-records"
-candidate_size = 1364
-target_sha256 = "d26ff868b41c47e8d4cd436090aac51772072a762dcd7865d314e7525f683adb"
-residual = ["F", "1E", "34", "E2", "E6", "EB-FD", "102-106", "108-10F", "112-116", "118-11C", "11F-123", "126-12E", "133-13F", "145", "14E", "156", "158", "15A", "15C", "164-171", "174-186", "18B-198", "19A-1B5", "1BA-1C2", "1C7-1CA", "1CC-1D0", "1D2-1DA", "1DC-1DF", "1E4-1E8", "1EA-20A", "20F-210", "215-225", "22A-237", "239-262", "267-268", "26D-29A", "29F-2AC", "2AE", "2B0-2B3", "2B6-2BA", "2BD-2BF", "2C4-2C5", "2CA-2CB", "2D0-2DC", "2DF", "2E4-2E8", "2ED-2F2", "2F7-31D", "322-326", "328-333", "335-344", "346-34A", "34C-35A", "35C-360", "363-37F", "386-38A", "38C-390", "395-3A8", "3AA-3AF", "3B1-3B5", "3B8", "3BD-3D5", "3D7-3E0", "3E3-3E7", "3E9-3F7", "3F9-3FD", "400-40E", "410-415", "418-419", "41E-435", "437-43C", "43E-447", "449-450", "455-457", "459-46D", "46F-475", "477-47C", "47E-48C", "48E-492", "495-4A3", "4A5-4AA", "4AD-4BC", "4BE-4C1", "4C3", "4C8-4CD", "4CF-4D4", "4D7-4DB", "4DE-4EB", "4EE-4F1", "4F4-4F8", "4FA-4FE", "501-506", "508-50F", "511-51C", "51E-525", "527-52A", "52D", "532", "537-53D", "53F-55A"]
 
 [frontier.secondary-replay-initialization]
 function = "InitializeSecondaryReplay"
@@ -819,12 +792,6 @@ candidate_size = 1179
 target_sha256 = "88bccb4065e7ad2b698760ab8a1ca3bfcf0b289fc09548c6162e5d0eec658ab8"
 residual = ["5", "17", "31", "3E", "4F", "74", "78", "86", "18A", "1A6", "1AD", "1BC", "1C0", "1C6", "1F9", "1FB-201", "206-207", "20C-210", "215-221", "250", "25C", "260", "273", "277", "279", "2A1", "2BC", "2CF", "2D5", "2DD", "2EE", "2F2", "2F8", "3A1", "41C", "426", "42A", "43A-43D", "442-443", "448-456", "45B-465", "46A-48D", "48F-49E"]
 
-[frontier.initialize-column-mesh-effect-backlog]
-function = "InitializeColumnMeshEffect"
-unit = "initialize-column-mesh-effect-backlog"
-candidate_size = 998
-target_sha256 = "841803bc16d0b6f653449eb4e157441fcaeff4687b9b902a6cf4c04d9a266778"
-residual = ["8A", "8C-8F", "91", "9F", "A3", "A6", "BF", "165", "16B", "181", "185", "1A4", "1A8", "1B2", "1B8", "1C3", "1C7", "1D9", "1DF", "1E2", "1EC", "1F5", "1F9", "203", "207", "214", "218", "22A", "230", "233", "23D", "246", "24A", "254", "256-25A", "265", "269", "27B", "281", "28E", "292-2A1", "2A6-2AA", "2AD-2BA"]
 [frontier.initialize-square-mesh-effect-backlog]
 function = "InitializeSquareMeshEffect"
 unit = "initialize-square-mesh-effect-backlog"
@@ -1452,3 +1419,17 @@ unit = "enter-secondary-continue-menu-backlog"
 candidate_size = 269
 target_sha256 = "0f8843afcdb56b8655c74308ba2b854e2665a29d21878b9dcbdf7d3a5cffed74"
 residual = ["D3", "D5-D7", "DC", "E1-E3", "E8-E9", "EE-F2", "F4-F8", "103-107", "109-112"]
+
+[frontier.update-runtime-hint-manager]
+function = "UpdateRuntimeHintManager"
+unit = "update-runtime-hint-manager"
+candidate_size = 683
+target_sha256 = "fe7a86a31354fc5f0baca9b9e451fbfe55758f0e7e291f0f25bf11f77eac9670"
+residual = ["52", "D6", "E3", "F1", "F5", "FB", "FF", "103", "10D", "111", "117", "11B", "11F", "127", "12F", "13E", "142", "164", "178", "182", "186", "191", "19D", "1A3", "1B4", "1BB", "1C0-1C2", "1C4", "1CD-1D1", "1D6-1E9", "1EB-20D", "212-24A", "24C-258", "25D-299", "29B-2AA"]
+
+[frontier.initialize-column-mesh-effect-backlog]
+function = "InitializeColumnMeshEffect"
+unit = "initialize-column-mesh-effect-backlog"
+candidate_size = 998
+target_sha256 = "841803bc16d0b6f653449eb4e157441fcaeff4687b9b902a6cf4c04d9a266778"
+residual = ["8A", "8C-8F", "91", "9F", "A3", "A6", "BF", "165", "16B", "181", "185", "1A4", "1A8", "1B2", "1B8", "1C3", "1C7", "1D9", "1DF", "1E2", "1EC", "1F5", "1F9", "203", "207", "214", "218", "22A", "230", "233", "23D", "246", "24A", "254", "256-25A", "265", "269", "27B", "281", "28E", "292-2A1", "2A6-2AA", "2AD-2BA"]

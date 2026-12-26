@@ -65,10 +65,8 @@ int SecondaryActorManagerView::ReadGlobalInt(int reference)
     case -9972:
         return static_cast<int>(state.offset.position.y);
     case -9991:
-    case -9965:
         return static_cast<int>(g_SecondaryActorReferences->position.x);
     case -9990:
-    case -9964:
         return static_cast<int>(g_SecondaryActorReferences->position.y);
     case -9988:
         return static_cast<int>(state.frame.current);
@@ -120,10 +118,12 @@ int SecondaryActorManagerView::ReadGlobalInt(int reference)
         return static_cast<int>(state.local.radius);
     case -9966:
         return static_cast<int>(state.offset.radius);
+    case -9965:
+        return static_cast<int>(g_SecondaryActorReferences->position.x);
+    case -9964:
+        return static_cast<int>(g_SecondaryActorReferences->position.y);
     case -9963:
-        // The remote actor has a distinct coordinate load and conversion path.
-        return static_cast<int>(static_cast<const volatile CameraVector &>(
-            FirstActor()->state.world.position).x);
+        return static_cast<int>(FirstActor()->state.world.position.x);
     case -9962:
         return static_cast<int>(FirstActor()->state.world.position.y);
     case -9961:

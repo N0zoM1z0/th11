@@ -19,7 +19,7 @@ struct HintVisualState
     int frame, selectionFrame;
     HintList lists[16];
     int previousSelection;
-    unsigned int vmIds[10];
+    AnimationVmId vmIds[10];
     CameraVector positions[10];
     float widths[10];
     int nextSlot;
@@ -42,18 +42,24 @@ typedef char HintRecordCount[(offsetof(HintTextRecord, count) == 0x60) ? 1 : -1]
 typedef char HintRecordScale[(offsetof(HintTextRecord, scale) == 0x7c) ? 1 : -1];
 typedef char HintRecordColor[(offsetof(HintTextRecord, color) == 0x84) ? 1 : -1];
 
-__forceinline AnimationVmView *HintVm(unsigned int &id)
+__forceinline AnimationVmView *HintVm(AnimationVmId &id)
 {
-    AnimationVmView *vm = 0;
-    if (id) vm = reinterpret_cast<AnimationVmView *>(FindBoundVm(id));
-    if (!vm) id = 0;
+    AnimationVmView *vm;
+    if (!id.value) vm = 0;
+    else vm = reinterpret_cast<AnimationVmView *>(FindBoundVm(id.value));
+    if (!vm) id.value = 0;
     return vm;
 }
 
-__forceinline AnimationVmView *FindCreatedHintVm(unsigned int &id)
+__forceinline RuntimeSurfaceOwnerView &HintRuntime()
 {
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(id));
-    if (!vm) id = 0;
+    return reinterpret_cast<RuntimeSurfaceOwnerView &>(g_MainRuntime);
+}
+
+__forceinline AnimationVmView *FindCreatedHintVm(AnimationVmId &id)
+{
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
+    if (!vm) id.value = 0;
     return vm;
 }
 
@@ -66,11 +72,11 @@ __forceinline void AnimateHintScale(AnimationVmView *vm,
         reinterpret_cast<const AnimationFloatPair *>(target), 8, 4);
 }
 
-__forceinline void RetireHintVm(unsigned int &id)
+__forceinline void RetireHintVm(AnimationVmId &id)
 {
-    if (id)
+    if (id.value)
     {
-        BoundVmView *vm = FindBoundVm(id);
+        BoundVmView *vm = FindBoundVm(id.value);
         if (vm)
         {
             vm->flags |= 0x04000000;
@@ -79,7 +85,7 @@ __forceinline void RetireHintVm(unsigned int &id)
                     node->vm->flags |= 0x04000000;
         }
     }
-    id = 0;
+    id.value = 0;
 }
 
 __forceinline unsigned char &HintAlpha(AnimationVmView *vm)
@@ -111,10 +117,8 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             AnimationVmView *vm;
             if (record->scale <= 1.0f)
             {
-                AnimationFileView *file = static_cast<volatile RuntimeSurfaceOwnerView *>(reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime))->animation;
-                AnimationVmId id = file->CreatePositionedVmId(
+                self->vmIds[self->nextSlot] = HintRuntime().animation->CreatePositionedVmId(
                     reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 4, 22);
-                self->vmIds[self->nextSlot] = id.value;
                 vm = HintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, 15);
                 AnimateHintScale(vm, record->scale, record->scale,
@@ -122,10 +126,8 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             }
             else if (record->scale <= 2.0f)
             {
-                AnimationFileView *file = static_cast<volatile RuntimeSurfaceOwnerView *>(reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime))->animation;
-                AnimationVmId id = file->CreatePositionedVmId(
+                self->vmIds[self->nextSlot] = HintRuntime().animation->CreatePositionedVmId(
                     reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 14, 22);
-                self->vmIds[self->nextSlot] = id.value;
                 vm = FindCreatedHintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, static_cast<unsigned char>(record->scale * 15.0));
                 AnimateHintScale(vm,
@@ -134,10 +136,8 @@ int __stdcall ProcessRuntimeHintRecords(HintNode *node, HintInf *storage)
             }
             else
             {
-                AnimationFileView *file = static_cast<volatile RuntimeSurfaceOwnerView *>(reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime))->animation;
-                AnimationVmId id = file->CreatePositionedVmId(
+                self->vmIds[self->nextSlot] = HintRuntime().animation->CreatePositionedVmId(
                     reinterpret_cast<const CameraVector *>(&record->x), self->nextSlot + 14, 22);
-                self->vmIds[self->nextSlot] = id.value;
                 vm = FindCreatedHintVm(self->vmIds[self->nextSlot]);
                 SetHintFontSize(vm, 30);
                 AnimateHintScale(vm,
@@ -195,13 +195,7 @@ int __stdcall UpdateRuntimeHintManager(HintInf *storage)
     float playerY = static_cast<float>(g_SecondaryActorReferences->position.y + 16.0);
     for (int index = 0; index < 10; ++index)
     {
-        unsigned int id = self->vmIds[index];
-        AnimationVmView *vm;
-        if (id)
-            vm = reinterpret_cast<AnimationVmView *>(FindBoundVm(id));
-        else
-            vm = 0;
-        if (!vm) self->vmIds[index] = 0;
+        AnimationVmView *vm = HintVm(self->vmIds[index]);
         if (vm && vm->alphaTween.duration == 0)
         {
             float dx = fabsf(playerX - self->positions[index].x);

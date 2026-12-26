@@ -6505,3 +6505,24 @@ independent caller before trying source changes there.
 A playfield-to-window conversion (`x + 32 + 192`, `y + 16`, `z`) written as a
 helper that returns `Vector(x, y, z)` schedules its loads after an earlier
 member store; the same arithmetic written in place moves them ahead of it.
+
+## Duplicate cases, missing defaults and deep alignment (2026-12-26)
+
+- **Merged duplicate cases still consume registers.** `ReadGlobalInt` missed two
+  bytes of register choice at case `-9963`. Native writes `-9965` and `-9964`
+  (player position) as their own cases just before it, although `-9991` and
+  `-9990` return the same values. The compiler merges the bodies, but only after
+  the extra temporaries have advanced its register rotation. When every
+  register in a block is one or two steps off, look for a duplicated statement
+  or a dropped local earlier in source order.
+- **A `switch` with no range check has `default: __assume(0)`.**
+  `ShowRuntimeGameReward` jumps straight through its table, like the exact
+  `EvaluateStageEasing`. Passing only valid constants from every caller does
+  not remove the check.
+- **Check `ExecuteAnimationVm` deeper than two calls.** `CreatePositionedVmId`
+  reaches it through `BindAnimationScript`. With the aligned callee in the link,
+  `CreatePositionedVmId` takes its file on the stack, which made
+  `ProcessRuntimeHintRecords` (1,371 bytes) exact.
+- **Remove old workarounds after fixing the context.** `volatile` reads and split
+  temporaries in `HintCallbacks.cpp` and `SecondaryGlobalReads.cpp` imitated
+  effects of the wrong context; the plain expressions match once it is right.

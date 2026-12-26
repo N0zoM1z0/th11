@@ -18882,19 +18882,49 @@ linkages = [
 ]
 
 [units.show-runtime-game-reward]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/RuntimeGameRewards.cpp"
 inputs = []
-support_sources = ["probes/runtime-game-rewards-context.cpp", "src/SecondaryPlayerDeath.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "src/PauseContinueMenuSupport.cpp", "src/MenuPartnerSelectionSupport.cpp"]
+support_sources = ["probes/show-runtime-game-reward-context.cpp", "probes/runtime-game-rewards-context.cpp", "src/SecondaryPlayerDeath.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/SecondaryActorAnimation.cpp", "src/StageMesh.cpp", "src/PauseContinueMenuSupport.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/AnimationRendererDispatch.cpp"]
 output_dir = "build/match-linked/RuntimeGameRewards"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "RuntimeGameRewardsProbe@52"
+entry = "ShowRuntimeGameRewardProbe@16"
 functions = ["ShowRuntimeGameReward"]
 symbol = "?ShowRuntimeGameReward@@YGXPAUSecondaryActorHudView@@HH@Z"
 target_address = 0x0041F010
 size = 664
-linkages = []
+linkages = [
+  { offset = 7, type = "DIR32", local = true, target = 0x0041F28C },
+  { offset = 21, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 49, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 92, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 101, type = "DIR32", symbol = "?g_AsciiManager@@3PAUAsciiManagerObject@@A", target = 0x004A8D58 },
+  { offset = 129, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 164, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 170, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
+  { offset = 191, type = "REL32", symbol = "?BindAnimationSprite@@YGHPAUAnimationDocumentView@@HPAUAnimationVmView@@@Z", target = 0x0044AB40 },
+  { offset = 205, type = "REL32", symbol = "?HideMenuAnimationTree@@YGXABUAnimationVmId@@@Z", target = 0x00456650 },
+  { offset = 212, type = "REL32", symbol = "?ShowPauseMenuAnimationTree@@YGXABUAnimationVmId@@@Z", target = 0x00456610 },
+  { offset = 290, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 319, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 349, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 387, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 414, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 444, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 471, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 501, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 528, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 558, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 585, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 615, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 636, type = "DIR32", local = true, target = 0x0041F01B },
+  { offset = 640, type = "DIR32", local = true, target = 0x0041F147 },
+  { offset = 644, type = "DIR32", local = true, target = 0x0041F1A6 },
+  { offset = 648, type = "DIR32", local = true, target = 0x0041F1DF },
+  { offset = 652, type = "DIR32", local = true, target = 0x0041F218 },
+  { offset = 656, type = "DIR32", local = true, target = 0x0041F283 },
+  { offset = 660, type = "DIR32", local = true, target = 0x0041F251 },
+]
 
 [units.add-runtime-game-life]
 artifact_kind = "linked-pe"
@@ -20192,35 +20222,35 @@ linkages = [
 ]
 
 [units.process-runtime-hint-records]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/HintCallbacks.cpp"
 inputs = []
-support_sources = ["probes/hint-callbacks-context.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationExecutionSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp"]
+support_sources = ["probes/process-runtime-hint-records-context.cpp", "probes/hint-callbacks-context.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationExecutionSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/HintCallbacks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "HintCallbacksProbe@40"
+entry = "ProcessRuntimeHintRecordsProbe@12"
 functions = ["ProcessRuntimeHintRecords"]
 symbol = "?ProcessRuntimeHintRecords@@YGHPAUHintNode@@PAUHintInf@@@Z"
 target_address = 0x00421300
 size = 1371
 linkages = [
-  { offset = 37, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 0x50 },
+  { offset = 37, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 80 },
   { offset = 82, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
   { offset = 202, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004981D0 },
-  { offset = 238, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x588 },
+  { offset = 238, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1416 },
   { offset = 255, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
   { offset = 304, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
   { offset = 393, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x00498400 },
   { offset = 436, type = "DIR32", symbol = "__real@40000000", target = 0x004981A8 },
-  { offset = 462, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x588 },
+  { offset = 462, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1416 },
   { offset = 479, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
   { offset = 513, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
   { offset = 526, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
   { offset = 547, type = "DIR32", symbol = "__real@402e000000000000", target = 0x00498078 },
   { offset = 608, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
   { offset = 614, type = "DIR32", symbol = "__real@3ff8000000000000", target = 0x00498400 },
-  { offset = 659, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x588 },
+  { offset = 659, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1416 },
   { offset = 676, type = "REL32", symbol = "?CreatePositionedVmId@AnimationFileView@@QAE?AUAnimationVmId@@PBUCameraVector@@HH@Z", target = 0x00455B10 },
   { offset = 718, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
   { offset = 723, type = "REL32", symbol = "?FindAnimationVmById@@YGPAUAnimationVmView@@PAURenderBatchView@@UAnimationVmId@@@Z", target = 0x004561E0 },
@@ -20240,10 +20270,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/HintCallbacks.cpp"
 inputs = []
-support_sources = ["probes/hint-callbacks-context.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationExecutionSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp"]
+support_sources = ["probes/update-runtime-hint-manager-context.cpp", "probes/hint-callbacks-context.cpp", "src/Hint.cpp", "src/ChainRegistration.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/StageMesh.cpp", "src/AnimationExecutionSupport.cpp", "src/FormattedTextureText.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "probes/formatted-text-context.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/HintCallbacks"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "HintCallbacksProbe@40"
+entry = "UpdateRuntimeHintManagerProbe@8"
 functions = ["UpdateRuntimeHintManager"]
 symbol = "?UpdateRuntimeHintManager@@YGHPAUHintInf@@@Z"
 target_address = 0x00421860
@@ -24043,143 +24074,142 @@ symbol = "?ReadGlobalInt@SecondaryActorManagerView@@UAEHH@Z"
 target_address = 0x00416EE0
 size = 1204
 linkages = [
-  { offset = 22, type = "DIR32", target = 0x417280, local = true },
-  { offset = 27, type = "DIR32", target = 0x4c2f00, symbol = "?g_TextRandomState@@3URandomStateView@@A" },
-  { offset = 32, type = "REL32", target = 0x458c30, symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z" },
-  { offset = 41, type = "DIR32", target = 0x4c2f00, symbol = "?g_TextRandomState@@3URandomStateView@@A" },
-  { offset = 46, type = "REL32", target = 0x458da0, symbol = "?AnimationRandomUnit@@YGMPAURandomStateView@@@Z" },
-  { offset = 51, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 60, type = "DIR32", target = 0x4c2f00, symbol = "?g_TextRandomState@@3URandomStateView@@A" },
-  { offset = 65, type = "REL32", target = 0x458dd0, symbol = "?AnimationRandomSignedUnit@@YGMPAURandomStateView@@@Z" },
-  { offset = 70, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 85, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 100, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 115, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 130, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 145, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 160, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 169, type = "DIR32", target = 0x4a8eb4, symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A" },
-  { offset = 180, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 190, type = "DIR32", target = 0x4a8eb4, symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A" },
-  { offset = 201, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 272, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 287, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 302, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 312, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 331, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 349, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 368, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 387, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 401, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 410, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 424, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 434, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 448, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 458, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 472, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 487, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 502, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 517, type = "REL32", target = 0x419770, symbol = "?SecondaryMotionAngle@@YGMPBUCameraVector@@@Z" },
-  { offset = 522, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 537, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 552, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 567, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 582, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 592, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 606, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 616, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 630, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 645, type = "REL32", target = 0x456520, symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z" },
-  { offset = 661, type = "DIR32", target = 0x4a5744, symbol = "?g_SecondaryControllerGauge@@3HA" },
-  { offset = 670, type = "DIR32", target = 0x4a5720, symbol = "?g_SecondaryActorDifficulty@@3HA" },
-  { offset = 692, type = "DIR32", target = 0x4a5720, symbol = "?g_SecondaryActorDifficulty@@3HA" },
-  { offset = 707, type = "DIR32", target = 0x4a5720, symbol = "?g_SecondaryActorDifficulty@@3HA" },
-  { offset = 723, type = "DIR32", target = 0x4a5720, symbol = "?g_SecondaryActorDifficulty@@3HA" },
-  { offset = 739, type = "DIR32", target = 0x4a5720, symbol = "?g_SecondaryActorDifficulty@@3HA" },
-  { offset = 752, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 765, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 778, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 790, type = "DIR32", target = 0x4a8d7c, symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A" },
-  { offset = 803, type = "DIR32", target = 0x4a5710, symbol = "?g_MeshEffectSelection0@@3HA" },
-  { offset = 809, type = "DIR32", target = 0x4a5714, symbol = "?g_MeshEffectSelection1@@3HA" },
-  { offset = 823, type = "DIR32", target = 0x4a8eb4, symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A" },
-  { offset = 839, type = "REL32", target = 0x419700, symbol = "?SecondaryPositionDistance@@YGMPBUCameraVector@@0@Z" },
-  { offset = 844, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 859, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 874, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 889, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 904, type = "REL32", target = 0x4864e0, symbol = "__ftol2_sse" },
-  { offset = 928, type = "DIR32", target = 0x416efa, local = true },
-  { offset = 932, type = "DIR32", target = 0x416f08, local = true },
-  { offset = 936, type = "DIR32", target = 0x417279, local = true },
-  { offset = 940, type = "DIR32", target = 0x416f2e, local = true },
-  { offset = 944, type = "DIR32", target = 0x416f3d, local = true },
-  { offset = 948, type = "DIR32", target = 0x416f4c, local = true },
-  { offset = 952, type = "DIR32", target = 0x416f5b, local = true },
-  { offset = 956, type = "DIR32", target = 0x416f6a, local = true },
-  { offset = 960, type = "DIR32", target = 0x416f79, local = true },
-  { offset = 964, type = "DIR32", target = 0x416f88, local = true },
-  { offset = 968, type = "DIR32", target = 0x416f9c, local = true },
-  { offset = 972, type = "DIR32", target = 0x417279, local = true },
-  { offset = 976, type = "DIR32", target = 0x416fb1, local = true },
-  { offset = 980, type = "DIR32", target = 0x416f1b, local = true },
-  { offset = 984, type = "DIR32", target = 0x416fbb, local = true },
-  { offset = 988, type = "DIR32", target = 0x416fcb, local = true },
-  { offset = 992, type = "DIR32", target = 0x416fd5, local = true },
-  { offset = 996, type = "DIR32", target = 0x417044, local = true },
-  { offset = 1000, type = "DIR32", target = 0x416fdf, local = true },
-  { offset = 1004, type = "DIR32", target = 0x416fe9, local = true },
-  { offset = 1008, type = "DIR32", target = 0x417081, local = true },
-  { offset = 1012, type = "DIR32", target = 0x416ff8, local = true },
-  { offset = 1016, type = "DIR32", target = 0x417007, local = true },
-  { offset = 1020, type = "DIR32", target = 0x416f2e, local = true },
-  { offset = 1024, type = "DIR32", target = 0x416f3d, local = true },
-  { offset = 1028, type = "DIR32", target = 0x416f4c, local = true },
-  { offset = 1032, type = "DIR32", target = 0x416f5b, local = true },
-  { offset = 1036, type = "DIR32", target = 0x416f6a, local = true },
-  { offset = 1040, type = "DIR32", target = 0x416f79, local = true },
-  { offset = 1044, type = "DIR32", target = 0x4170c0, local = true },
-  { offset = 1048, type = "DIR32", target = 0x4170cf, local = true },
-  { offset = 1052, type = "DIR32", target = 0x4170f2, local = true },
-  { offset = 1056, type = "DIR32", target = 0x417101, local = true },
-  { offset = 1060, type = "DIR32", target = 0x417110, local = true },
-  { offset = 1064, type = "DIR32", target = 0x41711f, local = true },
-  { offset = 1068, type = "DIR32", target = 0x416f88, local = true },
-  { offset = 1072, type = "DIR32", target = 0x416f9c, local = true },
-  { offset = 1076, type = "DIR32", target = 0x41712e, local = true },
-  { offset = 1080, type = "DIR32", target = 0x417146, local = true },
-  { offset = 1084, type = "DIR32", target = 0x41715e, local = true },
-  { offset = 1088, type = "DIR32", target = 0x417174, local = true },
-  { offset = 1092, type = "DIR32", target = 0x41717d, local = true },
-  { offset = 1096, type = "DIR32", target = 0x4170de, local = true },
-  { offset = 1100, type = "DIR32", target = 0x417270, local = true },
-  { offset = 1104, type = "DIR32", target = 0x417279, local = true },
-  { offset = 1108, type = "DIR32", target = 0x417279, local = true },
-  { offset = 1112, type = "DIR32", target = 0x417186, local = true },
-  { offset = 1116, type = "DIR32", target = 0x417190, local = true },
-  { offset = 1120, type = "DIR32", target = 0x41719f, local = true },
-  { offset = 1124, type = "DIR32", target = 0x4171af, local = true },
-  { offset = 1128, type = "DIR32", target = 0x4171bf, local = true },
-  { offset = 1132, type = "DIR32", target = 0x4171cf, local = true },
-  { offset = 1136, type = "DIR32", target = 0x4171db, local = true },
-  { offset = 1140, type = "DIR32", target = 0x4171e8, local = true },
-  { offset = 1144, type = "DIR32", target = 0x4171f5, local = true },
-  { offset = 1148, type = "DIR32", target = 0x417201, local = true },
-  { offset = 1152, type = "DIR32", target = 0x417216, local = true },
-  { offset = 1156, type = "DIR32", target = 0x417016, local = true },
-  { offset = 1160, type = "DIR32", target = 0x417029, local = true },
-  { offset = 1164, type = "DIR32", target = 0x41703c, local = true },
-  { offset = 1168, type = "DIR32", target = 0x41704e, local = true },
-  { offset = 1172, type = "DIR32", target = 0x417061, local = true },
-  { offset = 1176, type = "DIR32", target = 0x417079, local = true },
-  { offset = 1180, type = "DIR32", target = 0x417090, local = true },
-  { offset = 1184, type = "DIR32", target = 0x4170a8, local = true },
-  { offset = 1188, type = "DIR32", target = 0x417234, local = true },
-  { offset = 1192, type = "DIR32", target = 0x417243, local = true },
-  { offset = 1196, type = "DIR32", target = 0x417252, local = true },
-  { offset = 1200, type = "DIR32", target = 0x417261, local = true },
+  { offset = 22, type = "DIR32", local = true, target = 0x00417280 },
+  { offset = 27, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004C2F00 },
+  { offset = 32, type = "REL32", symbol = "?RandomNext32@@YGIPAURandomStateView@@@Z", target = 0x00458C30 },
+  { offset = 41, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004C2F00 },
+  { offset = 46, type = "REL32", symbol = "?AnimationRandomUnit@@YGMPAURandomStateView@@@Z", target = 0x00458DA0 },
+  { offset = 51, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 60, type = "DIR32", symbol = "?g_TextRandomState@@3URandomStateView@@A", target = 0x004C2F00 },
+  { offset = 65, type = "REL32", symbol = "?AnimationRandomSignedUnit@@YGMPAURandomStateView@@@Z", target = 0x00458DD0 },
+  { offset = 70, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 85, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 100, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 115, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 130, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 145, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 160, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 169, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+  { offset = 180, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 190, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+  { offset = 201, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 272, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 287, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 302, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 312, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 331, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 349, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 368, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 387, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 401, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 410, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 424, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 434, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 448, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 458, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 472, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 487, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 502, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 517, type = "REL32", symbol = "?SecondaryMotionAngle@@YGMPBUCameraVector@@@Z", target = 0x00419770 },
+  { offset = 522, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 537, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 552, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 567, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 582, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 592, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 606, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 616, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 630, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 645, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x00456520 },
+  { offset = 661, type = "DIR32", symbol = "?g_SecondaryControllerGauge@@3HA", target = 0x004A5744 },
+  { offset = 670, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 692, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 707, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 723, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 739, type = "DIR32", symbol = "?g_SecondaryActorDifficulty@@3HA", target = 0x004A5720 },
+  { offset = 752, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 765, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 778, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 790, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 803, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
+  { offset = 809, type = "DIR32", symbol = "?g_MeshEffectSelection1@@3HA", target = 0x004A5714 },
+  { offset = 823, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+  { offset = 839, type = "REL32", symbol = "?SecondaryPositionDistance@@YGMPBUCameraVector@@0@Z", target = 0x00419700 },
+  { offset = 844, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 859, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 874, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 889, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 904, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 928, type = "DIR32", local = true, target = 0x00416EFA },
+  { offset = 932, type = "DIR32", local = true, target = 0x00416F08 },
+  { offset = 936, type = "DIR32", local = true, target = 0x00417279 },
+  { offset = 940, type = "DIR32", local = true, target = 0x00416F2E },
+  { offset = 944, type = "DIR32", local = true, target = 0x00416F3D },
+  { offset = 948, type = "DIR32", local = true, target = 0x00416F4C },
+  { offset = 952, type = "DIR32", local = true, target = 0x00416F5B },
+  { offset = 956, type = "DIR32", local = true, target = 0x00416F6A },
+  { offset = 960, type = "DIR32", local = true, target = 0x00416F79 },
+  { offset = 964, type = "DIR32", local = true, target = 0x00416F88 },
+  { offset = 968, type = "DIR32", local = true, target = 0x00416F9C },
+  { offset = 972, type = "DIR32", local = true, target = 0x00417279 },
+  { offset = 976, type = "DIR32", local = true, target = 0x00416FB1 },
+  { offset = 980, type = "DIR32", local = true, target = 0x00416F1B },
+  { offset = 984, type = "DIR32", local = true, target = 0x00416FBB },
+  { offset = 988, type = "DIR32", local = true, target = 0x00416FCB },
+  { offset = 992, type = "DIR32", local = true, target = 0x00416FD5 },
+  { offset = 996, type = "DIR32", local = true, target = 0x00417044 },
+  { offset = 1000, type = "DIR32", local = true, target = 0x00416FDF },
+  { offset = 1004, type = "DIR32", local = true, target = 0x00416FE9 },
+  { offset = 1008, type = "DIR32", local = true, target = 0x00417081 },
+  { offset = 1012, type = "DIR32", local = true, target = 0x00416FF8 },
+  { offset = 1016, type = "DIR32", local = true, target = 0x00417007 },
+  { offset = 1020, type = "DIR32", local = true, target = 0x00416F2E },
+  { offset = 1024, type = "DIR32", local = true, target = 0x00416F3D },
+  { offset = 1028, type = "DIR32", local = true, target = 0x00416F4C },
+  { offset = 1032, type = "DIR32", local = true, target = 0x00416F5B },
+  { offset = 1036, type = "DIR32", local = true, target = 0x00416F6A },
+  { offset = 1040, type = "DIR32", local = true, target = 0x00416F79 },
+  { offset = 1044, type = "DIR32", local = true, target = 0x004170C0 },
+  { offset = 1048, type = "DIR32", local = true, target = 0x004170CF },
+  { offset = 1052, type = "DIR32", local = true, target = 0x004170F2 },
+  { offset = 1056, type = "DIR32", local = true, target = 0x00417101 },
+  { offset = 1060, type = "DIR32", local = true, target = 0x00417110 },
+  { offset = 1064, type = "DIR32", local = true, target = 0x0041711F },
+  { offset = 1068, type = "DIR32", local = true, target = 0x00416F88 },
+  { offset = 1072, type = "DIR32", local = true, target = 0x00416F9C },
+  { offset = 1076, type = "DIR32", local = true, target = 0x0041712E },
+  { offset = 1080, type = "DIR32", local = true, target = 0x00417146 },
+  { offset = 1084, type = "DIR32", local = true, target = 0x0041715E },
+  { offset = 1088, type = "DIR32", local = true, target = 0x00417174 },
+  { offset = 1092, type = "DIR32", local = true, target = 0x0041717D },
+  { offset = 1096, type = "DIR32", local = true, target = 0x004170DE },
+  { offset = 1100, type = "DIR32", local = true, target = 0x00417270 },
+  { offset = 1104, type = "DIR32", local = true, target = 0x00417279 },
+  { offset = 1108, type = "DIR32", local = true, target = 0x00417279 },
+  { offset = 1112, type = "DIR32", local = true, target = 0x00417186 },
+  { offset = 1116, type = "DIR32", local = true, target = 0x00417190 },
+  { offset = 1120, type = "DIR32", local = true, target = 0x0041719F },
+  { offset = 1124, type = "DIR32", local = true, target = 0x004171AF },
+  { offset = 1128, type = "DIR32", local = true, target = 0x004171BF },
+  { offset = 1132, type = "DIR32", local = true, target = 0x004171CF },
+  { offset = 1136, type = "DIR32", local = true, target = 0x004171DB },
+  { offset = 1140, type = "DIR32", local = true, target = 0x004171E8 },
+  { offset = 1144, type = "DIR32", local = true, target = 0x004171F5 },
+  { offset = 1148, type = "DIR32", local = true, target = 0x00417201 },
+  { offset = 1152, type = "DIR32", local = true, target = 0x00417216 },
+  { offset = 1156, type = "DIR32", local = true, target = 0x00417016 },
+  { offset = 1160, type = "DIR32", local = true, target = 0x00417029 },
+  { offset = 1164, type = "DIR32", local = true, target = 0x0041703C },
+  { offset = 1168, type = "DIR32", local = true, target = 0x0041704E },
+  { offset = 1172, type = "DIR32", local = true, target = 0x00417061 },
+  { offset = 1176, type = "DIR32", local = true, target = 0x00417079 },
+  { offset = 1180, type = "DIR32", local = true, target = 0x00417090 },
+  { offset = 1184, type = "DIR32", local = true, target = 0x004170A8 },
+  { offset = 1188, type = "DIR32", local = true, target = 0x00417234 },
+  { offset = 1192, type = "DIR32", local = true, target = 0x00417243 },
+  { offset = 1196, type = "DIR32", local = true, target = 0x00417252 },
+  { offset = 1200, type = "DIR32", local = true, target = 0x00417261 },
 ]
-frontier = true
 
 [units.secondary-global-float-read]
 artifact_kind = "linked-pe"
@@ -31219,10 +31249,11 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/MeshEffects.cpp"
 inputs = ["src/MeshEffects.hpp"]
-support_sources = ["probes/mesh-effects-context.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/Random.cpp", "src/VmBindings.cpp"]
+support_sources = ["probes/initialize-column-mesh-effect-context.cpp", "probes/mesh-effects-context.cpp", "src/StageMesh.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVm.cpp", "src/Random.cpp", "src/VmBindings.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/MeshEffects"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "MeshEffectsProbe@40"
+entry = "InitializeColumnMeshEffectProbe@8"
 functions = ["InitializeColumnMeshEffect"]
 symbol = "?InitializeColumnMeshEffect@@YGHPAUMeshEffectControllerView@@@Z"
 target_address = 0x00406920
