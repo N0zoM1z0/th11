@@ -14,12 +14,6 @@ extern SecondaryPlayerControllerView *g_SecondaryPlayerControllerInstance;
 
 namespace
 {
-inline CameraVector RadiusInitialSum(const CameraVector &left, const CameraVector &right)
-{
-    CameraVector out = {left.x + right.x, left.y + right.y, left.z + right.z};
-    return out;
-}
-
 inline CameraVector *RadiusSum(CameraVector *out,
     const CameraVector &left, const CameraVector &right)
 {
@@ -39,10 +33,9 @@ inline CameraVector *RadiusScale(CameraVector *out, const CameraVector &value, f
 
 inline void RadiusAdd(CameraVector &value, const CameraVector &offset)
 {
-    CameraVector *out = &value;
-    out->x = out->x + offset.x;
-    out->y = out->y + offset.y;
-    out->z = out->z + offset.z;
+    value.x += offset.x;
+    value.y += offset.y;
+    value.z += offset.z;
 }
 }
 
@@ -60,14 +53,10 @@ int LaserLineRadiusClearView::ClearRadius(const CameraVector *center,
     step.z = 0.0f;
     reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
     CameraVector initial;
-    initial.x = position.x + step.x;
-    initial.y = position.y + step.y;
-    initial.z = position.z + step.z;
+    RadiusSum(&initial, position, step);
     CameraVector point = initial;
     point.z = 0.0f;
-    step.x = step.x + step.x;
-    step.y = step.y + step.y;
-    step.z = step.z + step.z;
+    RadiusSum(&step, step, step);
     radius = radius * radius;
     if (16.0 <= unknown058)
     {
@@ -108,66 +97,71 @@ int LaserLineRadiusClearView::ClearRadius(const CameraVector *center,
     }
     if (hits)
     {
+        float leading = 0.0f;
         if (hits >= samples)
             clearing = 1;
         else
         {
-    int cursor = 0;
-    while (cursor < samples && removed[cursor]) ++cursor;
-    if (cursor)
-    {
-        float leading = static_cast<float>(cursor); double scale = leading;
-        CameraVector offset;
-        RadiusScale(&offset, step, static_cast<float>(scale));
-        RadiusAdd(position, offset);
-        float length = static_cast<float>(unknown058 - leading * 16.0);
-        unknown058 = length;
-        if (length > 24.0f)
-        {
-            params.unknown010 = length;
-            unknown064 = static_cast<float>(leading * 16.0);
-        }
-        else
-        {
-            clearing = 1;
-            return hits;
+            int cursor = 0;
+            while (cursor < samples && removed[cursor]) ++cursor;
+            if (cursor)
+            {
+                CameraVector offset;
+                leading = static_cast<float>(cursor);
+                RadiusScale(&offset, step, leading);
+                RadiusAdd(position, offset);
+                float length = static_cast<float>(unknown058 - static_cast<float>(cursor) * 16.0);
+                unknown058 = length;
+                if (length > 24.0f)
+                {
+                    params.unknown010 = length;
+                    unknown064 = static_cast<float>(static_cast<float>(cursor) * 16.0);
+                }
+                else
+                {
+                    clearing = 1;
+                    return hits;
+                }
+            }
+            int retained = 0;
+            while (cursor < samples && !removed[cursor])
+            {
+                ++cursor;
+                ++retained;
+            }
+            if (cursor < samples)
+            {
+                params.unknown010 = params.unknown010 - (unknown058 - retained * 16.0);
+                unknown058 = static_cast<float>(retained * 16.0);
+                if (unknown058 < 24.0f) clearing = 1;
+                while (cursor < samples)
+                {
+                    while (cursor < samples && removed[cursor]) ++cursor;
+                    if (cursor >= samples) break;
+                    int run = 0;
+                    int first = cursor;
+                    while (cursor < samples && !removed[cursor])
+                    {
+                        ++cursor;
+                        ++run;
+                    }
+                    LaserLineParams request = params;
+                    request.value014 = static_cast<float>(run * 16.0);
+                    request.unknown010 = request.value014;
+                    if (request.unknown010 > 24.0f)
+                    {
+                        CameraVector offset;
+                        offset.x = step.x * static_cast<float>(first);
+                        offset.y = step.y * static_cast<float>(first);
+                        offset.z = step.z * static_cast<float>(first);
+                        CameraVector result;
+                        RadiusSum(&result, origin, offset);
+                        request.position = result;
+                        SpawnLineLaser(g_LaserManager, &request);
+                    }
+                }
+            }
         }
     }
-    int retained = 0;
-    while (cursor < samples && !removed[cursor])
-    {
-        ++cursor;
-        ++retained;
-    }
-    if (cursor < samples)
-    {
-    params.unknown010 = params.unknown010 - (unknown058 - retained * 16.0);
-    unknown058 = static_cast<float>(retained * 16.0);
-    if (unknown058 < 24.0f) clearing = 1;
-    while (cursor < samples)
-    {
-        while (cursor < samples && removed[cursor]) ++cursor;
-        if (cursor >= samples) break;
-        int run = 0;
-        int first = cursor;
-        while (cursor < samples && !removed[cursor])
-        {
-            ++cursor;
-            ++run;
-        }
-        LaserLineParams request = params;
-        request.value014 = static_cast<float>(run * 16.0);
-        request.unknown010 = request.value014;
-        if (request.unknown010 > 24.0f)
-        {
-            CameraVector offset;
-            RadiusScale(&offset, step, static_cast<float>(first));
-            CameraVector result;
-            RadiusSum(&result, origin, offset);
-            request.position = result;
-            SpawnLineLaser(g_LaserManager, &request);
-        }
-    }
-    }}}
     return hits;
 }

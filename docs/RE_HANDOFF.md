@@ -82,7 +82,6 @@ Sizes are candidate/native bytes, measured on `main`.
 | `UpdateSecondaryHud` `0x41B380` | 4,852/4,716; a shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
 | `LaserLineRectangleClearView::ClearRectangle` `0x426230` | 1,443/1,443, **2** differ: one commutative product in the first offset scale. See "Operand order in the laser clears" in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md). |
-| `LaserLineRadiusClearView::ClearRadius` `0x4267E0` | 1,540/1,540, **2** differ, same product. |
 
 Close to exact and smaller: `InitializeD3DDevice` (13), `DrawMenuPage0F` (3),
 `CreateSecondaryHostActor` (23), `DrawMenuPage0B` (63), `DrawStageOverlay` (25),

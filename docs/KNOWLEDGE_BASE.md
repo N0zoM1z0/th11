@@ -6665,3 +6665,11 @@ stack slots and register rotation. These source shapes closed them:
   compared with assigning the returned id directly.
 - The mesh sample offsets need `MeshEffectSignedRange(4.0f)` for rows 0, 2 and 3
   and the expression written out for row 1. No volatile references are needed.
+
+`LaserLineRadiusClearView::ClearRadius` needed both forms of the two-definition
+rule. Its first scale goes through a `float leading = 0.0f;` that is assigned
+again before `RadiusScale`, and its last scale is written out per component with
+`static_cast<float>(first)`. In `LaserLineRectangleClearView::ClearRectangle` the
+same first scale fixes +337, but it reorders the x87 values that live across the
+sample loop (+184, +2DF, +39B) or the `24.0f` reload (+55A), depending on how the
+step is doubled. No tested form satisfies both.

@@ -34,24 +34,41 @@ inline void RectangleAdd(CameraVector &value, const CameraVector &offset)
     out->y = out->y + offset.y;
     out->z = out->z + offset.z;
 }
+
+inline CameraVector *RectangleDifference(CameraVector *out,
+    const CameraVector &left, const CameraVector &right)
+{
+    out->x = left.x - right.x;
+    out->y = left.y - right.y;
+    out->z = left.z - right.z;
+    return out;
+}
+
+inline CameraVector *RectangleHalf(CameraVector *out, const CameraVector &value)
+{
+    out->x = static_cast<float>(value.x * 0.5);
+    out->y = static_cast<float>(value.y * 0.5);
+    out->z = static_cast<float>(value.z * 0.5);
+    return out;
+}
 }
 
 int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
     const CameraVector *size, int generateDrops, int respectProtection)
 {
+    int samples = 0;
     if (respectProtection && *reinterpret_cast<const int *>(unknown438)) return 0;
+    int hits = 0;
     CameraVector origin = position;
     float distance = 8.0f;
-    int hits = 0;
+    float skipped = 0.0f;
     unsigned char removed[256];
     memset(removed, 0, sizeof(removed));
-    float halfWidth = static_cast<float>(size->x * 0.5);
-    float halfHeight = static_cast<float>(size->y * 0.5);
     CameraVector minimum, maximum;
-    minimum.x = center->x - halfWidth;
-    minimum.y = center->y - halfHeight;
-    maximum.x = center->x + halfWidth;
-    maximum.y = halfHeight + center->y;
+    CameraVector half;
+    RectangleHalf(&half, *size);
+    RectangleDifference(&minimum, *center, half);
+    RectangleSum(&maximum, *center, half);
     CameraVector step;
     step.z = 0.0f;
     reinterpret_cast<LaserInitialPolarVector *>(&step)->SetPolar(angle, 8.0f);
@@ -62,13 +79,12 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
     step.x = step.x + step.x;
     step.y = step.y + step.y;
     step.z = step.z + step.z;
-    int samples = 0;
     if (16.0 <= unknown058)
     {
         do
         {
-            if (!(minimum.x > point.x || maximum.x < point.x ||
-                minimum.y > point.y || maximum.y < point.y))
+            if (!(point.x < minimum.x || point.x > maximum.x ||
+                point.y < minimum.y || point.y > maximum.y))
             {
                 ++hits;
                 removed[samples] = 1;
@@ -80,72 +96,78 @@ int LaserLineRectangleClearView::ClearRectangle(const CameraVector *center,
                     params.spriteColor * 2 + 2, &point, 0x16);
             }
             ++samples;
-            RectangleAdd(point, step);
+            point.x += step.x;
+            point.y += step.y;
+            point.z += step.z;
             distance = distance + 16.0;
         } while (distance + 8.0 <= unknown058);
     }
     if (hits)
     {
         if (hits >= samples)
-            clearing = 1;
-        else
-        {
-    int cursor = 0;
-    while (cursor < samples && removed[cursor]) ++cursor;
-    if (cursor)
-    {
-        float leading = static_cast<float>(cursor); double scale = leading;
-        CameraVector offset;
-        RectangleScale(&offset, step, static_cast<float>(scale));
-        RectangleAdd(position, offset);
-        float length = static_cast<float>(unknown058 - leading * 16.0);
-        unknown058 = length;
-        if (length > 24.0f)
-        {
-            params.unknown010 = length;
-            unknown064 = static_cast<float>(leading * 16.0);
-        }
-        else
         {
             clearing = 1;
             return hits;
         }
-    }
-    int retained = 0;
-    while (cursor < samples && !removed[cursor])
-    {
-        ++cursor;
-        ++retained;
-    }
-    if (cursor < samples)
-    {
-    params.unknown010 = params.unknown010 - (unknown058 - retained * 16.0);
-    unknown058 = static_cast<float>(retained * 16.0);
-    if (unknown058 < 24.0f) clearing = 1;
-    while (cursor < samples)
-    {
-        while (cursor < samples && removed[cursor]) ++cursor;
-        if (cursor >= samples) break;
-        int run = 0;
-        int first = cursor;
-        while (cursor < samples && !removed[cursor])
         {
-            ++cursor;
-            ++run;
-        }
-        LaserLineParams request = params;
-        request.value014 = static_cast<float>(run * 16.0);
-        request.unknown010 = request.value014;
-        if (request.unknown010 > 24.0f)
-        {
-            CameraVector offset;
-            RectangleScale(&offset, step, static_cast<float>(first));
-            CameraVector result;
-            RectangleSum(&result, origin, offset);
-            request.position = result;
-            SpawnLineLaser(g_LaserManager, &request);
+            int cursor = 0;
+            while (cursor < samples && removed[cursor]) ++cursor;
+            if (cursor)
+            {
+                CameraVector offset;
+                RectangleScale(&offset, step, static_cast<float>(cursor));
+                RectangleAdd(position, offset);
+                float length = static_cast<float>(unknown058 - static_cast<float>(cursor) * 16.0);
+                unknown058 = length;
+                if (length > 24.0f)
+                {
+                    params.unknown010 = length;
+                    unknown064 = static_cast<float>(static_cast<float>(cursor) * 16.0);
+                }
+                else
+                {
+                    clearing = 1;
+                    return hits;
+                }
+            }
+            int retained = 0;
+            while (cursor < samples && !removed[cursor])
+            {
+                ++cursor;
+                ++retained;
+            }
+            if (cursor < samples)
+            {
+                params.unknown010 = params.unknown010 - (unknown058 - retained * 16.0);
+                unknown058 = static_cast<float>(retained * 16.0);
+                if (unknown058 < 24.0f) clearing = 1;
+                while (cursor < samples)
+                {
+                    while (cursor < samples && removed[cursor]) ++cursor;
+                    if (cursor >= samples) break;
+                    int run = 0;
+                    int first = cursor;
+                    while (cursor < samples && !removed[cursor])
+                    {
+                        ++cursor;
+                        ++run;
+                    }
+                    LaserLineParams request = params;
+                    request.value014 = static_cast<float>(run * 16.0);
+                    request.unknown010 = request.value014;
+                    if (request.unknown010 > 24.0f)
+                    {
+                        skipped = static_cast<float>(first);
+                        CameraVector offset;
+                        RectangleScale(&offset, step, skipped);
+                        CameraVector result;
+                        RectangleSum(&result, origin, offset);
+                        request.position = result;
+                        SpawnLineLaser(g_LaserManager, &request);
+                    }
+                }
+            }
         }
     }
-    }}}
     return hits;
 }
