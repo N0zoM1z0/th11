@@ -42,8 +42,7 @@ __forceinline bool NameNavigation(unsigned int button)
 
 __forceinline int NameKeyColumn(int index)
 {
-    int row = index / 13;
-    return index - row * 13;
+    return index - index / 13 * 13;
 }
 
 __forceinline void StartScoreNameAnimation(MenuControllerView *menu, int script)
@@ -173,12 +172,11 @@ int __stdcall UpdateMenuPage0E(MenuControllerView *self)
         {
             if (!nameMenu.entry.noNewScore)
             {
-                SecondaryDebugSelectionView &keyboard = title.replaySelection;
-                int key = keyboard.current;
+                int key = title.replaySelection.current;
                 if (key < 0x58)
-                    EnterNameCharacter(nameMenu.entry, keyboard, g_MenuScoreNameKeys[key]);
+                    EnterNameCharacter(nameMenu.entry, title.replaySelection, g_MenuScoreNameKeys[key]);
                 else if (key == 0x58)
-                    EnterNameCharacter(nameMenu.entry, keyboard, ' ');
+                    EnterNameCharacter(nameMenu.entry, title.replaySelection, ' ');
                 else if (key == 0x59)
                 {
                     if (!nameMenu.entry.cursor) return 1;
@@ -187,8 +185,7 @@ int __stdcall UpdateMenuPage0E(MenuControllerView *self)
                 }
                 else if (key == 0x5a)
                 {
-                    int rank = page.selection.current + g_SecondaryActorDifficulty * 10;
-                    strcpy(reinterpret_cast<char *>(CharacterScores() + 0x1e + rank * 0x1c), nameMenu.entry.name);
+                    strcpy(reinterpret_cast<char *>(CharacterScores() + 0x1e + (page.selection.current + g_SecondaryActorDifficulty * 10) * 0x1c), nameMenu.entry.name);
                     strcpy(reinterpret_cast<char *>(g_SecondaryGameplayStatistics) + 0x2dde0, nameMenu.entry.name);
                     SetConfigurationMenuState(&page, 3);
                 }

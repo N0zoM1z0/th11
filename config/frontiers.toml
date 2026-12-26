@@ -1115,12 +1115,6 @@ candidate_size = 1408
 target_sha256 = "49215f4bcea86e451a133ead5467aa8e2a2807960043ecea513c6fe14a4ea126"
 residual = ["1E7", "454"]
 
-[frontier.update-menu-page0-e-backlog]
-function = "UpdateMenuPage0E"
-unit = "update-menu-page0-e-backlog"
-candidate_size = 1440
-target_sha256 = "f5ca7ab3b9022270b3804626544fe76fcdd5e16e45fa848bb10a67b4f9960667"
-residual = ["496"]
 [frontier.run-secondary-script-frontier]
 function = "RunSecondaryScript"
 unit = "run-secondary-script-frontier"
