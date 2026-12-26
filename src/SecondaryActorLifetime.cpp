@@ -156,16 +156,3 @@ void __stdcall UpdateSecondaryActorPosition(SecondaryActorStateView *self)
         memcpy(&self->local.position, &local, sizeof(local));
     }
 }
-
-void __fastcall TrackSecondaryActor(SecondaryActorManagerView *self)
-{
-    if (!g_SecondaryActorReferences->trackingLocked)
-        g_SecondaryActorReferences->tracked = self;
-}
-
-int __stdcall SecondaryActorReferenceStatus()
-{
-    if (g_SecondaryActorReferences->status || (g_SecondaryActorReferences->flags & 2))
-        return 1;
-    return 0;
-}

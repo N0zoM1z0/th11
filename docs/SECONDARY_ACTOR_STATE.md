@@ -1024,3 +1024,27 @@ selected script stays in EDI; `CreatePositionedVmId` and
 Open: the global load order before the second spell test, `test byte` against
 our `test dword` for the direction flag, two callee argument conventions and
 the x87 order of the displacement scale.
+
+## 2026-12-26: `UpdateSecondaryActorState` is exact
+
+All 4,230 bytes and 126 fields match. It started the day at 4,184 bytes with
+2,538 differing. What closed it, in order of effect:
+
+- `SecondaryActorReferenceStatus` and `TrackSecondaryActor` are header functions
+  (`SecondaryActorReferences.hpp`), so the caller treats them as opaque.
+- The first spell test reads the flags through a cached spell pointer while a
+  separate `active` local feeds the second test, which sets `damage = 0`.
+- The link needs `AnimationRendererDispatch.cpp` and `AnimationVm.cpp`; they give
+  `CreatePositionedVmId` its stack arguments. A much wider context is worse.
+  A caller that passes an arbitrary renderer keeps `FindAnimationVmById` from
+  absorbing `g_RenderBatch` as a constant.
+- Reading the file as `ClearMissingAnimationId(...)->file`, without a `vm` local,
+  gives the script offset EDI. Dozens of other forms left it on the stack.
+- The slot loops advance an ID pointer taken before the coordinate test.
+- The mesh loop reuses one `factor`, keeps its two vectors outside the loops and
+  has separate `phaseX` and `phaseY`.
+- `operator-` returns through a constructor. This alone moved three vectors by
+  four bytes on the stack.
+
+`AddSecondaryCollisionValue` (95 bytes) is exact with a plain `+=` and clamp on
+the global.

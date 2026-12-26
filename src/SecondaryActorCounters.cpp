@@ -13,9 +13,8 @@ void __stdcall IncrementSecondaryCollisionCount()
 
 void __stdcall AddSecondaryCollisionValue(int value)
 {
-    int result = static_cast<int>(static_cast<unsigned int>(g_SecondaryCollisionValue) + value);
-    g_SecondaryCollisionValue = result;
-    if (result > 13000) g_SecondaryCollisionValue = 13000;
+    g_SecondaryCollisionValue += value;
+    if (g_SecondaryCollisionValue > 13000) g_SecondaryCollisionValue = 13000;
     if (!(g_SecondaryCollisionTimer.flags & 1))
     {
         g_SecondaryCollisionTimer.flags |= 1;

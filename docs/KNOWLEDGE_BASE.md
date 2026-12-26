@@ -6435,3 +6435,20 @@ A strict comparison does not check that a symbol has the right address, because
 each unit derives its own bindings. `validate-tracking.py` does: it found that
 the partner page used `g_MenuStageSelections` (`0x4A39E8`) where native uses the
 start of the same table, `g_RuntimeStageSelections` (`0x4A3828`).
+
+## Vector results, dropped locals and constant arguments (2026-12-26)
+
+Four findings from `UpdateSecondaryActorState`; details are in
+[SECONDARY_ACTOR_STATE](SECONDARY_ACTOR_STATE.md).
+
+- **Return small vectors through a constructor.** An inline `operator-` that
+  fills a named or aggregate-initialized result reserves a different stack
+  layout from one that returns `Vector(x, y, z)`. Suspect this when every
+  instruction matches but the vectors sit four bytes off.
+- **Drop single-use pointer locals.** `Find(id)->file` and `vm = Find(id);
+  file = vm->file;` rank the surrounding locals differently for registers.
+- **A constant argument disappears.** If every caller in the link passes the same
+  global, `/GL` reads that global in the callee and drops the parameter. Add a
+  caller with an arbitrary value when native still passes it.
+- **x87 addition order can depend on unrelated locals.** `a + b` flipped when a
+  distant local was added or removed, so fix the register differences first.

@@ -1,3 +1,4 @@
+#include "SecondaryActorReferences.hpp"
 #include "SecondaryActorRuntime.hpp"
 #include "MeshEffects.hpp"
 #include "RuntimeSurfaces.hpp"
@@ -32,11 +33,45 @@ __forceinline float TrackingDistance(float x, float origin)
     const float difference = x - origin;
     return static_cast<float>(fabs(static_cast<double>(difference)));
 }
-// The tween velocity subtracts straight from the returned value.
+// The tween velocity subtracts straight from the returned value. Building the
+// difference through a constructor is what gives native its frame layout.
+struct ActorVector : CameraVector
+{
+    ActorVector(float vx, float vy, float vz) { x = vx; y = vy; z = vz; }
+};
 __forceinline CameraVector operator-(const CameraVector &a, const CameraVector &b)
 {
-    CameraVector r = { a.x - b.x, a.y - b.y, a.z - b.z };
-    return r;
+    return ActorVector(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+// Bit 16 selects the left/right animation scripts and is tested as a byte.
+struct ActorFlagBits { unsigned int low : 16; unsigned int directional : 1; unsigned int rest : 15; };
+__forceinline void AdvanceActorTimer(StageTimerView *timer)
+{
+    int previous = timer->current;
+    timer->previous = previous;
+    if (*timer->scale > static_cast<double>(0.99f) && *timer->scale < 1.01f)
+    {
+        timer->current = static_cast<int>(static_cast<unsigned int>(previous) + 1);
+        timer->fraction = static_cast<float>(timer->fraction + 1.0);
+    }
+    else
+    {
+        timer->fraction = *timer->scale + timer->fraction;
+        timer->current = static_cast<int>(timer->fraction);
+    }
+}
+// The vertex operand is read first in both sums.
+__forceinline void AddDisplacement(RenderVertex *vertex, const CameraVector &displacement)
+{
+    vertex->x = vertex->x + displacement.x;
+    vertex->y = vertex->y + displacement.y;
+}
+__forceinline void SetVectorLength(CameraVector &v, float length)
+{
+    D3DXVec3Normalize(&v, &v);
+    v.x *= length;
+    v.y *= length;
+    v.z *= length;
 }
 }
 
@@ -149,12 +184,14 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
             SampleSecondaryActorDamage(&self->world.position, &self->extentX);
         int mode = g_SecondaryActorReferences->damageMode;
         if (mode == 2 || mode == 0) damage /= 5;
-        unsigned int active = SecondaryActorSpell()->flags & 1;
-        if (active && SecondaryActorSpell()->phase >= 0x9e && SecondaryActorSpell()->phase <= 0xa1 &&
+        SecondaryActorSpellView *spell = SecondaryActorSpell();
+        unsigned int active = spell->flags & 1;
+        if ((spell->flags & 1) && spell->phase >= 0x9e && spell->phase <= 0xa1 &&
             (SecondaryActorEnemy()->active || SecondaryActorReferenceStatus()) &&
             !(g_SecondaryActorReferences->flags & 4)) damage /= 5;
-        if (!(active && SecondaryActorSpell()->phase >= 0xa5 && SecondaryActorSpell()->phase <= 0xae &&
-              SecondaryActorEnemy()->active && !(g_SecondaryActorReferences->flags & 4)) && damage)
+        if (active && SecondaryActorSpell()->phase >= 0xa5 && SecondaryActorSpell()->phase <= 0xae &&
+            SecondaryActorEnemy()->active && !(g_SecondaryActorReferences->flags & 4)) damage = 0;
+        if (damage)
         {
             if (SecondaryGlobalStatusBits()) damage /= 7;
             if (!(self->flags & 0x10) && self->timer1558.current <= 0)
@@ -206,34 +243,37 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
             }
         }
     }
-    if (self->flags & 0x10000)
+    if (reinterpret_cast<const ActorFlagBits &>(self->flags).directional)
     {
-        int direction = self->world.velocity.x < static_cast<double>(-0.1f) ? -1 :
-            self->world.velocity.x > static_cast<double>(0.1f) ? 1 : 0;
+        int direction;
+        int script = 0;
+        if (self->world.velocity.x < static_cast<double>(-0.1f)) direction = -1;
+        else if (self->world.velocity.x > static_cast<double>(0.1f)) direction = 1;
+        else direction = 0;
         if (self->direction != direction)
         {
-            int script = 0;
             switch (self->direction)
             {
             case -1: script = direction ? 2 : 3; break;
             case 0: script = direction == -1 ? 1 : 2; break;
             case 1: script = direction ? 1 : 4; break;
             }
-            AnimationVmView *vm = ClearMissingAnimationId(&self->animationIds[0]);
-            AnimationFileView *file = vm->file;
+            AnimationVmId *mainId = &ActorAnimationId(self, 0);
+            AnimationFileView *file = ClearMissingAnimationId(&mainId->value)->file;
             self->direction = direction;
-            ReleaseSecondaryAnimation(ActorAnimationId(self, 0));
-            ActorAnimationId(self, 0) = 0;
-            ActorAnimationId(self, 0) = CreateAnimationVmId(file,
+            ReleaseSecondaryAnimation(*mainId);
+            mainId->value = 0;
+            *mainId = CreateAnimationVmId(file,
                 static_cast<int>(static_cast<unsigned int>(self->scriptBase) + script), 7);
         }
     }
+    AnimationVmId *id = reinterpret_cast<AnimationVmId *>(&self->animationIds[0]);
     if (!(self->flags & 0x400000))
     {
-        for (int i = 0; i < 8; ++i)
+        for (int i = 0; i < 8; ++i, ++id)
         {
-            AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, ActorAnimationId(self, i));
-            if (!vm) self->animationIds[i] = 0;
+            AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, *id);
+            if (!vm) id->value = 0;
             else
             {
                 PositionSecondaryAnimationVm(vm, &self->world.position);
@@ -246,8 +286,8 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
         }
     }
     else
-        for (int i = 0; i < 8; ++i)
-            PositionSecondaryAnimationRaw(ActorAnimationId(self, i), &self->world.position);
+        for (int i = 0; i < 8; ++i, ++id)
+            PositionSecondaryAnimationRaw(*id, &self->world.position);
     if (!(self->flags & 0x21) && !(self->flags & 0xc00000))
     {
         SecondaryActorReferencesView *references = g_SecondaryActorReferences;
@@ -311,7 +351,9 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
     {
         float radius = self->meshProgress;
         CameraVector *point = self->mesh->positions;
-        SecondaryVector2 phase = reinterpret_cast<const SecondaryVector2 &>(self->meshPhaseX);
+        float phaseX, phaseY;
+        memcpy(&phaseX, &self->meshPhaseX, sizeof(phaseX));
+        memcpy(&phaseY, &self->meshPhaseY, sizeof(phaseY));
         float amplitude = SecondaryActorSpell()->phase == 0xad ? 1.0f : 8.0f;
         if (self->meshProgress < self->meshLimit)
             self->meshProgress = static_cast<float>(self->meshProgress + 2.0);
@@ -329,47 +371,44 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
         center.y = static_cast<float>(position.y + 16.0);
         center.z = position.z;
         RenderVertex *vertex = self->mesh->vertices;
+        CameraVector displacement, delta;
         for (int row = 0; row < self->mesh->rows; ++row)
         {
             for (int column = 0; column < self->mesh->columns; ++column, ++point, ++vertex)
             {
                 double squaredRadius = static_cast<double>(radius) * radius;
-                const CameraVector displacement = { point->x - center.x, point->y - center.y, point->z - center.z };
-                CameraVector delta = displacement;
-                float squaredDistance = displacement.x * displacement.x + displacement.y * displacement.y;
-                float remaining = static_cast<float>(squaredRadius - squaredDistance);
-                if (remaining >= 0.0f)
+                displacement.x = point->x - center.x;
+                displacement.y = point->y - center.y;
+                displacement.z = point->z - center.z;
+                delta = displacement;
+                float factor = displacement.x * displacement.x + displacement.y * displacement.y;
+                factor = static_cast<float>(squaredRadius - factor);
+                if (factor >= 0.0f)
                 {
-                    float factor = static_cast<float>(remaining / squaredRadius);
+                    factor = static_cast<float>(factor / squaredRadius);
                     vertex->color = self->meshColor;
                     VertexColor(vertex).r = static_cast<unsigned char>(static_cast<int>(255.0 - factor * (255 - VertexColor(vertex).r)));
                     VertexColor(vertex).g = static_cast<unsigned char>(static_cast<int>(255.0 - (255 - VertexColor(vertex).g) * factor));
                     VertexColor(vertex).b = static_cast<unsigned char>(static_cast<int>(255.0 - (255 - VertexColor(vertex).b) * factor));
-                    float magnitude;
                     if (SecondaryActorSpell()->phase == 0xad)
                     {
                         VertexColor(vertex).a = static_cast<unsigned char>(static_cast<int>(alpha * factor));
-                        magnitude = static_cast<float>(factor * 4.0);
+                        SetVectorLength(delta, static_cast<float>(factor * 4.0));
                     }
                     else
                     {
                         VertexColor(vertex).a = 255;
-                        magnitude = static_cast<float>(factor * 32.0);
+                        SetVectorLength(delta, static_cast<float>(factor * 32.0));
                     }
-                    D3DXVec3Normalize(&delta, &delta);
-                    delta.x = magnitude * delta.x;
-                    delta.y = magnitude * delta.y;
-                    delta.z = magnitude * delta.z;
-                    delta.x = static_cast<float>(sin(static_cast<double>(phase.x))) * factor * amplitude + delta.x;
-                    delta.y = static_cast<float>(sin(static_cast<double>(phase.y))) * factor * amplitude + delta.y;
-                    vertex->x = vertex->x + delta.x;
-                    vertex->y = vertex->y + delta.y;
+                    delta.x = static_cast<float>(sin(static_cast<double>(phaseX))) * factor * amplitude + delta.x;
+                    delta.y = static_cast<float>(sin(static_cast<double>(phaseY))) * factor * amplitude + delta.y;
+                    AddDisplacement(vertex, delta);
                     vertex->z = 0.0f;
                     point->z = 0.0f;
                 }
                 else VertexColor(vertex).a = 0;
-                phase.x = NormalizeAngle(static_cast<float>(phase.x + 0.09817477315664291));
-                phase.y = NormalizeAngle(static_cast<float>(phase.y - 0.04908738657832146));
+                phaseX = NormalizeAngle(static_cast<float>(phaseX + 0.09817477315664291));
+                phaseY = NormalizeAngle(static_cast<float>(phaseY - 0.04908738657832146));
             }
         }
         self->meshPhaseX = NormalizeAngle(static_cast<float>(self->meshPhaseX + 0.19634954631328583));
@@ -377,17 +416,6 @@ int __stdcall UpdateSecondaryActorState(SecondaryActorStateView *self)
     }
     if (self->timer1558.current > 0) OffsetSecondaryTimer(&self->timer1558, -1.0f);
     if (self->timer156c.current > 0) OffsetSecondaryTimer(&self->timer156c, -1.0f);
-    int previous = self->frame.current;
-    self->frame.previous = previous;
-    if (*self->frame.scale > static_cast<double>(0.99f) && *self->frame.scale < 1.01f)
-    {
-        self->frame.current = static_cast<int>(static_cast<unsigned int>(previous) + 1);
-        self->frame.fraction = static_cast<float>(self->frame.fraction + 1.0);
-    }
-    else
-    {
-        self->frame.fraction = *self->frame.scale + self->frame.fraction;
-        self->frame.current = static_cast<int>(self->frame.fraction);
-    }
+    AdvanceActorTimer(&self->frame);
     return 0;
 }
