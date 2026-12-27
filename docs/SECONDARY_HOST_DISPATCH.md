@@ -2486,3 +2486,36 @@ EDX/EAX/ECX; the candidate uses EAX/ECX/EDX. Named `unsigned int` results,
 read order, flag-reference forms and inline publication helpers leave the order
 result-first. Forms without a named result (direct store of the returned ID)
 change the spawn-arm decision above and shrink the frame as well.
+
+## 2026-12-27: the `100` arm decision, reduced to two priority points
+
+Three source changes make every arm native except `100`. They are not in
+`src` yet, because together they still leave the frame at `0x308`:
+
+- switch on `static_cast<short>(instruction->opcode)`, with no opcode union local;
+- in `114`, store `CreateSecondaryEmitterAnimationVmId(...).value` directly into
+  `animationIds[0]`, then clear flag `0x10000` and `direction`, then save the
+  script and file;
+- in `156`, write the decoder as `output[i] = encoded[i] ^ key` over
+  `unsigned char` values, with `output` and `encoded` as pointers and
+  `length` initialized beside `i` in the loop header.
+
+What remains is C2's choice between `instruction` and `words` in `100`. A
+symbol's priority is the sum over blocks of `cost * P`. `P` counts the
+registers already allocated in the block plus its referenced candidates. A
+block that the symbol only passes through subtracts `P`. The code is at
+C2 RVA `0x3345F..0x334D1`.
+
+`words` has priority 90: 36 + 12 + 12 + 30 over the arm's four blocks. The
+piece of `instruction` left after the other arms split off has 92: 76 in the
+arm itself, and 16 net from the last uses after calls in `12c` (2), `14E` (3),
+`155` (6) and `1AD` (6), less 1. The original needs `instruction` at 90 or
+lower. One fewer candidate in the last block of `14E`, `155` or `1AD` is
+enough, and so is one more in the first block of `100`.
+
+Evaluating the `155` script before the reader call does restore the native
+registers, but it moves `add edi,0x18` ahead of that call, so `155` is then
+wrong. Slot references and accessors, rereading the owner, constructors or
+pointers for the spawn arguments, name and length locals, and the `14E` and
+`1AD` branch forms do not change the decision without also changing their own
+arm.
