@@ -85,8 +85,8 @@
     if (mode == 9)
     {
         angle = self->rotation.z;
-        int count = Subtract(self->integerVariables[0], 1);
-        float denominator = static_cast<float>(count);
+        int count = self->integerVariables[0] - 1;
+        float denominator = static_cast<float>(self->integerVariables[0] - 1);
         RenderVertex *vertex = self->vertices;
         float angleStep = 6.2831855f / denominator;
         v = 0.0f;
