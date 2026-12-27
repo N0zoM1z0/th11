@@ -249,36 +249,46 @@ SecondaryInstruction *__stdcall FindSecondarySubroutine(SecondaryProgramView *se
     }
     return 0;
 }
+namespace
+{
+__forceinline int StartSubroutine(SecondaryManager *manager, const char *name)
+{
+    manager->current->instruction = FindSecondarySubroutine(manager->program, name);
+    manager->current->time = 0;
+    return manager->current->instruction ? 0 : -1;
+}
+__forceinline int ReferencedInt(SecondaryVm *vm, int index, int value)
+{ return vm->instruction->references & ReferenceMask(index) ? ReadSecondaryIntReference(vm, value) : value; }
+__forceinline float ReferencedFloat(SecondaryVm *vm, int index, float value)
+{ return vm->instruction->references & ReferenceMask(index) ? ReadSecondaryFloatReference(vm, value) : value; }
+}
+
 int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, int skip)
 {
-    int savedTop = self->stack.top;
-    int offset = Add(Argument(caller, 0)->integer, 4 + skip * 4);
+    unsigned int offset = Argument(caller, 0)->integer + 4 + skip * 4;
     DWORD savedFrame = 0;
+    int savedTop = self->stack.top;
     int destination = savedTop + 8;
     if (!savedTop)
     {
-        PushRaw(&self->stack, 0);
+        int frame; memset(&frame, 0, sizeof(frame));
+        PushRaw(&self->stack, frame);
         destination = 12;
     }
-    DWORD *output = reinterpret_cast<DWORD *>(self->stack.data + destination);
-    for (int i = skip + 1; i < caller->instruction->arguments; ++i, offset += 8, ++output)
+    for (int i = skip + 1; i < caller->instruction->arguments; ++i, offset += 8, destination += 4)
     {
-        unsigned char *payload = Payload(caller->instruction);
-        char sourceType = payload[offset], destinationType = payload[offset + 1];
-        SecondaryValue value = *reinterpret_cast<SecondaryValue *>(payload + ((offset + 4) & ~3));
-        if (sourceType == 'f' || sourceType == 'g')
+        char type = Payload(caller->instruction)[offset];
+        if (type == 'f' || type == 'g')
         {
-            if (caller->instruction->references & ReferenceMask(i))
-                value.real = ReadSecondaryFloatReference(caller, value.real);
-            if (destinationType == 'f') *reinterpret_cast<float *>(output) = value.real;
-            else *reinterpret_cast<int *>(output) = static_cast<int>(value.real);
+            float value = ReferencedFloat(caller, i, Argument(caller, (offset + 4) / 4)->real);
+            if (Payload(caller->instruction)[offset + 1] == 'f') *reinterpret_cast<float *>(self->stack.data + destination) = value;
+            else *reinterpret_cast<int *>(self->stack.data + destination) = static_cast<int>(value);
         }
         else
         {
-            if (caller->instruction->references & ReferenceMask(i))
-                value.integer = ReadSecondaryIntReference(caller, value.integer);
-            if (destinationType == 'f') *reinterpret_cast<float *>(output) = static_cast<float>(value.integer);
-            else *output = value.bits;
+            int value = ReferencedInt(caller, i, Argument(caller, (offset + 4) / 4)->integer);
+            if (Payload(caller->instruction)[offset + 1] == 'f') *reinterpret_cast<float *>(self->stack.data + destination) = static_cast<float>(value);
+            else *reinterpret_cast<int *>(self->stack.data + destination) = value;
         }
     }
     if (savedTop)
@@ -286,31 +296,41 @@ int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, 
         PopRaw(&self->stack, &savedFrame);
         self->stack.top = savedTop;
         *reinterpret_cast<DWORD *>(self->stack.data + savedTop - 4) = savedFrame;
-        SecondaryValue time; time.real = caller->time;
-        PushRaw(&self->stack, time.bits);
+        PushRaw(&self->stack, *reinterpret_cast<DWORD *>(&caller->time));
         PushRaw(&self->stack, reinterpret_cast<DWORD>(caller->instruction));
     }
     else
     {
         self->stack.top = 4;
-        PushRaw(&self->stack, 0);
-        PushRaw(&self->stack, 0);
+        int zero; memset(&zero, 0, sizeof(zero));
+        PushRaw(&self->stack, zero);
+        PushRaw(&self->stack, zero);
     }
-    SecondaryManager *owner = caller->owner;
-    SecondaryVm *previous = owner->current;
-    owner->current = self;
-    self->instruction = FindSecondarySubroutine(owner->program,
-        reinterpret_cast<const char *>(Payload(caller->instruction) + 4));
-    self->time = 0;
-    if (!self->instruction)
+    SecondaryVm *previous = caller->owner->current;
+    caller->owner->current = self;
+    if (StartSubroutine(caller->owner, reinterpret_cast<const char *>(Payload(caller->instruction) + 4)))
     {
         TraceSecondaryScript(Payload(caller->instruction) + 4);
         caller->instruction = 0;
         return -1;
     }
-    owner->current = previous;
+    caller->owner->current = previous;
     return 0;
 }
+namespace
+{
+__forceinline void InsertAfter(SecondaryThread *list, SecondaryThread *node)
+{
+    if (list->next)
+    {
+        node->next = list->next;
+        list->next->previous = node;
+    }
+    list->next = node;
+    node->previous = list;
+}
+}
+
 void __stdcall StartSecondaryThread(SecondaryManager *self, int id, int skip)
 {
     SecondaryVm *vm = new SecondaryVm;
@@ -321,14 +341,9 @@ void __stdcall StartSecondaryThread(SecondaryManager *self, int id, int skip)
     vm->instruction = 0;
     vm->difficulty = self->current->difficulty;
     node->vm = vm;
-    node->next = node->previous = 0;
-    if (self->threads.next)
-    {
-        node->next = self->threads.next;
-        self->threads.next->previous = node;
-    }
-    self->threads.next = node;
-    node->previous = &self->threads;
+    node->next = 0;
+    node->previous = 0;
+    InsertAfter(&self->threads, node);
     EnterSecondaryScriptFrame(vm, self->current, skip);
 }
 SecondaryThread *__stdcall FindSecondaryThread(SecondaryManager *self, int id)

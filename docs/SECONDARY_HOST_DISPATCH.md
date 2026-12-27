@@ -7,12 +7,12 @@ state-member dispatcher, with all 154 handled values in
 `src/SecondaryActorInstructionCases.inc`. The separate manager adapter is
 in `src/SecondaryActorManagerAdapter.cpp`.
 
-The tracked cold VC9 `/GL` candidate preserves the full extent, native
-`0x310` frame and all 195 selector destinations. All 770 fields replay, but
-the resulting body is not exact. The decoder capacity is still a hypothesis,
-and `RunSecondaryScript` is also nonexact. Use the [handoff](RE_HANDOFF.md)
-for the current ratchet, pending candidates and recovery steps. The entries
-below record earlier experiments and their results at the time.
+**Current state (2026-12-27):** non-exact, 16,556/16,556 candidate/native bytes
+with 6 differing at `2D09..2D0E`
+(`execute-secondary-actor-instruction-frontier` in
+[frontiers.toml](../config/frontiers.toml)). Start at
+[One instruction left](#2026-12-27-later-one-instruction-left); the other
+sections record earlier experiments and their results at the time.
 
 ## Use local and world references for the unflagged beam position
 
@@ -2489,8 +2489,8 @@ change the spawn-arm decision above and shrink the frame as well.
 
 ## 2026-12-27: the `100` arm decision, reduced to two priority points
 
-Three source changes make every arm native except `100`. They are not in
-`src` yet, because together they still leave the frame at `0x308`:
+Three source changes make every arm native except `100`, but together they
+leave the frame at `0x308`. The next section says which of them `src` now has:
 
 - switch on `static_cast<short>(instruction->opcode)`, with no opcode union local;
 - in `114`, store `CreateSecondaryEmitterAnimationVmId(...).value` directly into
@@ -2543,3 +2543,9 @@ and brings back the 92 against 90 tie-break in `100`. The sum behind 92 is
 (`156`) + 4 (`1AD`) - 8 (blocks it only crosses). The 16 is the `else` block of
 `100`: constant 4 is split there in the second priority pass, so `P` is 4
 instead of 3. With `P` at 3 the total would be 88.
+
+Decoder bodies tried with `encoded` first, all without the native result: a
+cursor into the output, assign then `^=`, a named source byte, swapped XOR
+operands and a named step. A reference to the output byte (`letter = encoded[i];
+letter ^= key`) restores the `0x310` frame, but the loop turns into a countdown
+with memory operands.

@@ -17,8 +17,8 @@ compiler observations and useful failed approaches.
 - /GL stays with established owners. Public primary-TU acceptance requires cold
   receipts, full PE/MAP/PDB contribution identity, exhaustive fields and zero
   complete differences. Do not encode private registers or add inert storage.
-- Rebuild affected exact contexts through `config/match-units.toml`. No build
-  cache is kept, and older build paths named in these notes no longer exist;
+- Rebuild affected exact contexts through `config/match-units.toml`. `build/` is
+  disposable, and older build paths named in these notes no longer exist;
   [ARTIFACTS](ARTIFACTS.md) says where earlier experiment files are archived.
 - **Updated 2026-11-17:** linked field replay authenticates
   `eh_static = true` for the owner-named compiler CIL EH handler.
@@ -41,7 +41,7 @@ belongs to the primary object, and one shared delta proves its layout.
 `ReadAnimationInteger` (44B2A0) was recorded as blocked by its trailing
 selector bytes. The bounded tail-selector decoder now covers them, and the
 owner is exact. Re-check old "Oracle cannot" notes against the current
-comparator. See [handoff](RE_HANDOFF.md#backlog-triage-2026-12-14) and
+comparator. See [workflow](RE_WORKFLOW.md#backlog-and-frontier-triage) and
 [LINKED_ORACLE](LINKED_ORACLE.md).
 
 ## An explicitly reused VM ID restores the spell initializer's local frame (2026-12-12)
@@ -1519,7 +1519,7 @@ Direct-call VC9 `/GL` probes specialize that receiver into a register;
 smaller bodies in that context do not establish the native boundary. The
 maintained generic-address context retains RET4 but still has stack-alignment
 and receiver-register gaps after closing the update-manager boundary.
-See [the complete frame-mode findings](FRAME_LOOP.md#scheduled-frame-modes-2026-12-02).
+See [the complete frame-mode findings](FRAME_LOOP.md#complete-frame-closure-through-winmain-2026-12-02).
 
 ## An observed vector input can fix operands while changing temporary slots (2026-12-02)
 
@@ -1560,7 +1560,7 @@ and changed record addressing still leave the complete owner nonexact. A plain c
 still leaves the old 75 differences; combining it with the observed read
 changes entry scheduling. Preserve the current source and keep EAX live
 through both record reads when testing the next form. See the
-[scene-initializer evidence](RUNTIME_GAME_SCENE_INITIALIZATION.md#the-difficulty-value-must-survive-both-record-reads).
+[scene-initializer evidence](RUNTIME_GAME_SCENE_INITIALIZATION.md).
 
 ## Real clock callers restore timing-settlement stack layout (2026-12-01)
 
@@ -2005,7 +2005,7 @@ Linking the three real geometry TUs changes the helper from 100 to 108 bytes
 and changes its private argument registers without changing interpreter size.
 The helper remains non-exact. This is concrete evidence to inspect the real
 callee graph before attempting local register or source-order adjustments.
-See [ANIMATION_EXECUTION](ANIMATION_EXECUTION.md#current-status-2026-11-26)
+See [ANIMATION_EXECUTION](ANIMATION_EXECUTION.md#conditional-return-checkpoint-2026-11-26)
 for native call sites, result-buffer offsets and retained failed controls.
 
 ## VC9 stack packing traced in the actual linker backend (2026-11-26)
@@ -6801,3 +6801,21 @@ constant between two blocks can change the register choice of other symbols.
 A loop bound read directly from memory (`i < record->count`) is hoisted into
 the preheader. If the original reloads a pointer from the stack for that one
 load, try the loop without a length local.
+
+## Callee conventions and inlined helpers in the script VM (2026-12-27)
+
+From `StartSecondaryThread` (exact), `EnterSecondaryScriptFrame` and
+`RunSecondaryScript`; details in [SECONDARY_SCRIPT](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27).
+
+- When a whole function has ESI and EDI exchanged, look for a call that receives
+  an argument in one of them. If the callee's private convention is wrong, the
+  caller's long-lived pointer is pushed out of its native register. Fix the
+  callee before trying source forms in the caller.
+- Native `jmp` over a reload, with both paths leaving a value in EAX or `st(0)`,
+  is an inlined reader written as `flag ? Read(vm, value) : value`. An `if` that
+  overwrites a local gives a store on one path instead.
+- A list head computed once with `lea` and used for all its fields is an inlined
+  insert taking the head by pointer.
+- If a zero is pushed from a register while nearby comparisons still use
+  `test reg,reg`, the zero was not a constant to C2. A four-byte `memset` of a
+  local produces that; literals, casts, unions and references do not.

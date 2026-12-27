@@ -1,11 +1,14 @@
 # Large interpreter: operand storage, evaluation order and dispatch layout
 
-**Current state (2026-12-24):** non-exact, 7,069/7,093 candidate/native bytes with 5,071
+**Current state (2026-12-27):** non-exact, 7,093/7,093 candidate/native bytes with 208
 differing (`run-secondary-script-frontier` in [frontiers.toml](../config/frontiers.toml), which
-supersedes the checkpoint figures below).
+supersedes the checkpoint figures below). Start at
+[Only stack reads are left](#only-stack-reads-are-left-2026-12-27); the earlier sections
+record how the function got there.
 
-The current focus is the complete7,093-byte RunSecondaryScript owner at45B860.
-Its maintained source now recovers the native fixed120 stack allocation in the
+The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
+At the first checkpoint:
+the maintained source recovered the native fixed120 stack allocation in the
 actual-caller context, all89 selector bytes and the physical order of all60
 explicit opcode arms. The complete candidate is7,013 bytes/5,821 masked diagnostic
 differences. It remains non-exact; no bytes are newly credited for this owner.
@@ -198,6 +201,9 @@ The owner and the independent reader are unchanged in maintained source.
 
 ## The VM register choice is already fixed before scheduling
 
+Resolved on 2026-12-27: the cause was the private convention of
+`EnterSecondaryScriptFrame`, not this function. The trace below is the earlier state.
+
 In a byte-identical debugger relink of `next-composite-home-trace-both`,
 follow the `self->time` load and the first instruction-difficulty read back
 through C2's operand nodes. The global VM color is selected at priority 463
@@ -301,3 +307,21 @@ The residue is stack-slot order, a few store/`lea` orders, the prologue push
 order and the point where the trace arm rematerializes its `0` and `1`.
 Operand declaration order, the negate spelling and the trace loop's
 declarations do not move it.
+
+## Only stack reads are left (2026-12-27)
+
+The VM is now in EDI and the prologue matches. Our old
+`EnterSecondaryScriptFrame` took a parameter in EDI, so its call site needed
+`mov edi, esi` and kept the VM out of that register. With the native convention
+(EAX, EDI and one stack word) the count fell from 534 to 208.
+
+The remaining differences are:
+
+- the index order of reads through `stack.data + top`, such as native
+  `[esi+eax]` against our `[eax+esi]`. Which side is wrong changes from arm to
+  arm, as expected when operand order depends on temporary ids;
+- opcodes `54/56/58/84`, which pop through `PopIntValue`: native keeps `top` in
+  ECX and the value in EAX, ours uses EAX for `top`, and `54/56/58` also permute
+  the slots `+0x4C/+0x50/+0x54`.
+
+The four arms share one helper, so start with its form.

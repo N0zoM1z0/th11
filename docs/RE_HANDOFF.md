@@ -1,6 +1,6 @@
 # TH11 reconstruction handoff
 
-Last updated 2026-12-26. Goal: byte-exact reconstruction of the whole game,
+Last updated 2026-12-27. Goal: byte-exact reconstruction of the whole game,
 one function at a time, large and hard functions first.
 
 ## Before you start
@@ -8,23 +8,46 @@ one function at a time, large and hard functions first.
 - Target: Japanese v1.00a `resources/th11.exe`; compiler: VC9 RTM 21022.
 - Read [AGENTS.md](../AGENTS.md), [RE_WORKFLOW.md](RE_WORKFLOW.md) and
   [ORACLES.md](ORACLES.md). Query the target with `scripts/ghidra.py`, not REA.
-- Commit often with plain messages: no model prefix, no trailers.
-- The machine is shared with other reconstruction projects. Keep Ghidra and
-  Wine jobs serialized and at `nice -n 10`; leave other projects' processes.
-- There is no `build/` directory. Every tool cold-builds what it needs;
-  `probe-variant.py` needs the unit built once first (`check-frontier.py UNIT`).
+- Commit often with plain messages: no model prefix, no trailers. Push to `main`.
+- The machine is shared and busy. Keep Ghidra and Wine jobs serialized and at
+  low priority, replay only what a change affects, and leave other projects'
+  processes alone.
+- `build/` is disposable and may be missing. Every tool cold-builds what it
+  needs; `probe-variant.py` needs its unit built once first.
 
 ## Where things stand
 
-[PROGRESS.md](PROGRESS.md) holds the generated counts for exact functions.
-`config/functions.csv` says what is exact; `config/frontiers.toml` records the
-remaining byte differences for 234 builds of non-exact functions. Those
-numbers are the last measurement and can lag behind later source or context
-changes, so rerun a unit before relying on them. Older per-topic notes quote
-historical measurements and paths; the ledgers win.
+[PROGRESS.md](PROGRESS.md) has the generated counts. `config/functions.csv` says
+what is exact. `config/frontiers.toml` records the remaining byte offsets of the
+non-exact functions; an entry is the last measurement and can lag behind a later
+source or context change, so rerun a unit before relying on it. Older topic notes
+quote historical numbers and paths; the ledgers win.
 
-`scripts/report-exact-backlog.py` lists what is left. Only one authored
-function has no unit: `SecondaryProgramBaseConstructor` (`0x40FFC0`, 38 bytes).
+`scripts/report-exact-backlog.py` lists what is left. Only one authored function
+has no unit: `SecondaryProgramBaseConstructor` (`0x40FFC0`, 38 bytes).
+
+## Open functions, most promising first
+
+| Function | Differs | What is left |
+| --- | --- | --- |
+| `EnterSecondaryScriptFrame` `0x45B610` | 2 of 584 | One instruction at `0x29`: native `test eax,eax`, ours `cmp eax,edx`. [Notes](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27). |
+| `ExecuteAnimationVm` `0x44B4B0` | 4 of 12,056 | Operand order of the X addition for the first vertex of modes 9 and 13. [Notes](ANIMATION_EXECUTION.md#four-bytes-left-2026-12-27). |
+| `ExecuteSecondaryActorInstruction` `0x412E30` | 6 of 16,556 | One `lea` in opcode `156`, tied to a register-priority tie in opcode `100`. [Notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left). |
+| `RunSecondaryScript` `0x45B860` | 208 of 7,093 | Index order of `stack.data + top` reads, and four arms that use `PopIntValue`. [Notes](SECONDARY_INTERPRETER_CODEGEN.md#only-stack-reads-are-left-2026-12-27). |
+| `RunSecondaryDialogue` `0x41D380` | 7,008/6,980 bytes | Calls are aligned; block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
+| `UpdateSecondaryHud` `0x41B380` | 4,852/4,716 bytes | A shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
+| `UpdateSecondaryPlayerMovement` `0x430290`, `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 bytes | The controller's region loop uses one induction pointer where native uses two. |
+
+Next in size: `UpdateMenuPage0D`, `UpdateItemManager`,
+`ResetSecondaryPlayerEmitters`, `WinMain`, `WritePauseMenuReplay`,
+`DrawAsciiManager`, `ProcessSoundQueue`.
+
+Within a few bytes: `InitializeEndingSequence` (1),
+`LaserLineRectangleClearView::ClearRectangle` (2), `StepAnimationFloatPairTween`
+(2), `ReadSecondaryIntArgument` (2), `DrawMenuPage0F` (3),
+`InitializeD3DDevice` (13), `LaserInfiniteClearView::ClearBeam` (13),
+`UpdateSecondarySpecialMode5` (19), `BuildBillboardAnimationVmQuad` (78, stack
+slots only).
 
 ## Loop
 
@@ -32,105 +55,69 @@ function has no unit: `SecondaryProgramBaseConstructor` (`0x40FFC0`, 38 bytes).
 scripts/repo-python scripts/check-frontier.py UNIT          # build and measure
 scripts/repo-python scripts/check-frontier.py --show UNIT   # differing instructions
 scripts/repo-python scripts/probe-variant.py --help         # try source variants
-scripts/repo-python scripts/replay-exact-units.py --file PATH --keep-going
+scripts/repo-python scripts/replay-exact-units.py --unit UNIT --keep-going
 scripts/repo-python scripts/validate-tracking.py
 scripts/repo-python scripts/progress.py
 ```
 
 `check-frontier.py` prints `REGRESSED` whenever new offsets differ, even if the
 total fell; judge by length and differ count. To make a unit exact, remove
-`frontier = true`, declare its linkages, pass `compare-linked-function.py`,
-then update `matches.csv`, `functions.csv` and drop the frontier record.
+`frontier = true`, declare its linkages, pass `compare-linked-function.py`, then
+update `matches.csv`, `functions.csv` and drop the frontier record.
+
+## What usually closes a gap
+
+Details are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md), mostly in its last third.
+
+- **Fix the callees first.** Private `/GL` conventions flow upward. Correcting
+  `EnterSecondaryScriptFrame` moved the VM of `RunSecondaryScript` from ESI to
+  EDI and removed 326 differing bytes there without touching that function.
+- **Link context decides code generation.** Callees that are only data anchors
+  change aliasing, saved registers and conventions. Add the directly called
+  implementations to `support_sources` and measure; adding everything can make
+  a large interpreter worse. An existing unit's graph can often be borrowed.
+- **Inlined helpers leave traces.** Right-to-left evaluation of reader calls
+  means an inlined setter; a value merged in a register across a conditional
+  call means an inlined reader that returns it; a list head computed once means
+  an inlined insert that takes the head by pointer.
+- **Small callees may belong in a header.** If native callers never rely on the
+  ECX or EDX a leaf preserves, define it `inline`.
+- **Register choices are sums.** C2 priorities, constant candidates and operand
+  sorting are described under "How C2 orders operands and reloads".
+- **An unused bottom frame word is alignment padding**, and a prologue with
+  `and esp, -8` needs a probe with exactly one call outside a loop. Still open
+  with that shape: `UpdateRuntimeHintManager`, `UpdateItemManager`,
+  `ResetSecondaryPlayerEmitters`, `UpdateMenuPage0D`.
 
 ## Things that cost time
 
-- **Link context decides code generation.** Callees that are only data anchors
-  change aliasing, saved-register knowledge and calling conventions. Add the
-  directly called implementations to `support_sources` and measure; adding
-  everything can make a large interpreter much worse.
-- **An unused bottom frame word is alignment padding.** Use a self-recursive
-  probe caller and an aligned `ExecuteAnimationVm`; see "The dead bottom frame
-  word" in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
-- **Look for leaf attributes that leak upward.** A stray
-  `__declspec(align(8))` in `PollJoystickButtons` forced stack parameters on
-  menu pages; removing it cut hundreds of bytes from five frontiers. See the
-  end of [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
-- **A file-based replay selection can be far wider than the change.** Sources
-  such as `StageTween.cpp` are support TUs almost everywhere (960 units). When
-  only particular symbols or call sites change, replay the units that own,
-  call or share a primary TU with them, and say so in the commit.
-- **Never chain a commit after `check | tail`.** The pipe hides a failed
-  validation.
-- **Never wrap `build-match-unit.py` in `flock .tools/heavy-tool.lock`.** The
-  Wine runner takes the same lock and deadlocks.
-- **Never edit a source file while a replay that consumes it is running.** The
-  replay fails with "linked inputs or tools changed during cold compilation".
-  Temporary probe copies are safe.
-- A replay of 25 or so units takes over an hour on this machine. Widely
-  included headers select far more.
+- `replay-exact-units.py --file` can select far more than the change needs:
+  `StageTween.cpp` alone selects about 960 units. When only some symbols
+  change, replay the units that own, call or share a primary TU with them.
+- Do not edit a source while a replay that consumes it is running, and do not
+  wrap `build-match-unit.py` in `flock .tools/heavy-tool.lock` (the Wine runner
+  takes the same lock).
+- Do not chain a commit after `check | tail`; the pipe hides a failure.
 
-## Open large functions
+## Private helpers on this machine
 
-Sizes are candidate/native bytes, measured on `main`.
+`.analysis/helpers/` (ignored by Git) has a usage line at the top of most
+scripts. The useful core:
 
-| Function | State and next question |
+| Script | Use |
 | --- | --- |
-| `ExecuteSecondaryActorInstruction` `0x412E30` | 16,556, **13** differ: register order in opcode `0x114` and seven operand bytes in `156`. [Notes](SECONDARY_HOST_DISPATCH.md). |
-| `ExecuteAnimationVm` `0x44B4B0` | 12,056/12,056, 68 differ (tween context): the ring's last Z add, opcodes 13/41/47/56/57/78/90/92/96/97. [Notes](ANIMATION_EXECUTION.md). |
-| `RunSecondaryScript` `0x45B860` | 7,093/7,093, **534** differ: stack-slot order, a few store/`lea` orders, prologue push order and how 0/1 are rematerialized after the trace loop. [Notes](SECONDARY_INTERPRETER_CODEGEN.md). |
-| `RunSecondaryDialogue` `0x41D380` | 7,008/6,980, 4,012 differ. Call sequence aligned (252 calls); block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
-| `UpdateSecondaryHud` `0x41B380` | 4,852/4,716; a shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
-| `UpdateSecondaryPlayerMovement` `0x430290` / `Controller` `0x431070` | 2,920/2,896 and 2,800/2,888. The controller's region loop uses one induction pointer where native uses two. |
-| `LaserLineRectangleClearView::ClearRectangle` `0x426230` | 1,443/1,443, **2** differ: one commutative product in the first offset scale. See "Operand order in the laser clears" in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md). |
+| `lk.py UNIT TAG [--diff N]` | relink a unit with an object cache and list differing instructions |
+| `vrc.py FILE --own [--diff N]` | sweep source variants of one unit, about 10 s each |
+| `side.py UNIT TAG LO HI` | side-by-side disassembly of a range |
+| `c2trace.py`, `c2const.py` | C2 register priorities and constant candidates |
+| `replay.sh UNIT[:OTHER,...]` | one cold build per context, strict compare of each unit |
+| `mkexact.sh UNIT` | cold build, compare and record a finished unit |
+| `rerecord.py FRONTIER` | refresh a frontier record from a cold build |
+| `users.py SOURCE`, `changed.py` | exact units that link a source, or a changed one |
+| `commit.sh "message"` | validate, commit `config src probes docs`, push |
 
-Close to exact and smaller: `InitializeD3DDevice` (13), `DrawMenuPage0F` (3),
-`CreateSecondaryHostActor` (23), `DrawMenuPage0B` (63), `DrawStageOverlay` (25),
-`BuildBillboardAnimationVmQuad` (78, stack slots only).
-
-## Ideas worth trying next
-
-- **One straight call.** A function whose native prologue is `and esp, -8` needs
-  a probe with exactly one call outside a loop. Six functions became exact
-  after switching, and then `SampleSecondaryActorDamage`; still open are
-  `UpdateRuntimeHintManager`, `UpdateAnimationRenderer`,
-  `UpdateOtherAnimationRenderer`, `UpdateItemManager`,
-  `ResetSecondaryPlayerEmitters` and `UpdateMenuPage0D`.
-- **Borrowed contexts.** Scan existing link outputs for open functions that
-  already have the native shape, then reuse that unit's support graph. See
-  "Borrowed link contexts" in the knowledge base.
-- **Header functions.** If native callers never use the ECX or EDX that a small
-  callee preserves, define the callee `inline` in a header. This made page 01
-  exact and opened up `UpdateSecondaryActorState`, now exact as well.
-- **Member functions.** A `push` before a register-argument `add`/`lea` in
-  native suggests the callee is a member. This made `ExecuteStageScript` exact.
-- **Declared parameter order** of `/GL` callees decides the order of register
-  moves. This made `UpdatePauseMenu` exact.
-- **Derived object types** reorder SIB operands of inline copies, and **how a
-  callee names its storage** decides whether callers reload globals. Together
-  they made both 3.2 KB follow-up pause menus exact.
-
-## Private material on this machine
-
-`.analysis/` (ignored) keeps reviews, dumps and helpers that are not part of the
-repository contract.
-
-- `.analysis/helpers/`: `nd.py` (instruction diff with registers and stack
-  slots normalized), `slots.py` (native to candidate stack-slot map), `swh.py`
-  (run a variant file and count differing hunks), `sbs.py` (side-by-side
-  ranges), `od.py` (disassemble the target), `users.py` (units that link a
-  source), `rerecord.py`, `affected.py` (units a file selects for replay),
-  `shadow.py` (relink with private copies under `.analysis/shadow/`, for trials
-  while a replay uses `src/`), `cmpfn.py` (compare one linked function),
-  `extra.py` (relink with extra support TUs). `probe-variant.py` takes about 10 s per variant, so
-  per-site sweeps are cheap.
-- Top level: `quad_lib.py` (score source variants), `instr.py`, `sdiff.py`,
-  `block.py`, `chunks.py`, `calls.py`, `callers.py`, `pages.py` (parameter
-  passing of menu pages), `ctxtry.py` and `conv.py` (add or drop support TUs
-  temporarily), `refrontier.py`, `bullet/ctx3.py` and `bullet/callee.py`.
-
-- Also in `helpers/`: `ipa.py` (which callers use the scratch registers a callee
-  preserves), `vr.py` (variant sweep with an object cache), `mkexact.sh` (cold
-  build, compare and record a finished unit), `replay.sh` (cold build a context
-  and compare the named units).
-
-Earlier experiment folders are archived; see [ARTIFACTS.md](ARTIFACTS.md).
+`.analysis/s26/` keeps the variant scripts of the two open interpreters:
+`zl.py` (dispatcher base; run it through `vrc.py`), `tp.sh` (priority sum) and
+`shw.py` (print hunks); `fin.py`, `base.py` and `rnd5.py` (animation strip
+variants), with their results in `rnd*.txt`. Everything else is archived; see
+[ARTIFACTS.md](ARTIFACTS.md).

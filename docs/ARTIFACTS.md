@@ -5,6 +5,21 @@ Keep these private inputs intact: `resources/th11.exe`, `.tools/msvc900`,
 `.tools/wineprefix-msvc900`, `ghidra-project/` and
 `.analysis/factory-runtime/`. `build/` is disposable: every unit cold-builds.
 
+## Cleanup on 2026-12-27
+
+- Deleted `build/` (2.4 GB: object cache, variant links and linked images). It
+  held nothing that the units do not rebuild.
+- Archived the experiment folder `.analysis/s26/` (44 MB) as
+  `.analysis/archives/th11-analysis-s26-20261227.tar.zst` (2.6 MB, verified with
+  `tar -d`; SHA-256
+  `3edd1f0cba9e6bc2ffc017611bc029be73536fb30c81a6b2ff43fea549214795`). Only the
+  variant scripts of the open interpreters stay unpacked.
+- `.analysis/helpers/` no longer depends on that folder. Logs go to
+  `.analysis/tmp/`, which can be emptied at any time.
+
+`build/probe-ltcg/objcache` grows by gigabytes during variant sweeps. Delete it
+whenever no sweep is running.
+
 ## Cleanup on 2026-12-24
 
 About 3.6 GB was released.

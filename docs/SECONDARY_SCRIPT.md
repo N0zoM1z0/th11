@@ -1,5 +1,9 @@
 # Secondary script interpreter and typed stack
 
+**Current state (2026-12-27):** `RunSecondaryScript` and `EnterSecondaryScriptFrame`
+are 208 and 2 bytes from exact, and `StartSecondaryThread` is exact. The table shows
+current results; the dated sections report their own checkpoints.
+
 Twenty-two complete source mappings cover9,160 target bytes, including the full
 interpreter7,093 and frame-transfer584. Nine new unique public primary-TU owners
 add296 raw-equal exact bytes. Twenty-two further boundary/origin reviews plus
@@ -15,8 +19,8 @@ diagnostics below retain their recorded independent context.
 
 | Owner | Address | Full bytes | Current source / diagnostic differences |
 | --- | --- | ---: | --- |
-| RunSecondaryScript | 45B860 | 7,093 | 7,085 B, 1,310 aligned / 1,768 of 1,834 register-normalized with the real math callees (2026-11-27); not exact |
-| EnterSecondaryScriptFrame | 45B610 | 584 | 572 /546 |
+| RunSecondaryScript | 45B860 | 7,093 | 7,093 / 208 |
+| EnterSecondaryScriptFrame | 45B610 | 584 | 584 / 2 |
 | UpdateSecondaryScripts | 45D420 | 142 | Exact; three call fields |
 | ReadSecondaryIntArgument | 45D4B0 | 146 | 146 /2 (focused VC9 context; 2026-12-15) |
 | ReadSecondaryFloatArgument | 45D550 | 175 | Exact; two call fields and one constant field |
@@ -24,7 +28,7 @@ diagnostics below retain their recorded independent context.
 | ReadSecondaryFloatReference | 45D670 | 145 | Exact; three fields |
 | SecondaryIntDestination | 45D710 | 48 | Exact; no fields |
 | SecondaryFloatDestination | 45D740 | 89 | Exact; two fields |
-| StartSecondaryThread | 45D7A0 | 147 | 154 /61 |
+| StartSecondaryThread | 45D7A0 | 147 | Exact; three fields |
 | FindSecondaryThread | 45D840 | 36 | Exact; no fields |
 | StopSecondaryThreads | 45D870 | 31 | Exact; no fields |
 | FindSecondarySubroutine | 45DB10 | 126 | Exact; no fields |
@@ -150,7 +154,7 @@ an inline-assembly body.
 
 Raw alignment went from 942 to 1,309 and register-normalized alignment from
 1,673 to 1,759 of 1,834 (7,085 bytes versus 7,093). Remaining: the VM pointer
-is in ESI versus native EDI, case 82 and case 87's identical tails are merged
+is in ESI versus native EDI (fixed on 2026-12-27), case 82 and case 87's identical tails are merged
 by VC9 but not in native, the integer operations keep a dead store of the
 converted left operand, and `SecondaryFloatDestination` receives `self` in EAX
 versus native EDX.
@@ -439,3 +443,30 @@ VM readers retains both private ABIs without register constraints.
 Both complete cold primary-TU contributions (8 and 10 bytes) pass with
 one REL32 field each. Original nominal class and TU remain indeterminate.
 Evidence: `.analysis/gpt-web-20261214/{read-secondary-manager-real-argument,secondary-manager-float-destination}.json`.
+
+## Frame entry and thread start (2026-12-27)
+
+`StartSecondaryThread` (`0x45D7A0`, 147 bytes) is exact. The node is linked by an
+inlined insert that takes the list head as a pointer, so native computes
+`&threads` once and uses it for every access. `next` and `previous` are cleared in
+separate statements, in that order.
+
+`EnterSecondaryScriptFrame` (`0x45B610`) has its full 584 bytes and native
+convention: destination VM in EAX, caller VM in EDI, `skip` on the stack. What
+closed it:
+
+- operands are read through inlined helpers that return either the referenced
+  value or the raw one, so the value stays in a register across the branch;
+- `caller->owner` and `caller->instruction` are read again at every use, and the
+  target type byte is read after the value;
+- the payload offset is unsigned, giving `shr edx, 2`;
+- the subroutine lookup, instruction and time are stored through
+  `owner->current` in an inlined manager helper.
+
+One instruction differs, at `0x29`: native tests the old top with
+`test eax, eax`, ours compares it with the zero in EDX. Native keeps the pushed
+zeros as ordinary variables. A literal `0` makes them constants that also
+replace the later comparisons and costs six bytes. `memset` of a four-byte
+local gives the native form in the last block and nearly so in the first. By-value,
+by-reference, union, struct, array and float zeros all behave like a literal or
+go through the FPU.

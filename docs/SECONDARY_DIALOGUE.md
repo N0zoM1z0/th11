@@ -1,6 +1,6 @@
 # Secondary dialogue interpreter
 
-**Current state (2026-12-24):** non-exact, 7,008/6,980 candidate/native bytes with 4,022
+**Current state (2026-12-27):** non-exact, 7,008/6,980 candidate/native bytes with 4,012
 differing (`run-secondary-dialogue-frontier` in [frontiers.toml](../config/frontiers.toml), which
 supersedes the checkpoint figures below).
 

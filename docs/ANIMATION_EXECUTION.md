@@ -1,6 +1,6 @@
 # Complete animation interpreter and update
 
-**Current state (2026-12-24):** non-exact, 12,056/12,056 candidate/native bytes with 68
+**Current state (2026-12-27):** non-exact, 12,056/12,056 candidate/native bytes with 4
 differing (`animation-execution-tween-context` in [frontiers.toml](../config/frontiers.toml), which
 supersedes the checkpoint figures below).
 
@@ -3862,3 +3862,11 @@ free vector operators, a named radius and references to `position` and
 `otherPosition` in each vertex block leaves only `28EA` and `28F2`. The operand
 order rule is in
 [KNOWLEDGE_BASE](KNOWLEDGE_BASE.md#how-c2-orders-operands-and-reloads).
+
+About 2,600 strip variants were linked without an exact one. A second two-byte
+form leaves the other pair, `2B78` and `2B80`: `operator+` with a named `result`,
+`operator+=` returning by value, a named radius and a reference to `position` only
+in each vertex block. So each pair can be fixed alone. Its sweep
+(`.analysis/s26/rnd5.py`) stopped after 197 of about 2,000 configurations and is
+worth finishing. Rewriting the earlier `translation` update with vector references
+does not help and breaks `24D3`.
