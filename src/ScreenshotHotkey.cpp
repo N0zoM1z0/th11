@@ -9,7 +9,7 @@ extern InputStateView g_InputState;
 
 void __stdcall HandleScreenshotHotkey()
 {
-    char filename[MAX_PATH];
+    char filename[256];
     FlushScreenshotResources();
     if (g_InputState.pressed & 0x40000)
     {

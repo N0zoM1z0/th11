@@ -152,13 +152,6 @@ candidate_size = 389
 target_sha256 = "ad17ac29951d9b1e3094085487f6479c6290887f9fd6eb3550d77e19c65ae61a"
 residual = ["0-2", "7-11", "14-1F", "21-3A", "3D", "42-48", "4D-4E", "53", "58-5F", "64-67", "6C-71", "76-7B", "80-A1", "A6-A9", "AB-AC", "B1-B6", "BB-BE", "C3-C7", "CC-CF", "D4-E7", "EC-F1", "F3-F9", "FE-105", "10A-111", "113-11C", "11F-128", "12D-133", "138-142", "147-14B", "150-16A", "16F-170", "175", "17A-184"]
 
-[frontier.release-runtime-session]
-function = "ReleaseRuntimeSession"
-unit = "release-runtime-session"
-candidate_size = 431
-target_sha256 = "f872ced52d1a14aa0470c428aa53666401a48348f5fd0271c0c3481723921bac"
-residual = ["0", "5-B"]
-
 [frontier.begin-load-animation-document-frontier]
 function = "BeginLoadAnimationDocument"
 unit = "begin-load-animation-document-frontier"
@@ -600,13 +593,6 @@ candidate_size = 543
 target_sha256 = "d74064ca0e15485d70c6b0d7c08f3ffd2ce3442f397f88e0f62b9b74bee0f736"
 residual = ["0-6", "B-17", "1C-26", "28-2B", "2E-32", "35-44", "46-47", "4C-4D", "4F-63", "65-67", "69-6C", "6E-74", "76-78", "7A-A8", "AB-AD", "B1-D4", "D6-149", "14E", "153-15B", "160-169", "16E-17E", "183-185", "18A-18C", "191-195", "197-19E", "1A3-1B2", "1B4-1B6", "1BB-1BE", "1C3-1D1", "1D3-1D6", "1DB-1E6", "1EB-1EF", "1F1-1F2", "1F7-1FE", "201-21E"]
 
-[frontier.capture-screenshot-backlog]
-function = "CaptureScreenshot"
-unit = "capture-screenshot-backlog"
-candidate_size = 542
-target_sha256 = "368b22159d48af66586dc124e0e1d862230dc61be09c5671951c8686ff25dc64"
-residual = ["2", "A-C", "E", "13-18", "1D-23", "2D", "44", "A3", "A7-A9", "BA", "C0-C6", "CC", "D1", "D6-E0", "E5-E8", "ED-F6", "FB-FE", "100", "105-108", "10D-111", "116", "11B", "120-126", "128", "12D-12E", "133-135", "137-141", "146-14D", "152-157", "159", "15E-166", "16B-176", "17B", "17D-1A5", "1AA-1F1", "1F6", "1FB-1FF", "204-21D"]
-
 [frontier.create-secondary-host-actor-backlog]
 function = "CreateSecondaryHostActor"
 unit = "create-secondary-host-actor-backlog"
@@ -988,13 +974,6 @@ unit = "initialize-d3-d-device-backlog"
 candidate_size = 1338
 target_sha256 = "da483a3233b3e604b4ab15afc7c8a99dafb4a4bd5ac5f422c689e40a88ac8066"
 residual = ["196-19E", "1A0", "1B4", "1C7", "1CB"]
-
-[frontier.handle-screenshot-hotkey-backlog]
-function = "HandleScreenshotHotkey"
-unit = "handle-screenshot-hotkey-backlog"
-candidate_size = 156
-target_sha256 = "2738ff0807748e1555f5ffd59b03a1ca9102364aff27c8ebac294c7124028379"
-residual = ["10", "39", "4B", "63", "80", "89"]
 
 [frontier.draw-menu-controller-backlog]
 function = "DrawMenuController"
