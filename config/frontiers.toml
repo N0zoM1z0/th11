@@ -250,13 +250,6 @@ candidate_size = 843
 target_sha256 = "ac2e9f056d81c205c02626bf626610242980894c64cb429b3c5b6238d8beebae"
 residual = ["0-A", "F-23", "28-2C", "31", "36", "3B-3E", "43-54", "59-68", "6A-75", "7A-7D", "82-9A", "9F-A2", "A7-A8", "AD-B0", "B2-B7", "BC-BD", "BF", "C1-C8", "CA-CE", "D0-D8", "DA-DB", "DD-F5", "FA-FC", "FE-108", "10A", "132", "138", "13D-148", "14A", "14C-15F", "163", "165-1A1", "1A4", "1A7-1AC", "1AE-1B2", "1B4-1C0", "1C2-1C6", "1C8-1D4", "1D6-1D7", "1D9-1E7", "1EA-21D", "21F-231", "233-25F", "261-272", "274-27C", "27E-286", "288-290", "292-29A", "29C-2A1", "2A3-2B3", "2B6-2B9", "2BB-2BF", "2C1-2CF", "2D4", "2D9", "2DE", "2E3", "2E8-2E9", "2EE-2F2", "2F7-2FB", "2FD-2FE", "300-319", "326", "32B-33B", "33D-342", "344-34C"]
 
-[frontier.secondary-host-bullet-beam-field]
-function = "UpdateSecondaryBulletBeamField"
-unit = "secondary-host-bullet-beam-field"
-candidate_size = 875
-target_sha256 = "67542c274b5e0cf67c8c1feab46b1b21b2c72833e5fbfca947a0115ab11d7b21"
-residual = ["10", "2B", "43", "47", "4B", "52", "56", "5A", "67", "71", "75-7A", "7C-7E", "82-83", "92-94", "B0-B6", "BB-CC", "CE-DE", "E0", "E5-ED", "F2-FB", "100-105", "10A-116", "118-11B", "11D-11E", "123-12B", "130-139", "13E-147", "14C-15E", "163-16B", "170-177", "179", "182-19A", "19F-1CF", "1D3", "1D5", "1D7-1E8", "1EB-1EF", "1F4-1F7", "1F9-1FD", "1FF-203", "206-21D", "222-232", "234-239", "23E-247", "24C-24F", "254-274", "277-27C", "27F-287", "28A-2A8", "2AB-2AC", "2B1-2BB", "2C0-2C8", "2CD-2D0", "2D2-2D6", "2DA-2F4", "2F6-2FC", "300", "302", "30A-317", "31C-32A", "32C-339", "33E-347", "34C-398"]
-
 [frontier.secondary-program-browser]
 function = "UpdateSecondaryProgramBrowser"
 unit = "secondary-program-browser"
@@ -907,12 +900,6 @@ candidate_size = 127
 target_sha256 = "53978c134f35b1f163efea5ac4414a903aa22e9cd74e23a253ac0df89c8e9c75"
 residual = ["6-14", "19-1B", "20-44", "46-4B", "50-52", "54-5F", "64-69", "6E", "73-77", "79-7E"]
 
-[frontier.update-secondary-special-mode2-backlog]
-function = "UpdateSecondarySpecialMode2"
-unit = "update-secondary-special-mode2-backlog"
-candidate_size = 665
-target_sha256 = "057db649d41f2f92a6f0dd46a34e650cb7cd5a550f0eb502c9d757d094f9b4b3"
-residual = ["62", "6E", "74", "77", "7D", "7F-86", "15F", "165", "18B", "191-192", "194-196", "198-19A", "19D-1A5", "1A7-1A9", "1AB", "1B1", "1B9", "1E6", "1EB", "1ED-1EE", "23A-23F", "25C", "269", "27C", "283"]
 [frontier.update-secondary-special-mode3-backlog]
 function = "UpdateSecondarySpecialMode3"
 unit = "update-secondary-special-mode3-backlog"

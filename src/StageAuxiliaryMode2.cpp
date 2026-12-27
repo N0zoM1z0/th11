@@ -12,10 +12,28 @@ int __stdcall UpdateStageAuxiliaryMode2Effect(StageAuxiliaryView *self);
 
 // Full original 0x407D10..0x407FA8, including radial screen-space distortion,
 // the mode-specific cleanup, and the VM/player position publication.
+namespace
+{
+inline CameraVector *Mode2Difference(CameraVector *output, const CameraVector &left, const CameraVector &right)
+{
+    output->x = left.x - right.x;
+    output->y = left.y - right.y;
+    output->z = left.z - right.z;
+    return output;
+}
+inline void Mode2Scale(CameraVector &value, float scale)
+{
+    value.x = value.x * scale;
+    value.y = value.y * scale;
+    value.z = value.z * scale;
+}
+}
+
 int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self)
 {
+    CameraVector direction;
     AnimationVmView *vm = FindAnimationVmById(
-        g_RenderBatch, AnimationVmId(self->animationId040));
+        g_RenderBatch, reinterpret_cast<AnimationVmId &>(self->animationId040));
     if (!vm)
         self->animationId040 = 0;
     EndSecondarySpecialState(40);
@@ -58,42 +76,31 @@ int __stdcall UpdateSecondarySpecialMode2(StageAuxiliaryView *self)
     RenderVertex *vertex = reinterpret_cast<StageMeshView *>(self->bindings)->vertices;
     for (int row = 0; row < reinterpret_cast<StageMeshView *>(self->bindings)->rows; ++row)
     {
-        volatile int column = 0;
-        if (reinterpret_cast<StageMeshView *>(self->bindings)->columns > 0) do
+        for (int column = 0; column < reinterpret_cast<StageMeshView *>(self->bindings)->columns; ++column)
         {
             const double squaredRadius = static_cast<double>(radius) * radius;
-            CameraVector difference = {
-                static_cast<float>(position->x - center.x),
-                static_cast<float>(position->y - center.y),
-                static_cast<float>(position->z - center.z)
-            };
-            CameraVector direction = difference;
-            const float dx = difference.x, dy = difference.y;
-            const float xySquared = dx * dx + dy * dy;
-            const float remainder = static_cast<float>(squaredRadius - xySquared);
-            // Native FCOM treats unordered/NaN as outside, too.
+            CameraVector difference;
+            Mode2Difference(&difference, *position, center);
+            direction = difference;
+            float remainder = static_cast<float>(squaredRadius -
+                static_cast<float>(difference.x * difference.x + difference.y * difference.y));
             if (remainder >= 0.0f)
             {
-                const float weight = static_cast<float>(remainder / squaredRadius);
                 vertex->color = 0xffff4040;
-                const float magnitude = static_cast<float>(weight * 64.0);
+                float weight = static_cast<float>(remainder / squaredRadius);
+                float magnitude = static_cast<float>(weight * 64.0);
                 D3DXVec3Normalize(&direction, &direction);
-                direction.x *= magnitude;
-                direction.y *= magnitude;
-                static_cast<volatile float &>(direction.z) *= magnitude;
-                vertex->x = static_cast<float>(vertex->x + direction.x);
-                vertex->y = static_cast<float>(vertex->y + direction.y);
+                Mode2Scale(direction, magnitude);
+                vertex->x += direction.x;
+                vertex->y += direction.y;
                 vertex->z = 0.0f;
                 position->z = 0.0f;
             }
             else
                 reinterpret_cast<unsigned char *>(&vertex->color)[3] = 0;
-            const int next = column + 1;
             ++position;
             ++vertex;
-            column = next;
-            if (next >= reinterpret_cast<StageMeshView *>(self->bindings)->columns) break;
-        } while (true);
+        }
     }
     return 0;
 }

@@ -109,16 +109,35 @@ inline float BeamPlayerDistanceSquared(const CameraVector &position)
     return distance;
 }
 
-inline float BeamCosine(float value)
+inline CameraVector *BeamAdd(CameraVector *output, const CameraVector &left, const CameraVector &right)
 {
-    float rounded = static_cast<float>(cos(static_cast<double>(value)));
-    return rounded;
+    output->x = left.x + right.x;
+    output->y = left.y + right.y;
+    output->z = left.z + right.z;
+    return output;
 }
 
-inline float BeamSine(float value)
+inline float BeamCosine(float angle)
 {
-    float rounded = static_cast<float>(sin(static_cast<double>(value)));
-    return rounded;
+    float result = static_cast<float>(cos(angle));
+    return result;
+}
+
+inline float BeamReach(double extent, float angle)
+{
+    float result = static_cast<float>(extent / BeamCosine(angle));
+    return result;
+}
+
+inline void SubtractBeam(float &output, const float &left, const float &right)
+{
+    output = left - right;
+}
+
+inline float BeamSine(float angle)
+{
+    float result = static_cast<float>(sin(angle));
+    return result;
 }
 
 inline CameraVector BeamSum(const CameraVector &left, const CameraVector &right)
@@ -135,33 +154,48 @@ int __fastcall UpdateSecondaryBulletBeamField(SecondaryActorStateView *self)
     offset.z = 0.0f;
     BulletUpdateRecordView *bullet = reinterpret_cast<BulletUpdateRecordView *>(g_BulletManager->bullets);
     reinterpret_cast<SecondaryHostBulletPolarVector *>(&offset)->SetPolar(field.angle, field.length);
-    CameraVector position = BeamSum(self->world.position, offset);
+    CameraVector position;
+    BeamAdd(&position, self->world.position, offset);
     SecondaryHostInstructions::Record(self, 0)->position = position;
     float length;
-    if (184.0f <= SecondaryHostInstructions::Record(self, 0)->position.x)
-        length = static_cast<float>(184.0 / BeamCosine(field.angle));
+    float reflected;
+    if (SecondaryHostInstructions::Record(self, 0)->position.x >= 184.0f)
+    {
+        length = BeamReach(184.0, field.angle);
+        reinterpret_cast<SecondaryHostBulletPolarVector *>(&offset)->SetPolar(field.angle, length);
+        CameraVector extended;
+        BeamAdd(&extended, self->world.position, offset);
+        SecondaryHostInstructions::Record(self, 0)->position = extended;
+    }
     else if (SecondaryHostInstructions::Record(self, 0)->position.x <= -184.0f)
     {
-        float reflected = field.angle > 0.0f ?
+        reflected = field.angle > 0.0f ?
             static_cast<float>(static_cast<double>(3.1415927f) - field.angle) :
             static_cast<float>(static_cast<double>(3.1415927f) + field.angle);
-        length = static_cast<float>(184.0 / BeamCosine(reflected));
+        length = BeamReach(184.0, reflected);
+        reinterpret_cast<SecondaryHostBulletPolarVector *>(&offset)->SetPolar(field.angle, length);
+        CameraVector extended;
+        BeamAdd(&extended, self->world.position, offset);
+        SecondaryHostInstructions::Record(self, 0)->position = extended;
     }
     else if (SecondaryHostInstructions::Record(self, 0)->position.y <= 32.0f)
     {
-        float reflected = static_cast<float>(field.angle + static_cast<double>(1.5707964f));
-        length = static_cast<float>(192.0 / BeamCosine(reflected));
+        reflected = static_cast<float>(field.angle + static_cast<double>(1.5707964f));
+        length = BeamReach(192.0, reflected);
+        reinterpret_cast<SecondaryHostBulletPolarVector *>(&offset)->SetPolar(field.angle, length);
+        CameraVector extended;
+        BeamAdd(&extended, self->world.position, offset);
+        SecondaryHostInstructions::Record(self, 0)->position = extended;
     }
     else if (432.0 <= SecondaryHostInstructions::Record(self, 0)->position.y)
     {
-        float reflected = static_cast<float>(field.angle - static_cast<double>(1.5707964f));
-        length = static_cast<float>(208.0 / BeamCosine(reflected));
+        reflected = static_cast<float>(field.angle - static_cast<double>(1.5707964f));
+        length = BeamReach(208.0, reflected);
+        reinterpret_cast<SecondaryHostBulletPolarVector *>(&offset)->SetPolar(field.angle, length);
+        CameraVector extended;
+        BeamAdd(&extended, self->world.position, offset);
+        SecondaryHostInstructions::Record(self, 0)->position = extended;
     }
-    else goto EndpointReady;
-    reinterpret_cast<SecondaryHostBulletPolarVector *>(&offset)->SetPolar(field.angle, length);
-    position = BeamSum(self->world.position, offset);
-    SecondaryHostInstructions::Record(self, 0)->position = position;
-EndpointReady:
     int remainder = self->frame.current % field.period;
     if (!remainder ||
         (BeamPlayerDistanceSquared(SecondaryHostInstructions::Record(self, 0)->position) < 576.0f &&
@@ -176,15 +210,15 @@ EndpointReady:
         if (!(bullet->flags & 1) || bullet->state != 1) continue;
         short subtype = *reinterpret_cast<short *>(bullet->unknown8bc + 0x52);
         if (subtype != field.subtype) continue;
-        position.x = self->world.position.x - bullet->position.x;
-        position.y = self->world.position.y - bullet->position.y;
+        CameraVector difference;
+        difference.x = self->world.position.x - bullet->position.x;
+        SubtractBeam(difference.y, self->world.position.y, bullet->position.y);
         float rotation = static_cast<float>(-(field.angle - static_cast<double>(3.1415927f)));
         float sine = BeamSine(rotation);
         float cosine = BeamCosine(rotation);
-        SecondaryVector2 rotated = {
-            position.x * cosine - sine * position.y,
-            position.x * sine + position.y * cosine
-        };
+        CameraVector rotated;
+        rotated.x = difference.x * cosine - sine * difference.y;
+        rotated.y = difference.x * sine + difference.y * cosine;
         if (rotated.x > 295.0f || rotated.y > 8.0f ||
             rotated.x < 0.0f || rotated.y < -8.0f) continue;
         ClearSceneProjectile(reinterpret_cast<SceneClearProjectileView *>(bullet));
