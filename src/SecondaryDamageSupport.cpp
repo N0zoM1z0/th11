@@ -78,28 +78,31 @@ int __stdcall SampleSecondarySpecialDamage2(SecondaryDamageEnemyView *self, cons
 {
     float distance = (position->x - self->x) * (position->x - self->x) +
         (position->y - self->y) * (position->y - self->y);
-    return distance < self->radius * self->radius ? 17 : 0;
+    const double reach = self->radius * self->radius;
+    int damage = 0;
+    if (distance < reach) damage = 17;
+    return damage;
 }
 
+inline int NoSpecialDamage(SecondaryDamageEnemyView *, const CameraVector *)
+{
+    return 0;
+}
 int __stdcall SampleSecondarySpecialDamage(const CameraVector *position, const float *extent)
 {
+    int damage = 0;
     SecondaryDamageEnemyView *self = reinterpret_cast<SecondaryDamageEnemyView *>(g_MeshEffectEnemy);
     if (self->active)
     {
-        int selection = static_cast<int>(static_cast<unsigned int>(g_MeshEffectSelection0) * 3 + g_MeshEffectSelection1);
-        switch (selection)
+        switch (static_cast<int>(static_cast<unsigned int>(g_MeshEffectSelection0) * 3 + g_MeshEffectSelection1))
         {
-        case 0:
-        case 1:
-        case 5:
-            break;
-        case 2:
-            return SampleSecondarySpecialDamage2(self, position);
-        case 3:
-            return SampleSecondarySpecialDamage3(self, position, extent);
-        case 4:
-            return SampleSecondarySpecialDamage4(self, position);
+        case 0: damage = NoSpecialDamage(self, position); break;
+        case 1: damage = NoSpecialDamage(self, position); break;
+        case 2: damage = SampleSecondarySpecialDamage2(self, position); break;
+        case 3: damage = SampleSecondarySpecialDamage3(self, position, extent); break;
+        case 4: damage = SampleSecondarySpecialDamage4(self, position); break;
+        case 5: damage = NoSpecialDamage(self, position); break;
         }
     }
-    return 0;
+    return damage;
 }

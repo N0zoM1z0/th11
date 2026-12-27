@@ -6725,3 +6725,27 @@ source changes.
   parameters each time; a local copy lets the compiler thread the branches.
   The probe needs further callers of the timer and region helpers, otherwise
   their constant arguments are folded away.
+
+## Borrowed link contexts and the special damage family
+
+Many open functions already have the native instruction shape inside link
+outputs built for other units. Compare each open function against those bodies
+first (addresses masked), then give the unit the support graph and entry of the
+best build. Seven functions needed no source change at all.
+
+- `SampleSecondarySpecialDamage2/3/4`: a hit is recorded as
+  `int damage = 0; if (distance < reach) damage = 17;`, which gives the early
+  `xor edx, edx` and `lea eax, [edx+0x11]`. The `+=` form in variant 4 belongs
+  to the same pattern. Variant 3 keeps its box corners in `SecondaryVector2`
+  pairs and puts the enemy's corner on the left of every comparison.
+- `SampleSecondarySpecialDamage4` and `UpdateStageAuxiliaryMode4Effect` search
+  the child VM list through an inline helper. The helper returns `node->vm`,
+  hence the second load after the script comparison. Neither function needs
+  `volatile`. In the stage effect, `center` is declared outside the loop.
+- `SampleSecondarySpecialDamage`: selections 0, 1 and 5 have jump-table entries
+  that only clear EAX, so they are inlined calls that return zero. The leading
+  `push ecx` is alignment padding. A `const double reach` in variant 2 leaves
+  that function's own bytes unchanged but makes the dispatcher pad its frame,
+  provided the real caller `SampleSecondaryActorDamage` is in the link.
+- `BulletUpdateManagerView::Update`: a named `scale` local fixes the x87 load
+  order in the inlined timer step.

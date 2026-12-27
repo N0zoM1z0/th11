@@ -20,50 +20,50 @@ int __stdcall SampleSecondarySpecialDamage3(SecondaryDamageEnemyView *self,
     float distance = (position->x - self->x) * (position->x - self->x) +
         (position->y - self->y) * (position->y - self->y);
     if (distance < 2304.0f) return 50;
-    float minX = static_cast<float>(position->x - extent[0] * 0.5);
-    float minY = static_cast<float>(position->y - extent[1] * 0.5);
-    float maxX = static_cast<float>(position->x + extent[0] * 0.5);
-    float maxY = static_cast<float>(position->y + extent[1] * 0.5);
-    float left = static_cast<float>(self->x - 16.0);
-    float top = static_cast<float>((self->y - 224.0) - 224.0);
-    float right = static_cast<float>(self->x + 16.0);
-    float bottom = static_cast<float>((self->y - 224.0) + 224.0);
-    if (maxX < left || maxY < top || minX > right || minY > bottom) return 0;
+    SecondaryVector2 minimum, maximum;
+    minimum.x = static_cast<float>(position->x - extent[0] * 0.5);
+    minimum.y = static_cast<float>(position->y - extent[1] * 0.5);
+    maximum.x = static_cast<float>(position->x + extent[0] * 0.5);
+    maximum.y = static_cast<float>(position->y + extent[1] * 0.5);
+    SecondaryVector2 lower, upper;
+    lower.x = static_cast<float>(self->x - 16.0);
+    lower.y = static_cast<float>((self->y - 224.0) - 224.0);
+    upper.x = static_cast<float>(self->x + 16.0);
+    upper.y = static_cast<float>((self->y - 224.0) + 224.0);
+    if (lower.x > maximum.x || lower.y > maximum.y || upper.x < minimum.x || upper.y < minimum.y) return 0;
     return 8;
 }
 
+inline AnimationVmView *FindChildVm(AnimationVmView *root, int script)
+{
+    for (BoundVmNodeView *node = reinterpret_cast<BoundVmNodeView *>(
+            reinterpret_cast<unsigned int>(root) + 0x10); node; node = node->next)
+        if (reinterpret_cast<SecondaryProjectileAnimationView *>(node->vm)->script == script) return reinterpret_cast<AnimationVmView *>(node->vm);
+    return 0;
+}
+inline CameraVector SumPosition(const CameraVector &left, const CameraVector &right)
+{
+    CameraVector result = {left.x + right.x, left.y + right.y, left.z + right.z};
+    return result;
+}
 int __stdcall SampleSecondarySpecialDamage4(SecondaryDamageEnemyView *self, const CameraVector *position)
 {
     int damage = 0;
     for (int i = 0; i < 5; ++i)
     {
+        const int script = g_SecondarySpecialDamageScripts[i];
         AnimationVmView *vm = SpecialDamageVm(self->animationId);
         if (!vm) self->animationId = 0;
-        BoundVmNodeView *node = reinterpret_cast<BoundVmNodeView *>(
-            reinterpret_cast<unsigned int>(vm) + 0x10);
-        while (node)
+        SecondaryProjectileAnimationView *animation =
+            reinterpret_cast<SecondaryProjectileAnimationView *>(FindChildVm(vm, script));
+        if (animation)
         {
-            AnimationVmView *candidate = reinterpret_cast<AnimationVmView *>(node->vm);
-            SecondaryProjectileAnimationView *animation = reinterpret_cast<SecondaryProjectileAnimationView *>(candidate);
-            if (animation->script == g_SecondarySpecialDamageScripts[i])
-            {
-                if (candidate)
-                {
-                    CameraVector first = { animation->position3dc.x + animation->position3e8.x,
-                        animation->position3dc.y + animation->position3e8.y,
-                        animation->position3dc.z + animation->position3e8.z };
-                    CameraVector second = { animation->position3f4.x + first.x,
-                        animation->position3f4.y + first.y, animation->position3f4.z + first.z };
-                    CameraVector world = second;
-                    world.x = static_cast<float>(world.x - 224.0);
-                    world.y = static_cast<float>(world.y - 16.0);
-                    float distance = (position->x - world.x) * (position->x - world.x) +
-                        (position->y - world.y) * (position->y - world.y);
-                    if (distance < animation->scale40 * animation->scale40) damage += 20;
-                }
-                break;
-            }
-            node = node->next;
+            CameraVector world = SumPosition(SumPosition(animation->position3dc, animation->position3e8), animation->position3f4);
+            world.x = static_cast<float>(world.x - 224.0);
+            world.y = static_cast<float>(world.y - 16.0);
+            float distance = (position->x - world.x) * (position->x - world.x) +
+                (position->y - world.y) * (position->y - world.y);
+            if (distance < animation->scale40 * animation->scale40) damage += 20;
         }
     }
     return damage;

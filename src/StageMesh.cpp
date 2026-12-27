@@ -172,14 +172,19 @@ int __fastcall StageMeshVmCallback(AnimationVmView *vm)
     return 0;
 }
 
+inline void SetCoordinate(float &value, double source)
+{
+    value = static_cast<float>(source);
+}
+
 void __stdcall ResetStageMesh(StageMeshView *self, float x, float y, float width, float height)
 {
     if (!self->rows)
         return;
     CameraVector position;
-    position.x = static_cast<float>(x + 192.0 + 32.0);
+    SetCoordinate(position.x, x + 192.0 + 32.0);
     float originY = static_cast<float>(y + 16.0);
-    position.y = originY;
+    SetCoordinate(position.y, originY);
     position.z = 0.0f;
     float stepX = width / MeshRowLimit(self->rows);
     float stepY = height / MeshRowLimit(self->columns);

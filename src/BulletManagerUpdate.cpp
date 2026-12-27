@@ -14,7 +14,8 @@ __forceinline void AdvanceBulletTime(StageTimerView &time)
     }
     else
     {
-        time.fraction = *time.scale + time.fraction;
+        const float scale = *time.scale;
+        time.fraction = scale + time.fraction;
         time.current = static_cast<int>(time.fraction);
     }
 }

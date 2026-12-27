@@ -117,26 +117,12 @@ candidate_size = 241
 target_sha256 = "92c715ce27132bfefd42623031ce6572157ecf64c9a10b8bbba5f3384fc228fa"
 residual = ["13-14", "16-17", "19-1A", "1D", "20", "22-23", "25-26", "29", "2B-2C", "2E-2F", "32", "34-35", "37-38", "3B", "3D-3E", "40-41", "44", "46-47", "49-4A", "4D", "4F-50", "52-53", "56", "58-59", "5B-5C", "5E-5F", "64-65", "68", "6E", "73-74", "79-7A", "80", "85-86", "8B-8C", "92", "97-98", "9D-9E", "A4", "A9-AA", "AF-B0", "B6", "BB-BC", "C1-C2", "C8", "CD-CE", "D2-E0", "E2-E3"]
 
-[frontier.update-bullet-manager]
-function = "BulletUpdateManagerView::Update"
-unit = "update-bullet-manager"
-candidate_size = 258
-target_sha256 = "84000a70eac26ebe690f14f446654f29567cfc57b97643b81403b6122c24715a"
-residual = ["46", "60-63", "68-9E", "A3-AB", "B0-BD", "C2-C9", "CB-D7", "DC-F2", "F4-F9", "FB-101"]
-
 [frontier.stage-special-activation-frontier]
 function = "ActivateSecondaryPlayerSpecial"
 unit = "stage-special-activation-frontier"
 candidate_size = 244
 target_sha256 = "e87e96a8927b71490feb196151d36a1ab11f137d4c9ab5e6f706088507a81a6e"
 residual = ["0-2", "7-24", "26-35", "3A-3D", "42-6C", "71-75", "77-7D", "82", "87-88", "8D-99", "9E-9F", "A4-AB", "B0-B5", "BD-C0", "C5-C9", "CE-D2", "D7-D9", "DB", "F4-10B"]
-
-[frontier.reset-stage-mesh]
-function = "ResetStageMesh"
-unit = "reset-stage-mesh"
-candidate_size = 325
-target_sha256 = "26cd5d5278a32437778f240a25248dc597c3373330e3a664c2f58855f5f67c1d"
-residual = ["F3-F8", "117-11B"]
 
 [frontier.load-front-resources]
 function = "LoadFrontResources"
@@ -628,20 +614,6 @@ candidate_size = 661
 target_sha256 = "c582c74577f5677bd2831f67324bc6414756e1983ec03b77cdb961158ce3e7a1"
 residual = ["0-2", "7-B", "D-14", "19-26", "2B-34", "39-49", "4B-51", "56-77", "7A-99", "9E-A1", "A3-B0", "B2-BC", "BE-D1", "D3-DF", "E1-EB", "EE-F0", "F4-F5", "FA-103", "108-10C", "10E-10F", "114-11B", "11E-127", "129-133", "136", "13C", "13E-145", "147-161", "166-176", "178-17D", "180-185", "187-18B", "18D-1AD", "1AF-1BB", "1BE-1C5", "1CA-1CC", "1D1-1D4", "1D7-1FA", "1FC-20B", "20D-247", "249-24B", "260", "265", "269-294"]
 
-[frontier.sample-secondary-special-damage-backlog]
-function = "SampleSecondarySpecialDamage"
-unit = "sample-secondary-special-damage-backlog"
-candidate_size = 83
-target_sha256 = "937413e04974fc1292576e401e2b2b86151c5d6f388437975e609c7909d6e809"
-residual = ["0", "5-C", "11-13", "18", "1A-2F", "34-39", "3B-3E", "43-46", "4B-51", "53-7B"]
-
-[frontier.sample-secondary-special-damage2-backlog]
-function = "SampleSecondarySpecialDamage2"
-unit = "sample-secondary-special-damage2-backlog"
-candidate_size = 68
-target_sha256 = "4ac82ea408b5381aa54b3a9f92a4799bd0f061c41824548cc74667c891b2bf67"
-residual = ["4-25", "27-2F", "31-43"]
-
 [frontier.render-secondary-debug-overlay-backlog]
 function = "RenderSecondaryDebugOverlay"
 unit = "render-secondary-debug-overlay-backlog"
@@ -803,20 +775,6 @@ candidate_size = 70
 target_sha256 = "8288891468af0d9c59a04de333b88b231534a00cdb690b6e0e9b3d3dda11a730"
 residual = ["37-3E", "40-46"]
 
-[frontier.sample-secondary-special-damage3-backlog]
-function = "SampleSecondarySpecialDamage3"
-unit = "sample-secondary-special-damage3-backlog"
-candidate_size = 287
-target_sha256 = "a03c5238d4618f21e90fd8505a7c9b95d08fe9827cf110bd83849cf7786b0cd3"
-residual = ["0-2A", "2F-46", "4B-4C", "4E-60", "65-66", "68-7D", "80-8C", "91-97", "99-9F", "A1-A3", "A5", "A7-D9", "DB-11E"]
-
-[frontier.sample-secondary-special-damage4-backlog]
-function = "SampleSecondarySpecialDamage4"
-unit = "sample-secondary-special-damage4-backlog"
-candidate_size = 385
-target_sha256 = "a1a5d13054bda676f7ee958dd05816f3e7354007b0329a85685fbec73b3d4078"
-residual = ["9-E", "13-15", "1A-24", "2A-36", "38-39", "3B-9C", "9F-A3", "A5-A9", "AB-B3", "B5-B9", "BB-C3", "C5-C9", "CB-D3", "D5-E5", "E7-F1", "F3-F5", "F7-FB", "FD-137", "139-165", "16A-16E", "170-17A", "17F"]
-
 [frontier.stage-auxiliary-view-destroy-stage-auxiliary-view-backlog]
 function = "StageAuxiliaryView::~StageAuxiliaryView"
 unit = "stage-auxiliary-view-destroy-stage-auxiliary-view-backlog"
@@ -844,12 +802,7 @@ unit = "update-secondary-special-mode3-backlog"
 candidate_size = 356
 target_sha256 = "a5aae2ce6ec01716ada782198b97adcc1c0b1e8f1ab52bd1faadd456f258eb61"
 residual = ["5C-63", "65", "C5", "D0", "DB", "12C", "137", "142", "145", "14B", "14D", "14F"]
-[frontier.update-stage-auxiliary-mode4-effect-backlog]
-function = "UpdateStageAuxiliaryMode4Effect"
-unit = "update-stage-auxiliary-mode4-effect-backlog"
-candidate_size = 390
-target_sha256 = "ea32c4c42f607f8331e0817c0344c941a92feb9558064ca32ddf7b09bbd5959b"
-residual = ["F8", "FB-FC", "FF"]
+
 [frontier.update-secondary-special-mode5-backlog]
 function = "UpdateSecondarySpecialMode5"
 unit = "update-secondary-special-mode5-backlog"

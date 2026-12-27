@@ -95,6 +95,9 @@ Close to exact and smaller: `InitializeD3DDevice` (13), `DrawMenuPage0F` (3),
   `UpdateRuntimeHintManager`, `UpdateAnimationRenderer`,
   `UpdateOtherAnimationRenderer`, `UpdateItemManager`,
   `ResetSecondaryPlayerEmitters` and `UpdateMenuPage0D`.
+- **Borrowed contexts.** Scan existing link outputs for open functions that
+  already have the native shape, then reuse that unit's support graph. See
+  "Borrowed link contexts" in the knowledge base.
 - **Header functions.** If native callers never use the ECX or EDX that a small
   callee preserves, define the callee `inline` in a header. This made page 01
   exact and opened up `UpdateSecondaryActorState`, now exact as well.
