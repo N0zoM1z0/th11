@@ -18,7 +18,7 @@ int __stdcall CheckSecondaryPlayerRectangle(const float *extent,
     minimum.y = static_cast<float>(position->y - halfHeight);
     maximum.x = static_cast<float>(position->x + halfWidth);
     maximum.y = static_cast<float>(position->y + halfHeight);
-    if (!(maximum.x < owner->minimum.x || maximum.y < owner->minimum.y ||
+    if (!(owner->minimum.x > maximum.x || owner->minimum.y > maximum.y ||
         owner->maximum.x < minimum.x || owner->maximum.y < minimum.y))
     {
         SecondaryGameplayHudView *hud =
@@ -37,7 +37,7 @@ int __stdcall CheckSecondaryPlayerRectangle(const float *extent,
         minimum.y = static_cast<float>(position->y - 24.0);
         maximum.x = static_cast<float>(position->x + 24.0);
         maximum.y = static_cast<float>(position->y + 24.0);
-        if (!(maximum.x < owner->minimum.x || maximum.y < owner->minimum.y ||
+        if (!(owner->minimum.x > maximum.x || owner->minimum.y > maximum.y ||
             owner->maximum.x < minimum.x || owner->maximum.y < minimum.y)) return 2;
     }
     return 0;

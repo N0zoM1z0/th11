@@ -222,13 +222,6 @@ candidate_size = 641
 target_sha256 = "d770470150c120625a49db00adc4b178276dcbb13bfd5255ead08fb3067b56d0"
 residual = ["E9-F4", "F6-11B", "11D-12A", "130", "132-13B", "13D-141", "143-14E", "153", "158", "15D-161", "166", "16B", "170-17C", "181-185", "18A-198", "19D-1B0", "1B5-1BC", "1C1-1C3", "1C8-1C9", "1CF-1D4", "1D9-1DA", "1DF-1E0", "1E5", "1EB-1FF", "204-20A", "20F-211", "216-217", "21D-222", "227-228", "22D-22E", "233", "238-23F", "244-245", "24B-250", "255-256", "25B-25C", "261-266", "26B-26F", "274-280"]
 
-[frontier.check-secondary-oriented-field-collision]
-function = "CheckSecondaryOrientedFieldCollision"
-unit = "check-secondary-oriented-field-collision"
-candidate_size = 683
-target_sha256 = "dc5ab043bd3e1ba2942e597099915392b850968c2e9ecd8df89a3e015aafc048"
-residual = ["0-5", "A-E", "10-28", "2A-2F", "31", "36-44", "46", "4B-51", "53-55", "57-59", "5B-8E", "93-C0", "C2-DE", "E0-EC", "EE-FC", "101-1CF", "1D4-222", "227-268", "26A-26C", "26E-27F", "281-283", "285-2AA"]
-
 [frontier.secondary-dialogue-initialization]
 function = "SecondaryDialogueInstance::SecondaryDialogueInstance"
 unit = "secondary-dialogue-initialization"
@@ -676,13 +669,6 @@ candidate_size = 661
 target_sha256 = "c582c74577f5677bd2831f67324bc6414756e1983ec03b77cdb961158ce3e7a1"
 residual = ["0-2", "7-B", "D-14", "19-26", "2B-34", "39-49", "4B-51", "56-77", "7A-99", "9E-A1", "A3-B0", "B2-BC", "BE-D1", "D3-DF", "E1-EB", "EE-F0", "F4-F5", "FA-103", "108-10C", "10E-10F", "114-11B", "11E-127", "129-133", "136", "13C", "13E-145", "147-161", "166-176", "178-17D", "180-185", "187-18B", "18D-1AD", "1AF-1BB", "1BE-1C5", "1CA-1CC", "1D1-1D4", "1D7-1FA", "1FC-20B", "20D-247", "249-24B", "260", "265", "269-294"]
 
-[frontier.check-secondary-actor-collision-backlog]
-function = "CheckSecondaryActorCollision"
-unit = "check-secondary-actor-collision-backlog"
-candidate_size = 230
-target_sha256 = "0a8795d0423a4d84e2b409b0f5a17d863cf599647c12efa51b7365ec039ce31a"
-residual = ["0-1", "6-D", "F-37", "39-4D", "52-61", "63-8D", "92-9D", "A2-A7", "AC-DC", "DE-F3"]
-
 [frontier.sample-secondary-special-damage-backlog]
 function = "SampleSecondarySpecialDamage"
 unit = "sample-secondary-special-damage-backlog"
@@ -773,13 +759,6 @@ unit = "update-secondary-player-movement-backlog"
 candidate_size = 2920
 target_sha256 = "1f0d798b4edb5531d1c44a8a200161b647c6568a9d1df56d5d50c1346631e589"
 residual = ["0-A", "F-11", "13-18", "1A", "1C", "21-2C", "2E-2F", "32-34", "37-48", "4A", "4C-4D", "4F-52", "55-6B", "6F-77", "7A-87", "89-8A", "8D-9C", "9E-EF", "F4-120", "123-127", "129-14B", "14D-151", "153-156", "159-162", "167-176", "17B-180", "182-186", "188-18F", "193-195", "19A-19E", "1A0-1A5", "1A7-1C6", "1C8-20C", "20E-217", "21C-21D", "222-22A", "22C", "231-245", "24A-25F", "261-26D", "26F-27F", "281-2A8", "2AA-2BF", "2C1-2D5", "2DA-2F1", "2F3-2F8", "2FA-30F", "314-31A", "31E-340", "345-353", "357-374", "376", "37B-388", "38B-39A", "39F-3A3", "3A8-3A9", "3AE-3BC", "3BE-3D1", "3D6-3EB", "3ED-3FB", "3FD-406", "40B-40E", "410", "415-416", "41B-42E", "433-437", "439-43B", "440-441", "446-447", "44C-45D", "45F-464", "469-46C", "46E-474", "479-47D", "47F-484", "486-48A", "48C-490", "492-49E", "4A0-4A1", "4A5-4A8", "4AA-4AB", "4B0-4B2", "4B7-4B8", "4BC", "4C1-4C5", "4C7-4E7", "4EC-4ED", "4F2-4F3", "4F8-4FE", "500-50C", "511-518", "51A-51E", "520-523", "528-529", "52E-52F", "534-537", "539-552", "554-56A", "56C-583", "585", "588-59C", "59F-5A2", "5A4-5A9", "5AC-5AD", "5AF-5B2", "5B4-5B5", "5B7-5C0", "5C3-5D3", "5D5-5DB", "5DF-5E2", "5E5-5E6", "5EC", "5F1-607", "609-61C", "621-635", "63A-641", "646-64B", "650-65B", "65D-662", "667-668", "66D-67B", "680-683", "687-68E", "693-694", "697-69C", "69F-6AB", "6AE-6B2", "6B4-6CC", "6D1-6D5", "6D7-6D9", "6DB-6DC", "6DE-6EB", "6F0-70E", "712-715", "717-71B", "71E-722", "724-728", "72B-736", "738-73C", "73E-742", "744-748", "74C-74F", "753-756", "75A-75C", "760-764", "766-76A", "76C-770", "774-776", "779-77D", "77F-784", "786-78A", "78D-791", "793-798", "79A-79E", "7A2-7A4", "7A7-7AB", "7AD-7B0", "7B5-7B6", "7BB-7BF", "7C1-7C5", "7C7-7CC", "7CF-7D2", "7D5-7D7", "7D9", "7DB-7DF", "7E1-7E6", "7E8-7EC", "7EE-7F1", "7F5-800", "804-807", "809-80D", "80F-81A", "81C-827", "829-82D", "82F-835", "837-83B", "83D-864", "866", "86C-894", "896-8A2", "8A4-8A8", "8AA-8CE", "8D0-8D5", "8D7-8E9", "8EE", "8F0-8FA", "8FC-902", "904-923", "925-960", "965-97D", "982-9D3", "9D5-9DF", "9E1-9E3", "9E8-9F4", "9F6-9FF", "A04-A0D", "A0F-A20", "A22-A3F", "A41-A54", "A57-A68", "A6A-AD7", "ADC-AF9", "AFE-B06", "B0B-B0E", "B10-B24", "B26-B27", "B50-B67"]
-
-[frontier.check-secondary-player-rectangle-backlog]
-function = "CheckSecondaryPlayerRectangle"
-unit = "check-secondary-player-rectangle-backlog"
-candidate_size = 365
-target_sha256 = "50ddd9120dd87758e0e6554525124541389766d97720aaf1a58bd019ffc2f56e"
-residual = ["3E-45", "4C", "4E-4F", "54-5C", "63", "65-66", "7C", "8F", "A2", "B1", "BA", "C3", "D0", "DC-DE", "E3-E5", "E8-EF", "F4-13C", "13E-14F", "151-160", "163-16D"]
 
 [frontier.update-secondary-player-horizontal-wrap-backlog]
 function = "UpdateSecondaryPlayerHorizontalWrap"

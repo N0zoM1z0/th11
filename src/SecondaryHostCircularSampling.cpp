@@ -107,25 +107,30 @@ inline float CircularCosine(float angle)
     return result;
 }
 
-inline SecondaryVector2 ScaleCollisionHalfSize(const SecondaryPlayerControllerView *player, double scale)
+inline void SubtractCollision(float &output, const float &left, const float &right)
 {
-    SecondaryVector2 result = {
-        static_cast<float>(player->halfSize.x * scale),
-        static_cast<float>(player->halfSize.y * scale)
-    };
-    return result;
+    output = left - right;
 }
 
-inline SecondaryVector2 SubtractCollisionPair(const SecondaryVector2 &left, const SecondaryVector2 &right)
+inline CameraVector *ScaleCollisionSize(CameraVector *output, const CameraVector &value, double scale)
 {
-    SecondaryVector2 result = {left.x - right.x, left.y - right.y};
-    return result;
+    output->x = static_cast<float>(value.x * scale);
+    output->y = static_cast<float>(value.y * scale);
+    return output;
 }
 
-inline SecondaryVector2 AddCollisionPair(const SecondaryVector2 &left, const SecondaryVector2 &right)
+inline CameraVector *SubtractCollisionPair(CameraVector *output, const CameraVector &left, const CameraVector &right)
 {
-    SecondaryVector2 result = {left.x + right.x, left.y + right.y};
-    return result;
+    output->x = left.x - right.x;
+    output->y = left.y - right.y;
+    return output;
+}
+
+inline CameraVector *AddCollisionPair(CameraVector *output, const CameraVector &left, const CameraVector &right)
+{
+    output->x = left.x + right.x;
+    output->y = left.y + right.y;
+    return output;
 }
 
 typedef char CircularCollisionHalfSize[(offsetof(SecondaryPlayerControllerView, halfSize) == 0x8e4) ? 1 : -1];
@@ -136,22 +141,27 @@ int __stdcall CheckSecondaryOrientedFieldCollision(const CameraVector *position,
 {
     SecondaryPlayerControllerView *player =
         reinterpret_cast<SecondaryPlayerControllerView *>(g_SecondaryActorReferences);
-    SecondaryVector2 difference = {player->position.x - position->x, player->position.y - position->y};
+    CameraVector difference;
+    difference.x = player->position.x - position->x;
+    SubtractCollision(difference.y, player->position.y, position->y);
     float rotation = -angle;
     float sine = CircularSine(rotation);
     float cosine = CircularCosine(rotation);
-    SecondaryVector2 center = {
-        difference.x * cosine - sine * difference.y,
-        difference.x * sine + difference.y * cosine
-    };
-    SecondaryVector2 minimum = SubtractCollisionPair(center, ScaleCollisionHalfSize(player, 16.0));
-    SecondaryVector2 maximum = AddCollisionPair(center, ScaleCollisionHalfSize(player, 16.0));
-    if (minimum.x > width * 0.5 || minimum.y > height * 0.5 ||
-        maximum.x < -width * 0.5 || maximum.y < -height * 0.5) return 0;
-    minimum.x = center.x - player->halfSize.x;
-    minimum.y = center.y - player->halfSize.y;
-    maximum.x = center.x + player->halfSize.x;
-    maximum.y = center.y + player->halfSize.y;
+    CameraVector center;
+    center.x = difference.x * cosine - sine * difference.y;
+    center.y = difference.x * sine + difference.y * cosine;
+
+    // The near test uses the player box scaled by 16, the hit test the box itself.
+    CameraVector lowerReach, upperReach, nearMinimum, nearMaximum;
+    ScaleCollisionSize(&lowerReach, player->halfSize, 16.0);
+    SubtractCollisionPair(&nearMinimum, center, lowerReach);
+    ScaleCollisionSize(&upperReach, player->halfSize, 16.0);
+    AddCollisionPair(&nearMaximum, center, upperReach);
+    if (nearMinimum.x > width * 0.5 || nearMinimum.y > height * 0.5 ||
+        nearMaximum.x < -width * 0.5 || nearMaximum.y < -height * 0.5) return 0;
+    CameraVector minimum, maximum;
+    SubtractCollisionPair(&minimum, center, player->halfSize);
+    AddCollisionPair(&maximum, center, player->halfSize);
     if (minimum.x > width * 0.5 || minimum.y > height * 0.5 ||
         maximum.x < -width * 0.5 || maximum.y < -height * 0.5) return 2;
     if (g_SecondaryActorHud &&

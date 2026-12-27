@@ -6692,3 +6692,28 @@ exact with a single straight call, and 552 bytes with every other probe.
 A function that realigns its frame natively therefore needs a probe with exactly
 one straight `/GL` call. A non-`/GL` caller also keeps the realignment, but it
 forces the standard calling convention, so register arguments are lost.
+
+## Source shapes behind the secondary collision checks
+
+These five functions became exact with the single-call probe and the following
+source changes.
+
+- `CheckSecondaryPlayerRectangle`: write the box test in one direction,
+  `owner.minimum > maximum || owner.maximum < minimum`. The written operand
+  order decides which value is loaded first and which status bit is tested.
+- `CheckSecondaryActorCollision`: the "cannot be hit now" test is an inline
+  `bool` predicate. Writing it as early `return 0` statements puts the shared
+  zero return at the end of the function; the predicate leaves it after the
+  near-miss test, as in the target. A named `double reach` is what realigns
+  the frame, and `distance >= reach` gives the native compare.
+- `CheckSecondaryOrientedFieldCollision`: scaling the half size through an
+  output-pointer helper stops the compiler from reusing the first product.
+  The near box, the hit box and both scaled sizes are separate
+  `CameraVector` variables; sharing any of them moves the stack slots.
+- `UpdateSecondaryBulletBeamField`: each clipped side calls `SetPolar` and
+  stores the record itself, and the compiler merges the tails. `length` and
+  `reflected` are declared once before the branches. A by-value vector sum
+  adds eight bytes of frame, so the sums use an output-pointer helper.
+- `UpdateSecondarySpecialMode2`: the direction vector is declared at function
+  scope and scaled through a reference. Its unused z product then survives
+  without `volatile`.

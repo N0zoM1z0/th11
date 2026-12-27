@@ -141,25 +141,36 @@ int __stdcall SampleSecondaryActorDamage(const CameraVector *position, const flo
     return damage;
 }
 
+namespace
+{
+inline float PlaneDistanceSquared(const CameraVector &left, const CameraVector &right)
+{
+    float result = (left.x - right.x) * (left.x - right.x) + (left.y - right.y) * (left.y - right.y);
+    return result;
+}
+
+// Dialogue, the spawn/death modes and the invulnerability flag all suppress a hit.
+inline bool CollisionBlocked(const SecondaryCollisionReferencesView *self)
+{
+    SecondaryCollisionHudView *hud = reinterpret_cast<SecondaryCollisionHudView *>(g_SecondaryActorHud);
+    if (hud && hud->blocked) return true;
+    return self->mode == 2 || self->mode == 4 || self->mode == 3 || (self->flags & 2);
+}
+}
+
 int __stdcall CheckSecondaryActorCollision(const CameraVector *position, float radius)
 {
     SecondaryCollisionReferencesView *self = reinterpret_cast<SecondaryCollisionReferencesView *>(g_SecondaryActorReferences);
-    float distance = (self->position.x - position->x) * (self->position.x - position->x) +
-        (self->position.y - position->y) * (self->position.y - position->y);
-    if (!(self->shape->radius * self->shape->radius + radius * radius <= distance))
-    {
-        SecondaryCollisionHudView *hud = reinterpret_cast<SecondaryCollisionHudView *>(g_SecondaryActorHud);
-        if ((!hud || !hud->blocked) && self->mode != 2 && self->mode != 4 && self->mode != 3 && !(self->flags & 2))
-        {
-            if (self->status <= 0) BeginSecondaryCollision(self);
-            return 1;
-        }
-    }
-    else
+    float distance = PlaneDistanceSquared(self->position, *position);
+    const double reach = self->shape->radius * self->shape->radius + radius * radius;
+    if (distance >= reach)
     {
         float extra = static_cast<float>(radius / 2.5);
         if (extra < 40.0f) extra = 40.0f;
-        if (!((self->shape->radius + extra) * (self->shape->radius + extra) + radius * radius <= distance)) return 2;
+        if (distance >= (self->shape->radius + extra) * (self->shape->radius + extra) + radius * radius) return 0;
+        return 2;
     }
-    return 0;
+    if (CollisionBlocked(self)) return 0;
+    if (self->status <= 0) BeginSecondaryCollision(self);
+    return 1;
 }
