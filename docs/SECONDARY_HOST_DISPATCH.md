@@ -2519,3 +2519,27 @@ wrong. Slot references and accessors, rereading the owner, constructors or
 pointers for the spawn arguments, name and length locals, and the `14E` and
 `1AD` branch forms do not change the decision without also changing their own
 arm.
+
+## 2026-12-27 (later): one instruction left
+
+`src` now differs in `2D09..2D0E` only: the original computes the encoded name
+with `lea edx,[edi+0x20]` after loading the length, and ours uses the reloaded
+`eax` one instruction earlier. The changes that got there:
+
+- `14E` is an inlined setter. Its reader calls run in the order limit, life,
+  slot, which is right-to-left argument evaluation of
+  `SetLifeSlot(owner, slot, life, limit, script)`.
+- `114` writes the created ID straight into `animationIds[0]`.
+- The `156` decoder has no length local. The loop condition reads
+  `instruction[7]`, and C2 hoists that load, which is why the original reloads
+  `instruction` from the stack for it.
+- The unflagged `191` arm adds `recordLocal[index].x` and `world.position.x`
+  through full member paths, which gives the native x operand order.
+
+The original order in `156` needs `encoded` assigned before `i = 0`. Doing that
+keeps `instruction` in `edi` through the block, adds `2 * 7` to its priority
+and brings back the 92 against 90 tie-break in `100`. The sum behind 92 is
+28 (dispatch) + 10 + 12 + 16 (`100`) + 2 (`12c`) + 8 (`14E`) + 6 (`155`) + 14
+(`156`) + 4 (`1AD`) - 8 (blocks it only crosses). The 16 is the `else` block of
+`100`: constant 4 is split there in the second priority pass, so `P` is 4
+instead of 3. With `P` at 3 the total would be 88.

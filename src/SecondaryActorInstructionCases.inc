@@ -276,16 +276,12 @@ case 0x114:
     AnimationVmId &firstId = *reinterpret_cast<AnimationVmId *>(&self->animationIds[0]);
     ReleaseSecondaryAnimation(firstId);
     firstId.value = 0;
-    unsigned int id = CreateSecondaryEmitterAnimationVmId(
+    self->animationIds[0] = CreateSecondaryEmitterAnimationVmId(
         File(Selection(self).file), self->scriptBase, 7).value;
-    unsigned int &flags = self->flags;
-    const int script = self->scriptBase;
-    const int file = Selection(self).file;
-    flags &= ~0x10000u;
-    firstId.value = id;
+    self->flags &= ~0x10000u;
     self->direction = 0;
-    Selection(self).savedScript = script;
-    Selection(self).savedFile = file;
+    Selection(self).savedScript = self->scriptBase;
+    Selection(self).savedFile = Selection(self).file;
     break;
 }
 case 0x10d:
@@ -845,7 +841,7 @@ case 0x191:
     {
         const CameraVector &local = self->recordLocal[index];
         CameraVector position;
-        position.x = local.x + world.x;
+        position.x = self->recordLocal[index].x + self->world.position.x;
         position.y = local.y + world.y;
         position.z = local.z + world.z;
         Record(self, index)->position = position;
@@ -1050,13 +1046,9 @@ case 0x199:
 }
 case 0x14e:
 {
-    int limit = ReadSecondaryHostInteger(self, 2);
-    int life = ReadSecondaryHostInteger(self, 1);
-    int slot = ReadSecondaryHostInteger(self, 0);
-    SecondaryActorManagerView *owner = self->owner;
-    owner->state.slots[slot].lifeThreshold = life;
-    if (life >= 0)
-        SetSecondaryHostSlot(owner, slot, limit, reinterpret_cast<const char *>(instruction) + 0x20);
+    // Right-to-left argument evaluation gives the native limit, life, slot reads.
+    SetLifeSlot(self->owner, ReadSecondaryHostInteger(self, 0), ReadSecondaryHostInteger(self, 1),
+        ReadSecondaryHostInteger(self, 2), reinterpret_cast<const char *>(instruction) + 0x20);
     break;
 }
 case 0x155:
@@ -1110,10 +1102,10 @@ case 0x167:
     unsigned char decodedName[128];
     const unsigned char *encoded = reinterpret_cast<const unsigned char *>(instruction) + 0x20;
     unsigned char key = 0x77, step = 7;
-    int length = reinterpret_cast<const SecondaryValue *>(instruction)[7].integer;
-    for (; i < length; ++i)
+    unsigned char *output = decodedName;
+    for (; i < reinterpret_cast<const SecondaryValue *>(instruction)[7].integer; ++i)
     {
-        decodedName[i] = encoded[i] ^ key;
+        output[i] = encoded[i] ^ key;
         key = static_cast<unsigned char>(key + step);
         step = static_cast<unsigned char>(step + 0x10);
     }

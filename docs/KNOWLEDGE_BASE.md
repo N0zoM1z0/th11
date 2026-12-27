@@ -6793,3 +6793,11 @@ So the order of two variables can depend on how many constants fail or are used
 once elsewhere in the function. In the interpreter 17 failing pieces gave the
 wrong reload order in opcode 47. Reading `integerVariables[0] - 1` twice in the
 unrelated ring setup, which the compiler merges again, corrected it.
+
+A constant is a register candidate only when one connected region uses it at
+least twice, as with `0x400000` in the two flag tests of dispatcher arm `111`.
+Such a candidate counts in `P` for every block that references it, so sharing a
+constant between two blocks can change the register choice of other symbols.
+A loop bound read directly from memory (`i < record->count`) is hoisted into
+the preheader. If the original reloads a pointer from the stack for that one
+load, try the loop without a length local.

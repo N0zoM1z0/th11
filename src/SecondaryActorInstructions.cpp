@@ -255,6 +255,13 @@ __forceinline void FinishActorAnimationReplacement(SecondaryActorStateView *self
     if (slot == 0) HitDimensions(self, vm);
     if (self->flags & 0x20) HideMenuAnimationTree(AnimationId(*id));
 }
+
+__forceinline void SetLifeSlot(SecondaryActorManagerView *owner, int slot, int life,
+    int limit, const char *script)
+{
+    owner->state.slots[slot].lifeThreshold = life;
+    if (life >= 0) SetSecondaryHostSlot(owner, slot, limit, script);
+}
 }
 
 int __thiscall SecondaryActorStateView::ExecuteInstruction()
