@@ -23,12 +23,12 @@
         self->scale.x += self->scaleVelocity.x * g_AnimationTimeScale;
         self->flags.value |= 0xc;
     }
-    self->uOffset = g_AnimationTimeScale * self->uVelocity + self->uOffset;
-    if (self->uOffset >= 1.0) self->uOffset = static_cast<float>(self->uOffset - 1.0);
-    else if (self->uOffset < 0.0f) self->uOffset = static_cast<float>(self->uOffset + 1.0);
-    self->vOffset = self->vVelocity * g_AnimationTimeScale + self->vOffset;
-    if (self->vOffset >= 1.0) self->vOffset = static_cast<float>(self->vOffset - 1.0);
-    else if (self->vOffset < 0.0f) self->vOffset = static_cast<float>(self->vOffset + 1.0);
+    self->uOffset += self->uVelocity * g_AnimationTimeScale;
+    if (self->uOffset >= 1.0f) self->uOffset -= 1.0f;
+    else if (self->uOffset < 0.0f) self->uOffset += 1.0f;
+    self->vOffset += self->vVelocity * g_AnimationTimeScale;
+    if (self->vOffset >= 1.0f) self->vOffset -= 1.0f;
+    else if (self->vOffset < 0.0f) self->vOffset += 1.0f;
     if (self->flags.value & 0x2000)
     {
         const CameraVector *delta = reinterpret_cast<CameraVector *>(
@@ -88,35 +88,28 @@
         int count = Subtract(self->integerVariables[0], 1);
         float denominator = static_cast<float>(count);
         RenderVertex *vertex = self->vertices;
-        float angleStep = static_cast<float>(6.2831854820251465 / denominator);
+        float angleStep = 6.2831855f / denominator;
         v = 0.0f;
         float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
         stripWord = (stripWord & 0x8000) ? self->color2 : self->color;
-        if (count > 0)
+        for (int i = 0; i < count; ++i)
         {
-            int left = count;
-            do
             {
-                const CameraVector &position = self->position;
-                const CameraVector &otherPosition = self->otherPosition;
-                const CameraVector &translation = self->translation;
                 vertex[0].color = stripWord;
                 vertex[0].rhw = 1.0f;
-                const float &spriteU = stripUv[0].x;
+                const float spriteU = stripUv[0].x;
                 vertex[0].u = self->uOffset + spriteU;
                 vertex[0].v = v + self->vOffset;
                 reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
                     static_cast<float>(self->scale.x * 0.5 + self->scale.y));
                 vertex[0].z = 0.0f;
-                const CameraVector base = {position.x + self->otherPosition.x,
-                    position.y + otherPosition.y, position.z + otherPosition.z};
-                const float & component = translation.y;
-                const CameraVector world = {base.x + self->translation.x,
-                    component + base.y, base.z + translation.z};
-                vertex[0].x = vertex[0].x + world.x;
-                vertex[0].y = world.y + vertex[0].y;
-                vertex[0].z = static_cast<float>(world.z + 0.0);
+                reinterpret_cast<StripVector &>(vertex[0]) +=
+                    reinterpret_cast<const StripVector &>(self->position) +
+                    reinterpret_cast<const StripVector &>(self->otherPosition) +
+                    reinterpret_cast<const StripVector &>(self->translation);
                 ++vertex;
+            }
+            {
                 vertex[0].color = stripWord;
                 vertex[0].rhw = 1.0f;
                 vertex[0].u = self->uOffset + stripUv[1].x;
@@ -124,17 +117,14 @@
                 reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
                     static_cast<float>(self->scale.y - self->scale.x * 0.5));
                 vertex[0].z = 0.0f;
-                const CameraVector secondBase = {otherPosition.x + position.x,
-                    otherPosition.y + position.y, otherPosition.z + position.z};
-                const CameraVector secondWorld = {secondBase.x + self->translation.x,
-                    secondBase.y + self->translation.y, secondBase.z + self->translation.z};
-                vertex[0].x = vertex[0].x + secondWorld.x;
-                vertex[0].y = secondWorld.y + vertex[0].y;
-                vertex[0].z = static_cast<float>(secondWorld.z + 0.0);
+                reinterpret_cast<StripVector &>(vertex[0]) +=
+                    reinterpret_cast<const StripVector &>(self->position) +
+                    reinterpret_cast<const StripVector &>(self->otherPosition) +
+                    reinterpret_cast<const StripVector &>(self->translation);
                 ++vertex;
-                v = vStep + v;
-                angle = AddAngles(angle, angleStep);
-            } while (--left);
+            }
+            v += vStep;
+            angle = AddAngles(angle, angleStep);
         }
         vertex[0] = self->vertices[0];
         vertex[0].v = v + self->vOffset;
@@ -152,14 +142,38 @@
         float vStep = static_cast<float>(self->integerVariables[1]) / denominator;
         stripWord = (stripWord & 0x8000) ? self->color2 : self->color;
         int remaining = self->integerVariables[0];
-        if (remaining > 0)
+        for (int i = 0; i < remaining; ++i)
         {
-            int left = remaining;
-            do
             {
-                vertex = EmitStripPair(self, vertex, stripWord, angle, v, stripUv);
-                v = vStep + v;
-                angle = AddAngles(angle, angleStep);
-            } while (--left);
+                vertex[0].color = stripWord;
+                vertex[0].rhw = 1.0f;
+                const float spriteU = stripUv[0].x;
+                vertex[0].u = self->uOffset + spriteU;
+                vertex[0].v = v + self->vOffset;
+                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
+                    static_cast<float>(self->scale.x * 0.5 + self->scale.y));
+                vertex[0].z = 0.0f;
+                reinterpret_cast<StripVector &>(vertex[0]) +=
+                    reinterpret_cast<const StripVector &>(self->position) +
+                    reinterpret_cast<const StripVector &>(self->otherPosition) +
+                    reinterpret_cast<const StripVector &>(self->translation);
+                ++vertex;
+            }
+            {
+                vertex[0].color = stripWord;
+                vertex[0].rhw = 1.0f;
+                vertex[0].u = self->uOffset + stripUv[1].x;
+                vertex[0].v = v + self->vOffset;
+                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
+                    static_cast<float>(self->scale.y - self->scale.x * 0.5));
+                vertex[0].z = 0.0f;
+                reinterpret_cast<StripVector &>(vertex[0]) +=
+                    reinterpret_cast<const StripVector &>(self->position) +
+                    reinterpret_cast<const StripVector &>(self->otherPosition) +
+                    reinterpret_cast<const StripVector &>(self->translation);
+                ++vertex;
+            }
+            v += vStep;
+            angle = AddAngles(angle, angleStep);
         }
     }

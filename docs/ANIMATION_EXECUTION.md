@@ -3834,3 +3834,32 @@ context measures 12,056/12,056 with 68 differing bytes (previously 9,912):
 | Opcode 41 stack operands | 4 |
 
 The notes above on each of these still apply.
+
+## Ten bytes left (2026-12-27)
+
+The maintained source now measures 12,056/12,056 with 10 differing bytes in the
+tween context. The private 68-byte table above is closed except for opcode 47.
+
+What closed the other areas:
+
+- Child-VM opcodes 88/96/97/95/91/90/92 are written out in full and leave
+  through `goto animation_next`. The scratch register rotates EAX, ECX, EDX
+  across arms, so a shared helper or a `break` in one arm moves all later ones.
+- Both strip modes are ordinary `for` loops that write two vertices. The
+  position is `vertex += position + otherPosition + translation` through vector
+  operators that return constructed values.
+- Opcode 41 is one conditional expression. Opcodes 14 and 16 use `/=` and `%=`.
+- Texture scrolling is plain `+=`, `-= 1.0f`, `+= 1.0f`; opcodes 84 and 101
+  assign the four-bit mode field.
+
+Open:
+
+| Offset | Difference |
+| --- | --- |
+| `2286` | Opcode 47 reloads `vm` before `instruction`; native reloads `instruction` first. |
+| `28EA`, `28F2`, `2B78`, `2B80` | X addition of the first vertex in modes 9 and 13. |
+
+Declaring `angle` separately in each strip mode fixes the four X bytes but
+moves the translation additions at `29DF` and `2BA9` (27 bytes in total). The
+allocator rules behind both rows are in
+[KNOWLEDGE_BASE](KNOWLEDGE_BASE.md#how-c2-orders-operands-and-reloads).

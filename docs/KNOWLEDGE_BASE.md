@@ -6765,3 +6765,32 @@ best build. Seven functions needed no source change at all.
   joined its link. `DrawAnimationVmByMode` needed the `DrawStage` graph.
 - Screenshot path: the filename buffer in `HandleScreenshotHotkey` is 256
   bytes, and `CaptureScreenshot` computes the destination row before the source.
+
+## How C2 orders operands and reloads
+
+Read from VC9 RTM `c2.dll` (RVAs) while closing `ExecuteAnimationVm`. Both
+rules explain differences that no local rewrite of the affected statement moves.
+
+**Commutative operands** are sorted by a 32-bit key, larger first
+(`0x42970`, key builder `0xD2C60`): expression complexity in the high half, a
+hash in the low half. For a load through a pointer temporary the hash uses the
+temporary's id modulo 8 plus the displacement. An extra named local or an
+earlier inline call shifts later ids and can swap the operands of an unrelated
+addition. Changing the structure of an inline operator changes ids relative to
+each other; adding locals only shifts them together.
+
+**Reload order** at a use follows register-candidate ids, higher id first.
+Ids come from a last-in-first-out free list (`0x3A3C0`, `0x79510`):
+
+1. Integer constants take the first ids in order of appearance. Constants used
+   once in ordinary blocks are released again, by bucket `value & 63` and newest
+   first inside a bucket. Parameters and locals then reuse those ids.
+2. Floating-point pieces that fail to get a register return their ids before the
+   integer pass, which hands them to integer constant pieces and then to the
+   variables.
+
+So the order of two variables can depend on how many constants fail or are used
+once elsewhere in the function. In opcode 47 the count is 17 and every
+other count tried gives the native order. Constants merged across opcodes 84 and
+101 also give it, but the merged mask is visible in the output, so that is not
+the native source.

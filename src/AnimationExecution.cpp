@@ -224,46 +224,12 @@ __forceinline void RestoreAnimationCheckpoint(StageTimerView saved, AnimationIns
     self->instruction = resume;
 }
 
-__forceinline RenderVertex *EmitStripPair(AnimationExecutionView *self, RenderVertex *vertex,
-    unsigned int color, float angle, float v, const AnimationFloatPair *uv)
+struct StripVector : CameraVector
 {
-    const CameraVector &position = self->position;
-    const CameraVector &otherPosition = self->otherPosition;
-    const CameraVector &translation = self->translation;
-    vertex[0].color = color;
-    vertex[0].rhw = 1.0f;
-    const float spriteU = uv[0].x;
-    vertex[0].u = self->uOffset + spriteU;
-    vertex[0].v = v + self->vOffset;
-    reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
-        static_cast<float>(self->scale.x * 0.5 + self->scale.y));
-    vertex[0].z = 0.0f;
-    const CameraVector base = {position.x + otherPosition.x,
-        position.y + otherPosition.y, position.z + otherPosition.z};
-    const float & component = translation.y;
-    const CameraVector world = {base.x + translation.x,
-        component + base.y, base.z + translation.z};
-    vertex[0].x = vertex[0].x + world.x;
-    vertex[0].y = world.y + vertex[0].y;
-    vertex[0].z = static_cast<float>(world.z + 0.0);
-    ++vertex;
-    vertex[0].color = color;
-    vertex[0].rhw = 1.0f;
-    vertex[0].u = self->uOffset + uv[1].x;
-    vertex[0].v = v + self->vOffset;
-    reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
-        static_cast<float>(self->scale.y - self->scale.x * 0.5));
-    vertex[0].z = 0.0f;
-    const CameraVector secondBase = {otherPosition.x + position.x,
-        otherPosition.y + position.y, otherPosition.z + position.z};
-    const CameraVector secondWorld = {secondBase.x + self->translation.x,
-        secondBase.y + self->translation.y, secondBase.z + self->translation.z};
-    vertex[0].x = vertex[0].x + secondWorld.x;
-    vertex[0].y = secondWorld.y + vertex[0].y;
-    vertex[0].z = static_cast<float>(secondWorld.z + 0.0);
-    ++vertex;
-    return vertex;
-}
+    StripVector(float px, float py, float pz) { x = px; y = py; z = pz; }
+    __forceinline StripVector &operator+=(const StripVector &other) { x += other.x; y += other.y; z += other.z; return *this; }
+    __forceinline StripVector operator+(const StripVector &other) const { return StripVector(x + other.x, y + other.y, z + other.z); }
+};
 }
 
 int __stdcall ExecuteAnimationVm(AnimationVmView *vm)
@@ -305,8 +271,8 @@ animation_update:
     self->time.previous = previous;
     if (*self->time.scale > static_cast<double>(0.99f) && *self->time.scale < 1.01f)
     {
-        self->time.current = Add(previous, 1);
-        self->time.fraction = static_cast<float>(self->time.fraction + 1.0);
+        self->time.current = previous + 1;
+        self->time.fraction += 1.0f;
     }
     else
     {

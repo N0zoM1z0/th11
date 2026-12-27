@@ -38,7 +38,7 @@
             AnimationInstruction *label = reinterpret_cast<AnimationInstruction *>(self->scriptStart);
             while ((label->opcode != 64 || event != Words(label)[0]) && label->opcode != -1)
             {
-                if (label->opcode == 64 && -1 == Words(label)[0]) fallback = label;
+                if (label->opcode == 64 && Words(label)[0] == -1) fallback = label;
                 label = Next(label);
             }
             self->flags.value &= ~0x1000u;
@@ -55,38 +55,39 @@
             self->flags.value |= 1;
             continue;
         }
-        case 86: FlagBits(self).bit29 = static_cast<unsigned int>(ReadI(self, instruction, 0)); break;
+        case 86: FlagBits(self).bit29 = ReadI(self, instruction, 0); break;
         case 88:
         {
             int script = ReadI(self, instruction, 0);
             AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
             child = ClearMissingAnimationId(&childId.value);
-            goto animation_child_draw;
+            InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
+            State(child)->otherPosition = self->position;
+            State(child)->translation = self->translation;
+            goto animation_next;
         }
-        // Keep each factory result alive until lookup has consumed its ID.
-        // The local object is the factory's hidden-result destination.
         case 96:
         {
             int script = ReadI(self, instruction, 0);
-            const int &layer = self->persistent020;
-            AnimationVmId childId = CreateAnimationVmId(self->file, script, layer);
+            AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
             child = ClearMissingAnimationId(&childId.value);
             InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
             State(child)->otherPosition.x = ReadF(self, instruction, 1);
             State(child)->otherPosition.y = ReadF(self, instruction, 2);
-            goto animation_child_translation;
+            State(child)->translation = self->translation;
+            goto animation_next;
         }
         case 97:
         {
             int script = ReadI(self, instruction, 0);
-            const int &layer = self->persistent020;
-            AnimationVmId childId = CreateAnimationVmId(self->file, script, layer);
+            AnimationVmId childId = CreateAnimationVmId(self->file, script, self->persistent020);
             child = ClearMissingAnimationId(&childId.value);
             float x = ReadF(self, instruction, 1);
             AnimationExecutionView *positionedChild = State(child);
             positionedChild->otherPosition.x = x;
             positionedChild->otherPosition.y = ReadF(self, instruction, 2);
-            goto animation_child_translation;
+            State(child)->translation = self->translation;
+            goto animation_next;
         }
         case 95:
         {
@@ -95,35 +96,23 @@
             child = ClearMissingAnimationId(&childId.value);
             State(child)->otherPosition = self->position;
             State(child)->translation = self->translation;
-            break;
+            goto animation_next;
         }
         case 91:
         {
             int script = ReadI(self, instruction, 0);
             AnimationVmId childId = CreateSecondaryEmitterAnimationVmId(self->file, script, self->persistent020);
             child = ClearMissingAnimationId(&childId.value);
-            goto animation_child_draw;
-        }
-        animation_child_draw:
             InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
-            child->otherPosition = self->position;
-            goto animation_child_translation;
+            State(child)->otherPosition = self->position;
+            State(child)->translation = self->translation;
+            goto animation_next;
+        }
         case 90:
         {
             int script = ReadI(self, instruction, 0);
             AnimationVmId childId = CreateSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
             child = ClearMissingAnimationId(&childId.value);
-            goto animation_child_front;
-        }
-        case 92:
-        {
-            int script = ReadI(self, instruction, 0);
-            const int &layer = self->persistent020;
-            AnimationVmId childId = CreateFrontSecondaryDrawAnimationVmId(self->file, script, layer);
-            child = ClearMissingAnimationId(&childId.value);
-            goto animation_child_front;
-        }
-        animation_child_front:
             InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
             {
                 memcpy(&child->otherPosition, &self->position, sizeof(AnimationFloatPair));
@@ -131,9 +120,24 @@
                 memcpy(&z, &self->position.z, sizeof(z));
                 memcpy(&child->otherPosition.z, &z, sizeof(z));
             }
-        animation_child_translation:
             State(child)->translation = self->translation;
-            break;
+            goto animation_next;
+        }
+        case 92:
+        {
+            int script = ReadI(self, instruction, 0);
+            AnimationVmId childId = CreateFrontSecondaryDrawAnimationVmId(self->file, script, self->persistent020);
+            child = ClearMissingAnimationId(&childId.value);
+            InsertAnimationRelatedNode(&self->drawNode, &child->drawNode);
+            {
+                memcpy(&child->otherPosition, &self->position, sizeof(AnimationFloatPair));
+                unsigned int z;
+                memcpy(&z, &self->position.z, sizeof(z));
+                memcpy(&child->otherPosition.z, &z, sizeof(z));
+            }
+            State(child)->translation = self->translation;
+            goto animation_next;
+        }
         case 3:
         {
             self->flags.value |= 1;
@@ -225,7 +229,7 @@
             SetAnimationAlphaTween(self, duration, 0, Byte(self, 0x377), static_cast<unsigned char>(Words(instruction)[0]));
             break;
         }
-        case 66: FlagBits(self).bits04 = static_cast<unsigned int>(Words(instruction)[0]); break;
+        case 66: FlagBits(self).bits04 = Words(instruction)[0]; break;
         case 48:
             if (!(self->flags.value & 0x100))
             {
@@ -352,23 +356,19 @@ animation_jump:
         }
         case 70: self->uVelocity = ReadF(self, instruction, 0); break;
         case 71: self->vVelocity = ReadF(self, instruction, 0); break;
-        case 73: FlagBits(self).bit11 = static_cast<unsigned int>(Words(instruction)[0]); break;
-        case 74: FlagBits(self).bit13 = static_cast<unsigned int>(Words(instruction)[0]); break;
-        case 89: FlagBits(self).bit31 = static_cast<unsigned int>(Words(instruction)[0]); break;
+        case 73: FlagBits(self).bit11 = Words(instruction)[0]; break;
+        case 74: FlagBits(self).bit13 = Words(instruction)[0]; break;
+        case 89: FlagBits(self).bit31 = Words(instruction)[0]; break;
         case 56:
         {
             self->positionTween.duration = ReadI(self, instruction, 0);
             self->positionTween.control1 = g_AnimationExecutionZero;
             self->positionTween.control2 = g_AnimationExecutionZero;
             self->positionTween.mode = Words(instruction)[1];
-            CameraVector &initialPosition = self->positionTween.initial;
-            const CameraVector &position = self->position;
-            CameraVector initial;
             if (!(self->flags.value & 0x100))
-                initial = position;
+                self->positionTween.initial = self->position;
             else
-                initial = self->otherPosition;
-            initialPosition = initial;
+                self->positionTween.initial = self->otherPosition;
             float z = ReadF(self, instruction, 4);
             float y = ReadF(self, instruction, 3);
             float x = ReadF(self, instruction, 2);
@@ -524,11 +524,11 @@ animation_jump:
             self->translation.z = 0.0f;
             break;
         case 84:
-            self->flags.value = (self->flags.value & ~0x1800000u) | 0x2400000;
+            FlagBits(self).bits22 = 9;
             self->vertices = static_cast<RenderVertex *>(malloc(static_cast<unsigned int>(ReadI(self, instruction, 0)) * 56u));
             break;
         case 101:
-            self->flags.value = (self->flags.value & ~0x800000u) | 0x3400000;
+            FlagBits(self).bits22 = 13;
             self->vertices = static_cast<RenderVertex *>(malloc(static_cast<unsigned int>(ReadI(self, instruction, 0)) * 56u));
             break;
 
@@ -641,8 +641,7 @@ animation_jump:
         case 9:
         {
             float right = ReadF(self, instruction, 1);
-            float *destination = FloatDestination(self, instruction);
-            *destination = right + *destination;
+            *FloatDestination(self, instruction) += right;
             break;
         }
         case 10:
@@ -676,8 +675,7 @@ animation_jump:
         case 14:
         {
             int right = ReadI(self, instruction, 1);
-            int *destination = IntegerDestination(self, instruction);
-            *destination = *destination / right;
+            *IntegerDestination(self, instruction) /= right;
             break;
         }
         case 15:
@@ -690,8 +688,7 @@ animation_jump:
         case 16:
         {
             int right = ReadI(self, instruction, 1);
-            int *destination = IntegerDestination(self, instruction);
-            *destination = *destination % right;
+            *IntegerDestination(self, instruction) %= right;
             break;
         }
         case 17:
@@ -727,22 +724,8 @@ animation_publish_integer:
         }
         case 41:
         {
-            if (self->flags.value & 0x40000000u)
-            {
-                floatResult = ReadF(self, instruction, 1);
-                const float &limit = floatResult;
-                floatResult = AnimationRandomRange(&g_AnimationSceneRandomState, limit);
-            }
-            else
-            {
-                const float limit = ReadF(self, instruction, 1);
-                floatResult = AnimationRandomRange(&g_TextRandomState, limit);
-            }
-            float *destination = Floats(instruction);
-            if (instruction->variables & 1)
-                destination = AnimationFloatDestination(self, destination);
-            *destination = floatResult;
-            goto animation_next;
+            *FloatDestination(self, instruction) = (self->flags.value & 0x40000000u) ? AnimationRandomRange(&g_AnimationSceneRandomState, ReadF(self, instruction, 1)) : AnimationRandomRange(&g_TextRandomState, ReadF(self, instruction, 1));
+            break;
         }
         case 42:
         {
@@ -785,8 +768,8 @@ animation_publish_integer:
             break;
         }
 
-        case 85: FlagBits(self).bit28 = static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])); break;
+        case 85: FlagBits(self).bit28 = static_cast<unsigned char>(Words(instruction)[0]); break;
         case 68: self->persistent020 = static_cast<unsigned char>(Words(instruction)[0]); break;
-        case 80: FlagBits(self).bit15 = static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])); break;
-        case 82: FlagBits(self).bit27 = static_cast<unsigned int>(static_cast<unsigned char>(Words(instruction)[0])); break;
+        case 80: FlagBits(self).bit15 = static_cast<unsigned char>(Words(instruction)[0]); break;
+        case 82: FlagBits(self).bit27 = static_cast<unsigned char>(Words(instruction)[0]); break;
         case 87: FlagBits(self).bit30 = static_cast<unsigned char>(Words(instruction)[0]); break;
