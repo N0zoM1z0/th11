@@ -68,13 +68,6 @@ candidate_size = 137
 target_sha256 = "6b152ef2025d01c06fe11cc7e93a56b122795fa3c368095ca4a9584c84466f91"
 residual = ["C-D", "12-16", "18-2C", "31-35", "3A-3E", "43-48", "4D-4F", "51-60", "62-78"]
 
-[frontier.decode-secondary-hud-best-time]
-function = "DecodeSecondaryHudBestTime"
-unit = "decode-secondary-hud-best-time"
-candidate_size = 151
-target_sha256 = "413e27acdde3f8e1328b501cc91e35a3724fdbe007c02dea661c5f2186548723"
-residual = ["55-5F", "61-62"]
-
 [frontier.stage-special-mode5-initialization-frontier]
 function = "InitializeSecondarySpecialMode5"
 unit = "stage-special-mode5-initialization-frontier"
@@ -102,13 +95,6 @@ unit = "title-replay-recording-factory"
 candidate_size = 195
 target_sha256 = "f14016cab990f5549a74e104665ff2fd66c556b3734001dc0400410d9a3c3bbc"
 residual = ["74-7C", "81-8B", "90-91", "96-C6"]
-
-[frontier.present-frame]
-function = "PresentFrame"
-unit = "present-frame"
-candidate_size = 233
-target_sha256 = "6c89dbcc083c1310cf6d21c780546d0b1c896a19ff6ac1bb265fe1dcc2963ce2"
-residual = ["0-6", "B-F", "14-1D", "22-37", "39-3E", "43-44", "49", "4E-54", "59-61", "66-69", "6E", "73-86", "8C", "91", "96-9B", "A0", "A2-A3", "A8", "B2", "B7-B8", "BD", "C1", "C6-CA", "CF-D2", "D7-D8", "DD-E0", "E2-E8"]
 
 [frontier.allocate-secondary-death-effect]
 function = "AllocateSecondaryDeathEffect"
@@ -305,12 +291,6 @@ unit = "execute-secondary-actor-instruction-frontier"
 candidate_size = 16556
 target_sha256 = "bf83d5b8899e06c8a211892e5f0183b97d4893f58736d86810697dab8d66394e"
 residual = ["9E6", "9E8", "9EE", "9FE", "A0A", "A10", "2D09-2D0E", "2D3D"]
-[frontier.pause-session-update-callback]
-function = "PauseSessionUpdateCallback"
-unit = "pause-session-update-callback"
-candidate_size = 10
-target_sha256 = "3f2c9059d284de1b2d815931591afaad2dd3aa302d05c7ebb7fb3619848cf16c"
-residual = ["0-3", "7-9"]
 
 [frontier.stage-update-callback]
 function = "StageUpdateCallback"
@@ -361,13 +341,6 @@ candidate_size = 30
 target_sha256 = "dace09d6fbfcedab764751bd93e210382f9689d484f7c69af7bd09c7cf8fe217"
 residual = ["11-16"]
 
-[frontier.animation-distance-root]
-function = "AnimationDistanceRoot"
-unit = "animation-distance-root"
-candidate_size = 20
-target_sha256 = "047bb84bce80d39afbe47350d702c997c62f8435537d9b5c0d167ea7403612a0"
-residual = ["0-4", "A-1E"]
-
 [frontier.stop-stage-draw-counter]
 function = "StopStageDrawCounter"
 unit = "stop-stage-draw-counter"
@@ -381,13 +354,6 @@ unit = "shutdown-retained-runtime-chain"
 candidate_size = 46
 target_sha256 = "475157336a1b4e857b939551f3273ed703c4dea2f3ce111635ea11f99fe1f936"
 residual = ["22-25"]
-
-[frontier.draw-unrotated-animation-vm]
-function = "DrawUnrotatedAnimationVm"
-unit = "draw-unrotated-animation-vm"
-candidate_size = 53
-target_sha256 = "f32438b6cf3db8552bed16f81a2c76372bdd211ff9dbc92b191a1c4a94f59e1f"
-residual = ["0-3", "8-A", "F-11", "16", "1B", "20", "25-2B", "30-34"]
 
 [frontier.initialize-retained-chain-manager]
 function = "InitializeRetainedChainManager"
@@ -409,13 +375,6 @@ unit = "copy-runtime-text-line"
 candidate_size = 98
 target_sha256 = "9c3562af9f5770c7977149441b40da6541c9aab923ed23cd591862576ae299bc"
 residual = ["0-1", "3-4", "7", "14-19", "25", "41", "49", "5D-60"]
-
-[frontier.draw-adaptive-animation-vm]
-function = "DrawAdaptiveAnimationVm"
-unit = "draw-adaptive-animation-vm"
-candidate_size = 97
-target_sha256 = "81c4cde6c55134df4dc2eee85e426da865341241ac9d86a3586dc7b477357893"
-residual = ["0-12", "17", "1C", "21-23", "28-2D", "32-39", "3E-3F", "41-47", "4C-53", "58-72"]
 
 [frontier.draw-animation-renderer-layer]
 function = "DrawAnimationRendererLayer"
@@ -944,13 +903,6 @@ unit = "secondary-actor-destructor-backlog"
 candidate_size = 390
 target_sha256 = "6db26d3d7cdd262f42818d9b0b098021aeaeaf6819281281b3cd0688473fa164"
 residual = ["E-15", "1A-22", "25-2F", "34-3C", "41-44", "46-54", "59-5E", "63-6D", "70-BF", "C1-CF", "D1-DE", "E1-103", "108-111", "113-117", "11A-127", "129-149", "14E-155", "15A-16D", "172-185"]
-
-[frontier.dispatch-secondary-projectile-pattern-backlog]
-function = "DispatchSecondaryProjectilePattern"
-unit = "dispatch-secondary-projectile-pattern-backlog"
-candidate_size = 140
-target_sha256 = "756d889b5f86a2d5057eb04771b9edff523827640b9c79cbdc1213c823dbacc6"
-residual = ["23", "2C", "3B", "46", "4E", "53", "55", "5C", "60", "6B", "70", "73", "78-79", "7E-8D"]
 
 [frontier.update-secondary-projectile-pattern-timer-backlog]
 function = "UpdateSecondaryProjectilePatternTimer"
