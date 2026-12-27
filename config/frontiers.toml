@@ -1084,13 +1084,6 @@ candidate_size = 1338
 target_sha256 = "da483a3233b3e604b4ab15afc7c8a99dafb4a4bd5ac5f422c689e40a88ac8066"
 residual = ["196-19E", "1A0", "1B4", "1C7", "1CB"]
 
-[frontier.sample-secondary-actor-damage-backlog]
-function = "SampleSecondaryActorDamage"
-unit = "sample-secondary-actor-damage-backlog"
-candidate_size = 1565
-target_sha256 = "56b190d0d28cfacf6d1b6794010cfe25e02adf6f4145ab065055361bdd8b5784"
-residual = ["0-5", "A-16", "18-1C", "1E-1F", "21-3A", "3F-43", "45-4E", "50-71", "73-75", "77-80", "82-86", "8B-95", "9A-9B", "A1-A3", "A5-AE", "B0-CA", "CC-F4", "F6-109", "10B-122", "126-187", "18C-18E", "192-1A5", "1A7-1A8", "1AD-1D1", "1D6-1E5", "1EA-20A", "20F-217", "21D-232", "237-263", "268-26E", "273-282", "287-28A", "28D-295", "29A-29E", "2A0-2A4", "2A9-2E4", "2E6-2F3", "2F8-306", "30B-311", "313-324", "329-32E", "333-34A", "34C-36A", "36F-370", "375-382", "384-3BD", "3BF-3D3", "3D7-3F8", "3FA-426", "428-446", "44B-456", "458", "45A-45B", "460-46B", "46F", "473-4A3", "4A8-4B4", "4B6-4E0", "4E2-4ED", "4EF-4FA", "4FC-50E", "510-52D", "52F-535", "537-575", "577-5EA", "5EF-600", "605-608", "60D-62A"]
-
 [frontier.handle-screenshot-hotkey-backlog]
 function = "HandleScreenshotHotkey"
 unit = "handle-screenshot-hotkey-backlog"

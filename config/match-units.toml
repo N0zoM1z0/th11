@@ -32441,20 +32441,50 @@ linkages = [
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.sample-secondary-actor-damage-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDamage.cpp"
 inputs = []
+support_sources = ["probes/sample-secondary-actor-damage-context.cpp", "src/BulletRecordUpdate.cpp", "probes/secondary-actor-counters-context.cpp", "probes/bullet-command-caller-context.cpp", "probes/bullet-positioned-vm-context.cpp", "probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletPolar.cpp", "src/AnimationRendererDispatch.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondarySpecialDamage.cpp", "src/StageLifecycle.cpp", "src/StageMesh.cpp", "src/AnimationExecution.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/AnimationExtentMagnitude.cpp", "src/LaserInitialPolar.cpp", "src/SecondaryHostBulletPolar.cpp", "src/SceneVmExecution.cpp"]
+normal_support_sources = ["src/AnimationUnaryTangent.cpp", "src/AnimationExecutionPolarPoint.cpp", "probes/animation-execution-isolated-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/BulletPolar.cpp", "src/AnimationExtentMagnitude.cpp", "src/LaserInitialPolar.cpp", "src/SecondaryHostBulletPolar.cpp", "src/SceneVmExecution.cpp"]
 output_dir = "build/match-linked/SecondaryDamageBacklog"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "BulletUpdateProbe@8"
+entry = "SampleSecondaryActorDamageProbe@8"
 functions = ["SampleSecondaryActorDamage"]
 symbol = "?SampleSecondaryActorDamage@@YGHPBUCameraVector@@PBM@Z"
 target_address = 0x004347F0
 size = 1579
-support_sources = ["src/BulletRecordUpdate.cpp", "probes/secondary-actor-counters-context.cpp", "probes/bullet-command-caller-context.cpp", "probes/bullet-positioned-vm-context.cpp", "probes/bullet-update-context.cpp", "src/BulletManagerUpdate.cpp", "src/BulletReset.cpp", "src/BulletViewport.cpp", "src/MeshEffects.cpp", "src/AnimationVm.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryActorCounters.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryActorMotion.cpp", "src/BulletMotionPatterns.cpp", "src/StageTween.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/AngleMath.cpp", "src/SecondaryAngleDifference40B830.cpp", "src/BulletBounceWrap.cpp", "src/BulletBoundary.cpp", "src/SecondaryClearing.cpp", "src/BulletCommands.cpp", "src/BulletEmission.cpp", "src/BulletSpriteTransform.cpp", "src/AnimationExecutionSupport.cpp", "src/BulletSpawn.cpp", "src/Random.cpp", "src/BulletPolar.cpp"]
 support_profiles = { "src/BulletCommands.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/GS-"] }
-linkages = []
+linkages = [
+  { offset = 14, type = "DIR32", symbol = "?g_SecondaryActorReferences@@3PAUSecondaryActorReferencesView@@A", target = 0x004A8EB4 },
+  { offset = 65, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 141, type = "DIR32", symbol = "__real@80000000", target = 0x00498260 },
+  { offset = 166, type = "DIR32", symbol = "__real@80000000", target = 0x00498260 },
+  { offset = 172, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 411, type = "REL32", symbol = "?SignalSecondaryProjectileHit@@YGXPAI@Z", target = 0x0040FBE0 },
+  { offset = 450, type = "REL32", symbol = "?Elapsed@SecondaryDamageTimerView@@QBEHH@Z", target = 0x00433D60 },
+  { offset = 497, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x00456520 },
+  { offset = 512, type = "REL32", symbol = "?ReleaseSecondaryAnimation@@YGXUAnimationVmId@@@Z", target = 0x004562E0 },
+  { offset = 550, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 562, type = "DIR32", symbol = "?g_MeshEffectEnemy@@3PAUMeshEffectEnemyView@@A", target = 0x004A8D64 },
+  { offset = 589, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 637, type = "REL32", symbol = "?CreateAnimationVmId@@YG?AUAnimationVmId@@PAUAnimationFileView@@HH@Z", target = 0x00455A00 },
+  { offset = 648, type = "REL32", symbol = "?ClearMissingAnimationId@@YGPAUAnimationVmView@@PAI@Z", target = 0x00456520 },
+  { offset = 668, type = "DIR32", symbol = "__real@3dcccccd", target = 0x0049825C },
+  { offset = 695, type = "DIR32", symbol = "__real@3fc0000000000000", target = 0x00498048 },
+  { offset = 703, type = "REL32", symbol = "?PositionSecondaryDamageAnimation@@YGXPBUCameraVector@@PAU1@@Z", target = 0x00420880 },
+  { offset = 782, type = "REL32", symbol = "?QueueSecondaryActorSound@@YGXHM@Z", target = 0x0044A260 },
+  { offset = 804, type = "DIR32", symbol = "__real@3fb33333", target = 0x00498258 },
+  { offset = 837, type = "DIR32", symbol = "__real@42000000", target = 0x00497EF0 },
+  { offset = 848, type = "REL32", symbol = "?AllocateSecondaryDamageRegion@@YGPAUSecondaryDamageRegionView@@PAUSecondaryDamageReferencesView@@PBUCameraVector@@MMHH@Z", target = 0x00433A90 },
+  { offset = 890, type = "REL32", symbol = "?SampleSecondarySpecialDamage@@YGHPBUCameraVector@@PBM@Z", target = 0x00406720 },
+  { offset = 896, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 1107, type = "REL32", symbol = "__CIsin", target = 0x00486CF0 },
+  { offset = 1128, type = "REL32", symbol = "__CIcos", target = 0x00486BA0 },
+  { offset = 1199, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 1530, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x004A56E4 },
+  { offset = 1552, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x004A56E4 },
+  { offset = 1560, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x004A56E4 },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryDamageSupport context; fields unreviewed.
 [units.sample-secondary-special-damage-backlog]

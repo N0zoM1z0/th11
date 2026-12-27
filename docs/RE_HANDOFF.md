@@ -91,10 +91,10 @@ Close to exact and smaller: `InitializeD3DDevice` (13), `DrawMenuPage0F` (3),
 
 - **One straight call.** A function whose native prologue is `and esp, -8` needs
   a probe with exactly one call outside a loop. Six functions became exact
-  after switching; still open with this shape are `SampleSecondaryActorDamage`,
+  after switching, and then `SampleSecondaryActorDamage`; still open are
   `UpdateRuntimeHintManager`, `UpdateAnimationRenderer`,
   `UpdateOtherAnimationRenderer`, `UpdateItemManager`,
-  `ResetSecondaryPlayerEmitters` and `UpdateMenuMusicRoom`.
+  `ResetSecondaryPlayerEmitters` and `UpdateMenuPage0D`.
 - **Header functions.** If native callers never use the ECX or EDX that a small
   callee preserves, define the callee `inline` in a header. This made page 01
   exact and opened up `UpdateSecondaryActorState`, now exact as well.

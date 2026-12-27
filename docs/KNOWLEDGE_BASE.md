@@ -6717,3 +6717,11 @@ source changes.
 - `UpdateSecondarySpecialMode2`: the direction vector is declared at function
   scope and scaled through a reference. Its unused z product then survives
   without `volatile`.
+- `SampleSecondaryActorDamage` (1,579 bytes): count the loops upward with an
+  index (`sub counter, 1` in the target). An inline elapsed test that takes the
+  region timer by reference gives the second induction pointer at `+0x50`. The
+  projectile box and the rotated region test share one pair of vectors, and
+  the box comes from a helper with output pointers. `kind` is read from the
+  parameters each time; a local copy lets the compiler thread the branches.
+  The probe needs further callers of the timer and region helpers, otherwise
+  their constant arguments are folded away.

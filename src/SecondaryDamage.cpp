@@ -5,6 +5,37 @@
 
 namespace
 {
+inline float PlaneDistanceSquared(const CameraVector &left, const CameraVector &right)
+{
+    float result = (left.x - right.x) * (left.x - right.x) + (left.y - right.y) * (left.y - right.y);
+    return result;
+}
+
+inline bool DamageElapsed(const SecondaryDamageTimerView &time, int period)
+{
+    return time.current != time.previous && time.current % period == 0;
+}
+
+inline void BoxAround(CameraVector *lower, CameraVector *upper, const CameraVector &center, const float &width, const float &height)
+{
+    lower->x = static_cast<float>(center.x - width * 0.5);
+    lower->y = static_cast<float>(center.y - height * 0.5);
+    upper->x = static_cast<float>(center.x + width * 0.5);
+    upper->y = static_cast<float>(center.y + height * 0.5);
+}
+
+inline float DamageSine(float angle)
+{
+    float result = static_cast<float>(sin(angle));
+    return result;
+}
+
+inline float DamageCosine(float angle)
+{
+    float result = static_cast<float>(cos(angle));
+    return result;
+}
+
 __forceinline int AddDamage(int left, int right)
 {
     return static_cast<int>(static_cast<unsigned int>(left) + right);
@@ -16,25 +47,18 @@ int __stdcall SampleSecondaryActorDamage(const CameraVector *position, const flo
     SecondaryDamageReferencesView *self = reinterpret_cast<SecondaryDamageReferencesView *>(g_SecondaryActorReferences);
     int damage = 0;
     if (self->damageTime.current == self->damageTime.previous) return 0;
-    float minX = static_cast<float>(position->x - extent[0] * 0.5);
-    float minY = static_cast<float>(position->y - extent[1] * 0.5);
-    float maxX = static_cast<float>(position->x + extent[0] * 0.5);
-    float maxY = static_cast<float>(position->y + extent[1] * 0.5);
+    CameraVector lower, upper;
+    CameraVector minimum, maximum;
+    BoxAround(&minimum, &maximum, *position, extent[0], extent[1]);
     SecondaryProjectileView *projectile = &self->projectiles[0];
-    for (int remaining = 256; remaining; --remaining, ++projectile)
+    for (int index = 0; index < 256; ++index, ++projectile)
     {
         if (!projectile->state || projectile->state == 2) continue;
         SecondaryProjectileParameters *parameters = projectile->parameters;
-        float left = static_cast<float>(projectile->motion.position.x - parameters->width * 0.5);
-        float top = static_cast<float>(projectile->motion.position.y - parameters->height * 0.5);
-        float right = static_cast<float>(projectile->motion.position.x + parameters->width * 0.5);
-        float bottom = static_cast<float>(projectile->motion.position.y + parameters->height * 0.5);
-        if (top > maxY || maxX < left || minY > bottom || minX > right) continue;
-        if (parameters->kind != 4)
-        {
-            if (top < -0.0f) continue;
-        }
-        else if (maxY < -0.0f) continue;
+        BoxAround(&lower, &upper, projectile->motion.position, parameters->width, parameters->height);
+        if (lower.y > maximum.y || lower.x > maximum.x || upper.y < minimum.y || upper.x < minimum.x) continue;
+        if (parameters->kind != 4 && lower.y < -0.0f) continue;
+        if (parameters->kind == 4 && maximum.y < -0.0f) continue;
         if (parameters->onHit && parameters->onHit(self, projectile, position)) continue;
         if (!projectile->hitSignalled)
         {
@@ -42,18 +66,18 @@ int __stdcall SampleSecondaryActorDamage(const CameraVector *position, const flo
             projectile->hitSignalled = 1;
         }
         projectile->hitThisFrame = 1;
-        unsigned char kind = projectile->parameters->kind;
-        if (kind == 4)
+        if (projectile->parameters->kind == 4)
         {
             if (projectile->time.Elapsed(4)) damage = AddDamage(damage, projectile->damage);
         }
         else damage = AddDamage(damage, projectile->damage);
-        if (kind != 4 && kind != 1)
+        if (projectile->parameters->kind != 4 && projectile->parameters->kind != 1)
         {
             AnimationVmView *vm = ClearMissingAnimationId(&projectile->animationId);
             float angle = reinterpret_cast<SecondaryActorAnimationView *>(vm)->angle;
-            ReleaseSecondaryAnimation(projectile->animationId);
-            projectile->animationId = 0;
+            AnimationVmId &id = reinterpret_cast<AnimationVmId &>(projectile->animationId);
+            ReleaseSecondaryAnimation(id);
+            id.value = 0;
             if (projectile->parameters->kind != 2)
                 projectile->animationId = CreateAnimationVmId(self->file, projectile->parameters->script + 5, 0x16).value;
             else if (SecondaryActorEnemy()->active)
@@ -71,8 +95,7 @@ int __stdcall SampleSecondaryActorDamage(const CameraVector *position, const flo
             PositionSecondaryDamageAnimation(&projectile->motion.position,
                 &reinterpret_cast<SecondaryActorAnimationView *>(vm)->position);
         }
-        kind = projectile->parameters->kind;
-        if (kind == 1)
+        if (projectile->parameters->kind == 1)
         {
             if (projectile->damage > 1)
             {
@@ -80,49 +103,51 @@ int __stdcall SampleSecondaryActorDamage(const CameraVector *position, const flo
                 if (projectile->damage <= 0) projectile->damage = 1;
             }
         }
-        else if (kind == 2) QueueSecondaryActorSound(0x32, projectile->motion.position.x);
-        else if (kind == 3)
+        else if (projectile->parameters->kind == 2) QueueSecondaryActorSound(0x32, projectile->motion.position.x);
+        else if (projectile->parameters->kind == 3)
             AllocateSecondaryDamageRegion(self, &projectile->motion.position, 32.0f, 1.4f, 0xd, projectile->damage / 3);
     }
     damage = AddDamage(damage, SampleSecondarySpecialDamage(position, extent));
     SecondaryDamageRegionView *region = &self->regions[0];
-    for (int remaining = 32; remaining; --remaining, ++region)
+    for (int index = 0; index < 32; ++index, ++region)
     {
         if (!(region->flags & 1)) continue;
-        if (region->time.current != region->time.previous && region->time.current % region->period == 0) continue;
+        if (DamageElapsed(region->time, region->period)) continue;
         if (!(region->flags & 2))
         {
             if (region->angle == 0.0f)
             {
-                if (maxX < region->motion.position.x - region->width * 0.5 ||
-                    minX > region->motion.position.x + region->width * 0.5 ||
-                    maxY < region->motion.position.y - region->height * 0.5 ||
-                    minY > region->motion.position.y + region->height * 0.5) continue;
+                if (region->motion.position.x - region->width * 0.5 > maximum.x ||
+                    region->motion.position.x + region->width * 0.5 < minimum.x ||
+                    region->motion.position.y - region->height * 0.5 > maximum.y ||
+                    region->motion.position.y + region->height * 0.5 < minimum.y) continue;
             }
             else
             {
-                SecondaryVector2 delta = { position->x - region->motion.position.x,
-                    position->y - region->motion.position.y };
+                CameraVector &delta = lower;
+                CameraVector &rotated = upper;
+                delta.x = position->x - region->motion.position.x;
+                delta.y = position->y - region->motion.position.y;
                 float angle = -region->angle;
-                float sine = sin(angle);
-                float cosine = cos(angle);
-                SecondaryVector2 rotated = { delta.x * cosine - sine * delta.y,
-                    cosine * delta.y + sine * delta.x };
-                if (rotated.x + extent[0] * 0.5 < -region->width * 0.5 ||
-                    rotated.x - extent[0] * 0.5 > region->width * 0.5 ||
-                    rotated.y + extent[1] * 0.5 < -region->height * 0.5 ||
-                    rotated.y - extent[1] * 0.5 > region->height * 0.5) continue;
+                float sine = DamageSine(angle);
+                float cosine = DamageCosine(angle);
+                rotated.x = delta.x * cosine - sine * delta.y;
+                rotated.y = delta.x * sine + delta.y * cosine;
+                if (-region->width * 0.5 > rotated.x + extent[0] * 0.5 ||
+                    region->width * 0.5 < rotated.x - extent[0] * 0.5 ||
+                    -region->height * 0.5 > rotated.y + extent[1] * 0.5 ||
+                    region->height * 0.5 < rotated.y - extent[1] * 0.5) continue;
             }
         }
         else
         {
-            float distance = (region->motion.position.x - position->x) * (region->motion.position.x - position->x) +
-                (region->motion.position.y - position->y) * (region->motion.position.y - position->y);
-            if (distance > region->radius * region->radius) continue;
+            const double reach = region->radius * region->radius;
+            float distance = PlaneDistanceSquared(region->motion.position, *position);
+            if (reach < distance) continue;
         }
         damage = AddDamage(damage, region->damage);
         region->accumulated = AddDamage(region->accumulated, region->damage);
-        if (region->accumulated >= region->limit) region->damage = 0;
+        if (region->limit <= region->accumulated) region->damage = 0;
     }
     if (damage >= 30)
     {
@@ -143,12 +168,6 @@ int __stdcall SampleSecondaryActorDamage(const CameraVector *position, const flo
 
 namespace
 {
-inline float PlaneDistanceSquared(const CameraVector &left, const CameraVector &right)
-{
-    float result = (left.x - right.x) * (left.x - right.x) + (left.y - right.y) * (left.y - right.y);
-    return result;
-}
-
 // Dialogue, the spawn/death modes and the invulnerability flag all suppress a hit.
 inline bool CollisionBlocked(const SecondaryCollisionReferencesView *self)
 {
