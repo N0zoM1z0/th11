@@ -17538,7 +17538,7 @@ linkages = [
 [units.screen-effect-draw-0]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = ["src/HudSolidRectangle.hpp", ]
+inputs = ["src/HudSolidRectangle.hpp"]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17564,7 +17564,7 @@ linkages = [
 [units.screen-effect-draw-2]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = ["src/HudSolidRectangle.hpp", ]
+inputs = ["src/HudSolidRectangle.hpp"]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17584,7 +17584,7 @@ linkages = [
 [units.screen-effect-draw-4]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = ["src/HudSolidRectangle.hpp", ]
+inputs = ["src/HudSolidRectangle.hpp"]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17604,7 +17604,7 @@ linkages = [
 [units.screen-effect-draw-6]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = ["src/HudSolidRectangle.hpp", ]
+inputs = ["src/HudSolidRectangle.hpp"]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -17622,7 +17622,7 @@ linkages = [
 [units.screen-effect-draw-7]
 artifact_kind = "linked-pe"
 source = "src/ScreenEffectDrawing.cpp"
-inputs = ["src/HudSolidRectangle.hpp", ]
+inputs = ["src/HudSolidRectangle.hpp"]
 support_sources = ["probes/screen-effect-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "src/RenderBatch.cpp"]
 output_dir = "build/match-linked/ScreenEffectDrawing"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
@@ -33256,9 +33256,10 @@ frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryPatternDispatch.cpp"
 inputs = ["src/SecondaryPattern.hpp", "src/SecondaryDamage.hpp"]
-support_sources = ["probes/secondary-pattern-dispatch-context.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/AnimationImmediateDraw.cpp", "src/SecondaryProjectileMath.cpp", "src/StageTween.cpp", "src/ResourceFile.cpp", "src/SecondaryMotionQuantize.cpp"]
-normal_support_sources = ["src/SecondaryMotionQuantize.cpp"]
+support_sources = ["probes/secondary-pattern-dispatch-context.cpp", "src/SecondaryPattern.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryMotionMath.cpp", "src/StageMesh.cpp", "src/AngleMath.cpp", "src/SecondaryProjectileMath.cpp", "src/StageTween.cpp", "src/ResourceFile.cpp", "src/SecondaryMotionQuantize.cpp", "src/StageDrawing.cpp", "probes/stage-drawing-context.cpp", "probes/stage-drawing-callees-context.cpp", "src/StageLayerDrawing.cpp", "src/StageCulling.cpp", "src/PerspectiveCamera.cpp", "src/AnimationVmRendererOwner.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/AnimationExtentMagnitude.cpp", "src/RenderBatch.cpp", "src/AnimationRendererDispatch.cpp", "probes/stage-layer-culling-context.cpp", "src/RuntimeCameraSelection.cpp", "src/Camera.cpp", "src/FrameRuntime.cpp", "src/ScreenEffectInitialization.cpp", "src/ChainRegistration.cpp"]
+normal_support_sources = ["src/SecondaryMotionQuantize.cpp", "probes/stage-drawing-context.cpp", "src/AnimationExtentMagnitude.cpp"]
 output_dir = "build/match-linked/SecondaryPatternDispatch"
+support_profiles = { "src/StageDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "probes/stage-drawing-callees-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/StageLayerDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/StageCulling.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/PerspectiveCamera.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/AnimationImmediateDrawWorldState.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/RenderBatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/AnimationRendererDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "probes/stage-layer-culling-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/RuntimeCameraSelection.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/Camera.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/FrameRuntime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/SecondaryActorMotion.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/ScreenEffectInitialization.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"], "probes/secondary-pattern-dispatch-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryPattern.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/Random.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryActorAnimation.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryMotionMath.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageMesh.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AngleMath.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryProjectileMath.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageTween.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/ResourceFile.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryPatternDispatchProbe@24"
 functions = ["DrawSecondaryPlayerEmitters"]
@@ -34374,12 +34375,9 @@ linkages = [
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.draw-stage-overlay-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/StageDrawing.cpp"
-support_sources = ["src/MenuJoystickDisplay.cpp", "src/ScreenEffectInitialization.cpp", "src/SecondaryGameplay.cpp", "src/SecondaryActorInstructions.cpp", "src/SecondaryActorManagerAdapter.cpp", "src/SecondaryEclDebug.cpp", "src/SecondaryScript.cpp", "src/SecondaryHostArguments.cpp", "src/SecondaryActorCreation.cpp", "src/SecondaryActorLifetime.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorUpdate.cpp", "src/StageLifecycle.cpp", "src/StageTween.cpp", "src/FrameRuntime.cpp", "src/SecondaryGameplayCallbacks.cpp", "src/SecondaryGameplaySupport.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDialogueAnimation.cpp", "src/StageMesh.cpp", "src/AnimationSpriteBinding.cpp", "src/FormattedTextureText.cpp", "src/SecondaryDamageSupport.cpp", "src/SecondaryPlayerMovement.cpp", "src/MeshEffects.cpp", "src/AnimationVmFactory.cpp", "src/SecondaryActorCounters.cpp", "src/OutlinedTextureText.cpp", "src/TextTextureDispatch.cpp", "src/TextDrawing.cpp", "src/TextProcessing.cpp", "src/SecondaryDialogue.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHud.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationTween.cpp", "src/SecondaryEmitterAnimation.cpp", "src/Random.cpp", "src/AngleMath.cpp", "src/AnimationFan.cpp", "src/AnimationProjectedQuad.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/RenderBatch.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/AnimationExecution.cpp", "src/ChainRegistration.cpp", "src/SecondaryActor.cpp", "src/SecondaryActorEffectFinish.cpp", "src/SecondaryActorEffectReset.cpp", "src/SecondaryActorEffects.cpp", "src/SecondaryActorPositionQuantization.cpp", "src/SecondaryActorThreads.cpp", "src/SecondaryActorTransition.cpp", "src/SecondaryAnimationScriptSwitch.cpp", "src/SecondaryAuxiliaryOwner.cpp", "src/SecondaryClearing.cpp", "src/SecondaryCollision.cpp", "src/SecondaryCounter.cpp", "src/SecondaryDamage.cpp", "src/SecondaryDamageSound.cpp", "src/SecondaryDeathEffect.cpp", "src/SecondaryDebugOverlay.cpp", "src/SecondaryDebugScriptEntry.cpp", "src/SecondaryDebugScriptLoad.cpp", "src/SecondaryDebugThread.cpp", "src/SecondaryDialogueStateQuery.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryDrawPositioned.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryDropPolar.cpp", "src/SecondaryEffectPolar.cpp", "src/SecondaryEmitterCallbacks.cpp", "src/SecondaryEmitterMotion.cpp", "src/SecondaryEmitterPositioned.cpp", "src/SecondaryEmitterReset.cpp", "src/SecondaryGameplayStatisticsWriter.cpp", "src/SecondaryHostLookup.cpp", "src/SecondaryHostMiscLeaves.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryHudDrawSupport.cpp", "src/SecondaryIntegerPair.cpp", "src/SecondaryIntegerPlayerPosition.cpp", "src/SecondaryMasterAccessors.cpp", "src/SecondaryMasterCallbacks.cpp", "src/SecondaryMasterDestruction.cpp", "src/SecondaryMasterInitialization.cpp", "src/SecondaryMasterLifecycle.cpp", "src/SecondaryMasterPauseChains.cpp", "src/SecondaryMasterPrecleanup.cpp", "src/SecondaryMasterSlot040.cpp", "src/SecondaryMasterUpdate.cpp", "src/SecondaryMotionMath.cpp", "src/SecondaryPairAccess.cpp", "src/SecondaryPairTween.cpp", "src/SecondaryPattern.cpp", "src/SecondaryPatternDispatch.cpp", "src/SecondaryPauseEntry.cpp", "src/SecondaryPlayerAnimationReset.cpp", "src/SecondaryPlayerCallbacks.cpp", "src/SecondaryPlayerController.cpp", "src/SecondaryPlayerControllerHelpers.cpp", "src/SecondaryPlayerDeath.cpp", "src/SecondaryPlayerDrop.cpp", "src/SecondaryPlayerEmitterPairConstructors.cpp", "src/SecondaryPlayerFactory.cpp", "src/SecondaryPlayerInitialization.cpp", "src/SecondaryPlayerRectangle.cpp", "src/SecondaryPlayerSpecialActivation.cpp", "src/SecondaryPlayerStorageLifecycle.cpp", "src/SecondaryPlayerWrapItems.cpp", "src/SecondaryProgram.cpp", "src/SecondaryProgramBrowser.cpp", "src/SecondaryProgramBrowserCallbacks.cpp", "src/SecondaryProgramBrowserDestruction.cpp", "src/SecondaryProgramBrowserDraw.cpp", "src/SecondaryProgramBrowserRegistration.cpp", "src/SecondaryProgramBrowserStorage.cpp", "src/SecondaryProgramBrowserThread.cpp", "src/SecondaryProgramExtension.cpp", "src/SecondaryProgramManagerFactory.cpp", "src/SecondaryProgramSelection.cpp", "src/SecondaryProjectile.cpp", "src/SecondaryProjectileMath.cpp", "src/SecondaryReplayInitialization.cpp", "src/SecondaryReplayLoad.cpp", "src/SecondaryReplayStageLifecycle.cpp", "src/SecondarySpecialDamage.cpp", "src/SecondarySpecialEffectLifecycle.cpp", "src/SecondarySpecialEffectSupport.cpp", "src/SecondaryStateAccessors.cpp", "src/AnimationBillboardQuad.cpp", "src/AnimationChunk.cpp", "src/AnimationDocument.cpp", "src/AnimationDocumentDestructor.cpp", "src/AnimationDocumentSlotsLifecycle.cpp", "src/AnimationPixelHelpers.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationRendererLifecycle.cpp", "src/AnimationRendererPriority.cpp", "src/AnimationRendererStatePriority.cpp", "src/AnimationRendererUpdatePriority.cpp", "src/AnimationSprite.cpp", "src/AnimationSurfaceCopy.cpp", "src/AnimationSurfaceDispatch.cpp", "src/AnimationTexture.cpp", "src/AnimationTrace.cpp", "src/AnimationTransparentPixels.cpp", "src/AnimationVm.cpp", "src/AnimationVmPositioned.cpp", "src/AnimationVmRotation.cpp", "src/StageCallbacks.cpp", "src/StageEasing.cpp", "src/StageResource.cpp", "src/StageScript.cpp", "src/StageUpdate.cpp", "src/MenuCharacterSelection.cpp", "src/MenuController.cpp", "src/MenuControllerCallbacks.cpp", "src/MenuControllerDraw.cpp", "src/MenuControllerDrawCallback.cpp", "src/MenuControllerSupport.cpp", "src/MenuDifficultySelection.cpp", "src/MenuDifficultySelectionSupport.cpp", "src/MenuJoystick.cpp", "src/MenuJoystickAssignment.cpp", "src/MenuMusicRoom.cpp", "src/MenuMusicRoomSupport.cpp", "src/MenuPartnerSelection.cpp", "src/MenuPartnerSelectionSupport.cpp", "src/MenuPlayerData.cpp", "src/MenuPlayerDataRecords.cpp", "src/MenuPlayerDataSupport.cpp", "src/MenuPracticeStage.cpp", "src/MenuPracticeStageDraw.cpp", "src/MenuPracticeStageSupport.cpp", "src/MenuPrimary.cpp", "src/MenuPrimarySupport.cpp", "src/MenuReplayRecordsDraw.cpp", "src/PauseContinueMenu.cpp", "src/PauseContinueMenuSupport.cpp", "src/PauseContinueRecords.cpp", "src/PauseGameOverMenu.cpp", "src/PauseMenu.cpp", "src/PauseMenuSupport.cpp", "src/PauseOverlayRectangle.cpp", "src/PauseRecordInsertion.cpp", "src/PauseSelectionComparisons.cpp", "src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTree.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayFileBrowserLifetime.cpp", "src/ReplayFileBrowserSetup.cpp", "src/SmollScoreStorage.cpp", "src/ReplayFrameRecording.cpp", "src/ReplayHeaderStorageInitialization.cpp", "src/ReplayInputRepeat.cpp", "src/ReplayLeaderboardInitialization.cpp", "src/ReplayLeaderboardRuntime.cpp", "src/ReplayPayloadChecksum.cpp", "src/ReplayRecordFactories.cpp", "src/ReplayRecordStageConstructor.cpp", "src/ReplayRecordStageLink.cpp", "src/ReplayStageSegmentCleanup.cpp", "src/ReplayWriter.cpp", "src/TextResources.cpp", "src/TextSurface.cpp", "probes/menu-all-context.cpp", "probes/wide-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
-normal_support_sources = ["src/SecondaryMotionQuantize.cpp", "src/SecondaryHostOperandData.cpp"]
-support_profiles = { "src/ReplayFileBrowserLifetime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"] }
+support_sources = ["probes/wide-context.cpp", "src/SecondaryActorMotion.cpp", "src/RenderBatch.cpp", "src/AnimationRendererDispatch.cpp", "src/AnimationRendererStatePriority.cpp", "src/PerspectiveCamera.cpp"]
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "WideProbe@12"
 inputs = ["src/MenuController.hpp", "src/SecondaryHud.hpp", "src/SecondaryScriptPolar.hpp"]
@@ -34391,8 +34389,77 @@ size = 854
 
 # No-unit backlog frontier in the existing build/match-linked/UpdateStage context; fields unreviewed.
 linkages = [
-  0,
+  { offset = 43, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 48, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 54, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1308 },
+  { offset = 72, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1312 },
+  { offset = 88, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1076 },
+  { offset = 95, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1076 },
+  { offset = 101, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 105, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1076 },
+  { offset = 110, type = "REL32", symbol = "?ApplyPerspectiveCamera@@YGXPAUPerspectiveCameraView@@@Z", target = 0x0042A970 },
+  { offset = 116, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 121, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 145, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1360 },
+  { offset = 155, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2448 },
+  { offset = 163, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 168, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 173, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 180, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2448 },
+  { offset = 199, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 204, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 209, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 229, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 234, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 239, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 260, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 270, type = "REL32", symbol = "?DrawAnimationRendererLayer@@YGHPAUAnimationRenderer@@H@Z", target = 0x00455660 },
+  { offset = 276, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 281, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 286, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 307, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 317, type = "REL32", symbol = "?DrawAnimationRendererLayer@@YGHPAUAnimationRenderer@@H@Z", target = 0x00455660 },
+  { offset = 323, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 328, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 333, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 354, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 365, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 370, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 390, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 401, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 406, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 426, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 437, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 442, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 491, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 496, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 501, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 526, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2448 },
+  { offset = 534, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 539, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 544, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 551, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2448 },
+  { offset = 572, type = "REL32", symbol = "?DrawStageLayer@@YGHPAUStageResourceView@@H@Z", target = 0x00404190 },
+  { offset = 580, type = "REL32", symbol = "?DrawStageLayer@@YGHPAUStageResourceView@@H@Z", target = 0x00404190 },
+  { offset = 588, type = "REL32", symbol = "?DrawStageLayer@@YGHPAUStageResourceView@@H@Z", target = 0x00404190 },
+  { offset = 596, type = "REL32", symbol = "?DrawStageLayer@@YGHPAUStageResourceView@@H@Z", target = 0x00404190 },
+  { offset = 602, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 607, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 613, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 671, type = "DIR32", symbol = "__real@bf800000", target = 0x00497F20 },
+  { offset = 686, type = "REL32", symbol = "?OffsetSecondaryTimer@@YGHPAUStageTimerView@@M@Z", target = 0x00459210 },
+  { offset = 744, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 749, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 769, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 774, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 779, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 800, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2448 },
+  { offset = 808, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 813, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 818, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 8 },
+  { offset = 825, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2448 },
 ]
+
 [units.update-stage-objects-backlog]
 frontier = true
 artifact_kind = "linked-pe"
@@ -38781,91 +38848,174 @@ linkages = [
 ]
 
 [units.draw-adaptive-unrounded-animation-vm-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmRendererOwner.cpp"
-support_sources = []
+support_sources = ["src/AnimationBillboardQuad.cpp", "src/SecondaryHudDraw.cpp", "probes/draw-secondary-hud-context.cpp", "src/AsciiFormatting.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "probes/secondary-hud-draw-context.cpp", "src/SecondaryHudFrontDraw.cpp", "probes/secondary-hud-front-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp", "src/AnimationVmFactory.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SecondaryActorAnimation.cpp"]
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
-entry = "Unset"
-inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVmDraw.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
+entry = "DrawSecondaryHudProbe@12"
+inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVm.hpp", "src/AnimationVmDraw.hpp", "src/AsciiDrawing.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
 output_dir = "build/match-linked/DrawAdaptiveUnroundedAnimationVmBacklog"
 functions = ["DrawAdaptiveUnroundedAnimationVm"]
 symbol = "?DrawAdaptiveUnroundedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
 target_address = 0x00450690
 size = 111
-linkages = []
+linkages = [
+  { offset = 22, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 84 },
+  { offset = 27, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 56 },
+  { offset = 32, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 37, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 42, type = "REL32", symbol = "?BuildUnroundedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", target = 0x004500F0 },
+  { offset = 55, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x0044F880 },
+  { offset = 67, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 72, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 84 },
+  { offset = 77, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 56 },
+  { offset = 82, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 89, type = "REL32", symbol = "?BuildRotatedAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", target = 0x004503D0 },
+  { offset = 100, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x0044F880 },
+]
 
 [units.draw-billboard-animation-vm-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmRendererOwner.cpp"
-support_sources = []
+support_sources = ["src/AnimationBillboardQuad.cpp", "src/SecondaryHudDraw.cpp", "probes/draw-secondary-hud-context.cpp", "src/AsciiFormatting.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "probes/secondary-hud-draw-context.cpp", "src/SecondaryHudFrontDraw.cpp", "probes/secondary-hud-front-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp", "src/AnimationVmFactory.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SecondaryActorAnimation.cpp"]
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
-entry = "Unset"
-inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVmDraw.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
+entry = "DrawSecondaryHudProbe@12"
+inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVm.hpp", "src/AnimationVmDraw.hpp", "src/AsciiDrawing.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
 output_dir = "build/match-linked/DrawBillboardAnimationVmBacklog"
 functions = ["DrawBillboardAnimationVm"]
 symbol = "?DrawBillboardAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
 target_address = 0x00450AD0
 size = 33
-linkages = []
+linkages = [
+  { offset = 3, type = "REL32", symbol = "?BuildBillboardAnimationVmQuad@@YGHPAUAnimationVmView@@@Z", target = 0x00450700 },
+  { offset = 26, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x0044F880 },
+]
 
 [units.draw-fogged-billboard-animation-vm-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmRendererOwner.cpp"
-support_sources = []
+support_sources = ["src/AnimationBillboardQuad.cpp", "src/SecondaryHudDraw.cpp", "probes/draw-secondary-hud-context.cpp", "src/AsciiFormatting.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "probes/secondary-hud-draw-context.cpp", "src/SecondaryHudFrontDraw.cpp", "probes/secondary-hud-front-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp", "src/AnimationVmFactory.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SecondaryActorAnimation.cpp"]
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
-entry = "Unset"
-inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVmDraw.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
+entry = "DrawSecondaryHudProbe@12"
+inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVm.hpp", "src/AnimationVmDraw.hpp", "src/AsciiDrawing.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
 output_dir = "build/match-linked/DrawFoggedBillboardAnimationVmBacklog"
 functions = ["DrawFoggedBillboardAnimationVm"]
 symbol = "?DrawFoggedBillboardAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
 target_address = 0x00450B00
 size = 794
-linkages = []
+linkages = [
+  { offset = 7, type = "REL32", symbol = "?BuildBillboardAnimationVmQuad@@YGHPAUAnimationVmView@@@Z", target = 0x00450700 },
+  { offset = 34, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 241, type = "REL32", symbol = "?AnimationDistanceRoot@@YGMM@Z", target = 0x004196E0 },
+  { offset = 408, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 768 },
+  { offset = 470, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 776 },
+  { offset = 475, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 529, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 16 },
+  { offset = 539, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 780 },
+  { offset = 544, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 602, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 17 },
+  { offset = 612, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 784 },
+  { offset = 617, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 675, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 18 },
+  { offset = 735, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 19 },
+  { offset = 740, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 16 },
+  { offset = 759, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 16 },
+  { offset = 764, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 44 },
+  { offset = 769, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 72 },
+  { offset = 774, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 100 },
+  { offset = 785, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x0044F880 },
+]
 
 [units.build-projected-animation-vm-quad-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmRendererOwner.cpp"
-support_sources = []
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
-entry = "Unset"
+entry = "BuildProjectedAnimationVmQuadProbe@8"
 inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVmDraw.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
+support_sources = ["probes/build-projected-animation-vm-quad-context.cpp"]
 output_dir = "build/match-linked/BuildProjectedAnimationVmQuadBacklog"
 functions = ["BuildProjectedAnimationVmQuad"]
 symbol = "?BuildProjectedAnimationVmQuad@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
 target_address = 0x00450E20
 size = 792
-linkages = []
+linkages = [
+  { offset = 124, type = "REL32", symbol = "_D3DXMatrixRotationX@8", target = 0x0045F9EC },
+  { offset = 145, type = "REL32", symbol = "_D3DXMatrixMultiply@12", target = 0x0045F9F2 },
+  { offset = 179, type = "REL32", symbol = "_D3DXMatrixRotationY@8", target = 0x0045F9F8 },
+  { offset = 200, type = "REL32", symbol = "_D3DXMatrixMultiply@12", target = 0x0045F9F2 },
+  { offset = 234, type = "REL32", symbol = "_D3DXMatrixRotationZ@8", target = 0x0045F9FE },
+  { offset = 255, type = "REL32", symbol = "_D3DXMatrixMultiply@12", target = 0x0045F9F2 },
+  { offset = 378, type = "DIR32", symbol = "__real@c3800000", target = 0x00497F48 },
+  { offset = 384, type = "DIR32", symbol = "__real@43800000", target = 0x00497F44 },
+  { offset = 390, type = "DIR32", symbol = "__real@c3000000", target = 0x00497F34 },
+  { offset = 396, type = "DIR32", symbol = "__real@43000000", target = 0x00497F30 },
+  { offset = 591, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 626, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 631, type = "REL32", symbol = "_D3DXVec3Project@24", target = 0x0045F9CE },
+  { offset = 636, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 668, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 28 },
+  { offset = 673, type = "REL32", symbol = "_D3DXVec3Project@24", target = 0x0045F9CE },
+  { offset = 683, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 710, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 56 },
+  { offset = 715, type = "REL32", symbol = "_D3DXVec3Project@24", target = 0x0045F9CE },
+  { offset = 720, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 752, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 84 },
+  { offset = 757, type = "REL32", symbol = "_D3DXVec3Project@24", target = 0x0045F9CE },
+]
 
 [units.draw-projected-animation-vm-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmRendererOwner.cpp"
-support_sources = []
+support_sources = ["src/AsciiDrawing.cpp", "src/AsciiFormatting.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "probes/animation-world-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/AnimationExtentMagnitude.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryHudDraw.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp"]
+normal_support_sources = ["src/AnimationExtentMagnitude.cpp"]
+support_profiles = { "src/AsciiDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AsciiFormatting.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AsciiAppend.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/RenderBatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/PerspectiveCamera.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/ascii-drawing-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/animation-world-draw-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/AnimationImmediateDrawWorldState.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/StageLayerDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondarySpellStageDrawing.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryHudDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "src/SecondaryPatternDispatch.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"], "probes/animation-adaptive-abi-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
-entry = "Unset"
-inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVmDraw.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
+entry = "AsciiDrawingProbe@20"
+inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationRendererDispatch.hpp", "src/AnimationVm.hpp", "src/AnimationVmDraw.hpp", "src/AsciiDrawing.hpp", "src/AsciiFormatting.hpp", "src/AsciiLifecycle.hpp", "src/CrtRounding.hpp", "src/FrameLoop.hpp", "src/InputBackend.hpp", "src/MainRuntime.hpp", "src/RenderBatch.hpp", "src/ResourceFile.hpp", "src/SecondaryActorRuntime.hpp", "src/SecondaryActorState.hpp", "src/SecondaryHud.hpp", "src/SecondaryHudDraw.hpp", "src/SecondaryPattern.hpp", "src/SecondarySpellStage.hpp", "src/StageDrawing.hpp", "src/StageLayerDrawing.hpp"]
 output_dir = "build/match-linked/DrawProjectedAnimationVmBacklog"
 functions = ["DrawProjectedAnimationVm"]
 symbol = "?DrawProjectedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
 target_address = 0x00451140
 size = 46
-linkages = []
+linkages = [
+  { offset = 4, type = "REL32", symbol = "?BuildProjectedAnimationVmQuad@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z", target = 0x00450E20 },
+  { offset = 15, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x0044F880 },
+  { offset = 23, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 96 },
+  { offset = 29, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 68 },
+  { offset = 35, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 40 },
+  { offset = 41, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 12 },
+]
 
 [units.draw-fogged-projected-animation-vm-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationVmRendererOwner.cpp"
-support_sources = []
+support_sources = ["src/AnimationBillboardQuad.cpp", "src/SecondaryHudDraw.cpp", "probes/draw-secondary-hud-context.cpp", "src/AsciiFormatting.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryHudDrawSupport.cpp", "probes/secondary-hud-draw-context.cpp", "src/SecondaryHudFrontDraw.cpp", "probes/secondary-hud-front-draw-context.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/StageDrawing.cpp", "src/StageLayerDrawing.cpp", "src/SecondarySpellStageDrawing.cpp", "src/SecondaryPatternDispatch.cpp", "probes/animation-adaptive-abi-context.cpp", "src/AnimationVmFactory.cpp", "src/StageMesh.cpp", "probes/stage-mesh-context.cpp", "src/SecondaryActorAnimation.cpp"]
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"]
-entry = "Unset"
-inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVmDraw.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
+entry = "DrawSecondaryHudProbe@12"
+inputs = ["src/AnimationExecution.hpp", "src/AnimationImmediateDraw.hpp", "src/AnimationImmediateDrawViews.hpp", "src/AnimationProjectedQuad.hpp", "src/AnimationQuad.hpp", "src/AnimationVm.hpp", "src/AnimationVmDraw.hpp", "src/AsciiDrawing.hpp", "src/CrtRounding.hpp", "src/MainRuntime.hpp"]
 output_dir = "build/match-linked/DrawFoggedProjectedAnimationVmBacklog"
 functions = ["DrawFoggedProjectedAnimationVm"]
 symbol = "?DrawFoggedProjectedAnimationVm@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z"
 target_address = 0x00451170
 size = 546
-linkages = []
+linkages = [
+  { offset = 19, type = "REL32", symbol = "?BuildProjectedAnimationVmQuad@@YGHPAURenderBatchView@@PAUAnimationVmView@@@Z", target = 0x00450E20 },
+  { offset = 34, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 75, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 19 },
+  { offset = 109, type = "REL32", symbol = "_D3DXVec3Transform@12", target = 0x0045FA04 },
+  { offset = 117, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 516 },
+  { offset = 131, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 520 },
+  { offset = 144, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 524 },
+  { offset = 192, type = "REL32", symbol = "?AnimationDistanceRoot@@YGMM@Z", target = 0x004196E0 },
+  { offset = 202, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 768 },
+  { offset = 251, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 1356 },
+  { offset = 299, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 776 },
+  { offset = 355, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 780 },
+  { offset = 418, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 784 },
+  { offset = 485, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 131 },
+  { offset = 506, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x0044F880 },
+  { offset = 515, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 96 },
+  { offset = 522, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 68 },
+  { offset = 529, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 40 },
+  { offset = 535, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 12 },
+]

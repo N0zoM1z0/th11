@@ -11,10 +11,9 @@ int __stdcall DrawSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
     {
         RenderBatchView *renderer = g_RenderBatch;
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(reinterpret_cast<unsigned char *>(self) + 0x14);
-        SecondaryActorAnimationView *animation = reinterpret_cast<SecondaryActorAnimationView *>(vm);
-        animation->position.x = static_cast<float>(owner->position.x + 32.0 + 192.0);
-        animation->position.y = static_cast<float>(owner->position.y + 16.0);
-        animation->position.z = owner->position.z;
+        reinterpret_cast<SecondaryActorAnimationView *>(reinterpret_cast<unsigned char *>(self) + 0x14)->position.x = static_cast<float>(owner->position.x + 32.0 + 192.0);
+        reinterpret_cast<SecondaryActorAnimationView *>(reinterpret_cast<unsigned char *>(self) + 0x14)->position.y = static_cast<float>(owner->position.y + 16.0);
+        reinterpret_cast<SecondaryActorAnimationView *>(reinterpret_cast<unsigned char *>(self) + 0x14)->position.z = owner->position.z;
         DrawAnimationVmByMode(renderer, vm);
         for (int index = 0; index < 8; ++index)
             if (owner->emitters[index].onDraw) owner->emitters[index].onDraw(&owner->emitters[index]);

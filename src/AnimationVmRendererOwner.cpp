@@ -205,18 +205,17 @@ int __stdcall DrawFoggedProjectedAnimationVm(RenderBatchView *renderer, Animatio
             if (distance >= 1.0f)
             {
                 g_AnimationQuad[i].color = Runtime().camera->fogColor;
-                reinterpret_cast<unsigned char *>(&g_AnimationQuad[i].color)[3] = color.bytes.alpha;
+                reinterpret_cast<ImmediateColor &>(g_AnimationQuad[i].color).bytes.alpha = color.bytes.alpha;
             }
             else
             {
-                unsigned char *bytes = reinterpret_cast<unsigned char *>(&g_AnimationQuad[i].color);
-                bytes[0] = static_cast<unsigned char>(color.bytes.blue - static_cast<int>(
+                reinterpret_cast<ImmediateColor &>(g_AnimationQuad[i].color).bytes.blue = static_cast<unsigned char>(color.bytes.blue - static_cast<int>(
                     (color.bytes.blue - Runtime().fog.blue) * distance));
-                bytes[1] = static_cast<unsigned char>(color.bytes.green - static_cast<int>(
+                reinterpret_cast<ImmediateColor &>(g_AnimationQuad[i].color).bytes.green = static_cast<unsigned char>(color.bytes.green - static_cast<int>(
                     (color.bytes.green - Runtime().fog.green) * distance));
-                bytes[3] = color.bytes.alpha;
-                bytes[2] = static_cast<unsigned char>(color.bytes.red - static_cast<int>(
+                reinterpret_cast<ImmediateColor &>(g_AnimationQuad[i].color).bytes.red = static_cast<unsigned char>(color.bytes.red - static_cast<int>(
                     (color.bytes.red - Runtime().fog.red) * distance));
+                reinterpret_cast<ImmediateColor &>(g_AnimationQuad[i].color).bytes.alpha = color.bytes.alpha;
             }
         }
         else
@@ -1015,10 +1014,8 @@ int __stdcall DrawFoggedBillboardAnimationVm(RenderBatchView *renderer, Animatio
     translated.x = self->extraOffset.x + position.x;
     translated.y = self->extraOffset.y + position.y;
     translated.z = self->extraOffset.z + position.z;
-    position.x = translated.x - camera->position.x;
-    position.y = translated.y - camera->position.y;
-    position.z = translated.z - camera->position.z;
-    float distance = AnimationDistanceRoot(ProjectedDistanceSquared(position));
+    CameraVector delta = {translated.x - camera->position.x, translated.y - camera->position.y, translated.z - camera->position.z};
+    float distance = AnimationDistanceRoot(ProjectedDistanceSquared(delta));
     if (state->tintEnabled)
     {
         color.bytes.red = static_cast<unsigned char>(ScaleProjectedChannel(color.bytes.red, state->tint.bytes.red));
@@ -1052,10 +1049,15 @@ int __stdcall DrawAdaptiveUnroundedAnimationVm(RenderBatchView *renderer, Animat
 {
     ProjectedVmView *self = reinterpret_cast<ProjectedVmView *>(vm);
     if (self->rotation.z == 0.0f)
+    {
         BuildUnroundedAnimationVmQuad(vm, ProjectedCorner(0), ProjectedCorner(1), ProjectedCorner(2), ProjectedCorner(3));
+        return reinterpret_cast<AnimationVmDrawRendererView *>(renderer)->DrawAnimationVm(vm, 0);
+    }
     else
+    {
         BuildRotatedAnimationVmQuad(vm, ProjectedCorner(0), ProjectedCorner(1), ProjectedCorner(2), ProjectedCorner(3));
-    return reinterpret_cast<AnimationVmDrawRendererView *>(renderer)->DrawAnimationVm(vm, 0);
+        return reinterpret_cast<AnimationVmDrawRendererView *>(renderer)->DrawAnimationVm(vm, 0);
+    }
 }
 
 void __stdcall BuildAnimationVmModeQuad(AnimationVmView *vm, CameraVector *quad)
