@@ -49,7 +49,7 @@ __forceinline void LeaveVmSection()
 int __stdcall UpdateAnimationRenderer(AnimationRenderer *self)
 {
     EnterVmSection();
-    AnimationVmView *tails[29];
+    AnimationVmView *tails[31];
     for (int i = 0; i < 29; ++i)
     {
         tails[i] = reinterpret_cast<AnimationVmView *>(&self->additionalVms[i]);
@@ -85,10 +85,11 @@ int __stdcall UpdateOtherAnimationRenderer(AnimationRenderer *self)
 {
     EnterVmSection();
     AnimationVmView *tails[2];
-    tails[0] = reinterpret_cast<AnimationVmView *>(&self->additionalVms[29]);
-    tails[1] = reinterpret_cast<AnimationVmView *>(&self->additionalVms[30]);
-    DrawNext(tails[0]) = 0;
-    DrawNext(tails[1]) = 0;
+    for (int i = 0; i < 2; ++i)
+    {
+        tails[i] = reinterpret_cast<AnimationVmView *>(&self->additionalVms[29 + i]);
+        DrawNext(reinterpret_cast<AnimationVmView *>(&self->additionalVms[29 + i])) = 0;
+    }
     self->processedVmCount = 0;
     AnimationVmNode *node = self->otherHead;
     while (node)
@@ -129,7 +130,7 @@ int __stdcall DrawAnimationRendererLayer(AnimationRenderer *self, int layer)
             if (DrawCallback(vm)) DrawCallback(vm)(vm);
             AnimationVmView *current = vm;
             RenderBatchView *renderer = reinterpret_cast<RenderBatchView *>(self);
-            reinterpret_cast<ImmediateVmView *>(current)->DrawByMode(renderer);
+            DrawAnimationVmByMode(renderer, current);
         }
         vm = DrawNext(vm);
     }

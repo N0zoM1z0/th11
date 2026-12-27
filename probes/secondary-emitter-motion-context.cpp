@@ -7,6 +7,6 @@ extern "C" int __stdcall SecondaryEmitterMotionProbe(SecondaryDamageReferencesVi
 {
     ResetSecondaryPlayerEmitters(self);
     int result = DrawSecondaryPlayerEmitters(self);
-    reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(renderer);
+    DrawAnimationVmByMode(renderer, vm);
     return result;
 }

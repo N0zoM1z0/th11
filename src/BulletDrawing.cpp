@@ -19,8 +19,7 @@ int BulletDrawManagerView::DrawLayer(int layer)
             bullet->animationAngle = AddAngles(bullet->angle, 1.5707964f);
             bullet->animationFlags |= 4;
         }
-        reinterpret_cast<ImmediateVmView *>(
-            reinterpret_cast<unsigned char *>(bullet) + 8)->DrawByMode(g_RenderBatch);
+        DrawAnimationVmByMode(g_RenderBatch, reinterpret_cast<AnimationVmView *>(reinterpret_cast<unsigned char *>(bullet) + 8));
         bullet = bullet->nextDraw;
     }
     return 1;

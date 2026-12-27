@@ -8,5 +8,5 @@ extern "C" int __stdcall LaserInfiniteDrawProbe(LaserInfiniteInf *self)
 extern "C" int __stdcall LaserInfiniteGenericDrawProbe(ImmediateVmView *vm,
     RenderBatchView *renderer)
 {
-    return vm->DrawByMode(renderer);
+    return DrawAnimationVmByMode(renderer, reinterpret_cast<AnimationVmView *>(vm));
 }

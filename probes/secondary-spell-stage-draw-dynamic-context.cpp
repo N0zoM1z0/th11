@@ -7,6 +7,6 @@ extern "C" int __stdcall SpellDrawDynamicProbe(SecondarySpellStageView *stage,
     RenderBatchView *renderer, AnimationVmView *vm, AnimationVmId id)
 {
     int result = DrawSecondarySpellStage(stage);
-    result += reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(renderer);
+    result += DrawAnimationVmByMode(renderer, vm);
     return result + (FindAnimationVmById(renderer, id) != 0);
 }

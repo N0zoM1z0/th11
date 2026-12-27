@@ -156,10 +156,9 @@ int ImmediateVmView::DrawWorld(RenderBatchView *renderer)
 }
 
 
-int ImmediateVmView::DrawByMode(RenderBatchView *renderer)
+int __stdcall DrawAnimationVmByMode(RenderBatchView *renderer, AnimationVmView *vm)
 {
-    ImmediateVmView *self = this;
-    AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(self);
+    ImmediateVmView *self = reinterpret_cast<ImmediateVmView *>(vm);
     if (!(self->flags & 1)) return -1;
     if (!(self->flags & 2)) return -1;
     if (!self->color.bytes.alpha) return -1;

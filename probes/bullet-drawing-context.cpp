@@ -7,7 +7,7 @@ extern "C" int __stdcall BulletDrawingProbe(BulletInf *self, int layer,
 {
     int result = BulletManagerDrawCallback(self);
     result += reinterpret_cast<BulletDrawManagerView *>(self)->DrawLayer(layer);
-    result += reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(renderer);
+    result += DrawAnimationVmByMode(renderer, vm);
     return result;
 }
 

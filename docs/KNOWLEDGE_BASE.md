@@ -6749,3 +6749,19 @@ best build. Seven functions needed no source change at all.
   provided the real caller `SampleSecondaryActorDamage` is in the link.
 - `BulletUpdateManagerView::Update`: a named `scale` local fixes the x87 load
   order in the inlined timer step.
+
+## Animation renderer dispatch: one signature and merged contexts
+
+- `0x451EF0` is a free function `DrawAnimationVmByMode(renderer, vm)`, like the
+  mode functions it calls. Modelled as a method of the VM it swapped the two
+  register loads in `DrawAnimationRendererLayer`; every other caller hid the
+  error because it passes the global renderer.
+- `UpdateAnimationRenderer` keeps one tail pointer per layer VM, so the array
+  has 31 entries like `additionalVms[31]`, although the loop clears only 29.
+  `UpdateOtherAnimationRenderer` fills its two tails in a loop that VC9 unrolls.
+- A function that saves EBX, ESI and EDI at entry without an obvious reason
+  often calls something with a padded frame. `ReleaseRuntimeSession` matched
+  without a source change once the supports of `ReleaseRuntimeSceneOwners`
+  joined its link. `DrawAnimationVmByMode` needed the `DrawStage` graph.
+- Screenshot path: the filename buffer in `HandleScreenshotHotkey` is 256
+  bytes, and `CaptureScreenshot` computes the destination row before the source.

@@ -23,6 +23,8 @@ struct ImmediateVmTweenStorage
     float uVelocity, vVelocity;
 };
 
+int __stdcall DrawAnimationVmByMode(RenderBatchView *renderer, AnimationVmView *vm);
+
 struct ImmediateVmView
 {
     unsigned int unknown000;
@@ -57,7 +59,6 @@ struct ImmediateVmView
     unsigned int flags;
 
     int DrawWorld(RenderBatchView *renderer);
-    int DrawByMode(RenderBatchView *renderer);
 };
 
 typedef char ImmediateVmTweenStorageSize[(sizeof(ImmediateVmTweenStorage) == 0x224) ? 1 : -1];

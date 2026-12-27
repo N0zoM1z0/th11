@@ -140,7 +140,7 @@ int __stdcall DrawStageLayer(StageResourceView *stage, int layer)
                     SetLayerRenderState(D3DRS_ZWRITEENABLE, TRUE);
                     zWritesEnabled = 1;
                 }
-                reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(g_RenderBatch);
+                DrawAnimationVmByMode(g_RenderBatch, vm);
                 ++DrawCounters(stage).drawnPrimitives;
             }
             command = reinterpret_cast<StagePrimitiveDrawView *>(

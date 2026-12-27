@@ -355,13 +355,6 @@ candidate_size = 98
 target_sha256 = "9c3562af9f5770c7977149441b40da6541c9aab923ed23cd591862576ae299bc"
 residual = ["0-1", "3-4", "7", "14-19", "25", "41", "49", "5D-60"]
 
-[frontier.draw-animation-renderer-layer]
-function = "DrawAnimationRendererLayer"
-unit = "draw-animation-renderer-layer"
-candidate_size = 127
-target_sha256 = "0972e8f3ba3e56e04f90961df5daeb22f75952dcc6ef6678c4ceba4262596463"
-residual = ["4C", "4E"]
-
 [frontier.start-secondary-gameplay-audio-file]
 function = "StartSecondaryGameplayAudioFile"
 unit = "start-secondary-gameplay-audio-file"
@@ -410,13 +403,6 @@ unit = "write-to-surface-frontier"
 candidate_size = 205
 target_sha256 = "0778a45628f33b9f255bef8db105935f050521aa004a3f50d2bcf3b18255ed6f"
 residual = ["2", "6-44", "46-7C", "7E-85", "89-8E", "92-97", "9C-9D", "9F-D8"]
-
-[frontier.draw-animation-vm-by-mode]
-function = "DrawByMode"
-unit = "draw-animation-vm-by-mode"
-candidate_size = 260
-target_sha256 = "59685a072bb83d1ec625416587efc3751de2f03368c7aecbbd3c73525c1b8c3a"
-residual = ["6-27", "29-30", "35-36", "3B-40", "45-4B", "50-57", "5C-63", "68-6D", "72-79", "7E-8A", "8D-8E", "91-92", "97-A7", "A9-AA", "AF-B3", "BB-BE", "C3-CB", "104-113"]
 
 [frontier.switch-animation-vm-script]
 function = "SwitchAnimationVmScript"
@@ -473,20 +459,6 @@ unit = "update-fan-animation-vm-backlog"
 candidate_size = 614
 target_sha256 = "c3f602b1e367e9230c2905e795e8aa9a957d2bf2b39c80631ead90c4f5f6711f"
 residual = ["2", "9-1A", "1C-1D", "1F-30", "32-36", "38-44", "46-4A", "4C-4E", "50", "55", "57", "59", "5B", "61", "64", "69", "6D", "6F", "81", "A9", "AF", "B4", "B8", "BA", "C6", "EE", "F3-10E", "111-124", "126-1C3", "1C5-1DA", "1DF-1E1", "1E6-211", "213-228", "22A-23D", "242-265"]
-
-[frontier.update-animation-renderer-backlog]
-function = "UpdateAnimationRenderer"
-unit = "update-animation-renderer-backlog"
-candidate_size = 213
-target_sha256 = "1503a055ed5b974a0f5995995b0a9811e5174d22ef8621b0d71347865f357dee"
-residual = ["0-4", "A", "C-13", "18-19", "1E-1F", "24-2C", "2E-4D", "4F-60", "62-63", "68-79", "7E-84", "89-A3", "A5-AE", "B3-BB", "C0-C1", "C6-C7", "CC-CF", "D1-DC"]
-
-[frontier.update-other-animation-renderer-backlog]
-function = "UpdateOtherAnimationRenderer"
-unit = "update-other-animation-renderer-backlog"
-candidate_size = 249
-target_sha256 = "1fc823d7def028aab35dfd9332cd792285798865406537c56d974ca07f8171e8"
-residual = ["0-4", "9-13", "18-19", "1E-1F", "24-65", "68-6A", "6C-73", "78-89", "8E-94", "99-AE", "B0-C6", "C9-D2", "D7-D8", "DA-DF", "E4-E5", "EA-EB", "F0-F1", "F4-F7"]
 
 [frontier.bind-animation-script-backlog]
 function = "BindAnimationScript"

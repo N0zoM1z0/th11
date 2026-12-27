@@ -14,7 +14,7 @@ int __cdecl CompositeRuntimePrimarySurface()
     {
         ImmediateVmView *vm = reinterpret_cast<ImmediateVmView *>(static_cast<volatile RuntimeSurfaceOwnerView &>(runtime).primaryVm);
         RenderBatchView *renderer = static_cast<RenderBatchView * const volatile &>(g_RenderBatch);
-        vm->DrawByMode(renderer);
+        DrawAnimationVmByMode(renderer, reinterpret_cast<AnimationVmView *>(vm));
         DrawAnimationRendererLayer(reinterpret_cast<AnimationRenderer *>(g_RenderBatch), 27);
         FlushRenderBatch(g_RenderBatch);
         RuntimePostDrawCallback callback = g_RuntimePrimaryPostDraw;
@@ -31,7 +31,7 @@ int __cdecl CompositeRuntimeSecondarySurface()
     {
         ImmediateVmView *vm = reinterpret_cast<ImmediateVmView *>(static_cast<volatile RuntimeSurfaceOwnerView &>(runtime).secondaryVm);
         RenderBatchView *renderer = static_cast<RenderBatchView * const volatile &>(g_RenderBatch);
-        vm->DrawByMode(renderer);
+        DrawAnimationVmByMode(renderer, reinterpret_cast<AnimationVmView *>(vm));
         DrawAnimationRendererLayer(reinterpret_cast<AnimationRenderer *>(g_RenderBatch), 28);
         FlushRenderBatch(g_RenderBatch);
         RuntimePostDrawCallback callback = g_RuntimeSecondaryPostDraw;
@@ -48,7 +48,7 @@ int __cdecl CompositeRuntimeOverlay()
     {
         ImmediateVmView *vm = reinterpret_cast<ImmediateVmView *>(static_cast<volatile RuntimeSurfaceOwnerView &>(runtime).overlayVm);
         RenderBatchView *renderer = static_cast<RenderBatchView * const volatile &>(g_RenderBatch);
-        vm->DrawByMode(renderer);
+        DrawAnimationVmByMode(renderer, reinterpret_cast<AnimationVmView *>(vm));
         reinterpret_cast<ImmediateVmView *>(runtime.overlayVm)->color.value = 0xffffffff;
         FlushRenderBatch(g_RenderBatch);
     }

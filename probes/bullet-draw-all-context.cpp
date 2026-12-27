@@ -9,6 +9,6 @@ extern "C" int __stdcall BulletDrawAllProbe(BulletDrawManagerView *self, int lay
 {
     int result = DrawAllBulletLayers(self);
     result += self->DrawLayer(layer);
-    result += reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(renderer);
+    result += DrawAnimationVmByMode(renderer, vm);
     return result;
 }

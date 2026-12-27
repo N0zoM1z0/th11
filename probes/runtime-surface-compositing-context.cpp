@@ -11,7 +11,7 @@ extern "C" int __stdcall RuntimeSurfaceCompositingProbe(RenderBatchView *rendere
 {
     int result = CompositeRuntimePrimarySurface() + CompositeRuntimeSecondarySurface();
     result += CompositeRuntimeOverlay();
-    result += reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(renderer);
+    result += DrawAnimationVmByMode(renderer, vm);
     result += DrawAnimationRendererLayer(reinterpret_cast<AnimationRenderer *>(renderer), layer);
     FlushRenderBatch(renderer);
     return result;

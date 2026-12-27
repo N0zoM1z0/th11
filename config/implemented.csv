@@ -501,7 +501,7 @@ DrawAnimationRendererLayer
 DrawAnimationVertexFan
 DrawAnimationVertexStrip
 DrawAnimationVm
-ImmediateVmView::DrawByMode
+DrawAnimationVmByMode
 DrawAsciiManager
 DrawAsciiOverlay
 DrawBillboardAnimationVm

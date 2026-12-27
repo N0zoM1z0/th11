@@ -17,8 +17,8 @@ int __stdcall DrawSecondarySpellStage(SecondarySpellStageView *self)
     if (!(self->flags & 1u))
         return 1;
 
-    reinterpret_cast<ImmediateVmView *>(&self->vm0)->DrawByMode(g_RenderBatch);
-    reinterpret_cast<ImmediateVmView *>(&self->vm1)->DrawByMode(g_RenderBatch);
+    DrawAnimationVmByMode(g_RenderBatch, reinterpret_cast<AnimationVmView *>(&self->vm0));
+    DrawAnimationVmByMode(g_RenderBatch, reinterpret_cast<AnimationVmView *>(&self->vm1));
 
     AnimationVmView *vm = FindAnimationVmById(
         g_RenderBatch, AnimationVmId(self->followerIds[2]));

@@ -8,5 +8,5 @@ extern "C" int __stdcall LaserLineDrawProbe(LaserLineInf *self)
 extern "C" int __stdcall LaserLineGenericDrawProbe(ImmediateVmView *vm,
     RenderBatchView *renderer)
 {
-    return vm->DrawByMode(renderer);
+    return DrawAnimationVmByMode(renderer, reinterpret_cast<AnimationVmView *>(vm));
 }

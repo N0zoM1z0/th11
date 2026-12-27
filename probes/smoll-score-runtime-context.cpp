@@ -12,7 +12,7 @@ extern "C" int __stdcall SmollScoreRuntimeProbe(NumericPopupManagerView *self,
     result += AddToDrawChain(chain, priority);
     ShowSmallScorePopup(value, position, color);
     result += UpdateSmallScorePopups(self);
-    result += reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(renderer);
+    result += DrawAnimationVmByMode(renderer, vm);
     result += DrawAnimationVm(renderer, vm, mode);
     return result;
 }

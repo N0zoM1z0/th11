@@ -134,7 +134,7 @@ int __stdcall DrawStage(StageResourceView *self)
             StageEmbeddedVm *vm = self->vms180;
             for (int i = 0; i < 8; ++i, ++vm)
                 if (reinterpret_cast<AnimationVmView *>(vm)->unknown3ac)
-                    reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(g_RenderBatch);
+                    DrawAnimationVmByMode(g_RenderBatch, reinterpret_cast<AnimationVmView *>(vm));
             StageRenderState(D3DRS_ZWRITEENABLE, TRUE);
             FrameRuntime().activeCamera = reinterpret_cast<CameraView *>(&RuntimeStageCamera());
             ApplyPerspectiveCamera(&RuntimeStageCamera().view);

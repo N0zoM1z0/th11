@@ -17,7 +17,7 @@ int __stdcall DrawSecondaryHudFront(SecondaryHudView *self)
     int remaining = 9;
     do
     {
-        reinterpret_cast<ImmediateVmView *>(current)->DrawByMode(g_RenderBatch);
+        DrawAnimationVmByMode(g_RenderBatch, current);
         current = reinterpret_cast<AnimationVmView *>(
             reinterpret_cast<unsigned char *>(current) + 0x434);
     } while (--remaining);
@@ -32,7 +32,7 @@ int __stdcall DrawSecondaryHudFront(SecondaryHudView *self)
                 reinterpret_cast<const unsigned char *>(actor) + 0x25bc);
             if (((~(flags >> 5)) & 1u) != 0 &&
                 ((~flags) & 1u) != 0)
-                reinterpret_cast<ImmediateVmView *>(&self->indicator)->DrawByMode(g_RenderBatch);
+                DrawAnimationVmByMode(g_RenderBatch, reinterpret_cast<AnimationVmView *>(&self->indicator));
         }
     }
     return 1;

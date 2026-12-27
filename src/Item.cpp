@@ -118,7 +118,7 @@ int __stdcall DrawItemManager(ItemInf *self)
                 item->type + 0x158, vm);
             *alpha = 0xff;
         }
-        reinterpret_cast<ImmediateVmView *>(vm)->DrawByMode(g_RenderBatch);
+        DrawAnimationVmByMode(g_RenderBatch, vm);
     }
     return 1;
 }
