@@ -6790,7 +6790,6 @@ Ids come from a last-in-first-out free list (`0x3A3C0`, `0x79510`):
    variables.
 
 So the order of two variables can depend on how many constants fail or are used
-once elsewhere in the function. In opcode 47 the count is 17 and every
-other count tried gives the native order. Constants merged across opcodes 84 and
-101 also give it, but the merged mask is visible in the output, so that is not
-the native source.
+once elsewhere in the function. In the interpreter 17 failing pieces gave the
+wrong reload order in opcode 47. Reading `integerVariables[0] - 1` twice in the
+unrelated ring setup, which the compiler merges again, corrected it.
