@@ -213,8 +213,25 @@ first multiply sequence. The `double` form restores the `0x5C` frame and
 the 2,544-byte extent together, including all 16 table destinations. Reading
 the delayed sprite script before the animation file also restores the setup
 at `+0x93`. The cold owner has 141 masked differences, or 144 after diagnostic
-replay of all 117 fields. The pickup receiver registers and a few x87 operand
-orders remain. See `.analysis/item-next/unmasked-focus-{cold-frame,cold-tables,diagnostic-replay}.log`.
+replay of all 117 fields. See
+`.analysis/item-next/unmasked-focus-{cold-frame,cold-tables,diagnostic-replay}.log`.
+
+### Bind the pickup bounds and the attraction stores
+
+Binding the two pickup bounds as references restores the falling arms' X
+loads. An inline expiry operation taking the state and gauge by reference
+clears state before loading and subtracting from the gauge, as native does.
+Keep state 3's rounded sum in its own inline helper. This restores both its
+X and Y loads but reverses state 4's X load. Writing the initial attraction
+speed before setting state in C++ gives VC9 the native order: load the
+configured speed, set state 4, divide, and store the new speed.
+
+The 2,544-byte cold owner now differs in 89 bytes after all 117 fields
+replay. The frame and all table destinations remain unchanged. A C2 trace
+of the bounds-reference control assigns the common pickup-position address
+to EBX after coloring the score locals in ESI; native uses the opposite
+roles. Reusing the position across all phases made the function shorter
+instead of restoring those registers. See `.analysis/item-next/{item-state-order-cold-diagnostic.log,item-state-order-strict.json,item-bounds-c2-registers,item-pickup-through.log}`.
 
 ## Standalone item activation
 

@@ -43,6 +43,13 @@ __forceinline void MoveItem(SecondaryDropRecord *item)
     position.z += movement.z;
 }
 
+__forceinline void AddAttractionMovement(CameraVector &position, const CameraVector &movement)
+{
+    position.x = movement.x + position.x;
+    position.y = movement.y + position.y;
+    position.z += movement.z;
+}
+
 inline float &AttractionSpeed(SecondaryDropRecord *item)
 {
     return *reinterpret_cast<float *>(&item->unknown470);
@@ -59,6 +66,14 @@ inline void ChangeItemGauge(int amount)
         static_cast<unsigned int>(g_SecondaryControllerGauge) + amount);
     if (g_SecondaryControllerGauge > 1024) g_SecondaryControllerGauge = 1024;
     else if (g_SecondaryControllerGauge < -1024) g_SecondaryControllerGauge = -1024;
+}
+
+__forceinline void ExpireTrackedItem(int &state, int &gauge)
+{
+    state = 0;
+    gauge = static_cast<int>(static_cast<unsigned int>(gauge) - 4u);
+    if (gauge > 1024) gauge = 1024;
+    else if (gauge < -1024) gauge = -1024;
 }
 
 inline SecondaryPlayerControllerView *Player()
@@ -131,8 +146,7 @@ int __stdcall UpdateItemManager(ItemInf *self)
             }
             if (item->position.y > 472.0)
             {
-                item->state = 0;
-                ChangeItemGauge(-4);
+                ExpireTrackedItem(item->state, g_SecondaryControllerGauge);
                 continue;
             }
         }
@@ -144,9 +158,7 @@ attract:
             CameraVector &position = item->position;
             CameraVector movement;
             ScaleAttractionVelocity(movement, item->velocity, g_AnimationTimeScale);
-            position.x = movement.x + position.x;
-            position.y = movement.y + position.y;
-            position.z += movement.z;
+            AddAttractionMovement(position, movement);
             if (AttractionSpeed(item) < 12.0f)
                 AttractionSpeed(item) = static_cast<float>(AttractionSpeed(item) + static_cast<double>(0.2f));
             if (Player()->mode == 4)
@@ -177,10 +189,12 @@ attract:
         if (player->mode != 2)
         {
             const CameraVector &position = item->position;
+            const CameraVector &lower = player->scaledMinimum;
+            const CameraVector &upper = player->scaledMaximum;
             CameraVector minimum = { position.x - 0.0f, item->position.y - 0.0f, position.z - 0.0f };
             CameraVector maximum = { position.x + 0.0f, item->position.y + 0.0f, position.z + 0.0f };
-            if (!(player->scaledMinimum.x > maximum.x || player->scaledMinimum.y > maximum.y ||
-                player->scaledMaximum.x < minimum.x || player->scaledMaximum.y < minimum.y))
+            if (!(lower.x > maximum.x || lower.y > maximum.y ||
+                upper.x < minimum.x || upper.y < minimum.y))
             {
                 switch (item->kind)
                 {
@@ -286,8 +300,8 @@ attract:
                     (!(keys & 8) && !(player->fullMinimum.x > maximum.x || player->fullMinimum.y > maximum.y ||
                     player->fullMaximum.x < minimum.x || player->fullMaximum.y < minimum.y)))
                 {
-                    item->state = 4;
                     AttractionSpeed(item) = static_cast<float>(ConfiguredAttractionSpeed(player) / 3.0);
+                    item->state = 4;
                 }
             }
         }
