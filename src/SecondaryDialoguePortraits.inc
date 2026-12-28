@@ -6,18 +6,14 @@
                 case 0:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x28),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x10));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x2c),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x18));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x30),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x21));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x2c, 0x18);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x30, 0x21);
                     break;
                 case 1:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x3c),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x10));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x40),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x18));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x44),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x21));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x40, 0x18);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x44, 0x21);
                     break;
                 }
                 break;
@@ -27,18 +23,14 @@
                 case 0:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x28),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x8));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x2c),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x10));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x30),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x19));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x2c, 0x10);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x30, 0x19);
                     break;
                 case 1:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x3c),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x8));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x40),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x10));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x44),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x19));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x40, 0x10);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x44, 0x19);
                     break;
                 }
                 break;
@@ -48,18 +40,14 @@
                 case 0:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x28),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x8));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x2c),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x11));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x30),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x1a));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x2c, 0x11);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x30, 0x1a);
                     break;
                 case 1:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x3c),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x8));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x40),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x11));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x44),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x1a));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x40, 0x11);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x44, 0x1a);
                     break;
                 }
                 break;
@@ -69,18 +57,14 @@
                 case 0:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x28),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x12));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x2c),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x1b));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x30),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x24));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x2c, 0x1b);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x30, 0x24);
                     break;
                 case 1:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x3c),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x12));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x40),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x1b));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x44),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x24));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x40, 0x1b);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x44, 0x24);
                     break;
                 }
                 break;
@@ -90,18 +74,14 @@
                 case 0:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x29),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x10));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x2d),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x19));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x31),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x22));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x2d, 0x19);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x31, 0x22);
                     break;
                 case 1:
                     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x3d),
                         reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x10));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x41),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x19));
-                    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x45),
-                        reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x22));
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x41, 0x19);
+                    BindPortraitSprite(self, SecondaryActorFile(0x48), 0x45, 0x22);
                     break;
                 }
                 break;
@@ -113,19 +93,15 @@
                     {
                         BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x29),
                             reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x3c));
-                        BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x2d),
-                            reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x44));
-                        BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x31),
-                            reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x4c));
+                        BindPortraitSprite(self, SecondaryActorFile(0x48), 0x2d, 0x44);
+                        BindPortraitSprite(self, SecondaryActorFile(0x48), 0x31, 0x4c);
                     }
                     else
                     {
                         BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x2a),
                             reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x1d));
-                        BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x2e),
-                            reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x26));
-                        BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x32),
-                            reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x2f));
+                        BindPortraitSprite(self, SecondaryActorFile(0x48), 0x2e, 0x26);
+                        BindPortraitSprite(self, SecondaryActorFile(0x48), 0x32, 0x2f);
                     }
                     break;
                 case 1:
@@ -133,19 +109,15 @@
                     {
                         BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x3d),
                             reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x3c));
-                        BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x41),
-                            reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x44));
-                        BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x45),
-                            reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x4c));
+                        BindPortraitSprite(self, SecondaryActorFile(0x48), 0x41, 0x44);
+                        BindPortraitSprite(self, SecondaryActorFile(0x48), 0x45, 0x4c);
                     }
                     else
                     {
                         BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x3e),
                             reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x1d));
-                        BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x42),
-                            reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x26));
-                        BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, 0x46),
-                            reinterpret_cast<AnimationDocumentView *>(SecondaryActorFile(0x48)), AddInteger(Argument(self), 0x2f));
+                        BindPortraitSprite(self, SecondaryActorFile(0x48), 0x42, 0x26);
+                        BindPortraitSprite(self, SecondaryActorFile(0x48), 0x46, 0x2f);
                     }
                     break;
                 }

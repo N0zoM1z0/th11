@@ -55,6 +55,12 @@ __forceinline AnimationFileView *HudFile(unsigned int offset)
     return *reinterpret_cast<AnimationFileView **>(
         reinterpret_cast<unsigned char *>(g_SecondaryActorHud) + offset);
 }
+__forceinline void BindPortraitSprite(SecondaryDialogueView *self, AnimationFileView *file,
+    int child, int spriteOffset)
+{
+    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, child),
+        reinterpret_cast<AnimationDocumentView *>(file), AddInteger(Argument(self), spriteOffset));
+}
 __forceinline AnimationVmView *RequiredVm(RenderBatchView *renderer, unsigned int *id)
 {
     AnimationVmView *vm = FindAnimationVmById(renderer, AnimationVmId(*id));

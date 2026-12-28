@@ -1,15 +1,30 @@
 # Secondary dialogue interpreter
 
-**Current state (2026-12-27):** non-exact, 7,008/6,980 candidate/native bytes with 4,012
-differing (`run-secondary-dialogue-frontier` in [frontiers.toml](../config/frontiers.toml), which
-supersedes the checkpoint figures below).
+**Current state (2026-12-28):** `RunSecondaryDialogue` at `0x41D380`
+is 6,984/6,980 bytes with 4,187 differing in the canonical frontier. Its
+maintained source is `src/SecondaryDialogue.cpp` and the portrait and clear
+fragments. The current cold primary contribution has 457 fields and eight
+primary switch entries at their native offsets. The 6,980-byte warm
+composition described below was measured in an older context.
 
-`RunSecondaryDialogue` at `0x41D380` owns 6,980 native bytes. Its maintained
-source is `src/SecondaryDialogue.cpp` and the portrait and clear fragments.
-The current cold primary contribution is 7,008 bytes with 455 fields and
-seven native primary switch entries. The 6,980-byte warm composition with
-matching opcode 2 and 24 windows is a separate diagnostic. The whole owner
-remains inexact, and its original class and TU partition are unknown.
+## Capture the file before computing the follow-up sprite index
+
+In opcode 14, the later sprite changes in each stage 1–6 portrait sequence
+reload the animation master into EAX, not ECX. Give those calls an inline
+binder that receives the file before evaluating the sprite-index expression.
+Keep the first call in each sequence unchanged. This recovers 12 bytes of the
+cold contribution; opcode 14 itself is 15 bytes long relative to native,
+down from 28. The whole owner was 6,996 bytes with 4,279 differences on a
+fresh control; the previous ledger count came from an older link context.
+
+The full cold contribution preserves all 252 ordered calls to 28 native
+destinations, the same non-local data bindings, and all four switch tables.
+Capturing the file for the first call as well does not recover its native
+schedule. The remaining gaps include sprite setup in opcode 14, the x87 zero
+in speech opcodes 7/8, and the stage-clear register lifetimes.
+
+Evidence: `.analysis/dialogue-next/portrait-cold.log`,
+`portrait-field-review.log` and `portrait-helper.log` in the same directory.
 
 ## 2026-11-27: native selection switches
 

@@ -1,6 +1,6 @@
 # TH11 reconstruction handoff
 
-Last updated 2026-12-27. Goal: byte-exact reconstruction of the whole game,
+Last updated 2026-12-28. Goal: byte-exact reconstruction of the whole game,
 one function at a time, large and hard functions first.
 
 ## Before you start
@@ -37,7 +37,7 @@ has no unit: `SecondaryProgramBaseConstructor` (`0x40FFC0`, 38 bytes).
 | --- | --- | --- |
 | `ExecuteSecondaryActorInstruction` `0x412E30` | 6 of 16,556 | One `lea` in opcode `156`, tied to a register-priority tie in opcode `100`. [Notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left). |
 | `RunSecondaryScript` `0x45B860` | 134 of 7,093 | Stack homes in `54/56/58`, operand order of stack reads, and float negate. [Notes](SECONDARY_INTERPRETER_CODEGEN.md#keep-the-popped-value-across-the-type-read). |
-| `RunSecondaryDialogue` `0x41D380` | 7,008/6,980 bytes | Calls are aligned; block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
+| `RunSecondaryDialogue` `0x41D380` | 4,187 of 6,980 (6,984 emitted) | Capturing the file for follow-up portrait sprites recovers 12 bytes. The rest of opcode 14, speech x87 zero, and stage-clear registers remain. [Notes](SECONDARY_DIALOGUE.md#capture-the-file-before-computing-the-follow-up-sprite-index). |
 | `UpdateSecondaryHud` `0x41B380` | 4,852/4,716 bytes | A shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290`, `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 bytes | The controller now bases its loop on `motion.velocity` like native; the second radius pointer, timer x87 path and compose ABI remain. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-the-region-motion-subobject-before-advancing-its-timer). |
 | `UpdateItemManager` `0x423550` | 1,017 of 2,544 (2,552 emitted) | Power-item labels and the conversion call ABI are corrected. The frame, shared gauge tails and attraction branches remain. [Notes](ITEM.md#restore-the-power-item-switch-destinations). |
