@@ -227,7 +227,7 @@ function = "UpdateBulletRecord"
 unit = "update-bullet-record"
 candidate_size = 1019
 target_sha256 = "d5706ec51aa1b0b2ffcd3466f77aa17bea834c109fbde51a51a50ac011aeb925"
-residual = ["9A-A2", "AA-B2", "11F-127", "12F-137", "287-28C"]
+residual = ["9A-A2", "AA-B2"]
 
 [frontier.menu-controller]
 function = "UpdateMenuController"

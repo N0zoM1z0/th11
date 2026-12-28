@@ -20,18 +20,23 @@ __forceinline void ScaleBulletVector(CameraVector &output,
     output.z = input.z * scale;
 }
 
-__forceinline void AddBulletMovement(CameraVector &position, const CameraVector &movement)
+__forceinline void AddHalfBulletMovement(CameraVector &position, const CameraVector &movement)
 {
     position.x += movement.x;
-    position.y += movement.y;
-    position.z += movement.z;
+    const float y = movement.y;
+    position.y = y + position.y;
+    const float z = movement.z;
+    position.z = z + position.z;
 }
 
 __forceinline void MoveBullet(CameraVector &position, const CameraVector &velocity)
 {
     CameraVector movement;
     ScaleBulletVector(movement, velocity, g_AnimationTimeScale);
-    AddBulletMovement(position, movement);
+    CameraVector *out = &position;
+    out->x += movement.x;
+    out->y += movement.y;
+    out->z += movement.z;
 }
 
 __forceinline void MoveBulletHalfSpeed(BulletUpdateRecordView *self)
@@ -39,7 +44,7 @@ __forceinline void MoveBulletHalfSpeed(BulletUpdateRecordView *self)
     CameraVector scaled, movement;
     ScaleBulletVector(scaled, self->velocity, g_AnimationTimeScale);
     ScaleBulletVector(movement, scaled, 0.5f);
-    AddBulletMovement(self->position, movement);
+    AddHalfBulletMovement(self->position, movement);
 }
 }
 

@@ -1150,6 +1150,23 @@ Without an outside caller, LTCG gives `ExecuteBulletPatternCommands` and
 whole update and spawn owners. Linking their normal-COFF caller probes keeps
 the native ECX and stack arguments. Writing the player rectangle check with two
 XY corners and `double` half extents then lets its callers keep the position in
-ESI. `UpdateBulletRecord` is now 1019 of 1019 bytes with 43 differences (from
-474); the rest is x87 operand order on the Y and Z adds and the register that
-`UpdateBulletInitialSpeed` receives.
+ESI. That checkpoint reached the 1,019-byte extent with 43 differences,
+down from 474.
+
+### Keep full- and half-speed addition operands separate
+
+In the half-speed helper, snapshot the scaled Y and Z components before
+adding them. This recovers the displacement-first loads in state 2. At full
+speed, write through the position pointer in the same helper that computes
+the displacement; this recovers the position-first Y load. Using a separate
+addition helper for full speed loses that order when composed with the
+half-speed change.
+
+The cold `update-bullet-record` contribution matches all 35 native field
+roles (25 calls or jumps and ten absolute reads) across 1,019 bytes. Strict
+replay leaves 18 bytes, all in the two state-3 half-speed Y/Z additions at
+`+0x99` and `+0xA9`. The warm control had 42 masked differences. The initial
+speed call already uses its native register in this graph. All 18 affected
+exact units passed in ten cold contexts. See `.analysis/bullet/`:
+`movement-order-strict.json`, `movement-order-affected.log` and
+`record-movement-minimal.log`.
