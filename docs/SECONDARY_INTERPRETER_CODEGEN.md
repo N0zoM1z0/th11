@@ -365,3 +365,12 @@ allocation lead rather than cold-replaying the shared script TU for two bytes.
 Deriving one counter from the others or returning early from the trace loop
 made the complete comparison worse. See
 `.analysis/interpreter-last/{arithmetic-pop-storage,arithmetic-operand-lifetimes,trace-cursor-mutation,trace-derived-counter,trace-terminal-edges}.log`.
+
+Expanding integer add (`50`) in its own case ties the 132-byte warm result,
+but does not move the left operand from `+0x34`. It fixes five base/index
+encodings in other opcodes and reverses three others. Combining that source
+form with the trace cursor advance still gives 132 differences rather than
+130. Giving `51/55` separate scopes, expanding any one of `54/56/58`, or
+changing the trace's offset types did not improve the full comparison. The
+stack homes remain the next problem, not the spelling of the add itself.
+See `.analysis/interpreter-last/{sum-and-product-operand-homes,scoped-mul-div-operands,trace-cursor-index-types}.log`.
