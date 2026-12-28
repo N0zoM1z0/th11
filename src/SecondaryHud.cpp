@@ -159,14 +159,18 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
                 (g_MainRuntime.flags & 0x2000) ? 2 : 15;
         }
     }
-    if (self->trackedActive)
+    const int &trackedActive = self->trackedActive;
+    const int active = trackedActive;
+    AnimationVmView *trackedVm = 0;
+    if (active)
     {
         const AnimationVmId &tracked = reinterpret_cast<const AnimationVmId &>(self->tracked);
-        if (!FindAnimationVmById(g_RenderBatch, tracked))
-        {
-            self->tracked = 0;
-            self->trackedActive = 0;
-        }
+        trackedVm = FindAnimationVmById(g_RenderBatch, tracked);
+    }
+    if (active && !trackedVm)
+    {
+        self->tracked = 0;
+        self->trackedActive = 0;
     }
     for (int i = 0; i < 9; ++i) ExecuteAnimationVm(&self->primary[i]);
     for (int i = 0; i < 2; ++i) ExecuteAnimationVm(&self->digits[i]);

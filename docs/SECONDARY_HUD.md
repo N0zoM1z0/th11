@@ -1,13 +1,27 @@
 # Complete secondary HUD update
 
 **Current state (2026-12-28):** non-exact, 4,716/4,716 candidate/native bytes with
-21 differences after masking linked fields (`update-secondary-hud-backlog`
+19 differences after masking linked fields (`update-secondary-hud-backlog`
 in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed
 boundaries and compiler observations are separate from exact acceptance; this
 function remains non-exact. Original class identity and TU partition are open.
+
+## Keep the tracked-VM zero alive across lookup
+
+Bind `trackedActive` by reference, then snapshot its value before looking up
+`tracked`. Test the snapshot and the returned VM separately before clearing
+both fields. VC9 now compares the returned EAX against the existing zero in
+ESI at `+0xD2`, without reversing the dialogue timer's x87 operands. A direct
+snapshot without the field binding had reversed those operands.
+
+The cold owner remains 4,716 bytes. All 106 fields pair with native, leaving
+23 differences after replay at their emitted positions. Every remaining
+byte is in the badge publisher: the original/active registry and tail
+registers differ, and the renderer reload precedes the final node stores.
+See `.analysis/hud-next/tracked-guard-cold-roles.log`.
 
 ## Restore the gauge mask and dialogue timer order
 

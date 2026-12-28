@@ -17,15 +17,10 @@ v1.00a executable, function by function. The whole executable is not yet exact.
 
 ## HUD checkpoint
 
-The gauge mask register and dialogue timer operand order now match. The cold
-HUD owner remains 4,716 bytes: 21 masked differences, or 25 after replaying all
-106 fields. All 30 affected exact units passed in 26 cold contexts. The actor
-frontier in that replay's actor image still has all 770 fields and the same
-six byte differences at `+0x2D09..+0x2D0E`.
-
-See `.analysis/hud-next/gauge-tick-cold-affected.log` and
-`.analysis/actor-last/post-gauge-strict.json`. Reuse those results for this
-checkpoint rather than repeating the compilation.
+The tracked-VM comparison now matches without disturbing the gauge mask or
+dialogue tick. The cold HUD owner remains 4,716 bytes: 19 masked differences,
+or 23 after replaying all 106 fields. Only badge publication still differs.
+See `.analysis/hud-next/tracked-guard-cold-roles.log`.
 
 ## Current exact state and open owners
 
@@ -49,7 +44,7 @@ explain why states 2 and 3 need separate source forms.
 | `ExecuteSecondaryActorInstruction` `0x412E30` | 6 of 16,556 after field replay | Opcode `156` needs the name address formed from EDI after the length load, without changing `100`'s register allocation or frame `0x310`. [Notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left). |
 | `RunSecondaryScript` `0x45B860` | 134 masked of 7,093 | Stack homes in `54/56/58` and `85`, stack-read operand order, and the trace tail. Moving the three cursor advances into the trace reader only fixes two unrelated address operands in a warm link. [Notes](SECONDARY_INTERPRETER_CODEGEN.md#track-stack-homes-separately-from-the-trace-tail). |
 | `RunSecondaryDialogue` `0x41D380` | 3,242 masked of 6,980 | Four table bases and all 457 field roles are recovered. The current graph still needs the speech x87 reloads, portrait allocation, and four of 79 hidden-result homes. [Notes](SECONDARY_DIALOGUE.md#restore-the-four-switch-table-bases). |
-| `UpdateSecondaryHud` `0x41B380` | 25 after field replay of 4,716 | Restore the badge-list register roles and renderer load at `+0x9F5` without merging the empty-list tail store. The other gap is the tracked-VM zero comparison. [Notes](SECONDARY_HUD.md). |
+| `UpdateSecondaryHud` `0x41B380` | 23 after field replay of 4,716 | Restore the badge-list register roles and renderer load at `+0x9F5` without merging the empty-list tail store. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` and `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 emitted/native bytes | The controller's `motion.velocity` induction base is recovered. Its second radius pointer, timer x87 path and compose ABI remain open. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-the-region-motion-subobject-before-advancing-its-timer). |
 | `UpdateItemManager` `0x423550` | 89 after replay of 117 fields | The complete 2,544-byte extent, frame and table destinations match. The pickup position and score locals use EBX/ESI instead of ESI/EBX; the focus mask and player base are also reversed. [Notes](ITEM.md#bind-the-pickup-bounds-and-the-attraction-stores). |
 | `UpdateMenuPage0D` `0x4408F0` | 2,660/2,668 bytes, 94 fields in the strongest existing sibling links | Carrying the count inside the copy helper recovers its width and ECX cursor, but makes the caller longer. Compare the caller's count and output-pointer lifetimes next. [Notes](MENU_MUSIC_ROOM.md#current-link-controls). |

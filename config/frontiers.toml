@@ -940,4 +940,4 @@ function = "UpdateSecondaryHud"
 unit = "update-secondary-hud-backlog"
 candidate_size = 4716
 target_sha256 = "90e86a19683da799822587347235c41e6cc0d4fa86eda97bf39795ed69bef1b3"
-residual = ["D2-D3", "9AD", "9C0", "9C2", "9CA", "9D0", "9D8", "9DE", "9E1", "9E5", "9E8", "9EB", "9ED-9EE", "9F3-9F8"]
+residual = ["9AD", "9C0", "9C2", "9CA", "9D0", "9D8", "9DE", "9E1", "9E5", "9E8", "9EB", "9ED-9EE", "9F3-9F8"]
