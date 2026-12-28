@@ -161,6 +161,16 @@ shared constant. Byte or word clears remove it but emit the wrong width. The
 remaining question is which source form keeps a 32-bit immediate at both
 sites.
 
+The pinned C2 trace assigns `-2` to EDI at signed priority −53, then splits
+`self` between EBX and EDI. In the guarded-XOR control, the `-2` candidate
+vanishes and the main `self` range gets EDI. The prefix through the screen
+initializer then has the native instruction order, including the timer's
+memory `AND` at `0x41B3D5`. The control is not a replacement: it emits `XOR`
+at the second site, where `0x41B552` also needs `AND`. Shifts, XOR with the
+masked input bit, copies through `memcpy`, and conditional construction all
+return to the same baseline. The next useful change must preserve both native
+memory clears while preventing C2 from sharing their immediate.
+
 ## Drawing owner
 
 The separate complete2,378-byte drawing owner41C660 now has maintained source.
