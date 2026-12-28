@@ -6805,6 +6805,14 @@ A loop bound read directly from memory (`i < record->count`) is hoisted into
 the preheader. If the original reloads a pointer from the stack for that one
 load, try the loop without a length local.
 
+## Callee visibility can replace the wrong global reload
+
+VC9 RTM with the score body visible merges the stage 6 replay-state load with
+an earlier read and reloads the HUD pointer instead. In the dialogue frontier,
+linking the real stack-argument score body as ordinary COFF restores the replay
+reload and retains the HUD snapshot through both calls. The score function
+keeps its own exact `/GL` unit. See [the field review](SECONDARY_DIALOGUE.md#restore-the-four-switch-table-bases).
+
 ## Callee conventions and inlined helpers in the script VM (2026-12-27)
 
 From `StartSecondaryThread` and `EnterSecondaryScriptFrame` (both exact)

@@ -61,6 +61,13 @@ __forceinline void BindPortraitSprite(SecondaryDialogueView *self, AnimationFile
     BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, child),
         reinterpret_cast<AnimationDocumentView *>(file), AddInteger(Argument(self), spriteOffset));
 }
+__forceinline void BindFinalPortraitSprite(SecondaryDialogueView *self, SecondaryMasterView *master,
+    int child, int spriteOffset)
+{
+    BindSecondaryDialogueSprite(FindSecondaryDialogueChild(&self->opponent, child),
+        *reinterpret_cast<AnimationDocumentView **>(reinterpret_cast<unsigned char *>(master) + 0x48),
+        AddInteger(Argument(self), spriteOffset));
+}
 __forceinline AnimationVmView *RequiredVm(RenderBatchView *renderer, unsigned int *id)
 {
     AnimationVmView *vm = FindAnimationVmById(renderer, AnimationVmId(*id));
@@ -204,7 +211,8 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
                     AnimationVmView *vm = RequiredVm(g_RenderBatch, &self->text1);
                     DrawText(self, vm, 0, (self->flags >> 1) & 1, 0, text);
                     SignalSecondaryProjectileHit(&self->text1);
-                    self->line = self->initialized = 0;
+                    self->line = 0;
+                    self->initialized = 0;
                     break;
                 }
             }
@@ -220,8 +228,11 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             ClearSecondaryProjectileHit(&self->annotation1);
             break;
         case 3:
-            self->panel = CreateAnimationVmId(HudFile(0x444c), 0x2d, 0x16).value;
+        {
+            const AnimationVmId panel = CreateAnimationVmId(HudFile(0x444c), 0x2d, 0x16);
+            self->panel = panel.value;
             break;
+        }
         case 1:
             switch (g_MeshEffectSelection0)
             {
@@ -320,7 +331,8 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             TextOffset(RequiredVm(renderer, &self->annotation0)) = 0.0f;
             TextOffset(RequiredVm(renderer, &self->annotation1)) = 0.0f;
             self->flags &= ~2u;
-            self->line = self->initialized = 0;
+            self->line = 0;
+            self->initialized = 0;
             break;
         }
         case 8:
@@ -339,7 +351,8 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             TextOffset(RequiredVm(renderer, &self->annotation0)) = 0.0f;
             TextOffset(RequiredVm(renderer, &self->annotation1)) = 0.0f;
             self->flags &= ~2u;
-            self->line = self->initialized = 0;
+            self->line = 0;
+            self->initialized = 0;
             break;
         }
         case 9:
@@ -358,7 +371,8 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             TextOffset(RequiredVm(renderer, &self->annotation0)) = 0.0f;
             TextOffset(RequiredVm(renderer, &self->annotation1)) = 0.0f;
             self->flags |= 2;
-            self->line = self->initialized = 0;
+            self->line = 0;
+            self->initialized = 0;
             break;
         }
         case 10:
@@ -399,13 +413,15 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
                 if (!(self->flags & 1)) return 0;
                 if (!(ScriptInput(0x118) & 0x200)) return 0;
                 SetStageTimer(&self->wait, 0);
-                self->line = self->initialized = 0;
+                self->line = 0;
+                self->initialized = 0;
             }
             else
             {
                 g_SoundManagerQueue.QueueEffect(0);
                 SetStageTimer(&self->wait, 0);
-                self->line = self->initialized = 0;
+                self->line = 0;
+                self->initialized = 0;
             }
             break;
         case 12:

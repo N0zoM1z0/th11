@@ -1,11 +1,10 @@
 # Secondary dialogue interpreter
 
 **Current state (2026-12-28):** `RunSecondaryDialogue` at `0x41D380`
-is 6,984/6,980 bytes with 4,187 differing in the canonical frontier. Its
-maintained source is `src/SecondaryDialogue.cpp` and the portrait and clear
-fragments. The current cold primary contribution has 457 fields and eight
-primary switch entries at their native offsets. The 6,980-byte warm
-composition described below was measured in an older context.
+is 6,980/6,980 bytes with 3,242 differences after masking linked fields.
+Its maintained source is `src/SecondaryDialogue.cpp` and the portrait and
+clear fragments. All four switch tables now start at their native offsets,
+and 11 of 27 primary entries match.
 
 ## Capture the file before computing the follow-up sprite index
 
@@ -25,6 +24,27 @@ in speech opcodes 7/8, and the stage-clear register lifetimes.
 
 Evidence: `.analysis/dialogue-next/portrait-cold.log`,
 `portrait-field-review.log` and `portrait-helper.log` in the same directory.
+
+## Restore the four switch table bases
+
+The last follow-up sprite in each stage 1–6 sequence takes the master pointer,
+not the preloaded file. This brings the stage 2, 3, 5 and 6 blocks to their
+native widths. Keep the panel's returned `AnimationVmId` in its own scope and
+clear the text counters in native order (`line`, then `initialized`).
+
+Compile the real score callee as ordinary COFF in this dialogue frontier only.
+It keeps the observed stack integer and `RET 4`. Without that visibility into
+the score body, the caller retains the HUD pointer across the score calls and
+reloads the replay pointer, as native does. The score owner's own exact `/GL`
+recipe is unchanged. The cold dialogue contribution goes from 6,984/4,187 to
+6,980/3,242. All 457 fields have native roles: 252 calls, 159 absolute code
+operands and 46 table cells. Replaying those roles at the candidate's actual
+positions gives 4,307 byte differences. The remaining gaps include the speech
+zero reload, the portrait entry registers and some returned ID slots.
+
+Evidence: `.analysis/dialogue-next/panel-score-cold.log`,
+`panel-score-cold-fields.log`, `panel-score-abi.log`, and
+`best-panel-score.log` in the same directory.
 
 ## 2026-11-27: native selection switches
 

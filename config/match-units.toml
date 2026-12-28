@@ -5576,7 +5576,9 @@ functions = ["RunSecondaryDialogue"]
 symbol = "?RunSecondaryDialogue@@YGHPAUSecondaryDialogueView@@@Z"
 target_address = 0x0041D380
 size = 6980
-normal_support_sources = ["src/SecondaryGameplayCallbacks.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHostOperandData.cpp"]
+# The score call keeps its stack ABI. Keep the score body opaque here so the
+# caller retains the HUD pointer and reloads replay state after awarding it.
+normal_support_sources = ["src/SecondaryGameplayCallbacks.cpp", "src/SecondaryHudCallbacks.cpp", "probes/screen-effect-initialization-context.cpp", "src/SecondaryHostOperandData.cpp", "src/SecondaryActorCounters.cpp"]
 linkages = []
 
 # Complete 7,093-byte ECL interpreter in the wide gameplay context, plus a
