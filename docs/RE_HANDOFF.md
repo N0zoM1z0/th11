@@ -26,13 +26,15 @@ quote historical numbers and paths; the ledgers win.
 `scripts/report-exact-backlog.py` lists what is left. Only one authored function
 has no unit: `SecondaryProgramBaseConstructor` (`0x40FFC0`, 38 bytes).
 
-## Open functions, most promising first
+`EnterSecondaryScriptFrame` is exact across 584 bytes and five linked fields.
+[Notes](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27).
+
+## Open large functions
 
 | Function | Differs | What is left |
 | --- | --- | --- |
-| `EnterSecondaryScriptFrame` `0x45B610` | 2 of 584 | One instruction at `0x29`: native `test eax,eax`, ours `cmp eax,edx`. [Notes](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27). |
-| `ExecuteAnimationVm` `0x44B4B0` | 4 of 12,056 | Operand order of the X addition for the first vertex of modes 9 and 13. [Notes](ANIMATION_EXECUTION.md#four-bytes-left-2026-12-27). |
 | `ExecuteSecondaryActorInstruction` `0x412E30` | 6 of 16,556 | One `lea` in opcode `156`, tied to a register-priority tie in opcode `100`. [Notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left). |
+| `ExecuteAnimationVm` `0x44B4B0` | 4 of 12,056 | Operand order of the X addition for the first vertex of modes 9 and 13. [Notes](ANIMATION_EXECUTION.md#four-bytes-left-2026-12-27). |
 | `RunSecondaryScript` `0x45B860` | 208 of 7,093 | Index order of `stack.data + top` reads, and four arms that use `PopIntValue`. [Notes](SECONDARY_INTERPRETER_CODEGEN.md#only-stack-reads-are-left-2026-12-27). |
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980 bytes | Calls are aligned; block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
 | `UpdateSecondaryHud` `0x41B380` | 4,852/4,716 bytes | A shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |

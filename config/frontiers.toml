@@ -949,13 +949,6 @@ candidate_size = 16556
 target_sha256 = "bf83d5b8899e06c8a211892e5f0183b97d4893f58736d86810697dab8d66394e"
 residual = ["2D09-2D0E"]
 
-[frontier.enter-secondary-script-frame-backlog]
-function = "EnterSecondaryScriptFrame"
-unit = "enter-secondary-script-frame-backlog"
-candidate_size = 584
-target_sha256 = "af47bfeea34dfacbb75f8f51d4defe6473c1297faafebea9ed9f7fca3f440501"
-residual = ["29-2A"]
-
 [frontier.run-secondary-script-frontier]
 function = "RunSecondaryScript"
 unit = "run-secondary-script-frontier"

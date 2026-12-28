@@ -6804,8 +6804,8 @@ load, try the loop without a length local.
 
 ## Callee conventions and inlined helpers in the script VM (2026-12-27)
 
-From `StartSecondaryThread` (exact), `EnterSecondaryScriptFrame` and
-`RunSecondaryScript`; details in [SECONDARY_SCRIPT](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27).
+From `StartSecondaryThread` and `EnterSecondaryScriptFrame` (both exact)
+and `RunSecondaryScript`; details in [SECONDARY_SCRIPT](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27).
 
 - When a whole function has ESI and EDI exchanged, look for a call that receives
   an argument in one of them. If the callee's private convention is wrong, the
@@ -6817,5 +6817,7 @@ From `StartSecondaryThread` (exact), `EnterSecondaryScriptFrame` and
 - A list head computed once with `lea` and used for all its fields is an inlined
   insert taking the head by pointer.
 - If a zero is pushed from a register while nearby comparisons still use
-  `test reg,reg`, the zero was not a constant to C2. A four-byte `memset` of a
-  local produces that; literals, casts, unions and references do not.
+  `test reg,reg`, try zeroing and reusing the local that actually owns the
+  initial stack word. In the frame entry, separate zeros for the saved frame
+  and the empty-stack push gave `cmp eax, edx`; using the zeroed `savedFrame`
+  for both restored `test eax, eax`. `memset` of that local alone did not.

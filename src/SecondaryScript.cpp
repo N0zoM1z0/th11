@@ -266,13 +266,13 @@ __forceinline float ReferencedFloat(SecondaryVm *vm, int index, float value)
 int __stdcall EnterSecondaryScriptFrame(SecondaryVm *self, SecondaryVm *caller, int skip)
 {
     unsigned int offset = Argument(caller, 0)->integer + 4 + skip * 4;
-    DWORD savedFrame = 0;
+    DWORD savedFrame;
+    memset(&savedFrame, 0, sizeof(savedFrame));
     int savedTop = self->stack.top;
     int destination = savedTop + 8;
     if (!savedTop)
     {
-        int frame; memset(&frame, 0, sizeof(frame));
-        PushRaw(&self->stack, frame);
+        PushRaw(&self->stack, savedFrame);
         destination = 12;
     }
     for (int i = skip + 1; i < caller->instruction->arguments; ++i, offset += 8, destination += 4)

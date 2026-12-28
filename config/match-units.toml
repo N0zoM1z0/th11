@@ -33626,9 +33626,8 @@ target_address = 0x00435330
 size = 112
 linkages = []
 
-# No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
+# Typed frame transfer in the shared SecondaryScript cold context.
 [units.enter-secondary-script-frame-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryScript.cpp"
 inputs = ["src/SecondaryScript.hpp", "src/SecondaryScriptPolar.hpp"]
@@ -33640,7 +33639,13 @@ functions = ["EnterSecondaryScriptFrame"]
 symbol = "?EnterSecondaryScriptFrame@@YGHPAUSecondaryVm@@0H@Z"
 target_address = 0x0045B610
 size = 584
-linkages = []
+linkages = [
+  { offset = 169, type = "REL32", symbol = "?ReadSecondaryIntReference@@YGHPAUSecondaryVm@@H@Z", target = 0x0045D600 },
+  { offset = 244, type = "REL32", symbol = "?ReadSecondaryFloatReference@@YGMPAUSecondaryVm@@M@Z", target = 0x0045D670 },
+  { offset = 275, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 507, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x0045DB10 },
+  { offset = 538, type = "REL32", symbol = "?TraceSecondaryScript@@YAXZZ", target = 0x0045B5B0 },
+]
 
 # Reuse the interpreter frontier's real actor callers for the scheduler's native EDI ABI.
 [units.update-secondary-scripts]

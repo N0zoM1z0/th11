@@ -451,9 +451,9 @@ inlined insert that takes the list head as a pointer, so native computes
 `&threads` once and uses it for every access. `next` and `previous` are cleared in
 separate statements, in that order.
 
-`EnterSecondaryScriptFrame` (`0x45B610`) has its full 584 bytes and native
-convention: destination VM in EAX, caller VM in EDI, `skip` on the stack. What
-closed it:
+`EnterSecondaryScriptFrame` (`0x45B610`) is exact across its full 584-byte
+extent. The destination VM is in EAX, the caller VM in EDI, and `skip` is
+on the stack. What closed it:
 
 - operands are read through inlined helpers that return either the referenced
   value or the raw one, so the value stays in a register across the branch;
@@ -463,10 +463,12 @@ closed it:
 - the subroutine lookup, instruction and time are stored through
   `owner->current` in an inlined manager helper.
 
-One instruction differs, at `0x29`: native tests the old top with
-`test eax, eax`, ours compares it with the zero in EDX. Native keeps the pushed
-zeros as ordinary variables. A literal `0` makes them constants that also
-replace the later comparisons and costs six bytes. `memset` of a four-byte
-local gives the native form in the last block and nearly so in the first. By-value,
-by-reference, union, struct, array and float zeros all behave like a literal or
-go through the FPU.
+Reuse the zeroed `savedFrame` for the empty stack's first push. Zeroing it
+through `memset` alone produces the same `cmp eax, edx` as before; sharing it
+with the push gives native `test eax, eax` at `+0x29`. The two zero pushes at
+the end still use a separate local. Literal zeros there change six bytes.
+
+The cold `enter-secondary-script-frame-backlog` comparison replays all five
+native calls (the two reference readers, `__ftol2_sse`, subroutine lookup,
+and trace) with zero differences. All 19 existing exact siblings in the
+same cold link, including `StartSecondaryThread`, also pass.
