@@ -346,3 +346,22 @@ Start with those homes before changing the common stack addressing. The
 neighboring float-negate arm and the trace tail's zero/one setup at `+0x19F0`
 also still differ; at the trace tail, field masking hides part of the call
 schedule difference.
+
+## Track stack homes separately from the trace tail
+
+The current frame is `0x120`, like native. The trace type offset occupies
+`+0x2C` instead of native `+0x30`; opcode `85`'s converted word uses the
+opposite swap. Opcode `50` uses `+0x34` instead of `+0x44`. Moving the three
+multiply/divide operand objects into the dispatcher or their individual cases
+made the owner four bytes longer without fixing the homes. Scalar, union and
+reference forms tied the 134-byte baseline; folding into one left operand
+moved differences between arithmetic and branch arms rather than removing them.
+
+Advancing all three numeric trace cursors together in `TraceArgument` leaves
+7,093 bytes and 132 masked differences in a warm link. It fixes two unrelated
+stack-address operands at `+0x117B` and `+0x11BA`, but neither the trace counter
+home nor the zero/one rematerialization at `+0x19F0`. Keep this as a private
+allocation lead rather than cold-replaying the shared script TU for two bytes.
+Deriving one counter from the others or returning early from the trace loop
+made the complete comparison worse. See
+`.analysis/interpreter-last/{arithmetic-pop-storage,arithmetic-operand-lifetimes,trace-cursor-mutation,trace-derived-counter,trace-terminal-edges}.log`.
