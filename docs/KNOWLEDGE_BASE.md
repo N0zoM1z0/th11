@@ -6805,6 +6805,13 @@ A loop bound read directly from memory (`i < record->count`) is hoisted into
 the preheader. If the original reloads a pointer from the stack for that one
 load, try the loop without a length local.
 
+## A later pointer lifetime can evict an early constant
+
+In `UpdateSecondaryHud`, capturing the renderer once across the eight dialogue
+releases and reloading the master after the badge loop restored EDI as the HUD
+receiver. VC9 RTM then emitted both native immediate `AND -2` instructions
+without rewriting either flag clear. See [the HUD comparison](SECONDARY_HUD.md#restore-the-renderer-and-master-lifetimes).
+
 ## Callee visibility can replace the wrong global reload
 
 VC9 RTM with the score body visible merges the stage 6 replay-state load with

@@ -42,11 +42,19 @@ __forceinline void Signal(unsigned int id, short event)
         for (BoundVmNodeView *node = vm->related; node; node = node->next)
             Event(node->vm) = event;
 }
-__forceinline void Release(unsigned int &id)
+__forceinline BoundVmView *FindDialogueVm(BoundVmListsView *lists, unsigned int id)
+{
+    for (BoundVmNodeView *node = lists->first; node; node = node->next)
+        if (node->vm->id == id) return node->vm;
+    for (BoundVmNodeView *node = lists->second; node; node = node->next)
+        if (node->vm->id == id) return node->vm;
+    return 0;
+}
+__forceinline void Release(BoundVmListsView *lists, unsigned int &id)
 {
     if (id)
     {
-        BoundVmView *vm = FindBoundVm(id);
+        BoundVmView *vm = FindDialogueVm(lists, id);
         if (vm)
         {
             vm->flags |= 0x04000000;
@@ -105,7 +113,10 @@ __forceinline unsigned int PublishBadge(AnimationVmView *vm)
     node->next = 0;
     node->previous = 0;
     if (!registry->first)
+    {
         registry->first = node;
+        registry->tail = node;
+    }
     else
     {
         AnimationVmNode *tail = registry->tail;
@@ -116,8 +127,9 @@ __forceinline unsigned int PublishBadge(AnimationVmView *vm)
         }
         tail->next = node;
         node->previous = tail;
+        registry = reinterpret_cast<HudVmRegistryView *>(g_RenderBatch);
+        registry->tail = node;
     }
-    registry->tail = node;
     ++registry->nextId;
     if (registry->nextId == 0) ++registry->nextId;
     vm->unknown000 = registry->nextId.value;
@@ -319,6 +331,7 @@ secondary_hud_badges:
                     self->badges[i] = 0;
                 }
             }
+            master = g_SecondaryMaster;
             goto secondary_hud_dialogue;
         }
     }
@@ -342,14 +355,15 @@ secondary_hud_dialogue:
             dialogue = self->dialogue;
             if (dialogue)
             {
-                Release(dialogue->player);
-                Release(dialogue->opponent);
-                Release(dialogue->panel);
-                Release(dialogue->text0);
-                Release(dialogue->text1);
-                Release(dialogue->annotation0);
-                Release(dialogue->annotation1);
-                Release(dialogue->boss);
+                BoundVmListsView *lists = reinterpret_cast<BoundVmListsView *>(g_RenderBatch);
+                Release(lists, dialogue->player);
+                Release(lists, dialogue->opponent);
+                Release(lists, dialogue->panel);
+                Release(lists, dialogue->text0);
+                Release(lists, dialogue->text1);
+                Release(lists, dialogue->annotation0);
+                Release(lists, dialogue->annotation1);
+                Release(lists, dialogue->boss);
                 operator delete(dialogue);
             }
             self->dialogue = 0;

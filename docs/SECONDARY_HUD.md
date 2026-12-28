@@ -1,13 +1,32 @@
 # Complete secondary HUD update
 
-**Current state (2026-12-24):** non-exact, 4,852/4,716 candidate/native bytes with 3,830
-differing (`update-secondary-hud-backlog` in [frontiers.toml](../config/frontiers.toml), which
-supersedes the checkpoint figures below).
+**Current state (2026-12-28):** non-exact, 4,700/4,716 candidate/native bytes with
+2,997 differences after masking linked fields (`update-secondary-hud-backlog`
+in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed
 boundaries and compiler observations are separate from exact acceptance; this
 function remains non-exact. Original class identity and TU partition are open.
+
+## Restore the renderer and master lifetimes
+
+The eight dialogue releases use one renderer pointer captured before the
+sequence. The previous source reloaded the renderer before both list scans
+on every release, adding fifteen absolute operands. Badge insertion reloads
+the registry before publishing the tail of the nonempty list, and the HUD
+reloads the master after the badge loop even if there is no dialogue.
+
+These changes recover 152 bytes relative to the previous cold control.
+`self` is back in EDI in the early HUD code. Both 32-bit immediate clears
+of bit 0 now match at `+0x55` and `+0x1D2` without changing either expression.
+All 27 calls keep their order and targets. The complete candidate has 103
+paired linked fields; three native renderer loads in the badge/title paths
+are still missing. Replaying the fields at their candidate positions leaves
+3,290 differences, including the extent gap.
+
+Evidence: `.analysis/hud-next/badge-release-cold.log`,
+`badge-release-cold-roles.log` and `badge-release-cold-windows.log`.
 
 ## Complete boundary and entry
 
