@@ -81,6 +81,14 @@ the 2,508-byte extent but worsens the comparison to 1,826 differences. The
 tracked frontier is unchanged. Evidence:
 `.analysis/emitter-next/{opaque-angle-slot-window,slot-reload-and-main-cursor,inactive-vm-scan-registers}.log`.
 
+The real `PauseSecondaryGameplayPlayer` caller at `0x40D190` reproduces
+both opaque-angle controls. The horizontal-wrap, replay-stage, and controller
+callers each reach reset from multiple sites. In those three links VC9 drops
+the aligned frame and folds the main factories to a single call, even with
+`NormalizeAngle` opaque. Use the pause caller to investigate the main cursor
+without losing the native frame. See
+`.analysis/emitter-next/{native-reset-callers.txt,reset-real-single-caller.log,reset-real-caller-shape.log}`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
