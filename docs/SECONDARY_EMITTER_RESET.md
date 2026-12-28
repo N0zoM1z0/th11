@@ -62,6 +62,25 @@ on that control cuts it to 2,492 bytes but shrinks the frame from native
 secondary list; its cursor still points at `position.y`. See
 `.analysis/emitter-next/aligned-countdown.log`.
 
+### Keep the slot read on both sides of angle normalization
+
+Compile the real `AngleMath.cpp` as ordinary COFF support in the aligned
+control. The native `NormalizeAngle` call passes a stack float and returns
+through x87, as in its exact COFF unit. With LTCG visibility, VC9 caches
+`patternSlot` in ESI. Without it, the caller compares the slot in memory
+before the call and reads it again for the count comparison. This restores
+`+0x226..+0x263` except for the two forward branch distances. The full
+2,524-byte control keeps the `0x40` frame and drops from 1,682 to 1,539
+masked differences without changing its call counts.
+
+Combining the opaque angle call with the shared factory tail and inactive-ID
+cursor gives a 2,516-byte control with all four main factory calls and 1,447
+masked differences. Its frame is still `0x38`, and the inactive cursor spills
+instead of staying in EDX. Writing out the inactive renderer scan restores
+the 2,508-byte extent but worsens the comparison to 1,826 differences. The
+tracked frontier is unchanged. Evidence:
+`.analysis/emitter-next/{opaque-angle-slot-window,slot-reload-and-main-cursor,inactive-vm-scan-registers}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local

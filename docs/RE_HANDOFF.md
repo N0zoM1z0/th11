@@ -53,7 +53,7 @@ explain why states 2 and 3 need separate source forms.
 | `UpdateSecondaryPlayerMovement` `0x430290` and `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 emitted/native bytes | The controller's `motion.velocity` induction base is recovered. Its second radius pointer, timer x87 path and compose ABI remain open. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-the-region-motion-subobject-before-advancing-its-timer). |
 | `UpdateItemManager` `0x423550` | 89 after replay of 117 fields | The complete 2,544-byte extent, frame and table destinations match. The pickup position and score locals use EBX/ESI instead of ESI/EBX; the focus mask and player base are also reversed. [Notes](ITEM.md#bind-the-pickup-bounds-and-the-attraction-stores). |
 | `UpdateMenuPage0D` `0x4408F0` | 2,660/2,668 bytes, 94 fields in the strongest existing sibling links | Carrying the count inside the copy helper recovers its width and ECX cursor, but makes the caller longer. Compare the caller's count and output-pointer lifetimes next. [Notes](MENU_MUSIC_ROOM.md#current-link-controls). |
-| `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,965 masked; 2,428/2,508 emitted/native bytes in the frontier | A separate control recovers the aligned frame. Work on the field cursors and the four main factory sites in that context. [Notes](SECONDARY_EMITTER_RESET.md#target-observations-and-source). |
+| `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,965 masked; 2,428/2,508 emitted/native bytes in the frontier | A private 2,524-byte control keeps frame `0x40` and restores the slot reads when `NormalizeAngle` is opaque. Its main cursor is still eight bytes early. [Notes](SECONDARY_EMITTER_RESET.md#keep-the-slot-read-on-both-sides-of-angle-normalization). |
 
 ## Verification loop
 
