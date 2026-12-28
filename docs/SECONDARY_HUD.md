@@ -1,13 +1,28 @@
 # Complete secondary HUD update
 
 **Current state (2026-12-28):** non-exact, 4,716/4,716 candidate/native bytes with
-624 differences after masking linked fields (`update-secondary-hud-backlog`
+28 differences after masking linked fields (`update-secondary-hud-backlog`
 in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed
 boundaries and compiler observations are separate from exact acceptance; this
 function remains non-exact. Original class identity and TU partition are open.
+
+## Keep the badge registry receivers separate
+
+Keep the original registry for the list insertion and the active registry for
+publishing the new ID. VC9 retains the separate empty-list tail store and
+aligns the badge loop exit with native. Accumulating the crop delta in two
+steps also restores the x87 UV load and store order. All 27 calls and the
+seven stage table targets now land at their native offsets.
+
+Replaying all 106 linked fields leaves 32 differing bytes. The main gap is the
+23 bytes in badge publication: the early ECX/EDX allocation is reversed, and
+the renderer reload moves ahead of the final two node link stores. The other
+sites are the tracked-VM null comparison (two bytes), gauge dirty-bit register
+(three), and dialogue timer operand order (four). See
+`.analysis/hud-next/distinct-cold-{ranges,roles,windows}.log`.
 
 ## Restore the badge layout and dialogue release registers
 

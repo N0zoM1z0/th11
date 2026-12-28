@@ -6805,6 +6805,15 @@ A loop bound read directly from memory (`i < record->count`) is hoisted into
 the preheader. If the original reloads a pointer from the stack for that one
 load, try the loop without a length local.
 
+## Keep the pre-insertion VM registry separate from the ID receiver
+
+In the HUD badge loop, giving the initial registry its own local pointer
+prevents VC9 from merging the empty-list tail write with the nonempty path.
+That restores the missing eight bytes in publication and realigns the rest
+of the function. A separate `double` delta followed by `+=` also restores the
+native x87 crop order where swapping the sum's operands did not.
+See [the HUD registry comparison](SECONDARY_HUD.md#keep-the-badge-registry-receivers-separate).
+
 ## Retire standalone VMs separately from VM trees
 
 In the HUD dialogue releases, spelling the standalone and tree cases

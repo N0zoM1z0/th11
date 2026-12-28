@@ -109,16 +109,20 @@ struct HudVmRegistryView
 };
 __forceinline unsigned int PublishBadge(AnimationVmView *vm)
 {
-    HudVmRegistryView *registry = reinterpret_cast<HudVmRegistryView *>(g_RenderBatch);
+    HudVmRegistryView *original = reinterpret_cast<HudVmRegistryView *>(g_RenderBatch);
     AnimationVmNode *node = &vm->updateNode;
     node->vm = vm;
     node->next = 0;
     node->previous = 0;
-    if (!registry->first)
-        registry->first = node;
+    HudVmRegistryView *registry = original;
+    if (!original->first)
+    {
+        original->first = node;
+        original->tail = node;
+    }
     else
     {
-        AnimationVmNode *tail = registry->tail;
+        AnimationVmNode *tail = original->tail;
         if (tail->next)
         {
             node->next = tail->next;
@@ -127,8 +131,8 @@ __forceinline unsigned int PublishBadge(AnimationVmView *vm)
         tail->next = node;
         node->previous = tail;
         registry = reinterpret_cast<HudVmRegistryView *>(g_RenderBatch);
+        registry->tail = node;
     }
-    registry->tail = node;
     ++registry->nextId;
     if (registry->nextId == 0) ++registry->nextId;
     vm->unknown000 = registry->nextId.value;
@@ -224,7 +228,9 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
     percent = g_SecondaryHostSelectionState.gaugeValue014 >= 10000 ?
         100 : Multiply(g_SecondaryHostSelectionState.gaugeValue014, 100) / 10000;
     int tens = percent / 10;
-    float offset = static_cast<float>(tens * 4.0 * 0.001953125 + (self->gauges[1].uv[0].x + 0.017578125));
+    double delta = tens * 4.0 * 0.001953125;
+    delta += self->gauges[1].uv[0].x + 0.017578125;
+    float offset = static_cast<float>(delta);
     SetRightTextureU(self->gauges[1], offset);
     SetWidth(self->gauges[1], static_cast<float>(tens * 4 + 9.0));
     SetWidth(self->gauges[2], 0.0f);
@@ -335,7 +341,8 @@ secondary_hud_badges:
                 else if (*slot)
                 {
                     Signal(*slot, 1);
-                    *slot = 0;                }
+                    *slot = 0;
+                }
             }
             master = g_SecondaryMaster;
             goto secondary_hud_dialogue;
