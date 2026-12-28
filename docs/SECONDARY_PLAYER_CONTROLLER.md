@@ -591,6 +591,19 @@ an inline helper did not recover that x87 path.
 Direct Ghidra review and compiler evidence: `.analysis/player-controller-next/`
 (`native.txt`, `cold.log`, `fields.log`, `loop.log`, `timer.log`).
 
+### Separate the collision value from the controller gauge
+
+States 0, 4 and 2 clear the collision value at `0x4A56F4`, not the controller
+gauge. The timed increment and its two clamp stores use the controller gauge
+at `0x4A5744`, not the player value at `0x4A56F0`. The collision resets are
+visible at `0x431097`, `0x431227` and `0x4312C0`; the timed path starts its
+gauge load at `0x431AC8`.
+
+The cold controller still emits 2,800 bytes with 2,238 field-masked
+differences. Across the complete 104-field inventory, only the three reset
+bindings and four increment/clamp bindings change. See
+`.analysis/player-controller-next/gauge-fields.log` and `native.txt`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player

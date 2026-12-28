@@ -21564,6 +21564,9 @@ support_sources = [
   "src/StageTimer.cpp",
   "src/AnimationExecution.cpp",
 ]
+# The item loop pushes the VM on the stack. Keep the executor opaque to LTCG
+# in this frontier so its unrelated calls do not specialize BindAnimationScript.
+normal_support_sources = ["src/AnimationExecution.cpp"]
 output_dir = "build/match-linked/ItemUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
 entry = "ItemUpdateProbe@56"
@@ -21592,7 +21595,6 @@ linkages = []
 "src/SecondaryActorCounters.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/SmollScoreRuntime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/StageTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-"src/AnimationExecution.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/item-update-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 
 [units.create-positioned-secondary-draw-animation-vm-id]

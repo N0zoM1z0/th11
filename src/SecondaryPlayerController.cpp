@@ -67,7 +67,7 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
     switch (owner->mode)
     {
     case 0:
-        g_SecondaryControllerGauge = 0;
+        g_SecondaryCollisionValue = 0;
         owner->y = Subtract(0xf000, Product(owner->stateTime.current, 0x2800) / 60);
         owner->position.y = static_cast<float>(owner->y * (1.0 / 128.0));
         RefreshSecondaryPlayerEmitters(self);
@@ -106,7 +106,7 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
         UpdateSecondaryPlayerMovement(self);
         break;
     case 4:
-        g_SecondaryControllerGauge = 0;
+        g_SecondaryCollisionValue = 0;
         if (owner->stateTime.current >= 8)
         {
             BeginSecondaryPlayerDeath(self);
@@ -127,7 +127,7 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
         }
         // State4 after the death transition enters state2 processing immediately.
     case 2:
-        g_SecondaryControllerGauge = 0;
+        g_SecondaryCollisionValue = 0;
         if (owner->stateTime.current == 3)
         {
             int power = g_SecondaryPatternPower;
@@ -248,9 +248,10 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
     Advance(&owner->auxiliaryTime);
     if (!Hud()->blocked && Host() && Host()->enabled && owner->stateTime.current % 60 == 0)
     {
-        g_SecondaryPlayerValue = static_cast<int>(static_cast<unsigned int>(g_SecondaryPlayerValue) + 1);
-        if (g_SecondaryPlayerValue > 1024) g_SecondaryPlayerValue = 1024;
-        else if (g_SecondaryPlayerValue < -1024) g_SecondaryPlayerValue = -1024;
+        int gauge = static_cast<int>(static_cast<unsigned int>(g_SecondaryControllerGauge) + 1);
+        g_SecondaryControllerGauge = gauge;
+        if (gauge > 1024) g_SecondaryControllerGauge = 1024;
+        else if (gauge < -1024) g_SecondaryControllerGauge = -1024;
     }
     if (!Hud()->blocked && Host() && Host()->enabled && !(Hud()->flags & 0x10))
     {

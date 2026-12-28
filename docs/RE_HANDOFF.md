@@ -40,9 +40,9 @@ has no unit: `SecondaryProgramBaseConstructor` (`0x40FFC0`, 38 bytes).
 | `RunSecondaryDialogue` `0x41D380` | 7,008/6,980 bytes | Calls are aligned; block layout, registers and loop alignment remain. [Notes](SECONDARY_DIALOGUE.md). |
 | `UpdateSecondaryHud` `0x41B380` | 4,852/4,716 bytes | A shared `-2` constant takes EDI from `self`. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290`, `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 bytes | The controller now bases its loop on `motion.velocity` like native; the second radius pointer, timer x87 path and compose ABI remain. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-the-region-motion-subobject-before-advancing-its-timer). |
+| `UpdateItemManager` `0x423550` | 1,137 of 2,544 (2,556 emitted) | The delayed activation ABI and rounded movement intermediates are recovered. The frame, attraction branches and pickup comparisons remain. [Notes](ITEM.md#recover-the-vm-binding-registers-and-movement-intermediates). |
 
-Next in size: `UpdateMenuPage0D`, `UpdateItemManager`,
-`ResetSecondaryPlayerEmitters`, `WinMain`, `WritePauseMenuReplay`,
+Next in size: `UpdateMenuPage0D`, `ResetSecondaryPlayerEmitters`, `WinMain`, `WritePauseMenuReplay`,
 `DrawAsciiManager`, `ProcessSoundQueue`.
 
 Within a few bytes: `InitializeEndingSequence` (1),

@@ -21,10 +21,12 @@ __forceinline CameraVector ScaleItemVelocity(const CameraVector &value, float sc
 
 __forceinline void MoveItem(SecondaryDropRecord *item)
 {
-    CameraVector movement = ScaleItemVelocity(item->velocity, g_AnimationTimeScale);
-    item->position.x += movement.x;
-    item->position.y += movement.y;
-    item->position.z += movement.z;
+    CameraVector &position = item->position;
+    const CameraVector &velocity = item->velocity;
+    CameraVector movement = ScaleItemVelocity(velocity, g_AnimationTimeScale);
+    position.x += movement.x;
+    position.y += movement.y;
+    position.z += movement.z;
 }
 
 inline float &AttractionSpeed(SecondaryDropRecord *item)
@@ -154,10 +156,9 @@ attract:
         SecondaryPlayerControllerView *player = Player();
         if (player->mode != 2)
         {
-            CameraVector minimum = { item->position.x - 0.0f, item->position.y - 0.0f,
-                item->position.z - 0.0f };
-            CameraVector maximum = { item->position.x + 0.0f, item->position.y + 0.0f,
-                item->position.z + 0.0f };
+            const CameraVector &position = item->position;
+            CameraVector minimum = { position.x - 0.0f, position.y - 0.0f, position.z - 0.0f };
+            CameraVector maximum = { position.x + 0.0f, position.y + 0.0f, position.z + 0.0f };
             if (!(player->scaledMinimum.x > maximum.x || player->scaledMinimum.y > maximum.y ||
                 player->scaledMaximum.x < minimum.x || player->scaledMaximum.y < minimum.y))
             {

@@ -118,7 +118,29 @@ Evidence is `.analysis/item-update-code-span-review-20261201.txt`,
 `.analysis/item-update-table-roots-review-20261201.txt` and
 `.analysis/item-update-complete-extents-20261201.txt`. Code and tables were
 reviewed separately: linear instruction decoding of the table bytes stops at
-0x423F3B. The maintained update source remains a nonexact frontier.
+0x423F3B.
+
+### Recover the VM binding registers and movement intermediates
+
+The item loop pushes the VM at `0x423E9D`. Compiling `AnimationExecution.cpp`
+as ordinary COFF support for the item frontier preserves that stack call and
+keeps the interpreter's other callers out of VC9's allocation of
+`BindAnimationScript`. The delayed activation block then uses the native EBX
+script, EDI file and EAX VM, and the item loop keeps its current record in EDI.
+The exact animation interpreter's own `/GL` recipe is unchanged.
+
+Use references to the physical position and velocity vectors in the movement
+helper, and to position when building the pickup bounds. This retains the
+scaled movement components in separate rounded float stores instead of
+carrying the updated Y in an x87 register into the boundary test. The cold item
+frontier reaches 2,556 bytes with 1,137 differing offsets, down from 1,799 at
+2,488 bytes. The complete public contribution retains both tables, all 40
+calls, and their 18 distinct targets. There are 118 candidate address fields,
+one more absolute operand than native. The frame, attraction branch layout
+and later comparisons remain open.
+
+Private evidence: `.analysis/item-next/` (`native.txt`, `frozen-cold.log`,
+`binding-context.log`, `position-flow.log`, `fields.log`).
 
 ## Standalone item activation
 
