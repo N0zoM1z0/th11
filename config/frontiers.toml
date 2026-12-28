@@ -222,13 +222,6 @@ candidate_size = 964
 target_sha256 = "e43827e9b85d353fa95cad825e692f1ed905805f03b67e413d26a880f02cc59f"
 residual = ["233", "235", "23A"]
 
-[frontier.update-bullet-record]
-function = "UpdateBulletRecord"
-unit = "update-bullet-record"
-candidate_size = 1019
-target_sha256 = "d5706ec51aa1b0b2ffcd3466f77aa17bea834c109fbde51a51a50ac011aeb925"
-residual = ["9A-A2", "AA-B2"]
-
 [frontier.menu-controller]
 function = "UpdateMenuController"
 unit = "menu-controller"

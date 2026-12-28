@@ -29,6 +29,15 @@ __forceinline void AddHalfBulletMovement(CameraVector &position, const CameraVec
     position.z = z + position.z;
 }
 
+__forceinline void AddClearingBulletMovement(CameraVector &position, float &positionZ, const CameraVector &movement, const float &movementZ)
+{
+    position.x += movement.x;
+    const float y = movement.y;
+    position.y = y + position.y;
+    const float z = movementZ;
+    positionZ = z + positionZ;
+}
+
 __forceinline void MoveBullet(CameraVector &position, const CameraVector &velocity)
 {
     CameraVector movement;
@@ -46,6 +55,14 @@ __forceinline void MoveBulletHalfSpeed(BulletUpdateRecordView *self)
     ScaleBulletVector(movement, scaled, 0.5f);
     AddHalfBulletMovement(self->position, movement);
 }
+
+__forceinline void MoveClearingBullet(BulletUpdateRecordView *self)
+{
+    CameraVector scaled, movement;
+    ScaleBulletVector(scaled, self->velocity, g_AnimationTimeScale);
+    ScaleBulletVector(movement, scaled, 0.5f);
+    AddClearingBulletMovement(self->position, self->position.z, movement, movement.z);
+}
 }
 
 // Complete 0x408900..0x408CFA owner. Pattern owners remain separate calls.
@@ -59,7 +76,7 @@ int __stdcall UpdateBulletRecord(BulletUpdateRecordView *self)
     switch (self->state)
     {
     case 3:
-        MoveBulletHalfSpeed(self);
+        MoveClearingBullet(self);
         break;
     case 2:
         MoveBulletHalfSpeed(self);

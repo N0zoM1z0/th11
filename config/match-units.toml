@@ -21813,7 +21813,6 @@ linkages = [
 ]
 
 [units.update-bullet-record]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletRecordUpdate.cpp"
 inputs = []

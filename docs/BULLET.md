@@ -1162,11 +1162,14 @@ the displacement; this recovers the position-first Y load. Using a separate
 addition helper for full speed loses that order when composed with the
 half-speed change.
 
-The cold `update-bullet-record` contribution matches all 35 native field
-roles (25 calls or jumps and ten absolute reads) across 1,019 bytes. Strict
-replay leaves 18 bytes, all in the two state-3 half-speed Y/Z additions at
-`+0x99` and `+0xA9`. The warm control had 42 masked differences. The initial
-speed call already uses its native register in this graph. All 18 affected
-exact units passed in ten cold contexts. See `.analysis/bullet/`:
-`movement-order-strict.json`, `movement-order-affected.log` and
-`record-movement-minimal.log`.
+State 3 needs its own clearing-movement helper. Pass the Z destination and
+its rounded displacement by reference to the addition. Keep the original
+vector-based half-speed helper for state 2: using the clearing form there
+reverses its Z addition. Factoring the two scaling steps into another
+shared helper also brings back the state-3 Z difference.
+
+`update-bullet-record` is exact across the complete 1,019-byte cold primary-TU
+contribution, with all 35 fields replayed (25 calls or jumps and ten absolute
+reads). All 18 affected exact units passed in ten cold contexts. Evidence in
+`.analysis/bullet/`: `record-exact-strict.json`, `record-exact-affected.log`
+and `record-half-speed-final-composition.log`.

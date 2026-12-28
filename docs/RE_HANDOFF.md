@@ -40,6 +40,9 @@ regenerate the queue. Its only authored function without a unit is
 [strip-loop notes](ANIMATION_EXECUTION.md#finish-the-two-strip-loops).
 `EnterSecondaryScriptFrame` is exact across 584 bytes and five fields; see the
 [frame-entry notes](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27).
+`UpdateBulletRecord` is exact across 1,019 bytes and 35 fields; the
+[half-speed notes](BULLET.md#keep-full--and-half-speed-addition-operands-separate)
+explain why states 2 and 3 need separate source forms.
 
 | Open function | Last diagnostic | Next concrete gap |
 | --- | --- | --- |
@@ -49,7 +52,6 @@ regenerate the queue. Its only authored function without a unit is
 | `UpdateSecondaryHud` `0x41B380` | 25 after field replay of 4,716 | Restore the badge-list register roles and renderer load at `+0x9F5` without merging the empty-list tail store. The other gap is the tracked-VM zero comparison. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` and `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 emitted/native bytes | The controller's `motion.velocity` induction base is recovered. Its second radius pointer, timer x87 path and compose ABI remain open. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-the-region-motion-subobject-before-advancing-its-timer). |
 | `UpdateItemManager` `0x423550` | 1,017 masked; 2,552/2,544 emitted/native bytes | Power-item labels and conversion-call ABI are corrected. Frame layout, gauge tails and attraction branches remain. [Notes](ITEM.md#restore-the-power-item-switch-destinations). |
-| `UpdateBulletRecord` `0x408900` | 18 after field replay of 1,019 | State 2 and full-speed additions now match. Only the two state-3 half-speed Y/Z operand orders remain. [Notes](BULLET.md#keep-full--and-half-speed-addition-operands-separate). |
 | `UpdateMenuPage0D` `0x4408F0` | 2,660/2,668 bytes, 94 fields in the strongest existing sibling links | Carrying the count inside the copy helper recovers its width and ECX cursor, but makes the caller longer. Compare the caller's count and output-pointer lifetimes next. [Notes](MENU_MUSIC_ROOM.md#current-link-controls). |
 | `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,965 masked; 2,428/2,508 emitted/native bytes in the frontier | A separate control recovers the aligned frame. Work on the field cursors and the four main factory sites in that context. [Notes](SECONDARY_EMITTER_RESET.md#target-observations-and-source). |
 
