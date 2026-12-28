@@ -40,7 +40,16 @@ recipe is unchanged. The cold dialogue contribution goes from 6,984/4,187 to
 6,980/3,242. All 457 fields have native roles: 252 calls, 159 absolute code
 operands and 46 table cells. Replaying those roles at the candidate's actual
 positions gives 4,307 byte differences. The remaining gaps include the speech
-zero reload, the portrait entry registers and some returned ID slots.
+zero reload and the portrait entry registers.
+
+The current cold image matches 75 of 79 hidden `AnimationVmId` result homes.
+The moved homes are the panel factory (opcode 3), the first player factory
+(opcode 1), and two child lookups in stage 4 of opcode 14. The earlier
+`master-and-reset-order-opaque-score` control matched all 79, so these stack
+slots depend on the full function's layout. In opcode 17, the first 28 of 31
+call sites align locally; the unannotated second-line path is still four
+bytes short. See `.analysis/dialogue-next/post-gauge-result-home-control.log`
+and `post-gauge-local-arms.log`.
 
 Evidence: `.analysis/dialogue-next/panel-score-cold.log`,
 `panel-score-cold-fields.log`, `panel-score-abi.log`, and

@@ -1,11 +1,9 @@
 # Secondary emitter reset and VM factories
 
-The complete `ResetSecondaryPlayerEmitters` owner at432CC0 now has maintained
-source in `src/SecondaryEmitterReset.cpp`. Its reviewed2508-byte extent includes
-2457 code bytes, three alignment bytes and two six-entry switch tables through
-43368B. It remains non-exact: the current complete primary contribution is2444
-bytes with1967 normalized diagnostic differences. Neither the tables nor the
-body are cropped for acceptance.
+`ResetSecondaryPlayerEmitters` at `0x432CC0` has complete source in
+`src/SecondaryEmitterReset.cpp`. The native 2,508-byte extent includes 2,457
+code bytes, three alignment bytes and two six-entry switch tables. The
+recorded frontier emits 2,428 bytes with 1,965 masked differences.
 
 ## Target observations and source
 
@@ -43,11 +41,16 @@ header identities remain unknown. Callback entries433690/4337A0 are declared
 from their actual ECX publication/call contexts; their private helpers are not
 assigned fabricated register signatures.
 
-The current root has the same30 integer-conversion calls, five auxiliary
-factory calls and two angle normalizations as the target. VC9 merges its main
-factory calls into one location, whereas the target has four. This is a concrete
-codegen gap, not complete call-shape or behavioral proof. The no-argument slot
-wrapper4355F0 naturally closes its full24 bytes with the actual root present.
+The frontier has the native 30 integer conversions, five auxiliary factory
+calls and two angle normalizations, but merges the four main factory sites
+into one. A single straight caller, a row pointer for the offset table, and a
+named double orbit angle recover `and esp, -8` and the native `0x40` allocation
+in a private control. That control emits 2,540 bytes and five main factory
+calls, so it is not a replacement for the frontier. The native main loop
+walks `offsets[0].y` (`+0x68` in each emitter record); the aligned control's
+cursor is `position.y` (`+0x60`). See
+`.analysis/emitter-next/aligned-{control-fields,main-factory-windows}.log`.
+The 24-byte slot wrapper at `0x4355F0` is exact.
 
 ## Publisher and factory review
 
@@ -84,68 +87,41 @@ these operations are not reassociated. Positioned factories call the distinct
 `InitializeSceneAnimationVm`456910 used by other wrappers clears position and
 calls191-byte `BindAnimationFileScript`44ADA0. These contracts are not conflated.
 
-The emitter prepend implementation remains in
-`src/SecondaryEmitterAnimation.cpp`. The secondary append private publisher and
-the explicit-layer factory are isolated in `src/SecondaryDrawPublisher.cpp`;
-the default-layer secondary append factory remains in
-`src/PauseContinueMenuSupport.cpp` because it is also used by the pause/continue
-menu. The secondary append publisher at4557E0 is now strict exact at123/123
-bytes. Its private ABI is EBX=VM node and EAX=hidden result slot; it has no
-stack arguments. The explicit-layer append factory at455DF0 is112/112 exact.
-The primary prepend publisher at455760 and secondary prepend publisher at455860
-remain open at111/118 and116/118 respectively. The primary-list factory at
-455A70 remains non-exact. The file-owned 455C30 and 455CD0 factories now
-have complete exact proofs in the real dispatcher family (see below).
+All thirteen owners above now have canonical exact units. In particular,
+the publishers at `0x455760` and `0x455860` match all 118 bytes, the
+primary-list factory at `0x455A70` matches all 153, and `0x455C30` and
+`0x455CD0` match in the dispatcher family. The dated sections below describe
+intermediate experiments. Refer to `config/functions.csv` for the current
+origin classifications and `config/match-units.toml` for the proof recipes.
 
-Each factory's eleven fields was reviewed independently: runtime flags base
-4C3280+590, critical section9 at+8E8, Enter/Leave IAT48B084/88, depth byte+939,
-allocator4569C0, initializer456910 and the respective publisher455760/4557E0.
-The flags and depth bindings each occur twice. Wrapper4355F0's two fields bind
-player global4A8EB4 and the complete reset432CC0. Real source/support definitions
-and the existing four-byte AnimationVmId preserve the hidden-result ABI.
+The primary prepend and secondary append publishers are in
+`src/SecondaryEmitterAnimation.cpp`. The secondary append takes the VM node
+in EBX and the hidden result in EAX, with no stack arguments. The secondary
+prepend is in `src/SecondaryDrawFrontAnimation.cpp`. The factory at `0x455DF0` is in
+`src/SecondaryDrawPublisher.cpp`. The default-layer append factory remains
+in `src/PauseContinueMenuSupport.cpp` because the pause/continue menu uses it.
+The positioned factories have their own owners and field lists.
 
-All thirteen origins remain **indeterminate**. Useful renderer/gameplay roles,
-common lock scaffolding and sibling similarity do not establish original
-class/header/library versus game authorship. Eight of the thirteen reviewed
-factory/publisher owners are now canonical exact (4557E0, 455BC0, 455D80,
-455DF0, 455E60, 455F00, 455FB0 and 456020); five remain source-only/non-exact
-(455760, 455860, 455A70, 455C30 and 455CD0). Six new
-mappings cover2997 target bytes; source presence is separate from exactness.
+## Initial scoped proof and related work
 
-## Proof and remaining work
-
-The four canonical units are `reset-secondary-pattern-slot`,
+The first four exact units were `reset-secondary-pattern-slot`,
 `create-secondary-emitter-animation-vm-id`, `create-secondary-draw-animation-vm-id`
-and `publish-secondary-draw-animation-vm`:371 bytes and25 independently reviewed
-fields. Acceptance requires complete public primary-TU PDB ownership, current
-pinned VC9 cold receipts, full field replay and every byte equal. This context
-is diagnostic and does not constitute a runnable native game or original TU
-partition proof.
+and `publish-secondary-draw-animation-vm`: 371 bytes and 25 reviewed fields.
+The affected emitter-prefix, loader and projectile callback units also passed
+at that checkpoint.
 
-Only these new units and the ten prior exact units whose recorded dependency
-sets contain `SecondaryPattern.hpp` are replayed: two emitter-prefix helpers,
-one pattern loader and seven projectile callbacks. The full exact cohort is
-not replayed. All13 prior selected cold replays pass638 bytes/41 fields with frozen
-source. The new publisher unit was separately cold-replayed at123 bytes/one
-field with zero differences. No Oracle/build infrastructure changes require
-synthetic suites.
-
-Real Sound support was also tried against complete Spawn433F90/853 with actual
-callers. It yields846/733; the real-only context with independent RNG yields
-856/690. Neither closes that owner, and neither speculative source variant is
-adopted. Further work should use the root's concrete call-merging/counter gaps
-and remaining real positioned factory callers, preserving full extents.
-
-The later [controller checkpoint](SECONDARY_PLAYER_CONTROLLER.md) supplies full
-controller2888 source, real chain callbacks and exact refresh/angle helpers.
-Controller source is complete but non-exact; it is no longer source-open.
+Linking real sound support for the 853-byte spawn owner at `0x433F90` emitted
+846 bytes with 733 differences; adding independent RNG produced 856 bytes
+with 690 differences. Neither probe was adopted. The
+[controller checkpoint](SECONDARY_PLAYER_CONTROLLER.md) supplies the complete
+2,888-byte controller's source and the exact refresh and angle helpers.
 
 ## Direct-position primary factory source (2026-11-12)
 
 `CreateDirectPositionAnimationVmId` (455A70, complete 153 bytes) now has
 maintained C++ in `src/AnimationVmPositioned.cpp`. It locks runtime critical
-section 9 conditionally, allocates a VM, sets persistent layer 0x20 and bit
-0x40000000, copies all three supplied world-position components into the
+section 9 conditionally, allocates a VM, writes the caller's layer to the
+field at `+0x20`, sets bit `0x40000000` and copies the supplied position into the
 persistent vector at 0x3E8, then calls the **direct** `BindAnimationScript`
 (44ACD0) and the primary append publisher (4556E0). The distinct initializer
 at 456910 would erase this position and is deliberately not used.

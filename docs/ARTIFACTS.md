@@ -3,7 +3,16 @@
 Tracked source, probes, ledgers, scripts and notes are the durable project.
 Keep these private inputs intact: `resources/th11.exe`, `.tools/msvc900`,
 `.tools/wineprefix-msvc900`, `ghidra-project/` and
-`.analysis/factory-runtime/`. `build/` is disposable: every unit cold-builds.
+`.analysis/factory-runtime/`. Compiled outputs under `build/` can be rebuilt,
+but check for private source overlays or live replays before cleaning it.
+
+## Handoff cleanup on 2026-12-28
+
+Removed the private probe object cache and 14 rejected or duplicate dialogue
+and interpreter links (195 MB). Kept the verified link images, receipts, logs,
+source overlays, and the closest controls for open functions. The running
+HUD replay's build directories were left alone. See [RE_HANDOFF.md](RE_HANDOFF.md)
+for the outstanding replay and the current controls.
 
 ## Cleanup on 2026-12-27
 
@@ -17,8 +26,10 @@ Keep these private inputs intact: `resources/th11.exe`, `.tools/msvc900`,
 - `.analysis/helpers/` no longer depends on that folder. Logs go to
   `.analysis/tmp/`, which can be emptied at any time.
 
-`build/probe-ltcg/objcache` grows by gigabytes during variant sweeps. Delete it
-whenever no sweep is running.
+`build/probe-ltcg/objcache` can grow by gigabytes during sweeps. It is
+regenerable; clear it when no probe that uses it is running and storage is
+needed. Keep useful overlays under `build/probe-ltcg/vr` and evidence under
+`.analysis/` rather than deleting an entire probe tree.
 
 ## Cleanup on 2026-12-24
 
@@ -29,7 +40,8 @@ About 3.6 GB was released.
   `.analysis/archives/th11-analysis-runs-20261224.tar.zst` (3 MB, verified with
   `tar -d`; SHA-256
   `eed166b544a999965f1541f99a908149d1d963a52d0427d5b10c879eb22ec0e1`).
-  A `.analysis/<folder>/...` path cited by a note is inside that archive.
+  If a pre-cleanup note cites a missing `.analysis/<folder>/...` path, check
+  that archive before rerunning the experiment.
 - Compressed `.analysis/storage/th11-paused-git-copies-20261217.tsv` with zstd.
 - Deleted stale `reg*.tmp` registry files from the Wine prefix.
 

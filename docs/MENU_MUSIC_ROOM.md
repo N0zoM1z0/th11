@@ -95,7 +95,7 @@ argument choice is resolved, but it does not explain the whole-owner gap.
 
 | Complete contribution | Native bytes | Source bytes | Full differing bytes | Replayed fields |
 | --- | ---: | ---: | ---: | ---: |
-| Music-room primary, current typed-selection candidate |2668|2680|2416|94|
+| Music-room primary, earlier typed-selection candidate |2668|2680|2416|94|
 | Required skip reader, **strict exact** |59|59|0|0|
 | Required copy reader, support only |89|90|79|0|
 | Required position tween, support only |223|213|193|4|
@@ -122,7 +122,7 @@ MenuMusicRoomView now types the already observed selection at24, leaving every
 subsequent offset and total view size unchanged. The pointer comes from this
 view and both count writes go through its owner. Pinned VC9 now preserves the
 complete count reload/zero/negative/positive clamp without volatile fields or
-artificial accesses. Current whole owner is2680 bytes/711 instructions/2650
+artificial accesses. That whole owner was2680 bytes/711 instructions/2650
 reachable bytes,14 layout bytes and all16 table bytes, with94 replayed fields
 and2416 full differences. The size gap is12 bytes, down from20; full differences
 drop95 from2511. This remains non-exact. Frame2C/native34, stack/native EAX menu,
@@ -160,9 +160,24 @@ with the independent PE relocation/control-flow field enumerator. The support
 reader's zero result is a diagnostic, not an accepted exact unit.
 
 This family is a compilation diagnostic with unresolved data anchors, not a
-runnable game. There is no canonical music-room manifest entry and no exact
-credit. New-context output from already accepted dependencies does not inherit
-those dependencies' canonical exactness.
+runnable game. The music-room owner has a frontier entry, not a canonical
+exact unit. The support functions retain their own comparison contexts.
+
+## Current link controls
+
+The recorded `menu-music-room` frontier emits 2,660 of 2,668 bytes. Eight
+retained sibling images, including `MenuDifficultySelectionOwner`, also
+emit 2,660 bytes with all 94 fields and 2,083 masked differences. In those
+images the menu pointer already arrives in EAX, and the frame is aligned to
+eight bytes. The allocation is `0x2C` instead of native `0x34`. The older
+stack-argument result above describes a different context.
+
+The copy helper still takes cursor/count in EAX/ECX rather than ECX/EDI.
+Native saves the remaining-byte count across the inlined copy and carries it
+through the newline loop; source reloads it instead. That is the next parser
+experiment. The tween receives the VM in EAX in the same images, but swaps
+ECX/EDX for the two vectors and merges six mutable-control loads into three.
+See `.analysis/menu-room-next/{sibling-graphs,parse-abi}.log`.
 
 ## Exact music-room newline skipper (2026-11-12)
 

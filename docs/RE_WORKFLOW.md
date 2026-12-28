@@ -66,18 +66,18 @@ These tools are ported from TH10 and grant no exact credit.
 
 - `scripts/report-exact-backlog.py [--no-unit] [--source F] [--state S]`
   lists source-present functions that are not exact, grouped by source, with
-  the manifest units that build them. `--no-unit` shows the functions that
-  have never been compiled or compared.
+  the manifest units that build them. `--no-unit` shows functions without a
+  declared unit, even if they were compiled in a private probe.
 - `scripts/probe-ltcg-backlog.py --source F [--no-unit] [--entry F=NAME]
   [--support F=SUPPORT]` cold-links one source under the prevailing TH11
   unit profile with anchored unresolved symbols. It then reports, for each
   backlog function, the linked size and the matched comparable bytes once
   link fields are masked. Use it to decide which source deserves a canonical
   unit and to size the remaining gap.
-- `scripts/check-frontier.py` rebuilds the units named in
-  `config/frontiers.toml` and fails if a byte that matched before now
-  differs. Record improvements with `--update NAME`, add a frontier with
-  `--add NAME --unit UNIT --function F`, and list the differing instructions
-  with `--show`. Run it for the frontiers whose inputs you changed. A
-  frontier that reports `EXACT` still needs its fields declared and a strict
+- `scripts/check-frontier.py NAME` builds and measures a recorded frontier.
+  Use `--no-build` when the existing image represents the intended inputs.
+  A newly differing offset reports `REGRESSED` even if the overall count
+  falls. Use `--update NAME` for an improvement, `--add NAME --unit UNIT
+  --function F` to record a frontier, and `--show` for differing instructions.
+  A masked `EXACT` still needs declared fields and a strict
   `compare-linked-function.py` pass.
