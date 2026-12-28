@@ -142,6 +142,25 @@ and later comparisons remain open.
 Private evidence: `.analysis/item-next/` (`native.txt`, `frozen-cold.log`,
 `binding-context.log`, `position-flow.log`, `fields.log`).
 
+### Restore the power-item switch destinations
+
+The native pickup table at `0x423F00` sends kind 6 to the max-power arm
+at `0x423A90`, and kinds 1 and 10 to `AddRuntimeGamePower(1)` at
+`0x423B34`. The earlier source swapped those labels. Keep both handlers and
+correct the labels, rather than merging their call sequences.
+
+Take the attraction branch before falling through to normal state-1
+movement. Put the item's maximum X on the left of the first ordered
+pickup rejection. Both retain the original tests and improve block layout.
+Linking the actual animation factories also restores the EBX manager at
+`ConvertItemsToDrops`. The cold owner emits 2,552 bytes with 1,017 differing
+offsets; both tables and all 40 calls remain, including the corrected power
+arguments. The extra absolute operand is in the shared gauge updates: the
+candidate emits a sixth load/add/store where native shares a tail.
+
+Evidence: `.analysis/item-next/` (`power-table.log`, `power-frozen-table.log`,
+`power-frozen-cold.log`, `power-frozen-fields.log`, `reset-call-combined.log`).
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

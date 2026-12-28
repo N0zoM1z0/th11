@@ -84,27 +84,24 @@ int __stdcall UpdateItemManager(ItemInf *self)
         if (item->state == 1)
         {
             SecondaryPlayerControllerView *player = Player();
-            if ((player->mode == 2 || player->mode == 4 ||
+            if (!((player->mode == 2 || player->mode == 4 ||
                 (item->timer.current < 40 && !(player->position.y < 128.0f)) ||
                 (g_SecondaryHostSelectionState.gaugeValue014 < 10000 && !(player->position.y < 128.0f))) &&
-                !reinterpret_cast<SecondaryControllerHudView *>(g_SecondaryActorHud)->blocked)
-            {
-                MoveItem(item);
-                item->velocity.y = static_cast<float>(item->velocity.y +
-                    g_AnimationTimeScale * static_cast<double>(0.03f));
-                if (item->velocity.y >= 0.0f) item->velocity.x = 0.0f;
-                if (item->velocity.y > 2.0f) item->velocity.y = 2.0f;
-                if (item->position.y > 472.0)
-                {
-                    item->state = 0;
-                    continue;
-                }
-            }
-            else
+                !reinterpret_cast<SecondaryControllerHudView *>(g_SecondaryActorHud)->blocked))
             {
                 AttractionSpeed(item) = ConfiguredAttractionSpeed(player);
                 item->state = 3;
                 goto attract;
+            }
+            MoveItem(item);
+            item->velocity.y = static_cast<float>(item->velocity.y +
+                g_AnimationTimeScale * static_cast<double>(0.03f));
+            if (item->velocity.y >= 0.0f) item->velocity.x = 0.0f;
+            if (item->velocity.y > 2.0f) item->velocity.y = 2.0f;
+            if (item->position.y > 472.0)
+            {
+                item->state = 0;
+                continue;
             }
         }
         else if (item->state == 2)
@@ -159,13 +156,12 @@ attract:
             const CameraVector &position = item->position;
             CameraVector minimum = { position.x - 0.0f, position.y - 0.0f, position.z - 0.0f };
             CameraVector maximum = { position.x + 0.0f, position.y + 0.0f, position.z + 0.0f };
-            if (!(player->scaledMinimum.x > maximum.x || player->scaledMinimum.y > maximum.y ||
+            if (!(maximum.x < player->scaledMinimum.x || player->scaledMinimum.y > maximum.y ||
                 player->scaledMaximum.x < minimum.x || player->scaledMaximum.y < minimum.y))
             {
                 switch (item->kind)
                 {
-                case 1:
-                case 10:
+                case 6:
                     if (AddRuntimeGamePower(g_SecondaryPatternMaximumPower))
                     {
                         ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(Player()));
@@ -175,7 +171,8 @@ attract:
                         ChangeItemGauge(12);
                     }
                     break;
-                case 6:
+                case 1:
+                case 10:
                     if (AddRuntimeGamePower(1))
                     {
                         ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(Player()));

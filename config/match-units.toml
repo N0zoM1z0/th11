@@ -21563,6 +21563,8 @@ support_sources = [
   "src/SmollScoreRuntime.cpp",
   "src/StageTimer.cpp",
   "src/AnimationExecution.cpp",
+  "src/SecondaryEmitterAnimation.cpp",
+  "src/AnimationVmFactory.cpp",
 ]
 # The item loop pushes the VM on the stack. Keep the executor opaque to LTCG
 # in this frontier so its unrelated calls do not specialize BindAnimationScript.
@@ -21596,6 +21598,8 @@ linkages = []
 "src/SmollScoreRuntime.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/StageTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "probes/item-update-context.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/SecondaryEmitterAnimation.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+"src/AnimationVmFactory.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 
 [units.create-positioned-secondary-draw-animation-vm-id]
 artifact_kind = "linked-pe"
