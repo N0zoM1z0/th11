@@ -172,12 +172,18 @@ images the menu pointer already arrives in EAX, and the frame is aligned to
 eight bytes. The allocation is `0x2C` instead of native `0x34`. The older
 stack-argument result above describes a different context.
 
-The copy helper still takes cursor/count in EAX/ECX rather than ECX/EDI.
-Native saves the remaining-byte count across the inlined copy and carries it
-through the newline loop; source reloads it instead. That is the next parser
-experiment. The tween receives the VM in EAX in the same images, but swaps
-ECX/EDX for the two vectors and merges six mutable-control loads into three.
-See `.analysis/menu-room-next/{sibling-graphs,parse-abi}.log`.
+The baseline copy helper takes cursor/count in EAX/ECX rather than ECX/EDI.
+Capturing the remaining-byte count before the inlined `strcpy` and carrying
+it through the newline run gives the helper its full 89-byte width and native
+ECX cursor. The count pointer moves to EBX, not EDI, and the loop stays rotated
+around a byte load at `[eax+1]`. Moving the initial advance out of the loop
+shortens the helper to 84 bytes. The 89-byte trial also expands the caller
+from 2,660 to 2,680 bytes, versus 2,668 native, so keep it as a private control
+and work on the caller's count and output-pointer lifetimes next.
+
+The tween receives the VM in EAX, but swaps ECX/EDX for the two vectors and
+merges six mutable-control loads into three. See
+`.analysis/menu-room-next/{sibling-graphs,parse-abi,copy-remaining,copy-predecrement}.log`.
 
 ## Exact music-room newline skipper (2026-11-12)
 

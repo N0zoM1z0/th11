@@ -49,7 +49,7 @@ regenerate the queue. Its only authored function without a unit is
 | `UpdateSecondaryHud` `0x41B380` | 25 after field replay of 4,716 | Restore the badge-list register roles and renderer load at `+0x9F5` without merging the empty-list tail store. The other gap is the tracked-VM zero comparison. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` and `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 emitted/native bytes | The controller's `motion.velocity` induction base is recovered. Its second radius pointer, timer x87 path and compose ABI remain open. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-the-region-motion-subobject-before-advancing-its-timer). |
 | `UpdateItemManager` `0x423550` | 1,017 masked; 2,552/2,544 emitted/native bytes | Power-item labels and conversion-call ABI are corrected. Frame layout, gauge tails and attraction branches remain. [Notes](ITEM.md#restore-the-power-item-switch-destinations). |
-| `UpdateMenuPage0D` `0x4408F0` | 2,660/2,668 bytes, 94 fields in the strongest existing sibling links | The menu pointer already arrives in EAX. Use the parser copy helper's native carried count to investigate the ECX/EDI argument split and frame gap. [Notes](MENU_MUSIC_ROOM.md#current-link-controls). |
+| `UpdateMenuPage0D` `0x4408F0` | 2,660/2,668 bytes, 94 fields in the strongest existing sibling links | Carrying the count inside the copy helper recovers its width and ECX cursor, but makes the caller longer. Compare the caller's count and output-pointer lifetimes next. [Notes](MENU_MUSIC_ROOM.md#current-link-controls). |
 | `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,965 masked; 2,428/2,508 emitted/native bytes in the frontier | A separate control recovers the aligned frame. Work on the field cursors and the four main factory sites in that context. [Notes](SECONDARY_EMITTER_RESET.md#target-observations-and-source). |
 
 ## Verification loop
@@ -73,9 +73,9 @@ Do not wrap builds in `flock .tools/heavy-tool.lock`; the Wine runner owns it.
 
 The workstation keeps the focused logs and overlays in `.analysis/`:
 
-- `hud-next/gauge-tick-cold-{build,binding-review,windows,affected}.log`;
-  the `badge-append-method.py` and `gauge-tick-list-header.py` diagnostics test
-  the remaining renderer reload and register split.
+- `hud-next/gauge-tick-cold-{build,binding-review,windows,affected}.log`.
+  The badge splice and paired list-header trials did not improve the reload
+  or register split; see `badge-append-method.log` and `gauge-tick-list-header.log`.
 - `actor-last/` and `dialogue-next/`: codegen comparisons and private variants. `dialogue-next/post-gauge-result-home-control.log` distinguishes
   the current four home mismatches from the older all-79 control.
 - `interpreter-last/`, `emitter-next/`, and `menu-room-next/`: current control
