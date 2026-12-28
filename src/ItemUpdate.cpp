@@ -164,7 +164,8 @@ attract:
             if (Player()->mode == 4)
             {
                 item->state = 1;
-                item->velocity.x = item->velocity.y = 0.0f;
+                item->velocity.x = 0.0f;
+                item->velocity.y = 0.0f;
             }
         }
         else if (item->state == 4)
@@ -181,7 +182,8 @@ attract:
             if (Player()->mode == 4)
             {
                 item->state = 1;
-                item->velocity.x = item->velocity.y = 0.0f;
+                item->velocity.x = 0.0f;
+                item->velocity.y = 0.0f;
             }
         }
 

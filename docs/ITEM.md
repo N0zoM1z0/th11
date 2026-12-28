@@ -233,6 +233,23 @@ to EBX after coloring the score locals in ESI; native uses the opposite
 roles. Reusing the position across all phases made the function shorter
 instead of restoring those registers. See `.analysis/item-next/{item-state-order-cold-diagnostic.log,item-state-order-strict.json,item-bounds-c2-registers,item-pickup-through.log}`.
 
+### Clear X before Y when attraction stops
+
+Clear X and then Y in both attraction states. VC9 still shares the stop
+path and now emits the native `fst [ebx]` followed by `fstp [edi+0x444]`.
+Changing just one arm broke the shared layout. The complete cold owner
+keeps its 2,544-byte extent and all 16 jump targets; replaying all 117 fields
+leaves 82 differences, down from 89. See
+`.analysis/item-next/shared-stop-cold-fields.log`.
+
+The state-1 falling path enters pickup with its existing player pointer.
+Keeping that snapshot in source restores the player in ECX there and in the
+focus tests, but VC9 hoists an x87 zero and a register-held `1` into the loop.
+The same-size boolean-flag control differs in 1,781 bytes. The real pause,
+slot-reset, wrap and replay caller links, including the aligned emitter-body
+control, still use EDI for the reset receiver. See
+`.analysis/item-next/{retain-falling-player-for-pickup,falling-snapshot-and-bounds-scope,native-slot-reset-family,aligned-emitter-reset-receiver}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
