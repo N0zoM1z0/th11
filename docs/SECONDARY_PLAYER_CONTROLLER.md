@@ -6,8 +6,8 @@ see [SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md).
 
 The complete controller431070/2888 now has maintained source in
 `src/SecondaryPlayerController.cpp`. Its reviewed owner includes2867 code bytes,
-one NOP and five switch entries through431BB7. Current complete source produces
-2800 bytes with2285 normalized diagnostic differences. It remains non-exact;
+one NOP and five switch entries through431BB7. The controller backlog context produces
+2,800 bytes with 2,238 normalized diagnostic differences. It remains non-exact;
 its table and late projectile paths are not cropped.
 
 ## Standalone movement accessors
@@ -573,6 +573,23 @@ Ten item-manager/constructor exact consumers passed; six wider
 consumers remain pending. Evidence:
 .analysis/gpt-web-20261211-resume15/drop-{trials,refine,abi}.log,
 drop-cold-disasm.txt, drop-strict.txt and drop-affected.log.
+
+### Bind the region motion subobject before advancing its timer
+
+Naming the region's `motion` subobject makes VC9 base the region loop on
+`motion.velocity` (`region + 0x24`), as in the original. Without the reference,
+it bases the loop on `time.fraction` (`region + 0x54`) and computes the velocity
+receiver separately. The cold backlog comparison drops from 2,279 to 2,238
+normalized differences at the same 2,800-byte extent. All 104 candidate
+address fields retain their destination multiplicities. The original uses a
+second loop pointer for `radius` and a stack trip counter. The candidate still
+uses one pointer and a register counter, and passes `ComposeSecondaryMotion`
+its receiver in ESI rather than EBX. The original also retains the rounded
+scale product in the timer decrement; passing the same constant step through
+an inline helper did not recover that x87 path.
+
+Direct Ghidra review and compiler evidence: `.analysis/player-controller-next/`
+(`native.txt`, `cold.log`, `fields.log`, `loop.log`, `timer.log`).
 
 ### Retained player-value decrement (2026-12-14)
 

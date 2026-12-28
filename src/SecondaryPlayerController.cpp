@@ -200,19 +200,19 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
     for (int i = 0; i < 32; ++i)
     {
         SecondaryDamageRegionView *region = &owner->regions[i];
+        SecondaryMotionView &motion = region->motion;
         if (!(region->flags & 1)) continue;
-        if (!(region->motion.flags & 1))
+        if (!(motion.flags & 1))
         {
-            reinterpret_cast<SecondaryVector2 *>(&region->motion.velocity)->SetPolar(
-                region->motion.angle, region->motion.speed);
-            region->motion.velocity.z = 0.0f;
+            reinterpret_cast<SecondaryVector2 *>(&motion.velocity)->SetPolar(motion.angle, motion.speed);
+            motion.velocity.z = 0.0f;
         }
         else
         {
-            region->motion.radius = region->motion.radialVelocity + region->motion.radius;
-            region->motion.angle = NormalizeAngle(region->motion.speed + region->motion.angle);
+            motion.radius = motion.radialVelocity + motion.radius;
+            motion.angle = NormalizeAngle(motion.speed + motion.angle);
         }
-        ComposeSecondaryMotion(&region->motion);
+        ComposeSecondaryMotion(&motion);
         region->radius = region->growth + region->radius;
         region->angle = *reinterpret_cast<float *>(&region->unknown00c) + region->angle;
         Decrement(&region->time);
