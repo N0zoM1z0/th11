@@ -6,6 +6,7 @@
 #include "SecondaryDialogue.hpp"
 #include "SmollScoreRuntime.hpp"
 #include "InputState.hpp"
+#include "ReplayInputRepeat.hpp"
 
 extern InputStateView g_InputState;
 int __stdcall AdvanceStageTimer(StageTimerView *self);
@@ -13,17 +14,29 @@ void __stdcall AddSecondaryPlayerValue(int amount);
 
 namespace
 {
-__forceinline CameraVector ScaleItemVelocity(const CameraVector &value, float scale)
+// State 3 retains a distinct aggregate multiply before the rounded sum.
+__forceinline CameraVector ScaleAttractionVelocity(const CameraVector &value, float scale)
 {
     CameraVector result = { value.x * scale, value.y * scale, value.z * scale };
     return result;
+}
+
+struct ItemMovementVector
+{
+    float x, y, z;
+    __forceinline ItemMovementVector(float x, float y, float z) : x(x), y(y), z(z) {}
+};
+
+__forceinline ItemMovementVector ScaleItemVelocity(const CameraVector &value, float scale)
+{
+    return ItemMovementVector(value.x * scale, value.y * scale, value.z * scale);
 }
 
 __forceinline void MoveItem(SecondaryDropRecord *item)
 {
     CameraVector &position = item->position;
     const CameraVector &velocity = item->velocity;
-    CameraVector movement = ScaleItemVelocity(velocity, g_AnimationTimeScale);
+    ItemMovementVector movement = ScaleItemVelocity(velocity, g_AnimationTimeScale);
     position.x += movement.x;
     position.y += movement.y;
     position.z += movement.z;
@@ -128,7 +141,7 @@ attract:
             reinterpret_cast<SecondaryDropPolarVector *>(&item->velocity)->SetPolar(
                 AngleToSecondaryPlayer(&item->position), AttractionSpeed(item));
             CameraVector &position = item->position;
-            CameraVector movement = ScaleItemVelocity(item->velocity, g_AnimationTimeScale);
+            CameraVector movement = ScaleAttractionVelocity(item->velocity, g_AnimationTimeScale);
             position.x = movement.x + position.x;
             position.y = movement.y + position.y;
             position.z += movement.z;
@@ -145,7 +158,7 @@ attract:
             reinterpret_cast<SecondaryDropPolarVector *>(&item->velocity)->SetPolar(
                 AngleToSecondaryPlayer(&item->position), AttractionSpeed(item));
             CameraVector &position = item->position;
-            CameraVector movement = ScaleItemVelocity(item->velocity, g_AnimationTimeScale);
+            ItemMovementVector movement = ScaleItemVelocity(item->velocity, g_AnimationTimeScale);
             position.x = movement.x + position.x;
             position.y = movement.y + position.y;
             position.z += movement.z;
@@ -162,15 +175,15 @@ attract:
         if (player->mode != 2)
         {
             const CameraVector &position = item->position;
-            CameraVector minimum = { position.x - 0.0f, position.y - 0.0f, position.z - 0.0f };
-            CameraVector maximum = { position.x + 0.0f, position.y + 0.0f, position.z + 0.0f };
-            if (!(maximum.x < player->scaledMinimum.x || player->scaledMinimum.y > maximum.y ||
+            CameraVector minimum = { position.x - 0.0f, item->position.y - 0.0f, position.z - 0.0f };
+            CameraVector maximum = { position.x + 0.0f, item->position.y + 0.0f, position.z + 0.0f };
+            if (!(player->scaledMinimum.x > maximum.x || player->scaledMinimum.y > maximum.y ||
                 player->scaledMaximum.x < minimum.x || player->scaledMaximum.y < minimum.y))
             {
                 switch (item->kind)
                 {
                 case 6:
-                    if (AddRuntimeGamePower(g_SecondaryPatternMaximumPower))
+                    if (!AddRuntimeGamePower(g_SecondaryPatternMaximumPower)) goto collected;
                     {
                         ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(Player()));
                         ShowSmallScorePopup(-1, &item->position, 0xffffff40);
@@ -178,10 +191,13 @@ attract:
                         if (g_SecondaryPatternPower >= g_SecondaryPatternMaximumPower) convertPowerItems = 1;
                         ChangeItemGauge(12);
                     }
-                    break;
+                collected:
+                    item->state = 0;
+                    QueueSecondaryActorSound(0x14, item->position.x);
+                    continue;
                 case 1:
                 case 10:
-                    if (AddRuntimeGamePower(1))
+                    if (!AddRuntimeGamePower(1)) goto collected;
                     {
                         ResetSecondaryPlayerEmitters(reinterpret_cast<SecondaryDamageReferencesView *>(Player()));
                         ShowSmallScorePopup(-1, &item->position, 0xffffff40);
@@ -257,14 +273,12 @@ attract:
                     ChangeItemGauge(256);
                     break;
                 }
-                item->state = 0;
-                QueueSecondaryActorSound(0x14, item->position.x);
-                continue;
+                goto collected;
             }
 
             if (item->state != 4 && item->state != 3)
             {
-                unsigned int focused = g_InputState.current & 8;
+                unsigned int focused = reinterpret_cast<const ReplayInputRepeatView *>(&g_InputState)->current & 8;
                 if ((focused && !(player->otherMinimum.x > maximum.x || player->otherMinimum.y > maximum.y ||
                     player->otherMaximum.x < minimum.x || player->otherMaximum.y < minimum.y)) ||
                     (!focused && !(player->fullMinimum.x > maximum.x || player->fullMinimum.y > maximum.y ||

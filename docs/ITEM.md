@@ -177,9 +177,27 @@ three-float constructor to see whether it changes temporary alignment.
 
 The native small-power branches compare independently before sharing the
 conditional jump at `0x423AD2`. Sharing only the gauge label in source also
-merges earlier code, losing 52 bytes from the current owner. Work on the
-comparison and its incoming branches before trying another common gauge
-helper. See `.analysis/item-next/{attraction-movement-cold-frontier,attraction-movement-cold-fields,movement-result-storage,pickup-plane-bounds,power-pickup-tail}.log`.
+merged earlier code, losing 52 bytes from that checkpoint's owner. See
+`.analysis/item-next/{attraction-movement-cold-frontier,attraction-movement-cold-fields,power-pickup-tail}.log`.
+
+### Recover both pickup tables and the gameplay focus input
+
+Put the common collected-item exit in the max-power arm and send both failed
+power updates directly there. VC9 then joins the two successful power paths
+at the conditional jump and drops the extra gauge load. Use constructed
+three-float movement results in the two falling arms and state 4, but retain
+the aggregate in state 3 for its shorter x87 multiply. The all-constructor
+control reached the native `0x5C` frame but lengthened that multiply. The
+selected mix leaves a `0x64` frame, down from `0x6C`.
+
+The focus check reads `g_InputState + 0x118`, the replay/gameplay `current`
+mask, not the UI cell at the base. Reading it directly through
+`ReplayInputRepeatView` preserves the shorter multiply; naming the replay
+view in a separate local did not. The complete cold owner is now 2,544 bytes,
+with all 16 table destinations at their native offsets, 388 masked differences
+and 410 after diagnostic replay of all 117 fields. Remaining gaps include the
+frame, pickup position in EBX instead of ESI, and the focus-box x87 paths.
+See `.analysis/item-next/{mixed-width-cold-fields,mixed-width-diagnostic-replay,replay-focus-field-forms}.log`.
 
 ## Standalone item activation
 
