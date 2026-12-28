@@ -161,6 +161,26 @@ candidate emits a sixth load/add/store where native shares a tail.
 Evidence: `.analysis/item-next/` (`power-table.log`, `power-frozen-table.log`,
 `power-frozen-cold.log`, `power-frozen-fields.log`, `reset-call-combined.log`).
 
+### Preserve the attraction movement's X operand order
+
+Form the rounded movement vector in each attraction branch, then add it to
+that branch's position. VC9 emits the native X load/add order in state 3
+at `+0x374`, without changing the falling paths. The cold owner still emits
+2,552 bytes versus 2,544 native, with 1,013 masked differences instead of
+1,017. Its 40 calls, 16 table cells and 118 candidate field positions are
+unchanged. The attraction vector homes and Y/Z operand orders still differ.
+The four movement vectors start at native `+0x20/+0x2C/+0x38/+0x44`, but VC9
+spaces them 16 bytes apart in the candidate. That accounts for the shift of
+the later pickup bounds. A shared movement local, output-reference scaling
+and a two-component pickup box did not recover the native frame. Test a
+three-float constructor to see whether it changes temporary alignment.
+
+The native small-power branches compare independently before sharing the
+conditional jump at `0x423AD2`. Sharing only the gauge label in source also
+merges earlier code, losing 52 bytes from the current owner. Work on the
+comparison and its incoming branches before trying another common gauge
+helper. See `.analysis/item-next/{attraction-movement-cold-frontier,attraction-movement-cold-fields,movement-result-storage,pickup-plane-bounds,power-pickup-tail}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

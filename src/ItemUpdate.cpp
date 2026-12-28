@@ -127,7 +127,11 @@ int __stdcall UpdateItemManager(ItemInf *self)
 attract:
             reinterpret_cast<SecondaryDropPolarVector *>(&item->velocity)->SetPolar(
                 AngleToSecondaryPlayer(&item->position), AttractionSpeed(item));
-            MoveItem(item);
+            CameraVector &position = item->position;
+            CameraVector movement = ScaleItemVelocity(item->velocity, g_AnimationTimeScale);
+            position.x = movement.x + position.x;
+            position.y = movement.y + position.y;
+            position.z += movement.z;
             if (AttractionSpeed(item) < 12.0f)
                 AttractionSpeed(item) = static_cast<float>(AttractionSpeed(item) + static_cast<double>(0.2f));
             if (Player()->mode == 4)
@@ -140,7 +144,11 @@ attract:
         {
             reinterpret_cast<SecondaryDropPolarVector *>(&item->velocity)->SetPolar(
                 AngleToSecondaryPlayer(&item->position), AttractionSpeed(item));
-            MoveItem(item);
+            CameraVector &position = item->position;
+            CameraVector movement = ScaleItemVelocity(item->velocity, g_AnimationTimeScale);
+            position.x = movement.x + position.x;
+            position.y = movement.y + position.y;
+            position.z += movement.z;
             if (AttractionSpeed(item) < 12.0f)
                 AttractionSpeed(item) = static_cast<float>(AttractionSpeed(item) + static_cast<double>(0.2f));
             if (Player()->mode == 4)
