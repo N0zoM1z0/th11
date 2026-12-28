@@ -1,13 +1,30 @@
 # Complete secondary HUD update
 
-**Current state (2026-12-28):** non-exact, 4,700/4,716 candidate/native bytes with
-2,997 differences after masking linked fields (`update-secondary-hud-backlog`
+**Current state (2026-12-28):** non-exact, 4,712/4,716 candidate/native bytes with
+2,059 differences after masking linked fields (`update-secondary-hud-backlog`
 in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed
 boundaries and compiler observations are separate from exact acceptance; this
 function remains non-exact. Original class identity and TU partition are open.
+
+## Bind the digit sprites to their actual owner
+
+The two digit updates call `SpriteBindingFileView::BindAnimationSprite`
+directly, as in the original. The previous spelling used a five-byte forwarding
+function. The direct call restores EBX as the later HUD pointer. Passing the
+tracked ID as an existing value object restores its push before the renderer
+load; its following NULL comparison still differs. The two right-hand UV
+stores and the width update now share one dirty-bit write.
+
+A slot pointer advances through the ten badges. Clearing removed badges before
+handling the occupied and empty retained slots restores the missing renderer
+load. All 106 linked field roles pair, the first 18 call offsets agree, and all
+seven stage-table destinations are at their native function offsets. The
+candidate lays out the badge-removal path before creation, unlike the original.
+Replaying the fields at their candidate positions leaves 2,230 differences.
+See `.analysis/hud-next/direct-guard-cold-{roles,windows}.log`.
 
 ## Restore the renderer and master lifetimes
 
@@ -20,7 +37,8 @@ reloads the master after the badge loop even if there is no dialogue.
 These changes recover 152 bytes relative to the previous cold control.
 `self` is back in EDI in the early HUD code. Both 32-bit immediate clears
 of bit 0 now match at `+0x55` and `+0x1D2` without changing either expression.
-All 27 calls keep their order and targets. The complete candidate has 103
+At this checkpoint all 27 calls kept their order, including the two digit
+calls that still used a forwarding function. The complete candidate had 103
 paired linked fields; three native renderer loads in the badge/title paths
 are still missing. Replaying the fields at their candidate positions leaves
 3,290 differences, including the extent gap.

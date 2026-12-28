@@ -6805,6 +6805,14 @@ A loop bound read directly from memory (`i < record->count`) is hoisted into
 the preheader. If the original reloads a pointer from the stack for that one
 load, try the loop without a length local.
 
+## A forwarding call can change the caller's register split
+
+In `UpdateSecondaryHud`, calling the sprite-file member directly instead of
+its forwarding function restored EBX as the later HUD pointer. The forwarder
+had the same argument ABI and jumped straight to the member. Compare the
+actual call destination before trying to fix caller allocation by rewriting
+arithmetic. See [the HUD digit comparison](SECONDARY_HUD.md#bind-the-digit-sprites-to-their-actual-owner).
+
 ## A later pointer lifetime can evict an early constant
 
 In `UpdateSecondaryHud`, capturing the renderer once across the eight dialogue

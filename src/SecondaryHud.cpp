@@ -1,5 +1,6 @@
 #include "SecondaryHud.hpp"
 #include "AnimationVmIdCounter.hpp"
+#include "AnimationSpriteBindingFile.hpp"
 #include "SecondaryPlayerController.hpp"
 #include "StageMesh.hpp"
 #include "MeshEffects.hpp"
@@ -18,7 +19,6 @@ __forceinline void SetRightTextureU(AnimationVmView &vm, float u)
 {
     vm.uv[1].x = u;
     vm.uv[3].x = u;
-    vm.flags.value |= 8;
 }
 __forceinline void SetWidth(AnimationVmView &vm, float width)
 {
@@ -155,10 +155,14 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
                 (g_MainRuntime.flags & 0x2000) ? 2 : 15;
         }
     }
-    if (self->trackedActive && !FindAnimationVmById(g_RenderBatch, AnimationVmId(self->tracked)))
+    if (self->trackedActive)
     {
-        self->tracked = 0;
-        self->trackedActive = 0;
+        const AnimationVmId &tracked = reinterpret_cast<const AnimationVmId &>(self->tracked);
+        if (!FindAnimationVmById(g_RenderBatch, tracked))
+        {
+            self->tracked = 0;
+            self->trackedActive = 0;
+        }
     }
     for (int i = 0; i < 9; ++i) ExecuteAnimationVm(&self->primary[i]);
     for (int i = 0; i < 2; ++i) ExecuteAnimationVm(&self->digits[i]);
@@ -253,10 +257,12 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
             }
             if (self->seconds != self->previousSeconds)
             {
-                if (self->digits[0].file) BindAnimationSprite(
-                    reinterpret_cast<AnimationDocumentView *>(self->digits[0].file), self->seconds / 10 + 0xf3, &self->digits[0]);
-                if (self->digits[1].file) BindAnimationSprite(
-                    reinterpret_cast<AnimationDocumentView *>(self->digits[1].file), self->seconds % 10 + 0xf3, &self->digits[1]);
+                AnimationVmView *digit = &self->digits[0];
+                SpriteBindingFileView *file = reinterpret_cast<SpriteBindingFileView *>(digit->file);
+                if (file) file->BindAnimationSprite(digit, self->seconds / 10 + 0xf3);
+                digit = &self->digits[1];
+                file = reinterpret_cast<SpriteBindingFileView *>(digit->file);
+                if (file) file->BindAnimationSprite(digit, self->seconds % 10 + 0xf3);
             }
             self->previousSeconds = self->seconds;
         }
@@ -308,28 +314,25 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
                 self->title = id.value;
             }
 secondary_hud_badges:
-            for (int i = 0; i < sizeof(self->badges) / sizeof(self->badges[0]); ++i)
+            unsigned int *slot = self->badges;
+            for (int i = 0; i < sizeof(self->badges) / sizeof(self->badges[0]); ++i, ++slot)
             {
-                if (i < self->badgeCount)
+                if (i >= self->badgeCount)
                 {
-                    if (!self->badges[i])
-                    {
-                        AnimationFileView *file = self->portraitFile;
-                        LockAnimations();
-                        AnimationVmView *vm = AllocateSceneAnimationVm();
-                        vm->flags.value |= 0x40000000;
-                        vm->persistent020 = 0x16;
-                        InitializeSceneAnimationVm(vm, file, i + 0x2e);
-                        unsigned int id = PublishBadge(vm);
-                        UnlockAnimations();
-                        self->badges[i] = id;
-                    }
+                    Signal(*slot, 1);
+                    *slot = 0;
+                    continue;
                 }
-                else
-                {
-                    Signal(self->badges[i], 1);
-                    self->badges[i] = 0;
-                }
+                if (*slot) continue;
+                AnimationFileView *file = self->portraitFile;
+                LockAnimations();
+                AnimationVmView *vm = AllocateSceneAnimationVm();
+                vm->flags.value |= 0x40000000;
+                vm->persistent020 = 0x16;
+                InitializeSceneAnimationVm(vm, file, i + 0x2e);
+                const unsigned int id = PublishBadge(vm);
+                UnlockAnimations();
+                *slot = id;
             }
             master = g_SecondaryMaster;
             goto secondary_hud_dialogue;
