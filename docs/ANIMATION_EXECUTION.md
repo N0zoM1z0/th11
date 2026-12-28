@@ -1,13 +1,11 @@
 # Complete animation interpreter and update
 
-**Current state (2026-12-27):** non-exact, 12,056/12,056 candidate/native bytes with 4
-differing (`animation-execution-tween-context` in [frontiers.toml](../config/frontiers.toml), which
-supersedes the checkpoint figures below).
-
-`ExecuteAnimationVm` at `0x0044B4B0` has natural C++ source for the instruction
-interpreter, events, all nine tween updates and both generated-strip paths.
-Its 12,056-byte owner ends at `0x0044E3C7` and includes a 104-entry dispatch
-table. It remains non-exact. Original class identities and TU layout are unknown.
+`ExecuteAnimationVm` at `0x0044B4B0` is byte exact in the pinned VC9 RTM
+`animation-execution-tween-context` unit. The 12,056-byte owner ends at
+`0x0044E3C7` and includes its full 104-entry dispatch table. The cold
+comparison replays all 415 linked fields with zero byte differences.
+[The final strip change](#finish-the-two-strip-loops) closes the operand-order
+gap left by the earlier checkpoints.
 
 [RE_HANDOFF.md](RE_HANDOFF.md) lists the current cold links and next work.
 The dated sections below report their own checkpoint measurements.
@@ -3870,3 +3868,19 @@ in each vertex block. So each pair can be fixed alone. Its sweep
 (`.analysis/s26/rnd5.py`) stopped after 197 of about 2,000 configurations and is
 worth finishing. Rewriting the earlier `translation` update with vector references
 does not help and breaks `24D3`.
+
+## Finish the two strip loops
+
+With a named sum result, a by-value compound-add result, and a named radius,
+use a local position reference for both ring vertices and the first arc
+vertex. Read `self->position` directly for the second arc vertex. Using the
+reference for all four vertices already fixes the ring but leaves the first
+arc vertex's X addition reversed. Changing the second arc vertex's source
+form fixes that earlier addition without changing the arithmetic.
+
+The cold comparison covers the whole public PDB contribution, not just the
+loops. The 415 fields are 259 direct calls, 51 external data or literal
+references, and the dispatch base and all 104 cells. The full native Ghidra
+export confirms the call sites and targets; the table destinations and every
+byte agree after replay. The nine exact direct callers that link this source
+and the four other exact owners in the translation unit also pass cold replay.

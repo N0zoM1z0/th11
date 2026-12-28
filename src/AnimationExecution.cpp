@@ -227,8 +227,12 @@ __forceinline void RestoreAnimationCheckpoint(StageTimerView saved, AnimationIns
 struct StripVector : CameraVector
 {
     StripVector(float px, float py, float pz) { x = px; y = py; z = pz; }
-    __forceinline StripVector &operator+=(const StripVector &other) { x += other.x; y += other.y; z += other.z; return *this; }
-    __forceinline StripVector operator+(const StripVector &other) const { return StripVector(x + other.x, y + other.y, z + other.z); }
+    __forceinline StripVector operator+=(const StripVector &other) { x += other.x; y += other.y; z += other.z; return *this; }
+    __forceinline StripVector operator+(const StripVector &other) const
+    {
+        StripVector result(x + other.x, y + other.y, z + other.z);
+        return result;
+    }
 };
 }
 

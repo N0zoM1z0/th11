@@ -95,30 +95,32 @@
         for (int i = 0; i < count; ++i)
         {
             {
+                const StripVector &position = reinterpret_cast<const StripVector &>(self->position);
                 vertex[0].color = stripWord;
                 vertex[0].rhw = 1.0f;
                 const float spriteU = stripUv[0].x;
                 vertex[0].u = self->uOffset + spriteU;
                 vertex[0].v = v + self->vOffset;
-                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
-                    static_cast<float>(self->scale.x * 0.5 + self->scale.y));
+                const float radius = static_cast<float>(self->scale.x * 0.5 + self->scale.y);
+                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle, radius);
                 vertex[0].z = 0.0f;
                 reinterpret_cast<StripVector &>(vertex[0]) +=
-                    reinterpret_cast<const StripVector &>(self->position) +
+                    position +
                     reinterpret_cast<const StripVector &>(self->otherPosition) +
                     reinterpret_cast<const StripVector &>(self->translation);
                 ++vertex;
             }
             {
+                const StripVector &position = reinterpret_cast<const StripVector &>(self->position);
                 vertex[0].color = stripWord;
                 vertex[0].rhw = 1.0f;
                 vertex[0].u = self->uOffset + stripUv[1].x;
                 vertex[0].v = v + self->vOffset;
-                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
-                    static_cast<float>(self->scale.y - self->scale.x * 0.5));
+                const float radius = static_cast<float>(self->scale.y - self->scale.x * 0.5);
+                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle, radius);
                 vertex[0].z = 0.0f;
                 reinterpret_cast<StripVector &>(vertex[0]) +=
-                    reinterpret_cast<const StripVector &>(self->position) +
+                    position +
                     reinterpret_cast<const StripVector &>(self->otherPosition) +
                     reinterpret_cast<const StripVector &>(self->translation);
                 ++vertex;
@@ -145,16 +147,17 @@
         for (int i = 0; i < remaining; ++i)
         {
             {
+                const StripVector &position = reinterpret_cast<const StripVector &>(self->position);
                 vertex[0].color = stripWord;
                 vertex[0].rhw = 1.0f;
                 const float spriteU = stripUv[0].x;
                 vertex[0].u = self->uOffset + spriteU;
                 vertex[0].v = v + self->vOffset;
-                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
-                    static_cast<float>(self->scale.x * 0.5 + self->scale.y));
+                const float radius = static_cast<float>(self->scale.x * 0.5 + self->scale.y);
+                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle, radius);
                 vertex[0].z = 0.0f;
                 reinterpret_cast<StripVector &>(vertex[0]) +=
-                    reinterpret_cast<const StripVector &>(self->position) +
+                    position +
                     reinterpret_cast<const StripVector &>(self->otherPosition) +
                     reinterpret_cast<const StripVector &>(self->translation);
                 ++vertex;
@@ -164,8 +167,8 @@
                 vertex[0].rhw = 1.0f;
                 vertex[0].u = self->uOffset + stripUv[1].x;
                 vertex[0].v = v + self->vOffset;
-                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle,
-                    static_cast<float>(self->scale.y - self->scale.x * 0.5));
+                const float radius = static_cast<float>(self->scale.y - self->scale.x * 0.5);
+                reinterpret_cast<AnimationExecutionPolarPoint *>(&vertex[0])->Set(angle, radius);
                 vertex[0].z = 0.0f;
                 reinterpret_cast<StripVector &>(vertex[0]) +=
                     reinterpret_cast<const StripVector &>(self->position) +

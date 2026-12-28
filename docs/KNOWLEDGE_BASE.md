@@ -6777,7 +6777,10 @@ hash in the low half. For a load through a pointer temporary the hash uses the
 temporary's id modulo 8 plus the displacement. An extra named local or an
 earlier inline call shifts later ids and can swap the operands of an unrelated
 addition. Changing the structure of an inline operator changes ids relative to
-each other; adding locals only shifts them together.
+each other; adding locals only shifts them together. In the final strip
+loops, using a direct member path on the second arc vertex fixed the operand
+order on the first one. The effect was not confined to the rewritten sum.
+[Final cold comparison](ANIMATION_EXECUTION.md#finish-the-two-strip-loops).
 
 **Reload order** at a use follows register-candidate ids, higher id first.
 Ids come from a last-in-first-out free list (`0x3A3C0`, `0x79510`):
