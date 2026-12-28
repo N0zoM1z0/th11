@@ -14,11 +14,12 @@ void __stdcall AddSecondaryPlayerValue(int amount);
 
 namespace
 {
-// State 3 retains a distinct aggregate multiply before the rounded sum.
-__forceinline CameraVector ScaleAttractionVelocity(const CameraVector &value, float scale)
+// Round the three products into the state-3 movement vector before adding it.
+__forceinline void ScaleAttractionVelocity(CameraVector &movement, const CameraVector &value, double scale)
 {
-    CameraVector result = { value.x * scale, value.y * scale, value.z * scale };
-    return result;
+    movement.x = static_cast<float>(value.x * scale);
+    movement.y = static_cast<float>(value.y * scale);
+    movement.z = static_cast<float>(value.z * scale);
 }
 
 struct ItemMovementVector
@@ -84,8 +85,8 @@ int __stdcall UpdateItemManager(ItemInf *self)
             if (--item->group < 0)
             {
                 item->state = 2;
-                AnimationFileView *file = g_SecondaryActorFiles->file;
                 int script = item->kind + 0x60;
+                AnimationFileView *file = g_SecondaryActorFiles->file;
                 ResetAnimationVm(&item->animation);
                 reinterpret_cast<unsigned char *>(&item->animation)[0x41d] = 0x10;
                 reinterpret_cast<unsigned char *>(&item->animation)[0x41c] = 0x10;
@@ -141,7 +142,8 @@ attract:
             reinterpret_cast<SecondaryDropPolarVector *>(&item->velocity)->SetPolar(
                 AngleToSecondaryPlayer(&item->position), AttractionSpeed(item));
             CameraVector &position = item->position;
-            CameraVector movement = ScaleAttractionVelocity(item->velocity, g_AnimationTimeScale);
+            CameraVector movement;
+            ScaleAttractionVelocity(movement, item->velocity, g_AnimationTimeScale);
             position.x = movement.x + position.x;
             position.y = movement.y + position.y;
             position.z += movement.z;
@@ -278,10 +280,10 @@ attract:
 
             if (item->state != 4 && item->state != 3)
             {
-                unsigned int focused = reinterpret_cast<const ReplayInputRepeatView *>(&g_InputState)->current & 8;
-                if ((focused && !(player->otherMinimum.x > maximum.x || player->otherMinimum.y > maximum.y ||
+                const unsigned int keys = reinterpret_cast<const ReplayInputRepeatView *>(&g_InputState)->current;
+                if (((keys & 8) && !(player->otherMinimum.x > maximum.x || player->otherMinimum.y > maximum.y ||
                     player->otherMaximum.x < minimum.x || player->otherMaximum.y < minimum.y)) ||
-                    (!focused && !(player->fullMinimum.x > maximum.x || player->fullMinimum.y > maximum.y ||
+                    (!(keys & 8) && !(player->fullMinimum.x > maximum.x || player->fullMinimum.y > maximum.y ||
                     player->fullMaximum.x < minimum.x || player->fullMaximum.y < minimum.y)))
                 {
                     item->state = 4;

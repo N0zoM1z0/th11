@@ -199,6 +199,23 @@ and 410 after diagnostic replay of all 117 fields. Remaining gaps include the
 frame, pickup position in EBX instead of ESI, and the focus-box x87 paths.
 See `.analysis/item-next/{mixed-width-cold-fields,mixed-width-diagnostic-replay,replay-focus-field-forms}.log`.
 
+### Recover the native frame and focus-branch layout
+
+Snapshot the full gameplay key word, then test bit `8` separately in the
+focused and unfocused bounds checks. VC9 keeps all four bounds live through
+the focused checks and restores their common failure path and x87 cleanup.
+The focus mask and player base still use ECX/EDX instead of native EDX/ECX.
+
+Write the state-3 movement vector through an output reference, using a
+`double` scale and rounding each product to `float`. The output-reference
+form with a `float` scale recovered the frame but added four bytes to the
+first multiply sequence. The `double` form restores the `0x5C` frame and
+the 2,544-byte extent together, including all 16 table destinations. Reading
+the delayed sprite script before the animation file also restores the setup
+at `+0x93`. The cold owner has 141 masked differences, or 144 after diagnostic
+replay of all 117 fields. The pickup receiver registers and a few x87 operand
+orders remain. See `.analysis/item-next/unmasked-focus-{cold-frame,cold-tables,diagnostic-replay}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
