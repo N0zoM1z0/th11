@@ -55,6 +55,23 @@ Evidence: `.analysis/dialogue-next/panel-score-cold.log`,
 `panel-score-cold-fields.log`, `panel-score-abi.log`, and
 `best-panel-score.log` in the same directory.
 
+### Recover the unannotated second line's width
+
+Bind the second line's stored `AnimationVmId` by reference and zero the two
+adjacent progress words together. In a warm link the second plain-text path
+then matches after field replay, including the EDX ID push before the renderer
+load, the EBX slot address across the text call, and the shared zero for both
+progress stores. An aggregate initializer with separate zeroes emitted two
+`xor` instructions and made the arm two bytes long.
+
+The `memset` form restores opcode 17's 731-byte extent and leaves ten local
+byte differences after replaying its 42 fields. All ten are in the first
+plain line's ID/renderer setup. The change also restores stage 1's portrait
+width, but shifts other entries; all 457 field roles still pair and the full
+6,980-byte replay has 5,155 differences, versus 4,307 for maintained source.
+Keep it as a local control. See
+`.analysis/dialogue-next/{plain-line-memset-local,second-line-full-binding-roles}.log`.
+
 ## 2026-11-27: native selection switches
 
 Frontier `run-secondary-dialogue-frontier` compiles `SecondaryDialogue.cpp` as
