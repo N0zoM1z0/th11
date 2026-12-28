@@ -15,21 +15,17 @@ v1.00a executable, function by function. The whole executable is not yet exact.
   and cold-replay only affected exact units. Use plain commit messages without
   prefixes or trailers.
 
-## Local HUD handoff
+## HUD checkpoint
 
-On the original workstation, the pending `src/SecondaryHud.cpp` change
-restores the gauge mask register and dialogue timer operand order. The cold
+The gauge mask register and dialogue timer operand order now match. The cold
 HUD owner remains 4,716 bytes: 21 masked differences, or 25 after replaying all
-106 fields. This is frontier progress, not exact credit. The previous
-committed control has 32 field-replayed differences.
+106 fields. All 30 affected exact units passed in 26 cold contexts. The actor
+frontier in that replay's actor image still has all 770 fields and the same
+six byte differences at `+0x2D09..+0x2D0E`.
 
-The affected replay was started for 30 exact units in 26 contexts. Check
-`.analysis/hud-next/gauge-tick-cold-affected.log`
-(and its `.status` file once it exits) before editing `src/SecondaryHud.cpp` or
-cleaning its build outputs. The queued auto-commit/push and follow-up probes
-were canceled for handoff. If the replay passed, check the actor frontier in
-its own link context before checkpointing the HUD change. Do not rerun a
-finished replay merely because the handoff changed.
+See `.analysis/hud-next/gauge-tick-cold-affected.log` and
+`.analysis/actor-last/post-gauge-strict.json`. Reuse those results for this
+checkpoint rather than repeating the compilation.
 
 ## Current exact state and open owners
 
@@ -50,7 +46,7 @@ regenerate the queue. Its only authored function without a unit is
 | `ExecuteSecondaryActorInstruction` `0x412E30` | 6 of 16,556 after field replay | Opcode `156` needs the name address formed from EDI after the length load, without changing `100`'s register allocation or frame `0x310`. [Notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left). |
 | `RunSecondaryScript` `0x45B860` | 134 masked of 7,093 | Stack homes in `54/56/58`, stack-read operand order, and the raw-word path in float negate. Case-local arithmetic operands made the owner four bytes too long. [Notes](SECONDARY_INTERPRETER_CODEGEN.md#keep-the-popped-value-across-the-type-read). |
 | `RunSecondaryDialogue` `0x41D380` | 3,242 masked of 6,980 | Four table bases and all 457 field roles are recovered. The current graph still needs the speech x87 reloads, portrait allocation, and four of 79 hidden-result homes. [Notes](SECONDARY_DIALOGUE.md#restore-the-four-switch-table-bases). |
-| `UpdateSecondaryHud` `0x41B380` | 25 after field replay of 4,716 in the local candidate | Restore the badge-list register roles and renderer load at `+0x9F5` without merging the empty-list tail store. The other gap is the tracked-VM zero comparison. [Notes](SECONDARY_HUD.md). |
+| `UpdateSecondaryHud` `0x41B380` | 25 after field replay of 4,716 | Restore the badge-list register roles and renderer load at `+0x9F5` without merging the empty-list tail store. The other gap is the tracked-VM zero comparison. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` and `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 emitted/native bytes | The controller's `motion.velocity` induction base is recovered. Its second radius pointer, timer x87 path and compose ABI remain open. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-the-region-motion-subobject-before-advancing-its-timer). |
 | `UpdateItemManager` `0x423550` | 1,017 masked; 2,552/2,544 emitted/native bytes | Power-item labels and conversion-call ABI are corrected. Frame layout, gauge tails and attraction branches remain. [Notes](ITEM.md#restore-the-power-item-switch-destinations). |
 | `UpdateMenuPage0D` `0x4408F0` | 2,660/2,668 bytes, 94 fields in the strongest existing sibling links | The menu pointer already arrives in EAX. Use the parser copy helper's native carried count to investigate the ECX/EDI argument split and frame gap. [Notes](MENU_MUSIC_ROOM.md#current-link-controls). |
@@ -78,9 +74,9 @@ Do not wrap builds in `flock .tools/heavy-tool.lock`; the Wine runner owns it.
 The workstation keeps the focused logs and overlays in `.analysis/`:
 
 - `hud-next/gauge-tick-cold-{build,binding-review,windows,affected}.log`;
-  `gauge-tick-list-header.py` is an unrun probe for the remaining publish gap.
-- `actor-last/` and `dialogue-next/`: codegen comparisons and prepared private
-  variants. `dialogue-next/post-gauge-result-home-control.log` distinguishes
+  the `badge-append-method.py` and `gauge-tick-list-header.py` diagnostics test
+  the remaining renderer reload and register split.
+- `actor-last/` and `dialogue-next/`: codegen comparisons and private variants. `dialogue-next/post-gauge-result-home-control.log` distinguishes
   the current four home mismatches from the older all-79 control.
 - `interpreter-last/`, `emitter-next/`, and `menu-room-next/`: current control
   evidence and the prepared cursor/parser experiments.

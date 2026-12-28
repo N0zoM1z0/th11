@@ -6814,6 +6814,15 @@ of the function. A separate `double` delta followed by `+=` also restores the
 native x87 crop order where swapping the sum's operands did not.
 See [the HUD registry comparison](SECONDARY_HUD.md#keep-the-badge-registry-receivers-separate).
 
+## The HUD gauge and timer source choices interact with register allocation
+
+Writing the gauge width before the dirty bit puts the shared mask in EAX
+without moving the emitted stores. Naming the timer scale pointer, rather
+than only its value, fixes the dialogue tick's x87 order. Adding the otherwise
+matching tracked-VM guard snapshot undoes that timer improvement. Compare the
+whole inlined owner before composing local register fixes. See
+[the cold HUD comparison](SECONDARY_HUD.md#restore-the-gauge-mask-and-dialogue-timer-order).
+
 ## Retire standalone VMs separately from VM trees
 
 In the HUD dialogue releases, spelling the standalone and tree cases

@@ -1,13 +1,29 @@
 # Complete secondary HUD update
 
 **Current state (2026-12-28):** non-exact, 4,716/4,716 candidate/native bytes with
-28 differences after masking linked fields (`update-secondary-hud-backlog`
+21 differences after masking linked fields (`update-secondary-hud-backlog`
 in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed
 boundaries and compiler observations are separate from exact acceptance; this
 function remains non-exact. Original class identity and TU partition are open.
+
+## Restore the gauge mask and dialogue timer order
+
+Store the gauge width before marking it dirty in source. VC9 still schedules
+the flag updates as in the target, now using EAX for their shared mask `8`.
+Snapshot the timer's scale pointer after storing `previous`. This restores the
+scale-first x87 addition in the dialogue tick without changing the final HUD
+tick. A separate snapshot of the tracked-VM guard fixes that comparison in
+isolation but reverses the dialogue operands again when combined with these
+changes.
+
+The complete cold body remains 4,716 bytes. Replaying all 106 fields leaves 25
+differing bytes: two in the tracked-VM zero comparison and 23 in the badge
+publisher. The renderer load is still at candidate `+0x9EF` instead of native
+`+0x9F5`; the other 105 fields, all 27 calls and all stage-table targets align.
+See `.analysis/hud-next/gauge-tick-cold-{binding-review,windows}.log`.
 
 ## Keep the badge registry receivers separate
 
@@ -17,11 +33,11 @@ aligns the badge loop exit with native. Accumulating the crop delta in two
 steps also restores the x87 UV load and store order. All 27 calls and the
 seven stage table targets now land at their native offsets.
 
-Replaying all 106 linked fields leaves 32 differing bytes. The main gap is the
-23 bytes in badge publication: the early ECX/EDX allocation is reversed, and
-the renderer reload moves ahead of the final two node link stores. The other
-sites are the tracked-VM null comparison (two bytes), gauge dirty-bit register
-(three), and dialogue timer operand order (four). See
+At this checkpoint, replaying all 106 linked fields left 32 differing bytes.
+Badge publication accounted for 23: the early ECX/EDX allocation was reversed,
+and the renderer reload moved ahead of the final two node link stores. The
+other sites were the tracked-VM null comparison (two bytes), gauge dirty-bit
+register (three), and dialogue timer operand order (four). See
 `.analysis/hud-next/distinct-cold-{ranges,roles,windows}.log`.
 
 ## Restore the badge layout and dialogue release registers

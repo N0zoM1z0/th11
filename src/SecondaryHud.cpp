@@ -22,8 +22,8 @@ __forceinline void SetRightTextureU(AnimationVmView &vm, float u)
 }
 __forceinline void SetWidth(AnimationVmView &vm, float width)
 {
-    vm.flags.value |= 8;
     vm.width = width;
+    vm.flags.value |= 8;
 }
 __forceinline short &Event(void *vm)
 { return *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(vm) + 0x37c); }
@@ -70,14 +70,15 @@ __forceinline void Tick(StageTimerView *self)
 {
     int previous = self->current;
     self->previous = previous;
-    if (*self->scale > static_cast<double>(0.99f) && *self->scale < 1.01f)
+    const float *scaleAddress = self->scale;
+    if (*scaleAddress > static_cast<double>(0.99f) && *scaleAddress < 1.01f)
     {
         self->current = AddInteger(previous, 1);
         self->fraction = static_cast<float>(self->fraction + 1.0);
     }
     else
     {
-        const float scale = *self->scale;
+        const float scale = *scaleAddress;
         self->fraction = scale + self->fraction;
         self->current = static_cast<int>(self->fraction);
     }
