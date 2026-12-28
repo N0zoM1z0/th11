@@ -52,6 +52,16 @@ cursor is `position.y` (`+0x60`). See
 `.analysis/emitter-next/aligned-{control-fields,main-factory-windows}.log`.
 The 24-byte slot wrapper at `0x4355F0` is exact.
 
+Advance each auxiliary loop through the `idB4` field. Guard the max-power
+pass with `count > 0`, then decrement to nonzero instead of testing
+`remaining > 0` on every iteration. VC9 emits the native memory subtract
+and `JNZ`. Both field cursors and the guarded countdown leave a private
+2,524-byte owner with 1,682 masked differences. Sharing the main factory tail
+on that control cuts it to 2,492 bytes but shrinks the frame from native
+`0x40` to `0x38`. The main scan already reloads the renderer for the
+secondary list; its cursor still points at `position.y`. See
+`.analysis/emitter-next/aligned-countdown.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
