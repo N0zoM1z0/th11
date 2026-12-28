@@ -1,13 +1,31 @@
 # Complete secondary HUD update
 
-**Current state (2026-12-28):** non-exact, 4,712/4,716 candidate/native bytes with
-2,059 differences after masking linked fields (`update-secondary-hud-backlog`
+**Current state (2026-12-28):** non-exact, 4,716/4,716 candidate/native bytes with
+624 differences after masking linked fields (`update-secondary-hud-backlog`
 in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed
 boundaries and compiler observations are separate from exact acceptance; this
 function remains non-exact. Original class identity and TU partition are open.
+
+## Restore the badge layout and dialogue release registers
+
+Create retained badges before the removal arm in the emitted layout and skip
+the clear for an already empty removed slot. Keep tail publication after the
+list insertion branches. All three call sites at the start of badge creation
+now land at their original offsets; the unlock call is still ten bytes early.
+The HUD link now includes the real `ResetAnimationVm`, restoring the pool
+allocator's 177-byte shape without changing the HUD bytes in the same control.
+
+Distinguishing a standalone VM from a related tree during dialogue release
+restores the renderer in ESI and the retirement mask in EDX. The separate
+complemented boss-visibility tests and the timer's scale snapshot also restore
+the native tail. All 106 linked field roles pair, the stage table is at its
+native base, and `+0xC8A` through the end matches after field replay (1,506
+bytes). The complete body still differs at 700 bytes after that replay. Most
+remaining differences are in badge publication and the first dialogue release.
+See `.analysis/hud-next/tree-case-cold-{ranges,roles,windows}.log`.
 
 ## Bind the digit sprites to their actual owner
 

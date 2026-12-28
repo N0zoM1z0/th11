@@ -25,9 +25,6 @@ __forceinline void SetWidth(AnimationVmView &vm, float width)
     vm.flags.value |= 8;
     vm.width = width;
 }
-struct HudBossFlagBits { unsigned int defeated : 1, unknown1 : 4, hidden : 1; };
-__forceinline HudBossFlagBits &BossFlags(SecondaryActorManagerView *boss)
-{ return reinterpret_cast<HudBossFlagBits &>(boss->state.flags); }
 __forceinline short &Event(void *vm)
 { return *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(vm) + 0x37c); }
 __forceinline unsigned char &Alpha(AnimationVmView *vm)
@@ -57,10 +54,14 @@ __forceinline void Release(BoundVmListsView *lists, unsigned int &id)
         BoundVmView *vm = FindDialogueVm(lists, id);
         if (vm)
         {
-            vm->flags |= 0x04000000;
-            if (!vm->marker018)
+            if (vm->marker018)
+                vm->flags |= 0x04000000;
+            else
+            {
+                vm->flags |= 0x04000000;
                 for (BoundVmNodeView *node = vm->related; node; node = node->next)
                     node->vm->flags |= 0x04000000;
+            }
         }
     }
     id = 0;
@@ -76,7 +77,8 @@ __forceinline void Tick(StageTimerView *self)
     }
     else
     {
-        self->fraction = *self->scale + self->fraction;
+        const float scale = *self->scale;
+        self->fraction = scale + self->fraction;
         self->current = static_cast<int>(self->fraction);
     }
 }
@@ -113,10 +115,7 @@ __forceinline unsigned int PublishBadge(AnimationVmView *vm)
     node->next = 0;
     node->previous = 0;
     if (!registry->first)
-    {
         registry->first = node;
-        registry->tail = node;
-    }
     else
     {
         AnimationVmNode *tail = registry->tail;
@@ -128,8 +127,8 @@ __forceinline unsigned int PublishBadge(AnimationVmView *vm)
         tail->next = node;
         node->previous = tail;
         registry = reinterpret_cast<HudVmRegistryView *>(g_RenderBatch);
-        registry->tail = node;
     }
+    registry->tail = node;
     ++registry->nextId;
     if (registry->nextId == 0) ++registry->nextId;
     vm->unknown000 = registry->nextId.value;
@@ -314,25 +313,29 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
                 self->title = id.value;
             }
 secondary_hud_badges:
+            int i = 0;
             unsigned int *slot = self->badges;
-            for (int i = 0; i < sizeof(self->badges) / sizeof(self->badges[0]); ++i, ++slot)
+            for (; i < sizeof(self->badges) / sizeof(self->badges[0]); ++i, ++slot)
             {
-                if (i >= self->badgeCount)
+                if (i < self->badgeCount)
+                {
+                    if (!*slot)
+                    {
+                        AnimationFileView *file = self->portraitFile;
+                        LockAnimations();
+                        AnimationVmView *vm = AllocateSceneAnimationVm();
+                        vm->flags.value |= 0x40000000;
+                        vm->persistent020 = 0x16;
+                        InitializeSceneAnimationVm(vm, file, i + 0x2e);
+                        const unsigned int id = PublishBadge(vm);
+                        UnlockAnimations();
+                        *slot = id;
+                    }
+                }
+                else if (*slot)
                 {
                     Signal(*slot, 1);
-                    *slot = 0;
-                    continue;
-                }
-                if (*slot) continue;
-                AnimationFileView *file = self->portraitFile;
-                LockAnimations();
-                AnimationVmView *vm = AllocateSceneAnimationVm();
-                vm->flags.value |= 0x40000000;
-                vm->persistent020 = 0x16;
-                InitializeSceneAnimationVm(vm, file, i + 0x2e);
-                const unsigned int id = PublishBadge(vm);
-                UnlockAnimations();
-                *slot = id;
+                    *slot = 0;                }
             }
             master = g_SecondaryMaster;
             goto secondary_hud_dialogue;
@@ -373,7 +376,9 @@ secondary_hud_dialogue:
         }
         master = g_SecondaryMaster;
     }
-    if (master && master->Slot(0) && !BossFlags(master->Slot(0)).hidden && !BossFlags(master->Slot(0)).defeated)
+    if (master && master->Slot(0) &&
+        ((~(master->Slot(0)->state.flags >> 5) & 1) != 0) &&
+        ((~master->Slot(0)->state.flags & 1) != 0))
     {
         SecondaryActorManagerView *boss = master->Slot(0);
         bool spell = (SecondaryActorSpell()->flags & 1) != 0;

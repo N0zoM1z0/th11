@@ -6805,6 +6805,15 @@ A loop bound read directly from memory (`i < record->count`) is hoisted into
 the preheader. If the original reloads a pointer from the stack for that one
 load, try the loop without a length local.
 
+## Retire standalone VMs separately from VM trees
+
+In the HUD dialogue releases, spelling the standalone and tree cases
+separately lets VC9 keep the renderer in ESI and the retirement mask in EDX.
+The earlier spelling performed the same updates but interchanged those
+registers across all eight releases. With the corrected layout, the final
+seven releases match at their native offsets. See
+[the HUD release comparison](SECONDARY_HUD.md#restore-the-badge-layout-and-dialogue-release-registers).
+
 ## A forwarding call can change the caller's register split
 
 In `UpdateSecondaryHud`, calling the sprite-file member directly instead of
