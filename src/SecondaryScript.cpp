@@ -74,8 +74,10 @@ __forceinline int PopIntValue(SecondaryStack *stack, SecondaryValue *value)
     {
         stack->top = Add(stack->top, -4);
         value->bits = *reinterpret_cast<DWORD *>(stack->data + stack->top);
+        int result = value->integer;
         stack->top = Add(stack->top, -4);
-        if (static_cast<char>(stack->data[stack->top]) == 'f') return static_cast<int>(value->real);
+        if (static_cast<char>(stack->data[stack->top]) == 'f') result = static_cast<int>(value->real);
+        return result;
     }
     return value->integer;
 }

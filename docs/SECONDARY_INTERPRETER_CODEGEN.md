@@ -1,10 +1,9 @@
 # Large interpreter: operand storage, evaluation order and dispatch layout
 
-**Current state (2026-12-27):** non-exact, 7,093/7,093 candidate/native bytes with 208
-differing (`run-secondary-script-frontier` in [frontiers.toml](../config/frontiers.toml), which
-supersedes the checkpoint figures below). Start at
-[Only stack reads are left](#only-stack-reads-are-left-2026-12-27); the earlier sections
-record how the function got there.
+**Current state:** non-exact, 7,093/7,093 candidate/native bytes with 134
+differing (`run-secondary-script-frontier` in [frontiers.toml](../config/frontiers.toml)).
+Start at [Keep the popped value across the type read](#keep-the-popped-value-across-the-type-read);
+the earlier sections record how the function got there.
 
 The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
 At the first checkpoint:
@@ -324,4 +323,26 @@ The remaining differences are:
   ECX and the value in EAX, ours uses EAX for `top`, and `54/56/58` also permute
   the slots `+0x4C/+0x50/+0x54`.
 
-The four arms share one helper, so start with its form.
+The four arms share one helper.
+
+## Keep the popped value across the type read
+
+In `PopIntValue`, copy the integer interpretation of the popped word to
+`result` before moving the stack top past the type word. Convert to an integer
+only if the type is `f`. This keeps the word in EAX and the stack top in ECX,
+and makes the non-float branch skip the reload used by the underflow path.
+Moving the snapshot after the second decrement adds instructions instead.
+
+The cold interpreter stays at 7,093 bytes and goes from 208 to 134
+field-masked differing bytes. The rewrite removes 81 differences and adds
+seven base/index swaps elsewhere. All 130 external fields and 63 local
+fields are unchanged from the previous candidate, and `UpdateSecondaryScripts`
+passes its own cold exact comparison.
+
+Opcode `84` now matches once its three calls are paired. In `54/56/58` the
+pop and arithmetic register roles match, but their operand homes are still
+cyclically permuted: native `0x50/0x54/0x4C`, candidate `0x54/0x4C/0x50`.
+Start with those homes before changing the common stack addressing. The
+neighboring float-negate arm and the trace tail's zero/one setup at `+0x19F0`
+also still differ; at the trace tail, field masking hides part of the call
+schedule difference.
