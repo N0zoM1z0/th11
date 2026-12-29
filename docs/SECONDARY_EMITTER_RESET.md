@@ -168,6 +168,16 @@ changing the shared TU would require checking 35 exact units in 21 contexts.
 Evidence: `.analysis/emitter-next/{offset-branch-publication,offset-branch-replay}.log`
 and `build/probe-ltcg/vr/reset-secondary-player-emitters-backlog/emitter-focus-pair-publish.cpp`.
 
+Naming the main switch's selection before dispatch makes the case-3 X and Y
+loads start from the selected offset pair. The 2,508-byte control drops to
+1,318 positioned differences after all 79 fields, with the same seven
+matching table entries. It still takes `position.y` as the main cursor and
+reads the old VM ID before publishing both owner coordinates. Giving
+`ReadFixedPoint` the actual Y member does not move that cursor and restores
+the unwanted fifth factory call. Instead, compare the coordinate stores and
+ID read at `+0x26C..+0x281` before changing the factory arms again.
+Evidence: `.analysis/emitter-next/{selection-case2-addresses,main-offset-output-field-roles,main-position-before-id-clear}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
