@@ -403,6 +403,24 @@ Private evidence in `.analysis/dialogue-resume/`: the native span
 `clear-bonus-window-roles.log`, `replay-root-difficulty-field-audit.log`,
 and `portrait-event-window-roles.log`.
 
+### Separate the stage 7 counter test from its increment
+
+Bind the selected counter as an `int &`, then require a fresh access on the
+increment only. The volatile increment control restores the native
+selection registers, the memory compare and `INC [EAX]`, and the whole
+75-byte stage 7 exit window at `+0x19CE..+0x1A18`. The ordinary reference
+instead forwards the tested value through a register. Repeating the index
+expression or making the comparison volatile does not recover the window.
+
+Initializing the stage 6 bonus before the first score call restores the
+zeroing instruction at `+0x186C` without changing the bonus switch widths.
+The last 25 differences in the 669-byte clear arm are ESI/EDI exchanges:
+native keeps the HUD in EDI and the bonus in ESI. The warm parent remains
+6,980 bytes with all 457 fields and 2,697 positioned differences, down from
+2,877. Combining it with the portrait/speech variants loses the complete
+extent; keep these controls separate. Evidence:
+`.analysis/dialogue-next/{stage-seven-memory-increment-tail,stage-six-hud-bonus-field-roles,stage-six-hud-bonus-local,stage-clear-exact-windows}.log`.
+
 ### Preserve the entry and the matching switch arms
 
 The cold control already matches the 154-byte entry through `ret 4`, after
