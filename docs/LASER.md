@@ -1264,6 +1264,15 @@ rectangle exits rather than changing the multiplication again.
 
 Evidence: `.analysis/rectangle-next/{native-leading-product.txt,resume-cold.log,leading-scale-storage-order.log,leading-scan-distance-lifetime.log,leading-reuse-finished-vector.log,leading-length-before-offset.log,radius-sibling-exit-flow.log}`.
 
+Reusing one scalar for the first point's Z zero, the leading trim count, and
+later fragment offsets preserves all three position addends as well as the
+native Y product. The 116 bytes at `+0x319..+0x38C` match directly. The full
+control is still 1,441 bytes: it drops two exit pops, moves one of the later
+pops, and changes a retained-run stack store. A field reread of the shortened
+length leaves the result unchanged. This separates the completed arithmetic
+window from the unresolved float-stack exits. Evidence:
+`.analysis/rectangle-next/{reused-leading-and-fragment-window.log,leading-trim-and-retained-length.log}`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two
