@@ -1,10 +1,10 @@
 # Secondary dialogue interpreter
 
 **Current state:** `RunSecondaryDialogue` at `0x41D380` is 6,980/6,980
-bytes with 2,742 differences after masking linked fields and 3,684 after
+bytes with 2,185 differences after masking linked fields and 2,877 after
 replaying them at their emitted positions. Its source is
 `src/SecondaryDialogue.cpp` and the portrait and clear fragments. All four
-switch tables start at their native offsets, and 16 of 27 primary entries
+switch tables start at their native offsets, and 18 of 27 primary entries
 match.
 
 ## Capture the file before computing the follow-up sprite index
@@ -95,6 +95,27 @@ has 246 bytes against 244 native and 51 local differences. That control is
 out-of-line owner while resolving that layout.
 
 Evidence: `.analysis/dialogue-next/{speech-clear-call-visibility,speech-inline-clear-fields,speech-native-clear-local}.log`.
+
+### Pass the renderer slot by reference
+
+Taking the renderer pointer by `const &` in `RequiredVm` lets the global
+renderer stay an lvalue through the lookup. The dialogue's cold extent and
+all 457 field roles are unchanged, but replay differences drop from 3,684 to
+2,877. Opcode 11 now has its native 145-byte window with all eight fields
+replayed and no local differences, and 33 of the 46 table cells point to
+native offsets, up from 19. Opcode 17's remaining ten bytes and the six
+hidden-result home mismatches are unchanged. The smaller full-owner residual
+comes from other arms, not from fixing the first line's ID load.
+
+The two pause-menu owners link against this dialogue TU. The renderer change
+moved their opening `g_RenderBatch` field from `+0x57` to `+0x5E`: VC9 stored
+the new menu state before loading the renderer and pushing the root ID.
+Capturing the root ID and renderer before the state change in both menus
+restores the native order. Limiting the dialogue change to one text site
+still moves the field in both menus.
+
+Evidence: `.analysis/dialogue-next/renderer-lvalue-cold-{fields,homes,local}.log`
+and `renderer-lvalue-pause-{field-deltas,controls}.log` in the same directory.
 
 ## 2026-11-27: native selection switches
 

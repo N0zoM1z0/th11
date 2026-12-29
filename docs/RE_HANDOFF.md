@@ -43,7 +43,7 @@ explain why states 2 and 3 need separate source forms.
 | --- | --- | --- |
 | `ExecuteSecondaryActorInstruction` `0x412E30` | 6 of 16,556 after field replay | Opcode `156` needs the name address formed from EDI after the length load, without changing `100`'s register allocation or frame `0x310`. [Notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left). |
 | `RunSecondaryScript` `0x45B860` | 134 masked of 7,093 | Stack homes in `54/56/58` and `85`, stack-read operand order, and the trace tail. Moving the three cursor advances into the trace reader only fixes two unrelated address operands in a warm link. [Notes](SECONDARY_INTERPRETER_CODEGEN.md#track-stack-homes-separately-from-the-trace-tail). |
-| `RunSecondaryDialogue` `0x41D380` | 3,684 after replay of 457 fields | Opcode 17 now has its native 731-byte width and ten local differences. Fix the first plain line's ID setup, speech x87 reloads, and portrait allocation. [Notes](SECONDARY_DIALOGUE.md#recover-the-unannotated-second-lines-width). |
+| `RunSecondaryDialogue` `0x41D380` | 2,877 after replay of 457 fields | The renderer lvalue restores opcode 11. Fix opcode 17's ten first-line differences, then carry the private speech reload control into the native layout and recover the portrait registers. [Notes](SECONDARY_DIALOGUE.md#pass-the-renderer-slot-by-reference). |
 | `UpdateSecondaryHud` `0x41B380` | 23 after field replay of 4,716 | Restore the badge-list register roles and renderer load at `+0x9F5` without merging the empty-list tail store. [Notes](SECONDARY_HUD.md). |
 | `UpdateSecondaryPlayerMovement` `0x430290` and `UpdateSecondaryPlayerController` `0x431070` | 2,920/2,896 and 2,800/2,888 emitted/native bytes | The controller's `motion.velocity` induction base is recovered. Its second radius pointer, timer x87 path and compose ABI remain open. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-the-region-motion-subobject-before-advancing-its-timer). |
 | `UpdateItemManager` `0x423550` | 82 after replay of 117 fields | The shared attraction stop now clears X before Y. The pickup position and score locals use EBX/ESI instead of ESI/EBX; reusing the state-1 player puts that base in ECX but disrupts the x87 layout. [Notes](ITEM.md#clear-x-before-y-when-attraction-stops). |
@@ -74,8 +74,9 @@ The workstation keeps the focused logs and overlays in `.analysis/`:
 - `hud-next/gauge-tick-cold-{build,binding-review,windows,affected}.log`.
   The badge splice and paired list-header trials did not improve the reload
   or register split; see `badge-append-method.log` and `gauge-tick-list-header.log`.
-- `actor-last/` and `dialogue-next/`: codegen comparisons and private variants. `dialogue-next/post-gauge-result-home-control.log` distinguishes
-  the current four home mismatches from the older all-79 control.
+- `actor-last/` and `dialogue-next/`: codegen comparisons and private variants.
+  `dialogue-next/renderer-lvalue-cold-homes.log` lists the six remaining
+  hidden-result home mismatches.
 - `interpreter-last/`, `emitter-next/`, and `menu-room-next/`: current control
   evidence and the prepared cursor/parser experiments.
 - `helpers/lk.py`, `helpers/vrc.py`, `helpers/side.py` and `helpers/c2trace.py`:

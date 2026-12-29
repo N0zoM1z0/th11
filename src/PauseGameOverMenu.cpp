@@ -83,10 +83,9 @@ __forceinline void SignalChoice(PauseMenuView *self)
 {
     SignalSecondaryAnimationEvent(self->root, static_cast<short>(self->selection.current + 7));
 }
-__forceinline void SignalOpening(PauseMenuView *self)
+__forceinline void SignalOpening(AnimationVmId id, RenderBatchView *renderer)
 {
-    AnimationVmId id = self->root;
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
+    AnimationVmView *vm = FindAnimationVmById(renderer, id);
     if (vm)
     {
         reinterpret_cast<SecondaryActorAnimationView *>(vm)->event = 2;
@@ -128,8 +127,10 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
         if (self->time.current >= 10 && (g_InputState.pressed & 0x80001))
         {
             g_SoundManagerQueue.QueueEffect(10);
+            const AnimationVmId id = self->root;
+            RenderBatchView *renderer = g_RenderBatch;
             self->state = 21;
-            SignalOpening(self);
+            SignalOpening(id, renderer);
             SetStageTimer(&self->time, 0);
         }
         break;
