@@ -37,6 +37,9 @@ explain why states 2 and 3 need separate source forms. The startup checkpoints
 223 bytes and seven fields in the [line-reader context](MENU_MUSIC_ROOM.md#exact-position-tween).
 `DrawMenuPage0B` matches all 1,183 bytes and 52 fields; see the
 [pointer slots and direct variadic calls](MENU_CONTROLLER.md#exact-replay-selection-draw-pointer-slots-and-direct-variadic-calls).
+`RefillMusicBuffer` and `PlayMusicStream` match 570/133 bytes and eight/five
+fields after [separating the decoder's memory bounds](MUSIC_STREAM.md#snapshot-the-memory-read-bounds-to-close-refill-and-playback).
+The restored refill boundary also closes [the 119-byte sound base constructor](MUSIC_FACTORIES.md#base-and-streaming-constructiondestruction).
 
 ## Open owners
 

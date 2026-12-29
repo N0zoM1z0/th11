@@ -3,8 +3,8 @@
 The initial streaming checkpoint added26 complete source mappings /3,230 target
 bytes, including refill570 and streaming update543, and17 cold exact owners
 /1,185 bytes. The later [device checkpoint](AUDIO_DEVICE.md) adds5 source
-mappings and9 exact owners, including four closures below. Five original
-streaming owners remain non-exact. The table records their current state.
+mappings and9 exact owners, including four closures below. The table records
+the current state of the streaming owners.
 Thirteen omitted entries are recovered, bringing inventory to2,060. Twenty-three
 new boundary/origin reviews supplement eight previously reviewed owners;
 all31 reviewed origins remain indeterminate.
@@ -13,9 +13,9 @@ all31 reviewed origins remain indeterminate.
 | --- | --- | ---: | --- |
 | RestoreMusicBuffer | 45A930 | 93 | Exact;1 field |
 | SelectAvailableMusicBuffer | 45A990 | 100 | Exact;1 field |
-| RefillMusicBuffer | 45A6F0 | 570 | Source;569 /504 diagnostic differences |
+| RefillMusicBuffer | 45A6F0 | 570 | Exact; 8 fields |
 | ResetMusicBufferPositions | 45ACD0 | 52 | Exact; no fields |
-| PlayMusicStream | 45AA60 | 133 | Source;132 /18 |
+| PlayMusicStream | 45AA60 | 133 | Exact; 5 fields |
 | StopMusicStream | 45AB70 | 129 | Exact;1 field |
 | PauseMusicStream | 45AC00 | 117 | Exact;2 fields |
 | ResumeMusicStream | 45AC80 | 77 | Exact;1 field |
@@ -24,7 +24,7 @@ all31 reviewed origins remain indeterminate.
 | OpenMusicDecoderFile | 45B220 | 164 | Exact;5 fields |
 | ConfigureMusicDecoder | 45B2D0 | 130 | Exact;4 fields |
 | ResetMusicDecoder | 45B3A0 | 223 | Exact;6 fields |
-| ReadMusicDecoder | 45B480 | 192 | Source;160 /177 |
+| ReadMusicDecoder | 45B480 | 192 | Source; 187 bytes, 137 masked differences |
 | QueryMusicBufferInterface | 45AA20 | 49 | Exact;1 field |
 | IsAnyMusicBufferPlaying | 45AD10 | 78 | Exact; no fields |
 | StepMusicFadeMode1 /2 /3 /4 | 45ADD0 /45AE20 /45AE60 /45AEA0 | 70 /51 /51 /57 | Exact;1 field each |
@@ -167,12 +167,10 @@ All four complete owners have cold zero proofs.
 
 The initial COM interface probe improved selector100 from44 to21 differences,
 any-playing78 from38 to13, and notification543 from538/428 to544/421. Refill
-was545 bytes/500 differences; corrected output/reset behavior now produces
-569/504. Selector and any-playing now have complete exact proofs. Refill
-receiver remains stack-passed in the
-candidate, while native uses EBX; decoder read uses extra private registers
-instead of native two stack arguments/RET8. Those calling-context differences
-propagate through the larger owners.
+was545 bytes/500 differences; corrected output/reset behavior produced
+569/504 in that earlier context. The receiver was stack-passed instead of
+native EBX, and the decoder read used extra private registers instead of two
+stack arguments and RET8.
 
 A genuine member-call refill experiment left its code generation unchanged
 and was not adopted. A public `/Ob2` probe left the large gaps unchanged but
@@ -185,6 +183,26 @@ source for base ctor119/destructor133/scalar-delete30 and streaming ctor48/
 scalar-delete36/plain tail11, plus both713/665 factories. Base133 and plain11
 are exact; scalar aliases and both constructors remain open. C++ generates
 actual vptr/deleting behavior, without guessed flag ABI wrappers.
+
+## Snapshot the memory read bounds to close refill and playback
+
+`ReadMusicDecoder` now captures `memorySize` and `memoryStart` separately
+before comparing the requested endpoint. When clipping, it subtracts the
+cursor from the captured base and then adds the length. VC9 stops folding
+this into a single endpoint subtraction and passes the destination and
+output pointer on the stack, as native does. The read owner is still five
+bytes short: the candidate loads the destination into EDX early instead of
+preserving the native EBP destination and its later reload.
+
+The same change moves the refill receiver from the stack to EBX and restores
+both decoder calls. `RefillMusicBuffer` now matches all 570 bytes and eight
+fields. The independent controller case in `probes/music-stream-context.cpp`
+keeps the EAX receiver for `PlayMusicStream`, which then matches all 133 bytes
+and five calls. In the queue-only context LTCG substitutes the global music
+pointer at the playback entry instead. The two exact units share the cold
+`MusicStream` PE/MAP/PDB family.
+
+Evidence: `.analysis/sound-queue-next/{read-decoder-native.txt,decoder-inputs.log,refill-music-buffer-generic-strict.json,play-music-stream-generic-strict.json}`.
 
 ## Cold proof and remaining scope
 

@@ -3278,6 +3278,29 @@ linkages = [
   { offset = 88, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0, addend = 0x0 },
 ]
 
+[units.refill-music-buffer]
+artifact_kind = "linked-pe"
+source = "src/MusicStream.cpp"
+inputs = ["src/MusicStream.hpp", "src/SoundQueue.hpp", "src/SoundBuffer.hpp", "src/SoundDevice.hpp"]
+support_sources = ["probes/music-stream-context.cpp", "src/SoundQueue.cpp"]
+output_dir = "build/match-linked/MusicStream"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MusicStreamProbe@44"
+functions = ["RefillMusicBuffer"]
+symbol = "?RefillMusicBuffer@@YGJPAUMusicSoundBaseView@@PAUSoundBufferView@@H@Z"
+target_address = 0x0045A6F0
+size = 570
+linkages = [
+  { offset = 0x48, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0048B080 },
+  { offset = 0xD2, type = "DIR32", symbol = "?g_MusicArchiveOffset@@3KA", target = 0x004C9094 },
+  { offset = 0xDC, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x0048B09C },
+  { offset = 0xFE, type = "REL32", symbol = "?ReadMusicDecoder@@YGJPAUMusicDecoderView@@PAXKPAK@Z", target = 0x0045B480 },
+  { offset = 0x192, type = "DIR32", symbol = "?g_MusicArchiveOffset@@3KA", target = 0x004C9094 },
+  { offset = 0x19E, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x0048B09C },
+  { offset = 0x1C5, type = "REL32", symbol = "?ReadMusicDecoder@@YGJPAUMusicDecoderView@@PAXKPAK@Z", target = 0x0045B480 },
+  { offset = 0x211, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
+
 [units.restore-music-buffer]
 artifact_kind = "linked-pe"
 source = "src/MusicStream.cpp"
@@ -3292,6 +3315,26 @@ target_address = 0x45a930
 size = 93
 linkages = [
   { offset = 36, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x48b080, addend = 0x0 },
+]
+
+[units.play-music-stream]
+artifact_kind = "linked-pe"
+source = "src/MusicStream.cpp"
+inputs = ["src/MusicStream.hpp", "src/SoundQueue.hpp", "src/SoundBuffer.hpp", "src/SoundDevice.hpp"]
+support_sources = ["probes/music-stream-context.cpp", "src/SoundQueue.cpp"]
+output_dir = "build/match-linked/MusicStream"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MusicStreamProbe@44"
+functions = ["PlayMusicStream"]
+symbol = "?PlayMusicStream@@YGJPAUMusicControllerView@@@Z"
+target_address = 0x0045AA60
+size = 133
+linkages = [
+  { offset = 0x17, type = "REL32", symbol = "?SelectAvailableMusicBuffer@@YGPAUSoundBufferView@@PAUMusicControllerView@@@Z", target = 0x0045A990 },
+  { offset = 0x31, type = "REL32", symbol = "?RestoreMusicBuffer@@YGJPAUSoundBufferView@@PAH@Z", target = 0x0045A930 },
+  { offset = 0x44, type = "REL32", symbol = "?RefillMusicBuffer@@YGJPAUMusicSoundBaseView@@PAUSoundBufferView@@H@Z", target = 0x0045A6F0 },
+  { offset = 0x4D, type = "REL32", symbol = "?ResetMusicBufferPositions@@YGJPAUMusicControllerView@@@Z", target = 0x0045ACD0 },
+  { offset = 0x5F, type = "REL32", symbol = "?SetMusicBufferVolume@@YGXPAUMusicControllerView@@H@Z", target = 0x0045AAF0 },
 ]
 
 [units.reset-music-buffer-positions]
@@ -3699,6 +3742,24 @@ size = 66
 linkages = [
   { offset = 26, type = "REL32", symbol = "_DirectSoundCreate8@12", target = 0x45f9b0, addend = 0x0 },
   { offset = 57, type = "REL32", symbol = "?ConfigurePrimarySoundFormat@@YGJPAUSoundDeviceOwnerView@@@Z", target = 0x459da0, addend = 0x0 },
+]
+
+[units.music-sound-base-constructor]
+artifact_kind = "linked-pe"
+source = "src/MusicStream.cpp"
+inputs = ["src/MusicStream.hpp", "src/SoundQueue.hpp", "src/SoundBuffer.hpp", "src/SoundDevice.hpp"]
+support_sources = ["probes/music-stream-context.cpp", "src/SoundQueue.cpp"]
+output_dir = "build/match-linked/MusicStream"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MusicStreamProbe@44"
+functions = ["MusicSoundBaseConstructor"]
+symbol = "??0MusicSoundBaseView@@QAE@PAPAUSoundBufferView@@KKPAUMusicDecoderView@@@Z"
+target_address = 0x0045A450
+size = 119
+linkages = [
+  { offset = 0x14, type = "DIR32", symbol = "??_7MusicSoundBaseView@@6B@", target = 0x00497CB4 },
+  { offset = 0x1E, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 0x50, type = "REL32", symbol = "?RefillMusicBuffer@@YGJPAUMusicSoundBaseView@@PAUSoundBufferView@@H@Z", target = 0x0045A6F0 },
 ]
 
 [units.music-sound-base-destructor]

@@ -331,10 +331,11 @@ HRESULT __stdcall ReadMusicDecoder(MusicDecoderView *self, void *destination, DW
         const unsigned char *source = self->cursor;
         if (!source) return NotInitialized;
         if (read) *read = 0;
-        ULONG_PTR cursor = reinterpret_cast<ULONG_PTR>(source);
-        ULONG_PTR end = reinterpret_cast<ULONG_PTR>(self->memoryStart) + self->memorySize;
-        if (cursor + bytes > end)
-            bytes = static_cast<DWORD>(reinterpret_cast<ULONG_PTR>(self->memoryStart) - cursor + self->memorySize);
+        const ULONG_PTR cursor = reinterpret_cast<ULONG_PTR>(source);
+        const DWORD length = self->memorySize;
+        const ULONG_PTR base = reinterpret_cast<ULONG_PTR>(self->memoryStart);
+        if (cursor + bytes > base + length)
+            bytes = static_cast<DWORD>(base - cursor) + length;
         memcpy(destination, source, bytes);
         self->cursor += bytes;
         if (read) *read = bytes;

@@ -12,7 +12,7 @@ five further omitted entries; all origins remain indeterminate.
 | --- | --- | ---: | --- |
 | CreateFileMusicStream | 459EB0 | 713 | 675 /590; EH ownership open |
 | CreateMemoryMusicStream | 45A1B0 | 665 | 595 /556; EH ownership open |
-| MusicSoundBaseConstructor | 45A450 | 119 | 116 /83 |
+| MusicSoundBaseConstructor | 45A450 | 119 | Exact; 3 fields |
 | MusicSoundBaseScalarDeletingDestructor | 45A4D0 | 30 | 30 /0; ambiguous MAP aliases |
 | MusicSoundBaseDestructor | 45A660 | 133 | Exact;4 fields |
 | MusicStreamingConstructor | 45AD60 | 48 | 48 /23 |
@@ -67,8 +67,11 @@ The base constructor allocates/copies a count-sized buffer pointer array, stores
 buffer size/count/decoder, calls actual refill and SetCurrentPosition0 while
 ignoring both results, then clears active/paused. The real derived caller passes
 count1; pinned LTCG naturally specializes the allocation/copy and count store.
-No artificial constant parameter use is added. Candidate116 versus target119
-still depends on refill's native EBX receiver versus candidate stack argument.
+The base constructor's remaining gap closed when the decoder bounds change
+restored refill's EBX receiver. In the same cold `MusicStream` family, its
+full 119 bytes match after replaying the base vtable, `operator new`, and
+refill call fields. Canonical unit `music-sound-base-constructor`; see
+`.analysis/sound-queue-next/music-sound-base-constructor-generic-strict.json`.
 
 Derived construction calls the base, clears notification fields60/64/68/6C and
 sets70. C++ emits the actual derived vptr. The description, owner, event and busy
@@ -134,5 +137,6 @@ Generic VM/frame/helper roles do not establish original game/header authorship.
 
 Removing the diagnostic entry's extra direct Read/Refill calls changed no larger
 owner code, both before and after actual factory/lifetime support; that hypothesis
-is rejected. Canonical diagnostic roots stay intact. Refill569/504, read160/177,
-notification544/421, reset-position220/160 and play132/18 still require work.
+is rejected. Canonical diagnostic roots stay intact. The later
+[decoder bounds change](MUSIC_STREAM.md#snapshot-the-memory-read-bounds-to-close-refill-and-playback)
+closed refill and playback without changing those roots.
