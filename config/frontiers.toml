@@ -938,4 +938,4 @@ function = "UpdateSecondaryHud"
 unit = "update-secondary-hud-backlog"
 candidate_size = 4716
 target_sha256 = "90e86a19683da799822587347235c41e6cc0d4fa86eda97bf39795ed69bef1b3"
-residual = ["9AD", "9C0", "9C2", "9CA", "9D0", "9D8", "9DE", "9E1", "9E5", "9E8", "9EB", "9ED-9EE", "9F3-9F8"]
+residual = ["3A9", "4D7", "4E1", "4EE", "564", "59E", "5A0", "5AC", "5B2", "625", "627", "62A", "632", "642", "651", "653", "65E", "681", "6F2", "6F4", "700", "706", "785", "787", "78A", "796", "7A6", "7B1", "7B3", "7BE", "7D7", "958", "961", "9AD", "9BF-9D0", "9D5-9EC", "9F1-A00", "A02-A0B", "A10-A19", "A1E-A2A", "A2F-A30", "A35-A36", "A3B-A51", "A53-A55", "A5A-A71", "A76-A9B", "A9D-AB5", "AB7-AC8", "ACB-ADD", "AE2-AE5", "AE7-AF6", "AFB-B3A", "B3C-B51", "B53-B66", "B6B-B74", "B76-B9A", "B9F-BAF", "BB4-BBC", "BC1-BCF", "BD4-BDF", "BE2-BEF", "BF4-C12", "C17", "C19-C66", "C68-C6F"]

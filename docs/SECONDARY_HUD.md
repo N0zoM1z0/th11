@@ -1,13 +1,32 @@
 # Complete secondary HUD update
 
-**Current state (2026-12-28):** non-exact, 4,716/4,716 candidate/native bytes with
-19 differences after masking linked fields (`update-secondary-hud-backlog`
-in [frontiers.toml](../config/frontiers.toml)).
+**Current state:** 4,716/4,716 candidate/native bytes, with 637 masked
+and 695 differences after replaying all 106 linked fields
+(`update-secondary-hud-backlog` in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed
 boundaries and compiler observations are separate from exact acceptance; this
 function remains non-exact. Original class identity and TU partition are open.
+
+## Restore the title loops with the current dialogue input
+
+The dialogue renderer-lvalue change altered HUD codegen in the same LTCG
+link. With unchanged HUD source, swapping only the dialogue object grew the
+HUD from 4,716 to 4,860 bytes, removed two `g_RenderBatch` load sites in the
+title paths, and raised replay differences from 23 to 3,254. The earlier
+23-byte comparison still reproduces with the pre-change dialogue object.
+
+Snapshot the title's renderer before the visibility branch and refresh it
+only after a nonempty badge loop. Search both lists with a shared node cursor
+for the title. Together with publishing the nonempty badge tail through
+its active registry, this recovers the 4,716-byte cold extent and all 106
+field roles. The 695 remaining differences include the ESI/EDX assignment
+in the title loops and a merged empty-list tail store in the badge publisher.
+The companion dialogue and actor dispatch controls stay at 2,877 replayed
+and six masked differences, respectively.
+
+Evidence: `.analysis/hud-next/{dialogue-lvalue-hud-fields,title-snapshot-cold-fields,title-snapshot-frontier-consumers}.log`.
 
 ## Keep the tracked-VM zero alive across lookup
 
@@ -17,11 +36,11 @@ both fields. VC9 now compares the returned EAX against the existing zero in
 ESI at `+0xD2`, without reversing the dialogue timer's x87 operands. A direct
 snapshot without the field binding had reversed those operands.
 
-The cold owner remains 4,716 bytes. All 106 fields pair with native, leaving
-23 differences after replay at their emitted positions. Every remaining
-byte is in the badge publisher: the original/active registry and tail
-registers differ, and the renderer reload precedes the final node stores.
-See `.analysis/hud-next/tracked-guard-cold-roles.log`.
+With the previous dialogue input, the cold owner was 4,716 bytes. All 106
+fields paired with native, leaving 23 differences after replay. These were
+all in the badge publisher: the original/active registry and tail registers
+and the renderer reload before the final node stores. See
+`.analysis/hud-next/tracked-guard-cold-roles.log`.
 
 ## Restore the gauge mask and dialogue timer order
 

@@ -47,6 +47,23 @@ __forceinline BoundVmView *FindDialogueVm(BoundVmListsView *lists, unsigned int 
         if (node->vm->id == id) return node->vm;
     return 0;
 }
+__forceinline void SignalTitle(BoundVmListsView *lists, unsigned int id, short event)
+{
+    if (!id) return;
+    BoundVmNodeView *node = lists->first;
+    while (node && node->vm->id != id) node = node->next;
+    if (!node)
+    {
+        node = lists->second;
+        while (node && node->vm->id != id) node = node->next;
+    }
+    BoundVmView *vm = node ? node->vm : 0;
+    if (!vm) return;
+    Event(vm) = event;
+    if (!vm->marker018)
+        for (BoundVmNodeView *node = vm->related; node; node = node->next)
+            Event(node->vm) = event;
+}
 __forceinline void Release(BoundVmListsView *lists, unsigned int &id)
 {
     if (id)
@@ -131,8 +148,9 @@ __forceinline unsigned int PublishBadge(AnimationVmView *vm)
         }
         tail->next = node;
         node->previous = tail;
-        registry = reinterpret_cast<HudVmRegistryView *>(g_RenderBatch);
-        registry->tail = node;
+        HudVmRegistryView *active = reinterpret_cast<HudVmRegistryView *>(g_RenderBatch);
+        active->tail = node;
+        registry = active;
     }
     ++registry->nextId;
     if (registry->nextId == 0) ++registry->nextId;
@@ -285,19 +303,30 @@ int __stdcall UpdateSecondaryHud(SecondaryHudView *self)
             if (self->bossDisplayed < self->bossTarget)
                 self->bossDisplayed = static_cast<float>(self->bossDisplayed + static_cast<double>(0.025f));
             if (self->bossDisplayed > self->bossTarget) self->bossDisplayed = self->bossTarget;
+            BoundVmListsView *lists = reinterpret_cast<BoundVmListsView *>(g_RenderBatch);
             if (self->flags & 8)
             {
                 if (g_SecondaryActorReferences->position.y >= 80.0f || g_SecondaryActorReferences->position.x > 0.0f)
                 {
-                    for (int i = 0; i < self->badgeCount; ++i) Signal(self->badges[i], 2);
-                    Signal(self->title, 2);
+                    int i = 0;
+                    if (i < self->badgeCount)
+                    {
+                        do Signal(self->badges[i], 2); while (++i < self->badgeCount);
+                        lists = reinterpret_cast<BoundVmListsView *>(g_RenderBatch);
+                    }
+                    SignalTitle(lists, self->title, 2);
                     self->flags &= ~8u;
                 }
             }
             else if (g_SecondaryActorReferences->position.y <= 64.0f && g_SecondaryActorReferences->position.x < -64.0f)
             {
-                for (int i = 0; i < self->badgeCount; ++i) Signal(self->badges[i], 3);
-                Signal(self->title, 3);
+                int i = 0;
+                if (i < self->badgeCount)
+                {
+                    do Signal(self->badges[i], 3); while (++i < self->badgeCount);
+                    lists = reinterpret_cast<BoundVmListsView *>(g_RenderBatch);
+                }
+                SignalTitle(lists, self->title, 3);
                 self->flags |= 8;
             }
             if (!self->title)
