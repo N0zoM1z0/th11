@@ -34,8 +34,16 @@ those blocks (`whitespace-and-default-style.log`).
 
 The record base still uses EDX where native uses ESI. Compare the glyph cursor
 and saved record around the renderer flush next; the recovered snapshots leave
-that allocation unchanged. All 12 affected exact units passed cold replay in
-11 contexts. Evidence is in `.analysis/ascii-next/{default-and-snapshot-cold-fields,snapshot-affected}.log`.
+that allocation unchanged. A read-only C2 relink reproduces the current body
+byte for byte: it assigns the row pointer to EDX at priority 320, after the
+VM in EBP and the manager in EBX. Rebinding the record only on the camera
+flush edge changes the extent; sharing the renderer and record slot or varying
+which UV reads use the published sprite does not improve the complete body.
+See `.analysis/ascii-next/` for `current-row-register-priorities`,
+`saved-row-camera-edge.log`, and `inline-uv-publish-inputs.log`.
+
+All 12 affected exact units passed the earlier snapshot change's cold replay
+in 11 contexts. Evidence is in `.analysis/ascii-next/{default-and-snapshot-cold-fields,snapshot-affected}.log`.
 
 ## Corrected complete owner
 
