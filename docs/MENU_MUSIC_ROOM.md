@@ -316,6 +316,16 @@ sequence but shifts the row and switch layout later, so it cannot yet be
 combined. Both memory-initialization controls are still private.
 Evidence: `.analysis/menu-room-next/{page-stack-color-trace.log,page-reuse-row-count-fields.log,page-comment-first-fields.log}`.
 
+A two-word scratch record holding the byte count and a shared countdown/Y
+step removes both volatile initializations. It still uses a memory decrement
+and `FIADD`, keeps the three copy calls in place, and leaves 84 differences
+at the full extent. Taking the loader count's address puts the pair at
+`[esp+0x2C]`/`[esp+0x30]` instead of the two native homes. Grouping the other
+parser pointers with the pair grows the frame. Making the page the primary
+object in four existing menu link graphs does not change the 29-byte
+control's residual, so link order alone is not the answer.
+Evidence: `.analysis/menu-room-next/{page-opening-work-record.log,page-work-row-value-parser-side.log,page-real-link-contexts.log}`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
