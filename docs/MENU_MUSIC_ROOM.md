@@ -248,6 +248,26 @@ three later switch entries still differ. Recover the memory countdown without
 an explicit volatile initialization, then align the remaining slots.
 Evidence: `.analysis/menu-room-next/{page-reset-and-count-fields.log,page-extent-and-parser-count-fields.log,page-extent-count-init-reference-side.log}`.
 
+## Reuse the opening frame for the first row guard
+
+Using one position vector for both row-drawing paths shrinks the `0x3C`
+frame back to the native `0x34` without moving the parser calls. The first
+row guard uses the frame already read at entry; only subsequent iterations
+reread the timer. With that split and the integer Y step kept in its stack
+slot, VC9 emits `FIADD` instead of `FILD` plus `FADDP`. After field replay,
+all 157 bytes from the opening row entry through its first factory call
+(`+0x1CF..+0x26B`) match at their native offsets.
+
+The full warm contribution now has 1,639 positioned differences across
+2,668 bytes and 94 linked fields, with switch entries 0 and 1 in place.
+The first comment arm uses ECX for signed parity where native uses EAX;
+the accumulator encoding is one byte shorter and shifts the rest of the
+arm. Hoisting the selection pointer restores EAX but adds a pre-switch
+load. The row factory's result schedule and the parser's stack homes also
+remain open. Both countdown and Y-step stores still use volatile
+initializations in the control, not in tracked source.
+Evidence: `.analysis/menu-room-next/{page-opening-row-guard-fields.log,page-opening-row-guard-side.log,page-selection-outer-comment-side.log}`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
