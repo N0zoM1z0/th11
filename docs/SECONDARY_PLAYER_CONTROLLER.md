@@ -703,6 +703,30 @@ for the call, not a source-level calling-convention change.
 
 Evidence: `.analysis/player-controller-next/{special-gameplay-same-graph-fields,gameplay-input-movement-consumer,movement-abi-closure-narrow}.log`.
 
+### Keep the real auxiliary clear caller live
+
+Adding `UpdateStageAuxiliaryMode2Effect` to the world-motion link keeps
+all three stack inputs for both radius-clear helpers. Without that caller,
+LTCG specializes some zero arguments away. With it, the four state-0 calls
+land at `+0xCF`, `+0xEE`, `+0xFF` and `+0x110`, as native does. The same
+layout results from keeping the existing dynamic clearing probe live. State
+0 is now 279 bytes, and the first four physical arm entries match. Its
+collision reset still moves past the coordinate calculation.
+
+With the tracked primary and the shared drop-tier suffixes in that link,
+the frame remains `0x44` and the 2,864-byte controller has 1,907 masked
+differences. State 2 keeps the native aim target and seven drop-kind slots,
+but places the lower power tiers before the spawn loop. The state-3 entry is
+13 bytes late. Explicit joins and an inline drop-plan helper do not recover
+the native layout. Neither result replaces the configured 2,800-byte frontier.
+
+The region timer continues to lose the multiply by one. Consolidating the
+subtraction can restore a local `FLD1`, but does not carry it across inactive
+records. Scoped floating-point exception settings and `/fp:fast` did not
+restore the region schedule.
+
+Evidence: `.analysis/player-controller-next/{world-radius-call-closure,world-radius-tracked-drop,world-radius-tracked-drop-shared-side,world-timer-amount-and-precision}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
