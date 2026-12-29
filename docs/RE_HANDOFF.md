@@ -30,11 +30,11 @@ regenerate the queue. Its only authored function without a unit is
 [frame-entry notes](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27).
 `UpdateBulletRecord` is exact across 1,019 bytes and 35 fields; the
 [half-speed notes](BULLET.md#keep-full--and-half-speed-addition-operands-separate)
-explain why states 2 and 3 need separate source forms. The most recent source
-checkpoints are `de935ddd` ([WinMain](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner),
+explain why states 2 and 3 need separate source forms. The startup checkpoints
+`de935ddd` ([WinMain](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner),
 2,193 bytes/208 fields) and `1698e5bc` ([InitializeMainWindow](STARTUP_WINDOW.md#main-window-creation),
-577 bytes/43 fields). Their affected-only cold replays passed 10 and 8 exact
-units respectively. No compiler replay was left running at handoff.
+577 bytes/43 fields) remain exact. `TweenMenuMusicPosition` now matches all
+223 bytes and seven fields in the [line-reader context](MENU_MUSIC_ROOM.md#exact-position-tween).
 
 ## Open owners
 
@@ -54,7 +54,7 @@ and glyph loop next.
 | `UpdateSecondaryPlayerController` `0x431070` | 2,800/2,888 bytes, 2,228 masked | Both special guards now read gameplay input. The `0x44` frame is stable; the real factory closure restores the movement stack call, while the x87 region step and state dispatch still differ. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-both-special-request-guards-to-gameplay-input). |
 | `UpdateSecondaryPlayerHorizontalWrap` `0x430E50` | 68 of 540 after replay of seven fields | The shared exits and counter reset recover the extent and all seven field offsets. The HUD/zero registers and negative adjustment still differ. [Notes](SECONDARY_PLAYER_WRAP_ITEMS.md#share-the-wrap-exits-and-preserve-the-counter-reset). |
 | `UpdateItemManager` `0x423550` | 32 after replay of 117 fields | State-2 Z now uses the native addend order. The two falling Y sums, state-3 X, one pickup branch target and two popup schedules remain. [Notes](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference). |
-| `UpdateMenuPage0D` `0x4408F0` | 2,660/2,668 bytes, 94 fields in the strongest existing sibling links | Carrying the count inside the copy helper recovers its width and ECX cursor, but makes the caller longer. Compare the caller's count and output-pointer lifetimes next. [Notes](MENU_MUSIC_ROOM.md#current-link-controls). |
+| `UpdateMenuPage0D` `0x4408F0` | 2,406 after replay of 94 fields at 2,660/2,668 bytes | Both calls now use the native tween registers. Carrying the count inside the copy helper recovers its width and ECX cursor, but displaces the menu receiver. Compare the count argument and output-pointer lifetimes next. [Notes](MENU_MUSIC_ROOM.md#exact-position-tween). |
 | `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,404 after replay of 80 fields | The 2,508-byte extent, `0x40` frame and both table bases match. Restore the main cursor at `offsets[0].y` and fold case 3's extra factory call without losing its result home. [Notes](SECONDARY_EMITTER_RESET.md#share-only-the-aim-and-final-placement-paths). |
 
 ## Verification loop

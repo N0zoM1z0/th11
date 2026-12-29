@@ -9042,6 +9042,28 @@ target_address = 0x00441360
 size = 59
 linkages = []
 
+[units.tween-menu-music-position]
+artifact_kind = "linked-pe"
+source = "src/MenuMusicRoomSupport.cpp"
+inputs = ["src/MenuMusicRoom.hpp"]
+support_sources = ["probes/menu-music-line-context.cpp", "src/MenuMusicRoom.cpp"]
+output_dir = "build/match-linked/SkipMenuMusicLine"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuMusicLineProbe@20"
+functions = ["TweenMenuMusicPosition"]
+symbol = "?TweenMenuMusicPosition@@YGXPAUAnimationVmView@@PBUCameraVector@@1@Z"
+target_address = 0x00441400
+size = 223
+linkages = [
+  { offset = 0x0f, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x4c326c },
+  { offset = 0x1b, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x4c326c, addend = 4 },
+  { offset = 0x27, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x4c326c, addend = 8 },
+  { offset = 0x33, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x4c326c },
+  { offset = 0x3f, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x4c326c, addend = 4 },
+  { offset = 0x4b, type = "DIR32", symbol = "?g_AnimationExecutionZero@@3UCameraVector@@A", target = 0x4c326c, addend = 8 },
+  { offset = 0xbc, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4a7948 },
+]
+
 [units.pbg-resource-session-constructor]
 artifact_kind = "coff"
 source = "src/PbgResourceSessionCtor.cpp"

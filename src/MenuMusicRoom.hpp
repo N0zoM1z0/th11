@@ -35,11 +35,10 @@ typedef char MenuMusicBufferOffset[(offsetof(MenuMusicRoomView, textBuffer) == 0
 extern AnimationFileView *g_MenuMusicCommentFile;
 extern const char *g_MenuMusicWarningLines[8];
 extern const char g_MenuMusicHiddenTitle[];
-extern CameraVector g_MenuMusicTweenControls;
 
 char *__stdcall SkipMenuMusicLine(char *cursor, int *remaining);
 char *__stdcall CopyMenuMusicLine(char *cursor, int *remaining, char *destination);
 void __stdcall TweenMenuMusicPosition(AnimationVmView *vm,
-    const CameraVector *target, const CameraVector *initial);
+    const CameraVector *initial, const CameraVector *target);
 // Reviewed call boundary; the producer's complete body is still source-open.
 int __stdcall EnqueueMenuMusicStart(int position, int track);

@@ -140,7 +140,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
                         0xffffff, 0, 0, 0, 0, g_MenuMusicHiddenTitle, track + 1);
                 SetTrackVisibility(music, vm, track);
                 if (track == selection->current) position.x = static_cast<float>(position.x - 4.0);
-                TweenMenuMusicPosition(vm, &position, MusicPosition(vm));
+                TweenMenuMusicPosition(vm, MusicPosition(vm), &position);
                 if (track == selection->current) position.x = static_cast<float>(position.x + 4.0);
                 position.y = static_cast<float>(position.y + 20.0);
                 SetEvent(vm, static_cast<short>((track != selection->current) + 2));
@@ -188,7 +188,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
                 if (track == selection->current) position.x = static_cast<float>(position.x - 4.0);
                 float delta = MusicPosition(vm)->y - position.y;
                 double distance = fabs(delta);
-                if (distance < 40.0f) TweenMenuMusicPosition(vm, &position, MusicPosition(vm));
+                if (distance < 40.0f) TweenMenuMusicPosition(vm, MusicPosition(vm), &position);
                 else *MusicPosition(vm) = position;
                 if (track == selection->current) position.x = static_cast<float>(position.x + 4.0);
                 position.y = static_cast<float>(position.y + 20.0);

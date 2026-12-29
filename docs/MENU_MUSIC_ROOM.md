@@ -29,7 +29,9 @@ the complete comparison. No target instruction dump is public.
 | TweenMenuMusicPosition |441400..4414DE|223|EAX VM/ECX target/EDX initial; plain RET|
 
 These full bodies have no foreign interior reference or table. Their following
-CC gaps are5/7/1 bytes. They support the large owner; the 59-byte skip reader now has its own complete strict-exact unit. The 89-byte copy and 223-byte tween remain nonexact. Source uses ordinary stdcall signatures and keeps /GL.
+CC gaps are 5/7/1 bytes. The 59-byte skip reader and 223-byte position tween
+have strict-exact units. The 89-byte copy remains open. Source uses ordinary
+stdcall signatures and keeps /GL.
 
 ## Operations retained from the target
 
@@ -153,11 +155,11 @@ reads but gives229/native223 and214 differences in that support body.
 MenuMusicRoom.cpp/.hpp changed for this context; no accepted unit depends on
 them. Rebuild the public music-room recipe before measuring again.
 
-The copy reader chooses EAX cursor/ECX count instead of ECX/EDI; the tween keeps
-its VM on the stack and coalesces six native global component reads into three.
-These concrete allocation/aliasing gaps remain open. All source fields agree
-with the independent PE relocation/control-flow field enumerator. The support
-reader's zero result is a diagnostic, not an accepted exact unit.
+The copy reader chooses EAX cursor/ECX count instead of ECX/EDI. The earlier
+tween kept its VM on the stack and coalesced six native global component reads
+into three. All source fields were checked against the independent PE
+relocation/control-flow field enumerator. That old graph did not prove any
+support owner exact.
 
 This family is a compilation diagnostic with unresolved data anchors, not a
 runnable game. The music-room owner has a frontier entry, not a canonical
@@ -181,9 +183,38 @@ shortens the helper to 84 bytes. The 89-byte trial also expands the caller
 from 2,660 to 2,680 bytes, versus 2,668 native, so keep it as a private control
 and work on the caller's count and output-pointer lifetimes next.
 
-The tween receives the VM in EAX, but swaps ECX/EDX for the two vectors and
-merges six mutable-control loads into three. See
+The original sibling link gave the tween an EAX receiver but exchanged its
+ECX and EDX endpoint arguments. See
 `.analysis/menu-room-next/{sibling-graphs,parse-abi,copy-remaining,copy-predecrement}.log`.
+
+## Exact position tween
+
+Both control vectors copy from the same mutable `g_AnimationExecutionZero`
+used by the animation executor. Using the shared symbol in the wider menu
+link restores the six component loads and the full 223-byte body. The narrow
+line-reader context also needs the two explicit `memcpy` calls to preserve
+those loads. A separate global at the same intended target address is not
+an equivalent link input.
+
+Taking `initial` before `target` in C++ puts the VM, initial and target
+in EAX, EDX and ECX respectively under LTCG. Copying the target's object
+words in order keeps its Y store before the Z load; a whole-vector or
+per-component `memcpy` left those two instructions exchanged.
+
+The `tween-menu-music-position` cold unit shares the line reader's primary TU
+and real page caller. All 223 bytes match after replaying the six vector
+fields and the timer-scale field. The exact 59-byte skip reader still matches
+in the same cold image. Both page calls use the recovered register order;
+the complete 2,660-byte page in the difficulty sibling still has 2,406
+positioned differences after replaying its 94 fields. The page remains open.
+The `tween-primary-cold` and `tween-caller-warm-fields` logs in
+`.analysis/menu-room-next/` record the two comparisons.
+
+Scoping the selection pointer to opening-frame initialization saves 50
+positioned bytes in a private link without changing the extent. Combining
+it with the carried-count copier saves more bytes but grows the page to
+2,680 bytes. Next, isolate the filename/title homes and obtain the native
+EDI count pointer without displacing the page's menu receiver.
 
 ## Exact music-room newline skipper (2026-11-12)
 
