@@ -297,6 +297,15 @@ covers all 2,544 bytes and 117 fields, with all 16 table destinations unchanged.
 
 Evidence: `.analysis/item-next/{falling-reads-and-scale-cold-fields,falling-reads-and-scale-tables,item-clock-reference-minimal-composition}.log`.
 
+In state 2, move the volatile destination read from Y to Z. This restores
+`fld position.z; fadd motion.z` without changing state 3's Y/Z order or
+state 4. The cold residual drops to **32 bytes**; all 117 fields and 16 table
+destinations remain. Keep state 1's Y read: replacing it with a plain sum
+worsens both attraction states. Making the state-3 X step volatile fixes
+its add but reverses the state-4 Y operands, for a net regression.
+
+Evidence: `.analysis/item-next/{state2-z-read-cold-fields,state2-z-read-cold-tables,item-state2-xy-minimal-read,item32-carry-attraction-addends}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

@@ -147,8 +147,8 @@ int __stdcall UpdateItemManager(ItemInf *self)
             const float &scale = g_AnimationTimeScale;
             const ItemMovementVector motion(vx * scale, velocity.y * scale, velocity.z * scale);
             position.x += motion.x;
-            position.y = motion.y + static_cast<const volatile float &>(position.y);
-            position.z += motion.z;
+            position.y += motion.y;
+            position.z = motion.z + static_cast<const volatile float &>(position.z);
             item->velocity.y = static_cast<float>(item->velocity.y + scale * static_cast<double>(0.03f));
             if (item->velocity.y >= 0.0f)
             {
