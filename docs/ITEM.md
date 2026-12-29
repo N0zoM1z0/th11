@@ -271,6 +271,21 @@ folds velocity X into `FMUL` instead of keeping both operands live for `FMULP`.
 
 Evidence: `.analysis/item-next/{remaining-reset-real-callers,live-reset-renderer-bisection,opaque-executor-field-audit,opaque-executor-data-field-bindings,opaque-executor-tracked-movement-shapes}.log`.
 
+### Keep the native state-2 products and reset arguments
+
+Link the real executor with its pinned `/GL` profile and its two ordinary-COFF
+callers. This keeps the item's stack VM argument and all three emitter reset
+receivers in EBX. In state 2, binding the velocity X and time scale as references
+retains the native `FLD`/`FMULP` sequence. The plain player lookup on that state's
+attraction transition uses native EDX; the other phases still reload the player
+at their separate checks. The original power comparisons then recover all
+16 table destinations without an extra load of the maximum.
+
+The cold owner is **2,544 bytes**, frame `0x5C`, with **54 differences** after
+replaying all 117 fields. The remaining gaps are mostly x87 addend order in
+motion states 1–4, plus two late popup argument schedules. Evidence:
+`.analysis/item-next/{state2-reference-and-executor-cold-fields,state2-reference-and-executor-tables,item-plain-state2-power-guard}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

@@ -825,7 +825,7 @@ function = "UpdateItemManager"
 unit = "update-item-manager"
 candidate_size = 2544
 target_sha256 = "ae1556cb5b75adb12040bfdc48f2a363668261cd96714c0531fcbe14711c399e"
-residual = ["173-17B", "203", "35D", "35F", "387-38C", "41D-41E", "420-421", "481", "487", "49A", "4B6", "4C8", "4ED", "500", "513", "54F", "55E", "568", "5AF", "5F3", "602", "60C", "63E", "645", "652", "659", "676", "679", "67B", "67E", "685", "687", "68D", "6A3", "6AE", "6B5", "6D2", "6DA-6DB", "6DD", "6E3", "737", "748", "753", "761-763", "769", "78C", "7B5", "7C0", "7D4", "83A-83C", "88E", "894", "899", "8A8", "8B7", "8C6", "8D5", "8D9", "8EA", "8FB", "90C", "925"]
+residual = ["173-17B", "203", "25C-264", "35D", "35F", "375-379", "37D-382", "387-38C", "41D-41E", "420-421", "425-42A", "761-763", "83A-83C"]
 [frontier.enter-secondary-pause-menu-backlog]
 function = "EnterSecondaryPauseMenu"
 unit = "enter-secondary-pause-menu-backlog"

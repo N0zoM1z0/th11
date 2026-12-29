@@ -76,9 +76,15 @@ __forceinline void ExpireTrackedItem(int &state, int &gauge)
     else if (gauge < -1024) gauge = -1024;
 }
 
-inline SecondaryPlayerControllerView *Player()
+inline SecondaryPlayerControllerView *PlayerForTrackedAttraction()
 {
     return reinterpret_cast<SecondaryPlayerControllerView *>(g_SecondaryActorReferences);
+}
+
+inline SecondaryPlayerControllerView *Player()
+{
+    SecondaryActorReferencesView *const volatile &references = g_SecondaryActorReferences;
+    return reinterpret_cast<SecondaryPlayerControllerView *>(references);
 }
 }
 
@@ -135,12 +141,21 @@ int __stdcall UpdateItemManager(ItemInf *self)
         }
         else if (item->state == 2)
         {
-            MoveItem(item);
-            item->velocity.y = static_cast<float>(item->velocity.y +
-                g_AnimationTimeScale * static_cast<double>(0.03f));
+            CameraVector &position = item->position;
+            const CameraVector &velocity = item->velocity;
+            const float &vx = velocity.x;
+            const float &scale = g_AnimationTimeScale;
+            const ItemMovementVector motion(vx * scale, velocity.y * scale, velocity.z * scale);
+            position.x += motion.x;
+            position.y += motion.y;
+            position.z += motion.z;
+            item->velocity.y = static_cast<float>(item->velocity.y + scale * static_cast<double>(0.03f));
             if (item->velocity.y >= 0.0f)
             {
-                AttractionSpeed(item) = ConfiguredAttractionSpeed(Player());
+                const SecondaryPlayerControllerView &player = *PlayerForTrackedAttraction();
+                const SecondaryAttractionConfigurationView &configuration =
+                    *reinterpret_cast<const SecondaryAttractionConfigurationView *>(player.configuration);
+                AttractionSpeed(item) = configuration.parameter;
                 item->state = 3;
                 goto attract;
             }

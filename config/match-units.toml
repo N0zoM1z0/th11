@@ -21566,10 +21566,12 @@ support_sources = [
   "src/AnimationExecution.cpp",
   "src/SecondaryEmitterAnimation.cpp",
   "src/AnimationVmFactory.cpp",
+  "src/SceneVmExecution.cpp",
+  "probes/animation-execution-isolated-context.cpp",
 ]
-# The item loop pushes the VM on the stack. Keep the executor opaque to LTCG
-# in this frontier so its unrelated calls do not specialize BindAnimationScript.
-normal_support_sources = ["src/AnimationExecution.cpp"]
+# Keep the real executor under /GL. Its non-LTCG callers retain the native
+# stack argument without changing the emitter reset receiver to EDI.
+normal_support_sources = ["src/SceneVmExecution.cpp", "probes/animation-execution-isolated-context.cpp"]
 output_dir = "build/match-linked/ItemUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHs", "/GL"]
 entry = "ItemUpdateProbe@56"
@@ -21580,6 +21582,7 @@ size = 2544
 linkages = []
 
 [units.update-item-manager.support_profiles]
+"src/AnimationExecution.cpp" = ["/TP", "/O2", "/Oy-", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/ChainRegistration.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/ChainRemove.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 "src/StageLifecycle.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
