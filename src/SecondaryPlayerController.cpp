@@ -43,21 +43,29 @@ __forceinline void Advance(StageTimerView *time)
         time->current = static_cast<int>(time->fraction);
     }
 }
-__forceinline CameraVector Difference(const CameraVector &a, const CameraVector &b)
+struct BoundsVector : CameraVector
 {
-    CameraVector result = { a.x - b.x, a.y - b.y, a.z - b.z };
-    return result;
+    __forceinline BoundsVector(float x, float y, float z)
+    {
+        this->x = x;
+        this->y = y;
+        this->z = z;
+    }
+};
+
+__forceinline BoundsVector Difference(const CameraVector &a, const CameraVector &b)
+{
+    return BoundsVector(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 __forceinline CameraVector Sum(const CameraVector &a, const CameraVector &b)
 {
     CameraVector result = { a.x + b.x, a.y + b.y, a.z + b.z };
     return result;
 }
-__forceinline CameraVector Half(const CameraVector &a)
+__forceinline BoundsVector Half(const CameraVector &a)
 {
-    CameraVector result = { static_cast<float>(a.x * 0.5),
-        static_cast<float>(a.y * 0.5), static_cast<float>(a.z * 0.5) };
-    return result;
+    return BoundsVector(static_cast<float>(a.x * 0.5),
+        static_cast<float>(a.y * 0.5), static_cast<float>(a.z * 0.5));
 }
 }
 
@@ -246,14 +254,16 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
     owner->fullMaximum = fullMaximum;
     Advance(&owner->stateTime);
     Advance(&owner->auxiliaryTime);
-    if (!Hud()->blocked && Host() && Host()->enabled && owner->stateTime.current % 60 == 0)
+    const SecondaryControllerHudView *hud = Hud();
+    const SecondaryControllerHostView *host = Host();
+    if (!hud->blocked && host && host->enabled && owner->stateTime.current % 60 == 0)
     {
         int gauge = static_cast<int>(static_cast<unsigned int>(g_SecondaryControllerGauge) + 1);
         g_SecondaryControllerGauge = gauge;
         if (gauge > 1024) g_SecondaryControllerGauge = 1024;
         else if (gauge < -1024) g_SecondaryControllerGauge = -1024;
     }
-    if (!Hud()->blocked && Host() && Host()->enabled && !(Hud()->flags & 0x10))
+    if (!hud->blocked && host && host->enabled && !(hud->flags & 0x10))
     {
         UpdateSecondaryPattern(self);
         UpdateSecondaryProjectiles(self);

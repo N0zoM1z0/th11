@@ -632,6 +632,26 @@ this call; restoring it does not fix the controller's `0x4C` frame.
 
 Evidence: `.analysis/player-controller-next/{drop-shared-store-windows,region-and-status-decrement-windows,drop-real-callers,drop-exact-caller-compositions}.log`.
 
+### Restore the controller's aligned stack frame
+
+Constructing the three-component results of `Difference` and `Half` restores
+`sub esp, 0x44`. The C2 trace shows six stack colors in both links. The color
+shared by the aim target and bounds results drops from eight-byte to four-byte
+alignment, while the other twelve-byte color remains eight-aligned. This moves
+the aim target to `esp+0x28` and the drop kinds to `esp+0x34`, both native.
+Constructing all three helpers instead shrinks the frame to `0x3C`.
+
+Keeping the HUD and host snapshots after the two advances also recovers part
+of the final gauge gate. The configured cold link remains 2,800 of 2,888
+bytes, with 2,228 masked differences (previously 2,238) and the same 104
+address-field roles. It still holds the HUD's blocked value in EDI instead of
+its pointer. In the drop donor link, the allocator's normalized match and its
+native call convention both survive. The controller still needs the separate
+radius cursor and x87 scale step; the countdown and opaque-angle trials did
+not recover those together.
+
+Evidence: `.analysis/player-controller-next/{drop-donor-c2-colors,drop-constructed-c2-colors,constructed-snapshots-cold-fields.log,aligned-region-countdown.log}`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
