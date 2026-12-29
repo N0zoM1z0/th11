@@ -670,6 +670,20 @@ link with the opaque quantizer as the controller loop control.
 
 Evidence: `.analysis/player-controller-next/{drop-donor-c2-colors,drop-constructed-c2-colors,constructed-snapshots-cold-fields.log,constructed-snapshots-affected.log,compose-controllers-real-callers.log,world-motion-low-vector-color.log,world-compose-position-value.log}`.
 
+### Isolate the bounds publication schedule
+
+The complete bounds sequence occupies 690 bytes in both the native owner
+and the packed world-motion control. Returning the two full-size maxima
+through an inline vector helper with the extent parameter first restores
+their publication order and five of the previously reversed load/add pairs.
+After pairing the single `0.5` constant, the window goes from 79 to 13 differing
+bytes. The remaining differences are X additions in `maximum`, `scaledMaximum`,
+and `fullMaximum`; explicit casts and separate scalar X expressions do not
+fix all three. The full control still emits 2,832 bytes, so the local gain is
+not a replacement for the configured frontier.
+
+Evidence: `.analysis/player-controller-next/{world-motion-packed-bounds-window,world-motion-bound-publication,world-motion-bounds-operand-order,world-motion-bounds-x-start}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
