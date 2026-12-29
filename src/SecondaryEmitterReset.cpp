@@ -126,6 +126,7 @@ void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
         ReleaseEmitterVm(emitter->idB0);
         emitter->idB0 = 0;
         emitter->index = i;
+        int script;
         switch (Selection())
         {
         case 0:
@@ -149,9 +150,8 @@ void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
             emitter->onUpdate = SecondaryEmitterAimCallback;
             emitter->polar[0] = *ConfigPoint(owner, table, count, i, 0x28);
             emitter->polar[1] = *ConfigPoint(owner, table, count, i, 0x78);
-            PositionEmitter(emitter, owner);
-            emitter->idB0 = CreateAnimationVmId(self->file, 0x16, 0xb).value;
-            break;
+            script = 0x16;
+            goto placeEmitter;
         case 3:
             ReadFixedPoint(&emitter->offsets[0], owner, table, count, i, 0x28);
             ReadFixedPoint(&emitter->offsets[1], owner, table, count, i, 0x148);
@@ -179,8 +179,10 @@ void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
         case 5:
             ReadFixedPoint(&emitter->offsets[0], owner, table, count, i, 0x28);
             ReadFixedPoint(&emitter->offsets[1], owner, table, count, i, 0x78);
+            script = 0x27;
+        placeEmitter:
             PositionEmitter(emitter, owner);
-            emitter->idB0 = CreateAnimationVmId(self->file, 0x27, 0xb).value;
+            emitter->idB0 = CreateAnimationVmId(self->file, script, 0xb).value;
             break;
         }
         emitter->state = 2;

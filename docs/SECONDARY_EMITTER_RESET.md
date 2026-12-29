@@ -3,7 +3,8 @@
 `ResetSecondaryPlayerEmitters` at `0x432CC0` has complete source in
 `src/SecondaryEmitterReset.cpp`. The native 2,508-byte extent includes 2,457
 code bytes, three alignment bytes and two six-entry switch tables. The
-current cold frontier emits 2,524 bytes with 1,531 masked differences.
+current cold frontier has the native 2,508-byte extent and 1,225 masked
+differences.
 
 ## Target observations and source
 
@@ -98,10 +99,10 @@ configured link this recovers the native `0x40` frame and both instructions
 that start the maximum-power pass. Keeping `AngleMath.cpp` opaque in this
 one linked family preserves the native slot reads around normalization.
 
-The cold extent grows from 2,428 to 2,524 bytes and masked differences drop
-from 1,965 to 1,531. All 79 native field roles are present; the 80th field
-is one extra main factory call. Replaying all 80 fields at their emitted
-positions leaves 1,734 differences. The family's complete 24-byte slot
+At that checkpoint the cold extent grew from 2,428 to 2,524 bytes and
+masked differences fell from 1,965 to 1,531. All 79 native field roles were
+present; the 80th field was one extra main factory call. Replaying all 80
+fields at their emitted positions left 1,734 differences. The family's complete 24-byte slot
 wrapper still passes both fields. The same layout is reproduced by the
 real pause entry with either the animator or actor dispatcher kept live
 as a dynamic factory caller. The pause entry alone drops the fixed layer
@@ -113,6 +114,20 @@ bytes. The horizontal-wrap frontier remains 499 bytes and goes from 418 to
 special-mode diagnostics keep their recorded residuals.
 
 Evidence: `.analysis/emitter-next/{owner-relative-aux-cursors-cold-fields,pause-with-real-factory-consumers,aligned-emitter-consumer-residuals}.log`.
+
+### Share only the aim and final placement paths
+
+The previous link merged case 0's factory path with case 5. The target
+merges case 2 with case 5 for position setup, and case 3 joins later at the
+factory call. Sharing just the case 2/5 placement in source gives cases 0
+and 1 their native widths. The cold owner is now 2,508 bytes with both
+switch tables at their native bases and frame `0x40`. Diagnostic replay of
+all 80 fields leaves 1,404 differences versus 1,734 before the split. The remaining
+extra call is case 3's, and the main cursor still starts eight bytes early.
+Moving case 3 into the shared factory tail in the tested form reduced the
+frame to `0x38`; keep the separate result homes while resolving that join.
+
+Evidence: `.analysis/emitter-next/{aim-last-shared-cold-fields,aim-last-main-case-layout,emit-selected-offset-and-factory}.log`.
 
 ## Publisher and factory review
 
