@@ -131,3 +131,12 @@ and refresh path ordering while keeping the native stack and renderer
 lifetimes.
 
 Evidence: `.analysis/movement-next/{controller-entry-minimal,controller-entry-cold-fields,focus-publication-windows,emitter-cursor-and-refresh,native-controller-entry}.log`.
+
+With that entry, sending the four right and stop-right predecessors directly
+into one bind block removes the negative script sentinel. This section is
+267 bytes versus 269 native, with all five bind sites; the maintained source
+emits 262 bytes. The warm owner remains 2,848 bytes with 2,418 masked
+differences. The after-stop branches and the reload at the shared exit still
+differ. Chaining the two integer-pair offset assignments after multiplier
+selection does not recover the native per-emitter copy schedule. See
+`.analysis/movement-next/{transition-bind-join,transition-local-widths,offset-assignment-results}.log`.
