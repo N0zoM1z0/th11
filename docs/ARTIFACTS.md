@@ -5,19 +5,31 @@ Keep these private inputs intact: `resources/th11.exe`, `.tools/msvc900`,
 `.tools/wineprefix-msvc900`, `ghidra-project/` and
 `.analysis/factory-runtime/`. Compiled outputs under `build/` can be rebuilt,
 but check for private source overlays or live replays before cleaning it.
+Keep canonical receipts with their PE/MAP/PDB and object files if a handoff
+will reuse them. A receipt alone cannot verify a missing image.
 
-## Handoff cleanup on 2026-12-28
+## Handoff cleanup on 2026-12-29
+
+Removed 1,729 disposable cached VC9 objects and 30 rejected or duplicate warm
+links (about 378 MiB). Kept the cold match contexts and receipts, private tools
+and target, Ghidra project, logs, and source overlays. The useful ASCII warm
+link and its intermediate row-cursor control remain. The complete candidate
+change is also saved as `.analysis/ascii-next/row-and-glyph-snapshots.patch`,
+so it can be reproduced without the object cache.
+
+## Cleanup on 2026-12-28
 
 Removed the private probe object cache and 14 rejected or duplicate dialogue
 and interpreter links (195 MB). Kept the verified link images, receipts, logs,
-source overlays, and the closest controls for open functions. The running
-HUD replay's build directories were left alone. See [RE_HANDOFF.md](RE_HANDOFF.md)
-for the outstanding replay and the current controls.
+source overlays, and the closest controls for open functions. The HUD replay
+was still running at the time, so its build directories were left intact.
+See [RE_HANDOFF.md](RE_HANDOFF.md) for the current work.
 
 ## Cleanup on 2026-12-27
 
-- Deleted `build/` (2.4 GB: object cache, variant links and linked images). It
-  held nothing that the units do not rebuild.
+- Removed the old `build/` tree (2.4 GB), including its object cache, variant
+  links and linked images. Rebuild missing canonical units rather than
+  treating their historical receipts as current artifacts.
 - Archived the experiment folder `.analysis/s26/` (44 MB) as
   `.analysis/archives/th11-analysis-s26-20261227.tar.zst` (2.6 MB, verified with
   `tar -d`; SHA-256

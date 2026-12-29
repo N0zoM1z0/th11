@@ -15,7 +15,7 @@ v1.00a executable, function by function. The whole executable is not yet exact.
   and cold-replay only affected exact units. Use plain commit messages without
   prefixes or trailers.
 
-## Current exact state and open owners
+## Checkout and proof state
 
 [PROGRESS.md](PROGRESS.md) is generated from the ledgers. `config/functions.csv`
 records canonical exactness, while `config/frontiers.toml` records the last
@@ -30,11 +30,24 @@ regenerate the queue. Its only authored function without a unit is
 [frame-entry notes](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27).
 `UpdateBulletRecord` is exact across 1,019 bytes and 35 fields; the
 [half-speed notes](BULLET.md#keep-full--and-half-speed-addition-operands-separate)
-explain why states 2 and 3 need separate source forms. `WinMain` is exact across
-2,193 bytes and 208 fields; see
-[window metrics and chain ownership](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner).
-The same metric lifetime also closes [`InitializeMainWindow`](STARTUP_WINDOW.md#main-window-creation)
-(577 bytes, 43 fields).
+explain why states 2 and 3 need separate source forms. The most recent source
+checkpoints are `de935ddd` ([WinMain](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner),
+2,193 bytes/208 fields) and `1698e5bc` ([InitializeMainWindow](STARTUP_WINDOW.md#main-window-creation),
+577 bytes/43 fields). Their affected-only cold replays passed 10 and 8 exact
+units respectively. No compiler replay was left running at handoff.
+
+## Prepared experiment: DrawAsciiManager
+
+The tracked drawing owner is 1,616/1,636 bytes with 1,218 masked differences.
+The unadopted [row and glyph snapshot candidate](ASCII_DRAWING.md#current-comparison)
+restores the full extent and has 821 masked differences; replay of its 53
+linked fields leaves 900 positioned differences. The patch is
+`.analysis/ascii-next/row-and-glyph-snapshots.patch` (checked with `git apply --check`).
+The winning warm PE/MAP/PDB and the baseline cold receipt were retained.
+If adopting this candidate, cold-compare the complete owner and replay only
+the exact consumers of `src/AsciiDrawing.cpp`; then update the frontier.
+
+## Other open owners
 
 | Open function | Last diagnostic | Next concrete gap |
 | --- | --- | --- |
@@ -73,11 +86,11 @@ The workstation keeps the focused logs and overlays in `.analysis/`:
 - `hud-next/dialogue-lvalue-hud-fields.log` isolates the dialogue dependency.
   `hud-next/title-snapshot-cold-fields.log` records the recovered HUD extent
   and field roles with the current inputs.
-- `actor-last/` and `dialogue-next/`: codegen comparisons and private variants.
-  `dialogue-next/renderer-lvalue-cold-homes.log` lists the six remaining
-  hidden-result home mismatches.
-- `interpreter-last/`, `emitter-next/`, and `menu-room-next/`: current control
-  evidence and the prepared cursor/parser experiments.
+- `actor-last/`: the current six-byte residual and the rejected bound/index
+  controls. Keep the native `0x310` frame when changing opcode `156`.
+- `dialogue-next/renderer-lvalue-cold-homes.log` lists the six remaining
+  hidden-result home mismatches. `interpreter-last/`, `emitter-next/`, and
+  `menu-room-next/` hold the focused controls for those owners.
 - `helpers/lk.py`, `helpers/vrc.py`, `helpers/side.py` and `helpers/c2trace.py`:
   focused relink, source variants, byte windows, and C2 priority tracing.
 

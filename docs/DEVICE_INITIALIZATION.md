@@ -103,10 +103,10 @@ compatibility mask1 and logs reduced color. Skipping this test leaves that mask
 as it was. Device states are reset, the main viewport/buffers are initialized,
 the two final reset cells are cleared, and success returns0.
 
-CameraTangent0x0042B6D0 was independently reviewed as a31-byte stack-float/RET4
-wrapper with a float store/reload on return. The decompiler's fastcall label
-does not describe its actual input. This dependency has no new source mapping
-or byte credit. D3DX matrix calls use the reviewed target import thunks.
+The tangent wrapper at `0x0042B6D0` takes a float on the stack and returns with
+`RET 4`, rounding the result through a float store/reload. It is tracked as
+`AnimationUnaryMathC`, with a separate exact proof for all 31 bytes. D3DX matrix
+calls use the reviewed target import thunks.
 
 The maintained initializer is now 1,338 of 1,338 bytes with 13 differing
 bytes (2026-12-25). What closed the gap:
