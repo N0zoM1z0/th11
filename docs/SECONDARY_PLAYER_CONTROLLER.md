@@ -604,6 +604,27 @@ differences. Across the complete 104-field inventory, only the three reset
 bindings and four increment/clamp bindings change. See
 `.analysis/player-controller-next/gauge-fields.log` and `native.txt`.
 
+### Death-drop tier joins and timer rounding
+
+In state 2, the top power tier writes drop kinds in order `6, 5, 3, 0, 1, 4, 2`.
+The next three tiers reuse suffixes beginning at `0`, `1`, and `1`; with
+more than two lives and power below three units only `4, 2` is written.
+Expressing those joins with the first tier as the fallthrough brings the warm
+owner to 2,808 bytes and 2,178 masked differences. It still moves the top tier
+behind the lower tiers, starts the array at `esp+0x3C` instead of `+0x34`, and
+uses a fourth stack argument at the spawn call instead of passing kind in
+ECX. Naming the spawn position did not recover that calling convention.
+
+Both timer decrements round the scaled step through a float stack slot before
+subtracting it. The current link subtracts the scale directly. Forcing a
+single-precision step recovers a store and reload but not the multiply or the
+`FLD1` across the region loop. The 2,832-byte warm result has 2,139 masked
+differences, but the frame is still `0x4C` rather than `0x44`. Neither control
+replaces the baseline. Compare the drop allocator's private call convention
+and the loop's live frame slots before combining the changes.
+
+Evidence: `.analysis/player-controller-next/{drop-shared-store-windows,region-and-status-decrement-windows,state-snapshot-and-death-fallthrough}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player

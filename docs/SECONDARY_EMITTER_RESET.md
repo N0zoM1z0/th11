@@ -129,6 +129,13 @@ frame to `0x38`; keep the separate result homes while resolving that join.
 
 Evidence: `.analysis/emitter-next/{aim-last-shared-cold-fields,aim-last-main-case-layout,emit-selected-offset-and-factory}.log`.
 
+Binding the fixed coordinates by reference leaves the cursor at `position.y`
+and preserves the 2,508-byte extent; advancing a full emitter pointer or an
+owner-relative Y cursor makes the function larger. Naming the dynamic factory
+result also preserves the extent but does not merge the two call sites. The
+cursor and factory join need separate controls. See
+`.analysis/emitter-next/{main-offset-row-cursor,dynamic-main-factory-publication}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
