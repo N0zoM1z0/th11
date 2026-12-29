@@ -125,6 +125,13 @@ schedule (27 differing bytes). Duplicating the swap assignment in both
 interval branches does not merge the writes like the caption query in WinMain.
 The exact WinMain caller still produces the original 13-byte diagnostic.
 
+The C2 trace splits literal `1` into a short windowed piece (priority 3,
+ECX) and the longer common piece (EBP). The retry counter already gets ESI
+in the later loop. Changing the type or declaration of a named `1` does not
+move the windowed piece; its live range at the format and swap stores is the
+remaining issue. Evidence: `.analysis/device-next/window-mode-c2` and
+`windowed-setting-lifetime.log`.
+
 ## Viewport and both back buffers
 
 ResetMainViewport conditionally flushes the renderer, sets viewport
