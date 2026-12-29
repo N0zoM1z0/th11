@@ -208,11 +208,12 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
                 }
                 else
                 {
-                    AnimationVmView *vm = RequiredVm(g_RenderBatch, &self->text1);
+                    AnimationVmId &id = reinterpret_cast<AnimationVmId &>(self->text1);
+                    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
+                    if (!vm) id.value = 0;
                     DrawText(self, vm, 0, (self->flags >> 1) & 1, 0, text);
-                    SignalSecondaryProjectileHit(&self->text1);
-                    self->line = 0;
-                    self->initialized = 0;
+                    SignalSecondaryProjectileHit(&id.value);
+                    memset(&self->line, 0, sizeof(self->line) + sizeof(self->initialized));
                     break;
                 }
             }
@@ -237,7 +238,12 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             switch (g_MeshEffectSelection0)
             {
             case 0: self->player = CreateAnimationVmId(PlayerFile(), 0x33, 0x16).value; break;
-            case 1: self->player = CreateAnimationVmId(PlayerFile(), 0x47, 0x16).value; break;
+            case 1:
+            {
+                const AnimationVmId actor = CreateAnimationVmId(PlayerFile(), 0x47, 0x16);
+                self->player = actor.value;
+                break;
+            }
             }
             break;
         case 2:

@@ -1,10 +1,11 @@
 # Secondary dialogue interpreter
 
-**Current state (2026-12-28):** `RunSecondaryDialogue` at `0x41D380`
-is 6,980/6,980 bytes with 3,242 differences after masking linked fields.
-Its maintained source is `src/SecondaryDialogue.cpp` and the portrait and
-clear fragments. All four switch tables now start at their native offsets,
-and 11 of 27 primary entries match.
+**Current state:** `RunSecondaryDialogue` at `0x41D380` is 6,980/6,980
+bytes with 2,742 differences after masking linked fields and 3,684 after
+replaying them at their emitted positions. Its source is
+`src/SecondaryDialogue.cpp` and the portrait and clear fragments. All four
+switch tables start at their native offsets, and 16 of 27 primary entries
+match.
 
 ## Capture the file before computing the follow-up sprite index
 
@@ -42,7 +43,7 @@ operands and 46 table cells. Replaying those roles at the candidate's actual
 positions gives 4,307 byte differences. The remaining gaps include the speech
 zero reload and the portrait entry registers.
 
-The current cold image matches 75 of 79 hidden `AnimationVmId` result homes.
+That cold image matched 75 of 79 hidden `AnimationVmId` result homes.
 The moved homes are the panel factory (opcode 3), the first player factory
 (opcode 1), and two child lookups in stage 4 of opcode 14. The earlier
 `master-and-reset-order-opaque-score` control matched all 79, so these stack
@@ -64,13 +65,16 @@ load, the EBX slot address across the text call, and the shared zero for both
 progress stores. An aggregate initializer with separate zeroes emitted two
 `xor` instructions and made the arm two bytes long.
 
-The `memset` form restores opcode 17's 731-byte extent and leaves ten local
-byte differences after replaying its 42 fields. All ten are in the first
-plain line's ID/renderer setup. The change also restores stage 1's portrait
-width, but shifts other entries; all 457 field roles still pair and the full
-6,980-byte replay has 5,155 differences, versus 4,307 for maintained source.
-Keep it as a local control. See
-`.analysis/dialogue-next/{plain-line-memset-local,second-line-full-binding-roles}.log`.
+The `memset` alone restores opcode 17's width but shifts later arms. Naming
+the character-1 player factory result separately keeps the improvement in the
+complete owner. The cold opcode 17 is now 731 bytes with ten local differences
+after replaying its 42 fields. All ten are in the first plain line's
+ID/renderer setup. Opcodes 18, 23, and 24 start at their native offsets.
+All 457 fields pair, and full-owner differences after field replay fall from
+4,307 to 3,684. Six of 79 hidden `AnimationVmId` result homes still differ,
+up from four, and the speech zero reload remains open.
+
+Evidence: `.analysis/dialogue-next/second-line-and-portrait-cold-{fields,homes,local}.log`.
 
 ## 2026-11-27: native selection switches
 
