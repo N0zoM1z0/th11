@@ -40,27 +40,29 @@ int __stdcall InitializeMainWindow(HINSTANCE instance)
             WS_POPUP | WS_VISIBLE, 0, 0, 640, 480, 0, 0, instance, 0);
     else
     {
-        int width, height;
+        int width, height, fullHeight;
         unsigned int mode = state.flags.bits.mode;
         if (mode == 3)
         {
             width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + 1280;
             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 960;
+            fullHeight = GetSystemMetrics(SM_CYCAPTION) + height;
         }
         else if (mode == 2)
         {
             width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + 960;
             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 720;
+            fullHeight = GetSystemMetrics(SM_CYCAPTION) + height;
         }
         else
         {
             width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + 640;
             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 480;
+            fullHeight = GetSystemMetrics(SM_CYCAPTION) + height;
         }
-        height += GetSystemMetrics(SM_CYCAPTION);
         state.mainWindow = CreateWindowExA(0, g_MainWindowClassName, g_MainWindowTitle,
             WS_VISIBLE | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX,
-            state.windowX, state.windowY, width, height, 0, 0, instance, 0);
+            state.windowX, state.windowY, width, fullHeight, 0, 0, instance, 0);
     }
     GetWindowRect(state.mainWindow, &state.windowRect);
     state.windowAlias = state.mainWindow;

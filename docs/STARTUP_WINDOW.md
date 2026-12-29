@@ -7,12 +7,12 @@ contiguous, have no embedded tables and have zero external interior entries.
 
 | Function | Complete target extent | Target bytes | Current candidate | Exact |
 | --- | --- | ---: | ---: | --- |
-| `InitializeMainWindow` | 0x00446AE0..0x00446D20 | 577 | 569 | No |
+| `InitializeMainWindow` | 0x00446AE0..0x00446D20 | 577 | 577 | Yes |
 | `CheckStartupPath` | 0x00447580..0x004476D7 | 344 | 353 | No |
 | `ReadShortcutTarget` | 0x004477F0..0x00447901 | 274 | 243 | No |
 
-These three functions remain source-present frontiers. The December 2
-application review resolves the shared mutex cell described below.
+`CheckStartupPath` and `ReadShortcutTarget` remain source-present frontiers.
+The application review resolves the shared mutex cell described below.
 
 ## Startup title and path handling
 
@@ -92,12 +92,10 @@ or checked-size differences. Do not repeat these contexts without new evidence.
 
 ## Main window creation
 
-The native caller at0x00445733 loads the HINSTANCE argument into EBX immediately
-before calling0x00446AE0. The maintained explicit memset form now reproduces
-that EBX input and zero-byte stack cleanup, while the complete function remains
-non-exact. Aggregate WNDCLASSA initialization kept an unwanted stack input;
-free/member/fastcall contexts did not solve that form. No dummy input, forced
-register declaration, padding or byte patch was added.
+The native caller at `0x00445733` loads the instance into EBX before calling
+`0x00446AE0`. The canonical link uses the real WinMain and its ordinary-COFF
+entry caller to retain that private argument and the plain `RET`. Keep the
+explicit `WNDCLASSA` clear.
 
 Creation zeroes WNDCLASSA and uses BLACK_BRUSH, the arrow cursor, supplied
 instance, the existing MainWindowProc callback and class name `BASE`.
@@ -139,8 +137,14 @@ even when the returned handle is null. Null returns1. Success sends SC_MINIMIZE,
 sleeps16 ms, sends SC_RESTORE and returns0. Native title bytes are CP932 data;
 their data-owner definitions remain open.
 
-Explicit memset fixes the observed input convention and48-byte frame, but the
-569-byte contribution still has383 unequal unrelocated positions versus577.
-Zero-register lifetime, save/restore placement and instruction scheduling remain
-open. The correct black-brush constant, explicit record writes and fullscreen
-branch order are retained. No canonical context is declared for this mismatch.
+Compute the full height in each window-mode branch, as in
+[WinMain](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner).
+VC9 merges the caption call and keeps the metric function in EDI. That also
+restores the earlier zero-register lifetime and the full 577-byte extent.
+Naming a single full height after the branches still gives 569 bytes.
+
+The cold `initialize-main-window` proof replays all 43 absolute fields,
+including the MainRuntime members, the window procedure, both strings and the
+Win32 import cells. There are zero byte differences. Evidence:
+`.analysis/application-next/{initial-window-real-entry,initial-window-field-pairs}.log`
+and `.analysis/application-next/initial-window-canonical-strict.json`.

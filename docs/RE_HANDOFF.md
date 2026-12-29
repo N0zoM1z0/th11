@@ -1,6 +1,6 @@
 # TH11 reconstruction handoff
 
-Updated 2026-12-28. This repository reconstructs the original Japanese TH11
+Updated 2026-12-29. This repository reconstructs the original Japanese TH11
 v1.00a executable, function by function. The whole executable is not yet exact.
 
 ## Resume
@@ -33,6 +33,8 @@ regenerate the queue. Its only authored function without a unit is
 explain why states 2 and 3 need separate source forms. `WinMain` is exact across
 2,193 bytes and 208 fields; see
 [window metrics and chain ownership](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner).
+The same metric lifetime also closes [`InitializeMainWindow`](STARTUP_WINDOW.md#main-window-creation)
+(577 bytes, 43 fields).
 
 | Open function | Last diagnostic | Next concrete gap |
 | --- | --- | --- |

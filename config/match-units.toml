@@ -35166,19 +35166,64 @@ size = 344
 linkages = []
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
-[units.initialize-main-window-backlog]
-frontier = true
+[units.initialize-main-window]
 artifact_kind = "linked-pe"
 source = "src/WindowInitialization.cpp"
 inputs = []
-output_dir = "build/match-linked/WindowInitializationBacklog"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?InitializeMainWindow@@YGHPAUHINSTANCE__@@@Z"
+support_sources = ["src/RuntimeApplication.cpp", "probes/runtime-application-entry-boundary.cpp"]
+normal_support_sources = ["probes/runtime-application-entry-boundary.cpp"]
+output_dir = "build/match-linked/WindowInitialization"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "CallRuntimeApplication@16"
 functions = ["InitializeMainWindow"]
 symbol = "?InitializeMainWindow@@YGHPAUHINSTANCE__@@@Z"
 target_address = 0x00446AE0
 size = 577
-linkages = []
+linkages = [
+  { offset = 0x034, type = "DIR32", symbol = "__imp__GetStockObject@4", target = 0x0048B010 },
+  { offset = 0x045, type = "DIR32", symbol = "__imp__LoadCursorA@8", target = 0x0048B204 },
+  { offset = 0x05A, type = "DIR32", symbol = "?MainWindowProc@@YGJPAUHWND__@@IIJ@Z", target = 0x00445E00 },
+  { offset = 0x060, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB14 },
+  { offset = 0x06A, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB18 },
+  { offset = 0x076, type = "DIR32", symbol = "?g_MainWindowClassName@@3QBDB", target = 0x0049688C },
+  { offset = 0x07C, type = "DIR32", symbol = "__imp__RegisterClassA@4", target = 0x0048B210 },
+  { offset = 0x083, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1E5 },
+  { offset = 0x088, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB40 },
+  { offset = 0x0A7, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1E6 },
+  { offset = 0x0AE, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x114 },
+  { offset = 0x0B6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1EB },
+  { offset = 0x0D2, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB40 },
+  { offset = 0x0D8, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB84 },
+  { offset = 0x0DE, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB88 },
+  { offset = 0x0E4, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB8C },
+  { offset = 0x0EA, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB90 },
+  { offset = 0x0F0, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB94 },
+  { offset = 0x0F6, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB98 },
+  { offset = 0x0FC, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB9C },
+  { offset = 0x102, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xBA0 },
+  { offset = 0x108, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xBA4 },
+  { offset = 0x10E, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xBA8 },
+  { offset = 0x114, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xBAC },
+  { offset = 0x11A, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xBB0 },
+  { offset = 0x120, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB80 },
+  { offset = 0x13E, type = "DIR32", symbol = "?g_MainWindowTitle@@3QBDB", target = 0x00496894 },
+  { offset = 0x143, type = "DIR32", symbol = "?g_MainWindowClassName@@3QBDB", target = 0x0049688C },
+  { offset = 0x14A, type = "DIR32", symbol = "__imp__CreateWindowExA@48", target = 0x0048B250 },
+  { offset = 0x155, type = "DIR32", symbol = "__imp__GetSystemMetrics@4", target = 0x0048B278 },
+  { offset = 0x1AE, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1F4 },
+  { offset = 0x1BD, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x1F0 },
+  { offset = 0x1CA, type = "DIR32", symbol = "?g_MainWindowTitle@@3QBDB", target = 0x00496894 },
+  { offset = 0x1CF, type = "DIR32", symbol = "?g_MainWindowClassName@@3QBDB", target = 0x0049688C },
+  { offset = 0x1D7, type = "DIR32", symbol = "__imp__CreateWindowExA@48", target = 0x0048B250 },
+  { offset = 0x1DE, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x10 },
+  { offset = 0x1E4, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB08 },
+  { offset = 0x1EA, type = "DIR32", symbol = "__imp__GetWindowRect@8", target = 0x0048B230 },
+  { offset = 0x1EF, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB08 },
+  { offset = 0x1F4, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x58 },
+  { offset = 0x20A, type = "DIR32", symbol = "__imp__SendMessageA@16", target = 0x0048B238 },
+  { offset = 0x220, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0048B080 },
+  { offset = 0x226, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0xB08 },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/AnimationIntegerDestination context; fields unreviewed.
 [units.read-animation-float-backlog]

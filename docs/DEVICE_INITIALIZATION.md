@@ -117,10 +117,13 @@ bytes (2026-12-25). What closed the gap:
   jumping straight to the reference attempt. That reproduces the native block
   order: the error return, then the reference, software and hardware successes.
 
-The remaining difference is one store order in the windowed branch: native code
-materializes the `SwapEffect` constant before storing the back-buffer format.
-Writing `SwapEffect` first fixes that store but moves the method-pointer load in
-the hardware `CreateDevice` call (27 differing bytes), so it is not used.
+The windowed branch loads the back-buffer format into ECX, then sets ESI
+to one before either store. The candidate stores the format first and reuses
+ECX for one. Reversing the assignments brings the constant load earlier but
+also reverses the stores and changes the hardware `CreateDevice` method-pointer
+schedule (27 differing bytes). Duplicating the swap assignment in both
+interval branches does not merge the writes like the caption query in WinMain.
+The exact WinMain caller still produces the original 13-byte diagnostic.
 
 ## Viewport and both back buffers
 
