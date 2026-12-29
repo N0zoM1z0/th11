@@ -38,6 +38,25 @@ leave the gauge logic alone while recovering that layout. Evidence:
 `.analysis/hud-next/title-snapshot-c2-registers`, `title-snapshot-remaining-edges.log`,
 and `badge-head-read-active-write.log` in the same directory.
 
+## Pass the renderer value through an accessor
+
+An inline accessor returning `g_RenderBatch` by value at the eight dialogue
+lookup sites lets the HUD use the shared `Signal` routine again. With the
+original badge receiver rebind, the current support graph then reproduces the
+4,716-byte HUD and all 106 linked field roles with 23 positioned differences.
+They all belong to badge publication: EDX and ECX are exchanged before the
+join, and the renderer reload is six bytes early. Splitting the adjacent
+node-link operations into an inline helper ties this result. Casting the
+renderer expression to the same pointer type does *not* reproduce the
+accessor effect: the shared title routine then produces 4,860 bytes with two
+missing renderer loads.
+
+The accessor also takes `RunSecondaryDialogue` back from 2,877 to 3,684
+positioned differences at the same 6,980-byte extent. Keep the pair private
+while fixing dialogue's wait arm without a global-slot reference, or solve
+the badge block separately in this graph. The replayed comparisons are in
+`.analysis/hud-next/{dialogue-value-title-fields,dialogue-accessor-consumer-fields,accessor-badge-tail-fields}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
