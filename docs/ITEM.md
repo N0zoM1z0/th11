@@ -286,6 +286,17 @@ replaying all 117 fields. The remaining gaps are mostly x87 addend order in
 motion states 1–4, plus two late popup argument schedules. Evidence:
 `.analysis/item-next/{state2-reference-and-executor-cold-fields,state2-reference-and-executor-tables,item-plain-state2-power-guard}.log`.
 
+### Preserve the falling Y reads and the attraction scale reference
+
+Read the two falling Y destinations through volatile lvalues and pass the
+state-3 scale by reference. VC9 then keeps the native state-3 Y/Z addition
+order and the state-4 motion sequence. Either falling Y change on its own
+fails to recover that schedule. The state-2 Z operands now differ, but the
+complete residual falls from 54 to **41 bytes**. The cold comparison still
+covers all 2,544 bytes and 117 fields, with all 16 table destinations unchanged.
+
+Evidence: `.analysis/item-next/{falling-reads-and-scale-cold-fields,falling-reads-and-scale-tables,item-clock-reference-minimal-composition}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

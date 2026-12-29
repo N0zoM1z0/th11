@@ -15,7 +15,7 @@ void __stdcall AddSecondaryPlayerValue(int amount);
 namespace
 {
 // Round the three products into the state-3 movement vector before adding it.
-__forceinline void ScaleAttractionVelocity(CameraVector &movement, const CameraVector &value, double scale)
+__forceinline void ScaleAttractionVelocity(CameraVector &movement, const CameraVector &value, const double &scale)
 {
     movement.x = static_cast<float>(value.x * scale);
     movement.y = static_cast<float>(value.y * scale);
@@ -39,7 +39,7 @@ __forceinline void MoveItem(SecondaryDropRecord *item)
     const CameraVector &velocity = item->velocity;
     ItemMovementVector movement = ScaleItemVelocity(velocity, g_AnimationTimeScale);
     position.x += movement.x;
-    position.y += movement.y;
+    position.y = movement.y + static_cast<const volatile float &>(position.y);
     position.z += movement.z;
 }
 
@@ -147,7 +147,7 @@ int __stdcall UpdateItemManager(ItemInf *self)
             const float &scale = g_AnimationTimeScale;
             const ItemMovementVector motion(vx * scale, velocity.y * scale, velocity.z * scale);
             position.x += motion.x;
-            position.y += motion.y;
+            position.y = motion.y + static_cast<const volatile float &>(position.y);
             position.z += motion.z;
             item->velocity.y = static_cast<float>(item->velocity.y + scale * static_cast<double>(0.03f));
             if (item->velocity.y >= 0.0f)

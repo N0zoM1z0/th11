@@ -825,7 +825,7 @@ function = "UpdateItemManager"
 unit = "update-item-manager"
 candidate_size = 2544
 target_sha256 = "ae1556cb5b75adb12040bfdc48f2a363668261cd96714c0531fcbe14711c399e"
-residual = ["173-17B", "203", "25C-264", "35D", "35F", "375-379", "37D-382", "387-38C", "41D-41E", "420-421", "425-42A", "761-763", "83A-83C"]
+residual = ["173-17B", "203", "25C-264", "26C-274", "35D", "35F", "375-379", "761-763", "83A-83C"]
 [frontier.enter-secondary-pause-menu-backlog]
 function = "EnterSecondaryPauseMenu"
 unit = "enter-secondary-pause-menu-backlog"
