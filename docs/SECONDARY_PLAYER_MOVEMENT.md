@@ -228,3 +228,22 @@ closing that block; changing the shared movement source would cold-replay
 88 exact units in 49 contexts.
 
 Evidence: `.analysis/movement-next/{unfocus-dispatch-binding-fields,unfocus-dispatch-binding-tables,unfocus-dispatch-next-window,unfocus-and-transition-flow}.log`.
+
+### Reload the published focus coordinates after lookup
+
+The typed ID slot also works for position publication. Pass it and the
+published position into an inline helper that looks up the VM, clears a
+missing ID, and builds the offset from fresh coordinate reads. Binding the
+coordinates as volatile lvalues removes the two intermediate float spills
+and restores native `FIMUL` for the fixed Y coordinate. Capture the ID before
+computing the offset and name the lookup result. The complete 128-byte window
+then differs only in the ID load and push: EAX instead of ECX. Its absolute
+start remains 18 bytes early because of the preceding transitions.
+
+Naming the following selection value gives the best full warm comparison:
+2,896 bytes, frame `0x18`, 1,679 masked and 1,841 positioned differences after
+replaying 71 field roles. Both direction tables still match. The animation
+transition layout and emitter ID factory are the next separate gaps. Sharing
+the focus and emitter factory results did not recover the native result slot.
+
+Evidence: `.analysis/movement-next/{focus-position-inline-evidence,focus-id-positioned-window,focus-and-selection-binding-fields,focus-and-emitter-factory-slot}.log`.
