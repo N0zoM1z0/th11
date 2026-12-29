@@ -55,7 +55,7 @@ and glyph loop next.
 | `UpdateSecondaryPlayerHorizontalWrap` `0x430E50` | 68 of 540 after replay of seven fields | The shared exits and counter reset recover the extent and all seven field offsets. The HUD/zero registers and negative adjustment still differ. [Notes](SECONDARY_PLAYER_WRAP_ITEMS.md#share-the-wrap-exits-and-preserve-the-counter-reset). |
 | `UpdateItemManager` `0x423550` | 32 after replay of 117 fields | State-2 Z now uses the native addend order. The two falling Y sums, state-3 X, one pickup branch target and two popup schedules remain. [Notes](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference). |
 | `UpdateMenuPage0D` `0x4408F0` | 2,406 after replay of 94 fields at 2,660/2,668 bytes | A private parser guard recovers the loop entry and drops the residual to 2,217 at 2,676 bytes. The frame and count-pointer register remain open; changing the copier's parameter order did not free EDI. [Notes](MENU_MUSIC_ROOM.md#put-the-record-guard-before-the-row-pointers). |
-| `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,404 after replay of 80 fields | The 2,508-byte extent, `0x40` frame and both table bases match. Restore the main cursor at `offsets[0].y` and fold case 3's extra factory call without losing its result home. [Notes](SECONDARY_EMITTER_RESET.md#share-only-the-aim-and-final-placement-paths). |
+| `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,404 after replay of 80 fields | A private focus branch folds the correct factory call and leaves 1,321 after replay of all 79 native fields. Recover the `offsets[0].y` cursor and the pushes on each incoming edge before changing the shared TU. [Notes](SECONDARY_EMITTER_RESET.md#make-the-unfocused-offset-the-alternate-branch). |
 
 ## Verification loop
 

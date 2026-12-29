@@ -147,6 +147,27 @@ edge and the two result homes rather than just counting calls.
 
 Evidence: `.analysis/emitter-next/late-factory-call-shape-findings.md`.
 
+### Make the unfocused offset the alternate branch
+
+In `PositionEmitter`, initialize the offset to `&emitter->offsets[1]` and
+select `offsets[0]` in an explicit `if (!owner->focused)`. In the configured
+VC9 link this folds **case 3**, not case 0 or 1, into the final factory path.
+Case 3 selects its own result buffer before jumping past placement to the
+file load. The owner keeps its full 2,508-byte extent, both table bases,
+and the `0x40` frame. Case 4's factory call and case 5's table entry also
+return to their native positions.
+
+Publishing the two coordinates with the existing `SecondaryIntegerPair`
+assignment further reduces the private link to 1,190 masked differences
+and 1,321 after replay of all 79 native field roles (tracked: 1,404 after
+80 fields). The cursor still points at `position.y`, and VC9 makes the
+layer/script pushes common rather than leaving them on the incoming edges.
+Keep this candidate private while recovering the cursor and stack schedule;
+changing the shared TU would require checking 35 exact units in 21 contexts.
+
+Evidence: `.analysis/emitter-next/{offset-branch-publication,offset-branch-replay}.log`
+and `build/probe-ltcg/vr/reset-secondary-player-emitters-backlog/emitter-focus-pair-publish.cpp`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
