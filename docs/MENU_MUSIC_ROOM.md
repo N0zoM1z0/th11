@@ -284,6 +284,19 @@ zero roles. The combined warm control retains the 2,668-byte extent and
 The state-1 entry remains one byte early. Evidence:
 `.analysis/menu-room-next/{page-opening-row-event-fields.log,page-confirmation-statistics-fields.log,page-confirm-stats-before-timer-side.log}`.
 
+## Bind the row's factory result by reference
+
+An inline slot-install helper taking `const AnimationVmId &` puts the newly
+created ID in ECX for the slot write and EDX for the lookup argument. It
+keeps all four switch entries and the `0x34` frame in place. After replay of
+all 94 fields, the 735 bytes from the first lookup's return through both
+comment arms (`+0x282..+0x560`) match in place. The full owner has 502
+differences. The helper still stores the ID before pushing the argument
+and reloads the ID from the temporary; native copies ECX to EDX and stores
+after loading the renderer. Passing the ID by value does not recover this
+layout. The misplaced statistics read remains the largest confirmation gap.
+Evidence: `.analysis/menu-room-next/{page-row-id-copy-fields.log,page-inline-id-slot-ref-side.log,page-inline-ref-confirm-side.log}`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
