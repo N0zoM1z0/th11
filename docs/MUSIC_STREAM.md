@@ -19,7 +19,7 @@ all31 reviewed origins remain indeterminate.
 | StopMusicStream | 45AB70 | 129 | Exact;1 field |
 | PauseMusicStream | 45AC00 | 117 | Exact;2 fields |
 | ResumeMusicStream | 45AC80 | 77 | Exact;1 field |
-| UpdateMusicStream | 45AEE0 | 543 | Source;544 /421 |
+| UpdateMusicStream | 45AEE0 | 543 | Source; 541 bytes, 422 masked differences |
 | ResetMusicPosition | 45B100 | 223 | Source;220 /160 |
 | OpenMusicDecoderFile | 45B220 | 164 | Exact;5 fields |
 | ConfigureMusicDecoder | 45B2D0 | 130 | Exact;4 fields |
@@ -203,6 +203,13 @@ pointer at the playback entry instead. The two exact units share the cold
 `MusicStream` PE/MAP/PDB family.
 
 Evidence: `.analysis/sound-queue-next/{read-decoder-native.txt,decoder-inputs.log,refill-music-buffer-generic-strict.json,play-music-stream-generic-strict.json}`.
+
+The same family builds a 541-byte notification updater. Binding the buffer
+array before the restore call leaves it unchanged. Moving the silence path
+behind the progress calculation in a private trial changes the stack frame
+from the native `0x20` to `0x1C` and grows the body to 547 bytes. Recover the
+restore path's EBX save around the null check before changing the silence
+layout. See `.analysis/sound-queue-next/{notification-current.diff,notification-variants.log}`.
 
 ## Cold proof and remaining scope
 

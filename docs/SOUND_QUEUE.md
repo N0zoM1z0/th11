@@ -517,6 +517,27 @@ matching table destinations or argument setup.
 
 Evidence: `.analysis/sound-queue-next/{dispatcher.txt,baseline-cold.log,pan-average-loop.log,guarded-pan-command-composition.log,remove-command-joins.log,matched-extent-fields.log}`.
 
+### Publish the loop flag during refill argument setup
+
+With the exact refill callee, the tracked queue cold-links at 1,472 of
+1,460 bytes and passes the controller in EBX again. The earlier 1,460-byte
+control grows to 1,496 in this graph. In both phase-2 paths, placing the
+assignment to `command->value` in the refill argument recovers the native
+push/store/push order and eliminates the re-read of that command field.
+The call still merges across both paths. This warm body is 1,484 bytes;
+it uses ESI for the streamed buffer and reloads a spilled EBX after refill.
+The target uses EBX for that buffer until it loads the controller, and
+carries no zero value through the call. Keep the argument control, but do
+not replace the tracked queue with it.
+
+An early null return followed by an explicit unsigned nonpositive count
+return also matches all 19 bytes of `FirstMusicBuffer` in the warm queue
+graph. A ternary folds the early return into the late tail instead. This
+getter does not change the queue residual; retain it for the next shared
+source checkpoint.
+
+Evidence: `.analysis/sound-queue-next/{post-refill-dispatch-compare.log,refill-new-context-calls.log,refill-argument-tail.log,remove-after-refill.log,first-buffer-closed-window.log}`.
+
 ### Retained music fade starters (2026-12-14)
 
 The independent 44AA60 and 44AA80 entries set fade mode one and
