@@ -91,10 +91,12 @@ match after replaying its two fields. Opcode 7 reaches its 240-byte extent
 and drops from 229 to 27 local differences. Clearing the two progress words
 together in opcode 8 stops it from branching into opcode 7's tail; it then
 has 246 bytes against 244 native and 51 local differences. That control is
-6,984 bytes overall and still shifts the later arms. Keep the existing
-out-of-line owner while resolving that layout.
+6,984 bytes overall and still shifts the later arms. With the renderer
+lvalue, clearing both words in opcode 7 instead restores opcode 8's width
+but makes opcode 7 two bytes longer than native. Neither variant restores
+both arms in the full layout, so keep the existing out-of-line owner.
 
-Evidence: `.analysis/dialogue-next/{speech-clear-call-visibility,speech-inline-clear-fields,speech-native-clear-local}.log`.
+Evidence: `.analysis/dialogue-next/{speech-clear-call-visibility,speech-inline-clear-fields,speech-native-clear-local,renderer-followup-local}.log`.
 
 ### Pass the renderer slot by reference
 
@@ -578,5 +580,14 @@ Evidence: `.analysis/gpt-web-20261214m/dialogue-real-cleanup-diag.log`.
 The stage 6 and 7 arms test `replay->mode != 1` first and call
 `EnterSecondaryContinueMenu` in their `else` branches. VC9 then places the
 shared call where native has it, without a `goto`. Opcode `22` tests
-`g_StageVariant != 6` first. The remaining differences are register choices,
-global load order and the x87 zero in opcodes `7` to `9`.
+`g_StageVariant != 6` first.
+
+In opcode 21's stage-seven tail, binding the selection index before the
+statistics pointer restores the opening sequence through the difficulty
+add at arm offset `+0x25F`. Binding the resulting count by reference makes
+VC9 load, increment and store the count through ECX, rather than compare
+and increment it in memory as native does. The array-pointer variant keeps
+the memory increment but uses a separate byte stride (`0x68D4`) instead of
+the native word stride (`0x1A35`). Neither improves the whole owner.
+
+Evidence: `.analysis/dialogue-next/{stage-seven-index-before-stats-window,stage-seven-counter-address-fields,stage-seven-clear-count-word-index-window}.log`.
