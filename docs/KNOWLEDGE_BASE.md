@@ -6874,3 +6874,12 @@ and `RunSecondaryScript`; details in [SECONDARY_SCRIPT](SECONDARY_SCRIPT.md#fram
   initial stack word. In the frame entry, separate zeros for the saved frame
   and the empty-stack push gave `cmp eax, edx`; using the zeroed `savedFrame`
   for both restored `test eax, eax`. `memset` of that local alone did not.
+
+## Reuse a finished projection slot for the later center copy
+
+In the 976-byte billboard builder, VC9 RTM `/GL` already matched every
+instruction position but assigned 78 stack displacements differently. Giving
+squared distance and half scale the same local did not help. Reusing that
+word for the horizontal center *after* both dimensions consume the scale
+restored the native height and corner-array slots too. See
+[the full 20-field comparison](ANIMATION_PROJECTED_QUAD.md#exact-billboard-projection-scratch).

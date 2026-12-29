@@ -2,22 +2,22 @@
 
 The projected draw paths have natural source in `AnimationProjectedQuad.cpp`,
 `AnimationBillboardQuad.cpp`, `AnimationVmRendererOwner.cpp` and the interpreter's
-mode helper. The 792-byte projected-coordinate builder and 794-byte software-fog
-submission remain non-exact. The mode helper has a canonical exact proof.
+mode helper. The billboard builder, projected-coordinate builder, software-fog
+submission and mode helper all have canonical exact proofs.
 Fourteen additional boundary/origin reviews cover nine engine/math owners and
 five independently identified D3DX import thunks. The nine engine/math origins
 remain indeterminate; the five import thunks are exclusions.
 
 | Owner | Address | Target bytes | State |
 | --- | --- | ---: | --- |
-| AnimationDistanceRoot | 4196E0 | 31 | Complete source; aligned variant blocked by shared LTCG contexts |
-| DrawAdaptiveUnroundedAnimationVm | 450690 | 111 | Complete source; non-exact |
-| BuildBillboardAnimationVmQuad | 450700 | 976 | Complete source; non-exact |
-| DrawBillboardAnimationVm | 450AD0 | 33 | Complete source; non-exact |
-| DrawFoggedBillboardAnimationVm | 450B00 | 794 | Complete source; non-exact |
-| BuildProjectedAnimationVmQuad | 450E20 | 792 | Complete source; non-exact |
-| DrawProjectedAnimationVm | 451140 | 46 | Complete source; non-exact |
-| ImmediateVmView::DrawByMode | 451EF0 | 276 | Complete code/alignment/14-cell owner; non-exact |
+| AnimationDistanceRoot | 4196E0 | 31 | Exact |
+| DrawAdaptiveUnroundedAnimationVm | 450690 | 111 | Exact |
+| BuildBillboardAnimationVmQuad | 450700 | 976 | Exact; 20 fields |
+| DrawBillboardAnimationVm | 450AD0 | 33 | Exact |
+| DrawFoggedBillboardAnimationVm | 450B00 | 794 | Exact |
+| BuildProjectedAnimationVmQuad | 450E20 | 792 | Exact |
+| DrawProjectedAnimationVm | 451140 | 46 | Exact |
+| ImmediateVmView::DrawByMode | 451EF0 | 276 | Exact |
 | BuildAnimationVmModeQuad | 452010 | 108 | Exact (`build-animation-vm-mode-quad`) |
 
 The mode helper's complete 108-byte public primary-TU cold comparison covers
@@ -172,9 +172,9 @@ int status returns for four wrappers, including adaptive unrounded drawing.
 Its ten-unit cold proof refreshes the affected prior families; the projected
 diagnostic snapshot above predates this return-type correction.
 
-## 976-byte billboard boss now source-present (2026-11-11)
+## Billboard construction
 
-`src/AnimationBillboardQuad.cpp` now implements the complete reviewed
+`src/AnimationBillboardQuad.cpp` implements the complete reviewed
 `BuildBillboardAnimationVmQuad` native algorithm at `0x450700..0x450ACF`.
 The VM contributes a summed translation, sprite dimensions, XY scaling,
 angle and two independent two-bit anchor selectors. The function constructs
@@ -188,22 +188,20 @@ billboard rectangle. X/Y anchors 0/1/2 choose centered, positive-edge or
 negative-edge coordinates; selector 3 leaves that axis unset. Rotation and
 translation publish all four screen corners with the projected center Z.
 
-The entire owner compiles with pinned VC9: normal `/O2` gives **939 bytes**
-with 287 instructions and separate CRT `sin`/`cos` calls; its genuine
-`DrawBillboardAnimationVm`/`DrawFoggedBillboardAnimationVm` `/GL` producer
-yields **927 bytes**, still non-exact against native **976/295**. The
-original has two paired x87 `FSINCOS` operations, while the natural source
-has separate transcendental calls and different floating-point scheduling.
-These measurements predate the current source and are kept in
+An early pinned VC9 build gave **939 bytes** under normal `/O2`, with 287
+instructions and separate CRT `sin`/`cos` calls. The first `/GL` link through
+`DrawBillboardAnimationVm` and `DrawFoggedBillboardAnimationVm` gave **927
+bytes** against the target's **976 bytes**. The target uses two paired x87
+`FSINCOS` operations instead of separate calls. The early build evidence is in
 `.analysis/try-billboard-real-producer-20261111.py` and
 `build/probe-ltcg/AnimationBillboardRealProducer/`.
 
-### The remaining 78 differences are stack displacements
+### Before the fix: 78 stack-displacement differences
 
-The cold `build-billboard-animation-vm-quad` owner now has all 976 bytes
+The earlier cold `build-billboard-animation-vm-quad` owner had all 976 bytes
 and the same 295 instruction positions. After replaying all 20 fields
 (two camera reads, two projections, the distance helper, three references
-to `0.5`, and twelve quad stores), 78 stack-displacement bytes differ.
+to `0.5`, and twelve quad stores), 78 stack-displacement bytes differed.
 Native gives the first two stack slots to the corner arrays, reusing them
 for the origin and difference vectors. Normalize ESP after the saved ESI:
 the squared distance at `[esp+0x28]` is written with one argument already
@@ -218,7 +216,20 @@ Grouping the camera vectors and moving the corner declarations does not
 change any bytes. Combining sine and cosine into one object increases the
 residual to 88 without moving the instructions. Making each float stage
 volatile changes the instruction sequence; binding it by reference either
-has no effect or eliminates the center copy. The next test should split
-height from the distance/scale lifetime without losing that center copy.
+had no effect or eliminated the center copy.
 
 Evidence: `.analysis/billboard-next/{root-and-builder-call.txt,full-cold.json,native-vs-cold.log,c2-colors,stack-lifetimes.log,paired-trig-and-projection.log,materialized-float-stages.log}`.
+
+### Exact billboard projection scratch
+
+Reuse one float for the squared distance, half scale, and horizontal center.
+Both dimensions consume the scale before the projected center is copied.
+This separates the height from the scale's slot and restores both corner arrays'
+positions without adding any instructions. Giving only width and height named
+output slots had left their old placement unchanged.
+
+Cold `build-billboard-animation-vm-quad` matches the complete 976-byte,
+295-instruction primary-TU contribution, including all 20 reviewed fields:
+the camera loads, projection and square-root calls, three `0.5` constants and
+all twelve quad stores. See
+`.analysis/billboard-next/{projected-x-scratch.log,projection-scratch-strict.json,projection-scratch-cold.log}`.

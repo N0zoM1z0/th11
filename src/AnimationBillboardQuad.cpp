@@ -85,13 +85,21 @@ int __stdcall BuildBillboardAnimationVmQuad(AnimationVmView *vm)
         screenRight.y - screenCenter.y,
         screenRight.z - screenCenter.z
     };
-    float distanceSquared = difference.x * difference.x +
+    // The final horizontal translation reuses the projection's scratch word
+    // after both dimensions have consumed the scale.
+    union ProjectionScratch
+    {
+        float distanceSquared;
+        float halfScale;
+        float centerX;
+    } scratch;
+    scratch.distanceSquared = difference.x * difference.x +
         difference.y * difference.y + difference.z * difference.z;
-    float halfScale = static_cast<float>(AnimationDistanceRoot(distanceSquared) * 0.5);
-    float width = self->width * halfScale * self->scaleX;
-    float height = halfScale * self->height * self->scaleY;
+    scratch.halfScale = static_cast<float>(AnimationDistanceRoot(scratch.distanceSquared) * 0.5);
+    float width = self->width * scratch.halfScale * self->scaleX;
+    float height = scratch.halfScale * self->height * self->scaleY;
 
-    float centerX = screenCenter.x;
+    scratch.centerX = screenCenter.x;
     float centerY = screenCenter.y;
     g_AnimationQuad[0].z = g_AnimationQuad[1].z = g_AnimationQuad[2].z =
         g_AnimationQuad[3].z = screenCenter.z;
@@ -137,7 +145,7 @@ int __stdcall BuildBillboardAnimationVmQuad(AnimationVmView *vm)
     // fallback, as in the rotated non-billboard corner builder.
     for (int i = 0; i < 4; ++i)
     {
-        g_AnimationQuad[i].x = centerX +
+        g_AnimationQuad[i].x = scratch.centerX +
             (cosine * localX[i] - sine * localY[i]);
         g_AnimationQuad[i].y = centerY +
             (cosine * localY[i] + sine * localX[i]);

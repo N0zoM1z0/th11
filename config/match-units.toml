@@ -39585,7 +39585,6 @@ relocations = []
 
 # TH11 0x450700: camera-facing billboard corners, called by DrawBillboardAnimationVm.
 [units.build-billboard-animation-vm-quad]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnimationBillboardQuad.cpp"
 inputs = ["src/AnimationProjectedQuad.hpp", "src/PerspectiveCamera.hpp", "src/MainRuntime.hpp"]

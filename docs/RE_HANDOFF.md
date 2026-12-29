@@ -40,6 +40,8 @@ explain why states 2 and 3 need separate source forms. The startup checkpoints
 `RefillMusicBuffer` and `PlayMusicStream` match 570/133 bytes and eight/five
 fields after [separating the decoder's memory bounds](MUSIC_STREAM.md#snapshot-the-memory-read-bounds-to-close-refill-and-playback).
 The restored refill boundary also closes [the 119-byte sound base constructor](MUSIC_FACTORIES.md#base-and-streaming-constructiondestruction).
+`BuildBillboardAnimationVmQuad` matches all 976 bytes and 20 fields after
+[reusing the projection scratch word](ANIMATION_PROJECTED_QUAD.md#exact-billboard-projection-scratch).
 
 ## Open owners
 
@@ -54,7 +56,6 @@ and glyph loop next.
 | `ExecuteSecondaryActorInstruction` `0x412E30` | 6 of 16,556 after field replay | Opcode `156` needs the name address formed from EDI after the length load, without changing `100`'s register allocation or frame `0x310`. [Notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left). |
 | `RunSecondaryScript` `0x45B860` | 134 masked of 7,093 | Stack homes in `54/56/58` and `85` and stack-read operand order. Testing `percent && cursor` restores the late zero/one setup and saves six positioned bytes in a private link; the scratch load is still early. [Notes](SECONDARY_INTERPRETER_CODEGEN.md#let-the-trace-loop-carry-the-search-result). |
 | `RunSecondaryDialogue` `0x41D380` | 2,877 after replay of 457 fields | Opcode 17 pushes the text ID too late. The grouped lookup and portrait argument permutations leave the residual unchanged; try a different ID lifetime or recover the speech reload independently. [Notes](SECONDARY_DIALOGUE.md#the-first-plain-text-lookup-needs-more-than-a-call-boundary-change). |
-| `BuildBillboardAnimationVmQuad` `0x450700` | 78 of 976 after replay of 20 fields | The instruction positions already match. Native shares one slot between squared distance, half-scale and center X; C2 shares it with height instead. Split height without losing the center copy. [Notes](ANIMATION_PROJECTED_QUAD.md#the-remaining-78-differences-are-stack-displacements). |
 | `UpdateSecondaryHud` `0x41B380` | 695 after replay of 106 fields | A private renderer-value accessor plus shared title signal recovers the 4,716-byte HUD with 23 differences, all in badge publication. The same accessor regresses dialogue to 3,684, so keep both tracked sources. [Notes](SECONDARY_HUD.md#pass-the-renderer-value-through-an-accessor). |
 | `UpdateSecondaryPlayerMovement` `0x430290` | 2,055 after replay of 71 fields | The real wrap/sound graph restores all selection reads and all eight focused table cells with the native `0x18` frame. Recover the unfocus ID reread and dispatch, then the focus position and emitter store schedules. [Notes](SECONDARY_PLAYER_MOVEMENT.md#compile-movement-with-its-real-wrap-and-sound-callees). |
 | `UpdateSecondaryPlayerController` `0x431070` | 2,800/2,888 bytes, 2,228 masked | Both special guards now read gameplay input. The `0x44` frame is stable; the real factory closure restores the movement stack call, while the x87 region step and state dispatch still differ. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-both-special-request-guards-to-gameplay-input). |
