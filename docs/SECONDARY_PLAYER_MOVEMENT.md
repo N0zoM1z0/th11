@@ -164,3 +164,12 @@ still omits one read of each selection word and packs the focused cardinal
 arms in direction order instead of the native horizontal-first order.
 
 Evidence: `.analysis/movement-next/{static-count-owner-shapes,transition-local-widths,gameplay-input-cold-fields,gameplay-input-cold-shapes,gameplay-input-positioned}.log`.
+
+Putting only the focused direction arms in native order (`4,3,1,2,5,7,6,8`)
+restores all eight focused table cells in a warm link. The 2,896-byte extent
+and frame survive, and the residual falls to 1,936 masked differences.
+Reordering the unfocused arms alone leaves its table displaced. The compiler
+reuses the first focus ID across the lookup instead of reloading it before
+the event call. Forcing that reread adds 16 bytes to both owner and frame;
+merely naming the IDs changes neither. Work on that setup before moving the
+unfocused table. See `.analysis/movement-next/{direction-order-table-cells,unfocus-id-reload}.log`.
