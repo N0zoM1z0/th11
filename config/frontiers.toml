@@ -636,9 +636,9 @@ residual = ["10C", "119", "15F", "16B", "170-178", "17B-17F", "181-19C", "19E", 
 [frontier.update-secondary-player-horizontal-wrap-backlog]
 function = "UpdateSecondaryPlayerHorizontalWrap"
 unit = "update-secondary-player-horizontal-wrap-backlog"
-candidate_size = 499
+candidate_size = 540
 target_sha256 = "38d2d77a37029a6eb4b5811397e5093d7b097067b67f3812f7f138556b38f242"
-residual = ["1-7", "9-B", "E", "11-12", "19", "25", "32", "37", "3E", "43", "47", "4B", "52", "5A", "5C", "5E", "63-65", "69-76", "7A-A5", "A7-C1", "C3-C5", "CA", "CF-D1", "D5-E2", "E4-EC", "EE-10B", "10D-121", "123-12E", "131-14B", "14D-14F", "154", "159-15C", "15F-16C", "16E", "170-177", "179-18B", "18D-1A0", "1A2-1AC", "1AE-1B8", "1BB-1BE", "1C0-1C6", "1C8-1CA", "1CD-1D0", "1D3-1D8", "1DA-1DC", "1DF-1EE", "1F0-21B"]
+residual = ["1-7", "9-B", "E", "19", "25", "37", "43", "47", "5A", "5E", "81", "B0", "BC", "C4", "CC-D2", "D5-DE", "FF", "103", "126", "154", "160", "168", "170-176", "179-182", "1C2", "1C4-1C6", "207", "20D"]
 [frontier.destroy-secondary-program-browser-backlog]
 function = "DestroySecondaryProgramBrowser"
 unit = "destroy-secondary-program-browser-backlog"

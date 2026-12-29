@@ -5,7 +5,7 @@ Both full native owners are newly reviewed; origins remain indeterminate.
 
 | Owner | Native bytes | Current result |
 | --- | ---: | --- |
-| UpdateSecondaryPlayerHorizontalWrap430E50 |540 | Source499/415 masked diagnostic |
+| `UpdateSecondaryPlayerHorizontalWrap` `0x430E50` | 540 | 68 differences after replay of seven fields |
 | AttractSecondaryPlayerItems4245E0 |63 | Exact linked; two fields |
 
 The540-byte wrap owner has136 instructions/seven returns/four direct calls,
@@ -52,7 +52,7 @@ all63 bytes. Native instruction scheduling interleaves the state store between
 the parameter load and store. No padding or target instructions are introduced.
 
 The real movement and existing MeshEffects sound/reset implementations form the
-linked context. Complete wrap source remains499/415. VC9 folds counter-clear plus
+linked context. The first complete wrap source emits 499 bytes. VC9 folds counter-clear plus
 advance into a constant1 store where native retains clear/ADD; saved registers,
 sound's EDX versus native ESI input, and refresh-store order also differ. Plain
 inline helpers give458/421, an ordinary inline counter alone stays499/415, and
@@ -68,3 +68,22 @@ every remaining byte equal. Original TU partition and /GL ownership remain open.
 The new unit alone was cold-replayed: earlier canonical inputs do not depend
 on these files. Canonical artifacts are in
 `build/match-linked/SecondaryPlayerWrapItems`.
+
+### Share the wrap exits and preserve the counter reset
+
+The gate reads `g_InputState+0x118`, the gameplay `current` mask. In the
+movement caller's link, direct branches to the common cancel, advance and
+refresh paths restore all seven native returns. Refresh writes emitter zero
+first, then slots seven through one. Keeping the reset store separate from
+`Advance` restores the two release paths' zero store and add; otherwise VC9
+folds each pair into a single store of one.
+
+The cold owner now emits all **540 bytes**. The gameplay input, HUD and host
+fields and four sound/reset calls are at their native offsets. Replay leaves
+68 differing bytes, down from 412 masked in the 499-byte link. The sound
+argument uses the native ESI register. The HUD pointer and zero still exchange
+EDX/ESI, and the negative wrap adjustment uses `SUB` instead of `ADD`.
+`AttractSecondaryPlayerItems` still passes its 63-byte, two-field comparison
+in the same cold build.
+
+Evidence: `.analysis/wrap-next/{native.txt,full-width-cold.log,full-width-field-replay.log,full-width-attraction-strict.json,release-reset-c2-registers}`.
