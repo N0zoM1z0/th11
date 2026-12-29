@@ -33,8 +33,10 @@ regenerate the queue. Its only authored function without a unit is
 explain why states 2 and 3 need separate source forms. The startup checkpoints
 `de935ddd` ([WinMain](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner),
 2,193 bytes/208 fields) and `1698e5bc` ([InitializeMainWindow](STARTUP_WINDOW.md#main-window-creation),
-577 bytes/43 fields) remain exact. `TweenMenuMusicPosition` now matches all
+577 bytes/43 fields) remain exact. `TweenMenuMusicPosition` matches all
 223 bytes and seven fields in the [line-reader context](MENU_MUSIC_ROOM.md#exact-position-tween).
+`CopyMenuMusicLine` matches all 89 bytes in the
+[real controller and loader context](MENU_MUSIC_ROOM.md#exact-line-copy).
 `DrawMenuPage0B` matches all 1,183 bytes and 52 fields; see the
 [pointer slots and direct variadic calls](MENU_CONTROLLER.md#exact-replay-selection-draw-pointer-slots-and-direct-variadic-calls).
 `RefillMusicBuffer` and `PlayMusicStream` match 570/133 bytes and eight/five
@@ -62,7 +64,7 @@ and glyph loop next.
 | `UpdateSecondaryPlayerHorizontalWrap` `0x430E50` | 68 of 540 after replay of seven fields | The shared exits and counter reset recover the extent and all seven field offsets. The HUD/zero registers and negative adjustment still differ. [Notes](SECONDARY_PLAYER_WRAP_ITEMS.md#share-the-wrap-exits-and-preserve-the-counter-reset). |
 | `UpdateItemManager` `0x423550` | 32 after replay of 117 fields | State-2 Z now uses the native addend order. The two falling Y sums, state-3 X, one pickup branch target and two popup schedules remain. [Notes](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference). |
 | `ProcessSoundQueue` `0x44A340` | 1,472/1,460 bytes, 1,045 masked | The exact refill callee restores the EBX receiver. Assigning the loop flag in the refill argument restores push/store/push in a 1,484-byte trial; the EBX lifetime and early save set still differ. [Notes](SOUND_QUEUE.md#publish-the-loop-flag-during-refill-argument-setup). |
-| `UpdateMenuPage0D` `0x4408F0` | 2,406 after replay of 94 fields at 2,660/2,668 bytes | A private parser guard recovers the loop entry and drops the residual to 2,217 at 2,676 bytes. The frame and count-pointer register remain open; changing the copier's parameter order did not free EDI. [Notes](MENU_MUSIC_ROOM.md#put-the-record-guard-before-the-row-pointers). |
+| `UpdateMenuPage0D` `0x4408F0` | 2,351 after replay of 94 fields in a 2,676/2,668-byte warm sibling | The exact copier restores ECX/EDI and a `0x34` caller frame. Keep the comment cursor in ESI and move the count cell down four bytes before revisiting the third copy call. [Notes](MENU_MUSIC_ROOM.md#put-the-record-guard-before-the-row-pointers). |
 | `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,404 after replay of 80 fields | A private focus branch folds the correct factory call and leaves 1,321 after replay of all 79 native fields. Recover the `offsets[0].y` cursor and the pushes on each incoming edge before changing the shared TU. [Notes](SECONDARY_EMITTER_RESET.md#make-the-unfocused-offset-the-alternate-branch). |
 
 ## Verification loop

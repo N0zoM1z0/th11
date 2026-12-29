@@ -9103,6 +9103,22 @@ target_address = 0x00441360
 size = 59
 linkages = []
 
+# The controller route and live loader preserve the copier's scan schedule.
+[units.copy-menu-music-line]
+artifact_kind = "linked-pe"
+source = "src/MenuMusicRoomSupport.cpp"
+inputs = ["src/MenuMusicRoom.hpp"]
+support_sources = ["src/MenuController.cpp", "src/MenuControllerSupport.cpp", "src/MenuControllerCallbacks.cpp", "probes/menu-controller-context.cpp", "src/MenuMusicRoom.cpp", "src/ResourceFile.cpp"]
+normal_support_sources = ["src/MenuControllerCallbacks.cpp"]
+output_dir = "build/match-linked/CopyMenuMusicLine"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MenuControllerProbe@4"
+functions = ["CopyMenuMusicLine"]
+symbol = "?CopyMenuMusicLine@@YGPADPADPAH0@Z"
+target_address = 0x004413A0
+size = 89
+linkages = []
+
 [units.tween-menu-music-position]
 artifact_kind = "linked-pe"
 source = "src/MenuMusicRoomSupport.cpp"

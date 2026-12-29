@@ -29,9 +29,8 @@ the complete comparison. No target instruction dump is public.
 | TweenMenuMusicPosition |441400..4414DE|223|EAX VM/ECX target/EDX initial; plain RET|
 
 These full bodies have no foreign interior reference or table. Their following
-CC gaps are 5/7/1 bytes. The 59-byte skip reader and 223-byte position tween
-have strict-exact units. The 89-byte copy remains open. Source uses ordinary
-stdcall signatures and keeps /GL.
+CC gaps are 5/7/1 bytes. All three support functions have strict exact units.
+Source uses ordinary stdcall signatures and keeps /GL.
 
 ## Operations retained from the target
 
@@ -155,8 +154,8 @@ reads but gives229/native223 and214 differences in that support body.
 MenuMusicRoom.cpp/.hpp changed for this context; no accepted unit depends on
 them. Rebuild the public music-room recipe before measuring again.
 
-The copy reader chooses EAX cursor/ECX count instead of ECX/EDI. The earlier
-tween kept its VM on the stack and coalesced six native global component reads
+The earlier copy reader chose EAX cursor/ECX count instead of ECX/EDI. The
+old tween kept its VM on the stack and coalesced six native global component reads
 into three. All source fields were checked against the independent PE
 relocation/control-flow field enumerator. That old graph did not prove any
 support owner exact.
@@ -220,12 +219,31 @@ has 2,217 positioned differences after replay of all 94 fields, down from
 (native `0x34`). Keep this as a diagnostic; the current extent and location
 of the parser's count, filename and title slots still need work.
 
-Carrying the byte count across the line copy gets the helper to 89 bytes,
-but gives its count pointer EBX rather than EDI. Reordering the three
-parameters or changing the count pointer to a reference leaves that choice
-unchanged. Recover the count register without evicting the larger owner's
-menu receiver before changing the shared copier. Evidence:
-`.analysis/menu-room-next/{parser-entry-fields,copy-argument-order,copy-lifetime}.log`.
+Grouping the parser counts and cursors in a struct can recreate the `0x34`
+frame, but shifts the whole group above its native offsets and adds another
+selection-pointer store. The exact copier also recovers `0x34` in the wider
+link without that struct. Its three calls land at `+0x108`, `+0x114` and
+`+0x12B` (the native last call is `+0x128`). The comment cursor spills rather
+than staying in ESI, and the count cell is four bytes above its native slot.
+The guarded page with the exact copier has 2,317 positioned differences,
+so keep the guard private while fixing those lifetimes.
+
+## Exact line copy
+
+`CopyMenuMusicLine` reads the remaining count before it writes the NUL and
+copies the string. After the copy, advance the cursor, derive the count for
+that byte, and publish it before testing whether to consume another CR or LF.
+Starting the `while` with that first byte and count makes VC9 keep the count
+in ECX and the byte in DL, with the caller's count pointer in EDI. Deriving
+the count before the first cursor advance instead left the two instructions
+exchanged at `+0x3A`.
+
+The narrow line-reader probe still has seven differing bytes in the first
+scan loop. Keeping the real controller dispatch and `LoadResourceFile` live
+recovers their order without changing the declaration or the existing
+skip/tween proof family. `copy-menu-music-line` matches the complete 89-byte
+primary-TU contribution with no linked fields. Local evidence:
+`.analysis/menu-room-next/{copier-preheader-order.log,copier-menu-producers.log,copy-with-loader-strict.json}`.
 
 ## Exact music-room newline skipper (2026-11-12)
 
@@ -241,5 +259,5 @@ compiles to the native private cursor/remaining calling convention and a
 unique complete **59-byte** public PDB/MAP source contribution. Canonical
 `skip-menu-music-line` checks every byte and all zero relocation fields
 against the hash-pinned original; strict affected-only cold replay reports
-**zero differences**. The nonexact 89-byte copy helper and full music room
-owner are not granted any borrowed exact credit.
+**zero differences**. The line copier has its own exact context; the full
+music-room page remains open.

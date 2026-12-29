@@ -28,15 +28,20 @@ char *__stdcall CopyMenuMusicLine(char *cursor, int *remaining, char *destinatio
         ++end;
         --*remaining;
     }
-    if (*remaining)
+    const int bytes = *remaining;
+    if (bytes)
     {
         *end = 0;
         strcpy(destination, cursor);
-        do
+        char next = *++end;
+        int left = bytes - 1;
+        *remaining = left;
+        while (next == '\n' || next == '\r')
         {
-            ++end;
-            --*remaining;
-        } while ((*end == '\n' || *end == '\r') && *remaining);
+            if (!left) break;
+            next = *++end;
+            *remaining = --left;
+        }
     }
     return end;
 }
