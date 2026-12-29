@@ -422,13 +422,25 @@ fields and exit branches. The complete 6,980-byte owner still has 2,672
 positioned differences after all 457 fields.
 
 The clear arm also matches locally with the direct portrait assignments
-and the typed speech lookup, but their earlier width changes move it out of
-position. Giving opcode 7 separate renderers for its text and annotations
-stops opcode 8 from merging its final store into opcode 7 and restores
-opcode 8's 244-byte width. Opcode 7 then has an extra renderer read and is
-six bytes too long. Recover the two distinct tails without reloading the
-renderer. Evidence: `.analysis/dialogue-next/c2-stage-six-after-flag` and
-`.analysis/dialogue-next/{stage-six-hud-entry-field-roles,stage-six-hud-entry-local,compose-closed-clear-local,speech-seven-renderer-use-local}.log`.
+and the typed speech lookup. Evidence: `.analysis/dialogue-next/c2-stage-six-after-flag`
+and `.analysis/dialogue-next/{stage-six-hud-entry-field-roles,stage-six-hud-entry-local,compose-closed-clear-local}.log`.
+
+### Keep the speech tails separate without reloading the renderer
+
+In opcode 8, store the VM offset and clear the speech flag, then reset
+`initialized` before `line`. Reversing just these last two stores stops VC9
+from merging the successful lookup into opcode 7. Both arms now have their
+native widths and neither needs a renderer reload. The resulting warm
+image spans all 6,980 bytes with all 46 switch destinations at their native
+offsets. Replaying its 457 field roles leaves 705 differences; opcode 14
+accounts for 528, and opcode 21 still matches all 669 bytes in place.
+
+Reversing the stores in opcode 7 instead gives the same 705 differences
+and restores opcode 8's store order. To recover both orders, the two tails
+need different register assignments, not another permutation of the resets.
+Re-expressing the portrait operand as a typed member or a byte copy gives the
+same code, and moving the clear helper to a companion LTCG object loses eight
+bytes. Evidence: `.analysis/dialogue-next/{speech-tail-near-native-fields,speech-seven-reset-swapped-local,portrait-payload-member-views,clear-event-placement-in-matching-graph}.log`.
 
 ### Preserve the entry and the matching switch arms
 
