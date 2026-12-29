@@ -210,11 +210,22 @@ positioned differences after replaying its 94 fields. The page remains open.
 The `tween-primary-cold` and `tween-caller-warm-fields` logs in
 `.analysis/menu-room-next/` record the two comparisons.
 
-Scoping the selection pointer to opening-frame initialization saves 50
-positioned bytes in a private link without changing the extent. Combining
-it with the carried-count copier saves more bytes but grows the page to
-2,680 bytes. Next, isolate the filename/title homes and obtain the native
-EDI count pointer without displacing the page's menu receiver.
+## Put the record guard before the row pointers
+
+Guarding the parser explicitly before initializing its three row pointers
+restores the native entry at `+0xF0`. With a scoped selection pointer and
+initializing the title pointer before the filename pointer, a private link
+has 2,217 positioned differences after replay of all 94 fields, down from
+2,406. It emits 2,676 bytes (native 2,668), and the frame is still `0x2C`
+(native `0x34`). Keep this as a diagnostic; the current extent and location
+of the parser's count, filename and title slots still need work.
+
+Carrying the byte count across the line copy gets the helper to 89 bytes,
+but gives its count pointer EBX rather than EDI. Reordering the three
+parameters or changing the count pointer to a reference leaves that choice
+unchanged. Recover the count register without evicting the larger owner's
+menu receiver before changing the shared copier. Evidence:
+`.analysis/menu-room-next/{parser-entry-fields,copy-argument-order,copy-lifetime}.log`.
 
 ## Exact music-room newline skipper (2026-11-12)
 
