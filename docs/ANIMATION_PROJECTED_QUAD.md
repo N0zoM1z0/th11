@@ -179,8 +179,9 @@ diagnostic snapshot above predates this return-type correction.
 The VM contributes a summed translation, sprite dimensions, XY scaling,
 angle and two independent two-bit anchor selectors. The function constructs
 an identity world matrix with that translation, projects the origin through
-the active camera, and rejects a depth outside the ordered `[0,1]` interval
-(including NaN). It then projects the camera-right vector through the same
+the active camera, and rejects depths below zero or above one. The native
+x87 parity tests do not reject unordered depths. It then projects the
+camera-right vector through the same
 world/projection/view matrices and computes the screen-space displacement
 length. Half that distance, VM width/height and scale control the local
 billboard rectangle. X/Y anchors 0/1/2 choose centered, positive-edge or
@@ -193,6 +194,25 @@ with 287 instructions and separate CRT `sin`/`cos` calls; its genuine
 yields **927 bytes**, still non-exact against native **976/295**. The
 original has two paired x87 `FSINCOS` operations, while the natural source
 has separate transcendental calls and different floating-point scheduling.
-No exact credit is assigned. The scoped diagnostic and public owner are in
+These measurements predate the current source and are kept in
 `.analysis/try-billboard-real-producer-20261111.py` and
 `build/probe-ltcg/AnimationBillboardRealProducer/`.
+
+### The remaining 78 differences are stack displacements
+
+The cold `build-billboard-animation-vm-quad` owner now has all 976 bytes
+and the same 295 instruction positions. After replaying all 20 fields
+(two camera reads, two projections, the distance helper, three references
+to `0.5`, and twelve quad stores), 78 stack-displacement bytes differ.
+Native gives the first two stack colors to the corner arrays, reusing them
+for the origin and difference vectors. C2 also coalesces those pairs in the
+candidate, but the squared-distance temporary, half scale, and height share
+a scalar color before both arrays. The target separates those three stores.
+Grouping the camera vectors and moving the corner declarations does not
+change any bytes. Combining sine and cosine into one object increases the
+residual to 88 without moving the instructions. Making each float stage
+volatile instead changes the instruction sequence; binding it by reference
+either has no effect or eliminates the center copy. Look for different
+lifetimes of the rounded values, not explicit spills.
+
+Evidence: `.analysis/billboard-next/{field-identities.log,full-cold.json,native-vs-cold.log,c2-colors,stack-lifetimes.log,paired-trig-and-projection.log,materialized-float-stages.log}`.
