@@ -653,12 +653,22 @@ Keeping either `AdvanceRetainedAuxiliaryMotion` or `UpdateSecondaryActorPosition
 live, with the real motion support, restores the composer's EBX receiver at the
 controller call. A region-pointer countdown in the actor link then makes VC9
 spill the separate radius cursor and count. They land at `esp+0xC` and `+0x10`,
-one word below native, and the loop is 244 bytes instead of 253. The link keeps
-the `0x44` frame and the allocator's normalized match. Investigate the missing
-x87 step and the one-word shift in this context rather than trying to force a
-second cursor in the controller-only link.
+one word below native. In that link, construct the `Sum` result too: the
+radius cursor, countdown, and rounded angle then use their native stack
+slots (`+0x10`, `+0x14`, and `+0x1C`) without losing the `0x44` frame. A
+region-only float spill puts the rounded step at the native `+0x18`, but
+still lacks the multiply and the `FLD1` carried across inactive records.
+The full owner is 2,832/2,888 bytes in that control. The controller-only
+link had shrunk the frame when constructing all three bounds helpers; the
+extra live cursors account for the different outcome.
 
-Evidence: `.analysis/player-controller-next/{drop-donor-c2-colors,drop-constructed-c2-colors,constructed-snapshots-cold-fields.log,constructed-snapshots-affected.log,compose-controllers-real-callers.log,compose-world-region-window.log}`.
+Turning on LTCG for the real quantizer makes its 99-byte body match in the
+world link, but grows the composer from 213 to 226 bytes and disturbs the
+already-matching drop allocator. Constructing or copying the composer's
+position result does not recover the missing schedule. Keep the world
+link with the opaque quantizer as the controller loop control.
+
+Evidence: `.analysis/player-controller-next/{drop-donor-c2-colors,drop-constructed-c2-colors,constructed-snapshots-cold-fields.log,constructed-snapshots-affected.log,compose-controllers-real-callers.log,world-motion-low-vector-color.log,world-compose-position-value.log}`.
 
 ### Retained player-value decrement (2026-12-14)
 
