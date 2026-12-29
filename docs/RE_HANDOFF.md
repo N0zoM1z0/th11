@@ -36,18 +36,13 @@ checkpoints are `de935ddd` ([WinMain](RUNTIME_APPLICATION.md#recover-the-window-
 577 bytes/43 fields). Their affected-only cold replays passed 10 and 8 exact
 units respectively. No compiler replay was left running at handoff.
 
-## Prepared experiment: DrawAsciiManager
+## Open owners
 
-The tracked drawing owner is 1,616/1,636 bytes with 1,218 masked differences.
-The unadopted [row and glyph snapshot candidate](ASCII_DRAWING.md#current-comparison)
-restores the full extent and has 821 masked differences; replay of its 53
-linked fields leaves 900 positioned differences. The patch is
-`.analysis/ascii-next/row-and-glyph-snapshots.patch` (checked with `git apply --check`).
-The winning warm PE/MAP/PDB and the baseline cold receipt were retained.
-If adopting this candidate, cold-compare the complete owner and replay only
-the exact consumers of `src/AsciiDrawing.cpp`; then update the frontier.
-
-## Other open owners
+[DrawAsciiManager](ASCII_DRAWING.md#current-comparison) spans the full 1,636
+bytes with 810 masked differences; replay of its 53 fields leaves 889
+positioned differences. The row and glyph snapshots and the default style
+branch are now in source. Recover the ESI row cursor across the camera flush
+and glyph loop next.
 
 | Open function | Last diagnostic | Next concrete gap |
 | --- | --- | --- |

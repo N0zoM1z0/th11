@@ -74,10 +74,11 @@ __forceinline void SetAsciiGlyphSpriteUvInline(AsciiDrawingVmView *text,
     AnimationSpriteView *sprite)
 {
     text->sprite = sprite;
-    text->uv[0].u = text->uv[2].u = sprite->u0;
-    text->uv[1].u = text->uv[3].u = sprite->u1;
-    text->uv[0].v = text->uv[1].v = sprite->v0;
-    text->uv[2].v = text->uv[3].v = sprite->v1;
+    const AnimationSpriteView &spriteUv = *sprite;
+    text->uv[0].u = text->uv[2].u = spriteUv.u0;
+    text->uv[1].u = text->uv[3].u = spriteUv.u1;
+    text->uv[0].v = text->uv[1].v = spriteUv.v0;
+    text->uv[2].v = text->uv[3].v = spriteUv.v1;
 }
 
 __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
@@ -125,9 +126,11 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
 reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position;
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
-        reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 8;
+        const float rowScaleY = scaleView->scaleY;
         text->scaleX = scaleView->scaleX;
-        text->scaleY = scaleView->scaleY;
+        vm->flags.value |= 8;
+        character = reinterpret_cast<const unsigned char *>(record);
+        text->scaleY = rowScaleY;
         float lineHeight;
         switch (scaleView->fontStyle)
         {
@@ -147,15 +150,14 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position
             lineHeight = 16.0f;
             break;
         default:
-            if (scaleView->scaleX == 1.0f)
-                reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
-            else
+            if (scaleView->scaleX != 1.0f)
                 reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 0x80000000u;
+            else
+                reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value &= ~0x80000000u;
             advance = static_cast<float>(static_cast<int>(manager->drawMode)) * scaleView->scaleX;
             lineHeight = 14.0f;
             break;
         }
-        character = reinterpret_cast<const unsigned char *>(record);
         if (cameraMode != static_cast<int>(scaleView->cameraMode))
         {
             cameraMode = scaleView->cameraMode;
@@ -213,9 +215,11 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position
                     &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xc3]);
                 break;
             }
-            reinterpret_cast<AnimationVmView &>(manager->textVm).flags.value |= 8;
-            text->width = text->sprite->width;
-            text->height = text->sprite->height;
+            const AnimationSpriteView *sprite = text->sprite;
+            const float spriteHeight = sprite->height;
+            text->width = sprite->width;
+            vm->flags.value |= 8;
+            text->height = spriteHeight;
             if (record->unknown124)
             {
                 text->color.value = record->color & 0xff000000;

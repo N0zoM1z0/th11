@@ -17,26 +17,25 @@ callbacks connect the formatting/drawing paths to the same game object.
 
 ## Current comparison
 
-The tracked `draw-ascii-manager-backlog` cold link contributes 1,616 of the
-native 1,636 bytes, with 1,218 masked differences. A complete diagnostic replay
-of the 53 fields leaves 1,413 positioned differences, including missing bytes.
+The drawing owner now spans all 1,636 bytes in the cold `AsciiDrawing` link,
+including the return at `+0x64F` and the table at `+0x654`. It has 810 masked
+differences, down from 1,218 at 1,616 bytes. Replaying the 53 linked fields by
+role leaves 889 positioned differences, down from 1,413 including missing
+bytes. All external roles and their multiplicities agree; one of the four
+local table destinations matches.
 
-A private candidate snapshots the row's Y scale and the glyph's sprite height
-before each X/width store, sets each flag through the VM, and establishes the
-character cursor before restoring the row's Y scale. It restores all 1,636
-bytes, the return at `+0x64F` and the table base at `+0x654`. It has 821 masked
-and 900 positioned differences across the complete owner; all native external
-field roles and their multiplicities are present. One of the four table
-destinations matches. This candidate is **not in tracked source**.
+Keep the row's Y scale and the glyph's sprite height live across the X and
+width stores, respectively. The VM flag is set between each pair of stores,
+and the character cursor is established before publishing Y scale. In the
+default style, `scaleX != 1.0f` gives the native branch sense and places the
+flag-set path first; this removes another 11 differences without moving the
+following code. Reversing the whitespace addends or factors did not improve
+those blocks (`whitespace-and-default-style.log`).
 
-The retained patch is `.analysis/ascii-next/row-and-glyph-snapshots.patch`.
-`.analysis/ascii-next/{tracked-full-field-replay,glyph-height-full-field-replay,glyph-height-extent-and-tables}.log`
-records the comparisons. The warm candidate link is
-`build/probe-ltcg/lk/draw-ascii-manager-backlog/ascii-glyph-height-and-local-flag`.
-
-The record base still uses EDX where the original uses ESI. The next useful
-comparison is the glyph cursor and saved record around the renderer flush:
-fixing the local scale and dimension stores did not change that allocation.
+The record base still uses EDX where native uses ESI. Compare the glyph cursor
+and saved record around the renderer flush next; the recovered snapshots leave
+that allocation unchanged. All 12 affected exact units passed cold replay in
+11 contexts. Evidence is in `.analysis/ascii-next/{default-and-snapshot-cold-fields,snapshot-affected}.log`.
 
 ## Corrected complete owner
 
