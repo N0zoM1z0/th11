@@ -228,6 +228,26 @@ than staying in ESI, and the count cell is four bytes above its native slot.
 The guarded page with the exact copier has 2,317 positioned differences,
 so keep the guard private while fixing those lifetimes.
 
+## Share the opening clock-reset exit
+
+Returning directly after the cancel path resets the clock makes VC9 place
+its shared timer-write suffix with state 0 instead of state 2. The page
+returns to its native 2,668-byte extent; 2,195 bytes differ after replaying
+94 linked fields. An explicit `break` instead of `return` in the opening
+state has the same effect. Spelling out the common reset label does not move
+the suffix.
+
+The loop also needs its comment cursor in ESI and its eight-line countdown
+in memory. Grouping the three parser counts restores all three copy calls
+at `+0x108`, `+0x114` and `+0x128`, but leaves a `0x24` frame. Forcing only the
+countdown's initial store to memory reproduces the single memory decrement
+and branch, puts the byte count back at `[esp+0x10]`, and restores the parser's
+exit at `+0x157`. This control leaves 1,928 positioned differences at the
+native extent, but uses `0x3C` instead of `0x34`. The other parser slots and
+three later switch entries still differ. Recover the memory countdown without
+an explicit volatile initialization, then align the remaining slots.
+Evidence: `.analysis/menu-room-next/{page-reset-and-count-fields.log,page-extent-and-parser-count-fields.log,page-extent-count-init-reference-side.log}`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
