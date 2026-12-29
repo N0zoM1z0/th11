@@ -105,5 +105,29 @@ and relocations.
 
 Later [animation-value work](SECONDARY_ANIMATION_VALUES.md) makes release66 and
 raw position97 exact and updates the current movement contribution to2928/2447.
-Its12 direct targets/22 sites, indirect callback, RET4 and18-hex frame still agree;
-older2836/2434 above is the pre-correction API context. Reset is now2412/1951.
+Its 12 direct targets at 22 sites, indirect callback, and RET4 still agree.
+The older 2,836/2,434 result above predates the API correction. Reset was
+2,412/1,951 in that context.
+
+### Reach movement through the real controller
+
+The standalone movement probe made VC9 realign ESP and use EDI for the player.
+Use `UpdateSecondaryPlayerController` as the frontier entry with the same
+movement source and support TUs. The cold movement body now starts with
+`sub esp, 0x18`, puts the player in EBP, and reuses the incoming argument
+slot at `esp+0x2C`, all as in the native body. The renderer stays live across
+both collapse scans, removing two duplicate global loads and bringing the
+count to the native five. The complete comparison is 2,848 of 2,896 bytes
+with 2,429 masked differences. There are still 22 direct calls with unchanged
+destination multiplicities, one indirect call, two eight-entry tables, and
+RET4. The exact integer-pair and animation-event units retain their own entry
+and build directory.
+
+A named focus position and typed ID recover the two x87 reloads after lookup
+in the standalone link. Combining that form with a pointer countdown gives
+2,904 bytes there, but shrinks the controller-entry link to 2,832 bytes with
+a larger residual. Keep it as a control. Next recover the focus-ID reload
+and refresh path ordering while keeping the native stack and renderer
+lifetimes.
+
+Evidence: `.analysis/movement-next/{controller-entry-minimal,controller-entry-cold-fields,focus-publication-windows,emitter-cursor-and-refresh,native-controller-entry}.log`.
