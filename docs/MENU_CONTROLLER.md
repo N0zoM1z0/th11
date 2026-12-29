@@ -393,6 +393,13 @@ the column or selection in a named local, and sharing the cursor with
 the enclosing loop, does not create that pick. See
 `.analysis/menu0f-dec20/{native-keyboard-siblings,keyboard-color-mask,keyboard-register-cursor-r2}.*`.
 
+An inline glyph helper with an `int` return or output parameter reproduces
+all three remainder differences after field replay; a `short` return grows
+the function. Copying the pause keyboard's volatile renderer load shortens
+this owner to 948 bytes. An affine color calculation restores ECX in a
+964-byte link, but still changes 25 bytes in the palette setup. See
+`.analysis/replay-save-draw-next/{keyboard-glyph-result,keyboard-palette-select,keyboard-palette-renderer}.log`.
+
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that
 guard recover both state-3 exits, including the active keyboard's two writes

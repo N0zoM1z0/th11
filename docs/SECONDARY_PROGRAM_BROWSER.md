@@ -521,6 +521,26 @@ original compiler's count/branch register lifetime, not another equivalent
 conditional spelling. Evidence: `.analysis/try-browser-state0-20261112.py`
 and `.analysis/try-browser-state0-20261112.log`.
 
+### Keep the clamped cursor separate from the selection count
+
+In the 934-byte browser, the native initialization tail begins at `+0x2E0`.
+The current 928-byte cold link still emits the zero arm first. A separate
+cursor local in the nonzero arm restores all three `JZ` / `JG` / `DEC`
+sequences, including the `XOR EAX,EAX` and separate store on the positive
+path. Keeping the volatile count reread for all three initializers puts
+that control eight bytes over the native extent.
+
+Using the enumerated count directly for the file selector removes its
+reload but reuses EBX to compute the cursor instead of copying it to EAX.
+Keeping the category wrap store before the count reread then gives 936
+bytes and 167 masked differences, versus 179 in the 928-byte cold link.
+The category still materializes `1` late, and using literal `1` directly
+for the subroutine selector folds away its branches. Recover the two
+count-to-EAX copies without losing the three-way clamp before changing
+the source.
+
+Evidence: `.analysis/program-browser-next/{native-selection-init.txt,current-cold.log,nonzero-local-index-side.log,local-index-stores-side.log}`.
+
 ## Loader construction and selection-register evidence (2026-11-12)
 
 The full native 277-byte `LoadSecondaryProgramSelection` at `0x438910`

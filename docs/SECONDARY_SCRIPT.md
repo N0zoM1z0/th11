@@ -62,6 +62,14 @@ was also relinked with the updated `SecondaryScript.cpp` support object: its
 16,556-byte extent and 2,540 residual offsets are unchanged. That reused-object
 link is diagnostic only, not a cold receipt or exact acceptance.
 
+Applying the same unsigned `Add` helper to either local cursor decrement
+in the argument reader does not change its two-byte residual. Decrementing
+`stack->top` directly instead makes VC9 use `lea ecx,[esi-4]` and carry ECX
+into both the slot store and the tag lookup. That emits four differing bytes.
+The shared typed pop's field update therefore does not carry over to the
+inlined argument-reader cursor. Evidence:
+`.analysis/interpreter-last/{integer-argument-pop-add,integer-argument-pop-fields}.log`.
+
 ### 2026-12-15: exact stack-pop cursor arithmetic
 
 `PopSecondaryValue` now routes both four-byte stack-cursor decrements through
