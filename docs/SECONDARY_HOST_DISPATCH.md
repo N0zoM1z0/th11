@@ -2549,3 +2549,13 @@ cursor into the output, assign then `^=`, a named source byte, swapped XOR
 operands and a named step. A reference to the output byte (`letter = encoded[i];
 letter ^= key`) restores the `0x310` frame, but the loop turns into a countdown
 with memory operands.
+
+With the ordered decoder, passing the instruction record and output array to
+an inline helper still shrinks the frame to `0x308`. Moving opcode `100`'s
+word-count read after the packet clear also moves the clear call and does not
+recover the native registers. Inlining the name address into the byte
+subscript gives a 16,516-byte owner; keep the explicit name pointer. The
+tracked 16,556-byte owner still has the same six differences after all 770
+fields are replayed.
+
+Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log}`.
