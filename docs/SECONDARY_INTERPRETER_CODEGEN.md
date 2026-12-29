@@ -386,6 +386,22 @@ home swap without adding spill slots.
 
 Evidence: `.analysis/interpreter-last/{negated-result-and-cursor-arms,trace-type-offset-object-homes,negate-store-and-push}.log`.
 
+### The arithmetic colors have equal weight
+
+A read-only C2 relink reproduces the complete ordinary interpreter byte for
+byte. Opcodes `54/56/58` each have their own four-byte left-operand color,
+all at weight 5. Reordering the helper definitions leaves their offsets
+unchanged. Rotating the case selectors to `56/58/54` rotates both the code
+bodies and their slots: the left operands then have the native homes, but
+all three dispatch destinations move. Adding labels between the selectors
+and the bodies does not separate those effects.
+
+The trace type offset and opcode `85` each have a four-byte color, at
+weights 7 and 6 respectively. They are distinct colors, so their swap
+requires a different live range or weight, not a split of a shared slot.
+Returning the next type offset from the typed printer leaves them in place.
+Evidence: `.analysis/interpreter-last/{c2-stack-colors,c2-stack-colors-run.log,arithmetic-operation-order-left-homes.log,arithmetic-selector-order.log,trace-offset-return.log}`.
+
 ## Let the trace loop carry the search result
 
 In a warm VC9 RTM link, carry the last `%` search result into the loop test as
