@@ -38,6 +38,11 @@ struct ReplayStageScoreView
     int digit;
 };
 
+__forceinline const void *StageHeaderAt(const TitleMenuRecordView *record, int offset)
+{
+    return *reinterpret_cast<void *const *>(reinterpret_cast<const unsigned char *>(record) + offset);
+}
+
 __forceinline const ReplayDisplayHeader *ReplayHeader(const TitleMenuRecordView *record)
 {
     return static_cast<const ReplayDisplayHeader *>(record->buffer018);
@@ -106,19 +111,25 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
 
         if (self->page.time.current >= 10)
         {
+            const int headerBase = offsetof(TitleMenuRecordView, stages) +
+                offsetof(ReplayRecordStageLink, stageHeader);
+            const int stride = sizeof(ReplayRecordStageLink);
             position[0] = 220.0f;
+            int stage = 1;
             position[1] = 128.0f;
-            for (int stage = 1; stage <= 7; ++stage)
+            int headerOffset = headerBase + stride;
+            for (; headerOffset < headerBase + 8 * stride; ++stage, headerOffset += stride)
             {
                 g_AsciiManager->color = ReplayRowColor(self->page.selection.current == stage - 1);
                 const TitleMenuRecordView *record = menu.records[selected];
-                if (!record->stages[stage].stageHeader)
+                if (!StageHeaderAt(record, headerOffset))
                     AsciiManagerPrint(ReplayText(), position,
                         "%s  ---------", g_MenuReplayStageNames[stage]);
                 else
                 {
                     const ReplayStageScoreView *next;
-                    if (stage < 6 && (next = static_cast<const ReplayStageScoreView *>(record->stages[stage + 1].stageHeader)))
+                    if (stage < 6 && (next = static_cast<const ReplayStageScoreView *>(
+                        StageHeaderAt(record, headerOffset + stride))))
                         AsciiManagerPrint(ReplayText(), position, "%s  %.8d%d",
                             g_MenuReplayStageNames[stage], next->score, next->digit);
                     else

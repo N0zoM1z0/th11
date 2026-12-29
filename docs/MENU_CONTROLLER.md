@@ -486,6 +486,26 @@ after a fresh cold compile. No existing exact unit consumes this source.
 Evidence: `.analysis/gpt-web-20261214-next7/menu-selected-cold.log`,
 `menu-fields.txt`, `menu-new-residuals.txt`, and `menu0f-affected-cold.log`.
 
+### Walk the stage-header slots with a signed byte cursor
+
+The current link emits all 1,183 bytes. Before the cursor rewrite it had 63
+masked differences; the three fields in the empty-stage print were one byte
+late. The native loop starts with the current stage's header at record offset
+`0xD8`, tests the next slot at `+0x24`, then increments the cursor by `0x24`
+and compares it against `0x1D4` with a signed branch.
+
+Keep the stage number for labels and color selection, and walk the two header
+slots with a separate signed byte offset. Giving both pointer reads their own
+record-relative displacement restores the stage print and all 52 linked field
+positions. Full cold replay now leaves 36 differences: the frame is `0x18`
+instead of `0x14`, shifting every local use by four, and the two stage-header
+loads still exchange SIB base/index fields. Reaching the old body through
+`MenuControllerDrawCallback` or changing the caller's case order leaves the
+larger frame unchanged. The five draw consumers keep their complete
+masked comparisons, including page 0F's three-byte residual.
+
+Evidence: `.analysis/replay-draw-next/{native-frame-and-stage.txt,baseline-cold.log,signed-header-strict.json,affected-draw-siblings.log}`.
+
 ### Replay selection update: full owner and real menu context (2026-12-14)
 
 The replay selector at 43DD90 uses its ordinary six-case switch directly,
