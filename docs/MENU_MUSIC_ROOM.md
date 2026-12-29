@@ -297,6 +297,25 @@ after loading the renderer. Passing the ID by value does not recover this
 layout. The misplaced statistics read remains the largest confirmation gap.
 Evidence: `.analysis/menu-room-next/{page-row-id-copy-fields.log,page-inline-id-slot-ref-side.log,page-inline-ref-confirm-side.log}`.
 
+## Keep the parser count in the opening row's home
+
+An explicit ID cursor and renderer snapshot in the confirmation loop restore
+EAX for the later statistics load. With the full-register event addition in
+the scrolling loop too, the confirmation reset and cancel entry no longer
+drift. Sharing one integer between the parser byte count and the first row
+index puts them at `[esp+0x10]` and frees `[esp+0x14]` for the selection pointer.
+The compiler trace reproduced the prior link and showed those two stack
+colors before the source change. An explicit union that also carries the
+scrolling ID cursor is unnecessary and regresses the scrolling setup.
+
+Initializing the comment cursor before the filename and title stores leaves
+29 positioned differences after replaying all 94 fields. Only the footer
+factory's register choice, the first parser setup and the opening row's ID
+publication remain. A named footer file input fixes its local register
+sequence but shifts the row and switch layout later, so it cannot yet be
+combined. Both memory-initialization controls are still private.
+Evidence: `.analysis/menu-room-next/{page-stack-color-trace.log,page-reuse-row-count-fields.log,page-comment-first-fields.log}`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
