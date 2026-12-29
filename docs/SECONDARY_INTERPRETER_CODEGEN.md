@@ -385,3 +385,23 @@ also ties the baseline. Keep the scalar trace counters and look for the
 home swap without adding spill slots.
 
 Evidence: `.analysis/interpreter-last/{negated-result-and-cursor-arms,trace-type-offset-object-homes,negate-store-and-push}.log`.
+
+## Let the trace loop carry the search result
+
+In a warm VC9 RTM link, carry the last `%` search result into the loop test as
+`percent && cursor`. This restores the zero/one setup before the final trace
+call and puts the `free` call at its native offset. The scratch pointer still
+loads before the trace call rather than after it, and the default virtual call
+changes registers. The complete 7,093-byte comparison drops from 142 to 136
+positioned differences after replay of 130 external and 63 local fields; the
+trace tail itself drops from 23 to 14. The arithmetic homes are unchanged.
+
+Testing `cursor` first in the same loop grows the owner by eight bytes.
+Returning the scratch buffer to the caller for `free` does not improve on
+`percent && cursor`; moving both final calls to the caller is worse. Keep the
+132-masked-difference form private until it can be combined with a larger
+improvement. Applying it by itself would require cold replay of 82 exact
+consumers in 44 contexts.
+
+Evidence: attested Ghidra window `.analysis/interpreter-last/native-tail-window.txt`
+and warm comparisons `.analysis/interpreter-last/{trace-scan-result,trace-scan-result-fields}.log`.
