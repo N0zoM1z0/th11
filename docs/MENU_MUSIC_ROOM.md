@@ -268,6 +268,22 @@ remain open. Both countdown and Y-step stores still use volatile
 initializations in the control, not in tracked source.
 Evidence: `.analysis/menu-room-next/{page-opening-row-guard-fields.log,page-opening-row-guard-side.log,page-selection-outer-comment-side.log}`.
 
+## Recover the active and closing state entries
+
+Expressing the row event as a choice between integers 2 and 3 makes VC9
+add 2 in a full register before storing the low word. That saves one byte
+and brings state 2 to `+0x4B2`: it compensates for the longer ECX parity
+encoding in state 1 rather than fixing that encoding. The event and loop
+counter still use the wrong registers.
+
+Keeping separate statistics-pointer snapshots before the confirm reset and
+after sound enqueueing brings state 3 to `+0xA00`. The first statistics load
+is now too early, and the reset still needs the native EAX statistics / ECX
+zero roles. The combined warm control retains the 2,668-byte extent and
+`0x34` frame and leaves 894 differences after replaying all 94 fields.
+The state-1 entry remains one byte early. Evidence:
+`.analysis/menu-room-next/{page-opening-row-event-fields.log,page-confirmation-statistics-fields.log,page-confirm-stats-before-timer-side.log}`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
