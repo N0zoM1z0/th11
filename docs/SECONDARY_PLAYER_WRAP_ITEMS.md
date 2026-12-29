@@ -86,4 +86,11 @@ EDX/ESI, and the negative wrap adjustment uses `SUB` instead of `ADD`.
 `AttractSecondaryPlayerItems` still passes its 63-byte, two-field comparison
 in the same cold build.
 
-Evidence: `.analysis/wrap-next/{native.txt,full-width-cold.log,full-width-field-replay.log,full-width-attraction-strict.json,release-reset-c2-registers}`.
+Using movement or its controller as the link entry leaves all 68 residual
+bytes unchanged, even with the exact 125-byte sound body. C2 chooses
+EDX for the live HUD snapshot before it assigns the shared zero to ESI. A
+named sound argument, an explicitly ordered state publication, and a separate
+HUD lookup at each guard do not reverse that decision. Preserve this baseline
+while using the real wrap body to investigate the movement caller.
+
+Evidence: `.analysis/wrap-next/{native.txt,full-width-cold.log,full-width-field-replay.log,full-width-attraction-strict.json,release-reset-c2-registers,native-caller-and-sound-contexts.log}`.
