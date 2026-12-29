@@ -250,6 +250,27 @@ slot-reset, wrap and replay caller links, including the aligned emitter-body
 control, still use EDI for the reset receiver. See
 `.analysis/item-next/{retain-falling-player-for-pickup,falling-snapshot-and-bounds-scope,native-slot-reset-family,aligned-emitter-reset-receiver}.log`.
 
+### Isolate the emitter reset receiver
+
+The standalone emitter link and the real game startup both pass the player
+in EBX. Adding the startup caller to the item link leaves EDI. The difference
+comes from the normal-COFF `AnimationExecution.cpp` in the item graph, not
+from the choice of emitter caller or renderer owner. Anchoring only the VM
+execution call instead restores EBX for all three resets, ESI for the pickup
+position, EBX for the score, and the native ECX/EDX roles at the focus check.
+Keeping the real executor under `/GL` also restores the reset receiver but
+changes more of the item body.
+
+In the opaque control, explicit player reloads recover all eight player
+reads and all 117 field roles, including the 40 calls at 18 destinations.
+The frame stays `0x5C`, but the owner is 2,536 bytes and most table targets
+start six bytes early. A separate state-2 motion expression restores 2,544
+bytes without restoring those positions. Keep the 82-byte cold baseline and
+work on state 2's velocity-X load before the scale load; the current control
+folds velocity X into `FMUL` instead of keeping both operands live for `FMULP`.
+
+Evidence: `.analysis/item-next/{remaining-reset-real-callers,live-reset-renderer-bisection,opaque-executor-field-audit,opaque-executor-data-field-bindings,opaque-executor-tracked-movement-shapes}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
