@@ -134,6 +134,29 @@ than another parameter permutation.
 
 Evidence: `.analysis/dialogue-next/{resume-cold,op17-first-line-live-window,text-and-opening-arguments,text-and-opening-fields}.log`.
 
+### Publish the factory results directly
+
+Assigning the panel and character-1 player factory results directly to their
+slots gives VC9 all 79 native hidden `AnimationVmId` result homes. The
+484 bytes of opcodes 1, 2 and 3 match in place after field replay. A
+read-only C2 capture reproduced the current body byte for byte and located
+the two named results in weight-2 stack colors immediately after the shared
+spacing/frame slot. Adding a named stage-4 child result to the direct form
+instead moves all 79 result homes.
+
+The direct assignments alone leave the complete owner four bytes short.
+Combining them with the visible projectile-clear helper preserves the
+factory windows and moves opcode 8 back to its native entry, but the
+compiler branches from its last successful lookup into opcode 7 rather
+than emitting a separate tail. Giving that last lookup a typed ID slot
+preserves all 79 homes and gives opcode 14 its native 2,516-byte width;
+its local residual falls from 2,212 to 528. Opcode 8 still emits 248 bytes
+instead of 244, and the complete trial is 6,984 bytes. Keep the tracked
+source until both speech tails have their native register roles and widths.
+The width of opcode 21 and the stage 7 counters also remain open.
+
+Evidence: `.analysis/dialogue-next/{c2-stack-colors,portrait-result-color-homes.log,portrait-result-and-speech-local.log,speech-eight-layout.log}`.
+
 ## 2026-11-27: native selection switches
 
 Frontier `run-secondary-dialogue-frontier` compiles `SecondaryDialogue.cpp` as
