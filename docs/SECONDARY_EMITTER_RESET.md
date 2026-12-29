@@ -3,7 +3,7 @@
 `ResetSecondaryPlayerEmitters` at `0x432CC0` has complete source in
 `src/SecondaryEmitterReset.cpp`. The native 2,508-byte extent includes 2,457
 code bytes, three alignment bytes and two six-entry switch tables. The
-recorded frontier emits 2,428 bytes with 1,965 masked differences.
+current cold frontier emits 2,524 bytes with 1,531 masked differences.
 
 ## Target observations and source
 
@@ -41,9 +41,10 @@ header identities remain unknown. Callback entries433690/4337A0 are declared
 from their actual ECX publication/call contexts; their private helpers are not
 assigned fabricated register signatures.
 
-The frontier has the native 30 integer conversions, five auxiliary factory
-calls and two angle normalizations, but merges the four main factory sites
-into one. A single straight caller, a row pointer for the offset table, and a
+The earlier 2,428-byte frontier had the native 30 integer conversions, five
+auxiliary factory calls and two angle normalizations, but merged the four
+main factory sites into one. A single straight caller, a row pointer for
+the offset table, and a
 named double orbit angle recover `and esp, -8` and the native `0x40` allocation
 in a private control. That control emits 2,540 bytes and five main factory
 calls, so it is not a replacement for the frontier. The native main loop
@@ -77,8 +78,7 @@ Combining the opaque angle call with the shared factory tail and inactive-ID
 cursor gives a 2,516-byte control with all four main factory calls and 1,447
 masked differences. Its frame is still `0x38`, and the inactive cursor spills
 instead of staying in EDX. Writing out the inactive renderer scan restores
-the 2,508-byte extent but worsens the comparison to 1,826 differences. The
-tracked frontier is unchanged. Evidence:
+the 2,508-byte extent but worsens the comparison to 1,826 differences. Evidence:
 `.analysis/emitter-next/{opaque-angle-slot-window,slot-reload-and-main-cursor,inactive-vm-scan-registers}.log`.
 
 The real `PauseSecondaryGameplayPlayer` caller at `0x40D190` reproduces
@@ -88,6 +88,31 @@ the aligned frame and folds the main factories to a single call, even with
 `NormalizeAngle` opaque. Use the pause caller to investigate the main cursor
 without losing the native frame. See
 `.analysis/emitter-next/{native-reset-callers.txt,reset-real-single-caller.log,reset-real-caller-shape.log}`.
+
+### Recover the aligned frame in the configured link
+
+Keep the configuration-table row pointer and the double orbit angle, and
+bind the auxiliary ID cursor only after the positive count test. Both loops
+walk the ID at `+0xB4` relative to each emitter record. In the existing
+configured link this recovers the native `0x40` frame and both instructions
+that start the maximum-power pass. Keeping `AngleMath.cpp` opaque in this
+one linked family preserves the native slot reads around normalization.
+
+The cold extent grows from 2,428 to 2,524 bytes and masked differences drop
+from 1,965 to 1,531. All 79 native field roles are present; the 80th field
+is one extra main factory call. Replaying all 80 fields at their emitted
+positions leaves 1,734 differences. The family's complete 24-byte slot
+wrapper still passes both fields. The same layout is reproduced by the
+real pause entry with either the animator or actor dispatcher kept live
+as a dynamic factory caller. The pause entry alone drops the fixed layer
+argument from auxiliary calls, so its 2,508-byte result is not preferable.
+
+The replay-stage caller now aligns its stack too, growing from 389 to 401
+bytes. The horizontal-wrap frontier remains 499 bytes and goes from 418 to
+412 masked differences; item, movement, controller, death, draw, and
+special-mode diagnostics keep their recorded residuals.
+
+Evidence: `.analysis/emitter-next/{owner-relative-aux-cursors-cold-fields,pause-with-real-factory-consumers,aligned-emitter-consumer-residuals}.log`.
 
 ## Publisher and factory review
 

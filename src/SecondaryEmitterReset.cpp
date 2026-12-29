@@ -42,20 +42,20 @@ __forceinline void SignalEmitterVm(RenderBatchView *renderer, unsigned int id)
             reinterpret_cast<SecondaryActorAnimationView *>(node->vm)->event = 1;
 }
 
-__forceinline unsigned int PointIndex(unsigned int table, int count, int index)
+__forceinline unsigned int PointIndex(const int *table, int count, int index)
 {
-    return static_cast<unsigned int>(g_SecondaryEmitterOffsetIndices[table + count - 1]) + index;
+    return static_cast<unsigned int>(table[count - 1]) + index;
 }
 
 __forceinline const SecondaryEmitterFloatPair *ConfigPoint(SecondaryPatternOwnerView *owner,
-    unsigned int table, int count, int index, unsigned int offset)
+    const int *table, int count, int index, unsigned int offset)
 {
     return reinterpret_cast<const SecondaryEmitterFloatPair *>(
         reinterpret_cast<unsigned char *>(owner->configuration) + offset + PointIndex(table, count, index) * 8);
 }
 
 __forceinline void ReadFixedPoint(SecondaryIntegerPair *output, SecondaryPatternOwnerView *owner,
-    unsigned int table, int count, int index, unsigned int offset)
+    const int *table, int count, int index, unsigned int offset)
 {
     const SecondaryEmitterFloatPair *point = ConfigPoint(owner, table, count, index, offset);
     output->x = static_cast<int>(point->x * 128.0);
@@ -77,30 +77,43 @@ __forceinline void PositionEmitter(SecondaryEmitterObjectView *emitter, Secondar
 void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
 {
     SecondaryPatternOwnerView *owner = reinterpret_cast<SecondaryPatternOwnerView *>(self);
-    unsigned int table = static_cast<unsigned int>(Selection()) * 16;
+    const int *table = g_SecondaryEmitterOffsetIndices + static_cast<unsigned int>(Selection()) * 16;
     int count = g_SecondaryPatternPower / g_SecondaryPatternPowerUnit;
     if (g_SecondaryPatternPower >= g_SecondaryPatternMaximumPower)
     {
-        for (int i = 0; i < count; ++i)
+        if (count > 0)
         {
-            SecondaryEmitterObjectView *emitter = &owner->emitters[i];
-            ReleaseEmitterVm(emitter->idB4);
-            emitter->idB4 = 0;
-            switch (Selection())
+            unsigned char *cursor = reinterpret_cast<unsigned char *>(owner) +
+                offsetof(SecondaryPatternOwnerView, emitters) + offsetof(SecondaryEmitterObjectView, idB4);
+            int remaining = count;
+            do
             {
-            case 0: emitter->idB4 = CreateSecondaryEmitterAnimationVmId(self->file, 0x17, 0xb).value; break;
-            case 1: emitter->idB4 = CreateSecondaryEmitterAnimationVmId(self->file, 0x18, 0xb).value; break;
-            case 2: emitter->idB4 = CreateSecondaryEmitterAnimationVmId(self->file, 0x19, 0xb).value; break;
-            case 3: emitter->idB4 = CreateSecondaryEmitterAnimationVmId(self->file, 0x28, 0xb).value; break;
-            case 4: emitter->idB4 = CreateSecondaryEmitterAnimationVmId(self->file, 0x29, 0xb).value; break;
-            case 5: emitter->idB4 = CreateSecondaryEmitterAnimationVmId(self->file, 0x2a, 0xb).value; break;
-            }
+                unsigned int &id = *reinterpret_cast<unsigned int *>(cursor);
+                ReleaseEmitterVm(id);
+                id = 0;
+                switch (Selection())
+                {
+                case 0: id = CreateSecondaryEmitterAnimationVmId(self->file, 0x17, 0xb).value; break;
+                case 1: id = CreateSecondaryEmitterAnimationVmId(self->file, 0x18, 0xb).value; break;
+                case 2: id = CreateSecondaryEmitterAnimationVmId(self->file, 0x19, 0xb).value; break;
+                case 3: id = CreateSecondaryEmitterAnimationVmId(self->file, 0x28, 0xb).value; break;
+                case 4: id = CreateSecondaryEmitterAnimationVmId(self->file, 0x29, 0xb).value; break;
+                case 5: id = CreateSecondaryEmitterAnimationVmId(self->file, 0x2a, 0xb).value; break;
+                }
+                cursor += sizeof(SecondaryEmitterObjectView);
+            } while (--remaining);
         }
     }
     else
     {
         RenderBatchView *renderer = g_RenderBatch;
-        for (int i = 0; i < 8; ++i) SignalEmitterVm(renderer, owner->emitters[i].idB4);
+        const unsigned char *cursor = reinterpret_cast<const unsigned char *>(owner) +
+            offsetof(SecondaryPatternOwnerView, emitters) + offsetof(SecondaryEmitterObjectView, idB4);
+        for (int remaining = 8; remaining != 0; --remaining)
+        {
+            SignalEmitterVm(renderer, *reinterpret_cast<const unsigned int *>(cursor));
+            cursor += sizeof(SecondaryEmitterObjectView);
+        }
     }
     if (!self->patternSlot) owner->angle8c14 = NormalizeAngle(0.0f);
     if (self->patternSlot == count) return;
@@ -117,8 +130,10 @@ void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
         {
         case 0:
             emitter->onUpdate = SecondaryEmitterOrbitCallback;
-            emitter->angle = NormalizeAngle(static_cast<float>(i * static_cast<double>(6.2831855f) / count -
-                static_cast<double>(1.5707964f)));
+            {
+                double angle = i * static_cast<double>(6.2831855f) / count - static_cast<double>(1.5707964f);
+                emitter->angle = NormalizeAngle(static_cast<float>(angle));
+            }
             ReadFixedPoint(&emitter->offsets[0], owner, table, count, i, 0x28);
             ReadFixedPoint(&emitter->offsets[1], owner, table, count, i, 0x78);
             PositionEmitter(emitter, owner);
