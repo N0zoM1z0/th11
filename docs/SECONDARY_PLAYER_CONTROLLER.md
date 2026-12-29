@@ -646,11 +646,19 @@ of the final gauge gate. The configured cold link remains 2,800 of 2,888
 bytes, with 2,228 masked differences (previously 2,238) and the same 104
 address-field roles. It still holds the HUD's blocked value in EDI instead of
 its pointer. In the drop donor link, the allocator's normalized match and its
-native call convention both survive. The controller still needs the separate
-radius cursor and x87 scale step; the countdown and opaque-angle trials did
-not recover those together.
+native call convention both survive. All 28 affected exact units passed cold;
+the actor dispatcher, death, movement, and wrap frontiers were unchanged.
 
-Evidence: `.analysis/player-controller-next/{drop-donor-c2-colors,drop-constructed-c2-colors,constructed-snapshots-cold-fields.log,aligned-region-countdown.log}`.
+Keeping either `AdvanceRetainedAuxiliaryMotion` or `UpdateSecondaryActorPosition`
+live, with the real motion support, restores the composer's EBX receiver at the
+controller call. A region-pointer countdown in the actor link then makes VC9
+spill the separate radius cursor and count. They land at `esp+0xC` and `+0x10`,
+one word below native, and the loop is 244 bytes instead of 253. The link keeps
+the `0x44` frame and the allocator's normalized match. Investigate the missing
+x87 step and the one-word shift in this context rather than trying to force a
+second cursor in the controller-only link.
+
+Evidence: `.analysis/player-controller-next/{drop-donor-c2-colors,drop-constructed-c2-colors,constructed-snapshots-cold-fields.log,constructed-snapshots-affected.log,compose-controllers-real-callers.log,compose-world-region-window.log}`.
 
 ### Retained player-value decrement (2026-12-14)
 
