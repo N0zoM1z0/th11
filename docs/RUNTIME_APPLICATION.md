@@ -7,18 +7,14 @@ CC padding and no foreign interior entry or owned table. The CRT call and
 RET16 establish the ordinary four-argument Win32 entry signature; only the
 instance argument is consumed, and the final result is zero.
 
-The current cold VC9 RTM `/O2 /Ob1 /MT /GL` frontier is 2,176 bytes. Its complete
-public primary-TU PDB contribution has all 209 address fields replayed and
-1,194 differences. The 0x12C-byte aligned frame agrees. Explicit countdown
-loops restore the initial critical-section loop; an early error branch and byte-sized flag
-snapshot restore observed session control flow. Remaining gaps include
-chain-head store scheduling, window-size registers and cleanup register choices.
-WinMain has no exact credit yet.
+`runtime-application-entry` now matches the complete 2,193-byte public
+primary-TU contribution under cold VC9 RTM `/O2 /Ob1 /MT /GL`. All 208 reviewed
+fields replay with zero byte differences. The aligned `0x12C` frame and
+four-argument `RET 16` are unchanged. See [the exact entry](#recover-the-window-metric-cache-and-chain-owner).
 
-The startup joystick check and keyboard-state reset now have their own
+The startup joystick check and keyboard-state reset have their own
 [exact proofs](INPUT_POLLING.md#legacy-joystick-initialization), as do the
 [runtime chain owner destructor and list drain](CALLBACK_CHAIN.md#runtime-chain-owner-destructor).
-These standalone proofs do not change the WinMain link result above.
 
 ## Log output and the four-argument entry boundary
 
@@ -224,12 +220,36 @@ WinMain call. All five affected exact owners pass four cold contexts in
 168 seconds: `.analysis/runtime-main-session-affected-cold-20261202.log`.
 Their refreshed strict reports use
 `.analysis/{run-adaptive-frame,run-fixed-rate-frame,run-frame,flush-runtime-log,runtime-frame-timing-destructor}-session-family-strict-20261202.json`.
-The complete WinMain primary contribution remains 2,176 bytes, with 209 fields
-and 1,194 differences. The release frontier still has its twelve entry-byte gap.
+At that checkpoint, the WinMain primary contribution was 2,176 bytes, with
+209 candidate fields and 1,194 positioned differences. The release frontier
+still had its twelve entry-byte gap.
 The private flattened chain-owner constructor moves both flag masks ahead of
 the first head's clears and changes second-head addressing; keep the existing
 member constructors. Controls: `.analysis/runtime-main-allocation-trials-20261202.log`
 and `.analysis/runtime-main-owner-trials-20261202.log`.
+
+## Recover the window metric cache and chain owner
+
+Compute the full height separately in each window-mode branch, after the
+frame height. VC9 then merges the caption query but keeps `GetSystemMetrics`
+in ESI through that call, height in EBX, and width in EDI. Computing the
+full height only after the branches retains the native width and height
+registers but calls through the import slot again, shifting the style and
+position calls. The native merged tail has no second import-slot field.
+
+Construct and delete the same `RuntimeChainOwner`. Binding the intrusive
+node in the head constructor gives the native flag clear and sentinel
+stores for both heads. The delete expression retains the allocation in ESI
+and passes the original EAX receiver to the real stack-argument destructor.
+An explicit call followed by `operator delete` instead passes ESI and is
+one byte short. The chain destructor keeps its separate canonical proof.
+
+The canonical WinMain replay covers 597 instructions and 208 fields (161
+absolute fields and 47 direct relative calls). The relative targets,
+MainRuntime members, import cells, startup data and log strings were checked
+against the native PE and existing field contracts. Evidence:
+`.analysis/application-next/{caption-metric-tail,real-chain-owner-cold,winmain-field-pairs}.log`
+and `.analysis/application-next/winmain-canonical-strict.json`.
 
 ## Complete session callback registration
 
@@ -342,8 +362,9 @@ The changed Pbg source and that expanded family pass seven exact owners in
 six cold contexts, 163 seconds:
 `.analysis/pbg-owned-stream-affected-cold-20261202.log`.
 Current strict reports use `.analysis/{pbg-resource-session-release,run-frame,run-adaptive-frame,run-fixed-rate-frame,flush-runtime-log,runtime-frame-timing-destructor,initialize-runtime-session-resources}-owned-stream-strict-20261202.json`.
-Complete affected diagnostics retain WinMain's 2,176/2,193 bytes, 209 fields
-and 1,194 differences, and release's 431 bytes, 35 fields/twelve entry-byte gap:
+At that checkpoint, the affected diagnostics retained WinMain's 2,176/2,193
+bytes, 209 fields and 1,194 differences, and release's 431 bytes, 35 fields
+and twelve entry-byte gap:
 `.analysis/runtime-main-owned-stream-20261202-full-replay-20261201.json` and
 `.analysis/runtime-release-owned-stream-20261202-full-replay-20261201.json`.
 The complete camera support contribution remains equal:

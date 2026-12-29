@@ -1,5 +1,6 @@
 #include "RuntimeApplication.hpp"
 #include "RuntimeSessionRelease.hpp"
+#include "RuntimeChainOwner.hpp"
 #include "StartupPath.hpp"
 #include "RuntimeConfiguration.hpp"
 #include "WindowInitialization.hpp"
@@ -33,7 +34,6 @@ int __cdecl InitializeLegacyRuntimeJoystick();
 void __cdecl ClearRuntimeKeyboardToggles();
 INT_PTR CALLBACK RuntimeStartupDialog(HWND, UINT, WPARAM, LPARAM);
 int __cdecl InitializeRuntimeSession();
-void __stdcall DestroyRuntimeChains(ChainManagerView *self);
 
 namespace
 {
@@ -79,25 +79,6 @@ inline RuntimeApplicationView &Application()
     return *reinterpret_cast<RuntimeApplicationView *>(&g_MainRuntime);
 }
 
-struct RuntimeChainHead : ChainElement
-{
-    RuntimeChainHead()
-    {
-        auxiliaryCallback = unknown0c = callback = 0;
-        priority = 0;
-        flags &= ~1u;
-        link.element = this;
-        link.previous = link.next = 0;
-    }
-};
-struct RuntimeChainOwner
-{
-    RuntimeChainHead update, draw;
-    int updatesPaused;
-    RuntimeChainOwner() : updatesPaused(0) {}
-};
-typedef char RuntimeChainOwnerSize[(sizeof(RuntimeChainOwner) == 0x4c) ? 1 : -1];
-
 __forceinline void HideRuntimeCursor()
 {
     WINNLSEnableIME(0, FALSE);
@@ -116,27 +97,29 @@ __forceinline void ResizeRuntimeWindow()
     unsigned int mode = (state.flags >> 2) & 3;
     if (mode > 0u)
     {
-        int width, height;
+        int width, height, fullHeight;
         if (mode == 3)
         {
             width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + 1280;
             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 960;
+            fullHeight = GetSystemMetrics(SM_CYCAPTION) + height;
         }
         else if (mode == 2)
         {
             width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + 960;
             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 720;
+            fullHeight = GetSystemMetrics(SM_CYCAPTION) + height;
         }
         else
         {
             width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + 640;
             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 480;
+            fullHeight = GetSystemMetrics(SM_CYCAPTION) + height;
         }
-        height += GetSystemMetrics(SM_CYCAPTION);
         SetWindowLongA(state.window, GWL_STYLE,
             WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
         SetWindowPos(state.window, 0, state.windowRect.left, state.windowRect.top,
-            width, height, SWP_FRAMECHANGED | SWP_SHOWWINDOW);
+            width, fullHeight, SWP_FRAMECHANGED | SWP_SHOWWINDOW);
         ShowWindow(state.window, SW_SHOWNORMAL);
         WINNLSEnableIME(0, TRUE);
         ShowRuntimeCursor();
@@ -303,14 +286,7 @@ session_end:
         Application().settings.value02c = Application().windowRect.top;
     }
     ReleaseRuntimeSession(&g_MainRuntime);
-    {
-        ChainManagerView *chains = g_ChainManager;
-        if (chains)
-        {
-            DestroyRuntimeChains(chains);
-            ::operator delete(chains);
-        }
-    }
+    delete reinterpret_cast<RuntimeChainOwner *>(g_ChainManager);
     g_ChainManager = 0;
 
 shutdown:

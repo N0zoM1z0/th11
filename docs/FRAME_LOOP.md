@@ -46,8 +46,9 @@ The shared flag-view edit replays its one existing exact consumer in ten
 seconds: `.analysis/runtime-application-shared-inputs-cold-20261202.log`.
 The fresh dispatcher proof is
 `.analysis/execute-update-chain-window-state-strict-20261202.json`.
-Original nominal class and TU partition remain open; WinMain itself is still
-a separate 2,176/2,193-byte frontier.
+The original nominal class and translation-unit partition remain open.
+[WinMain](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner)
+now has its own exact proof.
 
 ## Update admission and drawing
 

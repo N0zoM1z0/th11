@@ -30,7 +30,9 @@ regenerate the queue. Its only authored function without a unit is
 [frame-entry notes](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27).
 `UpdateBulletRecord` is exact across 1,019 bytes and 35 fields; the
 [half-speed notes](BULLET.md#keep-full--and-half-speed-addition-operands-separate)
-explain why states 2 and 3 need separate source forms.
+explain why states 2 and 3 need separate source forms. `WinMain` is exact across
+2,193 bytes and 208 fields; see
+[window metrics and chain ownership](RUNTIME_APPLICATION.md#recover-the-window-metric-cache-and-chain-owner).
 
 | Open function | Last diagnostic | Next concrete gap |
 | --- | --- | --- |
