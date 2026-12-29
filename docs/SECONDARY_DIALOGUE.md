@@ -76,6 +76,26 @@ up from four, and the speech zero reload remains open.
 
 Evidence: `.analysis/dialogue-next/second-line-and-portrait-cold-{fields,homes,local}.log`.
 
+### Recover the speech x87 zero at the clear-event call
+
+The visibility of `ClearSecondaryProjectileHit` controls the missing x87
+pop and reload in opcodes 7 and 8. Compiling that helper as ordinary COFF
+makes VC9 drop the incoming zero before the call, but changes the native EAX
+argument into a stack argument. `__declspec(noinline)` alone leaves both the
+EAX argument and the unwanted x87 lifetime unchanged.
+
+In a private link, put the real clear body in the dialogue TU as
+`inline __declspec(noinline)`. This keeps the EAX input and restores `fstp`
+and `fldz` at their native offsets in both arms. The helper's full 70 bytes
+match after replaying its two fields. Opcode 7 reaches its 240-byte extent
+and drops from 229 to 27 local differences. Clearing the two progress words
+together in opcode 8 stops it from branching into opcode 7's tail; it then
+has 246 bytes against 244 native and 51 local differences. That control is
+6,984 bytes overall and still shifts the later arms. Keep the existing
+out-of-line owner while resolving that layout.
+
+Evidence: `.analysis/dialogue-next/{speech-clear-call-visibility,speech-inline-clear-fields,speech-native-clear-local}.log`.
+
 ## 2026-11-27: native selection switches
 
 Frontier `run-secondary-dialogue-frontier` compiles `SecondaryDialogue.cpp` as
