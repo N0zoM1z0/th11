@@ -620,10 +620,17 @@ subtracting it. The current link subtracts the scale directly. Forcing a
 single-precision step recovers a store and reload but not the multiply or the
 `FLD1` across the region loop. The 2,832-byte warm result has 2,139 masked
 differences, but the frame is still `0x4C` rather than `0x44`. Neither control
-replaces the baseline. Compare the drop allocator's private call convention
-and the loop's live frame slots before combining the changes.
+replaces the baseline.
 
-Evidence: `.analysis/player-controller-next/{drop-shared-store-windows,region-and-status-decrement-windows,state-snapshot-and-death-fallthrough}.log`.
+The allocator is exact in its own family. Keeping that family's independent
+caller live alongside the controller restores EAX for position, EDX for the
+manager, ECX for kind, and just three stack arguments. The allocator keeps its
+851-byte normalized match, and the controller gains the native call sequence
+without changing its source. Keeping the real `ConvertItemsToDrops` caller live
+instead still puts kind on the stack. Use the allocator's family when testing
+this call; restoring it does not fix the controller's `0x4C` frame.
+
+Evidence: `.analysis/player-controller-next/{drop-shared-store-windows,region-and-status-decrement-windows,drop-real-callers,drop-exact-caller-compositions}.log`.
 
 ### Retained player-value decrement (2026-12-14)
 
