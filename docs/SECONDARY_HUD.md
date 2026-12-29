@@ -52,10 +52,16 @@ accessor effect: the shared title routine then produces 4,860 bytes with two
 missing renderer loads.
 
 The accessor also takes `RunSecondaryDialogue` back from 2,877 to 3,684
-positioned differences at the same 6,980-byte extent. Keep the pair private
-while fixing dialogue's wait arm without a global-slot reference, or solve
-the badge block separately in this graph. The replayed comparisons are in
-`.analysis/hud-next/{dialogue-value-title-fields,dialogue-accessor-consumer-fields,accessor-badge-tail-fields}.log`.
+positioned differences at the same 6,980-byte extent. Reading the ID and
+renderer inside the dialogue lookup helper, without binding the global
+slot, reproduces the same pair of residuals. Retaining even the first of the
+eight global-slot references brings back the 4,860-byte HUD and loses two
+renderer loads in the shared title routine. Changing the evaluation order
+inside the remaining seven lookups cannot isolate the two owners this way.
+Keep the pair private while recovering the dialogue wait arm or the title
+loops independently.
+
+Evidence: `.analysis/hud-next/{dialogue-value-title-fields,dialogue-accessor-consumer-fields,accessor-badge-tail-fields,dialogue-local-lookup-pairs}.log`.
 
 ## Keep the tracked-VM zero alive across lookup
 
