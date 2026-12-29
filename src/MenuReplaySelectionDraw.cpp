@@ -38,9 +38,9 @@ struct ReplayStageScoreView
     int digit;
 };
 
-__forceinline const void *StageHeaderAt(const TitleMenuRecordView *record, int offset)
+__forceinline const void *StageHeaderAt(const TitleMenuRecordView *record, int slot)
 {
-    return *reinterpret_cast<void *const *>(reinterpret_cast<const unsigned char *>(record) + offset);
+    return reinterpret_cast<void *const *>(record)[slot];
 }
 
 __forceinline const ReplayDisplayHeader *ReplayHeader(const TitleMenuRecordView *record)
@@ -66,21 +66,15 @@ __forceinline unsigned int ReplayRowColor(bool selected)
     return selected ? 0xffffff00u : 0xff808080u;
 }
 
-// Header rows differ only in the first displayed column: file number or
-// the four characters following "th11_ud" in the user replay filename.
-template<typename Label>
-__forceinline void PrintReplayHeader(const float *position, const char *format, Label label,
-    const ReplayDisplayHeader *header, const tm *local)
-{
-    AsciiManagerPrint(ReplayText(), position, format, label, header->name,
-        local->tm_year % 100, local->tm_mon + 1, local->tm_mday,
-        local->tm_hour, local->tm_min,
-        g_ReplayCharacterNames[header->character * 3 + header->shot],
-        g_ReplayDifficultyNames[header->difficulty],
-        g_MenuReplayStageAbbreviations[header->lastStage],
-        static_cast<double>(header->slowRate));
 }
-}
+
+// Keep the promoted slow-rate argument at each variadic call site.
+#define REPLAY_HEADER_COLUMNS(header, local) \
+    (header)->name, (local)->tm_year % 100, (local)->tm_mon + 1, (local)->tm_mday, \
+    (local)->tm_hour, (local)->tm_min, \
+    g_ReplayCharacterNames[(header)->character * 3 + (header)->shot], \
+    g_ReplayDifficultyNames[(header)->difficulty], g_MenuReplayStageAbbreviations[(header)->lastStage], \
+    static_cast<double>((header)->slowRate)
 
 // 0x43E2F0..0x43E78E: replay list and stage/score detail.
 int __stdcall DrawMenuPage0B(MenuControllerView *self)
@@ -102,34 +96,36 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
         g_AsciiManager->unknown18494 = 1;
         const tm *local = _localtime64(&header->timestamp);
         if (!group)
-            PrintReplayHeader(position, g_MenuReplayListFormats[0], selected + 1, header, local);
+            AsciiManagerPrint(ReplayText(), position, g_MenuReplayListFormats[0], selected + 1,
+                REPLAY_HEADER_COLUMNS(header, local));
         else
         {
             const char *label = ReplayUserLabel(menu.records[selected]);
-            PrintReplayHeader(position, g_MenuReplayListFormats[2], label, header, local);
+            AsciiManagerPrint(ReplayText(), position, g_MenuReplayListFormats[2], label,
+                REPLAY_HEADER_COLUMNS(header, local));
         }
 
         if (self->page.time.current >= 10)
         {
-            const int headerBase = offsetof(TitleMenuRecordView, stages) +
-                offsetof(ReplayRecordStageLink, stageHeader);
-            const int stride = sizeof(ReplayRecordStageLink);
+            const int headerBase = (offsetof(TitleMenuRecordView, stages) +
+                offsetof(ReplayRecordStageLink, stageHeader)) / sizeof(void *);
+            const int stride = sizeof(ReplayRecordStageLink) / sizeof(void *);
             position[0] = 220.0f;
             int stage = 1;
             position[1] = 128.0f;
-            int headerOffset = headerBase + stride;
-            for (; headerOffset < headerBase + 8 * stride; ++stage, headerOffset += stride)
+            int headerSlot = headerBase + stride;
+            for (; headerSlot < headerBase + 8 * stride; ++stage, headerSlot += stride)
             {
                 g_AsciiManager->color = ReplayRowColor(self->page.selection.current == stage - 1);
                 const TitleMenuRecordView *record = menu.records[selected];
-                if (!StageHeaderAt(record, headerOffset))
+                if (!StageHeaderAt(record, headerSlot))
                     AsciiManagerPrint(ReplayText(), position,
                         "%s  ---------", g_MenuReplayStageNames[stage]);
                 else
                 {
                     const ReplayStageScoreView *next;
                     if (stage < 6 && (next = static_cast<const ReplayStageScoreView *>(
-                        StageHeaderAt(record, headerOffset + stride))))
+                        StageHeaderAt(record, headerSlot + stride))))
                         AsciiManagerPrint(ReplayText(), position, "%s  %.8d%d",
                             g_MenuReplayStageNames[stage], next->score, next->digit);
                     else
@@ -160,11 +156,13 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
                     const ReplayDisplayHeader *header = ReplayHeader(*record);
                     const tm *local = _localtime64(&header->timestamp);
                     if (!group)
-                        PrintReplayHeader(position, g_MenuReplayListFormats[0], number, header, local);
+                        AsciiManagerPrint(ReplayText(), position, g_MenuReplayListFormats[0], number,
+                            REPLAY_HEADER_COLUMNS(header, local));
                     else
                     {
                         const char *label = ReplayUserLabel(*record);
-                        PrintReplayHeader(position, g_MenuReplayListFormats[2], label, header, local);
+                        AsciiManagerPrint(ReplayText(), position, g_MenuReplayListFormats[2], label,
+                            REPLAY_HEADER_COLUMNS(header, local));
                     }
                 }
                 else
@@ -183,3 +181,5 @@ int __stdcall DrawMenuPage0B(MenuControllerView *self)
     }
     return 1;
 }
+
+#undef REPLAY_HEADER_COLUMNS

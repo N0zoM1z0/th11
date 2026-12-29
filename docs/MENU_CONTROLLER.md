@@ -486,25 +486,25 @@ after a fresh cold compile. No existing exact unit consumes this source.
 Evidence: `.analysis/gpt-web-20261214-next7/menu-selected-cold.log`,
 `menu-fields.txt`, `menu-new-residuals.txt`, and `menu0f-affected-cold.log`.
 
-### Walk the stage-header slots with a signed byte cursor
+### Exact replay selection draw: pointer slots and direct variadic calls
 
-The current link emits all 1,183 bytes. Before the cursor rewrite it had 63
-masked differences; the three fields in the empty-stage print were one byte
-late. The native loop starts with the current stage's header at record offset
-`0xD8`, tests the next slot at `+0x24`, then increments the cursor by `0x24`
-and compares it against `0x1D4` with a signed branch.
+`DrawMenuPage0B` now matches all 1,183 bytes and 52 linked fields. The native
+stage loop starts at the current header at record offset `0xD8`, tests the
+following header at `+0x24`, then advances by `0x24` to the signed limit
+`0x1D4`. A signed byte cursor recovered the stage print and all 52 field
+positions, but left 36 differences. Measuring the cursor in pointer slots
+instead lets VC9 strength-reduce it to the same byte stride and use the native
+SIB operand order for both header reads.
 
-Keep the stage number for labels and color selection, and walk the two header
-slots with a separate signed byte offset. Giving both pointer reads their own
-record-relative displacement restores the stage print and all 52 linked field
-positions. Full cold replay now leaves 36 differences: the frame is `0x18`
-instead of `0x14`, shifting every local use by four, and the two stage-header
-loads still exchange SIB base/index fields. Reaching the old body through
-`MenuControllerDrawCallback` or changing the caller's case order leaves the
-larger frame unchanged. The five draw consumers keep their complete
-masked comparisons, including page 0F's three-byte residual.
+The remaining four bytes of stack allocation came from the inline formatter.
+C2's collector found no eight-byte accesses in the draw owner before inlining,
+but alignment propagated from both `PrintReplayHeader` instantiations. Making
+the four real variadic calls directly, with the slow-rate argument still a
+`double`, restores the `0x14` frame. Flattening only one instantiation or
+passing the promoted rate into the inline formatter does not remove the pad.
+The five draw consumers retain their previous complete masked comparisons.
 
-Evidence: `.analysis/replay-draw-next/{native-frame-and-stage.txt,baseline-cold.log,signed-header-strict.json,affected-draw-siblings.log}`.
+Evidence: `.analysis/replay-draw-next/{native-frame-and-stage.txt,c2-alignment-edges.log,pointer-slot-exact-cold.log,exact-strict.json,pointer-slot-draw-siblings.log}`.
 
 ### Replay selection update: full owner and real menu context (2026-12-14)
 

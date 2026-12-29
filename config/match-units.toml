@@ -32170,7 +32170,6 @@ linkages = [
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.draw-menu-page0-b-backlog]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/MenuReplaySelectionDraw.cpp"
 inputs = []

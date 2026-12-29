@@ -501,13 +501,6 @@ candidate_size = 639
 target_sha256 = "cbc77cca0267e5e601649c9fce19a46bc6e710cc7e621581bf6dabba0f317384"
 residual = ["1", "5", "B", "13", "1E", "24-27", "2C", "3A", "43", "47", "49", "4D", "50", "59", "5E", "63", "67-6F", "71", "73", "76", "78", "7A-7C", "7E-88", "8D-9F", "A1-A3", "A8-AE", "B0-B2", "B7-C2", "C7-DB", "DF", "E3-E7", "E9-FF", "104", "109", "10E-132", "137", "13C-144", "149-14A", "14F-154", "157-170", "175-180", "185-18A", "18F-196", "198-19F", "1A4-1A8", "1AD-1B1", "1B6-1BD", "1C2-1F6", "1F8-1FA", "1FC-20E", "215", "21D-21E", "223", "228-22C", "231-232", "237-24B", "24D", "252-253", "258", "25D", "262-264", "266-26F", "271-29D"]
 
-[frontier.draw-menu-page0-b-backlog]
-function = "DrawMenuPage0B"
-unit = "draw-menu-page0-b-backlog"
-candidate_size = 1183
-target_sha256 = "88bccb4065e7ad2b698760ab8a1ca3bfcf0b289fc09548c6162e5d0eec658ab8"
-residual = ["5", "31", "3E", "4F", "74", "78", "86", "18A", "1AD", "1BC", "1C0", "1C6", "1FA", "20E", "220", "250", "25C", "260", "273", "277", "2A1", "2BC", "2CF", "2D5", "2EE", "2F2", "2F8", "3A1", "41C", "42A", "43A", "458", "462", "467", "46F", "49D"]
-
 [frontier.initialize-square-mesh-effect-backlog]
 function = "InitializeSquareMeshEffect"
 unit = "initialize-square-mesh-effect-backlog"

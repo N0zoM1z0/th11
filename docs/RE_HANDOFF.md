@@ -35,6 +35,8 @@ explain why states 2 and 3 need separate source forms. The startup checkpoints
 2,193 bytes/208 fields) and `1698e5bc` ([InitializeMainWindow](STARTUP_WINDOW.md#main-window-creation),
 577 bytes/43 fields) remain exact. `TweenMenuMusicPosition` now matches all
 223 bytes and seven fields in the [line-reader context](MENU_MUSIC_ROOM.md#exact-position-tween).
+`DrawMenuPage0B` matches all 1,183 bytes and 52 fields; see the
+[pointer slots and direct variadic calls](MENU_CONTROLLER.md#exact-replay-selection-draw-pointer-slots-and-direct-variadic-calls).
 
 ## Open owners
 
@@ -54,7 +56,6 @@ and glyph loop next.
 | `UpdateSecondaryPlayerController` `0x431070` | 2,800/2,888 bytes, 2,228 masked | Both special guards now read gameplay input. The `0x44` frame is stable; the real factory closure restores the movement stack call, while the x87 region step and state dispatch still differ. [Notes](SECONDARY_PLAYER_CONTROLLER.md#bind-both-special-request-guards-to-gameplay-input). |
 | `UpdateSecondaryPlayerHorizontalWrap` `0x430E50` | 68 of 540 after replay of seven fields | The shared exits and counter reset recover the extent and all seven field offsets. The HUD/zero registers and negative adjustment still differ. [Notes](SECONDARY_PLAYER_WRAP_ITEMS.md#share-the-wrap-exits-and-preserve-the-counter-reset). |
 | `UpdateItemManager` `0x423550` | 32 after replay of 117 fields | State-2 Z now uses the native addend order. The two falling Y sums, state-3 X, one pickup branch target and two popup schedules remain. [Notes](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference). |
-| `DrawMenuPage0B` `0x43E2F0` | 36 of 1,183 after replay of all 52 fields | The signed stage-header cursor restores the empty-stage print. Recover the `0x14` frame and the two SIB operand orders. [Notes](MENU_CONTROLLER.md#walk-the-stage-header-slots-with-a-signed-byte-cursor). |
 | `UpdateMenuPage0D` `0x4408F0` | 2,406 after replay of 94 fields at 2,660/2,668 bytes | A private parser guard recovers the loop entry and drops the residual to 2,217 at 2,676 bytes. The frame and count-pointer register remain open; changing the copier's parameter order did not free EDI. [Notes](MENU_MUSIC_ROOM.md#put-the-record-guard-before-the-row-pointers). |
 | `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,404 after replay of 80 fields | A private focus branch folds the correct factory call and leaves 1,321 after replay of all 79 native fields. Recover the `offsets[0].y` cursor and the pushes on each incoming edge before changing the shared TU. [Notes](SECONDARY_EMITTER_RESET.md#make-the-unfocused-offset-the-alternate-branch). |
 
