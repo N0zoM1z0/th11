@@ -1,5 +1,6 @@
 #include "SecondaryPlayerController.hpp"
 #include "InputBackend.hpp"
+#include "ReplayInputRepeat.hpp"
 #include "AngleMath.hpp"
 
 namespace
@@ -14,8 +15,9 @@ __forceinline SecondaryControllerHostView *Host()
 { return reinterpret_cast<SecondaryControllerHostView *>(g_SecondaryProgramHost); }
 __forceinline bool SpecialRequested()
 {
+    const ReplayInputRepeatView &gameplayInput = reinterpret_cast<const ReplayInputRepeatView &>(g_InputState);
     return SecondaryActorEnemy() && !SecondaryActorEnemy()->active &&
-        g_SecondaryPatternPower / g_SecondaryPatternPowerUnit != 0 && (g_InputState.current & 2);
+        g_SecondaryPatternPower / g_SecondaryPatternPowerUnit != 0 && (gameplayInput.current & 2);
 }
 __forceinline void Decrement(SecondaryDamageTimerView *time)
 {

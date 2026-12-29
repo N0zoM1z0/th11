@@ -684,6 +684,25 @@ not a replacement for the configured frontier.
 
 Evidence: `.analysis/player-controller-next/{world-motion-packed-bounds-window,world-motion-bound-publication,world-motion-bounds-operand-order,world-motion-bounds-x-start}.log`.
 
+### Bind both special-request guards to gameplay input
+
+States 1 and 4 test bit `2` at `0x4C93C0` (`g_InputState+0x118`). Use the
+replay/gameplay `current` mask in `SpecialRequested`, not the UI mask at
+`g_InputState`. The cold owner still emits 2,800 bytes with 2,228 masked
+differences and the native `0x44` frame. The two input addends are the only
+changes among the 104 emitted address fields. The only non-field change is
+an x87 load/add reversal for `scaledMaximum.x`. The movement link keeps its
+complete field-masked body and all 69 field positions.
+
+Keeping the real animation factory and VM TUs live fixes the controller's
+movement call to `push esi; call`, with no receiver reload afterward. The
+narrow link is 2,788 bytes, and is not the configured frontier. Adding the
+renderer lookup alone leaves the private ESI call; adding the actor animation
+TU alone moves the receiver to EDI. The factory closure is the useful control
+for the call, not a source-level calling-convention change.
+
+Evidence: `.analysis/player-controller-next/{special-gameplay-same-graph-fields,gameplay-input-movement-consumer,movement-abi-closure-narrow}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
