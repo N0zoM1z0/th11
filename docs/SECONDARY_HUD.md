@@ -28,6 +28,16 @@ and six masked differences, respectively.
 
 Evidence: `.analysis/hud-next/{dialogue-lvalue-hud-fields,title-snapshot-cold-fields,title-snapshot-frontier-consumers}.log`.
 
+The current C2 trace assigns ECX to the original registry (priority 140),
+active registry join (132), and old tail (76). Naming the initial tail
+slot or changing which registry spelling writes the first node does not
+make those lifetimes interfere. Writing the empty tail before the head
+also leaves the store merged. The four mismatches before `+0x563` are
+branches to the same later join, now at `+0xAE7` rather than `+0xAE9`;
+leave the gauge logic alone while recovering that layout. Evidence:
+`.analysis/hud-next/title-snapshot-c2-registers`, `title-snapshot-remaining-edges.log`,
+and `badge-head-read-active-write.log` in the same directory.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up

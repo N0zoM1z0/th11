@@ -374,3 +374,14 @@ form with the trace cursor advance still gives 132 differences rather than
 changing the trace's offset types did not improve the full comparison. The
 stack homes remain the next problem, not the spelling of the add itself.
 See `.analysis/interpreter-last/{sum-and-product-operand-homes,scoped-mul-div-operands,trace-cursor-index-types}.log`.
+
+Putting all three trace counters in one cursor moves opcode `85`'s operand
+from `+0x30` to its native `+0x2C`. It does so by moving the trace counters
+to separate spill slots: the frame grows from `0x120` to `0x128` and the
+trace arm grows from 506 to 528 bytes. Wrapping only the type offset in a
+one-word object keeps the 506-byte arm but leaves both homes unchanged.
+Having the negate write through the address passed to `PushSecondaryValue`
+also ties the baseline. Keep the scalar trace counters and look for the
+home swap without adding spill slots.
+
+Evidence: `.analysis/interpreter-last/{negated-result-and-cursor-arms,trace-type-offset-object-homes,negate-store-and-push}.log`.
