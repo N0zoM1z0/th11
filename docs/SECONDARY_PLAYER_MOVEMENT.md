@@ -209,3 +209,22 @@ refresh and collapse paths with explicit joins also moves the update callback
 past both scans, contrary to the native layout.
 
 Evidence: `.analysis/movement-next/{live-wrap-cold,live-wrap-cold-fields,live-wrap-cold-consumers,real-wrap-position-lifetimes,real-wrap-focus-id-reload}.log`.
+
+### Recover both direction tables with a typed focus-ID slot
+
+Pass the focus-ID slot as an `AnimationVmId &` into an inline release helper.
+The helper tests the old ID, rereads it for the event, then clears it before
+reading direction. Ordered unfocused arms now reproduce both dispatches at
+`+0x163` and `+0x225` and all 16 native destinations. The volatile slot form
+moves the frame instead; no volatile read is needed in the typed form.
+
+The best warm owner still spans 2,896 bytes with the `0x18` frame. Replaying
+all 71 field roles leaves 1,938 differences (was 2,055), starting at `+0x2A0`,
+the first animation-transition branch displacement. The next gap is the
+transition layout: native rereads the previous direction after binding the
+left script and keeps the right/stop-right bind join later. Grouping the zero
+checks alone leaves the residual unchanged. Keep the overlay private while
+closing that block; changing the shared movement source would cold-replay
+88 exact units in 49 contexts.
+
+Evidence: `.analysis/movement-next/{unfocus-dispatch-binding-fields,unfocus-dispatch-binding-tables,unfocus-dispatch-next-window,unfocus-and-transition-flow}.log`.
