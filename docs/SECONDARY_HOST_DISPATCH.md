@@ -2565,4 +2565,10 @@ initialized last it reproduces the `0x308` frame. Changing the cipher's byte
 types does not recover the frame either. The tracked six-byte difference is
 still the best full comparison.
 
-Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log,decoder-header-boundary.log,decoder-state-types.log}`.
+Keeping the native name-address order while moving opcode `100`'s projected
+position into an inline helper still loses the native frame. Passing the
+record, payload plus offset, or coordinate tail gives 16,528–16,540 bytes;
+extracting only the coordinate read gives 16,536. These forms do not isolate
+the affected live range.
+
+Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log,decoder-header-boundary.log,decoder-state-types.log,projected-relative-spawn-helper.log}`.

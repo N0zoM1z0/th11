@@ -38,6 +38,15 @@ leave the gauge logic alone while recovering that layout. Evidence:
 `.analysis/hud-next/title-snapshot-c2-registers`, `title-snapshot-remaining-edges.log`,
 and `badge-head-read-active-write.log` in the same directory.
 
+A warm relink with the current player-movement object reproduces all 106
+bindings and the 695 differences. Sharing the renderer's temporary with the
+badge cursor does not restore ESI in the title loops. Returning the inserted
+node from an inline splice or passing its tail slot by reference likewise
+leaves the empty-list store merged. Making the dialogue support object opaque
+also fails: both title forms grow to 4,748 bytes and add two sound-queue loads.
+Keep the dialogue visible while isolating the renderer reads at its lookup
+sites. Evidence: `.analysis/hud-next/{renderer-cursor-and-publish-receiver-warm.log,opaque-dialogue-title-control.log}`.
+
 ## Pass the renderer value through an accessor
 
 An inline accessor returning `g_RenderBatch` by value at the eight dialogue
