@@ -204,15 +204,21 @@ The cold `build-billboard-animation-vm-quad` owner now has all 976 bytes
 and the same 295 instruction positions. After replaying all 20 fields
 (two camera reads, two projections, the distance helper, three references
 to `0.5`, and twelve quad stores), 78 stack-displacement bytes differ.
-Native gives the first two stack colors to the corner arrays, reusing them
-for the origin and difference vectors. C2 also coalesces those pairs in the
-candidate, but the squared-distance temporary, half scale, and height share
-a scalar color before both arrays. The target separates those three stores.
+Native gives the first two stack slots to the corner arrays, reusing them
+for the origin and difference vectors. Normalize ESP after the saved ESI:
+the squared distance at `[esp+0x28]` is written with one argument already
+pushed. The root helper at `0x4196E0` ends in `ret 4`, so the half-scale at
+`[esp+0x24]` after the call uses that **same** slot. The projected center X
+later reuses it, while height has its own slot at `+0x30`. The VC9 candidate
+also shares distance and half-scale, but puts height in their slot and
+allocates center X separately. The two corner arrays move up a word as a
+result.
+
 Grouping the camera vectors and moving the corner declarations does not
 change any bytes. Combining sine and cosine into one object increases the
 residual to 88 without moving the instructions. Making each float stage
-volatile instead changes the instruction sequence; binding it by reference
-either has no effect or eliminates the center copy. Look for different
-lifetimes of the rounded values, not explicit spills.
+volatile changes the instruction sequence; binding it by reference either
+has no effect or eliminates the center copy. The next test should split
+height from the distance/scale lifetime without losing that center copy.
 
-Evidence: `.analysis/billboard-next/{field-identities.log,full-cold.json,native-vs-cold.log,c2-colors,stack-lifetimes.log,paired-trig-and-projection.log,materialized-float-stages.log}`.
+Evidence: `.analysis/billboard-next/{root-and-builder-call.txt,full-cold.json,native-vs-cold.log,c2-colors,stack-lifetimes.log,paired-trig-and-projection.log,materialized-float-stages.log}`.

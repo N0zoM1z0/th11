@@ -2558,4 +2558,11 @@ subscript gives a 16,516-byte owner; keep the explicit name pointer. The
 tracked 16,556-byte owner still has the same six differences after all 770
 fields are replayed.
 
-Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log}`.
+A typed view over the count and first encoded byte does not separate the two
+base-pointer uses. With the index initialized first it still forms the name
+from EAX and also reverses an unrelated float sum (`+0xC5E`); with the index
+initialized last it reproduces the `0x308` frame. Changing the cipher's byte
+types does not recover the frame either. The tracked six-byte difference is
+still the best full comparison.
+
+Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log,decoder-header-boundary.log,decoder-state-types.log}`.
