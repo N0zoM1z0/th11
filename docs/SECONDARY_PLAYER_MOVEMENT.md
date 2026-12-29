@@ -247,3 +247,30 @@ transition layout and emitter ID factory are the next separate gaps. Sharing
 the focus and emitter factory results did not recover the native result slot.
 
 Evidence: `.analysis/movement-next/{focus-position-inline-evidence,focus-id-positioned-window,focus-and-selection-binding-fields,focus-and-emitter-factory-slot}.log`.
+
+### Use the stored emitter IDs and snapshot the blend factor
+
+Passing the two stored emitter IDs as `AnimationVmId` lvalues removes the
+`push`/`mov [esp]` construction sequences. Both calls now push the loaded
+ID directly, and the 51-byte publication window matches after replaying the
+scale constant and the two position calls. Naming the blend factor before
+testing its threshold also matches all 55 bytes of the two fixed-point
+products and signed divisions. Expanding those operations into scalar
+expressions instead changes the division schedule.
+
+The two windows match together in a 2,892-byte trial with frame `0x18`; the
+publication starts one byte later than native. The ordinary refresh test
+still puts the blend behind the collapse scans. Inverting that test brings
+the blend forward, but the optimizer sinks the cached renderer reads. Making
+either renderer read volatile restores both native field roles and the full
+2,896-byte extent at the cost of a `0x20` frame. Neither is a better full-body
+candidate than the existing focus overlay. Recover the renderer lifetime
+without a spill and keep the two matching windows when changing the loop
+layout.
+
+The transition experiments are independent: in the best focus overlay the
+bind region is 256 bytes versus 269 native. An idle entry label only in the
+normal mode adds two bytes while keeping frame `0x18`. Splitting both sign
+paths moves the preceding dispatch; it does not restore those 13 bytes.
+
+Evidence: `.analysis/movement-next/{emitter-local-field-check,emitter-blend-loop-layout,emitter-renderer-read-fields,transition-idle-entry}.log`.
