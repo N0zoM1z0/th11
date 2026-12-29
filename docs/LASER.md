@@ -1238,6 +1238,23 @@ remains. No existing exact unit consumes this changed source.
 Evidence: .analysis/gpt-web-20261213q/rect-real-polar-diag.log,
 rect-final-strict.log and rect-*-diag.log.
 
+### The leading Y product is the only rectangle-clear difference
+
+The current cold line-rectangle owner spans all 1,443 bytes. Replay of all
+27 fields leaves two bytes at `+0x338` and `+0x33A`. The target duplicates
+the vertical step with `fld st(2)` and multiplies by the rounded sample count
+with `fmul st(4)`; VC9 duplicates the count instead. The surrounding x87
+stack and the X and Z products already match.
+
+Reusing the scan's `distance` local as the leading sample count reproduces
+both target instructions in place. It also changes the float-stack pops on
+several exits and swaps the Z position addends, leaving 1,441 bytes, so it is
+not a replacement for the current body. Reusing it for Y alone leaves the
+original two-byte mismatch. Look for a count lifetime that preserves the
+native pops at the no-samples and cleared-beam exits.
+
+Evidence: `.analysis/rectangle-next/{native-leading-product.txt,resume-cold.log,leading-scale-storage-order.log,leading-scan-distance-lifetime.log}`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two
