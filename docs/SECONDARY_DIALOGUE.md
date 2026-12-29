@@ -119,6 +119,21 @@ still moves the field in both menus.
 Evidence: `.analysis/dialogue-next/renderer-lvalue-cold-{fields,homes,local}.log`
 and `renderer-lvalue-pause-{field-deltas,controls}.log` in the same directory.
 
+### The first plain-text lookup needs more than a call-boundary change
+
+In opcode 17, native pushes the text ID before loading `g_RenderBatch`;
+the candidate loads the renderer before the push. Both call the lookup at
+`+0x337`. Putting the lookup and text publication in one inline helper,
+with the signal either inside or outside it, reproduces the candidate order.
+Returning early on a missing VM adds 16 bytes instead. The portrait openings
+also keep their existing schedule when the file/master and script reads
+are passed in either order to an inline helper. The grouped text helper and
+explicit master forms each retain 2,877 positioned differences across all
+457 fields. Look for a different ID lifetime or lookup interface rather
+than another parameter permutation.
+
+Evidence: `.analysis/dialogue-next/{resume-cold,op17-first-line-live-window,text-and-opening-arguments,text-and-opening-fields}.log`.
+
 ## 2026-11-27: native selection switches
 
 Frontier `run-secondary-dialogue-frontier` compiles `SecondaryDialogue.cpp` as
