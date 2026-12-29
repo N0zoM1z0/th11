@@ -422,5 +422,22 @@ Returning the scratch buffer to the caller for `free` does not improve on
 improvement. Applying it by itself would require cold replay of 82 exact
 consumers in 44 contexts.
 
-Evidence: attested Ghidra window `.analysis/interpreter-last/native-tail-window.txt`
-and warm comparisons `.analysis/interpreter-last/{trace-scan-result,trace-scan-result-fields}.log`.
+Combining the completion edge with the typed reader's cursor advance keeps
+all 89 selectors and 61 table targets at their native offsets, with 130
+masked differences. A separate scope for integer add (`50`) instead of the
+reader advance also gives 130; combining all three doesn't help. Both
+130-byte residuals become 134 after replaying the 193 field roles, down from
+142 in the current cold link. The default virtual call still exchanges EAX
+and EDX; using a named receiver or testing the return through a switch does
+not recover it.
+
+Expanding divide and remainder in their cases leaves the arithmetic arm
+widths and the three extended left-operand homes unchanged. The four extra bytes are elsewhere:
+both trace type reads switch from a two-byte `ADD` to a three-byte `LEA`,
+and alignment before the dispatch table adds two more bytes. Changing the
+trace type index spelling does not undo that register choice. This rules out
+an extra arithmetic spill as the cause of the 7,097-byte control.
+
+Evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
+`{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
+in the same directory.
