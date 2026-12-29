@@ -412,14 +412,23 @@ selection registers, the memory compare and `INC [EAX]`, and the whole
 instead forwards the tested value through a register. Repeating the index
 expression or making the comparison volatile does not recover the window.
 
-Initializing the stage 6 bonus before the first score call restores the
-zeroing instruction at `+0x186C` without changing the bonus switch widths.
-The last 25 differences in the 669-byte clear arm are ESI/EDI exchanges:
-native keeps the HUD in EDI and the bonus in ESI. The warm parent remains
-6,980 bytes with all 457 fields and 2,697 positioned differences, down from
-2,877. Combining it with the portrait/speech variants loses the complete
-extent; keep these controls separate. Evidence:
-`.analysis/dialogue-next/{stage-seven-memory-increment-tail,stage-six-hud-bonus-field-roles,stage-six-hud-bonus-local,stage-clear-exact-windows}.log`.
+Initialize the stage 6 bonus before the first score call and set the HUD
+flag through `Hud()` before binding the HUD pointer for the score updates.
+VC9 coalesces the two HUD reads into one but changes their allocation: in the
+byte-identical debugger relink, HUD priority goes from 192 to 140 and bonus
+priority from 174 to 178. The bonus now takes ESI first, leaving EDI for the
+HUD. All 669 bytes of opcode 21 match at `+0x1795` after replaying its 54
+fields and exit branches. The complete 6,980-byte owner still has 2,672
+positioned differences after all 457 fields.
+
+The clear arm also matches locally with the direct portrait assignments
+and the typed speech lookup, but their earlier width changes move it out of
+position. Giving opcode 7 separate renderers for its text and annotations
+stops opcode 8 from merging its final store into opcode 7 and restores
+opcode 8's 244-byte width. Opcode 7 then has an extra renderer read and is
+six bytes too long. Recover the two distinct tails without reloading the
+renderer. Evidence: `.analysis/dialogue-next/c2-stage-six-after-flag` and
+`.analysis/dialogue-next/{stage-six-hud-entry-field-roles,stage-six-hud-entry-local,compose-closed-clear-local,speech-seven-renderer-use-local}.log`.
 
 ### Preserve the entry and the matching switch arms
 
