@@ -1253,7 +1253,16 @@ not a replacement for the current body. Reusing it for Y alone leaves the
 original two-byte mismatch. Look for a count lifetime that preserves the
 native pops at the no-samples and cleared-beam exits.
 
-Evidence: `.analysis/rectangle-next/{native-leading-product.txt,resume-cold.log,leading-scale-storage-order.log,leading-scan-distance-lifetime.log}`.
+Reusing a finished half-size or initial-position component leaves the
+original two differences. Reusing the scalar that zeros the planar step or
+first point does change the Y product, but gives the same 1,441-byte extent
+as reusing `distance`. Keeping the X addition in its own helper restores
+that add without changing the missing cleanup pop. The exact line-radius
+owner's common all-cleared exit does not carry over: it shortens the rectangle
+body to 1,431 bytes. Compare the remaining float lifetimes at the existing
+rectangle exits rather than changing the multiplication again.
+
+Evidence: `.analysis/rectangle-next/{native-leading-product.txt,resume-cold.log,leading-scale-storage-order.log,leading-scan-distance-lifetime.log,leading-reuse-finished-vector.log,leading-length-before-offset.log,radius-sibling-exit-flow.log}`.
 
 ### Shared polar producer in the remaining laser clear families
 

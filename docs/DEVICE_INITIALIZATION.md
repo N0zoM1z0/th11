@@ -132,6 +132,13 @@ move the windowed piece; its live range at the format and swap stores is the
 remaining issue. Evidence: `.analysis/device-next/window-mode-c2` and
 `windowed-setting-lifetime.log`.
 
+A warm link with the current runtime sources reproduces the 13 differences.
+Giving the windowed defaults the retry counter's scratch slot does not move
+the constant. Neither does linking the real render-state reset, viewport,
+and back-buffer bodies, separately or together. The remaining difference is
+in the windowed setup rather than those tail call boundaries. Evidence:
+`.analysis/device-next/{windowed-mode-and-retry-scratch.log,real-tail-callees.log}`.
+
 ## Viewport and both back buffers
 
 ResetMainViewport conditionally flushes the renderer, sets viewport

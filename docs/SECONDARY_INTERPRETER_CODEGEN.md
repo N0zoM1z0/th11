@@ -394,7 +394,10 @@ all at weight 5. Reordering the helper definitions leaves their offsets
 unchanged. Rotating the case selectors to `56/58/54` rotates both the code
 bodies and their slots: the left operands then have the native homes, but
 all three dispatch destinations move. Adding labels between the selectors
-and the bodies does not separate those effects.
+and the bodies does not separate those effects. Packing the three typed operands
+in declaration order or native slot order adds four bytes. Separate caller
+locals also grow by four; the helper boundary does not preserve the current
+frame layout. See `.analysis/interpreter-last/typed-wide-integer-operands.log`.
 
 The trace type offset and opcode `85` each have a four-byte color, at
 weights 7 and 6 respectively. They are distinct colors, so their swap
