@@ -136,6 +136,17 @@ result also preserves the extent but does not merge the two call sites. The
 cursor and factory join need separate controls. See
 `.analysis/emitter-next/{main-offset-row-cursor,dynamic-main-factory-publication}.log`.
 
+The mode-5 caller reproduces the configured link's layout. It does not
+restore `0x40` when case 3 explicitly jumps to the shared factory label.
+An inline result-reference helper keeps `0x40` and emits four calls, but
+it merges case 0, not case 3. Putting placement inside the file argument
+moves the layer/script pushes and result address before placement, as in
+native, but still merges the wrong case. In the target, case 3 sets up its
+own result address before joining the file load at `+0x867`. Compare that
+edge and the two result homes rather than just counting calls.
+
+Evidence: `.analysis/emitter-next/late-factory-call-shape-findings.md`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
