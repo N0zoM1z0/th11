@@ -43,9 +43,10 @@ receipt dependencies, not new exact credit or a claim about original TU ownershi
   +/-5C00 and y to1000..D800; horizontal selection0 boundary contact also starts
   fire state1/3 and clears924. Float position uses double1/128.
 - Focus VM position snapshots separate double x+32+192 and y+16 before raw
-  publication. Selection4 with unblocked HUD cycles signed multiplier modulo5
-  on repeat400, replaces active emitter VM IDs, and copies each of eight selected
-  integer pairs into both normal/focused offsets. No new slot/index clamp is added.
+  publication. Selection4 with unblocked HUD cycles the signed multiplier modulo5
+  on the gameplay `pressed` mask's `0x400` edge, replaces active emitter VM IDs,
+  and copies eight selected pairs into both normal and focused offsets. Movement
+  and focus read the replay/gameplay `current` mask, not the UI input mask.
 - Flag8 increments collapse time. Each active emitter either receives focused/
   normal offsets and its DC update callback, or moves toward the owner during
   collapse. At collapse time30 it disables and signals both VMs without clearing
@@ -132,11 +133,34 @@ lifetimes.
 
 Evidence: `.analysis/movement-next/{controller-entry-minimal,controller-entry-cold-fields,focus-publication-windows,emitter-cursor-and-refresh,native-controller-entry}.log`.
 
-With that entry, sending the four right and stop-right predecessors directly
-into one bind block removes the negative script sentinel. This section is
-267 bytes versus 269 native, with all five bind sites; the maintained source
-emits 262 bytes. The warm owner remains 2,848 bytes with 2,418 masked
-differences. The after-stop branches and the reload at the shared exit still
-differ. Chaining the two integer-pair offset assignments after multiplier
-selection does not recover the native per-emitter copy schedule. See
-`.analysis/movement-next/{transition-bind-join,transition-local-widths,offset-assignment-results}.log`.
+### Let VC9 unroll the eight offset copies
+
+A counted loop over the eight emitters makes VC9 emit the repeated offset
+copies itself. The handwritten sequence missed all eight indexed address
+calculations. The unroll recovers seven. The copy window grows from 416 to 469
+bytes against 464 native; the load/store schedule within it is still wrong.
+Chaining the integer-pair assignments shrinks the window instead.
+
+The four right and stop-right paths now enter one bind block directly instead
+of setting a negative-sentinel local. This keeps all five bind sites and brings
+the transition section from 262 to 267 bytes against 269 native. Together with
+the host snapshot and unroll, the owner reaches **2,896 bytes**, with its
+native `0x18` frame, return at `+0xB0A`, and both table bases (`+0xB10`, `+0xB30`).
+That link leaves 2,322 masked bytes differing, down from 2,429.
+
+### Bind movement to the gameplay input block
+
+The native direction, focus and fire tests read `g_InputState+0x118`.
+The multiplier toggle reads `+0x124`, the gameplay `pressed` mask, rather
+than UI `repeat`. Binding the `ReplayInputRepeatView` fixes all five input
+references and naturally restores the focus reread. A volatile UI reread
+had grown the frame to `0x28`; the correct view keeps `0x18`.
+
+The cold body keeps the native extent, return and both table bases, and
+recovers two focused table cells. The full comparison leaves 1,991 masked
+bytes, or 2,177 after replay of all 69 emitted fields at their actual
+positions. The first difference after replay is at `+0x10C`. The cold link
+still omits one read of each selection word and packs the focused cardinal
+arms in direction order instead of the native horizontal-first order.
+
+Evidence: `.analysis/movement-next/{static-count-owner-shapes,transition-local-widths,gameplay-input-cold-fields,gameplay-input-cold-shapes,gameplay-input-positioned}.log`.

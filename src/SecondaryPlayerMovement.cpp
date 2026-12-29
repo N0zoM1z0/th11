@@ -1,5 +1,6 @@
 #include "SecondaryPlayerMovement.hpp"
 #include "InputBackend.hpp"
+#include "ReplayInputRepeat.hpp"
 #include "AnimationVmFactory.hpp"
 #include "AnimationSpriteBinding.hpp"
 
@@ -55,7 +56,8 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
 {
     SecondaryPlayerMovementView *owner = reinterpret_cast<SecondaryPlayerMovementView *>(self);
     int dx = 0, dy = 0;
-    unsigned int input = g_InputState.current;
+    const ReplayInputRepeatView &gameplayInput = reinterpret_cast<const ReplayInputRepeatView &>(g_InputState);
+    unsigned int input = gameplayInput.current;
     if ((input & 0x50) == 0x50) owner->direction = 5;
     else if ((input & 0x60) == 0x60) owner->direction = 7;
     else if ((input & 0x90) == 0x90) owner->direction = 6;
@@ -66,12 +68,13 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
     else if (input & 0x80) owner->direction = 4;
     else owner->direction = 0;
 
-    if (!Host() || !Host()->enabled || owner->auxiliaryTime.current < 4)
+    SecondaryControllerHostView *host = Host();
+    if (!host || !host->enabled || owner->auxiliaryTime.current < 4)
     {
         owner->focused = 0;
         owner->blend = 30;
     }
-    else owner->focused = (g_InputState.current >> 3) & 1;
+    else owner->focused = (gameplayInput.current >> 3) & 1;
 
     if (owner->fireCount == 99) dx = -150;
     else if (owner->fireCount == 100) dx = 150;
@@ -112,28 +115,48 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
         }
     }
 
-    int script = -1;
+    int script;
     if (!(owner->flags & 2))
     {
         if (dx < 0 && owner->previousX >= 0) MoveScript(self, 1);
-        if (dx > 0 && owner->previousX <= 0) script = 3;
+        if (dx > 0 && owner->previousX <= 0)
+        {
+            script = 3;
+            goto bindTransition;
+        }
         if (!dx && owner->previousX < 0) MoveScript(self, 2);
-        if (!dx && owner->previousX > 0) script = 4;
+        if (!dx && owner->previousX > 0)
+        {
+            script = 4;
+            goto bindTransition;
+        }
     }
     else
     {
         if (dx < 0 && owner->previousX >= 0) MoveScript(self, 0x1b);
-        if (dx > 0 && owner->previousX <= 0) script = 0x1d;
+        if (dx > 0 && owner->previousX <= 0)
+        {
+            script = 0x1d;
+            goto bindTransition;
+        }
         if (!dx && owner->previousX < 0) MoveScript(self, 0x1c);
-        if (!dx && owner->previousX > 0) script = 0x1e;
+        if (!dx && owner->previousX > 0)
+        {
+            script = 0x1e;
+            goto bindTransition;
+        }
     }
-    if (script >= 0) MoveScript(self, script);
+    goto storeMovement;
+
+bindTransition:
+    MoveScript(self, script);
+storeMovement:
     owner->previousX = dx;
     owner->previousY = dy;
 
     if (Selection() == 2)
     {
-        if (!(g_InputState.current & 9))
+        if (!(gameplayInput.current & 9))
         {
             owner->movingFrames = Add(owner->movingFrames, 1);
             if (owner->movingFrames > 10)
@@ -159,7 +182,7 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
     if (!Selection()) UpdateSecondaryPlayerHorizontalWrap(self);
     if (Selection() == 1)
     {
-        if (!owner->direction && !(g_InputState.current & 9))
+        if (!owner->direction && !(gameplayInput.current & 9))
         {
             owner->stillFrames = Add(owner->stillFrames, 1);
             if (owner->stillFrames > 10) AttractSecondaryPlayerItems();
@@ -192,7 +215,7 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
     }
     if (Selection() == 4 && !Hud()->blocked)
     {
-        if (g_InputState.repeat & 0x400)
+        if (gameplayInput.pressed & 0x400)
         {
             owner->multiplier = Add(owner->multiplier, 1) % 5;
             for (int i = 0; i < owner->patternSlot; ++i)
@@ -203,14 +226,8 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
                 emitter->idB0 = CreateAnimationVmId(self->file, Add(owner->multiplier, 0x22), 0xb).value;
             }
         }
-        SelectOffset(&owner->emitters[0], owner->multiplier);
-        SelectOffset(&owner->emitters[1], owner->multiplier);
-        SelectOffset(&owner->emitters[2], owner->multiplier);
-        SelectOffset(&owner->emitters[3], owner->multiplier);
-        SelectOffset(&owner->emitters[4], owner->multiplier);
-        SelectOffset(&owner->emitters[5], owner->multiplier);
-        SelectOffset(&owner->emitters[6], owner->multiplier);
-        SelectOffset(&owner->emitters[7], owner->multiplier);
+        for (int i = 0; i < 8; ++i)
+            SelectOffset(&owner->emitters[i], owner->multiplier);
     }
     if (owner->flags & 8) owner->collapseFrames = Add(owner->collapseFrames, 1);
     RenderBatchView *renderer = g_RenderBatch;
