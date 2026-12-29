@@ -105,3 +105,23 @@ Evidence: `.analysis/gpt-web-20261214-next11/pause-selected-cold.log` and
 `draw-pause-*-reviewed-fields.txt` in the same directory. Strict extent
 checks reject both candidates; the explicit frontier residual sets include
 all new difference positions.
+
+### Share the lookup-and-clear operation, not the lookup result
+
+An inline helper that finds the backdrop by its ID and clears that ID on a
+miss preserves both native calls. VC9 now keeps zero in EBX throughout the
+lookup and overlay-color copy. Staging the replay-list counter, editor
+selection, and ranking heading coordinates separately restores all three
+switch entry offsets. The warm comparison drops from 837 to 309 masked
+differences at the same 1,177-byte extent. `DrawPauseNameEntry` stays at
+358/360 bytes in this link.
+
+A prefix-relative ranking record and a separate timestamp address for
+`_localtime64` leave seven instruction hunks, all in the ranking lookup
+before the date call or in table alignment. This candidate has 1,201 of
+1,193 bytes, all 64 external field identities and all six local table
+fields; the table base and default destination still move. Keep the two
+live offsets separately across the timestamp test: reusing the finished
+row pointer collapses address computation, while recomputing the timestamp
+from scratch repeats the character multiplication. Evidence:
+`.analysis/pause-draw-next/{list-position-and-name-editor-homes,ranking-prefix-view-full-hunks,ranking-field-identity-check}.log`.

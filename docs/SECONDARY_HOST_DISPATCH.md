@@ -2571,4 +2571,10 @@ record, payload plus offset, or coordinate tail gives 16,528–16,540 bytes;
 extracting only the coordinate read gives 16,536. These forms do not isolate
 the affected live range.
 
-Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log,decoder-header-boundary.log,decoder-state-types.log,projected-relative-spawn-helper.log}`.
+Reading the final opcode before the ID reader keeps the native name-address
+instructions and recovers the `0x310` frame. It still gives the instruction
+spill `+0x30` instead of `+0x20`, swaps the index and record registers in
+`100`, and moves fields in the following spell branches. That rules out the
+frame size alone as a useful proxy for the register decision.
+
+Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log,decoder-header-boundary.log,decoder-state-types.log,projected-relative-spawn-helper.log,selector-snapshot-hunks.log}`.
