@@ -14,6 +14,11 @@ __forceinline int Negate(int a)
 { return static_cast<int>(0u - static_cast<unsigned int>(a)); }
 __forceinline int Product(int a, int b)
 { return static_cast<int>(static_cast<unsigned int>(a) * b); }
+__forceinline int Selection(int base)
+{
+    const volatile int &selection = g_MeshEffectSelection1;
+    return Add(Product(base, 3), selection);
+}
 __forceinline int Selection()
 { return Add(Product(g_MeshEffectSelection0, 3), g_MeshEffectSelection1); }
 __forceinline SecondaryControllerHostView *Host()
@@ -86,13 +91,13 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
                 owner->focusedId = CreateAnimationVmId(g_SecondaryActorFiles->file, 0x4a, 0xb).value;
             switch (owner->direction)
             {
+            case 4: dx = owner->focusedSpeed; break;
+            case 3: dx = Negate(owner->focusedSpeed); break;
             case 1: dy = Negate(owner->focusedSpeed); break;
             case 2: dy = owner->focusedSpeed; break;
-            case 3: dx = Negate(owner->focusedSpeed); break;
-            case 4: dx = owner->focusedSpeed; break;
             case 5: dx = Negate(owner->focusedDiagonalSpeed); dy = dx; break;
-            case 6: dx = owner->focusedDiagonalSpeed; dy = Negate(dx); break;
             case 7: dy = owner->focusedDiagonalSpeed; dx = Negate(dy); break;
+            case 6: dx = owner->focusedDiagonalSpeed; dy = Negate(dx); break;
             case 8: dx = owner->focusedDiagonalSpeed; dy = dx; break;
             }
         }
@@ -176,11 +181,20 @@ storeMovement:
     owner->movement.x = dx * g_AnimationTimeScale;
     owner->movement.y = dy * g_AnimationTimeScale;
     if (owner->direction) owner->rememberedMovement = owner->movement;
-    owner->step.x = static_cast<int>(owner->movement.x);
-    owner->step.y = static_cast<int>(owner->movement.y);
-    owner->fixedPosition += owner->step;
-    if (!Selection()) UpdateSecondaryPlayerHorizontalWrap(self);
-    if (Selection() == 1)
+    const int stepX = static_cast<int>(owner->movement.x);
+    owner->step.x = stepX;
+    const int stepY = static_cast<int>(owner->movement.y);
+    owner->fixedPosition.x = Add(owner->fixedPosition.x, stepX);
+    owner->fixedPosition.y = Add(owner->fixedPosition.y, stepY);
+    owner->step.y = stepY;
+
+    int selectionBase = g_MeshEffectSelection0;
+    if (!Selection(selectionBase))
+    {
+        UpdateSecondaryPlayerHorizontalWrap(self);
+        selectionBase = g_MeshEffectSelection0;
+    }
+    if (Selection(selectionBase) == 1)
     {
         if (!owner->direction && !(gameplayInput.current & 9))
         {
@@ -188,30 +202,34 @@ storeMovement:
             if (owner->stillFrames > 10) AttractSecondaryPlayerItems();
         }
         else owner->stillFrames = 0;
+        selectionBase = g_MeshEffectSelection0;
     }
     if (owner->fireCount < 99)
     {
         if (owner->fixedPosition.x < -0x5c00)
         {
-            if (!owner->fireCount && !Selection()) { owner->fireCount = 1; owner->unknown924 = 0; }
+            if (!owner->fireCount && !Selection(selectionBase)) { owner->fireCount = 1; owner->unknown924 = 0; }
             owner->fixedPosition.x = -0x5c00;
         }
         else if (owner->fixedPosition.x > 0x5c00)
         {
-            if (!owner->fireCount && !Selection()) { owner->fireCount = 3; owner->unknown924 = 0; }
+            if (!owner->fireCount && !Selection(selectionBase)) { owner->fireCount = 3; owner->unknown924 = 0; }
             owner->fixedPosition.x = 0x5c00;
         }
         if (owner->fixedPosition.y < 0x1000) owner->fixedPosition.y = 0x1000;
         else if (owner->fixedPosition.y > 0xd800) owner->fixedPosition.y = 0xd800;
     }
+    CameraVector position;
     owner->position.x = static_cast<float>(owner->fixedPosition.x * (1.0 / 128.0));
     owner->position.y = static_cast<float>(owner->fixedPosition.y * (1.0 / 128.0));
     if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(owner->focusedId))) owner->focusedId = 0;
     else
     {
-        CameraVector position = { static_cast<float>(owner->position.x + 32.0 + 192.0),
-            static_cast<float>(owner->position.y + 16.0), owner->position.z };
-        PositionSecondaryAnimationRaw(owner->focusedId, &position);
+        position.x = static_cast<float>(owner->position.x + 32.0 + 192.0);
+        position.y = static_cast<float>(owner->position.y + 16.0);
+        position.z = owner->position.z;
+        const AnimationVmId focusedId(owner->focusedId);
+        PositionSecondaryAnimationRaw(focusedId, &position);
     }
     if (Selection() == 4 && !Hud()->blocked)
     {
@@ -266,8 +284,9 @@ storeMovement:
             if (delta.x || delta.y) emitter->position += delta;
             else emitter->position = emitter->pending;
         }
-        CameraVector position = { static_cast<float>(emitter->position.x * (1.0 / 128.0)),
-            static_cast<float>(emitter->position.y * (1.0 / 128.0)), 0.0f };
+        position.x = static_cast<float>(emitter->position.x * (1.0 / 128.0));
+        position.y = static_cast<float>(emitter->position.y * (1.0 / 128.0));
+        position.z = 0.0f;
         PositionSecondaryAnimation(emitter->idB0, &position);
         PositionSecondaryAnimation(emitter->idB4, &position);
         renderer = g_RenderBatch;

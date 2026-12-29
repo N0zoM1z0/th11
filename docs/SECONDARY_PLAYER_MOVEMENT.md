@@ -35,8 +35,9 @@ receipt dependencies, not new exact credit or a claim about original TU ownershi
   creates script13, binds the actual signed sprite word at player3B0 through the
   found VM file and publishes its position. This word is not VM.spriteIndex374.
   Scaled current movement8A0/8A4 retains z; remembered movement8AC copies all three
-  components only when direction is nonzero. Separate signed truncations produce
-  steps8B8/8BC before wrapped fixed-point position accumulation.
+  components only when direction is nonzero. The signed X step is published
+  first. Both fixed coordinates are accumulated before the signed Y step is
+  stored.
 - Selection0 calls the actual horizontal-wrap helper430E50. Selection1 calls
   item attraction4245E0 after more than10 still/released frames. Both helpers now
   have complete source; see [WRAP_ITEMS](SECONDARY_PLAYER_WRAP_ITEMS.md). For fire state below99, x clamps to
@@ -173,3 +174,38 @@ reuses the first focus ID across the lookup instead of reloading it before
 the event call. Forcing that reread adds 16 bytes to both owner and frame;
 merely naming the IDs changes neither. Work on that setup before moving the
 unfocused table. See `.analysis/movement-next/{direction-order-table-cells,unfocus-id-reload}.log`.
+
+### Compile movement with its real wrap and sound callees
+
+The real wrap and sound bodies preserve the native EAX receiver at the wrap
+call. In that graph, movement carries the first selection word across the
+mid-update checks, refreshing it after wrap and on the attraction exit. The
+second word is read at each check. All eleven selection reads now match the
+native multiplicities (five first-word and six second-word reads). The
+separate X/Y step stores follow the native publication order.
+
+Sharing the focus and emitter position scratch vector restores the `0x18`
+frame after these changes. The cold contribution is **2,896 bytes**, with
+all eight focused table cells, both table bases and the return at `+0xB0A`.
+It leaves **1,876 masked or 2,055 positioned differences across 71 fields**.
+There are no missing native data reads. The 263-byte selection and bounds
+window starts 24 bytes early but differs in only four bytes after local
+field replay: two selection sums use ECX rather than EDX. In this graph
+the 540-byte wrap helper retains its 68 differences; the attraction and
+sound bodies remain byte-identical after masking their address fields.
+
+The step publication removes the old alias-sensitive caller of the dead
+integer-pair `+=` copy. An independent pair-operand probe restores that
+copy's exact 23 bytes in a separate cold link, without changing its source.
+See [the pair notes](SECONDARY_PATTERN.md#integer-pair-source-and-exact-owners)
+and `.analysis/movement-next/pair-independent-standard-strict.json`.
+
+All eight unfocused cells remain displaced. Reordering only those arms keeps
+`0x18` but leaves dispatch six bytes early. Forced ID rereads grow the frame
+to `0x20` and lose the focused cells even when the two lookups share a typed
+ID local. The typed position ID keeps the stack argument but not the native
+late reload or the x87 position reloads after lookup. Laying out the emitter
+refresh and collapse paths with explicit joins also moves the update callback
+past both scans, contrary to the native layout.
+
+Evidence: `.analysis/movement-next/{live-wrap-cold,live-wrap-cold-fields,live-wrap-cold-consumers,real-wrap-position-lifetimes,real-wrap-focus-id-reload}.log`.

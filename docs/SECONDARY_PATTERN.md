@@ -123,18 +123,16 @@ That TU then emits the dead copies itself. `-`, `*`, `/` (LTCG specializes the
 divisor to 100) and `+` are exact units in the SecondaryPlayerMovement family.
 The earlier free-function versions of these four were removed.
 
-`+=` (433DD0) is exact too. Its copy keeps loads and adds in order only when
-some use passes operands that may alias. The native use is the per-frame
-player step: the movement view's `stepX/stepY` are a pair `step` at +8B8, and
-`owner->fixedPosition += owner->step` (same base pointer) reproduces the copy
-and brings the movement owner closer (83 vs 47 aligned instructions). With a
-local operand VC9 schedules the second load early. The copy-returning
-`operator=` (433F10) is also exact: the type declares a user copy-assignment
-that returns a copy, and the movement TU's pair assignments emit its dead
-copy. All 86 units in the affected families stayed exact with it. All seven
-pair operators besides the three probe-proved helpers (`ToFloat`, nonzero,
-constructor) are now exact from their real owner; the movement owner is
-2920/2896 bytes with 85 aligned instructions.
+The dead `+=` copy at `0x433DD0` keeps its loads and adds in native order
+when a caller passes operands that may alias. The old player step expression
+`owner->fixedPosition += owner->step` supplied that caller. Recovering the
+native step publication order leaves the non-aliasing emitter blend as the
+only use in movement, so VC9 hoists the second load and changes five bytes
+in the dead copy. A two-operand probe restores the original schedule without
+changing the operator or the game code. The separate `SecondaryIntegerPairAdd`
+link keeps the complete 23-byte contribution in the movement TU and passes
+strict comparison with no address fields. The copy-returning `operator=`
+at `0x433F10` still uses the movement link.
 
 Tracked-target435030/73 also closes after the two length helpers explicitly call
 the double sqrt API and narrow its result to float. Their own33/34-byte bodies
