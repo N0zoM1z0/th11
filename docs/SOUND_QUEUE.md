@@ -490,6 +490,33 @@ replay in 18 compilation contexts. See
 `sound-selected-diag.log`, `sound-selected-strict.log` and
 `sound-affected-*.log`.
 
+### Recover the effect-pan countdown and the small frame
+
+The target averages the samples with a guarded, pointer-walking countdown
+at `44A797..44A7B6`. With the existing cold support objects, a guarded
+`do ... while (--remaining)` prevents VC9 from unrolling the accumulation.
+It restores the eight-byte frame and the native `add`, pointer increment
+and decrement loop. A count-down `for` still unrolls. The `do` form leaves
+out the second positive-count test before division and is only 1,396 bytes.
+
+Combining that loop with local controller snapshots in opcode 2 restores
+some of the missing per-phase loads. It yields 1,464 bytes, with 49
+instruction-alignment hunks instead of the tracked 1,476-byte owner's 84.
+Moving the command shift's opcode test into a post-tested loop recovers the
+full 1,460-byte extent. In the best aligned control, the shift walks at most
+31 entries with a countdown: 883 byte positions differ after field masking,
+and all eight switch cells decode. It has 99 address fields against the
+native 98, and only 37 share a native offset and type, so strict replay
+rejects the field inventory. No source change is retained yet.
+
+The candidate keeps constant 1 in EDI across the initial queue-enabled
+guard. The native prologue saves only EBX and ESI there. Next, isolate that
+constant's lifetime and keep the native second positive-count test before
+IDIV. Use the post-tested shift as a size-matched control, not as proof of
+matching table destinations or argument setup.
+
+Evidence: `.analysis/sound-queue-next/{dispatcher.txt,baseline-cold.log,pan-average-loop.log,guarded-pan-command-composition.log,remove-command-joins.log,matched-extent-fields.log}`.
+
 ### Retained music fade starters (2026-12-14)
 
 The independent 44AA60 and 44AA80 entries set fade mode one and
