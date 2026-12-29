@@ -405,6 +405,16 @@ requires a different live range or weight, not a split of a shared slot.
 Returning the next type offset from the typed printer leaves them in place.
 Evidence: `.analysis/interpreter-last/{c2-stack-colors,c2-stack-colors-run.log,arithmetic-operation-order-left-homes.log,arithmetic-selector-order.log,trace-offset-return.log}`.
 
+Putting the negate word and trace type offset in one two-field dispatcher
+record does put them at native `+0x2C` and `+0x30`. Initializing the offset
+before the other counters also restores the trace's setup order. The 7,093-byte
+control retains all 89 selectors, but wider displacements in other pops move
+six dispatch destinations and leave 1,402 masked differences. Opcode 85 still
+reloads the raw word instead of bypassing the converted/underflow reload.
+Keep the two-home result as a diagnostic; recovering it with independent
+colors would avoid disturbing the other arithmetic arms.
+Evidence: `.analysis/interpreter-last/{packed-trace-pair-homes.log,trace-pair-initialization-order.log,float-negate-reload-edge.log}`.
+
 ## Let the trace loop carry the search result
 
 In a warm VC9 RTM link, carry the last `%` search result into the loop test as
