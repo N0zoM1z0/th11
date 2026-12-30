@@ -172,3 +172,16 @@ register and loop scheduling remain nonexact. None of the existing exact
 units consumes the modified source or probe. Evidence:
 `.analysis/gpt-web-20261214-next14/blend-final-cold.log`,
 `blend-final-disasm.txt`, `blend-new-residuals.txt`, and `blend-strict.log`.
+
+### The 657-byte countdown control has the wrong call boundary
+
+The existing paired caller still reproduces the 663-byte owner. Reordering
+nominal parameters or deriving the position and dimensions from independent
+rectangles does not make LTCG pass `y` in EAX. Counting down the height only
+in A4 yields 657 bytes, but moves the surface view out of ECX and emits
+`RET 0x14` instead of `RET 0x10`. Counting down the parameter in all three
+formats gives the native `0x44` frame but emits `RET 0x18`. Keep the paired
+caller and distinguish the physical arguments, frame and returns before
+comparing the pixel-loop registers.
+
+Evidence: `.analysis/surface-composite-{owner-current.txt,parameter-order.log,rectangle-callers.log,format-counts.log}`.
