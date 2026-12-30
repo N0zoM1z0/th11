@@ -90,6 +90,16 @@ repeats the 23-byte HUD result but specializes the dialogue stage-clear arm,
 so it is not interchangeable. Evidence:
 `.analysis/hud-next/{paired-literal-one-roles,paired-literal-one-arms,paired-badge-registry-join}.log`.
 
+The C2 trace reproduces both ordinary warm bodies byte for byte. In the
+23-difference form it assigns the joined registry ECX (priority 148) and the
+old tail EDX (76). Returning the registry from both insertion branches puts
+the old tail in native ECX and moves the reload after the link stores, but
+merges the empty-list tail store and assigns the joined registry EAX
+(priority 112). Naming the ID counter does not separate those stores. Keep
+the empty-list store distinct while recovering the occupied path's register
+and reload order. Evidence:
+`.analysis/hud-next/{c2-paired-badge-byte-check,c2-paired-badge-pair,c2-paired-badge-separate-empty-slot,paired-badge-counter-homes.log}`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
