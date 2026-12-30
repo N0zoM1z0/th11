@@ -2,12 +2,12 @@
 
 The original Japanese TH11 v1.00a replay writer at `00436420..00436B5F`
 has complete C++ in `src/ReplayWriter.cpp`, but is not exact. The cold VC9
-RTM `/GL` candidate has 1,877 bytes and 570 instructions against the target's
-1,856 bytes and 564 instructions. Both have 46 calls. The first 633 bytes
-agree, and ordered replay of all 93 address fields leaves 1,184 differing positions
-over the complete extents. The manifest binds those fields to the current
-VC9 symbols, including the three offsets in `g_MainRuntime`, rather than the
-former assembly aliases. Its separate 150-byte stream allocator
+RTM `/GL` candidate has 1,860 bytes against the target's 1,856. Both have
+46 calls. Ordered replay of all 93 address fields leaves 555 differing
+positions over the complete extents, down from 1,184 in the 1,877-byte
+candidate. The field manifest uses current VC9 symbols, including the
+three offsets in `g_MainRuntime`, rather than the former assembly aliases.
+Its separate 150-byte stream allocator
 at `00437300..00437395` has an exact proof.
 
 The shared state view is maintained in `src/SecondaryReplayState.hpp`.
@@ -171,13 +171,11 @@ Direct original-PE review revealed three source-level gaps, corrected in
 
 ## The stage return changes the serialization loop layout
 
-In the current `replay-writer-main` frontier, the first divergence is at
-`436699`: native reloads the raw buffer address at the bottom of the outer
-loop, while VC9 emits the reload at the header and jumps around it on the
-first pass. Both now pass all three compressor arguments on the stack;
-maintained code still reloads the raw pointer separately for that call.
-Post-test loops, typed stage copies, and separate references for the copy
-lengths preserve the 1,877-byte extent and do not recover the loop header.
+At `436699` the old candidate reloaded the raw buffer address at the
+outer loop header and jumped around it on the first pass. Native reloads
+it at the bottom. Post-test loops, typed stage copies, and references for
+the individual copy lengths alone did not change that layout. Both now
+pass all three compressor arguments on the stack.
 
 Returning the new byte position from an inline per-stage copy removes both
 entry jumps. Its two segment copy fields land one and two bytes late instead
@@ -186,9 +184,11 @@ position within the copy and EBX to the segment node, opposite to native; the
 first difference moves back to `+0xF0`. Binding the event destination and the
 secondary-data increment by reference recovers EBX for the byte position and
 EDI for the node. The event `memcpy` is at its native offset; the second copy
-and compressor fields are one byte late. This control is 1,860 bytes with
-427 masked and 555 positioned differences, all 93 roles intact.
-Evidence: `.analysis/replay-writer-next/{native-serialization.txt,inline-stage-result-side.log,extra-direct-destination-side.log,serialization-extra-roles.log,serialization-rebound-roles.log}`.
+and compressor fields are one byte late. Cold and warm builds of the
+maintained form agree after field replay. Next, recover the two stack homes
+for the stream cursor and raw buffer and the two-byte secondary destination
+addition; the current `LEA` uses an extra byte there.
+Evidence: `.analysis/replay-writer-next/{native-serialization.txt,stage-payload-cold-warm.log,extra-direct-destination-side.log,serialization-extra-roles.log}`.
 
 
 ## Segment allocator (`0x437300`)

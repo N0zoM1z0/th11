@@ -181,6 +181,27 @@ inline void AddReplayEvent(ReplayWriteSegment *segment, unsigned short current,
 }
 }
 
+static __forceinline int AppendStagePayload(unsigned char *raw, ReplayWriteState *state, int stage, int position)
+{
+    memcpy(raw + position, state->stages[stage], 0x90);
+    position += 0x90;
+    for (ReplayWriteSegmentNode *node = FirstSegment(state, stage); node; node = node->next)
+    {
+        ReplayWriteSegment *chunk = node->segment;
+        unsigned char *const &destination = raw + position;
+        memcpy(destination, chunk->events, EventBytes(chunk));
+        position += EventBytes(chunk);
+    }
+    for (ReplayWriteSegmentNode *node = FirstSegment(state, stage); node; node = node->next)
+    {
+        ReplayWriteSegment *chunk = node->segment;
+        memcpy(raw + position, chunk->secondary, ExtraBytes(chunk));
+        const int &bytes = ExtraBytes(chunk);
+        position += bytes;
+    }
+    return position;
+}
+
 // 00436420..00436B5F. ECX filename, EDX display name, stack mode.
 int __fastcall WritePauseMenuReplay(const char *filename, const char *name, int mode)
 {
@@ -238,20 +259,7 @@ int __fastcall WritePauseMenuReplay(const char *filename, const char *name, int 
     {
         if (state->stages[i])
         {
-            memcpy(raw + position, state->stages[i], 0x90);
-            position += 0x90;
-            for (ReplayWriteSegmentNode *node = FirstSegment(state, i); node; node = node->next)
-            {
-                ReplayWriteSegment *chunk = node->segment;
-                memcpy(raw + position, chunk->events, EventBytes(chunk));
-                position += EventBytes(chunk);
-            }
-            for (ReplayWriteSegmentNode *node = FirstSegment(state, i); node; node = node->next)
-            {
-                ReplayWriteSegment *chunk = node->segment;
-                memcpy(raw + position, chunk->secondary, ExtraBytes(chunk));
-                position += ExtraBytes(chunk);
-            }
+            position = AppendStagePayload(raw, state, i, position);
         }
     }
 
