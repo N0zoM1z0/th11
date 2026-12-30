@@ -178,6 +178,15 @@ the unwanted fifth factory call. Instead, compare the coordinate stores and
 ID read at `+0x26C..+0x281` before changing the factory arms again.
 Evidence: `.analysis/emitter-next/{selection-case2-addresses,main-offset-output-field-roles,main-position-before-id-clear}.log`.
 
+A whole-position copy does not delay the old ID read. With `memcpy`, VC9
+instead rebases EDI from `position.y` to the ID slot (`+0x7620` from the
+owner); the typed movement pair chooses `position.x`. Both grow the owner
+from 2,508 to 2,524 bytes, losing one of the seven matching switch entries.
+Two independent coordinate copies reproduce the 1,318-difference control
+with all 79 fields. Combining the whole-position copy with a separate offset
+cursor grows to 2,572 or 2,588 bytes. Keep the scalar stores for now.
+Evidence: `.analysis/emitter-next/{main-center-copy-before-id-fields,main-center-copy-before-id-side,main-center-copy-components-fields,main-center-copy-and-offset-cursor}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
