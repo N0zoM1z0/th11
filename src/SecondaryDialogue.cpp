@@ -68,7 +68,7 @@ __forceinline void BindFinalPortraitSprite(SecondaryDialogueView *self, Secondar
         *reinterpret_cast<AnimationDocumentView **>(reinterpret_cast<unsigned char *>(master) + 0x48),
         AddInteger(Argument(self), spriteOffset));
 }
-__forceinline AnimationVmView *RequiredVm(RenderBatchView *const &renderer, unsigned int *id)
+__forceinline AnimationVmView *RequiredVm(RenderBatchView *renderer, unsigned int *id)
 {
     AnimationVmView *vm = FindAnimationVmById(renderer, AnimationVmId(*id));
     if (!vm) *id = 0;
@@ -412,7 +412,7 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
 #include "SecondaryDialoguePortraits.inc"
             break;
         case 11:
-            if (self->wait.current <= 0) SetStageTimer(&self->wait, Argument(self));
+            if (self->wait.current < 1) SetStageTimer(&self->wait, Argument(self));
             OffsetSecondaryTimer(&self->wait, -1.0f);
             if (!(ScriptInput(0x124) & 0x80001) && self->wait.current > 0)
             {

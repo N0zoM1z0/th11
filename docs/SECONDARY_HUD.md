@@ -1,7 +1,7 @@
 # Complete secondary HUD update
 
-**Current state:** 4,716/4,716 candidate/native bytes, with 637 masked
-and 695 differences after replaying all 106 linked fields
+**Current state:** 4,716/4,716 candidate/native bytes, with 19 masked
+and 23 differences after replaying all 106 linked field roles
 (`update-secondary-hud-backlog` in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
@@ -20,8 +20,8 @@ title paths, and raised replay differences from 23 to 3,254. The earlier
 Snapshot the title's renderer before the visibility branch and refresh it
 only after a nonempty badge loop. Search both lists with a shared node cursor
 for the title. Together with publishing the nonempty badge tail through
-its active registry, this recovers the 4,716-byte cold extent and all 106
-field roles. The 695 remaining differences include the ESI/EDX assignment
+its active registry, this recovered the 4,716-byte cold extent and all 106
+field roles. The 695 differences in that checkpoint included the ESI/EDX assignment
 in the title loops and a merged empty-list tail store in the badge publisher.
 The companion dialogue and actor dispatch controls stay at 2,877 replayed
 and six masked differences, respectively.
@@ -116,11 +116,13 @@ keeps the tracked dialogue's layout while letting the HUD share `Signal`
 between title and badge events. Passing the renderer by value alone moves
 more of the dialogue switch. Setting the stage-6 flag before binding the HUD
 pointer and initializing the bonus before the first award call restores EDI
-for that receiver. Together
-with the ordinary badge registry rebind, the warm comparisons give 23
+for that receiver. Together with the ordinary badge registry rebind, the
+cold comparisons give 23
 positioned differences in the complete HUD and 2,852 in the complete
 dialogue interpreter, without moving the damage routine or changing the
-speech handlers. Both HUD link graphs reproduce the 23 differences.
+speech handlers. Both HUD link graphs reproduce the 23 differences. The only
+field displaced in the HUD is the occupied-list renderer reload: it is at
+`+0x9EF` rather than `+0x9F5`.
 
 Taking a reference to the global renderer slot from the badge publisher
 undoes the title improvement: it removes two renderer loads and grows the
@@ -128,7 +130,10 @@ HUD to 4,860 bytes. Reusing an untyped cursor, writing the two list edges
 directly in the loop, and using a value-returning renderer accessor at the
 occupied append all tie the 23-byte residual.
 
-Evidence: `.analysis/hud-next/{hud-minimal-clear-arm,hud-minimal-canonical-primary,badge-list-edge-inputs,badge-paired-cursor-reuse,badge-paired-inline-owner,badge-append-lifetime-leads}.log`.
+All 42 directly affected exact units passed. The rebuilt actor dispatcher
+retains the same six differing bytes after replaying its 770 fields. Evidence:
+`.analysis/hud-next/{hud-title-stage6-cold-hud-fields,hud-title-stage6-cold-dialogue-fields,hud-title-stage6-scoped-cold}.log`
+and `.analysis/actor-last/hud-title-stage6-consumer-strict.json`.
 
 ## Keep the tracked-VM zero alive across lookup
 

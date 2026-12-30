@@ -1,8 +1,8 @@
 # Secondary dialogue interpreter
 
 **Current state:** `RunSecondaryDialogue` at `0x41D380` is 6,980/6,980
-bytes with 2,185 differences after masking linked fields and 2,877 after
-replaying them at their emitted positions. Its source is
+bytes with 2,164 differences after masking linked fields and 2,852 after
+replaying all 457 fields at their emitted positions. Its source is
 `src/SecondaryDialogue.cpp` and the portrait and clear fragments. All four
 switch tables start at their native offsets, and 18 of 27 primary entries
 match.

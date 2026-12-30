@@ -23,10 +23,10 @@
                 }
                 else if (g_StageVariant == 6)
                 {
+                    Hud()->flags |= 0x20;
                     SecondaryGameplayHudView *hud = Hud();
-                    hud->flags |= 0x20;
-                    AddSecondaryActorScore(Multiply(SecondaryDialogueClearValue(&g_SecondaryHostSelectionState), 1000));
                     int bonus = 0;
+                    AddSecondaryActorScore(Multiply(SecondaryDialogueClearValue(&g_SecondaryHostSelectionState), 1000));
                     switch (g_SecondaryActorDifficulty)
                     {
                     case 0:
