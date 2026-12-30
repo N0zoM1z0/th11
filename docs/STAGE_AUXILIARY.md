@@ -696,6 +696,13 @@ Evidence: `.analysis/gpt-web-20261214-next5/mode5-field-review.txt`,
 `mode5-final-cold.log`, `mode5-capture-volatile.log`, and
 `mode5-affected-cold.log` in the same directory.
 
+Passing the stored `AnimationVmId` by value at the final release, rather than
+constructing a temporary from its word, restores `mov ecx,[esi]; push ecx`.
+The complete exit now agrees. The 636-byte owner still has the same 26 field
+roles and one displaced tint field; replay at the candidate sites reduces
+23 to 21 differing positions (19 to 17 masked). Both affected exact units
+pass cold replay. See `.analysis/mode5-next/{stored-id-configured-fields,stored-id-native-exit-side,stored-id-affected-cold}.log`.
+
 ### Auxiliary destructor: actual power award and real callees (2026-12-14)
 
 The call at 4062B7 is the same independently exact AddRuntimeGamePower

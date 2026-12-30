@@ -124,7 +124,7 @@ int __stdcall UpdateSecondarySpecialMode5(StageAuxiliaryView *self)
         if (self->timer028.current > 30)
         {
             g_SecondaryPlayerControllerInstance->flags &= ~4u;
-            ReleaseSecondaryAnimation(AnimationVmId(*id));
+            ReleaseSecondaryAnimation(reinterpret_cast<const AnimationVmId &>(*id));
             *id = 0;
             return -1;
         }
