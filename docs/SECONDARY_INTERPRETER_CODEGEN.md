@@ -507,6 +507,12 @@ strict comparison. Replaying that one call at its candidate site reproduces
 134 and 132 positioned differences without moving any table destination.
 See `.analysis/interpreter-last/{reviewed-native-fields,reviewed-native-strict-tail}.log`.
 
+Passing the plain text as a trace argument introduces a format-string address
+field absent from the native body. The escaped-percent control retains all
+193 fields and the correct extent, but moves the tail one byte later without
+fixing the completion load. Keep the existing calls; see
+`.analysis/interpreter-last/{trace-text-argument-role-counts,trace-text-escaped-percent-tail}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
