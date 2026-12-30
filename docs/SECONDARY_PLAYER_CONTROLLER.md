@@ -795,12 +795,18 @@ references to the timer's double `1.0` and a HUD reload. The narrow link still
 lacks the drop-manager field. Evidence:
 `.analysis/player-controller-next/controller-drop-angle-replay.log`.
 
-The first tail gate and the pattern gate each read `hud->blocked` through
-the same HUD pointer in the target. Making just the first read volatile
-recovers EDI as that pointer and removes the extra absolute HUD reload
-without changing the full extent, but emits `mov`/`test` instead of the native
-first compare. The later read does compare directly against the zero.
-Evidence: `.analysis/player-controller-next/{native.txt,controller-replay-mode.log,controller-animation-and-death-fields.log,controller-hud-blocked-reads.log}`.
+The first tail gate and the pattern gate both read `hud->blocked` through
+the same pointer. Making the first read volatile keeps the HUD in EDI and
+eliminates the extra global reload, but emits `mov`/`test` for that read.
+Binding the gauge through an ordinary `int &` for the increment and clamp
+restores both native memory compares through EDI, without a barrier. The
+complete 151-byte HUD/gauge window matches after replaying eight fields at
+candidate `+0xA28`, one byte later than native. A diagnostic barrier at the
+join or inside the gauge arm gives the same local result. The reference
+control still has 1,775 masked differences over 2,888 bytes, versus 1,724 in
+the previous link. Carry the ordinary reference forward while fixing the
+earlier timer schedule; do not promote the shifted window.
+Evidence: `.analysis/player-controller-next/{controller-gauge-guard-store-scope.log,hud-gauge-reference-window.log}`.
 
 ### Retained player-value decrement (2026-12-14)
 
