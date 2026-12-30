@@ -486,6 +486,19 @@ the decrement helper leaves its eight differing bytes intact and adds four
 elsewhere. Keep these edits private. Evidence:
 `.analysis/interpreter-last/{right-boundary-control-residual-by-opcode,trace-offset-snapshot-fields,trace-offset-snapshot-homes,post-decrement-call-argument-fields}.log`.
 
+### An inline dispatch wrapper changes arithmetic, not dispatch
+
+Wrapping the default virtual call in an inline function returning `int`
+leaves the call's swapped EAX/EDX roles intact, whether the wrapper takes the
+manager by pointer or reference or takes the VM. The full 7,093-byte warm
+comparison improves from 134 to 132 positioned differences after 193 field
+roles are replayed. The gain is elsewhere: three arithmetic operand bytes
+match and one previously matching SIB changes. A wrapper returning `bool`
+ties the control. Jumping straight to the shared success advance emits the
+same body after field replay; duplicating the advance explicitly shrinks the
+owner by four bytes. Keep the direct virtual call in tracked source.
+Evidence: `.analysis/interpreter-last/{dispatch-inline-aligned-fields,dispatch-inline-return-boundary-side,dispatch-inline-replayed-deltas,dispatch-success-advance-edge-fields}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
