@@ -191,6 +191,15 @@ with all 79 fields. Combining the whole-position copy with a separate offset
 cursor grows to 2,572 or 2,588 bytes. Keep the scalar stores for now.
 Evidence: `.analysis/emitter-next/{main-center-copy-before-id-fields,main-center-copy-before-id-side,main-center-copy-components-fields,main-center-copy-and-offset-cursor}.log`.
 
+A private explicit guard on the typed `AnimationVmId` slot delays the old ID
+read until after both scalar position stores. It retains the four factory
+calls and all 79 fields, leaving 1,312 positioned differences. A guard on
+the raw word is unchanged. An explicit offset-Y cursor still lowers to
+`position.y` and gives 1,316 differences. Passing a Y field by reference
+reintroduces the fifth factory call. Keep the typed guard as the comparison
+for the remaining cursor work. Evidence:
+`.analysis/emitter-next/{main-release-guard-and-slot-boundary-fields,typed-release-with-offset-bases-fields}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
