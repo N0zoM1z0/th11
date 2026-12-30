@@ -33,12 +33,12 @@ The cold replay passed all 34 affected exact units in 23 contexts. Evidence:
 that scope without a relevant change; `native-idle-edge-resume.md` in the same
 directory has the comparison paths.
 
-Next menu step: isolate the four `UpdateMenuPage01` calls. Native passes EAX;
-the configured parent pushes the argument. The independently exact page-01
-context uses EAX at its two surviving call sites but merges the others.
-`primary-abi-context.py` in `.analysis/menu-controller-next/` is an unrun warm
-comparison using the two verified support graphs. The parent still needs all
-four call sites and all 16 table destinations.
+Next menu gap: all four `UpdateMenuPage01` sites need the native EAX argument.
+Adding the real `StartMenuAnimation` alone restores EAX but merges two sites
+and shrinks the parent to 1,176 bytes. The other page support helpers do not
+cause this change. The configured four-call graph stays in place until the
+call sites and ABI coexist; see `primary-abi-support-slices.log` in
+`.analysis/menu-controller-next/`.
 
 ## Other hard owners
 

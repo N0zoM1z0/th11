@@ -112,10 +112,15 @@ All 34 affected exact units passed in 23 cold contexts
 
 The ordinary page-1 route is still emitted 67 bytes late. The configured link
 passes `UpdateMenuPage01` its argument on the stack, unlike the native EAX
-argument in all four calls. The separate exact page-1 context uses EAX but
-merges two of the caller's sites. Compare the support graphs before changing
-the shared page-1 exit. Evidence:
-`.analysis/menu-controller-next/{native-idle-edge-configured-fields,native-idle-edge-page-offsets,primary-page-cold-call-sites}.log`.
+argument in all four calls. Adding the real `StartMenuAnimation` alone
+restores EAX but merges two page-1 call sites and shrinks the parent to
+1,176 bytes. Reusing the exact page-1 object alone does not do this, nor do
+`StopMenuAnimation`, the locked-entry signal, the unlock query or the timer
+helper alone. Keep the configured graph until the four sites can coexist
+with the native ABI. Testing zero count first preserves all four sites and
+reduces the narrow comparison from 895 to 886 positioned differences, but
+does not recover a table destination or fix the call ABI. Evidence:
+`.analysis/menu-controller-next/{primary-abi-isolated-call-sites,primary-abi-support-slices,primary-page-real-start-edges,stock-page-and-demo-stage-fields}.log`.
 
 The 78-byte marker `MarkMenuFileAnimations` is strict cold
 linked-PE **78/78 exact** (`menu-mark-file-animations`). The registered
