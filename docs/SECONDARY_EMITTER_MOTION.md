@@ -13,7 +13,7 @@ the hash-pinned Japanese TH11v1.00a image and direct local Ghidra.
 | AimSecondaryEmitter | 4337B0 | 495 | Exact linked;20 fields |
 | SecondaryDamageAngleDifference | 433BE0 | 101 | Exact linked;3 fields |
 | UpdateSecondaryLivesDisplay | 41A060 | 144 | Exact linked;empty field set |
-| BeginSecondaryPlayerDeath | 4327D0 | 703 | Source715/423 masked diagnostic |
+| BeginSecondaryPlayerDeath | 4327D0 | 703 | 715 candidate bytes, 427 masked differences in `begin-secondary-player-death-backlog`; global bindings need correction |
 
 ## Native motion contracts
 
@@ -76,17 +76,34 @@ units are cold-replayed. No broad behavioral or Oracle/infrastructure suite is r
 
 ## Death source and additional reviews
 
-Death preserves score subtraction/floor, fractional-score reset, lives decrement,
-the actual HUD call, mode2, state timer reset, status180, primary script0, eight
-emitter disables and main/auxiliary signals without clearing their IDs, slot0,
-the position-bearing penalty call, spell/scene gates and signed value clamp.
-The complete703-byte target includes seven internal alignment bytes. Source715
-still differs in callee-save placement, global stores and emitter-loop layout.
-Its complete three-target/three-call contract agrees; this grants no exact credit.
+`BeginSecondaryPlayerDeath` owns 703 bytes, including seven internal alignment
+bytes. Its three direct calls are to the lives display, script binder and
+position-bearing death penalty. It sets player mode 2, resets the state
+timer, starts the 180-frame status timer, binds script 0, disables eight
+emitters and signals both VM IDs without clearing them.
 
-An independent HUD/count/fragments probe prevents global-only specialization of
-the real HUD inputs. Independent file/script/VM inputs likewise preserve the
-real BindAnimationScript contract. These are codegen contexts, not runtime tests.
+The current C++ binds several globals to the wrong objects. The native x86
+operands and already reviewed game-state bindings identify these corrections:
+
+| Owner offset | Native binding | Current source spelling |
+| --- | --- | --- |
+| `+0x07`, `+0x12..+0x2D` | `g_SecondaryPlayerValue` (`0x4A56F0`) minus 10,000,000, clamped against `g_SecondaryPlayerValueMinimum` (`0x4A5768`) | `g_SecondaryActorScore`, `g_SecondaryScoreFloor` |
+| `+0x37` | Clear `g_SecondaryCollisionValue` (`0x4A56F4`) | `g_SecondaryScoreFraction` |
+| `+0x216..+0x226` | Skip the penalty when `g_SecondaryReplayCurrent->mode` (`0x4A8EB8`, member `+0x10`) is 1 | `g_SecondaryControllerMode->mode` |
+| `+0x282..+0x2AF` | Subtract `0x400` from `g_SecondaryControllerGauge` (`0x4A5744`), then clamp to `[-0x400, 0x400]` | `g_SecondaryPlayerValue` |
+
+The bindings are documented here for the next source pass, not changed by
+this handoff. After correcting them, compare the complete death owner and
+its controller caller; use `scripts/replay-exact-units.py --file
+src/SecondaryPlayerDeath.cpp` for affected exact consumers. The first emitter
+cursor is also based at `idB0`, not `state`. Evidence:
+`.analysis/player-controller-next/death-owner-source-bindings.log` and the
+bindings for `decrease-retained-player-value` and the replay state in
+`config/match-units.toml`.
+
+The current caller probe keeps the real HUD/count/fragments and
+file/script/VM inputs live. The resulting code still differs in callee saves,
+global-store scheduling and the emitter walk.
 
 Two additional boundary/origin reviews cover246 bytes/74 instructions/two RET4:
 
@@ -101,8 +118,8 @@ Two additional boundary/origin reviews cover246 bytes/74 instructions/two RET4:
   a real source declaration at that checkpoint. Its complete source is now
   present as described below.
 
-Both new origins remain indeterminate. Canonical artifacts are in
-`build/match-linked`.
+The ledger now marks both owners as authored. The lives display is exact;
+the penalty remains open. Canonical artifacts are in `build/match-linked`.
 
 ## Complete death-effect caller chain
 
@@ -162,7 +179,6 @@ position interface, not another frame-value local or reference conversion.
 
 Six additional death-loop/order probes fail: pointer-count loops give721/434,
 end-pointer loops712/481, and field iterators721/443. Swapping score/lives updates
-leaves each result unchanged. None replaces the maintained715/423 death source;
-life HUD stays144/0 in every probe. These are compiler diagnostics, not cold
-exact proofs or runtime tests. Earlier canonical sources/headers/contexts are
-unchanged, so no existing exact unit needs a cold replay.
+leaves each result unchanged. None improved that earlier 715-byte control
+with 423 masked differences. The lives display stayed exact in those probes.
+The configured death frontier now records 715 bytes and 427 masked differences.

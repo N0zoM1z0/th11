@@ -45,8 +45,8 @@ in [`docs/PROGRESS.md`](docs/PROGRESS.md). Start continuation at
 [`docs/RE_HANDOFF.md`](docs/RE_HANDOFF.md); the
 [`working knowledge`](docs/KNOWLEDGE_BASE.md) links the detailed topic records.
 For an agent handoff, read that resume note before launching builds.
-[`ARTIFACTS`](docs/ARTIFACTS.md) records what private material is kept; build
-outputs are disposable.
+[`ARTIFACTS`](docs/ARTIFACTS.md) explains which private inputs, evidence and
+proof families to keep and which caches can be regenerated.
 
 Maintained source covers large actor, damage, projectile, controller and emitter
 routines alongside complete byte-exact helpers. Source coverage and exact codegen

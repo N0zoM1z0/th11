@@ -8,6 +8,16 @@ but check for private source overlays or live replays before cleaning it.
 Keep canonical receipts with their PE/MAP/PDB and object files if a handoff
 will reuse them. A receipt alone cannot verify a missing image.
 
+## Handoff cleanup on 2026-12-30
+
+After checking for running compiler jobs, removed 988 regenerable objects
+from `build/probe-ltcg/objcache` and 14 rejected pause-ranking links, freeing
+about 211 MiB. Kept `build/match-linked/`, private source overlays, warm
+controls listed in [RE_HANDOFF.md](RE_HANDOFF.md), logs and compiler traces,
+the original target, the Wine prefix and the Ghidra project. The first probe
+link after cleanup may recompile support objects; reuse an existing verified
+image for a read-only comparison.
+
 ## Handoff cleanup on 2026-12-29
 
 Removed 1,729 disposable cached VC9 objects and 30 rejected or duplicate warm
@@ -34,9 +44,10 @@ See [RE_HANDOFF.md](RE_HANDOFF.md) for the current work.
   `.analysis/archives/th11-analysis-s26-20261227.tar.zst` (2.6 MB, verified with
   `tar -d`; SHA-256
   `3edd1f0cba9e6bc2ffc017611bc029be73536fb30c81a6b2ff43fea549214795`). Only the
-  variant scripts of the open interpreters stay unpacked.
-- `.analysis/helpers/` no longer depends on that folder. Logs go to
-  `.analysis/tmp/`, which can be emptied at any time.
+  variant scripts of the open interpreters stay unpacked. Some private recipes
+  still import those scripts by their original paths.
+- Temporary outputs in `.analysis/tmp/` can be removed once no tool is using
+  them. Named comparison logs elsewhere in `.analysis/` are handoff evidence.
 
 `build/probe-ltcg/objcache` can grow by gigabytes during sweeps. It is
 regenerable; clear it when no probe that uses it is running and storage is
