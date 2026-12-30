@@ -762,6 +762,14 @@ one from memory each iteration rather than carrying it across inactive
 records. Scoped exceptions and `/fp:strict` regress the earlier switch entries.
 Evidence: `.analysis/player-controller-next/{region-cursor-origin,region-controls-entry-field-replay,region-x87-policy-and-cursor,rounded-cursor-tail-side}.log`.
 
+`fenv_access(on)` on the inlined decrement preserves the multiply by one
+and carries `FLD1` across inactive regions. It also changes code outside the
+loop, including the later timer increments; the controller grows to 3,012
+bytes. Moving the helper to another `/GL` object and inlining at link time
+produces the same result. Enabling exceptions changes all four float-to-int
+calls to `__ftol2_sse_excpt` and loses the carried one again. Keep the default
+FP policy. Evidence: `.analysis/player-controller-next/{controller-timer-frame-precision,controller-timer-late-environment}.log`.
+
 ### Use the replay state at the exhausted-lives branch
 
 At `+0x391`, state 2 reads `0x4A8EB8` and tests its `+0x10` mode field to
