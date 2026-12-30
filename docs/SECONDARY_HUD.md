@@ -100,6 +100,15 @@ the empty-list store distinct while recovering the occupied path's register
 and reload order. Evidence:
 `.analysis/hud-next/{c2-paired-badge-byte-check,c2-paired-badge-pair,c2-paired-badge-separate-empty-slot,paired-badge-counter-homes.log}`.
 
+Routing the empty writes and the occupied tail read through the working
+registry instead of the initial snapshot leaves the same 23-byte window.
+Moving the splice into an inline registry member, with or without ID
+publication, leaves 30 differences. Passing the old tail slot by reference
+is not isolated to the splice: it adds eight renderer loads in the title
+loops and grows the owner by 116 bytes. Keep the value-based splice and its
+complete paired comparison when testing the reload order. Evidence:
+`.analysis/hud-next/badge-receiver-epochs.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
