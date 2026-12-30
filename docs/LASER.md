@@ -1273,6 +1273,18 @@ length leaves the result unchanged. This separates the completed arithmetic
 window from the unresolved float-stack exits. Evidence:
 `.analysis/rectangle-next/{reused-leading-and-fragment-window.log,leading-trim-and-retained-length.log}`.
 
+Using a finished scan-point or Y-bound component for the leading count
+returns the same 1,443-byte comparison with two differences. Reusing the
+entire point as the offset vector also moves its stack home. Sharing the
+rounded count with the length writes changes the leading products and
+fails the full extent check. In contrast, using the planar-zero scratch
+for either or both Z initializations, then for the leading and fragment
+counts, reproduces the same 1,441-byte control including the 116-byte
+native window. Naming the shared 24-unit threshold or reversing its
+comparisons leaves the 1,441-byte extent unchanged. Keep the exit-pop
+problem separate from the product order.
+Evidence: `.analysis/rectangle-next/{leading-rounded-count-and-trim,leading-reuse-scan-coordinate,leading-planar-zero-window-check,leading-fragment-minimum-lifetime}.log`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two
