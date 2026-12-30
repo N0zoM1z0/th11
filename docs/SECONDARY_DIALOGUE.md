@@ -459,7 +459,11 @@ parameters preserves both exact callees, but grows the dialogue owner to
 7,336 or 7,576 bytes. An inline adapter with the original evaluation order
 still grows it and removes two distinct stage-7 child/binder call pairs.
 Keep the current signature and focus on operand placement around
-the mode test and child lookups.
+the mode test and child lookups. Selecting the bias before adding it grows
+this paired control by four bytes (eight with an explicit branch). Keeping
+the addition inside each conditional arm and passing the mode by reference
+both tie at 719 for dialogue and 23 for HUD. See
+`.analysis/dialogue-next/stage-seven-bias-join.log`.
 Evidence: `.analysis/dialogue-next/{portrait-binder-formal-order,portrait-binder-adapter}.log`.
 
 On the current source, binding only the final master slot by reference takes
