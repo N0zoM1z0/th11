@@ -35,14 +35,14 @@ There is no foreign interior reference or table, and two following CC.
 
 ## Complete operations
 
-Page1 increments the idle counter, tests only the low16 input bits, and enters
-the replay path after1,800 idle frames. It sets stage flags, copies the selected
-filename, reads the replay, advances the reloaded signed demo index modulo4,
-and scans eight24-byte stage records. The native unchecked pointer accesses
-and possible index8 result are retained. Replay header18 supplies selections
-at5C/60 and difficulty64; stage selection storage has40-byte stride. The helper
-435C50 destroys replay contents before the separate free call; it does not apply
-the replay. Demo strings and replay storage remain extern data with unresolved
+Page 1 increments the idle counter, tests the low 16 input bits, and enters
+the replay path after 1,800 idle frames. It sets stage flags, copies the selected
+filename, reads the replay, advances the reloaded signed demo index modulo 4,
+and scans eight 0x24-byte stage records. The native unchecked pointer accesses
+and possible index 8 result are retained. The replay header at +0x18 supplies
+selections at +0x5C/+0x60 and difficulty at +0x64. Stage selection storage has
+0x40-byte stride. The call at `0x435C50` is the record destructor, followed by
+`operator delete` at `0x45FD49`; it does not apply the replay. Demo strings and replay storage remain extern data with unresolved
 allocation capacities. The menu entry global is4C3250, distinct from audio state
 4C3E00.
 
@@ -74,11 +74,20 @@ single-increment, destination-minus-source copy loop naturally.
 Last isolated complete primary contribution:1,192 bytes/290 instructions/1,125 code,
 3 alignment and64 table bytes. Its100 address fields are exhaustively replayed;
 full comparison reports1,138 differing bytes, including the32-byte size gap.
-Target has101 fields: its input-reset and demo-reset stores are physically
-separate, whereas the current source shares the idle-zero store. The idle/demo
-block placement, input zero-extension, EBX save/use, register scheduling and
-source-open page ABIs remain concrete gaps. Equal call counts are structural
-evidence and do not imply byte equality.
+The configured refresh is 1,200 bytes with 100 fields. Carrying the assigned
+entry mode out of the demo branch restores the second idle-zero store. The
+1,212-byte control has 101 fields, but VC9 still places demo loading before
+the ordinary entry path, even when the source moves it after the dispatch.
+
+The `menu-controller` manifest now binds all 101 native fields, including the
+16 table cells. The native demo calls the replay factory, its destructor and
+`operator delete`; the title-load call is `QueueMusicWaveRequest`. A warm
+link with those real callees and the independent replay-save caller is 1,216
+bytes and accounts for every native field role. The factory and wave request
+retain their 198- and 123-byte bodies with zero masked differences, while the
+destructor is only 421 of 429 bytes without its full dependency graph. The
+controller and its source bindings remain open. Evidence:
+`.analysis/menu-controller-next/{native-idle-demo.txt,controller-review-with-save.log,native-demo-save-caller.log,demo-out-of-line.log}`.
 
 The 78-byte marker `MarkMenuFileAnimations` is strict cold
 linked-PE **78/78 exact** (`menu-mark-file-animations`). The registered
@@ -105,8 +114,9 @@ scripts/repo-python scripts/build-match-unit.py --unit menu-controller
 
 The receipt binds source, tools, producer and PE/MAP/PDB artifacts. Unresolved
 interfaces are diagnostic data anchors, never runnable replacement functions.
-This image is a compilation context, not a game product. The controller has no
-acceptance manifest entry while full equality is open. This checkpoint originally changed no accepted source. Later typed-field
+This image is a compilation context, not a game product. The controller's
+manifest describes its complete native fields but remains a frontier while
+full equality is open. This checkpoint originally changed no accepted source. Later typed-field
 updates for the primary page supersede its old receipt/source freeze; see
 [MENU_PRIMARY.md](MENU_PRIMARY.md) for the current real-page context and gaps.
 
