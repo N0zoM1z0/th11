@@ -149,6 +149,15 @@ the owner to 4,700 bytes. Keep the layout and look for the register change
 without simplifying the two stores. Evidence:
 `.analysis/hud-next/{badge-append-publication-argument,badge-append-publication-branch-reference-side,badge-append-publication-output-ref}.log`.
 
+The frontier now records all 106 native sites, including the seven-cell
+stage table. Strict replay rejects the shifted occupied renderer load;
+replaying that field at its emitted site reproduces the 23-byte residual.
+Naming the occupied tail slot by address or member pointer leaves the
+reload at `+0x9EF` but changes the empty-list receiver, raising the residual
+to 30. Keeping the reference-return branches but sourcing either tail value through
+the published edge does not compose. Evidence:
+`.analysis/hud-next/{reviewed-hud-field-layout,badge-occupied-tail-slot,badge-reference-tail-value}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
