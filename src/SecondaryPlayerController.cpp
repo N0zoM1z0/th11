@@ -2,6 +2,7 @@
 #include "InputBackend.hpp"
 #include "ReplayInputRepeat.hpp"
 #include "AngleMath.hpp"
+#include "SecondaryReplayState.hpp"
 
 namespace
 {
@@ -180,7 +181,7 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
         {
             if (g_SecondaryPlayerLives < 0)
             {
-                if (g_SecondaryControllerMode->mode == 1) EnterSecondaryContinueMenu();
+                if (g_SecondaryReplayCurrent->mode == 1) EnterSecondaryContinueMenu();
                 else EnterSecondaryGameOverMenu();
             }
             else
@@ -240,7 +241,7 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
         }
     }
     if (!flash) owner->animation.flags.value &= ~0x8000u;
-    UpdateSecondaryControllerAnimation(&owner->animation);
+    ExecuteAnimationVm(&owner->animation);
     owner->minimum = Difference(owner->position, owner->halfSize);
     owner->maximum = Sum(owner->position, owner->halfSize);
     owner->scaledMinimum = Difference(owner->position, Half(owner->size));

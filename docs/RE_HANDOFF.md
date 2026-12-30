@@ -40,12 +40,12 @@ and [menu line-reader context](MENU_MUSIC_ROOM.md#exact-line-copy).
 ## Open owners
 
 The [death transition overlay](SECONDARY_EMITTER_MOTION.md#death-source-and-additional-reviews)
-restores the global bindings and the full emitter loop. The controller uses
-[the same replay-state root](SECONDARY_PLAYER_CONTROLLER.md#use-the-replay-state-at-the-exhausted-lives-branch)
-at its exhausted-lives branch. The current warm control has both fixes, the
-real animation executor and the EAX death-call argument. For the largest
-near-match, keep the actor dispatcher's
-native frame and full linkage replay while isolating opcode `156`.
+restores the global bindings and the full emitter loop. The tracked controller
+now uses [the replay-state root and real animation executor](SECONDARY_PLAYER_CONTROLLER.md#use-the-replay-state-at-the-exhausted-lives-branch).
+The 2,888-byte warm control also has the corrected death body and its EAX
+argument; that integration is still private. For the largest near-match,
+keep the actor dispatcher's native frame and full field replay while isolating
+opcode `156`.
 
 | Open function | Last diagnostic | Next concrete gap |
 | --- | --- | --- |

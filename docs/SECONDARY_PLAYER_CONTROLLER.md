@@ -765,24 +765,35 @@ Evidence: `.analysis/player-controller-next/{region-cursor-origin,region-control
 ### Use the replay state at the exhausted-lives branch
 
 At `+0x391`, state 2 reads `0x4A8EB8` and tests its `+0x10` mode field to
-choose continue instead of game over. This is `g_SecondaryReplayCurrent`,
-not the `g_SecondaryControllerMode` root at `0x4A8EB4` used by the current C++.
-Correcting just this lookup in the rounded-region control replaces one of
-105 linked field roles and leaves the 2,888-byte extent and 1,724 masked
-differences unchanged. Linking the corrected death transition as well
-lowers that to 1,037 masked differences, but its call now passes the player
-on the stack instead of in EAX. Preserve the native private call when
-integrating both fixes.
+choose continue instead of game over. The source now uses
+`g_SecondaryReplayCurrent` instead of the controller root at `0x4A8EB4`.
+The status animation also calls `ExecuteAnimationVm` directly: native
+`0x431708` pushes the VM and calls `0x44B4B0`. The tracked cold link still
+emits 2,800 of 2,888 bytes with 2,228 masked differences, and its complete
+field inventory confirms both new bindings. All 27 existing exact consumers
+passed scoped cold replay. Strict comparison still rejects the controller's
+extent. This narrow link specializes the drop call: it omits the manager
+load and puts the position in EDX. The wider independent drop caller
+preserves the original EDX manager and EAX position.
+Evidence: `.analysis/player-controller-next/{replay-and-animation-code-review.txt,tracked-replay-and-animation-cold.log,tracked-replay-and-animation-cold-bindings.log}`.
+
+In the rounded-region control, changing the replay root replaces one of
+105 linked field roles without disturbing the 2,888-byte extent. Adding the
+corrected death transition lowers the count to 1,037 masked differences, but
+passes the player on the stack instead of in EAX. Keep the native death ABI
+when integrating that overlay.
 
 The `execute-animation-and-death-callees` control links the existing
 `ExecuteAnimationVm` at `0x44B4B0` instead of the placeholder. A probe with
 independent lives-display and file/script/VM arguments restores the death
 call's EAX receiver with the corrected death body still linked. The complete
 extent stays at 2,888 bytes with 1,724 masked differences; the smaller count
-in the stack-argument variant is not a better boundary match. After those
-bindings are paired, the remaining address issues are two extra timer
-constants, the drop-angle multiplier's anonymous double, and a HUD reload.
-The anonymous double is the exact widened float pi value in both images.
+in the stack-argument variant is not a better boundary match. Matching the
+anonymous drop-angle constant by its value and `fmul`/`fdiv` sequence pairs
+all 102 native address roles in the wide link. Its three extra fields are two
+references to the timer's double `1.0` and a HUD reload. The narrow link still
+lacks the drop-manager field. Evidence:
+`.analysis/player-controller-next/controller-drop-angle-replay.log`.
 
 The first tail gate and the pattern gate each read `hud->blocked` through
 the same HUD pointer in the target. Making just the first read volatile
