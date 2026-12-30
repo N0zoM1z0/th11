@@ -2597,7 +2597,10 @@ Splitting the name-size load and signed word-count division around the
 spawn packet clear does not isolate the count. A byte-count value, rounded
 numerator, reference, and inline clear taking the name size all let VC9 move
 the clear ahead of the count setup. Each leaves 16,540 bytes and frame
-`0x308` in the ordered-name control. Keep the original count/clear order and
-test pressure at the coordinate reads or elsewhere in the dispatcher.
+`0x308` in the ordered-name control. Sharing the coordinate operand addresses
+across the projected and unprojected paths also leaves the same 16,540-byte
+extent and `0x308` frame. Naming the X address alone ties the ordered control;
+keeping independent X and Y references makes it worse. The six-byte tracked
+candidate remains best. See `.analysis/actor-last/spawn-coordinate-lvalues.log`.
 
 Evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.

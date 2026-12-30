@@ -468,6 +468,24 @@ pointer by value, by reference, or as a reference to the first byte, also
 leaves 134 positioned differences and all 14 at the trace tail.
 See `.analysis/interpreter-last/{trace-copy-loop-fields,trace-copy-address-fields,dispatch-status-at-advance,trace-release-after-output-fields}.log`.
 
+### Moving the right pop does not move the left operands
+
+Using the verified `update-secondary-scripts` support objects reproduces
+7,093 bytes and 134 positioned differences for the private control. Popping
+the right word in the caller for `56`/`58` or all of `54`/`56`/`58` keeps each
+arm's extent and left stack home. The full owner grows by four bytes: two
+in the trace arm and two in final alignment. The result-lvalue form has the
+same layout. Evidence:
+`.analysis/interpreter-last/{arithmetic-right-call-boundary,arithmetic-right-call-boundary-homes}.log`.
+
+In the 134-byte comparison, `85` accounts for 20 differing bytes and trace
+for 21. Retaining the current type offset across a trace call ties the
+control; computing the next offset early grows the owner to 7,105 bytes
+without swapping either home. Passing opcode `78`'s old-value address into
+the decrement helper leaves its eight differing bytes intact and adds four
+elsewhere. Keep these edits private. Evidence:
+`.analysis/interpreter-last/{right-boundary-control-residual-by-opcode,trace-offset-snapshot-fields,trace-offset-snapshot-homes,post-decrement-call-argument-fields}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
