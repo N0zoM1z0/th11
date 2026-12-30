@@ -774,11 +774,22 @@ lowers that to 1,037 masked differences, but its call now passes the player
 on the stack instead of in EAX. Preserve the native private call when
 integrating both fixes.
 
-The complete candidate still has five unpaired fields after the replay-root
-fix. One is the placeholder animation call: the target calls the existing
-`ExecuteAnimationVm` at `0x44B4B0`. The remaining gaps are in constant
-addresses and the HUD receiver. Evidence:
-`.analysis/player-controller-next/{native.txt,controller-replay-mode.log,controller-replay-mode-fields.log}`.
+The `execute-animation-and-death-callees` control links the existing
+`ExecuteAnimationVm` at `0x44B4B0` instead of the placeholder. A probe with
+independent lives-display and file/script/VM arguments restores the death
+call's EAX receiver with the corrected death body still linked. The complete
+extent stays at 2,888 bytes with 1,724 masked differences; the smaller count
+in the stack-argument variant is not a better boundary match. After those
+bindings are paired, the remaining address issues are two extra timer
+constants, the drop-angle multiplier's anonymous double, and a HUD reload.
+The anonymous double is the exact widened float pi value in both images.
+
+The first tail gate and the pattern gate each read `hud->blocked` through
+the same HUD pointer in the target. Making just the first read volatile
+recovers EDI as that pointer and removes the extra absolute HUD reload
+without changing the full extent, but emits `mov`/`test` instead of the native
+first compare. The later read does compare directly against the zero.
+Evidence: `.analysis/player-controller-next/{native.txt,controller-replay-mode.log,controller-animation-and-death-fields.log,controller-hud-blocked-reads.log}`.
 
 ### Retained player-value decrement (2026-12-14)
 
