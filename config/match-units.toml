@@ -32712,22 +32712,6 @@ target_address = 0x0043C6F0
 size = 200
 linkages = []
 
-# No-unit backlog frontier in the existing build/match-linked/SkipMenuMusicLine context; fields unreviewed.
-[units.tween-menu-music-position-backlog]
-frontier = true
-artifact_kind = "linked-pe"
-source = "src/MenuMusicRoomSupport.cpp"
-inputs = ["src/MenuMusicRoom.hpp"]
-support_sources = ["probes/menu-music-line-context.cpp", "src/MenuMusicRoom.cpp"]
-output_dir = "build/match-linked/SkipMenuMusicLine"
-profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "MenuMusicLineProbe@20"
-functions = ["TweenMenuMusicPosition"]
-symbol = "?TweenMenuMusicPosition@@YGXPAUAnimationVmView@@PBUCameraVector@@1@Z"
-target_address = 0x00441400
-size = 223
-linkages = []
-
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.refresh-menu-player-data-records-backlog]
 frontier = true

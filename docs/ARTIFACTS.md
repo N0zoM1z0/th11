@@ -8,9 +8,18 @@ but check for private source overlays or live replays before cleaning it.
 Keep canonical receipts with their PE/MAP/PDB and object files if a handoff
 will reuse them. A receipt alone cannot verify a missing image.
 
-## Handoff cleanup: current cache and proof families
+## Latest handoff cleanup
 
-Removed 836 regenerable objects last used more than three hours earlier and
+Removed 97 cached probe objects older than three hours and eight rejected
+pair-tween/dialogue links, freeing 24 MiB. The preceding pass removed 58
+rejected menu, actor, and reader links (30 MiB). The hot object cache,
+configured proof families, source variants, and named comparison logs remain.
+Local inventories: `.analysis/storage/agent-handoff-cleanup.log`,
+`agent-handoff-pruned.list`, and `continuation-36-cleanup.log`.
+
+## Earlier handoff: menu controller proof
+
+Removed 836 older regenerable objects and
 nine rejected probe links, freeing about 181 MiB. The hot probe cache, candidate
 sources, named logs and the kept comparison images are still available. The
 `MenuController.cpp` cold replay was writing separate canonical outputs during

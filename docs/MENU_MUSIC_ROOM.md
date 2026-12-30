@@ -204,11 +204,11 @@ per-component `memcpy` left those two instructions exchanged.
 The `tween-menu-music-position` cold unit shares the line reader's primary TU
 and real page caller. All 223 bytes match after replaying the six vector
 fields and the timer-scale field. The exact 59-byte skip reader still matches
-in the same cold image. Both page calls use the recovered register order;
-the complete 2,660-byte page in the difficulty sibling still has 2,406
-positioned differences after replaying its 94 fields. The page remains open.
-The `tween-primary-cold` and `tween-caller-warm-fields` logs in
-`.analysis/menu-room-next/` record the two comparisons.
+in the same cold image. Both page calls use the recovered register order.
+The earlier difficulty sibling left 2,406 positioned differences in the page;
+use the [2,668-byte countdown comparison](#give-the-comment-countdown-and-y-step-separate-lifetimes)
+for the current page gap. The `tween-primary-cold` and `tween-caller-warm-fields`
+logs in `.analysis/menu-room-next/` record the tween and caller comparisons.
 
 ## Put the record guard before the row pointers
 

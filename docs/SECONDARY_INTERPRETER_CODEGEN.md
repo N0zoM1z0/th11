@@ -1,9 +1,10 @@
 # Large interpreter: operand storage, evaluation order and dispatch layout
 
 **Current state:** non-exact, 7,093/7,093 candidate/native bytes with 134
-differing (`run-secondary-script-frontier` in [frontiers.toml](../config/frontiers.toml)).
-Start at [Keep the popped value across the type read](#keep-the-popped-value-across-the-type-read);
-the earlier sections record how the function got there.
+field-masked differences (`run-secondary-script-frontier` in [frontiers.toml](../config/frontiers.toml)).
+Start at [Keep the popped value across the type read](#keep-the-popped-value-across-the-type-read)
+for the main owner or [the integer reader comparison](#integer-argument-reader)
+for the separate two-byte gap.
 
 The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
 At the first checkpoint:
@@ -346,6 +347,19 @@ Start with those homes before changing the common stack addressing. The
 neighboring float-negate arm and the trace tail's zero/one setup at `+0x19F0`
 also still differ; at the trace tail, field masking hides part of the call
 schedule difference.
+
+## Integer argument reader
+
+`ReadSecondaryIntArgument` (`0x45D4B0`) has a complete 146-byte contribution.
+Strict replay binds the sole call (`__ftol2_sse`, REL32 at `+0x6A`). The two
+remaining bytes are `+0x52..+0x53`: the second stack decrement emits
+`sub esi,4` instead of `add esi,-4`. Offset rewrites did not improve it;
+walking the stack record with a pointer lengthened the body, and assigning
+the top inside the address expression kept 146 bytes but left four
+differences. Keep the current source rather than repeating those forms.
+Evidence: `.analysis/interpreter-last/int-reader-configured-strict.json` and
+`int-reader-{value-and-tag-offsets,record-pointer,guard-and-word-publication}.log`
+in the same directory.
 
 ## Track stack homes separately from the trace tail
 

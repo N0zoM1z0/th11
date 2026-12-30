@@ -1,13 +1,15 @@
 # Animation interpolation, layer dispatch and allocation
 
 
-## Current pair-tween checkpoint (2026-11-26)
+## Current pair-tween comparison
 
-The complete `StepAnimationFloatPairTween` owner is 673 bytes and 221
-instructions, with frame size `0x28`, in both the standalone AnimationTween
-build and the real `animation-execution-tween-context` LTCG support object.
-Four reviewed relocation fields replay; strict linked comparison leaves two
-byte differences. All 221 instruction keys align, but the owner is not exact.
+`StepAnimationFloatPairTween` is a 673-byte owner with 221 instructions and a
+`0x28` frame. The current receipt for `animation-execution-tween-context`
+provides a support contribution of that size. A read-only comparison masks
+its four linked fields and leaves two differing bytes, at `+0x11A` and
+`+0x11D`, matching the earlier standalone comparison. The standalone
+`AnimationTween` artifact family is currently incomplete; use the verified
+donor for this diagnostic. See `.analysis/anm-last/pair-tween-current-verified-support.log`.
 
 The maintained mode-17 source now expresses the second mutation as
 `self->control2 = self->target + self->control2`. Its X-component x87 sequence
@@ -64,13 +66,11 @@ argument loads entering `LowerFloat`, not another reversal of `operator+`.
 Evidence: `.analysis/pair-tween-mode17-source-{use,order}-20261204.log` and
 `.analysis/compiler-vc9/pair-x87-{base,snapshot-control-y}-20261204.txt`.
 
-The current linked context is `animation-execution-tween-context`; rebuild it
-with `scripts/repo-python scripts/build-match-unit.py --unit
-animation-execution-tween-context`. Its PDB-owned interpreter is 11,976 bytes /
-3,372 instructions with 1,484/3,308 aligned keys, 262/262 calls and 404/406
-conditional branches. Its frame is `0xD4`, eight-byte ESP alignment and VM
-pointer in EBX; native uses frame `0xCC` and EDI. The pair leaf change does not
-alter these boss-wide measurements.
+The primary owner of `animation-execution-tween-context` is `ExecuteAnimationVm`,
+now exact at 12,056 bytes with all 415 linked fields replayed. This does not
+make the separate pair-tween body exact. The earlier 11,976-byte interpreter
+and `0xD4` frame belong to a historical build of that context. See
+[the final interpreter comparison](ANIMATION_EXECUTION.md#finish-the-two-strip-loops).
 
 A rejected 2026-11-23 expression experiment is saved in
 `.analysis/AnimationTween.mode8-components-20261123.cpp`. It produced a 677-byte

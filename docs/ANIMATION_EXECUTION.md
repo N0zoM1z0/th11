@@ -834,10 +834,10 @@ scripts/repo-python scripts/build-match-unit.py --unit update-stage-real-interpr
 ```
 
 
-## Fast isolated interpreter iteration
+## Historical isolated interpreter comparison
 
-The animation-execution-isolated frontier compiles AnimationExecution.cpp
-as the primary LTCG translation unit and calls it from a separate normal-COFF
+The `animation-execution-isolated` diagnostic compiled `AnimationExecution.cpp`
+as the primary LTCG translation unit and called it from a separate normal-COFF
 C++ probe. Missing dependencies are diagnostic linker data anchors, not code
 stubs. This keeps the public stack-argument ABI at the call boundary while
 allowing a one-minute source/codegen experiment without rebuilding the full
@@ -859,9 +859,10 @@ flags alone does not recover the native register assignment or frame layout.
 The larger full stage-update graph remains the primary diagnostic for
 callee/inlining and call-context effects.
 
-Rebuild the quick isolated frontier with:
-
-    scripts/repo-python scripts/build-match-unit.py --unit animation-execution-isolated
+The isolated unit remains available for compiler experiments, but its old
+residual is no longer in `config/frontiers.toml`. For the current interpreter
+comparison, use `scripts/repo-python scripts/compare-linked-function.py --unit
+animation-execution-tween-context` with its verified artifact family.
 
 
 ## Full stage-graph interpreter and random leaves
