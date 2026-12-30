@@ -112,9 +112,13 @@ An inline helper that finds the backdrop by its ID and clears that ID on a
 miss preserves both native calls. VC9 now keeps zero in EBX throughout the
 lookup and overlay-color copy. Staging the replay-list counter, editor
 selection, and ranking heading coordinates separately restores all three
-switch entry offsets. The warm comparison drops from 837 to 309 masked
-differences at the same 1,177-byte extent. `DrawPauseNameEntry` stays at
-358/360 bytes in this link.
+switch entry offsets (`+0xAF`, `+0x19A`, `+0x28B`). These changes are now in
+`src/PauseSessionDraw.cpp`. The configured cold link drops from 837 to 309
+masked differences at the same 1,177-byte extent. Pairing all 70 linked fields
+leaves 400 positioned differences, including the missing 16 bytes. The
+strict comparator rejects the shorter PDB extent. `DrawPauseNameEntry` stays
+at 358/360 bytes and 144 masked differences in the same image. See
+`.analysis/pause-draw-next/tracked-position-cold-fields.log`.
 
 A prefix-relative ranking record and a separate timestamp address for
 `_localtime64` leave seven instruction hunks, all in the ranking lookup
@@ -137,6 +141,10 @@ roles leaves **265 positioned differences**.
 
 The volatile read is a diagnostic: it grows the frame to `0x28`, puts the
 selected row at `[esp+0x3C]` instead of `[esp+0x24]`, and changes the color
-sequence from subtract/negate to compare/set. Keep the one-multiply date
-calculation while recovering the native selected-row home. Evidence:
+sequence from subtract/negate to compare/set. At the ranked row loop the
+native `+0x24` slot is the now-dead incoming `self` argument, not a fifth
+local in the `0x10` frame. The ordinary timestamp control already places
+the selection there for `fild`; it moves the value into EBP only after
+`DrawPauseNameEntry`. Keep the one-multiply date calculation and recover
+that later stack lifetime. Evidence:
 `.analysis/pause-draw-next/{ranking-selection-home-complete-roles,rank-selection-home-native-side,ranking-color-distance-and-time-split,ranking-pointer-epochs}.log`.

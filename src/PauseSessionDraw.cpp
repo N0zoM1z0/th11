@@ -45,6 +45,13 @@ __forceinline unsigned int RowColor(bool selected)
     return selected ? 0xffffff00u : 0xff808080u;
 }
 
+__forceinline AnimationVmView *GetPauseBackdrop(RenderBatchView *renderer, AnimationVmId &id)
+{
+    AnimationVmView *vm = FindAnimationVmById(renderer, id);
+    if (!vm) id = AnimationVmId(0);
+    return vm;
+}
+
 __forceinline const PauseRankingRow &RankingRow(int row)
 {
     return *reinterpret_cast<const PauseRankingRow *>(g_SecondaryGameplayStatistics +
@@ -99,13 +106,9 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
     RenderBatchView *renderer = g_RenderBatch;
     PauseMenuView &pause = *self;
     ascii->unknown18494 = 1;
-    if (!FindAnimationVmById(renderer, pause.backdrop))
-        pause.backdrop.value = 0;
-    else
+    if (GetPauseBackdrop(renderer, pause.backdrop))
     {
-        AnimationVmView *vm = FindAnimationVmById(renderer, pause.backdrop);
-        if (!vm)
-            pause.backdrop.value = 0;
+        AnimationVmView *vm = GetPauseBackdrop(renderer, pause.backdrop);
         AnimationVmView *child = 0;
         for (AnimationVmNode *node = &vm->drawNode; node; node = node->next)
         {
@@ -115,7 +118,7 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
                 break;
             }
         }
-        if (child)
+        if (child != 0)
         {
             RuntimeSurfaceOwnerView &surface = *reinterpret_cast<RuntimeSurfaceOwnerView *>(&g_MainRuntime);
             surface.overlayVm->color = child->color | 0xff000000u;
@@ -126,9 +129,13 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
     {
     case 9: case 16: case 23:
     {
-        CameraVector position = {48.0f, 64.0f, 0.0f};
+        CameraVector position;
+        position.x = 48.0f;
+        int row = 0;
+        position.y = 64.0f;
         TitleMenuRecordView **slot = pause.replays;
-        for (int row = 0; row < 25; ++slot)
+        position.z = 0.0f;
+        for (; row < 25; ++slot)
         {
             ascii->color = RowColor(pause.selection.current == row);
             if (*slot)
@@ -153,8 +160,8 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
     }
     case 10: case 17: case 24:
     {
-        const int time = pause.time.current;
         const int selected = pause.selection.current;
+        const int time = pause.time.current;
         CameraVector position;
         position.z = 0.0f;
         if (time < 10)
@@ -180,8 +187,11 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
     }
     case 18: case 25:
     {
-        CameraVector position = {48.0f, 64.0f, 0.0f};
+        CameraVector position;
+        position.x = 48.0f;
+        position.z = 0.0f;
         int selected = pause.selection.current;
+        position.y = 64.0f;
         AsciiManagerPrint(TextView(ascii), &position.x, "            Score Ranking!!");
         position.y = static_cast<float>(selected * 18.0 + 96.0);
         position.x = 75.0f;
