@@ -409,6 +409,13 @@ entries. All 19 affected exact units passed across 16 cold contexts, and the
 warm link with real audio callees retains the same 29-byte residual.
 Evidence: `.analysis/menu-room-next/{page-independent-countdown-cold-fields,page-independent-countdown-cold-parser,page-independent-countdown-cold-row,page-independent-countdown-affected-cold,page-independent-countdown-combined,page-split-phases-composed}.log` and `work-row-publication-row-split-ref-phases-c2-colors`.
 
+The frontier manifest now binds all 94 native fields: 42 direct calls and
+52 absolute fields, including the switch base and its four cells. In the
+saved countdown image, strict replay rejects the row renderer load because
+it is at `+0x279` instead of `+0x277`. Replaying just that field at its emitted
+site leaves 29 differing bytes and all four destinations in place. Evidence:
+`.analysis/menu-room-next/{reviewed-music-room-bindings,reviewed-music-room-strict-tail}.log`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
