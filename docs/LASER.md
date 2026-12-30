@@ -1285,6 +1285,14 @@ comparisons leaves the 1,441-byte extent unchanged. Keep the exit-pop
 problem separate from the product order.
 Evidence: `.analysis/rectangle-next/{leading-rounded-count-and-trim,leading-reuse-scan-coordinate,leading-planar-zero-window-check,leading-fragment-minimum-lifetime}.log`.
 
+Doubling the stride through compound assignments, naming the double sample
+width, and forcing the existing scale helper inline all retain the same two
+bytes. Writing the fragment position directly removes 24 bytes; reusing the
+offset as its result retains the extent but changes other stack homes. Naming
+the fragment length grows the recovered-Y control from 1,441 to 1,445 bytes
+without restoring the native exits. See
+`.analysis/rectangle-next/{leading-stride-preparation,fragment-result-and-run-length,leading-sample-span-lifetimes}.log`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two
