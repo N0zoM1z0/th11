@@ -4,8 +4,11 @@
 `src/SecondaryEmitterReset.cpp`. The native 2,508-byte extent includes 2,457
 code bytes, three alignment bytes and two six-entry switch tables. The
 configured cold owner keeps that extent and all 79 native field roles.
-It has 1,187 masked and 1,318 positioned differences. All 35 exact consumers in 21 contexts
-passed cold replay. A warm movement relink using only the rebuilt reset
+The manifest binds 41 direct calls and 38 absolute fields, including both
+table roots and all 12 cells. Strict comparison still rejects the shifted
+fields; replay at the candidate sites leaves 1,318 positioned differences
+(1,187 masked). See `.analysis/emitter-next/current-reviewed-linkages.log`.
+All 35 exact consumers in 21 contexts passed the source change's cold replay. A warm movement relink using only the rebuilt reset
 object in place of its old support object retains 1,841 positioned
 differences after all 71 field roles.
 
