@@ -62,7 +62,7 @@ opcode `156`.
 | `UpdateMenuPage0D` `0x4408F0` | 29 after replay of 94 fields in the full 2,668-byte warm control | Reusing the byte count as the opening row index restores the selection and cursor homes. The footer, parser argument setup, and row ID publication are the remaining mismatches. [Notes](MENU_MUSIC_ROOM.md#keep-the-parser-count-in-the-opening-rows-home). |
 | `ResetSecondaryPlayerEmitters` `0x432CC0` | 1,404 tracked; 1,318 after replay of 79 fields in a warm link | Recover the `offsets[0].y` cursor and publish both coordinates before reading the old VM ID. [Notes](SECONDARY_EMITTER_RESET.md#make-the-unfocused-offset-the-alternate-branch). |
 | `DrawPauseSession` `0x42C150` | Cold: 1,177/1,193 and 309 masked; warm: 1,193/1,193 and 265 after field-role replay | Keep the selected row in the dead incoming argument slot `[esp+0x24]` without repeating the group calculation. [Notes](PAUSE_SESSION.md#recover-the-full-ranking-layout-without-repeating-the-group-multiply). |
-| `InitializeSecondaryReplay` `0x4356E0` | Warm: 1,381/1,380 bytes, 73 field roles | All residual instructions are in the 29-byte playback cursor window. Keep both copies indexed, then form the selected link for the stage read and reset. [Notes](SECONDARY_REPLAY_LIFECYCLE.md#recover-the-recording-and-playback-rng-store-order). |
+| `InitializeSecondaryReplay` `0x4356E0` | Cold: 1,381/1,380 bytes, 73 paired fields | After alignment, all differences lie in the 29-byte playback cursor window. Keep both copies indexed, then form the selected link for the stage read and reset. [Notes](SECONDARY_REPLAY_LIFECYCLE.md#recover-the-recording-and-playback-rng-store-order). |
 
 ## Verification loop
 

@@ -88,6 +88,19 @@ struct ReplayInitGateView
     ReplayHeaderStorageView storage;
 };
 
+__forceinline void CaptureReplayRandomSeed(ReplayInitStage &stage, RandomStateView &random)
+{
+    stage.seed = random.seed;
+    random.calls = 0;
+}
+
+__forceinline void RestoreReplayRngAndScore(RandomStateView &random, int &score, const ReplayInitStage &stage)
+{
+    random.seed = stage.seed;
+    random.calls = 0;
+    score = stage.score;
+}
+
 struct ReplayChainElement : ChainElement
 {
     __forceinline ReplayChainElement()
@@ -138,8 +151,7 @@ int ReplayRecordRegistryView::InitializeRecord(TitleMenuRecordView *record, int 
             static_cast<ReplayInitHeader *>(state->header)->settings.storage =
                 reinterpret_cast<ReplayInitGateView *>(g_SecondaryDialogueSession)->storage;
         static_cast<volatile ReplayInitStage *>(stage)->stage = static_cast<short>(g_StageVariant);
-        static_cast<volatile ReplayInitStage *>(stage)->seed = static_cast<const volatile RandomStateView &>(g_TextRandomState).seed;
-        static_cast<volatile RandomStateView &>(g_TextRandomState).calls = 0;
+        CaptureReplayRandomSeed(*stage, g_TextRandomState);
         stage->fromReplay = g_ReplayModeFlags;
         if (g_ReplayModeFlags)
         {
@@ -177,17 +189,16 @@ int ReplayRecordRegistryView::InitializeRecord(TitleMenuRecordView *record, int 
             return -1;
         reinterpret_cast<ReplayInitGateView *>(g_SecondaryDialogueSession)->storage =
             static_cast<ReplayInitHeader *>(state->header)->settings.storage;
-        ReplayRecordStageLink *link = &state->stageLinks[g_StageVariant];
-        link->eventsBeginCopy = link->eventsBegin;
-        link->eventsEndCopy = link->eventsEnd;
+        const unsigned int selection = g_StageVariant;
+        state->stageLinks[selection].eventsBeginCopy = state->stageLinks[selection].eventsBegin;
+        state->stageLinks[selection].eventsEndCopy = state->stageLinks[selection].eventsEnd;
+        ReplayRecordStageLink *link = &state->stageLinks[selection];
         ReplayInitStage *stage = static_cast<ReplayInitStage *>(link->stageHeader);
         link->unknown014 = 0;
         g_MeshEffectSelection0 = static_cast<ReplayInitHeader *>(state->header)->character;
         g_MeshEffectSelection1 = static_cast<ReplayInitHeader *>(state->header)->shot;
         g_ReplayStageCharacter = static_cast<ReplayInitHeader *>(state->header)->difficulty;
-        g_TextRandomState.seed = stage->seed;
-        g_TextRandomState.calls = 0;
-        g_SecondaryActorScore = stage->score;
+        RestoreReplayRngAndScore(g_TextRandomState, g_SecondaryActorScore, *stage);
         g_SecondaryPatternPower = static_cast<short>(stage->power);
         if (g_SecondaryPatternPower > g_SecondaryPatternMaximumPower)
             g_SecondaryPatternPower = g_SecondaryPatternMaximumPower;

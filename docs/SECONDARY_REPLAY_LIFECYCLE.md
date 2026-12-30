@@ -5,9 +5,9 @@ All functions below are plain C++ (rewritten 2026-11-14 from withdrawn
 exact proof. Other replay lifecycle functions remain nonexact;
 `config/functions.csv` notes hold their current measurements.
 
-| Function | Address | Bytes | Aligned | Remaining gap |
+| Function | Address | Bytes | Comparison | Remaining gap |
 | --- | --- | ---: | --- | --- |
-| `ReplayRecordRegistryView::InitializeRecord` | 4356E0 | 1380 | 401/406 (warm) | playback cursor addressing |
+| `ReplayRecordRegistryView::InitializeRecord` | 4356E0 | 1380 | 1381/1380 bytes (cold) | playback cursor addressing |
 | `LoadReplayStageData` | 436B60 | 441 | 137/137 | Exact (cold linked-PE, 18 exhaustive fields, zero byte differences) |
 | `UpdateSecondaryReplayStage` | 436DA0 | 388 | 47/108 | native keeps the state in ESI (copying to EBX for the append) |
 | `InitializeReplayHeaderStorage` | 420D80 | 137 | 30/40 | zero-byte and version stores scheduled after the default copy |
@@ -31,9 +31,14 @@ stage-link cursors and restores the player state; mode 2 only loads.
 
 An inline capture helper that takes the stage and RNG by reference puts the
 recording seed and call-counter writes before the replay-mode bit update.
-An ordered view of the RNG fields in playback puts both writes before the
-score load. Copying the two playback cursors through the stage index before
-binding the selected link gives a 1,381-byte warm owner, versus 1,380 native.
+In playback, grouping the RNG and score stores in a helper with ordinary
+references puts the seed and call-counter writes before the score load.
+Neither helper needs volatile RNG accesses. Copying both playback cursors
+through the stage index before binding the selected link gives a 1,381-byte
+cold owner, versus 1,380 native. The masked diagnostic baseline changes from
+391 to 382 differing positions; some offsets change because the later code
+moves by one byte. The aligned comparison below establishes the improvement,
+not the raw offset count.
 
 After pairing all 73 address fields and replaying two local edges across the
 size change, every byte outside the 29-byte cursor window `+0x36C..+0x388`
@@ -42,7 +47,11 @@ matches. Native copies the end cursor with two indexed operands, then forms
 materializes `state + 36 * selection` during the copy and uses long member
 displacements afterward. A word-stride view can restore the indexed copy
 but either repeats the scale calculation or misses the final link `lea`.
-Evidence: `.analysis/replay-init-next/{capture-seed-helper-fields,replay-initializer-field-joins,replay-initializer-scaled-link}.log`.
+Passing the cursor reset and stage header as separate inline arguments keeps
+both end-cursor operands indexed but still folds away the final link pointer.
+All eight affected exact units passed cold replay. The initializer itself
+still fails the strict extent check. Evidence:
+`.analysis/replay-init-next/{typed-restore-affected-cold,typed-restore-cold-fields,replay-link-terminal-field-arguments}.log`.
 
 ## Loader 436B60
 

@@ -224,9 +224,9 @@ residual = ["B-15", "1A-1C", "21-24", "26-29", "2E-34", "36-38", "3D-3E", "43-49
 [frontier.secondary-replay-initialization]
 function = "InitializeSecondaryReplay"
 unit = "secondary-replay-initialization"
-candidate_size = 1372
+candidate_size = 1381
 target_sha256 = "3f40d333b8a8da1463046474d9db5d7d2ee0e3ef2bfc30bf6c8f4af2a12af0d4"
-residual = ["146-151", "156-157", "321", "36C-36D", "36F", "373-380", "382-388", "38D-394", "399-3A0", "3A5-3AD", "3B2-3B3", "3B8-3BA", "3BF-3C6", "3CB-3CC", "3D1-3D2", "3D4", "3D9-3E0", "3E5-3EA", "3EF-3F4", "3F9-3FD", "402-406", "40B-40C", "411-417", "419-41D", "422-427", "42C", "431-446", "448-449", "44C", "44E-466", "46B-477", "47C-481", "486-49B", "49D-49E", "4A1", "4A3-4BB", "4C0-4CC", "4D1-4D7", "4D9", "4DE-4F3", "4F5-4F6", "4F9", "4FB-513", "518-524", "529-546", "54B-563"]
+residual = ["321", "36C-36D", "36F-378", "37A-37E", "381-391", "396-39D", "3A2-3A9", "3AE-3B4", "3B9-3BA", "3BF-3C3", "3C8-3CD", "3D2-3D5", "3DA-3DD", "3E2-3E9", "3EE-3F3", "3F8-3FD", "402-406", "40B-40F", "414-415", "41A-426", "42B-430", "435", "43A-469", "46C-46F", "474-480", "485-48A", "48F-4BE", "4C1-4C4", "4C9-4D5", "4DA-4DF", "4E1-4E2", "4E7-516", "519-51C", "521-52D", "532-53A", "53C", "540-54F", "554-559", "55B-564"]
 
 [frontier.replay-writer-main]
 function = "WritePauseMenuReplay"
