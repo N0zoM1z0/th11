@@ -816,6 +816,34 @@ the previous link. Carry the ordinary reference forward while fixing the
 earlier timer schedule; do not promote the shifted window.
 Evidence: `.analysis/player-controller-next/{controller-gauge-guard-store-scope.log,hud-gauge-reference-window.log}`.
 
+### Combine the native drop joins and region cursors without a forced timer spill
+
+Snapshot lives and the power unit before the drop tiers, and share the suffix
+of kind assignments. Combining that with the state-0 timer reference and the
+same-origin region cursors grows the cold controller from 2,800 to 2,852 bytes
+(native 2,888). The ordinary gauge reference also removes the spare HUD-root
+load, leaving 2,144 masked differences instead of 2,228. The complete role
+comparison pairs 101 of 103 candidate fields and leaves 2,499 positioned
+differences, down from 2,596. The only missing native role remains the narrow
+link's drop-manager load. The two excess double `1.0` references in the region
+and status countdowns remain. The death call still receives the player in EAX,
+and the status animation still calls `ExecuteAnimationVm`. The first 125
+bytes of state 0 match after replaying five address fields and the branch
+to the state-time compare. The radius-clearing calls immediately after that
+window still use the specialized ABI in the configured link.
+
+The configured link enters the region loop three bytes late but its region
+and status spans are 33 and 8 bytes short. The 690-byte bounds sequence
+between the animation call and the first timer keeps its width but differs
+in 92 positions after normalizing the `0.5` field. The wide link enters the
+region loop 13 bytes late and emits it 12 bytes short; its matching overall
+size does not align those blocks.
+
+All 27 affected exact units passed their cold comparisons. The rebuilt actor
+dispatcher retained its six existing byte differences after replaying all
+770 fields. Evidence: `.analysis/player-controller-next/{controller-natural-block-affected-cold,controller-natural-block-configured-cold-fields,controller-natural-state0-prefix-fields,controller-natural-bounds-window}.log`
+and `.analysis/actor-last/controller-natural-block-consumer-strict.json`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player

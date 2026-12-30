@@ -78,8 +78,11 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
     switch (owner->mode)
     {
     case 0:
-        g_SecondaryCollisionValue = 0;
-        owner->y = Subtract(0xf000, Product(owner->stateTime.current, 0x2800) / 60);
+    {
+        int &collisions = g_SecondaryCollisionValue;
+        collisions = 0;
+        const StageTimerView &timer = owner->stateTime;
+        owner->y = Subtract(0xf000, Product(timer.current, 0x2800) / 60);
         owner->position.y = static_cast<float>(owner->y * (1.0 / 128.0));
         RefreshSecondaryPlayerEmitters(self);
         owner->fireCount = 0;
@@ -102,6 +105,7 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
         owner->mode = 1;
         SetStageTimer(&owner->stateTime, 0);
         // The state0 completion enters state1 in the same frame.
+    }
     case 1:
         if (Hud() && !Hud()->blocked && SpecialRequested())
         {
@@ -147,30 +151,52 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
             CameraVector target = { 0.0f, static_cast<float>(owner->position.y - 224.0), 0.0f };
             float angle = SecondaryPlayerAimAngle(self, &target);
             int kinds[7] = { 1, 1, 1, 1, 1, 1, 1 };
-            if (g_SecondaryPlayerLives <= 0)
+            const int lives = g_SecondaryPlayerLives;
+            if (lives <= 0)
                 kinds[3] = 6;
-            else if (power >= Product(g_SecondaryPatternPowerUnit, 7))
-            {
-                kinds[6] = kinds[5] = kinds[3] = kinds[0] = kinds[1] = kinds[4] = kinds[2] = 4;
-            }
-            else if (power >= Product(g_SecondaryPatternPowerUnit, 6))
-            {
-                kinds[6] = kinds[5] = kinds[0] = kinds[1] = kinds[4] = kinds[2] = 4;
-            }
-            else if (power >= Product(g_SecondaryPatternPowerUnit, 5))
-            {
-                kinds[5] = kinds[3] = kinds[1] = kinds[4] = kinds[2] = 4;
-            }
-            else if (power >= Product(g_SecondaryPatternPowerUnit, 4))
-            {
-                kinds[5] = kinds[1] = kinds[4] = kinds[2] = 4;
-            }
-            else if (power >= Product(g_SecondaryPatternPowerUnit, 3) || g_SecondaryPlayerLives < 3)
-            {
-                kinds[5] = kinds[3] = kinds[1] = 4;
-            }
             else
-                kinds[4] = kinds[2] = 4;
+            {
+                // The power tiers share the tail of the kind assignments.
+                const int unit = g_SecondaryPatternPowerUnit;
+                if (power >= Product(unit, 7))
+                {
+                    kinds[6] = 4;
+                    kinds[5] = 4;
+                    kinds[3] = 4;
+                }
+                else if (power >= Product(unit, 6))
+                {
+                    kinds[6] = 4;
+                    kinds[5] = 4;
+                }
+                else if (power >= Product(unit, 5))
+                {
+                    kinds[5] = 4;
+                    kinds[3] = 4;
+                    goto setDropOne;
+                }
+                else if (power >= Product(unit, 4))
+                {
+                    kinds[5] = 4;
+                    goto setDropOne;
+                }
+                else
+                {
+                    if (power < Product(unit, 3) && lives > 2)
+                        goto setOuterDrops;
+                    kinds[5] = 4;
+                    kinds[3] = 4;
+                    kinds[1] = 4;
+                    goto spawnDeathDrops;
+                }
+                kinds[0] = 4;
+            setDropOne:
+                kinds[1] = 4;
+            setOuterDrops:
+                kinds[4] = 4;
+                kinds[2] = 4;
+            }
+        spawnDeathDrops:
             for (int i = 0; i < 7; ++i)
                 SpawnSecondaryPlayerDrop(g_SecondaryControllerDrops, kinds[i],
                     &owner->position, 0xffffff, static_cast<float>(i * static_cast<double>(3.1415927f) / 28.0 +
@@ -208,9 +234,10 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
         }
         break;
     }
-    for (int i = 0; i < 32; ++i)
+    SecondaryDamageRegionView *radiusRegion = self->regions;
+    SecondaryDamageRegionView *region = radiusRegion;
+    for (int i = 0; i < 32; ++i, ++radiusRegion, ++region)
     {
-        SecondaryDamageRegionView *region = &owner->regions[i];
         SecondaryMotionView &motion = region->motion;
         if (!(region->flags & 1)) continue;
         if (!(motion.flags & 1))
@@ -224,7 +251,7 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
             motion.angle = NormalizeAngle(motion.speed + motion.angle);
         }
         ComposeSecondaryMotion(&motion);
-        region->radius = region->growth + region->radius;
+        radiusRegion->radius = region->growth + radiusRegion->radius;
         region->angle = *reinterpret_cast<float *>(&region->unknown00c) + region->angle;
         Decrement(&region->time);
         if (region->time.current <= 0) region->flags &= ~1u;
@@ -261,10 +288,11 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
     const SecondaryControllerHostView *host = Host();
     if (!hud->blocked && host && host->enabled && owner->stateTime.current % 60 == 0)
     {
-        int gauge = static_cast<int>(static_cast<unsigned int>(g_SecondaryControllerGauge) + 1);
-        g_SecondaryControllerGauge = gauge;
-        if (gauge > 1024) g_SecondaryControllerGauge = 1024;
-        else if (gauge < -1024) g_SecondaryControllerGauge = -1024;
+        int &value = g_SecondaryControllerGauge;
+        int gauge = static_cast<int>(static_cast<unsigned int>(value) + 1);
+        value = gauge;
+        if (gauge > 1024) value = 1024;
+        else if (gauge < -1024) value = -1024;
     }
     if (!hud->blocked && host && host->enabled && !(hud->flags & 0x10))
     {
