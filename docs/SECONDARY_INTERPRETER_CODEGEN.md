@@ -463,7 +463,10 @@ cursor assignment and leaves 138 positioned differences. Keeping the raw
 allocation separate from the byte view still gives 134, including 14 at the
 trace tail. Testing the host callback status after the switch also leaves
 the default virtual-call registers exchanged. Keep `strcpy` and the direct
-virtual call. See `.analysis/interpreter-last/{trace-copy-loop-fields,trace-copy-address-fields,dispatch-status-at-advance}.log`.
+virtual call. A destructor scoped only to the footer, whether it holds the
+pointer by value, by reference, or as a reference to the first byte, also
+leaves 134 positioned differences and all 14 at the trace tail.
+See `.analysis/interpreter-last/{trace-copy-loop-fields,trace-copy-address-fields,dispatch-status-at-advance,trace-release-after-output-fields}.log`.
 
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`

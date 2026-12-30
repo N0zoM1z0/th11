@@ -2588,4 +2588,9 @@ destination pointer, key or step declaration still swaps the registers in
 allocation either. The next question is how to shorten the instruction
 pointer's live range against the word count without moving the argument reads.
 
-Evidence: `.analysis/actor-last/{replay-checkpoint-actor-receipt.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log}`.
+An explicit shared entry for `109`/`100` and a position reader using the
+integer tail's operand-index convention both leave the ordered-name control
+at 16,540 bytes with the `0x308` frame. The motion target reference and the
+typed `14E` script displacement also leave that allocation unchanged.
+
+Evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log}`.
