@@ -20,7 +20,7 @@ all31 reviewed origins remain indeterminate.
 | PauseMusicStream | 45AC00 | 117 | Exact;2 fields |
 | ResumeMusicStream | 45AC80 | 77 | Exact;1 field |
 | UpdateMusicStream | 45AEE0 | 543 | Source; 541 bytes, 422 masked differences |
-| ResetMusicPosition | 45B100 | 223 | Source;220 /160 |
+| ResetMusicPosition | 45B100 | 223 | Exact; 4 fields |
 | OpenMusicDecoderFile | 45B220 | 164 | Exact;5 fields |
 | ConfigureMusicDecoder | 45B2D0 | 130 | Exact;4 fields |
 | ResetMusicDecoder | 45B3A0 | 223 | Exact;6 fields |
@@ -210,6 +210,29 @@ behind the progress calculation in a private trial changes the stack frame
 from the native `0x20` to `0x1C` and grows the body to 547 bytes. Recover the
 restore path's EBX save around the null check before changing the silence
 layout. See `.analysis/sound-queue-next/{notification-current.diff,notification-variants.log}`.
+
+## Share the reset failures before the restoration call
+
+`ResetMusicPosition` clears the four notification fields in address order.
+A missing buffer after the clear and a failed restoration return through
+the same saved-register exit. Placing that return before the successful
+restoration path gives VC9 the native early exit at `+0x2C` and puts the
+restore and refill calls back at `+0x3A` and `+0x52`. Putting the successful
+path first also yields 223 bytes, but moves the failure block and both
+call fields.
+
+The existing independent controller input in `probes/music-stream-context.cpp`
+keeps the receiver in EDI. The cold `MusicStream` contribution matches all
+223 bytes with four fields: restore, refill, the archive-offset global, and
+the `SetFilePointer` import. The queue-only link had specialized the receiver
+into a global load. Keeping the full independent probe in the queue link
+matches reset, refill and playback bodies, but grows the queue itself to
+1,520 bytes. A reset-only caller keeps reset and refill but changes playback
+to 137 bytes and leaves a 1,488-byte queue. Keep those queue graphs private.
+All 93 units in the affected cold replay passed across 40 contexts. The
+configured queue still emits 1,472 bytes with 1,045 masked differences and
+the same residual offsets and field inventory as before the reset change.
+Evidence: `.analysis/sound-queue-next/{reset-position-target.txt,reset-position-failure-layout.log,reset-position-configured-strict.json,reset-position-affected-cold.log,reset-position-queue-configured.log,reset-position-queue-context.log,reset-position-queue-narrow-control.log}`.
 
 ## Cold proof and remaining scope
 

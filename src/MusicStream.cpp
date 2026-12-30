@@ -272,13 +272,21 @@ HRESULT __stdcall UpdateMusicStream(MusicControllerView *self)
 HRESULT __stdcall ResetMusicPosition(MusicControllerView *self)
 {
     if (!self->buffers[0] || !self->decoder) return NotInitialized;
-    self->lastPlayPosition = self->playProgress = self->nextWriteOffset = 0;
+    self->lastPlayPosition = 0;
+    self->playProgress = 0;
+    self->nextWriteOffset = 0;
     self->fillSilence = 0;
     SoundBufferView *buffer = self->buffers[0];
-    if (!buffer) return NotInitialized;
     BOOL restored;
-    HRESULT result = RestoreMusicBuffer(buffer, &restored);
-    if (FAILED(result)) return result;
+    HRESULT result;
+    if (!buffer) result = NotInitialized;
+    else
+    {
+        result = RestoreMusicBuffer(buffer, &restored);
+        if (SUCCEEDED(result)) goto RestoreSucceeded;
+    }
+    return result;
+RestoreSucceeded:
     if (restored)
     {
         result = RefillMusicBuffer(self, self->buffers[0], 0);

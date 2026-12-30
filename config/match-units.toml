@@ -3337,6 +3337,25 @@ linkages = [
   { offset = 0x5F, type = "REL32", symbol = "?SetMusicBufferVolume@@YGXPAUMusicControllerView@@H@Z", target = 0x0045AAF0 },
 ]
 
+[units.reset-music-position]
+artifact_kind = "linked-pe"
+source = "src/MusicStream.cpp"
+inputs = ["src/MusicStream.hpp", "src/SoundQueue.hpp", "src/SoundBuffer.hpp", "src/SoundDevice.hpp"]
+support_sources = ["probes/music-stream-context.cpp", "src/SoundQueue.cpp"]
+output_dir = "build/match-linked/MusicStream"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "MusicStreamProbe@44"
+functions = ["ResetMusicPosition"]
+symbol = "?ResetMusicPosition@@YGJPAUMusicControllerView@@@Z"
+target_address = 0x0045B100
+size = 223
+linkages = [
+  { offset = 0x3B, type = "REL32", symbol = "?RestoreMusicBuffer@@YGJPAUSoundBufferView@@PAH@Z", target = 0x0045A930 },
+  { offset = 0x53, type = "REL32", symbol = "?RefillMusicBuffer@@YGJPAUMusicSoundBaseView@@PAUSoundBufferView@@H@Z", target = 0x0045A6F0 },
+  { offset = 0xAA, type = "DIR32", symbol = "?g_MusicArchiveOffset@@3KA", target = 0x004C9094 },
+  { offset = 0xB4, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x0048B09C },
+]
+
 [units.reset-music-buffer-positions]
 artifact_kind = "linked-pe"
 source = "src/MusicStream.cpp"
