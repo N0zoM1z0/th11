@@ -32273,7 +32273,7 @@ target_address = 0x0044ACD0
 size = 204
 linkages = []
 
-# No-unit backlog frontier in the existing build/match-linked/AsciiDrawing context; fields unreviewed.
+# DrawAsciiManager frontier with all native address fields reviewed.
 [units.draw-ascii-manager-backlog]
 frontier = true
 artifact_kind = "linked-pe"
@@ -32289,7 +32289,61 @@ functions = ["DrawAsciiManager"]
 symbol = "?DrawAsciiManager@@YGHPAUAsciiManagerObject@@H@Z"
 target_address = 0x00401670
 size = 1636
-linkages = []
+linkages = [
+  { offset = 0x056, type = "DIR32", target = 0x00498250, symbol = "__real@401c000000000000" },
+  { offset = 0x104, type = "DIR32", target = 0x00498248, symbol = "__real@41600000" },
+  { offset = 0x11C, type = "DIR32", target = 0x00498240, symbol = "__real@4028000000000000" },
+  { offset = 0x126, type = "DIR32", target = 0x00497FF0, symbol = "__real@41800000" },
+  { offset = 0x142, type = "DIR32", target = 0x0049822C, symbol = "__real@41200000" },
+  { offset = 0x15E, type = "DIR32", target = 0x00498238, symbol = "__real@41100000" },
+  { offset = 0x178, type = "DIR32", target = 0x004C3268, symbol = "?g_RenderBatch@@3PAURenderBatchView@@A" },
+  { offset = 0x183, type = "REL32", target = 0x0044FD10, symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z" },
+  { offset = 0x18C, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x204 },
+  { offset = 0x192, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x54C },
+  { offset = 0x197, type = "REL32", target = 0x0042A970, symbol = "?ApplyPerspectiveCamera@@YGXPAUPerspectiveCameraView@@@Z" },
+  { offset = 0x19D, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x54C },
+  { offset = 0x1A2, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x8 },
+  { offset = 0x1BA, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x550 },
+  { offset = 0x1C5, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x31C },
+  { offset = 0x1CB, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x54C },
+  { offset = 0x1D0, type = "REL32", target = 0x0042A970, symbol = "?ApplyPerspectiveCamera@@YGXPAUPerspectiveCameraView@@@Z" },
+  { offset = 0x1D6, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x54C },
+  { offset = 0x1DB, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x8 },
+  { offset = 0x1F3, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x550 },
+  { offset = 0x268, type = "DIR32", target = 0x00401CC4, local = true },
+  { offset = 0x362, type = "DIR32", target = 0x00498250, symbol = "__real@401c000000000000" },
+  { offset = 0x425, type = "REL32", target = 0x00401E40, symbol = "?SetAnimationSpriteUv@@YGXPAUAnimationVmView@@PAUAnimationSpriteView@@@Z" },
+  { offset = 0x431, type = "DIR32", target = 0x00498230, symbol = "__real@4010000000000000" },
+  { offset = 0x4AA, type = "REL32", target = 0x00401E40, symbol = "?SetAnimationSpriteUv@@YGXPAUAnimationVmView@@PAUAnimationSpriteView@@@Z" },
+  { offset = 0x4EA, type = "DIR32", target = 0x00497E68, symbol = "__real@4000000000000000" },
+  { offset = 0x50E, type = "DIR32", target = 0x004C91D8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 0x1C },
+  { offset = 0x51F, type = "DIR32", target = 0x004C91D8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A" },
+  { offset = 0x524, type = "DIR32", target = 0x004C91D8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 0x54 },
+  { offset = 0x531, type = "DIR32", target = 0x004C91D8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 0x38 },
+  { offset = 0x536, type = "REL32", target = 0x0044FE30, symbol = "?BuildAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z" },
+  { offset = 0x53C, type = "DIR32", target = 0x004C3268, symbol = "?g_RenderBatch@@3PAURenderBatchView@@A" },
+  { offset = 0x545, type = "REL32", target = 0x0044F880, symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z" },
+  { offset = 0x559, type = "DIR32", target = 0x00497E68, symbol = "__real@4000000000000000" },
+  { offset = 0x57C, type = "DIR32", target = 0x004C91D8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 0x1C },
+  { offset = 0x587, type = "DIR32", target = 0x004C91D8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A" },
+  { offset = 0x58C, type = "DIR32", target = 0x004C91D8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 0x54 },
+  { offset = 0x591, type = "DIR32", target = 0x004C91D8, symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", addend = 0x38 },
+  { offset = 0x598, type = "REL32", target = 0x0044FE30, symbol = "?BuildAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z" },
+  { offset = 0x59E, type = "DIR32", target = 0x004C3268, symbol = "?g_RenderBatch@@3PAURenderBatchView@@A" },
+  { offset = 0x5A7, type = "REL32", target = 0x0044F880, symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z" },
+  { offset = 0x604, type = "DIR32", target = 0x004C3268, symbol = "?g_RenderBatch@@3PAURenderBatchView@@A" },
+  { offset = 0x609, type = "REL32", target = 0x0044FD10, symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z" },
+  { offset = 0x60E, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x31C },
+  { offset = 0x614, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x54C },
+  { offset = 0x619, type = "REL32", target = 0x0042A970, symbol = "?ApplyPerspectiveCamera@@YGXPAUPerspectiveCameraView@@@Z" },
+  { offset = 0x61F, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x54C },
+  { offset = 0x624, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x8 },
+  { offset = 0x63C, type = "DIR32", target = 0x004C3280, symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", addend = 0x550 },
+  { offset = 0x654, type = "DIR32", target = 0x004018DC, local = true },
+  { offset = 0x658, type = "DIR32", target = 0x00401953, local = true },
+  { offset = 0x65C, type = "DIR32", target = 0x004019CA, local = true },
+  { offset = 0x660, type = "DIR32", target = 0x00401AB5, local = true },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/AsciiDestructor context; fields unreviewed.
 [units.initialize-ascii-manager-backlog]
@@ -35335,7 +35389,7 @@ linkages = [
   { offset = 0x68, type = "REL32", symbol = "??3@YAXPAX@Z", target = 0x0045FD49 },
 ]
 
-# No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
+# Integer argument reader frontier with its conversion call bound.
 [units.read-secondary-int-argument-backlog]
 frontier = true
 artifact_kind = "linked-pe"
@@ -35349,7 +35403,9 @@ functions = ["ReadSecondaryIntArgument"]
 symbol = "?ReadSecondaryIntArgument@@YGHPAUSecondaryVm@@H@Z"
 target_address = 0x0045D4B0
 size = 146
-linkages = []
+linkages = [
+  { offset = 0x6A, type = "REL32", target = 0x004864E0, symbol = "__ftol2_sse" },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryScript context; fields unreviewed.
 [units.start-secondary-thread-backlog]

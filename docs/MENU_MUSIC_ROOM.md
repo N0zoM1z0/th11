@@ -413,8 +413,12 @@ The frontier manifest now binds all 94 native fields: 42 direct calls and
 52 absolute fields, including the switch base and its four cells. In the
 saved countdown image, strict replay rejects the row renderer load because
 it is at `+0x279` instead of `+0x277`. Replaying just that field at its emitted
-site leaves 29 differing bytes and all four destinations in place. Evidence:
-`.analysis/menu-room-next/{reviewed-music-room-bindings,reviewed-music-room-strict-tail}.log`.
+site leaves 29 differing bytes and all four destinations in place. Reusing the
+current controller and music-stream objects in that saved graph ties the
+29-byte result; adding their replay factories and title-record helpers moves
+one table destination and raises it to 484. Changing the loader's count cell to
+an unsigned owner adds one difference without recovering EAX. Evidence:
+`.analysis/menu-room-next/{reviewed-music-room-strict-tail,relink-current-menu-and-stream,loader-and-label-value-homes}.log`.
 
 ## Exact line copy
 

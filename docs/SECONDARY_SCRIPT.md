@@ -70,6 +70,13 @@ The shared typed pop's field update therefore does not carry over to the
 inlined argument-reader cursor. Evidence:
 `.analysis/interpreter-last/{integer-argument-pop-add,integer-argument-pop-fields}.log`.
 
+The frontier now binds the single direct conversion call to `__ftol2_sse`
+at `+0x6A`; the other call is indirect. A current cold comparison reproduces
+the two-byte residual after strict field replay. Deriving both offsets from the
+original top emits `LEA ESI,[ECX-8]` and leaves three differences. Publishing
+the tag through a separate field cursor leaves four. See
+`.analysis/interpreter-last/{int-reader-native-extent.txt,int-reader-reviewed-field.log}`.
+
 ### 2026-12-15: exact stack-pop cursor arithmetic
 
 `PopSecondaryValue` now routes both four-byte stack-cursor decrements through

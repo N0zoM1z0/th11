@@ -21,8 +21,10 @@ The drawing owner now spans all 1,636 bytes in the cold `AsciiDrawing` link,
 including the return at `+0x64F` and the table at `+0x654`. It has 810 masked
 differences, down from 1,218 at 1,616 bytes. Replaying the 53 linked fields by
 role leaves 889 positioned differences, down from 1,413 including missing
-bytes. All external roles and their multiplicities agree; one of the four
-local table destinations matches.
+bytes. The manifest binds all 11 calls and 42 absolute fields, including the
+table base and its four cells. Only one table destination matches, and strict
+replay rejects the shifted field layout. See
+`.analysis/ascii-next/{current-cold-full-role-review,reviewed-ascii-draw-bindings}.log`.
 
 Keep the row's Y scale and the glyph's sprite height live across the X and
 width stores, respectively. The VM flag is set between each pair of stores,
