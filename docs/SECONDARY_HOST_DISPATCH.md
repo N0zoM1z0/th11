@@ -2579,8 +2579,13 @@ frame size alone as a useful proxy for the register decision.
 
 Moving the name address into the loop initializer keeps all 770 fields
 and the same six differences. Building the address through an integer
-record base does not recover EDI and changes an earlier float sum. The
-next useful change is to the `100` count/address live ranges rather than
-another spelling of the `156` offset.
+record base does not recover EDI and changes an earlier float sum. Moving the
+destination pointer, key or step declaration still swaps the registers in
+`100` whenever the encoded pointer precedes the index initialization. In
+`100`, initializing the projected vector from three values restores the full
+16,556-byte extent but still gives ESI to the word count, shrinks the frame to
+`0x308`, and moves linked fields. Inline coordinate stores do not fix the
+allocation either. The next question is how to shorten the instruction
+pointer's live range against the word count without moving the argument reads.
 
-Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log,decoder-header-boundary.log,decoder-state-types.log,projected-relative-spawn-helper.log,selector-snapshot-hunks.log,spell-name-entry-displacement.log}`.
+Evidence: `.analysis/actor-last/{replay-checkpoint-actor-receipt.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log}`.
