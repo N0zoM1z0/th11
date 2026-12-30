@@ -138,6 +138,17 @@ retains the same six differing bytes after replaying its 770 fields. Evidence:
 `.analysis/hud-next/{hud-title-stage6-cold-hud-fields,hud-title-stage6-cold-dialogue-fields,hud-title-stage6-scoped-cold}.log`
 and `.analysis/actor-last/hud-title-stage6-consumer-strict.json`.
 
+Replacing only the movement support object with the verified object from
+`add-secondary-integer-pair` retains the 4,716-byte owner and all 106 field
+roles at 23 positioned differences. Returning the initial or reloaded
+registry by reference puts the initial root in native EDX and reloads after
+both link stores, but merges the empty and occupied tail stores. Passing the
+local registry as an output reference preserves the distinct stores, but
+ties the 23-byte comparison. Returning the counter reference instead shrinks
+the owner to 4,700 bytes. Keep the layout and look for the register change
+without simplifying the two stores. Evidence:
+`.analysis/hud-next/{badge-append-publication-argument,badge-append-publication-branch-reference-side,badge-append-publication-output-ref}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
