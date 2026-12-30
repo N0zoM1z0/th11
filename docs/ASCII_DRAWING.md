@@ -36,9 +36,14 @@ The record base still uses EDX where native uses ESI. Compare the glyph cursor
 and saved record around the renderer flush next; the recovered snapshots leave
 that allocation unchanged. A read-only C2 relink reproduces the current body
 byte for byte: it assigns the row pointer to EDX at priority 320, after the
-VM in EBP and the manager in EBX. Rebinding the record only on the camera
-flush edge changes the extent; sharing the renderer and record slot or varying
-which UV reads use the published sprite does not improve the complete body.
+VM in EBP and the manager in EBX. Replacing the pointer induction with
+`strings[row]` shrinks the owner to 1,588 bytes. Keeping a byte-stride pointer
+retains EDX and lands at 1,632 bytes; the same-size `record->text` spelling
+is identical to the baseline. Keep the current induction while isolating
+register interference at the draw calls (`row-induction-and-string-base.log`).
+Rebinding the record on the camera flush edge changes the extent. Neither
+sharing the renderer and record slot nor varying the published sprite's UV
+reads improves the complete body.
 See `.analysis/ascii-next/` for `current-row-register-priorities`,
 `saved-row-camera-edge.log`, and `inline-uv-publish-inputs.log`.
 
