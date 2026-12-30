@@ -727,6 +727,22 @@ restore the region schedule.
 
 Evidence: `.analysis/player-controller-next/{world-radius-call-closure,world-radius-tracked-drop,world-radius-tracked-drop-shared-side,world-timer-amount-and-precision}.log`.
 
+### Bind the collision counter and respawn timer at state entry
+
+In the warm world-motion and radius-clear link, binding the collision counter
+and the timer as references in state 0 moves all three collision clears back
+to the native instruction positions. The 681-byte window `+0x25..+0x2CD`
+matches after replaying 46 address fields and normalizing eight exits into the
+still-shifted code. The full 2,864-byte control drops from 1,907 to 1,833
+masked differences; state 3 is still 13 bytes late.
+
+Putting the spawn loop inside the highest-power arm did not move the lower
+tiers behind it. Placing the lower-tier labels after the game-over call
+instead makes state 3 **24 bytes early**, even though it looks closer in the
+masked comparison. Keep the reset-and-timer control and look for a way to
+preserve the native tier/store joins without moving the common spawn entry.
+Evidence: `.analysis/player-controller-next/{controller-entry-through-drop-tier-field-replay,controller-entry-reset-and-time,drop-tiers-after-menu-edge,drop-spawn-in-high-tier}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
