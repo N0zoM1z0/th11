@@ -125,3 +125,18 @@ live offsets separately across the timestamp test: reusing the finished
 row pointer collapses address computation, while recomputing the timestamp
 from scratch repeats the character multiplication. Evidence:
 `.analysis/pause-draw-next/{list-position-and-name-editor-homes,ranking-prefix-view-full-hunks,ranking-field-identity-check}.log`.
+
+### Recover the full ranking layout without repeating the group multiply
+
+Test the timestamp as two 32-bit words and take its date address through the
+ranking group. This removes the repeated character multiplication with the
+native `0x10` frame, but the owner is eight bytes short. Making only the
+selected-row read in the color test volatile restores **1,193 bytes** and
+all six native table locations and destinations. Replaying all 70 field
+roles leaves **265 positioned differences**.
+
+The volatile read is a diagnostic: it grows the frame to `0x28`, puts the
+selected row at `[esp+0x3C]` instead of `[esp+0x24]`, and changes the color
+sequence from subtract/negate to compare/set. Keep the one-multiply date
+calculation while recovering the native selected-row home. Evidence:
+`.analysis/pause-draw-next/{ranking-selection-home-complete-roles,rank-selection-home-native-side,ranking-color-distance-and-time-split,ranking-pointer-epochs}.log`.
