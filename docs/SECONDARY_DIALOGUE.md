@@ -462,6 +462,14 @@ Keep the current signature and focus on operand placement around
 the mode test and child lookups.
 Evidence: `.analysis/dialogue-next/{portrait-binder-formal-order,portrait-binder-adapter}.log`.
 
+On the current source, binding only the final master slot by reference takes
+nine differences out of the full dialogue comparison but moves the HUD from
+23 to 105. The middle slot takes the dialogue to 6,992 bytes. Separating the
+last speech lookup without moving the clear helper loses four bytes and
+shifts the tables. Using the reviewed HUD and player fields instead of byte
+offsets leaves both owners unchanged. Keep the existing call-site grouping.
+Evidence: `.analysis/dialogue-next/{portrait-current-master-slot-fields,portrait-current-master-slot-hud,speech-current-result-and-reset,dialogue-hud-and-player-members}.log`.
+
 ### Restore the wait width with the renderer passed by value
 
 In the by-value renderer control, `wait.current <= 0` makes VC9 initialize
