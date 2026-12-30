@@ -743,6 +743,25 @@ masked comparison. Keep the reset-and-timer control and look for a way to
 preserve the native tier/store joins without moving the common spawn entry.
 Evidence: `.analysis/player-controller-next/{controller-entry-through-drop-tier-field-replay,controller-entry-reset-and-time,drop-tiers-after-menu-edge,drop-spawn-in-high-tier}.log`.
 
+### Start the region cursors at the same record
+
+Initialize the motion scan's record pointer from the radius cursor, then
+advance both by one record. VC9 now seeds EDI with `owner + 0x7C9C`, saves
+that pointer, and adds `0x24` to EDI. After motion composition it reloads the
+saved pointer for the radius update. Independent initializers instead give
+two `lea`s. The shared origin still places the radius, trip count, and angle
+scratch four bytes below their native stack homes and moves 12 bytes in the
+previously recovered entry window.
+
+Combining these cursors with an explicit single-precision scaled step gives
+a full 2,888-byte warm image (1,724 masked differences), but VC9 still folds
+away the multiply by one. The status animation call then lands one byte
+late (`+0x699` vs `+0x698`), while state 3 stays 13 bytes late. Choosing a
+volatile step before checking the scale does emit a multiply, but loads the
+one from memory each iteration rather than carrying it across inactive
+records. Scoped exceptions and `/fp:strict` regress the earlier switch entries.
+Evidence: `.analysis/player-controller-next/{region-cursor-origin,region-controls-entry-field-replay,region-x87-policy-and-cursor,rounded-cursor-tail-side}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
