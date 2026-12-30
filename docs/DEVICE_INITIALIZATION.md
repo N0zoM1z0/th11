@@ -132,6 +132,15 @@ move the windowed piece; its live range at the format and swap stores is the
 remaining issue. Evidence: `.analysis/device-next/window-mode-c2` and
 `windowed-setting-lifetime.log`.
 
+The configured cold link also has a complete field manifest: 20 relative
+calls and 96 absolute addresses across all 354 instructions. The two
+D3DX calls resolve through the native import thunks. After strict replay of
+all 116 fields the same 13 instruction bytes still differ, all in the
+windowed branch. Separate references for the format, swap effect and
+windowed flag, and an inline helper for the entire windowed setup, all tie.
+Naming the interval predicate moves a field and leaves 78 masked differences
+at the same extent. Evidence: `.analysis/device-next/{windowed-reviewed-strict.json,current-windowed-reviewed-fields.log,windowed-field-reference-order.log,windowed-presentation-boundary.log,windowed-explicit-join.log}`.
+
 A warm link with the current runtime sources reproduces the 13 differences.
 Giving the windowed defaults the retry counter's scratch slot does not move
 the constant. Neither does linking the real render-state reset, viewport,
