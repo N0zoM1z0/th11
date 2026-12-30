@@ -1,8 +1,9 @@
 # Complete secondary HUD update
 
-**Current state:** 4,716/4,716 candidate/native bytes, with 19 masked
-and 23 differences after replaying all 106 linked field roles
-(`update-secondary-hud-backlog` in [frontiers.toml](../config/frontiers.toml)).
+**Current state:** 4,716 bytes and 106 linked field roles. Strict replay
+rejects the shifted occupied-list renderer load (`+0x9EF` instead of `+0x9F5`).
+Replaying that one field at its emitted site gives 23 positioned differences
+(19 masked in [frontiers.toml](../config/frontiers.toml)).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed

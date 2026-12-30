@@ -8,7 +8,16 @@ but check for private source overlays or live replays before cleaning it.
 Keep canonical receipts with their PE/MAP/PDB and object files if a handoff
 will reuse them. A receipt alone cannot verify a missing image.
 
-## Handoff cleanup on 2026-12-30
+## Handoff cleanup: current cache and proof families
+
+Removed 836 regenerable objects last used more than three hours earlier and
+nine rejected probe links, freeing about 181 MiB. The hot probe cache, candidate
+sources, named logs and the kept comparison images are still available. The
+`MenuController.cpp` cold replay was writing separate canonical outputs during
+cleanup; none of its objects, receipts or PE/MAP/PDB files were removed. See
+[RE_HANDOFF.md](RE_HANDOFF.md) for the checkpoint and next comparisons.
+
+## Earlier cleanup on 2026-12-30
 
 After checking for running compiler jobs, removed 988 regenerable objects
 from `build/probe-ltcg/objcache` and 14 rejected pause-ranking links, freeing

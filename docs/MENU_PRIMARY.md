@@ -1,9 +1,12 @@
 # Complete primary menu page
 
-UpdateMenuPage01 at43A0A0 has complete natural C++ source in MenuPrimary.cpp.
-It is the primary page reached by the full menu controller4399B0. The owner
-includes all three dispatch tables, not just the initial Ghidra code extent.
-Its shared general selector now has a dedicated complete-function exact acceptance unit; the 1608-byte primary page itself remains nonexact.
+`UpdateMenuPage01` at `0x43A0A0` is byte exact in `menu-primary`: all
+1,608 bytes and 116 linked fields, including its three dispatch tables.
+The maintained source is `src/MenuPrimary.cpp`. `SelectMenuItem` also has
+[its own exact `/GL` unit](#2026-12-24-the-selector-is-a-gl-function-with-a-private-convention).
+The caller, `UpdateMenuController` at `0x4399B0`, remains open: the configured
+caller graph still passes the page argument on the stack instead of in EAX.
+Earlier compiler measurements below describe their individual checkpoints.
 
 ## Exact preceding intro page
 
@@ -170,9 +173,9 @@ An explicit high-limit return followed by `value & (value<0 ? 0 : -1)`
 preserves the native `ECX` value / `EDX` selection receiver and restores
 the exact signed-mask sequence. The maintained full body is now
 **33/33 strict exact**, with a unique normal-COFF COMDAT, no relocation
-fields and a cold replay of every byte. The result covers only the shared
-selector, not the still nonexact 1608-byte menu page. The original nominal
-class/translation-unit identity remains unknown.
+fields and a cold replay of every byte. That checkpoint covered only the shared selector. The later `/GL` result
+below supersedes it and closes the primary page in its own context. The
+original nominal class and translation-unit partition remain unknown.
 
 ## 2026-12-22: 2-byte residual
 

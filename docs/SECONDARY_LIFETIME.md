@@ -1,17 +1,12 @@
 # Secondary lifetime, counters and actor ownership
 
-Fourteen new complete source mappings cover355 target bytes. Twelve complete
-unique public primary-TU owners pass246 exact bytes/eight address fields. The
-base program constructor and generated deleting entry remain non-exact. Total
-state at this lifetime checkpoint was2,097 candidates,385 reviewed boundaries,291 mappings and168 exact /
-22,118 bytes. Thirty-six new origin reviews add34 indeterminate and two verified
-compiler exclusions; origins are90 authored,283 indeterminate,10 excluded and
-1,714 pending.
-
-Later full actor lifecycle/pair source, refined member construction and six
-additional exact owners are recorded in [SECONDARY_ACTOR](SECONDARY_ACTOR.md).
-Its current source/gap and progress counts supersede the source-open lifecycle
-status below.
+`SecondaryProgramBaseConstructor` has maintained source but no matching
+unit. Its 38-byte candidate came from a support TU. The scalar deleting entry
+is classified as compiler-generated; the ordinary manager destructor is exact.
+The table and early measurements below record the lifetime checkpoint.
+See [SECONDARY_ACTOR.md](SECONDARY_ACTOR.md) for the later constructor and
+destructor bodies, and [SECONDARY_ACTOR_STATE.md](SECONDARY_ACTOR_STATE.md) for
+the exact state updater called by the actor adapter.
 
 | Owner | Address | Full bytes | Current result |
 | --- | --- | ---: | --- |
@@ -19,7 +14,7 @@ status below.
 | SecondaryProgramBaseDestructor | 40FFF0 | 36 | Exact;2 fields |
 | SecondaryProgramDerivedConstructor | 410D20 | 38 | Exact;2 fields |
 | SecondaryManagerDestructor | 40FF10 | 47 | Exact;3 fields |
-| SecondaryManagerDeletingDestructor | 40FF40 | 71 | Source-generated30/62; public aliases, not exact |
+| SecondaryManagerDeletingDestructor | 40FF40 | 71 | Compiler-generated; candidate aliases, no exact claim |
 | SecondaryDefaultExecute | 40FD40 | 3 | Exact;0 fields |
 | SecondaryDefaultInt | 40FE30 | 5 | Exact;0 fields |
 | SecondaryDefaultIntPointer | 40FE40 | 5 | Exact;0 fields |
@@ -83,8 +78,8 @@ No clamps, guards or inferred timer semantics are added. All90 bytes agree.
 Actor update411600 adds the actual base-manager size103C and calls the full state
 update411750. Independent RET decoding ends at41160B: the first13-byte explicit
 span included an adjacent CC, so the real owner is12 bytes, established before
-the compiler comparison. This is an ordinary adapter, not an EH funclet. Source
-declares the real, still-source-open state boundary and does not supply a stub.
+the compiler comparison. This is an ordinary adapter, not an EH funclet.
+The [state updater it calls](SECONDARY_ACTOR_STATE.md) now has its own exact proof.
 
 Independent exhaustive fields are program destructor DIR32/vptr at8 and REL32/
 free at18; manager destructor vptr9 and operator-delete calls25/31; derived
@@ -95,13 +90,11 @@ contributions, current receipts and every byte are checked.
 
 ## Complete large-owner and EH review
 
-Full actor constructor699 establishes base103C plus appended state163C, total
-2678. Its699 bytes initialize the embedded VM/manager, publish494074, reset/clear
-state, set vectors/timers/nodes/sentinels and perform script lookup. It remains
-source-open. Main actor destruction384 covers unlinking, master slot release,
-ten animation-id detach paths, actor references, mesh deletion and base thread
-cleanup. EH-bearing lifecycle acceptance remains open; its main body is not
-cropped into a non-EH exact claim.
+The 699-byte actor constructor establishes a `0x103C` base and `0x163C` of
+actor state. The 384-byte destructor covers unlinking, slot release, animation
+and mesh cleanup, actor references and base-thread cleanup. Both now have
+maintained source in `src/SecondaryActorLifetime.cpp`; exactness is still open.
+The [actor lifecycle notes](SECONDARY_ACTOR.md) supersede this boundary review.
 
 Actor-state update411750..4127D5 owns4230 bytes, including6+3 internal alignment
 bytes omitted from Ghidra's sparse4221-byte body. Full Ghidra export and an
@@ -114,8 +107,7 @@ Its complete flow snapshots13 DWORDs of motion state, applies interpolation,
 position/boundary logic, script stepping and hooks, damage/scaled-counter logic,
 eight animation IDs, mesh vertex deformation, timers and frame/status updates.
 The processed4000 flag is set by the state update and cleared by the master
-scheduler on successful stepping. Returns include0,1 and-1. No source or stronger
-original-authorship claim is supplied for this4230-byte owner.
+scheduler on successful stepping. Returns include0,1 and-1. This review preceded the source and exact proof for the 4,230-byte owner.
 
 Actual GS/EH handler48A738/27 checks the registration cookie, selects
 FuncInfo49FB78 and jumps to CxxFrameHandler3. The info magic19930522 and one-state

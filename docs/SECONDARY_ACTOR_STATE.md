@@ -1,13 +1,14 @@
 # Complete secondary actor state update
 
-The complete 4,230-byte actor state updater is mapped but not yet exact.
-Several of its callees, including the 561-byte transition selector and the
-animation position helpers, now have strict proofs. See the generated
-[progress ledger](PROGRESS.md) for repository totals.
+`UpdateSecondaryActorState` is [byte exact](#2026-12-26-updatesecondaryactorstate-is-exact)
+in `update-secondary-actor-state-backlog`: all 4,230 bytes and 126 linked fields.
+This is the state updater at `0x411750`, not the separate 16,556-byte
+[instruction dispatcher](SECONDARY_HOST_DISPATCH.md), which remains open.
+Earlier measurements below are historical checkpoints.
 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
-| UpdateSecondaryActorState | 411750 | 4230 | 4,184 bytes, 2,559 differ (2026-12-24, `update-secondary-actor-state-backlog`) |
+| UpdateSecondaryActorState | 411750 | 4230 | Exact; 126 fields |
 | SelectSecondaryActorTransition | 417B40 | 561 | Exact; 8 fields |
 | AdvanceSecondaryMotion | 459540 | 75 | Exact; 2 fields |
 | ComposeSecondaryMotion | 459590 | 215 | Source present; non-exact |
@@ -22,7 +23,7 @@ animation position helpers, now have strict proofs. See the generated
 | SecondaryGlobalStatusBits | 410780 | 28 | Exact; 1 field |
 | AddSecondaryActorScore | 40CEB0 | 51 | Exact; 3 fields |
 | IncrementSecondaryCollisionCount | 40BB10 | 19 | Exact; 2 fields |
-| AddSecondaryCollisionValue | 40BAA0 | 95 | Source present; non-exact |
+| AddSecondaryCollisionValue | 40BAA0 | 95 | Exact; 11 fields (`add-secondary-collision-value-backlog`) |
 
 ### Scene displacement and graze table ownership (2026-12-13)
 

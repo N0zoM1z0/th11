@@ -4,11 +4,12 @@ Later motion/death work closes orbit255, aim495, both12-byte callbacks, angle
 difference101 and life HUD144. Death703 now has complete non-exact source;
 see [SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md).
 
-The complete controller431070/2888 now has maintained source in
-`src/SecondaryPlayerController.cpp`. Its reviewed owner includes2867 code bytes,
-one NOP and five switch entries through431BB7. The controller backlog context produces
-2,800 bytes with 2,238 normalized diagnostic differences. It remains non-exact;
-its table and late projectile paths are not cropped.
+`UpdateSecondaryPlayerController` at `0x431070` has maintained source in
+`src/SecondaryPlayerController.cpp`. Its 2,888-byte owner includes one alignment
+NOP and five switch cells. The current configured diagnostic is 2,852 bytes
+with 2,144 masked and 2,499 positioned differences. The [wide control](#combine-the-native-drop-joins-and-region-cursors-without-a-forced-timer-spill)
+recovers the native drop-call ABI but is not exact. Earlier measurements below
+report their own checkpoints.
 
 ## Standalone movement accessors
 

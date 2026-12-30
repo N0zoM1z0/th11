@@ -49,13 +49,13 @@ For an agent handoff, read that resume note before launching builds.
 proof families to keep and which caches can be regenerated.
 
 Maintained source covers large actor, damage, projectile, controller and emitter
-routines alongside complete byte-exact helpers. Source coverage and exact codegen
-remain separate; the current counts come from the generated ledgers above.
-The Windows i386 production build, full runtime and portability are open.
+routines alongside byte-exact function bodies, including `ExecuteAnimationVm`.
+The generated ledgers distinguish those results from source coverage. A complete
+native Windows i386 product and whole-executable byte equality are still open.
 
 | Current area | Details |
 | --- | --- |
-| Pause, continue/game-over and replay/record-name editing | [pause3212](docs/PAUSE_MENU.md), [continuation3192](docs/PAUSE_CONTINUE_MENU.md) |
+| Pause, continue/game-over and replay/record-name editing | [pause menu](docs/PAUSE_MENU.md), [continue menu](docs/PAUSE_CONTINUE_MENU.md) |
 | Renderer quad construction/submission | [quads](docs/ANIMATION_QUAD.md), [submission](docs/ANIMATION_VM_DRAW.md), [projection/fog](docs/ANIMATION_PROJECTED_QUAD.md), [immediate modes](docs/ANIMATION_IMMEDIATE_DRAW.md) |
 | Secondary script interpreter, stack and threads | [script evidence](docs/SECONDARY_SCRIPT.md) |
 | Secondary program installation and context selection | [program evidence](docs/SECONDARY_PROGRAM.md) |
@@ -65,7 +65,8 @@ The Windows i386 production build, full runtime and portability are open.
 | Secondary actor state, damage and projectiles | [state](docs/SECONDARY_ACTOR_STATE.md), [damage](docs/SECONDARY_DAMAGE.md), [projectiles](docs/SECONDARY_PROJECTILES.md) |
 | Player controller, lifetime and emitter reset | [controller](docs/SECONDARY_PLAYER_CONTROLLER.md), [lifetime](docs/SECONDARY_PLAYER_INITIALIZATION.md), [reset](docs/SECONDARY_EMITTER_RESET.md), [pattern callbacks](docs/SECONDARY_PATTERN_CALLBACKS.md) |
 | Streaming factories and lifetime ownership | [factory evidence](docs/MUSIC_FACTORIES.md) |
-| Device setup and buffer recreation | [device evidence](docs/AUDIO_DEVICE.md) |
+| Direct3D initialization and viewport | [render device](docs/DEVICE_INITIALIZATION.md) |
+| DirectSound setup and buffer recreation | [audio device](docs/AUDIO_DEVICE.md) |
 | Streaming buffers, decoder state and fades | [streaming evidence](docs/MUSIC_STREAM.md) |
 | Audio command queue and streaming worker | [audio queue evidence](docs/SOUND_QUEUE.md) |
 | Animation interpolation, layer dispatch and allocation | [interpolation/dispatch evidence](docs/ANIMATION_TWEEN_DISPATCH.md) |
