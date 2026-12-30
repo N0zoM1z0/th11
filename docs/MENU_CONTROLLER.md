@@ -1,9 +1,10 @@
 # Complete menu controller
 
-UpdateMenuController at4399B0 has complete natural C++ source in
-src/MenuController.cpp/.hpp. The reviewed owner is1,224 bytes, including all
-sixteen switch cells. The isolated VC9 /GL context generated1,192 bytes and remains
-non-exact. All36 physical call sites are present; no new exact unit is claimed.
+`UpdateMenuController` at `0x4399B0` has maintained source in
+`src/MenuController.cpp`. The reviewed 1,224-byte owner includes all sixteen
+switch cells and 36 call sites. The [current diagnostic](#put-the-idle-demo-branch-after-the-dispatch-jump)
+is 1,220 bytes with 895 positioned differences; whole-owner exactness remains
+open.
 
 ## Ownership and real entry
 
@@ -51,9 +52,10 @@ optional opcode4 and opcode2. Entry mode is reloaded after the commands, before
 the statistics write. Page0 marks four cached renderer files, signals/clears the
 cached ASCII overlay ID, restores selection/difficulty and routes entry modes
 into the shared primary, extra or replay page blocks. All sixteen page selectors
-and the shared audio-reset routes are implemented. The current graph supplies primary, audio, joystick and music-room bodies;
-seven other page handlers remain source-open ordinary declarations; their observed private register inputs
-are recorded separately and are not forced into the source ABI.
+and the shared audio-reset routes are implemented. All of the page handlers
+now have maintained source. The configured controller graph does not link every
+page body, and several private argument registers still differ. Their observed
+native inputs are not forced into the source ABI.
 
 The timer copies current to previous, uses a fast increment only between the
 promoted float0.99 double and float1.01 bounds, otherwise rounds the elapsed sum
@@ -94,6 +96,26 @@ masked differences in this graph. The destructor is 421 of 429 bytes. Adding
 its cleanup and stage-link objects shrinks it to 370 and the factory to 178,
 so keep that experiment separate. Evidence:
 `.analysis/menu-controller-next/{native-idle-demo.txt,real-menu-configured-fields.log,real-menu-warm-fields.log,native-demo-direct-save-caller.log}`.
+
+### Put the idle-demo branch after the dispatch jump
+
+Reset the idle counter when input is present, then select the entry mode with
+one conditional expression. Keeping the zero-extended input as an `int`
+produces `TEST EAX,EAX` instead of `TEST AX,AX`, so the zero-input jump at
+`+0x20` now lands at `+0xC5`, after the dispatch jump, just as in the native
+owner. The normal entry and title-audio paths match through the dispatch range
+check; the first positioned difference is the branch displacement at `+0xBA`.
+The warm and configured links agree at 1,220 bytes with all 101 field roles,
+632 masked and 895 positioned differences. The table starts four bytes early.
+All 34 affected exact units passed in 23 cold contexts
+(`.analysis/menu-controller-next/native-idle-edge-affected-cold.log`).
+
+The ordinary page-1 route is still emitted 67 bytes late. The configured link
+passes `UpdateMenuPage01` its argument on the stack, unlike the native EAX
+argument in all four calls. The separate exact page-1 context uses EAX but
+merges two of the caller's sites. Compare the support graphs before changing
+the shared page-1 exit. Evidence:
+`.analysis/menu-controller-next/{native-idle-edge-configured-fields,native-idle-edge-page-offsets,primary-page-cold-call-sites}.log`.
 
 The 78-byte marker `MarkMenuFileAnimations` is strict cold
 linked-PE **78/78 exact** (`menu-mark-file-animations`). The registered

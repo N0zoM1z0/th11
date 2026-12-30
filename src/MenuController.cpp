@@ -92,18 +92,15 @@ __forceinline void AdvanceTime(StageTimerView *time)
 int __stdcall UpdateMenuController(MenuControllerView *self)
 {
     int entryMode;
-    if (self->page.page != 1) entryMode = g_MenuEntryMode;
-    else
+    if (self->page.page == 1)
     {
-        const unsigned short input = static_cast<unsigned short>(g_InputState.current);
+        const int input = static_cast<unsigned short>(g_InputState.current);
         g_MenuIdleFrames = Add(g_MenuIdleFrames, 1);
-        if (!input && g_MenuIdleFrames >= 1800) entryMode = LoadIdleMenuDemo();
-        else
-        {
-            if (input) g_MenuIdleFrames = 0;
-            entryMode = g_MenuEntryMode;
-        }
+        if (input) g_MenuIdleFrames = 0;
+        entryMode = input || g_MenuIdleFrames < 1800 ? g_MenuEntryMode : LoadIdleMenuDemo();
     }
+    else
+        entryMode = g_MenuEntryMode;
 
     if ((self->flags & 1) && (self->musicDelay = Add(self->musicDelay, 1)) >= 5)
     {
