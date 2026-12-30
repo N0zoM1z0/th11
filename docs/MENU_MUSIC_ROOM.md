@@ -347,9 +347,19 @@ bodies also needs a compatible link context. With the menu-difficulty
 support objects, the start helper still matches but VC9 propagates the
 page's constant selection into the wave helper. It shrinks from 123 to 117
 bytes and returns with `RET 4` instead of `RET 8`. The 29-byte page control
-then has 484 differences, including a shifted closing entry. Test a caller
-with a variable selection before replacing the page bindings. Evidence:
-`.analysis/menu-room-next/page-native-audio-bindings.log`.
+then has 484 differences, including a shifted closing entry. Retaining the
+existing variable-selection probe caller restores the native `RET 8` and
+returns the nonvolatile page to 84 positioned differences with the real
+bindings. Relinking each helper as the primary object gives zero differences
+across all 123 and 75 bytes, including their five and eight address fields.
+This gives a suitable link context to revisit when the page next changes.
+Evidence: `.analysis/menu-room-next/{page-native-audio-wave-caller,page-native-audio-primary-order}.log`.
+
+Naming the footer file changes the row layout again; also naming the returned
+ID preserves the switch entries but leaves 186 differences. Sharing the rounded
+scroll delta with the count/Y word ties the 84-byte baseline, while sharing the
+comment ID cursor introduces new differences. Keep the two-word record.
+Evidence: `.analysis/menu-room-next/{page-opening-natural-lifetimes,page-shared-scratch-phases}.log`.
 
 ## Exact line copy
 
