@@ -326,6 +326,21 @@ object in four existing menu link graphs does not change the 29-byte
 control's residual, so link order alone is not the answer.
 Evidence: `.analysis/menu-room-next/{page-opening-work-record.log,page-work-row-value-parser-side.log,page-real-link-contexts.log}`.
 
+Reordering the copier's parameters preserves its 89-byte body in the menu
+link. Putting the destination first or between the register inputs still
+leaves the same 29-byte page residual, and putting the count first adds six
+differences. Separate scratch records also lose the native switch layout.
+Keep the copier signature and work on the parser's caller. Evidence:
+`.analysis/menu-room-next/page-parser-abi-and-scratch.log`.
+
+Binding the real `QueueMusicWaveRequest` and `StartSecondaryGameplayAudio`
+bodies also needs a compatible link context. With the menu-difficulty
+support objects, the start helper still matches but the wave request shrinks
+from 123 to 117 bytes. The 29-byte page control then has 484 differences,
+including a shifted closing entry. Keep the existing page calls until the
+real-body context preserves the call sequence. Evidence:
+`.analysis/menu-room-next/page-native-audio-bindings.log`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
