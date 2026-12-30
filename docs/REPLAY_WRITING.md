@@ -190,6 +190,13 @@ for the stream cursor and raw buffer and the two-byte secondary destination
 addition; the current `LEA` uses an extra byte there.
 Evidence: `.analysis/replay-writer-next/{native-serialization.txt,stage-payload-cold-warm.log,extra-direct-destination-side.log,serialization-extra-roles.log}`.
 
+Binding the allocation or compressor input by reference does not move either
+stack home. Binding the secondary destination restores `ADD`, but puts the
+byte count in ECX, lengthening the subtraction from the cursor. Rounding the
+final comment length instead of its cursor shrinks the complete link to 1,855
+bytes and 548 positioned differences. It changes the final write's size and
+handle registers without helping either copy. See
+`.analysis/replay-writer-next/{stage-payload-home-and-secondary-roles,stage-payload-signed-comment-length-side,stage-payload-user-roles}.log`.
 
 ## Segment allocator (`0x437300`)
 

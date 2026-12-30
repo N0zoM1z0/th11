@@ -402,7 +402,11 @@ modulo and an explicit signed quotient both emit the same unsigned multiply
 for this bounded loop and leave the same three differences. Changing the
 loop counter itself to unsigned changes the glyph and loop branches but
 not the column register. A typed print receiver also ties the baseline.
-See `.analysis/replay-save-draw-next/{keyboard-palette-renderer,keyboard-receiver-and-signed-grid}.log`.
+Naming the wrap predicate, passing it to an inline position helper, and
+wrapping the position array in a typed view all retain the same three bytes.
+Binding the column by reference shrinks the owner by two bytes. Publishing
+the palette after glyph selection either shrinks the loop or shifts its
+fields without recovering ECX. See `.analysis/replay-save-draw-next/{keyboard-palette-renderer,keyboard-receiver-and-signed-grid,keyboard-wrap-position-boundary,keyboard-glyph-selection-join}.log`.
 
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that
