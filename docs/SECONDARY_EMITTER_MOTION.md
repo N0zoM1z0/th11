@@ -92,18 +92,22 @@ operands and already reviewed game-state bindings identify these corrections:
 | `+0x216..+0x226` | Skip the penalty when `g_SecondaryReplayCurrent->mode` (`0x4A8EB8`, member `+0x10`) is 1 | `g_SecondaryControllerMode->mode` |
 | `+0x282..+0x2AF` | Subtract `0x400` from `g_SecondaryControllerGauge` (`0x4A5744`), then clamp to `[-0x400, 0x400]` | `g_SecondaryPlayerValue` |
 
-The bindings are documented here for the next source pass, not changed by
-this handoff. After correcting them, compare the complete death owner and
-its controller caller; use `scripts/replay-exact-units.py --file
-src/SecondaryPlayerDeath.cpp` for affected exact consumers. The first emitter
-cursor is also based at `idB0`, not `state`. Evidence:
-`.analysis/player-controller-next/death-owner-source-bindings.log` and the
-bindings for `decrease-retained-player-value` and the replay state in
-`config/match-units.toml`.
+A warm overlay with those bindings pairs all 24 linked fields. Start the
+emitter cursor at `idB0`, read the ID before clearing the earlier `state`
+field, and use an ascending eight-record loop. VC9 lowers its ascending
+index to the native stack countdown. The complete loop at `+0x120..+0x215`
+matches all 246 bytes, including both list searches and the back edge.
+The full overlay has 699 of 703 bytes and 205 positioned differences after
+replaying all 24 fields; the lives-display sibling remains byte-identical.
+The remaining gaps include the entry debit and register saves, status-timer
+store order, and the restores split around the gauge clamp. `/Os` shrinks the
+body to 656 bytes and is not a substitute for the pinned `/O2` profile.
 
-The current caller probe keeps the real HUD/count/fragments and
-file/script/VM inputs live. The resulting code still differs in callee saves,
-global-store scheduling and the emitter walk.
+The overlay does not change `src/SecondaryPlayerDeath.cpp`. Keep the corrected
+bindings and ID cursor for the next source pass, then replay only exact units
+that consume the changed file. Evidence:
+`.analysis/player-controller-next/{death-owner-current.txt,death-counter-and-timer.log,death-fields-current.log}`
+and the warm `death-value-debit-in-place` image.
 
 Two additional boundary/origin reviews cover246 bytes/74 instructions/two RET4:
 

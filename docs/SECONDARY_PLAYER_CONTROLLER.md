@@ -762,6 +762,24 @@ one from memory each iteration rather than carrying it across inactive
 records. Scoped exceptions and `/fp:strict` regress the earlier switch entries.
 Evidence: `.analysis/player-controller-next/{region-cursor-origin,region-controls-entry-field-replay,region-x87-policy-and-cursor,rounded-cursor-tail-side}.log`.
 
+### Use the replay state at the exhausted-lives branch
+
+At `+0x391`, state 2 reads `0x4A8EB8` and tests its `+0x10` mode field to
+choose continue instead of game over. This is `g_SecondaryReplayCurrent`,
+not the `g_SecondaryControllerMode` root at `0x4A8EB4` used by the current C++.
+Correcting just this lookup in the rounded-region control replaces one of
+105 linked field roles and leaves the 2,888-byte extent and 1,724 masked
+differences unchanged. Linking the corrected death transition as well
+lowers that to 1,037 masked differences, but its call now passes the player
+on the stack instead of in EAX. Preserve the native private call when
+integrating both fixes.
+
+The complete candidate still has five unpaired fields after the replay-root
+fix. One is the placeholder animation call: the target calls the existing
+`ExecuteAnimationVm` at `0x44B4B0`. The remaining gaps are in constant
+addresses and the HUD receiver. Evidence:
+`.analysis/player-controller-next/{native.txt,controller-replay-mode.log,controller-replay-mode-fields.log}`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
