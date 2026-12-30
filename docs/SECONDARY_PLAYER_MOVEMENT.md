@@ -283,7 +283,9 @@ the live ID and the later selection value. This preserves the two coordinate
 reloads without adding volatile accesses. The configured cold owner is
 2,896 bytes with all 16 direction-table destinations in place. Replaying
 22 calls, 31 data uses, and the 18 table fields leaves 1,841 positioned
-differences (previously 2,055). The first difference is at `+0x2A0`.
+differences (previously 2,055). The first difference is at `+0x2A0`. The frontier manifest now records those
+71 fields at the native sites; the shifted transition calls still prevent
+strict replay. See `.analysis/movement-next/current-reviewed-linkages.log`.
 The 128-byte focus window begins at
 `+0x5B1` instead of `+0x5C3` but, after rebasing both calls, differs only
 in the register used to copy and push the ID. The two animation-transition
