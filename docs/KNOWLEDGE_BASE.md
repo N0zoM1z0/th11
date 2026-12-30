@@ -6251,6 +6251,16 @@ The same cause may sit behind other residuals recorded as argument or register
 order. Try the reversed declaration on a probe copy before working on the call
 site.
 
+Declared order also affects where a stack push falls relative to the
+computation of a register argument. In the [item popup control](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference),
+declaring position before value leaves the 225-byte popup body and its two
+fields unchanged. The value still arrives in EAX, but the caller now pushes
+the position after the final quotient instruction at both sites. The new
+callers also keep position in EBX instead of ESI, so the change is not a
+whole-owner improvement. Check both the callee ABI and the complete caller
+before adopting a declaration change. Evidence:
+`.analysis/item-next/{popup-position-first-callee-field-replay,popup-formal-parameter-windows}.log`.
+
 ## Pause menu forms (2026-12-24)
 
 All three pause menus share these source forms, read from native listings:
