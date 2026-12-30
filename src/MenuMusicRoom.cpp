@@ -14,6 +14,12 @@
 
 namespace
 {
+__forceinline AnimationVmView *InstallTrackVmId(AnimationVmId &slot, const AnimationVmId &id)
+{
+    slot = id;
+    return FindAnimationVmById(g_RenderBatch, id);
+}
+
 __forceinline void SelectFirst(SecondaryDebugSelectionView *selection)
 {
     if (selection->count)
@@ -66,12 +72,20 @@ __forceinline void RefreshComment(MenuControllerView *self, MenuMusicRoomView *m
 int __stdcall UpdateMenuPage0D(MenuControllerView *self)
 {
     MenuMusicRoomView *music = reinterpret_cast<MenuMusicRoomView *>(self);
-    SecondaryDebugSelectionView *selection = &music->selection;
+    CameraVector position;
+    SecondaryDebugSelectionView *selection;
+    // The reading and row-building phases use the same two scratch words.
+    struct OpeningWork
+    {
+        int rowCursor; // Remaining bytes while reading, then the row index.
+        int value;     // Comment countdown while reading, then the Y step.
+    } work;
     switch (self->page.state)
     {
     case 0:
         if (self->page.time.current == 1)
         {
+            selection = &music->selection;
             music->selection.count = 6;
             SelectFirst(selection);
             if (!FindAnimationVmById(g_RenderBatch, MenuAnimationId(self, 0x5d)))
@@ -81,32 +95,35 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
                     reinterpret_cast<AnimationFileView *>(g_AsciiManager->animation), 0x12, 0x16);
             }
             StartMenuAnimation(self, 0x65);
-            int remaining;
             int trackCount = 0;
             char *cursor = reinterpret_cast<char *>(LoadResourceFile("musiccmt.txt",
-                reinterpret_cast<unsigned int *>(&remaining), 0));
+                reinterpret_cast<unsigned int *>(&work.rowCursor), 0));
             music->textBuffer = reinterpret_cast<unsigned char *>(cursor);
             if (!cursor) goto Close;
-            char *filename = music->filenames[0];
-            char *title = music->titles[0];
-            char *comment = music->comments[0][0];
-            while (remaining > 0)
+            if (work.rowCursor > 0)
             {
-                if (*cursor == '#' || *cursor != '@')
-                    cursor = SkipMenuMusicLine(cursor, &remaining);
-                else
+                char *comment = music->comments[0][0];
+                char *title = music->titles[0];
+                char *filename = music->filenames[0];
+                do
                 {
-                    cursor = CopyMenuMusicLine(cursor + 1, &remaining, filename);
-                    cursor = CopyMenuMusicLine(cursor, &remaining, title);
-                    for (int line = 0; line < 8; ++line)
+                    if (*cursor == '#' || *cursor != '@')
+                        cursor = SkipMenuMusicLine(cursor, &work.rowCursor);
+                    else
                     {
-                        cursor = CopyMenuMusicLine(cursor, &remaining, comment);
-                        comment += 0x42;
+                        cursor = CopyMenuMusicLine(cursor + 1, &work.rowCursor, filename);
+                        cursor = CopyMenuMusicLine(cursor, &work.rowCursor, title);
+                        work.value = 8;
+                        do
+                        {
+                            cursor = CopyMenuMusicLine(cursor, &work.rowCursor, comment);
+                            comment += 0x42;
+                        } while (--work.value);
+                        ++trackCount;
+                        filename += 0x40;
+                        title += 0x42;
                     }
-                    ++trackCount;
-                    filename += 0x40;
-                    title += 0x42;
-                }
+                } while (work.rowCursor > 0);
             }
             music->selection.count = trackCount;
             SelectFirst(selection);
@@ -118,32 +135,37 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
             music->commentTrack = 0;
             music->warningPending = 0;
         }
-        if (self->page.time.current < 10)
         {
-            int track = self->page.time.current * 2 - 2;
-            CameraVector position;
-            position.x = 64.0f;
-            position.y = static_cast<float>((96.0 - music->firstVisibleTrack * 20.0) +
-                (self->page.time.current * 40 - 40));
-            position.z = 0.0f;
-            for (; track < self->page.time.current * 2; ++track)
+            const int frame = self->page.time.current;
+            if (frame < 10)
             {
-                if (track >= music->trackCount) break;
-                music->trackVmIds[track] = CreateAnimationVmId(self->page.file, track + 0xab, 0x16);
-                AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, music->trackVmIds[track]);
-                if (!vm) music->trackVmIds[track] = AnimationVmId(0);
-                if (g_SecondaryGameplayStatistics[0x2ddfa + track])
-                    FormatTextureText(reinterpret_cast<FormattedTextVmView *>(vm),
-                        0xffffff, 0, 0, 0, 0, music->titles[track]);
-                else
-                    FormatTextureText(reinterpret_cast<FormattedTextVmView *>(vm),
-                        0xffffff, 0, 0, 0, 0, g_MenuMusicHiddenTitle, track + 1);
-                SetTrackVisibility(music, vm, track);
-                if (track == selection->current) position.x = static_cast<float>(position.x - 4.0);
-                TweenMenuMusicPosition(vm, MusicPosition(vm), &position);
-                if (track == selection->current) position.x = static_cast<float>(position.x + 4.0);
-                position.y = static_cast<float>(position.y + 20.0);
-                SetEvent(vm, static_cast<short>((track != selection->current) + 2));
+                position.x = 64.0f;
+                work.value = frame * 40 - 40;
+                position.y = static_cast<float>((96.0 - music->firstVisibleTrack * 20.0) + work.value);
+                work.rowCursor = frame * 2 - 2;
+                position.z = 0.0f;
+                if (work.rowCursor < frame * 2)
+                do
+                {
+                    if (work.rowCursor >= music->trackCount) break;
+                    AnimationVmView *vm = InstallTrackVmId(music->trackVmIds[work.rowCursor],
+                        CreateAnimationVmId(self->page.file, work.rowCursor + 0xab, 0x16));
+                    if (!vm) music->trackVmIds[work.rowCursor] = AnimationVmId(0);
+                    if (g_SecondaryGameplayStatistics[0x2ddfa + work.rowCursor])
+                        FormatTextureText(reinterpret_cast<FormattedTextVmView *>(vm),
+                            0xffffff, 0, 0, 0, 0, music->titles[work.rowCursor]);
+                    else
+                        FormatTextureText(reinterpret_cast<FormattedTextVmView *>(vm),
+                            0xffffff, 0, 0, 0, 0, g_MenuMusicHiddenTitle, work.rowCursor + 1);
+                    SetTrackVisibility(music, vm, work.rowCursor);
+                    if (work.rowCursor == music->selection.current) position.x = static_cast<float>(position.x - 4.0);
+                    TweenMenuMusicPosition(vm, MusicPosition(vm), &position);
+                    if (work.rowCursor == music->selection.current) position.x = static_cast<float>(position.x + 4.0);
+                    position.y = static_cast<float>(position.y + 20.0);
+                    const int event = work.rowCursor == music->selection.current ? 2 : 3;
+                    SetEvent(vm, static_cast<short>(event));
+                    ++work.rowCursor;
+                } while (work.rowCursor < self->page.time.current * 2);
             }
         }
         if (self->page.time.current >= 10)
@@ -164,7 +186,9 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
     case 2:
     {
         RefreshComment(self, music);
-        selection->previous = selection->current;
+        const int current = music->selection.current;
+        selection = &music->selection;
+        selection->previous = current;
         if ((g_InputState.pressed & 0x10) || (g_InputState.repeat & 0x10))
             MoveSecondaryDebugSelection(selection, -1);
         if ((g_InputState.pressed & 0x20) || (g_InputState.repeat & 0x20))
@@ -172,11 +196,12 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
         if (selection->previous != selection->current)
         {
             g_SoundManagerQueue.QueueEffect(12);
-            if (selection->current < music->firstVisibleTrack)
-                music->firstVisibleTrack = selection->current;
-            else if (selection->current >= music->firstVisibleTrack + 10)
-                music->firstVisibleTrack = selection->current - 9;
-            CameraVector position;
+            const int first = music->firstVisibleTrack;
+            const int selected = music->selection.current;
+            if (selected < first)
+                music->firstVisibleTrack = selected;
+            else if (selected >= first + 10)
+                music->firstVisibleTrack = selected - 9;
             position.x = 64.0f;
             position.y = static_cast<float>(96.0 - music->firstVisibleTrack * 20.0);
             position.z = 0.0f;
@@ -185,22 +210,30 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
                 AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, music->trackVmIds[track]);
                 if (!vm) music->trackVmIds[track] = AnimationVmId(0);
                 SetTrackVisibility(music, vm, track);
-                if (track == selection->current) position.x = static_cast<float>(position.x - 4.0);
+                if (track == music->selection.current) position.x = static_cast<float>(position.x - 4.0);
                 float delta = MusicPosition(vm)->y - position.y;
                 double distance = fabs(delta);
                 if (distance < 40.0f) TweenMenuMusicPosition(vm, MusicPosition(vm), &position);
                 else *MusicPosition(vm) = position;
-                if (track == selection->current) position.x = static_cast<float>(position.x + 4.0);
+                if (track == music->selection.current) position.x = static_cast<float>(position.x + 4.0);
                 position.y = static_cast<float>(position.y + 20.0);
-                SetEvent(vm, static_cast<short>((track != selection->current) + 2));
+                const int event = track == music->selection.current ? 2 : 3;
+                SetEvent(vm, static_cast<short>(event));
             }
             if (music->nextCommentLine >= 8) music->warningPending = 0;
         }
         if (g_InputState.pressed & 0x80001)
         {
-            for (int line = 0; line < 8; ++line)
-                SignalTree(FindAnimationVmById(g_RenderBatch, music->commentVmIds[line]), 3);
-            music->commentTrack = selection->current;
+            const AnimationVmId *id = music->commentVmIds;
+            int remainingComments = 8;
+            do
+            {
+                const AnimationVmId current = *id;
+                RenderBatchView *renderer = g_RenderBatch;
+                SignalTree(FindAnimationVmById(renderer, current), 3);
+                ++id;
+            } while (--remainingComments);
+            music->commentTrack = music->selection.current;
             music->nextCommentLine = 0;
             self->page.time.SetFrame(-1);
             if (!g_SecondaryGameplayStatistics[0x2ddfa + music->commentTrack] && !music->warningPending)
@@ -211,7 +244,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
                 music->warningPending = 1;
                 return 0;
             }
-            EnqueueMenuMusicLoad(0, music->filenames[selection->current]);
+            EnqueueMenuMusicLoad(0, music->filenames[music->selection.current]);
             if (reinterpret_cast<unsigned char *>(&g_MainRuntime)[0x200] & 0x10)
                 EnqueueSoundCommand(&g_SoundManagerQueue, 4, 0, "dummy");
             EnqueueSoundCommand(&g_SoundManagerQueue, 2, 0, "dummy");
@@ -239,6 +272,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
             g_SoundManagerQueue.QueueEffect(11);
             self->page.state = 3;
             self->page.time.SetFrame(-1);
+            return 0;
         }
         break;
     }
@@ -251,7 +285,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
             SetConfigurationMenuPage(&self->page, 1);
             EnqueueMenuMusicLoad(0, "bgm/th11_00.wav");
             EnqueueMenuMusicStart(0, 0);
-            PopConfigurationSelection(selection);
+            PopConfigurationSelection(&music->selection);
         }
         break;
     }

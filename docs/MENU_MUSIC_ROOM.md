@@ -316,15 +316,24 @@ sequence but shifts the row and switch layout later, so it cannot yet be
 combined. Both memory-initialization controls are still private.
 Evidence: `.analysis/menu-room-next/{page-stack-color-trace.log,page-reuse-row-count-fields.log,page-comment-first-fields.log}`.
 
-A two-word scratch record holding the byte count and a shared countdown/Y
-step removes both volatile initializations. It still uses a memory decrement
-and `FIADD`, keeps the three copy calls in place, and leaves 84 differences
-at the full extent. Taking the loader count's address puts the pair at
-`[esp+0x2C]`/`[esp+0x30]` instead of the two native homes. Grouping the other
-parser pointers with the pair grows the frame. Making the page the primary
-object in four existing menu link graphs does not change the 29-byte
-control's residual, so link order alone is not the answer.
-Evidence: `.analysis/menu-room-next/{page-opening-work-record.log,page-work-row-value-parser-side.log,page-real-link-contexts.log}`.
+The tracked page uses a two-word scratch record for byte count/row index
+and comment countdown/Y step. It restores the memory decrement, `FIADD`,
+all three copy call offsets, and all four switch entries without volatile
+initializers. The configured cold link emits all 2,668 bytes and pairs all
+94 fields, leaving 80 masked and 84 positioned differences. Of those 84,
+55 are stack displacements; the other 29 are at precisely the same offsets
+as in the volatile control. Taking the loader count's address puts the pair
+at `[esp+0x2C]`/`[esp+0x30]`; the native homes
+are `[esp+0x10]` and `[esp+0x24]`. The first row ID is also stored before
+the lookup argument is pushed, rather than after the renderer load. That
+moves the only displaced field from native `+0x277` to `+0x279`.
+`.analysis/menu-room-next/page-native-offset-bindings.json` records all 94
+positions; moving just that one field in the private replay leaves 84
+differences. Grouping the other parser pointers with the pair grows the
+frame. Making the page the primary object in four existing menu link graphs
+does not change the 29-byte control's residual, so link order alone is not the
+answer. All 19 affected exact units passed their cold comparisons.
+Evidence: `.analysis/menu-room-next/{page-work-record-configured-cold-fields,page-work-record-affected-cold,page-work-row-value-parser-side,page-real-link-contexts}.log`.
 
 Reordering the copier's parameters preserves its 89-byte body in the menu
 link. Putting the destination first or between the register inputs still
@@ -335,10 +344,11 @@ Keep the copier signature and work on the parser's caller. Evidence:
 
 Binding the real `QueueMusicWaveRequest` and `StartSecondaryGameplayAudio`
 bodies also needs a compatible link context. With the menu-difficulty
-support objects, the start helper still matches but the wave request shrinks
-from 123 to 117 bytes. The 29-byte page control then has 484 differences,
-including a shifted closing entry. Keep the existing page calls until the
-real-body context preserves the call sequence. Evidence:
+support objects, the start helper still matches but VC9 propagates the
+page's constant selection into the wave helper. It shrinks from 123 to 117
+bytes and returns with `RET 4` instead of `RET 8`. The 29-byte page control
+then has 484 differences, including a shifted closing entry. Test a caller
+with a variable selection before replacing the page bindings. Evidence:
 `.analysis/menu-room-next/page-native-audio-bindings.log`.
 
 ## Exact line copy
