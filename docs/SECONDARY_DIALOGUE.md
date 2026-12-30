@@ -442,6 +442,18 @@ Re-expressing the portrait operand as a typed member or a byte copy gives the
 same code, and moving the clear helper to a companion LTCG object loses eight
 bytes. Evidence: `.analysis/dialogue-next/{speech-tail-near-native-fields,speech-seven-reset-swapped-local,portrait-payload-member-views,clear-event-placement-in-matching-graph}.log`.
 
+### Keep the stage 7 mode test ahead of its first operand load
+
+The table-aligned 6,980-byte control still hoists the first sprite operand
+before the mode branch in stage 7. Its two later mode-2 binds each use a
+six-byte master load instead of the native five-byte EAX load. Reusing the
+stage 1–6 bind helpers recovers both EAX loads in one mode-2 arm without
+undoing the operand hoist. The complete owner shrinks to 6,976 bytes. Keeping
+only the file-valued helper can retain 6,980 bytes while shifting the later
+switch tables. Use the separate per-stage comparisons, not total length, to
+judge the next branch/lifetime change. Evidence:
+`.analysis/dialogue-next/{resume-stage-seven-pair,portrait-stage-seven-followup}.log`.
+
 ### Restore the wait width with the renderer passed by value
 
 In the by-value renderer control, `wait.current <= 0` makes VC9 initialize

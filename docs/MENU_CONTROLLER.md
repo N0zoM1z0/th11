@@ -397,8 +397,12 @@ An inline glyph helper with an `int` return or output parameter reproduces
 all three remainder differences after field replay; a `short` return grows
 the function. Copying the pause keyboard's volatile renderer load shortens
 this owner to 948 bytes. An affine color calculation restores ECX in a
-964-byte link, but still changes 25 bytes in the palette setup. See
-`.analysis/replay-save-draw-next/{keyboard-glyph-result,keyboard-palette-select,keyboard-palette-renderer}.log`.
+964-byte link, but still changes 25 bytes in the palette setup. Signed
+modulo and an explicit signed quotient both emit the same unsigned multiply
+for this bounded loop and leave the same three differences. Changing the
+loop counter itself to unsigned changes the glyph and loop branches but
+not the column register. A typed print receiver also ties the baseline.
+See `.analysis/replay-save-draw-next/{keyboard-palette-renderer,keyboard-receiver-and-signed-grid}.log`.
 
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that
