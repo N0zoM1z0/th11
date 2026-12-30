@@ -240,8 +240,7 @@ function = "UpdateMenuPage0D"
 unit = "menu-music-room"
 candidate_size = 2668
 target_sha256 = "e1ebefa6a2753cd9fcebc81deda7c1ea3d70b3632e60b172a5a95e7ad0362914"
-residual = ["3E", "7B", "84", "88", "8F", "91", "A3", "A5-A6", "AF", "CA", "D3", "D9", "E5", "E7", "E9", "EB", "FC-103", "107", "110", "11C", "125", "133", "13A", "13E", "143", "14A", "153", "15A", "15E", "18F", "1A0", "1AB", "1B8", "1FB", "20C", "216", "23F", "243", "247", "266", "271-278", "292", "2A2", "2B9", "2DD", "346", "34B", "355", "574", "618", "61C", "634", "65B", "677", "67B", "681", "685", "6CF", "6F4", "71D", "743", "79B", "8ED", "923", "9AB"]
-
+residual = ["7B", "84", "8F", "91", "A3", "A6", "D3", "D9", "E5", "E9", "FC-103", "272-278"]
 [frontier.stage-update-callback]
 function = "StageUpdateCallback"
 unit = "stage-update-callback"

@@ -317,8 +317,8 @@ sequence but shifts the row and switch layout later, so it cannot yet be
 combined. Both memory-initialization controls are still private.
 Evidence: `.analysis/menu-room-next/{page-stack-color-trace.log,page-reuse-row-count-fields.log,page-comment-first-fields.log}`.
 
-The tracked page uses a two-word scratch record for byte count/row index
-and comment countdown/Y step. It restores the memory decrement, `FIADD`,
+The earlier tracked page used a two-word scratch record for byte count/row
+index and comment countdown/Y step. It restores the memory decrement, `FIADD`,
 all three copy call offsets, and all four switch entries without volatile
 initializers. The configured cold link emits all 2,668 bytes and pairs all
 94 fields, leaving 80 masked and 84 positioned differences. Of those 84,
@@ -355,13 +355,12 @@ bindings. Relinking each helper as the primary object gives zero differences
 across all 123 and 75 bytes, including their five and eight address fields.
 Evidence: `.analysis/menu-room-next/{page-native-audio-wave-caller,page-native-audio-primary-order}.log`.
 
-The page now uses the two reviewed audio declarations instead of its local
-aliases. Their canonical primary owners still pass the strict 123-byte and
-75-byte comparisons. The configured page fixture still anchors the calls;
-it pairs all 94 fields and retains 84 positioned differences and all four
-table destinations. The current combined warm link with the variable-selection
-caller retains the same page result and the wave helper's full 123-byte,
-five-field match. All 19 affected exact units passed in 16 cold contexts.
+The page uses the two reviewed audio declarations instead of its local
+aliases. Their canonical primary owners passed the strict 123-byte and
+75-byte comparisons. The configured page fixture still anchors the calls.
+When the bindings changed, the configured and combined warm links both
+retained the 84-byte residual and all four destinations, and the warm wave
+helper retained its full 123-byte, five-field match. All 19 affected exact units passed in 16 cold contexts.
 The controller's separate title-load alias is unchanged.
 Evidence: `.analysis/menu-room-next/{page-reviewed-audio-configured-fields.log,page-reviewed-audio-symbol-agreement.log,page-reviewed-audio-combined-current.log,page-reviewed-audio-affected-cold.log,page-reviewed-audio-queue-music-wave-request-strict.json,page-reviewed-audio-start-secondary-gameplay-audio-strict.json}`.
 
@@ -385,10 +384,30 @@ byte for byte. In the configured link the two-word record has one 8-byte
 stack color. Splitting it puts the byte count at the native `[esp+0x10]`,
 but puts the comment countdown in ESI and the comment pointer on the stack,
 the reverse of the native loop. The third copy then begins three bytes
-late. A separate scalar word emits the same result; sharing that word with
-the later confirmation countdown does not restore either role. Work on the
-comment-pointer and countdown lifetimes together before moving more homes.
-Evidence: `.analysis/menu-room-next/{reviewed-audio-configured-c2-colors,work-row-publication-separate-opening-value-c2-colors,page-separated-opening-value-parser-side,page-separated-opening-value-current.log}`.
+late. The register trace shows the separate word claims ESI with priority
+64; with the original aggregate, the comment pointer claims ESI with
+priority 50. Evidence: `.analysis/menu-room-next/{page-parser-register-contrast.log,reviewed-audio-configured-c2-registers,work-row-publication-separate-opening-value-c2-registers,page-separated-opening-value-parser-side.log}`.
+
+## Give the comment countdown and Y step separate lifetimes
+
+Advance a record-local comment pointer through the eight lines, then pass
+its final value back to the outer traversal. This keeps the comment pointer
+in ESI and the countdown in memory. A direct integer Y step then emits
+`FILD` plus `FADDP`; binding the step through a local `const int &` restores
+`FIADD`. Giving the countdown and Y step separate declarations lets C2
+reuse one word at `[esp+0x24]` for both. The byte count and row index share
+`[esp+0x10]`, as in the target, without a scratch aggregate or `volatile`.
+
+The configured cold and warm bodies agree across all 2,668 bytes after
+replaying 94 fields, with all four switch destinations in place. The
+residual falls from 84 to 29 positioned bytes (80 to 25 masked). The
+remaining differences are the footer result and file registers, the loader
+argument register, the first two destination bases and first copy argument
+order, and publication of the opening row's VM ID. Naming the first copy's
+cursor does not change the code. Naming the footer file still shifts later
+entries. All 19 affected exact units passed across 16 cold contexts, and the
+warm link with real audio callees retains the same 29-byte residual.
+Evidence: `.analysis/menu-room-next/{page-independent-countdown-cold-fields,page-independent-countdown-cold-parser,page-independent-countdown-cold-row,page-independent-countdown-affected-cold,page-independent-countdown-combined,page-split-phases-composed}.log` and `work-row-publication-row-split-ref-phases-c2-colors`.
 
 ## Exact line copy
 

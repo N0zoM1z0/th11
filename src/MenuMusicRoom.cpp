@@ -76,12 +76,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
     MenuMusicRoomView *music = reinterpret_cast<MenuMusicRoomView *>(self);
     CameraVector position;
     SecondaryDebugSelectionView *selection;
-    // The reading and row-building phases use the same two scratch words.
-    struct OpeningWork
-    {
-        int rowCursor; // Remaining bytes while reading, then the row index.
-        int value;     // Comment countdown while reading, then the Y step.
-    } work;
+    int rowCursor; // Remaining text bytes during parsing, then the opening row index.
     switch (self->page.state)
     {
     case 0:
@@ -99,33 +94,35 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
             StartMenuAnimation(self, 0x65);
             int trackCount = 0;
             char *cursor = reinterpret_cast<char *>(LoadResourceFile("musiccmt.txt",
-                reinterpret_cast<unsigned int *>(&work.rowCursor), 0));
+                reinterpret_cast<unsigned int *>(&rowCursor), 0));
             music->textBuffer = reinterpret_cast<unsigned char *>(cursor);
             if (!cursor) goto Close;
-            if (work.rowCursor > 0)
+            if (rowCursor > 0)
             {
-                char *comment = music->comments[0][0];
+                char *nextComment = music->comments[0][0];
                 char *title = music->titles[0];
                 char *filename = music->filenames[0];
                 do
                 {
                     if (*cursor == '#' || *cursor != '@')
-                        cursor = SkipMenuMusicLine(cursor, &work.rowCursor);
+                        cursor = SkipMenuMusicLine(cursor, &rowCursor);
                     else
                     {
-                        cursor = CopyMenuMusicLine(cursor + 1, &work.rowCursor, filename);
-                        cursor = CopyMenuMusicLine(cursor, &work.rowCursor, title);
-                        work.value = 8;
+                        cursor = CopyMenuMusicLine(cursor + 1, &rowCursor, filename);
+                        cursor = CopyMenuMusicLine(cursor, &rowCursor, title);
+                        char *comment = nextComment;
+                        int commentLines = 8;
                         do
                         {
-                            cursor = CopyMenuMusicLine(cursor, &work.rowCursor, comment);
+                            cursor = CopyMenuMusicLine(cursor, &rowCursor, comment);
                             comment += 0x42;
-                        } while (--work.value);
+                        } while (--commentLines);
+                        nextComment = comment;
                         ++trackCount;
                         filename += 0x40;
                         title += 0x42;
                     }
-                } while (work.rowCursor > 0);
+                } while (rowCursor > 0);
             }
             music->selection.count = trackCount;
             SelectFirst(selection);
@@ -142,32 +139,32 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
             if (frame < 10)
             {
                 position.x = 64.0f;
-                work.value = frame * 40 - 40;
-                position.y = static_cast<float>((96.0 - music->firstVisibleTrack * 20.0) + work.value);
-                work.rowCursor = frame * 2 - 2;
+                const int &yStep = frame * 40 - 40;
+                position.y = static_cast<float>((96.0 - music->firstVisibleTrack * 20.0) + yStep);
+                rowCursor = frame * 2 - 2;
                 position.z = 0.0f;
-                if (work.rowCursor < frame * 2)
+                if (rowCursor < frame * 2)
                 do
                 {
-                    if (work.rowCursor >= music->trackCount) break;
-                    AnimationVmView *vm = InstallTrackVmId(music->trackVmIds[work.rowCursor],
-                        CreateAnimationVmId(self->page.file, work.rowCursor + 0xab, 0x16));
-                    if (!vm) music->trackVmIds[work.rowCursor] = AnimationVmId(0);
-                    if (g_SecondaryGameplayStatistics[0x2ddfa + work.rowCursor])
+                    if (rowCursor >= music->trackCount) break;
+                    AnimationVmView *vm = InstallTrackVmId(music->trackVmIds[rowCursor],
+                        CreateAnimationVmId(self->page.file, rowCursor + 0xab, 0x16));
+                    if (!vm) music->trackVmIds[rowCursor] = AnimationVmId(0);
+                    if (g_SecondaryGameplayStatistics[0x2ddfa + rowCursor])
                         FormatTextureText(reinterpret_cast<FormattedTextVmView *>(vm),
-                            0xffffff, 0, 0, 0, 0, music->titles[work.rowCursor]);
+                            0xffffff, 0, 0, 0, 0, music->titles[rowCursor]);
                     else
                         FormatTextureText(reinterpret_cast<FormattedTextVmView *>(vm),
-                            0xffffff, 0, 0, 0, 0, g_MenuMusicHiddenTitle, work.rowCursor + 1);
-                    SetTrackVisibility(music, vm, work.rowCursor);
-                    if (work.rowCursor == music->selection.current) position.x = static_cast<float>(position.x - 4.0);
+                            0xffffff, 0, 0, 0, 0, g_MenuMusicHiddenTitle, rowCursor + 1);
+                    SetTrackVisibility(music, vm, rowCursor);
+                    if (rowCursor == music->selection.current) position.x = static_cast<float>(position.x - 4.0);
                     TweenMenuMusicPosition(vm, MusicPosition(vm), &position);
-                    if (work.rowCursor == music->selection.current) position.x = static_cast<float>(position.x + 4.0);
+                    if (rowCursor == music->selection.current) position.x = static_cast<float>(position.x + 4.0);
                     position.y = static_cast<float>(position.y + 20.0);
-                    const int event = work.rowCursor == music->selection.current ? 2 : 3;
+                    const int event = rowCursor == music->selection.current ? 2 : 3;
                     SetEvent(vm, static_cast<short>(event));
-                    ++work.rowCursor;
-                } while (work.rowCursor < self->page.time.current * 2);
+                    ++rowCursor;
+                } while (rowCursor < self->page.time.current * 2);
             }
         }
         if (self->page.time.current >= 10)
