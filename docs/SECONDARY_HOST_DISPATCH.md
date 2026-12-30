@@ -2593,4 +2593,11 @@ integer tail's operand-index convention both leave the ordered-name control
 at 16,540 bytes with the `0x308` frame. The motion target reference and the
 typed `14E` script displacement also leave that allocation unchanged.
 
-Evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log}`.
+Splitting the name-size load and signed word-count division around the
+spawn packet clear does not isolate the count. A byte-count value, rounded
+numerator, reference, and inline clear taking the name size all let VC9 move
+the clear ahead of the count setup. Each leaves 16,540 bytes and frame
+`0x308` in the ordered-name control. Keep the original count/clear order and
+test pressure at the coordinate reads or elsewhere in the dispatcher.
+
+Evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.

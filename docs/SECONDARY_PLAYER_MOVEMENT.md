@@ -316,3 +316,9 @@ The scoped cold replay passed all 88 exact consumers in 49 contexts. The
 refreshed actor dispatcher still differs by six bytes after 770 field
 replays. Evidence: `.analysis/movement-next/{movement-ordinary-focus-configured-cold-fields,movement-ordinary-focus-configured-window,movement-ordinary-focus-complete-field-roles,movement-ordinary-focus-affected-cold,movement-current-focus-and-emitter-composition}.log`
 and `.analysis/actor-last/movement-focus-consumer-strict.json`.
+
+Returning whether the stop-left bind ran does not split the idle paths.
+Using that result in either or both modes, with the horizontal value passed
+by value or by reference, produces the same complete candidate after all
+71 fields are replayed. Keep the direct guards. Evidence:
+`.analysis/movement-next/movement-transition-stop-result.log`.
