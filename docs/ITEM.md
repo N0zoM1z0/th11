@@ -339,6 +339,11 @@ missing instructions. The refreshed cold owner remains at 27 differences;
 keep the popup calls unwrapped.
 Evidence: `.analysis/item-next/{popup-quotient-reference-boundary.log,popup-single-reference-structural.log,state4-scale-and-popup-composition.log,after-reset-position-checkpoint-strict.json}`.
 
+Using the rounded-component reference helper for state-4 X keeps its wrong
+addend order and reverses state-1 X as well, raising the strict difference
+count to 36. A value-returning helper ties 27. Both retain all 2,544 bytes
+and 117 fields. See `.analysis/item-next/state4-rounded-x-result.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
