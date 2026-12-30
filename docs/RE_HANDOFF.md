@@ -27,8 +27,10 @@ owners, not necessarily the latest private result. Use
 regenerate the queue. The only authored mapping without a unit at handoff is
 `SecondaryProgramBaseConstructor` (`0x40FFC0`, 38 bytes).
 
-The recent HUD/dialogue, pause draw, controller and replay-initializer
-checkpoints are diagnostic notes, not promotions. Use the generated progress
+The [ending initializer](ENDING_SEQUENCE.md#index-the-first-seen-byte-by-its-displacement)
+passed its complete cold comparison after folding the seen-field offset into
+the index. HUD/dialogue, pause draw, controller and replay-initializer
+checkpoints remain diagnostic. Use the generated progress
 and exact ledgers for accepted results. For useful prior examples see the
 [animation strip loops](ANIMATION_EXECUTION.md#finish-the-two-strip-loops),
 [interpreter frame entry](SECONDARY_SCRIPT.md#frame-entry-and-thread-start-2026-12-27),

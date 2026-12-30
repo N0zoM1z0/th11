@@ -75,7 +75,8 @@ int __stdcall InitializeEndingSequence(EndingSequenceView *self)
     if (!g_ReplayStageBonus) self->ending += 6;
     int ending = self->ending;
     EndingStatisticsView *statistics = reinterpret_cast<EndingStatisticsView *>(g_SecondaryGameplayStatistics);
-    if (!statistics->endingFlags[ending]) self->stateFlags |= 1;
+    const ptrdiff_t offset = ending + offsetof(EndingStatisticsView, endingFlags);
+    if (!reinterpret_cast<const unsigned char *>(statistics)[offset]) self->stateFlags |= 1;
     if (!statistics->completion) self->stateFlags |= 2;
     statistics->endingFlags[self->ending] = EndingSeen;
     if (g_SecondaryActorDifficulty >= 1)

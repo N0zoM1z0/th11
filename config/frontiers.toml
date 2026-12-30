@@ -165,13 +165,6 @@ candidate_size = 466
 target_sha256 = "de14fbb5e5563e02b7fbc70d54f766f202fe435d53901f2360c0d68207950c90"
 residual = ["BF-C1", "C5-C9", "CB", "E6", "128", "135", "141", "145-146", "14B-162", "167-1D3"]
 
-[frontier.initialize-ending-sequence]
-function = "InitializeEndingSequence"
-unit = "initialize-ending-sequence"
-candidate_size = 559
-target_sha256 = "99e6bae433ebfadae8dc944dc2629d78cfb7a856b75b327f31b95b6ab7263956"
-residual = ["142"]
-
 [frontier.laser-infinite-clear]
 function = "LaserInfiniteClearView::ClearBeam"
 unit = "laser-infinite-clear"

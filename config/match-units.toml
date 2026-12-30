@@ -24142,7 +24142,6 @@ linkages = [
 ]
 
 [units.initialize-ending-sequence]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/EndingSequenceInitialization.cpp"
 inputs = []

@@ -287,7 +287,9 @@ All eight units in the affected context passed cold replay:
 
 ## Complete source for the 559-byte ending initializer
 
-`InitializeEndingSequence` at `0x40EC90..0x40EEBE` now has maintained source.
+`InitializeEndingSequence` at `0x40EC90..0x40EEBE` is exact. The last
+addressing difference is described under [Index the first seen byte by
+its displacement](#index-the-first-seen-byte-by-its-displacement).
 It registers update/draw callbacks at priorities 28/52, acquires the transition
 VM, selects one of twelve e00.msg..e11.msg files, updates persistent seen and
 completion cells, loads the message and constructs its text player.
@@ -300,12 +302,12 @@ The containing scene allocation at 40F080 is 0x28 bytes and publishes 4A8D78.
 
 Full target/reference/neighbor evidence is
 `.analysis/runtime-vm-caller-40ec90-review-20261202.txt`.
-The complete primary cold contribution now has 559 bytes and all 27 fields
+The first complete primary cold contribution had 559 bytes and all 27 fields
 replayed, with seven differences:
 `.analysis/ending-sequence-initialize-lifetime-strict-20261202.json`.
-The canonical frontier is `initialize-ending-sequence`; its full diagnostic is
+The initial frontier's full diagnostic was
 `.analysis/ending-sequence-seven-primary-cold-20261202-full-replay-20261201.json`;
-the latest header-affected cold build is
+the header-affected cold build was
 `.analysis/ending-sequence-initialize-lifetime-cold-20261202.log`.
 Reversing the chained callback/link assignments restores the native store
 order. Dynamic priority calls in the producer also prevent LTCG from
@@ -335,7 +337,7 @@ but leaves four temporary-register bytes and the SIB byte; it does not close
 the factory's own 151/153-byte gap. Evidence:
 `.analysis/ending-sequence-member-20261202-full-replay-20261201.json`.
 Pointer spelling, typed statistics, unsigned index and reference-returning byte
-wrappers did not improve the complete comparison. This owner remains nonexact.
+wrappers did not improve this comparison.
 
 ## 2026-12-13: transition factory file lifetime
 
@@ -396,3 +398,16 @@ three cold contexts. No exact credit is added.
 Evidence: `.analysis/gpt-web-20261214/ending-typed-final-strict.json`,
 `ending-typed-final-build.log`, `ending-typed-affected-cold.log` and
 the `ending-new-*-strict.json` trials in the same directory.
+
+### Index the first seen byte by its displacement
+
+Compute the first seen byte's displacement as `ending + offsetof(...,
+endingFlags)` and index the statistics record's byte representation. VC9
+then emits the native base/index order at `0x40EDD2`; indexing the typed
+member directly or rebasing the pointer before the field offset leaves the
+commuted SIB. The subsequent writes still use the typed array and reload
+the ending index.
+
+The complete 559-byte `initialize-ending-sequence` contribution matches
+with all 27 fields replayed. Evidence: `.analysis/ending-flag-offset-strict.json`
+and `.analysis/ending-flag-offset-affected-cold.log`.
