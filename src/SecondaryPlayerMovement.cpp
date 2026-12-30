@@ -50,11 +50,35 @@ __forceinline void MoveScript(SecondaryDamageReferencesView *self, int script)
     SecondaryPlayerControllerView *owner = reinterpret_cast<SecondaryPlayerControllerView *>(self);
     BindAnimationScript(self->file, &owner->animation, script);
 }
+static __forceinline void PositionFocusedMovementVm(AnimationVmId &id,
+    const CameraVector &published, CameraVector &position)
+{
+    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, id);
+    if (vm == 0)
+    {
+        id.value = 0;
+        return;
+    }
+    const AnimationVmId current = id;
+    position.x = static_cast<float>(published.x + 32.0 + 192.0);
+    position.y = static_cast<float>(published.y + 16.0);
+    position.z = published.z;
+    PositionSecondaryAnimationRaw(current, &position);
+}
+
 __forceinline void SelectOffset(SecondaryEmitterObjectView *emitter, int selection)
 {
     emitter->offsets[1] = emitter->offsets[selection + 2];
     emitter->offsets[0] = emitter->offsets[1];
 }
+}
+
+static __forceinline int ReleaseMovementFocus(AnimationVmId &id, const int &direction)
+{
+    if (FindAnimationVmById(g_RenderBatch, id))
+        SignalSecondaryAnimationEvent(id, 1);
+    id.value = 0;
+    return direction;
 }
 
 int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
@@ -103,18 +127,15 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
         }
         else
         {
-            if (FindAnimationVmById(g_RenderBatch, AnimationVmId(owner->focusedId)))
-                SignalSecondaryAnimationEvent(AnimationVmId(owner->focusedId), 1);
-            owner->focusedId = 0;
-            switch (owner->direction)
+            switch (ReleaseMovementFocus(reinterpret_cast<AnimationVmId &>(owner->focusedId), owner->direction))
             {
+            case 4: dx = owner->normalSpeed; break;
+            case 3: dx = Negate(owner->normalSpeed); break;
             case 1: dy = Negate(owner->normalSpeed); break;
             case 2: dy = owner->normalSpeed; break;
-            case 3: dx = Negate(owner->normalSpeed); break;
-            case 4: dx = owner->normalSpeed; break;
             case 5: dx = Negate(owner->normalDiagonalSpeed); dy = dx; break;
-            case 6: dx = owner->normalDiagonalSpeed; dy = Negate(dx); break;
             case 7: dy = owner->normalDiagonalSpeed; dx = Negate(dy); break;
+            case 6: dx = owner->normalDiagonalSpeed; dy = Negate(dx); break;
             case 8: dx = owner->normalDiagonalSpeed; dy = dx; break;
             }
         }
@@ -222,16 +243,10 @@ storeMovement:
     CameraVector position;
     owner->position.x = static_cast<float>(owner->fixedPosition.x * (1.0 / 128.0));
     owner->position.y = static_cast<float>(owner->fixedPosition.y * (1.0 / 128.0));
-    if (!FindAnimationVmById(g_RenderBatch, AnimationVmId(owner->focusedId))) owner->focusedId = 0;
-    else
-    {
-        position.x = static_cast<float>(owner->position.x + 32.0 + 192.0);
-        position.y = static_cast<float>(owner->position.y + 16.0);
-        position.z = owner->position.z;
-        const AnimationVmId focusedId(owner->focusedId);
-        PositionSecondaryAnimationRaw(focusedId, &position);
-    }
-    if (Selection() == 4 && !Hud()->blocked)
+    AnimationVmId &id = reinterpret_cast<AnimationVmId &>(owner->focusedId);
+    PositionFocusedMovementVm(id, owner->position, position);
+    const int selection = Selection();
+    if (selection == 4 && !Hud()->blocked)
     {
         if (gameplayInput.pressed & 0x400)
         {

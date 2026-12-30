@@ -274,3 +274,45 @@ normal mode adds two bytes while keeping frame `0x18`. Splitting both sign
 paths moves the preceding dispatch; it does not restore those 13 bytes.
 
 Evidence: `.analysis/movement-next/{emitter-local-field-check,emitter-blend-loop-layout,emitter-renderer-read-fields,transition-idle-entry}.log`.
+
+### Keep the focus reloads with ordinary references
+
+Release the typed ID slot before reading direction, and pass the published
+position by const reference to the success path of the focus lookup. Name
+the live ID and the later selection value. This preserves the two coordinate
+reloads without adding volatile accesses. The configured cold owner is
+2,896 bytes with all 16 direction-table destinations in place. Replaying
+22 calls, 31 data uses, and the 18 table fields leaves 1,841 positioned
+differences (previously 2,055). The first difference is at `+0x2A0`.
+The 128-byte focus window begins at
+`+0x5B1` instead of `+0x5C3` but, after rebasing both calls, differs only
+in the register used to copy and push the ID. The two animation-transition
+layouts and the later emitter loop remain open.
+
+Both transition modes are nine bytes short before the shared bind. In each,
+VC9 folds the idle `previousX` compare against EDI and uses that zero again
+in `lea ebx, [edi + script]`. It also omits the separate `test edi, edi` on
+the route to the final stop-right guard. The first bind call stays at
+`+0x2B9`; the shared bind block starts at `+0x380` instead of `+0x392`.
+The previous-X store is only 13 bytes early because the candidate hoists
+the first selection-word load above it. Measure the bind and both stop
+edges before using the store as the layout anchor.
+
+After the transition and accelerated-movement blocks, the next 517 bytes
+have just ten differences once the six direct calls are rebased. The fixed
+position adds run Y before X rather than X before Y (four bytes); two
+selection sums use ECX rather than EDX (four bytes); the focused-ID load
+and push account for the other two. The selection-toggle and offset-copy
+span is 11 bytes longer than native, and the emitter block is seven bytes
+longer. Together they cancel the 18-byte deficit before this region.
+The loop advance and epilogue differ only in the back-edge displacement.
+See `.analysis/movement-next/movement-ordinary-focus-local-span-budget.log`.
+
+Passing the lookup as a function pointer or template argument loses the
+unfocused table again. Adding the stored emitter IDs on top of the ordinary
+focus control shrinks the owner to 2,888 bytes; keep that separate.
+
+The scoped cold replay passed all 88 exact consumers in 49 contexts. The
+refreshed actor dispatcher still differs by six bytes after 770 field
+replays. Evidence: `.analysis/movement-next/{movement-ordinary-focus-configured-cold-fields,movement-ordinary-focus-configured-window,movement-ordinary-focus-complete-field-roles,movement-ordinary-focus-affected-cold,movement-current-focus-and-emitter-composition}.log`
+and `.analysis/actor-last/movement-focus-consumer-strict.json`.
