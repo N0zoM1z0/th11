@@ -64,13 +64,13 @@ __forceinline void ReadFixedPoint(SecondaryIntegerPair *output, SecondaryPattern
 
 __forceinline void PositionEmitter(SecondaryEmitterObjectView *emitter, SecondaryPatternOwnerView *owner)
 {
-    SecondaryIntegerPair *offset = owner->focused ? &emitter->offsets[1] : &emitter->offsets[0];
-    int x = static_cast<int>(static_cast<unsigned int>(owner->x) + offset->x);
-    int y = static_cast<int>(static_cast<unsigned int>(owner->y) + offset->y);
-    emitter->pending.x = x;
-    emitter->pending.y = y;
-    emitter->position.x = x;
-    emitter->position.y = y;
+    SecondaryIntegerPair *offset = &emitter->offsets[1];
+    if (!owner->focused) offset = &emitter->offsets[0];
+    const SecondaryIntegerPair position = {
+        static_cast<int>(static_cast<unsigned int>(owner->x) + offset->x),
+        static_cast<int>(static_cast<unsigned int>(owner->y) + offset->y)
+    };
+    emitter->position = emitter->pending = position;
 }
 }
 
@@ -127,7 +127,8 @@ void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
         emitter->idB0 = 0;
         emitter->index = i;
         int script;
-        switch (Selection())
+        const int shape = Selection();
+        switch (shape)
         {
         case 0:
             emitter->onUpdate = SecondaryEmitterOrbitCallback;

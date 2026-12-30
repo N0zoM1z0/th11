@@ -3,8 +3,11 @@
 `ResetSecondaryPlayerEmitters` at `0x432CC0` has complete source in
 `src/SecondaryEmitterReset.cpp`. The native 2,508-byte extent includes 2,457
 code bytes, three alignment bytes and two six-entry switch tables. The
-current cold frontier has the native 2,508-byte extent and 1,225 masked
-differences.
+configured cold owner keeps that extent and all 79 native field roles.
+It has 1,187 masked and 1,318 positioned differences. All 35 exact consumers in 21 contexts
+passed cold replay. A warm movement relink using only the rebuilt reset
+object in place of its old support object retains 1,841 positioned
+differences after all 71 field roles.
 
 ## Target observations and source
 
@@ -158,25 +161,26 @@ and the `0x40` frame. Case 4's factory call and case 5's table entry also
 return to their native positions.
 
 Publishing the two coordinates with the existing `SecondaryIntegerPair`
-assignment further reduces the private link to 1,190 masked differences
-and 1,321 after replay of all 79 native field roles (tracked: 1,404 after
-80 fields). The cursor still points at `position.y`, and VC9 makes the
-layer/script pushes common rather than leaving them on the incoming edges.
-Keep this candidate private while recovering the cursor and stack schedule;
-changing the shared TU would require checking 35 exact units in 21 contexts.
+assignment reduced the initial warm link to 1,190 masked differences, or
+1,321 after replaying all 79 native field roles. The earlier scalar form
+had five primary factory calls and 1,404 positioned differences. VC9 still
+makes the layer and script pushes common rather than leaving them on the
+incoming edges.
 
 Evidence: `.analysis/emitter-next/{offset-branch-publication,offset-branch-replay}.log`
 and `build/probe-ltcg/vr/reset-secondary-player-emitters-backlog/emitter-focus-pair-publish.cpp`.
 
 Naming the main switch's selection before dispatch makes the case-3 X and Y
-loads start from the selected offset pair. The 2,508-byte control drops to
-1,318 positioned differences after all 79 fields, with the same seven
-matching table entries. It still takes `position.y` as the main cursor and
-reads the old VM ID before publishing both owner coordinates. Giving
-`ReadFixedPoint` the actual Y member does not move that cursor and restores
-the unwanted fifth factory call. Instead, compare the coordinate stores and
-ID read at `+0x26C..+0x281` before changing the factory arms again.
-Evidence: `.analysis/emitter-next/{selection-case2-addresses,main-offset-output-field-roles,main-position-before-id-clear}.log`.
+loads start from the selected offset pair. With these three changes in
+source, the configured cold owner matches the warm control across all 2,508
+bytes after field replay. All 79 roles agree, including the four primary
+factory calls. The six auxiliary table entries and main case 5 have native
+destinations; the other five main entries are still displaced. The cursor
+still uses `position.y`, and the old VM ID loads before both coordinate
+stores. Giving `ReadFixedPoint` the actual Y member did not move the cursor
+and restored the unwanted fifth call. Compare the opening stores and ID read
+at `+0x26C..+0x281` before changing the factory arms again.
+Evidence: `.analysis/emitter-next/{position-pair-configured-cold-fields,position-pair-owner-anchors,position-pair-affected-cold,position-pair-movement-consumer,main-position-before-id-clear}.log`.
 
 A whole-position copy does not delay the old ID read. With `memcpy`, VC9
 instead rebases EDI from `position.y` to the ID slot (`+0x7620` from the
