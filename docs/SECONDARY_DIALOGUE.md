@@ -720,3 +720,18 @@ the memory increment but uses a separate byte stride (`0x68D4`) instead of
 the native word stride (`0x1A35`). Neither improves the whole owner.
 
 Evidence: `.analysis/dialogue-next/{stage-seven-index-before-stats-window,stage-seven-counter-address-fields,stage-seven-clear-count-word-index-window}.log`.
+
+With the paired dialogue/HUD control, testing the counter through a reference
+and incrementing the indexed cell recovers both the memory compare and
+`INC [EAX]` without a volatile read. The three statistics inputs move out of
+EAX/ECX/EDX order, adding two bytes to this exit and moving two dispatch
+entries. A difficulty snapshot gives 895 positioned differences over the
+full 6,980 bytes, with 457 fields and HUD still at 23. A direct reference
+increment grows to 6,984 bytes. Neither is better than the private 719/23
+pair, but the memory operations now have an ordinary-source control.
+Evidence: `.analysis/dialogue-next/{paired-array-stage7-side,paired-ordinary-counter-forms,paired-counter-array-shapes,paired-counter-selection-composition}.log`.
+
+Keeping the clear helper in its tracked TU while composing that counter and
+the direct factory stores still loses early dispatch alignment. The tracked
+source without these changes remains the right control for the existing
+helper context. Evidence: `.analysis/dialogue-next/{paired-existing-owner-source-controls,paired-dialogue-source-composition}.log`.
