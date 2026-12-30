@@ -304,15 +304,22 @@ destinations remain. Keep state 1's Y read: replacing it with a plain sum
 worsens both attraction states. Making the state-3 X step volatile fixes
 its add but reverses the state-4 Y operands, for a net regression.
 
-The strict frontier now binds all 117 fields: 40 calls, 59 nonlocal data
-operands, and both table roots and all 16 entries. Reusing the cold receipt
-with those bindings confirms **32 differences**. The state-1 in-bounds edge
-should reuse the controller already in ECX at `+0x486`. A conditional root
-snapshot or splitting the motion branches reproduces that reuse only in
-larger builds: both add a `fldz` at the loop head and its pop on the state-5
-edge. Retain the current body while isolating the control-flow change.
+The strict frontier binds all 117 fields: 40 calls, 59 nonlocal data
+operands, both table roots, and all 16 entries. Passing the state-2 rounded Y
+step and position as ordinary references restores the native addend order
+at `+0x25B` and removes nine differences. It also reverses the state-4 X
+addition (four new differences), leaving **27** in the complete cold
+comparison. A volatile read of the state-4 X step removes those four in a
+warm control; keep the plain source until the original X evaluation order
+is understood.
 
-Evidence: `.analysis/item-next/{item-frontier-strict.json,state2-z-read-cold-tables.log,pickup-snapshot-provenance.log}`.
+The state-1 in-bounds edge should reuse the controller already in ECX at
+`+0x486`. A conditional root snapshot or splitting the motion branches
+reproduces that reuse only in larger builds: both insert a `fldz` at the
+loop head and its pop on the state-5 edge.
+
+All seven affected exact units passed. Evidence:
+`.analysis/item-next/{tracked-y-reference-strict.json,tracked-y-reference-affected-cold.log,item-rounded-attraction-accumulation.log,pickup-snapshot-provenance.log}`.
 
 ## Standalone item activation
 

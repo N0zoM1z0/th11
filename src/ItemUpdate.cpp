@@ -33,6 +33,11 @@ __forceinline ItemMovementVector ScaleItemVelocity(const CameraVector &value, fl
     return ItemMovementVector(value.x * scale, value.y * scale, value.z * scale);
 }
 
+__forceinline void AddRoundedMovementComponent(float &position, const float &step)
+{
+    position = step + position;
+}
+
 __forceinline void MoveItem(SecondaryDropRecord *item)
 {
     CameraVector &position = item->position;
@@ -147,7 +152,7 @@ int __stdcall UpdateItemManager(ItemInf *self)
             const float &scale = g_AnimationTimeScale;
             const ItemMovementVector motion(vx * scale, velocity.y * scale, velocity.z * scale);
             position.x += motion.x;
-            position.y += motion.y;
+            AddRoundedMovementComponent(position.y, motion.y);
             position.z = motion.z + static_cast<const volatile float &>(position.z);
             item->velocity.y = static_cast<float>(item->velocity.y + scale * static_cast<double>(0.03f));
             if (item->velocity.y >= 0.0f)
