@@ -2603,4 +2603,16 @@ extent and `0x308` frame. Naming the X address alone ties the ordered control;
 keeping independent X and Y references makes it worse. The six-byte tracked
 candidate remains best. See `.analysis/actor-last/spawn-coordinate-lvalues.log`.
 
-Evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
+A shared first X operand by value recovers EDI for the word count and ESI
+for the instruction in `100`, while keeping the native `156` entry and
+`0x310` frame. It spills and reloads X before the first reader, though,
+adding eight bytes at that call. Later alignment absorbs those bytes, so the
+16,556-byte total conceals the shift. All 770 fields retain their kind and
+order and the external fields bind to the same symbols, but 306 field sites
+and 51 local landings move. A reference to the operand loses the register
+allocation. An outer variable set separately in each branch also leaves the
+word count in ESI. Keep the six-byte tracked candidate; the useful control
+is `ordered-spawn-first-x-value`.
+Evidence: `.analysis/actor-last/{spawn-first-x-value-side,spawn-first-x-value-spell-side,spawn-first-x-ordered-fields,spawn-first-operand-followup}.log`.
+
+Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
