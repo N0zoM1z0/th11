@@ -454,6 +454,14 @@ switch tables. Use the separate per-stage comparisons, not total length, to
 judge the next branch/lifetime change. Evidence:
 `.analysis/dialogue-next/{resume-stage-seven-pair,portrait-stage-seven-followup}.log`.
 
+Moving the binder's EAX-passed ID reference between or after the stack
+parameters preserves both exact callees, but grows the dialogue owner to
+7,336 or 7,576 bytes. An inline adapter with the original evaluation order
+still grows it and removes two distinct stage-7 child/binder call pairs.
+Keep the current signature and focus on operand placement around
+the mode test and child lookups.
+Evidence: `.analysis/dialogue-next/{portrait-binder-formal-order,portrait-binder-adapter}.log`.
+
 ### Restore the wait width with the renderer passed by value
 
 In the by-value renderer control, `wait.current <= 0` makes VC9 initialize

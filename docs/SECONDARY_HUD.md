@@ -128,7 +128,10 @@ Taking a reference to the global renderer slot from the badge publisher
 undoes the title improvement: it removes two renderer loads and grows the
 HUD to 4,860 bytes. Reusing an untyped cursor, writing the two list edges
 directly in the loop, and using a value-returning renderer accessor at the
-occupied append all tie the 23-byte residual.
+occupied append all tie the 23-byte residual. Returning the ID through an
+output reference or chaining the two empty-list assignments also ties it.
+Rebasing the registry to its list subobject loses three fields; keep the
+full registry view (`.analysis/hud-next/badge-list-view-cursor.log`).
 
 All 42 directly affected exact units passed. The rebuilt actor dispatcher
 retains the same six differing bytes after replaying its 770 fields. Evidence:
