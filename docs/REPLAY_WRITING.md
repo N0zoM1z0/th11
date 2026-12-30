@@ -4,8 +4,10 @@ The original Japanese TH11 v1.00a replay writer at `00436420..00436B5F`
 has complete C++ in `src/ReplayWriter.cpp`, but is not exact. The cold VC9
 RTM `/GL` candidate has 1,877 bytes and 570 instructions against the target's
 1,856 bytes and 564 instructions. Both have 46 calls. The first 633 bytes
-agree, and replay of all 93 address fields leaves 1,184 differing positions
-over the complete extents. Its separate 150-byte stream allocator
+agree, and ordered replay of all 93 address fields leaves 1,184 differing positions
+over the complete extents. The manifest binds those fields to the current
+VC9 symbols, including the three offsets in `g_MainRuntime`, rather than the
+former assembly aliases. Its separate 150-byte stream allocator
 at `00437300..00437395` has an exact proof.
 
 The shared state view is maintained in `src/SecondaryReplayState.hpp`.
@@ -167,16 +169,26 @@ Direct original-PE review revealed three source-level gaps, corrected in
   `do/while` loop. The earlier `for` form optimized to an extra
   `memset` call; the revised loop retains only the two native memset sites.
 
-In the current `replay-writer-main` frontier, the first divergence is the
-alignment at `436699`: native reloads the raw buffer address at the bottom of
-the outer serialization loop, while VC9 places the reload at the top and
-jumps around it on the first pass. Natural typed stage copies, explicit
-segment advancement and a second real compressor call site do not change
-that layout. The writer still calls the compressor with its input in ECX
-instead of on the stack. Making the compressor opaque restores a stack call
-but disturbs the otherwise matching prefix. The current compressor change
-leaves the writer's complete comparison unchanged.
-Evidence: `.analysis/replay-writer-{after-clamp-full,copy-call,copy-forms}-20261204.log`.
+## The stage return changes the serialization loop layout
+
+In the current `replay-writer-main` frontier, the first divergence is at
+`436699`: native reloads the raw buffer address at the bottom of the outer
+loop, while VC9 emits the reload at the header and jumps around it on the
+first pass. Both now pass all three compressor arguments on the stack;
+maintained code still reloads the raw pointer separately for that call.
+Post-test loops, typed stage copies, and separate references for the copy
+lengths preserve the 1,877-byte extent and do not recover the loop header.
+
+Returning the new byte position from an inline per-stage copy removes both
+entry jumps. Its two segment copy fields land one and two bytes late instead
+of 13 and 18. It retains all 93 ordered field roles, but gives EDI to the
+position within the copy and EBX to the segment node, opposite to native; the
+first difference moves back to `+0xF0`. Binding the event destination and the
+secondary-data increment by reference recovers EBX for the byte position and
+EDI for the node. The event `memcpy` is at its native offset; the second copy
+and compressor fields are one byte late. This control is 1,860 bytes with
+427 masked and 555 positioned differences, all 93 roles intact.
+Evidence: `.analysis/replay-writer-next/{native-serialization.txt,inline-stage-result-side.log,extra-direct-destination-side.log,serialization-extra-roles.log,serialization-rebound-roles.log}`.
 
 
 ## Segment allocator (`0x437300`)
