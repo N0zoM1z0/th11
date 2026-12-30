@@ -74,20 +74,26 @@ single-increment, destination-minus-source copy loop naturally.
 Last isolated complete primary contribution:1,192 bytes/290 instructions/1,125 code,
 3 alignment and64 table bytes. Its100 address fields are exhaustively replayed;
 full comparison reports1,138 differing bytes, including the32-byte size gap.
-The configured refresh is 1,200 bytes with 100 fields. Carrying the assigned
-entry mode out of the demo branch restores the second idle-zero store. The
-1,212-byte control has 101 fields, but VC9 still places demo loading before
-the ordinary entry path, even when the source moves it after the dispatch.
+Before binding the real callees, the configured result was 1,200 bytes with
+100 fields. Carrying the assigned entry mode out of the demo branch restores
+the second idle-zero store. VC9 still puts the demo before the ordinary entry
+path, even when the source moves it after the dispatch.
 
 The `menu-controller` manifest now binds all 101 native fields, including the
 16 table cells. The native demo calls the replay factory, its destructor and
-`operator delete`; the title-load call is `QueueMusicWaveRequest`. A warm
-link with those real callees and the independent replay-save caller is 1,216
-bytes and accounts for every native field role. The factory and wave request
-retain their 198- and 123-byte bodies with zero masked differences, while the
-destructor is only 421 of 429 bytes without its full dependency graph. The
-controller and its source bindings remain open. Evidence:
-`.analysis/menu-controller-next/{native-idle-demo.txt,controller-review-with-save.log,native-demo-save-caller.log,demo-out-of-line.log}`.
+`operator delete`; the title-load call is `QueueMusicWaveRequest`. The
+maintained code calls those owners directly and returns the newly assigned
+mode from the idle-demo helper. With the independent replay-save caller, cold
+and warm builds agree on all 1,216 bytes after replay of all 101 field roles.
+The controller has 1,063 differing positions and no matching switch destinations.
+All 34 affected exact units passed cold replay in 23 contexts
+(`.analysis/menu-controller-next/real-menu-affected-cold.log`).
+
+The factory and wave request keep their 198- and 123-byte bodies with zero
+masked differences in this graph. The destructor is 421 of 429 bytes. Adding
+its cleanup and stage-link objects shrinks it to 370 and the factory to 178,
+so keep that experiment separate. Evidence:
+`.analysis/menu-controller-next/{native-idle-demo.txt,real-menu-configured-fields.log,real-menu-warm-fields.log,native-demo-direct-save-caller.log}`.
 
 The 78-byte marker `MarkMenuFileAnimations` is strict cold
 linked-PE **78/78 exact** (`menu-mark-file-animations`). The registered
@@ -104,7 +110,7 @@ audio acceptance remains its existing public primary-TU unit and receipts.
 ## Reproduction and limits
 
 The context is the frontier unit `menu-controller` in `config/match-units.toml`. It
-selects19 supporting sources, with only the real callback compiled normally;
+selects 32 supporting sources, with only the real callback compiled normally;
 the controller and established owners retain /GL. All dependencies are public
 source. Build it with:
 

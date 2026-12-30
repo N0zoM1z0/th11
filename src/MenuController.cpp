@@ -1,8 +1,11 @@
 #include "MenuController.hpp"
+#include "ReplayRecordFactories.hpp"
+#include <new>
 #include "AsciiLifecycle.hpp"
 #include "MainRuntime.hpp"
 #include "SecondaryActorRuntime.hpp"
 #include "SoundQueue.hpp"
+#include "MusicWaveRequest.hpp"
 #include <stdlib.h>
 #include <string.h>
 
@@ -41,6 +44,33 @@ __forceinline void EnterPrimaryPage(MenuControllerView *self)
     PauseDraw(self);
     UpdateMenuPage01(self);
 }
+__forceinline int LoadIdleMenuDemo()
+{
+    const char *source = g_MenuDemoPaths[g_MenuDemoIndex];
+    g_StageResourceFlags = (g_StageResourceFlags & ~0x40u) | 0x20;
+    strcpy(g_MenuReplayPath, source);
+    TitleMenuRecordView *replay = CreateReplayPlayback(g_MenuReplayPath);
+    g_MenuDemoIndex = Add(g_MenuDemoIndex, 1) % 4;
+    int stage;
+    for (stage = 0; stage < 8; ++stage)
+        if (replay->stages[stage].stageHeader) break;
+    g_StageVariant = stage;
+    g_MenuPreviousVariant = stage;
+    RuntimeMode() = 13;
+    MenuReplayHeaderView *header = static_cast<MenuReplayHeaderView *>(replay->buffer018);
+    g_MeshEffectSelection0 = header->selection0;
+    g_SecondaryGameplaySelectionEC8 = reinterpret_cast<SecondaryGameplaySelectionView *>(
+        g_RuntimeStageSelections + stage * 0x40);
+    g_MeshEffectSelection1 = header->selection1;
+    g_MenuPreviousDifficulty = g_SecondaryActorDifficulty;
+    g_SecondaryActorDifficulty = header->difficulty;
+    replay->~TitleMenuRecordView();
+    ::operator delete(replay);
+    g_MenuEntryMode = 1;
+    g_MenuIdleFrames = 0;
+    return 1;
+}
+
 __forceinline void AdvanceTime(StageTimerView *time)
 {
     int previous = time->current;
@@ -61,42 +91,23 @@ __forceinline void AdvanceTime(StageTimerView *time)
 
 int __stdcall UpdateMenuController(MenuControllerView *self)
 {
-    if (self->page.page == 1)
+    int entryMode;
+    if (self->page.page != 1) entryMode = g_MenuEntryMode;
+    else
     {
-        int input = static_cast<unsigned short>(g_InputState.current);
+        const unsigned short input = static_cast<unsigned short>(g_InputState.current);
         g_MenuIdleFrames = Add(g_MenuIdleFrames, 1);
-        if (input) g_MenuIdleFrames = 0;
-        else if (g_MenuIdleFrames >= 1800)
+        if (!input && g_MenuIdleFrames >= 1800) entryMode = LoadIdleMenuDemo();
+        else
         {
-            const char *source = g_MenuDemoPaths[g_MenuDemoIndex];
-            g_StageResourceFlags = (g_StageResourceFlags & ~0x40u) | 0x20;
-            strcpy(g_MenuReplayPath, source);
-            MenuReplayView *replay = ReadMenuReplay(g_MenuReplayPath);
-            g_MenuDemoIndex = Add(g_MenuDemoIndex, 1) % 4;
-            int stage;
-            for (stage = 0; stage < 8; ++stage)
-                if (replay->stages[stage].marker) break;
-            g_StageVariant = stage;
-            g_MenuPreviousVariant = stage;
-            RuntimeMode() = 13;
-            MenuReplayHeaderView *header = replay->header;
-            g_MeshEffectSelection0 = header->selection0;
-            g_SecondaryGameplaySelectionEC8 = reinterpret_cast<SecondaryGameplaySelectionView *>(
-                g_RuntimeStageSelections + stage * 0x40);
-            g_MeshEffectSelection1 = header->selection1;
-            g_MenuPreviousDifficulty = g_SecondaryActorDifficulty;
-            g_SecondaryActorDifficulty = header->difficulty;
-            DestroyMenuReplayContents(replay);
-            free(replay);
-            g_MenuEntryMode = 1;
-            g_MenuIdleFrames = 0;
+            if (input) g_MenuIdleFrames = 0;
+            entryMode = g_MenuEntryMode;
         }
     }
 
-    int entryMode = g_MenuEntryMode;
     if ((self->flags & 1) && (self->musicDelay = Add(self->musicDelay, 1)) >= 5)
     {
-        EnqueueMenuMusicLoad(0, "bgm/th11_00.wav");
+        QueueMusicWaveRequest(0, "bgm/th11_00.wav");
         if (reinterpret_cast<const unsigned char *>(&g_MainRuntime)[0x200] & 0x10)
             EnqueueSoundCommand(&g_SoundManagerQueue, 4, 0, "dummy");
         EnqueueSoundCommand(&g_SoundManagerQueue, 2, 0, "dummy");
