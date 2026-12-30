@@ -380,6 +380,16 @@ Storing the factory result in the scratch record is worse. Keep the existing
 publication and the two-word record while working on their stack homes.
 Evidence: `.analysis/menu-room-next/{page-row-value-publication-current,page-row-snapshot-publication-current,page-opening-scoped-record,page-opening-result-word}.log`.
 
+Read-only C2 traces reproduced the configured and split-scratch images
+byte for byte. In the configured link the two-word record has one 8-byte
+stack color. Splitting it puts the byte count at the native `[esp+0x10]`,
+but puts the comment countdown in ESI and the comment pointer on the stack,
+the reverse of the native loop. The third copy then begins three bytes
+late. A separate scalar word emits the same result; sharing that word with
+the later confirmation countdown does not restore either role. Work on the
+comment-pointer and countdown lifetimes together before moving more homes.
+Evidence: `.analysis/menu-room-next/{reviewed-audio-configured-c2-colors,work-row-publication-separate-opening-value-c2-colors,page-separated-opening-value-parser-side,page-separated-opening-value-current.log}`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
