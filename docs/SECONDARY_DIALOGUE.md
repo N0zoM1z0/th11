@@ -442,6 +442,19 @@ Re-expressing the portrait operand as a typed member or a byte copy gives the
 same code, and moving the clear helper to a companion LTCG object loses eight
 bytes. Evidence: `.analysis/dialogue-next/{speech-tail-near-native-fields,speech-seven-reset-swapped-local,portrait-payload-member-views,clear-event-placement-in-matching-graph}.log`.
 
+### Restore the wait width with the renderer passed by value
+
+In the by-value renderer control, `wait.current <= 0` makes VC9 initialize
+the completion zero before the timer call and also use it for the entry
+compare. That shortens opcode 11 by one byte and shifts the following stage
+arms even though the full owner still spans 6,980 bytes. Testing the same signed condition as `< 1` separates
+the initial comparison from the completion zero. The 145-byte wait arm and
+all 46 switch destinations then align. The wait arm's 14 remaining differences
+are its comparison encoding and the exchanged EBX/EDI roles for the timer
+pointer and zero. The portrait and stage-clear arms keep their previous
+local comparisons, and the HUD in the same warm image is 23 bytes off.
+Evidence: `.analysis/hud-next/{dialogue-value-literal-one-wait-side,paired-literal-one-roles,paired-literal-one-arms}.log`.
+
 ### Preserve the entry and the matching switch arms
 
 The cold control already matches the 154-byte entry through `ret 4`, after

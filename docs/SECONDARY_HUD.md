@@ -72,6 +72,24 @@ loops independently.
 
 Evidence: `.analysis/hud-next/{dialogue-value-title-fields,dialogue-accessor-consumer-fields,accessor-badge-tail-fields,dialogue-local-lookup-pairs}.log`.
 
+### Keep the near-native dialogue and HUD in one image
+
+With the table-aligned dialogue control, passing `RequiredVm`'s renderer by
+value restores the title loops without a separate accessor. Testing the
+signed wait count as `< 1` restores the dialogue arm widths in that same
+link. The complete dialogue-frontier image now gives **719 positioned
+differences in `RunSecondaryDialogue`** and **23 in `UpdateSecondaryHud`**
+after replaying their 457 and 106 fields. Dialogue keeps all 46 switch
+destinations and the matching 669-byte stage-clear arm. The badge publisher
+still exchanges ECX and EDX and loads the renderer before the last two link
+stores. Returning the occupied-list receiver from a separate helper did not
+improve it.
+
+Reproduce the pair in the dialogue-frontier image. The configured HUD graph
+repeats the 23-byte HUD result but specializes the dialogue stage-clear arm,
+so it is not interchangeable. Evidence:
+`.analysis/hud-next/{paired-literal-one-roles,paired-literal-one-arms,paired-badge-registry-join}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
