@@ -109,6 +109,27 @@ loops and grows the owner by 116 bytes. Keep the value-based splice and its
 complete paired comparison when testing the reload order. Evidence:
 `.analysis/hud-next/badge-receiver-epochs.log`.
 
+### Restore the shared title loops without the dialogue overlay
+
+Passing the renderer by value and spelling the signed wait gate as `< 1`
+keeps the tracked dialogue's layout while letting the HUD share `Signal`
+between title and badge events. Passing the renderer by value alone moves
+more of the dialogue switch. Setting the stage-6 flag before binding the HUD
+pointer and initializing the bonus before the first award call restores EDI
+for that receiver. Together
+with the ordinary badge registry rebind, the warm comparisons give 23
+positioned differences in the complete HUD and 2,852 in the complete
+dialogue interpreter, without moving the damage routine or changing the
+speech handlers. Both HUD link graphs reproduce the 23 differences.
+
+Taking a reference to the global renderer slot from the badge publisher
+undoes the title improvement: it removes two renderer loads and grows the
+HUD to 4,860 bytes. Reusing an untyped cursor, writing the two list edges
+directly in the loop, and using a value-returning renderer accessor at the
+occupied append all tie the 23-byte residual.
+
+Evidence: `.analysis/hud-next/{hud-minimal-clear-arm,hud-minimal-canonical-primary,badge-list-edge-inputs,badge-paired-cursor-reuse,badge-paired-inline-owner,badge-append-lifetime-leads}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
