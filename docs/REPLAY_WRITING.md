@@ -198,6 +198,13 @@ bytes and 548 positioned differences. It changes the final write's size and
 handle registers without helping either copy. See
 `.analysis/replay-writer-next/{stage-payload-home-and-secondary-roles,stage-payload-signed-comment-length-side,stage-payload-user-roles}.log`.
 
+Explicit sizing cursors recover EAX for the initial stream address, but VC9
+moves that `LEA` ahead of stack cleanup and still uses EAX for the stage index.
+Extracting an inline size helper ties the 1,860-byte baseline. Computing the
+post-copy increment from the segment base plus the secondary-field offset
+leaves the second `memcpy` one byte late and moves the compressor another two
+bytes. See `.analysis/replay-writer-next/{sizing-explicit-cursors-side,sizing-stage-stream-cursors-fields,secondary-copy-end-displacement-fields}.log`.
+
 ## Segment allocator (`0x437300`)
 
 `AppendReplayWriteSegment(state, stage)` allocates and constructs a segment,

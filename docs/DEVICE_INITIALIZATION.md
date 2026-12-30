@@ -148,6 +148,11 @@ and back-buffer bodies, separately or together. The remaining difference is
 in the windowed setup rather than those tail call boundaries. Evidence:
 `.analysis/device-next/{windowed-mode-and-retry-scratch.log,real-tail-callees.log}`.
 
+Deriving the normal interval from the stored swap effect still gives 13
+strict differences. Publishing the windowed flag earlier shrinks the owner
+to 1,323 bytes; splitting the interval tests adds 18 bytes and does not fix
+the constant load. See `.analysis/device-next/windowed-descriptor-default-flow.log`.
+
 ## Viewport and both back buffers
 
 ResetMainViewport conditionally flushes the renderer, sets viewport

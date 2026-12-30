@@ -507,6 +507,12 @@ strict comparison. Replaying that one call at its candidate site reproduces
 134 and 132 positioned differences without moving any table destination.
 See `.analysis/interpreter-last/{reviewed-native-fields,reviewed-native-strict-tail}.log`.
 
+In opcode 78, keeping the original word's address as an inline helper result
+still puts its `LEA` after decrement and store, in EAX. Across the full owner,
+using that helper or either spelling of unsigned decrement adds two to six
+positioned differences to the 132-byte control. The local eight-byte residual
+is unchanged. See `.analysis/interpreter-last/{op78-resume-side,decrement-address-and-result-fields}.log`.
+
 Passing the plain text as a trace argument introduces a format-string address
 field absent from the native body. The escaped-percent control retains all
 193 fields and the correct extent, but moves the tail one byte later without
