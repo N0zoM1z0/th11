@@ -538,6 +538,24 @@ source checkpoint.
 
 Evidence: `.analysis/sound-queue-next/{post-refill-dispatch-compare.log,refill-new-context-calls.log,refill-argument-tail.log,remove-after-refill.log,first-buffer-closed-window.log}`.
 
+### Isolate the effect-volume lane from the queue layout
+
+In the current refill graph, folding the pan loop back to a guarded
+countdown recovers the eight-byte frame. After aligning the enabled-volume
+lane and replaying its six fields, 114 of 116 bytes match, including the
+entire x87 calculation and `FIMUL`. The two differences name EBX instead
+of EBP for the buffer's vtable. Separate references to the intermediate
+rounding values change the stack homes and lose `FIMUL`.
+
+The guarded loop by itself leaves a 1,428-byte owner with eight controller
+reads and one play call still merged. Combining separate count/pan cursors
+with the refill-argument control retains all 89 external roles and the same
+near-native volume lane, but yields 1,480 bytes and one surplus address
+field. Explicitly sharing the repeat word with the pan cursor emits the same
+code. Keep these controls private and recover the per-phase controller loads
+before tuning the tail further.
+Evidence: `.analysis/sound-queue-next/{effect-rounding-owner-fields,dispatch-and-effect-work-cells,sound-effects-current-pan-tail}.log`.
+
 ### Retained music fade starters (2026-12-14)
 
 The independent 44AA60 and 44AA80 entries set fade mode one and
