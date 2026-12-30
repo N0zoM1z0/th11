@@ -448,6 +448,14 @@ and alignment before the dispatch table adds two more bytes. Changing the
 trace type index spelling does not undo that register choice. This rules out
 an extra arithmetic spill as the cause of the 7,097-byte control.
 
-Evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
+For the jump conditions in opcodes 13 and 14, forming a displacement from
+the VM base still leaves the raw-word SIB operands swapped. Converting the
+word in the caller's result cell preserves the 7,093-byte extent and the
+134-difference replay; a separate raw-word local grows the contribution by
+four bytes. Applying the displacement change to the shared pop instead
+raises the residual to 143. Keep the in-place conversion when testing these
+loads; see `.analysis/interpreter-last/branch-word-in-place-positioned.log`.
+
+Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.

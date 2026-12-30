@@ -2577,4 +2577,10 @@ spill `+0x30` instead of `+0x20`, swaps the index and record registers in
 `100`, and moves fields in the following spell branches. That rules out the
 frame size alone as a useful proxy for the register decision.
 
-Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log,decoder-header-boundary.log,decoder-state-types.log,projected-relative-spawn-helper.log,selector-snapshot-hunks.log}`.
+Moving the name address into the loop initializer keeps all 770 fields
+and the same six differences. Building the address through an integer
+record base does not recover EDI and changes an earlier float sum. The
+next useful change is to the `100` count/address live ranges rather than
+another spelling of the `156` offset.
+
+Evidence: `.analysis/actor-last/{resume-strict.json,spell-decoder-record-receivers.log,relative-spawn-count-after-init.log,spell-name-address-expression.log,decoder-header-boundary.log,decoder-state-types.log,projected-relative-spawn-helper.log,selector-snapshot-hunks.log,spell-name-entry-displacement.log}`.
