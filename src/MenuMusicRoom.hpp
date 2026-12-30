@@ -41,4 +41,3 @@ char *__stdcall CopyMenuMusicLine(char *cursor, int *remaining, char *destinatio
 void __stdcall TweenMenuMusicPosition(AnimationVmView *vm,
     const CameraVector *initial, const CameraVector *target);
 // Reviewed call boundary; the producer's complete body is still source-open.
-int __stdcall EnqueueMenuMusicStart(int position, int track);

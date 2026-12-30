@@ -5,7 +5,9 @@
 #include "FormattedTextureText.hpp"
 #include "MainRuntime.hpp"
 #include "MeshEffects.hpp"
+#include "MusicWaveRequest.hpp"
 #include "ResourceFile.hpp"
+#include "SecondaryGameplay.hpp"
 #include "SecondaryActorRuntime.hpp"
 #include "SoundQueue.hpp"
 #include "VmBindings.hpp"
@@ -244,7 +246,7 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
                 music->warningPending = 1;
                 return 0;
             }
-            EnqueueMenuMusicLoad(0, music->filenames[music->selection.current]);
+            QueueMusicWaveRequest(0, music->filenames[music->selection.current]);
             if (reinterpret_cast<unsigned char *>(&g_MainRuntime)[0x200] & 0x10)
                 EnqueueSoundCommand(&g_SoundManagerQueue, 4, 0, "dummy");
             EnqueueSoundCommand(&g_SoundManagerQueue, 2, 0, "dummy");
@@ -283,8 +285,8 @@ int __stdcall UpdateMenuPage0D(MenuControllerView *self)
             StopMenuAnimation(self, 0x5d);
             SignalSecondaryAnimation(&MenuAnimationId(self, 0xc1).value);
             SetConfigurationMenuPage(&self->page, 1);
-            EnqueueMenuMusicLoad(0, "bgm/th11_00.wav");
-            EnqueueMenuMusicStart(0, 0);
+            QueueMusicWaveRequest(0, "bgm/th11_00.wav");
+            StartSecondaryGameplayAudio(0, 0);
             PopConfigurationSelection(&music->selection);
         }
         break;

@@ -68,9 +68,10 @@ byte2DDFA itself, rather than inventing a selected-track index there. Confirm
 returns before testing cancel. Cancel frees the text buffer, pops selection,
 signals all track IDs and comment trees, and starts the closing timer. After10
 frames, closing stops both animations, signals the footer, returns to page1,
-loads title music, calls42A150 with both arguments0, and pops history again.
-The reviewed42A150 boundary is stdcall(position, track), returns0 and marks the
-indexed heard byte after enqueueing playback; its full body is not mapped here.
+loads title music, calls `StartSecondaryGameplayAudio` at `0x42A150` with
+both arguments zero, and pops history again. That helper marks the indexed
+heard byte after enqueueing playback. The two filename requests call
+`QueueMusicWaveRequest` at `0x42A0D0`.
 
 ## Compilation and open gaps
 
@@ -352,14 +353,32 @@ existing variable-selection probe caller restores the native `RET 8` and
 returns the nonvolatile page to 84 positioned differences with the real
 bindings. Relinking each helper as the primary object gives zero differences
 across all 123 and 75 bytes, including their five and eight address fields.
-This gives a suitable link context to revisit when the page next changes.
 Evidence: `.analysis/menu-room-next/{page-native-audio-wave-caller,page-native-audio-primary-order}.log`.
+
+The page now uses the two reviewed audio declarations instead of its local
+aliases. Their canonical primary owners still pass the strict 123-byte and
+75-byte comparisons. The configured page fixture still anchors the calls;
+it pairs all 94 fields and retains 84 positioned differences and all four
+table destinations. The current combined warm link with the variable-selection
+caller retains the same page result and the wave helper's full 123-byte,
+five-field match. All 19 affected exact units passed in 16 cold contexts.
+The controller's separate title-load alias is unchanged.
+Evidence: `.analysis/menu-room-next/{page-reviewed-audio-configured-fields.log,page-reviewed-audio-symbol-agreement.log,page-reviewed-audio-combined-current.log,page-reviewed-audio-affected-cold.log,page-reviewed-audio-queue-music-wave-request-strict.json,page-reviewed-audio-start-secondary-gameplay-audio-strict.json}`.
 
 Naming the footer file changes the row layout again; also naming the returned
 ID preserves the switch entries but leaves 186 differences. Sharing the rounded
 scroll delta with the count/Y word ties the 84-byte baseline, while sharing the
 comment ID cursor introduces new differences. Keep the two-word record.
 Evidence: `.analysis/menu-room-next/{page-opening-natural-lifetimes,page-shared-scratch-phases}.log`.
+
+In the current link, publishing the row ID from a value snapshot eliminates
+the second ID read but advances the lookup by two bytes. That shifts a table
+destination and leaves at least 470 positioned differences. Moving the scratch
+record into the opening case, naming its two phases with union members, or
+binding the row index by reference leaves the 84-byte comparison unchanged.
+Storing the factory result in the scratch record is worse. Keep the existing
+publication and the two-word record while working on their stack homes.
+Evidence: `.analysis/menu-room-next/{page-row-value-publication-current,page-row-snapshot-publication-current,page-opening-scoped-record,page-opening-result-word}.log`.
 
 ## Exact line copy
 
