@@ -2615,4 +2615,13 @@ word count in ESI. Keep the six-byte tracked candidate; the useful control
 is `ordered-spawn-first-x-value`.
 Evidence: `.analysis/actor-last/{spawn-first-x-value-side,spawn-first-x-value-spell-side,spawn-first-x-ordered-fields,spawn-first-operand-followup}.log`.
 
+An explicit empty-name guard, a guarded `do` loop, and a loop with its
+exit test inside all retain the 16,540-byte layout when the name address is
+formed first. Exchanging the projected and unprojected spawn branches does
+not fix the first-reader spill: with the shared X value it restores the full
+extent but moves both branches. Replacing the signed-selector union with an
+ordinary cast also moves linked sites even with the tracked decoder. The
+current cold image still differs only at `+0x2D09..+0x2D0E` after all 770
+fields. See `.analysis/actor-last/{name-decode-empty-boundary,dispatch-selector-name-order,spawn-projection-edge}.log` and `after-mode5-checkpoint-strict.json`.
+
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
