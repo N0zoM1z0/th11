@@ -456,6 +456,15 @@ four bytes. Applying the displacement change to the shared pop instead
 raises the residual to 143. Keep the in-place conversion when testing these
 loads; see `.analysis/interpreter-last/branch-word-in-place-positioned.log`.
 
+An explicit copy loop indexed by the source cursor produces the same trace
+copy as `strcpy`, including the swapped base/index at `+0x1864`. Using an
+integer address displacement moves the initial subtraction before the input
+cursor assignment and leaves 138 positioned differences. Keeping the raw
+allocation separate from the byte view still gives 134, including 14 at the
+trace tail. Testing the host callback status after the switch also leaves
+the default virtual-call registers exchanged. Keep `strcpy` and the direct
+virtual call. See `.analysis/interpreter-last/{trace-copy-loop-fields,trace-copy-address-fields,dispatch-status-at-advance}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
