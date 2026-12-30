@@ -329,6 +329,16 @@ that register change (`popup-formal-parameter-windows.log`,
 All seven affected exact units passed the state-2 Y change. Evidence:
 `.analysis/item-next/{tracked-y-reference-strict.json,tracked-y-reference-affected-cold.log,item-rounded-attraction-accumulation.log,pickup-snapshot-provenance.log}`.
 
+Binding either popup quotient to a `const int &` leaves the popup signature
+and both stack arguments intact, but shrinks the updater to 2,540 bytes.
+The four-byte loss is in state 4, where VC9 replaces `FLD`, `FMULP` and
+`FXCH` with a memory `FMUL` sequence. Binding both quotients restores 2,544
+bytes but reverses state-2 Y again, leaving 45 differences after all 117
+fields. Explicit references for the state-4 product do not recover the
+missing instructions. The refreshed cold owner remains at 27 differences;
+keep the popup calls unwrapped.
+Evidence: `.analysis/item-next/{popup-quotient-reference-boundary.log,popup-single-reference-structural.log,state4-scale-and-popup-composition.log,after-reset-position-checkpoint-strict.json}`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
