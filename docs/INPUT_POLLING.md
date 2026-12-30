@@ -4,7 +4,7 @@ Maintained source covers these medium input functions:
 
 | Function | Complete target extent | Source/codegen state |
 | --- | --- | --- |
-| MergeJoystickInput | `0x00457270..0x0045759B`, 812 bytes | maintained source; normal VC9 candidate 816 bytes; non-exact |
+| MergeJoystickInput | `0x00457270..0x0045759B`, 812 bytes | maintained source; linked VC9 candidate 815 bytes; non-exact |
 | PollJoystickButtons | `0x004575A0..0x004576AA`, 267 bytes | canonical linked-PE exact; cold receipt and complete PDB-owned extent |
 | PollKeyboardInput | `0x004576B0..0x00457A27`, 888 bytes | canonical normal-COFF exact; cold replay covers all 888 bytes |
 
@@ -138,15 +138,24 @@ one scoped cold context:
 Reuse one set of WinMM bounds, center, band and position locals across the
 two axes. This removes the second X-minimum load and restores native ESI for
 the input mask, EDI for the retry counter and the Poll call's register setup.
-The complete cold candidate has 816 bytes and all 32 fields; 247 of 269 native
-instructions align after field replay. WinMM arithmetic scheduling and the
-skip binding's word rather than DWORD load remain different.
+The WinMM axis limits now read `wXmin` through `wYmax` from the same
+`JOYCAPSA` block that startup populates. The last WinMM button binding uses
+one DWORD fetch and checks the sign of its low word, as in the target. In
+this link that source change also recovers the DWORD load and `cwde` index
+conversion in the DirectInput skip branch, without changing its source.
 
-The retry loop still saves the Acquire result in EBX instead of comparing it
-in EAX after the trace call. A real empty trace body linked through a separate
-`/GL` TU lets VC9 remove the call, even with `noinline`; that candidate is
-798 bytes. The maintained source keeps the real trace boundary.
-Private evidence: `.analysis/joystick-merge-{complete,native-fields,axis-final-diff,axis-controls,ltcg}-20261204.*`.
+The cold `/GL` candidate is 815 instead of 816 bytes. All 32 field roles
+pair with native; after replay, 396 positions differ instead of 412. The
+WinMM skip mask spills the button bits to memory instead of keeping them in
+EAX; the axis calculations still exchange their center and range registers.
+Evidence: `.analysis/joystick-merge-{resume.txt,field-roles.log,capability-cold.log}`.
+
+The retry loop saves the Acquire result in EBX instead of comparing it in
+EAX after the trace call. Linking the one-byte empty trace as ordinary COFF
+keeps both the call and the EBX save. Linking it as optimized `/GL` removes
+the call; disabling its optimization retains the call but gives a five-byte
+trace body and still saves EBX. Keep the observed trace boundary while
+working on the caller. Evidence: `.analysis/joystick-merge-trace-visibility.log`.
 
 Partial COM/global views do not close production data ownership, platform
 initialization, or native runtime behavior. Original TU partition and /GL

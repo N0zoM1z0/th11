@@ -2,6 +2,8 @@
 #include <MMSystem.h>
 #include <string.h>
 
+extern JOYCAPSA g_LegacyJoystickCapabilities;
+
 namespace
 {
 // The target places this buffer at an 8-byte aligned stack address.
@@ -40,18 +42,21 @@ unsigned int __fastcall MergeJoystickInput(unsigned int buttons)
                 buttons |= (info.dwButtons & (1u << g_JoystickBindings.pause)) ? 0x100 : 0;
             if (g_JoystickBindings.slow >= 0)
                 buttons |= (info.dwButtons & (1u << g_JoystickBindings.slow)) ? 8 : 0;
-            if (g_JoystickBindings.skip >= 0)
-                buttons |= (info.dwButtons & (1u << g_JoystickBindings.skip)) ? 0x200 : 0;
-            unsigned int maximum = g_JoystickAxisLimits.xMax;
-            unsigned int minimum = g_JoystickAxisLimits.xMin;
+            // The last mapping is fetched as a DWORD. Its signed low word
+            // determines whether the binding is active.
+            const DWORD skip = *reinterpret_cast<const volatile DWORD *>(&g_JoystickBindings.skip);
+            if (static_cast<short>(skip) >= 0)
+                buttons |= (info.dwButtons & (1u << static_cast<unsigned char>(skip))) ? 0x200 : 0;
+            unsigned int maximum = g_LegacyJoystickCapabilities.wXmax;
+            unsigned int minimum = g_LegacyJoystickCapabilities.wXmin;
             unsigned int band = (maximum - minimum) >> 2;
             unsigned int center = (maximum + minimum) >> 1;
             unsigned int position = info.dwXpos;
             buttons |= (position > center + band ? 0x80u : 0) |
                 (position < center - band ? 0x40u : 0);
 
-            minimum = g_JoystickAxisLimits.yMin;
-            maximum = g_JoystickAxisLimits.yMax;
+            minimum = g_LegacyJoystickCapabilities.wYmin;
+            maximum = g_LegacyJoystickCapabilities.wYmax;
             band = (maximum - minimum) >> 2;
             center = (maximum + minimum) >> 1;
             position = info.dwYpos;
