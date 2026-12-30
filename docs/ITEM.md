@@ -318,7 +318,15 @@ The state-1 in-bounds edge should reuse the controller already in ECX at
 reproduces that reuse only in larger builds: both insert a `fldz` at the
 loop head and its pop on the state-5 edge.
 
-All seven affected exact units passed. Evidence:
+Making position the popup's first formal parameter restores the quotient
+and push order at both remaining call sites. The popup still uses EAX for
+value and keeps its 225-byte body, but the updater now holds position in EBX
+instead of ESI and has 59 differences. Reusing the bounds reference at the
+call sites does not restore ESI. Keep the current signature while isolating
+that register change (`popup-formal-parameter-windows.log`,
+`popup-position-register-followup.log`).
+
+All seven affected exact units passed the state-2 Y change. Evidence:
 `.analysis/item-next/{tracked-y-reference-strict.json,tracked-y-reference-affected-cold.log,item-rounded-attraction-accumulation.log,pickup-snapshot-provenance.log}`.
 
 ## Standalone item activation
