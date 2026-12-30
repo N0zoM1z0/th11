@@ -196,9 +196,11 @@ read until after both scalar position stores. It retains the four factory
 calls and all 79 fields, leaving 1,312 positioned differences. A guard on
 the raw word is unchanged. An explicit offset-Y cursor still lowers to
 `position.y` and gives 1,316 differences. Passing a Y field by reference
-reintroduces the fifth factory call. Keep the typed guard as the comparison
-for the remaining cursor work. Evidence:
-`.analysis/emitter-next/{main-release-guard-and-slot-boundary-fields,typed-release-with-offset-bases-fields}.log`.
+reintroduces the fifth factory call. Returning the fixed-point pair by
+value or sharing the offset-row pointer with placement also grows the full
+owner, to 2,556–2,748 bytes. Keep the typed guard and the existing output
+pointer as the comparison for the remaining cursor work. Evidence:
+`.analysis/emitter-next/{main-release-guard-and-slot-boundary-fields,typed-release-with-offset-bases-fields,typed-release-offset-publication}.log`.
 
 ## Publisher and factory review
 

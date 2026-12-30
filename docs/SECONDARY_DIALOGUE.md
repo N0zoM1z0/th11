@@ -470,6 +470,17 @@ shifts the tables. Using the reviewed HUD and player fields instead of byte
 offsets leaves both owners unchanged. Keep the existing call-site grouping.
 Evidence: `.analysis/dialogue-next/{portrait-current-master-slot-fields,portrait-current-master-slot-hud,speech-current-result-and-reset,dialogue-hud-and-player-members}.log`.
 
+With the current verified movement object, the tracked dialogue/HUD pair
+reproduces 2,852/23 positioned differences. The separate portrait control
+still reaches 705, but its HUD grows to 4,860 bytes and loses two renderer
+loads. Expressing stage 7 as a mode switch grows the dialogue owner by four
+bytes; the ordinary-mode early exit keeps the extent but moves nine switch
+entries. A typed first operand and a direct first sprite expression tie the
+705-difference comparison. In the 719/23 pair, binding the first operand or
+instruction before the stage switch or inside each arm leaves both owners
+unchanged. Keep the direct call boundary and the paired HUD comparison.
+Evidence: `.analysis/dialogue-next/{portrait-stage-seven-control-edges,portrait-stage-seven-current-control-local,portrait-first-binds-paired-current}.log`.
+
 ### Restore the wait width with the renderer passed by value
 
 In the by-value renderer control, `wait.current <= 0` makes VC9 initialize
