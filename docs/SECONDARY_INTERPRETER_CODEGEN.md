@@ -499,6 +499,14 @@ same body after field replay; duplicating the advance explicitly shrinks the
 owner by four bytes. Keep the direct virtual call in tracked source.
 Evidence: `.analysis/interpreter-last/{dispatch-inline-aligned-fields,dispatch-inline-return-boundary-side,dispatch-inline-replayed-deltas,dispatch-success-advance-edge-fields}.log`.
 
+The frontier manifest now records all 193 native fields: 130 direct calls,
+the two dispatch bases, and 61 jump-table entries. In both complete warm
+controls every table destination matches. The second trace call is emitted
+at `+0x19F9` instead of `+0x19F5`, so the native field layout still fails
+strict comparison. Replaying that one call at its candidate site reproduces
+134 and 132 positioned differences without moving any table destination.
+See `.analysis/interpreter-last/{reviewed-native-fields,reviewed-native-strict-tail}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
