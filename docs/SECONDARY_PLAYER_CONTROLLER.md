@@ -844,6 +844,19 @@ dispatcher retained its six existing byte differences after replaying all
 770 fields. Evidence: `.analysis/player-controller-next/{controller-natural-block-affected-cold,controller-natural-block-configured-cold-fields,controller-natural-state0-prefix-fields,controller-natural-bounds-window}.log`
 and `.analysis/actor-last/controller-natural-block-consumer-strict.json`.
 
+Spelling the two three-unit tier paths separately leaves the same 2,499
+positioned differences in the configured link. With the independent radius
+and drop callers live, the manager reaches the spawn call in EDX, the
+position in EAX, and all 102 native field roles are present. Constructing the
+two full-size maxima through `BoundsVector` keeps the `0x44` frame and leaves
+four differences in the 690-byte bounds window: only the X load/add order in
+those maxima. The earlier 681-byte entry window also matches after replaying
+46 fields and adjusting eight exit targets. Naming or swapping X does not
+move the remaining bounds instructions. Combining the bounds helper with the
+rounded region cursor returns to 2,888 bytes but regresses the whole replay
+from 1,911 to 1,964 differences, so keep these as separate controls.
+Evidence: `.analysis/player-controller-next/{controller-residual-drop-joins,controller-natural-wide-timers,controller-bounds-constructed-fields,controller-bounds-constructed-last-four,controller-bounds-full-x-results,controller-bounds-composed-with-rounded-cursor}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
