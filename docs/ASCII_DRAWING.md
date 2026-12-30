@@ -47,6 +47,20 @@ reads improves the complete body.
 See `.analysis/ascii-next/` for `current-row-register-priorities`,
 `saved-row-camera-edge.log`, and `inline-uv-publish-inputs.log`.
 
+An inline row helper returning no value emits the current code. Returning
+the next row pointer grows the owner to 1,664 or 1,668 bytes. A manager-relative
+view of the VM fields retains all 53 roles at the 1,636-byte extent only when
+also used for inline UV writes, but loses all four native table destinations.
+It does not solve the row register choice.
+
+Returning the updated spacing from the non-whitespace glyph path aligns the
+later style arms and lowers the best warm comparison to 824 positioned
+differences with all 53 fields. The extra `FSTP`/`FLD` at the character-loop
+join leaves 1,640 bytes. Returning the spacing from the earlier sprite-binding
+boundary instead grows the owner to 1,644 bytes. Keep the smaller tracked
+owner and use `ascii-glyph-advance-publish-before-position` to compare the
+glyph-loop join. Evidence: `.analysis/ascii-next/{row-helper-and-glyph-loop,manager-relative-vm-operands,nonspace-advance-result-structural,glyph-advance-publication,glyph-binding-advance-boundary}.log`.
+
 All 12 affected exact units passed the earlier snapshot change's cold replay
 in 11 contexts. Evidence is in `.analysis/ascii-next/{default-and-snapshot-cold-fields,snapshot-affected}.log`.
 
