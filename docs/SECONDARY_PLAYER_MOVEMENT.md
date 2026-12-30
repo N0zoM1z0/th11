@@ -320,5 +320,10 @@ and `.analysis/actor-last/movement-focus-consumer-strict.json`.
 Returning whether the stop-left bind ran does not split the idle paths.
 Using that result in either or both modes, with the horizontal value passed
 by value or by reference, produces the same complete candidate after all
-71 fields are replayed. Keep the direct guards. Evidence:
-`.analysis/movement-next/movement-transition-stop-result.log`.
+71 fields are replayed. Rechecking the previous X after a stop-left call in
+both modes shrinks the owner to 2,864 bytes; spelling a zero guard before
+the two idle tests leaves it unchanged. In the multiplier refresh, passing
+the stored `AnimationVmId` recovers the native `mov edx` / `push edx` release
+but moves the factory four bytes earlier. Replaying all 71 field roles leaves
+1,901 positioned differences. Keep the direct guards and current factory
+slot. Evidence: `.analysis/movement-next/{movement-transition-stop-result,current-emitters-configured-fields,current-stop-and-toggle-roles,current-toggle-typed-release-side}.log`.
