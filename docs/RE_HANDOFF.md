@@ -4,6 +4,9 @@ The target is the original Japanese TH11 v1.00a at the ignored path
 `resources/th11.exe`. [PROGRESS.md](PROGRESS.md) reports canonical function
 proofs; there is no whole-executable byte comparison or complete native product.
 [`config/build.toml`](../config/build.toml) is still a production-graph skeleton.
+The input-slot CRT callback at `0x48ABF0` now matches all 274 bytes and
+27 fields. Wiring the callback into the product's initializer table is
+still open. [Input startup](INPUT_POLLING.md#default-bindings-at-crt-startup)
 
 ## Resume
 

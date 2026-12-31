@@ -1769,3 +1769,4 @@ InvalidateRetainedStageTimer,0x004591E0,function
 ReadRetainedStageTimerScale,0x004592D0,function
 SumRetainedBytes,0x00459350,function
 SumRetainedEvenBytes,0x00459360,function
+InitializeInputBindingSlots,0x0048ABF0,function

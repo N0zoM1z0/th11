@@ -8915,6 +8915,47 @@ target_address = 0x00459BD0
 size = 98
 relocations = []
 
+# CRT callback body for all three fixed-stride input binding slots.
+[units.initialize-input-binding-slots]
+artifact_kind = "linked-pe"
+source = "src/InputBindingStartup.cpp"
+output_dir = "build/match-linked/InputBindingStartup"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "?InitializeInputBindingSlots@@YAXXZ"
+functions = ["InitializeInputBindingSlots"]
+symbol = "?InitializeInputBindingSlots@@YAXXZ"
+target_address = 0x0048ABF0
+size = 274
+linkages = [
+  { offset = 0x04, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x134 },
+  { offset = 0x10, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x136 },
+  { offset = 0x1C, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x138 },
+  { offset = 0x26, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x13C },
+  { offset = 0x31, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x144 },
+  { offset = 0x3F, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x13A },
+  { offset = 0x49, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x13E },
+  { offset = 0x50, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x140 },
+  { offset = 0x57, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x142 },
+  { offset = 0x5F, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x27C },
+  { offset = 0x6B, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x27E },
+  { offset = 0x77, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x280 },
+  { offset = 0x85, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x28C },
+  { offset = 0x93, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x282 },
+  { offset = 0x9C, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x284 },
+  { offset = 0xA4, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x286 },
+  { offset = 0xAB, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x288 },
+  { offset = 0xB2, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x28A },
+  { offset = 0xC4, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3C4 },
+  { offset = 0xCB, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3C6 },
+  { offset = 0xD2, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3C8 },
+  { offset = 0xE5, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3D4 },
+  { offset = 0xEC, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3CA },
+  { offset = 0xF7, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3CC },
+  { offset = 0xFF, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3CE },
+  { offset = 0x106, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3D0 },
+  { offset = 0x10D, type = "DIR32", symbol = "?g_InputState@@3UInputStateView@@A", target = 0x004C92A8, addend = 0x3D2 },
+]
+
 # Full 133-byte quantizer with x87 paired 128/1-128 scaling and eight
 # invalidation flags. The two consecutive destination floats share one
 # natural pointer, restoring the original /GL store scheduling.

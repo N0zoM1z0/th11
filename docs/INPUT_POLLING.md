@@ -124,6 +124,23 @@ Strict proofs: `.analysis/poll-input-buttons-strict-20261204.json` and
 `.analysis/poll-keyboard-input-for-slot-final-strict-20261204.json`.
 Indexed controls: `.analysis/input-slot-{prologue,address-order}-20261204.log`.
 
+## Default bindings at CRT startup
+
+`InitializeInputBindingSlots` (`0x48ABF0`, 274 bytes) sets nine signed
+16-bit bindings at offset `0x134` in each of three input slots, `0x148`
+bytes apart. The slot addresses come from the same `0x4C92A8` base as the
+indexed poller. The callback changes only those bindings. Slot zero's
+binding block starts at `0x4C93DC`, the destination also used by the
+configuration loader. The per-instance initializer at `0x459BD0` shares
+these defaults and retains its exact 98-byte COFF owner.
+
+Direct Ghidra span review and independent PE decoding find 55 instructions,
+27 absolute stores, no foreign interior entries, and the reference from CRT
+initializer-table cell `0x48B320`. In the cold VC9 `/GL` link, all 27 fields
+and all 274 bytes match. The proof covers the callback body; the original
+source form and registration in the native product's CRT table are still open.
+Evidence: `.analysis/native-startup/{initializer-48abf0.txt,startup-cold-strict.json,startup-and-single-slot-cold.log}`.
+
 ## Standalone input-option readers
 
 Six independent entries near `ReleaseRuntimeInput` read bits 6, 5, 3, 1,
