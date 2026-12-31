@@ -10,7 +10,7 @@ five further omitted entries; all origins remain indeterminate.
 
 | Owner | Address | Full bytes | Current source / diagnostic differences |
 | --- | --- | ---: | --- |
-| CreateFileMusicStream | 459EB0 | 713 | 675 /590; EH ownership open |
+| CreateFileMusicStream | 459EB0 | 713 | Exact; 15 fields including the EH handler address |
 | CreateMemoryMusicStream | 45A1B0 | 665 | Exact; 11 fields including the EH handler address |
 | MusicSoundBaseConstructor | 45A450 | 119 | Exact; 3 fields |
 | MusicSoundBaseScalarDeletingDestructor | 45A4D0 | 30 | 30 /0; ambiguous MAP aliases |
@@ -57,8 +57,7 @@ Full source does not establish exact EH metadata or whole-game runtime closure.
 
 The factories began as free functions with a shared inline implementation.
 Defining real device-owner methods reproduced the native32/36 stack-pop contracts
-without a forced register convention. The file body still has the two
-pre-allocation output locals and a 675/713-byte diagnostic.
+without a forced register convention.
 
 ## Match the complete memory factory
 
@@ -77,6 +76,22 @@ their scoped replay. The prepared start's call now gets the native EDX buffer
 input in this graph, but the complete startup remains 303/291 bytes.
 
 Evidence: `.analysis/sound-queue-next/{memory-factory-boundary-audit-goal.log,memory-factory-allocation-width-goal.log,memory-factory-primary-strict-goal.json,memory-factory-affected-cold-goal.log}`.
+
+## Match the complete file factory
+
+The same notification-count local restores the file path's checked array
+allocation. Take the buffer-size snapshot **before** initializing the
+DirectSound description. Computing it beside the byte-count store instead
+moves the shift and leaves 19 differences. The file-open status check and
+its decoder cleanup stay unchanged.
+
+The two factories share one cold link. The file owner matches all 713 bytes
+and 15 fields, including its EH handler address; the 665-byte memory owner
+still matches. `PrepareRuntimeMusicArchive` and the other affected exact
+consumers passed. The derived constructor still has a 23-byte residual:
+member initializers did not move the vptr store or the notification-size load.
+
+Evidence: `.analysis/sound-queue-next/{file-factory-boundary-audit-goal.log,file-factory-allocation-lifetimes-goal.log,create-file-music-stream-shared-cold-goal.json,create-memory-music-stream-shared-cold-goal.json,file-factory-runtime-caller-cold-goal.log,file-factory-affected-cold-goal.log}`.
 
 ## Base and streaming construction/destruction
 

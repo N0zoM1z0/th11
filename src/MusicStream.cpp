@@ -637,11 +637,12 @@ HRESULT SoundDeviceOwnerView::CreateFileMusicStream(MusicControllerView **output
         delete decoder;
         return E_FAIL;
     }
+    const DWORD bufferBytes = notificationBytes * 16;
     SoundBufferDescription description;
     memset(&description, 0, sizeof(description));
     description.size = sizeof(description);
     description.flags = 0x18188;
-    description.bytes = notificationBytes * 16;
+    description.bytes = bufferBytes;
     description.algorithm = algorithm;
     description.format = reinterpret_cast<SoundWaveFormatView *>(&decoder->record->formatTag);
     HRESULT result = owner->device->CreateSoundBuffer(&description, &buffer, 0);
@@ -649,14 +650,15 @@ HRESULT SoundDeviceOwnerView::CreateFileMusicStream(MusicControllerView **output
     result = buffer->QueryInterface(g_MusicNotificationInterfaceId,
         reinterpret_cast<void **>(&notification));
     if (FAILED(result)) return E_FAIL;
-    SoundNotificationPosition *positions = new SoundNotificationPosition[16];
+    DWORD notificationCount = 16;
+    SoundNotificationPosition *positions = new SoundNotificationPosition[notificationCount];
     if (!positions) return E_OUTOFMEMORY;
-    for (DWORD i = 0; i < 16; ++i)
+    for (DWORD i = 0; i < notificationCount; ++i)
     {
         positions[i].offset = notificationBytes * (i + 1) - 1;
         positions[i].event = event;
     }
-    result = notification->SetNotificationPositions(16, positions);
+    result = notification->SetNotificationPositions(notificationCount, positions);
     if (FAILED(result))
     {
         if (notification)
@@ -673,7 +675,7 @@ HRESULT SoundDeviceOwnerView::CreateFileMusicStream(MusicControllerView **output
         notification = 0;
     }
     delete[] positions;
-    *output = new MusicControllerView(buffer, description.bytes, decoder, notificationBytes);
+    *output = new MusicControllerView(buffer, bufferBytes, decoder, notificationBytes);
     (*output)->bufferDescription = description;
     (*output)->deviceOwner = owner;
     (*output)->notificationEvent = event;
