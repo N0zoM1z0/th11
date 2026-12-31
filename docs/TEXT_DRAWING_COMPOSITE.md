@@ -119,6 +119,21 @@ to fit the Oracle. The sibling text path at `0x00444610` (631 bytes) and the
 surface text routine at `0x00443E00` (525 bytes) now have maintained source in
 `OUTLINED_TEXT.md`; formatting callers are tracked in `FORMATTED_TEXTURE_TEXT.md`.
 
+### Transparent fill packs A4 channels through separate updates
+
+The complete 872-byte `FillTransparentTextPixels` has 11 `DIR32` fields, all
+in the shared `g_TextSurface` workspace, and no calls. Both pixel formats
+read pitch once per transparent pixel, before testing the upper and lower
+neighbors. The A4 output at `0x4439CC` builds red and green together, merges
+with the original alpha and blue, then clears and replaces blue before one
+word store. The maintained source instead builds the whole RGB word at once.
+Separate 4-bit channel assignments are a focused way to test that boundary.
+
+The verified ending-script link still emits an 801-byte support contribution
+with 784 masked differences. Use that same link to compare the channel-write
+and pitch-snapshot controls without changing the text callers. Full decode:
+`.analysis/text-fill-next/native-and-ending-support-goal.log`.
+
 ### Independent pixel operations (2026-12-13)
 
 The four omitted functions preceding `FillTransparentTextPixels` now
