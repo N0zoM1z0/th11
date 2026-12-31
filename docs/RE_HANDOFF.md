@@ -56,9 +56,9 @@ in 768 bytes after 19 fields. [Tween notes](ANIMATION_TWEEN_DISPATCH.md#integer-
 
 ## Which saved evidence to reuse
 
-- The configured movement frontier receipt (`update-secondary-player-movement-backlog`)
-  predates the countdown change. The actor frontier shares a context with the
-  exact host-vector helper and was refreshed during the scoped replay.
+- The rebuilt movement frontier ties its baseline: 2,896 bytes, 1,679 masked
+  and 1,841 positioned differences after all 71 roles. The actor frontier shares
+  a current receipt with the exact host-vector helper.
   Receipts for `run-secondary-script-frontier`, `run-secondary-dialogue-frontier`,
   `update-secondary-hud-backlog`, `menu-music-room`, and `draw-menu-page0f`
   are also stale in this checkout. Treat

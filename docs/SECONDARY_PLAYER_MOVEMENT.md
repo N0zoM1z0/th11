@@ -329,3 +329,9 @@ the stored `AnimationVmId` recovers the native `mov edx` / `push edx` release
 but moves the factory four bytes earlier. Replaying all 71 field roles leaves
 1,901 positioned differences. Keep the direct guards and current factory
 slot. Evidence: `.analysis/movement-next/{movement-transition-stop-result,current-emitters-configured-fields,current-stop-and-toggle-roles,current-toggle-typed-release-side}.log`.
+
+Rebuilding against the current controller inputs reproduces the full
+1,841-position baseline. Giving the idle path a separate guard after the
+stop-left call and a snapshot on the no-call path shrinks the owner to
+2,864–2,880 bytes and loses the matching prefix. Keep that control separate.
+Evidence: `.analysis/movement-next/{post-death-movement-fields,transition-stopped-sign-edges}.log`.
