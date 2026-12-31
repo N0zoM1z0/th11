@@ -11,7 +11,7 @@ five further omitted entries; all origins remain indeterminate.
 | Owner | Address | Full bytes | Current source / diagnostic differences |
 | --- | --- | ---: | --- |
 | CreateFileMusicStream | 459EB0 | 713 | 675 /590; EH ownership open |
-| CreateMemoryMusicStream | 45A1B0 | 665 | 595 /556; EH ownership open |
+| CreateMemoryMusicStream | 45A1B0 | 665 | Exact; 11 fields including the EH handler address |
 | MusicSoundBaseConstructor | 45A450 | 119 | Exact; 3 fields |
 | MusicSoundBaseScalarDeletingDestructor | 45A4D0 | 30 | 30 /0; ambiguous MAP aliases |
 | MusicSoundBaseDestructor | 45A660 | 133 | Exact;4 fields |
@@ -35,9 +35,10 @@ object. The unknown DWORD0 is not assigned an unproved format-pointer role.
 The file path sets memoryMode0 and closeOnStop1, then calls the real archive-file
 open with the target filename symbol494B9C (thbgm.dat) and record. Any nonzero
 HRESULT, including a positive result, takes decoder destruction/delete and
-E_FAIL. This differs from testing FAILED. The memory path instead calls the real
-memory binder and ignores its observed E_NOTIMPL result after its state writes.
-It does not invent closeOnStop/file initialization for this mode.
+E_FAIL. This differs from testing FAILED. The memory factory inlines the
+same decoder state writes as the separately callable `BindMusicDecoderMemory`,
+whose result is `E_NOTIMPL`. It does not initialize `closeOnStop` or the file
+handle in memory mode.
 
 Both initialize a36-byte description, flags18188, bytes=16*notificationBytes,
 caller-provided GUID and the wave-format view at record20. Device buffer creation
@@ -56,10 +57,26 @@ Full source does not establish exact EH metadata or whole-game runtime closure.
 
 The factories began as free functions with a shared inline implementation.
 Defining real device-owner methods reproduced the native32/36 stack-pop contracts
-without a forced register convention. Explicit complete bodies retain the two
-observed pre-allocation output locals; their final675/595 diagnostics remain open.
-Original C++ spelling/TU boundaries remain unknown; these are natural source
-expressions of the independently reviewed target behavior.
+without a forced register convention. The file body still has the two
+pre-allocation output locals and a 675/713-byte diagnostic.
+
+## Match the complete memory factory
+
+Inlining the decoder updates recovers the source-buffer register input (EDX).
+Calculate the buffer size before initializing the description, and reuse it
+when constructing the controller rather than rereading a description passed
+to DirectSound. Use the same local notification count for allocation, filling,
+and registration. With a literal array bound VC9 had folded the allocation to
+an immediate; the local count restores the compiler's native overflow check.
+
+The cold `create-memory-music-stream` family matches all 665 bytes and all
+11 reviewed fields, with ECX for the output, EDX for the data and nine stack
+words. The EH field binds the compiler-generated handler's address, not its
+separate body. All 95 existing exact consumers of the changed source passed
+their scoped replay. The prepared start's call now gets the native EDX buffer
+input in this graph, but the complete startup remains 303/291 bytes.
+
+Evidence: `.analysis/sound-queue-next/{memory-factory-boundary-audit-goal.log,memory-factory-allocation-width-goal.log,memory-factory-primary-strict-goal.json,memory-factory-affected-cold-goal.log}`.
 
 ## Base and streaming construction/destruction
 

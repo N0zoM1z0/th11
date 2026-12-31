@@ -409,7 +409,9 @@ int __stdcall StepMusicFadeMode2(MusicControllerView *self) { return StepFade<2,
 int __stdcall StepMusicFadeMode3(MusicControllerView *self) { return StepFade<3, -1000, 0, false>(self); }
 int __stdcall StepMusicFadeMode4(MusicControllerView *self) { return StepFade<4, 1000, -1000, false>(self); }
 
-HRESULT __stdcall BindMusicDecoderMemory(MusicDecoderView *self, SoundTrackRecord *record,
+namespace
+{
+__forceinline void SetMemoryDecoderSource(MusicDecoderView *self, SoundTrackRecord *record,
     const unsigned char *data, DWORD bytes)
 {
     self->record = record;
@@ -417,6 +419,13 @@ HRESULT __stdcall BindMusicDecoderMemory(MusicDecoderView *self, SoundTrackRecor
     self->memoryStart = data;
     self->cursor = data;
     self->memoryMode = 1;
+}
+}
+
+HRESULT __stdcall BindMusicDecoderMemory(MusicDecoderView *self, SoundTrackRecord *record,
+    const unsigned char *data, DWORD bytes)
+{
+    SetMemoryDecoderSource(self, record, data, bytes);
     return E_NOTIMPL;
 }
 DWORD __stdcall MusicDecoderDataSize(MusicDecoderView *self) { return self->dataSize; }
@@ -680,12 +689,13 @@ HRESULT SoundDeviceOwnerView::CreateMemoryMusicStream(MusicControllerView **outp
     SoundBufferView *buffer = 0;
     SoundNotificationView *notification = 0;
     MusicDecoderView *decoder = new MusicDecoderView;
-    BindMusicDecoderMemory(decoder, record, data, bytes);
+    SetMemoryDecoderSource(decoder, record, data, bytes);
+    const DWORD bufferBytes = notificationBytes * 16;
     SoundBufferDescription description;
     memset(&description, 0, sizeof(description));
     description.size = sizeof(description);
     description.flags = 0x18188;
-    description.bytes = notificationBytes * 16;
+    description.bytes = bufferBytes;
     description.algorithm = algorithm;
     description.format = reinterpret_cast<SoundWaveFormatView *>(&decoder->record->formatTag);
     HRESULT result = owner->device->CreateSoundBuffer(&description, &buffer, 0);
@@ -693,14 +703,15 @@ HRESULT SoundDeviceOwnerView::CreateMemoryMusicStream(MusicControllerView **outp
     result = buffer->QueryInterface(g_MusicNotificationInterfaceId,
         reinterpret_cast<void **>(&notification));
     if (FAILED(result)) return E_FAIL;
-    SoundNotificationPosition *positions = new SoundNotificationPosition[16];
+    DWORD notificationCount = 16;
+    SoundNotificationPosition *positions = new SoundNotificationPosition[notificationCount];
     if (!positions) return E_OUTOFMEMORY;
-    for (DWORD i = 0; i < 16; ++i)
+    for (DWORD i = 0; i < static_cast<DWORD>(notificationCount); ++i)
     {
         positions[i].offset = notificationBytes * (i + 1) - 1;
         positions[i].event = event;
     }
-    result = notification->SetNotificationPositions(16, positions);
+    result = notification->SetNotificationPositions(notificationCount, positions);
     if (FAILED(result))
     {
         if (notification)
@@ -717,7 +728,7 @@ HRESULT SoundDeviceOwnerView::CreateMemoryMusicStream(MusicControllerView **outp
         notification = 0;
     }
     delete[] positions;
-    *output = new MusicControllerView(buffer, description.bytes, decoder, notificationBytes);
+    *output = new MusicControllerView(buffer, bufferBytes, decoder, notificationBytes);
     (*output)->bufferDescription = description;
     (*output)->deviceOwner = owner;
     (*output)->notificationEvent = event;
