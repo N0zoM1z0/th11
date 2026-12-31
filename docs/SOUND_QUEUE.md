@@ -234,13 +234,14 @@ chunk size and event. The event at `+0x520C` and the controller output at
 nonnegative HRESULT publishes the active slot at `+0x1F80`. The source deliberately does not add a failure
 rollback or pointer/index guard missing in the original.
 
-In the cold loader graph, the corrected start body is **304/291 bytes**;
-all 14 native field roles pair, but the sites have shifted. The earlier
-291-byte control referenced singleton state. The current compiler puts the
-common failure block last and passes the source buffer on the stack instead
-of in EDX. An independent memory-factory call and a shared failure label
-did not change those choices. Keep the observed manager-relative fields
-while working on that caller/callee boundary.
+The two-factory link gives the maintained start body the native EDX data
+argument, but the common failure exit is still at the end (303/291 bytes).
+Separate readiness guards put it back at `+0x11` in a 291-byte warm control.
+That leaves 47 masked differences in the final call sequence: VC9 reads the
+cached record before loading the GUID and uses EDX for all four GUID loads,
+where the original alternates ECX and EDX. Named cache inputs and inline
+wrappers do not recover that schedule; a named GUID value adds a stack cookie.
+Keep the matched factories while working on this argument sequence.
 
 Removing the singleton output address from the startup body changed the
 linked frame fade function. Binding `g_MusicController` by reference before
@@ -248,7 +249,7 @@ its four mode steps restores the native reloads without volatile reads.
 The complete 255-byte fade owner and all eight fields pass strict cold
 replay, as do the other three affected exact units.
 
-Evidence: `.analysis/sound-queue-next/{prepared-start-native-goal.txt,prepared-start-relative-state-goal.log,prepared-start-factory-abi-goal.log,fade-controller-observation-goal.log,prepared-start-and-fade-cold-goal.log}`.
+Evidence: `.analysis/sound-queue-next/{prepared-start-native-goal.txt,prepared-start-and-fade-cold-goal.log,prepared-start-separate-ready-window-goal.log,prepared-start-tail-order-goal.log,prepared-start-argument-group-goal.log}`.
 
 ## Exact prepared music archive loader
 

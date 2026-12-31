@@ -377,6 +377,13 @@ Reordering arguments in an inlined reward wrapper leaves the popup pushes
 unchanged. Keep the 23-byte baseline. Evidence:
 `.analysis/item-next/{item-goal-rounded-component,item-goal-operand-boundaries}.log`.
 
+The state-1 mismatch at `+0x172` is the Y add (`position.y` at item `+0x438`),
+not the following Z add. Rewriting Z alone does not restore Y and can reverse
+the gravity add. Constructing the state-3 movement as a rounded aggregate also
+leaves the first multiply unchanged and reverses earlier sums. Keep the
+23-byte control and its separate state-3 scale helper.
+Evidence: `.analysis/item-next/{depth-step-and-attraction-product-goal,attraction-vector-construction-goal}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
