@@ -735,7 +735,13 @@ increment grows to 6,984 bytes. Neither is better than the private 719/23
 pair, but the memory operations now have an ordinary-source control.
 Evidence: `.analysis/dialogue-next/{paired-array-stage7-side,paired-ordinary-counter-forms,paired-counter-array-shapes,paired-counter-selection-composition}.log`.
 
-Keeping the clear helper in its tracked TU while composing that counter and
-the direct factory stores still loses early dispatch alignment. The tracked
-source without these changes remains the right control for the existing
-helper context. Evidence: `.analysis/dialogue-next/{paired-existing-owner-source-controls,paired-dialogue-source-composition}.log`.
+Keeping the clear helper outside the dialogue TU loses early dispatch
+alignment in the paired control. Marking the separate declaration or
+definition `noinline`, or giving the helper a dedicated LTCG object, all
+produce the same 6,972-byte dialogue: 15 of 46 destinations align and 4,699
+bytes differ after pairing all 457 fields. The clear helper's own 70 bytes
+still compare equal after its two fields, and the HUD stays at 23. The
+caller layout depends on seeing the body in the same TU, not merely on
+keeping the clear call out of line.
+
+Evidence: `.analysis/dialogue-next/{paired-existing-owner-source-controls,paired-dialogue-source-composition,separate-clear-compiler-boundary}.log`.
