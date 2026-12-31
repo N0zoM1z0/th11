@@ -214,7 +214,7 @@ recipe: `.analysis/probe-music-wave-request-20261112.py`; public producer:
 uses this real C++ function instead of an unresolved name-only dependency.
 This success does not imply the 275/336-byte menu bosses are exact.
 
-## Prepared music streaming startup boss (2026-11-12)
+## Prepared music streaming startup
 
 The complete 291-byte `StartPreparedMusic` at 449E80 now has natural
 maintained source in `src/PreparedMusicStart.cpp`. Its authentic 92-instruction
@@ -228,22 +228,27 @@ original 32-bit overflow/truncation before rounding down to block alignment.
 It creates the auto-reset music event and streaming callback thread with
 real `MusicStreamingThread` 44A900 and the runtime context at +58. Then it
 uses the existing `SoundDeviceOwnerView::CreateMemoryMusicStream` 45A1B0
-with the source buffer, track record, 16-byte native stream GUID, rounded
-chunk size and event. Only successful nonnegative HRESULT publishes the
-active slot at manager+1F80. The source deliberately does not add a failure
+with the source buffer, a reloaded track record, 16-byte stream GUID, rounded
+chunk size and event. The event at `+0x520C` and the controller output at
+`+0x5208` belong to the supplied manager, not the singleton. Only a
+nonnegative HRESULT publishes the active slot at `+0x1F80`. The source deliberately does not add a failure
 rollback or pointer/index guard missing in the original.
 
-Scoped pinned VC9 `/GL` with real `SoundQueue.cpp`, `MusicStream.cpp` and
-independent dynamic queue producer yields the entire **291/291-byte public
-primary-TU PDB contribution**, **five calls** and 15 candidate linked
-fields. It currently emits 89 vs the original 92 decoded instructions and
-224 positional nonfield differences. The alternative queue-only family is
-300/291 with 91 instructions. These remain diagnostics; no strict byte
-credit is taken. Private producer comparison:
-`.analysis/probe-prepared-music-start-20261112.py` and
-`.analysis/prepared-music-start-20261112.log`; public independent caller:
-`probes/prepared-music-start-context.cpp`. The larger 515-byte prepared load
-owner remains separate work.
+In the cold loader graph, the corrected start body is **304/291 bytes**;
+all 14 native field roles pair, but the sites have shifted. The earlier
+291-byte control referenced singleton state. The current compiler puts the
+common failure block last and passes the source buffer on the stack instead
+of in EDX. An independent memory-factory call and a shared failure label
+did not change those choices. Keep the observed manager-relative fields
+while working on that caller/callee boundary.
+
+Removing the singleton output address from the startup body changed the
+linked frame fade function. Binding `g_MusicController` by reference before
+its four mode steps restores the native reloads without volatile reads.
+The complete 255-byte fade owner and all eight fields pass strict cold
+replay, as do the other three affected exact units.
+
+Evidence: `.analysis/sound-queue-next/{prepared-start-native-goal.txt,prepared-start-relative-state-goal.log,prepared-start-factory-abi-goal.log,fade-controller-observation-goal.log,prepared-start-and-fade-cold-goal.log}`.
 
 ## Exact prepared music archive loader
 

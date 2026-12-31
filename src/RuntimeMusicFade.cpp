@@ -31,9 +31,10 @@ __forceinline void AdvanceRuntimeFadeMode(MusicControllerView *self)
 // 0x42B8E0: the frame callback advances all four fade modes in this order.
 void __cdecl AdvanceRuntimeMusicFade()
 {
-    if (!g_MusicController) return;
-    AdvanceRuntimeFadeMode<1, 5000, -5000, true>(g_MusicController);
-    AdvanceRuntimeFadeMode<2, -5000, 0, false>(g_MusicController);
-    AdvanceRuntimeFadeMode<4, 1000, -1000, false>(g_MusicController);
-    AdvanceRuntimeFadeMode<3, -1000, 0, false>(g_MusicController);
+    MusicControllerView *const &controller = g_MusicController;
+    if (!controller) return;
+    AdvanceRuntimeFadeMode<1, 5000, -5000, true>(controller);
+    AdvanceRuntimeFadeMode<2, -5000, 0, false>(controller);
+    AdvanceRuntimeFadeMode<4, 1000, -1000, false>(controller);
+    AdvanceRuntimeFadeMode<3, -1000, 0, false>(controller);
 }

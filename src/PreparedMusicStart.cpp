@@ -1,6 +1,7 @@
 #include "SoundQueue.hpp"
 #include "MusicStream.hpp"
 #include "MainRuntime.hpp"
+#include "RuntimeSoundInitialization.hpp"
 
 // The observed original 0x449C20 file-backed playback entry and no-op
 // trace (0x44AB00) now have their own maintained source owners.
@@ -53,16 +54,20 @@ int __stdcall StartPreparedMusic(SoundManagerQueueView *self, int index)
     TraceSoundQueue(g_PreparedMusicStartTrace, index);
     SoundTrackRecord *record = PreparedRecord(self, index);
     unsigned int blockAlign = record->blockAlign;
-    unsigned int durationBytes = (record->samplesPerSecond * blockAlign & 0x3fffffffu) >> 2;
-    g_MusicEvent = CreateEventA(0, FALSE, FALSE, 0);
+    unsigned int durationBytes = record->samplesPerSecond * blockAlign;
+    durationBytes += durationBytes;
+    durationBytes += durationBytes;
+    durationBytes >>= 4;
+    RuntimeSoundOwnerView *sound = reinterpret_cast<RuntimeSoundOwnerView *>(self);
+    sound->musicEvent = CreateEventA(0, FALSE, FALSE, 0);
     self->thread = CreateThread(0, 0, MusicStreamingThread,
         *reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(&g_MainRuntime) + 0x58),
         0, &self->threadId);
     durationBytes -= durationBytes % blockAlign;
     SoundDeviceOwnerView *owner = reinterpret_cast<SoundDeviceOwnerView *>(self->enabled);
-    HRESULT result = owner->CreateMemoryMusicStream(&g_MusicController,
-        PreparedAudioBytes(self, index), PreparedAudioSize(self, index), record,
-        g_PreparedMusicStreamAlgorithm, durationBytes, g_MusicEvent);
+    HRESULT result = owner->CreateMemoryMusicStream(&sound->music,
+        PreparedAudioBytes(self, index), PreparedAudioSize(self, index), PreparedRecord(self, index),
+        g_PreparedMusicStreamAlgorithm, durationBytes, sound->musicEvent);
     if (result < 0) return -1;
     PreparedPlayingIndex(self) = index;
     return 0;
