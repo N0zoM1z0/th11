@@ -10,9 +10,12 @@ will reuse them. A receipt alone cannot verify a missing image.
 
 ## Latest handoff cleanup
 
-Removed 17 rejected actor-dispatch and player-controller links, freeing about
-9.5 MiB. The cold families, retained warm controls, source overlays and logs
-remain. Inventory: `.analysis/storage/actor-record-and-controller-plans-cleanup.log`.
+Removed 40 rejected item, device, program-browser and rectangle-clear links,
+freeing about 16 MiB. Kept the cold families, closest controls, private source
+overlays and logs. Inventory: `.analysis/storage/item-device-browser-and-rectangle-cleanup.log`.
+
+The preceding actor-dispatch and player-controller pass freed about 9.5 MiB.
+Inventory: `.analysis/storage/actor-record-and-controller-plans-cleanup.log`.
 
 The previous pass removed 52 rejected dialogue, HUD, item and ASCII links
 (about 25 MiB). Inventory: `.analysis/storage/dialogue-hud-item-and-ascii-controls-cleanup.log`.

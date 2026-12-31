@@ -351,6 +351,13 @@ addend order and reverses state-1 X as well, raising the strict difference
 count to 36. A value-returning helper ties 27. Both retain all 2,544 bytes
 and 117 fields. See `.analysis/item-next/state4-rounded-x-result.log`.
 
+On the 23-byte baseline, reading the rounded state-3 X step first removes
+five differences, but reverses the state-4 Y add (six new differences).
+Passing that Y add through the reference helper restores it and reverses
+the state-1 X add instead. Reading the state-1 X position first then moves
+the mismatch to Z. This is not an isolated change to the state-3 sum.
+Evidence: `.analysis/item-next/{current-falling-and-attraction-order,attraction-order-and-falling-x}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

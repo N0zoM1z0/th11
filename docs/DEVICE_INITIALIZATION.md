@@ -151,7 +151,10 @@ in the windowed setup rather than those tail call boundaries. Evidence:
 Deriving the normal interval from the stored swap effect still gives 13
 strict differences. Publishing the windowed flag earlier shrinks the owner
 to 1,323 bytes; splitting the interval tests adds 18 bytes and does not fix
-the constant load. See `.analysis/device-next/windowed-descriptor-default-flow.log`.
+the constant load. Binding the texture-format flag separately in each display
+branch changes later code without restoring ESI. The current 1,338-byte
+baseline still replays all 116 fields with 13 differences. See
+`.analysis/device-next/{windowed-descriptor-default-flow,windowed-default-before-publish,windowed-shared-enable-lifetime}.log`.
 
 ## Viewport and both back buffers
 

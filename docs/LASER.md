@@ -1290,8 +1290,10 @@ width, and forcing the existing scale helper inline all retain the same two
 bytes. Writing the fragment position directly removes 24 bytes; reusing the
 offset as its result retains the extent but changes other stack homes. Naming
 the fragment length grows the recovered-Y control from 1,441 to 1,445 bytes
-without restoring the native exits. See
-`.analysis/rectangle-next/{leading-stride-preparation,fragment-result-and-run-length,leading-sample-span-lifetimes}.log`.
+without restoring the native exits. Explicit exits for no hits, no samples,
+and no following run also change the full extent; using the rounded leading
+count for both displacement and length does not preserve the exit schedule.
+See `.analysis/rectangle-next/{leading-stride-preparation,fragment-result-and-run-length,leading-sample-span-lifetimes,leading-product-scan-exit-boundary}.log`.
 
 ### Shared polar producer in the remaining laser clear families
 
