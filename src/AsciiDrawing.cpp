@@ -81,6 +81,11 @@ __forceinline void SetAsciiGlyphSpriteUvInline(AsciiDrawingVmView *text,
     text->uv[2].v = text->uv[3].v = spriteUv.v1;
 }
 
+__forceinline void AdvanceAsciiPen(float &x, const float &step)
+{
+    x = step + x;
+}
+
 __forceinline void DrawAsciiGlyph(AnimationVmView *vm)
 {
     BuildAnimationVmQuad(vm, reinterpret_cast<CameraVector *>(&g_AnimationQuad[0].x),
@@ -103,6 +108,64 @@ struct AsciiStringScaleView
 };
 
 typedef char AsciiStringScaleViewSize[(sizeof(AsciiStringScaleView) == 0x1c) ? 1 : -1];
+
+static __forceinline float DrawAsciiNonspaceGlyph(AsciiManagerObject *manager, const AsciiStringRecord &row,
+    const AsciiStringScaleView *scaleView, AsciiDrawingVmView *text, AnimationVmView *vm,
+    unsigned char glyph, float advance)
+{
+    switch (row.unknown120)
+    {
+    case 0:
+        SetAsciiGlyphSpriteUvInline(text,
+            &manager->animation->sprites[static_cast<unsigned int>(glyph) - 0x20]);
+        break;
+    case 1:
+        SetAsciiGlyphSpriteUvInline(text,
+            &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0x42]);
+        break;
+    case 2:
+        advance = static_cast<float>(scaleView->scaleX * 7.0);
+        if (glyph == '/') SetAnimationSpriteUv(vm, &manager->animation->sprites[237]);
+        else if (glyph == '+') SetAnimationSpriteUv(vm, &manager->animation->sprites[238]);
+        else if (glyph == '-') SetAnimationSpriteUv(vm, &manager->animation->sprites[239]);
+        else if (glyph == '*') SetAnimationSpriteUv(vm, &manager->animation->sprites[240]);
+        else if (glyph == '%') SetAnimationSpriteUv(vm, &manager->animation->sprites[241]);
+        else if (glyph == '$') SetAnimationSpriteUv(vm, &manager->animation->sprites[260]);
+        else if (glyph == '.')
+        {
+            SetAnimationSpriteUv(vm, &manager->animation->sprites[242]);
+            advance = static_cast<float>(scaleView->scaleX * 4.0);
+        }
+        else SetAnimationSpriteUv(vm,
+            &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xb3]);
+        break;
+    case 3:
+        if (glyph == '/') SetAnimationSpriteUv(vm, &manager->animation->sprites[253]);
+        else if (glyph == '.') SetAnimationSpriteUv(vm, &manager->animation->sprites[254]);
+        else if (glyph == 's') SetAnimationSpriteUv(vm, &manager->animation->sprites[255]);
+        else SetAnimationSpriteUv(vm,
+            &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xc3]);
+        break;
+    }
+    const AnimationSpriteView *sprite = text->sprite;
+    const float spriteHeight = sprite->height;
+    text->width = sprite->width;
+    vm->flags.value |= 8;
+    text->height = spriteHeight;
+    if (row.unknown124)
+    {
+        reinterpret_cast<AnimationVmView &>(manager->textVm).color = row.color & 0xff000000;
+        reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.x + 2.0);
+        text->color.bytes.alpha = static_cast<unsigned char>(row.color >> 25);
+        reinterpret_cast<AnimationVmView &>(manager->textVm).position.y = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.y + 2.0);
+        DrawAsciiGlyph(vm);
+        reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.x - 2.0);
+        reinterpret_cast<AnimationVmView &>(manager->textVm).position.y = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.y - 2.0);
+    }
+    reinterpret_cast<AnimationVmView &>(manager->textVm).color = row.color;
+    DrawAsciiGlyph(vm);
+    return advance;
+}
 
 int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
 {
@@ -178,61 +241,12 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position
             }
             if (glyph == ' ')
             {
-                reinterpret_cast<AnimationVmView &>(manager->textVm).position.x += advance;
+                AdvanceAsciiPen(reinterpret_cast<AnimationVmView &>(manager->textVm).position.x, advance);
                 continue;
             }
-            switch (record->unknown120)
-            {
-            case 0:
-                SetAsciiGlyphSpriteUvInline(text,
-                    &manager->animation->sprites[static_cast<unsigned int>(glyph) - 0x20]);
-                break;
-            case 1:
-                SetAsciiGlyphSpriteUvInline(text,
-                    &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0x42]);
-                break;
-            case 2:
-                advance = static_cast<float>(scaleView->scaleX * 7.0);
-                if (glyph == '/') SetAnimationSpriteUv(vm, &manager->animation->sprites[237]);
-                else if (glyph == '+') SetAnimationSpriteUv(vm, &manager->animation->sprites[238]);
-                else if (glyph == '-') SetAnimationSpriteUv(vm, &manager->animation->sprites[239]);
-                else if (glyph == '*') SetAnimationSpriteUv(vm, &manager->animation->sprites[240]);
-                else if (glyph == '%') SetAnimationSpriteUv(vm, &manager->animation->sprites[241]);
-                else if (glyph == '$') SetAnimationSpriteUv(vm, &manager->animation->sprites[260]);
-                else if (glyph == '.')
-                {
-                    SetAnimationSpriteUv(vm, &manager->animation->sprites[242]);
-                    advance = static_cast<float>(scaleView->scaleX * 4.0);
-                }
-                else SetAnimationSpriteUv(vm,
-                    &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xb3]);
-                break;
-            case 3:
-                if (glyph == '/') SetAnimationSpriteUv(vm, &manager->animation->sprites[253]);
-                else if (glyph == '.') SetAnimationSpriteUv(vm, &manager->animation->sprites[254]);
-                else if (glyph == 's') SetAnimationSpriteUv(vm, &manager->animation->sprites[255]);
-                else SetAnimationSpriteUv(vm,
-                    &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xc3]);
-                break;
-            }
-            const AnimationSpriteView *sprite = text->sprite;
-            const float spriteHeight = sprite->height;
-            text->width = sprite->width;
-            vm->flags.value |= 8;
-            text->height = spriteHeight;
-            if (record->unknown124)
-            {
-                text->color.value = record->color & 0xff000000;
-                reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.x + 2.0);
-                text->color.bytes.alpha = static_cast<unsigned char>(record->color >> 25);
-                reinterpret_cast<AnimationVmView &>(manager->textVm).position.y = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.y + 2.0);
-                DrawAsciiGlyph(vm);
-                reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.x - 2.0);
-                reinterpret_cast<AnimationVmView &>(manager->textVm).position.y = static_cast<float>(reinterpret_cast<AnimationVmView &>(manager->textVm).position.y - 2.0);
-            }
-            text->color.value = record->color;
-            DrawAsciiGlyph(vm);
-            reinterpret_cast<AnimationVmView &>(manager->textVm).position.x += advance;
+            const float nextAdvance = DrawAsciiNonspaceGlyph(manager, *record, scaleView, text, vm, glyph, advance);
+            advance = nextAdvance;
+            reinterpret_cast<AnimationVmView &>(manager->textVm).position.x += nextAdvance;
         }
         } while ((++row, ++record, row < manager->stringCount));
     }

@@ -10,6 +10,13 @@ will reuse them. A receipt alone cannot verify a missing image.
 
 ## Latest handoff cleanup
 
+Removed 60 rejected warm interpreter, menu, item and ASCII links, freeing
+about 28 MiB. The closest controls, cold families, private source overlays,
+and comparison logs remain. Inventory:
+`.analysis/storage/current-codegen-rejected-links.list`.
+
+## Earlier handoff cleanup
+
 Removed 43 rejected warm actor and pause-ranking links, freeing about 30 MiB.
 Kept the cold receipts and their artifacts, the actor Y-operand control, the
 closest pause-ranking controls, and all private source overlays and logs.

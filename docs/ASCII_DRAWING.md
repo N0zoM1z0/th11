@@ -17,14 +17,16 @@ callbacks connect the formatting/drawing paths to the same game object.
 
 ## Current comparison
 
-The drawing owner now spans all 1,636 bytes in the cold `AsciiDrawing` link,
-including the return at `+0x64F` and the table at `+0x654`. It has 810 masked
-differences, down from 1,218 at 1,616 bytes. Replaying the 53 linked fields by
-role leaves 889 positioned differences, down from 1,413 including missing
-bytes. The manifest binds all 11 calls and 42 absolute fields, including the
-table base and its four cells. Only one table destination matches, and strict
-replay rejects the shifted field layout. See
-`.analysis/ascii-next/{current-cold-full-role-review,reviewed-ascii-draw-bindings}.log`.
+Return the rounded advance from drawing a non-whitespace glyph and publish
+both diffuse color words through the manager's text VM. Keep the space step
+separate; its add still loads X first instead of duplicating the advance.
+The cold candidate improves from 889 to **727 positioned differences** after
+pairing all 53 linked fields (11 calls and 42 absolute fields). It is 1,640
+of 1,636 bytes: an extra advance spill/reload at the character-loop join
+leaves the table four bytes late. Only one table destination matches. All
+13 affected exact units passed; strict replay of the drawing owner rejects
+its extent. See
+`.analysis/ascii-next/{glyph-color-tracked-cold-fields,glyph-color-scoped-cold}.log`.
 
 Keep the row's Y scale and the glyph's sprite height live across the X and
 width stores, respectively. The VM flag is set between each pair of stores,
@@ -35,9 +37,8 @@ following code. Reversing the whitespace addends or factors did not improve
 those blocks (`whitespace-and-default-style.log`).
 
 The record base still uses EDX where native uses ESI. Compare the glyph cursor
-and saved record around the renderer flush next; the recovered snapshots leave
-that allocation unchanged. A read-only C2 relink reproduces the current body
-byte for byte: it assigns the row pointer to EDX at priority 320, after the
+and saved record around the renderer flush next. A read-only C2 relink of the
+1,636-byte baseline assigned the row pointer to EDX at priority 320, after the
 VM in EBP and the manager in EBX. Replacing the pointer induction with
 `strings[row]` shrinks the owner to 1,588 bytes. Keeping a byte-stride pointer
 retains EDX and lands at 1,632 bytes; the same-size `record->text` spelling
@@ -55,13 +56,11 @@ view of the VM fields retains all 53 roles at the 1,636-byte extent only when
 also used for inline UV writes, but loses all four native table destinations.
 It does not solve the row register choice.
 
-Returning the updated spacing from the non-whitespace glyph path aligns the
-later style arms and lowers the best warm comparison to 824 positioned
-differences with all 53 fields. The extra `FSTP`/`FLD` at the character-loop
-join leaves 1,640 bytes. Returning the spacing from the earlier sprite-binding
-boundary instead grows the owner to 1,644 bytes. Keep the smaller tracked
-owner and use `ascii-glyph-advance-publish-before-position` to compare the
-glyph-loop join. Evidence: `.analysis/ascii-next/{row-helper-and-glyph-loop,manager-relative-vm-operands,nonspace-advance-result-structural,glyph-advance-publication,glyph-binding-advance-boundary}.log`.
+The prior return-value control aligned later style arms but left 824
+positioned differences. Returning the spacing from the earlier sprite-binding
+boundary grew the owner to 1,644 bytes. Separate output references for the
+advance did not keep the improved glyph tail. See
+`.analysis/ascii-next/{pen-update-live-through-glyph,glyph-advance-slot-and-color-base,glyph-color-shadow-owner}.log`.
 
 All 12 affected exact units passed the earlier snapshot change's cold replay
 in 11 contexts. Evidence is in `.analysis/ascii-next/{default-and-snapshot-cold-fields,snapshot-affected}.log`.
