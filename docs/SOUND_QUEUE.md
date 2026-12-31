@@ -464,8 +464,11 @@ with other shared-source changes.
 
 The complete 1460-byte dispatcher now has an explicit canonical frontier,
 with 1428 code bytes and its eight-entry table. Independent original
-instruction/operand decoding establishes 98 fields (20 REL32 and 78 DIR32,
-including the table operand and eight table cells). The volume-record view,
+instruction/operand decoding establishes 99 fields (20 REL32 and 79 DIR32,
+including the table operand and eight table cells). The original inventory
+missed the immediate at `+0x560`: `cmp ebx, 0x4C4500` tests the effect count
+cursor against the first pan row, which is also the one-past count address
+(`g_SoundManagerQueue + 0x680`). The volume-record view,
 manager offsets, actual import slots and fade/attenuation constants are
 bound to their original addresses.
 
@@ -505,9 +508,8 @@ instruction-alignment hunks instead of the tracked 1,476-byte owner's 84.
 Moving the command shift's opcode test into a post-tested loop recovers the
 full 1,460-byte extent. In the best aligned control, the shift walks at most
 31 entries with a countdown: 883 byte positions differ after field masking,
-and all eight switch cells decode. It has 99 address fields against the
-native 98, and only 37 share a native offset and type, so strict replay
-rejects the field inventory. No source change is retained yet.
+and all eight switch cells decode. Only 37 fields share a native offset
+and type, so strict replay rejects the layout. No source change is retained.
 
 The candidate keeps constant 1 in EDI across the initial queue-enabled
 guard. The native prologue saves only EBX and ESI there. Next, isolate that
@@ -555,6 +557,16 @@ field. Explicitly sharing the repeat word with the pan cursor emits the same
 code. Keep these controls private and recover the per-phase controller loads
 before tuning the tail further.
 Evidence: `.analysis/sound-queue-next/{effect-rounding-owner-fields,dispatch-and-effect-work-cells,sound-effects-current-pan-tail}.log`.
+
+Scoped controller reads restore both play calls and all native external
+roles when the effect loop uses independent count and pan cursors. In the
+verified-input warm link, the pointer-bound control pairs all 99 fields
+at their emitted sites; it is 1,488 bytes rather than 1,460. The narrower
+1,464-byte control still merges four controller loads. In both, the enabled
+volume lane matches 114 of its 116 bytes after replaying its six fields.
+The sentinel is not an extra field in the pointer-bound control. Keep that
+control for recovering the command and loop layout. Evidence:
+`.analysis/sound-queue-next/{queue-late-controller-and-cursors-goal,queue-corrected-sentinel-fields}.log`.
 
 ### Retained music fade starters (2026-12-14)
 

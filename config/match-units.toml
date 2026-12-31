@@ -30907,6 +30907,7 @@ linkages = [
   { offset = 1304, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
   { offset = 1325, type = "DIR32", symbol = "?g_SoundEffectBuffers@@3PAPAUSoundBufferView@@A", target = 0x004C4088 },
   { offset = 1345, type = "DIR32", symbol = "?g_SoundEffectBuffers@@3PAPAUSoundBufferView@@A", target = 0x004C4088 },
+  { offset = 0x560, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x680 },
   { offset = 1388, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
   { offset = 1399, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x918 },
   { offset = 1405, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
