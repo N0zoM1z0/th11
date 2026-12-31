@@ -67,9 +67,13 @@ An explicit shared renderer removes the extra load but grows the owner to
 908 bytes. With that renderer, exposing culling alone, lookup alone, or both
 produces 911, 913, or 917 bytes respectively. The real signal and clear bodies
 change call registers without closing the gap; independent lookup callers
-introduce stack alignment absent from the target. Test the renderer lifetime
-separately from the call ABI. The configured controller still has 1,669 masked
-differences and retains its radius, death, drop, and respawn windows.
+introduce stack alignment absent from the target. Passing one set of named
+position offsets to both inline VM updates, by value or by reference, also
+introduces an aligned prologue and gives 916 bytes with the real lookup and
+culling bodies. That does not recover the native x87 lifetime
+(`position-offset-lifetimes.log` in the same evidence directory). The configured
+controller still has 1,669 masked differences and retains its radius, death,
+drop, and respawn windows.
 
 Evidence: `.analysis/secondary-projectile-update-next/{posttest-configured-fields,posttest-configured-strict,posttest-affected-cold,controller-configured-windows,shared-renderer-callee-slices,update-signal-callee-visibility,update-independent-animation-callers}.log`.
 

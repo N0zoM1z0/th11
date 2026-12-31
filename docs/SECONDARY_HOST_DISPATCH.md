@@ -2657,4 +2657,11 @@ and a `0x308` frame. Binding `1AD`'s opcode address before the calls, but
 still reading the value afterward, gives 16,552 bytes with the same wrong
 frame. See `.analysis/actor-last/spell-name-cursor-boundaries.log`.
 
+Naming the integer tail in `100` at the word count or as an array reference
+at the first integer read also leaves the 16,540-byte owner and `0x308` frame.
+One address shared by both float readers and the integer tail shrinks it to
+16,524 bytes; in that control the count is shifted in EAX instead of being
+moved to EDI. All three controls preserve X/Y read order but none recovers
+the native allocation. See `.analysis/actor-last/spawn-payload-slice-lifetimes.log`.
+
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
