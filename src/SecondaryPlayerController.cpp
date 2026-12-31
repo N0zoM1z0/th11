@@ -27,7 +27,8 @@ __forceinline void Decrement(SecondaryDamageTimerView *time)
         time->fraction = static_cast<float>(time->fraction - 1.0);
     else
     {
-        float step = *time->scale * 1.0f;
+        // Round the scaled step to single precision before subtracting it.
+        const volatile float step = *time->scale * 1.0f;
         time->fraction = time->fraction - step;
     }
     time->current = static_cast<int>(time->fraction);

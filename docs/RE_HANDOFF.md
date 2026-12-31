@@ -23,14 +23,14 @@ proofs; there is no whole-executable byte comparison or complete native product.
 ## Recommended next comparison
 
 Start with `ExecuteSecondaryActorInstruction` (`0x412E30`, unit
-`execute-secondary-actor-instruction-frontier`). The current cold image has
-**six differing bytes** at `+0x2D09..+0x2D0E` over 16,556 bytes after all 770
-fields replay. Opcode `0x156` must load its length through EAX before
+`execute-secondary-actor-instruction-frontier`). The current cold comparison
+still has **six differing bytes** at `+0x2D09..+0x2D0E` over 16,556 bytes after
+all 770 fields replay. Opcode `0x156` must load its length through EAX before
 `lea edx,[edi+0x20]`. Moving the source pointer initialization alone gets
 that order but reallocates opcode `0x100` and changes the `0x310` frame.
 Do not move Y's read ahead of the X reader to recover the frame. See the
 [actor notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left)
-and `.analysis/actor-last/agent-transfer-strict.json`.
+and `.analysis/actor-last/rounded-controller-cold-strict.json`.
 
 If that allocation stalls, these large owners have distinct next steps:
 
@@ -38,7 +38,7 @@ If that allocation stalls, these large owners have distinct next steps:
 | --- | --- |
 | `RunSecondaryScript` `0x45B860` | Saved warm control: 7,093 bytes, 132 positioned differences after role replay. The second trace call is four bytes late; left arithmetic stack homes and virtual-call registers differ. `ReadSecondaryIntArgument` is a related 146-byte owner with two remaining stack-decrement bytes. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md) |
 | `RunSecondaryDialogue` / `UpdateSecondaryHud` | Saved paired warm control: 719 / 23 positioned differences. Keep the speech tails separate and all 46 dialogue destinations aligned. Same-TU clear is a diagnostic; the maintained clear remains out of line. HUD's occupied-list renderer load is at `+0x9EF`, not native `+0x9F5`. [Dialogue](SECONDARY_DIALOGUE.md#keep-the-speech-tails-separate-without-reloading-the-renderer) · [HUD](SECONDARY_HUD.md) |
-| `UpdateSecondaryPlayerController` / movement / emitters | Current controller image: 2,868/2,888 bytes and 102 paired native roles. Keep the drop-manager load and four radius calls; recover the spawn ABI, death-drop tiers, and two countdowns. The movement image keeps both direction tables; next fix the short transition-bind span. [Controller](SECONDARY_PLAYER_CONTROLLER.md#keep-independent-radius-and-drop-inputs-live) · [Movement](SECONDARY_PLAYER_MOVEMENT.md) · [Emitters](SECONDARY_EMITTER_RESET.md) |
+| `UpdateSecondaryPlayerController` / movement / emitters | Rounding both scaled countdown steps gives 2,884/2,888 bytes, 102 paired roles, and 2,154 positioned differences. The radius window still matches. Recover the countdown's shared x87 `1.0` and the death-drop ABI/tier layout. The movement image keeps both direction tables; next fix the short transition-bind span. [Controller](SECONDARY_PLAYER_CONTROLLER.md#round-the-scaled-countdown-step-before-subtracting) · [Movement](SECONDARY_PLAYER_MOVEMENT.md) · [Emitters](SECONDARY_EMITTER_RESET.md) |
 | `UpdateItemManager` `0x423550` | Current cold image: 2,544 bytes, 23 strict differences after 117 fields, all 16 table destinations match. Preserve the state-4 X addend order while fixing the state-1 edge into pickup and the two popup argument schedules. [Items](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference) |
 | `UpdateMenuController` `0x4399B0` | Current cold image: 1,220/1,224 bytes, 632 masked differences. The idle-demo edge is restored. Linking the real `StartMenuAnimation` restores the EAX receiver but merges two of the four page-01 call sites. [Menu controller](MENU_CONTROLLER.md#put-the-idle-demo-branch-after-the-dispatch-jump) |
 | `UpdateMenuPage0D` `0x4408F0` | Saved diagnostic: 2,668 bytes, 94 field roles, four table destinations, and 29 positioned differences. The row renderer load is at `+0x279` rather than native `+0x277`. Relinking the current menu controller and music stream ties this result. [Music room](MENU_MUSIC_ROOM.md#give-the-comment-countdown-and-y-step-separate-lifetimes) |
@@ -56,9 +56,12 @@ in 768 bytes after 19 fields. [Tween notes](ANIMATION_TWEEN_DISPATCH.md#integer-
 
 ## Which saved evidence to reuse
 
-- The configured receipts for `run-secondary-script-frontier`,
-  `run-secondary-dialogue-frontier`, `update-secondary-hud-backlog`,
-  `menu-music-room`, and `draw-menu-page0f` are stale in this checkout. Treat
+- The configured movement frontier receipt (`update-secondary-player-movement-backlog`)
+  predates the countdown change. The actor frontier shares a context with the
+  exact host-vector helper and was refreshed during the scoped replay.
+  Receipts for `run-secondary-script-frontier`, `run-secondary-dialogue-frontier`,
+  `update-secondary-hud-backlog`, `menu-music-room`, and `draw-menu-page0f`
+  are also stale in this checkout. Treat
   their saved differences as historical unless you build again. For targeted
   warm work, the interpreter controls use `update-secondary-scripts` support;
   the dialogue/HUD controls replace the drifted movement object from

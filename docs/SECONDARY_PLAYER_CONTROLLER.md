@@ -887,6 +887,29 @@ residual to 2,305 but shrinks the extent to 2,824 bytes. Keep the original
 source while resolving the actual call ABI and tier layout.
 Evidence: `.analysis/player-controller-next/{radius-live-drop-callers,radius-drop-call-boundary,current-drop-plan-boundary,late-drop-plan-fields}.log`.
 
+### Round the scaled countdown step before subtracting
+
+The region and status countdowns round the scaled step through a single-
+precision stack slot before subtracting it. An ordinary `float` local lets
+VC9 fold the calculation into the subtraction. A `const volatile float`
+restores a real store and memory operand at both sites. The cold controller
+is **2,884/2,888 bytes**, with **1,865 masked differences** instead of 2,041.
+All 102 native roles still pair, and the complete state-0 radius window still
+matches. The old-fraction snapshot instead grows to 2,900 bytes and disturbs
+that window.
+
+Pairing the double `1.0` by both value and instruction use leaves 2,154
+positioned differences, down from 2,341 on the previous image. The two native
+memory adds belong to `Advance` and have candidate counterparts; the surplus
+fields are the fast-path countdown subtracts at `+0x5A5` and `+0x627`. The
+native countdown keeps `1.0` on the x87 stack for the status timer. Recover
+that lifetime and the remaining frame-slot and drop-tier differences.
+
+All 27 affected exact units passed in 18 cold contexts. The rebuilt actor
+frontier still has six differences after all 770 fields replay. Evidence:
+`.analysis/player-controller-next/{current-countdown-phase-aware-fields,scaled-countdown-rounding-roles,rounded-step-configured-cold-fields,rounded-step-affected-cold}.log`
+and `.analysis/actor-last/rounded-controller-cold-strict.json`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
