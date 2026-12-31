@@ -2,17 +2,30 @@
 
 Tracked source, probes, ledgers, scripts and notes are the durable project.
 Keep these private inputs intact: `resources/th11.exe`, `.tools/msvc900`,
-`.tools/wineprefix-msvc900`, `ghidra-project/` and
-`.analysis/factory-runtime/`. Compiled outputs under `build/` can be rebuilt,
-but check for private source overlays or live replays before cleaning it.
-Keep canonical receipts with their PE/MAP/PDB and object files if a handoff
-will reuse them. A receipt alone cannot verify a missing image.
+`.tools/wineprefix-msvc900`, `.tools/shared-runtimes.json`, `ghidra-project/`
+and `.analysis/factory-runtime/`. A fresh clone has none of them. Do not use
+`git clean -xfd` to prune this checkout.
 
-## Latest handoff cleanup
+Before removing outputs, check for running jobs and inspect `output_dir` in
+`config/match-units.toml`: **some configured cold contexts live in
+`build/probe-ltcg/`**, not `build/match-linked/`. Keep receipts with the full
+PE/MAP/PDB and object family. A receipt alone cannot verify a missing image.
+Keep private source overlays under `build/probe-ltcg/vr/`, useful warm control
+images under `build/probe-ltcg/lk/`, and evidence under `.analysis/`.
+`build/probe-ltcg/objcache/` contains regenerable compiler objects; pruning cold
+entries saves space at the cost of recompiling them if a later probe needs them.
 
-Removed 40 rejected item, device, program-browser and rectangle-clear links,
-freeing about 16 MiB. Kept the cold families, closest controls, private source
-overlays and logs. Inventory: `.analysis/storage/item-device-browser-and-rectangle-cleanup.log`.
+## Agent transfer cleanup
+
+Removed 285 probe cache objects unused for more than three hours and 16
+superseded browser/movement warm links, freeing **68.2 MiB** of allocated
+files. Cold artifact families, current warm controls, overlays, and logs
+were retained. Inventory: `.analysis/storage/agent-transfer-cleanup.log`.
+
+## Recent cleanup inventories
+
+Removed 40 rejected item, device, program-browser and rectangle-clear links
+(about 16 MiB). Inventory: `.analysis/storage/item-device-browser-and-rectangle-cleanup.log`.
 
 The preceding actor-dispatch and player-controller pass freed about 9.5 MiB.
 Inventory: `.analysis/storage/actor-record-and-controller-plans-cleanup.log`.
@@ -86,8 +99,9 @@ See [RE_HANDOFF.md](RE_HANDOFF.md) for the current work.
   `3edd1f0cba9e6bc2ffc017611bc029be73536fb30c81a6b2ff43fea549214795`). Only the
   variant scripts of the open interpreters stay unpacked. Some private recipes
   still import those scripts by their original paths.
-- Temporary outputs in `.analysis/tmp/` can be removed once no tool is using
-  them. Named comparison logs elsewhere in `.analysis/` are handoff evidence.
+- Inspect `.analysis/tmp/` before cleaning it. It can contain private patches
+  and source overlays as well as temporary outputs. Keep useful evidence even
+  if no tool is currently using it.
 
 `build/probe-ltcg/objcache` can grow by gigabytes during sweeps. It is
 regenerable; clear it when no probe that uses it is running and storage is

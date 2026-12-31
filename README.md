@@ -101,9 +101,9 @@ every byte. Artifact receipts bind source inputs, profile, target, tools, and
 object hashes. Masked probes do not grant exact credit. Public primary-TU
 linked contributions use a separate [VC9 linked Oracle](docs/LINKED_ORACLE.md),
 with complete PE/MAP/PDB identity, ownership, artifact receipts and exhaustive
-field replay. Owner-qualified compiler EH-static **address fields**
-are supported; standalone static owners, split ownership and the
-separate EH handler **code** remain open.
+field replay. Owner-qualified EH-static address fields and anonymous
+primary-TU data bindings are supported. Standalone static owners, split
+ownership, and separate EH handler code remain open.
 
 ## Tools and resource limits
 

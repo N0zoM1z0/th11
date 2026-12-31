@@ -548,11 +548,13 @@ before its count reload recovers the three-way clamp in all three selectors.
 The cold owner is **940/934 bytes**, with 150 masked and 155 positioned
 differences (previously 179 and 185). All 12 affected exact units passed.
 The browser keeps all 41 field roles; only the scale constant and
-security-cookie call move. The file clamp still decrements
-EBX instead of copying it to EAX; VC9 gives the bound reference a stack home.
-The subroutine clamp rereads the stored count instead of copying ECX to EAX.
-Together these shifts leave the exit six bytes late. Evidence:
-`.analysis/program-browser-next/{selection-link-fields,named-selector-cold-fields,named-selector-cold-tail,named-selector-scoped-cold}.log`.
+security-cookie call move. The file clamp still decrements EBX instead of
+copying it to EAX; VC9 gives the bound reference a stack home. The subroutine
+clamp rereads the stored count instead of copying ECX to EAX. Together these
+shifts leave the exit six bytes late. An earlier file-count value yields
+936/934 bytes but increases the masked differences to 167; moving only the
+reference earlier ties the maintained baseline. Evidence:
+`.analysis/program-browser-next/{selection-link-fields,named-selector-cold-fields,named-selector-cold-tail,named-selector-scoped-cold,file-count-before-selection-store}.log`.
 The two file-pattern operands share one unnamed `.rdata` destination with no
 primary-TU PDB contribution. It pairs by string contents for this diagnostic;
 use a named pattern object when preparing the strict manifest.

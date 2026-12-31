@@ -65,16 +65,16 @@ suffix after NOP alignment, with a bounded indexed jump and relocated local
 cells for each table. Decoded branch operands inside the selector are not
 fields; its literal bytes still compare unchanged. No caller-supplied data
 span is accepted.
-The manifest must declare exactly that
-field set, with no overlap or unsupported selectors. Ordinary external
-bindings must resolve uniquely through the real MAP symbol or its declared
-anchor alias. The sole special case is `eh_static = true` on a DIR32
-field whose symbol is `__ehhandler$` followed by the **exact
-selected C++ owner's decorated symbol**; it must resolve uniquely
-to a same-section compiler CIL static in the MAP's `Static symbols`
-section. An arbitrary hidden symbol or an EH handler's separate
-machine-code body is not accepted. Negative tests are in
-`scripts/test-linked-eh-static.py`.
+The manifest must declare exactly that field set, with no overlap or
+unsupported selectors. Ordinary external bindings resolve uniquely through
+the real MAP symbol or its declared anchor alias. Two DIR32 cases have
+separate ownership checks: `eh_static` and `private_data`.
+
+`eh_static = true` requires the symbol `__ehhandler$` followed by the exact
+selected C++ owner's decorated symbol. It must resolve uniquely to a
+same-section compiler CIL static in the MAP's `Static symbols` section.
+An arbitrary hidden symbol or an EH handler's separate machine-code body is
+not accepted. Negative tests are in `scripts/test-linked-eh-static.py`.
 
 `private_data = true` marks an unnamed DIR32 field without an addend that
 addresses anonymous primary-TU storage, such as a function-local static and
