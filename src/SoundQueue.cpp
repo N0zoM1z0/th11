@@ -24,6 +24,11 @@ __forceinline unsigned char RuntimeByte(unsigned int offset)
 {
     return reinterpret_cast<const unsigned char *>(&g_MainRuntime)[offset];
 }
+// Take a fresh controller snapshot at the command phases that reload it.
+__forceinline MusicControllerView *ObserveMusicController()
+{
+    return static_cast<MusicControllerView *const volatile &>(g_MusicController);
+}
 __forceinline void EnterSoundSection()
 {
     if (g_MainRuntime.flags & 0x8000)
@@ -59,7 +64,8 @@ int __cdecl ProcessSoundQueue()
         switch (command->opcode)
         {
         case 8:
-            if (g_MusicController) SetMusicBufferVolume(g_MusicController, g_MusicVolume);
+            if (MusicControllerView *controller = ObserveMusicController())
+                SetMusicBufferVolume(controller, g_MusicVolume);
             goto RemoveCommand;
         case 1:
             if (RuntimeByte(0x200) & 0x10)
@@ -71,6 +77,7 @@ int __cdecl ProcessSoundQueue()
             repeat = 1;
             goto RemoveCommand;
         case 2:
+        {
             if ((RuntimeByte(0x200) & 0x10) && command->value >= 0)
             {
                 if (!command->step)
@@ -80,30 +87,33 @@ int __cdecl ProcessSoundQueue()
                 }
                 else if (command->step == 2)
                 {
-                    if (!g_MusicController)
+                    MusicControllerView *controller = ObserveMusicController();
+                    if (!controller)
                         goto AdvanceCommand;
-                    refillResult = ResetMusicPosition(g_MusicController);
+                    refillResult = ResetMusicPosition(controller);
                     goto FinishRefillCommand;
                 }
                 else if (command->step == 5)
                 {
-                    refillBuffer = FirstMusicBuffer(g_MusicController);
-                    command->value = g_MusicController->decoder->record->dataSize != 0;
+                    MusicControllerView *controller = ObserveMusicController();
+                    refillBuffer = FirstMusicBuffer(controller);
+                    command->value = controller->decoder->record->dataSize != 0;
                     goto RefillCommandBuffer;
                 }
                 else if (command->step == 7)
-                    PlayMusicStream(g_MusicController);
+                    PlayMusicStream(ObserveMusicController());
                 else if (command->step >= 20)
                     goto RemoveCommand;
                 goto AdvanceCommand;
             }
-            if (!g_MusicController) goto RemoveCommand;
+            MusicControllerView *controller = ObserveMusicController();
+            if (!controller) goto RemoveCommand;
             if (!command->step)
-                StopMusicStream(g_MusicController, 0);
+                StopMusicStream(controller, 0);
             else if (command->step == 1)
             {
-                if (g_MusicController->busy) goto FinishedCommands;
-                RecreateMusicBuffers(g_MusicController);
+                if (controller->busy) goto FinishedCommands;
+                RecreateMusicBuffers(controller);
             }
             else if (command->step == 2)
             {
@@ -115,19 +125,22 @@ int __cdecl ProcessSoundQueue()
             }
             else if (command->step == 3)
             {
-                refillBuffer = FirstMusicBuffer(g_MusicController);
-                ResetMusicPosition(g_MusicController);
-                command->value = g_MusicController->decoder->record->dataSize != 0;
+                refillBuffer = FirstMusicBuffer(controller);
+                ResetMusicPosition(controller);
+                command->value = ObserveMusicController()->decoder->record->dataSize != 0;
                 goto RefillCommandBuffer;
             }
             else if (command->step == 4)
-                PlayMusicStream(g_MusicController);
+                PlayMusicStream(controller);
             else if (command->step >= 7)
                 goto RemoveCommand;
             goto AdvanceCommand;
+        }
         case 4:
-            if (!g_MusicController) goto RemoveCommand;
-            if (!command->step) StopMusicStream(g_MusicController, 1);
+        {
+            MusicControllerView *controller = ObserveMusicController();
+            if (!controller) goto RemoveCommand;
+            if (!command->step) StopMusicStream(controller, 1);
             else if (command->step == 1)
             {
                 if (!g_SoundManagerQueue.thread) goto RemoveCommand;
@@ -152,11 +165,15 @@ int __cdecl ProcessSoundQueue()
             }
             else if (command->step == 10) goto RemoveCommand;
             goto AdvanceCommand;
+        }
         case 3:
-            if (!g_MusicController) goto RemoveCommand;
-            if (!command->step) StopMusicStream(g_MusicController, 1);
+        {
+            MusicControllerView *controller = ObserveMusicController();
+            if (!controller) goto RemoveCommand;
+            if (!command->step) StopMusicStream(controller, 1);
             else if (command->step == 1) goto RemoveCommand;
             goto AdvanceCommand;
+        }
         case 5:
         {
             TraceSoundQueue(g_SoundFadeTrace, command->value);
@@ -172,15 +189,17 @@ int __cdecl ProcessSoundQueue()
         case 6:
             if (RuntimeByte(0x1e3) == 1)
             {
-                if (g_MusicController->busy) goto FinishedCommands;
-                PauseMusicStream(g_MusicController);
+                MusicControllerView *controller = ObserveMusicController();
+                if (controller->busy) goto FinishedCommands;
+                PauseMusicStream(controller);
             }
             goto RemoveCommand;
         case 7:
             if (RuntimeByte(0x1e3) == 1)
             {
-                if (g_MusicController->busy) goto FinishedCommands;
-                ResumeMusicStream(g_MusicController);
+                MusicControllerView *controller = ObserveMusicController();
+                if (controller->busy) goto FinishedCommands;
+                ResumeMusicStream(controller);
             }
             goto RemoveCommand;
         default:
@@ -195,7 +214,8 @@ RemoveCommand:
         // The native cursor advances along with the shift; repeat does not reset it.
         for (int moved = 0; moved < 31 && command->opcode; ++moved, ++command)
             *command = command[1];
-        if (repeat) continue;
+        // The dispatcher reads the saved repeat flag after moving the queue.
+        if (static_cast<const volatile int &>(repeat)) continue;
         break;
 AdvanceCommand:
         ++command->step;
@@ -204,27 +224,36 @@ AdvanceCommand:
 FinishedCommands:
     if (RuntimeByte(0x1e4))
     {
-        for (int i = 0; i < 12; ++i)
+        SoundEffectQueue &queue = g_SoundManagerQueue.effects;
+        const int (*pans)[128] = queue.pans;
+        int *id = queue.ids;
+        int *const countLimit = queue.counts + 12;
+        for (int *countSlot = queue.counts; countSlot < countLimit; ++countSlot, ++id, ++pans)
         {
-            int sound = g_SoundManagerQueue.effects.ids[i];
+            int sound = *id;
             if (sound < 0) break;
-            g_SoundManagerQueue.effects.ids[i] = -1;
-            int count = g_SoundManagerQueue.effects.counts[i];
+            int count = *countSlot;
+            *id = -1;
             if (count < 0)
             {
                 if (g_SoundEffectBuffers[sound]) g_SoundEffectBuffers[sound]->Stop();
-                g_SoundManagerQueue.effects.counts[i] = 0;
+                *countSlot = 0;
                 continue;
             }
             int pan = 0;
             if (count > 0)
             {
-                for (int sample = 0; sample < count; ++sample)
+                const int *sample = *pans;
+                int remaining = count;
+                do
+                {
                     pan = static_cast<int>(static_cast<unsigned int>(pan) +
-                        static_cast<unsigned int>(g_SoundManagerQueue.effects.pans[i][sample]));
-                pan /= count;
+                        static_cast<unsigned int>(*sample));
+                    ++sample;
+                } while (--remaining);
             }
-            g_SoundManagerQueue.effects.counts[i] = 0;
+            if (count > 0) pan /= count;
+            *countSlot = 0;
             if (!g_SoundEffectBuffers[sound]) continue;
             g_SoundEffectBuffers[sound]->Stop();
             g_SoundEffectBuffers[sound]->SetCurrentPosition(0);
@@ -292,7 +321,10 @@ void __stdcall EnqueueSoundCommand(SoundManagerQueueView *self, int opcode,
 
 SoundBufferView *__stdcall FirstMusicBuffer(MusicControllerView *self)
 {
-    return self->buffers ? (self->bufferCount > 0 ? self->buffers[0] : 0) : 0;
+    SoundBufferView **buffers = self->buffers;
+    if (!buffers) return 0;
+    if (self->bufferCount <= 0) return 0;
+    return buffers[0];
 }
 
 void __stdcall SetMusicBufferVolume(MusicControllerView *self, int baseVolume)

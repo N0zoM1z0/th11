@@ -1,9 +1,10 @@
 # Audio command queue and streaming worker
 
-Five complete source mappings cover1,932 target bytes: the1,460-byte audio
-command/effect dispatcher,177-byte streaming thread,151-byte enqueue function,
-19-byte first-buffer getter and125-byte music-volume function. Three new full
-cold linked proofs add453 bytes. Dispatcher/getter codegen remains open.
+Five complete source mappings cover 1,932 target bytes: the 1,460-byte audio
+command/effect dispatcher, 177-byte streaming thread, 151-byte enqueue function,
+19-byte first-buffer getter and 125-byte music-volume function. The getter,
+enqueue and volume owners now have separate cold proofs. The dispatcher
+remains inexact.
 
 Eighteen complete boundaries and origins are reviewed. All18 origins remain
 indeterminate: application state-machine, Win32 thread and DirectSound utility
@@ -14,10 +15,10 @@ missing from the original inventory.
 
 | Owner | Address | Full bytes | State |
 | --- | --- | ---: | --- |
-| ProcessSoundQueue | 44A340 | 1,460 | Source; candidate1,556 /1,085 diagnostic differences |
+| ProcessSoundQueue | 44A340 | 1,460 | Full extent; 99 field roles, 897 masked differences |
 | MusicStreamingThread | 44A900 | 177 | Source; 54/63 aligned (exact claim withdrawn: it relied on a volatile cast) |
 | EnqueueSoundCommand | 44A9C0 | 151 | Exact;8 fields |
-| FirstMusicBuffer | 45AA00 | 19 | Source; candidate19 /13 |
+| FirstMusicBuffer | 45AA00 | 19 | Exact; no linked fields |
 | SetMusicBufferVolume | 45AAF0 | 125 | Exact;4 fields |
 
 ## Corrected owner and physical views
@@ -134,9 +135,9 @@ NOP. No alignment padding, fake parameter use or false callback ABI is added.
 The first enqueue source omitted its critical section; complete target review
 caught and corrected that error before acceptance. It now enters/exits section11,
 scans31 slots and copies the full pointed string before step0. Its151 bytes and
-all8 fields match. A full queue stays unchanged. The19-byte getter's branch
-layout still differs despite matching pointer/count behavior; no extra indexed
-parameter or fabricated class method is added to force it.
+all eight fields match. A full queue stays unchanged. The first getter candidate
+differed in branch layout despite matching the pointer/count behavior; the
+separate guards below recover the native layout without an indexed parameter.
 
 Dispatcher attempts include a bool repeat flag and ordinary shared pointer
 (candidate1,520/1,108), a DWORD repeat/busy view (1,552/1,081), the rejected
@@ -567,6 +568,28 @@ volume lane matches 114 of its 116 bytes after replaying its six fields.
 The sentinel is not an extra field in the pointer-bound control. Keep that
 control for recovering the command and loop layout. Evidence:
 `.analysis/sound-queue-next/{queue-late-controller-and-cursors-goal,queue-corrected-sentinel-fields}.log`.
+
+### Restore the complete queue extent and close the first-buffer accessor
+
+Keep the controller snapshots in their own command phases. The streamed
+reset reads the decoder again after the call, while the prepared refill
+reuses its phase's controller. The pan loop uses independent count and pan
+cursors, a guarded sample countdown, and the one-past count bound. Reading
+the saved repeat flag after the copy prevents it merging into the command
+registers. Together these give the native eight-byte frame and full
+1,460-byte extent. The cold owner pairs all 99 fields at their emitted sites;
+25 sites and two switch destinations already align. The enabled-volume lane
+matches all 116 bytes after its six fields are replayed. The rest of the
+owner still has displaced fields and 1,192 positioned differences. Start
+with the duplicate argument setup before `LoadPreparedMusic`: VC9 merges it
+ahead of the call where the original joins only after pushing both words.
+
+The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both
+actual queue calls and the independent controller caller. Separate null
+and unsigned positive-count guards preserve the early exit and ECX input.
+The complete 19-byte primary-TU PDB contribution matches with no fields.
+All existing exact consumers of `SoundQueue.cpp` passed the affected cold
+replay. Evidence: `.analysis/sound-queue-next/{queue-goal-scoped-cold-fields.log,queue-goal-scoped-positioned.log,first-buffer-goal-strict.json,scoped-consumer-cold-goal.log}`.
 
 ### Retained music fade starters (2026-12-14)
 
