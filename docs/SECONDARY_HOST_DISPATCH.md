@@ -2695,4 +2695,10 @@ spawn word count. The maintained cold receipt still has six differences
 across 16,556 bytes after all 770 fields. See
 `.analysis/actor-last/{shared-operand-workspace-goal.log,goal-live-cold-actor-control.json}`.
 
+The index change can be confined to the projected branch, where C2 splits
+constant 4. A typed X/Y pair, byte offsets, and an independently named Y
+index still choose ESI for the count and leave a `0x308` frame. The next
+comparison should change a value's lifetime, not just its address spelling.
+Evidence: `.analysis/actor-last/projected-coordinate-index-goal.log`.
+
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.

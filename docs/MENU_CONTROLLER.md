@@ -454,6 +454,11 @@ an explicit unselected-color mask or initializing the fallback glyph before
 choosing key 88 also shifts fields. Keep the three-byte remainder mismatch
 as the comparison. See `.analysis/replay-save-draw-next/{keyboard-palette-renderer,keyboard-receiver-and-signed-grid,keyboard-wrap-position-boundary,keyboard-glyph-selection-join,keyboard-palette-mask-and-default}.log`.
 
+Returning the column or wrap predicate from the inline glyph printer does
+not move the remainder out of EAX. The fallback form `0x7f + (key != 89)`
+emits the same glyph code and the same remainder. Both controls keep all
+50 fields in place. Evidence: `.analysis/replay-save-draw-next/{keyboard-print-result-and-cursor-goal,keyboard-glyph-register-affinity-goal}.log`.
+
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that
 guard recover both state-3 exits, including the active keyboard's two writes

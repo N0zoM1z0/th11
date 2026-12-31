@@ -1311,6 +1311,13 @@ bytes but raises the residual to 39. Keep the original exit shape and
 separate the two-byte product order from the exit layout.
 Evidence: `.analysis/rectangle-next/leading-offset-exit-goal.log`.
 
+With a shared X/Y count and a separate rounded Z count, the leading Y
+starts with native `fld st(2)`, but VC9 consumes the count with `fmulp` and
+changes the Z product. Carrying that count into both length stores removes
+one rounding reload instead of reproducing the native stack schedule. The
+maintained control still matches the surrounding code, including all exits.
+Evidence: `.analysis/rectangle-next/{leading-count-per-product-goal,leading-count-through-trim-goal,leading-trim-operand-flow-goal}.log`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two
