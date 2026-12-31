@@ -72,6 +72,15 @@ advance did not keep the improved glyph tail. See
 All 12 affected exact units passed the earlier snapshot change's cold replay
 in 11 contexts. Evidence is in `.analysis/ascii-next/{default-and-snapshot-cold-fields,snapshot-affected}.log`.
 
+Changing the glyph helper to update the spacing by reference only in style 2
+recovers the 1,636-byte extent, but leaves 1,023 positioned differences after
+all 53 fields, and still aligns only one table destination. Separating UV
+preparation from drawing grows the body to 1,644 bytes. Reading scales through
+the typed row rather than a separate cursor keeps the 1,640-byte extent but
+increases the residual from 727 to 735. Ghidra confirms that spaces advance X
+in a separate block, not through the final glyph add. Evidence:
+`.analysis/ascii-next/{goal-native-glyph-loop.txt,glyph-prepare-and-row-receiver.log}`.
+
 ## Corrected complete owner
 
 The old DrawAsciiManager inventory stopped at RET8 at401CC1: a1,618-byte

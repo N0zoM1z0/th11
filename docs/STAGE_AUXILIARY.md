@@ -703,6 +703,13 @@ roles and one displaced tint field; replay at the candidate sites reduces
 23 to 21 differing positions (19 to 17 masked). Both affected exact units
 pass cold replay. See `.analysis/mode5-next/{stored-id-configured-fields,stored-id-native-exit-side,stored-id-affected-cold}.log`.
 
+Binding the stage object by reference puts the frame load in native EAX,
+but delays the stage-root load until after the color packing and grows the
+owner to 637 bytes. Linking the real animation executor and initialization
+bodies keeps 636 bytes and the same 21 positioned differences; it does not
+restore EBX for the emitter reset. Adding the factory grows the owner to
+638 bytes. Evidence: `.analysis/mode5-next/{tint-publication-boundaries.log,tint-stage-reference-home.log,emitter-renderer-visibility.log}`.
+
 ### Auxiliary destructor: actual power award and real callees (2026-12-14)
 
 The call at 4062B7 is the same independently exact AddRuntimeGamePower
