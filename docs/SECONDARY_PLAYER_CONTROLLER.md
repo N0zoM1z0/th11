@@ -833,7 +833,7 @@ bytes of state 0 match after replaying five address fields and the branch
 to the state-time compare. The radius-clearing calls immediately after that
 window still use the specialized ABI in the configured link.
 
-The configured link enters the region loop three bytes late but its region
+That narrow link enters the region loop three bytes late but its region
 and status spans are 33 and 8 bytes short. The 690-byte bounds sequence
 between the animation call and the first timer keeps its width but differs
 in 92 positions after normalizing the `0.5` field. The wide link enters the
@@ -857,6 +857,26 @@ move the remaining bounds instructions. Combining the bounds helper with the
 rounded region cursor returns to 2,888 bytes but regresses the whole replay
 from 1,911 to 1,964 differences, so keep these as separate controls.
 Evidence: `.analysis/player-controller-next/{controller-residual-drop-joins,controller-natural-wide-timers,controller-bounds-constructed-fields,controller-bounds-constructed-last-four,controller-bounds-full-x-results,controller-bounds-composed-with-rounded-cursor}.log`.
+
+### Keep independent radius and drop inputs live
+
+The configured 2,868-byte controller now uses a compile-only entry with
+caller-supplied drop and radius-clear inputs. Without those calls, LTCG
+specializes away the drop-manager load and omits constant arguments to the
+four state-0 radius calls. With the new entry all four calls are back at
+`+0xCF`, `+0xEE`, `+0xFF`, and `+0x110`. The complete radius window
+`+0xA2..+0x114` matches after field replay. Adding only the drop call
+restores the manager load but does not recover the radius calls or improve
+the overall comparison.
+
+The cold contribution pairs all 102 native field roles and still has two
+extra double `1.0` fields in the countdowns. It is 20 bytes short, with
+2,041 masked differences and 2,343 after replaying the paired fields
+(previously 2,144 and 2,499). The death-drop tier layout and the two
+countdowns are the next gaps. Only the frontier recipe changed; existing
+exact controller helpers keep their original context.
+
+Evidence: `.analysis/player-controller-next/{isolated-radius-controller-cold-fields,current-independent-controller-roles,current-independent-controller-call-windows}.log`.
 
 ### Retained player-value decrement (2026-12-14)
 
