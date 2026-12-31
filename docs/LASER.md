@@ -1295,6 +1295,14 @@ and no following run also change the full extent; using the rounded leading
 count for both displacement and length does not preserve the exit schedule.
 See `.analysis/rectangle-next/{leading-stride-preparation,fragment-result-and-run-length,leading-sample-span-lifetimes,leading-product-scan-exit-boundary}.log`.
 
+The recovered-Y control still loses an exit pop when the retained-run scan
+is written as a `for` or guarded `do` loop (1,441 bytes). Deriving the run
+length from its endpoints gives 1,453 bytes. Sharing the all-cleared return
+restores the 1,443-byte extent but moves linked fields. The maintained cold
+comparison still has only the two Y-product byte differences after all 27
+fields. Evidence: `.analysis/rectangle-next/native-product-retained-run-loop.log`
+and `.analysis/laser-line-goal-baseline.json`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two

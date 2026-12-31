@@ -360,6 +360,14 @@ the state-1 X add instead. Reading the state-1 X position first then moves
 the mismatch to Z. This is not an isolated change to the state-3 sum.
 Evidence: `.analysis/item-next/{current-falling-and-attraction-order,attraction-order-and-falling-x}.log`.
 
+Holding the falling movement vector by reference and spelling out its Y/Z
+sums recovers the state-1 Y add, but reverses state-1 X and state-2 Y;
+it leaves 32 rather than 23 differences after all 117 fields. Swapping the
+first state-3 multiply operands, including through a named X reference,
+leaves the 23-byte baseline unchanged. Direct Ghidra review confirms the
+state-1 jump at `0x423751` lands after the player load, at `0x4239D6`.
+Evidence: `.analysis/item-next/{falling-vector-and-attraction-scale.log,goal-native-update.txt}`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
