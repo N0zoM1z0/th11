@@ -194,7 +194,8 @@ attract:
                 AngleToSecondaryPlayer(&item->position), AttractionSpeed(item));
             CameraVector &position = item->position;
             ItemMovementVector movement = ScaleItemVelocity(item->velocity, g_AnimationTimeScale);
-            position.x = movement.x + position.x;
+            // Read the rounded X step before the old position, as in state 4's native sum.
+            position.x = static_cast<const volatile float &>(movement.x) + position.x;
             position.y = movement.y + position.y;
             position.z += movement.z;
             if (AttractionSpeed(item) < 12.0f)

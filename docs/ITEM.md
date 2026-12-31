@@ -309,9 +309,15 @@ operands, both table roots, and all 16 entries. Passing the state-2 rounded Y
 step and position as ordinary references restores the native addend order
 at `+0x25B` and removes nine differences. It also reverses the state-4 X
 addition (four new differences), leaving **27** in the complete cold
-comparison. A volatile read of the state-4 X step removes those four in a
-warm control; keep the plain source until the original X evaluation order
-is understood.
+comparison. State 4's native sum loads the rounded X step from the stack
+before using the position as its memory addend. Read that step through a
+volatile lvalue, which restores those four instruction bytes without adding
+a load or changing any field. The resulting cold comparison has **23
+strict differences** across 2,544 bytes and 117 fields; all 16 table
+destinations still match, and all seven affected exact units passed. Passing
+the whole movement by reference instead moves the state-2 Y sum, and widening
+either X addend ties the old result.
+Evidence: `.analysis/item-next/{state4-step-cold-strict.json,state4-step-cold-tables.log,state4-step-scoped-cold.log,state4-vector-add-boundary.log,axis-precision-and-ownership.log}`.
 
 The state-1 in-bounds edge should reuse the controller already in ECX at
 `+0x486`. A conditional root snapshot or splitting the motion branches
@@ -335,8 +341,9 @@ The four-byte loss is in state 4, where VC9 replaces `FLD`, `FMULP` and
 `FXCH` with a memory `FMUL` sequence. Binding both quotients restores 2,544
 bytes but reverses state-2 Y again, leaving 45 differences after all 117
 fields. Explicit references for the state-4 product do not recover the
-missing instructions. The refreshed cold owner remains at 27 differences;
-keep the popup calls unwrapped.
+missing instructions. With the earlier 27-difference baseline, neither
+quotient reference improved the complete owner. Keep the popup calls
+unwrapped.
 Evidence: `.analysis/item-next/{popup-quotient-reference-boundary.log,popup-single-reference-structural.log,state4-scale-and-popup-composition.log,after-reset-position-checkpoint-strict.json}`.
 
 Using the rounded-component reference helper for state-4 X keeps its wrong
