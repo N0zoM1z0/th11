@@ -178,6 +178,12 @@ ties the 23-byte warm control. Keep the ordinary receiver rebind while
 investigating its allocation, rather than changing tail publication again.
 Evidence: `.analysis/hud-next/{badge-root-and-tail-register-goal,badge-branch-store-liveness-goal}.log`.
 
+A separate full-offset head view and a typed badge ID value still do not
+isolate the late reload. The head view leaves 27 positioned differences;
+with the late reload it leaves 35, including the earlier gauge and title
+result homes. The maintained 23-byte comparison remains the reference.
+Evidence: `.analysis/hud-next/badge-head-tail-views-goal.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up

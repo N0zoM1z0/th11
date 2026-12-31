@@ -600,6 +600,20 @@ spelling those calls separately changes the prologue and grows the owner
 again. Keep the 1,460-byte trial private until the next queue source change.
 Evidence: `.analysis/sound-queue-next/{queue-prepared-argument-join-entry-goal,queue-prepared-argument-join-fields-goal,queue-prepared-and-refill-joins-goal}.log`.
 
+The exact loader's generic unlock context now gives the prepared-load call
+its native EBX input. Put the refill call on each of the prepared and
+streamed edges and pass the assigned loop value directly. VC9 then joins
+after the pushes while retaining all 99 field roles. The warm control is
+**1,460 bytes with 367 masked differences**, using ordinary track reads;
+`LoadPreparedMusic` retains its full matching body in that link. The refill
+group's remaining instruction differences are in the streamed path: it
+carries the buffer in ESI rather than EBX and tests the decoder size against
+EBX rather than EAX. Removing volatile qualification from the busy reads
+or computing the fade duration before its flag store did not improve the
+whole body. The saved image is
+`build/probe-ltcg/lk/process-sound-queue-frontier/queue-exact-loader-both-refills-unguarded-track-snapshot`.
+Evidence: `.analysis/sound-queue-next/{queue-refill-with-exact-loader-goal,queue-refill-after-stack-join-window-goal,queue-busy-and-fade-joins-goal}.log`.
+
 The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both
 actual queue calls and the independent controller caller. Separate null
 and unsigned positive-count guards preserve the early exit and ECX input.
