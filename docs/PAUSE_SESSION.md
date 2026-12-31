@@ -158,12 +158,15 @@ that call. No volatile selection read is needed for this form.
 
 Using the relative rank offset for the low word and the finished row view
 for the high word restores the target's `ADD EDI, EBX` between those reads.
-The cold result is **1,189 of 1,193 bytes**. Pairing all 70 fields leaves 301
-positioned differences, down from 400 before the ranking changes. All three
-active case entries and the selected-row slot `[esp+0x24]` match.
+Pass the player and shot selectors to the inline index calculation by
+reference: passing values hoists the shot read above the color store, while
+references restore the native order.
 
-The shot-selector load is still before the color store. The date call uses
-an `ADD` and a `LEA` where the target uses two `LEA`s; this shortens the tail
-and leaves the table four bytes early. `DrawPauseNameEntry` remains at 358
-of 360 bytes with the same 19 field roles. See
-`.analysis/pause-draw-next/{ranking-relative-low-tracked-fields,relative-offset-at-low-only-hunks}.log`.
+The cold result is **1,189 of 1,193 bytes**. Pairing all 70 fields leaves 260
+positioned differences, down from 400 before the ranking changes. All three
+active case entries and the selected-row slot `[esp+0x24]` match. The date call
+still uses an `ADD` and a `LEA` where the target uses two `LEA`s. That leaves
+its tail two bytes short and the table four bytes early after alignment.
+Typed group and row views at that call retain the same gap. `DrawPauseNameEntry`
+remains at 358 of 360 bytes with the same 19 field roles. See
+`.analysis/pause-draw-next/{ranking-selector-lvalues-tracked-fields,ranking-date-two-leas-tail}.log`.

@@ -62,6 +62,11 @@ __forceinline unsigned int RowColor(bool selected)
     return selected ? 0xffffff00u : 0xff808080u;
 }
 
+__forceinline int RankingCharacter(const int &player, const int &shot)
+{
+    return player * 3 + shot;
+}
+
 __forceinline AnimationVmView *GetPauseBackdrop(RenderBatchView *renderer, AnimationVmId &id)
 {
     AnimationVmView *vm = FindAnimationVmById(renderer, id);
@@ -222,7 +227,7 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
             ascii = g_AsciiManager;
             const unsigned char *statistics = g_SecondaryGameplayStatistics;
             ascii->color = RowColor(row == selected);
-            const int character = g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1;
+            const int character = RankingCharacter(g_MeshEffectSelection0, g_MeshEffectSelection1);
             const int groupOffset = character * 0x68d4;
             const int index = g_SecondaryActorDifficulty * 10 + row;
             const int rowOffset = index * sizeof(PauseRankingRow);
