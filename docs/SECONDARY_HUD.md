@@ -169,6 +169,15 @@ to 30. Keeping the reference-return branches but sourcing either tail value thro
 the published edge does not compose. Evidence:
 `.analysis/hud-next/{reviewed-hud-field-layout,badge-occupied-tail-slot,badge-reference-tail-value}.log`.
 
+With the current movement object, separating the empty-list receiver from
+its tail store still shifts later code: the empty-only assignment gives
+645 positioned differences, even though all 106 field roles still pair.
+Qualifying the first or tail store in the reference-returning branch leaves
+688 differences. A typed head test or a reference for the initial registry
+ties the 23-byte warm control. Keep the ordinary receiver rebind while
+investigating its allocation, rather than changing tail publication again.
+Evidence: `.analysis/hud-next/{badge-root-and-tail-register-goal,badge-branch-store-liveness-goal}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up

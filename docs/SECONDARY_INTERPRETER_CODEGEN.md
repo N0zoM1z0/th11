@@ -362,6 +362,12 @@ Evidence: `.analysis/interpreter-last/int-reader-configured-strict.json` and
 `int-reader-{value-and-tag-offsets,record-pointer,guard-and-word-publication}.log`
 in the same directory.
 
+Deriving both offsets from the original top produces `lea esi,[ecx-8]`
+for the tag offset. The reader keeps its extent and lone linked field, but
+now has three differences instead of two. Direct signed addition by `-4`
+and forming the tag pointer relative to the stack data both retain `sub esi,4`.
+Evidence: `.analysis/interpreter-last/{int-reader-initial-top-goal,int-reader-decrement-op-goal}.log`.
+
 ## Track stack homes separately from the trace tail
 
 The current frame is `0x120`, like native. The trace type offset occupies

@@ -81,6 +81,14 @@ increases the residual from 727 to 735. Ghidra confirms that spaces advance X
 in a separate block, not through the final glyph add. Evidence:
 `.analysis/ascii-next/{goal-native-glyph-loop.txt,glyph-prepare-and-row-receiver.log}`.
 
+Reading the carried nonspace advance through a volatile reference loads it
+first, but stores and reloads it around the pen sum. An inline update taking
+the rounded step by reference does get the native memory addend for X, yet
+spills an extra copy of the step and grows the body to 1,648 bytes. The
+maintained 1,640-byte candidate still compares better. Keep the carried step
+live on the x87 stack instead of forcing a second stack read.
+Evidence: `.analysis/ascii-next/glyph-advance-reload-goal.log`.
+
 ## Corrected complete owner
 
 The old DrawAsciiManager inventory stopped at RET8 at401CC1: a1,618-byte
