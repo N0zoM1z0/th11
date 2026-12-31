@@ -593,9 +593,9 @@ residual = ["1A", "121", "1B1", "1E8-1E9", "1F1-1F2", "205", "212", "245", "25F"
 [frontier.begin-secondary-player-death-backlog]
 function = "BeginSecondaryPlayerDeath"
 unit = "begin-secondary-player-death-backlog"
-candidate_size = 715
+candidate_size = 699
 target_sha256 = "41043e181027c8b72f2cb0884a366db6405083040b7d56cb11cbe7f18693c43c"
-residual = ["D-11", "16-1F", "24-25", "2A-2D", "32-37", "3C-3E", "43-44", "49-4A", "4F-55", "57-58", "5B-5F", "61-66", "6B-76", "78-7C", "7E-82", "84-88", "8A-8E", "90-94", "96-9A", "9C-A0", "A2", "A6-AA", "AC-B7", "B9-BD", "BF-C3", "C5-C9", "CB-CF", "D1-D6", "DB-DE", "E2-E9", "10B-10C", "121-127", "196-1B8", "1BB-1DE", "1E1-1FB", "1FD-227", "22C-23D", "23F-240", "245-246", "24B-268", "26A", "26F-275", "27A-27B", "280-293", "298-29C", "29E-2A0", "2A2", "2A4", "2A9-2AD", "2B2-2B3", "2B6-2CA"]
+residual = ["2", "8", "D-11", "16-17", "1E", "26-27", "2C-2E", "DC-E0", "E2-E9", "EC-F0", "F2-F3", "F6-FF", "104-105", "10A-10D", "10F-114", "117-11B", "226-22C", "22E-230", "235-236", "23B-23E", "240-248", "24A-251", "253-25A", "25F-265", "26A-26B", "270-280", "282-283", "288-289", "28B-28C", "28E", "290-294", "299-29D", "2A2-2A5", "2B9-2BE"]
 
 [frontier.update-secondary-player-movement-backlog]
 function = "UpdateSecondaryPlayerMovement"

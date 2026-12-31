@@ -82,32 +82,27 @@ position-bearing death penalty. It sets player mode 2, resets the state
 timer, starts the 180-frame status timer, binds script 0, disables eight
 emitters and signals both VM IDs without clearing them.
 
-The current C++ binds several globals to the wrong objects. The native x86
-operands and already reviewed game-state bindings identify these corrections:
+The source now follows the native globals rather than touching the score
+and score fraction:
 
-| Owner offset | Native binding | Current source spelling |
-| --- | --- | --- |
-| `+0x07`, `+0x12..+0x2D` | `g_SecondaryPlayerValue` (`0x4A56F0`) minus 10,000,000, clamped against `g_SecondaryPlayerValueMinimum` (`0x4A5768`) | `g_SecondaryActorScore`, `g_SecondaryScoreFloor` |
-| `+0x37` | Clear `g_SecondaryCollisionValue` (`0x4A56F4`) | `g_SecondaryScoreFraction` |
-| `+0x216..+0x226` | Skip the penalty when `g_SecondaryReplayCurrent->mode` (`0x4A8EB8`, member `+0x10`) is 1 | `g_SecondaryControllerMode->mode` |
-| `+0x282..+0x2AF` | Subtract `0x400` from `g_SecondaryControllerGauge` (`0x4A5744`), then clamp to `[-0x400, 0x400]` | `g_SecondaryPlayerValue` |
+| Owner offset | Native binding |
+| --- | --- |
+| `+0x07`, `+0x12..+0x2D` | Subtract 10,000,000 from `g_SecondaryPlayerValue` (`0x4A56F0`) and clamp against `g_SecondaryPlayerValueMinimum` (`0x4A5768`). |
+| `+0x37` | Clear `g_SecondaryCollisionValue` (`0x4A56F4`). |
+| `+0x216..+0x226` | Skip the penalty when `g_SecondaryReplayCurrent->mode` (`0x4A8EB8`, member `+0x10`) is 1. |
+| `+0x282..+0x2AF` | Subtract `0x400` from `g_SecondaryControllerGauge` (`0x4A5744`), then clamp to `[-0x400, 0x400]`. |
 
-A warm overlay with those bindings pairs all 24 linked fields. Start the
-emitter cursor at `idB0`, read the ID before clearing the earlier `state`
-field, and use an ascending eight-record loop. VC9 lowers its ascending
-index to the native stack countdown. The complete loop at `+0x120..+0x215`
-matches all 246 bytes, including both list searches and the back edge.
-The full overlay has 699 of 703 bytes and 205 positioned differences after
-replaying all 24 fields; the lives-display sibling remains byte-identical.
-The remaining gaps include the entry debit and register saves, status-timer
-store order, and the restores split around the gauge clamp. `/Os` shrinks the
-body to 656 bytes and is not a substitute for the pinned `/O2` profile.
-
-The overlay does not change `src/SecondaryPlayerDeath.cpp`. Keep the corrected
-bindings and ID cursor for the next source pass, then replay only exact units
-that consume the changed file. Evidence:
-`.analysis/player-controller-next/{death-owner-current.txt,death-counter-and-timer.log,death-fields-current.log}`
-and the warm `death-value-debit-in-place` image.
+Start the emitter cursor at `idB0` and read that ID before clearing the
+record's `state`. VC9 lowers the ascending eight-record loop to the native
+stack countdown. The cold loop at `+0x120..+0x215` matches all 246 bytes,
+including both list searches and the back edge. The complete owner has 699
+of 703 bytes, down from 715, and 156 masked differences, down from 427.
+Replaying all 24 field roles at their emitted sites leaves 205 positioned
+differences. All 18 affected exact units passed in 15 cold contexts,
+including the lives display. The entry debit, register saves, status-timer
+stores and gauge-clamp restores still differ. `/Os` shrinks the body to
+656 bytes.
+Evidence: `.analysis/player-controller-next/{death-owner-current.txt,death-retained-configured-cold-fields.log,death-retained-configured-cold-strict.log,death-retained-scoped-cold.log}`.
 
 Two additional boundary/origin reviews cover246 bytes/74 instructions/two RET4:
 
@@ -185,4 +180,4 @@ Six additional death-loop/order probes fail: pointer-count loops give721/434,
 end-pointer loops712/481, and field iterators721/443. Swapping score/lives updates
 leaves each result unchanged. None improved that earlier 715-byte control
 with 423 masked differences. The lives display stayed exact in those probes.
-The configured death frontier now records 715 bytes and 427 masked differences.
+That earlier configured frontier recorded 715 bytes and 427 masked differences.

@@ -959,6 +959,17 @@ positions, leaving 1,669 masked / 1,876 positioned differences. Only the
 controller frontier uses this probe. Evidence:
 `.analysis/player-controller-next/{respawn-region-arguments,respawn-region-configured-cold-fields,respawn-region-configured-windows}.log`.
 
+### Keep the player in EAX after correcting the death transition
+
+Linking the corrected `BeginSecondaryPlayerDeath` makes LTCG pass the
+player on the stack in the original controller probe. Add independent
+lives-display and script-binder calls to that probe to retain the death
+callee's native EAX interface. The cold eight-byte window around the call
+at `+0x1C8` matches after replaying its call field. The radius, drop and respawn
+windows stay unchanged; the complete controller remains 2,884/2,888
+bytes with 1,669 masked and 1,876 positioned differences.
+Evidence: `.analysis/player-controller-next/death-controller-configured-windows.log`.
+
 ### Keep full-extents and half-extents bounds separate
 
 A constructor for the two full-extents sums reduces the aligned bounds

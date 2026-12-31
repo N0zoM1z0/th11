@@ -1,4 +1,7 @@
 #include "SecondaryPlayerDeath.hpp"
+#include "SecondaryReplayState.hpp"
+
+extern int g_SecondaryPlayerValueMinimum;
 
 namespace
 {
@@ -18,8 +21,8 @@ __forceinline void SetTimer(StageTimerView *time, int frame)
         time->flags |= 1;
     }
     time->current = frame;
-    time->previous = static_cast<int>(static_cast<unsigned int>(frame) - 1);
     time->fraction = static_cast<float>(frame);
+    time->previous = static_cast<int>(static_cast<unsigned int>(frame) - 1);
 }
 
 __forceinline AnimationVmView *EmitterVm(RenderBatchView *renderer, unsigned int id)
@@ -48,12 +51,15 @@ __forceinline void SignalEmitterVm(RenderBatchView *renderer, unsigned int id)
 void __stdcall BeginSecondaryPlayerDeath(SecondaryDamageReferencesView *self)
 {
     SecondaryPlayerControllerView *owner = reinterpret_cast<SecondaryPlayerControllerView *>(self);
-    g_SecondaryActorScore = Subtract(g_SecondaryActorScore, 10000000);
-    g_SecondaryPlayerLives = Subtract(g_SecondaryPlayerLives, 1);
-    if (g_SecondaryActorScore < g_SecondaryScoreFloor) g_SecondaryActorScore = g_SecondaryScoreFloor;
-    g_SecondaryScoreFraction = 0;
-    if (g_SecondaryPlayerLives >= 0)
-        UpdateSecondaryLivesDisplay(g_SecondaryActorHud, g_SecondaryPlayerLives, g_SecondaryLifeFragments);
+    const int lives = Subtract(g_SecondaryPlayerLives, 1);
+    const int floor = g_SecondaryPlayerValueMinimum;
+
+    g_SecondaryPlayerLives = lives;
+    g_SecondaryPlayerValue = Subtract(g_SecondaryPlayerValue, 10000000);
+    if (g_SecondaryPlayerValue < floor) g_SecondaryPlayerValue = floor;
+    g_SecondaryCollisionValue = 0;
+    if (lives >= 0)
+        UpdateSecondaryLivesDisplay(g_SecondaryActorHud, lives, g_SecondaryLifeFragments);
 
     owner->mode = 2;
     owner->stateTime.SetFrame(-1);
@@ -61,16 +67,19 @@ void __stdcall BeginSecondaryPlayerDeath(SecondaryDamageReferencesView *self)
     BindAnimationScript(self->file, &owner->animation, 0);
 
     RenderBatchView *renderer = g_RenderBatch;
-    SecondaryPatternOwnerView *pattern = reinterpret_cast<SecondaryPatternOwnerView *>(self);
-    for (int i = 0; i < 8; ++i)
+    const size_t idOffset = offsetof(SecondaryEmitterObjectView, idB0);
+    unsigned char *ids = reinterpret_cast<unsigned char *>(self) +
+        offsetof(SecondaryPatternOwnerView, emitters) + idOffset;
+    for (int i = 0; i < 8; ++i, ids += sizeof(SecondaryEmitterObjectView))
     {
-        SecondaryEmitterObjectView *emitter = &pattern->emitters[i];
+        const unsigned int id = *reinterpret_cast<const unsigned int *>(ids);
+        SecondaryEmitterObjectView *emitter = reinterpret_cast<SecondaryEmitterObjectView *>(ids - idOffset);
         emitter->state = 0;
-        SignalEmitterVm(renderer, emitter->idB0);
+        SignalEmitterVm(renderer, id);
         SignalEmitterVm(renderer, emitter->idB4);
     }
     self->patternSlot = 0;
-    if (g_SecondaryControllerMode->mode != 1) ApplySecondaryPlayerDeathPenalty(&owner->position);
+    if (g_SecondaryReplayCurrent->mode != 1) ApplySecondaryPlayerDeathPenalty(&owner->position);
 
     SecondaryActorSpellView *spell = SecondaryActorSpell();
     if (spell->flags & 1)
@@ -84,9 +93,9 @@ void __stdcall BeginSecondaryPlayerDeath(SecondaryDamageReferencesView *self)
             static_cast<int>(static_cast<unsigned int>(g_MeshEffectSelection0) * 3 + g_MeshEffectSelection1) != 5)
             spell->flags |= 0x20;
     }
-    g_SecondaryPlayerValue = Subtract(g_SecondaryPlayerValue, 0x400);
-    if (g_SecondaryPlayerValue > 0x400) g_SecondaryPlayerValue = 0x400;
-    else if (g_SecondaryPlayerValue < -0x400) g_SecondaryPlayerValue = -0x400;
+    g_SecondaryControllerGauge = Subtract(g_SecondaryControllerGauge, 0x400);
+    if (g_SecondaryControllerGauge > 0x400) g_SecondaryControllerGauge = 0x400;
+    else if (g_SecondaryControllerGauge < -0x400) g_SecondaryControllerGauge = -0x400;
 }
 
 void __stdcall UpdateSecondaryLivesDisplay(SecondaryActorHudView *hud, int lives, int fragments)
