@@ -2645,4 +2645,12 @@ post-call observation but still leave the earlier spawn with the register
 swap. The verified baseline from the current item support link remains six
 bytes off. Evidence: `.analysis/actor-last/{record-use-after-calls.log,resume-item-context-strict.json}`.
 
+With the native `156` entry, sharing only the world-X snapshot in `100`
+leaves the 16,540-byte owner and the `0x308` frame. Sharing the X reader
+result after capturing the projection flag restores 16,556 bytes, but
+still gives the word count to ESI and moves relocation sites. Neither
+form reads Y ahead of the X reader. The unchanged cold comparison still
+has six differences after 770 fields. Evidence:
+`.analysis/actor-last/{spawn-origin-snapshot.log,shared-x-baseline.json}`.
+
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.

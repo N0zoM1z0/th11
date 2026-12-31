@@ -959,6 +959,19 @@ positions, leaving 1,669 masked / 1,876 positioned differences. Only the
 controller frontier uses this probe. Evidence:
 `.analysis/player-controller-next/{respawn-region-arguments,respawn-region-configured-cold-fields,respawn-region-configured-windows}.log`.
 
+### Keep full-extents and half-extents bounds separate
+
+A constructor for the two full-extents sums reduces the aligned bounds
+window from 93 to 30 differences over 690 bytes. The radius setup still
+matches at its native offsets. The bounds window starts at candidate
+`+0x697`, six bytes before the native start, and its temporaries still
+use stack homes four bytes too low. The whole owner remains 2,884 bytes
+and moves from 1,876 to 1,912 positioned differences, so keep this as a
+control rather than changing the maintained source. Using a constructor
+for the half-extents sums too moves the stack homes farther away and
+changes the radius setup. Evidence:
+`.analysis/player-controller-next/{respawn-bounds-publication-fields,respawn-bounds-window-comparison}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
