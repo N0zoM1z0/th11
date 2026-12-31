@@ -2688,4 +2688,11 @@ choice: those controls stay at 16,540. The maintained cold image still
 replays all 770 fields with six differences. Evidence:
 `.analysis/actor-last/{spawn-packet-live-result-goal.log,actor-goal-turn2-control.json}`.
 
+Sharing an operand cursor or extent between relative spawn and spell-name
+reading does not recover the frame. The common variable and the separate
+scoped extents all leave 16,540 bytes, a `0x308` frame, and ESI for the
+spawn word count. The maintained cold receipt still has six differences
+across 16,556 bytes after all 770 fields. See
+`.analysis/actor-last/{shared-operand-workspace-goal.log,goal-live-cold-actor-control.json}`.
+
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.

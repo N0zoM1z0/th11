@@ -597,6 +597,16 @@ owner still has displaced fields and 1,192 positioned differences. Start
 with the duplicate argument setup before `LoadPreparedMusic`: VC9 merges it
 ahead of the call where the original joins only after pushing both words.
 
+Writing the two opcode-1 load calls separately keeps both native push
+sequences and lets VC9 join at the call. The ordinary form is 1,472 bytes;
+keeping the disabled-path track load separate with a volatile read gives a
+1,460-byte diagnostic with 567 masked differences and all 99 field roles.
+The remaining difference inside the argument setup is the callee receiver
+(EDI instead of EBX). The refill branches still share arguments too early;
+spelling those calls separately changes the prologue and grows the owner
+again. Keep the 1,460-byte trial private until the next queue source change.
+Evidence: `.analysis/sound-queue-next/{queue-prepared-argument-join-entry-goal,queue-prepared-argument-join-fields-goal,queue-prepared-and-refill-joins-goal}.log`.
+
 The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both
 actual queue calls and the independent controller caller. Separate null
 and unsigned positive-count guards preserve the early exit and ECX input.
