@@ -533,6 +533,14 @@ field absent from the native body. The escaped-percent control retains all
 fixing the completion load. Keep the existing calls; see
 `.analysis/interpreter-last/{trace-text-argument-role-counts,trace-text-escaped-percent-tail}.log`.
 
+Keep the default host call in ordinary virtual-call syntax. Calling through
+`&SecondaryManager::ExecuteInstruction` makes VC9 emit a direct call to a
+virtual-dispatch thunk instead of the native inline vtable load, even though
+the total extent is still 7,093 bytes. Writing the multiply, divide, and
+remainder results straight into their popped words ties the 132-position
+warm control after all 193 fields; it does not fix the left-operand homes.
+See `.analysis/interpreter-last/{default-member-indirect-window,arithmetic-typed-operand-epochs}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
