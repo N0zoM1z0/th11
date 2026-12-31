@@ -2669,4 +2669,15 @@ shortens the body to 16,460 bytes in either character type. Keep the buffer
 local to the spell arm. Evidence:
 `.analysis/actor-last/{spawn-payload-slice-lifetimes,decoded-name-workspace-lifetime}.log`.
 
+With the spell name address first, capturing projected X and Y as named
+world coordinates before constructing the vector restores the 16,556-byte
+extent without moving the Y read ahead of the X reader. It still emits the
+`0x308` frame, puts the word count in ESI, and moves linked fields. Passing
+one raw operand and origin to a coordinate reader, naming each relative
+result in its own branch, and binding the projection destination by
+reference do not restore the frame either. The original six-byte residual
+still reproduces with the current cold receipt. In the next probe, inspect
+the allocation at `+0x9D` before treating an equal extent as progress.
+Evidence: `.analysis/actor-last/{ordered-name-relative-spawn-operands.log,actor-goal-initial.json}`.
+
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
