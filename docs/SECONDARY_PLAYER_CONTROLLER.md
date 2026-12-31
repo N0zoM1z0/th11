@@ -977,6 +977,14 @@ windows stay unchanged; the complete controller remains 2,884/2,888
 bytes with 1,669 masked and 1,876 positioned differences.
 Evidence: `.analysis/player-controller-next/death-controller-configured-windows.log`.
 
+Placing the lower-tier labels immediately after the seven-drop loop does
+not put them there in the linked image. VC9 still emits the power tests
+before the loop and branches out to the shared stores. Splitting or joining
+the two three-unit cases ties at 2,820 bytes and 1,860 masked differences.
+Keep the current 2,884-byte source until the native high-tier fallthrough
+and lower-tier landings can be reproduced together. See
+`.analysis/player-controller-next/native-tier-successors.log`.
+
 ### Keep full-extents and half-extents bounds separate
 
 A constructor for the two full-extents sums reduces the aligned bounds

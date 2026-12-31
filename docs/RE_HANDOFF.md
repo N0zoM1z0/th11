@@ -35,7 +35,10 @@ Do not move Y's read ahead of the X reader to recover the frame. See the
 [actor notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left)
 and `.analysis/actor-last/rounded-controller-cold-strict.json`.
 
-If that allocation stalls, these large owners have distinct next steps:
+The latest spawn-operand and selector-consumer probes did not restore the
+`0x310` frame with the native name-address order. Pivot to the interpreter's
+trace completion before spending another batch on equivalent actor operands.
+These large owners have distinct next steps:
 
 | Owner | Baseline and next useful change |
 | --- | --- |
