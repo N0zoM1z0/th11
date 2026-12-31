@@ -66,7 +66,8 @@ int __stdcall LoadPreparedMusic(SoundManagerQueueView *self, int index, const ch
         strcmp(name, self->filenames[index]) == 0)
         return 0;
 
-    strcpy(self->filenames[index], name);
+    // The comparison uses the caller's cache; publication targets the global cache.
+    strcpy(g_SoundManagerQueue.filenames[index], name);
     if (!(reinterpret_cast<const unsigned char *>(&g_MainRuntime)[0x200] & 0x10) ||
         !self->enabled)
         return 0;
@@ -90,9 +91,8 @@ int __stdcall LoadPreparedMusic(SoundManagerQueueView *self, int index, const ch
     }
 
     int track = FindSoundTrack(name, self);
-    SoundTrackRecord *record = self->records + track;
-    SetFilePointer(file, record->dataOffset, 0, FILE_BEGIN);
-    unsigned char *data = static_cast<unsigned char *>(malloc(record->storedBytes));
+    SetFilePointer(file, self->records[track].dataOffset, 0, FILE_BEGIN);
+    unsigned char *data = static_cast<unsigned char *>(malloc(self->records[track].storedBytes));
     if (!data)
     {
         CloseHandle(file);
@@ -101,10 +101,10 @@ int __stdcall LoadPreparedMusic(SoundManagerQueueView *self, int index, const ch
         return -1;
     }
     DWORD read;
-    ReadFile(file, data, record->storedBytes, &read, 0);
+    ReadFile(file, data, self->records[track].storedBytes, &read, 0);
     CloseHandle(file);
     LeaveRuntimeCriticalSection(&g_MainRuntime, 2);
-    CachedTrack(self, index) = record;
+    CachedTrack(self, index) = &self->records[track];
     LoadedBuffer(self, index) = data;
     PlaybackBuffer(self, index) = data;
     CachedBytes(self, index) = CachedTrack(self, index)->storedBytes;

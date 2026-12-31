@@ -252,9 +252,10 @@ has maintained source in `src/PreparedMusicLoad.cpp`. This is the actual
 load/cache dependency called by `ProcessSoundQueue`, rather than a stub. It
 first checks whether a prepared sample exists for the requested index and
 whether the incoming name equals the cached one; identical requests return
-immediately. Otherwise it copies the path to the indexed 256-byte cache,
-then only performs disk loading when runtime byte +200 bit 0x10 and the
-manager's prepared-audio gate are both set.
+immediately. The comparison reads the supplied manager's cache, but the
+copy writes the indexed 256-byte cache in the global sound manager. Disk
+loading then requires runtime byte +200 bit 0x10 and the supplied manager's
+prepared-audio gate.
 
 The source retains **four distinct 16-entry tables** at manager offsets
 +1E80 (record), +1EC0 (allocated wave), +1F00 (playback wave) and +1F40
@@ -265,6 +266,8 @@ sequential-scan attributes. Failed open logs the archive path, conditionally
 leaves the section and returns -1. The normal path resolves a track through
 the real 215-byte `FindSoundTrack`, seeks to that track's data offset,
 allocates exactly its stored-byte count, reads it and closes the handle.
+The record table is read separately for seek, allocation, read and
+publication; the initial record pointer is not kept across those calls.
 Allocation failure closes the file, logs the path and invokes the actual
 37-byte `LeaveRuntimeCriticalSection` wrapper. Successful read also invokes
 that wrapper and only then publishes the indexed track, two data pointers
@@ -285,6 +288,16 @@ and grants no strict byte credit. Local bounded comparison recipe:
 `probes/prepared-music-load-context.cpp`. The 291-byte startup owner remains
 separate source-present work, and previously accepted queue/streaming exact
 functions were not replayed unnecessarily.
+
+With the global cache destination, record reloads and real unlock wrapper
+in the current queue link, the loader spans **508/515 bytes** and pairs all
+28 reviewed field roles at their emitted sites. Eight sites match and 418
+positioned bytes differ. The receiver is still in EDI rather than native
+EBX. The caller's merged argument setup is unchanged in every loader
+variant, so study that branch in the dispatcher rather than tuning it
+through this callee. The same cold family keeps `FirstMusicBuffer` exact
+and reproduces the queue's 1,460-byte extent and all 99 field roles.
+Evidence: `.analysis/sound-queue-next/{load-prepared-source-variants-goal,load-prepared-goal-final-cold,queue-after-prepared-load-cold-fields}.log`.
 
 ## Strict 215-byte soundtrack basename/record lookup (2026-11-12)
 
