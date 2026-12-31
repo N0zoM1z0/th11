@@ -449,7 +449,10 @@ Naming the wrap predicate, passing it to an inline position helper, and
 wrapping the position array in a typed view all retain the same three bytes.
 Binding the column by reference shrinks the owner by two bytes. Publishing
 the palette after glyph selection either shrinks the loop or shifts its
-fields without recovering ECX. See `.analysis/replay-save-draw-next/{keyboard-palette-renderer,keyboard-receiver-and-signed-grid,keyboard-wrap-position-boundary,keyboard-glyph-selection-join}.log`.
+fields without recovering ECX. With the current ASCII support, calculating
+an explicit unselected-color mask or initializing the fallback glyph before
+choosing key 88 also shifts fields. Keep the three-byte remainder mismatch
+as the comparison. See `.analysis/replay-save-draw-next/{keyboard-palette-renderer,keyboard-receiver-and-signed-grid,keyboard-wrap-position-boundary,keyboard-glyph-selection-join,keyboard-palette-mask-and-default}.log`.
 
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that

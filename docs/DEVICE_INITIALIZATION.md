@@ -153,8 +153,11 @@ strict differences. Publishing the windowed flag earlier shrinks the owner
 to 1,323 bytes; splitting the interval tests adds 18 bytes and does not fix
 the constant load. Binding the texture-format flag separately in each display
 branch changes later code without restoring ESI. The current 1,338-byte
-baseline still replays all 116 fields with 13 differences. See
-`.analysis/device-next/{windowed-descriptor-default-flow,windowed-default-before-publish,windowed-shared-enable-lifetime}.log`.
+baseline still replays all 116 fields with 13 differences. Bundling the
+four windowed defaults in a value, returning that bundle from a helper,
+and naming the desktop refresh and format separately all tie the baseline.
+A volatile format read instead moves fields without recovering the target
+setup. See `.analysis/device-next/{windowed-descriptor-default-flow,windowed-default-before-publish,windowed-shared-enable-lifetime,windowed-mode-value-and-defaults}.log`.
 
 ## Viewport and both back buffers
 

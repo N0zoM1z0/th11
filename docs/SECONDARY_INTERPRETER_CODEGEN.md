@@ -541,6 +541,16 @@ remainder results straight into their popped words ties the 132-position
 warm control after all 193 fields; it does not fix the left-operand homes.
 See `.analysis/interpreter-last/{default-member-indirect-window,arithmetic-typed-operand-epochs}.log`.
 
+Moving the empty trace body to a separate `/GL` translation unit or marking
+it `noalias` each leaves the 132 positioned differences and the 14-byte
+trace-tail residual unchanged. Putting it in a normal COFF object instead
+produces 7,089 bytes: VC9 swaps the zero and one registers at entry and
+changes the rest of the dispatcher. Keep the trace visible to LTCG.
+The int reader also grows or shrinks away from 146 bytes when it uses the
+real stack setter or getter instead of the direct stack accesses. Neither
+boundary explains the remaining subtraction encoding. Evidence:
+`.analysis/interpreter-last/{trace-translation-unit-boundary,int-reader-stack-accessors}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.

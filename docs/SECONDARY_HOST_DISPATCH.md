@@ -2662,6 +2662,11 @@ at the first integer read also leaves the 16,540-byte owner and `0x308` frame.
 One address shared by both float readers and the integer tail shrinks it to
 16,524 bytes; in that control the count is shifted in EAX instead of being
 moved to EDI. All three controls preserve X/Y read order but none recovers
-the native allocation. See `.analysis/actor-last/spawn-payload-slice-lifetimes.log`.
+the native allocation. Changing the decoder's output from bytes to `char`
+or moving its index to dispatcher scope still gives 16,540 bytes with the
+native decoder order. Moving the name buffer itself to dispatcher scope
+shortens the body to 16,460 bytes in either character type. Keep the buffer
+local to the spell arm. Evidence:
+`.analysis/actor-last/{spawn-payload-slice-lifetimes,decoded-name-workspace-lifetime}.log`.
 
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
