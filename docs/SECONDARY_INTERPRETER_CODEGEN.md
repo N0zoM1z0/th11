@@ -551,6 +551,15 @@ real stack setter or getter instead of the direct stack accesses. Neither
 boundary explains the remaining subtraction encoding. Evidence:
 `.analysis/interpreter-last/{trace-translation-unit-boundary,int-reader-stack-accessors}.log`.
 
+A fresh warm link with the verified `update-secondary-scripts` support and
+the real polar object reproduces 142 positioned differences for maintained
+source and 132 for the inline-dispatch control, after all 193 field roles
+are replayed. Typing the trace allocation as `char[1024]` or a struct holding
+that array does not move the second call from `+0x19F9`; explicitly clearing
+the cursor on the final scan ties it too. The native call is at `+0x19F5`.
+Changing the buffer's type is not the missing scheduling constraint.
+Evidence: `.analysis/interpreter-last/{trace-buffer-layout.log,goal-trace-buffer-positioned.log}`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
