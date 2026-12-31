@@ -948,6 +948,17 @@ but shrinks the owner to 2,840 bytes; keep the current tier source.
 The new support applies only to this frontier. Evidence:
 `.analysis/player-controller-next/{rounded-drop-current-callers-absolute,rounded-drop-mesh-order,rounded-drop-tier-composition,drop-abi-configured-cold-fields,drop-abi-configured-call-window}.log`.
 
+The respawn region call also lost two constant arguments to LTCG. A
+compile-only call with independent duration and damage restores `push 150`
+and `push 30` in the controller, before the radius/growth setup. All 57
+bytes of that window match after aligning it and replaying four fields.
+The call is at `+0x481`, native `+0x46D`. The drop and radius windows still
+match under their previous comparisons, and the contribution remains
+2,884 bytes with 102 paired native roles. The extra pushes change later
+positions, leaving 1,669 masked / 1,876 positioned differences. Only the
+controller frontier uses this probe. Evidence:
+`.analysis/player-controller-next/{respawn-region-arguments,respawn-region-configured-cold-fields,respawn-region-configured-windows}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
