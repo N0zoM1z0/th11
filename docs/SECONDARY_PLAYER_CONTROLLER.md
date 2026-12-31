@@ -902,8 +902,11 @@ Pairing the double `1.0` by both value and instruction use leaves 2,154
 positioned differences, down from 2,341 on the previous image. The two native
 memory adds belong to `Advance` and have candidate counterparts; the surplus
 fields are the fast-path countdown subtracts at `+0x5A5` and `+0x627`. The
-native countdown keeps `1.0` on the x87 stack for the status timer. Recover
-that lifetime and the remaining frame-slot and drop-tier differences.
+native countdown keeps `1.0` on the x87 stack for the status timer. Keeping
+the slow-step rounding while substituting `-= 1.0f` or `+= -1.0f` still
+emits both double-memory subtracts. Moving the volatile qualifier to the
+step read changes one additional byte without removing either field.
+Evidence: `.analysis/player-controller-next/countdown-fast-literal-folding-fields.log`.
 
 All 27 affected exact units passed in 18 cold contexts. The rebuilt actor
 frontier still has six differences after all 770 fields replay. Evidence:
@@ -944,7 +947,11 @@ full body still falls four bytes short of strict comparison.
 Either added object alone misses the ABI. Bringing in the whole rectangle
 link context gives the same controller but is unnecessary. Placing the low
 tiers after the game-over edge keeps the native spawn argument sequence
-but shrinks the owner to 2,840 bytes; keep the current tier source.
+but shrinks the owner to 2,840 bytes. Moving all lower tiers past the mode
+switch brings the call to `+0x3DD`, still later than native `+0x360`, and
+shrinks the owner to 2,852 bytes. Moving only the two lowest tiers keeps
+`+0x400` and 2,884 bytes. Keep the current tier source.
+Evidence: `.analysis/player-controller-next/drop-tiers-outside-mode-dispatch-windows.log`.
 The new support applies only to this frontier. Evidence:
 `.analysis/player-controller-next/{rounded-drop-current-callers-absolute,rounded-drop-mesh-order,rounded-drop-tier-composition,drop-abi-configured-cold-fields,drop-abi-configured-call-window}.log`.
 

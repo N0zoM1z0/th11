@@ -742,6 +742,11 @@ produce the same 6,972-byte dialogue: 15 of 46 destinations align and 4,699
 bytes differ after pairing all 457 fields. The clear helper's own 70 bytes
 still compare equal after its two fields, and the HUD stays at 23. The
 caller layout depends on seeing the body in the same TU, not merely on
-keeping the clear call out of line.
+keeping the clear call out of line. Only speech opcodes 7 and 8 lose width:
+without `fstp` before the clear and `fldz` at the lookup, each is four bytes
+short and all following opcode starts are eight bytes early. Enabling FP
+environment access or FP exceptions on the separate clear leaves the same
+result. Evidence:
+`.analysis/dialogue-next/{separate-clear-case-widths,separate-clear-speech-side,separate-clear-fp-call-state}.log`.
 
 Evidence: `.analysis/dialogue-next/{paired-existing-owner-source-controls,paired-dialogue-source-composition,separate-clear-compiler-boundary}.log`.

@@ -427,6 +427,10 @@ only the scalar ID word to the opening-row publication helper still emits
 2,668 bytes, but moves one switch destination and raises the residual to 422.
 Keep the typed result reference. Evidence:
 `.analysis/menu-room-next/opening-cursor-and-lookup-values.log`.
+Making the opening renderer read volatile shrinks the owner to 2,636 bytes
+and leaves only one switch destination at its native offset. The 29-position
+control still uses the ordinary read.
+Evidence: `.analysis/menu-room-next/opening-renderer-publication-order.log`.
 
 ## Exact line copy
 
