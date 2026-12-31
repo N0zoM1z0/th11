@@ -2636,7 +2636,10 @@ receipt. See `.analysis/actor-last/{spawn-argument-home,spawn-second-coordinate-
 and `name-boundary-baseline-strict.json` in the same directory.
 
 Keeping the native name entry while changing the existing record reads in
-`12C`, `155`, or `1AD` did not recover the `0x310` frame. The selector local,
+`12C`, `155`, or `1AD` did not recover the `0x310` frame. The frame also stays
+at `0x308` when an inline helper returns the `100` word count after clearing
+the spawn packet, or when an inline `155` accessor returns the destination
+slot by reference. See `.analysis/actor-last/record-result-boundary.log`. The selector local,
 selector reference, and conditional pattern-copy helper in `1AD` retain its
 post-call observation but still leave the earlier spawn with the register
 swap. The verified baseline from the current item support link remains six

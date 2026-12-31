@@ -420,6 +420,14 @@ one table destination and raises it to 484. Changing the loader's count cell to
 an unsigned owner adds one difference without recovering EAX. Evidence:
 `.analysis/menu-room-next/{reviewed-music-room-strict-tail,relink-current-menu-and-stream,loader-and-label-value-homes}.log`.
 
+Passing the advanced record cursor as the last argument of an inline parser
+wrapper leaves the first filename copy's setup unchanged. An inline loader
+with the count reference first also ties 29 positioned differences. Passing
+only the scalar ID word to the opening-row publication helper still emits
+2,668 bytes, but moves one switch destination and raises the residual to 422.
+Keep the typed result reference. Evidence:
+`.analysis/menu-room-next/opening-cursor-and-lookup-values.log`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
