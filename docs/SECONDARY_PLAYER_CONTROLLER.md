@@ -929,6 +929,25 @@ and reset calls while recovering the drop layout. No exact recipe shares
 this frontier's output or changed inputs. Evidence:
 `.analysis/player-controller-next/{rounded-step-animation-callee-slices,animation-callers-configured-cold-fields,animation-callers-configured-call-window}.log`.
 
+### Keep the native drop arguments in the controller link
+
+Link `MeshEffects.cpp` and `SecondaryDropPolar.cpp` alongside the animation
+objects. Together they recover EDX/EAX/ECX for the manager, position, and
+kind. All 72 bytes in the spawn argument/call window match after aligning
+it and replaying its six fields. The cold call is still at `+0x400` instead
+of `+0x360`; the tier branches before it still duplicate the shared stores.
+The extent stays 2,884 bytes and the comparison goes from 1,863 to 1,867
+positioned differences, a small cost for recovering the actual call ABI.
+The movement, emitter and state-0 radius call setups remain in place. The
+full body still falls four bytes short of strict comparison.
+
+Either added object alone misses the ABI. Bringing in the whole rectangle
+link context gives the same controller but is unnecessary. Placing the low
+tiers after the game-over edge keeps the native spawn argument sequence
+but shrinks the owner to 2,840 bytes; keep the current tier source.
+The new support applies only to this frontier. Evidence:
+`.analysis/player-controller-next/{rounded-drop-current-callers-absolute,rounded-drop-mesh-order,rounded-drop-tier-composition,drop-abi-configured-cold-fields,drop-abi-configured-call-window}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
