@@ -148,3 +148,19 @@ the selection there for `fild`; it moves the value into EBP only after
 `DrawPauseNameEntry`. Keep the one-multiply date calculation and recover
 that later stack lifetime. Evidence:
 `.analysis/pause-draw-next/{ranking-selection-home-complete-roles,rank-selection-home-native-side,ranking-color-distance-and-time-split,ranking-pointer-epochs}.log`.
+
+### Keep the ranking group base separate from the row offset
+
+The maintained draw now computes the character group before the row offset.
+It checks the two timestamp words, then passes the date field from the indexed
+row table to `_localtime64`. The display record is still read again after
+that call. No volatile selection read is needed for this form.
+
+The cold result is **1,189 of 1,193 bytes**. Replaying the 64 external and six
+local field roles leaves 338 positioned differences, down from 400. All three
+active case entries match, but the jump table is still four bytes early and
+the default destination is one byte early. `DrawPauseNameEntry` is unchanged
+at 358 of 360 bytes with the same 19 field roles. The next gap is the selected
+row's home in the ranking loop: the candidate uses EBP where the target keeps
+it in the incoming argument slot. See
+`.analysis/pause-draw-next/ranking-table-tracked-fields.log`.

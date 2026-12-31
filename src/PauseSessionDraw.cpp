@@ -32,8 +32,25 @@ struct PauseRankingRow
     __time64_t timestamp;
     float completion;
 };
+
+// The date lookup takes the row array from a view eight bytes into the group.
+struct PauseRankingGroupView
+{
+    unsigned char prefix[0x10];
+    const PauseRankingRow *Rows() const
+    {
+        return reinterpret_cast<const PauseRankingRow *>(prefix + sizeof(prefix));
+    }
+};
+
+struct PauseRankingEntryView
+{
+    unsigned char prefix[0x18];
+    PauseRankingRow row;
+};
 #pragma pack(pop)
 typedef char PauseRankingRowStride[(sizeof(PauseRankingRow) == 0x1c) ? 1 : -1];
+typedef char PauseRankingTimeOffset[(offsetof(PauseRankingEntryView, row) + offsetof(PauseRankingRow, timestamp) == 0x28) ? 1 : -1];
 
 __forceinline AsciiManagerView *TextView(AsciiManagerObject *ascii)
 {
@@ -52,11 +69,11 @@ __forceinline AnimationVmView *GetPauseBackdrop(RenderBatchView *renderer, Anima
     return vm;
 }
 
-__forceinline const PauseRankingRow &RankingRow(int row)
+__forceinline const PauseRankingEntryView &RankingRow(const unsigned char *base, int row)
 {
-    return *reinterpret_cast<const PauseRankingRow *>(g_SecondaryGameplayStatistics +
-        (g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1) * 0x68d4 +
-        (g_SecondaryActorDifficulty * 10 + row) * 0x1c + 0x18);
+    const int character = g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1;
+    const int index = g_SecondaryActorDifficulty * 10 + row;
+    return *reinterpret_cast<const PauseRankingEntryView *>(base + character * 0x68d4 + index * 0x1c);
 }
 }
 
@@ -203,20 +220,29 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
         for (int row = 0; row < 10;)
         {
             ascii = g_AsciiManager;
+            const unsigned char *statistics = g_SecondaryGameplayStatistics;
             ascii->color = RowColor(row == selected);
-            const PauseRankingRow &record = RankingRow(row);
-            if (record.timestamp)
+            const int character = g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1;
+            const int groupOffset = character * 0x68d4;
+            const int index = g_SecondaryActorDifficulty * 10 + row;
+            const int rowOffset = index * sizeof(PauseRankingRow);
+            const unsigned char *groupBase = statistics + groupOffset;
+            const unsigned long low = *reinterpret_cast<const unsigned long *>(groupBase + rowOffset + 0x28);
+            const PauseRankingEntryView &record = *reinterpret_cast<const PauseRankingEntryView *>(groupBase + rowOffset);
+            const unsigned long high = reinterpret_cast<const unsigned long *>(&record.row.timestamp)[1];
+            if (low | high)
             {
-                const tm *local = _localtime64(&record.timestamp);
-                const PauseRankingRow &display = RankingRow(row);
+                const PauseRankingGroupView &group = *reinterpret_cast<const PauseRankingGroupView *>(statistics + 8 + groupOffset);
+                const tm *local = _localtime64(&group.Rows()[index].timestamp);
+                const PauseRankingEntryView &display = RankingRow(g_SecondaryGameplayStatistics, row);
                 AsciiManagerPrint(TextView(g_AsciiManager), &position.x,
                     "%2d %s %.9ld%d %.2d/%.2d/%.2d %s", ++row,
-                    display.name, display.score, display.digit, local->tm_year % 100,
-                    local->tm_mon + 1, local->tm_mday, g_MenuReplayStageNames[display.stage]);
+                    display.row.name, display.row.score, display.row.digit, local->tm_year % 100,
+                    local->tm_mon + 1, local->tm_mday, g_MenuReplayStageNames[display.row.stage]);
             }
             else
                 AsciiManagerPrint(TextView(ascii), &position.x,
-                    "%2d %s %.9ld%d --/--/-- Stage -", ++row, record.name, record.score, record.digit);
+                    "%2d %s %.9ld%d --/--/-- Stage -", ++row, record.row.name, record.row.score, record.row.digit);
             position.y = static_cast<float>(position.y + 18.0);
         }
         ascii = g_AsciiManager;
