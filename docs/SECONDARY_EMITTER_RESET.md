@@ -209,6 +209,15 @@ two outputs directly, leaves the 2,508-byte extent but worsens the masked
 comparison from 1,181 to 1,204–1,267. Keep the pair receiver.
 Evidence: `.analysis/emitter-next/main-fixed-offset-pair-receivers.log`.
 
+The auxiliary slot's clear can be forced ahead of both selection loads by
+making all three accesses volatile. It then lands at `+0xD0` rather than the
+native `+0xCF`, and the arithmetic uses ECX for the scaled sum instead of EDX.
+That control widens the mask residual to 1,492 bytes. A volatile clear alone
+leaves the store after the loads; putting the clear into the selection helper
+also leaves their order unchanged. Keep the maintained source and first
+recover the earlier count spill (`+0x3C`) before comparing the clear again.
+Evidence: `.analysis/emitter-next/{auxiliary-slot-epoch-goal,auxiliary-slot-store-order-goal}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
