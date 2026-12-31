@@ -23,6 +23,13 @@ REL32 fields, using pinned VC9 RTM /GL and the real timer body. Reproduce with
 The direct Ghidra span and cold result are in
 `.analysis/dialogue-next/{goal-dialogue-adjacent-caller.txt,goal-adjacent-tick-cold-strict.json}`.
 
+Retaining this caller in the current wide dialogue graph lengthens the
+interpreter from 6,980 to 7,228 bytes, introduces an aligned frame, and adds
+an `AdvanceStageTimer` call in opcode 26. HUD still has 23 differences after
+all 106 field roles replay. The wrapper's 32-byte shape survives with the
+wide graph's timer from `StageTween.cpp`, but the added caller is not a
+better interpreter recipe. See `.analysis/dialogue-next/goal-attach-exact-step.log`.
+
 ## Capture the file before computing the follow-up sprite index
 
 In opcode 14, the later sprite changes in each stage 1–6 portrait sequence

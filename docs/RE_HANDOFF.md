@@ -76,7 +76,9 @@ in 768 bytes after 19 fields. [Tween notes](ANIMATION_TWEEN_DISPATCH.md#integer-
   their saved differences as historical unless you build again. For targeted
   warm work, the interpreter controls use `update-secondary-scripts` support;
   the dialogue/HUD controls replace the drifted movement object from
-  `add-secondary-integer-pair`. For page `0F`, the relink with current ASCII
+  `add-secondary-integer-pair`. The refreshed dialogue control reproduces
+  2,852/23 positioned differences. Keep the exact elapsed-step caller out of
+  this diagnostic graph: adding it grows the interpreter to 7,228 bytes. For page `0F`, the relink with current ASCII
   support leaves three positioned differences after 50 fields; see
   `.analysis/replay-save-draw-next/keyboard-palette-with-current-ascii.log`.
   These relinks do not establish new cold receipts.
