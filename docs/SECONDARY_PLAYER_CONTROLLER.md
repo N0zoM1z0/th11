@@ -910,6 +910,25 @@ frontier still has six differences after all 770 fields replay. Evidence:
 `.analysis/player-controller-next/{current-countdown-phase-aware-fields,scaled-countdown-rounding-roles,rounded-step-configured-cold-fields,rounded-step-affected-cold}.log`
 and `.analysis/actor-last/rounded-controller-cold-strict.json`.
 
+### Restore the movement and emitter call operands
+
+Link the real `AnimationVm.cpp` and `AnimationVmFactory.cpp` only in the
+controller frontier. Together they restore `push esi` before the movement
+call at `+0x1AB` and `mov ebx, esi` at all three emitter resets. The first
+two resets also start at their native offsets (`+0x189` and `+0x235`). The
+2,884-byte cold image drops from 1,865 to **1,657 masked differences**, and
+from 2,154 to **1,863 positioned differences**. All 102 roles still pair, the
+radius window still matches, and the same two countdown operands are surplus.
+
+The VM object alone ties the previous controller. The factory alone restores
+the reset register but not the movement stack argument; adding the drop polar
+callee to both animation objects slightly worsens the full comparison. In
+the cold link, the spawn call is still at `+0x400` instead of `+0x360`, with
+manager/position in EAX/EDX and kind on the stack. Keep the restored movement
+and reset calls while recovering the drop layout. No exact recipe shares
+this frontier's output or changed inputs. Evidence:
+`.analysis/player-controller-next/{rounded-step-animation-callee-slices,animation-callers-configured-cold-fields,animation-callers-configured-call-window}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
