@@ -524,7 +524,7 @@ and `.analysis/try-browser-state0-20261112.log`.
 ### Keep the clamped cursor separate from the selection count
 
 In the 934-byte browser, the native initialization tail begins at `+0x2E0`.
-The current 928-byte cold link still emits the zero arm first. A separate
+The earlier 928-byte cold link emitted the zero arm first. A separate
 cursor local in the nonzero arm restores all three `JZ` / `JG` / `DEC`
 sequences, including the `XOR EAX,EAX` and separate store on the positive
 path. Keeping the volatile count reread for all three initializers puts
@@ -540,6 +540,22 @@ count-to-EAX copies without losing the three-way clamp before changing
 the source.
 
 Evidence: `.analysis/program-browser-next/{native-selection-init.txt,current-cold.log,nonzero-local-index-side.log,local-index-stores-side.log}`.
+
+The maintained source now shares the clamp, but takes the file selector's
+input from the enumeration count rather than reloading the stored count.
+Binding that input as a local reference and keeping the category wrap store
+before its count reload recovers the three-way clamp in all three selectors.
+The cold owner is **940/934 bytes**, with 150 masked and 155 positioned
+differences (previously 179 and 185). All 12 affected exact units passed.
+The browser keeps all 41 field roles; only the scale constant and
+security-cookie call move. The file clamp still decrements
+EBX instead of copying it to EAX; VC9 gives the bound reference a stack home.
+The subroutine clamp rereads the stored count instead of copying ECX to EAX.
+Together these shifts leave the exit six bytes late. Evidence:
+`.analysis/program-browser-next/{selection-link-fields,named-selector-cold-fields,named-selector-cold-tail,named-selector-scoped-cold}.log`.
+The two file-pattern operands share one unnamed `.rdata` destination with no
+primary-TU PDB contribution. It pairs by string contents for this diagnostic;
+use a named pattern object when preparing the strict manifest.
 
 ## Loader construction and selection-register evidence (2026-11-12)
 

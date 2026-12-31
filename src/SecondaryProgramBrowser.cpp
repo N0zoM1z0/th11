@@ -8,26 +8,35 @@ namespace
 {
 const char ProgramFilePattern[] = "../../data/*.ecl";
 
+__forceinline void ClampSelectionStart(SecondaryDebugSelectionView *selection, int currentCount)
+{
+    if (currentCount != 0)
+    {
+        // Keep the cursor separate from the count; the negative decrement wraps.
+        int index = currentCount;
+        if (index <= 0) index = static_cast<int>(static_cast<unsigned int>(index) - 1u);
+        else index = 0;
+        selection->current = index;
+    }
+    else
+        selection->current = 0;
+}
+
 __forceinline void InitializeSelection(SecondaryDebugSelectionView *selection, int count)
 {
     selection->count = count;
-    selection->wrapEnabled = 1;
-    // The native owner re-reads the stored count and retains distinct
-    // zero, positive and negative paths even for literal callers (3/1).
-    // Keep a single observed memory read rather than folding the prior store.
+    static_cast<volatile int &>(selection->wrapEnabled) = 1;
     const int currentCount = *reinterpret_cast<volatile const int *>(&selection->count);
-    if (currentCount == 0)
-    {
-        selection->current = 0;
-        return;
-    }
-    if (currentCount > 0)
-    {
-        selection->current = 0;
-        return;
-    }
-    // The original DEC wraps on INT_MIN, so use defined unsigned subtraction.
-    selection->current = static_cast<int>(static_cast<unsigned int>(currentCount) - 1u);
+    ClampSelectionStart(selection, currentCount);
+}
+
+__forceinline void InitializeSelectionFromCount(SecondaryDebugSelectionView *selection, int count)
+{
+    selection->count = count;
+    selection->wrapEnabled = 1;
+    // The file selector clamps from the enumeration count, not a field reload.
+    const int &currentCount = count;
+    ClampSelectionStart(selection, currentCount);
 }
 
 __forceinline void Navigate(SecondaryDebugSelectionView *selection,
@@ -99,7 +108,7 @@ int __fastcall UpdateSecondaryProgramBrowser(SecondaryProgramBrowserView *self)
             FindClose(handle);
         }
         InitializeSelection(&self->category, 3);
-        InitializeSelection(&self->fileSelection, count);
+        InitializeSelectionFromCount(&self->fileSelection, count);
         InitializeSelection(&self->subroutineSelection, 1);
         self->state = 1;
         self->displayOrigin = 0.0f;
