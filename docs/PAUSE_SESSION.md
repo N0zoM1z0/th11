@@ -74,8 +74,8 @@ the ten score-ranking rows. The two lists restore white text, and every path
 clears the temporary ASCII draw flag. The editor draws the supplied name and
 cursor plus the fixed 13-column keyboard.
 
-One cold VC9 `/GL` context uses the real callback, formatter and VM lookup.
-The draw candidate is 1,177/1,193 bytes with all 13 calls and 70 address fields.
+The first cold VC9 `/GL` context with the real callback, formatter and VM
+lookup yielded 1,177/1,193 bytes with all 13 calls and 70 address fields.
 Its complete 17-byte selector map matches. The name editor has the native EDI
 receiver and three print calls, but is 344/360 bytes with 18/19 fields. The two
 owners still differ at 1,096 and 179 byte positions respectively. Native uses
@@ -170,3 +170,6 @@ its tail two bytes short and the table four bytes early after alignment.
 Typed group and row views at that call retain the same gap. `DrawPauseNameEntry`
 remains at 358 of 360 bytes with the same 19 field roles. See
 `.analysis/pause-draw-next/{ranking-selector-lvalues-tracked-fields,ranking-date-two-leas-tail}.log`.
+A warm retest with typed statistics blocks, a separate eight-byte header and
+an inline date helper leaves the same 1,189-byte extent and 197 masked
+differences. Evidence: `.analysis/pause-draw-next/goal-ranking-date-view.log`.

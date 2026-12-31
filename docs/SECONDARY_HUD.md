@@ -1,9 +1,11 @@
 # Complete secondary HUD update
 
-**Current state:** 4,716 bytes and 106 linked field roles. Strict replay
-rejects the shifted occupied-list renderer load (`+0x9EF` instead of `+0x9F5`).
-Replaying that one field at its emitted site gives 23 positioned differences
-(19 masked in [frontiers.toml](../config/frontiers.toml)).
+**Current warm baseline:** 4,716 bytes and 106 linked field roles. The
+occupied-list renderer load at `+0x9EF` instead of `+0x9F5` prevents strict
+replay. Replaying that field at its emitted site leaves 23 differences
+(19 masked in [frontiers.toml](../config/frontiers.toml)). The configured
+cold receipt is stale; the refreshed warm image is listed in
+[RE_HANDOFF.md](RE_HANDOFF.md#saved-evidence).
 
 UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
 is4716 bytes, including the seven-cell stage table. Source presence, reviewed

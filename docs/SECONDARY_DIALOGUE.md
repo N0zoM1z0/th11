@@ -1,11 +1,11 @@
 # Secondary dialogue interpreter
 
-**Current state:** `RunSecondaryDialogue` at `0x41D380` is 6,980/6,980
-bytes with 2,164 differences after masking linked fields and 2,852 after
-replaying all 457 fields at their emitted positions. Its source is
-`src/SecondaryDialogue.cpp` and the portrait and clear fragments. All four
-switch tables start at their native offsets, and 18 of 27 primary entries
-match.
+**Current warm baseline:** `RunSecondaryDialogue` at `0x41D380` spans all
+6,980 bytes. The refreshed link with the current movement object has 2,852
+positioned differences after replaying 457 field roles. The configured cold
+receipt is stale; its recorded masked baseline is 2,164 differences. All four
+switch tables start at native offsets, and 18 of 27 primary entries match.
+The source is `src/SecondaryDialogue.cpp` and its portrait and clear fragments.
 
 ## Exact elapsed-step wrapper at `0x41D360`
 

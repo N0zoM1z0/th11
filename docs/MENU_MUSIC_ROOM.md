@@ -432,6 +432,13 @@ and leaves only one switch destination at its native offset. The 29-position
 control still uses the ordinary read.
 Evidence: `.analysis/menu-room-next/opening-renderer-publication-order.log`.
 
+The relink with current controller and stream support still differs at 29
+positions after replaying 94 roles. Inlining both label copies through a
+single helper does not change that result. Moving the missing-VM cleanup
+into the opening slot helper leaves 30 differences; making the slot write
+volatile moves three switch destinations. Keep the ordinary publication.
+Evidence: `.analysis/menu-room-next/{goal-native-opening.txt,goal-opening-call-boundaries.log,goal-opening-lookup-and-cleanup.log}`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and

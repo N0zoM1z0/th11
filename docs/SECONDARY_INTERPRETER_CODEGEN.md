@@ -1,10 +1,11 @@
 # Large interpreter: operand storage, evaluation order and dispatch layout
 
-**Current state:** non-exact, 7,093/7,093 candidate/native bytes with 134
-field-masked differences (`run-secondary-script-frontier` in [frontiers.toml](../config/frontiers.toml)).
-Start at [Keep the popped value across the type read](#keep-the-popped-value-across-the-type-read)
-for the main owner or [the integer reader comparison](#integer-argument-reader)
-for the separate two-byte gap.
+**Current warm baseline:** the 7,093-byte owner has 142 positioned differences
+with maintained source and 132 with the private inline-dispatch control. Both
+measurements replay 193 field roles; neither is a strict match. The configured
+cold receipt is stale, and [frontiers.toml](../config/frontiers.toml) retains
+its 134 masked differences. See [trace completion](#let-the-trace-loop-carry-the-search-result)
+or the [separate integer reader](#integer-argument-reader).
 
 The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
 At the first checkpoint:

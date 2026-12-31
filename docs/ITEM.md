@@ -398,13 +398,13 @@ block. Its natural standard declaration yields the native private EAX item
 input and EBX-script/EDI-file/EAX-VM binding call. Use that independently
 verified sequence when resolving the larger updater's allocation differences.
 
-## Maintained update frontier
+## Earlier update frontier and retained behavior
 
-`update-item-manager` cold-compiles the complete `ItemUpdate.cpp` owner under
-VC9 `/O2 /Ob1 /EHs /GL`. The public primary-TU contribution is 2,512/2,544
-bytes. All 111 candidate fields, including both dispatch roots and sixteen
-owned table entries, are replayed against the full target extent; 2,271 byte
-positions differ. The five entries in the second table still share one target.
+The earlier `/O2 /Ob1 /EHs /GL` context yielded 2,512/2,544 bytes and 2,271
+positioned differences after replaying 111 fields. The [current cold
+comparison](#preserve-the-falling-y-reads-and-the-attraction-scale-reference)
+has the full 2,544 bytes, 117 fields and 23 strict differences. The five
+entries in the second table share one target.
 
 The source covers inactive slots, delayed activation, falling, both attraction
 states, pickup rewards, VM/timer updates and the final power-item conversion.

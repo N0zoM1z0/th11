@@ -1,93 +1,67 @@
 # TH11 reconstruction handoff
 
-The target is the original Japanese TH11 v1.00a at the ignored path
-`resources/th11.exe`. [PROGRESS.md](PROGRESS.md) reports canonical function
-proofs; there is no whole-executable byte comparison or complete native product.
-[`config/build.toml`](../config/build.toml) is still a production-graph skeleton.
-The input-slot CRT callback at `0x48ABF0` now matches all 274 bytes and
-27 fields. Wiring the callback into the product's initializer table is
-still open. [Input startup](INPUT_POLLING.md#default-bindings-at-crt-startup)
-The adjacent dialogue-step wrapper at `0x41D360` matches all 32 bytes and both
-calls. Use its EAX/stack/ESI boundaries when comparing the 6,980-byte dialogue
-interpreter and HUD caller. [Dialogue step](SECONDARY_DIALOGUE.md#exact-elapsed-step-wrapper-at-0x41d360)
+Reconstruct the original Japanese TH11 v1.00a, using the ignored
+`resources/th11.exe`. [PROGRESS.md](PROGRESS.md) lists canonical function
+proofs, not whole-executable equality. The production graph in
+[`config/build.toml`](../config/build.toml) is still a skeleton.
 
 ## Resume
 
-1. Read [AGENTS.md](../AGENTS.md), [RE_WORKFLOW.md](RE_WORKFLOW.md), and
-   [ORACLES.md](ORACLES.md). Check `git status --short --branch`, the diff, and
-   running jobs. Avoid restarting an active replay or warm overlay batch.
-2. Run `scripts/repo-python scripts/verify-target.py` and
-   `scripts/repo-python scripts/verify-toolchain.py --check` once. Use VC9 RTM
-   21022, direct `scripts/ghidra.py` (not REA), and the isolated [shared runtime](SHARED_TOOLS.md).
-3. Try the saved link first. `scripts/repo-python scripts/compare-linked-function.py --unit NAME`
-   checks the receipt and compares the complete owner. For a frontier with
-   moved fields or a different extent, `scripts/repo-python scripts/check-frontier.py --no-build NAME`
-   is only a diagnostic. If a cold rebuild is needed, build just the selected
-   context. After a source change use `scripts/repo-python scripts/replay-exact-units.py --file PATH`
-   for its exact consumers. Serialize Wine and Ghidra; do not run the whole cohort.
+1. Read [AGENTS.md](../AGENTS.md), [RE_WORKFLOW.md](RE_WORKFLOW.md) and
+   [ORACLES.md](ORACLES.md). Check the worktree and running jobs before
+   editing or rebuilding.
+2. Verify `scripts/verify-target.py` and `scripts/verify-toolchain.py --check`
+   via `scripts/repo-python`. Use VC9 RTM 21022 and direct `scripts/ghidra.py`
+   with the isolated [shared runtime](SHARED_TOOLS.md). Serialize Ghidra and
+   Wine/compiler jobs.
+3. Start with `scripts/repo-python scripts/compare-linked-function.py --unit NAME`
+   to check the saved receipt and full extent. `check-frontier.py --no-build`
+   is a masked diagnostic, not an exact proof. Rebuild only the selected
+   context when needed. After a source change, select affected exact consumers
+   with `replay-exact-units.py --file PATH`. Do not replay the whole cohort
+   for routine work or documentation.
 
-## Recommended next comparison
+## Where to resume on large owners
 
-Start with `ExecuteSecondaryActorInstruction` (`0x412E30`, unit
-`execute-secondary-actor-instruction-frontier`). The current cold comparison
-still has **six differing bytes** at `+0x2D09..+0x2D0E` over 16,556 bytes after
-all 770 fields replay. Opcode `0x156` must load its length through EAX before
-`lea edx,[edi+0x20]`. Moving the source pointer initialization alone gets
-that order but reallocates opcode `0x100` and changes the `0x310` frame.
-Do not move Y's read ahead of the X reader to recover the frame. See the
-[actor notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left)
-and `.analysis/actor-last/rounded-controller-cold-strict.json`.
-
-The latest spawn-operand and selector-consumer probes did not restore the
-`0x310` frame with the native name-address order. Pivot to the interpreter's
-trace completion before spending another batch on equivalent actor operands.
-These large owners have distinct next steps:
-
-| Owner | Baseline and next useful change |
+| Owner | Verified baseline and next useful check |
 | --- | --- |
-| `RunSecondaryScript` `0x45B860` | Saved warm control: 7,093 bytes, 132 positioned differences after role replay. The second trace call is four bytes late; left arithmetic stack homes and virtual-call registers differ. `ReadSecondaryIntArgument` is a related 146-byte owner with two remaining stack-decrement bytes. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md) |
-| `RunSecondaryDialogue` / `UpdateSecondaryHud` | Saved paired warm control: 719 / 23 positioned differences. Keep the speech tails separate and all 46 dialogue destinations aligned. Same-TU clear is a diagnostic; the maintained clear remains out of line. HUD's occupied-list renderer load is at `+0x9EF`, not native `+0x9F5`. [Dialogue](SECONDARY_DIALOGUE.md#keep-the-speech-tails-separate-without-reloading-the-renderer) · [HUD](SECONDARY_HUD.md) |
-| `UpdateSecondaryPlayerController` / movement / emitters | The 2,884/2,888-byte cold controller pairs all 102 native roles. The aligned drop and respawn windows match after field replay, but their calls are `0xA0` and `0x14` late. Fix the tier branches and shared x87 `1.0`; keep the native call interfaces. The corrected `BeginSecondaryPlayerDeath` is 699/703 bytes with all 24 roles and its 246-byte emitter loop matches at native offsets. Its prologue, timer stores and gauge tail still differ. [Controller](SECONDARY_PLAYER_CONTROLLER.md#keep-the-native-drop-arguments-in-the-controller-link) · [Death](SECONDARY_EMITTER_MOTION.md#death-source-and-additional-reviews) · [Movement](SECONDARY_PLAYER_MOVEMENT.md) · [Emitters](SECONDARY_EMITTER_RESET.md) |
-| `UpdateSecondaryProjectiles` `0x434440` | The 256-slot countdown now emits the complete 896-byte extent. All 25 native fields pair, but the auxiliary path reloads the renderer and three position constants. Work on their lifetimes and the signal call ABI. [Projectile update](SECONDARY_PROJECTILES.md#projectile-update) |
-| `UpdateItemManager` `0x423550` | Current cold image: 2,544 bytes, 23 strict differences after 117 fields, all 16 table destinations match. Preserve the state-4 X addend order while fixing the state-1 edge into pickup and the two popup argument schedules. [Items](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference) |
-| `UpdateMenuController` `0x4399B0` | Current cold image: 1,220/1,224 bytes, 632 masked differences. The idle-demo edge is restored. Linking the real `StartMenuAnimation` restores the EAX receiver but merges two of the four page-01 call sites. [Menu controller](MENU_CONTROLLER.md#put-the-idle-demo-branch-after-the-dispatch-jump) |
-| `UpdateMenuPage0D` `0x4408F0` | Saved diagnostic: 2,668 bytes, 94 field roles, four table destinations, and 29 positioned differences. The row renderer load is at `+0x279` rather than native `+0x277`. Relinking the current menu controller and music stream ties this result. [Music room](MENU_MUSIC_ROOM.md#give-the-comment-countdown-and-y-step-separate-lifetimes) |
-| `DrawAsciiManager` / `DrawPauseSession` | ASCII: 1,640/1,636 bytes; recover the memory X add at the glyph-loop join, then ESI for the row cursor. Pause: 1,189/1,193 bytes; recover the date argument's two `LEA`s before adjusting the table. [ASCII](ASCII_DRAWING.md#current-comparison) · [Pause](PAUSE_SESSION.md#keep-the-ranking-group-base-separate-from-the-row-offset) |
-| `UpdateSecondaryProgramBrowser` `0x438AC0` | Current cold image: 940/934 bytes, 150 masked / 155 positioned differences, all 41 roles paired. All 12 exact consumers passed. Recover the two count-to-EAX copies and category literal-one setup; moving the file count capture before the stores did not improve the result. [Browser](SECONDARY_PROGRAM_BROWSER.md#keep-the-clamped-cursor-separate-from-the-selection-count) |
+| `ExecuteSecondaryActorInstruction` `0x412E30` | Current cold: 16,556 bytes, six differences after 770 fields. Opcode `0x156` needs the length load before `lea edx,[edi+0x20]`. Reordering that source alone displaces opcode `0x100` and changes the `0x310` frame. Probe register lifetimes without moving the Y read ahead of the X reader. [Actor notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left) |
+| `RunSecondaryScript` `0x45B860` | Current warm control: 7,093 bytes, 132 positioned differences after 193 field roles. The second trace call is four bytes late; changing the trace buffer's type does not help. Inspect completion scheduling or the arithmetic stack homes. The integer argument reader has a separate two-byte decrement gap. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md) |
+| `RunSecondaryDialogue` / `UpdateSecondaryHud` | Current warm comparison of maintained source: 2,852 / 23 positioned differences. A private same-TU clear variant gives 719 / 23 with all 46 dialogue table entries aligned, but is not the maintained source. Adding `StepSecondaryDialogue` to the large graph grows the interpreter to 7,228 bytes; keep that proof independent. For HUD, the remaining field move is the occupied-list renderer load (`+0x9EF` vs. `+0x9F5`). [Dialogue](SECONDARY_DIALOGUE.md) · [HUD](SECONDARY_HUD.md) |
+| `UpdateItemManager` `0x423550` | Current cold: 2,544 bytes, 23 strict differences after 117 fields, all 16 table destinations aligned. Keep the state-4 X addend order while working on the state-1 edge into pickup and popup argument setup. [Items](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference) |
+| `UpdateSecondaryPlayerController` / movement / projectiles | Controller is 2,884/2,888 bytes with all 102 field roles. Preserve the native drop/respawn argument sequences while fixing the tier layout. Movement's saved cold image predates the projectile countdown change; rebuild only that context if needed. Projectile update now spans 896 bytes; its auxiliary lookup reloads the renderer and three position constants. [Controller](SECONDARY_PLAYER_CONTROLLER.md#keep-the-native-drop-arguments-in-the-controller-link) · [Movement](SECONDARY_PLAYER_MOVEMENT.md) · [Projectiles](SECONDARY_PROJECTILES.md#projectile-update) |
+| `UpdateMenuPage0D` / `UpdateMenuController` | Page `0D` warm: 2,668 bytes, 29 positioned differences and four table destinations aligned. The first row renderer field lands at `+0x279` instead of `+0x277`. Moving the null cleanup into the slot helper does not fix it. Controller cold: 1,220/1,224 bytes with 632 masked differences; the open page-01 issue is preserving all four native calls. [Page 0D](MENU_MUSIC_ROOM.md#give-the-comment-countdown-and-y-step-separate-lifetimes) · [Controller](MENU_CONTROLLER.md#put-the-idle-demo-branch-after-the-dispatch-jump) |
+| `DrawAsciiManager` / `DrawPauseSession` | ASCII cold: 1,640/1,636 bytes, 673 masked differences; recover the glyph-loop memory X add and ESI row cursor. Pause cold: 1,189/1,193 bytes, 197 masked differences; the date argument uses an `ADD` and `LEA` instead of two `LEA`s. Typed ranking block views did not change it. [ASCII](ASCII_DRAWING.md#current-comparison) · [Pause](PAUSE_SESSION.md#keep-the-ranking-group-base-separate-from-the-row-offset) |
 
-`ExecuteAnimationVm`, `TweenMenuMusicPosition`, `UpdateSecondaryActorState`,
-and `UpdateMenuPage01` are already exact in their canonical units. The narrow
-`AnimationTween` cold image now serves both tween frontiers:
-`StepAnimationFloatPairTween` has two strict mode-17 Y operand differences
-after four fields, and `StepAnimationIntVectorTween` has 21 strict differences
-after 19 fields. [Tween notes](ANIMATION_TWEEN_DISPATCH.md#current-pair-tween-comparison)
+The narrow `AnimationTween` cold image now serves both tween frontiers:
+`StepAnimationFloatPairTween` has two strict Y operand differences after
+four fields; `StepAnimationIntVectorTween` has 21 strict differences after
+19 fields. The retained integer-vector subtraction at `0x44EED0` is exact
+(27 bytes, no linked fields); addition at `0x44EF20` is still open.
+[Tween notes](ANIMATION_TWEEN_DISPATCH.md#current-pair-tween-comparison)
 
-## Which saved evidence to reuse
+The exact dialogue-step wrapper at `0x41D360` establishes the EAX dialogue,
+stack interpreter argument and ESI timer boundaries. The exact input-slot
+CRT callback at `0x48ABF0` is not yet wired into the product's initializer
+table. [Dialogue step](SECONDARY_DIALOGUE.md#exact-elapsed-step-wrapper-at-0x41d360)
+· [Input startup](INPUT_POLLING.md#default-bindings-at-crt-startup)
 
-- The movement frontier's saved 2,896-byte comparison predates the projectile
-  countdown change. Rebuild that selected context before using it as a current
-  cold baseline. The actor frontier shares a current receipt with the exact
-  host-vector helper.
-  Receipts for `run-secondary-script-frontier`, `run-secondary-dialogue-frontier`,
-  `update-secondary-hud-backlog`, `menu-music-room`, and `draw-menu-page0f`
-  are also stale in this checkout. Treat
-  their saved differences as historical unless you build again. For targeted
-  warm work, the interpreter controls use `update-secondary-scripts` support;
-  the dialogue/HUD controls replace the drifted movement object from
-  `add-secondary-integer-pair`. The refreshed dialogue control reproduces
-  2,852/23 positioned differences. Keep the exact elapsed-step caller out of
-  this diagnostic graph: adding it grows the interpreter to 7,228 bytes. For page `0F`, the relink with current ASCII
-  support leaves three positioned differences after 50 fields; see
-  `.analysis/replay-save-draw-next/keyboard-palette-with-current-ascii.log`.
-  These relinks do not establish new cold receipts.
-- Kept warm controls under `build/probe-ltcg/lk/` include
-  `run-secondary-script-frontier/interpreter-default-inline-reference`,
-  `run-secondary-dialogue-frontier/portrait-stage-seven-current-paired-control`,
-  `menu-controller/idle-primary-slice-start`, and `menu-music-room/fresh-menu-and-stream`.
-  They and `.analysis/` are local ignored artifacts, not part of a fresh clone.
-- Use `config/functions.csv` and `config/matches.csv` for status and proof,
-  `config/match-units.toml` for recipes, and `config/frontiers.toml` for masked
-  baselines. Find more open owners with
-  `scripts/repo-python scripts/report-exact-backlog.py --state authored`.
-  [ARTIFACTS.md](ARTIFACTS.md) explains what can be regenerated;
-  [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) indexes the target and compiler findings.
+## Saved evidence
+
+The configured receipts for the two interpreters, secondary HUD update,
+player movement, page `0D` and page `0F` are stale in this checkout. The
+following verified-input warm comparisons are useful, but are not new cold
+receipts. Paths are relative to the repository; they do not ship in a clone.
+
+| Use | Private image or recipe |
+| --- | --- |
+| Script trace | `build/probe-ltcg/lk/run-secondary-script-frontier/goal-interpreter-best-control` uses current `update-secondary-scripts` support. |
+| Dialogue/HUD | `build/probe-ltcg/lk/run-secondary-dialogue-frontier/goal-dialogue-current-control` substitutes the current movement object from `add-secondary-integer-pair`; `portrait-stage-seven-current-paired-control` in the same directory is the private 719/23 reference. |
+| Menu page `0D` | `build/probe-ltcg/lk/menu-music-room/fresh-menu-and-stream` and `.analysis/menu-room-next/relink-current-menu-and-stream.py`. |
+| Menu page `0F` | `.analysis/replay-save-draw-next/keyboard-palette-with-current-ascii.log`: three positioned differences after 50 fields in the refreshed link. |
+
+Use `config/functions.csv` and `config/matches.csv` for status and proofs,
+`config/match-units.toml` for recipes, and `config/frontiers.toml` for masked
+baselines. `scripts/repo-python scripts/report-exact-backlog.py --state authored`
+lists more candidates. See [ARTIFACTS.md](ARTIFACTS.md) for storage and
+[KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) for findings.
