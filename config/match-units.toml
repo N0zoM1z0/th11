@@ -30938,6 +30938,50 @@ target_address = 0x0045AA00
 size = 19
 linkages = []
 
+[units.load-prepared-music]
+artifact_kind = "linked-pe"
+source = "src/PreparedMusicLoad.cpp"
+inputs = []
+support_sources = ["src/SoundQueue.cpp", "probes/sound-queue-context.cpp", "src/MusicStream.cpp", "src/PreparedMusicClose.cpp", "src/PreparedMusicStart.cpp", "src/PreparedMusicFile.cpp", "src/SoundTrackLookup.cpp", "src/SoundQueueTrace.cpp", "src/RuntimeCritical.cpp", "probes/prepared-music-load-context.cpp"]
+normal_support_sources = ["src/SoundQueueTrace.cpp"]
+output_dir = "build/match-linked/PreparedMusicLoad"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "PreparedMusicQueueProbe@28"
+functions = ["LoadPreparedMusic"]
+symbol = "?LoadPreparedMusic@@YGHPAUSoundManagerQueueView@@HPBD@Z"
+target_address = 0x00449C70
+size = 515
+linkages = [
+  { offset = 0x058, type = "DIR32", symbol = "?g_SoundManagerQueue@@3USoundManagerQueueView@@A", target = 0x004C3E80, addend = 0x4108 },
+  { offset = 0x06C, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x200 },
+  { offset = 0x091, type = "REL32", symbol = "_free", target = 0x0045FC3B },
+  { offset = 0x0A5, type = "DIR32", symbol = "?g_PreparedMusicPreloadTrace@@3QBDB", target = 0x00497140 },
+  { offset = 0x0AA, type = "REL32", symbol = "?TraceSoundQueue@@YAXPBDZZ", target = 0x0044AB00 },
+  { offset = 0x0B8, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 0x0BF, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x840 },
+  { offset = 0x0C5, type = "DIR32", symbol = "__imp__EnterCriticalSection@4", target = 0x0048B084 },
+  { offset = 0x0CB, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x932 },
+  { offset = 0x0EA, type = "DIR32", symbol = "__imp__CreateFileA@28", target = 0x0048B098 },
+  { offset = 0x0F7, type = "DIR32", symbol = "?g_PreparedMusicMissingFileTrace@@3QBDB", target = 0x0049715C },
+  { offset = 0x0FC, type = "REL32", symbol = "?TraceSoundQueue@@YAXPBDZZ", target = 0x0044AB00 },
+  { offset = 0x105, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x590 },
+  { offset = 0x10C, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x840 },
+  { offset = 0x112, type = "DIR32", symbol = "__imp__LeaveCriticalSection@4", target = 0x0048B088 },
+  { offset = 0x118, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x932 },
+  { offset = 0x12C, type = "REL32", symbol = "?FindSoundTrack@@YGHPBDPAUSoundManagerQueueView@@@Z", target = 0x004496B0 },
+  { offset = 0x147, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x0048B09C },
+  { offset = 0x157, type = "REL32", symbol = "_malloc", target = 0x00460192 },
+  { offset = 0x169, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x0048B0A0 },
+  { offset = 0x16F, type = "DIR32", symbol = "?g_PreparedMusicMissingFileTrace@@3QBDB", target = 0x0049715C },
+  { offset = 0x174, type = "REL32", symbol = "?TraceSoundQueue@@YAXPBDZZ", target = 0x0044AB00 },
+  { offset = 0x181, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 0x186, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x0042B700 },
+  { offset = 0x1AA, type = "DIR32", symbol = "__imp__ReadFile@20", target = 0x0048B0A4 },
+  { offset = 0x1B1, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x0048B0A0 },
+  { offset = 0x1BB, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280 },
+  { offset = 0x1C0, type = "REL32", symbol = "?LeaveRuntimeCriticalSection@@YGXPAUMainRuntimeView@@H@Z", target = 0x0042B700 },
+]
+
 [units.set-stage-accent-vectors]
 artifact_kind = "linked-pe"
 source = "src/StageDrawControls.cpp"

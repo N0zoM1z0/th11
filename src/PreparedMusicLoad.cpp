@@ -13,26 +13,15 @@ int __stdcall FindSoundTrack(const char *name, SoundManagerQueueView *self);
 
 namespace
 {
-__forceinline unsigned char *&LoadedBuffer(SoundManagerQueueView *self, int index)
+struct PreparedSampleCacheView
 {
-    return reinterpret_cast<unsigned char **>(
-        reinterpret_cast<unsigned char *>(self) + 0x1ec0)[index];
-}
-__forceinline unsigned char *&PlaybackBuffer(SoundManagerQueueView *self, int index)
-{
-    return reinterpret_cast<unsigned char **>(
-        reinterpret_cast<unsigned char *>(self) + 0x1f00)[index];
-}
-__forceinline SoundTrackRecord *&CachedTrack(SoundManagerQueueView *self, int index)
-{
-    return reinterpret_cast<SoundTrackRecord **>(
-        reinterpret_cast<unsigned char *>(self) + 0x1e80)[index];
-}
-__forceinline DWORD &CachedBytes(SoundManagerQueueView *self, int index)
-{
-    return reinterpret_cast<DWORD *>(
-        reinterpret_cast<unsigned char *>(self) + 0x1f40)[index];
-}
+    unsigned char unknown000[0x1e80];
+    SoundTrackRecord *tracks[16];
+    unsigned char *loaded[16];
+    unsigned char *playback[16];
+    DWORD size[16];
+};
+
 __forceinline const char *WaveArchivePath(SoundManagerQueueView *self)
 {
     // The original opens the distinct +0x5108 archive pathname, rather
@@ -62,7 +51,8 @@ __forceinline void LeavePreparedMusicSection()
 // allocation, plus the separately observed two unlock/error exit paths.
 int __stdcall LoadPreparedMusic(SoundManagerQueueView *self, int index, const char *name)
 {
-    if (LoadedBuffer(self, index) &&
+    PreparedSampleCacheView &cache = *reinterpret_cast<PreparedSampleCacheView *>(self);
+    if (cache.loaded[index] &&
         strcmp(name, self->filenames[index]) == 0)
         return 0;
 
@@ -72,10 +62,10 @@ int __stdcall LoadPreparedMusic(SoundManagerQueueView *self, int index, const ch
         !self->enabled)
         return 0;
 
-    if (LoadedBuffer(self, index))
+    if (cache.loaded[index])
     {
-        free(LoadedBuffer(self, index));
-        LoadedBuffer(self, index) = 0;
+        free(cache.loaded[index]);
+        cache.loaded[index] = 0;
     }
     TraceSoundQueue(g_PreparedMusicPreloadTrace, index);
     EnterPreparedMusicSection();
@@ -92,7 +82,8 @@ int __stdcall LoadPreparedMusic(SoundManagerQueueView *self, int index, const ch
 
     int track = FindSoundTrack(name, self);
     SetFilePointer(file, self->records[track].dataOffset, 0, FILE_BEGIN);
-    unsigned char *data = static_cast<unsigned char *>(malloc(self->records[track].storedBytes));
+    const DWORD storedBytes = self->records[track].storedBytes;
+    unsigned char *data = static_cast<unsigned char *>(malloc(storedBytes));
     if (!data)
     {
         CloseHandle(file);
@@ -104,9 +95,10 @@ int __stdcall LoadPreparedMusic(SoundManagerQueueView *self, int index, const ch
     ReadFile(file, data, self->records[track].storedBytes, &read, 0);
     CloseHandle(file);
     LeaveRuntimeCriticalSection(&g_MainRuntime, 2);
-    CachedTrack(self, index) = &self->records[track];
-    LoadedBuffer(self, index) = data;
-    PlaybackBuffer(self, index) = data;
-    CachedBytes(self, index) = CachedTrack(self, index)->storedBytes;
+    cache.tracks[index] = &self->records[track];
+    unsigned char *const sample = data;
+    cache.loaded[index] = sample;
+    cache.playback[index] = sample;
+    cache.size[index] = cache.tracks[index]->storedBytes;
     return 0;
 }

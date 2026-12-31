@@ -245,7 +245,7 @@ credit is taken. Private producer comparison:
 `probes/prepared-music-start-context.cpp`. The larger 515-byte prepared load
 owner remains separate work.
 
-## Prepared BGM archive load boss (2026-11-12)
+## Exact prepared music archive loader
 
 The reviewed complete **515-byte** `LoadPreparedMusic` owner at 449C70 now
 has maintained source in `src/PreparedMusicLoad.cpp`. This is the actual
@@ -275,29 +275,22 @@ and byte count. No unobserved bounds validation, allocation fallback or
 ReadFile-status rejection is introduced. The two logger format literals are
 independently confirmed at native 497140/49715C.
 
-The full 515-byte target contains **153 instructions, 15 calls and three
-RET8 exits**, with no owned table or interior foreign entry. Scoped pinned
-VC9 `/GL` builds of the source compile to **489/515 bytes** with an opaque
-producer; the authentic `SoundQueue.cpp`, `MusicStream.cpp`,
-`RuntimeCritical.cpp` and independent sound-queue caller produce a unique
-primary-TU **485/515-byte** contribution. This latter family preserves
-**153/153 instructions and all 15/15 calls**, with 27 candidate linked
-fields and 336 positional non-address-field differences. It is **non-exact**
-and grants no strict byte credit. Local bounded comparison recipe:
-`.analysis/probe-prepared-music-load-20261112.py`, public dynamic caller:
-`probes/prepared-music-load-context.cpp`. The 291-byte startup owner remains
-separate source-present work, and previously accepted queue/streaming exact
-functions were not replayed unnecessarily.
+The complete **515-byte** primary-TU owner matches after replaying all **28
+fields** in `load-prepared-music`. It contains 153 instructions, 15 calls and
+three RET8 exits. The direct Ghidra review finds one entry call in
+`ProcessSoundQueue` and no owned table or foreign interior entry.
 
-With the global cache destination, record reloads and real unlock wrapper
-in the current queue link, the loader spans **508/515 bytes** and pairs all
-28 reviewed field roles at their emitted sites. Eight sites match and 418
-positioned bytes differ. The receiver is still in EDI rather than native
-EBX. The caller's merged argument setup is unchanged in every loader
-variant, so study that branch in the dispatcher rather than tuning it
-through this callee. The same cold family keeps `FirstMusicBuffer` exact
-and reproduces the queue's 1,460-byte extent and all 99 field roles.
-Evidence: `.analysis/sound-queue-next/{load-prepared-source-variants-goal,load-prepared-goal-final-cold,queue-after-prepared-load-cold-fields}.log`.
+The queue-only link specializes `LeaveRuntimeCriticalSection` for section 2,
+leaving a 32-byte helper and putting the loader's receiver in EDI. Keeping
+an independent runtime and section argument restores the native 37-byte
+unlock with EDI/ESI inputs. The loader then keeps its manager in EBX and
+all 28 fields land at their target offsets. Naming the allocation size and
+publishing through the four typed cache arrays restores the final reload
+and store group without a volatile local. The separate queue proof still
+has the full 1,460-byte extent and all 99 field roles, and its exact
+`FirstMusicBuffer` consumer passed again.
+
+Evidence: `.analysis/sound-queue-next/{loader-runtime-unlock-abi-goal.log,loader-natural-cache-goal.log,load-prepared-primary-native-goal.txt,load-prepared-primary-refs-goal.txt,load-prepared-primary-strict-goal.json,load-prepared-primary-affected-cold-goal.log}`.
 
 ## Strict 215-byte soundtrack basename/record lookup (2026-11-12)
 
