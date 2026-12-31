@@ -22,11 +22,18 @@ both diffuse color words through the manager's text VM. Keep the space step
 separate; its add still loads X first instead of duplicating the advance.
 The cold candidate improves from 889 to **727 positioned differences** after
 pairing all 53 linked fields (11 calls and 42 absolute fields). It is 1,640
-of 1,636 bytes: an extra advance spill/reload at the character-loop join
-leaves the table four bytes late. Only one table destination matches. All
+of 1,636 bytes. Native reloads the advance, duplicates it and adds X from
+memory. The candidate loads X separately and uses `FADDP` and `FXCH`,
+leaving the table four bytes late. Only one table destination matches. All
 13 affected exact units passed; strict replay of the drawing owner rejects
 its extent. See
-`.analysis/ascii-next/{glyph-color-tracked-cold-fields,glyph-color-scoped-cold}.log`.
+`.analysis/ascii-next/{glyph-color-tracked-cold-fields,glyph-color-scoped-cold,current-shadow-and-final-glyph}.log`.
+
+Passing the advance or pen by reference does not recover the memory add.
+Publishing X before assigning the next advance instead grows the candidate
+to 1,648 bytes, as does moving the X update inside the glyph helper. Keep
+the assignment order while changing the glyph tail. Evidence:
+`.analysis/ascii-next/{tracked-advance-result-join,nonspace-pen-memory-operand}.log`.
 
 Keep the row's Y scale and the glyph's sprite height live across the X and
 width stores, respectively. The VM flag is set between each pair of stores,

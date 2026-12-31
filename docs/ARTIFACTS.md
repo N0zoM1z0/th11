@@ -10,10 +10,12 @@ will reuse them. A receipt alone cannot verify a missing image.
 
 ## Latest handoff cleanup
 
-Removed 60 rejected warm interpreter, menu, item and ASCII links, freeing
-about 28 MiB. The closest controls, cold families, private source overlays,
-and comparison logs remain. Inventory:
-`.analysis/storage/current-codegen-rejected-links.list`.
+Removed 52 rejected warm dialogue, HUD, item and ASCII links, freeing about
+25 MiB. The cold families, closest warm controls, source overlays and logs
+remain. Inventory: `.analysis/storage/dialogue-hud-item-and-ascii-controls-cleanup.log`.
+
+The preceding pass removed 60 rejected warm interpreter, menu, item and ASCII
+links (about 28 MiB). Inventory: `.analysis/storage/current-codegen-rejected-links.list`.
 
 ## Earlier handoff cleanup
 

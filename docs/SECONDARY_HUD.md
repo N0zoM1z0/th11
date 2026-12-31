@@ -101,6 +101,14 @@ the empty-list store distinct while recovering the occupied path's register
 and reload order. Evidence:
 `.analysis/hud-next/{c2-paired-badge-byte-check,c2-paired-badge-pair,c2-paired-badge-separate-empty-slot,paired-badge-counter-homes.log}`.
 
+Assigning the returned registry in an explicit empty-first `if` preserves
+native ECX and EDX through the occupied splice, but still sinks the empty
+path's tail store into the join. The complete body remains 4,716 bytes with
+662 differences after field replay. Publishing the ID separately in each
+branch loses seven renderer loads elsewhere in the HUD. Keep one ID
+publication after the branch. Evidence:
+`.analysis/hud-next/{badge-branch-id-publication,badge-registry-observation,badge-counter-first-increment}.log`.
+
 Routing the empty writes and the occupied tail read through the working
 registry instead of the initial snapshot leaves the same 23-byte window.
 Moving the splice into an inline registry member, with or without ID
