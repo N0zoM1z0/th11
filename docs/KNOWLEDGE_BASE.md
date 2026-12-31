@@ -6888,6 +6888,24 @@ and `RunSecondaryScript`; details in [SECONDARY_SCRIPT](SECONDARY_SCRIPT.md#fram
   and the empty-stack push gave `cmp eax, edx`; using the zeroed `savedFrame`
   for both restored `test eax, eax`. `memset` of that local alone did not.
 
+## The prepared loader reads the receiver cache but writes the singleton filename
+
+In `LoadPreparedMusic` (`0x449C70`), the preliminary name comparison uses
+`self->filenames[index]`. The copy destination at `0x449CC6` instead uses
+`0x4C7F88 + index * 0x100`, the filename area of `g_SoundManagerQueue`. The
+current source uses the receiver for both. A dynamic manager argument is
+therefore useful for the compiler comparison even though the queue passes
+the singleton.
+
+Carry the selected track index, not a single record pointer, across the
+file operations. The original reloads `self->records` for the allocation
+size after the seek, for the read size after allocation, and for the
+published track after unlocking. The queue's cold link also leaves
+`LeaveRuntimeCriticalSection` anchored: it pushes the arguments where the
+native loader uses ESI and EDI. Test the real section helper separately
+from the address changes. See [the loader notes](SOUND_QUEUE.md#prepared-bgm-archive-load-boss-2026-11-12)
+and `.analysis/sound-queue-next/{load-prepared-native-review-goal.txt,load-prepared-source-variants-goal.py}`.
+
 ## Reuse a finished projection slot for the later center copy
 
 In the 976-byte billboard builder, VC9 RTM `/GL` already matched every
