@@ -619,6 +619,15 @@ whole body. The saved image is
 `build/probe-ltcg/lk/process-sound-queue-frontier/queue-exact-loader-both-refills-unguarded-track-snapshot`.
 Evidence: `.analysis/sound-queue-next/{queue-refill-with-exact-loader-goal,queue-refill-after-stack-join-window-goal,queue-busy-and-fade-joins-goal}.log`.
 
+Compare the count cursor and sentinel as signed addresses to recover the
+native `JL` without moving the loop or losing any of the 99 fields. The
+complete warm comparison goes from 367 to 366 masked differences. Expressing
+it as a signed distance from the first slot instead drops the sentinel
+field and adds a stack slot. Changing the first pan guard from positive to
+nonzero grows the body to 1,464 bytes. The streamed refill still carries
+the buffer in ESI even with a separate zero or decoder pointer in source.
+Evidence: `.analysis/sound-queue-next/{queue-effect-cursor-and-pan-goal,queue-streamed-refill-carriers-goal}.log`.
+
 The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both
 actual queue calls and the independent controller caller. Separate null
 and unsigned positive-count guards preserve the early exit and ECX input.
