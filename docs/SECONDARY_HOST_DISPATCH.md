@@ -2652,5 +2652,9 @@ still gives the word count to ESI and moves relocation sites. Neither
 form reads Y ahead of the X reader. The unchanged cold comparison still
 has six differences after 770 fields. Evidence:
 `.analysis/actor-last/{spawn-origin-snapshot.log,shared-x-baseline.json}`.
+Using one or two byte cursors for the `156` decoder still gives 16,540 bytes
+and a `0x308` frame. Binding `1AD`'s opcode address before the calls, but
+still reading the value afterward, gives 16,552 bytes with the same wrong
+frame. See `.analysis/actor-last/spell-name-cursor-boundaries.log`.
 
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.

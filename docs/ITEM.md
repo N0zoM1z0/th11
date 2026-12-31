@@ -322,7 +322,9 @@ Evidence: `.analysis/item-next/{state4-step-cold-strict.json,state4-step-cold-ta
 The state-1 in-bounds edge should reuse the controller already in ECX at
 `+0x486`. A conditional root snapshot or splitting the motion branches
 reproduces that reuse only in larger builds: both insert a `fldz` at the
-loop head and its pop on the state-5 edge.
+loop head and its pop on the state-5 edge. A vector half-size or a signed-zero
+sum with the shared receiver still leaves the owner four bytes too long.
+See `.analysis/item-next/falling-hitbox-zero-lifetimes.log`.
 
 Making position the popup's first formal parameter restores the quotient
 and push order at both remaining call sites. The popup still uses EAX for

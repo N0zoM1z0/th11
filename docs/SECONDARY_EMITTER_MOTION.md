@@ -104,6 +104,11 @@ stores and gauge-clamp restores still differ. `/Os` shrinks the body to
 656 bytes.
 Evidence: `.analysis/player-controller-next/{death-owner-current.txt,death-retained-configured-cold-fields.log,death-retained-configured-cold-strict.log,death-retained-scoped-cold.log}`.
 
+Making the floor read explicit or returning early from the upper clamp
+still leaves 205 positioned differences. The floor read changes the entry
+schedule, but neither form moves the saves to their native positions.
+Evidence: `.analysis/player-controller-next/death-entry-observation-order-fields.log`.
+
 Two additional boundary/origin reviews cover246 bytes/74 instructions/two RET4:
 
 - HUD41A060 owns144, including12 internal alignment bytes omitted by sparse132.

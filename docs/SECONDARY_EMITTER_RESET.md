@@ -204,6 +204,10 @@ value or sharing the offset-row pointer with placement also grows the full
 owner, to 2,556–2,748 bytes. Keep the typed guard and the existing output
 pointer as the comparison for the remaining cursor work. Evidence:
 `.analysis/emitter-next/{main-release-guard-and-slot-boundary-fields,typed-release-with-offset-bases-fields,typed-release-offset-publication}.log`.
+Giving the fixed-point helper separate X and Y lvalues, or passing placement's
+two outputs directly, leaves the 2,508-byte extent but worsens the masked
+comparison from 1,181 to 1,204–1,267. Keep the pair receiver.
+Evidence: `.analysis/emitter-next/main-fixed-offset-pair-receivers.log`.
 
 ## Publisher and factory review
 
