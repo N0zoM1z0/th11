@@ -337,6 +337,14 @@ VC9 `ftol2.obj` in place of the `__ftol2_sse` address anchor leaves the same
 `.analysis/anm-resume/color-factor-{controls,audit,inplace-audit,partial-audit}.log`
 and `.analysis/anm-resume/crt-control/{relink,vector-audit,vm-delta}.log`.
 
+`step-animation-int-vector-tween` now records the 19 native fields in the
+ordinary `AnimationTween` unit. Its cold primary contribution reproduces
+the 768-byte extent and the same 21-byte window. All 16 exact siblings pass
+against that one cold image. In the verified VM support graph, naming the
+delta and scaled result or writing the three delta expressions directly
+ties the baseline; copying either input vector does not improve the schedule.
+See `.analysis/tween-next/{int-vector-frontier-cold-strict.json,int-vector-frontier-shared-checks.log,int-vector-ordinary-result-flow.log}`.
+
 A bounded static trace covers7/17/8/ordinary arithmetic after the timer gate.
 All12 mode8 float-to-int arguments and their X/Y/Z conversion sequence agree
 strictly; the ordinary path has three agreeing arguments. Output graphs agree

@@ -886,3 +886,10 @@ unit = "update-secondary-hud-backlog"
 candidate_size = 4716
 target_sha256 = "90e86a19683da799822587347235c41e6cc0d4fa86eda97bf39795ed69bef1b3"
 residual = ["9AD", "9C0", "9C2", "9CA", "9D0", "9D8", "9DE", "9E1", "9E5", "9E8", "9EB", "9ED-9EE", "9F3-9F8"]
+
+[frontier.step-animation-int-vector-tween]
+function = "StepAnimationIntVectorTween"
+unit = "step-animation-int-vector-tween"
+candidate_size = 768
+target_sha256 = "3e0f4943a898704e9828b6624acab6dd87414d5816d6393637d465300d041d77"
+residual = ["2A5-2B9"]

@@ -2918,6 +2918,41 @@ size = 673
 linkages = [
   0,
 ]
+[units.step-animation-int-vector-tween]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/AnimationTween.cpp"
+inputs = ["src/AnimationTween.hpp"]
+support_sources = ["probes/animation-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/AnimationTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "AnimationTweenProbe@40"
+functions = ["StepAnimationIntVectorTween"]
+symbol = "?StepAnimationIntVectorTween@@YG?AUAnimationTweenColorResult@@PAUAnimationIntVectorTween@@@Z"
+target_address = 0x44e4b0
+size = 768
+linkages = [
+  { offset = 0x01d, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x459270 },
+  { offset = 0x04c, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x4a7948 },
+  { offset = 0x164, type = "DIR32", symbol = "__real@4008000000000000", target = 0x498168 },
+  { offset = 0x192, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x19e, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x1a8, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x1be, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x1cc, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x1d8, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x1ee, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x1fc, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x208, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x21d, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x22b, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x237, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x285, type = "REL32", symbol = "?AnimationIntVectorTweenFactor@@YGMPAUAnimationIntVectorTween@@@Z", target = 0x44edd0 },
+  { offset = 0x2c3, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x2d0, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+  { offset = 0x2dd, type = "REL32", symbol = "__ftol2_sse", target = 0x4864e0 },
+]
+
 [units.animation-int-vector-tween-factor]
 artifact_kind = "linked-pe"
 source = "src/AnimationTween.cpp"

@@ -33,9 +33,11 @@ masked comparisons and rebased fields are diagnostic, not exact credit.
 `ExecuteAnimationVm`, `TweenMenuMusicPosition`, `UpdateSecondaryActorState`,
 and `UpdateMenuPage01` are already exact in their canonical units. The first
 is not `StepAnimationFloatPairTween`: that separate 673-byte support function
-still has two mode-17 x87 operand bytes to resolve. The current interpreter
-receipt can supply that diagnostic when the standalone tween image is missing.
-See [Animation tween notes](ANIMATION_TWEEN_DISPATCH.md#current-pair-tween-comparison).
+still has two mode-17 x87 operand bytes to resolve. Use the verified interpreter
+support image for the pair: the standalone `AnimationTween` directory now
+holds the narrow cold family, including `StepAnimationIntVectorTween` (768
+bytes, 19 fields, 21 strict differences in the ordinary path). See the
+[animation tween notes](ANIMATION_TWEEN_DISPATCH.md#integer-xyz-value-and-actual-color-consumers).
 For more open functions, run `scripts/repo-python scripts/report-exact-backlog.py --state authored`.
 
 ## Evidence and storage
