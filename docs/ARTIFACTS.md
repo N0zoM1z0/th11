@@ -10,9 +10,12 @@ will reuse them. A receipt alone cannot verify a missing image.
 
 ## Latest handoff cleanup
 
-Removed 52 rejected warm dialogue, HUD, item and ASCII links, freeing about
-25 MiB. The cold families, closest warm controls, source overlays and logs
-remain. Inventory: `.analysis/storage/dialogue-hud-item-and-ascii-controls-cleanup.log`.
+Removed 17 rejected actor-dispatch and player-controller links, freeing about
+9.5 MiB. The cold families, retained warm controls, source overlays and logs
+remain. Inventory: `.analysis/storage/actor-record-and-controller-plans-cleanup.log`.
+
+The previous pass removed 52 rejected dialogue, HUD, item and ASCII links
+(about 25 MiB). Inventory: `.analysis/storage/dialogue-hud-item-and-ascii-controls-cleanup.log`.
 
 The preceding pass removed 60 rejected warm interpreter, menu, item and ASCII
 links (about 28 MiB). Inventory: `.analysis/storage/current-codegen-rejected-links.list`.

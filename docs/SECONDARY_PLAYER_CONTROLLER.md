@@ -878,6 +878,15 @@ exact controller helpers keep their original context.
 
 Evidence: `.analysis/player-controller-next/{isolated-radius-controller-cold-fields,current-independent-controller-roles,current-independent-controller-call-windows}.log`.
 
+The real item and laser drop callers, alone or together, leave the controller
+unchanged in this graph. The two drop probes also retain manager in EAX,
+position in EDX, and a stacked kind at the spawn call; native uses
+EDX/EAX/ECX. Extracting the kind selection inline ties the baseline.
+Placing the lower tiers after the game-over path reduces the positioned
+residual to 2,305 but shrinks the extent to 2,824 bytes. Keep the original
+source while resolving the actual call ABI and tier layout.
+Evidence: `.analysis/player-controller-next/{radius-live-drop-callers,radius-drop-call-boundary,current-drop-plan-boundary,late-drop-plan-fields}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
