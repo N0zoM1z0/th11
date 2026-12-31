@@ -368,6 +368,15 @@ leaves the 23-byte baseline unchanged. Direct Ghidra review confirms the
 state-1 jump at `0x423751` lands after the player load, at `0x4239D6`.
 Evidence: `.analysis/item-next/{falling-vector-and-attraction-scale.log,goal-native-update.txt}`.
 
+An inline sum taking the rounded Y step by volatile reference recovers the
+state-1 Y addition, but exchanges the Z addends and changes other x87 choices.
+The complete 2,544-byte comparison has 41 differences after 117 fields.
+Putting states 2–4 in the `else` of the falling branch and loading the pickup
+receiver there instead of on the falling edge grows the body to 2,552 bytes.
+Reordering arguments in an inlined reward wrapper leaves the popup pushes
+unchanged. Keep the 23-byte baseline. Evidence:
+`.analysis/item-next/{item-goal-rounded-component,item-goal-operand-boundaries}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

@@ -159,6 +159,13 @@ and naming the desktop refresh and format separately all tie the baseline.
 A volatile format read instead moves fields without recovering the target
 setup. See `.analysis/device-next/{windowed-descriptor-default-flow,windowed-default-before-publish,windowed-shared-enable-lifetime,windowed-mode-value-and-defaults}.log`.
 
+Writing interval one before the windowed timing check keeps the 1,338-byte
+extent but raises the masked residual from 13 to 31. Carrying the mode
+predicate into the windowed flag changes the extent to 1,341. A named desktop
+format and swap effect still leave the 13-byte cold control. Keep the split
+interval assignment while investigating the windowed constant's register.
+Evidence: `.analysis/device-next/windowed-default-flow-goal.log`.
+
 ## Viewport and both back buffers
 
 ResetMainViewport conditionally flushes the renderer, sets viewport

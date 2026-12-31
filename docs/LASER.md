@@ -1303,6 +1303,14 @@ comparison still has only the two Y-product byte differences after all 27
 fields. Evidence: `.analysis/rectangle-next/native-product-retained-run-loop.log`
 and `.analysis/laser-line-goal-baseline.json`.
 
+An early return for a short leading tail or for a retained run with no later
+fragment does not restore the exit pops in the native-Y control. The former
+keeps the 1,441-byte extent; the latter grows it to 1,450. With the original
+rounding scratch, the short-tail early return keeps all 27 fields and 1,443
+bytes but raises the residual to 39. Keep the original exit shape and
+separate the two-byte product order from the exit layout.
+Evidence: `.analysis/rectangle-next/leading-offset-exit-goal.log`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two
