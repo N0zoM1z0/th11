@@ -10,6 +10,13 @@ will reuse them. A receipt alone cannot verify a missing image.
 
 ## Latest handoff cleanup
 
+Removed 43 rejected warm actor and pause-ranking links, freeing about 30 MiB.
+Kept the cold receipts and their artifacts, the actor Y-operand control, the
+closest pause-ranking controls, and all private source overlays and logs.
+See `.analysis/storage/{actor-lifetime,pause-ranking}-rejected-links.list`.
+
+## Previous handoff cleanup
+
 Removed 97 cached probe objects older than three hours and eight rejected
 pair-tween/dialogue links, freeing 24 MiB. The preceding pass removed 58
 rejected menu, actor, and reader links (30 MiB). The hot object cache,

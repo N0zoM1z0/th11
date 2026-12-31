@@ -227,7 +227,8 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
             const int index = g_SecondaryActorDifficulty * 10 + row;
             const int rowOffset = index * sizeof(PauseRankingRow);
             const unsigned char *groupBase = statistics + groupOffset;
-            const unsigned long low = *reinterpret_cast<const unsigned long *>(groupBase + rowOffset + 0x28);
+            const int rankOffset = rowOffset + groupOffset;
+            const unsigned long low = *reinterpret_cast<const unsigned long *>(statistics + rankOffset + 0x28);
             const PauseRankingEntryView &record = *reinterpret_cast<const PauseRankingEntryView *>(groupBase + rowOffset);
             const unsigned long high = reinterpret_cast<const unsigned long *>(&record.row.timestamp)[1];
             if (low | high)

@@ -156,11 +156,14 @@ It checks the two timestamp words, then passes the date field from the indexed
 row table to `_localtime64`. The display record is still read again after
 that call. No volatile selection read is needed for this form.
 
-The cold result is **1,189 of 1,193 bytes**. Replaying the 64 external and six
-local field roles leaves 338 positioned differences, down from 400. All three
-active case entries match, but the jump table is still four bytes early and
-the default destination is one byte early. `DrawPauseNameEntry` is unchanged
-at 358 of 360 bytes with the same 19 field roles. The next gap is the selected
-row's home in the ranking loop: the candidate uses EBP where the target keeps
-it in the incoming argument slot. See
-`.analysis/pause-draw-next/ranking-table-tracked-fields.log`.
+Using the relative rank offset for the low word and the finished row view
+for the high word restores the target's `ADD EDI, EBX` between those reads.
+The cold result is **1,189 of 1,193 bytes**. Pairing all 70 fields leaves 301
+positioned differences, down from 400 before the ranking changes. All three
+active case entries and the selected-row slot `[esp+0x24]` match.
+
+The shot-selector load is still before the color store. The date call uses
+an `ADD` and a `LEA` where the target uses two `LEA`s; this shortens the tail
+and leaves the table four bytes early. `DrawPauseNameEntry` remains at 358
+of 360 bytes with the same 19 field roles. See
+`.analysis/pause-draw-next/{ranking-relative-low-tracked-fields,relative-offset-at-low-only-hunks}.log`.
