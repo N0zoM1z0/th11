@@ -109,6 +109,14 @@ still leaves 205 positioned differences. The floor read changes the entry
 schedule, but neither form moves the saves to their native positions.
 Evidence: `.analysis/player-controller-next/death-entry-observation-order-fields.log`.
 
+Linking the real penalty and allocator into the death context, with or
+without the independent allocator caller, gives the same 699-byte body and
+205 positioned differences after replay of the 24 fields. The late EBX
+save remains; it is not caused by the penalty anchor. Using `SetFrame(180)`
+for the status timer instead loses the native load of float 180 and shortens
+the owner to 683 bytes. Keep the separate status timer setter. Evidence:
+`.analysis/player-controller-next/death-with-real-penalty-goal.log`.
+
 Two additional boundary/origin reviews cover246 bytes/74 instructions/two RET4:
 
 - HUD41A060 owns144, including12 internal alignment bytes omitted by sparse132.

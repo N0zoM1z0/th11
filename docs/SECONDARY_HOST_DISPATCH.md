@@ -2680,4 +2680,12 @@ still reproduces with the current cold receipt. In the next probe, inspect
 the allocation at `+0x9D` before treating an equal extent as progress.
 Evidence: `.analysis/actor-last/{ordered-name-relative-spawn-operands.log,actor-goal-initial.json}`.
 
+With the native `156` entry, using the packet-clear return pointer makes
+`100` carry the packet address across the following calls and grows the owner
+to 16,596 bytes. Naming the packet through a reference has the same result.
+`register` on the instruction or the word count does not reverse the `100`
+choice: those controls stay at 16,540. The maintained cold image still
+replays all 770 fields with six differences. Evidence:
+`.analysis/actor-last/{spawn-packet-live-result-goal.log,actor-goal-turn2-control.json}`.
+
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
