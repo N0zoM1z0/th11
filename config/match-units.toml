@@ -31657,6 +31657,20 @@ linkages = [
   { offset = 30, type = "REL32", symbol = "_free", target = 0x0045FC3B },
 ]
 
+[units.subtract-retained-animation-int-vector]
+artifact_kind = "linked-pe"
+source = "src/RetainedAnimationIntVectorOperations.cpp"
+inputs = []
+support_sources = ["probes/retained-animation-int-vector-operations-context.cpp"]
+output_dir = "build/match-linked/RetainedAnimationIntVectorSubtract"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "RetainedAnimationIntVectorSubtractProbe@8"
+functions = ["SubtractRetainedAnimationIntVector"]
+symbol = "?SubtractRetainedAnimationIntVector@@YG?AUAnimationIntVector@@ABU1@0@Z"
+target_address = 0x0044EED0
+size = 27
+linkages = []
+
 [units.scale-retained-animation-int-vector]
 artifact_kind = "linked-pe"
 source = "src/RetainedAnimationIntVectorScale.cpp"

@@ -1013,6 +1013,7 @@ StoreAnimationSprite
 StoreSecondaryHostSlot01C
 StoreSecondaryHostSlot040
 StoreSecondaryStateValue
+SubtractRetainedAnimationIntVector
 SubtractSecondaryCounter
 SubtractSecondaryIntegerPair
 SubtractSecondaryPair

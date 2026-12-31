@@ -105,9 +105,9 @@ topic review.
 | ResetAnimationScalarTweenTime | 44ED80 | 52 | Exact;1 field |
 | Four interpolation factors | 44EDD0 /44EE00 /44EE30 /44EE60 | 39 each | Exact;1 field each |
 
-The first four rows use the current canonical AnimationTween primary context;
-their large bodies remain diagnostic, without acceptance units. Other historical
-compiler contexts are distinguished below.
+These rows describe historical measurements. Both scalar tweens now have
+canonical exact proofs; only the float pair and integer vector remain open
+in the narrow `AnimationTween` image.
 
 ## Renderer-layer call scheduling gap (2026-11-26)
 
@@ -121,7 +121,9 @@ The manifest still named the earlier explicit-fastcall member, although
 `5cd7357` changed the source to an ordinary member. Correcting that decoration
 exposes this scheduling gap. Separating the renderer owner into a real `/GL`
 support TU, with the same profile and bodies, produces the same two differences.
-The exact claim is withdrawn; the complete unit remains a frontier.
+That result withdrew the exact claim at the time. The later renderer
+dispatch checkpoint (`ffc04a74`) restored the full 127-byte proof in
+`draw-animation-renderer-layer`, with all nine fields replayed.
 
 Evidence: `.analysis/gpt-6.1-sol-execution-timer-consumer-resume.log` and
 `.analysis/gpt-6.1-sol-renderer-layer-context-control.log`. The HUD front-draw
@@ -587,11 +589,20 @@ established. Evidence: `.analysis/gpt-web-origin3-20261213/
 complete-body-duplicates.json`, `tween-copies-cold.log` and the
 six strict reports.
 
-### Retained integer-vector scale (2026-12-14)
+### Retained integer-vector operations
 
-The independent 44EEF0 entry multiplies the three signed integer
-components by a float and converts each result to integer. A natural
-aggregate returned by value reproduces the private EDI input, ESI hidden
+`SubtractRetainedAnimationIntVector` at `0x44EED0` subtracts the ECX vector
+from the EDX vector using 32-bit wrap and writes the result through EAX.
+Returning a C++ aggregate by value reproduces all 27 bytes with no link
+fields. The adjacent `0x44EF20` addition is still open: in the nearest
+27-byte control the operand registers are exchanged, leaving seven
+differences. This establishes the out-of-line subtraction, not the
+inlined schedule in `StepAnimationIntVectorTween`. Evidence:
+`.analysis/tween-next/{goal-retained-int-vector-ops.txt,goal-retained-int-vector-subtract-cold-strict.json}`.
+
+The separate scale at `0x44EEF0` multiplies three signed integer components
+by a float and truncates each result to integer. Returning an aggregate by
+value reproduces the private EDI input, ESI hidden
 result and stack float. Its x87 schedule loads the next component before
 publishing the previous result, unlike the otherwise similar explicit
 output-pointer variant (48 bytes, 11 differences). The complete 48-byte

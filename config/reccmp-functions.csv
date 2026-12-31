@@ -1019,6 +1019,7 @@ StoreAnimationSprite,0x00454B10,function
 StoreSecondaryHostSlot01C,0x00410550,function
 StoreSecondaryHostSlot040,0x00410530,function
 StoreSecondaryStateValue,0x004100D0,function
+SubtractRetainedAnimationIntVector,0x0044EED0,function
 SubtractSecondaryCounter,0x004100E0,function
 SubtractSecondaryIntegerPair,0x00433E10,function
 SubtractSecondaryPair,0x004195B0,function
