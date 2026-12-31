@@ -7,6 +7,22 @@ replaying all 457 fields at their emitted positions. Its source is
 switch tables start at their native offsets, and 18 of 27 primary entries
 match.
 
+## Exact elapsed-step wrapper at `0x41D360`
+
+`StepSecondaryDialogue` has a separate 32-byte owner immediately before the
+interpreter. It takes the dialogue in EAX, passes it on the stack to
+`RunSecondaryDialogue`, and returns 1 for any nonzero result. On zero it
+advances `elapsed` at dialogue offset `+4` through the timer's private ESI
+interface and returns zero. This identifies the timer/return boundary
+independently of the HUD's inline gate; it does not establish a call from
+the HUD to the wrapper. No incoming entry reference was observed.
+
+`src/SecondaryDialogueStep.cpp` matches all 32 bytes after replaying both
+REL32 fields, using pinned VC9 RTM /GL and the real timer body. Reproduce with
+`scripts/repo-python scripts/replay-exact-units.py --unit step-secondary-dialogue`.
+The direct Ghidra span and cold result are in
+`.analysis/dialogue-next/{goal-dialogue-adjacent-caller.txt,goal-adjacent-tick-cold-strict.json}`.
+
 ## Capture the file before computing the follow-up sprite index
 
 In opcode 14, the later sprite changes in each stage 1–6 portrait sequence

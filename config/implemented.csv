@@ -1000,6 +1000,7 @@ StepMusicFadeMode1
 StepMusicFadeMode2
 StepMusicFadeMode3
 StepMusicFadeMode4
+StepSecondaryDialogue
 StepSecondaryPairTween
 StageFogTween::Step
 StageVectorTween::Step

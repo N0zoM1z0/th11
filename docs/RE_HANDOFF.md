@@ -7,6 +7,9 @@ proofs; there is no whole-executable byte comparison or complete native product.
 The input-slot CRT callback at `0x48ABF0` now matches all 274 bytes and
 27 fields. Wiring the callback into the product's initializer table is
 still open. [Input startup](INPUT_POLLING.md#default-bindings-at-crt-startup)
+The adjacent dialogue-step wrapper at `0x41D360` matches all 32 bytes and both
+calls. Use its EAX/stack/ESI boundaries when comparing the 6,980-byte dialogue
+interpreter and HUD caller. [Dialogue step](SECONDARY_DIALOGUE.md#exact-elapsed-step-wrapper-at-0x41d360)
 
 ## Resume
 

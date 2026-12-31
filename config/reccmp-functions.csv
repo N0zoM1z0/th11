@@ -1006,6 +1006,7 @@ StepMusicFadeMode1,0x0045ADD0,function
 StepMusicFadeMode2,0x0045AE20,function
 StepMusicFadeMode3,0x0045AE60,function
 StepMusicFadeMode4,0x0045AEA0,function
+StepSecondaryDialogue,0x0041D360,function
 StepSecondaryPairTween,0x004191F0,function
 StageFogTween::Step,0x004055D0,function
 StageVectorTween::Step,0x00405240,function
