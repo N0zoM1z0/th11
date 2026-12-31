@@ -2624,4 +2624,15 @@ ordinary cast also moves linked sites even with the tracked decoder. The
 current cold image still differs only at `+0x2D09..+0x2D0E` after all 770
 fields. See `.analysis/actor-last/{name-decode-empty-boundary,dispatch-selector-name-order,spawn-projection-edge}.log` and `after-mode5-checkpoint-strict.json`.
 
+Capturing the second coordinate operand by value before the projection test
+also restores the `0x310` frame and the 16,556-byte extent with the native name
+entry. It moves the Y read before the X reader call and shifts field sites, so
+it is not a valid replacement. An address, lvalue reference, or word index for
+Y leaves the frame at `0x308`. Passing the name pointer and its length
+separately to an inline decoder instead shrinks the owner to 16,512–16,516
+bytes and changes earlier float operand ordering. The maintained body still
+has six differences after replaying all 770 fields against its verified cold
+receipt. See `.analysis/actor-last/{spawn-argument-home,spawn-second-coordinate-home,spell-name-split-inline}.log`
+and `name-boundary-baseline-strict.json` in the same directory.
+
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
