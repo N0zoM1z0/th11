@@ -4,12 +4,13 @@
 ## Current pair-tween comparison
 
 `StepAnimationFloatPairTween` is a 673-byte owner with 221 instructions and a
-`0x28` frame. The current receipt for `animation-execution-tween-context`
-provides a support contribution of that size. A read-only comparison masks
-its four linked fields and leaves two differing bytes, at `+0x11A` and
-`+0x11D`, matching the earlier standalone comparison. The standalone
-`AnimationTween` artifact family is currently incomplete; use the verified
-donor for this diagnostic. See `.analysis/anm-last/pair-tween-current-verified-support.log`.
+`0x28` frame. Its recipe now shares the current `AnimationTween` cold image
+with the integer vector. The strict comparator replays its four native fields:
+the timer call, scale address, double `3.0`, and factor call. Only `+0x11A`
+and `+0x11D` differ. The verified `animation-execution-tween-context` support
+owner shows the same two differences in a masked diagnostic. Evidence:
+`.analysis/tween-next/{goal-pair-native-owner.txt,goal-pair-current-strict.json}`
+and `.analysis/anm-last/pair-tween-current-verified-support.log`.
 
 The maintained mode-17 source now expresses the second mutation as
 `self->control2 = self->target + self->control2`. Its X-component x87 sequence

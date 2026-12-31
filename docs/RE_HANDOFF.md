@@ -56,13 +56,11 @@ These large owners have distinct next steps:
 | `UpdateSecondaryProgramBrowser` `0x438AC0` | Current cold image: 940/934 bytes, 150 masked / 155 positioned differences, all 41 roles paired. All 12 exact consumers passed. Recover the two count-to-EAX copies and category literal-one setup; moving the file count capture before the stores did not improve the result. [Browser](SECONDARY_PROGRAM_BROWSER.md#keep-the-clamped-cursor-separate-from-the-selection-count) |
 
 `ExecuteAnimationVm`, `TweenMenuMusicPosition`, `UpdateSecondaryActorState`,
-and `UpdateMenuPage01` are already exact in their canonical units. The separate
-`StepAnimationFloatPairTween` has two unresolved mode-17 Y operand bytes. Its
-legacy standalone recipe has no matching artifact family in the current local
-`AnimationTween` directory. Use the verified `animation-execution-tween-context`
-image for float-pair diagnostics. That leaves `AnimationTween` available for its
-current narrow family: `StepAnimationIntVectorTween` has 21 strict differences
-in 768 bytes after 19 fields. [Tween notes](ANIMATION_TWEEN_DISPATCH.md#integer-xyz-value-and-actual-color-consumers)
+and `UpdateMenuPage01` are already exact in their canonical units. The narrow
+`AnimationTween` cold image now serves both tween frontiers:
+`StepAnimationFloatPairTween` has two strict mode-17 Y operand differences
+after four fields, and `StepAnimationIntVectorTween` has 21 strict differences
+after 19 fields. [Tween notes](ANIMATION_TWEEN_DISPATCH.md#current-pair-tween-comparison)
 
 ## Which saved evidence to reuse
 
