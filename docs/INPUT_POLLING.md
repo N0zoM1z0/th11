@@ -161,11 +161,14 @@ one DWORD fetch and checks the sign of its low word, as in the target. In
 this link that source change also recovers the DWORD load and `cwde` index
 conversion in the DirectInput skip branch, without changing its source.
 
-The cold `/GL` candidate is 815 instead of 816 bytes. All 32 field roles
-pair with native; after replay, 396 positions differ instead of 412. The
-WinMM skip mask spills the button bits to memory instead of keeping them in
-EAX; the axis calculations still exchange their center and range registers.
-Evidence: `.analysis/joystick-merge-{resume.txt,field-roles.log,capability-cold.log}`.
+The cold `/GL` candidate has 815 of 812 bytes, with 340 masked differences
+instead of 352 in the earlier 816-byte candidate. All 32 field roles pair
+with the target; replay at their emitted positions leaves 396 differences
+instead of 412. WinMM still spills the button word before the skip binding,
+and the axis calculations exchange the center and range registers. Reading
+the button word once in source, by value or reference, does not change that
+schedule. Evidence: `.analysis/joystick-merge-{resume.txt,field-roles.log,capability-cold.log}`
+and `.analysis/native-startup/joystick-winmm-button-snapshot.log`.
 
 The retry loop saves the Acquire result in EBX instead of comparing it in
 EAX after the trace call. Linking the one-byte empty trace as ordinary COFF
