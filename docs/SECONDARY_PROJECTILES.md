@@ -9,7 +9,7 @@ class/header/TU ownership and whole-game runtime remain separate from codegen.
 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
-| UpdateSecondaryProjectiles | 434440 | 896 | Source908/765 masked diagnostic |
+| UpdateSecondaryProjectiles | 434440 | 896 | 896 bytes, 698 masked differences |
 | UpdateSecondaryProjectileHoming | 434E30 | 498 | Source493/401 |
 | SampleSecondarySpecialDamage3 | 406E90 | 246 | Source252/204 |
 | SampleSecondarySpecialDamage4 | 407220 | 385 | Source385/337 |
@@ -21,12 +21,12 @@ class/header/TU ownership and whole-game runtime remain separate from codegen.
 | SecondaryVelocityLength | 435430 | 48 | Source34/42 |
 | SecondaryPositionAngle | 435460 | 31 | Source19/27 |
 
-## Complete896-byte owner
+## Projectile update
 
-The existing650-limit Ghidra export covers all278 native instructions and the
-one RET4; it is not the earlier truncated250-instruction prefix. Independent PE
-flow/return/neighbor/reference review finds no table or foreign interior entry.
-The full source preserves the256-record loop and all of these paths:
+The full Ghidra export covers all 278 native instructions and the single `ret 4`.
+Review of the PE control flow, neighbors, and references found no table or
+outside entry into the function. The source preserves the 256-record loop and
+all of these paths:
 
 - Kind4/state1 checks signed pattern time/index/slot and HUD/host availability,
   emits both event1 signals and clears the observed slot ID. A separate hit-reset
@@ -52,9 +52,26 @@ with float acceleration64; see [SECONDARY_PATTERN](SECONDARY_PATTERN.md).
 Slot count/original owner sizes are not invented.
 The four affected exact damage helpers remain byte-identical under this header.
 
-The final independent audit agrees on all13 direct-call targets/multiplicities,
-the callback and return. Source908/765 still differs in private allocation,
-inline lookup/cleanup layout and scheduling; no exact or runtime claim follows.
+The fixed 256-record pass is post-tested, including advance on each `continue`.
+VC9 emits the memory countdown and restores the complete 896-byte extent
+(from 904), with 698 masked differences instead of 733. The cold image pairs
+all 25 native fields, including 13 calls, but emits a second renderer load
+and three extra position-constant loads for the auxiliary VM. The native code
+keeps `32.0`, `192.0`, and `16.0` on the x87 stack across the auxiliary lookup at
+`+0x2B6`, then rereads the projectile position if that lookup succeeds. Those
+extra loads and displaced fields still prevent strict equality. Replaying field
+roles at their emitted positions leaves 804 differences (was 839). All 20
+exact consumers passed a scoped cold replay across 12 link contexts.
+
+An explicit shared renderer removes the extra load but grows the owner to
+908 bytes. With that renderer, exposing culling alone, lookup alone, or both
+produces 911, 913, or 917 bytes respectively. The real signal and clear bodies
+change call registers without closing the gap; independent lookup callers
+introduce stack alignment absent from the target. Test the renderer lifetime
+separately from the call ABI. The configured controller still has 1,669 masked
+differences and retains its radius, death, drop, and respawn windows.
+
+Evidence: `.analysis/secondary-projectile-update-next/{posttest-configured-fields,posttest-configured-strict,posttest-affected-cold,controller-configured-windows,shared-renderer-callee-slices,update-signal-callee-visibility,update-independent-animation-callers}.log`.
 
 Later complete long-homing/gravity/emitter source and actual callback-table ABI
 evidence are recorded in [SECONDARY_PATTERN_CALLBACKS](SECONDARY_PATTERN_CALLBACKS.md).

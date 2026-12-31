@@ -58,7 +58,8 @@ __forceinline void ReleaseProjectileAuxiliary(unsigned int id)
 int __stdcall UpdateSecondaryProjectiles(SecondaryDamageReferencesView *self)
 {
     SecondaryProjectileView *projectile = &self->projectiles[0];
-    for (int remaining = 256; remaining; --remaining, ++projectile)
+    int remaining = 256;
+    do
     {
         if (!projectile->state) continue;
         if (projectile->parameters->kind == 4 && projectile->state == 1 &&
@@ -138,7 +139,7 @@ int __stdcall UpdateSecondaryProjectiles(SecondaryDamageReferencesView *self)
             vm->flags.value |= 4;
         }
         AdvanceProjectileTime(&projectile->time);
-    }
+    } while (++projectile, --remaining);
     return 0;
 }
 
