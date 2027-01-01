@@ -18,10 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 20 rejected music-room and ASCII drawing warm links and their generated
-source and object-cache entries, freeing **16.2 MiB** of allocated storage.
-Kept the recipes, logs, configured outputs and both current controls.
-Inventory: `.analysis/storage/menu-ascii-row-controls-cleanup.log`.
+Removed 64 rejected pause-draw and HUD probe links and their generated source
+and object-cache entries, freeing **42.2 MiB** of allocated storage. Kept the
+recipes, logs, configured outputs, and three comparison controls.
+Inventory: `.analysis/storage/pause-ranking-and-hud-goal5-cleanup.log`.
 
 ## Archived evidence
 

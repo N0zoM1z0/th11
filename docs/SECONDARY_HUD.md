@@ -187,6 +187,14 @@ loads from the title loops. Storing the backlink through the predecessor's
 `next` ties 23, with the renderer load still early. Evidence:
 `.analysis/hud-next/{badge-head-tail-views-goal,badge-typed-splice-result-goal}.log`.
 
+Copying the empty list's two endpoints together leaves 38 differences with
+all 106 roles paired. Publishing the occupied backlink through the linked
+node with a late renderer reload leaves 31. It moves the renderer field
+back to its native site, but strict field replay still rejects the earlier
+gauge load's new position. Binding the preceding title's returned ID as a
+reference or a scalar does not restore that layout. Evidence:
+`.analysis/hud-next/{badge-endpoint-initialization-and-title-scope,badge-current-exhaustive-emitted-sites}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up

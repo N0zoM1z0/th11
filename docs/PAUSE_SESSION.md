@@ -175,3 +175,11 @@ word loads, leaving the call one byte early. The previous control matched
 more of the timestamp test, so keep both comparisons. `DrawPauseNameEntry`
 retains its 358-byte body and 19 fields. Evidence:
 `.analysis/pause-draw-next/{goal5-maintained-ranking-before,ranking-full-extent-control-side,ranking-full-extent-cold-fields-goal5,goal5-maintained-name-after}.log`.
+
+The native keyboard's first glyph reuses the ASCII manager that reset the
+color to white. Only the backward edge reloads it before a glyph. Carrying
+that receiver fixes the loop's color register, but VC9 moves the reload to
+before the exit test and shares it with the final color reset. That produces
+344 bytes instead of 360. Keep the independent reads in the maintained
+358-byte owner while investigating the back-edge layout.
+Evidence: `.analysis/pause-draw-next/{name-entry-first-ascii-carry-goal,name-entry-receiver-exit-goal}.log`.
