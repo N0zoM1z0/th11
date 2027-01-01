@@ -448,6 +448,22 @@ the reload but displaces later code (422 differences); copying the same word
 with `memcpy` does not improve it. Evidence:
 `.analysis/menu-room-next/{menu-current-verified-sound-donors,row-id-aliasing-and-loader-count,row-publication-copy-and-parser-order}.log`.
 
+### Keep the direct page link and omit unrelated support objects
+
+The cold `MenuMusicRoom` link retains the real `MenuControllerProbe@4` path
+through `UpdateMenuController`, the parser and the formatted-text entry.
+Removing 11 support objects for other menu pages and lower-level text drawing
+leaves 31 supports, the complete 2,668-byte owner and all four table destinations.
+Replaying all 94 field roles still gives 29 positioned differences. Strict
+comparison still rejects the renderer load at `+0x279` versus `+0x277`.
+Dropping `TextTextureDispatch` along with the other text supports or dropping
+the stage/movement support changes the layout; keep those inputs.
+
+Advancing the first line cursor through an inline reference ties the original
+parser schedule. Returning the published ID as a typed value still raises the
+positioned residual to 422, so keep the original result reference. Evidence:
+`.analysis/menu-room-next/{scoped-real-page-cold-goal28,scope-room-split-goal28,label-cursors-and-row-result-goal28}.log`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
