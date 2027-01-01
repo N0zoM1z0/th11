@@ -503,9 +503,9 @@ residual = ["74", "7A", "A7-AB", "AF", "B7", "BD", "BF", "C1-CA", "CC-D9", "DE-E
 [frontier.draw-pause-session-backlog]
 function = "DrawPauseSession"
 unit = "draw-pause-session-backlog"
-candidate_size = 1189
+candidate_size = 1193
 target_sha256 = "589e5d0884efcc200ee0382555913e2197cfb1d59fa9ee2d314bc8ab2eec112c"
-residual = ["9D", "196", "287", "395", "399-3A0", "3A5-3A6", "3AB-3AC", "3B1-3B7", "3BC-3C3", "3C8-3D2", "3D5-3E0", "3E5-3F6", "3F8-40E", "413-414", "419", "41E-432", "437-43B", "440-44B", "450-45B", "460-467", "46A-471", "475-47A", "47C-483", "494-499", "49B-49D", "49F-4A8"]
+residual = ["9D", "196", "287", "33D", "378", "37C", "382", "388", "38D-395", "398-3A1", "3A6-3A7", "3AC-3AD", "3B2-3B8", "3BD-3C1", "3C3-3C4", "3C9-3D2", "3D6-3E1", "3E6-3F6", "3F9-405", "407-40F", "414-415", "41A", "41F-427", "42A-436", "43B-43F", "444-44F", "454-45F", "464-469", "46C-473", "477-47C", "47E-487"]
 
 [frontier.select-runtime-camera-backlog]
 function = "SelectRuntimeCamera"

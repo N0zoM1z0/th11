@@ -162,14 +162,16 @@ Pass the player and shot selectors to the inline index calculation by
 reference: passing values hoists the shot read above the color store, while
 references restore the native order.
 
-The cold result is **1,189 of 1,193 bytes**. Pairing all 70 fields leaves 260
-positioned differences, down from 400 before the ranking changes. All three
-active case entries and the selected-row slot `[esp+0x24]` match. The date call
-still uses an `ADD` and a `LEA` where the target uses two `LEA`s. That leaves
-its tail two bytes short and the table four bytes early after alignment.
-Typed group and row views at that call retain the same gap. `DrawPauseNameEntry`
-remains at 358 of 360 bytes with the same 19 field roles. See
-`.analysis/pause-draw-next/{ranking-selector-lvalues-tracked-fields,ranking-date-two-leas-tail}.log`.
-A warm retest with typed statistics blocks, a separate eight-byte header and
-an inline date helper leaves the same 1,189-byte extent and 197 masked
-differences. Evidence: `.analysis/pause-draw-next/goal-ranking-date-view.log`.
+Read the high timestamp word and form the date pointer through the same
+statistics base, eight bytes past the file header. With the source color
+store ahead of the statistics read, this recovers the **1,193-byte** extent
+and native table base. The cold comparison pairs all 70 fields and leaves
+243 positioned differences, down from 260 in the 1,189-byte image. All
+three active case destinations still match; the default is two bytes late.
+
+VC9 now emits two `LEA`s for the date, but combines the row offset with the
+base first, instead of the character offset. It also reverses the timestamp
+word loads, leaving the call one byte early. The previous control matched
+more of the timestamp test, so keep both comparisons. `DrawPauseNameEntry`
+retains its 358-byte body and 19 fields. Evidence:
+`.analysis/pause-draw-next/{goal5-maintained-ranking-before,ranking-full-extent-control-side,ranking-full-extent-cold-fields-goal5,goal5-maintained-name-after}.log`.

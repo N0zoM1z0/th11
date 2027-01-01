@@ -225,8 +225,8 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
         for (int row = 0; row < 10;)
         {
             ascii = g_AsciiManager;
-            const unsigned char *statistics = g_SecondaryGameplayStatistics;
             ascii->color = RowColor(row == selected);
+            const unsigned char *statistics = g_SecondaryGameplayStatistics;
             const int character = RankingCharacter(g_MeshEffectSelection0, g_MeshEffectSelection1);
             const int groupOffset = character * 0x68d4;
             const int index = g_SecondaryActorDifficulty * 10 + row;
@@ -235,10 +235,11 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
             const int rankOffset = rowOffset + groupOffset;
             const unsigned long low = *reinterpret_cast<const unsigned long *>(statistics + rankOffset + 0x28);
             const PauseRankingEntryView &record = *reinterpret_cast<const PauseRankingEntryView *>(groupBase + rowOffset);
-            const unsigned long high = reinterpret_cast<const unsigned long *>(&record.row.timestamp)[1];
+            const unsigned char *rankingBase = statistics + 8;
+            const unsigned long high = *reinterpret_cast<const unsigned long *>(rankingBase + rankOffset + 0x24);
             if (low | high)
             {
-                const PauseRankingGroupView &group = *reinterpret_cast<const PauseRankingGroupView *>(statistics + 8 + groupOffset);
+                const PauseRankingGroupView &group = *reinterpret_cast<const PauseRankingGroupView *>(rankingBase + groupOffset);
                 const tm *local = _localtime64(&group.Rows()[index].timestamp);
                 const PauseRankingEntryView &display = RankingRow(g_SecondaryGameplayStatistics, row);
                 AsciiManagerPrint(TextView(g_AsciiManager), &position.x,
