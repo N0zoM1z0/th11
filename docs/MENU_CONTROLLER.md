@@ -484,6 +484,10 @@ A 32-bit column named before the print call ties the baseline. A 16-bit
 column changes the comparison width, and testing against a computed last
 key shortens the body. Evidence:
 `.analysis/replay-save-draw-next/{keyboard-real-caller-scope-goal34.log,keyboard-real-caller-scope-strict-goal34.json,keyboard-postcall-column-goal34.log}`.
+Reading the selection before the renderer or using a one-based column does
+not recover ECX. The first ties the three-byte control; the second adds an
+increment and moves linked fields. Evidence:
+`.analysis/replay-save-draw-next/keyboard-color-and-column-lifetimes-goal44.log`.
 
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that

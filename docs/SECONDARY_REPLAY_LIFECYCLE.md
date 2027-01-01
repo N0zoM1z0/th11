@@ -73,6 +73,12 @@ single scaled index, VC9 folds away the final link `LEA`; with a separate
 typed link expression, it scales the index twice.
 Evidence: `.analysis/replay-init-next/{replay-init-core-aligned-goal38,replay-init-live-graph-and-copies-fields-goal38}.log`.
 
+A shared byte offset for both cursor copies and the header keeps all 73 field
+roles but grows the body to 1,385 bytes. Word-indexed copies followed by a
+typed terminal helper give 1,381 bytes and a smaller masked count, but move
+bytes outside the native cursor window. Retain the current initializer.
+Evidence: `.analysis/replay-init-next/cursor-address-aligned-goal44.log`.
+
 ## Loader 436B60
 
 Copies the filename to `state+0x1DC`. Without status bit 0x20 it reads
