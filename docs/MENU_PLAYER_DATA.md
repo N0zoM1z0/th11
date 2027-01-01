@@ -98,7 +98,25 @@ Unlock writes four11111111 words at statistics2DDEA..2DDF6, then six character
 groups, each containing4x6 flag cells with stride8. These are maintained target
 operations; the diagnostic has not executed them against game data.
 
-## Compilation and remaining work
+## Current record refresher comparison
+
+The 750-byte `RefreshMenuPlayerDataRecords` now binds all 17 native fields:
+11 absolute operands and six calls. All are independently decoded from the
+original PE and checked against the attested Ghidra listing and linked
+symbols. The previous cold image put the padding call and two following
+loads two bytes late, leaving 131 positioned differences after binding roles.
+
+Holding the initial `strlen` result by reference before copying to the
+mutable padded length gives VC9 the native ESI scan. The redundant register
+move disappears, and all 17 fields align. Cold strict replay leaves 52
+bytes different. EBX and EBP still exchange the statistics base and spell
+stride, and the row ID is loaded before the character-group `LEA` instead of
+after it. Keep the separate name scan and padding lifetimes while resolving
+those allocations. All 16 affected exact units passed the scoped cold replay.
+Evidence: `.analysis/menu-records-next/{goal14-exhaustive-native-binding-check,goal14-length-reference-cold-hunks,goal14-length-reference-affected}.log`
+and `goal14-length-reference-cold-strict.json` in the same directory.
+
+## Initial compilation comparison
 
 Public frontier unit `menu-player-data` keeps VC9 RTM21022 and the pinned
 /O2 /Ob1 /MT /EHsc /GL profile, real controller callback and two established

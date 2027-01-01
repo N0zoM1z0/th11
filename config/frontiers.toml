@@ -823,7 +823,7 @@ function = "RefreshMenuPlayerDataRecords"
 unit = "refresh-menu-player-data-records-backlog"
 candidate_size = 750
 target_sha256 = "f466e6f08180d03058bfea5a025474832e03b9c4d9db3cd5760c98714e9972bf"
-residual = ["CA", "D0", "D3", "FB", "FF", "102-103", "105", "109-112", "114-11B", "11D-120", "125-12B", "130-155", "15A-17E", "190", "1A5", "1AD", "1B4", "1FA", "214", "21B"]
+residual = ["CA", "D0", "D3", "10F", "115-116", "118", "11D", "127", "129", "12F", "133", "136", "13A", "13F-144", "161", "163", "165-17B", "190", "1A5", "1AD", "1B4", "1FA", "214", "21B"]
 
 [frontier.initialize-d3-d-device-backlog]
 function = "InitializeD3DDevice"

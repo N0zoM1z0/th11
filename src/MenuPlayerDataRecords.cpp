@@ -53,7 +53,8 @@ int __stdcall RefreshMenuPlayerDataRecords(MenuControllerView *self)
         if (HistoryGroup(6)->spells[spell].attempts)
         {
             strcpy(name, HistoryGroup(6)->spells[spell].name);
-            int length = static_cast<int>(strlen(name));
+            const int &initialLength = static_cast<int>(strlen(name));
+            int length = initialLength;
             if (length < 42)
             {
                 int padding = 42 - length;
