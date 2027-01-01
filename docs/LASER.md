@@ -1334,6 +1334,13 @@ one rounding reload instead of reproducing the native stack schedule. The
 maintained control still matches the surrounding code, including all exits.
 Evidence: `.analysis/rectangle-next/{leading-count-per-product-goal,leading-count-through-trim-goal,leading-trim-operand-flow-goal}.log`.
 
+Naming the unrounded retained length leaves the native-Y control two bytes
+short. Rounding it explicitly before the retained-span subtraction recovers
+1,443 bytes but displaces linked fields. The attested native sequence keeps
+the length extended for the subtraction and rounds it only before storing
+`unknown058`. Keep the maintained two-difference control.
+Evidence: `.analysis/rectangle-next/{goal8-native-trim-and-retained.txt,leading-trim-length-flow-goal8.log}`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two

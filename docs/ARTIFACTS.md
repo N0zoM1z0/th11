@@ -18,10 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 39 rejected actor, item-update, and pause-draw links and one
-incomplete build, freeing **29.0 MiB** including generated sources and
-cached objects. Kept the recipes, logs, configured outputs, and three
-pause controls. Inventory: `.analysis/storage/actor-item-pause-goal7-cleanup.log`.
+Removed 31 superseded pause-draw, script-interpreter and laser-rectangle
+links, freeing **20.1 MiB** including generated sources and cached objects.
+Kept the recipes, logs, configured outputs and two comparison controls.
+Inventory: `.analysis/storage/pause-script-rectangle-goal8-cleanup.log`.
 
 ## Archived evidence
 

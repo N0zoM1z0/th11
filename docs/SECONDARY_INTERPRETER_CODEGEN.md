@@ -567,6 +567,12 @@ the cursor on the final scan ties it too. The native call is at `+0x19F5`.
 Changing the buffer's type is not the missing scheduling constraint.
 Evidence: `.analysis/interpreter-last/{trace-buffer-layout.log,goal-trace-buffer-positioned.log}`.
 
+In the same verified-donor graph, passing the footer trace function by
+pointer or reference to an inline wrapper leaves the 132-position residual
+and the late call unchanged. A static function alias grows the body by four
+bytes. Keep the direct trace call. Evidence:
+`.analysis/interpreter-last/trace-footer-callable-scope-goal8-fields.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
