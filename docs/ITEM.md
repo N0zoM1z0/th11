@@ -432,6 +432,17 @@ and quotient before both calls leaves the push order unchanged and reverses
 the Y addends in states 1 and 2. The cold control still has 14 differences
 after 117 fields. Evidence: `.analysis/item-next/{state3-rounded-store-boundary-goal36,attraction-scale-and-popup-snapshot-goal41}.log`.
 
+Warm-linking the updated dialogue object into `ItemUpdate` preserves all
+117 field sites and the same 14 differences. The falling jump still lands
+at `+0x480` before a redundant controller load; the target lands at
+`+0x486`, reusing ECX. Carrying the earlier controller and branching directly
+to the animation tick for mode 2 adds another `FLDZ` to the loop entry.
+Naming a shared zero for the falling tests and pickup box leaves that load
+in place even when it reduces the width excess from eight to four bytes.
+The state-3 X helper with the step as its first formal parameter ties the
+14-byte control. Keep the existing source.
+Evidence: `.analysis/item-next/{current-dialogue-and-pickup-edge-goal47.log,falling-snapshot-early-mode-tick-goal47-side.log}`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
