@@ -2770,4 +2770,12 @@ of the flags word, an unsigned shift and a two-way flag switch all stay
 at `0x308`. The maintained cold image still has six differences after
 770 field replays. Evidence: `.analysis/actor-last/{projected-flag-value-home.log,current-slot-resume.json}`.
 
+Adding the spell-stage initializer's independent VM callers does not change
+this allocation. A warm link using the initializer object from its exact
+context still replays all 770 actor fields with six differences. With the
+native spell-entry order, that graph still emits 16,540 bytes and assigns
+the spawn word count to ESI. Keep the smaller graph and work on the
+instruction/word-count lifetimes within the dispatcher.
+Evidence: `.analysis/actor-last/spell-stage-native-caller-control.log`.
+
 Evidence for the smaller link: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.
