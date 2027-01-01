@@ -120,6 +120,13 @@ for the status timer instead loses the native load of float 180 and shortens
 the owner to 683 bytes. Keep the separate status timer setter. Evidence:
 `.analysis/player-controller-next/death-with-real-penalty-goal.log`.
 
+The rebuilt player-controller link emits a full 703-byte death support
+body, but replaying its 24 field roles leaves 237 positioned differences.
+The dedicated cold death link still compares better at 699 bytes and 205
+differences. Keep that context for the register-save work rather than
+switching just to recover the extent. Evidence:
+`.analysis/player-controller-next/death-in-cold-controller-goal62.log`.
+
 Two additional boundary/origin reviews cover246 bytes/74 instructions/two RET4:
 
 - HUD41A060 owns144, including12 internal alignment bytes omitted by sparse132.
