@@ -18,10 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 64 rejected pause-draw and HUD probe links and their generated source
-and object-cache entries, freeing **42.2 MiB** of allocated storage. Kept the
-recipes, logs, configured outputs, and three comparison controls.
-Inventory: `.analysis/storage/pause-ranking-and-hud-goal5-cleanup.log`.
+Removed 39 rejected device, program-browser, and item-update probe links and
+their generated source and object-cache entries, freeing **26.4 MiB**.
+Kept the recipes, logs, configured outputs, and three current controls.
+Inventory: `.analysis/storage/device-browser-item-goal6-cleanup.log`.
 
 ## Archived evidence
 

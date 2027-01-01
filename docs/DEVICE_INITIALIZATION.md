@@ -173,6 +173,13 @@ policy past the mode branch shrinks the owner to 1,322 bytes. Returning the
 window flag from the surface setup helper ties the control. Evidence:
 `.analysis/device-next/windowed-mode-descriptor-continuation.log`.
 
+Passing the format and discard mode by value to the same inline setter
+still reuses ECX for both. Splitting the full setter across the timing
+branches grows the body to 1,354 bytes. Reading the timing flag explicitly
+as a byte or scoping the retry count to its loop reproduces the 1,338-byte,
+13-difference control after all 116 fields. Keep the current surface setup.
+Evidence: `.analysis/device-next/{windowed-surface-branch-and-pair-goal,windowed-flag-width-and-retry-boundary-goal}.log`.
+
 ## Viewport and both back buffers
 
 ResetMainViewport conditionally flushes the renderer, sets viewport
