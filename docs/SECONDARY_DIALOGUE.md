@@ -2,10 +2,13 @@
 
 **Current warm baseline:** `RunSecondaryDialogue` at `0x41D380` spans all
 6,980 bytes. The refreshed link with the current movement object has 2,852
-positioned differences after replaying 457 field roles. The configured cold
-receipt is stale; its recorded masked baseline is 2,164 differences. All four
-switch tables start at native offsets, and 18 of 27 primary entries match.
-The source is `src/SecondaryDialogue.cpp` and its portrait and clear fragments.
+positioned differences. The manifest now binds all 457 native sites: 252
+calls, 155 external absolute operands, four table roots, and the complete
+27/7/7/5-cell tables. Both the maintained and paired dialogue images identify
+the same targets. Strict replay rejects the displaced sites; the masked
+baseline is 2,164 differences. All four table roots point to tables starting
+at native offsets, and 18 of 27 primary entries match. Evidence:
+`.analysis/dialogue-next/{reviewed-dialogue-bindings-goal,goal-dialogue-native-field-layout}.log`.
 
 ## Exact elapsed-step wrapper at `0x41D360`
 
