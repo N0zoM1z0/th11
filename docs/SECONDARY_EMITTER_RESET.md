@@ -239,6 +239,26 @@ not shift the table home down by four bytes without changing the owner
 extent or call topology. Keep the current cursor and result storage.
 Evidence: `.analysis/emitter-next/{main-offset-member-cursor,factory-temporaries-and-main-induction,table-row-and-inactive-tail}-fields.log`.
 
+### The aim and final paths need separate result homes
+
+The native frame uses 16 distinct words after accounting for argument pushes
+and callee cleanup. The maintained VC9 body has 15 colors and rounds its
+60 bytes to a `0x40` frame. It has six auxiliary and five main factory result
+homes; the original has six in each phase. The extra leading four bytes in
+the maintained frame shift the count, table, countdown and auxiliary result
+homes. A read-only C2 relink reproduced the entire ordinary `.text` section
+and identified the 11 result colors by their single address use.
+
+Giving aim (case 2) and the final case separate factory expressions restores
+all 16 words, including the count store at `+0x3C`, with all 79 address roles.
+That control grows to 2,572 bytes because C2 duplicates placement. Moving
+placement into each file argument or returning the result from an inline
+factory does not combine the two placement bodies. Sharing placement but
+selecting the result afterward either grows the body or merges two other
+factory sites. Keep the maintained layout and use the split control to
+separate the result-slot setup from the common placement edge.
+Evidence: `.analysis/emitter-next/{goal9-c2-stack-colors,goal9-normalized-frame-words.log,goal9-split-result-frame-words.log,aim-and-final-result-homes-goal9-fields.log}`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local

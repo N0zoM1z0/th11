@@ -6,7 +6,7 @@ Seven complete functions now have source in `src/StageMesh.cpp`.
 | --- | --- | ---: | ---: | --- |
 | StageMeshVmCallback | 40E520 | 16 | 16 | Exact |
 | StageScriptMeshConstructor | 40E530 | 389 | 389 | Non-exact; 12 residual bytes |
-| ResetStageMesh | 40E6C0 | 325 | 325 | Non-exact |
+| ResetStageMesh | 40E6C0 | 325 | 325 | Exact |
 | PublishStageMesh | 40E890 | 123 | 123 | Exact |
 | CreateStageMeshRow | 42B3D0 | 168 | 168 | Exact |
 | CreateAlternateStageMeshRow | 42B480 | 170 | 170 | Exact |
@@ -62,7 +62,12 @@ scripts/repo-python scripts/replay-exact-units.py \
 The mesh family uses primary `src/StageMesh.cpp`, support
 `probes/stage-mesh-context.cpp` and `src/AnimationVmFactory.cpp`, entry
 `StageMeshProbe@40`, output `build/match-linked/StageMesh`, and
-`/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc /GL`. The complete79-byte lookup now has
+`/TP /O2 /Ob1 /Gy /MT /Isrc /EHsc /GL`. The reset graph uses a different
+entry, `ResetStageMeshProbe@20`, and now writes to `build/match-linked/StageMeshReset`.
+The two outputs coexist, and all six exact units passed two scoped cold builds.
+Evidence: `.analysis/emitter-next/goal9-stage-mesh-output-split-cold.log`.
+
+The complete79-byte lookup now has
 a strict primary-TU cold proof with no address fields. Both row helpers now
 also have full168/170-byte primary-TU cold proofs with five fields each. All
 five mesh exact units total556 bytes. The current checkpoint cold-replays
