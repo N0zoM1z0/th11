@@ -422,6 +422,13 @@ shortens the owner; enabling FP exception semantics on the scale helper
 changes other lanes. Neither is a usable product-order control.
 Evidence: `.analysis/item-next/{state3-step-x-state4-separate-hunks-goal13,falling-pickup-ordinary-load-goal13,popup-quotient-and-color-order-goal13,state3-component-rounding-goal19,state3-product-chain-goal22}.log`.
 
+Publishing only the rounded state-3 X product through a volatile store or a
+four-byte copy keeps the full 2,544-byte contribution and all 14 residual
+bytes. Copying both X and Y sums back into the position adds 12 differences
+in state 4. This points away from the X store itself and toward the lifetime
+of the scale at the first multiply. Evidence:
+`.analysis/item-next/state3-rounded-store-boundary-goal36.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
