@@ -351,6 +351,25 @@ identify which archive member supplied their retained copy.
 
 Evidence: `.analysis/crt-long-double-next/{conversion-spans.txt,replay-conversion.py,strict-conversion-goal46.jsonl}`.
 
+### C++ exception dispatch and its metadata
+
+The 839-byte `FindHandler` and its foreign-exception path match the pinned
+VC9 `frame.obj`. In the throw path, the `bad_exception` constructors bind the
+vtable at `0x00493838`, not the vtable for the former masked `bad_alloc`
+match. The full vtable, RTTI hierarchy, throw descriptor, and both catchable
+types agree after relocation. The exception-object destructor dispatch
+also matches its two archive-local SEH fragments and trailing INT3 as part
+of a single 85-byte contribution. The scope table points to the starts of
+those fragments.
+
+The three 54-byte frame-handler entries bind the same
+`___InternalCxxFrameHandler`. The archive sections and relocation roles
+are identical, so a byte comparison does not assign their exported names.
+In all, 1,985 code bytes match after 68 fields, and 320 bytes of metadata
+match after 26 fields.
+
+Evidence: `.analysis/crt-exception-dispatch-next/{dispatch-spans.txt,replay-dispatch.py,strict-dispatch-goal51.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
