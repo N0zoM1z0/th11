@@ -1,11 +1,12 @@
 # Large interpreter: operand storage, evaluation order and dispatch layout
 
-**Current warm baseline:** the 7,093-byte owner has 142 positioned differences
-with maintained source and 132 with the private inline-dispatch control. Both
-measurements replay 193 field roles; neither is a strict match. The current cold
-`RunSecondaryScriptWithPolar` link reproduces the 142 positioned differences;
-[frontiers.toml](../config/frontiers.toml) records the 134 masked differences. See [trace completion](#let-the-trace-loop-carry-the-search-result)
-or the [separate integer reader](#integer-argument-reader).
+**Current comparison:** `RunSecondaryScriptWithPolar` has 142 positioned
+and 134 masked differences across 7,093 bytes with maintained source. A
+warm link with the updated dialogue object reproduces that result. A private
+[operand-pair control](#separate-predicate-operands-from-arithmetic)
+reduces the positioned residual to 119, or 113 with the earlier trace
+control. All three links pair 193 field roles, but their trace call sites
+still differ from the target.
 
 The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
 At the first checkpoint:
@@ -597,6 +598,24 @@ instead grows it to 7,097 bytes. Copying just the wide integer operand keeps
 7,093 bytes but adds differences. Preserve the two published top updates and
 the direct value loads. Evidence:
 `.analysis/interpreter-last/cell-read-and-tag-publication-goal34.log`.
+
+### Separate predicate operands from arithmetic
+
+The predicate and bitwise arms can pop into two references without changing
+the right-before-left read order. Passing the left output first matches 39
+previously differing bytes and changes 16 previously matching bytes, mostly
+stack-address encodings. The complete warm contribution remains 7,093 bytes
+with all 193 roles paired, improving from 142 to 119 positioned differences.
+Passing the right output first gives 137; capturing the VM stack before the
+loop shrinks the body to 7,029 bytes and changes the entry convention.
+
+Combining the left-first helper with the trace cursor and inline host call
+leaves 113 positioned differences, with the footer trace field four bytes
+late (`+0x19FA` versus `+0x19F6`). Keep both controls for the remaining
+negation, operand and trace work. None changes tracked source while the
+shared dialogue replay is running.
+
+Evidence: `.analysis/interpreter-last/{current-dialogue-and-predicate-operands-goal48.log,predicate-left-output-positioned-delta-goal48.log}`.
 
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
