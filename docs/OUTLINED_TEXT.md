@@ -157,8 +157,21 @@ change the true return for non-null text.
 
 Native inputs are text in ECX, x in EDX, font choice in EAX, followed by six
 stack inputs: destination RECT, font-height, foreground, outline, texture and
-spacing. It returns with RET24. Current source compiles with a different
-private convention and RET28, so even the ABI remains non-exact.
+spacing. It returns with RET24. The focused cold `draw-outlined-text-to-texture-backlog`
+link keeps font choice in EAX but puts x in ECX and text on the stack, with
+RET28. Its complete primary contribution is 637/631 bytes with 520 masked
+differences. All 25 native fields are now declared: 20 absolute fields for the
+font handles, workspace and GDI imports, and five direct calls.
+
+A shared `2*x` origin restores the `0x24` frame and lowers the masked count
+to 450, but passes eight arguments on the stack. Computing it before the
+font selection reaches 630 bytes, still with RET28; a text cursor in the
+glyph loop reaches 636 bytes with the same return. Reusing the row count or
+changing the formal order in both the outline and its placement caller does
+not change the baseline. Resolve the caller's argument transport before
+chasing the frame size. Evidence: `.analysis/text-fill-next/`
+(`reviewed-outline-native-fields-goal21.log`, `outlined-entry-and-glyph-goal21.log`,
+`outlined-formal-order-goal21.log`).
 
 Four font choices and the minimum font-height17 match the plain drawing path.
 The entire workspace image byte count is cleared by memset. The routine

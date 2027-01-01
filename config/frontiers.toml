@@ -900,3 +900,10 @@ unit = "fill-transparent-text-pixels-backlog"
 candidate_size = 801
 target_sha256 = "b1256999ce4f7501173381cbed912b4debfca583608c1e3d93bec9a9fdb9e31b"
 residual = ["7", "10-11", "15-16", "1B-2C", "31-3C", "40-73", "76-86", "88-A1", "A6-C4", "C9-DC", "E1-E8", "ED-FF", "101-105", "10A-146", "148-152", "154-168", "16B-18D", "192-1A7", "1AC-201", "206-23A", "23F-249", "24B-26D", "26F-271", "276-27D", "282-2C4", "2C6-2F7", "2FC-367"]
+
+[frontier.draw-outlined-text-to-texture-backlog]
+function = "DrawOutlinedTextToTexture"
+unit = "draw-outlined-text-to-texture-backlog"
+candidate_size = 637
+target_sha256 = "c6c21ed5350a5885142b788316fe0e3de864fa9f0c0ebf18a59a6a3127243ae2"
+residual = ["2", "5-12", "17-1F", "24-27", "2C-32", "37-38", "3A-46", "4B-4C", "51-55", "5A-5B", "60-66", "6B-78", "7D-81", "86-8E", "91-A8", "AD-B2", "B7-C9", "CB-D8", "DA-E7", "E9-F9", "FE-102", "104-10C", "10F-128", "12A", "12C-13B", "140-14E", "153-19F", "1A4-1CB", "1CD", "1CF-1D1", "1D6-1D7", "1D9-1E3", "1E8-1E9", "1EE-202", "204-21B", "21D-229", "22B-23B", "240", "245-24E", "253-25E", "263-27C"]
