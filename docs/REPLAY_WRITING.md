@@ -213,6 +213,14 @@ reload after `free` and increases the positioned residual to 570 with all
 93 roles paired. Keep the current writer. Evidence:
 `.analysis/replay-writer-next/{secondary-destination-and-span-fields-goal44,user-reordered-field-check-goal44}.log`.
 
+Using a typed stage pointer for the test and first write, with explicit
+first/last assignments on both edges, restores ECX for the sizing index
+and EAX for the stage record. It exchanges the first/last stack homes and
+moves their stores around the flag test. The extent stays at 1,860 bytes
+with all 93 fields paired, but the positioned gap rises from 555 to 567.
+A typed stage pointer with the original assignments ties the baseline.
+Evidence: `.analysis/replay-writer-next/stage-sizing-{typed-loop-window,index-boundaries}-goal56*.log`.
+
 ## Segment allocator (`0x437300`)
 
 `AppendReplayWriteSegment(state, stage)` allocates a segment, finds the stage

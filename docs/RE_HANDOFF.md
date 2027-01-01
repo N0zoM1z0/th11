@@ -23,18 +23,14 @@ is still a production-build skeleton.
 
 ## Last verified checkpoints
 
+The interpreter negation update passed scoped cold replay of all 82 affected
+exact units. `RunSecondaryScript` remains a frontier; its cold comparison
+improved from 142 to 53 positioned differences. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md#keep-the-unconverted-negation-word-live)
+
 `AppendReplayWriteSegment` (`0x437300`) is exact in `ReplayWriterMain`:
 150 bytes, two REL32 fields. All eleven affected exact consumers passed cold
 replay. The writer itself is still 1,860/1,856 bytes with 555 positioned
 differences after diagnostic field replay. [Writer](REPLAY_WRITING.md#segment-allocator-0x437300)
-
-The dialogue constructor (`0x41CFE0`) cold-compares at 697 bytes, 292 positioned
-differences, and a contiguous 350-byte matching window. Nine field sites still
-shift with the late EBX save. `ExecuteAnimationVm` is exact in
-`animation-execution-tween-context` (12,056 bytes, 415 fields); its isolated
-link is diagnostic. `DrawOutlinedSurfaceText` is exact (525 bytes, six import
-fields); the texture variant is not. [Dialogue](SECONDARY_DIALOGUE.md#complete-dialogue-constructor-2026-12-02)
-· [Outlined text](OUTLINED_TEXT.md)
 
 ## Where to resume
 

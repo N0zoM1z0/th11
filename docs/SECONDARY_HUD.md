@@ -218,6 +218,13 @@ occupied-list reload at `+0x9EF` instead of `+0x9F5`. ID snapshots and a separat
 late-backlink control did not improve the owner. Evidence:
 `.analysis/hud-next/{hud-core-cold-roles-goal40,hud-core-cold-owner-check-goal40,hud-owners-graph-goal40,badge-tail-and-id-publication-goal40}.log`.
 
+Warm-linking the current dialogue and interpreter objects together
+preserves the 23 positioned differences and all 106 field roles. In that
+same link, the late-reload control stays at 31 differences; naming either
+the installed node or the initial head adds seven more. The late-reload
+control still moves the master load ahead of the gauge conversion.
+Evidence: `.analysis/hud-next/badge-occupied-tail-and-node-goal56.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up

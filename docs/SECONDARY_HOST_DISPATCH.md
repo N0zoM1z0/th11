@@ -2778,4 +2778,12 @@ the spawn word count to ESI. Keep the smaller graph and work on the
 instruction/word-count lifetimes within the dispatcher.
 Evidence: `.analysis/actor-last/spell-stage-native-caller-control.log`.
 
+With the native `156` entry, an inline output-reference helper on either
+projected axis still gives `0x308` and ESI for the word count. Naming the
+X reader result is equivalent. Loading the raw X operand before its world
+origin in just one branch grows the contribution to 16,572 bytes without
+changing either allocation. The current cold image, now with the rebuilt
+interpreter, still has six differences after all 770 fields. Evidence:
+`.analysis/actor-last/spawn-{scalar-call-boundaries,coordinate-output-call}-goal56.log`.
+
 Evidence for the smaller link: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.

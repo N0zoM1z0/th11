@@ -443,6 +443,11 @@ The state-3 X helper with the step as its first formal parameter ties the
 14-byte control. Keep the existing source.
 Evidence: `.analysis/item-next/{current-dialogue-and-pickup-edge-goal47.log,falling-snapshot-early-mode-tick-goal47-side.log}`.
 
+Putting the popup color before the position, with the value in any of the
+three formal slots, leaves all 117 field sites at the same offsets but
+moves the position into EBX and leaves 87 differing bytes. Keep the
+maintained signature. Evidence: `.analysis/item-next/popup-tail-order-goal56.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
