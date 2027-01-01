@@ -829,7 +829,7 @@ offscreen samples still count. Optional kind-8 drops use a separate expansion
 of 32, angle -pi/2 and float speed 0.6. Ordered outside rejection preserves
 unordered-coordinate handling.
 
-The current cold line contribution is 469 bytes with all 16 fields replayed
+The earlier cold line contribution was 469 bytes with all 16 fields replayed
 and 13 differing bytes, confined to three drop-call setup instructions.
 Native uses EAX position, ECX kind and EDX manager; this context uses ECX
 position, EAX kind and EDX manager. The shared allocator source update
@@ -877,6 +877,22 @@ and the known line frontier retains all 469 bytes, 16 replayed fields and
 The allocator update cold-replayed all 16 affected exact owners in seven
 contexts without regression (`drop-allocator-affected-exact-cold-20261202fh.log`).
 Final clear cold build: `laser-line-clear-final-cold-20261202fi.log`.
+
+### Use the exact line family for the infinite beam
+
+The line's current cold family still proves all 469 bytes and 16 fields.
+Its independent drop caller also gives the infinite beam the native
+EAX position, ECX kind and EDX manager. The infinite owner is 626 bytes;
+all 20 fields replay in place, leaving two differences at `+0x1FE` and
+`+0x202`. These swap the point and step memory operands in the Y add.
+The narrower infinite recipe now emits only 622 bytes; using the same
+recipe as line clear also stops the two units overwriting one another.
+
+Keep the scalar reference adds until the Y order is recovered. Direct
+component updates shorten the owner to 608 bytes. Reversing the inline
+helper's reference arguments or writing the add as `+=` ties the two-byte
+control. Evidence: `.analysis/laser-{line,infinite}-clear-goal2-shared-cold.json`
+and `.analysis/rectangle-next/infinite-clear-y-{physical-addends,inline-boundaries}.log`.
 
 ## Complete line rectangle clearing and splitting source (2026-12-02)
 

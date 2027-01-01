@@ -170,7 +170,7 @@ function = "LaserInfiniteClearView::ClearBeam"
 unit = "laser-infinite-clear"
 candidate_size = 626
 target_sha256 = "79977b5e1fcf09c048dbf89877b04dfd37d7ee6a9f056ae584b487e742bd9bc2"
-residual = ["1CA-1D0", "1D5-1D8", "1FE", "202"]
+residual = ["1FE", "202"]
 
 [frontier.secondary-gameplay-statistics-writer]
 function = "SaveSecondaryGameplayStatisticsFile"
