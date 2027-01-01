@@ -647,8 +647,14 @@ is in the preceding pan lane: the second positive-divisor guard is absent
 and the buffer load precedes the count clear. A pretested nonempty countdown
 recovers the second guard but swaps the sample and countdown registers and
 uses `JE` for the first guard. Returning the buffer through a count-clear
-helper emits the same lane as the baseline. Keep the existing source.
-Evidence: `.analysis/sound-queue-next/{live-and-saved-pan-windows-goal18,current-queue-pan-native-cold-goal18,queue-pan-variant-local-windows-goal18}.log`.
+helper emits the same lane as the baseline.
+
+Observing the count clear and buffer slot through volatile references restores
+store-before-load without changing the 1,460-byte extent. In that control,
+spelling the second guard `count >= 1` keeps both checks and the native
+sample/countdown registers, but emits `CMP EBP,1; JL` instead of `TEST EBP,EBP;
+JLE` and grows the full function to 1,464 bytes. Keep the maintained source.
+Evidence: `.analysis/sound-queue-next/{current-queue-pan-native-cold-goal18,queue-pan-variant-local-windows-goal18,queue-pan-local-order-goal27,queue-pan-with-clear-goal27}.log`.
 
 The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both
 actual queue calls and the independent controller caller. Separate null
