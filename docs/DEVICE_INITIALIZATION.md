@@ -180,6 +180,14 @@ as a byte or scoping the retry count to its loop reproduces the 1,338-byte,
 13-difference control after all 116 fields. Keep the current surface setup.
 Evidence: `.analysis/device-next/{windowed-surface-branch-and-pair-goal,windowed-flag-width-and-retry-boundary-goal}.log`.
 
+The `DeviceInitializationRuntime` frontier retains the real runtime caller
+without the six sound, text, resource-session and shutdown support objects.
+Its cold image still differs at the same 13 positions across 1,338 bytes,
+with all 116 fields replayed. The standalone probe instead emits 1,339
+bytes and changes the body substantially. Use the smaller runtime link
+for the remaining windowed allocation work. Evidence:
+`.analysis/device-next/{initializer-context-scope-goal25.log,initializer-scoped-cold-strict-goal25.json}`.
+
 ## Viewport and both back buffers
 
 ResetMainViewport conditionally flushes the renderer, sets viewport

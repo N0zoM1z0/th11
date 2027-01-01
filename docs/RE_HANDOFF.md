@@ -74,7 +74,7 @@ Paths are relative to the repository; they do not ship in a clone.
 | Player controller | `build/probe-ltcg/lk/update-secondary-player-controller-backlog/controller-death-tier-current-support` substitutes the current verified emitter-reset object. The `controller-death-tier-named-death-drop-pi` sibling names the native π literal without changing the layout. |
 | Menu page `0D` | `build/probe-ltcg/lk/menu-music-room/fresh-menu-and-sound-donors` and `.analysis/menu-room-next/relink-menu-with-sound-donors.py` use the current menu, stream, and sound-queue objects. |
 | Menu page `0F` | `.analysis/replay-save-draw-next/keyboard-palette-with-current-ascii.log`: three positioned differences after 50 fields in the refreshed link. |
-| D3D initializer | `build/probe-ltcg/lk/initialize-d3-d-device-backlog/device-mode-descriptor-current-support`: 13 positioned differences after 116 fields with the two current sound-related support objects. |
+| D3D initializer | `build/match-linked/DeviceInitializationRuntime`: current cold comparison, 1,338 bytes and 13 differences after 116 fields. The real runtime caller remains, without the sound and session-release support. |
 
 Use `config/functions.csv` and `config/matches.csv` for status and proofs,
 `config/match-units.toml` for recipes, and `config/frontiers.toml` for masked
