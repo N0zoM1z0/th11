@@ -173,9 +173,18 @@ font selection reaches 630 bytes, still with RET28; a text cursor in the
 glyph loop reaches 636 bytes with the same return. Reusing the row count or
 changing the formal order in both the outline and its placement caller does
 not change the baseline. Resolve the caller's argument transport before
-chasing the frame size. Evidence: `.analysis/text-fill-next/`
-(`reviewed-outline-native-fields-goal21.log`, `outlined-entry-and-glyph-goal21.log`,
-`outlined-formal-order-goal21.log`).
+chasing the frame size. Changing both the declaration and real caller to
+`__stdcall` leaves LTCG's register choices unchanged. Biasing the glyph
+cursor to the second byte improves the 637-byte body to 510 masked differences
+but does not free the incoming text from the stack. The native three-byte
+buffer occupies the old spacing argument slot; reusing that word explicitly
+in C++ grows the body to 646 bytes under the same caller, so the slot alone
+is not the fix.
+
+Evidence: `.analysis/text-fill-next/` (`reviewed-outline-native-fields-goal21.log`,
+`outlined-entry-and-glyph-goal21.log`, `outlined-formal-order-goal21.log`,
+`outlined-text-positioned-goal27.log`, `outline-glyph-and-argument-storage-goal27.log`,
+`outline-shared-call-conventions-goal27.log`).
 
 Four font choices and the minimum font-height17 match the plain drawing path.
 The entire workspace image byte count is cleared by memset. The routine

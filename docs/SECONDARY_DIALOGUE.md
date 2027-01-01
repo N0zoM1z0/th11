@@ -643,6 +643,13 @@ The original nominal class and TU ownership remain open.
 
 ## Complete replacement and actor cleanup paths (2026-12-02)
 
+The two actor cleanup routines now replay exactly in separate cold links:
+`ClearSecondaryDialogueActors` has 125 bytes in `SecondaryDialogueActorCleanup`,
+and `ClearSecondaryHostActorsByGroup` has 135 bytes in `SecondaryHostActorsByGroup`.
+Each replays four fields. Keep the outputs separate because the entry probes
+carry different callers. Evidence: `.analysis/dialogue-next/separate-cleanup-entry-cold-goal27.log`.
+The table below records the earlier comparison.
+
 [SecondaryDialogueLifetime.cpp](../src/SecondaryDialogueLifetime.cpp) now covers
 all 181 bytes at 41D2A0. It captures the HUD and old dialogue, calls the existing
 101-byte destroy body, frees the allocation and clears the field. A new 0xAC

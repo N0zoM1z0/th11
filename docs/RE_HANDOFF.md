@@ -47,6 +47,11 @@ proofs, not whole-executable equality. The production graph in
 `ExecuteAnimationVm` is already exact in `animation-execution-tween-context`
 (12,056 bytes, 415 fields); the older isolated graph is diagnostic only.
 
+`DrawOutlinedSurfaceText` is cold exact (525 bytes, six import fields) with all
+13 existing consumers rechecked. `DrawOutlinedTextToTexture` still receives
+text on the stack; changing the shared calling convention or reusing the
+spacing slot does not fix LTCG transport. [Outlined text](OUTLINED_TEXT.md)
+
 The two native float-pair steps are twins outside four linked fields.
 `StepSecondaryPairTween` is now 673 bytes with two strict mode-17 X operand
 differences; `StepAnimationFloatPairTween` has the complementary two Y operand
