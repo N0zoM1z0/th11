@@ -47,12 +47,12 @@ proofs, not whole-executable equality. The production graph in
 `ExecuteAnimationVm` is already exact in `animation-execution-tween-context`
 (12,056 bytes, 415 fields); the older isolated graph is diagnostic only.
 
-The narrow `AnimationTween` cold image now serves both tween frontiers:
-`StepAnimationFloatPairTween` has two strict Y operand differences after
-four fields; `StepAnimationIntVectorTween` has 21 strict differences after
-19 fields. The retained integer-vector subtraction at `0x44EED0` is exact
-(27 bytes, no linked fields); addition at `0x44EF20` is still open.
-[Tween notes](ANIMATION_TWEEN_DISPATCH.md#current-pair-tween-comparison)
+The two native float-pair steps are twins outside four linked fields.
+`StepSecondaryPairTween` is now 673 bytes with two strict mode-17 X operand
+differences; `StepAnimationFloatPairTween` has the complementary two Y operand
+differences. `StepAnimationIntVectorTween` still has 21 strict differences.
+[Actor pair](SECONDARY_PAIR_MATH.md#the-animation-pair-tween-is-the-native-twin)
+· [Animation pair](ANIMATION_TWEEN_DISPATCH.md#current-pair-tween-comparison)
 
 The exact dialogue-step wrapper at `0x41D360` establishes the EAX dialogue,
 stack interpreter argument and ESI timer boundaries. The exact input-slot

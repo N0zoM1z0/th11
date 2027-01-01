@@ -913,4 +913,4 @@ function = "StepSecondaryPairTween"
 unit = "step-secondary-pair-tween-backlog"
 candidate_size = 673
 target_sha256 = "0f5bbb56fea37f7d7bfdb3f2ddd7aed5b1f867058828cc603491e17b15744ea4"
-residual = ["E", "22", "24-41", "46-4E", "50-78", "7C-9B", "9E-9F", "A1-AD", "AF-B2", "B7-BA", "BC", "BE-C9", "CB-DB", "DF-E0", "E2-E4", "E6", "E8", "EA-EE", "F2-107", "109-12C", "12E-13E", "142", "146-14A", "14C-150", "152-154", "156-160", "162-166", "16B-176", "178-184", "186-191", "221", "228-235", "237", "284", "28B", "290-29C"]
+residual = ["109", "10C"]

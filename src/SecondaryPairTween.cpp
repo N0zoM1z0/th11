@@ -1,8 +1,30 @@
 #include "SecondaryActorState.hpp"
 #include "StageTween.hpp"
+#include <string.h>
 
 namespace
 {
+__forceinline SecondaryVector2 ScaleControlPair(float scale, const SecondaryVector2 &value)
+{
+    SecondaryVector2 result = { scale * value.x, scale * value.y };
+    return result;
+}
+
+__forceinline void SetPairTimer(StageTimerView *self, int frame)
+{
+    if (!(self->flags & 1))
+    {
+        self->fraction = 0.0f;
+        self->current = 0;
+        self->previous = -999999;
+        self->scale = &g_AnimationTimeScale;
+        self->flags |= 1;
+    }
+    self->current = frame;
+    self->previous = static_cast<int>(static_cast<unsigned int>(frame) - 1);
+    self->fraction = static_cast<float>(frame);
+}
+
 __forceinline SecondaryVector2 AddPair(const SecondaryVector2 &left, const SecondaryVector2 &right)
 {
     SecondaryVector2 result = { left.x + right.x, left.y + right.y };
@@ -27,26 +49,15 @@ float __stdcall SecondaryPairTweenFactor(SecondaryPairTween *self)
     return curve <= 15 ? EvaluateStageEasing(curve, progress) : progress;
 }
 
-SecondaryVector2 *__stdcall StepSecondaryPairTween(SecondaryVector2 *result, SecondaryPairTween *self)
+// The caller supplies a separate result slot, as for the animation pair tween.
+SecondaryVector2 *__stdcall StepSecondaryPairTween(SecondaryVector2 *__restrict result, SecondaryPairTween *self)
 {
-    int duration = self->duration;
-    if (duration > 0)
+    if (self->duration > 0)
     {
         AdvanceStageTimer(&self->time);
-        duration = self->duration;
-        if (self->time.current >= duration)
+        if (self->time.current >= self->duration)
         {
-            if (!(self->time.flags & 1))
-            {
-                self->time.fraction = 0.0f;
-                self->time.current = 0;
-                self->time.previous = -999999;
-                self->time.scale = &g_AnimationTimeScale;
-                self->time.flags |= 1;
-            }
-            self->time.current = duration;
-            self->time.previous = static_cast<int>(static_cast<unsigned int>(duration) - 1);
-            self->time.fraction = static_cast<float>(duration);
+            SetPairTimer(&self->time, self->duration);
             self->duration = 0;
             if (self->mode != 7)
             {
@@ -60,29 +71,29 @@ SecondaryVector2 *__stdcall StepSecondaryPairTween(SecondaryVector2 *result, Sec
     if (self->mode == 7)
     {
         SecondaryVector2 previous = self->initial;
-        result->x = self->initial.x = previous.x + self->target.x;
-        result->y = self->initial.y = previous.y + self->target.y;
+        self->initial = AddPair(previous, self->target);
+        *result = self->initial;
         return result;
     }
     if (self->mode == 17)
     {
         SecondaryVector2 previous = self->initial;
-        result->x = self->initial.x = previous.x + self->control2.x;
-        result->y = self->initial.y = previous.y + self->control2.y;
+        self->initial = AddPair(previous, self->control2);
         self->control2 = AddPair(self->control2, self->target);
+        *result = self->initial;
         return result;
     }
     if (self->mode == 8)
     {
-        float progress = self->time.fraction / duration;
-        double t = progress;
-        float a = static_cast<float>((t - 1.0) * (t - 1.0) * (t + t + 1.0));
-        float b = static_cast<float>((3.0 - (t + t)) * (t * t));
-        float c = static_cast<float>((1.0 - t) * (1.0 - t) * t);
-        float d = static_cast<float>((t - 1.0) * t * t);
-        *result = AddPair(AddPair(AddPair(ScalePair(self->initial, a),
-            ScalePair(self->target, b)), ScalePair(self->control1, c)),
-            ScalePair(self->control2, d));
+        float progress = self->time.fraction / self->duration;
+        float a = static_cast<float>((2.0 * progress + 1.0) * ((progress - 1.0) * (progress - 1.0)));
+        float b = static_cast<float>((3.0 - 2.0 * progress) * (progress * progress));
+        float c = static_cast<float>((1.0 - progress) * (1.0 - progress) * progress);
+        float d = static_cast<float>((progress - 1.0) * progress * progress);
+        const SecondaryVector2 sum = AddPair(AddPair(AddPair(ScalePair(self->initial, a),
+            ScalePair(self->target, b)), ScalePair(self->control1, c)), ScaleControlPair(d, self->control2));
+        memcpy(&result->x, &sum.x, sizeof(float));
+        memcpy(&result->y, &sum.y, sizeof(float));
         return result;
     }
     float factor = SecondaryPairTweenFactor(self);

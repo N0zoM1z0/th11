@@ -19,10 +19,9 @@ c/d and the rounded scale/add chain are unchanged.
 Modes7/17 capture the previous initial vector before arithmetic, then publish
 initial/output components in the observed order. Completion has distinct target
 and initial returns. These natural changes recover the native EDI receiver,
-frame28, six returns and full673-byte size. The current reader of the verified
-family receipt gives 673 bytes, four resolved fields and 360 complete-owner
-differences; the earlier context gave 352, versus the former632/627. Equal size/registers
-are not an exact claim. The output-buffer/returned-pointer contract is observed;
+frame28, six returns and full673-byte size. That checkpoint had 360 differences
+after pairing four fields, versus 352 in the narrower context and 627 in the
+former 632-byte build. The output-buffer/returned-pointer contract is observed;
 nominal vector-return ABI and original member ownership remain open.
 
 Private alternatives tested vector arguments by value, an actual member/free
@@ -44,7 +43,7 @@ close the pair owner.
 
 The 2026-12-03 bounded pair controls keep the current source: an aggregate
 result snapshot gives 673 bytes/364 differences, a local timer setter gives
-669/510, and combining them gives 669/542. Current full comparison:
+669/510, and combining them gives 669/542. Earlier full comparison:
 `.analysis/secondary-pair-tween-current-20261203jb-full-replay-20261201.json`;
 controls: `.analysis/secondary-pair-tween-storage-controls-20261203jc.log`.
 
@@ -71,6 +70,19 @@ actor dispatcher support contribution, so the narrow link is sufficient
 for testing the pair body. Evidence:
 `.analysis/pair-tween-next/native-shared-owner-and-actor-calls-goal23.log`
 and `narrow-pair-cold-goal23.log`.
+
+Expressing the actor result as a separate output slot lets VC9 finish the
+state updates before copying the pair. The animation twin also supplies the
+native timer reset and coefficient expressions. Copying the two rounded
+Hermite components separately preserves the product and publication order;
+a whole-pair copy changes both. The cold owner now
+replays all four fields and differs at just `+0x109` and `+0x10C`, the two
+memory operand bytes of mode 17's X sum. Reversing the control-update
+helper's formal order fixes X but moves the mismatch to Y. All 15 affected
+exact functions passed scoped cold replay, including the 4,230-byte actor
+state updater; the separate 16,556-byte instruction dispatcher still has
+its prior six differences.
+Evidence: `.analysis/pair-tween-next/{pair-motion-cold-strict-goal23.json,pair-motion-and-caller-cold-goal23.log,pair-motion-remaining-affected-goal23.log,secondary-workable-clean-source-goal23.log}`.
 
 ## Independently reviewed small owners
 
