@@ -113,7 +113,9 @@ bytes different. EBX and EBP still exchange the statistics base and spell
 stride, and the row ID is loaded before the character-group `LEA` instead of
 after it. Keep the separate name scan and padding lifetimes while resolving
 those allocations. All 16 affected exact units passed the scoped cold replay.
-Evidence: `.analysis/menu-records-next/{goal14-exhaustive-native-binding-check,goal14-length-reference-cold-hunks,goal14-length-reference-affected}.log`
+Explicit byte strides, a character selector reference and a separate row-ID
+snapshot all tie 52; they do not change the allocation. Evidence:
+`.analysis/menu-records-next/{goal14-exhaustive-native-binding-check,goal14-length-reference-cold-hunks,goal14-length-reference-affected,statistics-and-spell-stride-goal14}.log`
 and `goal14-length-reference-cold-strict.json` in the same directory.
 
 ## Initial compilation comparison

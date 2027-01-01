@@ -18,10 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 20 rejected interpreter and compression links, freeing **6.3 MiB**
-including generated sources and cached objects. Kept configured outputs,
-recipes, logs and the baseline controls.
-Inventory: `.analysis/storage/interpreter-compression-goal14-cleanup.log`.
+Removed 42 rejected popup, joystick and menu trial links, freeing
+**19.8 MiB** including generated sources and cached objects. Kept configured
+outputs, recipes, logs and the compact-frame popup control.
+Inventory: `.analysis/storage/popup-joystick-score-name-goal15-cleanup.log`.
 
 ## Archived evidence
 
