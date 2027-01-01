@@ -82,7 +82,11 @@ helper's formal order fixes X but moves the mismatch to Y. All 15 affected
 exact functions passed scoped cold replay, including the 4,230-byte actor
 state updater; the separate 16,556-byte instruction dispatcher still has
 its prior six differences.
-Evidence: `.analysis/pair-tween-next/{pair-motion-cold-strict-goal23.json,pair-motion-and-caller-cold-goal23.log,pair-motion-remaining-affected-goal23.log,secondary-workable-clean-source-goal23.log}`.
+Publishing the output before the control update keeps the extent but
+changes 69 bytes. Updating the controls through an output reference or
+copying their two words separately changes the extent. Keep the current
+mode-17 publication order while investigating the X operands.
+Evidence: `.analysis/pair-tween-next/{pair-motion-cold-strict-goal23.json,pair-motion-and-caller-cold-goal23.log,pair-motion-remaining-affected-goal23.log,secondary-workable-clean-source-goal23.log,mode17-output-publication-goal24.log}`.
 
 ## Independently reviewed small owners
 

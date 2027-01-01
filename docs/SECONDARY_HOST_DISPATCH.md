@@ -2731,5 +2731,8 @@ count. It replaces `cdq` with `sar`, shifts the first X-reader setup, and
 moves linked sites; the matching extent does not recover the spawn prefix.
 Widening or restating the sign test and changing the Y displacement do not
 help. Keep the tracked calculation and use the shift variant only as an
-allocation control. Evidence:
-`.analysis/actor-last/{actor-goal11-signed-divide-full-hunks,spawn-division-sign-goal11}.log`.
+allocation control. Negating a quotient with divisor `-4` reproduces the
+short ordered-decoder control. Two successive divisions by two also keep
+the short frame, and subtracting the remainder before division grows the
+owner. Neither recovers the native allocation with `cdq`. Evidence:
+`.analysis/actor-last/{actor-goal11-signed-divide-full-hunks,spawn-division-sign-goal11,spawn-signed-word-quotient-goal24}.log`.

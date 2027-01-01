@@ -464,10 +464,15 @@ not move the remainder out of EAX. The fallback form `0x7f + (key != 89)`
 emits the same glyph code and the same remainder. Both controls keep all
 50 fields in place. Evidence: `.analysis/replay-save-draw-next/{keyboard-print-result-and-cursor-goal,keyboard-glyph-register-affinity-goal}.log`.
 
-With the current verified ASCII drawing object, a narrower dividend alters
-the modulo lowering. Computing the unsigned quotient and then a signed
-column still reproduces all 964 bytes except the original three register
-bytes. Evidence: `.analysis/replay-save-draw-next/keyboard-column-input-width-goal10-unique-modules.log`.
+With the verified ASCII drawing object, a narrower dividend alters the
+modulo lowering. Computing the unsigned quotient and then a signed column
+still leaves the original three register bytes. A warm link using both
+current donors (`AsciiDrawing` and `MenuScoreNameDraw`) reproduces the
+964-byte, 50-field comparison. A glyph-table cursor, a separate row and
+column, and a loop-body counter increment all tie it. Unsigned induction
+with signed glyph comparisons fixes none of the three bytes and changes
+the loop exit; a short glyph local grows the owner. Evidence:
+`.analysis/replay-save-draw-next/{keyboard-column-input-width-goal10-unique-modules,keyboard-counter-and-glyph-width-goal24}.log`.
 
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that
