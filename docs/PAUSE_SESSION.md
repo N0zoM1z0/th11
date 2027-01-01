@@ -3,9 +3,13 @@
 The in-game pause session is a 0x2E0-byte `PauseContinueMenuView` published
 at 0x4A8EB0 (the same object `PauseSecondaryGameplayBoss` pauses). Its
 `PauseMenuView` state selects the active menu. Source: `src/PauseSession.cpp`,
-context `build/match-linked/PauseSession` (`/EHs`; links `ChainRegistration`,
+context `build/match-linked/PauseSessionCore` (`/EHs`; links `ChainRegistration`,
 `ChainRemove`, `StageTimer` and `TitleMenuRecord` for their native private
-conventions).
+conventions). The separate scene-release graph for `PauseSessionUpdateCallback`
+keeps `build/match-linked/PauseSession`, so building either graph no longer
+overwrites the other. All seven exact core owners pass one scoped cold link;
+the callback still passes with its existing receipt. Evidence:
+`.analysis/pause-draw-next/pause-core-output-split-goal8-cold.log`.
 
 Exact (2026-11-28), all from the shared manager template:
 
