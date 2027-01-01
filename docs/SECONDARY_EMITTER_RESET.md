@@ -5,12 +5,9 @@
 code bytes, three alignment bytes and two six-entry switch tables. The
 configured cold owner keeps that extent and all 79 native field roles.
 The manifest binds 41 direct calls and 38 absolute fields, including both
-table roots and all 12 cells. Strict comparison still rejects the shifted
-fields; replay at the candidate sites leaves 1,318 positioned differences
-(1,187 masked). See `.analysis/emitter-next/current-reviewed-linkages.log`.
-All 35 exact consumers in 21 contexts passed the source change's cold replay. A warm movement relink using only the rebuilt reset
-object in place of its old support object retains 1,841 positioned
-differences after all 71 field roles.
+table roots and all 12 cells. Strict comparison still rejects shifted field
+sites. The [inactive ID cursor](#walk-inactive-emitters-by-their-id) brings the
+cold diagnostic to 1,252 positioned differences (1,129 masked).
 
 ## Target observations and source
 
@@ -217,6 +214,22 @@ leaves the store after the loads; putting the clear into the selection helper
 also leaves their order unchanged. Keep the maintained source and first
 recover the earlier count spill (`+0x3C`) before comparing the clear again.
 Evidence: `.analysis/emitter-next/{auxiliary-slot-epoch-goal,auxiliary-slot-store-order-goal}.log`.
+
+### Walk inactive emitters by their ID
+
+Compute the remaining slot count before taking the inactive ID address. This
+lets VC9 use EDX for the `idB0` cursor and clear state at `cursor - 0xB0`.
+The load, clear and zero test now align at `+0x8C0`; the address calculation
+before them still differs. In the main loop, a typed guard keeps the old ID
+load after both position stores. A plain word guard leaves the earlier load.
+
+The cold owner retains 2,508 bytes, all 79 field roles and seven aligned
+table cells. The inactive cursor and guard remove a net 58 masked differences,
+with seven newly differing positions in the placement and cursor setup.
+All 35 affected exact consumers passed scoped cold replay in 21 contexts.
+The main loop still uses `position.y` instead of `offsets[0].y` as its base,
+and the initial table and count stack slots are still four bytes high.
+Evidence: `.analysis/emitter-next/{inactive-id-cursor-cold-fields-goal,inactive-id-cursor-wrapper-cold-goal,inactive-id-cursor-consumers-goal,main-guard-and-inactive-start-fields-goal,emitter-stack-homes-goal}.log`.
 
 ## Publisher and factory review
 

@@ -123,7 +123,9 @@ void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
         SecondaryEmitterObjectView *emitter = &owner->emitters[i];
         emitter->position.x = owner->x;
         emitter->position.y = owner->y;
-        ReleaseEmitterVm(emitter->idB0);
+        const AnimationVmId &previous = reinterpret_cast<const AnimationVmId &>(emitter->idB0);
+        const unsigned int id = previous.value;
+        if (id) ReleaseEmitterVm(id);
         emitter->idB0 = 0;
         emitter->index = i;
         int script;
@@ -188,11 +190,19 @@ void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
         }
         emitter->state = 2;
     }
-    for (; i < 8; ++i)
+    if (i < 8)
     {
-        SecondaryEmitterObjectView *emitter = &owner->emitters[i];
-        emitter->state = 0;
-        SignalEmitterVm(g_RenderBatch, emitter->idB0);
+        int remaining = 8 - i;
+        unsigned char *cursor = reinterpret_cast<unsigned char *>(&owner->emitters[i].idB0);
+        do
+        {
+            const unsigned int id = *reinterpret_cast<const unsigned int *>(cursor);
+            SecondaryEmitterObjectView *emitter = reinterpret_cast<SecondaryEmitterObjectView *>(
+                cursor - offsetof(SecondaryEmitterObjectView, idB0));
+            emitter->state = 0;
+            SignalEmitterVm(g_RenderBatch, id);
+            cursor += sizeof(SecondaryEmitterObjectView);
+        } while (--remaining);
     }
     self->patternSlot = count;
     for (i = 0; i < 8; ++i) owner->emitters[i].refresh = 1;
