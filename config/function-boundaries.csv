@@ -3036,7 +3036,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00480DF4,0x00480EEB,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the @x64toa_s@24 symbol extent in xtoas.obj (libcmt.lib), matched with relocations masked."
 0x00480EEC,0x00480F20,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __i64toa_s symbol extent in xtoas.obj (libcmt.lib), matched with relocations masked."
 0x00480F21,0x00480F3F,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __ui64toa_s symbol extent in xtoas.obj (libcmt.lib), matched with relocations masked."
-0x00480F40,0x00480FE7,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __atoflt_l symbol extent in atodbl.obj (libcmt.lib), matched with relocations masked."
+0x00480F40,0x00480FE7,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Complete __atodbl_l section from atodbl.obj matches all 168 bytes and five address fields, including its call to __ld12tod. docs/ORIGIN_BOUNDARY_REVIEW.md."
 0x00480FE8,0x00480FFE,reviewed,high,vc9-repeated-section-boundary-20261213,Complete 23-byte body; Ghidra entry/terminal ret and independent PE decode agree; no foreign interior references. Complete physical extent also matches pinned archive section(s).
 0x00480FFF,0x004810A7,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __atoldbl_l symbol extent in atodbl.obj (libcmt.lib), matched with relocations masked."
 0x004810A8,0x004810BE,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __atoldbl symbol extent in atodbl.obj (libcmt.lib), matched with relocations masked."

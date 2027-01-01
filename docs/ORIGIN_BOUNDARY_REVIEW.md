@@ -403,6 +403,22 @@ the code fields under comparison.
 
 Evidence: `.analysis/crt-time-format-next/{replay-time-format-goal61.py,strict-time-format-goal61.jsonl}`.
 
+### CRT floating conversion dispatch and wrappers
+
+The 96-byte `__cfltcvt_init` at `0x00468CD6` matches `_fpinit_.obj` after
+all 19 relocations and fills the ten slots of `__cfltcvt_tab`. The call from
+`__fpmath` independently identifies the initializer. The full `cvt.obj`
+conversion path, the six `atodbl.obj` conversion entries and the two
+output-format accessors bring the comparison to 3,608 bytes in 29 code
+sections with 115 fields and no differences.
+
+The 168-byte entry at `0x00480F40` is `__atodbl_l`, not `__atoflt_l`:
+it calls `__ld12tod`, whereas `0x004810BF` calls `__ld12tof`. Replaying
+those callee bindings also distinguishes their 23-byte wrappers at
+`0x00480FE8` and `0x00481167`.
+
+Evidence: `.analysis/crt-cvt-next/{replay-cvt-goal61.py,strict-cvt-goal61.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
