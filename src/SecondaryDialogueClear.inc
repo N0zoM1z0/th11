@@ -68,12 +68,12 @@
                     if (replay->mode != 1)
                     {
                         EnterSecondaryStageClearMenu();
+                        const int character = g_MeshEffectSelection1 + g_MeshEffectSelection0 * 3;
                         SecondaryCharacterStatistics *all =
                             reinterpret_cast<SecondaryCharacterStatistics *>(g_SecondaryGameplayStatistics);
-                        if (all[g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1]
-                                .clearCounts[g_SecondaryActorDifficulty] < 99999)
-                            ++all[g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1]
-                                .clearCounts[g_SecondaryActorDifficulty];
+                        int &completed = all[character].clearCounts[g_SecondaryActorDifficulty];
+                        // Keep the capped increment on the record, rather than storing a cached count.
+                        if (completed < 99999) ++static_cast<volatile int &>(completed);
                     }
                     else
                         EnterSecondaryContinueMenu();

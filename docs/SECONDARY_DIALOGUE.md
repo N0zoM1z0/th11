@@ -823,3 +823,20 @@ operand ties the baseline whether it is a value or a reference. Capturing
 the master slot by reference does not improve the paired interpreter and
 moves the HUD to 105 differences. Keep the two existing call forms.
 Evidence: `.analysis/dialogue-next/{portrait-core-stage7-goal43,dialogue-core-portrait-binders-goal43}.log`.
+
+### Recover the stage-clear arm in the configured link
+
+Bind the selected character's clear counter once. Compare its value, then
+increment that same cell through a volatile lvalue. This preserves the native
+memory compare and read-modify-write. Making the comparison volatile as well
+changes the statistics load and does not recover the arm.
+
+The cold 6,980-byte dialogue has 2,686 positioned differences after all
+457 field roles, down from 2,852. Opcode 21 matches its complete 669-byte
+window at `+0x1795` after rebasing its 54 fields and exit branches. Opcode 22
+and the final exit are back at their native offsets. The companion HUD
+still pairs all 106 fields with 23 differences. All 41 affected exact units
+passed cold replay in 35 link contexts. The private same-TU clear control
+reproduces 719/23 in the current link graph; it is not the configured source
+layout.
+Evidence: `.analysis/dialogue-next/{stage-clear-counter-canonical-roles,stage-clear-counter-canonical-local,stage-clear-counter-canonical-hud,stage-clear-counter-consumers,stage-clear-counter-compose-current}.log`.
