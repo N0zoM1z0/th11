@@ -256,6 +256,13 @@ Only the two newly affected units were cold-replayed, not the full cohort.
 Evidence: `.analysis/renderer-update-priority-cold-proof-20261111.log` and
 `build/match-linked/AnimationRendererUpdatePriority/`.
 
+The primary dispatch graphs for allocation and the two list updates use
+separate entries. Their outputs now coexist: `AnimationRendererAllocation`,
+`AnimationRendererUpdate` and `AnimationRendererDispatch` under
+`build/match-linked/`. Allocation and the main-list update passed scoped
+cold replay; the other-list update still passes from its unchanged receipt.
+Evidence: `.analysis/ascii-next/renderer-dispatch-goal10-output-split-cold.log`.
+
 ## Four exact renderer identity leaves (2026-11-12)
 
 Four independently bounded renderer-adjacent entries at `0x4526C0`,

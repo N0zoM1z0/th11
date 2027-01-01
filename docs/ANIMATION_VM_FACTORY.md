@@ -103,8 +103,8 @@ receipts, complete primary-TU PDB ownership, PE/MAP/PDB identity and exhaustive
 field replay establish zero differences for every complete owner.
 
 The separate `allocate-scene-animation-vm` unit owns 177 bytes and five fields
-in `build/match-linked/AnimationRendererDispatch`. The lookup proof belongs to
-its own StageMesh primary context. Current exact claims are recorded in
+in `build/match-linked/AnimationRendererAllocation`. The lookup proof belongs
+to its own StageMesh primary context. Current exact claims are recorded in
 `config/matches.csv`; aggregate progress is generated in [PROGRESS](PROGRESS.md).
 
 ## 2026-12-13: scene registry interpreter boundary

@@ -3235,7 +3235,7 @@ artifact_kind = "linked-pe"
 source = "src/AnimationRendererDispatch.cpp"
 inputs = ["src/AnimationRendererDispatch.hpp"]
 support_sources = ["probes/animation-renderer-dispatch-context.cpp", "src/AnimationVm.cpp", "src/StageLifecycle.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/AnimationRendererLifecycle.cpp"]
-output_dir = "build/match-linked/AnimationRendererDispatch"
+output_dir = "build/match-linked/AnimationRendererAllocation"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "AnimationRendererDispatchProbe@12"
 functions = ["AllocateSceneAnimationVm"]
@@ -32935,7 +32935,7 @@ source = "src/AnimationRendererDispatch.cpp"
 inputs = ["src/AnimationRendererDispatch.hpp"]
 support_sources = ["probes/update-animation-renderer-context.cpp", "probes/animation-renderer-dispatch-context.cpp", "src/AnimationVm.cpp", "src/StageLifecycle.cpp", "src/AnimationImmediateDraw.cpp", "src/AnimationImmediateDrawWorldState.cpp", "src/RenderBatch.cpp", "src/AnimationRendererLifecycle.cpp", "src/AngleMath.cpp", "src/AnimationExecution.cpp", "src/AnimationExecutionArguments.cpp", "src/AnimationExecutionPolarPoint.cpp", "src/AnimationExecutionSupport.cpp", "src/AnimationFan.cpp", "src/AnimationFanPolar.cpp", "src/AnimationSpriteBinding.cpp", "src/AnimationTween.cpp", "src/AnimationUnaryTangent.cpp", "src/AnimationVmDraw.cpp", "src/AnimationVmFactory.cpp", "src/AnimationVmRendererOwner.cpp", "src/Random.cpp", "src/SecondaryActorAnimation.cpp", "src/SecondaryActorMotion.cpp", "src/SecondaryDrawFrontAnimation.cpp", "src/SecondaryDrawPublisher.cpp", "src/SecondaryEmitterAnimation.cpp", "src/SecondaryProjectileCallbacks.cpp", "src/SecondaryUnaryCosine.cpp", "src/SecondaryUnarySine.cpp", "src/StageMesh.cpp", "src/StageTimer.cpp", "probes/animation-execution-isolated-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/BulletPolar.cpp", "src/AnimationExtentMagnitude.cpp", "src/LaserInitialPolar.cpp", "src/SecondaryHostBulletPolar.cpp", "src/SceneVmExecution.cpp"]
 normal_support_sources = ["src/AnimationExecutionPolarPoint.cpp", "src/AnimationUnaryTangent.cpp", "probes/animation-execution-isolated-context.cpp", "src/SecondaryMotionQuantize.cpp", "src/SecondaryMotionPolar.cpp", "src/BulletPolar.cpp", "src/AnimationExtentMagnitude.cpp", "src/LaserInitialPolar.cpp", "src/SecondaryHostBulletPolar.cpp", "src/SceneVmExecution.cpp"]
-output_dir = "build/match-linked/AnimationRendererDispatch"
+output_dir = "build/match-linked/AnimationRendererUpdate"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "UpdateAnimationRendererProbe@4"
 functions = ["UpdateAnimationRenderer"]
@@ -32956,7 +32956,7 @@ linkages = [
   { offset = 205, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
 ]
 
-# No-unit backlog frontier in the existing build/match-linked/AnimationRendererDispatch context; fields unreviewed.
+# Separate cold graph for the secondary animation list update.
 [units.update-other-animation-renderer-backlog]
 artifact_kind = "linked-pe"
 source = "src/AnimationRendererDispatch.cpp"
