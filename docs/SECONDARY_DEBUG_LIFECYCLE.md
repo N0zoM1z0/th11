@@ -647,16 +647,22 @@ source currently retains `UnregisterHudChain` and there are no pending dirty
 unregister edits. The dependent 150-byte factory and 28-byte global-destroy
 owners passed their separately selected cold replays in that earlier work.
 
-A fresh 2026-12-01 canonical cold build reproduces the maintained 725-byte
-owner; all 42 fields replay against the complete 729-byte target, leaving
-649 differing positions. Direct Ghidra review confirms the full contiguous
-extent, no foreign interior entries and seven following INT3 bytes. Reading
-the chain manager separately for each unregister produces 741 bytes, 44 fields
-and 635 differences. Moving that read inside the helper or expanding the three
-blocks gives the same measurements. Operation-pointer references, a real
-operation pair, declaration order and deletion-bitfield controls do not improve
-that form. The public source is unchanged. Evidence:
-`.analysis/hud-destructor-{complete-review,frontier-cold,baseline-replay,unregister-trials,operation-lifetime-trials,delete-bitfield-trials}-20261201.*`.
+A scoped cold build reproduces the maintained 725-byte owner. Direct Ghidra
+and independent PE decoding bind all 42 native fields in the 729-byte target,
+including the owner-qualified EH handler address and three `g_MainRuntime`
+addends. The candidate also emits 42 fields, but only 40 match native roles:
+it captures the chain manager once instead of three times and loads the
+leave-critical-section import three times instead of once. The complete
+comparison still has 507 masked differences.
+
+Reloading the manager for each unregister and splitting the tracked-VM search
+from its release gives a 713-byte warm control. It brings the release out of
+the cold block at the end of the function, but still keeps `this` in EBP and
+omits the native post-lookup null test. Keeping the ordinary tree branches
+with separate manager reads gives 741 bytes instead. Neither replaces the
+tracked source. Evidence: `.analysis/owner-fields-goal16/` contains
+`hud-destructor-field-review-goal18.log` and
+`hud-destructor-release-edge-hunks-goal18.log`.
 
 ## 2026-12-13: HUD replay inputs and initial-ID lifetime
 
