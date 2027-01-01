@@ -89,8 +89,8 @@ File fields are ID+0, script table+0x11C, texture table+0x120 and disable guard
 timer is+0x5C and flags+0x404. The scale pointer targets float0x004A7948,
 also read by the VM interpreter. Its entry review confirms a stack VM input;
 the caller's PUSH and callee entry agree. The complete interpreter at
-0x0044B4B0 is now reviewed as12056 bytes including its104-cell table, with full
-source and non-exact comparison in [ANIMATION_EXECUTION](ANIMATION_EXECUTION.md).
+0x0044B4B0 is exact across 12,056 bytes, including its 104-cell table, in
+[ANIMATION_EXECUTION](ANIMATION_EXECUTION.md).
 
 ## Remaining codegen differences
 
@@ -110,10 +110,16 @@ the word reserved by `PUSH ECX`; adding an unused local would not recover
 its original alignment decision. Evidence:
 `.analysis/gpt-6.2-sol-dispatch/binder27-field-and-frame.txt`.
 
-The current wide link already contains the real tail caller
-`ResetAndBindStageAnimationVm`. A private wide link with the real stage
-interpreter still gives 191 bytes, so restoring that caller alone is not
-the frame fix. The original binder remains non-exact.
+Direct Ghidra and independent PE decode bind all five native fields. The
+current verified executor and the real `ResetAndBindStageAnimationVm` caller
+still leave the binder at 191 bytes; co-locating the executor and binder
+also ties that extent. Moving the file-ID assignment before the mask clear
+emits the native field-read and store order. After rebasing calls and
+branches, that warm control has no instruction differences apart from the
+13 missing frame bytes. Keep it private until the alignment decision is
+understood. Evidence: `.analysis/binder-next/`, including
+`binder-field-and-frame-delta-goal20.log` and
+`co-located-current-executor-goal20.log`.
 
 A private item-update context independently exposes the interpreter's stdcall
 address through a probe getter. This restores its stack VM argument and the

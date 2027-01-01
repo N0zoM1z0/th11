@@ -33050,7 +33050,7 @@ linkages = [
   { offset = 233, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 2361 },
 ]
 
-# No-unit backlog frontier in the existing build/match-linked/AnimationVm context; fields unreviewed.
+# Script binder in the same cold graph as the exact VM reset.
 [units.bind-animation-script-backlog]
 frontier = true
 artifact_kind = "linked-pe"
@@ -33064,7 +33064,13 @@ functions = ["BindAnimationScript"]
 symbol = "?BindAnimationScript@@YGXPAUAnimationFileView@@PAUAnimationVmView@@H@Z"
 target_address = 0x0044ACD0
 size = 204
-linkages = []
+linkages = [
+  { offset = 0x028, type = "REL32", symbol = "?ResetAnimationVm@@YGXPAUAnimationVmView@@@Z", target = 0x00401FD0 },
+  { offset = 0x082, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 0x0A3, type = "REL32", symbol = "?ExecuteAnimationVm@@YGHPAUAnimationVmView@@@Z", target = 0x0044B4B0 },
+  { offset = 0x0A8, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 0x0C0, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+]
 
 # DrawAsciiManager frontier with all native address fields reviewed.
 [units.draw-ascii-manager-backlog]
