@@ -199,13 +199,22 @@ evidence: `archive-gap-reviewed.json`, `archive-gap-span-review.txt` and
 The nine repeated-section gaps also have complete physical boundaries.
 Seven resolve to CRT/STL families through their original callees, PE startup
 role or exception message; the two ambiguous constructor/destructor copies
-remain origin-indeterminate. The complete unaligned memcmp section at
-4795D4 is 5,268 bytes, including its 32-entry table. Two explicit Ghidra
-code slices, full independent decode, and the unique archive placement
-confirm the extent; all 50 cross-slice references stay within the owner and
-all table cells target instruction starts. Evidence:
-`archive-gap-repeated-review.txt`, `archive-gap-repeated.json` and
-`memcmp-review-spans.json`.
+remain origin-indeterminate. Evidence for the repeated sections is in
+`archive-gap-repeated-review.txt` and `archive-gap-repeated.json`.
+
+### Complete memcmp archive member
+
+The six code sections in VC9 RTM `libcmt.lib(memcmp.obj)` match 11,254 bytes
+at `0x004794F2..0x0047C0E7`. The four scalar routines have no relocations.
+`_unaligned_memcmp` (5,268 bytes) and `_memcmp` (5,760 bytes) each have one
+absolute dispatch operand and 32 absolute table cells. All 66 fields replay
+from the original COFF section-relative labels, not from the observed PE
+operand values. The dispatch operands point to their own tables at
+`0x0047A9E8` and `0x0047C068`; every cell lands on an instruction start in
+its owner. Four attested Ghidra code slices show no interior reference from
+outside either owner.
+
+Evidence: `.analysis/crt-memcmp-next/{complete-memcmp-spans.txt,replay-memcmp.py,strict-memcmp-goal32.jsonl}`.
 
 ## Shared x87 archive entry ranges
 
