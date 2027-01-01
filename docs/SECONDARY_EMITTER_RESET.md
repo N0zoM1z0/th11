@@ -282,6 +282,15 @@ count spill again. Naming the two placement coordinates or moving the
 inactive cursor setup does not recover the extent.
 Evidence: `.analysis/emitter-next/{selected-local-result-prefix,selected-local-result-construction-edges,auxiliary-selection-with-native-count-home-fields,inactive-id-advance-with-native-count-home-fields}.log`.
 
+Using three automatic result slots at the shared factory call retains all 79
+roles and the 2,508-byte extent, but grows the frame to `0x48` and leaves
+1,552 positioned differences in the better control. A two-slot array grows
+both the extent and the field count. The result slots need distinct lifetimes,
+not simply distinct addresses. Separately, snapshotting the active index or
+naming the inactive record leaves the maintained 1,252 differences unchanged;
+advancing the index at loop entry loses a call and grows the owner to 2,716
+bytes. Evidence: `.analysis/emitter-next/{automatic-result-shared-factory,selected-factory-automatic-slots,active-and-inactive-index-epochs}-goal59-fields.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local

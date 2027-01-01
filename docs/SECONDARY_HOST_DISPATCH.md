@@ -2786,4 +2786,13 @@ changing either allocation. The current cold image, now with the rebuilt
 interpreter, still has six differences after all 770 fields. Evidence:
 `.analysis/actor-last/spawn-{scalar-call-boundaries,coordinate-output-call}-goal56.log`.
 
+A typed instruction view containing both the spell-name count and byte span
+still computes the address from EAX before loading the count. It also swaps
+an earlier pair of x87 operands, leaving 14 differences at the same extent.
+Taking the count before the span, or returning the span with the count as an
+output reference, keeps the early dispatcher layout but puts the count in EDX
+and grows the owner by four bytes. The configured strict comparison remains
+six differences with all 770 fields replayed. Evidence:
+`.analysis/actor-last/{spell-count-and-byte-origin-goal59.log,current-strict-goal59.json}`.
+
 Evidence for the smaller link: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.

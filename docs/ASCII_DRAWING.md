@@ -108,6 +108,16 @@ maintained 1,640-byte candidate still compares better. Keep the carried step
 live on the x87 stack instead of forcing a second stack read.
 Evidence: `.analysis/ascii-next/glyph-advance-reload-goal.log`.
 
+A three-way branch for newline, space and other glyphs ties the maintained
+718 positioned differences after replaying all 53 fields. A post-tested
+character loop changes the glyph switch's field roles; it is not equivalent
+codegen. Returning the spacing from the pen update grows the owner from
+1,640 to 1,648 bytes. Passing the row pointer to the glyph helper, by value
+or by reference, leaves 726 differences. Returning the cursor from a typed
+row-setup helper leaves 766. None brings the switch table back from `+0x658`
+to the native `+0x654`. Evidence:
+`.analysis/ascii-next/{glyph-case-next-cursor,row-start-published-cursor,glyph-record-pointer-epochs}-goal59-fields.log`.
+
 ## Corrected complete owner
 
 The old DrawAsciiManager inventory stopped at RET8 at401CC1: a1,618-byte
