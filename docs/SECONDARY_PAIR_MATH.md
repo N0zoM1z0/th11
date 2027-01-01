@@ -88,6 +88,12 @@ copying their two words separately changes the extent. Keep the current
 mode-17 publication order while investigating the X operands.
 Evidence: `.analysis/pair-tween-next/{pair-motion-cold-strict-goal23.json,pair-motion-and-caller-cold-goal23.log,pair-motion-remaining-affected-goal23.log,secondary-workable-clean-source-goal23.log,mode17-output-publication-goal24.log}`.
 
+Promoting only the mode-17 X sum to `double` in the aggregate shortens the
+body to 669 bytes. The same promotion in a pair-returning helper keeps
+673 bytes, but leaves both X operand differences and changes the Hermite
+arm. Neither provides the native X load order. Evidence:
+`.analysis/pair-tween-next/mode17-promoted-x-and-component-view-goal35.log`.
+
 ## Independently reviewed small owners
 
 All twelve full spans have complete PE decoding, actual adjacent bytes,
