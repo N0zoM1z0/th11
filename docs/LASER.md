@@ -1360,6 +1360,14 @@ same two differences; copying all three rounded components grows the
 owner by 24 bytes. Keep the maintained two-difference control.
 Evidence: `.analysis/rectangle-next/{goal8-native-trim-and-retained.txt,leading-trim-length-flow-goal8.log,leading-product-word-publication-goal25.log}`.
 
+Naming the skipped distance before the offset products changes the extent.
+Naming a double distance after the products keeps all 1,443 bytes and 27
+field sites, but moves the distance multiply ahead of the position stores
+and leaves 31 differences. Neither ordering changes which operands VC9
+chooses for the Y product. Putting the real polar producer in the rectangle
+TU preserves the same two differing bytes at `+0x338` and `+0x33A`.
+Evidence: `.analysis/rectangle-next/{leading-distance-snapshot-goal52.log,colocated-polar-goal52.log}`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two
