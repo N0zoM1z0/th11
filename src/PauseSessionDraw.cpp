@@ -33,24 +33,29 @@ struct PauseRankingRow
     float completion;
 };
 
-// The date lookup takes the row array from a view eight bytes into the group.
-struct PauseRankingGroupView
-{
-    unsigned char prefix[0x10];
-    const PauseRankingRow *Rows() const
-    {
-        return reinterpret_cast<const PauseRankingRow *>(prefix + sizeof(prefix));
-    }
-};
-
 struct PauseRankingEntryView
 {
     unsigned char prefix[0x18];
     PauseRankingRow row;
 };
+
+// View the same row in successive character groups, from the statistics base plus eight.
+struct PauseRankingCharacterRowView
+{
+    unsigned char prefix[0x10];
+    PauseRankingRow row;
+    unsigned char nextCharacter[0x68d4 - 0x10 - sizeof(PauseRankingRow)];
+};
 #pragma pack(pop)
 typedef char PauseRankingRowStride[(sizeof(PauseRankingRow) == 0x1c) ? 1 : -1];
 typedef char PauseRankingTimeOffset[(offsetof(PauseRankingEntryView, row) + offsetof(PauseRankingRow, timestamp) == 0x28) ? 1 : -1];
+typedef char PauseRankingCharacterStride[(sizeof(PauseRankingCharacterRowView) == 0x68d4) ? 1 : -1];
+
+__forceinline const PauseRankingRow &RankingRowForCharacter(const unsigned char *rankingBase, int character, int rowOffset)
+{
+    const PauseRankingCharacterRowView *sameRow = reinterpret_cast<const PauseRankingCharacterRowView *>(rankingBase + rowOffset);
+    return sameRow[character].row;
+}
 
 __forceinline AsciiManagerView *TextView(AsciiManagerObject *ascii)
 {
@@ -72,6 +77,12 @@ __forceinline AnimationVmView *GetPauseBackdrop(RenderBatchView *renderer, Anima
     AnimationVmView *vm = FindAnimationVmById(renderer, id);
     if (!vm) id = AnimationVmId(0);
     return vm;
+}
+
+__forceinline bool HasPauseRankDate(const unsigned long &low, const PauseRankingEntryView &record)
+{
+    const unsigned long *stamp = reinterpret_cast<const unsigned long *>(&record.row.timestamp);
+    return (low | stamp[1]) != 0;
 }
 
 __forceinline const PauseRankingEntryView &RankingRow(const unsigned char *base, int row)
@@ -233,14 +244,13 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
             const int rowOffset = index * sizeof(PauseRankingRow);
             const unsigned char *groupBase = statistics + groupOffset;
             const int rankOffset = rowOffset + groupOffset;
-            const unsigned long low = *reinterpret_cast<const unsigned long *>(statistics + rankOffset + 0x28);
+            const unsigned long &low = *reinterpret_cast<const unsigned long *>(statistics + rankOffset + 0x28);
             const PauseRankingEntryView &record = *reinterpret_cast<const PauseRankingEntryView *>(groupBase + rowOffset);
             const unsigned char *rankingBase = statistics + 8;
-            const unsigned long high = *reinterpret_cast<const unsigned long *>(rankingBase + rankOffset + 0x24);
-            if (low | high)
+            if (HasPauseRankDate(low, record))
             {
-                const PauseRankingGroupView &group = *reinterpret_cast<const PauseRankingGroupView *>(rankingBase + groupOffset);
-                const tm *local = _localtime64(&group.Rows()[index].timestamp);
+                const PauseRankingRow &dated = RankingRowForCharacter(rankingBase, character, rowOffset);
+                const tm *local = _localtime64(&dated.timestamp);
                 const PauseRankingEntryView &display = RankingRow(g_SecondaryGameplayStatistics, row);
                 AsciiManagerPrint(TextView(g_AsciiManager), &position.x,
                     "%2d %s %.9ld%d %.2d/%.2d/%.2d %s", ++row,
@@ -249,7 +259,8 @@ int __stdcall DrawPauseSession(PauseContinueMenuView *self)
             }
             else
                 AsciiManagerPrint(TextView(ascii), &position.x,
-                    "%2d %s %.9ld%d --/--/-- Stage -", ++row, record.row.name, record.row.score, record.row.digit);
+                    "%2d %s %.9ld%d --/--/-- Stage -", ++row,
+                    RankingRowForCharacter(rankingBase, character, rowOffset).name, record.row.score, record.row.digit);
             position.y = static_cast<float>(position.y + 18.0);
         }
         ascii = g_AsciiManager;

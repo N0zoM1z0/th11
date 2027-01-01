@@ -186,6 +186,18 @@ differences, but cannot pass the full-extent check. Use it to isolate the
 address grouping without reintroducing the undated lookup.
 Evidence: `.analysis/pause-draw-next/{ranking-word-record-alias-goal7,ranking-two-leas-with-dual-address-goal7}.log`.
 
+Indexing the same row across character groups keeps the native character
+stride (`0x68D4`) explicit. Using that view for the date and the undated
+name retains the full **1,193 bytes** and reduces the cold comparison to
+**102 positioned / 85 masked differences**. All 70 roles pair, and the
+`_localtime64` call, table base and three active case destinations match.
+The first `LEA` now forms the correct character base, but before the branch;
+its result is shared with the undated name lookup. The default destination
+is one byte late. Strict comparison still rejects shifted field sites.
+The same cold image leaves `DrawPauseNameEntry` unchanged at 358 bytes,
+19 field roles and 172 positioned differences. Evidence:
+`.analysis/pause-draw-next/ranking-fixed-row-cold-goal8-{fields,hunks,name-fields}.log`.
+
 The native keyboard's first glyph reuses the ASCII manager that reset the
 color to white. Only the backward edge reloads it before a glyph. Carrying
 that receiver fixes the loop's color register, but VC9 moves the reload to

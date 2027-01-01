@@ -505,7 +505,7 @@ function = "DrawPauseSession"
 unit = "draw-pause-session-backlog"
 candidate_size = 1193
 target_sha256 = "589e5d0884efcc200ee0382555913e2197cfb1d59fa9ee2d314bc8ab2eec112c"
-residual = ["9D", "196", "287", "33D", "378", "37C", "382", "388", "38D-395", "398-3A1", "3A6-3A7", "3AC-3AD", "3B2-3B8", "3BD-3C1", "3C3-3C4", "3C9-3D2", "3D6-3E1", "3E6-3F6", "3F9-405", "407-40F", "414-415", "41A", "41F-427", "42A-436", "43B-43F", "444-44F", "454-45F", "464-469", "46C-473", "477-47C", "47E-487"]
+residual = ["9D", "196", "287", "393-39C", "39E-39F", "3A1", "424", "427", "42A", "42C-435", "43A-43E", "443-44E", "453-45A", "45C-45E", "463-468", "46C-472", "477-47B", "47E-487"]
 
 [frontier.select-runtime-camera-backlog]
 function = "SelectRuntimeCamera"
