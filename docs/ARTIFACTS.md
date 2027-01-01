@@ -18,10 +18,11 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 16 rejected dialogue warm links and their generated source and
-object-cache entries, freeing **18.6 MiB** of allocated storage. The recipes,
-logs, configured outputs and two current dialogue controls were kept.
-Inventory: `.analysis/storage/dialogue-speech-control-goal-cleanup.log`.
+Removed 34 rejected emitter, actor, item, and controller warm links and their
+generated source and object-cache entries, freeing **25.5 MiB** of allocated
+storage. Kept the recipes, logs, configured outputs and the first-timer
+operand-order control.
+Inventory: `.analysis/storage/emitter-actor-item-controller-goal4-cleanup.log`.
 
 ## Archived evidence
 

@@ -2712,4 +2712,9 @@ payload base also leaves the allocation unchanged. Keep both arms in the
 dispatcher. Evidence:
 `.analysis/actor-last/{dispatch-arm-boundaries-goal.log,goal-arm-control-strict.json,spawn-prefix-lifetimes-continuation.log}`.
 
-Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
+Moving the spawn packet declaration ahead of the word-count read or isolating
+its projected X and Y assignments in separate scopes still gives a 16,540-byte
+owner and the `0x308` frame with the native name entry. An explicit projected
+edge and common submission label also leave `0x308`. The configured cold
+owner still has six differences after all 770 fields. Evidence:
+`.analysis/actor-last/{projected-spawn-block-lifetimes.log,goal4-baseline.json}`.

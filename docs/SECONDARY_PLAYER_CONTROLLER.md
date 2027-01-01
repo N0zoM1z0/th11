@@ -1004,6 +1004,14 @@ native double-one slots belong to timer advances, not to the candidate's two
 extra countdown subtracts. Evidence:
 `.analysis/player-controller-next/{review-controller-bindings,goal4-current-controller-roles}.log`.
 
+The two timer advances use the same source, but only the first slow path
+loads the sum operands in reverse. An isolated volatile read of that
+fraction gives the native `fld [scale]; fadd [fraction]` without changing
+the 2,884-byte extent. It leaves 1,877 positioned differences, one more
+than the control. Retain it for the timer stack-home work; the auxiliary
+advance already loads its operands in order. Evidence:
+`.analysis/player-controller-next/advance-primary-fraction-goal.log`.
+
 ### Keep full-extents and half-extents bounds separate
 
 A constructor for the two full-extents sums reduces the aligned bounds

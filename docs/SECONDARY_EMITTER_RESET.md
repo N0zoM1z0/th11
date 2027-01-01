@@ -231,6 +231,14 @@ The main loop still uses `position.y` instead of `offsets[0].y` as its base,
 and the initial table and count stack slots are still four bytes high.
 Evidence: `.analysis/emitter-next/{inactive-id-cursor-cold-fields-goal,inactive-id-cursor-wrapper-cold-goal,inactive-id-cursor-consumers-goal,main-guard-and-inactive-start-fields-goal,emitter-stack-homes-goal}.log`.
 
+Passing the first fixed-point result by its Y member still gives the
+`position.y` loop base and the same 1,252 positioned differences. Advancing
+an explicit Y-member cursor grows the owner to 2,556 bytes and drops a
+renderer reload and a factory call. Naming the factory's returned IDs does
+not shift the table home down by four bytes without changing the owner
+extent or call topology. Keep the current cursor and result storage.
+Evidence: `.analysis/emitter-next/{main-offset-member-cursor,factory-temporaries-and-main-induction,table-row-and-inactive-tail}-fields.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
