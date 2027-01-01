@@ -195,6 +195,12 @@ gauge load's new position. Binding the preceding title's returned ID as a
 reference or a scalar does not restore that layout. Evidence:
 `.analysis/hud-next/{badge-endpoint-initialization-and-title-scope,badge-current-exhaustive-emitted-sites}.log`.
 
+The late-backlink control exchanges the gauge's independent `FILD` and
+master load. Qualifying only the master read leaves that order unchanged;
+qualifying the gauge count as well adds 16 bytes. Moving the master snapshot
+after the first UV store still ties the 31-difference control. Evidence:
+`.analysis/hud-next/{badge-backlink-gauge-fild-goal8,badge-gauge-ordered-observations-goal9}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up

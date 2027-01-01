@@ -53,6 +53,15 @@ All eight affected exact units passed cold replay. The initializer itself
 still fails the strict extent check. Evidence:
 `.analysis/replay-init-next/{typed-restore-affected-cold,typed-restore-cold-fields,replay-link-terminal-field-arguments}.log`.
 
+Replacing the stale writer object with the receipt-verified `ReplayWriterMain`
+object reproduces the 1,381-byte comparison. Copying the cursors in pointer
+cells and then addressing the header as a typed link preserves both indexed
+copies and the final link `LEA` in the same control. VC9 computes the word
+index twice, adding one three-byte `LEA` and changing the copy index from EAX
+to ECX. Reusing the scaled word directly removes the duplicate but folds away
+the final link address again. Both controls pair all 73 fields. Evidence:
+`.analysis/replay-init-next/{goal9-current-writer-fields,stage-cursor-word-units-goal9,stage-cursor-single-scale-goal9}.log`.
+
 ## Loader 436B60
 
 Copies the filename to `state+0x1DC`. Without status bit 0x20 it reads

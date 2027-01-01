@@ -18,10 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 31 superseded pause-draw, script-interpreter and laser-rectangle
-links, freeing **20.1 MiB** including generated sources and cached objects.
-Kept the recipes, logs, configured outputs and two comparison controls.
-Inventory: `.analysis/storage/pause-script-rectangle-goal8-cleanup.log`.
+Removed 58 rejected HUD, music-room, emitter and replay-initializer links,
+freeing **48.8 MiB** including generated sources and cached objects. Kept
+configured outputs, recipes, logs and the useful warm controls.
+Inventory: `.analysis/storage/emitter-menu-replay-goal9-cleanup.log`.
 
 ## Archived evidence
 
