@@ -415,8 +415,12 @@ differences. Keep that control, not its source. Ordinary controller reads at
 the pickup join can change field resolution without improving the comparison;
 new popup quotient wrappers leave both pushes unchanged. A scalar output
 helper for the X product (or all three products) also ties the 14-byte
-control; narrowing the scale before multiplication displaces field sites.
-Evidence: `.analysis/item-next/{state3-step-x-state4-separate-hunks-goal13,falling-pickup-ordinary-load-goal13,popup-quotient-and-color-order-goal13,state3-component-rounding-goal19}.log`.
+control; narrowing the scale before multiplication displaces field sites. Returning the rounded step by reference directly to the sum
+helper, or naming the X/Y sums before publication, also leaves all 14
+positions unchanged. Requiring both loads through volatile step lvalues
+shortens the owner; enabling FP exception semantics on the scale helper
+changes other lanes. Neither is a usable product-order control.
+Evidence: `.analysis/item-next/{state3-step-x-state4-separate-hunks-goal13,falling-pickup-ordinary-load-goal13,popup-quotient-and-color-order-goal13,state3-component-rounding-goal19,state3-product-chain-goal22}.log`.
 
 ## Standalone item activation
 

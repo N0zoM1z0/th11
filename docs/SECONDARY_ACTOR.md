@@ -191,6 +191,16 @@ fields. Keep the tracked assignment and focus on the dependency between the
 old flag word and the group clear. See `factory-scene-store-{first,second,third,view}.log`
 in the same evidence directory.
 
+Using an explicit word merge with `memset` or a copy of a zero integer for
+`unknown11c` restores the entire native `SHL; XOR; clear; AND; XOR` sequence
+at `+0xFD..+0x116`. C2 keeps the two accesses to the flag word separate,
+unlike the direct scalar-clear variant. The complete 621-byte link still has
+13 differences after all 14 fields, now at the update-call push and the two
+render-default stores. Naming the update receiver or render phase ties this
+control; a bulk render-default copy shortens the owner. Keep the byte-copy
+control for exploring those later schedules. Evidence:
+`.analysis/owner-fields-goal16/factory-scene-mask-{memory,tail,alias}-goal22.log`.
+
 The same link contains the 706-byte constructor with all 12 native field
 roles, six at native offsets. Its vftable starts with the native execution
 adapter and global-integer reader, confirming the constructor's vftable
