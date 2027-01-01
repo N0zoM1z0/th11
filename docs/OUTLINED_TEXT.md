@@ -1,20 +1,13 @@
 # Outlined text drawing and placement
 
 Direct read-only Ghidra review supplies three complete target functions and
-their real call chain. This checkpoint adds their maintained C++ source and
-does not change existing canonical source or headers.
+their real call chain.
 
-| Function | Native span | Native bytes | Linked bytes | Unequal diagnostic positions |
-| --- | --- | ---: | ---: | ---: |
-| `DrawOutlinedTextToTexture` | `0x00444610..0x00444886` | 631 | 637 | 520 |
-| `DrawOutlinedSurfaceText` | `0x00443E00..0x0044400C` | 525 | 530 | 466 |
-| `DrawPlacedTextureText` | `0x00454BB0..0x00454C5B` | 172 | 173 | 130 |
-
-All three remain non-exact. Counts exclude candidate address fields and have
-no acceptance authority. The texture function is a complete primary-TU PDB
-contribution in the final diagnostic family; the other two are support-owned
-there. No support-only result is promoted to an exact proof. New source
-mappings cover 1,328 native bytes; exact totals remain 38 / 8,514 bytes.
+| Function | Native span | Native bytes | Linked bytes | Comparison |
+| --- | --- | ---: | ---: | --- |
+| `DrawOutlinedTextToTexture` | `0x00444610..0x00444886` | 631 | 637 | 520 masked differences |
+| `DrawOutlinedSurfaceText` | `0x00443E00..0x0044400C` | 525 | 525 | Exact, six fields |
+| `DrawPlacedTextureText` | `0x00454BB0..0x00454C5B` | 172 | 173 | 130 masked differences |
 
 Full explicit-span decoding covers all native bytes, branches and returns,
 with zero external interior references and no embedded table. The texture
@@ -27,8 +20,7 @@ The 111-byte constructor at `4433D0` initializes a 44-byte descriptor: null
 font, width 0, height 16, weight 600 and the 13-byte Gothic face. The wrapper
 at `443D20` sets the requested height, creates a temporary font with charset 1
 and pitch/family `0x30`, calls `DrawOutlinedSurfaceText`, and returns its AL
-result after destroying the font and string. The outlined renderer itself
-remains non-exact.
+result after destroying the font and string.
 
 `src/TextFontSettings.cpp` constructs the descriptor directly rather than
 returning a C++ value from a factory. An `extern template` declaration keeps
@@ -153,6 +145,18 @@ Foreground then uses `(x+1,y+1,x+w+1,y+h+1)`. The previously selected object is
 restored; background mode and text color are not restored. GDI results do not
 change the true return for non-null text.
 
+The seven native `RECT` slots put the first outline at `ESP+0x24`, the
+foreground at `+0x34`, and the other outlines at `+0x44..+0x84` before
+call arguments are pushed. One array restores the unaligned `0x88` frame
+and the instruction schedule, leaving 11 scratch displacements. Pairing the
+captured width and height leaves four; keeping the saved GDI object ahead of
+the reused outline bottom in the local draw state restores the remaining
+slots. The pinned cold primary contribution matches all 525 bytes after
+replaying the six import fields. All 13 exact consumers passed, including
+`DrawDefaultFontSurfaceText`.
+
+Evidence: `.analysis/outlined-surface-next/{native-field-inventory-goal26.log,array-strict-scratch-homes-goal26.log,handle-and-bottom-scratch-goal26.log,canonical-exact-goal26.json,affected-cold-strict-goal26.log}`.
+
 ## Texture outline
 
 Native inputs are text in ECX, x in EDX, font choice in EAX, followed by six
@@ -216,21 +220,9 @@ their original data owner remains indeterminate.
 
 ## Focused evidence and remaining gaps
 
-The cold diagnostic family uses pinned VC9 RTM `/O2 /Ob1 /Gy /MT /GL`, with
-new outlined/placement sources and only directly needed existing plain-text
-and pixel-filter source as support. A surface-primary family also produced
-530 non-exact bytes. Changing foreground rectangle addition order to the
-native decompiler hypothesis retained that result. Swapping text/font-choice
-declaration order in the new placement interface changed diagnostic positions
-but did not close its 173-byte extent. Do not repeat those contexts without
-new evidence. Native frame/type and original TU context remain open.
-An independent surface-primary `/Os` probe retained `/O2` for supports and
-produced425 bytes/485 unequal diagnostic positions, also non-exact. It is not
-the maintained profile and must not be mistaken for a shorter accepted extent.
-
-The earlier plain drawing source is unchanged; in this new support context it
-is403 bytes and still non-exact. This is not a replay of its old context or of
-any previous canonical proof. No old exact unit was replayed.
+Swapping text/font-choice declaration order in the placement interface
+changed diagnostic positions but did not close its 173-byte extent. The
+plain drawing support remains non-exact at 403 bytes.
 
 All three source origins remain indeterminate: text/GDI use and real callers
 alone do not prove original game versus bundled library ownership.

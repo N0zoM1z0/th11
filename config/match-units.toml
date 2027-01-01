@@ -30849,6 +30849,28 @@ linkages = [
   { offset = 0x330, type = "DIR32", symbol = "?g_TextSurface@@3UTextSurfaceView@@A", target = 0x004A57C0, addend = 0x104 },
 ]
 
+[units.draw-outlined-surface-text]
+artifact_kind = "linked-pe"
+source = "src/OutlinedSurfaceText.cpp"
+inputs = []
+support_sources = ["probes/text-font-settings-context.cpp", "src/TextFontSettings.cpp", "probes/text-font-string-instantiation.cpp"]
+normal_support_sources = ["probes/text-font-string-instantiation.cpp"]
+output_dir = "build/match-linked/DrawOutlinedSurfaceText"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "TextFontSettingsProbe@32"
+functions = ["DrawOutlinedSurfaceText"]
+symbol = "?DrawOutlinedSurfaceText@@YG_NPAUTextSurfaceView@@PBDHHPAUHFONT__@@KK@Z"
+target_address = 0x00443E00
+size = 525
+linkages = [
+  { offset = 0x45, type = "DIR32", symbol = "__imp__SelectObject@8", target = 0x0048B02C },
+  { offset = 0x52, type = "DIR32", symbol = "__imp__SetBkMode@8", target = 0x0048B01C },
+  { offset = 0x5F, type = "DIR32", symbol = "__imp__DrawTextA@20", target = 0x0048B208 },
+  { offset = 0x70, type = "DIR32", symbol = "__imp__SetTextColor@8", target = 0x0048B018 },
+  { offset = 0x1B5, type = "DIR32", symbol = "__imp__SetTextColor@8", target = 0x0048B018 },
+  { offset = 0x1FB, type = "DIR32", symbol = "__imp__SelectObject@8", target = 0x0048B02C },
+]
+
 [units.draw-outlined-text-to-texture-backlog]
 frontier = true
 artifact_kind = "linked-pe"
