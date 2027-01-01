@@ -181,8 +181,11 @@ Evidence: `.analysis/hud-next/{badge-root-and-tail-register-goal,badge-branch-st
 A separate full-offset head view and a typed badge ID value still do not
 isolate the late reload. The head view leaves 27 positioned differences;
 with the late reload it leaves 35, including the earlier gauge and title
-result homes. The maintained 23-byte comparison remains the reference.
-Evidence: `.analysis/hud-next/badge-head-tail-views-goal.log`.
+result homes. Publishing the tail from the installed link adds a read and
+leaves 111 differences; copying the renderer slot removes two renderer
+loads from the title loops. Storing the backlink through the predecessor's
+`next` ties 23, with the renderer load still early. Evidence:
+`.analysis/hud-next/{badge-head-tail-views-goal,badge-typed-splice-result-goal}.log`.
 
 ## Keep the tracked-VM zero alive across lookup
 

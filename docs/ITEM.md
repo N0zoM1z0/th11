@@ -384,6 +384,13 @@ leaves the first multiply unchanged and reverses earlier sums. Keep the
 23-byte control and its separate state-3 scale helper.
 Evidence: `.analysis/item-next/{depth-step-and-attraction-product-goal,attraction-vector-construction-goal}.log`.
 
+Rebuilding only `ItemUpdate` with the current emitter reset reproduces all
+117 field sites and the same 23 differences. Passing the rounded movement
+vector into a state-1 Y helper recovers the Y add, but exchanges the Z
+addends and leaves 41 differences. Neither constructing nor assigning the
+hitbox components separately removes the extra zero load on the controller
+carry path. Evidence: `.analysis/item-next/{goal-verified-current-strict.json,rounded-motion-and-pickup-join-goal.log}`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

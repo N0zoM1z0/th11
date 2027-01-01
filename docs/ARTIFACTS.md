@@ -18,12 +18,11 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 26 rejected or duplicate warm links, 21 generated source copies and
-423 cold object-cache entries, freeing **110.4 MiB** of allocated storage.
-Configured output families, current warm controls, private inputs, source
-recipes and logs were left in place. The local inventory is
-`.analysis/storage/agent-handoff-20261231-cleanup.log`; earlier inventories
-are in the same directory.
+Removed 21 rejected actor, item and HUD warm links and their generated
+source and object-cache entries, freeing **23.7 MiB** of allocated storage.
+The recipes and logs remain under `.analysis/`; configured output families
+and working controls were kept. Inventory:
+`.analysis/storage/actor-item-hud-arm-controls-goal-cleanup.log`.
 
 ## Archived evidence
 
