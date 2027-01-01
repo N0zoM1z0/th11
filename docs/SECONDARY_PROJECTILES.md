@@ -89,6 +89,13 @@ of using the ESI cursor for Y and Z. The old source-only output remains for
 
 Evidence: `.analysis/secondary-projectile-update-next/{posttest-configured-fields,posttest-affected-cold,real-animation-callee-cold-goal29,projectile-goal29-real-animation-hunks,projectile-placement-lookup-goal29,projectile-real-lookups-and-guards-goal29}.log`.
 
+In the same graph, binding the update callback to a local ties the baseline.
+Naming the rounded angle sum saves one positioned difference but keeps the
+`0x0c` frame. Binding the motion pointer only at `ComposeSecondaryMotion`
+shrinks the frame to `0x08` and the contribution to 886 bytes, moving it
+farther from the target. The frame gap is not just the early motion address.
+Evidence: `.analysis/secondary-projectile-update-next/motion-callback-and-operand-homes-goal55-fields.log`.
+
 Later complete long-homing/gravity/emitter source and actual callback-table ABI
 evidence are recorded in [SECONDARY_PATTERN_CALLBACKS](SECONDARY_PATTERN_CALLBACKS.md).
 

@@ -662,6 +662,15 @@ bytes. The loader's 515-byte masked comparison is unchanged in these links.
 Evidence: `.analysis/sound-queue-next/pan-and-refill-snapshots-goal39.log`.
 Evidence: `.analysis/sound-queue-next/{current-queue-pan-native-cold-goal18,queue-pan-variant-local-windows-goal18,queue-pan-local-order-goal27,queue-pan-with-clear-goal27}.log`.
 
+In the configured graph, keeping count-clear before buffer-load and making
+entry unsigned preserves the native countdown registers and the second
+`TEST EBP,EBP; JLE`. The accumulation, division and count clear align
+one byte late, with `JE` instead of the first `JLE`. The whole owner grows
+to 1,464 bytes. A signed entry with an explicit loop exit keeps all 1,460
+bytes and loses the second guard again. Both retain all 99 field roles
+and the rebased 116-byte volume match. Evidence:
+`.analysis/sound-queue-next/pan-exit-and-buffer-goal55-{fields,local}.log`.
+
 The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both
 actual queue calls and the independent controller caller. Separate null
 and unsigned positive-count guards preserve the early exit and ECX input.

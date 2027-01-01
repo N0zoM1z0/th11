@@ -1012,6 +1012,17 @@ than the control. Retain it for the timer stack-home work; the auxiliary
 advance already loads its operands in order. Evidence:
 `.analysis/player-controller-next/advance-primary-fraction-goal.log`.
 
+The death callee still saves EBX just before the binder and restores it at
+`+0x226`, around the 246-byte emitter loop. The target saves it at entry
+and restores it on both gauge exits. Putting the emitter loop or the timer
+and binder into an inline helper leaves the 699-byte candidate unchanged;
+rewriting the gauge exits also leaves that save range in place. Iterating
+with a typed emitter cursor instead of the ID cursor grows the candidate
+to 715 bytes and breaks the matching loop. All 24 field roles still pair.
+Keep the ID cursor; the unresolved difference is the lifetime of EBX
+outside the loop. Evidence:
+`.analysis/player-controller-next/death-{final-gauge-and-status,emitter-boundary}-goal54.log`.
+
 ### Keep full-extents and half-extents bounds separate
 
 A constructor for the two full-extents sums reduces the aligned bounds
