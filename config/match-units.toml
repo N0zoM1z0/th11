@@ -22436,7 +22436,30 @@ functions = ["DrawSmallScorePopups"]
 symbol = "?DrawSmallScorePopups@@YGHPAUNumericPopupManagerView@@@Z"
 target_address = 0x004380D0
 size = 845
-linkages = []
+linkages = [
+  { offset = 0x005, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x200 },
+  { offset = 0x020, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x990 },
+  { offset = 0x029, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 0x02E, type = "REL32", symbol = "?FlushRenderBatch@@YAXPAURenderBatchView@@@Z", target = 0x0044FD10 },
+  { offset = 0x033, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x8 },
+  { offset = 0x03B, type = "DIR32", symbol = "?g_MainRuntime@@3UMainRuntimeView@@A", target = 0x004C3280, addend = 0x990 },
+  { offset = 0x052, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
+  { offset = 0x075, type = "DIR32", symbol = "__real@4020000000000000", target = 0x004981D0 },
+  { offset = 0x07D, type = "DIR32", symbol = "__real@41000000", target = 0x00497FDC },
+  { offset = 0x09A, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x00497E60 },
+  { offset = 0x0A2, type = "DIR32", symbol = "__real@4040000000000000", target = 0x00497EE8 },
+  { offset = 0x0A8, type = "DIR32", symbol = "__real@4068000000000000", target = 0x00497EA0 },
+  { offset = 0x0B7, type = "DIR32", symbol = "__real@4030000000000000", target = 0x00497EE0 },
+  { offset = 0x0F5, type = "REL32", symbol = "__ftol2_sse", target = 0x004864E0 },
+  { offset = 0x2B7, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 0x1C },
+  { offset = 0x2DB, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8 },
+  { offset = 0x2E0, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 0x54 },
+  { offset = 0x2E5, type = "DIR32", symbol = "?g_AnimationQuad@@3PAURenderVertex@@A", target = 0x004C91D8, addend = 0x38 },
+  { offset = 0x2EA, type = "REL32", symbol = "?BuildAnimationVmQuad@@YGXPAUAnimationVmView@@PAUCameraVector@@111@Z", target = 0x0044FE30 },
+  { offset = 0x2F0, type = "DIR32", symbol = "?g_RenderBatch@@3PAURenderBatchView@@A", target = 0x004C3268 },
+  { offset = 0x2F9, type = "REL32", symbol = "?DrawAnimationVm@AnimationVmDrawRendererView@@QAEHPAUAnimationVmView@@E@Z", target = 0x0044F880 },
+  { offset = 0x328, type = "DIR32", symbol = "?g_SecondaryPlayerControllerInstance@@3PAUSecondaryPlayerControllerView@@A", target = 0x004A8EB4 },
+]
 
 [units.small-score-update-callback]
 artifact_kind = "linked-pe"

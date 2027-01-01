@@ -310,3 +310,20 @@ not yet supply a natural source correction for the caller's frame.
 See `.analysis/compiler-vc9/popup-new-graph-20261201.txt` and its successful
 12,460-byte debugger/ordinary control, plus
 `.analysis/frnd-intrinsics-fast-20261201.log`.
+
+### The maintained renderer recovers the compact popup frame
+
+All 22 native popup fields are now declared: 18 absolute operands and four
+calls. The attested listing and independent PE decode also identify the four
+quad operands as addends on one base. The 843-byte cold popup pairs every role
+but aligns no field sites. Its four exact neighbors pass the same cold build.
+
+Linking the current `AnimationVmDraw.cpp` member, which already rounds with
+`FRNDINT`, restores the native unaligned-frame prologue and aligns 13 of the
+22 fields. Substituting that member in the combined renderer and linking the
+verified standalone renderer object give the same 838-byte popup with 572
+positioned differences, down from 737. Neither link reproduces the full
+renderer extent or the popup's remaining player and digit-loop registers.
+Keep the current canonical family and the private `current-member-in-amalgam`
+control. Evidence:
+`.analysis/popup-draw-next/{goal15-native-and-cold-fields,goal15-field-replay,current-renderer-donor-goal15,digit-age-and-alpha-goal15}.log`.
