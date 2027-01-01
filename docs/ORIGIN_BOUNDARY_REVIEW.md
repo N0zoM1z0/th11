@@ -255,6 +255,25 @@ argument-reader copies remain outside this proof.
 
 Evidence: `.analysis/crt-output-next/{complete-format-spans.txt,positional-validation-span.txt,data-and-format-callers.txt,replay-format-family.py,strict-format-goal36.jsonl}`.
 
+### Complete CRT input scanners
+
+The ordinary and secure `sscanf` wrappers have identical instruction bodies
+until their scanner pointer is linked. At `0x0046102D` and `0x0046104F`, the
+archive pointer binds to `__input_l`; these are `_sscanf` and `__sscanf_l`,
+not the secure variants assigned by the masked scan. The two later wrappers
+bind to `__input_s_l`. Both families call the same `_vscan_fn` adapter.
+
+The 4,029-byte ordinary scanner and 4,388-byte secure scanner use their own
+copies of the format buffer check, hex digit conversion, stream read and
+pushback, and whitespace reader. Their calls select the copies from
+`input.obj` and `inputs.obj`, respectively. The full scanner bodies, five
+readers per scanner, and the five entry/adapter contributions account for
+9,065 bytes and 166 replayed fields with zero differences. The scanners
+reuse the checked descriptor storage and floating conversion table from the
+output proof.
+
+Evidence: `.analysis/crt-input-next/{input-and-private-readers.txt,sscanf-wrappers.txt,scanner-caller-xrefs.txt,replay-scan-family.py,strict-scanner-goal37.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
