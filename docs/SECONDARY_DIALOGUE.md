@@ -1,14 +1,18 @@
 # Secondary dialogue interpreter
 
-**Current warm baseline:** `RunSecondaryDialogue` at `0x41D380` spans all
-6,980 bytes. The refreshed link with the current movement object has 2,852
-positioned differences. The manifest now binds all 457 native sites: 252
-calls, 155 external absolute operands, four table roots, and the complete
-27/7/7/5-cell tables. Both the maintained and paired dialogue images identify
-the same targets. Strict replay rejects the displaced sites; the masked
-baseline is 2,164 differences. All four table roots point to tables starting
-at native offsets, and 18 of 27 primary entries match. Evidence:
-`.analysis/dialogue-next/{reviewed-dialogue-bindings-goal,goal-dialogue-native-field-layout}.log`.
+**Current cold baseline:** `RunSecondaryDialogue` at `0x41D380` spans all
+6,980 bytes in `RunSecondaryDialogueCore`. The narrowed link uses 37 instead
+of 51 supports and retains `SecondaryHudOwnersProbe@12` and all 85 named MAP
+owners checked across dialogue and HUD. Keep `TextTextureDispatch` and the
+real gameplay-state probe: removing either moves dialogue fields even when
+the named owners stay the same.
+
+The manifest binds all 457 native sites: 252 calls, 155 external absolute
+operands, four table roots, and the complete 27/7/7/5-cell tables. All roles
+pair; 2,852 positioned and 2,164 masked differences remain. Strict replay
+rejects the displaced fields. All four tables start at native offsets, with
+18/3/7/5 destinations in place. HUD still has 23 positioned differences.
+Evidence: `.analysis/dialogue-next/{dialogue-core-cold-roles-goal42,dialogue-core-cold-owner-check-goal42,dialogue-owner-link-scope-goal42}.log`.
 
 ## Exact elapsed-step wrapper at `0x41D360`
 
