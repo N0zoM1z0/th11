@@ -555,9 +555,15 @@ shifts leave the exit six bytes late. An earlier file-count value yields
 936/934 bytes but increases the masked differences to 167; moving only the
 reference earlier ties the maintained baseline. Evidence:
 `.analysis/program-browser-next/{selection-link-fields,named-selector-cold-fields,named-selector-cold-tail,named-selector-scoped-cold,file-count-before-selection-store}.log`.
-The two file-pattern operands share one unnamed `.rdata` destination with no
-primary-TU PDB contribution. It pairs by string contents for this diagnostic;
-use a named pattern object when preparing the strict manifest.
+The manifest now declares all 41 native sites: 14 relative calls and 27
+absolute operands, including the cookie, Win32 imports and input-state
+addends. The complete attested Ghidra listing agrees with an independent PE
+decode. The two file-pattern operands share one string. Giving that string
+external linkage as `g_SecondaryProgramFilePattern` makes it identifiable in
+the warm MAP without changing any positioned difference. The manifest uses
+that name; the maintained TU still pools it anonymously. Keep the named
+variant for when the selection tail is ready for a cold source checkpoint.
+Evidence: `.analysis/program-browser-next/{goal6-native-complete-ghidra,browser-named-pattern-and-clamp-boundaries-goal}.log`.
 
 ## Loader construction and selection-register evidence (2026-11-12)
 
