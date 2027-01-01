@@ -338,3 +338,15 @@ Adding individual ASCII, stage or overlay callers to the compact graph does
 not change its ABI. Keep the broader warm control for the call boundary, not
 as a replacement cold graph. Evidence:
 `popup-call-carriage-goal19.log` and `exact-renderer-digit-count-goal19.log`.
+
+A word-sized member flag restores the stack argument in the *compact* graph
+without enlarging the caller or changing its 22 field roles. The popup still
+has 838 bytes and 572 positioned differences, but now pushes `1` before
+passing the VM in EAX. With the renderer as the primary object in that same
+warm graph, its complete 1,112-byte contribution replays all 71 fields with
+zero differences. The public free adapter's byte parameter is unchanged.
+The four maintained member declarations are unchanged too: changing them
+would affect 179 exact units across 110 outputs, and the popup still needs
+its player, alpha, and digit-loop register allocation recovered.
+
+Evidence: `.analysis/popup-draw-next/{popup-renderer-flag-form-goal32,popup-word-flag-positioned-goal32,popup-word-flag-renderer-replay-goal32}.log`.
