@@ -2833,6 +2833,20 @@ incoming calls before accepting a symbol identity. These remain vendor
 contributions, separate from the authored exact count. Evidence:
 `.analysis/crt-localtime-next/{timezone-readers.txt,replay-timezone-readers.py,strict-library-replay-goal31.jsonl}`.
 
+The same address bindings close the 838-byte `__tzset_nolock`, the 503-byte
+`_cvtdate`, and the 472-byte `__isindst_nolock`. The pinned data sections
+identify the transition records, timezone-name pointers, and both month
+lookup tables. The IAT identifies the two Win32 calls. The `__tzset_nolock`
+scope record also matches after replaying its local handler address;
+the nested cleanup is part of the 838-byte contribution, not separate code.
+The month-table bindings close the 579-byte `__gmtime64_s`. The 39-byte
+wrapper at `0x46A58B` calls that converter, which identifies it as `__gmtime64`,
+not the masked twin `__localtime32`.
+
+The additional comparisons cover 2,670 bytes across 13 vendor contributions,
+with all 138 code address fields replayed and zero differences. Evidence:
+`.analysis/crt-localtime-next/{timezone-transitions-review.txt,utc-converter-review.txt,replay-timezone-transitions.py,strict-timezone-transitions-goal31.jsonl}`.
+
 ## CRT library code and withdrawn asm claims (2026-11-14)
 
 `scripts/scan-library-code.py` matches every code section of the pinned VC9
