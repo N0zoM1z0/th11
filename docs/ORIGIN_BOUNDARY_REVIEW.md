@@ -386,6 +386,23 @@ comparison covers 7,014 code bytes in 11 contributions and 36 fields.
 
 Evidence: `.analysis/crt-decimal-output-next/{output-spans.txt,replay-output.py,strict-output-goal53.jsonl}`.
 
+### CRT time locale initialization and formatting
+
+The three `inittime.obj` entries and the fifteen time-formatting and name
+entries from VC9 `strftime.obj` match 5,816 code bytes after replay of all
+192 fields. `_expandtime` calls the `___tzname` accessor at `0x0046A713`,
+not the timezone-name array. `_store_winword` binds the separate date and
+time IAT slots at `0x0048B040` and `0x0048B044`.
+
+The default locale record at `0x004A2DF8` and its current pointer immediately
+after it match all 188 data bytes and 44 DIR32 fields. The 44 literal
+sections match 269 bytes; the day and month abbreviations that also occur
+as unaligned suffixes resolve to the aligned CRT strings. The replay uses
+the archive literal bytes and the native IAT, not addresses copied from
+the code fields under comparison.
+
+Evidence: `.analysis/crt-time-format-next/{replay-time-format-goal61.py,strict-time-format-goal61.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
