@@ -2815,6 +2815,24 @@ alignment to **297/504** (1,468-byte candidate vs 1,643-byte native);
 see [STAGE_CULLING](STAGE_CULLING.md). Do not promote diagnostic
 instruction alignment to exactness.
 
+## Disambiguating the CRT time-zone readers
+
+The calls from `__localtime64_s` distinguish the three 57-byte readers at
+`0x46A5B2`, `0x46A5EB`, and `0x46A624`: they are `__get_daylight`,
+`__get_dstbias`, and `__get_timezone` from `timeset.obj`, not `__get_fmode`
+from `setmode.obj`. Their masked instructions and two error calls are identical.
+The deciding DIR32 fields point to `__daylight` (1), `__dstbias` (-3600),
+and `__timezone` (28800). The three initialized words have the same layout
+in the target and the pinned VC9 RTM archive. The parent `loctim64.obj` has separate
+REL32 references to the three names.
+
+Replaying those calls and data fields gives zero differences across the
+696-byte converter and all three 57-byte readers (867 bytes, 33 fields).
+For repeated library sections, check the data relocations and the named
+incoming calls before accepting a symbol identity. These remain vendor
+contributions, separate from the authored exact count. Evidence:
+`.analysis/crt-localtime-next/{timezone-readers.txt,replay-timezone-readers.py,strict-library-replay-goal31.jsonl}`.
+
 ## CRT library code and withdrawn asm claims (2026-11-14)
 
 `scripts/scan-library-code.py` matches every code section of the pinned VC9

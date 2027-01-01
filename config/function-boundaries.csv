@@ -2210,7 +2210,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00460885,0x004608B6,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __mkdir symbol extent in mkdir.obj (libcmt.lib), matched with relocations masked."
 0x004608B7,0x00460907,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __time64 symbol extent in time64.obj (libcmt.lib), matched with relocations masked."
 0x00460908,0x0046092B,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __invoke_watson_if_error symbol extent in findfile.obj (libcmt.lib), matched with relocations masked."
-0x0046092C,0x00460BE3,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __localtime64_s symbol extent in loctim64.obj (libcmt.lib), matched with relocations masked."
+0x0046092C,0x00460BE3,reviewed,high,vc9-localtime-relocation-review,Complete 696-byte __localtime64_s COMDAT from loctim64.obj with all 24 calls replayed and zero differences.
 0x00460BE4,0x00460C0A,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __localtime32 symbol extent in localtim.obj (libcmt.lib), matched with relocations masked."
 0x00460C0B,0x00460CC4,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __onexit_nolock symbol extent in onexit.obj (libcmt.lib), matched with relocations masked."
 0x00460CC5,0x00460CF5,reviewed,high,vc9-archive-gap-review-20261213,"Complete 49-byte pinned VC9 libcmt.lib(onexit.obj) section at 0x00460CC5; archive symbol ___onexitinit; 2/4 relocation fields checked as REL32 targets. Full explicit Ghidra span and independent PE decode, no foreign interior references."
@@ -2486,9 +2486,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x0046A33F,0x0046A347,reviewed,high,vc9-archive-physical-review-20261213,"Pinned libcmt.lib(tzset.obj) placement 0x0046A307 size 65, independently matched section; Complete 9-byte decoded physical interval, Ghidra body agrees, no foreign interior references; terminal ret."
 0x0046A348,0x0046A58A,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __gmtime64_s symbol extent in gmtime64.obj (libcmt.lib), matched with relocations masked."
 0x0046A58B,0x0046A5B1,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __localtime32 symbol extent in localtim.obj (libcmt.lib), matched with relocations masked."
-0x0046A5B2,0x0046A5EA,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __get_fmode symbol extent in setmode.obj (libcmt.lib), matched with relocations masked."
-0x0046A5EB,0x0046A623,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __get_fmode symbol extent in setmode.obj (libcmt.lib), matched with relocations masked."
-0x0046A624,0x0046A65C,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __get_fmode symbol extent in setmode.obj (libcmt.lib), matched with relocations masked."
+0x0046A5B2,0x0046A5EA,reviewed,high,vc9-localtime-relocation-review,Complete 57-byte __get_daylight COMDAT from timeset.obj with all three fields replayed and zero differences.
+0x0046A5EB,0x0046A623,reviewed,high,vc9-localtime-relocation-review,Complete 57-byte __get_dstbias COMDAT from timeset.obj with all three fields replayed and zero differences.
+0x0046A624,0x0046A65C,reviewed,high,vc9-localtime-relocation-review,Complete 57-byte __get_timezone COMDAT from timeset.obj with all three fields replayed and zero differences.
 0x0046A65D,0x0046A700,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __get_tzname symbol extent in timeset.obj (libcmt.lib), matched with relocations masked."
 0x0046A701,0x0046A706,reviewed,high,vc9-repeated-section-boundary-20261213,Complete 6-byte body; Ghidra entry/terminal ret and independent PE decode agree; no foreign interior references. Complete physical extent also matches pinned archive section(s).
 0x0046A707,0x0046A70C,reviewed,high,vc9-repeated-section-boundary-20261213,Complete 6-byte body; Ghidra entry/terminal ret and independent PE decode agree; no foreign interior references. Complete physical extent also matches pinned archive section(s).
