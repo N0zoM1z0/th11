@@ -641,6 +641,15 @@ recover EBX for the streamed buffer. Keep the pan-countdown control at
 `build/probe-ltcg/lk/process-sound-queue-frontier/queue-exact-loader-goal11-pan-count-and-sample-inline`.
 Evidence: `.analysis/sound-queue-next/{queue-streamed-reset-and-pan-countdown-goal11,queue-pan-source-in-configured-graph-goal11}.log`.
 
+In the current configured cold image, the 116-byte volume lane also matches
+when rebased three bytes later and its six fields are replayed. The deficit
+is in the preceding pan lane: the second positive-divisor guard is absent
+and the buffer load precedes the count clear. A pretested nonempty countdown
+recovers the second guard but swaps the sample and countdown registers and
+uses `JE` for the first guard. Returning the buffer through a count-clear
+helper emits the same lane as the baseline. Keep the existing source.
+Evidence: `.analysis/sound-queue-next/{live-and-saved-pan-windows-goal18,current-queue-pan-native-cold-goal18,queue-pan-variant-local-windows-goal18}.log`.
+
 The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both
 actual queue calls and the independent controller caller. Separate null
 and unsigned positive-count guards preserve the early exit and ECX input.
