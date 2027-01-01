@@ -97,12 +97,15 @@ record's `state`. VC9 lowers the ascending eight-record loop to the native
 stack countdown. The cold loop at `+0x120..+0x215` matches all 246 bytes,
 including both list searches and the back edge. The complete owner has 699
 of 703 bytes, down from 715, and 156 masked differences, down from 427.
-Replaying all 24 field roles at their emitted sites leaves 205 positioned
-differences. All 18 affected exact units passed in 15 cold contexts,
-including the lives display. The entry debit, register saves, status-timer
-stores and gauge-clamp restores still differ. `/Os` shrinks the body to
-656 bytes.
-Evidence: `.analysis/player-controller-next/{death-owner-current.txt,death-retained-configured-cold-fields.log,death-retained-configured-cold-strict.log,death-retained-scoped-cold.log}`.
+The manifest binds all 24 native field sites: 21 absolute operands and
+three calls. Replaying their roles at the emitted sites leaves 205
+positioned differences; strict replay still rejects the shorter owner.
+All 18 affected exact units passed in 15 cold contexts, including the
+lives display. The entry debit, register saves, status-timer stores and
+gauge-clamp restores still differ. A status timer template or separate
+integer and fractional arguments leaves the same code; `/Os` shrinks the
+body to 656 bytes.
+Evidence: `.analysis/player-controller-next/{death-owner-current.txt,death-native-bindings-audited-goal.log,death-retained-configured-cold-fields.log,death-retained-scoped-cold.log,death-publication-scopes-goal.log}`.
 
 Making the floor read explicit or returning early from the upper clamp
 still leaves 205 positioned differences. The floor read changes the entry
