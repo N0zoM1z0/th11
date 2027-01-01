@@ -656,6 +656,15 @@ Stack trace: `.analysis/compiler-vc9/dialogue-initialization-stack-20261202d.txt
 Controls: `.analysis/secondary-dialogue-init-{objects,vectors,id-lifetimes}-20261202d.log`.
 The original nominal class and TU ownership remain open.
 
+Two receipt-verified actor links emit the constructor as a 697-byte support
+contribution with all 24 fields at native sites and 57 positioned differences.
+All four factory results reuse the incoming script slot in those links. The
+remaining differences come from a `0x14` frame instead of `0x0C`, the resulting
+stack operands, and the third position's Z store moving from `+0x279` to
+`+0x249`, ahead of text-state initialization. Start with those differences
+rather than moving the factory results again. Evidence:
+`.analysis/dialogue-next/{constructor-in-rebuilt-actor-consumers-goal64,constructor-actor-frame-uses-goal64}.log`.
+
 ## Complete replacement and actor cleanup paths (2026-12-02)
 
 The two actor cleanup routines now replay exactly in separate cold links:
