@@ -203,8 +203,11 @@ int __stdcall UpdateRuntimeHintManager(HintInf *storage)
             if (dx < self->widths[index] * 0.5 && dy < static_cast<float>(vm->height * vm->scale.y) * 0.5)
                 HintAlpha(vm) = static_cast<unsigned char>(vm->integerVariables[1]) >> 2;
             else if (dx < self->widths[index] * 0.5 + 32.0 && dy < static_cast<float>(vm->height * vm->scale.y) * 0.5)
+            {
+                const int &fade = vm->integerVariables[1] * 3 / 4;
                 HintAlpha(vm) = static_cast<unsigned char>(vm->integerVariables[1] -
-                    (self->widths[index] * 0.5 + 32.0 - dx) * (vm->integerVariables[1] * 3 / 4) * 0.03125);
+                    (self->widths[index] * 0.5 + 32.0 - dx) * fade * 0.03125);
+            }
             else if (dx < self->widths[index] * 0.5 && dy < static_cast<float>(vm->height * vm->scale.y) * 0.5 + 32.0)
                 HintAlpha(vm) = static_cast<unsigned char>(vm->integerVariables[1] -
                     (static_cast<float>(vm->height * vm->scale.y) * 0.5 + 32.0 - dy) * (vm->integerVariables[1] * 3 / 4) * 0.03125);

@@ -849,9 +849,9 @@ residual = ["D3", "D5-D7", "DC", "E1-E3", "E8-E9", "EE-F2", "F4-F8", "103-107", 
 [frontier.update-runtime-hint-manager]
 function = "UpdateRuntimeHintManager"
 unit = "update-runtime-hint-manager"
-candidate_size = 683
+candidate_size = 681
 target_sha256 = "fe7a86a31354fc5f0baca9b9e451fbfe55758f0e7e291f0f25bf11f77eac9670"
-residual = ["52", "D6", "E3", "F1", "F5", "FB", "FF", "103", "10D", "111", "117", "11B", "11F", "127", "12F", "13E", "142", "164", "178", "182", "186", "191", "19D", "1A3", "1B4", "1BB", "1C0-1C2", "1C4", "1CD-1D1", "1D6-1E9", "1EB-20D", "212-24A", "24C-258", "25D-299", "29B-2AA"]
+residual = ["52", "F1", "F5", "FB", "FF", "103", "10D", "111", "117", "11B", "11F", "127", "12F", "13E", "142", "182", "186", "19D", "1A3", "1B4", "1BB-1C2", "1C4", "1CD", "1D9", "1DD", "1E1", "1E5", "203", "207", "222", "226", "237", "23E-244", "247", "24D-252", "260", "264", "268", "272", "28E"]
 
 [frontier.laser-line-rectangle-clear]
 function = "LaserLineRectangleClearView::ClearRectangle"

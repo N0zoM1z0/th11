@@ -1,13 +1,13 @@
 # Hint update, record processing and chain callbacks
 
 `HintCallbacks.cpp` supplies the complete record/update path and both callbacks
-registered by the Hint initializer. The two callbacks are exact in one VC9 RTM
-`/O2 /Ob1 /EHsc /GL` context; their internal bodies remain frontiers.
+registered by the Hint initializer. The callbacks and record processor are
+exact under VC9 RTM `/O2 /Ob1 /EHsc /GL`; the update body remains a frontier.
 
 | Owner | Native address | Native bytes | Source bytes | State |
 | --- | --- | ---: | ---: | --- |
-| `ProcessRuntimeHintRecords` | 0x421300 | 1,371 | 1,342 | Frontier |
-| `UpdateRuntimeHintManager` | 0x421860 | 681 | 654 | Frontier |
+| `ProcessRuntimeHintRecords` | 0x421300 | 1,371 | 1,371 | Exact, 27 fields |
+| `UpdateRuntimeHintManager` | 0x421860 | 681 | 681 | Frontier, 58 differences |
 | `HintManagerUpdateCallback` | 0x421B20 | 10 | 10 | Exact, one field |
 | `HintManagerDrawCallback` | 0x421B30 | 6 | 6 | Exact, no fields |
 
@@ -126,6 +126,21 @@ update owner remains 672/681 bytes with its previous 518 residuals. Both
 existing exact callbacks pass scoped cold replay. Evidence:
 `.analysis/gpt-web-20261214-next15/hint-selected-cold.log`,
 `hint-fields.txt`, `hint-new-residuals.txt`, and `hint-affected-cold.log`.
+
+### Current cold comparison
+
+The processing, update and callback graphs use separate outputs. The cold
+processor matches all 1,371 bytes and 27 fields. In the update, binding the
+first fringe's signed decay quotient to a const reference makes VC9 emit
+`FIMUL` instead of `FILD` plus `FMULP`. That removes the two-byte extent
+mismatch and aligns all 14 fields. Strict replay leaves 58 differences,
+down from 237 masked differences in the 683-byte cold baseline. In the
+candidate the integer multiply runs before the control-word load, and the
+conversion scratch occupies different stack words. Both callbacks and the
+processor still pass their complete cold comparisons.
+Evidence: `.analysis/hint-next/goal13-fringe-reference-cold-strict.json`,
+`goal13-fringe-reference-cold.log` and `goal13-reference-stack-homes.log` in
+that directory.
 
 ### Explicit zero-ID lookup branch (2026-12-14)
 
