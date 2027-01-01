@@ -668,6 +668,16 @@ the buffer to the opcode for release preserves that scheduling. Keep the
 receiver and trace controls separate. Evidence:
 `.analysis/interpreter-last/{explicit-owner-residual,host-receiver-and-trace-epoch,trace-literal-owner-boundary}-goal55.log`.
 
+Combining the failed-scan flag with the explicit host receiver keeps all
+7,093 bytes and 193 field roles, and fixes the host-call registers. It has
+48 masked but 56 positioned differences: the trace and free fields are
+both five bytes early. Changing which cursor is tested first does not move
+the cleanup. Giving the generic pop a named offset makes VC9 emit `SUB; JS`
+in place of `ADD; CMP; JL` and shortens the complete interpreter by 112
+bytes. The word-read helper alone preserves the extent but adds 21 SIB
+mismatches without fixing any. Evidence:
+`.analysis/interpreter-last/{trace-postscan-exit-order-goal58-fields,popped-signed-offset-epochs-goal58,popped-word-residual-tradeoff-goal58}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
