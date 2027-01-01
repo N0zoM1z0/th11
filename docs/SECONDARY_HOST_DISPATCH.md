@@ -2763,6 +2763,11 @@ name address from EAX and changes the seed and early x87 schedules. Moving the
 signed word-count division to after the spawn packet clear leaves 16,540 bytes
 with the native spell entry. A separate padded byte count does not restore EDI.
 Evidence: `.analysis/actor-last/{decoder-guard-and-bound-scope-goal41,spawn-length-across-clear-goal41}.log`.
-The maintained source and the six-byte gap are unchanged.
+With the native spell-entry order, naming the projected-spawn predicate
+as a `bool` also restores the `0x310` frame and the 16,556-byte extent,
+but still gives the word count to ESI and moves linked fields. A snapshot
+of the flags word, an unsigned shift and a two-way flag switch all stay
+at `0x308`. The maintained cold image still has six differences after
+770 field replays. Evidence: `.analysis/actor-last/{projected-flag-value-home.log,current-slot-resume.json}`.
 
-Evidence: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.
+Evidence for the smaller link: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.

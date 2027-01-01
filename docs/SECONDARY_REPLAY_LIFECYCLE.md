@@ -110,6 +110,16 @@ typed terminal helper give 1,381 bytes and a smaller masked count, but move
 bytes outside the native cursor window. Retain the current initializer.
 Evidence: `.analysis/replay-init-next/cursor-address-aligned-goal44.log`.
 
+Reloading the stage selection for each cursor copy and the final link adds
+one global read per intervening copy. Binding the selection by reference
+emits the same two extra reads. Keep the value snapshot. Separate typed
+cursor-pair views preserve both indexed copies, but using that index for the
+header folds away the terminal `LEA`; indexing the typed link independently
+keeps the `LEA` and scales the selection twice. Naming only the end cursor
+source and destination ties the current 1,381-byte owner outside the cursor
+window after all 73 fields and two local edges are rebased.
+Evidence: `.analysis/replay-init-next/{native-stage-cursor-window.txt,current-stage-cursor-role-replay.log}`.
+
 ## Loader 436B60
 
 Copies the filename to `state+0x1DC`. Without status bit 0x20 it reads

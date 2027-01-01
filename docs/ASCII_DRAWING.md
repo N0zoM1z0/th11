@@ -32,6 +32,15 @@ register and displacement of that load, without moving any field or changing
 the 1,640-byte extent. **718 positioned differences** remain. Evidence:
 `.analysis/ascii-next/{glyph-manager-sprite-goal10-cold-fields,glyph-manager-sprite-goal10-replayed-delta,glyph-manager-sprite-goal10-scoped}.log`.
 
+Keeping the final draw in the caller changes the code only when the pen
+step is committed before that draw; the owner then grows to 1,644 bytes.
+Completing the draw before committing the step ties the 1,640-byte control,
+as does declaring the pen step outside the row loop. Reading shadow opacity
+before the X store changes the shadow schedule but increases the residual
+from 718 to 741 with the same extent and 53 fields. None of these forms
+recovers the final x87 carry.
+Evidence: `.analysis/ascii-next/{nonspace-step-and-main-draw-boundary-fields,shadow-argb-publication-boundary-fields}.log`.
+
 The final nonspace path adds X from memory too, but it stores and reloads
 the carried advance around that addition instead of duplicating it on the
 x87 stack. Only one table destination matches and the table starts four
