@@ -1,12 +1,11 @@
 # Large interpreter: operand storage, evaluation order and dispatch layout
 
-**Current comparison:** `RunSecondaryScriptWithPolar` has 142 positioned
-and 134 masked differences across 7,093 bytes with maintained source. A
-warm link with the updated dialogue object reproduces that result. The best
-private link, combining the [operand pair](#separate-predicate-operands-from-arithmetic)
-with [two negation exits](#keep-the-unconverted-negation-word-live),
-leaves 53 positioned differences after pairing all 193 fields. The footer
-trace call remains four bytes late.
+**Current cold comparison:** `RunSecondaryScriptWithPolar` has 53 positioned
+and 49 masked differences across 7,093 bytes. The
+[operand pair](#separate-predicate-operands-from-arithmetic) and
+[two negation exits](#keep-the-unconverted-negation-word-live) preserve all
+193 field roles and 61 jump cells. The footer trace call remains four bytes
+late, so the full owner is not exact.
 
 The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
 At the first checkpoint:
@@ -631,9 +630,43 @@ All 61 jump cells still agree. The remaining differences are chiefly the
 stack-address encodings, 16 bytes in the trace arm and three in the host
 call. Splitting the remaining relational pops explicitly makes the owner
 36 bytes longer; wrapping the float operands does not improve the result.
-Keep the 53-difference control private until its affected cold checks.
 
-Evidence: `.analysis/interpreter-last/{float-pairs-and-negate-goal49.log,negate-positioned-delta-goal49.log,negate-residual-by-arm-goal49.log}`.
+The configured cold link reproduces 53 positioned differences, down from
+142. The new frontier records the deliberate tradeoff: 114 positions recover,
+while 22 SIB encodings and three virtual-call bytes that previously matched
+now use equivalent register assignments. The masked comparison goes from
+134 to 49; four additional newly marked offsets reflect the moved call field,
+not additional non-field instruction changes. Scoped cold replay passed all
+82 affected exact units across 44 build contexts, including the 142-byte
+`UpdateSecondaryScripts` and the 27-byte `ResetSecondaryHostVector`. In the
+rebuilt reset helper's family the actor dispatcher still differs only at its
+original six bytes. Replay log:
+`.analysis/interpreter-last/negate-consumers-goal50.log`.
+
+Evidence: `.analysis/interpreter-last/{negate-canonical-roles-goal50.log,negate-canonical-arms-goal50.log,negate-canonical-tradeoff-goal50.log,negate-caller-warm-goal49.log,negation-actor-caller-control-goal50.log}`.
+
+The null-cursor branch skips the candidate's early reload because EAX still
+holds the allocation from `malloc`. The target reloads it after the footer
+call on both paths. A buffer member for the footer or a shared
+cleanup label leaves the candidate unchanged. Separate byte-cursor pops
+for the integer relations shorten the owner by 16 bytes without isolating
+the address encodings. In the companion dialogue core link, swapping only
+the interpreter object leaves dialogue and HUD at 2,686 and 23 positioned
+differences respectively.
+Evidence: `.analysis/interpreter-last/trace-{null-edge,compare-addresses}-goal51.log`
+and `.analysis/dialogue-next/current-interpreter-dialogue-consumer-goal51.log`.
+
+Binding the virtual-call receiver and result in the default arm recovers
+five SIB bytes elsewhere and loses two, for 50 positioned differences
+at the same extent and field count. It does not fix the virtual call itself.
+Moving the literal notification after the trace scan restores the reload
+after the footer and the native virtual-call registers, but grows the
+contribution to 7,097 bytes. A flag set only on a failed scan keeps 7,093
+bytes and the native virtual call; it moves the footer and free fields
+five bytes early because zero/one are reloaded after `free`. Returning
+the buffer to the opcode for release preserves that scheduling. Keep the
+receiver and trace controls separate. Evidence:
+`.analysis/interpreter-last/{explicit-owner-residual,host-receiver-and-trace-epoch,trace-literal-owner-boundary}-goal55.log`.
 
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`

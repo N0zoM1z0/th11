@@ -395,15 +395,25 @@ int __stdcall UpdateSecondaryScripts(SecondaryManager *self, float delta)
 namespace
 {
 
+__forceinline void PopIntegerPair(SecondaryStack &stack, int &left, int &right)
+{
+    PopInt(&stack, &right);
+    PopInt(&stack, &left);
+}
+
 // Each operation owns its operand temporaries, as in the native dispatch arms.
 template<int Op> __forceinline void IntegerOperation(SecondaryStack *stack)
 {
     int right;
-    PopInt(stack, &right);
     SecondaryValue operand;
     int left;
-    if (Op >= 54 && Op <= 58) left = PopIntValue(stack, &operand);
-    else PopInt(stack, &left);
+    if (Op > 58) PopIntegerPair(*stack, left, right);
+    else
+    {
+        PopInt(stack, &right);
+        if (Op >= 54) left = PopIntValue(stack, &operand);
+        else PopInt(stack, &left);
+    }
     // Native arithmetic pushes the updated left operand; predicates/bitwise
     // operations publish a distinct result object.
     if (Op <= 58)
@@ -437,6 +447,12 @@ template<int Op> __forceinline void IntegerOperation(SecondaryStack *stack)
         PushSecondaryValue(stack, 'i', &result);
     }
 }
+__forceinline void PushNegatedFloatWord(SecondaryStack *stack, SecondaryValue &value, unsigned int bits)
+{
+    value.bits = 0u - bits;
+    PushSecondaryValue(stack, 'f', &value);
+}
+
 template<int Op> __forceinline void FloatOperation(SecondaryStack *stack)
 {
     float right, left;
@@ -474,7 +490,7 @@ __forceinline float TraceReal(SecondaryVm *self, int argument, float value)
 }
 // The native trace arm first separates the output format, then the stored value type.
 template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
-    int argument, int typeOffset, int valueWord)
+    int &argument, int &typeOffset, int &valueWord)
 {
     unsigned char *payload = Payload(self->instruction);
     int length = *reinterpret_cast<int *>(payload);
@@ -494,6 +510,9 @@ template<bool RealOutput> __forceinline void TraceArgument(SecondaryVm *self,
         if (RealOutput) TraceSecondaryScript(static_cast<double>(value));
         else TraceSecondaryScript(value);
     }
+    typeOffset += 8;
+    valueWord += 2;
+    ++argument;
 }
 __forceinline void TraceInstruction(SecondaryVm *self)
 {
@@ -504,9 +523,10 @@ __forceinline void TraceInstruction(SecondaryVm *self)
     if (cursor)
     {
         int argument = 1, typeOffset = 0, valueWord = 6;
+        const char *percent;
         do
         {
-            const char *percent = strchr(cursor, '%');
+            percent = strchr(cursor, '%');
             if (!percent) { TraceSecondaryScript(); break; }
             strcpy(scratch, cursor);
             scratch[percent - cursor] = 0;
@@ -515,23 +535,25 @@ __forceinline void TraceInstruction(SecondaryVm *self)
             {
             case 'f':
                 TraceArgument<true>(self, argument, typeOffset, valueWord);
-                typeOffset += 8;
-                valueWord += 2;
-                ++argument;
                 break;
             case 'd':
                 TraceArgument<false>(self, argument, typeOffset, valueWord);
-                typeOffset += 8;
-                valueWord += 2;
-                ++argument;
                 break;
             case '%': TraceSecondaryScript(); break;
             }
             cursor = percent + 2;
-        } while (cursor);
+        } while (percent && cursor);
     }
     TraceSecondaryScript();
     free(scratch);
+}
+}
+
+namespace
+{
+__forceinline int DispatchHostInstruction(SecondaryManager &owner)
+{
+    return owner.ExecuteInstruction();
 }
 }
 
@@ -681,9 +703,21 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             }
             case 85:
             {
-                SecondaryValue value; PopFloat(&self->stack, &value.real);
-                value.bits = 0u - value.bits;
-                PushSecondaryValue(&self->stack, 'f', &value);
+                SecondaryStack *stack = &self->stack;
+                SecondaryValue value;
+                if (PopRaw(stack, &value))
+                {
+                    const unsigned int bits = value.bits;
+                    stack->top = Add(stack->top, -4);
+                    const char type = static_cast<char>(stack->data[stack->top]);
+                    if (type == 'f' || type != 'i')
+                    {
+                        PushNegatedFloatWord(stack, value, bits);
+                        break;
+                    }
+                    value.real = static_cast<float>(value.integer);
+                }
+                PushNegatedFloatWord(stack, value, value.bits);
                 break;
             }
             case 78:
@@ -749,7 +783,7 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             }
             case 30: TraceInstruction(self); break;
             default:
-                if (self->owner->ExecuteInstruction() == -1) return 0;
+                if (DispatchHostInstruction(*self->owner) == -1) return 0;
                 break;
             }
         }
