@@ -567,12 +567,16 @@ the cursor on the final scan ties it too. The native call is at `+0x19F5`.
 Changing the buffer's type is not the missing scheduling constraint.
 Evidence: `.analysis/interpreter-last/{trace-buffer-layout.log,goal-trace-buffer-positioned.log}`.
 
-The verified `update-secondary-scripts` image still has 134 masked
-differences at the full 7,093-byte extent. The current actor-dispatcher
-support copy has 767 masked differences, and the actor-state and debug
-contexts have 855. The wider links keep the extent but do not improve the
-interpreter; use the narrower script family for the next operand probe.
-Evidence: `.analysis/interpreter-last/verified-script-and-actor-contexts-goal25.log`.
+The cold `RunSecondaryScriptWithPolar` link retains the real polar callee
+and drops nine lower-level rendering supports. Its 45-support graph
+reproduces the full 7,093-byte body and 134 masked differences. All 193
+field roles replay with 142 positioned differences; the trace and free
+operands remain at `+0x19F1` and `+0x19FB`, five bytes early. The exact
+`UpdateSecondaryScripts` owner keeps its separate cold graph. Actor-dispatcher
+support gives 767 masked differences, and the actor-state and debug contexts
+give 855, without improving the extent. Grouping the float operands into a
+pair changes unrelated homes and worsens the comparison.
+Evidence: `.analysis/interpreter-last/{real-polar-graph-scope-cold-goal30,verified-script-and-actor-contexts-goal25,float-operand-pair-homes-goal30}.log`.
 
 In the same verified-donor graph, passing the footer trace function by
 pointer or reference to an inline wrapper leaves the 132-position residual

@@ -27,7 +27,7 @@ proofs, not whole-executable equality. The production graph in
 | --- | --- |
 | `ExecuteSecondaryActorInstruction` `0x412E30` | Current cold: 16,556 bytes, six differences after 770 fields. Opcode `0x156` needs the length load before `lea edx,[edi+0x20]`. Reordering that source alone displaces opcode `0x100` and changes the `0x310` frame. Probe register lifetimes without moving the Y read ahead of the X reader. [Actor notes](SECONDARY_HOST_DISPATCH.md#2026-12-27-later-one-instruction-left) |
 | `CreateSecondaryHostActor` `0x4108F0` | Warm: 621 bytes, all 14 fields and the selector table align. A private bit merge and group clear match the native scene-bit sequence but relocate the 13 differences to the update-call push and render defaults. The 699-byte constructor has all 12 native fields declared. [Actor creation](SECONDARY_ACTOR.md#complete-factory-source-in-the-large-host-context) |
-| `RunSecondaryScript` `0x45B860` | Current warm control: 7,093 bytes, 132 positioned differences after 193 field roles. The second trace call is four bytes late; changing the trace buffer's type does not help. Inspect completion scheduling or the arithmetic stack homes. The integer argument reader has a separate two-byte decrement gap. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md) |
+| `RunSecondaryScript` `0x45B860` | Cold real-polar graph: 7,093 bytes, 142 positioned differences, 193 field roles. The best warm control gives 132. The trace/free sites are five bytes early in the cold graph; buffer typing does not fix their scheduling. Inspect completion scheduling or the arithmetic stack homes. The integer argument reader has a separate two-byte decrement gap. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md) |
 | `RunSecondaryDialogue` / `UpdateSecondaryHud` | Current warm comparison: 2,852 / 23 positioned differences; all 457 native dialogue field sites are declared. Opcode 7 is four bytes short and opcode 14 four bytes long. A private same-TU clear variant gives 719 / 23 with all 46 dialogue table entries aligned. Adding `StepSecondaryDialogue` to the large graph grows the interpreter to 7,228 bytes; keep that proof independent. For HUD, the remaining field move is the occupied-list renderer load (`+0x9EF` vs. `+0x9F5`). [Dialogue](SECONDARY_DIALOGUE.md) · [HUD](SECONDARY_HUD.md) |
 | `UpdateItemManager` `0x423550` | Current cold: 2,544 bytes, 14 strict differences after 117 fields, all 16 table destinations aligned. The state-1 Y sum matches. Isolate the state-3 X multiply/add, the falling edge into pickup and two popup pushes. [Items](ITEM.md#preserve-the-falling-y-reads-and-the-attraction-scale-reference) |
 | `ResetSecondaryPlayerEmitters` `0x432CC0` | Cold: 2,508 bytes and 79 field roles. The inactive ID cursor and late release guard reduce the positioned diagnostic to 1,252. C2 shares the aim/final result home, leaving 15 frame words instead of 16. Separate results restore the count/table slots but duplicate placement. Recover that shared edge without merging the results. [Emitter reset](SECONDARY_EMITTER_RESET.md#walk-inactive-emitters-by-their-id) |
@@ -67,14 +67,14 @@ table. [Dialogue step](SECONDARY_DIALOGUE.md#exact-elapsed-step-wrapper-at-0x41d
 
 ## Saved evidence
 
-The configured receipts for the two interpreters, secondary HUD update,
+The configured receipts for the dialogue interpreter, secondary HUD update,
 player controller and movement, and page `0F` are stale in this
 checkout. These verified-input warm comparisons are not new cold receipts.
 Paths are relative to the repository; they do not ship in a clone.
 
 | Use | Private image or recipe |
 | --- | --- |
-| Script trace | `build/probe-ltcg/lk/run-secondary-script-frontier/goal-interpreter-best-control` uses current `update-secondary-scripts` support. |
+| Script trace | `build/match-linked/RunSecondaryScriptWithPolar` is the 45-support cold graph. The warm `goal-interpreter-best-control` uses verified `update-secondary-scripts` support. |
 | Dialogue/HUD | `build/probe-ltcg/lk/run-secondary-dialogue-frontier/dialogue-speech-scope-current-control` uses the verified movement object. In the same directory, `portrait-stage-seven-current-paired-control` gives 719/23 and `dialogue-speech-scope-co-located-paired-readable-increment-input` gives 895/23 without a volatile increment. |
 | Player controller | `build/probe-ltcg/lk/update-secondary-player-controller-backlog/controller-death-tier-current-support` substitutes the current verified emitter-reset object. The `controller-death-tier-named-death-drop-pi` sibling names the native π literal without changing the layout. |
 | Menu page `0D` | `build/match-linked/MenuMusicRoom` is the 31-support cold graph. See `.analysis/menu-room-next/scoped-real-page-cold-goal28.log` for the complete comparison. |
