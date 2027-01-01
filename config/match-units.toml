@@ -22470,9 +22470,9 @@ artifact_kind = "linked-pe"
 frontier = true
 source = "src/SmollScoreRuntime.cpp"
 inputs = []
-support_sources = ["probes/smoll-score-runtime-context.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/AnimationVmRendererOwner.cpp"]
-support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH"], "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
-output_dir = "build/match-linked/SmollScoreRuntime"
+support_sources = ["probes/smoll-score-runtime-context.cpp", "src/ReplayFileBrowserSetup.cpp", "src/ChainRegistration.cpp", "src/AnimationVm.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/AnimationVmDraw.cpp", "src/AnimationQuad.cpp", "src/AnimationVmRotation.cpp"]
+support_profiles = { "src/AnimationSpriteBinding.cpp" = ["/TP", "/O2", "/Ob2", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"] }
+output_dir = "build/match-linked/DrawSmallScorePopups"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SmollScoreRuntimeProbe@36"
 functions = ["DrawSmallScorePopups"]

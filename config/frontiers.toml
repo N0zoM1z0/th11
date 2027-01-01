@@ -196,9 +196,9 @@ residual = ["24-25", "27-30", "37", "40", "45-4A", "4F-55", "5A-5D", "62-66", "6
 [frontier.draw-small-score-popups]
 function = "DrawSmallScorePopups"
 unit = "draw-small-score-popups"
-candidate_size = 843
+candidate_size = 838
 target_sha256 = "ac2e9f056d81c205c02626bf626610242980894c64cb429b3c5b6238d8beebae"
-residual = ["0-A", "F-23", "28-2C", "31", "36", "3B-3E", "43-54", "59-68", "6A-75", "7A-7D", "82-9A", "9F-A2", "A7-A8", "AD-B0", "B2-B7", "BC-BD", "BF", "C1-C8", "CA-CE", "D0-D8", "DA-DB", "DD-F5", "FA-FC", "FE-108", "10A", "132", "138", "13D-148", "14A", "14C-15F", "163", "165-1A1", "1A4", "1A7-1AC", "1AE-1B2", "1B4-1C0", "1C2-1C6", "1C8-1D4", "1D6-1D7", "1D9-1E7", "1EA-21D", "21F-231", "233-25F", "261-272", "274-27C", "27E-286", "288-290", "292-29A", "29C-2A1", "2A3-2B3", "2B6-2B9", "2BB-2BF", "2C1-2CF", "2D4", "2D9", "2DE", "2E3", "2E8-2E9", "2EE-2F2", "2F7-2FB", "2FD-2FE", "300-319", "326", "32B-33B", "33D-342", "344-34C"]
+residual = ["50", "55-5A", "5D-5F", "66", "83", "8D", "C2", "C5", "CB", "D8", "FF-10D", "10F-116", "118-11D", "11F-139", "13C-158", "15A-15F", "163", "165-1A1", "1A4", "1A7-1AC", "1AE-1B2", "1B4-1C0", "1C2-1C6", "1C8-1D4", "1D6-1D7", "1D9-1E7", "1EA-21D", "21F-231", "233-25F", "261-272", "274-27C", "27E-286", "288-290", "292-29A", "29C-2A1", "2A3-2B3", "2B6-2B9", "2BB-2BF", "2C1-2CF", "2D4", "2D9", "2DE", "2E3", "2E8-2E9", "2EE-2F2", "2F7-2FB", "2FD-320", "325-344", "346-34C"]
 
 [frontier.secondary-program-browser]
 function = "UpdateSecondaryProgramBrowser"

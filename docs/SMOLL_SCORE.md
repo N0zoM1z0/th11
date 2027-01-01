@@ -65,11 +65,10 @@ literal `0.99`.
 
 Publication is now exact across all 225 bytes and both fields; see the
 loop-layout finding below. The complete draw remains a frontier. Its
-843-byte source owner compares against all 845 native bytes, with all 22
-candidate fields replayed and 737 differing positions. It calls the actual
-renderer member and recovers the native call arguments. Open work is its
-dynamic alignment frame, player/alpha/digit registers and sprite-source
-aliases. See the renderer-callee finding below.
+current 838-byte cold candidate has 572 positioned differences against all
+845 native bytes. It retains all 22 field roles and aligns 13 of them. The
+standalone renderer graph restores the compact frame and leaves player,
+alpha and digit-loop register decisions open. See the renderer finding below.
 
 Exact registration is recorded in
 `.analysis/smoll-score-runtime-registration-20261201.log`; affected cold replay
@@ -318,12 +317,13 @@ calls. The attested listing and independent PE decode also identify the four
 quad operands as addends on one base. The 843-byte cold popup pairs every role
 but aligns no field sites. Its four exact neighbors pass the same cold build.
 
-Linking the current `AnimationVmDraw.cpp` member, which already rounds with
-`FRNDINT`, restores the native unaligned-frame prologue and aligns 13 of the
-22 fields. Substituting that member in the combined renderer and linking the
-verified standalone renderer object give the same 838-byte popup with 572
-positioned differences, down from 737. Neither link reproduces the full
-renderer extent or the popup's remaining player and digit-loop registers.
-Keep the current canonical family and the private `current-member-in-amalgam`
-control. Evidence:
-`.analysis/popup-draw-next/{goal15-native-and-cold-fields,goal15-field-replay,current-renderer-donor-goal15,digit-age-and-alpha-goal15}.log`.
+Using the maintained `AnimationVmDraw.cpp` member, which already rounds with
+`FRNDINT`, recovers the native prologue without dynamic stack alignment. A
+separate cold link in `build/match-linked/DrawSmallScorePopups` with the
+standalone member and quad sources reproduces the 838-byte warm control:
+all 22 field roles, 13 at native sites, and 572 positioned differences
+(down from 737). The compact graph does not reproduce the renderer's full
+extent; the renderer and all four exact popup neighbors still pass in their
+existing graphs. Evidence: `.analysis/popup-draw-next/`, especially
+`modular-renderer-cold-fields-goal19.log` and
+`modular-renderer-preserved-receipts-goal19.log`.
