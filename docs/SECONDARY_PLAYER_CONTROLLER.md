@@ -6,10 +6,9 @@ see [SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md).
 
 `UpdateSecondaryPlayerController` at `0x431070` has maintained source in
 `src/SecondaryPlayerController.cpp`. Its 2,888-byte owner includes one alignment
-NOP and five switch cells. The current configured diagnostic is 2,852 bytes
-with 2,144 masked and 2,499 positioned differences. The [wide control](#combine-the-native-drop-joins-and-region-cursors-without-a-forced-timer-spill)
-recovers the native drop-call ABI but is not exact. Earlier measurements below
-report their own checkpoints.
+NOP and five switch cells. The [current warm comparison](#keep-the-native-drop-arguments-in-the-controller-link)
+replays all 102 native field roles and leaves 1,876 positioned differences.
+The candidate remains four bytes short and has two extra countdown operands.
 
 ## Standalone movement accessors
 
@@ -994,6 +993,16 @@ the field a MAP symbol; the current literal pools into anonymous storage
 outside the primary object's data contribution. Keep the named control for
 when the tier layout is recovered. Evidence:
 `.analysis/player-controller-next/{native-tier-successors,current-drop-tier-control-edges,current-death-drop-pi-binding}.log`.
+
+The linked unit now declares all 102 native field sites: 38 direct calls,
+58 external absolute fields, and the local table root and its five cells.
+The attested Ghidra listing and a separate PE decode agree on the byte sites;
+three linked contexts corroborate the roles. Both input tests address
+`g_InputState + 0x118`. The manifest names the promoted π using the existing
+`SecondaryHostMotionOperands::Pi` binding from the retained control. The two
+native double-one slots belong to timer advances, not to the candidate's two
+extra countdown subtracts. Evidence:
+`.analysis/player-controller-next/{review-controller-bindings,goal4-current-controller-roles}.log`.
 
 ### Keep full-extents and half-extents bounds separate
 
