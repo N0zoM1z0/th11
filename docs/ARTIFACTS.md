@@ -18,10 +18,13 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 42 rejected popup, joystick and menu trial links, freeing
-**19.8 MiB** including generated sources and cached objects. Kept configured
-outputs, recipes, logs and the compact-frame popup control.
-Inventory: `.analysis/storage/popup-joystick-score-name-goal15-cleanup.log`.
+Removed 39 superseded replay-stage trial links and four unconfigured
+old outputs, along with their regenerable sources and cached objects. The
+cleanup freed **44.2 MiB**. The current configured families and the useful
+387-, 388-, and 386-byte replay-stage controls remain in place. Archived
+receipts for the retired outputs are in `.analysis/storage/handoff-retired-receipts/`;
+those receipts are historical and cannot verify the removed artifacts.
+Inventory: `.analysis/storage/handoff-stage-and-retired-cleanup.log`.
 
 ## Archived evidence
 

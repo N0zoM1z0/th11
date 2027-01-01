@@ -1,9 +1,9 @@
 # Secondary replay stage lifecycle
 
-All functions below are plain C++ (rewritten 2026-11-14 from withdrawn
-`__asm` copies). The integer-position helper and 441-byte replay loader now have strict
-exact proof. Other replay lifecycle functions remain nonexact;
-`config/functions.csv` notes hold their current measurements.
+These functions use natural C++. The integer-position helper and 441-byte
+replay loader have strict exact proofs. The other rows below are frontiers.
+The related [segment allocator](REPLAY_WRITING.md#segment-allocator-0x437300)
+is already exact in the real writer link.
 
 | Function | Address | Bytes | Comparison | Remaining gap |
 | --- | --- | ---: | --- | --- |
@@ -12,6 +12,37 @@ exact proof. Other replay lifecycle functions remain nonexact;
 | `UpdateSecondaryReplayStage` | 436DA0 | 388 | 401/388 bytes (cold) | candidate aligns its frame and keeps the state in EBX; native keeps it in ESI and copies it to EBX for the append |
 | `InitializeReplayHeaderStorage` | 420D80 | 137 | 30/40 | zero-byte and version stores scheduled after the default copy |
 | `SetSecondaryIntegerPlayerPosition` | 435630 | 110 | 22/22 | Exact (cold strict linked-PE zero byte differences, 2 DIR32 fields) |
+
+## Stage transition control with the real gameplay caller
+
+The maintained cold stage transition is 401 bytes against 388 native and
+emits two extra reads of `g_StageVariant`. Capturing one selection for the
+recording-slot write and focus lookup, and another for playback, removes
+both redundant reads in a warm control. With the actual gameplay caller
+and `AnimationVmFactory.cpp` linked, the 387-byte candidate restores the
+native four-byte stack frame, ESI state, and EBX/EDI append arguments. All
+23 field roles pair; 250 positioned differences remain. The wider version
+of this link also preserves the 1,149-byte gameplay caller in the diagnostic
+comparison. The smaller caller link does not reproduce that caller.
+
+Preloading the power before the score store gives a 388-byte control with
+231 positioned differences. Making just that load volatile gets to 166
+positioned differences but loses two bytes; it is an allocation diagnostic,
+not a source change. The next useful task is to restore the scoring store
+registers and final recording-focus address calculation in the real-caller
+graph before cold-replaying consumers. Leave the maintained C++ unchanged
+until that comparison improves.
+
+Local recipes and evidence are in `.analysis/replay-writer-next/`:
+`stage-lifecycle-selection-lifetimes-goal45.py`,
+`stage-lifecycle-real-caller-goal45.py`,
+`stage-lifecycle-score-and-focus-goal45.py`, and
+`stage-lifecycle-role-replay-goal45.log`. Under
+`build/probe-ltcg/lk/secondary-replay-stage-lifecycle/`, use
+`stage-life-goal45-graph-selection-real-caller-and-emitter-deps` for the
+387-byte control that preserves the gameplay caller, or
+`stage-life-goal45-graph-snapshot-preload-power-before-score-replay-min` for
+the 388-byte stage-only comparison with that caller still linked.
 
 ## Initializer 4356E0
 
