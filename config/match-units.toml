@@ -4415,6 +4415,26 @@ linkages = [
   { offset = 27, type = "REL32", symbol = "?EvaluateStageEasing@@YGMHM@Z", target = 0x459730, addend = 0x0 },
 ]
 
+[units.step-secondary-pair-tween-backlog]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/SecondaryPairTween.cpp"
+inputs = ["src/SecondaryActorState.hpp"]
+support_sources = ["probes/secondary-pair-tween-context.cpp", "src/StageTween.cpp", "src/StageEasing.cpp"]
+output_dir = "build/match-linked/SecondaryPairTween"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryPairTweenProbe@4"
+functions = ["StepSecondaryPairTween"]
+symbol = "?StepSecondaryPairTween@@YGPAUSecondaryVector2@@PAU1@PAUSecondaryPairTween@@@Z"
+target_address = 0x004191F0
+size = 673
+linkages = [
+  { offset = 0x13, type = "REL32", symbol = "?AdvanceStageTimer@@YGHPAUStageTimerView@@@Z", target = 0x00459270 },
+  { offset = 0x46, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 0x16B, type = "DIR32", symbol = "__real@4008000000000000", target = 0x00498168 },
+  { offset = 0x243, type = "REL32", symbol = "?SecondaryPairTweenFactor@@YGMPAUSecondaryPairTween@@@Z", target = 0x00419580 },
+]
+
 [units.advance-secondary-motion]
 artifact_kind = "linked-pe"
 source = "src/SecondaryActorMotion.cpp"

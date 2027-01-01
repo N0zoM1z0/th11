@@ -56,6 +56,22 @@ its instructions; the caller still grows. Keep the explicit output buffer
 while working on the pair body. Evidence:
 `.analysis/gpt-6.2-sol-boss190/resume/actor-pair-class-values.log`.
 
+## The animation pair tween is the native twin
+
+The actor step at `0x4191F0` and the animation step at `0x44E910` have
+identical 673-byte native instructions after pairing their four address
+fields. They share the timer and the `3.0` constant; their respective factor
+calls are distinct. The actor caller sets up the result in EBX, and its
+separate stack result does not overlap the tween being updated.
+
+The new `step-secondary-pair-tween-backlog` primary-TU link shares the
+factor's existing context. The unchanged actor source emits 673 bytes with
+352 masked differences; its exact factor still passes. This matches the
+actor dispatcher support contribution, so the narrow link is sufficient
+for testing the pair body. Evidence:
+`.analysis/pair-tween-next/native-shared-owner-and-actor-calls-goal23.log`
+and `narrow-pair-cold-goal23.log`.
+
 ## Independently reviewed small owners
 
 All twelve full spans have complete PE decoding, actual adjacent bytes,
