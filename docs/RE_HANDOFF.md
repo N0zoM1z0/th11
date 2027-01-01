@@ -68,8 +68,8 @@ table. [Dialogue step](SECONDARY_DIALOGUE.md#exact-elapsed-step-wrapper-at-0x41d
 ## Saved evidence
 
 The configured receipts for the dialogue interpreter, secondary HUD update,
-player controller and movement, and page `0F` are stale in this
-checkout. These verified-input warm comparisons are not new cold receipts.
+player controller, and player movement are stale in this checkout. Their
+verified-input warm comparisons are not new cold receipts.
 Paths are relative to the repository; they do not ship in a clone.
 
 | Use | Private image or recipe |
@@ -78,7 +78,7 @@ Paths are relative to the repository; they do not ship in a clone.
 | Dialogue/HUD | `build/probe-ltcg/lk/run-secondary-dialogue-frontier/dialogue-speech-scope-current-control` uses the verified movement object. In the same directory, `portrait-stage-seven-current-paired-control` gives 719/23 and `dialogue-speech-scope-co-located-paired-readable-increment-input` gives 895/23 without a volatile increment. |
 | Player controller | `build/probe-ltcg/lk/update-secondary-player-controller-backlog/controller-death-tier-current-support` substitutes the current verified emitter-reset object. The `controller-death-tier-named-death-drop-pi` sibling names the native π literal without changing the layout. |
 | Menu page `0D` | `build/match-linked/MenuMusicRoom` is the 31-support cold graph. See `.analysis/menu-room-next/scoped-real-page-cold-goal28.log` for the complete comparison. |
-| Menu page `0F` | `.analysis/replay-save-draw-next/keyboard-palette-with-current-ascii.log`: three positioned differences after 50 fields in the refreshed link. |
+| Menu page `0F` | `build/match-linked/MenuReplaySaveDrawAscii` is the six-support cold graph: 964 bytes and three register differences after 50 fields. |
 | D3D initializer | `build/match-linked/DeviceInitializationRuntime`: current cold comparison, 1,338 bytes and 13 differences after 116 fields. The real runtime caller remains, without the sound and session-release support. |
 
 Use `config/functions.csv` and `config/matches.csv` for status and proofs,

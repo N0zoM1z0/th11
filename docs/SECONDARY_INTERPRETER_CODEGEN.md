@@ -2,9 +2,9 @@
 
 **Current warm baseline:** the 7,093-byte owner has 142 positioned differences
 with maintained source and 132 with the private inline-dispatch control. Both
-measurements replay 193 field roles; neither is a strict match. The configured
-cold receipt is stale, and [frontiers.toml](../config/frontiers.toml) retains
-its 134 masked differences. See [trace completion](#let-the-trace-loop-carry-the-search-result)
+measurements replay 193 field roles; neither is a strict match. The current cold
+`RunSecondaryScriptWithPolar` link reproduces the 142 positioned differences;
+[frontiers.toml](../config/frontiers.toml) records the 134 masked differences. See [trace completion](#let-the-trace-loop-carry-the-search-result)
 or the [separate integer reader](#integer-argument-reader).
 
 The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
@@ -589,6 +589,14 @@ not restore the native join. In the current interpreter graph, the inlined
 helper forms grow the body to 7,109–7,269 bytes despite leaving the opcode's
 int-to-float conversion intact. Keep the existing pop and the 7,093-byte
 control. Evidence: `.analysis/interpreter-last/float-negate-conversion-join-goal14.log`.
+
+In the cold real-polar graph, reusing one running offset for the value and
+its tag shrinks the interpreter to 6,965 bytes. It does not preserve native
+pop layout. Copying the four-byte value with `memcpy` in the generic pop
+instead grows it to 7,097 bytes. Copying just the wide integer operand keeps
+7,093 bytes but adds differences. Preserve the two published top updates and
+the direct value loads. Evidence:
+`.analysis/interpreter-last/cell-read-and-tag-publication-goal34.log`.
 
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`

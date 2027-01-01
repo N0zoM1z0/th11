@@ -474,6 +474,17 @@ with signed glyph comparisons fixes none of the three bytes and changes
 the loop exit; a short glyph local grows the owner. Evidence:
 `.analysis/replay-save-draw-next/{keyboard-column-input-width-goal10-unique-modules,keyboard-counter-and-glyph-width-goal24}.log`.
 
+The cold `MenuReplaySaveDrawAscii` link cuts 13 support objects to six.
+It retains the real menu dispatcher, the score-name and replay-selection
+drawers, the key table, and both the ASCII format and append bodies. It
+replays all 50 fields with the same three differing bytes. Keeping either
+sibling alone reintroduces 64-byte stack alignment and gives 953 bytes;
+restoring the geometry objects does not change the complete keyboard loop.
+A 32-bit column named before the print call ties the baseline. A 16-bit
+column changes the comparison width, and testing against a computed last
+key shortens the body. Evidence:
+`.analysis/replay-save-draw-next/{keyboard-real-caller-scope-goal34.log,keyboard-real-caller-scope-strict-goal34.json,keyboard-postcall-column-goal34.log}`.
+
 Keep separate positions for the preview row, name/cursor, and keyboard. The
 name editor's `current >= 10` guard and one shared color reset after that
 guard recover both state-3 exits, including the active keyboard's two writes
