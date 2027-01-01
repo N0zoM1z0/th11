@@ -268,6 +268,20 @@ result pointer grows the owner to 2,524 bytes. Placement construction
 introduces C++ EH references absent from this owner. Keep the current join.
 Evidence: `.analysis/emitter-next/{main-factory-edges-current-goal37,case3-shared-factory-result-roles-goal37,case3-shared-factory-result-selection-goal37}.log`.
 
+Direct construction into the selected automatic ID slot gives a second
+control for the missing frame word. A non-allocating placement overload
+with a typed destination avoids the cleanup fields seen with generic
+placement new. Running the placement update as part of the factory's file
+argument preserves all 79 roles and the four main factory calls. Its
+207-byte prefix through `+0xCE` now matches after field replay, including
+the count spill at `+0x3C`. The whole body grows to 2,524 bytes: the common
+factory still pushes the script after placement, and the inactive-loop
+entry is longer. Keep this as a frame control, not the maintained source.
+Making the auxiliary clear and selector loads volatile loses the native
+count spill again. Naming the two placement coordinates or moving the
+inactive cursor setup does not recover the extent.
+Evidence: `.analysis/emitter-next/{selected-local-result-prefix,selected-local-result-construction-edges,auxiliary-selection-with-native-count-home-fields,inactive-id-advance-with-native-count-home-fields}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
