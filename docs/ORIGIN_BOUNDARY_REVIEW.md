@@ -216,6 +216,25 @@ outside either owner.
 
 Evidence: `.analysis/crt-memcmp-next/{complete-memcmp-spans.txt,replay-memcmp.py,strict-memcmp-goal32.jsonl}`.
 
+### Complete memcpy and memmove sections
+
+The 869-byte `_memcpy` and `_memmove` bodies have the same instruction
+layout. Their checked `_s` wrappers distinguish the two placements:
+`_memcpy_s` names the call to `0x0046D630`, and `_memmove_s` names the call
+to `0x0046D9A0`. The old masked scan mislabeled the latter as `_memcpy`.
+Each body replays all 48 fields, including the indexed-table addends
+(`LeadUpVec - 4`, `TrailUpVec + 16`) and the shared SSE2 availability word.
+The pinned initializer writes that word at `0x004C9CCC`; the attested target
+shows the write and both copy routines' reads.
+
+The two complete bodies, checked wrappers, `memset`, and their reviewed
+SSE2 helpers account for 2,781 bytes across 11 vendor contributions. All
+114 fields replay with zero differences. The copy bodies interleave code
+and tables, so the Ghidra code reviews use slices ending before the table
+cells; the archive replay covers the full physical sections.
+
+Evidence: `.analysis/crt-memcopy-next/{memmove-caller-and-sse-flag.txt,memcopy-complete-owners.txt,replay-memcopy-family.py,strict-memcopy-goal33.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
