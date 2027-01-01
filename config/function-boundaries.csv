@@ -2750,8 +2750,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x004724B4,0x0047262D,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the ?getArrayType@UnDecorator@@CA?AVDName@@ABV2@@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x0047262E,0x00472660,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the ?getLexicalFrame@UnDecorator@@CA?AVDName@@XZ symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x00472661,0x00472676,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the ?getDisplacement@UnDecorator@@CA?AVDName@@XZ symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
-0x00472677,0x0047268C,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the ?getGuardNumber@UnDecorator@@CA?AVDName@@XZ symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
-0x0047268D,0x004726A2,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the ?getGuardNumber@UnDecorator@@CA?AVDName@@XZ symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
+0x00472677,0x0047268C,reviewed,high,vc9-crt-archive-scan-2026-11-14,Complete 22-byte getCallIndex section from undname.obj. The call at 0x00473B85 distinguishes it from getGuardNumber.
+0x0047268D,0x004726A2,reviewed,high,vc9-crt-archive-scan-2026-11-14,Complete 22-byte getGuardNumber section from undname.obj. The call at 0x00474099 distinguishes it from getCallIndex.
 0x004726A3,0x004727D9,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the ?getVfTableType@UnDecorator@@CA?AVDName@@ABV2@@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x004727DA,0x0047287D,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the ?getStringEncoding@UnDecorator@@CA?AVDName@@PADH@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x0047287E,0x004728CF,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the ?getSignedDimension@UnDecorator@@CA?AVDName@@XZ symbol extent in undname.obj (libcmt.lib), matched with relocations masked."

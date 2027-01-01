@@ -312,6 +312,28 @@ through the CRT initialization evidence. The read path also uses the
 
 Evidence: `.analysis/crt-fileio-next/{io-complete-spans.txt,io-storage-and-entry-refs.txt,replay-io-family.py,strict-io-goal39.jsonl}`.
 
+### Complete CRT demangler sections
+
+`UnDecorator::composeDeclaration` (2,971 bytes) and `getOperatorName`
+(1,437 bytes) match the pinned VC9 `libcmt.lib(undname.obj)` after replaying
+106 and 76 fields respectively. `composeDeclaration`'s call at `0x00473B85`
+names `getCallIndex`, correcting the old `getGuardNumber` label at
+`0x00472677`. Its call at `0x00474099` reaches the actual `getGuardNumber`
+at `0x0047268D`. Their 22-byte bodies are otherwise indistinguishable.
+The single-character `DName` constructor and assignment likewise have
+identical archive bytes and relocation, but share one target body.
+
+The two indirect-type parsers, `getTypeEncoding`, `getBasicDataType`,
+and the related entries bring the comparison to 8,916 bytes in 11 complete
+code contributions, with 380 replayed fields and zero differences. The
+type parsers include 15 in-section jump cells and the 11 selector bytes
+in `getBasicDataType`. The constructor stores bind the shared 58-byte
+zero-initialized state at `0x004A8C98`. The operator and RTTI tables share
+one 384-byte archive contribution at `0x00492070`, with all 96 pointers
+checked against their archive literals.
+
+Evidence: `.analysis/crt-undname-next/{demangler-code-spans.txt,demangler-indirect-spans.txt,replay-demangler.py,strict-demangler-goal45.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
