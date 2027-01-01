@@ -140,13 +140,17 @@ A pitch snapshot alone leaves the ending-script contribution unchanged.
 Three independent RGB444 bitfields grow it to 802 bytes, with 778 masked
 differences. A switch in the focused link restores the native format-test
 order and reduces the masked residual to 751, but still has a `0x0C` frame
-instead of `0x18`. The explicit two-stage RGB444 pack plus width and pitch
-snapshots reaches 853 bytes without improving on the switch. Keep the source
-unchanged and next examine the A8 loop's two cursor live ranges: native
+instead of `0x18`. With the two-stage RGB444 pack and a width carried across
+opaque pixels, the switch reaches 869 bytes, but its 756 masked differences
+are worse. Width and pitch snapshots reduce the workspace references from
+15 to 13; the two residual extra references are both to pitch, which C2 still
+loads on each vertical-neighbor path. A typed BGRA cursor leaves the 869-byte
+result unchanged. Next examine the A8 loop's two cursor live ranges: native
 carries both the pixel base and a pointer biased by two bytes, with different
 uses at the color writes. Evidence: `.analysis/text-fill-next/`
 (`native-and-ending-support-goal.log`, `primary-cold-goal21.log`,
-`channel-and-pitch-goal21.log`, `dispatch-width-and-4444-goal21.log`).
+`channel-and-pitch-goal21.log`, `dispatch-width-and-4444-goal21.log`,
+`dispatch-width-row-cursors-goal21.log`, `dispatch-bgra-cursors-goal21.log`).
 
 ### Independent pixel operations (2026-12-13)
 
