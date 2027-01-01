@@ -218,6 +218,13 @@ registers. Use these verified support objects to retest the scene merge
 before changing the render cursor. Evidence:
 `.analysis/actor-creation-next/{rebuilt-caller-positioned-goal63,creation-registers-goal63}.log`.
 
+The word merge alone moves the 13 differences to the update-call and
+render-default window. Combining it with the render cursor recovers the
+same six register differences as the smaller host graph, with all 14 fields
+at native sites. Changing the merge helper, the group clear to a word copy,
+or the effect-ID reference does not change those registers. Evidence:
+`.analysis/actor-creation-next/{relink-creation-from-direct-position-goal63,scene-phase-input-epochs-goal64}.log`.
+
 The same link contains the 706-byte constructor with all 12 native field
 roles, six at native offsets. Its vftable starts with the native execution
 adapter and global-integer reader, confirming the constructor's vftable

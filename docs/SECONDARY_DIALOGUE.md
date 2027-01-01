@@ -665,6 +665,15 @@ stack operands, and the third position's Z store moving from `+0x279` to
 rather than moving the factory results again. Evidence:
 `.analysis/dialogue-next/{constructor-in-rebuilt-actor-consumers-goal64,constructor-actor-frame-uses-goal64}.log`.
 
+Capturing the third vector, initializing the text state, then copying that
+vector restores the native Z-store position. The real-caller warm link has
+25 differences, all in the frame allocation and stack operands; all 24
+fields still replay at native sites. Putting the constructor object first
+in the same link gives the same result. Scalar float assignments instead
+remove the third vector scratch and shrink the body to 680 bytes. The
+maintained source is unchanged while the frame is investigated. Evidence:
+`.analysis/dialogue-next/{relink-constructor-copy-goal64,relink-constructor-scratch-goal64}.log`.
+
 ## Complete replacement and actor cleanup paths (2026-12-02)
 
 The two actor cleanup routines now replay exactly in separate cold links:
