@@ -14,6 +14,9 @@ with 6 differing at `2D09..2D0E`
 [One instruction left](#2026-12-27-later-one-instruction-left); the other
 sections record earlier experiments and their results at the time.
 
+The current cold [dispatcher context](#keep-the-dispatch-abi-in-a-smaller-link)
+uses 99 support objects and retains the exact vector-reset helper.
+
 ## Use local and world references for the unflagged beam position
 
 `StoreBeamPosition` only feeds `1AD/1B2`. Use the indexed local X and Y for
@@ -2736,3 +2739,23 @@ short ordered-decoder control. Two successive divisions by two also keep
 the short frame, and subtracting the remainder before division grows the
 owner. Neither recovers the native allocation with `cdq`. Evidence:
 `.analysis/actor-last/{actor-goal11-signed-divide-full-hunks,spawn-division-sign-goal11,spawn-signed-word-quotient-goal24}.log`.
+
+## Keep the dispatch ABI in a smaller link
+
+`ExecuteSecondaryActorInstructionReduced` drops 22 support objects while
+retaining the real entry, adapter, and every previously linked direct
+callee. The cold 16,556-byte contribution has the same six instruction-byte
+differences after all 770 fields are replayed. The colocated
+`ResetSecondaryHostVector` still matches all 27 bytes after three fields.
+Keep `MenuPracticeStageSupport`: excluding it removes the `push 8` at
+`+0x792`. Excluding both dialogue initialization and its HUD caller shifts
+the dialogue call near `+0x2CA6`. The lower-level geometry can be split,
+but dropping `AnimationVmDraw` and `RenderBatch` together with it changes
+the spawn count register.
+
+Copying the projected X origin with `memcpy` restores the extent with the
+native spell-entry order, but changes the capture schedule and moves fields.
+Copying Y or Z, or copying decode bytes, keeps the 16,540-byte control. The
+maintained source and the six-byte gap are unchanged.
+
+Evidence: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.
