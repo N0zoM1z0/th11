@@ -18,11 +18,11 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 21 rejected actor, item and HUD warm links and their generated
-source and object-cache entries, freeing **23.7 MiB** of allocated storage.
-The recipes and logs remain under `.analysis/`; configured output families
-and working controls were kept. Inventory:
-`.analysis/storage/actor-item-hud-arm-controls-goal-cleanup.log`.
+Removed 25 rejected actor, controller and death warm links and their
+generated source and object-cache entries, freeing **22.6 MiB** of allocated
+storage. The recipes and logs remain under `.analysis/`; configured output
+families and working controls were kept. Inventory:
+`.analysis/storage/controller-death-actor-goal-cleanup.log`.
 
 ## Archived evidence
 

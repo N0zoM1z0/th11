@@ -906,7 +906,10 @@ native countdown keeps `1.0` on the x87 stack for the status timer. Keeping
 the slow-step rounding while substituting `-= 1.0f` or `+= -1.0f` still
 emits both double-memory subtracts. Moving the volatile qualifier to the
 step read changes one additional byte without removing either field.
-Evidence: `.analysis/player-controller-next/countdown-fast-literal-folding-fields.log`.
+An integer or double frame argument still folds the fast subtract to a
+memory operand. Turning on floating-point environment access in the helper
+grows the body and loses two scale-comparison roles without removing those
+subtracts. Evidence: `.analysis/player-controller-next/{countdown-fast-literal-folding-fields,current-countdown-c2-folding}.log`.
 
 All 27 affected exact units passed in 18 cold contexts. The rebuilt actor
 frontier still has six differences after all 770 fields replay. Evidence:
@@ -981,9 +984,16 @@ Placing the lower-tier labels immediately after the seven-drop loop does
 not put them there in the linked image. VC9 still emits the power tests
 before the loop and branches out to the shared stores. Splitting or joining
 the two three-unit cases ties at 2,820 bytes and 1,860 masked differences.
-Keep the current 2,884-byte source until the native high-tier fallthrough
-and lower-tier landings can be reproduced together. See
-`.analysis/player-controller-next/native-tier-successors.log`.
+A warm relink with the verified current emitter-reset object reproduces all
+102 native field roles and 1,876 positioned differences. Giving the high
+tier a shared store-entry suffix brings the body down to 2,852 bytes, but
+still does not put the lower tiers after the loop. The drop-angle multiply
+uses the same promoted `float` π at `0x497E80` as the actor dispatcher.
+Using its existing named constant preserves the full diagnostic and gives
+the field a MAP symbol; the current literal pools into anonymous storage
+outside the primary object's data contribution. Keep the named control for
+when the tier layout is recovered. Evidence:
+`.analysis/player-controller-next/{native-tier-successors,current-drop-tier-control-edges,current-death-drop-pi-binding}.log`.
 
 ### Keep full-extents and half-extents bounds separate
 

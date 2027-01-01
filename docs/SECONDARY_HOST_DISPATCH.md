@@ -2705,8 +2705,11 @@ Moving the entire relative-spawn arm or spell arm into an inlined helper
 still gives `0x308` with the native decoder order. With the index first, the
 spell helper keeps `0x310` but leaves 14 differences: the original six plus
 an earlier x87 sum. Moving the projection operation alone into a helper
-shrinks the owner further. Keep both arms in the dispatcher and look for a
-live-range change before revisiting the helper boundaries. Evidence:
-`.analysis/actor-last/{dispatch-arm-boundaries-goal.log,goal-arm-control-strict.json}`.
+shrinks the owner further. Binding the world-position address across the
+packet clear keeps the `0x308` frame and adds differences around the
+coordinate setup. Changing the word offset's signedness or sharing the
+payload base also leaves the allocation unchanged. Keep both arms in the
+dispatcher. Evidence:
+`.analysis/actor-last/{dispatch-arm-boundaries-goal.log,goal-arm-control-strict.json,spawn-prefix-lifetimes-continuation.log}`.
 
 Other evidence: `.analysis/actor-last/{after-music-room-baseline.json,spell-name-loop-value-order.log,spawn-relative-position-publication.log,spell-name-entry-displacement.log,spawn-shared-entry-and-operands.log,spawn-count-clear-boundary.log}`.
