@@ -2,11 +2,11 @@
 
 **Current comparison:** `RunSecondaryScriptWithPolar` has 142 positioned
 and 134 masked differences across 7,093 bytes with maintained source. A
-warm link with the updated dialogue object reproduces that result. A private
-[operand-pair control](#separate-predicate-operands-from-arithmetic)
-reduces the positioned residual to 119, or 113 with the earlier trace
-control. All three links pair 193 field roles, but their trace call sites
-still differ from the target.
+warm link with the updated dialogue object reproduces that result. The best
+private link, combining the [operand pair](#separate-predicate-operands-from-arithmetic)
+with [two negation exits](#keep-the-unconverted-negation-word-live),
+leaves 53 positioned differences after pairing all 193 fields. The footer
+trace call remains four bytes late.
 
 The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
 At the first checkpoint:
@@ -611,11 +611,29 @@ loop shrinks the body to 7,029 bytes and changes the entry convention.
 
 Combining the left-first helper with the trace cursor and inline host call
 leaves 113 positioned differences, with the footer trace field four bytes
-late (`+0x19FA` versus `+0x19F6`). Keep both controls for the remaining
-negation, operand and trace work. None changes tracked source while the
-shared dialogue replay is running.
+late (`+0x19FA` versus `+0x19F6`). Both forms also match the 142-byte
+`UpdateSecondaryScripts` caller after replaying its three fields in its
+own warm link.
 
-Evidence: `.analysis/interpreter-last/{current-dialogue-and-predicate-operands-goal48.log,predicate-left-output-positioned-delta-goal48.log}`.
+Evidence: `.analysis/interpreter-last/{current-dialogue-and-predicate-operands-goal48.log,predicate-left-output-positioned-delta-goal48.log,predicate-caller-warm-goal48.log}`.
+
+### Keep the unconverted negation word live
+
+Opcode 85 calls the same inline publisher from two source paths. The
+no-conversion path passes the raw word; conversion and underflow read the
+result cell. VC9 merges the publisher, keeping the raw word in EDX when
+no reload is needed. This matches the complete 86-byte arm in place and
+also restores all 44 bytes of the unchanged opcode 78. Across the owner,
+69 previously differing bytes match and nine matching bytes change, taking
+the 113-difference control down to 53.
+
+All 61 jump cells still agree. The remaining differences are chiefly the
+stack-address encodings, 16 bytes in the trace arm and three in the host
+call. Splitting the remaining relational pops explicitly makes the owner
+36 bytes longer; wrapping the float operands does not improve the result.
+Keep the 53-difference control private until its affected cold checks.
+
+Evidence: `.analysis/interpreter-last/{float-pairs-and-negate-goal49.log,negate-positioned-delta-goal49.log,negate-residual-by-arm-goal49.log}`.
 
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
