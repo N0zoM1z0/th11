@@ -79,6 +79,7 @@ Paths are relative to the repository; they do not ship in a clone.
 | Player controller | `build/probe-ltcg/lk/update-secondary-player-controller-backlog/controller-death-tier-current-support` substitutes the current verified emitter-reset object. The `controller-death-tier-named-death-drop-pi` sibling names the native π literal without changing the layout. |
 | Menu page `0D` | `build/match-linked/MenuMusicRoom` is the 31-support cold graph. See `.analysis/menu-room-next/scoped-real-page-cold-goal28.log` for the complete comparison. |
 | Menu page `0F` | `build/match-linked/MenuReplaySaveDrawAscii` is the six-support cold graph: 964 bytes and three register differences after 50 fields. |
+| Replay initializer | `build/match-linked/SecondaryReplayInitializationCore` is the 19-support cold graph: 1,381/1,380 bytes. All 73 fields pair; the only instruction differences after rebasing are in the playback cursor window. |
 | D3D initializer | `build/match-linked/DeviceInitializationRuntime`: current cold comparison, 1,338 bytes and 13 differences after 116 fields. The real runtime caller remains, without the sound and session-release support. |
 
 Use `config/functions.csv` and `config/matches.csv` for status and proofs,

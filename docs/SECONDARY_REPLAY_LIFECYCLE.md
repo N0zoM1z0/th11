@@ -62,6 +62,17 @@ to ECX. Reusing the scaled word directly removes the duplicate but folds away
 the final link address again. Both controls pair all 73 fields. Evidence:
 `.analysis/replay-init-next/{goal9-current-writer-fields,stage-cursor-word-units-goal9,stage-cursor-single-scale-goal9}.log`.
 
+The cold `SecondaryReplayInitializationCore` link keeps the real recording
+and playback factory entry, the current writer, and the stage loader with
+19 support objects instead of 31. It still emits 1,381 bytes; after replay
+of all 73 fields and the two displaced branches, every byte outside the
+cursor window agrees. The frontier now names the actual segment append,
+`operator new`, and `memset` entries rather than the old diagnostic aliases.
+Copying the cursor words with `memcpy` does not close the window: with a
+single scaled index, VC9 folds away the final link `LEA`; with a separate
+typed link expression, it scales the index twice.
+Evidence: `.analysis/replay-init-next/{replay-init-core-aligned-goal38,replay-init-live-graph-and-copies-fields-goal38}.log`.
+
 ## Loader 436B60
 
 Copies the filename to `state+0x1DC`. Without status bit 0x20 it reads
