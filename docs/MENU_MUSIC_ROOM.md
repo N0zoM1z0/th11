@@ -439,6 +439,15 @@ into the opening slot helper leaves 30 differences; making the slot write
 volatile moves three switch destinations. Keep the ordinary publication.
 Evidence: `.analysis/menu-room-next/{goal-native-opening.txt,goal-opening-call-boundaries.log,goal-opening-lookup-and-cleanup.log}`.
 
+The current menu, music-stream and sound-queue objects from the verified
+`menu-difficulty-selection` family also reproduce 2,668 bytes and 29
+positioned differences. The opening row still reads the returned ID twice,
+with the slot store between the two reads. `__restrict` on either reference
+leaves that sequence unchanged. Copying the result once into a local removes
+the reload but displaces later code (422 differences); copying the same word
+with `memcpy` does not improve it. Evidence:
+`.analysis/menu-room-next/{menu-current-verified-sound-donors,row-id-aliasing-and-loader-count,row-publication-copy-and-parser-order}.log`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and

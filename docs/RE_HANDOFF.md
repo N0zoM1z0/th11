@@ -62,7 +62,7 @@ Paths are relative to the repository; they do not ship in a clone.
 | Script trace | `build/probe-ltcg/lk/run-secondary-script-frontier/goal-interpreter-best-control` uses current `update-secondary-scripts` support. |
 | Dialogue/HUD | `build/probe-ltcg/lk/run-secondary-dialogue-frontier/dialogue-speech-scope-current-control` uses the verified movement object. In the same directory, `portrait-stage-seven-current-paired-control` gives 719/23 and `dialogue-speech-scope-co-located-paired-readable-increment-input` gives 895/23 without a volatile increment. |
 | Player controller | `build/probe-ltcg/lk/update-secondary-player-controller-backlog/controller-death-tier-current-support` substitutes the current verified emitter-reset object. The `controller-death-tier-named-death-drop-pi` sibling names the native π literal without changing the layout. |
-| Menu page `0D` | `build/probe-ltcg/lk/menu-music-room/fresh-menu-and-stream` and `.analysis/menu-room-next/relink-current-menu-and-stream.py`. |
+| Menu page `0D` | `build/probe-ltcg/lk/menu-music-room/fresh-menu-and-sound-donors` and `.analysis/menu-room-next/relink-menu-with-sound-donors.py` use the current menu, stream, and sound-queue objects. |
 | Menu page `0F` | `.analysis/replay-save-draw-next/keyboard-palette-with-current-ascii.log`: three positioned differences after 50 fields in the refreshed link. |
 | D3D initializer | `build/probe-ltcg/lk/initialize-d3-d-device-backlog/device-mode-descriptor-current-support`: 13 positioned differences after 116 fields with the two current sound-related support objects. |
 
