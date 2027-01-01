@@ -18,10 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 39 rejected device, program-browser, and item-update probe links and
-their generated source and object-cache entries, freeing **26.4 MiB**.
-Kept the recipes, logs, configured outputs, and three current controls.
-Inventory: `.analysis/storage/device-browser-item-goal6-cleanup.log`.
+Removed 39 rejected actor, item-update, and pause-draw links and one
+incomplete build, freeing **29.0 MiB** including generated sources and
+cached objects. Kept the recipes, logs, configured outputs, and three
+pause controls. Inventory: `.analysis/storage/actor-item-pause-goal7-cleanup.log`.
 
 ## Archived evidence
 

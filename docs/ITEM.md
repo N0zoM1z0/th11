@@ -401,6 +401,13 @@ the same helper does not recover the Y add. Volatile X operands in state 3
 shrink the owner by four bytes; ordinary references there leave X unchanged.
 Evidence: `.analysis/item-next/{falling-height-attraction-depth-cold-goal6.json,falling-height-attraction-depth-scoped-goal6.log,state3-x-after-falling-height-goal6.log}`.
 
+Changing state-3 position and movement parameters to pointers leaves the
+14-difference control unchanged. Returning the vector by value loses four
+bytes, and passing the three velocity fields separately adds four. The
+falling controller carry still adds eight bytes when the pickup bounds use
+double zero, signed zero or inline component helpers. Evidence:
+`.analysis/item-next/{state3-x-movement-scope-goal7,retain-falling-controller-goal7}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

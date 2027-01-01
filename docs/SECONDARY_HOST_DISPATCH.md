@@ -2635,6 +2635,12 @@ has six differences after replaying all 770 fields against its verified cold
 receipt. See `.analysis/actor-last/{spawn-argument-home,spawn-second-coordinate-home,spell-name-split-inline}.log`
 and `name-boundary-baseline-strict.json` in the same directory.
 
+The cold item-height checkpoint reproduces the six differences. With the
+native spell entry, passing the projected spawn's origin and offset by
+value yields 16,572 bytes; passing the operand span or offset reference
+instead ties the 16,540-byte control with swapped registers. Neither moves
+the Y read before the X reader. Evidence: `.analysis/actor-last/{goal7-post-item-baseline.json,projected-relative-coordinate-formals-goal7.log}`.
+
 Keeping the native name entry while changing the existing record reads in
 `12C`, `155`, or `1AD` did not recover the `0x310` frame. The frame also stays
 at `0x308` when an inline helper returns the `100` word count after clearing

@@ -176,6 +176,16 @@ more of the timestamp test, so keep both comparisons. `DrawPauseNameEntry`
 retains its 358-byte body and 19 fields. Evidence:
 `.analysis/pause-draw-next/{goal5-maintained-ranking-before,ranking-full-extent-control-side,ranking-full-extent-cold-fields-goal5,goal5-maintained-name-after}.log`.
 
+An inlined test with a relative low-word reference and a row receiver for
+the high word reproduces the timestamp test in the 1,189-byte control.
+Reading the undated name through the same group view as the date retains
+both `LEA`s at the native offsets. They still combine the row first, and
+recomputing the undated name moves the tail and table by four bytes. That
+1,197-byte control pairs all 70 fields and leaves 132 positioned
+differences, but cannot pass the full-extent check. Use it to isolate the
+address grouping without reintroducing the undated lookup.
+Evidence: `.analysis/pause-draw-next/{ranking-word-record-alias-goal7,ranking-two-leas-with-dual-address-goal7}.log`.
+
 The native keyboard's first glyph reuses the ASCII manager that reset the
 color to white. Only the backward edge reloads it before a glyph. Carrying
 that receiver fixes the loop's color register, but VC9 moves the reload to
