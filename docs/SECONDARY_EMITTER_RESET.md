@@ -259,6 +259,15 @@ factory sites. Keep the maintained layout and use the split control to
 separate the result-slot setup from the common placement edge.
 Evidence: `.analysis/emitter-next/{goal9-c2-stack-colors,goal9-normalized-frame-words.log,goal9-split-result-frame-words.log,aim-and-final-result-homes-goal9-fields.log}`.
 
+Tracing all six cells in the current cold image confirms that cases 2, 3,
+and 5 reach the same factory at `+0x86F` (native `+0x86B`). The remaining
+problem is the incoming placement and result-address setup, not the call
+count. Explicitly sharing the case-3 factory in source still reaches one
+call but loses one native table destination; assigning through a selected
+result pointer grows the owner to 2,524 bytes. Placement construction
+introduces C++ EH references absent from this owner. Keep the current join.
+Evidence: `.analysis/emitter-next/{main-factory-edges-current-goal37,case3-shared-factory-result-roles-goal37,case3-shared-factory-result-selection-goal37}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local

@@ -464,6 +464,12 @@ parser schedule. Returning the published ID as a typed value still raises the
 positioned residual to 422, so keep the original result reference. Evidence:
 `.analysis/menu-room-next/{scoped-real-page-cold-goal28,scope-room-split-goal28,label-cursors-and-row-result-goal28}.log`.
 
+Binding the loader result through `textBuffer` or binding the first copied
+character through a reference leaves the same 29 positioned differences.
+Copying the footer ID as a word shifts the next animation and loader fields
+and raises the residual to 190. Neither changes the source baseline.
+Evidence: `.analysis/menu-room-next/loader-footer-and-parser-roles-goal37.log`.
+
 ## Exact line copy
 
 `CopyMenuMusicLine` reads the remaining count before it writes the NUL and
