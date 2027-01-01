@@ -18,11 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 56 rejected laser, device, keyboard and tween warm links and their
-generated source and object-cache entries, freeing **32.5 MiB** of allocated
-storage. The recipes and logs remain under `.analysis/`; configured output
-families and working controls were kept. Inventory:
-`.analysis/storage/beam-device-keyboard-tween-goal-cleanup.log`.
+Removed 16 rejected dialogue warm links and their generated source and
+object-cache entries, freeing **18.6 MiB** of allocated storage. The recipes,
+logs, configured outputs and two current dialogue controls were kept.
+Inventory: `.analysis/storage/dialogue-speech-control-goal-cleanup.log`.
 
 ## Archived evidence
 

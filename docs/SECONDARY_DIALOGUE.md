@@ -775,4 +775,12 @@ environment access or FP exceptions on the separate clear leaves the same
 result. Evidence:
 `.analysis/dialogue-next/{separate-clear-case-widths,separate-clear-speech-side,separate-clear-fp-call-state}.log`.
 
-Evidence: `.analysis/dialogue-next/{paired-existing-owner-source-controls,paired-dialogue-source-composition,separate-clear-compiler-boundary}.log`.
+Naming the text-offset zero before dispatch or binding the first destination
+by reference does not restore opcode 7's missing four bytes in the maintained
+link. Moving only the clear definition into the dialogue TU also worsens that
+body, though strict comparison independently matches the relocated helper's
+70 bytes and both fields. The paired portrait control with a non-volatile
+stage-7 increment retains 6,980 bytes, 895 positioned differences, and the
+23-difference HUD. Use it to evaluate further TU grouping changes without
+changing the current 2,852/23 baseline. Evidence:
+`.analysis/dialogue-next/{speech-offset-scope-and-factory-width,co-located-current-speech-goal,co-located-paired-stage7-goal}.log`.
