@@ -295,6 +295,23 @@ account for 4,888 bytes in 23 archive code contributions and 172 replayed
 code fields, with zero differences. Evidence:
 `.analysis/crt-heap-next/{heap-owner-spans.txt,heap-storage-and-throw-xrefs.txt,replay-heap-family.py,strict-heap-goal38.jsonl}`.
 
+### Complete CRT file read and write paths
+
+The wrapper at `0x0046F19C` belongs to `write.obj`, not `locking.obj`.
+Both archive sections match with relocations masked, but the call at
+`0x0046F236` reaches the complete `__write_nolock` body. The alternate
+archive names `__locking_nolock` at that field. The actual call settles the
+identity of the wrapper and its ten-byte cleanup.
+
+The two read and two write sections match 3,790 bytes after replaying all
+101 code fields. Each locked wrapper's scope record points to its own
+archive-local cleanup; those cleanup bytes are counted only once. The
+unlocked paths bind the Win32 calls by IAT name and the descriptor globals
+through the CRT initialization evidence. The read path also uses the
+256-byte `__lookuptrailbytes` table from `read.obj`.
+
+Evidence: `.analysis/crt-fileio-next/{io-complete-spans.txt,io-storage-and-entry-refs.txt,replay-io-family.py,strict-io-goal39.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
