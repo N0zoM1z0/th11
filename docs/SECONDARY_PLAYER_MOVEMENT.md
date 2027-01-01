@@ -335,3 +335,13 @@ Rebuilding against the current controller inputs reproduces the full
 stop-left call and a snapshot on the no-call path shrinks the owner to
 2,864–2,880 bytes and loses the matching prefix. Keep that control separate.
 Evidence: `.analysis/movement-next/{post-death-movement-fields,transition-stopped-sign-edges}.log`.
+
+A warm link with the current emitter reset and projectile objects still pairs
+all 71 fields and gives 1,841 positioned differences. Routing the idle edges
+through shared labels produces 2,848 bytes and loses the matching prefix.
+Placing the idle cases before the sign changes keeps 2,896 bytes but raises
+the residual to 1,886. In the late emitter loop, moving conversion into an
+inline publisher adds two differences at the same extent; passing the stored
+ID references shrinks the body to 2,888 bytes. Keep the transition and
+publisher changes separate. Evidence:
+`.analysis/movement-next/{transition-idle-labels-goal57,transition-signed-edge-order-goal57-fields,emitter-publish-boundary-goal57-fields}.log`.

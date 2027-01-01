@@ -788,14 +788,15 @@ alignment in the paired control. Marking the separate declaration or
 definition `noinline`, or giving the helper a dedicated LTCG object, all
 produce the same 6,972-byte dialogue: 15 of 46 destinations align and 4,699
 bytes differ after pairing all 457 fields. The clear helper's own 70 bytes
-still compare equal after its two fields, and the HUD stays at 23. The
-caller layout depends on seeing the body in the same TU, not merely on
-keeping the clear call out of line. Only speech opcodes 7 and 8 lose width:
+still compare equal after its two fields, and the HUD stays at 23. An ordinary
+same-TU definition also gives 6,972 bytes, with or without `noinline` or
+`nothrow`. Only the private `inline` plus `noinline` combination retains the
+6,980-byte layout in this comparison. Only speech opcodes 7 and 8 lose width:
 without `fstp` before the clear and `fldz` at the lookup, each is four bytes
 short and all following opcode starts are eight bytes early. Enabling FP
 environment access or FP exceptions on the separate clear leaves the same
 result. Evidence:
-`.analysis/dialogue-next/{separate-clear-case-widths,separate-clear-speech-side,separate-clear-fp-call-state}.log`.
+`.analysis/dialogue-next/{separate-clear-case-widths,separate-clear-speech-side,separate-clear-fp-call-state,ordinary-same-tu-clear-goal57,ordinary-same-tu-clear-goal57-nothrow}.log`.
 
 Naming the text-offset zero before dispatch or binding the first destination
 by reference does not restore opcode 7's missing four bytes in the maintained
