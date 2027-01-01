@@ -67,9 +67,9 @@ table. [Dialogue step](SECONDARY_DIALOGUE.md#exact-elapsed-step-wrapper-at-0x41d
 
 ## Saved evidence
 
-The configured receipts for the dialogue interpreter, secondary HUD update,
-player controller, and player movement are stale in this checkout. Their
-verified-input warm comparisons are not new cold receipts.
+The configured receipts for the dialogue interpreter, player controller, and
+player movement are stale in this checkout. Their verified-input warm
+comparisons are not new cold receipts.
 Paths are relative to the repository; they do not ship in a clone.
 
 | Use | Private image or recipe |

@@ -2755,7 +2755,14 @@ the spawn count register.
 
 Copying the projected X origin with `memcpy` restores the extent with the
 native spell-entry order, but changes the capture schedule and moves fields.
-Copying Y or Z, or copying decode bytes, keeps the 16,540-byte control. The
-maintained source and the six-byte gap are unchanged.
+Copying Y or Z, or copying decode bytes, keeps the 16,540-byte control.
+
+A positive length guard with a trailing index test preserves the full extent
+when the decode index is initialized outside the guard, but still takes the
+name address from EAX and changes the seed and early x87 schedules. Moving the
+signed word-count division to after the spawn packet clear leaves 16,540 bytes
+with the native spell entry. A separate padded byte count does not restore EDI.
+Evidence: `.analysis/actor-last/{decoder-guard-and-bound-scope-goal41,spawn-length-across-clear-goal41}.log`.
+The maintained source and the six-byte gap are unchanged.
 
 Evidence: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.
