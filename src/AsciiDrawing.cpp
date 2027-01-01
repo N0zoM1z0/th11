@@ -147,7 +147,7 @@ static __forceinline float DrawAsciiNonspaceGlyph(AsciiManagerObject *manager, c
             &manager->animation->sprites[static_cast<unsigned int>(glyph) + 0xc3]);
         break;
     }
-    const AnimationSpriteView *sprite = text->sprite;
+    const AnimationSpriteView *sprite = reinterpret_cast<AsciiDrawingVmView &>(manager->textVm).sprite;
     const float spriteHeight = sprite->height;
     text->width = sprite->width;
     vm->flags.value |= 8;

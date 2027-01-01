@@ -26,6 +26,12 @@ fields (11 calls and 42 absolute fields). All 13 affected exact units pass;
 strict comparison of the drawing owner still rejects its extent. Evidence:
 `.analysis/ascii-next/{current-row-reference-cold-fields,current-row-reference-scoped-cold}.log`.
 
+After binding the glyph, read its sprite from the manager's text VM rather
+than from the drawing alias. The cold result fixes `+0x4AF..+0x4B0`, the
+register and displacement of that load, without moving any field or changing
+the 1,640-byte extent. **718 positioned differences** remain. Evidence:
+`.analysis/ascii-next/{glyph-manager-sprite-goal10-cold-fields,glyph-manager-sprite-goal10-replayed-delta,glyph-manager-sprite-goal10-scoped}.log`.
+
 The final nonspace path adds X from memory too, but it stores and reloads
 the carried advance around that addition instead of duplicating it on the
 x87 stack. Only one table destination matches and the table starts four
