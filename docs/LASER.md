@@ -894,6 +894,12 @@ helper's reference arguments or writing the add as `+=` ties the two-byte
 control. Evidence: `.analysis/laser-{line,infinite}-clear-goal2-shared-cold.json`
 and `.analysis/rectangle-next/infinite-clear-y-{physical-addends,inline-boundaries}.log`.
 
+Declaring the point before the step or passing a separate output lvalue
+leaves the two Y operand bytes unchanged. Moving the distance increment
+between the coordinate writes changes their schedule without fixing Y;
+a pretested distance loop reproduces the 626-byte control. Evidence:
+`.analysis/rectangle-next/infinite-clear-{ordinate-storage,distance-ordinate-lifetimes}-goal10.log`.
+
 ## Complete line rectangle clearing and splitting source (2026-12-02)
 
 `LaserLineRectangleClearView::ClearRectangle` now covers the full slot-6 method

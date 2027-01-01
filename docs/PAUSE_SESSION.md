@@ -202,6 +202,11 @@ The same cold image leaves `DrawPauseNameEntry` unchanged at 358 bytes,
 19 field roles and 172 positioned differences. Evidence:
 `.analysis/pause-draw-next/ranking-fixed-row-cold-goal8-{fields,hunks,name-fields}.log`.
 
+Using the fixed-row view for two undated fields leaves 119 positioned
+differences instead of 102. Deriving the score and digit from the low
+word's address leaves 104; the name-only view remains best.
+Evidence: `.analysis/pause-draw-next/undated-cursor-sharing-goal10-fields.log`.
+
 The native keyboard's first glyph reuses the ASCII manager that reset the
 color to white. Only the backward edge reloads it before a glyph. Carrying
 that receiver fixes the loop's color register, but VC9 moves the reload to
