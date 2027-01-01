@@ -399,6 +399,16 @@ explicitly reviewed interior entries. Trailing alignment is left outside
 these entries. Evidence: `math-gap-selected.json`, `math-gap-span-review.txt`
 and the pinned archive placements.
 
+The complete `_adj_fdiv_.obj` member's loaded sections now replay exactly
+from pinned VC9 `libcmt.lib`. The 3,467-byte code section at `0x487610`
+contains 22 public entry intervals and 21 DIR32 fields into one 352-byte
+data section at `0x4A7F90`. The data prefix uniquely identifies that section's
+placement. All 64 dispatch cells at `0x4A7FEE` replay to their corresponding
+instruction boundaries in the same code section. The separate incoming
+call from `0x4866E3` targets the public `__adj_fprem` entry at `0x48801C`.
+The archive reproduces both loaded sections without adding authored exact
+credit. Evidence: `.analysis/crt-fdiv-next/{section-span.attestation.log,strict-fdiv-fprem.jsonl}`.
+
 ## Final residual non-CC intervals
 
 The last 661 bytes of unclassified non-CC spans resolve into 64 physical
