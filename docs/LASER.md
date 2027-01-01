@@ -1325,6 +1325,17 @@ comparison still has only the two Y-product byte differences after all 27
 fields. Evidence: `.analysis/rectangle-next/native-product-retained-run-loop.log`
 and `.analysis/laser-line-goal-baseline.json`.
 
+Linking the exact infinite-rectangle sibling, or the exact whole-line clear,
+leaves the same two differences after all 27 fields. The infinite-rectangle
+sibling passed its own scoped cold replay. Its sample-vector operations do
+not carry over: using its point-add helper adds differences in the trim
+position stores, and using its stride-doubling helper changes the extent.
+Separating the Y input into a reference or value argument also leaves the
+product unchanged. In the planar-count control, naming the short-tail
+return value or sending that exit to the common epilogue still leaves
+1,441 bytes. The maintained source is unchanged. Evidence:
+`.analysis/rectangle-next/{rectangle-sibling-link-graph-goal40,rectangle-twin-steps-goal40,leading-y-expression-and-operand-capture-goal40,recovered-product-exit-result-goal40}.log`.
+
 An early return for a short leading tail or for a retained run with no later
 fragment does not restore the exit pops in the native-Y control. The former
 keeps the 1,441-byte extent; the latter grows it to 1,450. With the original
