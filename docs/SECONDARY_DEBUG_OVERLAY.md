@@ -56,12 +56,22 @@ differences and all 60 native field roles, with an extra call where the
 native paths share one draw tail. Its header call passes the manager in ECX
 and position in EBX at the native offsets.
 
-With a shared draw tail and separate renderer snapshots, a warm experiment
-reaches 756 bytes and 237 masked differences, retaining 59 of the 60 address
-roles. It still sinks the mode-1 renderer snapshot and Z copy into the mode-3
-tail. `memcpy` and typed vector assignment tie that result. The renderer
-leaf changes from 51 to 49 bytes in this graph, so its canonical proof
-remains separate. Evidence and recipes are in `.analysis/debug-overlay-next/`,
-including `callback-native-receiver-cold-goal17.json`,
-`preview-early-and-late-fields-goal17.log`, and
-`preview-position-and-renderer-goal17.py`.
+The shared-tail warm control is 756 bytes with 237 masked differences. C2
+merges the mode-1 renderer load and Z write into the mode-3 tail. A separate
+volatile renderer read recovers the missing field; a mode-1 scalar Z reload
+from the position scratch gives a **776-byte control with 142 masked
+changes**, all 60 roles and 46 of the 55 external fields at native offsets.
+The registered callback still compares equal in that link. These are
+scheduling controls, not a source change: mode 1 still loads the renderer
+too early and uses `FLD`/`FSTP` instead of copying the Z word. Taking a fresh
+Z snapshot and copying its bytes reaches 780 bytes but grows the original
+`0x0C` frame to `0x10`, displacing unrelated code. Repeating the two draw
+calls loses the native shared call site.
+
+Keep the 776-byte control and look for an ordinary source expression that
+copies Z within mode 1 without introducing a separate stack slot. The
+renderer leaf's canonical proof remains separate from this 49-byte support
+copy. Evidence: `.analysis/debug-overlay-next/`
+(`preview-state-local-depth-fields-goal22.log`,
+`preview-state-local-depth-hunks-goal22.log`,
+`preview-depth-receiver-position-goal22.log`, `preview-scalar-copy-goal22.py`).
