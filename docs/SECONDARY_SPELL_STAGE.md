@@ -5,8 +5,8 @@ Current canonical exact owners are the 624-byte updater, 370-byte HUD draw,
 80-byte record checker, 256-byte chain
 registrar, 317-byte destructor, 206-byte factory, 18-byte scalar deleting
 destructor, 28-byte global destroy, 335-byte finish routine and 10/7-byte
-update/draw callbacks. The full 1,808-byte initializer, including its switch table, remains a source-present frontier.
-The sections below retain the useful earlier experiments and their later closures.
+update/draw callbacks, and the [1,808-byte initializer](#complete-exact-initializer),
+including its switch table. The sections below retain useful earlier experiments.
 
 The 624-byte native owner at 0x40C0A0..0x40C30F now has natural
 C++ source in `src/SecondarySpellStageState.cpp`. Ghidra verified
@@ -1502,3 +1502,16 @@ About 30 spellings of the last copy did not flip its operands: record pointers,
 array expressions, inline name and counter helpers, and dropped locals. Using
 the copy's result keeps the right registers; discarding it moves the source
 pointer to EAX.
+
+## Complete exact initializer
+
+The canonical `secondary-spell-stage-init-frontier` unit closes that last
+copy in the compile-only caller from `6c54316e`. The caller retains independent
+inputs to the VM factory, reset and bind operations. The caller's constraints
+and the `int` temporaries narrowed for the follower byte pair let C2 choose the
+native copy registers. `6d403cdd` also restores the native difficulty-before-
+stage read with one consistent binding for the selection-state global.
+
+Cold replay of this one configured unit restored its missing local artifact
+family and matched all 1,808 bytes, seven table cells and 101 linked fields.
+Evidence: `.analysis/actor-last/spell-init-canonical-strict.json`.
