@@ -654,6 +654,12 @@ store-before-load without changing the 1,460-byte extent. In that control,
 spelling the second guard `count >= 1` keeps both checks and the native
 sample/countdown registers, but emits `CMP EBP,1; JL` instead of `TEST EBP,EBP;
 JLE` and grows the full function to 1,464 bytes. Keep the maintained source.
+In the verified loader graph, rereading the divisor from its queue slot
+instead of retaining the count grows the owner to 1,468 bytes. Naming the
+streamed loop value before the refill call ties the 338-byte masked
+comparison; binding the returned buffer by reference grows it to 1,472
+bytes. The loader's 515-byte masked comparison is unchanged in these links.
+Evidence: `.analysis/sound-queue-next/pan-and-refill-snapshots-goal39.log`.
 Evidence: `.analysis/sound-queue-next/{current-queue-pan-native-cold-goal18,queue-pan-variant-local-windows-goal18,queue-pan-local-order-goal27,queue-pan-with-clear-goal27}.log`.
 
 The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both

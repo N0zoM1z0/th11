@@ -231,6 +231,13 @@ The VM, spell and timer calls reuse existing maintained C++ contracts.
 local physical counter view; no second global or synthetic VM pool was
 introduced. Private native LTCG ABI and byte equality remain non-exact.
 
+A warm link with the current verified emitter reset still gives 636 bytes
+and 21 differences after replaying all 26 field roles at their emitted
+sites. Adding the real item updater as another reset caller does not change
+the mode-5 receiver from EDI to native EBX. The first tint still loads the
+stage root at `+0x48` instead of `+0x49`.
+Evidence: `.analysis/mode5-next/mode5-native-emitter-caller-goal39.log`.
+
 ## Mode-1 and mode-4 effect postpasses (475 bytes)
 
 Two more previously source-less call targets are now natural C++:
