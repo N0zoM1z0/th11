@@ -210,6 +210,14 @@ contribution to 601 bytes. Keep the cursor local to the default stores;
 naming the update receiver through an inline wrapper does not change it.
 Evidence: `.analysis/owner-fields-goal16/{factory-phase-order-goal33,factory-default-cursor-and-update-goal33}.log`.
 
+The rebuilt `CreateDirectPositionAnimationVmId` link also emits the full
+621-byte factory as a support contribution. All 14 fields replay at the
+native sites; only the 13 bytes at `+0x106..+0x114` differ. In this link the
+maintained source already has the native state-update and render-default
+registers. Use these verified support objects to retest the scene merge
+before changing the render cursor. Evidence:
+`.analysis/actor-creation-next/{rebuilt-caller-positioned-goal63,creation-registers-goal63}.log`.
+
 The same link contains the 706-byte constructor with all 12 native field
 roles, six at native offsets. Its vftable starts with the native execution
 adapter and global-integer reader, confirming the constructor's vftable
