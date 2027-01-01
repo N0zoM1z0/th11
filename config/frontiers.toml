@@ -567,7 +567,7 @@ function = "DrawSecondaryPlayerEmitters"
 unit = "draw-secondary-player-emitters-backlog"
 candidate_size = 129
 target_sha256 = "780698f9affc682471959ed7f1049e916f1196f43ee19f90fa22738a2ef3346e"
-residual = ["0-7", "9-12", "17-18", "1D-23", "28-2C", "2E-32", "34-35", "3A-3E", "40-44", "46-4A", "4C", "51-55", "57-59", "5C-5E", "61-6B", "6E-71", "74-76", "80-81"]
+residual = ["0-7", "9-13", "18-19", "1E-23", "28-2C", "2E-32", "34-35", "3A-3E", "40-44", "46-48", "4A", "4C", "51-55", "57-59", "5C-5E", "80-81"]
 
 [frontier.enter-secondary-game-over-menu-backlog]
 function = "EnterSecondaryGameOverMenu"

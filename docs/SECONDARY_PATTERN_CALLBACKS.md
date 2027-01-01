@@ -58,11 +58,17 @@ separate double x+32+192/y+16 operations, preserves the early renderer capture a
 calls eight actual emitter callbacks. Independent renderer probe input retains the
 existing draw API's receiver; a global-only context had specialized it away.
 
+The pattern loader and timer now use `build/match-linked/SecondaryPatternLoad`;
+the emitter draw uses `SecondaryEmitterDraw`. Cold rebuilding these two
+contexts no longer overwrites the wider `SecondaryPatternDispatch` proof.
+The loader and wide dispatcher pass strict replay, and the emitter draw
+still needs its native receiver setup and full 130-byte body.
+
 ## Full callback source and checkpoint diagnostics
 
 | Owner | Address | Full target | Current result |
 | --- | --- | ---: | --- |
-| DrawSecondaryPlayerEmitters | 431BC0 | 130 | Source129/86 masked diagnostic |
+| DrawSecondaryPlayerEmitters | 431BC0 | 130 | Cold 129 bytes; 67 masked differences |
 | LoadSecondaryProjectilePatterns | 431C70 | 162 | Exact;5 fields |
 | EmitSecondaryPatternFrame | 4342F0 | 142 | Source140/30 |
 | UpdateSecondaryPattern | 434380 | 183 | Source166/138 |
