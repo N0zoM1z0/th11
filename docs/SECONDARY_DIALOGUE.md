@@ -795,3 +795,12 @@ stage-7 increment retains 6,980 bytes, 895 positioned differences, and the
 23-difference HUD. Use it to evaluate further TU grouping changes without
 changing the current 2,852/23 baseline. Evidence:
 `.analysis/dialogue-next/{speech-offset-scope-and-factory-width,co-located-current-speech-goal,co-located-paired-stage7-goal}.log`.
+
+The same 895/23 control reproduces in the 37-support link. The stage-clear
+arm is two bytes long, shifting only entries 0 and 22. Row-pointer and
+word-stride counter variants grow the full body to 6,984 bytes. Naming the
+plain lines' font and color separately reproduces the original first-line
+register order mismatch in both graphs. The next larger target in the
+paired control is opcode 14: its entry and all 2,516 bytes are in place,
+but its window has 494 masked differences. Evidence:
+`.analysis/dialogue-next/{dialogue-core-paired-counter-goal42.log,dialogue-core-plain-style-goal42.log,dialogue-core-paired-entry-deltas-goal42.txt,native-line-style-window-goal42.txt}`.
