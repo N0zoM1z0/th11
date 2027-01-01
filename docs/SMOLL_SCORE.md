@@ -327,3 +327,14 @@ extent; the renderer and all four exact popup neighbors still pass in their
 existing graphs. Evidence: `.analysis/popup-draw-next/`, especially
 `modular-renderer-cold-fields-goal19.log` and
 `modular-renderer-preserved-receipts-goal19.log`.
+
+The compact graph still passes the draw flag in BL, rather than pushing it.
+Reusing the verified renderer's broader caller graph and the popup's `/Ob2`
+sprite-binding object restores the stack argument. The renderer's full
+1,112-byte contribution matches after masking, but the popup shrinks to 819
+bytes and moves the digit count from its stack home into EBX. Paired cursor
+storage saves seven masked differences without restoring the stack home.
+Adding individual ASCII, stage or overlay callers to the compact graph does
+not change its ABI. Keep the broader warm control for the call boundary, not
+as a replacement cold graph. Evidence:
+`popup-call-carriage-goal19.log` and `exact-renderer-digit-count-goal19.log`.

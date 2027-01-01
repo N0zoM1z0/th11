@@ -413,8 +413,10 @@ binding the state-4 Y operands separately restores the state-3 X add at the
 native extent. It moves the Y addends in states 2, 3 and 4, leaving 30 strict
 differences. Keep that control, not its source. Ordinary controller reads at
 the pickup join can change field resolution without improving the comparison;
-new popup quotient wrappers leave both pushes unchanged. Evidence:
-`.analysis/item-next/{state3-step-x-state4-separate-hunks-goal13,falling-pickup-ordinary-load-goal13,popup-quotient-and-color-order-goal13}.log`.
+new popup quotient wrappers leave both pushes unchanged. A scalar output
+helper for the X product (or all three products) also ties the 14-byte
+control; narrowing the scale before multiplication displaces field sites.
+Evidence: `.analysis/item-next/{state3-step-x-state4-separate-hunks-goal13,falling-pickup-ordinary-load-goal13,popup-quotient-and-color-order-goal13,state3-component-rounding-goal19}.log`.
 
 ## Standalone item activation
 
