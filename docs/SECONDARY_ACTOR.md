@@ -179,9 +179,17 @@ The current receipt-verified host dispatcher link contains a 621-byte factory
 contribution as a support object. All 14 native fields align, including the
 selector address, table base, five jump targets, and the difficulty read at
 `g_SecondaryHostSelectionState + 0x40`. The 53 selector bytes also match. The
-only 13 differing bytes come from moving the `unknown11c` clear past the
-final scene-bit `AND` and `XOR` instructions. Restore that store order, then
-verify in a primary-TU graph rather than crediting the support contribution.
+only 13 differing bytes come from clearing the actor group (`unknown11c`)
+after the final scene-bit `AND` and `XOR` instead of between the first `XOR`
+and the `AND`. The same comparison reproduces in the smaller
+`read-secondary-host-integer-value` graph (49 support sources, versus 121).
+Moving the clear above the bitfield assignment shifts it too early (16
+bytes differ); saving the incoming flag first places the clear after `SHL`
+but still before the first `XOR` (21 differ). Explicit masked updates select
+a register-held copy of the flags, and a shared struct view moves other
+fields. Keep the tracked assignment and focus on the dependency between the
+old flag word and the group clear. See `factory-scene-store-{first,second,third,view}.log`
+in the same evidence directory.
 
 The same link contains the 706-byte constructor with all 12 native field
 roles, six at native offsets. Its vftable starts with the native execution
