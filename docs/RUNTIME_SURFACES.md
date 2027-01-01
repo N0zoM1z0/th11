@@ -7,13 +7,13 @@ Entry/return paths, callers, callees and neighboring code were reviewed.
 | Function | Complete target extent | Bytes | State |
 | --- | --- | ---: | --- |
 | `ResetAnimationVm` | 0x00401FD0..0x004020FE | 303 | Exact |
-| `EnsureRuntimeSurfaces` | 0x0042B530..0x0042B5FD | 206 | Source present, non-exact |
+| `EnsureRuntimeSurfaces` | 0x0042B530..0x0042B5FD | 206 | Exact |
 | `ReleaseRuntimeSurfaces` | 0x0042B600..0x0042B64F | 80 | Exact |
 | `BindAnimationScript` | 0x0044ACD0..0x0044AD9B | 204 | Source present, non-exact |
 
-The two exact functions add383 owned bytes through separate cold public
-primary-TU proofs. The custom game VM, renderer/runtime fields and script
-integration support authored-game origin independently of byte equality.
+The three exact functions have cold public primary-TU proofs. The custom
+game VM, renderer/runtime fields and script integration establish game code
+independently of byte equality.
 
 ## Surface initialization and release
 
@@ -94,11 +94,11 @@ source and non-exact comparison in [ANIMATION_EXECUTION](ANIMATION_EXECUTION.md)
 
 ## Remaining codegen differences
 
-`EnsureRuntimeSurfaces` currently has a complete206-byte primary contribution
-but43 unrelocated differences, chiefly conditional register-save placement
-versus the target's entry saves. Block versus early-return guard styles and
-`/EHsc`/`/Ob2` probes leave the same result. Its three script-binding calls
-naturally use file-in-EDI, script-in-EBX and VM-in-EAX.
+`EnsureRuntimeSurfaces` now matches all 206 bytes and its three script-binding
+fields in `build/match-linked/RuntimeSurfacesEnsure`. Its script calls use
+file in EDI, script in EBX and VM in EAX. The 80-byte release stays exact in
+`build/match-linked/RuntimeSurfaces`; rebuilding either graph no longer
+overwrites the other.
 
 `BindAnimationScript` is 191 bytes in the cold dispatcher link versus
 204 native. All five address fields and three branches pair. The entire

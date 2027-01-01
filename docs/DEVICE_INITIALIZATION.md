@@ -154,10 +154,10 @@ to 1,323 bytes; splitting the interval tests adds 18 bytes and does not fix
 the constant load. Binding the texture-format flag separately in each display
 branch changes later code without restoring ESI. The current 1,338-byte
 baseline still replays all 116 fields with 13 differences. Bundling the
-four windowed defaults in a value, returning that bundle from a helper,
-and naming the desktop refresh and format separately all tie the baseline.
-A volatile format read instead moves fields without recovering the target
-setup. See `.analysis/device-next/{windowed-descriptor-default-flow,windowed-default-before-publish,windowed-shared-enable-lifetime,windowed-mode-value-and-defaults}.log`.
+windowed defaults, returning them from a helper, copying the display mode,
+or pairing just the format and discard effect in either field order all
+tie the baseline. A volatile format read moves fields without recovering
+the target setup. See `.analysis/device-next/{windowed-descriptor-default-flow,windowed-default-before-publish,windowed-shared-enable-lifetime,windowed-mode-value-and-defaults}.log`.
 
 Writing interval one before the windowed timing check keeps the 1,338-byte
 extent but raises the masked residual from 13 to 31. Carrying the mode

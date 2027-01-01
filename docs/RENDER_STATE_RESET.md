@@ -8,12 +8,12 @@ explicit tail read; no trailing instructions were omitted.
 
 | Function | Complete target extent | Bytes | State |
 | --- | --- | ---: | --- |
-| `PrepareRendererForReset` | 0x00445320..0x004453A6 | 135 | Source present, two byte differences |
+| `PrepareRendererForReset` | 0x00445320..0x004453A6 | 135 | Exact |
 | `RestoreRendererAfterReset` | 0x004453B0..0x00445451 | 162 | Exact |
 | `ResetDeviceRenderStates` | 0x00447270..0x00447579 | 778 | Exact |
 
-The two strict public primary-TU proofs add940 owned bytes and42 independent
-bindings. Custom renderer file/cache layouts and runtime state integration
+All three functions have strict public primary-TU proofs. Custom renderer
+file/cache layouts and runtime state integration
 support authored-game classification separately from codegen equality.
 
 ## Thirty-three D3D state operations
@@ -56,10 +56,10 @@ additional physical views leave prior AnimationVm/MainRuntime headers intact.
 Prepare tests flag1 and a non-null texture, calls Release, then reloads the
 current file/table through the slot before clearing that indexed pointer.
 It does not keep an old entry reference across a possible COM side effect.
-The135-byte candidate differs only at SIB bytes76 and79, commuting the same
-two registers. It gets no exact credit. An inline release method produced123;
-direct index/pointer-add forms leave the two differences. Do not patch or
-normalize those operand bytes.
+The 135-byte prepare body and its single linked operand match in
+`build/match-linked/RendererTexturesPrepare`. The restore body is exact in
+`build/match-linked/RendererTextures`; the two cold recipes no longer share
+an output.
 
 Restore tests flag1, reobtains the entry for its inline recreation operation,
 sets that flag, and calls CreateTexture with current presentation width,
