@@ -201,6 +201,15 @@ control; a bulk render-default copy shortens the owner. Keep the byte-copy
 control for exploring those later schedules. Evidence:
 `.analysis/owner-fields-goal16/factory-scene-mask-{memory,tail,alias}-goal22.log`.
 
+Advancing a local render pointer between the two default stores restores the
+native order without changing the scene merge or selector table. The warm
+621-byte contribution now differs by six bytes after all 14 fields: the
+update receiver uses EAX instead of ECX, and the phase arithmetic uses ECX
+instead of EDX. Carrying the pointer into script selection shortens the
+contribution to 601 bytes. Keep the cursor local to the default stores;
+naming the update receiver through an inline wrapper does not change it.
+Evidence: `.analysis/owner-fields-goal16/{factory-phase-order-goal33,factory-default-cursor-and-update-goal33}.log`.
+
 The same link contains the 706-byte constructor with all 12 native field
 roles, six at native offsets. Its vftable starts with the native execution
 adapter and global-integer reader, confirming the constructor's vftable

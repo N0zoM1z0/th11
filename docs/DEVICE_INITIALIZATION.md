@@ -188,6 +188,12 @@ bytes and changes the body substantially. Use the smaller runtime link
 for the remaining windowed allocation work. Evidence:
 `.analysis/device-next/{initializer-context-scope-goal25.log,initializer-scoped-cold-strict-goal25.json}`.
 
+Copying the desktop mode field by field or with `memcpy` ties the 13-byte
+control. Moving the discard store ahead of the format store still worsens
+it, even when the format is read first. The earlier desktop snapshot is
+not a useful lever for the windowed allocation.
+Evidence: `.analysis/device-next/descriptor-snapshot-and-window-policy-goal33.log`.
+
 ## Viewport and both back buffers
 
 ResetMainViewport conditionally flushes the renderer, sets viewport
