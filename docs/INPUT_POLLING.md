@@ -175,7 +175,12 @@ EAX after the trace call. Linking the one-byte empty trace as ordinary COFF
 keeps both the call and the EBX save. Linking it as optimized `/GL` removes
 the call; disabling its optimization retains the call but gives a five-byte
 trace body and still saves EBX. Keep the observed trace boundary while
-working on the caller. Evidence: `.analysis/joystick-merge-trace-visibility.log`.
+working on the caller. The manifest now declares the 25 `DIR32` and seven
+`REL32` fields from the complete attested body. The current cold image pairs
+all 32 roles, with 18 at their native offsets. A guarded `do` retry loop and
+scoped frame-pointer omission on the release trace do not recover EAX; the
+caller remains 815 bytes. Evidence:
+`.analysis/joystick-next/{goal15-binding-check,winmm-word-and-axis-outputs-goal15,release-trace-optimization-scope-goal15}.log`.
 
 Partial COM/global views do not close production data ownership, platform
 initialization, or native runtime behavior. Original TU partition and /GL

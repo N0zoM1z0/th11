@@ -35,6 +35,31 @@ __forceinline const ScoreNameRowView &ScoreNameRow(int offset)
         (g_MeshEffectSelection0 * 3 + g_MeshEffectSelection1) * 0x68d4 + offset + 0x18);
 }
 
+struct ScoreNameEntryView
+{
+    unsigned char prefix[0x18];
+    ScoreNameRowView row;
+};
+
+// The same row in successive character groups, relative to the statistics header.
+struct ScoreNameCharacterView
+{
+    unsigned char prefix[0x10];
+    ScoreNameRowView row;
+    unsigned char next[0x68d4 - 0x10 - sizeof(ScoreNameRowView)];
+};
+typedef char ScoreNameCharacterStride[(sizeof(ScoreNameCharacterView) == 0x68d4) ? 1 : -1];
+
+__forceinline int ScoreCharacterIndex(const int &player, const int &shot)
+{
+    return player * 3 + shot;
+}
+
+__forceinline bool ScoreNameHasDate(const unsigned long &low, const ScoreNameEntryView &record)
+{
+    return (low | reinterpret_cast<const unsigned long *>(&record.row.timestamp)[1]) != 0;
+}
+
 __forceinline AsciiManagerView *ScoreNameText(AsciiManagerObject *ascii)
 {
     return reinterpret_cast<AsciiManagerView *>(ascii);
@@ -64,10 +89,17 @@ int __stdcall DrawMenuPage0E(MenuControllerView *self)
             else
                 ascii->color = self->page.selection.current == row ? 0xffffffffu : 0xff404040u;
 
-            const ScoreNameRowView &record = ScoreNameRow(offset);
-            if (record.timestamp)
+            const unsigned char *statistics = g_SecondaryGameplayStatistics;
+            const int character = ScoreCharacterIndex(g_MeshEffectSelection0, g_MeshEffectSelection1);
+            const int groupOffset = character * 0x68d4;
+            const int rankOffset = offset + groupOffset;
+            const unsigned long &low = *reinterpret_cast<const unsigned long *>(statistics + rankOffset + 0x28);
+            const ScoreNameEntryView &rowEntry = *reinterpret_cast<const ScoreNameEntryView *>(statistics + groupOffset + offset);
+            const ScoreNameRowView &record = rowEntry.row;
+            if (ScoreNameHasDate(low, rowEntry))
             {
-                const tm *local = _localtime64(&record.timestamp);
+                const ScoreNameCharacterView *sameRow = reinterpret_cast<const ScoreNameCharacterView *>(statistics + 8 + offset);
+                const tm *local = _localtime64(&sameRow[character].row.timestamp);
                 const ScoreNameRowView &draw = ScoreNameRow(offset);
                 AsciiManagerPrint(ScoreNameText(g_AsciiManager), position,
                     "%2d  %s  %9ld%d  %.4d/%.2d/%.2d %.2d:%.2d  %s  %2.1f%%",
@@ -109,16 +141,16 @@ int __stdcall DrawMenuPage0E(MenuControllerView *self)
             position[1] = 360.0f;
             position[2] = 0.0f;
             ascii->color = 0xffffffffu;
-            for (unsigned int key = 0; key < 91; ++key)
+            for (int key = 0; key < 91; ++key)
             {
-                ascii = g_AsciiManager;
+                ascii = static_cast<AsciiManagerObject * volatile &>(g_AsciiManager);
                 ascii->color = title.replaySelection.current == key ? 0xffffff00u : 0xff808080u;
                 int glyph;
                 if (key < 0x58) glyph = static_cast<signed char>(g_MenuScoreNameKeys[key]);
                 else if (key == 0x58) glyph = 0x81;
                 else glyph = key == 0x59 ? 0x7f : 0x80;
                 AsciiManagerPrint(ScoreNameText(ascii), position, "%c", glyph);
-                if (key % 13 == 12)
+                if (static_cast<unsigned int>(key) % 13 == 12)
                 {
                     position[0] = 212.0f;
                     position[1] = static_cast<float>(position[1] + 16.0);

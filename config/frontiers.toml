@@ -814,9 +814,9 @@ residual = ["0-C", "E-4D", "4F-6C", "6E-8B", "8D-AA", "AC-BC", "C1-C3", "C8-D1"]
 [frontier.draw-menu-page0-e-backlog]
 function = "DrawMenuPage0E"
 unit = "draw-menu-page0-e-backlog"
-candidate_size = 806
+candidate_size = 826
 target_sha256 = "3a5b3998c026b8ed4aa7533b84f9817541c60f94a32403f2348330a771b7eb03"
-residual = ["9", "13", "2C-31", "33-34", "39-50", "54-5B", "5F", "6B", "74", "76", "78", "7B", "7D", "7F-81", "83-96", "9B", "9D", "A2", "A7-A8", "AD-B9", "BF-CE", "D3-D4", "D9-DA", "DF-E8", "EA-EB", "F0-FE", "103-11D", "11F-134", "139-13A", "13F", "144-161", "166-16A", "16F-17A", "17F-1A5", "1AA-1AB", "1B0-1BB", "1BD-1BF", "1C1-1C7", "1CC-1D1", "1D6-1E0", "1E5-1FA", "1FF-20B", "20D", "215-217", "21C", "221-22F", "234-235", "23A-23B", "240-245", "24A-256", "258-285", "28A-2A1", "2A6-2AA", "2AF-2C2", "2C4-2C9", "2CE-2D7", "2DC-2E7", "2EC-2F1", "2F6-324", "326-34B"]
+residual = ["13", "1E", "2D-31", "33-34", "39-49", "91", "C0", "C3", "C6", "CC", "D0-D7", "DC-DD", "E2-E3", "E8-F4", "F9-107", "10C-112", "114-13D", "142-143", "148", "14D-16A", "16F-173", "178-184", "189-1AD", "1AF-1B6", "1BB-1BC", "1C1-1CD", "1D1-1D8", "1DD-1E2", "1E7-1EC", "1EE-1F1", "1F6-20B", "210-21E", "223-228", "22D", "232-23E", "240", "245-246", "24B-24C", "251-256", "25B-271", "276-279", "27C-299", "29E-2A5", "2A7-2B5", "2BA-2BE", "2C3-2DD", "2E2-2EB", "2F0-2FB", "300-30F", "314-32F", "331-34B"]
 
 [frontier.refresh-menu-player-data-records-backlog]
 function = "RefreshMenuPlayerDataRecords"

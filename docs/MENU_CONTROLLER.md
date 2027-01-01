@@ -340,14 +340,19 @@ stage and completion rate. Undated records still pass the promoted rate to
 A qualifying score also draws the editable name, cursor and 13-by-7 key grid.
 The cursor backs up one cell after the eighth character.
 
-The cold VC9 `/GL` candidate, compiled with the real draw dispatcher and ASCII
-formatter, has the stack receiver and all six calls. It is 806/844 bytes with
-39 resolved fields and 737 diagnostic byte differences. VC9 keeps the fade
-shade in EBP rather than the native stack slot and merges the initial keyboard
-color reset with the first iteration's manager load. The switch form restores
-the native entry registers without fixing the frame. See
-`.analysis/menu-score-name-draw-review-20261204.txt` and
-`.analysis/menu-score-name-draw-final-20261204-full-replay-20261201.json`.
+Reading the low timestamp word from the relative row and the high word from
+the completed row restores the native test. The typed character-stride view
+also restores the `0x10` frame and the shade's stack slot. An independent ASCII
+manager load in the signed keyboard loop supplies the missing field, but still
+reloads on entry instead of carrying the receiver from the white reset. The
+unsigned modulo preserves the native multiply sequence.
+
+The cold body grows from 806 to 826 of 844 bytes and pairs all 40 native
+field roles. The positioned diagnostic improves from 737 to 660. The date
+pointer still uses `ADD` and one `LEA` instead of two `LEA`s; the remaining
+name and keyboard instructions shift the tail. The affected 1,183-byte page `0B`
+owner still passes strict replay. Evidence:
+`.analysis/score-name-draw-next/{native-field-bindings-goal15.toml,goal15-layout-cold-fields.log,goal15-layout-affected-cold.log}`.
 
 ## Exact standalone menu helpers
 
