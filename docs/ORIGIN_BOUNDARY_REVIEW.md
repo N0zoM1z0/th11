@@ -274,6 +274,27 @@ output proof.
 
 Evidence: `.analysis/crt-input-next/{input-and-private-readers.txt,sscanf-wrappers.txt,scanner-caller-xrefs.txt,replay-scan-family.py,strict-scanner-goal37.jsonl}`.
 
+### Complete heap allocation sections
+
+All thirteen linked `sbheap.obj` sections now match the pinned VC9 archive
+with their address fields replayed. The small-block code binds the heap and
+header-list storage through initialization and uses the Win32 IAT for the
+heap and virtual-memory calls. The region release and heap-minimize sections
+use the separately verified `_memmove` at `0x0046D9A0`.
+
+The `malloc.obj` contribution for `_V6_HeapAlloc` includes its nine-byte
+cleanup. The scope table names that cleanup through an archive-local label,
+so the cleanup is counted only once. `new.obj` contributes the complete
+`operator new` section, including the trailing INT3 beyond the 100-byte
+function, plus the `bad_alloc` constructor and its registered static
+destructor. The throw descriptor and both catchable type records agree
+with the pinned archive after relocation.
+
+These sections and the heap startup, shutdown, and new-handler helpers
+account for 4,888 bytes in 23 archive code contributions and 172 replayed
+code fields, with zero differences. Evidence:
+`.analysis/crt-heap-next/{heap-owner-spans.txt,heap-storage-and-throw-xrefs.txt,replay-heap-family.py,strict-heap-goal38.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
