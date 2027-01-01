@@ -893,3 +893,10 @@ unit = "step-animation-int-vector-tween"
 candidate_size = 768
 target_sha256 = "3e0f4943a898704e9828b6624acab6dd87414d5816d6393637d465300d041d77"
 residual = ["2A5-2B9"]
+
+[frontier.fill-transparent-text-pixels-backlog]
+function = "FillTransparentTextPixels"
+unit = "fill-transparent-text-pixels-backlog"
+candidate_size = 801
+target_sha256 = "b1256999ce4f7501173381cbed912b4debfca583608c1e3d93bec9a9fdb9e31b"
+residual = ["7", "10-11", "15-16", "1B-2C", "31-3C", "40-73", "76-86", "88-A1", "A6-C4", "C9-DC", "E1-E8", "ED-FF", "101-105", "10A-146", "148-152", "154-168", "16B-18D", "192-1A7", "1AC-201", "206-23A", "23F-249", "24B-26D", "26F-271", "276-27D", "282-2C4", "2C6-2F7", "2FC-367"]

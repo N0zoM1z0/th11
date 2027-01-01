@@ -129,10 +129,24 @@ with the original alpha and blue, then clears and replaces blue before one
 word store. The maintained source instead builds the whole RGB word at once.
 Separate 4-bit channel assignments are a focused way to test that boundary.
 
-The verified ending-script link still emits an 801-byte support contribution
-with 784 masked differences. Use that same link to compare the channel-write
-and pitch-snapshot controls without changing the text callers. Full decode:
-`.analysis/text-fill-next/native-and-ending-support-goal.log`.
+The focused cold link `fill-transparent-text-pixels-backlog` uses the
+maintained formatted-text callers and measures the processing TU as primary.
+It reproduces the ending-script link's 801-byte contribution and 784 masked
+differences. Its manifest binds all 11 native workspace fields, including the
+width reload after each transparent-pixel write. The strict comparison stops
+at the extent mismatch.
+
+A pitch snapshot alone leaves the ending-script contribution unchanged.
+Three independent RGB444 bitfields grow it to 802 bytes, with 778 masked
+differences. A switch in the focused link restores the native format-test
+order and reduces the masked residual to 751, but still has a `0x0C` frame
+instead of `0x18`. The explicit two-stage RGB444 pack plus width and pitch
+snapshots reaches 853 bytes without improving on the switch. Keep the source
+unchanged and next examine the A8 loop's two cursor live ranges: native
+carries both the pixel base and a pointer biased by two bytes, with different
+uses at the color writes. Evidence: `.analysis/text-fill-next/`
+(`native-and-ending-support-goal.log`, `primary-cold-goal21.log`,
+`channel-and-pitch-goal21.log`, `dispatch-width-and-4444-goal21.log`).
 
 ### Independent pixel operations (2026-12-13)
 
