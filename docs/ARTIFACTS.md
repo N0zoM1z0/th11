@@ -18,10 +18,11 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 38 superseded ASCII, pause-draw, infinite-beam and replay-keyboard
-links, freeing **22.4 MiB** including generated sources and cached objects.
-Kept configured outputs, recipes, logs and two warm controls.
-Inventory: `.analysis/storage/ascii-pause-beam-keyboard-goal10-cleanup.log`.
+Removed 30 rejected audio queue, actor dispatcher and stage mesh links,
+freeing **23.0 MiB** including generated sources and cached objects. Kept
+configured outputs, recipes, logs, the pan-countdown control and the actor
+signed-shift control.
+Inventory: `.analysis/storage/queue-actor-mesh-goal11-cleanup.log`.
 
 ## Archived evidence
 

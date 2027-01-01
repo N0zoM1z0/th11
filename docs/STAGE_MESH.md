@@ -121,6 +121,12 @@ the `1B8` constructor call shape but has not been adopted in `src/StageMesh.cpp`
 See `stage-mesh23-canonical-shape.log` and `stage-mesh23-fill-variants.log`
 in `.analysis/gpt-6.2-sol-dispatch/` for the full field comparison.
 
+In the current `StageMesh` family, making the ID word and array evaluations
+explicit or reordering the inlined installer parameters leaves the same 12
+bytes. Publishing `positions` before the initial limit load grows the
+residual to 21 without changing the extent. Keep the existing source.
+Evidence: `.analysis/stage-script-mesh-goal11-first-limit-and-id.log`.
+
 ## The auxiliary 16×16 mesh caller and its table callback
 
 `AuxiliaryEffectOwnerView::CreateEffect` (`40E320`, 288 bytes) uses the

@@ -2724,3 +2724,12 @@ owner and the `0x308` frame with the native name entry. An explicit projected
 edge and common submission label also leave `0x308`. The configured cold
 owner still has six differences after all 770 fields. Evidence:
 `.analysis/actor-last/{projected-spawn-block-lifetimes.log,goal4-baseline.json}`.
+
+With the native name entry, expressing the signed count division as a shift
+with a sign correction gives the native 16,556-byte extent and EDI word
+count. It replaces `cdq` with `sar`, shifts the first X-reader setup, and
+moves linked sites; the matching extent does not recover the spawn prefix.
+Widening or restating the sign test and changing the Y displacement do not
+help. Keep the tracked calculation and use the shift variant only as an
+allocation control. Evidence:
+`.analysis/actor-last/{actor-goal11-signed-divide-full-hunks,spawn-division-sign-goal11}.log`.

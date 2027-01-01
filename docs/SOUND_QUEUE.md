@@ -629,6 +629,18 @@ nonzero grows the body to 1,464 bytes. The streamed refill still carries
 the buffer in ESI even with a separate zero or decoder pointer in source.
 Evidence: `.analysis/sound-queue-next/{queue-effect-cursor-and-pan-goal,queue-streamed-refill-carriers-goal}.log`.
 
+In the exact-loader donor graph, loading the pan loop's countdown from the
+count slot rather than copying the initial count recovers the full 116-byte
+nonzero-volume lane after replaying its six address fields. The complete warm
+queue remains 1,460 bytes with all 99 field roles and improves from 366 to 338
+masked differences. VC9 now folds away the second positive-count test and
+loads the buffer before clearing the count; neither matches native. The same
+source in the configured support graph gives 1,476 bytes and loses the volume
+match, so retain the tracked queue. Separate reset/loop-flag helpers did not
+recover EBX for the streamed buffer. Keep the pan-countdown control at
+`build/probe-ltcg/lk/process-sound-queue-frontier/queue-exact-loader-goal11-pan-count-and-sample-inline`.
+Evidence: `.analysis/sound-queue-next/{queue-streamed-reset-and-pan-countdown-goal11,queue-pan-source-in-configured-graph-goal11}.log`.
+
 The same cold family proves `FirstMusicBuffer` at `0x45AA00` using both
 actual queue calls and the independent controller caller. Separate null
 and unsigned positive-count guards preserve the early exit and ECX input.
