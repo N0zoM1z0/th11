@@ -10510,21 +10510,20 @@ linkages = [
 ]
 
 [units.replay-append-write-segment]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/ReplayWriter.cpp"
-inputs = ["src/ReplayWriter.cpp", "src/SecondaryReplayState.hpp", "src/SecondaryPlayerController.hpp", "src/PauseMenu.hpp", "src/SecondaryActorRuntime.hpp", "src/SharedFile.hpp", "src/ByteCipher.hpp"]
-support_sources = ["probes/replay-append-write-segment-context.cpp"]
-output_dir = "build/match-linked/AppendReplayWriteSegment"
+inputs = []
+support_sources = ["src/ReplayCompressionEncoder.cpp", "src/ReplayCompressionSearch.cpp", "src/ReplayCompressionTreeOps.cpp", "src/ReplayCompressionTree.cpp", "src/ByteCipher.cpp", "src/SharedFile.cpp", "probes/replay-writer-context.cpp"]
+output_dir = "build/match-linked/ReplayWriterMain"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "ReplayAppendWriteSegmentProbe@8"
+entry = "ReplayWriterProbe@12"
 functions = ["AppendReplayWriteSegment"]
-symbol = "?AppendReplayWriteSegment@@YGPAUReplayWriteSegmentNode@@XZ"
+symbol = "?AppendReplayWriteSegment@@YGPAUReplayWriteSegmentNode@@PAUReplayStateView@@H@Z"
 target_address = 0x00437300
 size = 150
 linkages = [
-  { offset = 7, type = "REL32", symbol = "_ReplayAllocate", target = 0x0045FCE4 },
-  { offset = 29, type = "REL32", symbol = "_ReplayMemset", target = 0x0046A720 },
+  { offset = 7, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 29, type = "REL32", symbol = "_memset", target = 0x0046A720 },
 ]
 
 [units.secondary-replay-stage-lifecycle]
@@ -10545,7 +10544,7 @@ linkages = [
   { offset = 63, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
   { offset = 74, type = "REL32", symbol = "?ClearReplayStageSegments@@YGXPAUReplayCleanupState@@H@Z", target = 0x00437420 },
   { offset = 80, type = "DIR32", symbol = "?g_StageVariant@@3IA", target = 0x004A5728 },
-  { offset = 87, type = "REL32", symbol = "?AppendReplayWriteSegment@@YGPAUReplayWriteSegmentNode@@XZ", target = 0x00437300 },
+  { offset = 87, type = "REL32", symbol = "?AppendReplayWriteSegment@@YGPAUReplayWriteSegmentNode@@PAUReplayStateView@@H@Z", target = 0x00437300 },
   { offset = 99, type = "DIR32", symbol = "?g_ReplayModeFlags@@3IA", target = 0x004C37E4 },
   { offset = 107, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x004A56E4 },
   { offset = 117, type = "DIR32", symbol = "?g_SecondaryPatternPower@@3HA", target = 0x004A56E8 },

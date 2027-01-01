@@ -9,7 +9,7 @@ exact proof. Other replay lifecycle functions remain nonexact;
 | --- | --- | ---: | --- | --- |
 | `ReplayRecordRegistryView::InitializeRecord` | 4356E0 | 1380 | 1381/1380 bytes (cold) | playback cursor addressing |
 | `LoadReplayStageData` | 436B60 | 441 | 137/137 | Exact (cold linked-PE, 18 exhaustive fields, zero byte differences) |
-| `UpdateSecondaryReplayStage` | 436DA0 | 388 | 47/108 | native keeps the state in ESI (copying to EBX for the append) |
+| `UpdateSecondaryReplayStage` | 436DA0 | 388 | 401/388 bytes (cold) | candidate aligns its frame and keeps the state in EBX; native keeps it in ESI and copies it to EBX for the append |
 | `InitializeReplayHeaderStorage` | 420D80 | 137 | 30/40 | zero-byte and version stores scheduled after the default copy |
 | `SetSecondaryIntegerPlayerPosition` | 435630 | 110 | 22/22 | Exact (cold strict linked-PE zero byte differences, 2 DIR32 fields) |
 

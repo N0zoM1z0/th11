@@ -48,8 +48,10 @@ struct ReplayWriteSegment
     ReplayWriteSegment()
     {
         memset(this, 0, sizeof(*this));
-        eventEnd = reinterpret_cast<unsigned char *>(this);
-        secondaryEnd = secondary;
+        unsigned char *&eventsCursor = eventEnd;
+        eventsCursor = events;
+        unsigned char *&secondaryCursor = secondaryEnd;
+        secondaryCursor = secondary;
         node.segment = this;
         node.next = 0;
         node.previous = 0;

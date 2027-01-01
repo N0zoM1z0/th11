@@ -205,14 +205,30 @@ post-copy increment from the segment base plus the secondary-field offset
 leaves the second `memcpy` one byte late and moves the compressor another two
 bytes. See `.analysis/replay-writer-next/{sizing-explicit-cursors-side,sizing-stage-stream-cursors-fields,secondary-copy-end-displacement-fields}.log`.
 
+The secondary-copy destination as an advancing local ties the maintained
+writer. Taking the source pointer difference first gives 1,855 bytes but
+moves the secondary copy and compressor fields farther from native. A handle
+reference at the final USER write gives 1,858 bytes, but moves the shared-file
+reload after `free` and increases the positioned residual to 570 with all
+93 roles paired. Keep the current writer. Evidence:
+`.analysis/replay-writer-next/{secondary-destination-and-span-fields-goal44,user-reordered-field-check-goal44}.log`.
+
 ## Segment allocator (`0x437300`)
 
-`AppendReplayWriteSegment(state, stage)` allocates and constructs a segment,
-walks the stage's list to the tail and links the node through an inline
-insert-after. In native, LTCG passes the state in EBX and the stage in EDI.
-That convention appears only when no caller is inline asm. In the writer and
-initializer contexts it is 38/40 aligned; the segment constructor's store
-schedule differs.
+`AppendReplayWriteSegment(state, stage)` allocates a segment, finds the stage
+list's tail, and links the embedded node. Bind both payload cursor fields by
+reference before assigning their starts. This schedules the first store, the
+secondary address `LEA`, and the second store before the `memset` stack
+cleanup, as in native. Naming either array base alone does not fix that order.
+
+The real writer link reproduces all 150 bytes with the native EBX state and
+EDI stage input, EAX result, and plain `RET`. Strict cold replay binds
+`operator new` and `memset` with zero differences. The writer retains its
+1,860-byte, 555-difference baseline. All eleven affected exact consumers
+pass scoped cold replay. The replay initializer still matches outside its
+cursor window; the stage lifecycle and recording-factory frontiers retain
+their baselines. Evidence:
+`.analysis/replay-writer-next/{append-canonical-cold-goal44.log,append-canonical-strict-goal44.json,append-canonical-writer-goal44.log,append-canonical-consumers-goal44.log,append-related-frontiers-cold-goal44.log}`.
 
 ## Independent compression root initialization (2026-12-13)
 
