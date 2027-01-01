@@ -184,7 +184,13 @@ source/shared headers are unchanged. Only the four new canonical units are cold
 replayed, all passing after the final source freeze. No full cohort, broad runtime
 suite or infrastructure regression is run for these source changes.
 
-Canonical artifacts are in `build/match-linked/SecondaryDamageSupport/`.
+The five core damage-support proofs now share
+`build/match-linked/SecondaryDamageCore/`. The 66-byte special-damage
+sampler uses `build/match-linked/SecondarySpecialDamageSample2/`. The two
+recipes previously shared an output directory with the wide sampler. All six
+moved units pass a scoped cold replay; the wide sampler still passes its
+unchanged receipt at `build/match-linked/SecondaryDamageSupport/`.
+Evidence: `.analysis/dialogue-next/{damage-contexts-isolated-cold.log,special-damage-wide-preserved-strict.json}`.
 
 Later complete projectile/homing and special246/385 source, five-ID correction,
 callback stack-contract correction and three new exact math proofs are recorded

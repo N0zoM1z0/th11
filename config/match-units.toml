@@ -4654,7 +4654,7 @@ artifact_kind = "linked-pe"
 source = "src/SecondaryDamageSupport.cpp"
 inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
 support_sources = ["probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
-output_dir = "build/match-linked/SecondaryDamageSupport"
+output_dir = "build/match-linked/SecondaryDamageCore"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDamageSupportProbe@28"
 functions = ["SecondaryDamageTimerElapsed"]
@@ -4668,7 +4668,7 @@ artifact_kind = "linked-pe"
 source = "src/SecondaryDamageSupport.cpp"
 inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
 support_sources = ["probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
-output_dir = "build/match-linked/SecondaryDamageSupport"
+output_dir = "build/match-linked/SecondaryDamageCore"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDamageSupportProbe@28"
 functions = ["SignalSecondaryProjectileHit"]
@@ -4685,7 +4685,7 @@ artifact_kind = "linked-pe"
 source = "src/SecondaryDamageSupport.cpp"
 inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
 support_sources = ["probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
-output_dir = "build/match-linked/SecondaryDamageSupport"
+output_dir = "build/match-linked/SecondaryDamageCore"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDamageSupportProbe@28"
 functions = ["ClearSecondaryProjectileHit"]
@@ -4702,7 +4702,7 @@ artifact_kind = "linked-pe"
 source = "src/SecondaryDamageSupport.cpp"
 inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
 support_sources = ["probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
-output_dir = "build/match-linked/SecondaryDamageSupport"
+output_dir = "build/match-linked/SecondaryDamageCore"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDamageSupportProbe@28"
 functions = ["AllocateSecondaryDamageRegion"]
@@ -29312,7 +29312,7 @@ artifact_kind = "linked-pe"
 source = "src/SecondaryDamageSupport.cpp"
 inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
 support_sources = ["probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
-output_dir = "build/match-linked/SecondaryDamageSupport"
+output_dir = "build/match-linked/SecondaryDamageCore"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SecondaryDamageSupportProbe@28"
 functions = ["PositionSecondaryDamageAnimation"]
@@ -34782,7 +34782,7 @@ linkages = [
   { offset = 1560, type = "DIR32", symbol = "?g_SecondaryActorScore@@3HA", target = 0x004A56E4 },
 ]
 
-# No-unit backlog frontier in the existing build/match-linked/SecondaryDamageSupport context; fields unreviewed.
+# Wide actor-damage context; keep its existing verified output family.
 [units.sample-secondary-special-damage-backlog]
 artifact_kind = "linked-pe"
 source = "src/SecondaryDamageSupport.cpp"
@@ -34797,8 +34797,6 @@ functions = ["SampleSecondarySpecialDamage"]
 symbol = "?SampleSecondarySpecialDamage@@YGHPBUCameraVector@@PBM@Z"
 target_address = 0x00406720
 size = 124
-
-# No-unit backlog frontier in the existing build/match-linked/SecondaryDamageSupport context; fields unreviewed.
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_MeshEffectEnemy@@3PAUMeshEffectEnemyView@@A", target = 0x004A8D64 },
   { offset = 19, type = "DIR32", symbol = "?g_MeshEffectSelection0@@3HA", target = 0x004A5710 },
@@ -34820,7 +34818,7 @@ artifact_kind = "linked-pe"
 source = "src/SecondaryDamageSupport.cpp"
 inputs = ["src/SecondaryDamage.hpp", "src/SecondaryActorRuntime.hpp"]
 support_sources = ["probes/sample-secondary-special-damage2-context.cpp", "probes/secondary-damage-support-context.cpp", "src/StageMesh.cpp"]
-output_dir = "build/match-linked/SecondaryDamageSupport"
+output_dir = "build/match-linked/SecondarySpecialDamageSample2"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
 entry = "SampleSecondarySpecialDamage2Probe@8"
 functions = ["SampleSecondarySpecialDamage2"]
