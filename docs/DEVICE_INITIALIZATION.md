@@ -166,6 +166,13 @@ format and swap effect still leave the 13-byte cold control. Keep the split
 interval assignment while investigating the windowed constant's register.
 Evidence: `.analysis/device-next/windowed-default-flow-goal.log`.
 
+Rebuilding just the two changed support objects and relinking leaves the
+same 13 differences after all 116 fields. Making fullscreen's initially
+zero window flag explicit shifts linked fields; moving the shared discard
+policy past the mode branch shrinks the owner to 1,322 bytes. Returning the
+window flag from the surface setup helper ties the control. Evidence:
+`.analysis/device-next/windowed-mode-descriptor-continuation.log`.
+
 ## Viewport and both back buffers
 
 ResetMainViewport conditionally flushes the renderer, sets viewport

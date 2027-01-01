@@ -18,11 +18,11 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 25 rejected actor, controller and death warm links and their
-generated source and object-cache entries, freeing **22.6 MiB** of allocated
+Removed 56 rejected laser, device, keyboard and tween warm links and their
+generated source and object-cache entries, freeing **32.5 MiB** of allocated
 storage. The recipes and logs remain under `.analysis/`; configured output
 families and working controls were kept. Inventory:
-`.analysis/storage/controller-death-actor-goal-cleanup.log`.
+`.analysis/storage/beam-device-keyboard-tween-goal-cleanup.log`.
 
 ## Archived evidence
 
