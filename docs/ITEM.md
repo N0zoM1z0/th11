@@ -426,8 +426,11 @@ Publishing only the rounded state-3 X product through a volatile store or a
 four-byte copy keeps the full 2,544-byte contribution and all 14 residual
 bytes. Copying both X and Y sums back into the position adds 12 differences
 in state 4. This points away from the X store itself and toward the lifetime
-of the scale at the first multiply. Evidence:
-`.analysis/item-next/state3-rounded-store-boundary-goal36.log`.
+of the scale at the first multiply. Naming a double scale for all three axes
+or just Y and Z shortens the owner to 2,540 bytes. Naming the popup position
+and quotient before both calls leaves the push order unchanged and reverses
+the Y addends in states 1 and 2. The cold control still has 14 differences
+after 117 fields. Evidence: `.analysis/item-next/{state3-rounded-store-boundary-goal36,attraction-scale-and-popup-snapshot-goal41}.log`.
 
 ## Standalone item activation
 
