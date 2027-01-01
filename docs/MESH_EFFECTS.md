@@ -10,15 +10,15 @@ There are no embedded tables or external interior references in these owners.
 | Function | Address | Target bytes | Current source | State |
 | --- | --- | ---: | ---: | --- |
 | UpdateMeshEffectSpellState | 4068C0 | 91 | 91 | Exact |
-| InitializeColumnMeshEffect | 406920 | 998 | 998 | Non-exact; EH |
-| InitializeSquareMeshEffect | 407BB0 | 342 | 343 | Non-exact; EH |
+| InitializeColumnMeshEffect | 406920 | 998 | 998 | Exact |
+| InitializeSquareMeshEffect | 407BB0 | 342 | 340 | Non-exact; all 19 native fields bound |
 | SquareMeshVmCallback | 408070 | 398 | 398 | Exact |
 | SoundManagerQueueView::QueueEffect | 44A1E0 | 125 | 125 | Exact |
 | AnimationFileView::CreatePositionedVmId | 455B10 | 171 | 171 | Exact in the dispatcher family |
 
-These are complete compiler contributions and address-normalized diagnostics,
-not cropped comparisons. The two initializers have real C++ allocation cleanup;
-the linked Oracle's specialized EH acceptance remains open.
+These are complete compiler contributions. Both initializers use real C++
+allocation cleanup. The linked oracle binds the owner-qualified EH handler
+address; that does not prove the separate handler body.
 
 ## The queue at 44A1E0 is a sound manager member
 
@@ -109,7 +109,28 @@ cold-replayed only these two units, both passing.
 The context also supplies independent positioned-factory, sound and RNG inputs.
 No behavioral/failure/random regression suite is part of this work.
 
-## Current column experiment
+## Current initializer comparisons
+
+The column initializer's 998-byte owner matches after replaying all 49 fields
+in `build/match-linked/ColumnMeshEffect`. Its wider entry graph previously
+shared the narrow `MeshEffects` output. The separate cold builds reproduce
+both the column proof and the three exact narrow owners. Evidence:
+`.analysis/mesh-effects-goal12-output-split-cold.log`.
+
+The native square initializer has 19 address fields (10 `DIR32`, nine `REL32`),
+including its owner-qualified EH handler, the VM callback, and the calls to the
+positioned factory, lookup, mesh constructor and reset. The attested Ghidra
+listing, independent PE decode and both linked contexts agree on the field
+roles. Both cold graphs produce the same 340-byte owner. Keeping the factory's
+returned ID object live through VM lookup gives 342 bytes and improves the
+warm diagnostic from 317 to 266 positioned differences, but only four field
+sites match. The candidate still uses one local word where native reserves two
+and swaps EBX/EBP for the origin and actor. Retain the source and keep the
+`square-goal12-positioned-id-local` control. Evidence:
+`.analysis/square-mesh-next/native-complete.txt` and
+`{decoded-native-and-linked-fields,review-field-bindings}.log` in the same directory.
+
+## Earlier column experiments
 
 The maintained column initializer now samples RNG before selecting each row's
 position address. The prior coordinate-reference form selected the destination

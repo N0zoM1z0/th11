@@ -18,11 +18,11 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 30 rejected audio queue, actor dispatcher and stage mesh links,
-freeing **23.0 MiB** including generated sources and cached objects. Kept
-configured outputs, recipes, logs, the pan-countdown control and the actor
-signed-shift control.
-Inventory: `.analysis/storage/queue-actor-mesh-goal11-cleanup.log`.
+Removed 38 rejected pause draw, HUD and square mesh links, freeing
+**25.6 MiB** including generated sources and cached objects. Kept configured
+outputs, recipes, logs, the 1,189-byte pause control and the square initializer's
+342-byte positioned-ID control.
+Inventory: `.analysis/storage/pause-hud-square-goal12-cleanup.log`.
 
 ## Archived evidence
 

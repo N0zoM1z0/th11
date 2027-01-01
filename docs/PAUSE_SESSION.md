@@ -207,6 +207,16 @@ differences instead of 102. Deriving the score and digit from the low
 word's address leaves 104; the name-only view remains best.
 Evidence: `.analysis/pause-draw-next/undated-cursor-sharing-goal10-fields.log`.
 
+Taking all three undated arguments from the completed record restores the
+entire undated instruction sequence. On the dated path, however, VC9 then
+combines the two address calculations into `ADD` plus one `LEA`, shortens the
+owner to 1,189 bytes, and shifts the table. Typing the date as an array of
+character groups or rows leaves that result unchanged. Naming or referencing
+the variadic values on the maintained 1,193-byte path still ties 102. The
+useful 1,189-byte control is `pause-goal12-undated-record`; it isolates the
+dated address calculation. Evidence:
+`.analysis/pause-draw-next/{ranking-date-and-undated-address-domains-goal12-fields,ranking-undated-varargs-order-goal12-fields}.log`.
+
 The native keyboard's first glyph reuses the ASCII manager that reset the
 color to white. Only the backward edge reloads it before a glyph. Carrying
 that receiver fixes the loop's color register, but VC9 moves the reload to

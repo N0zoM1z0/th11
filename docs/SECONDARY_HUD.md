@@ -201,6 +201,13 @@ qualifying the gauge count as well adds 16 bytes. Moving the master snapshot
 after the first UV store still ties the 31-difference control. Evidence:
 `.analysis/hud-next/{badge-backlink-gauge-fild-goal8,badge-gauge-ordered-observations-goal9}.log`.
 
+Passing the badge registry as the first publisher argument ties that late
+reload control. Using a reference to its ID counter preserves all 106 roles
+but shifts the surrounding code, leaving 626 positioned differences. Neither
+recovers the native entry, which loads the initial registry into EDX and
+copies it to ECX for the empty-list arm. Evidence:
+`.analysis/hud-next/{goal12-baseline-and-backlink-windows,badge-registry-entry-and-counter-goal12}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
