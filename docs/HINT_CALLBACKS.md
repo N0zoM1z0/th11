@@ -140,7 +140,9 @@ conversion scratch occupies different stack words. Both callbacks and the
 processor still pass their complete cold comparisons.
 Evidence: `.analysis/hint-next/goal13-fringe-reference-cold-strict.json`,
 `goal13-fringe-reference-cold.log` and `goal13-reference-stack-homes.log` in
-that directory.
+that directory. Naming the deltas or the second decay quotient ties 58;
+explicit array cursors and a countdown-derived index change the loop's
+allocation and grow the owner. See `loop-and-conversion-scratch-goal13.log`.
 
 ### Explicit zero-ID lookup branch (2026-12-14)
 

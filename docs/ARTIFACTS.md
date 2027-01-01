@@ -18,11 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 38 rejected pause draw, HUD and square mesh links, freeing
-**25.6 MiB** including generated sources and cached objects. Kept configured
-outputs, recipes, logs, the 1,189-byte pause control and the square initializer's
-342-byte positioned-ID control.
-Inventory: `.analysis/storage/pause-hud-square-goal12-cleanup.log`.
+Removed 40 superseded or rejected item and hint links, freeing **28.3 MiB**
+including generated sources and cached objects. Kept the configured outputs,
+recipes, logs and the item control that recovers the state-3 X add.
+Inventory: `.analysis/storage/item-hint-goal13-cleanup.log`.
 
 ## Archived evidence
 

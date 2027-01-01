@@ -408,6 +408,14 @@ falling controller carry still adds eight bytes when the pickup bounds use
 double zero, signed zero or inline component helpers. Evidence:
 `.analysis/item-next/{state3-x-movement-scope-goal7,retain-falling-controller-goal7}.log`.
 
+In the 14-difference family, reading the rounded state-3 X step first and
+binding the state-4 Y operands separately restores the state-3 X add at the
+native extent. It moves the Y addends in states 2, 3 and 4, leaving 30 strict
+differences. Keep that control, not its source. Ordinary controller reads at
+the pickup join can change field resolution without improving the comparison;
+new popup quotient wrappers leave both pushes unchanged. Evidence:
+`.analysis/item-next/{state3-step-x-state4-separate-hunks-goal13,falling-pickup-ordinary-load-goal13,popup-quotient-and-color-order-goal13}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
