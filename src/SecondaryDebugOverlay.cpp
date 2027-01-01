@@ -59,13 +59,14 @@ int __fastcall RenderSecondaryDebugOverlay(SecondaryEclDebugView *session)
     case 1:
         position[0] = 42.0f;
         position[1] = 16.0f;
+        position[2] = 0.0f;
         if (session->fileCount)
             AsciiManagerPrintSmall(AsciiOwner(), position, "File %s",
                 session->filenames[session->selections[1].current]);
         else
             PrintLabel(position, "File not found.");
 
-        position[0] = 26.0f;
+        position[1] = 26.0f;
         if (g_SecondaryMaster)
         {
             void *namesOwner = *reinterpret_cast<void **>(
@@ -80,8 +81,10 @@ int __fastcall RenderSecondaryDebugOverlay(SecondaryEclDebugView *session)
             AsciiManagerPrintSmall(AsciiOwner(), position, "Ecl %d",
                 session->selections[2].current);
 
-        position[0] = 36.0f;
+        position[1] = 36.0f;
         PrintLabel(position, "Quit");
+        position[0] = 32.0f;
+        position[1] = static_cast<float>(session->selections[0].current * 10.0 + 16.0);
         PrintLabel(position, ">");
         AsciiTextColor() = 0xffffffffu;
         if (session->flags & 2u) DrawDebugSelection(session);
@@ -90,6 +93,7 @@ int __fastcall RenderSecondaryDebugOverlay(SecondaryEclDebugView *session)
     case 2:
         position[0] = 32.0f;
         position[1] = 16.0f;
+        position[2] = 0.0f;
         AsciiTextColor() = 0xffff4040u;
         AsciiManagerPrintSmall(AsciiOwner(), position, "Loading %s",
             session->filenames[session->selections[1].current]);
@@ -99,10 +103,11 @@ int __fastcall RenderSecondaryDebugOverlay(SecondaryEclDebugView *session)
     case 3:
         position[0] = 32.0f;
         position[1] = 16.0f;
+        position[2] = 0.0f;
         AsciiTextColor() = 0xffa0a0a0u;
         AsciiManagerPrintSmall(AsciiOwner(), position, "Pos %.3d %.3d",
-            static_cast<int>(session->value700),
-            static_cast<int>(session->value6fc));
+            static_cast<int>(session->value6fc),
+            static_cast<int>(session->value700));
         AsciiTextColor() = 0xffffffffu;
         if (session->flags & 2u) DrawDebugSelection(session);
         return 1;
@@ -110,6 +115,7 @@ int __fastcall RenderSecondaryDebugOverlay(SecondaryEclDebugView *session)
     case 4:
         position[0] = 500.0f;
         position[1] = 240.0f;
+        position[2] = 0.0f;
         AsciiManagerPrintSmall(AsciiOwner(), position, "Enemy %d",
             ReadWordAt(g_SecondaryMaster, 0x70));
         return 1;

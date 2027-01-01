@@ -35020,15 +35020,16 @@ linkages = [
 
 ]
 
-# No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
+# The overlay and its callback share one real registration and draw context.
 [units.render-secondary-debug-overlay-backlog]
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/SecondaryDebugOverlay.cpp"
-inputs = []
-output_dir = "build/match-linked/SecondaryDebugOverlayBacklog"
+support_sources = ["probes/secondary-debug-overlay-context.cpp", "src/AsciiFormatting.cpp", "src/AnimationVmRendererOwner.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryDebugRegistration.cpp", "src/ChainRegistration.cpp", "probes/secondary-debug-registration-context.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"] }
+output_dir = "build/match-linked/SecondaryDebugOverlayCallback"
 profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
-entry = "?RenderSecondaryDebugOverlay@@YIHPAUSecondaryEclDebugView@@@Z"
+entry = "SecondaryDebugOverlayProbe@8"
 functions = ["RenderSecondaryDebugOverlay"]
 symbol = "?RenderSecondaryDebugOverlay@@YIHPAUSecondaryEclDebugView@@@Z"
 target_address = 0x0040DAC0
@@ -35094,6 +35095,23 @@ linkages = [
   { offset = 0x300, type = "DIR32", local = true, target = 0x0040DAFC },
   { offset = 0x304, type = "DIR32", local = true, target = 0x0040DCF5 },
   { offset = 0x308, type = "DIR32", local = true, target = 0x0040DCB1 },
+]
+
+# Keep the real registration and renderer/formatter calls visible to LTCG.
+[units.render-secondary-debug-overlay-callback]
+artifact_kind = "linked-pe"
+source = "src/SecondaryDebugOverlay.cpp"
+support_sources = ["probes/secondary-debug-overlay-context.cpp", "src/AsciiFormatting.cpp", "src/AnimationVmRendererOwner.cpp", "src/AsciiDrawing.cpp", "src/AsciiAppend.cpp", "src/AnimationSpriteBinding.cpp", "src/RenderBatch.cpp", "src/PerspectiveCamera.cpp", "probes/ascii-drawing-context.cpp", "src/SecondaryDebugRegistration.cpp", "src/ChainRegistration.cpp", "probes/secondary-debug-registration-context.cpp"]
+support_profiles = { "src/AnimationVmRendererOwner.cpp" = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL", "/DANIMATION_VM_RENDERER_OWNER_MATCH=1"] }
+output_dir = "build/match-linked/SecondaryDebugOverlayCallback"
+profile = ["/TP", "/O2", "/Ob1", "/Gy", "/MT", "/Isrc", "/EHsc", "/GL"]
+entry = "SecondaryDebugOverlayProbe@8"
+functions = ["RenderSecondaryDebugOverlayCallback"]
+symbol = "?RenderSecondaryDebugOverlayCallback@@YIHPAUSecondaryEclDebugView@@@Z"
+target_address = 0x0040DDE0
+size = 10
+linkages = [
+  { offset = 0x004, type = "REL32", symbol = "?RenderSecondaryDebugOverlay@@YIHPAUSecondaryEclDebugView@@@Z", target = 0x0040DAC0 },
 ]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.

@@ -15,9 +15,13 @@ modes. Mode 1 prints selected file status and ECL name/index, a quit entry and
 selection marker, restores ASCII color, then optionally draws the VM. Mode 2
 colors and prints an in-progress loading filename. Mode 3 displays two
 float-to-integer position values, restores color and conditionally draws the
-VM. Mode 4 displays the enemy count. The renderer path uses the actual
-`DrawUnrotatedAnimationVm` source and the ASCII path uses the actual
-`AsciiManagerPrintSmall` source, including source-level floating coordinates.
+VM. Mode 4 displays the enemy count. The renderer path targets
+`DrawUnrotatedAnimationVm`; the ASCII path targets `AsciiManagerPrintSmall`.
+Mode 1 keeps X at 42 for the file, ECL and Quit
+labels, using Y coordinates 16, 26 and 36. The marker uses X=32 and
+Y=`16 + 10 * selections[0].current`, with the native double-precision
+calculation before rounding to float. Mode 3 prints `value6fc` before
+`value700` (the native variadic pushes evaluate them in reverse order).
 No defensive bounds checks have been added to the original unchecked
 filename or script selections.
 
@@ -31,19 +35,33 @@ The **10-byte** adjacent callback `0x40DDE0..0x40DDE9` preserves ESI, calls
 the 761-byte owner and returns. Both boundaries were reviewed with the
 hash-pinned original mapped executable and direct Ghidra instructions.
 
-Pinned VC9 normal-COFF compiles the natural source to **644/761 bytes** and
-its callback to 5/10. A bounded `/GL` primary source with a true dynamic
-callback, the actual debug update producer and real ASCII/renderer producers
-yields candidates ranging **620–720/761 bytes**; the native full private ESI
-receiver and floating layout are not yet reproduced. The callback remains a
-five-byte tail jump instead of the original ten-byte save/call/restore.
-These are substantial maintained-source owner recoveries, **not byte-exact
-claims**; no masked bytes or fake assembly have been credited. Reproduce via
-`probes/secondary-debug-overlay-context.cpp` and
-`.analysis/probe-secondary-debug-overlay-20261112.py`.
+## Exact registered callback
 
-For physical inventory accounting, the owner now includes the three bytes of
-alignment and its 16-byte switch table: 780 bytes through 0x40DDCB. The
-previous 761-byte measurements describe code only. Every table cell was
-independently checked against a decoded instruction start; no exact unit
-was changed.
+The real registration producer together with the formatter and renderer lets
+VC9 choose the native private ESI ABI. The ordinary forwarding callback in
+`src/SecondaryDebugOverlay.cpp` now matches all ten bytes, including its
+`REL32` at `+4` to the overlay. The cold unit is
+`render-secondary-debug-overlay-callback`. The isolated overlay graph emits
+a five-byte tail jump from the same source.
+
+## Overlay comparison
+
+The comparison extent includes the three alignment bytes and the 16-byte
+switch table: 780 bytes through `0x40DDCB`. Direct Ghidra and independent PE
+decode agree on 60 fields (48 `DIR32`, 12 `REL32`), including the table base
+and four cells. The isolated graph grew from 720 to 772 bytes after the label
+correction, reducing masked differences from 528 to 501. The configured
+frontier now shares the callback's real cold link: 740/780 bytes, 480 masked
+differences and all 60 native field roles, with an extra call where the
+native paths share one draw tail. Its header call passes the manager in ECX
+and position in EBX at the native offsets.
+
+With a shared draw tail and separate renderer snapshots, a warm experiment
+reaches 756 bytes and 237 masked differences, retaining 59 of the 60 address
+roles. It still sinks the mode-1 renderer snapshot and Z copy into the mode-3
+tail. `memcpy` and typed vector assignment tie that result. The renderer
+leaf changes from 51 to 49 bytes in this graph, so its canonical proof
+remains separate. Evidence and recipes are in `.analysis/debug-overlay-next/`,
+including `callback-native-receiver-cold-goal17.json`,
+`preview-early-and-late-fields-goal17.log`, and
+`preview-position-and-renderer-goal17.py`.
