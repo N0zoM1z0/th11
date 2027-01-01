@@ -17,17 +17,21 @@ callbacks connect the formatting/drawing paths to the same game object.
 
 ## Current comparison
 
-Return the rounded advance from drawing a non-whitespace glyph and publish
-both diffuse color words through the manager's text VM. Keep the space step
-separate; its add still loads X first instead of duplicating the advance.
-The cold candidate improves from 889 to **727 positioned differences** after
-pairing all 53 linked fields (11 calls and 42 absolute fields). It is 1,640
-of 1,636 bytes. Native reloads the advance, duplicates it and adds X from
-memory. The candidate loads X separately and uses `FADDP` and `FXCH`,
-leaving the table four bytes late. Only one table destination matches. All
-13 affected exact units passed; strict replay of the drawing owner rejects
-its extent. See
-`.analysis/ascii-next/{glyph-color-tracked-cold-fields,glyph-color-scoped-cold,current-shadow-and-final-glyph}.log`.
+Bind the current string record by reference for its field reads. In the
+space branch, VC9 now duplicates the carried advance and adds X from memory,
+matching `+0x241..+0x248`. This removes seven differences without changing
+any other byte after field replay. The complete cold candidate is 1,640 of
+1,636 bytes with **720 positioned differences** after pairing all 53 native
+fields (11 calls and 42 absolute fields). All 13 affected exact units pass;
+strict comparison of the drawing owner still rejects its extent. Evidence:
+`.analysis/ascii-next/{current-row-reference-cold-fields,current-row-reference-scoped-cold}.log`.
+
+The final nonspace path adds X from memory too, but it stores and reloads
+the carried advance around that addition instead of duplicating it on the
+x87 stack. Only one table destination matches and the table starts four
+bytes late. Keep the returned rounded advance and both color stores through
+the manager's text VM while resolving that extra spill. Evidence:
+`.analysis/ascii-next/current-row-reference-window.log`.
 
 Passing the advance or pen by reference does not recover the memory add.
 Publishing X before assigning the next advance instead grows the candidate

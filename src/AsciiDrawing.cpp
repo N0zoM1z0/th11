@@ -183,16 +183,17 @@ int __stdcall DrawAsciiManager(AsciiManagerObject *input, int mode)
         do
         {
         float advance = 7.0f;
-        scaleView = reinterpret_cast<const AsciiStringScaleView *>(record->scale);
-        if (record->unknown128 != static_cast<unsigned int>(mode))
+        const AsciiStringRecord &current = *record;
+        scaleView = reinterpret_cast<const AsciiStringScaleView *>(current.scale);
+        if (current.unknown128 != static_cast<unsigned int>(mode))
             continue;
-reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position;
+        reinterpret_cast<AnimationVmView &>(manager->textVm).position = current.position;
         AnimationVmView *vm = reinterpret_cast<AnimationVmView *>(&manager->textVm);
         AsciiDrawingVmView *text = reinterpret_cast<AsciiDrawingVmView *>(vm);
         const float rowScaleY = scaleView->scaleY;
         text->scaleX = scaleView->scaleX;
         vm->flags.value |= 8;
-        character = reinterpret_cast<const unsigned char *>(record);
+        character = reinterpret_cast<const unsigned char *>(&current);
         text->scaleY = rowScaleY;
         float lineHeight;
         switch (scaleView->fontStyle)
@@ -236,7 +237,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position
             if (glyph == '\n')
             {
                 reinterpret_cast<AnimationVmView &>(manager->textVm).position.y += scaleView->scaleY * lineHeight;
-                reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = record->position.x;
+                reinterpret_cast<AnimationVmView &>(manager->textVm).position.x = current.position.x;
                 continue;
             }
             if (glyph == ' ')
@@ -244,7 +245,7 @@ reinterpret_cast<AnimationVmView &>(manager->textVm).position = record->position
                 AdvanceAsciiPen(reinterpret_cast<AnimationVmView &>(manager->textVm).position.x, advance);
                 continue;
             }
-            const float nextAdvance = DrawAsciiNonspaceGlyph(manager, *record, scaleView, text, vm, glyph, advance);
+            const float nextAdvance = DrawAsciiNonspaceGlyph(manager, current, scaleView, text, vm, glyph, advance);
             advance = nextAdvance;
             reinterpret_cast<AnimationVmView &>(manager->textVm).position.x += nextAdvance;
         }

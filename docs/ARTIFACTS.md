@@ -18,11 +18,10 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 34 rejected emitter, actor, item, and controller warm links and their
-generated source and object-cache entries, freeing **25.5 MiB** of allocated
-storage. Kept the recipes, logs, configured outputs and the first-timer
-operand-order control.
-Inventory: `.analysis/storage/emitter-actor-item-controller-goal4-cleanup.log`.
+Removed 20 rejected music-room and ASCII drawing warm links and their generated
+source and object-cache entries, freeing **16.2 MiB** of allocated storage.
+Kept the recipes, logs, configured outputs and both current controls.
+Inventory: `.analysis/storage/menu-ascii-row-controls-cleanup.log`.
 
 ## Archived evidence
 
