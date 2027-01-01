@@ -20,17 +20,17 @@ __forceinline bool SpecialRequested()
     return SecondaryActorEnemy() && !SecondaryActorEnemy()->active &&
         g_SecondaryPatternPower / g_SecondaryPatternPowerUnit != 0 && (gameplayInput.current & 2);
 }
-__forceinline void Decrement(SecondaryDamageTimerView *time)
+__forceinline void Decrement(SecondaryDamageTimerView *time, double frame)
 {
     time->previous = time->current;
-    if (*time->scale > static_cast<double>(0.99f) && *time->scale < 1.01f)
-        time->fraction = static_cast<float>(time->fraction - 1.0);
-    else
+    double decrement = frame;
+    if (!(*time->scale > static_cast<double>(0.99f) && *time->scale < 1.01f))
     {
         // Round the scaled step to single precision before subtracting it.
-        const volatile float step = *time->scale * 1.0f;
-        time->fraction = time->fraction - step;
+        const volatile float scaled = static_cast<float>(*time->scale * frame);
+        decrement = scaled;
     }
+    time->fraction = static_cast<float>(time->fraction - decrement);
     time->current = static_cast<int>(time->fraction);
 }
 __forceinline void Advance(StageTimerView *time)
@@ -235,8 +235,10 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
         }
         break;
     }
-    SecondaryDamageRegionView *radiusRegion = self->regions;
-    SecondaryDamageRegionView *region = radiusRegion;
+    const double frame = 1.0;
+    // Keep the radius cursor separate from the motion and timer cursor.
+    SecondaryDamageRegionView *volatile radiusRegion = self->regions;
+    SecondaryDamageRegionView *region = self->regions;
     for (int i = 0; i < 32; ++i, ++radiusRegion, ++region)
     {
         SecondaryMotionView &motion = region->motion;
@@ -254,13 +256,13 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
         ComposeSecondaryMotion(&motion);
         radiusRegion->radius = region->growth + radiusRegion->radius;
         region->angle = *reinterpret_cast<float *>(&region->unknown00c) + region->angle;
-        Decrement(&region->time);
+        Decrement(&region->time, frame);
         if (region->time.current <= 0) region->flags &= ~1u;
     }
     bool flash = false;
     if (owner->statusTime.current > 0)
     {
-        Decrement(reinterpret_cast<SecondaryDamageTimerView *>(&owner->statusTime));
+        Decrement(reinterpret_cast<SecondaryDamageTimerView *>(&owner->statusTime), frame);
         if (owner->stateTime.current != owner->stateTime.previous && owner->stateTime.current % 3 == 0)
         {
             owner->animation.flags.value |= 0x8000;

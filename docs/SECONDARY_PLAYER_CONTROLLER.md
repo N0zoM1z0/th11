@@ -6,9 +6,9 @@ see [SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md).
 
 `UpdateSecondaryPlayerController` at `0x431070` has maintained source in
 `src/SecondaryPlayerController.cpp`. Its 2,888-byte owner includes one alignment
-NOP and five switch cells. The [current warm comparison](#keep-the-native-drop-arguments-in-the-controller-link)
-replays all 102 native field roles and leaves 1,876 positioned differences.
-The candidate remains four bytes short and has two extra countdown operands.
+NOP and five switch cells. The [current cold comparison](#select-the-countdown-step-before-subtracting)
+reaches the native extent and pairs all 102 native field roles, leaving
+1,059 positioned differences.
 
 ## Standalone movement accessors
 
@@ -1035,6 +1035,40 @@ control rather than changing the maintained source. Using a constructor
 for the half-extents sums too moves the stack homes farther away and
 changes the radius setup. Evidence:
 `.analysis/player-controller-next/{respawn-bounds-publication-fields,respawn-bounds-window-comparison}.log`.
+
+### Select the countdown step before subtracting
+
+Select the frame step once per countdown, rounding the scaled branch to
+single precision before subtracting. This removes the two extra double-one
+memory fields. Keep the radius cursor in a separate local slot from the
+motion and timer cursor. Together these changes bring the cold owner from
+2,884 to 2,888 bytes and reduce the positioned comparison from 1,876 to
+1,059 differences. All 102 field roles pair, 71 at native positions. Four
+of the five table destinations match; mode 3 starts at `+0x4DE` instead of
+`+0x4CA`. The state-0 radius window still matches in place.
+
+The main gain is after the countdowns: the masked residual drops from
+1,669 to 936, with 852 recovered positions and 119 new differences. The
+native region pass keeps an x87 `1.0` live through the loop join and into
+the status countdown. VC9 still rematerializes it in each countdown and
+folds the scaled multiply. The separate radius cursor now has the native
+frame slot, but the candidate reads it twice. Binding the radius once
+moves the remainder of the function and gives a worse comparison. The
+death-drop tiers are still emitted before the spawn loop, unlike native.
+After `+0x946` only 31 positioned differences remain. The advance timers
+round through `+0x14` instead of `+0x18`; the auxiliary timer also loads
+the addends in reverse. The final tracking clear uses an immediate zero
+instead of DL and moves the last call and return one byte later.
+Evidence: `.analysis/player-controller-next/{countdown-live-unit-goal60-native.txt,countdown-radius-delta-goal60.log,countdown-radius-tail-goal60.log,countdown-radius-canonical-goal60-fields.log,countdown-precision-and-radius-goal60-followup.log}`.
+
+All 27 affected exact units passed cold replay in 18 contexts. The actor
+instruction dispatcher still has the same six differences after strict
+replay of all 770 fields. Making the major drop stores volatile leaves
+1,061 positioned differences, and splitting the three-unit threshold from
+the lives test ties the 1,059-difference baseline. Neither changes the tier
+layout enough to adopt. Evidence:
+`.analysis/player-controller-next/{countdown-radius-consumers-goal60,relink-tiers-after-controller-replay-goal62}.log`
+and `.analysis/actor-last/controller-countdown-consumer-goal64.json`.
 
 ### Retained player-value decrement (2026-12-14)
 
