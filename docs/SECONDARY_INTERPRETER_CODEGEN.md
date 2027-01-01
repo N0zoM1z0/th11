@@ -567,6 +567,13 @@ the cursor on the final scan ties it too. The native call is at `+0x19F5`.
 Changing the buffer's type is not the missing scheduling constraint.
 Evidence: `.analysis/interpreter-last/{trace-buffer-layout.log,goal-trace-buffer-positioned.log}`.
 
+The verified `update-secondary-scripts` image still has 134 masked
+differences at the full 7,093-byte extent. The current actor-dispatcher
+support copy has 767 masked differences, and the actor-state and debug
+contexts have 855. The wider links keep the extent but do not improve the
+interpreter; use the narrower script family for the next operand probe.
+Evidence: `.analysis/interpreter-last/verified-script-and-actor-contexts-goal25.log`.
+
 In the same verified-donor graph, passing the footer trace function by
 pointer or reference to an inline wrapper leaves the 132-position residual
 and the late call unchanged. A static function alias grows the body by four

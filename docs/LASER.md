@@ -1344,8 +1344,10 @@ Naming the unrounded retained length leaves the native-Y control two bytes
 short. Rounding it explicitly before the retained-span subtraction recovers
 1,443 bytes but displaces linked fields. The attested native sequence keeps
 the length extended for the subtraction and rounds it only before storing
-`unknown058`. Keep the maintained two-difference control.
-Evidence: `.analysis/rectangle-next/{goal8-native-trim-and-retained.txt,leading-trim-length-flow-goal8.log}`.
+`unknown058`. Copying the rounded Y product as a word still leaves the
+same two differences; copying all three rounded components grows the
+owner by 24 bytes. Keep the maintained two-difference control.
+Evidence: `.analysis/rectangle-next/{goal8-native-trim-and-retained.txt,leading-trim-length-flow-goal8.log,leading-product-word-publication-goal25.log}`.
 
 ### Shared polar producer in the remaining laser clear families
 
