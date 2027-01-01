@@ -217,6 +217,14 @@ useful 1,189-byte control is `pause-goal12-undated-record`; it isolates the
 dated address calculation. Evidence:
 `.analysis/pause-draw-next/{ranking-date-and-undated-address-domains-goal12-fields,ranking-undated-varargs-order-goal12-fields}.log`.
 
+The shared `PauseSessionDraw` cold link retains the real session callback,
+ASCII formatting, and animation lookup with five supports instead of ten.
+The complete session draw reproduces the same 102 positioned differences
+with all 70 field roles; the 358-byte name draw retains 144 masked differences.
+The word-indexed date variants still shrink the draw to 1,189 bytes when the
+undated path uses the complete record. Evidence:
+`.analysis/pause-draw-next/{ranking-narrowed-real-context-cold-goal30,ranking-date-word-offset-goal30}.log`.
+
 The native keyboard's first glyph reuses the ASCII manager that reset the
 color to white. Only the backward edge reloads it before a glyph. Carrying
 that receiver fixes the loop's color register, but VC9 moves the reload to
