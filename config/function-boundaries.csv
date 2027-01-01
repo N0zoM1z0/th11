@@ -2873,8 +2873,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047C306,0x0047C324,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __IsZeroMan symbol extent in _intrncvt_.obj (libcmt.lib), matched with relocations masked."
 0x0047C325,0x0047C3BE,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __ShrMan symbol extent in _intrncvt_.obj (libcmt.lib), matched with relocations masked."
 0x0047C3BF,0x0047C8E9,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __ld12cvt symbol extent in _intrncvt_.obj (libcmt.lib), matched with relocations masked."
-0x0047C8EA,0x0047CE2D,reviewed,high,vc9-repeated-section-boundary-20261213,Complete 1348-byte body; Ghidra entry/terminal ret and independent PE decode agree; no foreign interior references. Complete physical extent also matches pinned archive section(s).
-0x0047CE2E,0x0047D371,reviewed,high,vc9-repeated-section-boundary-20261213,Complete 1348-byte body; Ghidra entry/terminal ret and independent PE decode agree; no foreign interior references. Complete physical extent also matches pinned archive section(s).
+0x0047C8EA,0x0047CE2D,reviewed,high,vc9-repeated-section-boundary-20261213,Complete 1348-byte __ld12tod section. All twelve fields bind _DoubleFormat and Ghidra reports no foreign interior references.
+0x0047CE2E,0x0047D371,reviewed,high,vc9-repeated-section-boundary-20261213,Complete 1348-byte __ld12tof section. All twelve fields bind _FloatFormat and Ghidra reports no foreign interior references.
 0x0047D372,0x0047D438,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __ld12told symbol extent in _intrncvt_.obj (libcmt.lib), matched with relocations masked."
 0x0047D439,0x0047D4AB,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __forcdecpt_l symbol extent in cvt.obj (libcmt.lib), matched with relocations masked."
 0x0047D4AC,0x0047D52D,reviewed,high,vc9-crt-archive-scan-2026-11-14,"Extent equals the __cropzeros_l symbol extent in cvt.obj (libcmt.lib), matched with relocations masked."

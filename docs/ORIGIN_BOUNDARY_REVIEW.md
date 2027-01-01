@@ -370,6 +370,22 @@ match after 26 fields.
 
 Evidence: `.analysis/crt-exception-dispatch-next/{dispatch-spans.txt,replay-dispatch.py,strict-dispatch-goal51.jsonl}`.
 
+### CRT mantissa conversion and decimal output
+
+The two 1,348-byte `_intrncvt_.obj` wrappers differ only in their format
+references. All twelve fields in `__ld12tod` bind `_DoubleFormat` at
+`0x004A2F00`; all twelve in `__ld12tof` bind `_FloatFormat` at `0x004A2F18`.
+The two descriptors make one 48-byte COFF contribution immediately before
+the verified power-of-ten block. This settles both names where the masked
+comparison could not.
+
+The 2,340-byte `_$I10_OUTPUT` also matches after replay of its four
+special-value strings, the power-of-ten tables, the security cookie and
+its calls. With `__ld12cvt` and the seven mantissa helpers, the complete
+comparison covers 7,014 code bytes in 11 contributions and 36 fields.
+
+Evidence: `.analysis/crt-decimal-output-next/{output-spans.txt,replay-output.py,strict-output-goal53.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
