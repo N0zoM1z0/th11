@@ -9,7 +9,7 @@ class/header/TU ownership and whole-game runtime remain separate from codegen.
 
 | Owner | Address | Full target bytes | Current result |
 | --- | --- | ---: | --- |
-| UpdateSecondaryProjectiles | 434440 | 896 | 896 bytes, 698 masked differences |
+| UpdateSecondaryProjectiles | 434440 | 896 | 895 bytes, 604 masked differences |
 | UpdateSecondaryProjectileHoming | 434E30 | 498 | Source493/401 |
 | SampleSecondarySpecialDamage3 | 406E90 | 246 | Source252/204 |
 | SampleSecondarySpecialDamage4 | 407220 | 385 | Source385/337 |
@@ -75,7 +75,19 @@ culling bodies. That does not recover the native x87 lifetime
 controller still has 1,669 masked differences and retains its radius, death,
 drop, and respawn windows.
 
-Evidence: `.analysis/secondary-projectile-update-next/{posttest-configured-fields,posttest-configured-strict,posttest-affected-cold,controller-configured-windows,shared-renderer-callee-slices,update-signal-callee-visibility,update-independent-animation-callers}.log`.
+The `SecondaryProjectileUpdate` cold link now supplies the real lookup,
+culling, and animation-release bodies without changing `SecondaryProjectile.cpp`.
+It has 895 bytes and 604 masked differences (688 positioned after replaying
+all 25 field roles). The extra renderer read and all three extra loads of
+position constants are gone. VC9 keeps the three constants live across
+`FindAnimationVmById`, then reloads the projectile coordinates on success.
+Unlike the shared-renderer probe, this uses the existing source's observation
+order and needs no padded or aligned local. The remaining frame is `0x0c`
+instead of `0x10`; the compiler uses EBP for all three coordinate reads instead
+of using the ESI cursor for Y and Z. The old source-only output remains for
+`UpdateSecondaryProjectileHoming`.
+
+Evidence: `.analysis/secondary-projectile-update-next/{posttest-configured-fields,posttest-affected-cold,real-animation-callee-cold-goal29,projectile-goal29-real-animation-hunks,projectile-placement-lookup-goal29,projectile-real-lookups-and-guards-goal29}.log`.
 
 Later complete long-homing/gravity/emitter source and actual callback-table ABI
 evidence are recorded in [SECONDARY_PATTERN_CALLBACKS](SECONDARY_PATTERN_CALLBACKS.md).
