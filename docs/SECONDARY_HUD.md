@@ -208,6 +208,16 @@ recovers the native entry, which loads the initial registry into EDX and
 copies it to ECX for the empty-list arm. Evidence:
 `.analysis/hud-next/{goal12-baseline-and-backlink-windows,badge-registry-entry-and-counter-goal12}.log`.
 
+The 42-support `SecondaryHudCore` link retains `SecondaryHudOwnersProbe@12`
+and the same MAP owners for all 45 named linked-field symbols. The fresh
+cold body is 4,716 bytes: all 106 field roles pair, with 23 positioned
+and 19 masked differences. Keep `StageMesh`, `MeshEffects`, and
+`SecondaryPauseEntry`: omitting them routes the VM lookup, sound queue,
+and continue-menu calls to diagnostic aliases. Strict replay rejects the
+occupied-list reload at `+0x9EF` instead of `+0x9F5`. ID snapshots and a separate tail reference in the
+late-backlink control did not improve the owner. Evidence:
+`.analysis/hud-next/{hud-core-cold-roles-goal40,hud-core-cold-owner-check-goal40,hud-owners-graph-goal40,badge-tail-and-id-publication-goal40}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
