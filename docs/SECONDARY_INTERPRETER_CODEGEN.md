@@ -573,6 +573,12 @@ and the late call unchanged. A static function alias grows the body by four
 bytes. Keep the direct trace call. Evidence:
 `.analysis/interpreter-last/trace-footer-callable-scope-goal8-fields.log`.
 
+Returning the raw word separately on opcode 85's non-conversion edge does
+not restore the native join. In the current interpreter graph, the inlined
+helper forms grow the body to 7,109–7,269 bytes despite leaving the opcode's
+int-to-float conversion intact. Keep the existing pop and the 7,093-byte
+control. Evidence: `.analysis/interpreter-last/float-negate-conversion-join-goal14.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.

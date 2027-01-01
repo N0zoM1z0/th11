@@ -316,3 +316,11 @@ compression tree exact units pass scoped cold replay. The two wide
 215-support-source consumers remain pending. Evidence:
 `.analysis/gpt-web-20261214x/compress-final.log`, `compress-strict.log`,
 and `compress-tree-cold.log`.
+
+In the current encoder graph, inlining a shared bit-writer step or making its
+accumulator unsigned leaves the 795-byte body and 142 masked differences
+unchanged. A positive-token guard with a separate slide countdown shortens
+the body to 784–793 bytes and still displaces the byte-read and search fields.
+Keep the maintained structure and compare the slide cursor and match-length
+register lifetimes separately. Evidence:
+`.analysis/replay-compression-next/{bit-writer-and-token-lifetime-goal14,slide-countdown-and-byte-boundary-goal14}.log`.
