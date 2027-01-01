@@ -334,6 +334,23 @@ checked against their archive literals.
 
 Evidence: `.analysis/crt-undname-next/{demangler-code-spans.txt,demangler-indirect-spans.txt,replay-demangler.py,strict-demangler-goal45.jsonl}`.
 
+### Complete narrow-string floating conversion
+
+The 91-byte wrapper at `0x00469A6F` is `___STRINGTOLD_L`, not the wide
+wrapper. Their archive bytes are identical before linking, but the call
+at `0x00469A9E` binds `___strgtold12_l`. That 1,784-byte parser in
+`_strgtold_.obj` includes a 12-cell jump table. Its cells resolve from
+archive-local labels to the same instruction starts reported by Ghidra.
+The parser and multiplier both use the 700-byte power-of-ten block from
+`_constpow_.obj`; the negative-power array starts 352 bytes into the block.
+
+The parser, entry wrappers and conversion helpers match 4,204 bytes in
+11 code contributions after 36 relocations. The five shared arithmetic
+helpers also match `_x10fout_.obj` before linking, so the bytes do not
+identify which archive member supplied their retained copy.
+
+Evidence: `.analysis/crt-long-double-next/{conversion-spans.txt,replay-conversion.py,strict-conversion-goal46.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
