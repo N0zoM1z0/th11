@@ -391,6 +391,16 @@ addends and leaves 41 differences. Neither constructing nor assigning the
 hitbox components separately removes the extra zero load on the controller
 carry path. Evidence: `.analysis/item-next/{goal-verified-current-strict.json,rounded-motion-and-pickup-join-goal.log}`.
 
+Binding the state-1 rounded Y step and its destination to separate lvalues
+recovers the native Y add, but changes the attraction sums. Reading the old
+state-3 Z position first restores the affected Z and state-4 sums. The cold
+comparison corrects exactly nine bytes (`+0x173..+0x17B`) without introducing
+new differences: **14** remain across all 2,544 bytes and 117 fields, with all
+16 table destinations unchanged. Passing the state-1 operands directly to
+the same helper does not recover the Y add. Volatile X operands in state 3
+shrink the owner by four bytes; ordinary references there leave X unchanged.
+Evidence: `.analysis/item-next/{falling-height-attraction-depth-cold-goal6.json,falling-height-attraction-depth-scoped-goal6.log,state3-x-after-falling-height-goal6.log}`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

@@ -44,7 +44,9 @@ __forceinline void MoveItem(SecondaryDropRecord *item)
     const CameraVector &velocity = item->velocity;
     ItemMovementVector movement = ScaleItemVelocity(velocity, g_AnimationTimeScale);
     position.x += movement.x;
-    position.y = movement.y + static_cast<const volatile float &>(position.y);
+    const float &dy = movement.y;
+    float &height = position.y;
+    AddRoundedMovementComponent(height, dy);
     position.z += movement.z;
 }
 
@@ -52,7 +54,7 @@ __forceinline void AddAttractionMovement(CameraVector &position, const CameraVec
 {
     position.x = movement.x + position.x;
     position.y = movement.y + position.y;
-    position.z += movement.z;
+    position.z = static_cast<const volatile float &>(position.z) + movement.z;
 }
 
 inline float &AttractionSpeed(SecondaryDropRecord *item)
