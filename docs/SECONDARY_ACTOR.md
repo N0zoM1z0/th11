@@ -15,7 +15,7 @@ proof/gaps are recorded in [SECONDARY_ACTOR_STATE](SECONDARY_ACTOR_STATE.md).
 | --- | --- | ---: | --- |
 | SecondaryActorStateConstructor | 410440 | 126 | Exact;1 field |
 | SecondaryActorConstructor | 4111C0 | 699 | Source706/442 diagnostic differences |
-| CreateSecondaryHostActor | 4108F0 | 621 | Complete source621; actor-relative fields recovered; private ABI open |
+| CreateSecondaryHostActor | 4108F0 | 621 | 621-byte warm control, 13 differences after 14 fields |
 | SecondaryActorDestructor | 411480 | 384 | Source390/327; EH acceptance open |
 | SecondaryActorDeletingDestructor | 410420 | 31 | Generated30/20; aliases/ABI open |
 | DetachSecondaryActor | 410B60 | 82 | Source79/74 |
@@ -174,6 +174,21 @@ callback also has [complete source](SECONDARY_HOST_BULLET_EFFECTS.md#actor-spawn
 with the factory's private ABI still open.
 See [SECONDARY_HOST_DISPATCH](SECONDARY_HOST_DISPATCH.md) for whole-host evidence
 and [SECONDARY_GAMEPLAY](SECONDARY_GAMEPLAY.md) for the real caller/helper context.
+
+The current receipt-verified host dispatcher link contains a 621-byte factory
+contribution as a support object. All 14 native fields align, including the
+selector address, table base, five jump targets, and the difficulty read at
+`g_SecondaryHostSelectionState + 0x40`. The 53 selector bytes also match. The
+only 13 differing bytes come from moving the `unknown11c` clear past the
+final scene-bit `AND` and `XOR` instructions. Restore that store order, then
+verify in a primary-TU graph rather than crediting the support contribution.
+
+The same link contains the 706-byte constructor with all 12 native field
+roles, six at native offsets. Its vftable starts with the native execution
+adapter and global-integer reader, confirming the constructor's vftable
+store at `+0x19`. The fields for both owners are now declared. Evidence:
+`.analysis/owner-fields-goal16/actor-lifetime-field-review.log` and
+`actor-lifetime-fields.py`.
 
 ## Complete 156-byte actor effect finishing owner (2026-11-12)
 

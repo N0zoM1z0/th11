@@ -34580,7 +34580,22 @@ functions = ["CreateSecondaryHostActor"]
 symbol = "?CreateSecondaryHostActor@@YGPAUSecondaryActorManagerView@@PBDPBUSecondaryHostSpawnArguments@@@Z"
 target_address = 0x004108F0
 size = 621
-linkages = []
+linkages = [
+  { offset = 0x002, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 0x013, type = "REL32", symbol = "??2@YAPAXI@Z", target = 0x0045FCE4 },
+  { offset = 0x026, type = "REL32", symbol = "??0SecondaryActorManagerView@@QAE@PBD@Z", target = 0x004111C0 },
+  { offset = 0x089, type = "DIR32", symbol = "?g_SecondaryHostSelectionState@@3USecondaryHostSelectionState@@A", target = 0x004A56E0, addend = 0x40 },
+  { offset = 0x0D4, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 0x0E0, type = "DIR32", symbol = "__real@40000000", target = 0x004981A8 },
+  { offset = 0x132, type = "REL32", symbol = "?UpdateSecondaryActorState@@YGHPAUSecondaryActorStateView@@@Z", target = 0x00411750 },
+  { offset = 0x196, type = "DIR32", local = true, target = 0x00410B28 },
+  { offset = 0x19D, type = "DIR32", local = true, target = 0x00410B14 },
+  { offset = 0x224, type = "DIR32", local = true, target = 0x00410A91 },
+  { offset = 0x228, type = "DIR32", local = true, target = 0x00410A99 },
+  { offset = 0x22C, type = "DIR32", local = true, target = 0x00410AB1 },
+  { offset = 0x230, type = "DIR32", local = true, target = 0x00410AA5 },
+  { offset = 0x234, type = "DIR32", local = true, target = 0x00410ABB },
+]
 
 # No-unit backlog frontier in the backlog probe context (the source alone, real entry); fields unreviewed.
 [units.finish-secondary-actor-effect-backlog]
@@ -37613,7 +37628,20 @@ functions = ["SecondaryActorConstructor"]
 symbol = "??0SecondaryActorManagerView@@QAE@PBD@Z"
 target_address = 0x004111C0
 size = 699
-linkages = []
+linkages = [
+  { offset = 0x019, type = "DIR32", symbol = "??_7SecondaryActorManagerView@@6B@", target = 0x00494074 },
+  { offset = 0x01E, type = "REL32", symbol = "??0SecondaryActorStateView@@QAE@XZ", target = 0x00410440 },
+  { offset = 0x02A, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 0x0AB, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 0x0BA, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 0x0C9, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 0x0CF, type = "DIR32", symbol = "__real@41c00000", target = 0x00497F88 },
+  { offset = 0x10E, type = "REL32", symbol = "_memset", target = 0x0046A720 },
+  { offset = 0x114, type = "DIR32", symbol = "__real@42000000", target = 0x00497EF0 },
+  { offset = 0x12F, type = "DIR32", symbol = "?g_AnimationTimeScale@@3MA", target = 0x004A7948 },
+  { offset = 0x1D3, type = "DIR32", symbol = "?g_SecondaryMaster@@3PAUSecondaryMasterView@@A", target = 0x004A8D7C },
+  { offset = 0x202, type = "REL32", symbol = "?FindSecondarySubroutine@@YGPAUSecondaryInstruction@@PAUSecondaryProgramView@@PBD@Z", target = 0x0045DB10 },
+]
 
 # No-unit backlog frontier in the existing build/match-linked/SecondaryActorLifetime context; fields unreviewed.
 [units.secondary-actor-destructor-backlog]
