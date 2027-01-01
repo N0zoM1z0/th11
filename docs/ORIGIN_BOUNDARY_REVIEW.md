@@ -235,6 +235,26 @@ cells; the archive replay covers the full physical sections.
 
 Evidence: `.analysis/crt-memcopy-next/{memmove-caller-and-sse-flag.txt,memcopy-complete-owners.txt,replay-memcopy-family.py,strict-memcopy-goal33.jsonl}`.
 
+### Complete CRT output formatters
+
+The pinned `output.obj`, `outputp.obj`, and `outputs.obj` account for the
+complete `__output_l`, `__output_p_l`, and `__output_s_l` sections. Each
+formatter has eight jump cells; replay derives their destinations from the
+archive's local symbols. The ordinary and secure character tables are
+separate 89-byte objects; the positional formatter uses the secure table.
+The `(null)` fallback pointers, common file-descriptor array, and initial
+floating conversion table also bind to their archive storage.
+
+The three formatters' calls distinguish the repeated private writer bodies
+and place each `_write_char`, `_write_multi_char`, and `_write_string` with
+its own archive member. Together with the positional argument validator,
+13 contributions match all 11,589 bytes after 158 relocation fields.
+Ghidra's extra data reference into positional output comes from the locale
+string `ESF\0`, not a control-flow entry. The adjacent indistinguishable
+argument-reader copies remain outside this proof.
+
+Evidence: `.analysis/crt-output-next/{complete-format-spans.txt,positional-validation-span.txt,data-and-format-callers.txt,replay-format-family.py,strict-format-goal36.jsonl}`.
+
 ## Shared x87 archive entry ranges
 
 Fifty-seven remaining physical intervals (3,754 bytes) are bounded by
