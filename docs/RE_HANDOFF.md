@@ -59,6 +59,10 @@ differences. `StepAnimationIntVectorTween` still has 21 strict differences.
 [Actor pair](SECONDARY_PAIR_MATH.md#the-animation-pair-tween-is-the-native-twin)
 · [Animation pair](ANIMATION_TWEEN_DISPATCH.md#current-pair-tween-comparison)
 
+The dialogue constructor at `0x41CFE0` now has a 350-byte matching body window
+in its 697-byte cold contribution. Nine field positions still shift with the
+late EBX save; moving it back to the entry is the next useful check.
+
 The exact dialogue-step wrapper at `0x41D360` establishes the EAX dialogue,
 stack interpreter argument and ESI timer boundaries. The exact input-slot
 CRT callback at `0x48ABF0` is not yet wired into the product's initializer

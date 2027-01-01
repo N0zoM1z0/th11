@@ -620,11 +620,22 @@ bytes41C/41D to16. Three positions start at `(8,0,0)`; colors are F8F08F,
 object's next pointer before its virtual `Clear(0,0)`, and calls the reviewed
 125-byte actor-cleanup boundary. State1 objects are skipped in the virtual loop.
 
-The complete canonical contribution is 697/697 bytes with 24 diagnostically
-resolved fields and 334 differing bytes. Passing the ID object by reference,
-rather than reconstructing it from the word in the lookup helper, reduces the
-whole comparison from 588 differences. Strict replay rejects the field offsets;
-this remains frontier `secondary-dialogue-initialization`.
+Keep the spell-overlay file slot as a reference across the four VM factories,
+not as a single pointer snapshot. The cold 697-byte contribution retains all
+24 field roles and improves from 334 to 292 positioned differences (295 to 257
+masked). With the fields replayed diagnostically, the 350-byte window at
+`+0xEC..+0x249` matches, including the annotation factory results and the
+vector scratch. Strict replay still rejects nine displaced field sites.
+The candidate saves EBX at `+0xEB` instead of at entry and restores it before
+walking the cleared objects; fix that lifetime before changing the vector
+construction again.
+
+Using a shared result object grows the constructor to 699 bytes. A constant
+vector reused for all three positions folds the x87 scratch and shrinks the
+body to 647. The file-slot edit preserves the four file loads and eight ID
+lookups. All seven exact consumers pass in their six cold contexts; the
+actor dispatch and dialogue-start frontiers are unchanged. Evidence:
+`.analysis/dialogue-next/{constructor-file-slot-cold-roles-goal43,constructor-file-slot-cold-consumers-goal43,constructor-file-slot-consumers-remaining-goal43}.log`.
 
 A read-only C2 trace explains the extra four-byte frame slot. The script argument
 shares its stack home with the first/third returned IDs; the second/fourth need
@@ -804,3 +815,11 @@ register order mismatch in both graphs. The next larger target in the
 paired control is opcode 14: its entry and all 2,516 bytes are in place,
 but its window has 494 masked differences. Evidence:
 `.analysis/dialogue-next/{dialogue-core-paired-counter-goal42.log,dialogue-core-plain-style-goal42.log,dialogue-core-paired-entry-deltas-goal42.txt,native-line-style-window-goal42.txt}`.
+
+Portrait stage 7 accounts for 212 differences in its 610-byte window after
+local field replay. Naming the first mode-2 child grows the complete owner
+by 44 bytes and moves earlier stages. Naming the first normal-mode sprite
+operand ties the baseline whether it is a value or a reference. Capturing
+the master slot by reference does not improve the paired interpreter and
+moves the HUD to 105 differences. Keep the two existing call forms.
+Evidence: `.analysis/dialogue-next/{portrait-core-stage7-goal43,dialogue-core-portrait-binders-goal43}.log`.

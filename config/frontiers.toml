@@ -184,7 +184,7 @@ function = "SecondaryDialogueInstance::SecondaryDialogueInstance"
 unit = "secondary-dialogue-initialization"
 candidate_size = 697
 target_sha256 = "f34a7b3f8c20862d0ca85799dbb7374e22daceab0428677bfaf42cd793bb5605"
-residual = ["2-7", "A-15", "18-1C", "21-2E", "33-A0", "A5-B1", "B6-B8", "BD-C9", "CE-D1", "D6-DF", "E4-EB", "149", "150", "155-162", "1DC", "1E0", "1E9", "1EF", "1F3", "1F7", "1FD", "204", "20A", "211", "215", "219", "21F", "226", "22D", "231", "238", "23C", "24A-24B", "251", "255-257", "25B-25D", "25F-263", "265-267", "269-26D", "26F-271", "273-277", "27A-27B", "28D-29F", "2A1-2A8", "2AA", "2AF", "2B2", "2B5"]
+residual = ["3-7", "A-15", "18-1C", "21-2E", "33-A6", "AB-AF", "B1", "B6-BD", "C2-C7", "C9", "CE-D1", "D6-DF", "E4-EB", "24A-24B", "251", "255-257", "25B-25D", "25F-263", "265-267", "269-26D", "26F-271", "273-277", "27A-27B", "28D-29F", "2A1-2A8", "2AA", "2AF", "2B2"]
 
 [frontier.secondary-debug-hud-destructor-frontier]
 function = "SecondaryDebugHudOwned::~SecondaryDebugHudOwned"

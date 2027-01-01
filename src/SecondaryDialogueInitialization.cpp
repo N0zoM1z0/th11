@@ -38,16 +38,17 @@ SecondaryDialogueInstance::SecondaryDialogueInstance(SecondaryDialogueInstructio
     wait.SetFrame(-1);
     instruction = script;
 
-    DialogueId(text0) = CreateAnimationVmId(g_StageSpellOverlayFile, 0, 22);
-    DialogueId(text1) = CreateAnimationVmId(g_StageSpellOverlayFile, 1, 22);
+    AnimationFileView *const &spellFile = g_StageSpellOverlayFile;
+    DialogueId(text0) = CreateAnimationVmId(spellFile, 0, 22);
+    DialogueId(text1) = CreateAnimationVmId(spellFile, 1, 22);
     RenderBatchView *renderer = g_RenderBatch;
     DialogueVmLayer(DialogueVm(renderer, DialogueId(text0)), 0) = 16;
     DialogueVmLayer(DialogueVm(renderer, DialogueId(text0)), 1) = 16;
     DialogueVmLayer(DialogueVm(renderer, DialogueId(text1)), 0) = 16;
     DialogueVmLayer(DialogueVm(renderer, DialogueId(text1)), 1) = 16;
 
-    DialogueId(annotation0) = CreateAnimationVmId(g_StageSpellOverlayFile, 2, 22);
-    DialogueId(annotation1) = CreateAnimationVmId(g_StageSpellOverlayFile, 3, 22);
+    DialogueId(annotation0) = CreateAnimationVmId(spellFile, 2, 22);
+    DialogueId(annotation1) = CreateAnimationVmId(spellFile, 3, 22);
     renderer = g_RenderBatch;
     DialogueVmLayer(DialogueVm(renderer, DialogueId(annotation0)), 0) = 16;
     DialogueVmLayer(DialogueVm(renderer, DialogueId(annotation0)), 1) = 16;
