@@ -121,6 +121,15 @@ row-setup helper leaves 766. None brings the switch table back from `+0x658`
 to the native `+0x654`. Evidence:
 `.analysis/ascii-next/{glyph-case-next-cursor,row-start-published-cursor,glyph-record-pointer-epochs}-goal59-fields.log`.
 
+A spacing object passed by reference places the table at native `+0x654`,
+but still matches only one of its four destinations. The final draw moves
+two bytes early. The pen sum no longer spills and reloads the advance;
+instead it loads X before the advance and uses `FADDP` and `FXCH`, not the
+native memory add. A local step snapshot reduces the residual to 1,016,
+still worse than the maintained 718. Keep the reference form as a carry
+control, not as the new source. Evidence:
+`.analysis/ascii-next/{glyph-spacing-object-final-call-goal165,glyph-spacing-reference-pen-goal165.fields}.log`.
+
 ## Corrected complete owner
 
 The old DrawAsciiManager inventory stopped at RET8 at401CC1: a1,618-byte
