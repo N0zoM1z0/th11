@@ -137,6 +137,13 @@ starting at the stage-header field grows to 1,385 bytes. Keep the typed
 stage link in the current source and use the new writer donor for probes.
 Evidence: `.analysis/replay-init-next/{current-writer-full-shape-goal164,terminal-link-current-writer-audit-goal163,terminal-playback-member-view-goal164.fields}.log`.
 
+Making the indexed cursor copies explicit observations restores each load
+immediately before its store. Reusing that word index still folds away the
+terminal `LEA` and leaves a 1,381-byte body. The independently typed link
+keeps the terminal `LEA`, but scales the index again and emits 1,383 bytes.
+Both retain all 73 field roles; neither replaces the current cursor path.
+Evidence: `.analysis/replay-init-next/terminal-cursor-and-volatile-view-goal208.roles.log`.
+
 ## Loader 436B60
 
 Copies the filename to `state+0x1DC`. Without status bit 0x20 it reads
