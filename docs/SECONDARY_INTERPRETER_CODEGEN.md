@@ -694,6 +694,14 @@ common instruction advance. Keep the scan condition and investigate the
 allocation lifetime at the join. Evidence:
 `.analysis/interpreter-last/native-and-configured-footer-edges-goal72.log`.
 
+The interpreter emitted as a support object in `RunSecondaryDialogueCore`
+also spans 7,093 bytes, but its opcode 87 resolves the destination at
+`+0x17C4`, before the remaining two float reads. The native and dedicated
+polar links resolve it at `+0x17FF`, after `SecondaryAngleMath`. The support
+body still reloads the trace buffer before the footer call. Keep the dedicated
+polar link for interpreter comparisons. Evidence:
+`.analysis/interpreter-last/{angle-and-footer-in-dialogue-support-goal74,trace-in-passed-clear-links-goal74}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
