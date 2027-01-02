@@ -41,12 +41,15 @@ from 718 to 741 with the same extent and 53 fields. None of these forms
 recovers the final x87 carry.
 Evidence: `.analysis/ascii-next/{nonspace-step-and-main-draw-boundary-fields,shadow-argb-publication-boundary-fields}.log`.
 
-The final nonspace path adds X from memory too, but it stores and reloads
-the carried advance around that addition instead of duplicating it on the
-x87 stack. Only one table destination matches and the table starts four
-bytes late. Keep the returned rounded advance and both color stores through
-the manager's text VM while resolving that extra spill. Evidence:
-`.analysis/ascii-next/current-row-reference-window.log`.
+The final draw call already starts at native `+0x5A6`. The nonspace pen
+update replaces the two-byte `FLD ST(0)` with a four-byte store and a
+four-byte reload of the carried advance, making the executable tail six
+bytes longer. The native final return has two bytes of table alignment;
+the candidate needs none, so its table starts four bytes late at `+0x658`.
+Recover the x87 carry rather than tuning the table padding. This would
+restore the table's position, not the three incorrect style destinations
+that precede the pen update. Evidence:
+`.analysis/ascii-next/{current-row-reference-window,pen-update-and-table-budget-goal87}.log`.
 
 Passing the advance or pen by reference does not recover the memory add.
 Publishing X before assigning the next advance instead grows the candidate
