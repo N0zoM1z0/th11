@@ -764,6 +764,16 @@ old-cursor value grows it to 7,113. Keep the increment after the typed
 trace argument. Evidence:
 `.analysis/interpreter-last/{current-movement-trace-roles-goal205,trace-predicate-offset-lifetime-goal205}.log`.
 
+Binding the combined type index by reference restores the two trace
+`ADD` encodings in the predicate-pair control and its 7,093-byte extent.
+It also changes the loop-entry instruction receiver from ESI to ECX.
+The dispatch test starts three bytes earlier, moving 120 field sites and
+58 local destinations by three bytes. Naming the instruction, difficulty,
+or trace input does not restore the entry. Keep the 43-difference body;
+the index reference is a control for the trace width, not the dispatch
+layout. Evidence:
+`.analysis/interpreter-last/{trace-type-input-lvalues-goal228,trace-type-input-window-audit-goal228}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
