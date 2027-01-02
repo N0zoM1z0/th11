@@ -737,11 +737,9 @@ register-hint controls retain the 188-byte frontier; boolean/int progress
 snapshots add unwanted instructions. `/Os` introduces external EH prolog/epilog
 calls absent from native and is rejected. For cleanup, while/do loops yield 119
 bytes; a script snapshot and no-argument stdcall control retain 121. Keep the
-original traversal. Current startup gaps are the early EBP index, argument-slot
-reuse and shared EDI zero; cleanup needs its 8-byte frame, EDI save extent and
-script argument register. Adding the real caller and cleanup leaves the
-constructor's 334-byte gap unchanged, so caller presence alone does not solve
-its returned-ID lifetimes.
+original traversal. In those controls, the startup gaps were the early EBP
+index, argument-slot reuse and shared EDI zero. Adding the real caller and
+cleanup did not change the constructor's returned-ID homes.
 
 Build: `.analysis/secondary-dialogue-lifetime-two-contexts-cold-20261202e.log`.
 Full diagnostics: `.analysis/UNIT-cold-20261202e-full-replay-20261201.json` for
@@ -753,13 +751,19 @@ Ghidra: `.analysis/secondary-dialogue-init-caller-and-actors-review-20261202d.tx
 Controls: `.analysis/secondary-dialogue-lifetime-{first-build,second,shapes,index-trials,size}-20261202e.log`
 and `.analysis/secondary-dialogue-actor-cleanup-{first,loops,stdcall}-20261202e.log`.
 
-In the cold constructor's actor caller link, `StartSecondaryDialogue` is
-181 bytes. The diagnostic comparison leaves five register bytes in the
-script lookup at `+0x67`: the native base is in ECX and the offset and
-result are in EDX; the candidate exchanges ECX and EDX. This is a support
-contribution, so compare it again with startup as the primary TU before
-changing the exact ledger.
-Evidence: `.analysis/dialogue-next/start-in-cold-constructor-caller-goal65.log`.
+### Read the script-table offset before forming the address
+
+The constructor's actor caller link also restores the 181-byte extent of
+`StartSecondaryDialogue`. Its only remaining differences were five register
+bytes in the script lookup at `+0x67`. Reading the table entry into an offset
+before forming `offset + data` puts the base in ECX and the result in EDX,
+as in the original. A typed table index alone did not change the registers.
+
+The cold `SecondaryDialogueLifetimeActorCaller` link matches the complete
+181-byte primary-TU contribution and all ten fields, including the
+owner-named exception-handler address. Startup and all eight affected exact
+consumers passed cold replay in eight link contexts. Evidence:
+`.analysis/dialogue-next/{start-in-cold-constructor-caller-goal65.log,start-dialogue-script-table-goal65.log,start-dialogue-script-table-primary-goal65.log,start-dialogue-canonical-goal66-strict.json,start-dialogue-value-affected-goal65.log}`.
 
 ## Complete game-state progress setter (2026-12-02)
 

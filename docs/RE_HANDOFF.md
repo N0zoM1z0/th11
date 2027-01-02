@@ -23,11 +23,12 @@ is still a production-build skeleton.
 
 ## Last verified checkpoints
 
-`SecondaryDialogueInstance` (`0x41CFE0`) is exact in `SecondaryDialogueInitializationActorCaller`:
-697 bytes and all 24 fields. Constructing the portrait position values restores
-its native `0x0C` frame and late Z store. The same cold link narrows the startup
-caller's diagnostic difference to five register bytes in its script lookup.
-[Dialogue](SECONDARY_DIALOGUE.md#construct-the-portrait-position-values)
+The dialogue constructor (`0x41CFE0`, 697 bytes and 24 fields) and
+`StartSecondaryDialogue` (`0x41D2A0`, 181 bytes and ten fields) are exact
+as primary owners in separate cold links of the actor caller graph. The
+constructor needs directly constructed position values; startup needs the
+table offset on the left of the address addition.
+[Dialogue](SECONDARY_DIALOGUE.md#read-the-script-table-offset-before-forming-the-address)
 
 The player controller now matches the 2,888-byte extent and all 102 field
 roles, with 1,059 positioned differences. All 27 affected exact units passed

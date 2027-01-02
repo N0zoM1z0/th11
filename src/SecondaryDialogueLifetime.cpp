@@ -11,8 +11,8 @@ namespace
 inline SecondaryDialogueInstruction *DialogueScript(SecondaryHudView *hud, int index)
 {
     unsigned char *data = reinterpret_cast<unsigned char *>(hud->unknown443c);
-    return reinterpret_cast<SecondaryDialogueInstruction *>(data +
-        reinterpret_cast<const unsigned int *>(data)[index * 2 + 1]);
+    unsigned int offset = reinterpret_cast<const unsigned int *>(data)[index * 2 + 1];
+    return reinterpret_cast<SecondaryDialogueInstruction *>(offset + data);
 }
 }
 

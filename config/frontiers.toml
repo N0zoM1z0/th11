@@ -82,13 +82,6 @@ candidate_size = 171
 target_sha256 = "8705be7f52faa028bbcc2cf4c5f708008e0efcfec18a7601d823d5a8d5ccfe77"
 residual = ["0-A", "F-11", "16-17", "1C-20", "25-27", "29-2C", "32-34", "39-3E", "43-49", "4E-51", "56-59", "5E-61", "66-6A", "6F-72", "77-78", "7A-7F", "90-94", "9C-9F", "A4-A7", "AB-AE"]
 
-[frontier.start-secondary-dialogue]
-function = "StartSecondaryDialogue"
-unit = "start-secondary-dialogue"
-candidate_size = 188
-target_sha256 = "3d803d21b5207c8c9f9c7d3af6620179d0f6ae3c4329d2491771ac4925f34188"
-residual = ["E-F", "25", "2A-34", "39", "3F-4F", "51", "56-6C", "6E-7C", "81-91", "96", "9B-9E", "A3-A5", "A7-BB"]
-
 [frontier.title-replay-recording-factory]
 function = "CreateReplayRecording"
 unit = "title-replay-recording-factory"
