@@ -1182,6 +1182,15 @@ whole region layout. Keep the native count, stride and motion receiver in
 view together. Evidence:
 `.analysis/player-controller-next/{region-count-and-radius-homes-goal216,region-count-and-radius-home-audit-goal216}.log`.
 
+Copying the respawn position directly before clearing X still misses the
+six register bytes in the shifted respawn block. It does recover the
+`otherMaximum.x` operands at `+0x867` and `+0x86D`, but changes seven
+matching bytes in the state-timer advance at `+0x99F..+0x9A5`. Qualifying
+an auxiliary advance operand or reversing the extent's X addends gives
+identical code with that copy. Keep the existing snapshot and bounds
+helper. Evidence:
+`.analysis/player-controller-next/{respawn-copy-and-extent-homes-goal217,respawn-extent-byte-audit-goal217}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
