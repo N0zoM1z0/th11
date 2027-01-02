@@ -1,18 +1,18 @@
 # Secondary dialogue interpreter
 
-**Current cold baseline:** `RunSecondaryDialogue` at `0x41D380` spans all
-6,980 bytes in `RunSecondaryDialogueCore`. The narrowed link uses 37 instead
-of 51 supports and retains `SecondaryHudOwnersProbe@12` and all 85 named MAP
-owners checked across dialogue and HUD. Keep `TextTextureDispatch` and the
-real gameplay-state probe: removing either moves dialogue fields even when
-the named owners stay the same.
+`RunSecondaryDialogue` at `0x41D380` spans all 6,980 bytes in
+`RunSecondaryDialogueCore`. Keep `TextTextureDispatch` and the real gameplay
+state probe: removing either moves dialogue fields even when the named MAP
+owners stay the same.
 
-The manifest binds all 457 native sites: 252 calls, 155 external absolute
-operands, four table roots, and the complete 27/7/7/5-cell tables. All roles
-pair, and all 46 table destinations align. The dialogue has 719 positioned
-and 611 masked differences; strict replay still rejects displaced fields.
-HUD has 23 positioned differences. The separate clear-event helper is
-exact. Evidence: `.analysis/dialogue-next/current-cold-dialogue-baseline-goal106.*`.
+The last committed source left 719 positioned and 611 masked differences.
+The [pending typed-ID change](#use-the-stored-animation-ids-for-text-offsets-and-positioning)
+leaves 667 positioned and 559 masked differences. It replays all 457 fields
+at their emitted sites: 252 calls, 155 external absolute operands, four table
+roots, and the complete 27/7/7/5-cell tables. All 46 table destinations align.
+The HUD diagnostic remains at 23 differences, and the separate clear-event
+helper remains exact. See [handoff](RE_HANDOFF.md#in-flight-dialogue-checkpoint)
+for the affected replay status.
 
 ## Exact elapsed-step wrapper at `0x41D360`
 
@@ -991,3 +991,21 @@ In stage 7, routing the first ordinary bind through a separate inline
 helper did not undo the early operand load in the two-binder control.
 Keep the maintained stage widths while investigating mode-2 register choice.
 Evidence: `.analysis/dialogue-next/{final-portrait-first-binder-width-goal106,portrait-final-instruction-stage-budget-goal105,stage-seven-normal-operand-goal106.fields,portrait-final-binding-value-goal107.fields}.log`.
+
+### Use the stored animation IDs for text offsets and positioning
+
+In opcode 25, passing the four stored animation IDs by typed reference
+retains the native lookup and float-store order. The complete 135-byte arm
+matches, as do the neighboring 84- and 94-byte signal arms (opcodes 23 and
+24). Using the same ID view for the speech positioning calls improves
+opcodes 8 and 9; opcode 7 gains six differences. Keep the four offset reads
+separate: they reread the instruction after each VM lookup.
+
+The cold owner remains 6,980 bytes with all 457 fields replayed and all 46
+table destinations aligned. The strict comparison drops from 719 to 667
+differences (63 recovered, 11 new); the masked residual drops to 559. The
+70-byte clear helper remains exact and the HUD is unchanged at 23 differences.
+The portrait arm is unchanged at 528; reading its operand through a volatile
+lvalue did not recover the mode-branch placement in the full-width control.
+Evidence: `.analysis/dialogue-next/typed-position-core-cold.{strict.json,fields.log,hud.log}`
+and `.analysis/dialogue-next/{typed-position-cold-byte-budget,ordered-portrait-operands-and-wait}.log`.

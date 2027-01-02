@@ -18,13 +18,16 @@ still be a useful diagnostic, but does not replace a verified receipt.
 
 ## Latest handoff cleanup
 
-Removed 39 superseded replay-stage trial links and four unconfigured
-old outputs, along with their regenerable sources and cached objects. The
-cleanup freed **44.2 MiB**. The current configured families and the useful
-387-, 388-, and 386-byte replay-stage controls remain in place. Archived
-receipts for the retired outputs are in `.analysis/storage/handoff-retired-receipts/`;
-those receipts are historical and cannot verify the removed artifacts.
-Inventory: `.analysis/storage/handoff-stage-and-retired-cleanup.log`.
+Pruned 587 content-keyed probe objects last used over 48 hours ago or with
+no matching source stem in the checkout's source and private probe paths.
+This freed **117.9 MiB** and kept the 791 recent reusable objects. No linked
+control, configured proof family, receipt, or source variant was removed in
+this pass. Inventory: `.analysis/storage/handoff-stale-object-cache.tsv`.
+
+Earlier replay-stage cleanup retained the useful 387-, 388-, and 386-byte
+controls. Its inventory is `.analysis/storage/handoff-stage-and-retired-cleanup.log`.
+The receipts in `.analysis/storage/handoff-retired-receipts/` are historical;
+they cannot verify artifacts that were removed.
 
 ## Archived evidence
 

@@ -1,10 +1,11 @@
 # Complete player movement and emitter update publication
 
-Movement430290 now has complete maintained source in SecondaryPlayerMovement.cpp.
-Its previously reviewed2,896-byte owner retains2,829 code bytes, three alignment
-bytes and two eight-entry tables through430DDF. Sparse Ghidra2811 missed18 internal
-alignment bytes. The source preserves the EAX0/RET4 contract with one real owner;
-the earlier void declaration is corrected. Source presence grants no exact credit.
+`UpdateSecondaryPlayerMovement` at `0x430290` has maintained source in
+[`src/SecondaryPlayerMovement.cpp`](../src/SecondaryPlayerMovement.cpp). Its
+2,896-byte owner includes 2,829 code bytes, three bytes of table alignment,
+and two eight-entry tables through `0x430DDF`. The sparse Ghidra extent omitted
+18 internal alignment bytes. The current cold comparison replays 71 fields
+and leaves 734 differences; offset rows 2–8 match. The function is not exact.
 
 ## Distinct callback slots
 
@@ -16,9 +17,8 @@ DC update and E0 draw callbacks. The earlier shared view left DC unknown and
 published orbit/aim into E0; both publication sites and the physical view are
 corrected. Emitter sizeE4 and all existing position/ID offsets remain intact.
 
-The prior orbit/aim primary bodies are unchanged. The support publication fix
-and movement return declaration change require selected cold replay of actual
-receipt dependencies, not new exact credit or a claim about original TU ownership.
+The callback-slot correction left the existing orbit and aim primary bodies
+unchanged. It did not establish the original TU partition.
 
 ## Full native movement contract
 

@@ -1,16 +1,13 @@
 # Complete secondary HUD update
 
-**Current warm baseline:** 4,716 bytes and 106 linked field roles. The
-occupied-list renderer load at `+0x9EF` instead of `+0x9F5` prevents strict
-replay. Replaying that field at its emitted site leaves 23 differences
-(19 masked in [frontiers.toml](../config/frontiers.toml)). The configured
-cold receipt is stale; the refreshed warm image is listed in
-[RE_HANDOFF.md](RE_HANDOFF.md#saved-evidence).
-
-UpdateSecondaryHud at41B380 now has complete natural C++ source. Its full owner
-is4716 bytes, including the seven-cell stage table. Source presence, reviewed
-boundaries and compiler observations are separate from exact acceptance; this
-function remains non-exact. Original class identity and TU partition are open.
+`UpdateSecondaryHud` at `0x41B380` has maintained C++ for its complete
+4,716-byte owner, including the seven-cell stage table. The cold
+`RunSecondaryDialogueCore` image gives 23 positioned differences after
+pairing all 106 fields. The occupied-list renderer load is at `+0x9EF`, not
+native `+0x9F5`; the masked baseline is 19 differences. The dedicated HUD
+unit's receipt is stale. Use the [dialogue image](RE_HANDOFF.md#in-flight-dialogue-checkpoint)
+for the latest diagnostic rather than treating the old HUD artifact as current.
+The HUD is not exact, and its original class identity and TU partition are open.
 
 ## Restore the title loops with the current dialogue input
 
@@ -80,8 +77,8 @@ Evidence: `.analysis/hud-next/{dialogue-value-title-fields,dialogue-accessor-con
 With the table-aligned dialogue control, passing `RequiredVm`'s renderer by
 value restores the title loops without a separate accessor. Testing the
 signed wait count as `< 1` restores the dialogue arm widths in that same
-link. The complete dialogue-frontier image now gives **719 positioned
-differences in `RunSecondaryDialogue`** and **23 in `UpdateSecondaryHud`**
+link. That dialogue-frontier image gave **719 positioned differences in
+`RunSecondaryDialogue`** and **23 in `UpdateSecondaryHud`**
 after replaying their 457 and 106 fields. Dialogue keeps all 46 switch
 destinations and the matching 669-byte stage-clear arm. The badge publisher
 still exchanges ECX and EDX and loads the renderer before the last two link
