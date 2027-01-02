@@ -736,6 +736,16 @@ trace counters does not recover the extent.
 Keep the 43-position control for whole-owner comparisons. Evidence:
 `.analysis/interpreter-last/{time-copy-and-owner-goal79,time-owner-residual-arms-goal79,relink-time-owner-consumers-goal79,compare-copy-arm-widths-goal79,compare-copy-pair-layout-goal79,compare-copy-pair-trace-hunks-goal79,predicate-copy-trace-and-table-budget-goal95}.log`.
 
+Limiting the pair copy to equality, signed order, strict order, or the
+first four predicates still grows the trace by two bytes. All four links
+recover the same 12 predicate SIB positions (including positions in arms
+that did not change) and move the final table by four bytes. The allocator
+change is owner-wide, not confined to the selected arm. Grouping the trace
+cursors in a struct grows the full body farther, to 7,105 bytes. A named
+stack-data view in opcode 43 leaves all 7,093 diagnostic bytes unchanged
+after replaying the 193 fields. Evidence:
+`.analysis/interpreter-last/{predicate-copy-group-alignment-goal123,trace-cursor-object-goal123,integer-store-data-view-byte-audit-goal123}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
