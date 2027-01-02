@@ -373,3 +373,9 @@ on the four exits from that window. Use the smaller wrap/reset control
 for transition probes; it retains the real wrap ABI and the two correct
 post-transition windows. Evidence:
 `.analysis/movement-next/{relink-actor-with-real-wrap-and-reset-goal77,movement-real-reset-mixed-windows-goal77,movement-real-reset-local-window-goal77,relink-actor-with-real-wrap-normal-reread-goal77,wrap-reset-transition-prefix-goal90}.log`.
+
+The rebuilt wide copy-vector and debug-load links agree over their complete
+2,864-byte movement bodies after rebasing 71 fields. Both call the real
+horizontal wrap with EAX, but both are 32 bytes short of native. An EAX
+receiver and the native field count alone do not select the 2,896-byte
+control. Evidence: `.analysis/emitter-next/affected-motion-owners-goal131.log`.
