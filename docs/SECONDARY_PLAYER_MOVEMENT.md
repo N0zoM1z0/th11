@@ -434,12 +434,13 @@ when it has its own volatile lvalue; naming it widens the frame from
 selection instead reproduces the complete cold body unchanged.
 Evidence: `.analysis/movement-next/{distinct-selection-cold-full-proof-goal193,distinct-selection-cold-exact-fields-goal195,chain-offset-rows-goal193,emitter-loop-anchor-edges-goal193,movement-goal194-pending-components-window-goal198,movement-goal194-defer-refresh-capture-pending-x-window-goal198,first-selection-observation-audit-goal203}.log`.
 
-The fresh wide joystick link repeats all 2,896 movement bytes after 71
-fields are replayed. The fresh fog-tween, copy-vector and debug-load graphs
-instead agree on a shorter 2,864-byte support body with 2,707 positioned
-differences. Their own exact owners pass; use the configured movement or
-wide joystick context when comparing this movement shape. Evidence:
-`.analysis/movement-next/movement-current-cold-caller-families-goal206.log`.
+The fresh wide joystick and clearing links repeat all 2,896 movement bytes
+with the 71 fields replayed. `ClearSceneProjectiles` remains exact at 99
+bytes and three fields. The fresh fog-tween, copy-vector and debug-load
+graphs instead agree on a shorter 2,864-byte support body with 2,707
+positioned differences. Their own exact owners pass; use the configured
+movement or wide joystick context when comparing this movement shape.
+Evidence: `.analysis/movement-next/{movement-current-cold-caller-families-goal206.log,current-movement-clearing-cold-goal206.fields.log,current-movement-clearing-goal206.strict.json}`.
 
 The rebuilt wide copy-vector and debug-load links agree over their complete
 2,864-byte movement bodies after rebasing 71 fields. Both call the real
