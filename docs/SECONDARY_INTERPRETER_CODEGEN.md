@@ -678,6 +678,13 @@ bytes. The word-read helper alone preserves the extent but adds 21 SIB
 mismatches without fixing any. Evidence:
 `.analysis/interpreter-last/{trace-postscan-exit-order-goal58-fields,popped-signed-offset-epochs-goal58,popped-word-residual-tradeoff-goal58}.log`.
 
+Using `strcpy`'s destination result for the trace buffer does not move the
+footer call. Returning that result from a helper that also reports the
+literal grows the owner to 7,113 bytes. Reading raw pop words as signed
+words, unsigned words, or union members leaves the same stack-address
+encodings. The 53-position control remains unchanged. Evidence:
+`.analysis/interpreter-last/{trace-copy-return-lifetime-goal68,stack-word-storage-width-goal68}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.

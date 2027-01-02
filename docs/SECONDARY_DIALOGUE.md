@@ -896,3 +896,21 @@ passed cold replay in 35 link contexts. The private same-TU clear control
 reproduces 719/23 in the current link graph; it is not the configured source
 layout.
 Evidence: `.analysis/dialogue-next/{stage-clear-counter-canonical-roles,stage-clear-counter-canonical-local,stage-clear-counter-canonical-hud,stage-clear-counter-consumers,stage-clear-counter-compose-current}.log`.
+
+### Put the clear event definition in a shared header
+
+The 719/23 control does not need a definition buried in the dialogue source.
+A shared `inline` plus `noinline` definition keeps both speech arm widths, all
+46 table destinations and the separate 70-byte clear contribution. It works
+at the top of the file as well as at the old definition site. The two pause
+menus and ending interpreter also match in the warm links with the new
+`ClearSecondaryProjectileHitEvent` spelling. Using the shared definition
+without the paired portrait and speech changes instead gives a 6,988-byte
+dialogue, so the source changes need to travel together.
+
+The minimal damage probe still emits the right 70 bytes, but its caller
+object now owns them. The dialogue graph emits them as a complete primary-TU
+contribution. Retaining the old unused declaration during the migration
+leaves `SecondaryDamage.hpp` unchanged; only the callers and old definition
+TU need new inputs. Evidence:
+`.analysis/dialogue-next/{clear-shared-header-goal68,clear-shared-header-consumers-goal68,clear-shared-renamed-goal68,clear-event-renamed-consumers-goal68}.log`.
