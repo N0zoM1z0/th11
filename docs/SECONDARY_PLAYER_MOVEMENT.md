@@ -461,6 +461,15 @@ but displaces 230 previously matching bytes in rows 2–8. Specializing
 the first row inside the same loop does not recover those rows.
 Evidence: `.analysis/movement-next/{emitter-collapse-scan-budget-goal212,emitter-shared-blend-byte-audit-goal213,out-of-line-collapse-and-first-row-audit-goal214,emitter-publish-and-factory-epoch-audit-goal215,first-row-within-unroll-goal215}.log`.
 
+Computing the pending components separately and capturing the collapse
+frame count recover `+0x924` and `+0xA2C` without new differences. The warm
+body stays at 2,896 bytes and 71 fields, with 733 positioned differences
+and rows 2–8 still matching. Indexed offset selection alone puts both
+position calls one byte early but shrinks the owner by four bytes; pairing
+it with late refresh restores the extent and puts those calls four bytes
+late. Keep the component-and-count probe as the best positioned control.
+Evidence: `.analysis/movement-next/{emitter-pending-and-refresh-lifetimes-goal230,emitter-pending-refresh-byte-audit-goal230}.log`.
+
 The fresh wide joystick and clearing links repeat all 2,896 movement bytes
 with the 71 fields replayed. `ClearSceneProjectiles` remains exact at 99
 bytes and three fields. The fresh fog-tween, copy-vector and debug-load
