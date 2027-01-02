@@ -49,8 +49,11 @@ remains non-exact. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md#keep-the-uncon
 
 `AppendReplayWriteSegment` (`0x437300`) is exact in `ReplayWriterMain`:
 150 bytes, two REL32 fields. All eleven affected exact consumers passed cold
-replay. The writer itself is still 1,860/1,856 bytes with 555 positioned
-differences after diagnostic field replay. [Writer](REPLAY_WRITING.md#segment-allocator-0x437300)
+replay. The current cold writer is 1,856 bytes with 93 paired fields and
+262 positioned differences. The last 376 bytes match after field replay,
+and all 12 affected exact units passed in 11 cold contexts. Focus next on
+the serialization copy and earlier information-formatting arguments.
+[Writer](REPLAY_WRITING.md#the-stage-return-changes-the-serialization-loop-layout)
 
 ## Where to resume
 

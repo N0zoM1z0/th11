@@ -235,6 +235,23 @@ comment-only probe while investigating that reload and the independent
 stage-copy discrepancies. Evidence:
 `.analysis/replay-writer-next/{user-write-check-goal102.fields,user-comment-tail-rebase-goal102,info-handle-reload-goal103.fields}.log`.
 
+Capture the slow-rate percentage in a `double` before formatting it.
+Together with the comment header's length reference, this restores the
+writer's full 1,856-byte extent and all 376 bytes from `+0x5C8` to the end,
+including 29 address fields and 12 direct branches. The cold comparison
+pairs all 93 roles and drops from 555 to 262 positioned differences (427
+to 231 masked), with no new positioned differences. All 12 affected
+exact units passed in 11 cold contexts. Naming the alignment
+remainder instead gets the five-byte EAX handle reload but adds a two-byte
+copy before it; moving the written count into the caller grows the frame.
+The one-byte serialization drift and the earlier information-formatting
+register order are still open. The native stream cursor reuses its sizing
+home at `esp+0x14` during copying, while the raw buffer takes the old stage
+count's home at `+0x1C`. The current link instead spills the raw buffer
+at `+0x14` and creates a new stream home at `+0x1C`. Compare reusing the
+sizing cursor itself, not just renaming the second pointer. Evidence:
+`.analysis/replay-writer-next/{slow-rate-value-cold-goal157.fields,slow-rate-value-cold-tail-goal159,slow-rate-value-affected-goal157,info-alignment-signed-remainder-budget-goal156,sizing-and-copy-stack-epochs-goal159,serialization-stack-home-uses-goal159}.log`.
+
 Using a typed stage pointer for the test and first write, with explicit
 first/last assignments on both edges, restores ECX for the sizing index
 and EAX for the stage record. It exchanges the first/last stack homes and

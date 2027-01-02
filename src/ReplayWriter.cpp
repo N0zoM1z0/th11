@@ -312,7 +312,8 @@ int __fastcall WritePauseMenuReplay(const char *filename, const char *name, int 
         printed = sprintf(cursor, "Stage %d \x81\x60 %d\r\n", firstStage, lastStage);
     cursor += printed;
     cursor += sprintf(cursor, "Score %d\r\n", HeaderOf(state)->score);
-    cursor += sprintf(cursor, "Slow Rate %2.2f\r\n", HeaderOf(state)->slowRate) + 1;
+    const double slow = HeaderOf(state)->slowRate;
+    cursor += sprintf(cursor, "Slow Rate %2.2f\r\n", slow) + 1;
     if ((cursor - reinterpret_cast<char *>(text)) % 4)
         cursor += 4 - (cursor - reinterpret_cast<char *>(text)) % 4;
     unsigned int size = static_cast<unsigned int>(cursor - reinterpret_cast<char *>(text));
@@ -326,9 +327,9 @@ int __fastcall WritePauseMenuReplay(const char *filename, const char *name, int 
     cursor += sprintf(cursor, "\x83\x52\x83\x81\x83\x93\x83\x67\x82\xf0\x8f\x91\x82\xaf\x82\xdc\x82\xb7") + 1;
     if ((cursor - reinterpret_cast<char *>(text)) % 4)
         cursor += 4 - (cursor - reinterpret_cast<char *>(text)) % 4;
-    size = static_cast<unsigned int>(cursor - reinterpret_cast<char *>(text));
-    *reinterpret_cast<unsigned int *>(text + 4) = size;
-    WriteReplaySection(text, size);
+    unsigned int &commentSize = *reinterpret_cast<unsigned int *>(text + 4);
+    commentSize = static_cast<unsigned int>(cursor - reinterpret_cast<char *>(text));
+    WriteReplaySection(text, commentSize);
     free(text);
     CloseSharedFile();
     state->flags |= 1;
