@@ -1166,6 +1166,13 @@ change produces 2,892 bytes and still displaces the tail. Keep the
 maintained countdown and use the single-read radius as a local control.
 Evidence: `.analysis/player-controller-next/{lower-tier-emitted-edges-goal169,region-cursor-receiver-width-audit-goal171,current-emitter-and-single-radius-audit-goal172,region-radius-and-status-mix-goal172}.log`.
 
+The movement transition patch leaves the controller byte-identical to its
+previous build in `SecondaryPlayerMovementFromController` after all 102
+fields are replayed. That context already emitted a 2,876-byte controller
+with a different radius block. Keep the 2,888-byte `SecondaryPlayerControllerBacklog`
+context for controller experiments. Evidence:
+`.analysis/player-controller-next/current-movement-controller-equivalence-goal197.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
