@@ -1071,11 +1071,15 @@ layout enough to adopt. Evidence:
 and `.analysis/actor-last/controller-countdown-consumer-goal64.json`.
 
 Separating the auxiliary advance and qualifying either slow-path operand
-recovers seven tail bytes but changes two earlier bounds bytes. Both warm
-variants leave 1,054 positioned differences with the same 102 field roles.
-A shared rounding slot grows the owner to 2,904 bytes; a named inactive
-flag leaves the last tracking store unchanged. Keep these as diagnostics.
-Evidence: `.analysis/player-controller-next/advance-and-disabled-tracking-goal61-current-fields.log`.
+restores `FLD [ECX]; FADD [ESI+0x960]` and recovers seven bytes at
+`+0xA07..+0xA0D`. The rounding slot remains `esp+0x14`, not `esp+0x18`.
+The retained variant also reverses the X addends in both full-size maximum
+calculations. Their memory `FADD` operands at `+0x86D` and `+0x909` are the
+only two new mismatches; the field sites and switch cells do not move.
+Both warm variants leave 1,054 positioned differences with all 102 roles.
+A shared rounding slot instead grows the owner to 2,904 bytes. A named
+inactive flag leaves the last tracking store unchanged.
+Evidence: `.analysis/player-controller-next/{advance-and-disabled-tracking-goal61-current-fields,controller-aux-variant-byte-audit-goal84}.log`.
 
 Selecting the decrement into a float instead of a double grows the owner
 to 2,904 bytes, regardless of the frame argument type. Constructing the
