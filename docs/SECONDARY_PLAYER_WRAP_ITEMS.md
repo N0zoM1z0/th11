@@ -93,4 +93,12 @@ named sound argument, an explicitly ordered state publication, and a separate
 HUD lookup at each guard do not reverse that decision. Preserve this baseline
 while using the real wrap body to investigate the movement caller.
 
-Evidence: `.analysis/wrap-next/{native.txt,full-width-cold.log,full-width-field-replay.log,full-width-attraction-strict.json,release-reset-c2-registers,native-caller-and-sound-contexts.log}`.
+The cold item-attraction context with the movement transition patch keeps
+this wrap result unchanged. All 34 direct edges and seven fields still
+match their native sites. Accounting for the HUD/zero roles, the remaining
+instruction differences are three reorderings (the entry saves and each
+queue-argument `LEA` relative to the state/reset stores) and the negative
+wrap opcode. The queue argument itself is already in ESI in both links.
+`AttractSecondaryPlayerItems` remains exact at 63 bytes and two fields.
+
+Evidence: `.analysis/wrap-next/{native.txt,full-width-field-replay.log,native-caller-and-sound-contexts.log,current-movement-wrap-register-audit-goal196.log,current-movement-attraction-strict-goal196.json}`.
