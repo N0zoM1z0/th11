@@ -2786,6 +2786,15 @@ changing either allocation. The current cold image, now with the rebuilt
 interpreter, still has six differences after all 770 fields. Evidence:
 `.analysis/actor-last/spawn-{scalar-call-boundaries,coordinate-output-call}-goal56.log`.
 
+Constructing the projected spawn position did not settle the competition
+between the instruction pointer and the word count. With the native spell
+entry, computing the coordinates inside the constructor gives 16,536 bytes;
+passing captured values restores 16,556 but still gives the count to ESI
+with a `0x308` frame. The rebuilt cold dispatcher after the dialogue
+constructor change still has exactly the six `+0x2D09..+0x2D0E` differences
+with all 770 fields replayed. Evidence:
+`.analysis/actor-last/{projected-position-after-constructor-goal65.log,dialogue-position-consumer-goal65.json}`.
+
 A typed instruction view containing both the spell-name count and byte span
 still computes the address from EAX before loading the count. It also swaps
 an earlier pair of x87 operands, leaving 14 differences at the same extent.
