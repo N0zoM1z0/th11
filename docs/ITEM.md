@@ -454,6 +454,14 @@ request moves the color push away from its native position as well. The
 14-difference control remains best. Evidence:
 `.analysis/item-next/popup-quotient-value-objects-goal67.log`.
 
+Replacing only the stale dialogue object with the verified shared-clear
+object reproduces all 117 field sites and the same 14 differences. Keeping
+the falling controller as an optional value still introduces the extra
+`FLDZ` and emits 2,548 bytes. Copying just the rounded state-3 X operand
+before the sum leaves the multiply unchanged, introduces integer moves,
+and emits 2,552 bytes. Keep the 2,544-byte warm control. Evidence:
+`.analysis/item-next/{relink-item-after-shared-clear-goal78,optional-falling-player-and-x-input-goal78}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
