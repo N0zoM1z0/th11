@@ -6,8 +6,8 @@ code bytes, three alignment bytes and two six-entry switch tables. The
 configured cold owner keeps that extent and all 79 native field roles.
 The manifest binds 41 direct calls and 38 absolute fields, including both
 table roots and all 12 cells. Strict comparison still rejects shifted field
-sites. The [inactive ID cursor](#walk-inactive-emitters-by-their-id) brings the
-cold diagnostic to 1,252 positioned differences (1,129 masked).
+sites. [Publishing the case-4 pending position as a pair](#publish-the-pending-position-as-a-pair-in-case-4)
+brings the cold diagnostic to 1,235 positioned differences (1,112 masked).
 
 ## Target observations and source
 
@@ -239,6 +239,14 @@ not shift the table home down by four bytes without changing the owner
 extent or call topology. Keep the current cursor and result storage.
 Evidence: `.analysis/emitter-next/{main-offset-member-cursor,factory-temporaries-and-main-induction,table-row-and-inactive-tail}-fields.log`.
 
+The current active loop has five displacement-free uses of `position.y`;
+the native loop has five of `offsets[0].y`. For either loop's existing
+EDI operands, shifting the cursor by eight bytes would exchange those
+five operands without saving any displacement bytes in total. The candidate
+also has eight fewer EDI-relative uses, concentrated in the offset pairs.
+Recover the focused-pair accesses before trying another cursor spelling.
+Evidence: `.analysis/emitter-next/emitter-active-cursor-operands-goal133.log`.
+
 ### The aim and final paths need separate result homes
 
 The native frame uses 16 distinct words after accounting for argument pushes
@@ -262,11 +270,36 @@ Evidence: `.analysis/emitter-next/{goal9-c2-stack-colors,goal9-normalized-frame-
 Tracing all six cells in the current cold image confirms that cases 2, 3,
 and 5 reach the same factory at `+0x86F` (native `+0x86B`). The remaining
 problem is the incoming placement and result-address setup, not the call
-count. Explicitly sharing the case-3 factory in source still reaches one
+count. In case 2 the polar-pair setup is 77 bytes in both bodies. The native
+28-byte tail selects the focused offset, pushes the two arguments and takes
+a result-slot address before joining case 5's coordinate adds at `+0x84A`.
+The cold tail is ten bytes: it loads the script in EDX and jumps to the
+common focus selection. Separate selection from coordinate publication when
+testing that join. Evidence: `.analysis/emitter-next/aim-case-shared-tail-goal127.log`.
+Explicitly sharing the case-3 factory in source still reaches one
 call but loses one native table destination; assigning through a selected
 result pointer grows the owner to 2,524 bytes. Placement construction
 introduces C++ EH references absent from this owner. Keep the current join.
 Evidence: `.analysis/emitter-next/{main-factory-edges-current-goal37,case3-shared-factory-result-roles-goal37,case3-shared-factory-result-selection-goal37}.log`.
+
+In case 3 the first conversion pair is 56 bytes in both bodies. The second
+pair is 11 bytes longer: native keeps the input point in ESI across the X
+conversion, whereas the cold link spills it, reloads it, and computes the
+focused output address in ESI before converting Y. That early address saves
+three bytes in the following focus test. The placement and script setup save
+four more, leaving the arm four bytes long overall. Cases 0 and 1 show
+that same 11-byte growth before the focus test. Their focus-to-factory
+windows are four bytes shorter, so each arm grows by seven. Test the second
+pair's input lifetime before moving the common factory. Evidence:
+`.analysis/emitter-next/{case-three-factory-join-goal128,case-zero-one-widths-goal129}.log`.
+
+In the cold pending-pair link the first main arm starts one byte early.
+The six arm widths then differ from native by `+7, +7, -18, +4, +1, +4`
+(measuring case 5 to the common call). This leaves that call four bytes
+late even though case 5 starts in place. Pair a case-2 join change with the
+later conversion fixes when assessing the complete layout; changing just
+one arm can move the rest of the switch without changing their code.
+Evidence: `.analysis/emitter-next/main-arm-width-balance-goal130.log`.
 
 Direct construction into the selected automatic ID slot gives a second
 control for the missing frame word. A non-allocating placement overload
@@ -274,9 +307,12 @@ with a typed destination avoids the cleanup fields seen with generic
 placement new. Running the placement update as part of the factory's file
 argument preserves all 79 roles and the four main factory calls. Its
 207-byte prefix through `+0xCE` now matches after field replay, including
-the count spill at `+0x3C`. The common factory still pushes the script
-after placement and reaches its call eight bytes late. The inactive setup
-itself is two bytes shorter, but it ends at `+0x8C4`, too late for the native
+the count spill at `+0x3C`. Case 5 starts four bytes late and adds four more before the factory call.
+The conversion prefix is one byte longer and the coordinate stores one
+shorter. The net growth is all in argument setup: moving `0x27` into EDX
+and pushing it later takes six bytes instead of the native two-byte push.
+The inactive setup itself is two bytes shorter, but it ends at `+0x8C4`,
+too late for the native
 `+0x8C0` loop head. VC9 emits a jump and aligns the head to `+0x8D0`,
 accounting for ten extra bytes beyond native alignment. Recover the earlier
 factory layout before tuning the inactive cursor. The complete 2,524-byte
@@ -284,7 +320,7 @@ body is a frame control, not the maintained source.
 Making the auxiliary clear and selector loads volatile loses the native
 count spill again. Naming the two placement coordinates or moving the
 inactive cursor setup does not recover the extent.
-Evidence: `.analysis/emitter-next/{selected-local-result-prefix,selected-local-result-construction-edges,factory-and-inactive-lanes-goal81,auxiliary-selection-with-native-count-home-fields,inactive-id-advance-with-native-count-home-fields}.log`.
+Evidence: `.analysis/emitter-next/{selected-local-result-prefix,selected-local-result-construction-edges,factory-and-inactive-lanes-goal81,case-five-factory-byte-budget-goal127,auxiliary-selection-with-native-count-home-fields,inactive-id-advance-with-native-count-home-fields}.log`.
 
 Using three automatic result slots at the shared factory call retains all 79
 roles and the 2,508-byte extent, but grows the frame to `0x48` and leaves
@@ -294,6 +330,27 @@ not simply distinct addresses. Separately, snapshotting the active index or
 naming the inactive record leaves the maintained 1,252 differences unchanged;
 advancing the index at loop entry loses a call and grows the owner to 2,716
 bytes. Evidence: `.analysis/emitter-next/{automatic-result-shared-factory,selected-factory-automatic-slots,active-and-inactive-index-epochs}-goal59-fields.log`.
+
+### Publish the pending position as a pair in case 4
+
+The seven offset conversions stay unchanged. Construct the pending integer
+pair from the selected offset and the owner's Y/X coordinates, then publish
+it together. The warm result recovers 17 bytes and introduces none.
+The cold slot-wrapper link reproduces all 2,508 diagnostic bytes after
+replaying 79 paired fields, with 1,235 positioned differences and the same
+seven matching table cells. The case-4 tail is still 73 bytes and the
+factory stays at `+0x7B9`. Layer/script setup and the hidden result address
+now line up; the active cursor and pending coordinate registers do not.
+All 35 affected exact units, including the slot wrapper, passed in 21 cold
+contexts. In the 220-byte inactive suffix, all 13
+branch edges and all but one byte match after field replay. The remaining
+byte is the stack displacement of the final count load (`+0x957`). The
+saved native-frame control fixes that byte too: all 220 bytes match at
+shift `+0x10`, once its earlier factory layout moves the loop. Keep the
+inactive loop and resolve the frame and factory setup. The rebuilt draw
+link's reset support body is only 2,400 bytes: it drops two main factory calls and one renderer
+load, so it is not a substitute for the slot-wrapper link.
+Evidence: `.analysis/emitter-next/{emitter-position-pair-selection-goal125,case-four-pending-window-goal126,case-four-pending-pair-affected-goal125,case-four-pending-pair-affected-goal125.same-byte-shape,wide-emitter-missing-roles-goal129,inactive-tail-complete-window-goal132}.log`.
 
 ## Publisher and factory review
 

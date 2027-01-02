@@ -62,6 +62,15 @@ __forceinline void ReadFixedPoint(SecondaryIntegerPair *output, SecondaryPattern
     output->y = static_cast<int>(point->y * 128.0);
 }
 
+__forceinline SecondaryIntegerPair PendingEmitterPosition(const SecondaryIntegerPair &offset, int y, int x)
+{
+    const SecondaryIntegerPair position = {
+        static_cast<int>(static_cast<unsigned int>(x) + offset.x),
+        static_cast<int>(static_cast<unsigned int>(y) + offset.y)
+    };
+    return position;
+}
+
 __forceinline void PositionEmitter(SecondaryEmitterObjectView *emitter, SecondaryPatternOwnerView *owner)
 {
     SecondaryIntegerPair *offset = &emitter->offsets[1];
@@ -173,8 +182,7 @@ void __stdcall ResetSecondaryPlayerEmitters(SecondaryDamageReferencesView *self)
             ReadFixedPoint(&emitter->offsets[6], owner, table, count, i, 0x168);
             {
                 SecondaryIntegerPair *offset = owner->focused ? &emitter->offsets[1] : &emitter->offsets[0];
-                emitter->pending.x = static_cast<int>(static_cast<unsigned int>(owner->x) + offset->x);
-                emitter->pending.y = static_cast<int>(static_cast<unsigned int>(owner->y) + offset->y);
+                emitter->pending = PendingEmitterPosition(*offset, owner->y, owner->x);
             }
             emitter->idB0 = CreateAnimationVmId(self->file,
                 static_cast<int>(static_cast<unsigned int>(owner->multiplier) + 0x22), 0xb).value;
