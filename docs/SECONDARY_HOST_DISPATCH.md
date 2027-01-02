@@ -2809,7 +2809,12 @@ store at `+0xBD`. At `+0xD0`, VC9 starts the branch before packing the
 first float argument and emits a separate spill, reload and push sequence on
 each path. The first X reader call moves from `+0xD9` to `+0xE1` on the
 ordinary path and from `+0x111` to `+0x126` on the projected path. Both
-calls still reach the real reader. This grows the owner to 16,572 bytes.
+calls still reach the real reader. The relative-spawn arm adds 21 bytes.
+The loop at native `+0x1E90` absorbs five of those bytes: its alignment
+shrinks from a six-byte `LEA` to one `NOP`. After replay of all 770 field
+roles and checking the branches across that shift, the body from the
+shared spawn tail at `+0x1AC` onward has no other instruction changes.
+Recover the argument packing in the spawn arm, not the later alignment.
 Storing the rounded operand
 before the branch restores the extent but loses the native frame; a
 constructed float operand retains the duplicate spill. Capturing the
@@ -2820,7 +2825,7 @@ Constructing the life-slot arguments or passing the frame-script record by
 reference leaves ESI for the count and a `0x308` frame instead. The rebuilt
 reduced graph after the shared clear-event change still differs only at
 `+0x2D09..+0x2D0E` after replaying all 770 fields. Evidence:
-`.analysis/actor-last/{wide-x-argument-byte-budget-goal75.log,dispatcher-after-clear-replay-goal75.json}`
+`.analysis/actor-last/{wide-x-argument-byte-budget-goal75.log,dispatcher-after-clear-replay-goal75.json,wide-x-two-alignment-domains-goal97.log,wide-x-offset-shift-absorption-goal97.log}`
 and the earlier `projected-*goal66` and `life-slot-value-receivers-goal67` logs.
 
 A typed instruction view containing both the spell-name count and byte span
