@@ -62,9 +62,10 @@ replay is needed just to compare a warm variant.
 The emitter reset's case-4 pending-position pair recovers 17 bytes in the
 cold slot-wrapper link without introducing differences. All 35 affected exact
 units passed in 21 cold contexts. The private record-receiver control
-restores ESI across the focused conversions. Keep its native-width cases
-0 and 1 and check the three-byte deficit before case 3; don't rewrite the
-inactive loop.
+restores ESI across the focused conversions. The separate-result variant
+adds the native count home and aligns cases 3 and 4; its case-4 first Y
+store shifts the next twelve conversion calls by one byte. Keep both
+controls and the inactive loop.
 
 The portrait, plain-line and real-math overlays did not improve the complete
 dialogue owner. The second plain-line lookup is a matching control for the

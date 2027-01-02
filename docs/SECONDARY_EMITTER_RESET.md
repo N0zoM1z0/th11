@@ -386,6 +386,19 @@ The pointer-induction, offset-view and position-pair forms tested here do
 not recover this entry without changing the factory layout or extent.
 Evidence: `.analysis/emitter-next/{focused-conversion-window-goal145,focused-point-case-one-factory-goal146.edges,focused-conversion-aim-join-goal147.fields,focused-conversion-aim-join-goal147.edges,recovered-focused-conversion-active-base-goal149.edges}.log`.
 
+Combining pre-join focus selection with separate aim and fixed result slots
+also keeps the 2,508-byte extent and all 79 roles. The first 207 bytes now
+match after role replay, including the original count and table homes.
+Eight cells align, including cases 3 and 4. The aim lane is 106 bytes
+instead of 105: saving its result address before the join helps, but it
+still loads the script with a five-byte `MOV` instead of pushing both
+immediates. In case 4 the first two conversions land at their native sites;
+the first Y store is one byte longer, shifting the next twelve conversion
+calls by one. Spelling the offset-Y induction explicitly does not recover
+that byte. Keep the separate-result link as a frame and factory control:
+its best 1,358 positioned differences still trail the maintained source.
+Evidence: `.analysis/emitter-next/{aim-focus-and-result-slots-goal151.fields,aim-result-slots-positioned-windows-goal151,native-frame-aim-edge-goal152,native-frame-case-four-lanes-goal152,aim-result-slots-active-offset-base-goal152.fields}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
