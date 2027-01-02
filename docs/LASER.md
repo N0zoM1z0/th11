@@ -1289,11 +1289,14 @@ Evidence: `.analysis/rectangle-next/{native-leading-product.txt,resume-cold.log,
 Reusing one scalar for the first point's Z zero, the leading trim count, and
 later fragment offsets preserves all three position addends as well as the
 native Y product. The 116 bytes at `+0x319..+0x38C` match directly. The full
-control is still 1,441 bytes: it drops two exit pops, moves one of the later
-pops, and changes a retained-run stack store. A field reread of the shortened
-length leaves the result unchanged. This separates the completed arithmetic
-window from the unresolved float-stack exits. Evidence:
-`.analysis/rectangle-next/{reused-leading-and-fragment-window.log,leading-trim-and-retained-length.log}`.
+control is still 1,441 bytes. The short-tail and no-retained-run exits each
+lose a local `FSTP ST(0)` and instead jump to the same pop at `+0x582`;
+they do not exit with an extra x87 value. The retained-run loop exit gains
+its own pop before bypassing that shared cleanup, so the three changes
+account for the net two-byte reduction. A field reread of the shortened
+length leaves the result unchanged. Keep the product window and recover
+where the cleanup runs, rather than trying to make another value live.
+Evidence: `.analysis/rectangle-next/{reused-leading-and-fragment-window,leading-and-retained-exit-depth-goal89,leading-trim-and-retained-length}.log`.
 
 Using a finished scan-point or Y-bound component for the leading count
 returns the same 1,443-byte comparison with two differences. Reusing the
