@@ -399,6 +399,13 @@ that byte. Keep the separate-result link as a frame and factory control:
 its best 1,358 positioned differences still trail the maintained source.
 Evidence: `.analysis/emitter-next/{aim-focus-and-result-slots-goal151.fields,aim-result-slots-positioned-windows-goal151,native-frame-aim-edge-goal152,native-frame-case-four-lanes-goal152,aim-result-slots-active-offset-base-goal152.fields}.log`.
 
+Sharing one configuration point for the first two or three offsets in
+case 4 retains all 79 field roles but shortens the later conversion lanes.
+The first X store and Y-source reload stay in the same order. Binding the
+Y source just after the X conversion, without sharing the lookups, ties
+all 2,508 rebased bytes of the maintained owner. Evidence:
+`.analysis/emitter-next/{case-four-shared-input-goal209.roles,case-four-shared-input-goal209.side,case-four-late-y-view-equivalence-goal209}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
