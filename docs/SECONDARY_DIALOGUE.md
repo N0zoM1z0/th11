@@ -977,6 +977,16 @@ binder by child and bias, still emits 6,992 or 7,008 bytes. All 457 roles
 pair in the longer links, but only 21 of 46 table destinations align.
 Evidence: `.analysis/dialogue-next/{final-portrait-slot-live-range-goal143.fields,final-portrait-captured-operand-goal144.fields}.log`.
 
+Reading either the master slot or its document field through a volatile
+lvalue produces the same 6,992-byte body after replaying 457 fields. At the
+first final bind, both restore the master load at `+0xC62` but put the
+master in ECX and the operand in EAX. Delaying the bias until after the
+child lookup spills the operand and grows the owner to 7,268 bytes.
+Neither approach recovers the native EAX/EDX pairing. The cold link with
+the movement patch retains 6,980 bytes, 719 positioned differences, and
+all 46 native table entries. Evidence:
+`.analysis/dialogue-next/{final-portrait-master-order-audit-goal204,final-portrait-master-equivalence-goal204,final-portrait-master-observation-goal204.fields}.log`.
+
 In stage 7, routing the first ordinary bind through a separate inline
 helper did not undo the early operand load in the two-binder control.
 Keep the maintained stage widths while investigating mode-2 register choice.
