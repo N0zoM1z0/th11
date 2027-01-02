@@ -2804,8 +2804,10 @@ before the branch restores the extent but loses the native frame; a
 constructed float operand retains the duplicate spill. Capturing the
 projection flag before rounding or sharing the reader call again gives the
 word count to ESI. Keep the shared wide operand as the control for
-call-argument placement.
-Evidence: `.analysis/actor-last/{float-origin-wide-input-goal66-hunks,projected-first-operand-materialization-goal66,projected-first-operand-mixed-precision-goal66,projected-common-first-argument-goal66}.log`.
+call-argument placement. The inlined wide-axis helper ties that control.
+Constructing the life-slot arguments or passing the frame-script record by
+reference leaves ESI for the count and a `0x308` frame instead.
+Evidence: `.analysis/actor-last/{float-origin-wide-input-goal66-hunks,projected-first-operand-materialization-goal66,projected-first-operand-mixed-precision-goal66,projected-common-first-argument-goal66,projected-branch-local-first-argument-goal67,life-slot-value-receivers-goal67}.log`.
 
 A typed instruction view containing both the spell-name count and byte span
 still computes the address from EAX before loading the count. It also swaps

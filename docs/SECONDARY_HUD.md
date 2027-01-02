@@ -225,6 +225,12 @@ the installed node or the initial head adds seven more. The late-reload
 control still moves the master load ahead of the gauge conversion.
 Evidence: `.analysis/hud-next/badge-occupied-tail-and-node-goal56.log`.
 
+Moving the integer width before the gauge conversion or constructing the
+texture step does not put `FILD` before the master load in the late-reload
+control. Both leave 38 positioned differences. All five cold actor-caller
+links retain the 4,716-byte HUD and the same early badge reload.
+Evidence: `.analysis/hud-next/{gauge-width-and-conversion-epochs-goal67,hud-in-current-actor-caller-graphs-goal67}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up

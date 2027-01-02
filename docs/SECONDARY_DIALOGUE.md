@@ -768,7 +768,8 @@ as in the original. A typed table index alone did not change the registers.
 The cold `SecondaryDialogueLifetimeActorCaller` link matches the complete
 181-byte primary-TU contribution and all ten fields, including the
 owner-named exception-handler address. Startup and all eight affected exact
-consumers passed cold replay in eight link contexts. Evidence:
+consumers passed cold replay in eight link contexts. The emitted cleanup and
+handler also match in the [separate EH comparison](ORIGIN_BOUNDARY_REVIEW.md#c-unwind-actions-and-static-lifetime-callbacks). Evidence:
 `.analysis/dialogue-next/{start-in-cold-constructor-caller-goal65.log,start-dialogue-script-table-goal65.log,start-dialogue-script-table-primary-goal65.log,start-dialogue-canonical-goal66-strict.json,start-dialogue-value-affected-goal65.log}`.
 
 ## Complete game-state progress setter (2026-12-02)

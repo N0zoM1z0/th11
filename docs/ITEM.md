@@ -448,6 +448,12 @@ three formal slots, leaves all 117 field sites at the same offsets but
 moves the position into EBX and leaves 87 differing bytes. Keep the
 maintained signature. Evidence: `.analysis/item-next/popup-tail-order-goal56.log`.
 
+Keeping that ABI, an implicit quotient conversion leaves the same popup
+pushes and adds nine differences to state 2's Y sum. Packaging the whole
+request moves the color push away from its native position as well. The
+14-difference control remains best. Evidence:
+`.analysis/item-next/popup-quotient-value-objects-goal67.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67

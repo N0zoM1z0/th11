@@ -27,6 +27,17 @@ compiler-generated cleanup funclets. Individual metadata cells and state
 indices are recorded in the origin/boundary ledgers; the already classified
 library and secondary-lifetime unwind entries were left unchanged.
 
+The cold `SecondaryDialogueLifetimeActorCaller` link emits one 38-byte
+primary-TU PDB contribution for `StartSecondaryDialogue`'s 11-byte cleanup
+funclet and 27-byte frame handler. A separate 44-byte contribution holds
+its one-entry unwind map and VC9 FuncInfo. Replaying all four code fields
+and both metadata pointers leaves zero differences against the native
+blocks at `0x48AA60` and `0x49FE24`. The call bindings independently identify
+`operator delete`, the cookie check and the frame handler; a swapped call
+binding is rejected. The original Load Configuration registers the handler
+at SafeSEH cell `0x49EA30`. The diagnostic link does not emit that table.
+Evidence: `.analysis/dialogue-next/{start-dialogue-eh-native-goal67.txt,replay-start-dialogue-eh-goal67.py,start-dialogue-eh-replay-goal67.json}`.
+
 The `_cinit` call at `465D5B` invokes `_initterm` over `48B300..48B330`.
 Its eleven non-null callbacks are independently bounded and were missing
 from the initial inventory. Nine register shutdown callbacks via `_atexit`
