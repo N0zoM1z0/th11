@@ -1117,7 +1117,12 @@ tier edges add four more bytes, and the two shorter menu/respawn branches
 recover eight, leaving the 20-byte shift. Keep the drop loop itself and
 work on the tier and menu edges. Evidence:
 `.analysis/player-controller-next/{mode-two-call-offsets,mode-two-spawn-shift,mode-two-respawn-tail}-goal116.log`,
-`controller-menu-tier-size-budget-goal118.log`.
+`controller-menu-tier-size-budget-goal118.log`. Making game-over the
+fallthrough restores the native call order and branch sense, but keeps the
+short branch and the same 980 positioned differences. An early continue
+exit leaves the whole body unchanged. Keep these as controls until the tier
+placement also changes. Evidence:
+`.analysis/player-controller-next/mode-two-menu-byte-audit-goal120.log`.
 
 Mode 3's 33-byte arm fits unchanged at shift `+0x14`: both clear calls and
 both exit branches match after rebasing to the native window. The 20-byte
@@ -1137,10 +1142,14 @@ it in both countdown paths. The region slow path multiplies and rounds the
 scale before subtracting, leaving `1.0` live at the loop join; the status
 slow path consumes it with `FMULP`. The current link folds both multiplies
 and stages the rounded fraction separately before storing the timer field.
-The controller anchors the composer's rotate and quantize callees. Test
-real callees independently of retaining the actor position caller, using
-the [verified motion objects](SECONDARY_ACTOR_STATE.md#motion-compositions-nested-quantization-receiver).
-Evidence: `.analysis/player-controller-next/{mode-three-window-replay-goal110,region-entry-width-budget-goal110,controller-motion-donor-receipts-goal110,controller-rounding-stack-flow-goal111,current-motion-callee-donors-goal112}.log`.
+Adding the real rotate and normal-COFF quantizer from the
+[verified motion objects](SECONDARY_ACTOR_STATE.md#motion-compositions-nested-quantization-receiver)
+restores EBX at both ends of the composer call, but grows the controller to
+2,904 bytes. Using the LTCG quantizer instead makes the composer take a
+stack argument and emits 2,860 controller bytes. Both pair all 102 roles
+and disturb the radius window. Retaining the actor caller alone leaves
+unresolved script and manager dependencies. Keep the 2,888-byte baseline.
+Evidence: `.analysis/player-controller-next/{mode-three-window-replay-goal110,region-entry-width-budget-goal110,controller-rounding-stack-flow-goal111,motion-callee-provider-fields-goal120,real-position-caller-goal110}.log`.
 
 ### Retained player-value decrement (2026-12-14)
 
