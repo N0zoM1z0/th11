@@ -1173,6 +1173,15 @@ with a different radius block. Keep the 2,888-byte `SecondaryPlayerControllerBac
 context for controller experiments. Evidence:
 `.analysis/player-controller-next/current-movement-controller-equivalence-goal197.log`.
 
+Replacing both current support objects in `SecondaryPlayerControllerBacklog`
+retains the 2,888-byte body, all 102 fields and 980 positioned differences.
+An observed remaining count puts the count on the stack, but gives EBX to
+the `0x74` stride. Testing the result of the decrement directly removes the
+separate `TEST`; VC9 still reloads the count and neither variant keeps the
+whole region layout. Keep the native count, stride and motion receiver in
+view together. Evidence:
+`.analysis/player-controller-next/{region-count-and-radius-homes-goal216,region-count-and-radius-home-audit-goal216}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
