@@ -1151,6 +1151,21 @@ and disturb the radius window. Retaining the actor caller alone leaves
 unresolved script and manager dependencies. Keep the 2,888-byte baseline.
 Evidence: `.analysis/player-controller-next/{mode-three-window-replay-goal110,region-entry-width-budget-goal110,controller-rounding-stack-flow-goal111,motion-callee-provider-fields-goal120,real-position-caller-goal110}.log`.
 
+The current emitter-reset object leaves all 2,888 controller bytes
+unchanged after field replay. Putting the lower power tiers between the
+menu exits in source still emits them before the drop loop; the separate
+labels produce a shorter 2,856-byte control, not the native trace.
+
+Binding the radius once removes the duplicate pointer load and scratch
+spill. At shift `+0xA`, its 20-byte post-composer block differs only in the
+order of the initial independent `FLD` and `MOV`, then rejoins 12 bytes
+sooner than the maintained link. The full owner is 2,876 bytes and the
+positioned comparison is worse. Reusing a mutable step for region and
+status countdowns recovers another `FLD1`, but together with the radius
+change produces 2,892 bytes and still displaces the tail. Keep the
+maintained countdown and use the single-read radius as a local control.
+Evidence: `.analysis/player-controller-next/{lower-tier-emitted-edges-goal169,region-cursor-receiver-width-audit-goal171,current-emitter-and-single-radius-audit-goal172,region-radius-and-status-mix-goal172}.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
