@@ -295,6 +295,32 @@ A separate stage header read after Rank also grows the body and leaves
 the cursor add first. Evidence:
 `.analysis/replay-writer-next/{serialization-stage-join-goal219,stage-payload-inplace-audit-goal220,inplace-secondary-copy-budget-audit-goal221}.log`.
 
+In the in-place copy, bind the secondary byte count by reference before
+binding the destination. This puts the count in EAX, so VC9 can use the
+five-byte subtraction and put `memcpy` back at its native site. Advancing
+the write position from the reloaded segment-relative end keeps the native
+post-copy `LEA`. The cold link matches the warm candidate across all 1,856
+rebased bytes. All 93 fields, 46 calls and 48 branch sites and targets
+match. The 35 differences are down from 251 (219 recovered, three new
+bytes from the secondary copy's register choice and argument order):
+seven in the two copy sites, six in Name formatting, nine in Date and
+13 in Stage. The final 502 bytes match.
+
+Do not adopt the 35-difference control yet. In the affected cold replay,
+`PauseMenuOwner` was the only failure. In that link VC9 passed the writer's
+filename on the stack instead of in ECX, growing `UpdatePauseMenu` from
+3,212 to 3,224 bytes. Adding the real fourth caller, `UpdateMenuPage0F`, did
+not restore the register argument. The previous writer gives all 164 pause
+fields and zero differences. The maintained writer and the pause owner
+were restored with a two-context cold replay. Evidence:
+`.analysis/replay-writer-next/{count-reference-strict-audit-goal222,inplace-secondary-count-cold-audit-goal223,inplace-secondary-count-control-edges-goal224,inplace-secondary-count-affected-goal223,pause-writer-real-menu-caller-goal225,pause-and-writer-baseline-restore-goal225}.log`.
+
+Capturing the Version length and the stored Name pointer restores all six
+Name bytes. The next change is in the comment block: VC9 keeps its cursor
+in EBX instead of ESI and inserts a two-byte copy before the handle read.
+Keep this variant to test the comment cursor separately. Evidence:
+`.analysis/replay-writer-next/version-name-instruction-order-goal224.log`.
+
 Using a typed stage pointer for the test and first write, with explicit
 first/last assignments on both edges, restores ECX for the sizing index
 and EAX for the stage record. It exchanges the first/last stack homes and

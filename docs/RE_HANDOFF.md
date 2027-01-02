@@ -51,9 +51,10 @@ remains non-exact. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md#keep-the-uncon
 150 bytes, two REL32 fields. Capturing the Rank label reduces the cold
 writer to 251 positioned differences in 1,856 bytes with 93 paired fields.
 The last 376 bytes match. All 12 affected exact units passed in 11 cold
-contexts. The warm in-place copy restores the 646-byte prefix through
-sizing and shares the two empty-stage exits, but adds a byte. Focus on
-its secondary copy and the stage-advance join.
+contexts. A separate 35-difference writer control restores all field
+and branch sites, but changes the filename argument to stack input in the
+pause-menu link. Keep the maintained writer until that caller's 3,212-byte
+exact proof also passes.
 [Writer](REPLAY_WRITING.md#the-stage-return-changes-the-serialization-loop-layout)
 
 ## Where to resume
