@@ -235,6 +235,15 @@ control. Both leave 38 positioned differences. All five cold actor-caller
 links retain the 4,716-byte HUD and the same early badge reload.
 Evidence: `.analysis/hud-next/{gauge-width-and-conversion-epochs-goal67,hud-in-current-actor-caller-graphs-goal67}.log`.
 
+Relinking `SecondaryHudCore` with verified current dialogue, interpreter,
+and pause-entry objects preserves all 4,716 diagnostic-replayed bytes. A
+word copy for the backlink is identical too. Naming the working registry's
+fields or the gauge VM receiver does not improve the late-reload control.
+That control still trades 17 recovered splice bytes for 25 differences
+elsewhere, including the gauge master load, title ID slot, and final ID
+publication. Evidence:
+`.analysis/hud-next/{current-pause-donor-full-hud-shape-goal168,badge-late-external-byte-budget-goal167,badge-link-and-gauge-receiver-goal168}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up

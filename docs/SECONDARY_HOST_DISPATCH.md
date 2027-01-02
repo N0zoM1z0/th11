@@ -2848,4 +2848,10 @@ and passing both inputs as scalar formals did not solve the spill. Keep
 the six-byte cold baseline and the wide scalar control. Evidence:
 `.analysis/actor-last/{projected-x-receiver-width-goal135,x-narrow-aggregate-field-shifts-goal135,x-input-order-instruction-audit-goal136,projected-x-borrowed-input-goal137,projected-x-scalar-formals-goal138}.log`.
 
+Moving the life-slot script address inside its existing nonnegative-life
+guard does not change the ordered-name control's allocation. Neither does
+copying the dispatcher selector as a word. Those links keep 770 fields,
+but still use a `0x308` frame and put the spawn word count in ESI.
+Evidence: `.analysis/actor-last/ordered-spell-peer-entry-audit-goal166.log`.
+
 Evidence for the smaller link: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.
