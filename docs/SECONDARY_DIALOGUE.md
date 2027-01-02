@@ -9,10 +9,10 @@ the named owners stay the same.
 
 The manifest binds all 457 native sites: 252 calls, 155 external absolute
 operands, four table roots, and the complete 27/7/7/5-cell tables. All roles
-pair; 2,852 positioned and 2,164 masked differences remain. Strict replay
-rejects the displaced fields. All four tables start at native offsets, with
-18/3/7/5 destinations in place. HUD still has 23 positioned differences.
-Evidence: `.analysis/dialogue-next/{dialogue-core-cold-roles-goal42,dialogue-core-cold-owner-check-goal42,dialogue-owner-link-scope-goal42}.log`.
+pair, and all 46 table destinations align. The dialogue has 719 positioned
+and 611 masked differences; strict replay still rejects displaced fields.
+HUD has 23 positioned differences. The separate clear-event helper is
+exact. Evidence: `.analysis/dialogue-next/current-cold-dialogue-baseline-goal106.*`.
 
 ## Exact elapsed-step wrapper at `0x41D360`
 
@@ -957,3 +957,20 @@ opcode 21 with an extra HUD load; only 32 of their 46 table destinations
 align. Use `RunSecondaryDialogueCore` for portrait experiments rather than
 changing caller graphs. Evidence:
 `.analysis/dialogue-next/{passed-dialogue-contexts,passed-dialogue-portrait-bytes}-goal83.log`.
+
+### Separate the final portrait load order from its register choice
+
+In the 14 final binds of stages 1–6, the maintained source already gets the
+five-byte EAX master load. It is four bytes late because VC9 adds and pushes
+the sprite operand before loading the master. Passing the instruction or
+its raw operand into the final binder restores the master load's local
+position but assigns it to EDX or ECX respectively, costing a byte per bind.
+The whole owner grows to 7,008 or 6,992 bytes, with all 457 roles still
+paired. A two-member selection aggregate ties the raw-operand form. The
+next useful probe needs to put the sprite operand in EDX *and* preserve the
+master in EAX, rather than just moving the load earlier.
+
+In stage 7, routing the first ordinary bind through a separate inline
+helper did not undo the early operand load in the two-binder control.
+Keep the maintained stage widths while investigating mode-2 register choice.
+Evidence: `.analysis/dialogue-next/{final-portrait-first-binder-width-goal106,portrait-final-instruction-stage-budget-goal105,stage-seven-normal-operand-goal106.fields,portrait-final-binding-value-goal107.fields}.log`.
