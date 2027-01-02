@@ -2753,6 +2753,13 @@ the dialogue call near `+0x2CA6`. The lower-level geometry can be split,
 but dropping `AnimationVmDraw` and `RenderBatch` together with it changes
 the spawn count register.
 
+The cold positioned-VM caller links are not substitutes for this graph.
+Both emit a 16,560-byte dispatcher. At `+0x1F7D` they push two stack arguments
+because `ResetSecondaryStateWithEffect` resolves to a link anchor. The
+original passes the position in EAX and the effect in ESI. Keep the real
+callee in dispatcher comparisons. Evidence:
+`.analysis/actor-last/{dispatcher-in-clear-event-cold-callers-goal70,effect-reset-abi-in-direct-position-goal70}.log`.
+
 Copying the projected X origin with `memcpy` restores the extent with the
 native spell-entry order, but changes the capture schedule and moves fields.
 Copying Y or Z, or copying decode bytes, keeps the 16,540-byte control.
