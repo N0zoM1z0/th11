@@ -357,3 +357,14 @@ across 429 positioned bytes despite their nearly identical total residuals.
 Keep the real wrap callee and compare those stores locally rather than
 choosing by the full-body count. Evidence:
 `.analysis/movement-next/{movement-in-passed-clear-families-goal76,movement-rebuilt-donor-disagreements-goal76,movement-selection-window-goal76}.log`.
+
+Adding the verified wrap object to the reduced actor link preserves both
+native store orders but initially moves the wrap receiver to EDI. Adding
+its real emitter reset as well restores the EAX receiver. In this warm
+control, the 23-byte previous-input and selection-load window and the
+126-byte float movement and step window both match after local field replay.
+The complete movement body still has 1,842 positioned differences over
+2,896 bytes and 71 fields. The dispatcher remains six bytes off. Use the
+paired wrap/reset control when changing the transition guards; a wrap
+anchor would hide the calling-convention difference. Evidence:
+`.analysis/movement-next/{relink-actor-with-real-wrap-and-reset-goal77,movement-real-reset-mixed-windows-goal77,movement-real-reset-local-window-goal77}.log`.
