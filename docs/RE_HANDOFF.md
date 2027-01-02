@@ -73,9 +73,10 @@ controls and the inactive loop.
 The portrait, plain-line and real-math overlays did not improve the complete
 dialogue owner. The second plain-line lookup is a matching control for the
 first; the shorter stage-seven probe isolates the remaining mode-2 register
-and width tradeoff. In the reduced real-wrap/reset link, the compound
-stop-left branch restores all five movement bind sites. Keep that control;
-the configured graph regresses with the same edit.
+and width tradeoff. The compound stop-left branch now also restores all
+five movement bind sites in the configured graph when `dy` is initialized
+just after direction decoding. Keep this diagnostic control; the full body
+still regresses, starting in the prologue and again after the transition.
 
 | Owner | Evidence and next useful check |
 | --- | --- |

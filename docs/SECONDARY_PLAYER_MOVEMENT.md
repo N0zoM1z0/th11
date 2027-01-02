@@ -385,10 +385,22 @@ combined control is 2,904 bytes with 71 roles and 960 positioned differences.
 The same source is not ready for the configured movement context. Reusing
 current verified support objects there reproduces the maintained 2,896-byte
 baseline, but the combined variant emits 2,856 bytes with 2,674 positioned
-differences. Even the transition-only form shrinks to 2,864 there. Keep the
-reduced link as a transition control and investigate what changes its
-allocation in the configured graph before cold replay. Evidence:
-`.analysis/movement-next/{compound-else-whole-transition-audit-goal175,compound-transition-typed-output-audit-goal179,compound-transition-configured-graph-goal180}.log`.
+differences. The verified wide clearing graph emits the very same rebased
+body. Changing the link entry, adding the movement probe to the reduced
+link, and substituting real emitter callbacks/motion there do not move that
+link away from its 2,904-byte result. In both shapes the signal helper still
+writes the event from SI; the difference starts in the movement caller's
+register allocation, before the transition.
+
+Initializing `dy` after direction decoding while leaving `dx` at entry
+recovers the same five bind sites, 22 edges, and four exchanged-reload
+bytes in the configured graph. It also restores all field positions in
+`+0x146..+0x248`, where only two bytes differ. This control has 2,904 bytes,
+71 roles, and 1,878 positioned differences overall versus the maintained
+2,896/1,841. Keep it as a configured-graph transition control. The next
+useful check is the direction prologue and the first allocation/position
+sequence after the transition (`+0x3A5..+0x4D0`), not another caller swap.
+Evidence: `.analysis/movement-next/{compound-transition-typed-output-audit-goal179,transition-graph-family-equivalence-goal186,transition-dx-before-direction-window-goal187}.log`.
 
 The rebuilt wide copy-vector and debug-load links agree over their complete
 2,864-byte movement bodies after rebasing 71 fields. Both call the real
