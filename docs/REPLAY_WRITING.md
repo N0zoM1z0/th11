@@ -221,6 +221,20 @@ write copies its computed size from ECX to ESI before the call. Fix those
 three encodings separately from the stage-copy loop. Evidence:
 `.analysis/replay-writer-next/{replay-writer-current-role-control,writer-field-shift-budget}-goal92.log`.
 
+Binding the comment length to its published USER header field before
+calling `WriteReplaySection` keeps the length in ESI and restores the
+five-byte EAX handle reload in the failed-write path. It recovers three
+bytes without changing the first USER block. The final 205 bytes from
+native `+0x673` match at candidate `+0x674` after replaying 16 fields;
+all seven branches in that window stay within it. The complete warm
+contribution is 1,857/1,856 bytes with all 93 roles paired and 549
+positioned differences, down from 555. The remaining excess is the first
+USER block's six-byte EDX handle reload; snapshotting that handle in a
+local or passing it in by value leaves the reload unchanged. Keep the
+comment-only probe while investigating that reload and the independent
+stage-copy discrepancies. Evidence:
+`.analysis/replay-writer-next/{user-write-check-goal102.fields,user-comment-tail-rebase-goal102,info-handle-reload-goal103.fields}.log`.
+
 Using a typed stage pointer for the test and first write, with explicit
 first/last assignments on both edges, restores ECX for the sizing index
 and EAX for the stage record. It exchanges the first/last stack homes and
