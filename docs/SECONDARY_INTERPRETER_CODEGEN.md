@@ -746,6 +746,16 @@ stack-data view in opcode 43 leaves all 7,093 diagnostic bytes unchanged
 after replaying the 193 fields. Evidence:
 `.analysis/interpreter-last/{predicate-copy-group-alignment-goal123,trace-cursor-object-goal123,integer-store-data-view-byte-audit-goal123}.log`.
 
+The opcode-10 instruction word does not respond like the adjacent time
+word. Copying it through a pointer or integer local leaves the SIB at
+`+0xA1` unchanged and adds differences elsewhere. Replacing trace `strcpy`
+with an unsigned byte loop leaves the copy's SIB unchanged as well. It
+recovers the opcode-54 tag byte at `+0x527` but reverses five earlier
+recoveries. Changing only the multiply tag's lvalue also regresses the
+whole owner. Keep the typed instruction pop and `strcpy`; the cold
+comparison stays at 43 positioned differences. Evidence:
+`.analysis/interpreter-last/{return-instruction-byte-audit-goal140,trace-copy-role-sites-goal141,multiply-left-tag-goal142.fields}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
