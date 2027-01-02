@@ -463,13 +463,16 @@ and emits 2,552 bytes. Keep the 2,544-byte warm control. Evidence:
 `.analysis/item-next/{relink-item-after-shared-clear-goal78,optional-falling-player-and-x-input-goal78}.log`.
 
 Warm-linking both current dialogue and emitter objects into `ItemUpdate`
-keeps all 117 field sites and the same 14 differences. Changing state 3's
+keeps all 117 field sites and the same 14 differences. This also holds with
+the dialogue object from the movement patch's cold replay. Binding each
+popup color and divisor as template arguments, with the amount by value or
+by reference, reproduces every rebased byte of that control. Changing state 3's
 scale to a float reference grows the owner to 2,548 bytes and still does
 not recover the native X multiply. A double scale object or a movement
 member for the X sum leaves the two state-3 mismatches in place and removes
 four bytes from the following state-4 lane. Use the current two-object
 link for further diagnostics rather than replaying unrelated units.
-Evidence: `.analysis/item-next/{scale-object-current-dependencies-goal139,scale-object-instruction-shifts-goal139}.log`.
+Evidence: `.analysis/item-next/{scale-object-current-dependencies-goal139,scale-object-instruction-shifts-goal139,popup-static-argument-equivalence-goal200}.log`.
 
 ## Standalone item activation
 
