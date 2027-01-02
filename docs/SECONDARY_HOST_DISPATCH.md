@@ -2804,17 +2804,24 @@ with all 770 fields replayed. Evidence:
 
 Capturing a float origin and a shared double X operand before the projection
 branch keeps the native spell-entry order, the `0x310` frame and the EDI word
-count. The first instruction difference moves to `+0xD0`: VC9 now branches
-before packing the first float argument, inserting an x87 spill and reload on
-both paths. This grows the owner to 16,572 bytes. Storing the rounded operand
+count. The saved X origin moves from `[esp+0x14]` to `[esp+0x18]` in the
+store at `+0xBD`. At `+0xD0`, VC9 starts the branch before packing the
+first float argument and emits a separate spill, reload and push sequence on
+each path. The first X reader call moves from `+0xD9` to `+0xE1` on the
+ordinary path and from `+0x111` to `+0x126` on the projected path. Both
+calls still reach the real reader. This grows the owner to 16,572 bytes.
+Storing the rounded operand
 before the branch restores the extent but loses the native frame; a
 constructed float operand retains the duplicate spill. Capturing the
 projection flag before rounding or sharing the reader call again gives the
 word count to ESI. Keep the shared wide operand as the control for
 call-argument placement. The inlined wide-axis helper ties that control.
 Constructing the life-slot arguments or passing the frame-script record by
-reference leaves ESI for the count and a `0x308` frame instead.
-Evidence: `.analysis/actor-last/{float-origin-wide-input-goal66-hunks,projected-first-operand-materialization-goal66,projected-first-operand-mixed-precision-goal66,projected-common-first-argument-goal66,projected-branch-local-first-argument-goal67,life-slot-value-receivers-goal67}.log`.
+reference leaves ESI for the count and a `0x308` frame instead. The rebuilt
+reduced graph after the shared clear-event change still differs only at
+`+0x2D09..+0x2D0E` after replaying all 770 fields. Evidence:
+`.analysis/actor-last/{wide-x-argument-byte-budget-goal75.log,dispatcher-after-clear-replay-goal75.json}`
+and the earlier `projected-*goal66` and `life-slot-value-receivers-goal67` logs.
 
 A typed instruction view containing both the spell-name count and byte span
 still computes the address from EAX before loading the count. It also swaps
