@@ -448,7 +448,12 @@ restores the full 2,896-byte extent in this shorter control. It matches all
 versus 1,056 in the maintained cold body. The initial renderer field aligns,
 but the two positioning calls are three bytes late. It recovers 492 byte
 positions and introduces 171 differences; retain it as a warm probe.
-Evidence: `.analysis/movement-next/{emitter-collapse-scan-budget-goal212,emitter-shared-blend-byte-audit-goal213,distinct-selection-cold-scope-goal192}.log`.
+Moving collapse after position publication or giving refresh its own label
+produces exactly the same rebased body in this control. Splitting the first
+offset out of the unroll instead shortens the owner to 2,880 bytes and
+moves the seven locally matching rows. Keep the repeated loop and work on
+the factory-to-first-row register lifetime rather than the label order.
+Evidence: `.analysis/movement-next/{emitter-collapse-scan-budget-goal212,emitter-shared-blend-byte-audit-goal213,out-of-line-collapse-and-first-row-audit-goal214}.log`.
 
 The fresh wide joystick and clearing links repeat all 2,896 movement bytes
 with the 71 fields replayed. `ClearSceneProjectiles` remains exact at 99
