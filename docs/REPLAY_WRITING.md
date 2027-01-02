@@ -262,6 +262,16 @@ physical stack homes; it adds 28
 positioned differences rather than fixing either copy. Evidence:
 `.analysis/replay-writer-next/{rank-and-stream-byte-audit-goal159,info-format-receiver-epochs-goal160.fields,file-header-size-publication-goal161.fields}.log`.
 
+Passing the copy stage and stream separately, without changing sizing,
+reproduces every rebased byte of the Rank control. In the secondary-copy
+advance, adding the end offset before subtracting the header size restores
+the native seven-instruction sequence after the existing one-byte shift
+and a register-role swap. The swap spreads beyond that loop and leaves a
+1,859-byte body, so keep only the local advance as a control. The copy's
+original one-byte drift is earlier: native adds the offset to EDX, while
+the candidate uses `LEA` into EAX. Evidence:
+`.analysis/replay-writer-next/{rank-copy-position-lifetime-goal202,rank-copy-position-advance-audit-goal202}.log`.
+
 Using a typed stage pointer for the test and first write, with explicit
 first/last assignments on both edges, restores ECX for the sizing index
 and EAX for the stage record. It exchanges the first/last stack homes and
