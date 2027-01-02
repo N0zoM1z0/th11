@@ -1377,6 +1377,13 @@ control. The maintained 1,443-byte cold comparison still differs only at
 those two product bytes.
 Evidence: `.analysis/rectangle-next/{leading-distance-snapshot-goal52.log,colocated-polar-goal52.log,leading-product-fragment-loop-goal154.windows.log}`.
 
+An aggregate offset, a separately rounded Y product, and using the sample
+count's last value as the Y product all emit the same 1,443-byte body with
+27 matching field sites. The multiply still differs at the original two
+bytes; the new six differences are the following Y sum. It loads the old
+position first instead of the rounded product. Keep the existing scale and
+add helpers. Evidence: `.analysis/rectangle-next/leading-product-rounding-sequence-goal207.audit.log`.
+
 ### Shared polar producer in the remaining laser clear families
 
 The two whole-beam clear owners and the infinite rectangle and two
