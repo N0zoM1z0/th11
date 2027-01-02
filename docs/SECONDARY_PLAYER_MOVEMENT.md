@@ -366,7 +366,10 @@ control, the 23-byte previous-input and selection-load window and the
 The complete movement body still has 1,842 positioned differences over
 2,896 bytes and 71 fields. The dispatcher remains six bytes off. Splitting just the normal-mode
 idle and post-bind reread edges in this graph shrinks movement to 2,832
-bytes, so keep the original guards. Use the paired wrap/reset control when
-trying another transition shape; a wrap anchor would hide the
-calling-convention difference. Evidence:
-`.analysis/movement-next/{relink-actor-with-real-wrap-and-reset-goal77,movement-real-reset-mixed-windows-goal77,movement-real-reset-local-window-goal77,relink-actor-with-real-wrap-normal-reread-goal77}.log`.
+bytes, so keep the original guards. After the interpreter rebuild, the
+cold wide link and the saved wrap/reset control agree byte-for-byte from
+`+0x298` to `+0x393` after rebasing all five bind calls. They also agree
+on the four exits from that window. Use the smaller wrap/reset control
+for transition probes; it retains the real wrap ABI and the two correct
+post-transition windows. Evidence:
+`.analysis/movement-next/{relink-actor-with-real-wrap-and-reset-goal77,movement-real-reset-mixed-windows-goal77,movement-real-reset-local-window-goal77,relink-actor-with-real-wrap-normal-reread-goal77,wrap-reset-transition-prefix-goal90}.log`.
