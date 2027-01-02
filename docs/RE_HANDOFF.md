@@ -40,9 +40,10 @@ The player controller now matches the 2,888-byte extent and all 102 field
 roles, with 1,059 positioned differences. All 27 affected exact units passed
 in 18 cold contexts. [Controller](SECONDARY_PLAYER_CONTROLLER.md#select-the-countdown-step-before-subtracting)
 
-The interpreter negation update passed scoped cold replay of all 82 affected
-exact units. `RunSecondaryScript` remains a frontier; its cold comparison
-improved from 142 to 53 positioned differences. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md#keep-the-unconverted-negation-word-live)
+The interpreter's raw time-word copy and explicit host receiver bring the
+cold comparison from 53 to 43 positioned differences (39 masked). All 85
+affected exact units passed in 47 cold contexts. The interpreter itself
+remains non-exact. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md#keep-the-unconverted-negation-word-live)
 
 `AppendReplayWriteSegment` (`0x437300`) is exact in `ReplayWriterMain`:
 150 bytes, two REL32 fields. All eleven affected exact consumers passed cold
@@ -50,6 +51,11 @@ replay. The writer itself is still 1,860/1,856 bytes with 555 positioned
 differences after diagnostic field replay. [Writer](REPLAY_WRITING.md#segment-allocator-0x437300)
 
 ## Where to resume
+
+Use the cold polar interpreter link for the trace cleanup experiments.
+The scoped replay of the current source is recorded in
+`.analysis/interpreter-last/time-owner-affected-goal80.log`; no new cold
+replay is needed just to compare a warm variant.
 
 The portrait, plain-line and real-math overlays did not improve the complete
 dialogue owner. The second plain-line lookup is a matching control for the
@@ -60,7 +66,7 @@ wrap/reset control and work on the transition entry.
 | Owner | Evidence and next useful check |
 | --- | --- |
 | `ExecuteSecondaryActorInstruction` (`0x412E30`) | `ExecuteSecondaryActorInstructionReduced`: 16,556 bytes, 770 fields, six strict differences at opcode `0x156`. The wide X-operand control gets the native `0x156` and `0x100` frame/count registers but duplicates float argument packing after `+0xD0`. Recover the shared packing without moving the first read. [Actor notes](SECONDARY_HOST_DISPATCH.md#keep-the-dispatch-abi-in-a-smaller-link) |
-| `RunSecondaryScript` (`0x45B860`) | `RunSecondaryScriptWithPolar`: 7,093 bytes, 193 paired fields, 53 positioned differences. The time-word copy plus explicit host receiver reaches 43 positioned differences warm and leaves dialogue/HUD/dispatcher baselines intact. Predicate word copies help locally but move the trace and grow the owner to 7,097 bytes. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md) |
+| `RunSecondaryScript` (`0x45B860`) | `RunSecondaryScriptWithPolar`: 7,093 bytes, 193 paired fields, 43 positioned differences in the cold comparison. The trace call remains four bytes late; predicate word copies help locally but lengthen the trace. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md) |
 | `RunSecondaryDialogue` / `UpdateSecondaryHud` | The cold shared-clear link pairs 457 and 106 roles, with 719 and 23 positioned differences and all 46 dialogue destinations aligned. Opcode 14 accounts for 528 differences; in portrait stage 7 the first operand still moves above the mode branch. HUD's shifted renderer load remains `+0x9EF` instead of `+0x9F5`. [Dialogue](SECONDARY_DIALOGUE.md) · [HUD](SECONDARY_HUD.md) |
 | `UpdateItemManager` / `ResetSecondaryPlayerEmitters` | Item: 2,544 bytes, 117 fields, 14 strict differences in the falling join, state-3 X operations and popup pushes. Emitter: 2,508 bytes, 79 roles, 1,252 positioned differences. Cases 2/3/5 already share the factory; the missing word is in the aim/final-result lifetimes. [Items](ITEM.md) · [Emitter reset](SECONDARY_EMITTER_RESET.md) |
 | Replay initialization / stage transition | The cold initializer is 1,381/1,380 bytes; all 73 roles pair and only the playback cursor window differs after rebasing. The cold stage transition is 401/388 bytes with two extra stage-index reads. The private real-caller control restores the native frame and pairs all 23 roles at 387 bytes. See the control and its remaining gaps in [Replay lifecycle](SECONDARY_REPLAY_LIFECYCLE.md#stage-transition-control-with-the-real-gameplay-caller). |

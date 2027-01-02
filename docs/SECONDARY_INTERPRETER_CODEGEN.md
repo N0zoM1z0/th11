@@ -1,11 +1,9 @@
 # Large interpreter: operand storage, evaluation order and dispatch layout
 
-**Current cold comparison:** `RunSecondaryScriptWithPolar` has 53 positioned
-and 49 masked differences across 7,093 bytes. The
-[operand pair](#separate-predicate-operands-from-arithmetic) and
-[two negation exits](#keep-the-unconverted-negation-word-live) preserve all
-193 field roles and 61 jump cells. The footer trace call remains four bytes
-late, so the full owner is not exact.
+**Current cold comparison:** `RunSecondaryScriptWithPolar` has 43 positioned
+and 39 masked differences across 7,093 bytes. The time-word copy and explicit
+host receiver preserve all 193 field roles and 61 jump cells. The footer
+trace call remains four bytes late, so the full owner is not exact.
 
 The function is the complete 7,093-byte `RunSecondaryScript` owner at `0x45B860`.
 At the first checkpoint:
@@ -717,14 +715,26 @@ its complete 83 bytes in that link. Evidence:
 Combining the time copy with the explicit host receiver recovers three more
 SIB bytes without regressing any: **43 positioned / 39 masked** at the same
 extent, with the trace field still four bytes late. The warm actor and
-dialogue caller links retain their previous full-owner comparisons.
+dialogue caller links retain their previous full-owner comparisons, and
+the cold polar link reproduces the same residual. The rebuilt updater link
+also emits the same 7,093 diagnostic bytes after field replay, including all
+89 selector bytes and 61 jump destinations. It uses the real angle routine
+but still anchors `SetPolar`; the dedicated polar link has both real bodies.
+The dialogue family's earlier opcode 87 destination read therefore is not
+explained by anchoring `SetPolar` alone. The scoped cold replay passed all
+85 exact units in 47 contexts, including `UpdateSecondaryScripts` and
+`ResetSecondaryHostVector`. The reduced actor dispatcher still has its six
+original differences. Evidence:
+`.analysis/interpreter-last/{time-owner-cold-goal80,time-owner-cold-mask-goal80,time-owner-residual-goal80,cold-updater-polar-contrast-goal99,time-owner-affected-goal80}.log`.
 Copying both integer predicate operands recovers 14 of 18 remaining SIB
 bytes in opcodes 59–67 at their native arm positions, but it also lets VC9
 use a longer `LEA` instead of `ADD` in each trace type lookup. The trace grows
-by two bytes and alignment makes the complete owner 7,097 bytes. Splitting
-the type index or moving the trace counters does not recover the extent.
+by two bytes: the last return ends at `+0x1A69` instead of `+0x1A67`.
+The four-byte table alignment then adds three bytes instead of one, making
+the complete owner 7,097 bytes. Splitting the type index or moving the
+trace counters does not recover the extent.
 Keep the 43-position control for whole-owner comparisons. Evidence:
-`.analysis/interpreter-last/{time-copy-and-owner-goal79,time-owner-residual-arms-goal79,relink-time-owner-consumers-goal79,compare-copy-arm-widths-goal79,compare-copy-pair-layout-goal79,compare-copy-pair-trace-hunks-goal79}.log`.
+`.analysis/interpreter-last/{time-copy-and-owner-goal79,time-owner-residual-arms-goal79,relink-time-owner-consumers-goal79,compare-copy-arm-widths-goal79,compare-copy-pair-layout-goal79,compare-copy-pair-trace-hunks-goal79,predicate-copy-trace-and-table-budget-goal95}.log`.
 
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`

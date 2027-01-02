@@ -549,14 +549,6 @@ __forceinline void TraceInstruction(SecondaryVm *self)
 }
 }
 
-namespace
-{
-__forceinline int DispatchHostInstruction(SecondaryManager &owner)
-{
-    return owner.ExecuteInstruction();
-}
-}
-
 int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
 {
     if (!self->instruction) return -1;
@@ -575,7 +567,14 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
                 EndSecondaryStackFrame(&self->stack);
                 if (!self->stack.top) { self->instruction = 0; return -1; }
                 PopRaw(&self->stack, &self->instruction);
-                PopRaw(&self->stack, &self->time);
+                {
+                    SecondaryStack &stack = self->stack;
+                    if (stack.top - 4 >= 0)
+                    {
+                        stack.top = Add(stack.top, -4);
+                        memcpy(&self->time, stack.data + stack.top, sizeof(self->time));
+                    }
+                }
                 if (!self->instruction) return -1;
                 break;
             case 15: StartSecondaryThread(self->owner, -1, 0); break;
@@ -783,8 +782,12 @@ int __stdcall RunSecondaryScript(SecondaryVm *self, float delta)
             }
             case 30: TraceInstruction(self); break;
             default:
-                if (DispatchHostInstruction(*self->owner) == -1) return 0;
+            {
+                SecondaryManager &owner = *self->owner;
+                const int result = owner.ExecuteInstruction();
+                if (result == -1) return 0;
                 break;
+            }
             }
         }
         if (advance)
