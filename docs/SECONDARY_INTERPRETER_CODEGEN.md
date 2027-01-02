@@ -685,6 +685,15 @@ words, unsigned words, or union members leaves the same stack-address
 encodings. The 53-position control remains unchanged. Evidence:
 `.analysis/interpreter-last/{trace-copy-return-lifetime-goal68,stack-word-storage-width-goal68}.log`.
 
+The null-format branch at `+0x182D` skips the EBX/EBP reset in both images
+and lands on the common trace call. The original then reloads the allocation
+for both paths. The saved link carries EAX from `malloc` on the null path
+and reloads it before the trace call only on the scan path. This accounts
+for the moved branch target and trace field without moving `free` or the
+common instruction advance. Keep the scan condition and investigate the
+allocation lifetime at the join. Evidence:
+`.analysis/interpreter-last/native-and-configured-footer-edges-goal72.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
