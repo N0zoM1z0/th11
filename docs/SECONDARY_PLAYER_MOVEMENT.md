@@ -374,6 +374,22 @@ for transition probes; it retains the real wrap ABI and the two correct
 post-transition windows. Evidence:
 `.analysis/movement-next/{relink-actor-with-real-wrap-and-reset-goal77,movement-real-reset-mixed-windows-goal77,movement-real-reset-local-window-goal77,relink-actor-with-real-wrap-normal-reread-goal77,wrap-reset-transition-prefix-goal90}.log`.
 
+Make stop-left the `else if` of the full start-left test in both modes.
+In the reduced real-wrap/reset link this restores all five bind sites and
+all 22 direct edges in `+0x298..+0x3A5`. Only four bytes differ in that
+269-byte window: the two reloads after the common bind are exchanged.
+Passing the stored ID values to refresh release and both position calls
+also restores the final 51-byte position window at shift `+0xA`. That
+combined control is 2,904 bytes with 71 roles and 960 positioned differences.
+
+The same source is not ready for the configured movement context. Reusing
+current verified support objects there reproduces the maintained 2,896-byte
+baseline, but the combined variant emits 2,856 bytes with 2,674 positioned
+differences. Even the transition-only form shrinks to 2,864 there. Keep the
+reduced link as a transition control and investigate what changes its
+allocation in the configured graph before cold replay. Evidence:
+`.analysis/movement-next/{compound-else-whole-transition-audit-goal175,compound-transition-typed-output-audit-goal179,compound-transition-configured-graph-goal180}.log`.
+
 The rebuilt wide copy-vector and debug-load links agree over their complete
 2,864-byte movement bodies after rebasing 71 fields. Both call the real
 horizontal wrap with EAX, but both are 32 bytes short of native. An EAX

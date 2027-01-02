@@ -73,8 +73,9 @@ controls and the inactive loop.
 The portrait, plain-line and real-math overlays did not improve the complete
 dialogue owner. The second plain-line lookup is a matching control for the
 first; the shorter stage-seven probe isolates the remaining mode-2 register
-and width tradeoff. For movement, keep the local windows recovered in the
-wrap/reset control and work on the transition entry.
+and width tradeoff. In the reduced real-wrap/reset link, the compound
+stop-left branch restores all five movement bind sites. Keep that control;
+the configured graph regresses with the same edit.
 
 | Owner | Evidence and next useful check |
 | --- | --- |
