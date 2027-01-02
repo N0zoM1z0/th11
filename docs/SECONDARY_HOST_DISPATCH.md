@@ -2844,8 +2844,13 @@ spawn reader calls by eight bytes. All 770 field roles pair, but only 316
 stay at native sites; even the recovered spell entry sits five bytes early.
 The wide object keeps the duplicate argument packing of the earlier wide
 scalar control. Reordering narrow construction, borrowing either input,
-and passing both inputs as scalar formals did not solve the spill. Keep
-the six-byte cold baseline and the wide scalar control. Evidence:
+and passing both inputs as scalar formals did not solve the spill. Binding
+the narrowed X argument within each branch reduces the wide scalar
+control's two pack sequences to one. The four reader calls are still eight
+bytes late, although the full 16,556-byte extent and all 770 field roles
+remain. Directly borrowing the narrow field keeps those calls at native
+sites but shifts fields in other arms. Keep the six-byte cold baseline.
+Evidence: `.analysis/actor-last/{relative-spawn-argument-reference-goal229,relative-spawn-argument-window-goal229,relative-spawn-other-arms-goal229}.log`. Evidence:
 `.analysis/actor-last/{projected-x-receiver-width-goal135,x-narrow-aggregate-field-shifts-goal135,x-input-order-instruction-audit-goal136,projected-x-borrowed-input-goal137,projected-x-scalar-formals-goal138}.log`.
 
 Moving the life-slot script address inside its existing nonnegative-life
