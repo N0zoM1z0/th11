@@ -345,3 +345,15 @@ inline publisher adds two differences at the same extent; passing the stored
 ID references shrinks the body to 2,888 bytes. Keep the transition and
 publisher changes separate. Evidence:
 `.analysis/movement-next/{transition-idle-labels-goal57,transition-signed-edge-order-goal57-fields,emitter-publish-boundary-goal57-fields}.log`.
+
+The cold `WideSecondaryClearing` family reproduces that 2,896-byte movement
+body after rebasing all 71 fields, so it is a current donor even when the
+configured movement receipt is stale. In the reduced actor and dialogue
+caller links, movement places both previous-input stores before reading
+selection and adds fixed X before Y, as native does. Those links resolve
+horizontal wrap to an anchor and push the receiver; `WideSecondaryClearing`
+uses the real callee and puts the receiver in EAX. The two layouts differ
+across 429 positioned bytes despite their nearly identical total residuals.
+Keep the real wrap callee and compare those stores locally rather than
+choosing by the full-body count. Evidence:
+`.analysis/movement-next/{movement-in-passed-clear-families-goal76,movement-rebuilt-donor-disagreements-goal76,movement-selection-window-goal76}.log`.
