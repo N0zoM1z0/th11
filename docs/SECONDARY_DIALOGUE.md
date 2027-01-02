@@ -674,6 +674,24 @@ remove the third vector scratch and shrink the body to 680 bytes. The
 maintained source is unchanged while the frame is investigated. Evidence:
 `.analysis/dialogue-next/{relink-constructor-copy-goal64,relink-constructor-scratch-goal64}.log`.
 
+### Construct the portrait position values
+
+The C2 trace found only two stack colors: the incoming script slot shared
+by all four VM results, and one 12-byte color shared by the three position
+temporaries. C2 gave that color eight-byte alignment for the aggregate
+return values. Constructing the three-float values directly gives the
+native `0x0C` frame and all native stack displacements. Copy the third
+position after the text defaults to keep its native final Z store.
+
+The pinned cold link `SecondaryDialogueInitializationActorCaller` uses the
+reduced actor-dispatch graph with the constructor as its primary source.
+Strict replay matches the complete 697 bytes and all 24 fields with zero
+differences. The smaller standalone initialization and start-dialogue
+links still differ because they select other code generation for this
+owner. All seven affected exact consumers passed cold replay in six link
+contexts. Evidence:
+`.analysis/dialogue-next/{constructor-real-caller-goal65-colors,constructor-color-control-proof-goal65.log,constructor-value-smaller-links-goal65.log,constructor-value-canonical-goal65-strict.json,constructor-value-affected-goal65.log}`.
+
 ## Complete replacement and actor cleanup paths (2026-12-02)
 
 The two actor cleanup routines now replay exactly in separate cold links:
@@ -707,8 +725,8 @@ loop. The file lookup deliberately re-reads the global master.
 | Constructor, as a support contribution | 697 | 697 | 24 | 334 |
 | Existing destroy body, as a support contribution | 101 | 101 | 8 | 0 |
 
-Both new canonical units remain frontiers; strict replay rejects their complete
-contribution sizes. The startup owner's ten fields include its owner-named EH
+In those focused links, strict replay rejected both contribution sizes.
+The startup owner's ten fields include its owner-named EH
 pointer; this is an address-field binding, not a separate handler-code claim.
 Native review finds 56/41 instructions, one return each, no tables or foreign
 interior entries and 11/3 following CC bytes outside the spans.
@@ -734,6 +752,14 @@ Native fields: `.analysis/secondary-dialogue-lifetime-native-fields-20261202e.js
 Ghidra: `.analysis/secondary-dialogue-init-caller-and-actors-review-20261202d.txt`.
 Controls: `.analysis/secondary-dialogue-lifetime-{first-build,second,shapes,index-trials,size}-20261202e.log`
 and `.analysis/secondary-dialogue-actor-cleanup-{first,loops,stdcall}-20261202e.log`.
+
+In the cold constructor's actor caller link, `StartSecondaryDialogue` is
+181 bytes. The diagnostic comparison leaves five register bytes in the
+script lookup at `+0x67`: the native base is in ECX and the offset and
+result are in EDX; the candidate exchanges ECX and EDX. This is a support
+contribution, so compare it again with startup as the primary TU before
+changing the exact ledger.
+Evidence: `.analysis/dialogue-next/start-in-cold-constructor-caller-goal65.log`.
 
 ## Complete game-state progress setter (2026-12-02)
 

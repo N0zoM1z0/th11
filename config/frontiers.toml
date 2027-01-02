@@ -179,13 +179,6 @@ candidate_size = 641
 target_sha256 = "d770470150c120625a49db00adc4b178276dcbb13bfd5255ead08fb3067b56d0"
 residual = ["E9-F4", "F6-11B", "11D-12A", "130", "132-13B", "13D-141", "143-14E", "153", "158", "15D-161", "166", "16B", "170-17C", "181-185", "18A-198", "19D-1B0", "1B5-1BC", "1C1-1C3", "1C8-1C9", "1CF-1D4", "1D9-1DA", "1DF-1E0", "1E5", "1EB-1FF", "204-20A", "20F-211", "216-217", "21D-222", "227-228", "22D-22E", "233", "238-23F", "244-245", "24B-250", "255-256", "25B-25C", "261-266", "26B-26F", "274-280"]
 
-[frontier.secondary-dialogue-initialization]
-function = "SecondaryDialogueInstance::SecondaryDialogueInstance"
-unit = "secondary-dialogue-initialization"
-candidate_size = 697
-target_sha256 = "f34a7b3f8c20862d0ca85799dbb7374e22daceab0428677bfaf42cd793bb5605"
-residual = ["3-7", "A-15", "18-1C", "21-2E", "33-A6", "AB-AF", "B1", "B6-BD", "C2-C7", "C9", "CE-D1", "D6-DF", "E4-EB", "24A-24B", "251", "255-257", "25B-25D", "25F-263", "265-267", "269-26D", "26F-271", "273-277", "27A-27B", "28D-29F", "2A1-2A8", "2AA", "2AF", "2B2"]
-
 [frontier.secondary-debug-hud-destructor-frontier]
 function = "SecondaryDebugHudOwned::~SecondaryDebugHudOwned"
 unit = "secondary-debug-hud-destructor-frontier"

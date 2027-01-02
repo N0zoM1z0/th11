@@ -23,6 +23,12 @@ is still a production-build skeleton.
 
 ## Last verified checkpoints
 
+`SecondaryDialogueInstance` (`0x41CFE0`) is exact in `SecondaryDialogueInitializationActorCaller`:
+697 bytes and all 24 fields. Constructing the portrait position values restores
+its native `0x0C` frame and late Z store. The same cold link narrows the startup
+caller's diagnostic difference to five register bytes in its script lookup.
+[Dialogue](SECONDARY_DIALOGUE.md#construct-the-portrait-position-values)
+
 The player controller now matches the 2,888-byte extent and all 102 field
 roles, with 1,059 positioned differences. All 27 affected exact units passed
 in 18 cold contexts. [Controller](SECONDARY_PLAYER_CONTROLLER.md#select-the-countdown-step-before-subtracting)

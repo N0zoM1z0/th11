@@ -22,11 +22,15 @@ inline unsigned char &DialogueVmLayer(AnimationVmView *vm, int index)
     return vm->unknown40c[0x10 + index];
 }
 
-inline CameraVector InitialDialoguePosition()
+struct DialoguePositionValue : CameraVector
 {
-    CameraVector result = {8.0f, 0.0f, 0.0f};
-    return result;
-}
+    __forceinline DialoguePositionValue(float x, float y, float z)
+    {
+        this->x = x;
+        this->y = y;
+        this->z = z;
+    }
+};
 }
 
 SecondaryDialogueInstance::SecondaryDialogueInstance(SecondaryDialogueInstruction *script)
@@ -55,15 +59,16 @@ SecondaryDialogueInstance::SecondaryDialogueInstance(SecondaryDialogueInstructio
     DialogueVmLayer(DialogueVm(renderer, DialogueId(annotation1)), 0) = 16;
     DialogueVmLayer(DialogueVm(renderer, DialogueId(annotation1)), 1) = 16;
 
-    positions[0] = InitialDialoguePosition();
-    positions[1] = InitialDialoguePosition();
-    positions[2] = InitialDialoguePosition();
+    positions[0] = DialoguePositionValue(8.0f, 0.0f, 0.0f);
+    positions[1] = DialoguePositionValue(8.0f, 0.0f, 0.0f);
+    const DialoguePositionValue last = DialoguePositionValue(8.0f, 0.0f, 0.0f);
     line = 0;
     initialized = 0;
     colors[0] = 0xf8f08f;
     colors[1] = 0x8088ff;
     colors[2] = 0xd8d8d8;
     speaker = 0;
+    positions[2] = last;
 
     ClearSceneProjectiles(0);
     SecondaryClearObjectView *next;
