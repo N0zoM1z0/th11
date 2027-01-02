@@ -413,8 +413,10 @@ Combining this with the selected-offset assignment result and the typed
 release operand gives a 2,896-byte candidate with 71 roles and 1,056
 positioned differences. The entire prefix to `+0x298` matches. Of the 71
 fields, 63 are at their native sites. The cold configured primary repeats
-all 2,896 rebased bytes. Relative to the prior baseline it recovers 896
-positions and introduces 111 differences, 104 of them in the unrolled
+all 2,896 rebased bytes. All 22 call targets, both selector fields, and all
+16 table entries agree; the switch-table tail is byte-identical. Relative
+to the prior baseline it recovers 896 positions and introduces 111
+differences, 104 of them in the unrolled
 copies: rows 2–7 are byte-identical four bytes early. With typed position
 operands instead of typed release, rows 2–8 match all 409 bytes in place;
 the whole body instead grows to 2,904 bytes. Keep that sibling for the
@@ -422,7 +424,22 @@ emitter loop. Its entry and back edge hold the renderer in ESI and compare
 state against immediate zero; native holds the renderer in EDX and clears
 EBX for the state, focus, and refresh guards. The native refresh edge jumps
 out of line while the sibling falls through to the refresh stores.
-Evidence: `.analysis/movement-next/{distinct-selection-cold-full-proof-goal193,chain-offset-rows-goal193,emitter-loop-anchor-edges-goal193}.log`.
+Explicit pending components still schedule the Y store first, and a
+separate refresh label still leaves refresh on the compiler's fallthrough
+path. The latter also anchors the loop cursor 12 bytes later in the record.
+Neither fixes the renderer lifetime; keep the seven-row sibling intact.
+The first selection read still hoists ahead of the velocity stores even
+when it has its own volatile lvalue; naming it widens the frame from
+`0x18` to `0x20`. An inline helper that publishes velocity and then reads
+selection instead reproduces the complete cold body unchanged.
+Evidence: `.analysis/movement-next/{distinct-selection-cold-full-proof-goal193,distinct-selection-cold-exact-fields-goal195,chain-offset-rows-goal193,emitter-loop-anchor-edges-goal193,movement-goal194-pending-components-window-goal198,movement-goal194-defer-refresh-capture-pending-x-window-goal198,first-selection-observation-audit-goal203}.log`.
+
+The fresh wide joystick link repeats all 2,896 movement bytes after 71
+fields are replayed. The fresh fog-tween, copy-vector and debug-load graphs
+instead agree on a shorter 2,864-byte support body with 2,707 positioned
+differences. Their own exact owners pass; use the configured movement or
+wide joystick context when comparing this movement shape. Evidence:
+`.analysis/movement-next/movement-current-cold-caller-families-goal206.log`.
 
 The rebuilt wide copy-vector and debug-load links agree over their complete
 2,864-byte movement bodies after rebasing 71 fields. Both call the real

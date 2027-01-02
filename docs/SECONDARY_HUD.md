@@ -244,6 +244,11 @@ elsewhere, including the gauge master load, title ID slot, and final ID
 publication. Evidence:
 `.analysis/hud-next/{current-pause-donor-full-hud-shape-goal168,badge-late-external-byte-budget-goal167,badge-link-and-gauge-receiver-goal168}.log`.
 
+The joystick, host-vector copy, and debug-script cold replays with the
+movement transition patch reproduce that same HUD body byte for byte after
+all 106 fields are replayed. No badge, gauge, or title site changes between
+these caller graphs. See `.analysis/hud-next/current-movement-hud-equivalence-goal206.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
