@@ -128,6 +128,15 @@ both copies, but repeats the scale in a separate three-byte `LEA` and emits
 the end copy and into the late link address.
 Evidence: `.analysis/replay-init-next/{native-stage-cursor-window.txt,current-stage-cursor-role-replay.log,stage-cursor-width-anchor-goal94.log}`.
 
+Relinking the initializer with the writer's recovered USER tail preserves
+all 1,381 diagnostic-replayed bytes and the same 73 field sites. Deriving
+the terminal record from the copied end-cursor slot also ties that body.
+A shared word-index object keeps the indexed end copy but loads both
+cursors before either store and still omits the late link `LEA`; a view
+starting at the stage-header field grows to 1,385 bytes. Keep the typed
+stage link in the current source and use the new writer donor for probes.
+Evidence: `.analysis/replay-init-next/{current-writer-full-shape-goal164,terminal-link-current-writer-audit-goal163,terminal-playback-member-view-goal164.fields}.log`.
+
 ## Loader 436B60
 
 Copies the filename to `state+0x1DC`. Without status bit 0x20 it reads
