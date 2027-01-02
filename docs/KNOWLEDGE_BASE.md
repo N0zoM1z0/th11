@@ -5713,6 +5713,19 @@ and const-return controls retain 334 differences. Source, full field review,
 cold evidence and next caller work are in
 [dialogue initialization](SECONDARY_DIALOGUE.md#complete-dialogue-constructor-2026-12-02).
 
+## VM lookup can reuse EDX without a different interface
+
+The cold `ProcessRuntimeHintRecords` and `MenuPrimary` links push the VM ID
+from EDX before loading the renderer into EDX, matching the native order
+missing from `RunSecondaryDialogue`'s first plain line. The hint path also
+keeps the slot address for the failed-lookup clear, just like the dialogue
+path. Its source uses a typed ID reference and the ordinary
+`FindAnimationVmById(g_RenderBatch, id)` call. Native uses this schedule
+for both an indexed hint slot and a fixed menu slot. A different callee ABI
+or a different argument order is not needed; compare the caller's ID and
+slot lifetimes. Evidence:
+`.analysis/dialogue-next/{vm-lookup-late-renderer-native-goal71,late-renderer-exact-hint-and-menu-goal71}.log`.
+
 ## Dialogue allocation order and cleanup are now explicit (2026-12-02)
 
 For Japanese TH11 v1.00a / VC9 RTM /GL, startup at 41D2A0 destroys/frees the old
