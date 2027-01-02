@@ -2837,4 +2837,15 @@ and grows the owner by four bytes. The configured strict comparison remains
 six differences with all 770 fields replayed. Evidence:
 `.analysis/actor-last/{spell-count-and-byte-origin-goal59.log,current-strict-goal59.json}`.
 
+A shared narrow X input object keeps the native spell entry, EDI count,
+`0x310` frame and 16,556-byte extent together. It does not keep layout:
+it spills and reloads the encoded X before the push, delaying all four
+spawn reader calls by eight bytes. All 770 field roles pair, but only 316
+stay at native sites; even the recovered spell entry sits five bytes early.
+The wide object keeps the duplicate argument packing of the earlier wide
+scalar control. Reordering narrow construction, borrowing either input,
+and passing both inputs as scalar formals did not solve the spill. Keep
+the six-byte cold baseline and the wide scalar control. Evidence:
+`.analysis/actor-last/{projected-x-receiver-width-goal135,x-narrow-aggregate-field-shifts-goal135,x-input-order-instruction-audit-goal136,projected-x-borrowed-input-goal137,projected-x-scalar-formals-goal138}.log`.
+
 Evidence for the smaller link: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.
