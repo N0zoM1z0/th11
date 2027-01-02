@@ -699,8 +699,20 @@ also spans 7,093 bytes, but its opcode 87 resolves the destination at
 `+0x17C4`, before the remaining two float reads. The native and dedicated
 polar links resolve it at `+0x17FF`, after `SecondaryAngleMath`. The support
 body still reloads the trace buffer before the footer call. Keep the dedicated
-polar link for interpreter comparisons. Evidence:
-`.analysis/interpreter-last/{angle-and-footer-in-dialogue-support-goal74,trace-in-passed-clear-links-goal74}.log`.
+polar link for interpreter comparisons. Replacing only its two changed
+support objects from the verified `UpdateSecondaryScripts` link reproduces
+7,093 bytes, all 193 field roles, and 53 positioned differences without
+recompiling the interpreter. Evidence:
+`.analysis/interpreter-last/{angle-and-footer-in-dialogue-support-goal74,trace-in-passed-clear-links-goal74,relink-polar-after-shared-clear-goal78}.log`.
+
+Copying only the raw time word in opcode 10 lowers the warm comparison
+from 53 to 46 positioned differences (49 to 42 masked), at 7,093 bytes and
+193 fields. It leaves the time load's own SIB and the trace footer unchanged,
+but recovers nine stack-address encodings elsewhere and introduces two.
+Copying the instruction pointer this way as well raises the residual to 55.
+Keep the time-only form as a control; `PopSecondaryValue` still matches
+its complete 83 bytes in that link. Evidence:
+`.analysis/interpreter-last/{restore-time-copy-goal78,restore-time-copy-delta-goal78,restore-frame-copy-goal78}.log`.
 
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
