@@ -471,10 +471,18 @@ late. The 733-difference component-and-count probe removes the inlined
 use of `SecondaryIntegerPair::operator+`, and the cold link then omits the
 native 18-byte out-of-line owner. Keep the real pair addition in the pending
 position update. With that expression restored, the cold primary has 734
-positioned differences and 700 masked, and all six exact pair/event units
-in `SecondaryPlayerMovement` pass. The warm caller checks also preserve
-pause game-over, animation drawing, host-vector reset, and scene clearing.
-Evidence: `.analysis/movement-next/{emitter-pending-refresh-byte-audit-goal230,shared-blend-integer-pair-cold-failure-goal233,retained-pending-pair-cold-goal233,retained-pending-pair-cold-primary-audit-goal233,shared-blend-retained-pair-caller-preflight-goal233}.log`.
+positioned differences and 700 masked, and all 91 affected exact units pass.
+Evidence: `.analysis/movement-next/retained-pending-pair-{cold,remaining-cold,cold-primary-audit}-goal233.log`.
+
+The maintained loop keeps the renderer in EBX; native uses EDX and clears
+EBX for the state, refresh and scan comparisons. Loading the renderer only
+when collapse expires erases a field and shortens the owner to 2,888 bytes;
+it does not recover the layout. A counted cursor keeps the 71 fields and
+2,896 bytes but shifts the entry register assignments and leaves 770
+positioned differences. Moving collapse below publication or making the
+lookup result explicitly nullable reproduces the maintained code. Keep the
+renderer read after both position calls while working on the register split.
+Evidence: `.analysis/movement-next/collapse-scan-and-loop-epochs.log`.
 
 The fresh wide joystick and clearing links repeat all 2,896 movement bytes
 with the 71 fields replayed. `ClearSceneProjectiles` remains exact at 99

@@ -2870,4 +2870,15 @@ to 16,488 bytes. Keep the existing bound and test its register lifetime
 separately from forcing an earlier memory read. Evidence:
 `.analysis/actor-last/{dispatch-with-current-movement-goal199.log,spell-length-entry-audit-goal199.log,current-movement-cold-dispatch-goal210.json,current-movement-cold-reset-goal210.json}`.
 
+The cold reduced graph with the shared movement blend still differs only
+in the six spell-entry bytes. With the native name-address order, widening the
+X origin on either spawn path restores the 16,556-byte extent but still uses
+frame `0x308` and moves the field sites. Capturing the encoded X as a word
+likewise misses the native frame and introduces differences in other arms.
+Typed frame-script payload addressing and a labelled beam-pattern join
+reproduce the same 16,540-byte ordered-name control. Keep the six-byte
+baseline; the useful distinction is the allocation and field placement, not
+just the total extent. Evidence:
+`.analysis/actor-last/{current-shared-blend-strict.json,spell-order-and-spawn-operand-epochs.log}`.
+
 Evidence for the smaller link: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.
