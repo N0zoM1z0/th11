@@ -261,6 +261,13 @@ register differences, but raises the whole residual to 42. Copying the
 node as an aggregate grows the owner by 100 bytes. Keep the field stores.
 Evidence: `.analysis/hud-next/{badge-node-initialization-receiver-goal226,badge-node-initialization-audit-goal226}.log`.
 
+Capturing the empty-list predicate before the node's link stores adds 16
+bytes when the occupied splice uses the late reload. Capturing the head
+pointer instead retains the 4,716-byte extent and pairs all 106 fields, but
+moves enough code to leave 644 positioned differences. Keep the emptiness
+check after setting both links to zero.
+Evidence: `.analysis/hud-next/badge-empty-snapshot-and-publication.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
