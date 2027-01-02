@@ -213,6 +213,14 @@ reload after `free` and increases the positioned residual to 570 with all
 93 roles paired. Keep the current writer. Evidence:
 `.analysis/replay-writer-next/{secondary-destination-and-span-fields-goal44,user-reordered-field-check-goal44}.log`.
 
+The serialization loop's extra byte is gone by the second replay-data write:
+a five-byte shared-handle load replaces the native six-byte load there. The
+final four-byte excess instead comes from the two USER write checks. Each
+reloads the shared handle in six bytes rather than five, and the comment
+write copies its computed size from ECX to ESI before the call. Fix those
+three encodings separately from the stage-copy loop. Evidence:
+`.analysis/replay-writer-next/{replay-writer-current-role-control,writer-field-shift-budget}-goal92.log`.
+
 Using a typed stage pointer for the test and first write, with explicit
 first/last assignments on both edges, restores ECX for the sizing index
 and EAX for the stage record. It exchanges the first/last stack homes and
