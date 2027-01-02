@@ -970,6 +970,13 @@ paired. A two-member selection aggregate ties the raw-operand form. The
 next useful probe needs to put the sprite operand in EDX *and* preserve the
 master in EAX, rather than just moving the load earlier.
 
+Naming the document as a typed slot does not change that tradeoff. Slot
+and operand references together tie the 6,980-byte, 719-difference cold
+shape. Capturing the raw operand by copy or value, or specializing the slot
+binder by child and bias, still emits 6,992 or 7,008 bytes. All 457 roles
+pair in the longer links, but only 21 of 46 table destinations align.
+Evidence: `.analysis/dialogue-next/{final-portrait-slot-live-range-goal143.fields,final-portrait-captured-operand-goal144.fields}.log`.
+
 In stage 7, routing the first ordinary bind through a separate inline
 helper did not undo the early operand load in the two-binder control.
 Keep the maintained stage widths while investigating mode-2 register choice.
