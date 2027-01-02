@@ -73,10 +73,13 @@ controls and the inactive loop.
 The portrait, plain-line and real-math overlays did not improve the complete
 dialogue owner. The second plain-line lookup is a matching control for the
 first; the shorter stage-seven probe isolates the remaining mode-2 register
-and width tradeoff. The compound stop-left branch now also restores all
-five movement bind sites in the configured graph when `dy` is initialized
-just after direction decoding. Keep this diagnostic control; the full body
-still regresses, starting in the prologue and again after the transition.
+and width tradeoff. The movement candidate now reloads the selection base
+at the native point, keeps both accumulators initialized at entry, and
+recovers all five transition bind sites. The 2,896-byte warm candidate is
+1,056 positioned differences; the configured frontier and affected exact
+consumers are being replayed under
+`.analysis/movement-next/distinct-selection-cold-scope-goal192.*`. Verify
+those results before committing the source or changing the frontier.
 
 | Owner | Evidence and next useful check |
 | --- | --- |

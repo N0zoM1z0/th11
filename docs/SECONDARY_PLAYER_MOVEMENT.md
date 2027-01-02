@@ -402,6 +402,23 @@ useful check is the direction prologue and the first allocation/position
 sequence after the transition (`+0x3A5..+0x4D0`), not another caller swap.
 Evidence: `.analysis/movement-next/{compound-transition-typed-output-audit-goal179,transition-graph-family-equivalence-goal186,transition-dx-before-direction-window-goal187}.log`.
 
+The missing late selection-base read explains most of that regression.
+The target reads the base before accelerated movement and again after the
+float-to-int position updates. With those observations kept separate, both
+motion accumulators can again be initialized at entry. The configured warm
+link reproduces all 238 bytes at `+0x3BC..+0x4AA`, including ten fields, and
+retains the recovered transition edges.
+
+Combining this with the selected-offset assignment result and the typed
+release operand gives a 2,896-byte candidate with 71 roles and 1,056
+positioned differences. The entire prefix to `+0x298` matches. Of the 71
+fields, 63 are at their native sites; relative to the prior configured
+baseline, 896 differing positions are recovered and 111 introduced. The
+sibling with typed position operands rather than typed release better
+matches the eight offset copies, but emits 2,904 bytes. Keep that sibling
+for the late emitter work. Evidence:
+`.analysis/movement-next/{distinct-selection-full-audit-goal191,distinct-selection-candidate-delta-goal192}.log`.
+
 The rebuilt wide copy-vector and debug-load links agree over their complete
 2,864-byte movement bodies after rebasing 71 fields. Both call the real
 horizontal wrap with EAX, but both are 32 bytes short of native. An EAX
