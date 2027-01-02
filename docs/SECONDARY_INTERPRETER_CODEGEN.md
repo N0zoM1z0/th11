@@ -756,6 +756,14 @@ whole owner. Keep the typed instruction pop and `strcpy`; the cold
 comparison stays at 43 positioned differences. Evidence:
 `.analysis/interpreter-last/{return-instruction-byte-audit-goal140,trace-copy-role-sites-goal141,multiply-left-tag-goal142.fields}.log`.
 
+With the current cold movement object substituted into the polar link,
+all 193 fields still pair and the interpreter retains its 7,093-byte,
+43-difference shape. Advancing the trace type cursor at its read in the
+predicate-copy control grows the owner to 7,109 bytes; taking a separate
+old-cursor value grows it to 7,113. Keep the increment after the typed
+trace argument. Evidence:
+`.analysis/interpreter-last/{current-movement-trace-roles-goal205,trace-predicate-offset-lifetime-goal205}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
