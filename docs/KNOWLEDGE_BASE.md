@@ -5770,6 +5770,18 @@ belong to the complete98-instruction owner. The existing event2/flags-clear
 reset42F580 is a separate286-byte owner. [Full cold/strict evidence and role](SECONDARY_PLAYER_ANIMATION_RESET.md#exact-dialogue-side-animation-pause-2026-12-02).
 
 
+## The last portrait binder puts the master operand four bytes late
+
+In the cold 6,980-byte dialogue link with the shared clear event, 26 of the
+27 displaced fields are in opcode 14. Stages 1–6 already span their native
+widths. Their 14 displaced fields are all `g_SecondaryMaster` loads in the
+last bind of a portrait triplet: VC9 packs the sprite argument before that
+load instead of after it. Stage 7 accounts for the other 12 portrait site
+shifts. Outside opcode 14, only the first ordinary line's renderer operand
+moves, from `+0x333` to `+0x32F`. Compare the third bind's file capture before
+tuning the earlier bind registers. Evidence:
+`.analysis/dialogue-next/{portrait-field-site-audit-goal69,clear-event-nonportrait-shift-goal69}.log`.
+
 ## Line-laser commands have ordered float gates and owned selector data (2026-12-02)
 
 The complete TH11 line-laser slot0 at425370 owns1,236 bytes:1,197 code,
