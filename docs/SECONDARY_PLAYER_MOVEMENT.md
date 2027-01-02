@@ -412,12 +412,17 @@ retains the recovered transition edges.
 Combining this with the selected-offset assignment result and the typed
 release operand gives a 2,896-byte candidate with 71 roles and 1,056
 positioned differences. The entire prefix to `+0x298` matches. Of the 71
-fields, 63 are at their native sites; relative to the prior configured
-baseline, 896 differing positions are recovered and 111 introduced. The
-sibling with typed position operands rather than typed release better
-matches the eight offset copies, but emits 2,904 bytes. Keep that sibling
-for the late emitter work. Evidence:
-`.analysis/movement-next/{distinct-selection-full-audit-goal191,distinct-selection-candidate-delta-goal192}.log`.
+fields, 63 are at their native sites. The cold configured primary repeats
+all 2,896 rebased bytes. Relative to the prior baseline it recovers 896
+positions and introduces 111 differences, 104 of them in the unrolled
+copies: rows 2–7 are byte-identical four bytes early. With typed position
+operands instead of typed release, rows 2–8 match all 409 bytes in place;
+the whole body instead grows to 2,904 bytes. Keep that sibling for the
+emitter loop. Its entry and back edge hold the renderer in ESI and compare
+state against immediate zero; native holds the renderer in EDX and clears
+EBX for the state, focus, and refresh guards. The native refresh edge jumps
+out of line while the sibling falls through to the refresh stores.
+Evidence: `.analysis/movement-next/{distinct-selection-cold-full-proof-goal193,chain-offset-rows-goal193,emitter-loop-anchor-edges-goal193}.log`.
 
 The rebuilt wide copy-vector and debug-load links agree over their complete
 2,864-byte movement bodies after rebasing 71 fields. Both call the real
