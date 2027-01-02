@@ -118,7 +118,15 @@ header folds away the terminal `LEA`; indexing the typed link independently
 keeps the `LEA` and scales the selection twice. Naming only the end cursor
 source and destination ties the current 1,381-byte owner outside the cursor
 window after all 73 fields and two local edges are rebased.
-Evidence: `.analysis/replay-init-next/{native-stage-cursor-window.txt,current-stage-cursor-role-replay.log}`.
+
+The saved member-view control forms the native link address, but does so
+before copying the end cursor. Both end-cursor operands then use three-byte
+member accesses instead of seven-byte indexed accesses, explaining the
+1,372-byte result. The independent-link control puts the link address after
+both copies, but repeats the scale in a separate three-byte `LEA` and emits
+1,383 bytes. The remaining task is to carry the same scaled index through
+the end copy and into the late link address.
+Evidence: `.analysis/replay-init-next/{native-stage-cursor-window.txt,current-stage-cursor-role-replay.log,stage-cursor-width-anchor-goal94.log}`.
 
 ## Loader 436B60
 
