@@ -6,9 +6,9 @@ see [SECONDARY_EMITTER_MOTION](SECONDARY_EMITTER_MOTION.md).
 
 `UpdateSecondaryPlayerController` at `0x431070` has maintained source in
 `src/SecondaryPlayerController.cpp`. Its 2,888-byte owner includes one alignment
-NOP and five switch cells. The [current cold comparison](#select-the-countdown-step-before-subtracting)
+NOP and five switch cells. The [current cold comparison](#construct-the-two-extent-based-maximum-bounds)
 reaches the native extent and pairs all 102 native field roles, leaving
-1,059 positioned differences.
+980 positioned differences.
 
 ## Standalone movement accessors
 
@@ -1087,6 +1087,60 @@ float step also changes eight bytes in the previously matching radius
 window. All three forms lose both double-one fields used by the advance
 timers, leaving only 100 of 102 native roles. Keep the double selection.
 Evidence: `.analysis/player-controller-next/countdown-step-storage-goal67-fields.log`.
+
+### Construct the two extent-based maximum bounds
+
+Returning a directly constructed `BoundsVector` for `otherMaximum` and
+`fullMaximum` reduces the cold controller to 980 positioned and 857 masked
+differences, from 1,059 and 936. Keep the extent before the position in the
+helper's formal parameters. The 2,888-byte body still pairs all 102 fields,
+71 at native sites, and preserves the state-0 radius window and the same
+four native switch destinations.
+
+The comparison recovers 74 bytes in the bounds and seven in the auxiliary
+advance. The latter no longer needs a separate timer helper or a volatile
+fraction read. The two new differences are the X `FADD` operands at `+0x86D`
+and `+0x909`; swapping the source addends does not change the emitted
+operands. The scaled maximum's X result still uses `esp+0x18` rather than
+`esp+0x1C`, and the advance rounds through `esp+0x14` rather than `esp+0x18`.
+All 29 affected exact units passed across 20 cold contexts. The actor
+dispatcher still has six differences after replaying all 770 fields.
+Evidence: `.analysis/player-controller-next/{ordered-extent-affected-goal108,ordered-extent-affected-goal108.cold-roles,ordered-extent-countdown-join-goal108}.log`.
+
+In mode 2, the full 101-byte drop loop and emitter-reset tail match at
+shift `+0xA0` after replaying seven fields and checking the loop edge. The
+145-byte respawn tail at shift `+0x14` differs only in six register bytes
+for the saved-position copy. The continue and game-over calls appear in
+opposite order. Moving the lower tiers ahead of the loop leaves 24 extra
+bytes after counting their duplicated stores and shorter edges. The upper
+tier edges add four more bytes, and the two shorter menu/respawn branches
+recover eight, leaving the 20-byte shift. Keep the drop loop itself and
+work on the tier and menu edges. Evidence:
+`.analysis/player-controller-next/{mode-two-call-offsets,mode-two-spawn-shift,mode-two-respawn-tail}-goal116.log`,
+`controller-menu-tier-size-budget-goal118.log`.
+
+Mode 3's 33-byte arm fits unchanged at shift `+0x14`: both clear calls and
+both exit branches match after rebasing to the native window. The 20-byte
+delay is already present at the arm's entry. Work on the preceding mode-2
+layout and the following region loop, not the mode-3 source. The ten-byte
+gain before the polar call is fully explained by the missing `FLD1`/pop
+pair, an EBX loop count in place of the stack count, and two immediate
+flag tests in place of a shared EAX mask. Native keeps the live region
+count at `esp+0x14` while using `esp+0x18` for countdown rounding; the
+candidate has the count in EBX and rounds through `esp+0x14`. In native
+code EBX is the region's `ComposeSecondaryMotion` receiver; the current
+composer and caller use ESI instead. Recheck the receiver and both slots
+together before changing the advance helper. The region and status
+conversions are twelve and two bytes late, respectively. Native retains
+`1.0` across inactive records, but pops it on the active edge and recreates
+it in both countdown paths. The region slow path multiplies and rounds the
+scale before subtracting, leaving `1.0` live at the loop join; the status
+slow path consumes it with `FMULP`. The current link folds both multiplies
+and stages the rounded fraction separately before storing the timer field.
+The controller anchors the composer's rotate and quantize callees. Test
+real callees independently of retaining the actor position caller, using
+the [verified motion objects](SECONDARY_ACTOR_STATE.md#motion-compositions-nested-quantization-receiver).
+Evidence: `.analysis/player-controller-next/{mode-three-window-replay-goal110,region-entry-width-budget-goal110,controller-motion-donor-receipts-goal110,controller-rounding-stack-flow-goal111,current-motion-callee-donors-goal112}.log`.
 
 ### Retained player-value decrement (2026-12-14)
 

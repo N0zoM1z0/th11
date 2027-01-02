@@ -66,6 +66,10 @@ __forceinline CameraVector Sum(const CameraVector &a, const CameraVector &b)
     CameraVector result = { a.x + b.x, a.y + b.y, a.z + b.z };
     return result;
 }
+__forceinline BoundsVector SumExtent(const CameraVector &extent, const CameraVector &position)
+{
+    return BoundsVector(position.x + extent.x, extent.y + position.y, extent.z + position.z);
+}
 __forceinline BoundsVector Half(const CameraVector &a)
 {
     return BoundsVector(static_cast<float>(a.x * 0.5),
@@ -278,13 +282,9 @@ int __stdcall UpdateSecondaryPlayerController(SecondaryDamageReferencesView *sel
     owner->scaledMaximum = Sum(owner->position, Half(owner->size));
     owner->otherMinimum = Difference(owner->position, owner->otherSize);
     // These two native bounds add the extent first for Y/Z.
-    CameraVector otherMaximum = { owner->position.x + owner->otherSize.x,
-        owner->otherSize.y + owner->position.y, owner->otherSize.z + owner->position.z };
-    owner->otherMaximum = otherMaximum;
+    owner->otherMaximum = SumExtent(owner->otherSize, owner->position);
     owner->fullMinimum = Difference(owner->position, owner->size);
-    CameraVector fullMaximum = { owner->position.x + owner->size.x,
-        owner->size.y + owner->position.y, owner->size.z + owner->position.z };
-    owner->fullMaximum = fullMaximum;
+    owner->fullMaximum = SumExtent(owner->size, owner->position);
     Advance(&owner->stateTime);
     Advance(&owner->auxiliaryTime);
     const SecondaryControllerHudView *hud = Hud();
