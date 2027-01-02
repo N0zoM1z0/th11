@@ -474,6 +474,16 @@ four bytes from the following state-4 lane. Use the current two-object
 link for further diagnostics rather than replaying unrelated units.
 Evidence: `.analysis/item-next/{scale-object-current-dependencies-goal139,scale-object-instruction-shifts-goal139,popup-static-argument-equivalence-goal200}.log`.
 
+Passing the item record to an inline ratio helper restores both position
+pushes without changing their ESI input. It does not restore the whole call
+setup: VC9 moves each color push after the first quotient instruction.
+The trade recovers six bytes and adds 15, with all 117 fields still at
+native sites. Supplying the color as a value instead of a template argument
+produces the same bytes. Copying the state-3 velocity before scaling adds
+20 bytes; binding the rounded X step and destination separately ties the
+14-difference baseline. Evidence:
+`.analysis/item-next/{rounded-motion-and-record-popup-goal227,record-popup-byte-budget-goal227}.log`.
+
 ## Standalone item activation
 
 `ActivateSecondaryPlayerDrop` at 0x424590..0x4245D2 is exact across all 67
