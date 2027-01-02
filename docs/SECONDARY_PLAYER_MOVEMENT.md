@@ -453,7 +453,13 @@ produces exactly the same rebased body in this control. Splitting the first
 offset out of the unroll instead shortens the owner to 2,880 bytes and
 moves the seven locally matching rows. Keep the repeated loop and work on
 the factory-to-first-row register lifetime rather than the label order.
-Evidence: `.analysis/movement-next/{emitter-collapse-scan-budget-goal212,emitter-shared-blend-byte-audit-goal213,out-of-line-collapse-and-first-row-audit-goal214}.log`.
+A separate inline blend helper ties the 735-difference body. Returning
+whether a record needs publication changes 13 collapse bytes without
+recovering a native position. Typing the refreshed ID and capturing the
+file before the script reduces the factory-window residual from 87 to 35,
+but displaces 230 previously matching bytes in rows 2–8. Specializing
+the first row inside the same loop does not recover those rows.
+Evidence: `.analysis/movement-next/{emitter-collapse-scan-budget-goal212,emitter-shared-blend-byte-audit-goal213,out-of-line-collapse-and-first-row-audit-goal214,emitter-publish-and-factory-epoch-audit-goal215,first-row-within-unroll-goal215}.log`.
 
 The fresh wide joystick and clearing links repeat all 2,896 movement bytes
 with the 71 fields replayed. `ClearSceneProjectiles` remains exact at 99
