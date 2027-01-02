@@ -714,6 +714,18 @@ Keep the time-only form as a control; `PopSecondaryValue` still matches
 its complete 83 bytes in that link. Evidence:
 `.analysis/interpreter-last/{restore-time-copy-goal78,restore-time-copy-delta-goal78,restore-frame-copy-goal78}.log`.
 
+Combining the time copy with the explicit host receiver recovers three more
+SIB bytes without regressing any: **43 positioned / 39 masked** at the same
+extent, with the trace field still four bytes late. The warm actor and
+dialogue caller links retain their previous full-owner comparisons.
+Copying both integer predicate operands recovers 14 of 18 remaining SIB
+bytes in opcodes 59–67 at their native arm positions, but it also lets VC9
+use a longer `LEA` instead of `ADD` in each trace type lookup. The trace grows
+by two bytes and alignment makes the complete owner 7,097 bytes. Splitting
+the type index or moving the trace counters does not recover the extent.
+Keep the 43-position control for whole-owner comparisons. Evidence:
+`.analysis/interpreter-last/{time-copy-and-owner-goal79,time-owner-residual-arms-goal79,relink-time-owner-consumers-goal79,compare-copy-arm-widths-goal79,compare-copy-pair-layout-goal79,compare-copy-pair-trace-hunks-goal79}.log`.
+
 Other evidence: attested Ghidra windows `.analysis/interpreter-last/{native-tail-window,native-trace-shape}.txt` and warm comparisons
 `{trace-and-dispatch-fields,expanded-arithmetic-arm-width,trace-type-index-expression}.log`
 in the same directory.
