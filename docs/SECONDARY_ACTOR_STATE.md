@@ -535,6 +535,17 @@ See `native-compose-and-advance.txt`, `compose-wide-candidate.txt`, and
 `actor-compose-abi.log` in the same evidence directory, and
 `.analysis/dispatch-child/compose-narrow-receivers.log` for the narrow controls.
 
+The rebuilt `SecondaryPlayerControllerHelpers` composer agrees with the saved
+world link over all 213 bytes and seven field roles after rebasing. The helper
+link anchors `SetPolar`, but the world link uses its real body. Both use a
+normal-COFF quantizer. The rebuilt `DrawAnimationVm` link uses the 99-byte ESI
+quantizer (all five fields match), but its composer takes the receiver on the
+stack. The stack ABI accounts for all eleven extra composer bytes: five at
+entry and three at each return. The remaining 195 bytes have no net growth,
+though the position stores still move. Keep the quantizer and composer ABIs
+separate when testing real callers.
+Evidence: `.analysis/player-controller-next/{compose-live-donor-budget-goal113,quantizer-caller-and-callee-goal114,compose-ltcg-quantizer-byte-budget-goal115}.log`.
+
 ## Pointer-return correction and exact helpers
 
 The21-byte456520 helper returns the VM pointer in EAX: the complete state caller
