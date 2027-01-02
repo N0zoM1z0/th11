@@ -367,6 +367,25 @@ work; hiding the angle implementation alone does not make the pause link
 a substitute. Evidence:
 `.analysis/emitter-next/{pending-then-y-x-byte-audit-goal134,focused-conversion-and-factory-join-goal134.fields,after-case-four-main-edges-goal134,pause-opaque-angle-goal134}.log`.
 
+Passing the full emitter to the focused conversion lets VC9 keep the input
+point in ESI across the X conversion in cases 0, 1 and 3. Each prefix to
+its focus test drops from 11 bytes over native to one byte over. The same
+result comes from two component output references. By itself this folds
+case 1's factory into the shared call. Capturing case 1's file before
+placement restores its distinct call and all 79 roles. Cases 0 and 1 then
+have native widths, one byte early, while the owner is 16 bytes short.
+
+Doing focus selection before the script assignment on both routes to the
+shared placement restores the 2,508-byte extent. In that control the
+case-2 arm is three bytes short, case 3 has native width, and the shared
+factory is one byte late. It still has 1,465 positioned differences with
+Y-then-X pending publication; keep it as a conversion control, not the
+maintained source. The active cursor is still based at `position.y`, so
+its displacement-free first Y store makes case 0 start one byte early.
+The pointer-induction, offset-view and position-pair forms tested here do
+not recover this entry without changing the factory layout or extent.
+Evidence: `.analysis/emitter-next/{focused-conversion-window-goal145,focused-point-case-one-factory-goal146.edges,focused-conversion-aim-join-goal147.fields,focused-conversion-aim-join-goal147.edges,recovered-focused-conversion-active-base-goal149.edges}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
