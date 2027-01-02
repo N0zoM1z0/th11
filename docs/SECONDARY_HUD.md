@@ -253,6 +253,14 @@ new differing bytes in the exit code. Saving the following node by value
 instead displaces the splice and increases the whole residual to 653.
 Evidence: `.analysis/hud-next/{current-movement-hud-equivalence-goal206,badge-wide-slot-byte-audit-goal206}.log`.
 
+In the verified host-vector link, naming either the inserted node or the
+reloaded registry produces the same seven exit differences as the head
+and tail references, without changing the splice. An inline node
+initializer keeps the late reload at `+0x9F5` and the same six local
+register differences, but raises the whole residual to 42. Copying the
+node as an aggregate grows the owner by 100 bytes. Keep the field stores.
+Evidence: `.analysis/hud-next/{badge-node-initialization-receiver-goal226,badge-node-initialization-audit-goal226}.log`.
+
 ## Keep the tracked-VM zero alive across lookup
 
 Bind `trackedActive` by reference, then snapshot its value before looking up
