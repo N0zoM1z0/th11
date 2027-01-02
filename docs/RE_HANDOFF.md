@@ -47,12 +47,13 @@ cold comparison from 53 to 43 positioned differences (39 masked). All 85
 affected exact units passed in 47 cold contexts. The interpreter itself
 remains non-exact. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md#keep-the-unconverted-negation-word-live)
 
-`AppendReplayWriteSegment` (`0x437300`) is exact in `ReplayWriterMain`:
-150 bytes, two REL32 fields. All eleven affected exact consumers passed cold
-replay. The current cold writer is 1,856 bytes with 93 paired fields and
-262 positioned differences. The last 376 bytes match after field replay,
-and all 12 affected exact units passed in 11 cold contexts. Focus next on
-the serialization copy and earlier information-formatting arguments.
+`AppendReplayWriteSegment` (`0x437300`) remains exact in `ReplayWriterMain`:
+150 bytes, two REL32 fields. Capturing the Rank label reduces the cold
+writer to 251 positioned differences in 1,856 bytes with 93 paired fields.
+The last 376 bytes match. All 12 affected exact units passed in 11 cold
+contexts. The warm in-place copy restores the 646-byte prefix through
+sizing and shares the two empty-stage exits, but adds a byte. Focus on
+its secondary copy and the stage-advance join.
 [Writer](REPLAY_WRITING.md#the-stage-return-changes-the-serialization-loop-layout)
 
 ## Where to resume

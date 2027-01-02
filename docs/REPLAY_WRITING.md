@@ -253,14 +253,15 @@ sizing cursor itself, not just renaming the second pointer. Evidence:
 `.analysis/replay-writer-next/{slow-rate-value-cold-goal157.fields,slow-rate-value-cold-tail-goal159,slow-rate-value-affected-goal157,info-alignment-signed-remainder-budget-goal156,sizing-and-copy-stack-epochs-goal159,serialization-stack-home-uses-goal159}.log`.
 
 Naming the Rank string before formatting restores 11 bytes at
-`+0x520..+0x52F` in a warm link, with no new differences. The extent stays
-1,856 bytes, all 93 roles pair, and the residual drops to 251. Keep this
-for the next combined writer patch. Naming the Date, Name, or stage
-arguments or the file-header size fields did not improve it further.
-Reusing the sizing loop's stream variable in source keeps the same
-physical stack homes; it adds 28
-positioned differences rather than fixing either copy. Evidence:
-`.analysis/replay-writer-next/{rank-and-stream-byte-audit-goal159,info-format-receiver-epochs-goal160.fields,file-header-size-publication-goal161.fields}.log`.
+`+0x520..+0x52F` without new differences. The cold `ReplayWriterMain`
+link matches all 1,856 rebased bytes of the warm Rank control: 93 roles
+pair, 85 at native sites, and 251 positioned differences remain. The
+last 376 bytes still match. All 12 affected exact units passed across
+11 cold contexts. Naming the Date, Name, or stage arguments
+or the file-header size fields did not improve it further. Reusing the
+sizing loop's stream variable keeps the same physical stack homes and
+adds 28 positioned differences. Evidence:
+`.analysis/replay-writer-next/{rank-and-stream-byte-audit-goal159,rank-position-cold-byte-audit-goal218,rank-position-affected-goal218,rank-position-cold-window-budget-goal219,info-format-receiver-epochs-goal160.fields,file-header-size-publication-goal161.fields}.log`.
 
 Passing the copy stage and stream separately, without changing sizing,
 reproduces every rebased byte of the Rank control. In the secondary-copy
@@ -271,6 +272,25 @@ and a register-role swap. The swap spreads beyond that loop and leaves a
 original one-byte drift is earlier: native adds the offset to EDX, while
 the candidate uses `LEA` into EAX. Evidence:
 `.analysis/replay-writer-next/{rank-copy-position-lifetime-goal202,rank-copy-position-advance-audit-goal202}.log`.
+
+The event-copy body and back edge (`+0x2A4..+0x2F5`) match except for
+one raw-buffer stack displacement. The native missing-stage and
+missing-secondary branches both reach the same stage advance; VC9 emits
+separate targets, letting the missing-stage edge skip a raw-buffer reload.
+Naming the secondary source and length restores the second `memcpy` site,
+but the instruction is still preceded by a `LEA` rather than `ADD`, and
+reusing the source adds a spill. Keep that control separate. Evidence:
+`.analysis/replay-writer-next/{serialization-copy-exit-edges-goal218,secondary-span-windows-goal218}.log`.
+
+Passing the position by reference and testing the stage inside the
+copy restores the first 646 bytes and their 11 fields, including the
+sizing register order. Both empty paths rejoin at `+0x33D`, one byte
+later than native. The shared path reloads the raw buffer before it
+advances the stream, rather than after it. The writer grows to 1,857
+bytes, so keep the in-place version as a control. A separate stage
+header read after Rank also grows the body and leaves the cursor add
+first. Evidence:
+`.analysis/replay-writer-next/{serialization-stage-join-goal219,stage-payload-inplace-audit-goal220}.log`.
 
 Using a typed stage pointer for the test and first write, with explicit
 first/last assignments on both edges, restores ECX for the sizing index

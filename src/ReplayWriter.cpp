@@ -292,7 +292,8 @@ int __fastcall WritePauseMenuReplay(const char *filename, const char *name, int 
         date->tm_mon + 1, date->tm_mday, date->tm_hour, date->tm_min);
     cursor += sprintf(cursor, "Chara %s\r\n",
         g_ReplayCharacterNames[HeaderOf(state)->character * 3 + HeaderOf(state)->shot]);
-    cursor += sprintf(cursor, "Rank %s\r\n", g_ReplayDifficultyNames[HeaderOf(state)->difficulty]);
+    const char *rank = g_ReplayDifficultyNames[HeaderOf(state)->difficulty];
+    cursor += sprintf(cursor, "Rank %s\r\n", rank);
     int printed;
     if (HeaderOf(state)->stage > 7)
     {
