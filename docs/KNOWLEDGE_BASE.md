@@ -6875,6 +6875,20 @@ A loop bound read directly from memory (`i < record->count`) is hoisted into
 the preheader. If the original reloads a pointer from the stack for that one
 load, try the loop without a length local.
 
+### A shifted loop can grow without changing its instructions
+
+In the cold dialogue link, `RunSecondaryScript`'s trace arm starts six
+bytes before the corresponding arm in the dedicated polar link. Its scan
+and literal-copy loops gain a three-byte `LEA ECX,[ECX]` and a one-byte
+`NOP`, aligning the loop heads at `+0x1840` and `+0x1860`. The arm grows
+from 506 to 510 bytes; only linked addresses and branch displacements
+otherwise change. Both links still load the allocation before the final trace
+call, unlike native; the four-byte width increase does not fix that order.
+The same footer schedule
+appears in the other already-built wide callers. Keep the dedicated polar
+link for trace comparisons. Evidence:
+`.analysis/interpreter-last/{trace-footer-current-contexts,trace-arm-byte-budget}-goal85.log`.
+
 ## Keep the pre-insertion VM registry separate from the ID receiver
 
 In the HUD badge loop, giving the initial registry its own local pointer
