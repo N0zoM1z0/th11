@@ -352,6 +352,21 @@ link's reset support body is only 2,400 bytes: it drops two main factory calls a
 load, so it is not a substitute for the slot-wrapper link.
 Evidence: `.analysis/emitter-next/{emitter-position-pair-selection-goal125,case-four-pending-window-goal126,case-four-pending-pair-affected-goal125,case-four-pending-pair-affected-goal125.same-byte-shape,wide-emitter-missing-roles-goal129,inactive-tail-complete-window-goal132}.log`.
 
+Writing the case-4 pending pair's Y then X components recovers six more
+bytes and introduces one in a warm link, leaving 1,230 positioned
+differences. Keep that control for a later combined source change.
+Separating focus selection from placement either grows the owner or ties
+its layout without improving the comparison. Changing only case 3's
+focused conversion does not improve the complete owner either.
+
+Replacing the pause link's LTCG angle implementation with the verified
+normal-COFF object moves all six main entries and their factory sites three
+bytes later, but leaves the reset at 2,492 bytes. The pause wrapper still
+matches all 31 bytes. Use the 2,508-byte slot-wrapper recipe for emitter
+work; hiding the angle implementation alone does not make the pause link
+a substitute. Evidence:
+`.analysis/emitter-next/{pending-then-y-x-byte-audit-goal134,focused-conversion-and-factory-join-goal134.fields,after-case-four-main-edges-goal134,pause-opaque-angle-goal134}.log`.
+
 ## Publisher and factory review
 
 All thirteen following owners (1694 bytes/427 instructions) received direct local
