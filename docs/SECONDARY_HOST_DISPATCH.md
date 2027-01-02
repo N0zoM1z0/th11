@@ -2854,4 +2854,13 @@ copying the dispatcher selector as a word. Those links keep 770 fields,
 but still use a `0x308` frame and put the spawn word count in ESI.
 Evidence: `.analysis/actor-last/ordered-spell-peer-entry-audit-goal166.log`.
 
+With the cold movement transition object substituted in the reduced link,
+the dispatcher still emits 16,556 bytes with the same six differences after
+all 770 fields are replayed. Reading the spell length once through a
+volatile field before or after the span declaration makes both loads use
+EDI and puts the index in ESI. Both controls retain 770 fields but shrink
+to 16,488 bytes. Keep the existing bound and test its register lifetime
+separately from forcing an earlier memory read. Evidence:
+`.analysis/actor-last/{dispatch-with-current-movement-goal199,spell-length-entry-audit-goal199}.log`.
+
 Evidence for the smaller link: `.analysis/actor-last/{dispatcher-context-scope-goal35.log,dispatcher-context-scope-strict-goal35.json,reset-host-vector-scoped-goal35.json,projected-origin-and-decoder-cursor-goal35.log}`.
