@@ -1077,6 +1077,13 @@ A shared rounding slot grows the owner to 2,904 bytes; a named inactive
 flag leaves the last tracking store unchanged. Keep these as diagnostics.
 Evidence: `.analysis/player-controller-next/advance-and-disabled-tracking-goal61-current-fields.log`.
 
+Selecting the decrement into a float instead of a double grows the owner
+to 2,904 bytes, regardless of the frame argument type. Constructing the
+float step also changes eight bytes in the previously matching radius
+window. All three forms lose both double-one fields used by the advance
+timers, leaving only 100 of 102 native roles. Keep the double selection.
+Evidence: `.analysis/player-controller-next/countdown-step-storage-goal67-fields.log`.
+
 ### Retained player-value decrement (2026-12-14)
 
 The independent 433D10 entry subtracts 10,000,000 from the shared player
