@@ -252,6 +252,16 @@ at `+0x14` and creates a new stream home at `+0x1C`. Compare reusing the
 sizing cursor itself, not just renaming the second pointer. Evidence:
 `.analysis/replay-writer-next/{slow-rate-value-cold-goal157.fields,slow-rate-value-cold-tail-goal159,slow-rate-value-affected-goal157,info-alignment-signed-remainder-budget-goal156,sizing-and-copy-stack-epochs-goal159,serialization-stack-home-uses-goal159}.log`.
 
+Naming the Rank string before formatting restores 11 bytes at
+`+0x520..+0x52F` in a warm link, with no new differences. The extent stays
+1,856 bytes, all 93 roles pair, and the residual drops to 251. Keep this
+for the next combined writer patch. Naming the Date, Name, or stage
+arguments or the file-header size fields did not improve it further.
+Reusing the sizing loop's stream variable in source keeps the same
+physical stack homes; it adds 28
+positioned differences rather than fixing either copy. Evidence:
+`.analysis/replay-writer-next/{rank-and-stream-byte-audit-goal159,info-format-receiver-epochs-goal160.fields,file-header-size-publication-goal161.fields}.log`.
+
 Using a typed stage pointer for the test and first write, with explicit
 first/last assignments on both edges, restores ECX for the sizing index
 and EAX for the stage record. It exchanges the first/last stack homes and
