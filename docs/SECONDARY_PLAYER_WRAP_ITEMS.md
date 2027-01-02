@@ -101,4 +101,10 @@ queue-argument `LEA` relative to the state/reset stores) and the negative
 wrap opcode. The queue argument itself is already in ESI in both links.
 `AttractSecondaryPlayerItems` remains exact at 63 bytes and two fields.
 
-Evidence: `.analysis/wrap-next/{native.txt,full-width-field-replay.log,native-caller-and-sound-contexts.log,current-movement-wrap-register-audit-goal196.log,current-movement-attraction-strict-goal196.json}`.
+Spelling the bounded negative wrap directly as subtraction leaves the
+complete rebased body unchanged. Using ordinary stores just for the two
+counter resets followed by calls trades four differing byte positions for
+four others. Leave the reset form unchanged while working on the HUD and
+zero register allocation.
+
+Evidence: `.analysis/wrap-next/{native.txt,full-width-field-replay.log,native-caller-and-sound-contexts.log,current-movement-wrap-register-audit-goal196.log,current-movement-attraction-strict-goal196.json,ordinary-launch-reset-goal211.audit.log}`.
