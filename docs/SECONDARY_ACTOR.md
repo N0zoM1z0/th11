@@ -225,6 +225,14 @@ at native sites. Changing the merge helper, the group clear to a word copy,
 or the effect-ID reference does not change those registers. Evidence:
 `.analysis/actor-creation-next/{relink-creation-from-direct-position-goal63,scene-phase-input-epochs-goal64}.log`.
 
+The two cold dialogue actor-caller links also retain the 13-byte scene
+merge difference. In the six-byte control, reversing the phase operands,
+assigning the group directly, and using a conditional expression for the
+effect ID all leave the same six differences. Carrying one state reference
+through the update and effect check changes the entry and shortens the
+factory to 613 bytes. Evidence:
+`.analysis/actor-creation-next/{creation-in-dialogue-start-cold-goal66,phase-value-after-dialogue-start-goal65}.log`.
+
 The same link contains the 706-byte constructor with all 12 native field
 roles, six at native offsets. Its vftable starts with the native execution
 adapter and global-integer reader, confirming the constructor's vftable

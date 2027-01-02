@@ -484,6 +484,12 @@ switch tables. Use the separate per-stage comparisons, not total length, to
 judge the next branch/lifetime change. Evidence:
 `.analysis/dialogue-next/{resume-stage-seven-pair,portrait-stage-seven-followup}.log`.
 
+Reading the first operand with a four-byte copy in either branch does not
+stop VC9 from hoisting it. Putting the mode-2 offset first in the addition
+also leaves the paired comparison unchanged: 719 positioned differences
+in dialogue and 23 in HUD. Evidence:
+`.analysis/dialogue-next/portrait-stage-seven-after-factory-goal66.log`.
+
 Moving the binder's EAX-passed ID reference between or after the stack
 parameters preserves both exact callees, but grows the dialogue owner to
 7,336 or 7,576 bytes. An inline adapter with the original evaluation order
