@@ -274,13 +274,17 @@ with a typed destination avoids the cleanup fields seen with generic
 placement new. Running the placement update as part of the factory's file
 argument preserves all 79 roles and the four main factory calls. Its
 207-byte prefix through `+0xCE` now matches after field replay, including
-the count spill at `+0x3C`. The whole body grows to 2,524 bytes: the common
-factory still pushes the script after placement, and the inactive-loop
-entry is longer. Keep this as a frame control, not the maintained source.
+the count spill at `+0x3C`. The common factory still pushes the script
+after placement and reaches its call eight bytes late. The inactive setup
+itself is two bytes shorter, but it ends at `+0x8C4`, too late for the native
+`+0x8C0` loop head. VC9 emits a jump and aligns the head to `+0x8D0`,
+accounting for ten extra bytes beyond native alignment. Recover the earlier
+factory layout before tuning the inactive cursor. The complete 2,524-byte
+body is a frame control, not the maintained source.
 Making the auxiliary clear and selector loads volatile loses the native
 count spill again. Naming the two placement coordinates or moving the
 inactive cursor setup does not recover the extent.
-Evidence: `.analysis/emitter-next/{selected-local-result-prefix,selected-local-result-construction-edges,auxiliary-selection-with-native-count-home-fields,inactive-id-advance-with-native-count-home-fields}.log`.
+Evidence: `.analysis/emitter-next/{selected-local-result-prefix,selected-local-result-construction-edges,factory-and-inactive-lanes-goal81,auxiliary-selection-with-native-count-home-fields,inactive-id-advance-with-native-count-home-fields}.log`.
 
 Using three automatic result slots at the shared factory call retains all 79
 roles and the 2,508-byte extent, but grows the frame to `0x48` and leaves
