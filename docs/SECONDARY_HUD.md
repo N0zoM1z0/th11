@@ -219,11 +219,15 @@ late-backlink control did not improve the owner. Evidence:
 `.analysis/hud-next/{hud-core-cold-roles-goal40,hud-core-cold-owner-check-goal40,hud-owners-graph-goal40,badge-tail-and-id-publication-goal40}.log`.
 
 Warm-linking the current dialogue and interpreter objects together
-preserves the 23 positioned differences and all 106 field roles. In that
-same link, the late-reload control stays at 31 differences; naming either
-the installed node or the initial head adds seven more. The late-reload
-control still moves the master load ahead of the gauge conversion.
-Evidence: `.analysis/hud-next/badge-occupied-tail-and-node-goal56.log`.
+preserves the 23 positioned differences and all 106 field roles. The
+late-reload control restores the occupied splice from `+0x9DD` through
+`+0xA03`. Its 88-byte splice still has six wrong bytes: ECX gets the
+original registry and EDX gets the working copy, the reverse of native.
+Fourteen other saved late-reload spellings give that same local result.
+The full late-reload control remains at 31 differences, including a master
+load that moves ahead of the earlier gauge conversion. Work on the
+registry entry separately from the occupied link stores.
+Evidence: `.analysis/hud-next/{badge-occupied-tail-and-node-goal56,retained-badge-splice-controls-goal91,late-badge-entry-six-bytes-goal91}.log`.
 
 Moving the integer width before the gauge conversion or constructing the
 texture step does not put `FILD` before the master load in the late-reload
