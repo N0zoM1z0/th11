@@ -1,3 +1,4 @@
+#include "SecondaryProjectileClearEvent.hpp"
 #include "PauseContinueMenu.hpp"
 #include "ReplayRecordFactories.hpp"
 #include "MenuPrimary.hpp"
@@ -146,7 +147,7 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
             self->selection.count = 3;
             self->selection.wrapEnabled = 1;
             Choose(0, &self->selection);
-            ClearSecondaryProjectileHit(&self->root.value);
+            ClearSecondaryProjectileHitEvent(&self->root.value);
             SignalChoice(self);
         }
         else
@@ -164,7 +165,7 @@ void __stdcall UpdatePauseGameOverMenu(PauseContinueMenuView *owner)
             self->selection.count = 3;
             self->selection.wrapEnabled = 1;
             Choose(0, &self->selection);
-            ClearSecondaryProjectileHit(&self->root.value);
+            ClearSecondaryProjectileHitEvent(&self->root.value);
             SignalChoice(self);
         }
         break;
@@ -372,7 +373,7 @@ FinishRecordName:
             self->selection.count = 3;
             self->selection.wrapEnabled = 1;
             Choose(0, &self->selection);
-            ClearSecondaryProjectileHit(&self->root.value);
+            ClearSecondaryProjectileHitEvent(&self->root.value);
             SignalChoice(self);
             return;
         }

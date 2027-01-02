@@ -1,3 +1,4 @@
+#include "SecondaryProjectileClearEvent.hpp"
 extern "C" __declspec(nothrow) void __cdecl free(void *);
 #include "EndingSequence.hpp"
 #include "MainRuntime.hpp"
@@ -97,7 +98,7 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
                         AnimationVmView *vm = RequiredLine(self->lineIds[index]);
                         FormatTextureText(reinterpret_cast<FormattedTextVmView *>(vm),
                             0xffffff, 0, 0, 0, 0, g_EndingBlankText);
-                        ClearSecondaryProjectileHit(&self->lineIds[index].value);
+                        ClearSecondaryProjectileHitEvent(&self->lineIds[index].value);
                     }
                     AnimationVmView *vm = RequiredLine(self->lineIds[0]);
                     const char *text = DecodeSecondaryDialogueText(reinterpret_cast<const unsigned char *>(instruction) + 4);
@@ -119,7 +120,7 @@ int __stdcall ProcessEndingTextInstructions(EndingTextPlayerView *self)
                 break;
             case 4:
                 for (int index = 0; index < 5; ++index)
-                    ClearSecondaryProjectileHit(&self->lineIds[index].value);
+                    ClearSecondaryProjectileHitEvent(&self->lineIds[index].value);
                 break;
             case 5:
                 if (self->timers[2].current <= 0)

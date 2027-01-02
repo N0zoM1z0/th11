@@ -887,14 +887,13 @@ increment that same cell through a volatile lvalue. This preserves the native
 memory compare and read-modify-write. Making the comparison volatile as well
 changes the statistics load and does not recover the arm.
 
-The cold 6,980-byte dialogue has 2,686 positioned differences after all
+That cold 6,980-byte dialogue had 2,686 positioned differences after all
 457 field roles, down from 2,852. Opcode 21 matches its complete 669-byte
 window at `+0x1795` after rebasing its 54 fields and exit branches. Opcode 22
 and the final exit are back at their native offsets. The companion HUD
 still pairs all 106 fields with 23 differences. All 41 affected exact units
-passed cold replay in 35 link contexts. The private same-TU clear control
-reproduces 719/23 in the current link graph; it is not the configured source
-layout.
+passed cold replay in 35 link contexts. At that checkpoint the
+719/23 comparison still required a private same-TU clear control.
 Evidence: `.analysis/dialogue-next/{stage-clear-counter-canonical-roles,stage-clear-counter-canonical-local,stage-clear-counter-canonical-hud,stage-clear-counter-consumers,stage-clear-counter-compose-current}.log`.
 
 ### Put the clear event definition in a shared header
@@ -914,3 +913,27 @@ contribution. Retaining the old unused declaration during the migration
 leaves `SecondaryDamage.hpp` unchanged; only the callers and old definition
 TU need new inputs. Evidence:
 `.analysis/dialogue-next/{clear-shared-header-goal68,clear-shared-header-consumers-goal68,clear-shared-renamed-goal68,clear-event-renamed-consumers-goal68}.log`.
+
+The cold `RunSecondaryDialogueCore` link reproduces 719 positioned differences
+in 6,980 bytes, down from 2,686, and the HUD remains at 23. The dialogue's
+masked comparison drops from 2,057 to 611: 1,515 positions recover and 69
+new ones differ. The clear event passes strict comparison, with all 70 bytes
+and both linked fields. All 85 affected exact units passed across 60 cold
+contexts. Dialogue's largest remaining window is opcode 14: 528 differences
+in 2,516 bytes after local field replay. Evidence:
+`.analysis/dialogue-next/{clear-event-canonical-goal68-fields.log,clear-event-canonical-goal68-masked.json,clear-event-canonical-goal68-strict.json,clear-event-canonical-goal68-hud.log,clear-event-affected-goal68.log}`.
+
+In portrait stage 7, each mode-2 path's last two master loads use ECX
+rather than EAX. Losing the accumulator encoding adds one byte per load
+and moves the following calls by one and two bytes. The ordinary arm
+then makes up those two bytes: the initial operand has already been
+loaded above the branch, and its first master load is one byte longer.
+The first ordinary bind still reaches its native call site. Recover the
+operand placement and master registers together to preserve both arm
+widths. In the saved two-binder control, the mode-2 child `0x40` bind at
+`+0x1399` has its native 41-byte width and just three register differences:
+ECX holds the operand instead of EDX. The corresponding child `0x2C` bind
+still has the six-byte master load. The four ordinary follow-up binds in
+the cold image already differ by only four bytes in 200. Leave their
+source alone while correcting the mode-2 setup. Evidence:
+`.analysis/dialogue-next/{stage-seven-shifted-mode-bind-goal72,portrait-field-site-audit-goal69,stage-seven-bind-windows-goal73}.log`.

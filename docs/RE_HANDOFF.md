@@ -23,6 +23,12 @@ is still a production-build skeleton.
 
 ## Last verified checkpoints
 
+`ClearSecondaryProjectileHit` remains exact in `RunSecondaryDialogueCore`
+(70 bytes, two fields). The shared definition reduces the dialogue frontier
+from 2,686 to 719 positioned differences and leaves the HUD at 23. All 85
+affected exact units passed in 60 cold contexts.
+[Dialogue](SECONDARY_DIALOGUE.md#put-the-clear-event-definition-in-a-shared-header)
+
 The dialogue constructor (`0x41CFE0`, 697 bytes and 24 fields) and
 `StartSecondaryDialogue` (`0x41D2A0`, 181 bytes and ten fields) are exact
 as primary owners in separate cold links of the actor caller graph. The
@@ -45,14 +51,19 @@ differences after diagnostic field replay. [Writer](REPLAY_WRITING.md#segment-al
 
 ## Where to resume
 
+Read the portrait and first plain-line overlay results in
+`.analysis/dialogue-next/`, then the warm link with the interpreter's real
+math objects. The second plain-line lookup already matches in place and
+is a control for the first.
+
 | Owner | Evidence and next useful check |
 | --- | --- |
 | `ExecuteSecondaryActorInstruction` (`0x412E30`) | `ExecuteSecondaryActorInstructionReduced`: 16,556 bytes, 770 fields, six strict differences at opcode `0x156`. The wide X-operand control gets the native `0x156` and `0x100` frame/count registers but duplicates float argument packing after `+0xD0`. Recover the shared packing without moving the first read. [Actor notes](SECONDARY_HOST_DISPATCH.md#keep-the-dispatch-abi-in-a-smaller-link) |
 | `RunSecondaryScript` (`0x45B860`) | `RunSecondaryScriptWithPolar`: 7,093 bytes, 193 paired fields, 53 positioned differences. Opcodes 85 and 78 match in place. The footer trace field is four bytes late; the remaining diffs are mostly stack-address encodings. [Interpreter](SECONDARY_INTERPRETER_CODEGEN.md) |
-| `RunSecondaryDialogue` / `UpdateSecondaryHud` | The cold core links pair 457 and 106 roles, with 2,686 and 23 positioned differences. Dialogue's 669-byte stage-clear arm now matches in place after local replay. The private `dialogue-clear-composition-paired-recovered-rmw` control gives 719/23 with all 46 dialogue table destinations aligned, but puts the clear helper in the dialogue TU. Portrait stage 7 still hoists an operand above the mode branch. HUD's shifted renderer load remains `+0x9EF` instead of `+0x9F5`. [Dialogue](SECONDARY_DIALOGUE.md) · [HUD](SECONDARY_HUD.md) |
+| `RunSecondaryDialogue` / `UpdateSecondaryHud` | The cold shared-clear link pairs 457 and 106 roles, with 719 and 23 positioned differences and all 46 dialogue destinations aligned. Opcode 14 accounts for 528 differences; in portrait stage 7 the first operand still moves above the mode branch. HUD's shifted renderer load remains `+0x9EF` instead of `+0x9F5`. [Dialogue](SECONDARY_DIALOGUE.md) · [HUD](SECONDARY_HUD.md) |
 | `UpdateItemManager` / `ResetSecondaryPlayerEmitters` | Item: 2,544 bytes, 117 fields, 14 strict differences in the falling join, state-3 X operations and popup pushes. Emitter: 2,508 bytes, 79 roles, 1,252 positioned differences. Cases 2/3/5 already share the factory; the missing word is in the aim/final-result lifetimes. [Items](ITEM.md) · [Emitter reset](SECONDARY_EMITTER_RESET.md) |
 | Replay initialization / stage transition | The cold initializer is 1,381/1,380 bytes; all 73 roles pair and only the playback cursor window differs after rebasing. The cold stage transition is 401/388 bytes with two extra stage-index reads. The private real-caller control restores the native frame and pairs all 23 roles at 387 bytes. See the control and its remaining gaps in [Replay lifecycle](SECONDARY_REPLAY_LIFECYCLE.md#stage-transition-control-with-the-real-gameplay-caller). |
-| Controller / movement / projectiles | Controller: cold 2,888 bytes, 102 paired fields and 1,059 positioned differences; focus on the death-drop tiers and region/status countdown ordering. Movement's configured receipt is stale and its stage transitions are short. Projectile update is 895/896 bytes with all 25 roles and a one-word frame gap. [Controller](SECONDARY_PLAYER_CONTROLLER.md#select-the-countdown-step-before-subtracting) · [Movement](SECONDARY_PLAYER_MOVEMENT.md) · [Projectiles](SECONDARY_PROJECTILES.md) |
+| Controller / movement / projectiles | Controller: cold 2,888 bytes, 102 paired fields and 1,059 positioned differences; focus on the death-drop tiers and region/status countdown ordering. For movement, the warm wrap/reset control restores both input-store and step windows and the EAX wrap receiver. Fix the short stage transitions without disturbing them. Projectile update is 895/896 bytes with all 25 roles and a one-word frame gap. [Controller](SECONDARY_PLAYER_CONTROLLER.md#select-the-countdown-step-before-subtracting) · [Movement](SECONDARY_PLAYER_MOVEMENT.md) · [Projectiles](SECONDARY_PROJECTILES.md) |
 | Near-exact draw and math owners | Menu `0F` (964 bytes, 50 fields, three strict register differences) needs ECX for the column remainder. Menu `0D` needs its first renderer load two bytes earlier. Line rectangle and infinite beam clears each have two x87 operand differences. The two 673-byte pair-tween twins have complementary X/Y operand mismatches. [Menu](MENU_CONTROLLER.md) · [Music room](MENU_MUSIC_ROOM.md) · [Lasers](LASER.md) · [Pair tween](SECONDARY_PAIR_MATH.md) |
 
 Other owner leads are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the subsystem

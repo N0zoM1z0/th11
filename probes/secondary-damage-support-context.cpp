@@ -1,3 +1,4 @@
+#include "SecondaryProjectileClearEvent.hpp"
 // Independent inputs retain the real lookup and unspecialized timer contracts.
 #include "SecondaryDamage.hpp"
 extern "C" int __stdcall SecondaryDamageSupportProbe(SecondaryDamageReferencesView *self,
@@ -6,7 +7,7 @@ extern "C" int __stdcall SecondaryDamageSupportProbe(SecondaryDamageReferencesVi
 {
     FindAnimationVmById(renderer, lookup);
     SignalSecondaryProjectileHit(id);
-    ClearSecondaryProjectileHit(id);
+    ClearSecondaryProjectileHitEvent(id);
     PositionSecondaryDamageAnimation(position, output);
     SecondaryDamageRegionView *region = AllocateSecondaryDamageRegion(self, position,
         position->x, position->y, period, self->regions[0].damage);

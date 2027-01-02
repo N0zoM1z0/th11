@@ -1,3 +1,4 @@
+#include "SecondaryProjectileClearEvent.hpp"
 #include "SecondaryProjectile.hpp"
 #include "AngleMath.hpp"
 #include "AnimationImmediateDraw.hpp"
@@ -84,7 +85,7 @@ int __stdcall UpdateSecondaryProjectiles(SecondaryDamageReferencesView *self)
         if (projectile->parameters->kind == 4 && !projectile->hitThisFrame &&
             projectile->state == 1 && projectile->hitSignalled == 1)
         {
-            ClearSecondaryProjectileHit(&projectile->animationId);
+            ClearSecondaryProjectileHitEvent(&projectile->animationId);
             projectile->hitSignalled = 0;
         }
         projectile->hitThisFrame = 0;

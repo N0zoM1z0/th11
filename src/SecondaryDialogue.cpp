@@ -1,4 +1,5 @@
 #include "SecondaryDialogue.hpp"
+#include "SecondaryProjectileClearEvent.hpp"
 #include "SecondaryReplayState.hpp"
 #include "StageMesh.hpp"
 #include <stdlib.h>
@@ -172,10 +173,10 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
                     AnimationVmView *annotation1 = RequiredVm(g_RenderBatch, &self->annotation1);
                     DrawText(self, annotation1, 0, (self->flags >> 1) & 1, 1, " ");
                     self->initialized = 1;
-                    ClearSecondaryProjectileHit(&self->text0);
-                    ClearSecondaryProjectileHit(&self->text1);
-                    ClearSecondaryProjectileHit(&self->annotation0);
-                    ClearSecondaryProjectileHit(&self->annotation1);
+                    ClearSecondaryProjectileHitEvent(&self->text0);
+                    ClearSecondaryProjectileHitEvent(&self->text1);
+                    ClearSecondaryProjectileHitEvent(&self->annotation0);
+                    ClearSecondaryProjectileHitEvent(&self->annotation1);
                 }
                 text = DecodeSecondaryDialogueText(reinterpret_cast<unsigned char *>(self->instruction + 1));
                 if (*text == '|')
@@ -223,15 +224,14 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             break;
         }
         case 18:
-            ClearSecondaryProjectileHit(&self->text0);
-            ClearSecondaryProjectileHit(&self->text1);
-            ClearSecondaryProjectileHit(&self->annotation0);
-            ClearSecondaryProjectileHit(&self->annotation1);
+            ClearSecondaryProjectileHitEvent(&self->text0);
+            ClearSecondaryProjectileHitEvent(&self->text1);
+            ClearSecondaryProjectileHitEvent(&self->annotation0);
+            ClearSecondaryProjectileHitEvent(&self->annotation1);
             break;
         case 3:
         {
-            const AnimationVmId panel = CreateAnimationVmId(HudFile(0x444c), 0x2d, 0x16);
-            self->panel = panel.value;
+            self->panel = CreateAnimationVmId(HudFile(0x444c), 0x2d, 0x16).value;
             break;
         }
         case 1:
@@ -240,8 +240,7 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             case 0: self->player = CreateAnimationVmId(PlayerFile(), 0x33, 0x16).value; break;
             case 1:
             {
-                const AnimationVmId actor = CreateAnimationVmId(PlayerFile(), 0x47, 0x16);
-                self->player = actor.value;
+                self->player = CreateAnimationVmId(PlayerFile(), 0x47, 0x16).value;
                 break;
             }
             }
@@ -323,7 +322,7 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             break;
         case 7:
         {
-            ClearSecondaryProjectileHit(&self->opponent);
+            ClearSecondaryProjectileHitEvent(&self->opponent);
             SignalSecondaryProjectileHit(&self->player);
             SignalSecondaryProjectileHit(&self->panel);
             self->speaker = 0;
@@ -343,9 +342,9 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
         }
         case 8:
         {
-            ClearSecondaryProjectileHit(&self->player);
+            ClearSecondaryProjectileHitEvent(&self->player);
             SignalSecondaryProjectileHit(&self->opponent);
-            ClearSecondaryProjectileHit(&self->panel);
+            ClearSecondaryProjectileHitEvent(&self->panel);
             self->speaker = 1;
             PositionSecondaryAnimationRaw(AnimationVmId(self->text0), &self->positions[1]);
             PositionSecondaryAnimationRaw(AnimationVmId(self->text1), &self->positions[self->speaker]);
@@ -355,10 +354,13 @@ int __stdcall RunSecondaryDialogue(SecondaryDialogueView *self)
             PositionSecondaryAnimationRaw(AnimationVmId(self->annotation0), &self->positions[self->speaker]);
             PositionSecondaryAnimationRaw(AnimationVmId(self->annotation1), &self->positions[self->speaker]);
             TextOffset(RequiredVm(renderer, &self->annotation0)) = 0.0f;
-            TextOffset(RequiredVm(renderer, &self->annotation1)) = 0.0f;
+            AnimationVmId &annotation = reinterpret_cast<AnimationVmId &>(self->annotation1);
+            AnimationVmView *lastAnnotation = FindAnimationVmById(renderer, annotation);
+            if (!lastAnnotation) annotation.value = 0;
+            TextOffset(lastAnnotation) = 0.0f;
             self->flags &= ~2u;
-            self->line = 0;
             self->initialized = 0;
+            self->line = 0;
             break;
         }
         case 9:

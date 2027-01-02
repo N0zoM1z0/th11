@@ -1,3 +1,4 @@
+#include "SecondaryProjectileClearEvent.hpp"
 #include "SecondaryPlayerController.hpp"
 #include "PauseContinueMenu.hpp"
 #include "PauseOverlayRectangle.hpp"
@@ -64,7 +65,7 @@ void __stdcall EnterSecondaryContinueMenu()
     CapturePauseOverlayFromVm(pause->backdrop);
     session->file = PauseMainFile();
     pause->root = CreateDefaultSecondaryDrawAnimationVmId(session->file, 0x5b);
-    ClearSecondaryProjectileHit(&pause->root.value);
+    ClearSecondaryProjectileHitEvent(&pause->root.value);
 
     if (g_StageVariant != 6 ||
         *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(g_SecondaryDialogueSession) + 0x14) >= 300)
@@ -117,7 +118,7 @@ void __stdcall EnterSecondaryPauseMenu()
     session->file = PauseMainFile();
     pause->root = CreateDefaultSecondaryDrawAnimationVmId(
         session->file, g_SecondaryDialogueSession->mode == 0 ? 0x59 : 0x5a);
-    ClearSecondaryProjectileHit(&pause->root.value);
+    ClearSecondaryProjectileHitEvent(&pause->root.value);
     g_SoundManagerQueue.QueueEffect(0x20);
 
     if (g_StageVariant != 6 ||

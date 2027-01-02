@@ -1,4 +1,5 @@
 #include "SecondaryDamage.hpp"
+#include "SecondaryProjectileClearEvent.hpp"
 #include <string.h>
 
 int SecondaryDamageTimerView::Elapsed(int period) const
@@ -16,19 +17,6 @@ void __stdcall SignalSecondaryProjectileHit(unsigned int *id)
         if (!bound->marker018)
             for (BoundVmNodeView *node = bound->related; node; node = node->next)
                 reinterpret_cast<SecondaryActorAnimationView *>(node->vm)->event = 2;
-    }
-}
-
-void __stdcall ClearSecondaryProjectileHit(unsigned int *id)
-{
-    AnimationVmView *vm = FindAnimationVmById(g_RenderBatch, AnimationVmId(*id));
-    if (vm)
-    {
-        BoundVmView *bound = reinterpret_cast<BoundVmView *>(vm);
-        reinterpret_cast<SecondaryActorAnimationView *>(vm)->event = 3;
-        if (!bound->marker018)
-            for (BoundVmNodeView *node = bound->related; node; node = node->next)
-                reinterpret_cast<SecondaryActorAnimationView *>(node->vm)->event = 3;
     }
 }
 
