@@ -1369,7 +1369,13 @@ field sites, but moves the distance multiply ahead of the position stores
 and leaves 31 differences. Neither ordering changes which operands VC9
 chooses for the Y product. Putting the real polar producer in the rectangle
 TU preserves the same two differing bytes at `+0x338` and `+0x33A`.
-Evidence: `.analysis/rectangle-next/{leading-distance-snapshot-goal52.log,colocated-polar-goal52.log}`.
+In the recovered-Y control, making the outer fragment scan a `do` loop
+keeps the matching product window and the short 1,441-byte extent.
+Returning directly when the scan reaches its end gives 1,442 bytes but
+moves the fragment loop and cleanup; it is not a one-byte fix to that
+control. The maintained 1,443-byte cold comparison still differs only at
+those two product bytes.
+Evidence: `.analysis/rectangle-next/{leading-distance-snapshot-goal52.log,colocated-polar-goal52.log,leading-product-fragment-loop-goal154.windows.log}`.
 
 ### Shared polar producer in the remaining laser clear families
 
