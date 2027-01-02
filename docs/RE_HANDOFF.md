@@ -73,13 +73,14 @@ controls and the inactive loop.
 The portrait, plain-line and real-math overlays did not improve the complete
 dialogue owner. The second plain-line lookup is a matching control for the
 first; the shorter stage-seven probe isolates the remaining mode-2 register
-and width tradeoff. The movement candidate now reloads the selection base
-at the native point, keeps both accumulators initialized at entry, and
-recovers all five transition bind sites. The 2,896-byte warm candidate is
-1,056 positioned differences; the configured frontier and affected exact
-consumers are being replayed under
-`.analysis/movement-next/distinct-selection-cold-scope-goal192.*`. Verify
-those results before committing the source or changing the frontier.
+and width tradeoff. The movement patch restores all five transition bind
+sites and keeps the native 2,896-byte extent. Its cold comparison leaves
+1,056 positioned differences after replaying 71 fields. All 91 affected
+exact units passed in 52 cold contexts
+(`.analysis/movement-next/distinct-selection-cold-scope-goal192.log`).
+A warm shared-blend variant retains the extent and improves to 735
+positioned differences; focus on its first offset record and the remaining
+collapse/refresh layout before another cold sweep.
 
 | Owner | Evidence and next useful check |
 | --- | --- |
@@ -88,7 +89,7 @@ those results before committing the source or changing the frontier.
 | `RunSecondaryDialogue` / `UpdateSecondaryHud` | The cold shared-clear link pairs 457 and 106 roles, with 719 and 23 positioned differences and all 46 dialogue destinations aligned. Opcode 14 accounts for 528 differences; in portrait stage 7 the first operand still moves above the mode branch. HUD's shifted renderer load remains `+0x9EF` instead of `+0x9F5`. [Dialogue](SECONDARY_DIALOGUE.md) · [HUD](SECONDARY_HUD.md) |
 | `UpdateItemManager` / `ResetSecondaryPlayerEmitters` | Item: 2,544 bytes, 117 fields, 14 strict differences in the falling join, state-3 X operations and popup pushes. Emitter: 2,508 bytes, 79 roles, 1,235 positioned differences. Cases 2/3/5 already share the factory; the missing word is in the aim/final-result lifetimes. [Items](ITEM.md) · [Emitter reset](SECONDARY_EMITTER_RESET.md) |
 | Replay initialization / stage transition | The cold initializer is 1,381/1,380 bytes; all 73 roles pair and only the playback cursor window differs after rebasing. The cold stage transition is 401/388 bytes with two extra stage-index reads. The private real-caller control restores the native frame and pairs all 23 roles at 387 bytes. See the control and its remaining gaps in [Replay lifecycle](SECONDARY_REPLAY_LIFECYCLE.md#stage-transition-control-with-the-real-gameplay-caller). |
-| Controller / movement / projectiles | Controller: cold 2,888 bytes, 102 paired fields and 980 positioned differences; focus on the death-drop tiers and region/status countdown ordering. For movement, the warm wrap/reset control restores both input-store and step windows and the EAX wrap receiver. Fix the short stage transitions without disturbing them. Projectile update is 895/896 bytes with all 25 roles and a one-word frame gap. [Controller](SECONDARY_PLAYER_CONTROLLER.md#select-the-countdown-step-before-subtracting) · [Movement](SECONDARY_PLAYER_MOVEMENT.md) · [Projectiles](SECONDARY_PROJECTILES.md) |
+| Controller / movement / projectiles | Controller: cold 2,888 bytes, 102 paired fields and 980 positioned differences; focus on the death-drop tiers and region/status countdown ordering. Movement: the direction transitions and accelerated movement are largely aligned; the remaining differences concentrate in the emitter offset copies and the final loop. Projectile update is 895/896 bytes with all 25 roles and a one-word frame gap. [Controller](SECONDARY_PLAYER_CONTROLLER.md#select-the-countdown-step-before-subtracting) · [Movement](SECONDARY_PLAYER_MOVEMENT.md) · [Projectiles](SECONDARY_PROJECTILES.md) |
 | Near-exact draw and math owners | Menu `0F` (964 bytes, 50 fields, three strict register differences) needs ECX for the column remainder. Menu `0D` needs its first renderer load two bytes earlier. Line rectangle and infinite beam clears each have two x87 operand differences. The two 673-byte pair-tween twins have complementary X/Y operand mismatches. [Menu](MENU_CONTROLLER.md) · [Music room](MENU_MUSIC_ROOM.md) · [Lasers](LASER.md) · [Pair tween](SECONDARY_PAIR_MATH.md) |
 
 Other owner leads are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) and the subsystem

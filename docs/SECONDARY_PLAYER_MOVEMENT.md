@@ -414,7 +414,8 @@ release operand gives a 2,896-byte candidate with 71 roles and 1,056
 positioned differences. The entire prefix to `+0x298` matches. Of the 71
 fields, 63 are at their native sites. The cold configured primary repeats
 all 2,896 rebased bytes. All 22 call targets, both selector fields, and all
-16 table entries agree; the switch-table tail is byte-identical. Relative
+16 table entries agree; the switch-table tail is byte-identical. All 91
+affected exact units passed across 52 cold contexts. Relative
 to the prior baseline it recovers 896 positions and introduces 111
 differences, 104 of them in the unrolled
 copies: rows 2–7 are byte-identical four bytes early. With typed position
@@ -433,6 +434,21 @@ when it has its own volatile lvalue; naming it widens the frame from
 `0x18` to `0x20`. An inline helper that publishes velocity and then reads
 selection instead reproduces the complete cold body unchanged.
 Evidence: `.analysis/movement-next/{distinct-selection-cold-full-proof-goal193,distinct-selection-cold-exact-fields-goal195,chain-offset-rows-goal193,emitter-loop-anchor-edges-goal193,movement-goal194-pending-components-window-goal198,movement-goal194-defer-refresh-capture-pending-x-window-goal198,first-selection-observation-audit-goal203}.log`.
+
+Keeping the matching VM in the collapse signal block, rather than
+returning it from a lookup, retains the seven matching offset rows and all
+71 field roles. That warm body is 2,888 bytes with 754 positioned
+differences. Changing only the first collapsed ID's scan gives the same
+extent; changing only the second leaves 2,904 bytes. In the shorter control
+both position calls are six bytes early and the renderer reload uses EBX,
+not the native EDX. Keep it alongside the longer seven-row control.
+Taking the normal and collapsed records to an explicit shared blend edge
+restores the full 2,896-byte extent in this shorter control. It matches all
+409 bytes of offset rows 2–8 in place and leaves 735 positioned differences,
+versus 1,056 in the maintained cold body. The initial renderer field aligns,
+but the two positioning calls are three bytes late. It recovers 492 byte
+positions and introduces 171 differences; retain it as a warm probe.
+Evidence: `.analysis/movement-next/{emitter-collapse-scan-budget-goal212,emitter-shared-blend-byte-audit-goal213,distinct-selection-cold-scope-goal192}.log`.
 
 The fresh wide joystick and clearing links repeat all 2,896 movement bytes
 with the 71 fields replayed. `ClearSceneProjectiles` remains exact at 99

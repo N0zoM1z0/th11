@@ -68,8 +68,7 @@ static __forceinline void PositionFocusedMovementVm(AnimationVmId &id,
 
 __forceinline void SelectOffset(SecondaryEmitterObjectView *emitter, int selection)
 {
-    emitter->offsets[1] = emitter->offsets[selection + 2];
-    emitter->offsets[0] = emitter->offsets[1];
+    emitter->offsets[0] = emitter->offsets[1] = emitter->offsets[selection + 2];
 }
 }
 
@@ -145,12 +144,12 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
     if (!(owner->flags & 2))
     {
         if (dx < 0 && owner->previousX >= 0) MoveScript(self, 1);
+        else if (!dx && owner->previousX < 0) MoveScript(self, 2);
         if (dx > 0 && owner->previousX <= 0)
         {
             script = 3;
             goto bindTransition;
         }
-        if (!dx && owner->previousX < 0) MoveScript(self, 2);
         if (!dx && owner->previousX > 0)
         {
             script = 4;
@@ -160,12 +159,12 @@ int __stdcall UpdateSecondaryPlayerMovement(SecondaryDamageReferencesView *self)
     else
     {
         if (dx < 0 && owner->previousX >= 0) MoveScript(self, 0x1b);
+        else if (!dx && owner->previousX < 0) MoveScript(self, 0x1c);
         if (dx > 0 && owner->previousX <= 0)
         {
             script = 0x1d;
             goto bindTransition;
         }
-        if (!dx && owner->previousX < 0) MoveScript(self, 0x1c);
         if (!dx && owner->previousX > 0)
         {
             script = 0x1e;
@@ -209,7 +208,7 @@ storeMovement:
     owner->fixedPosition.y = Add(owner->fixedPosition.y, stepY);
     owner->step.y = stepY;
 
-    int selectionBase = g_MeshEffectSelection0;
+    int selectionBase = static_cast<const volatile int &>(g_MeshEffectSelection0);
     if (!Selection(selectionBase))
     {
         UpdateSecondaryPlayerHorizontalWrap(self);
@@ -254,7 +253,7 @@ storeMovement:
             for (int i = 0; i < owner->patternSlot; ++i)
             {
                 SecondaryEmitterObjectView *emitter = &owner->emitters[i];
-                ReleaseSecondaryAnimation(emitter->idB0);
+                ReleaseSecondaryAnimation(reinterpret_cast<const AnimationVmId &>(emitter->idB0));
                 emitter->idB0 = 0;
                 emitter->idB0 = CreateAnimationVmId(self->file, Add(owner->multiplier, 0x22), 0xb).value;
             }
