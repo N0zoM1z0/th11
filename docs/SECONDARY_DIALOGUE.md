@@ -947,3 +947,13 @@ four bytes. Adding the interpreter's real polar and angle objects instead
 changes both owners substantially: dialogue emits 6,584 bytes and HUD
 4,840. Keep the existing dialogue link. Evidence:
 `.analysis/dialogue-next/{post-clear-overlay-full-roles-goal77,stage-seven-after-plain-goal73,dialogue-with-real-interpreter-math-retry-goal77}.log`.
+
+The interpreter's time-word change rebuilt several callers without changing
+any of the 2,491 bytes in the seven portrait arms after rebasing their calls,
+global loads and common exit. Nine current cold links agree on those arms,
+including the 6,952-byte dialogue bodies. Three alternative links have the
+native 6,980 bytes and 457 fields but replace a replay-state reload in
+opcode 21 with an extra HUD load; only 32 of their 46 table destinations
+align. Use `RunSecondaryDialogueCore` for portrait experiments rather than
+changing caller graphs. Evidence:
+`.analysis/dialogue-next/{passed-dialogue-contexts,passed-dialogue-portrait-bytes}-goal83.log`.
