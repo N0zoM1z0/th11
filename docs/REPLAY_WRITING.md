@@ -285,12 +285,15 @@ reusing the source adds a spill. Keep that control separate. Evidence:
 Passing the position by reference and testing the stage inside the
 copy restores the first 646 bytes and their 11 fields, including the
 sizing register order. Both empty paths rejoin at `+0x33D`, one byte
-later than native. The shared path reloads the raw buffer before it
-advances the stream, rather than after it. The writer grows to 1,857
-bytes, so keep the in-place version as a control. A separate stage
-header read after Rank also grows the body and leaves the cursor add
-first. Evidence:
-`.analysis/replay-writer-next/{serialization-stage-join-goal219,stage-payload-inplace-audit-goal220}.log`.
+later than native. The raw-buffer reload now follows the stream advance,
+as in native. The writer grows to 1,857 bytes, so keep the in-place
+version as a control. Combining a destination reference and explicit
+end-offset arithmetic preserves its prefix and shared join and restores
+the post-copy `LEA`. The destination adds in EAX, but the length moves
+to ECX, making its subtraction one byte longer and leaving `memcpy` late.
+A separate stage header read after Rank also grows the body and leaves
+the cursor add first. Evidence:
+`.analysis/replay-writer-next/{serialization-stage-join-goal219,stage-payload-inplace-audit-goal220,inplace-secondary-copy-budget-audit-goal221}.log`.
 
 Using a typed stage pointer for the test and first write, with explicit
 first/last assignments on both edges, restores ECX for the sizing index
