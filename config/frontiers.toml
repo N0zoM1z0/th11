@@ -586,7 +586,7 @@ function = "UpdateSecondaryPlayerMovement"
 unit = "update-secondary-player-movement-backlog"
 candidate_size = 2896
 target_sha256 = "1f0d798b4edb5531d1c44a8a200161b647c6568a9d1df56d5d50c1346631e589"
-residual = ["39E", "3A0", "3A2", "3A4-3A5", "3AA-3AE", "3B0-3B4", "4AB-4AC", "4B1-4B2", "4C8", "4CB", "548", "54B", "60A", "615", "643-644", "649-64A", "64F-65A", "65C-65D", "663", "66A", "6B4-6B6", "6B9-6BD", "6C1", "6C8", "6CA", "6DB", "6E2", "6ED-6F0", "6F4-893", "895-89A", "89C-8A1", "8A3-8AB", "8AE-8B8", "8BD-8C7", "8CA-8CE", "8D0-8D5", "8D7-8E9", "8F0-8FA", "8FC-902", "904-90C", "90E-916", "918-927", "92A-935", "937-97F", "981-9AB", "9AD", "9B1-9DE", "9E0-9EA", "9EC", "9EE-A0B", "A0E-A50", "A53-A6E", "A70-A7F", "A81-AB6", "ABB-AD3", "AD5-AD8", "ADD-AE5", "AEA-AEB", "AFD"]
+residual = ["39E", "3A0", "3A2", "3A4-3A5", "3AA-3AE", "3B0-3B4", "4AB-4AC", "4B1-4B2", "4C8", "4CB", "548", "54B", "5F7-5F8", "60A", "615", "649", "64F-650", "652", "654", "65C", "661-665", "667-66B", "66D-66E", "674-675", "677-67D", "67F-683", "686-68E", "690-694", "696-69C", "69E-69F", "6A2-6A7", "6AC-6C6", "6CB-6FD", "8BF", "8D2-8DD", "8DF-8E3", "8E5-8E9", "8EC-901", "903-923", "925-945", "947-972", "976-980", "982-9AD", "9AF-9BC", "9BE-9DD", "9DF-9FB", "9FD-A0B", "A0E-A51", "A53-A54", "A56-A60", "A63-A65", "A67-ABF", "AC4-ADD", "AE2-AE6", "AEB-AEC", "AF1-AF3", "AF6-AFF", "B01-B0F"]
 
 [frontier.update-secondary-player-horizontal-wrap-backlog]
 function = "UpdateSecondaryPlayerHorizontalWrap"

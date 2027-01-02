@@ -467,8 +467,14 @@ body stays at 2,896 bytes and 71 fields, with 733 positioned differences
 and rows 2–8 still matching. Indexed offset selection alone puts both
 position calls one byte early but shrinks the owner by four bytes; pairing
 it with late refresh restores the extent and puts those calls four bytes
-late. Keep the component-and-count probe as the best positioned control.
-Evidence: `.analysis/movement-next/{emitter-pending-and-refresh-lifetimes-goal230,emitter-pending-refresh-byte-audit-goal230}.log`.
+late. The 733-difference component-and-count probe removes the inlined
+use of `SecondaryIntegerPair::operator+`, and the cold link then omits the
+native 18-byte out-of-line owner. Keep the real pair addition in the pending
+position update. With that expression restored, the cold primary has 734
+positioned differences and 700 masked, and all six exact pair/event units
+in `SecondaryPlayerMovement` pass. The warm caller checks also preserve
+pause game-over, animation drawing, host-vector reset, and scene clearing.
+Evidence: `.analysis/movement-next/{emitter-pending-refresh-byte-audit-goal230,shared-blend-integer-pair-cold-failure-goal233,retained-pending-pair-cold-goal233,retained-pending-pair-cold-primary-audit-goal233,shared-blend-retained-pair-caller-preflight-goal233}.log`.
 
 The fresh wide joystick and clearing links repeat all 2,896 movement bytes
 with the 71 fields replayed. `ClearSceneProjectiles` remains exact at 99

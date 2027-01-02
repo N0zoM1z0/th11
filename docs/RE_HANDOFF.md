@@ -75,14 +75,12 @@ controls and the inactive loop.
 The portrait, plain-line and real-math overlays did not improve the complete
 dialogue owner. The second plain-line lookup is a matching control for the
 first; the shorter stage-seven probe isolates the remaining mode-2 register
-and width tradeoff. The movement patch restores all five transition bind
-sites and keeps the native 2,896-byte extent. Its cold comparison leaves
-1,056 positioned differences after replaying 71 fields. All 91 affected
-exact units passed in 52 cold contexts
-(`.analysis/movement-next/distinct-selection-cold-scope-goal192.log`).
-A warm shared-blend variant retains the extent and improves to 735
-positioned differences; focus on its first offset record and the remaining
-collapse/refresh layout before another cold sweep.
+and width tradeoff. Movement now shares the emitter blend and keeps the
+real pending-position pair addition. The cold owner is 2,896 bytes with 71
+replayed fields and 734 positioned differences, down from 1,056. Offset rows
+2–8 match. All 91 affected exact units passed in 52 cold contexts
+(`.analysis/movement-next/retained-pending-pair-{cold,remaining-cold}-goal233.log`).
+Focus next on the first offset row, the refresh factory and the collapse loop.
 
 | Owner | Evidence and next useful check |
 | --- | --- |

@@ -25,24 +25,27 @@ __forceinline SecondaryControllerHostView *Host()
 { return reinterpret_cast<SecondaryControllerHostView *>(g_SecondaryProgramHost); }
 __forceinline SecondaryControllerHudView *Hud()
 { return reinterpret_cast<SecondaryControllerHudView *>(g_SecondaryActorHud); }
-__forceinline AnimationVmView *EmitterVm(RenderBatchView *renderer, unsigned int id)
-{
-    if (!id) return 0;
-    BoundVmListsView *lists = reinterpret_cast<BoundVmListsView *>(renderer);
-    for (BoundVmNodeView *node = lists->first; node; node = node->next)
-        if (node->vm->id == id) return reinterpret_cast<AnimationVmView *>(node->vm);
-    for (BoundVmNodeView *node = lists->second; node; node = node->next)
-        if (node->vm->id == id) return reinterpret_cast<AnimationVmView *>(node->vm);
-    return 0;
-}
 __forceinline void SignalEmitter(RenderBatchView *renderer, unsigned int id)
 {
-    AnimationVmView *vm = EmitterVm(renderer, id);
+    if (!id) return;
+    BoundVmListsView *lists = reinterpret_cast<BoundVmListsView *>(renderer);
+    BoundVmView *vm;
+    for (BoundVmNodeView *node = lists->first; node; node = node->next)
+    {
+        vm = node->vm;
+        if (vm->id == id) goto matched;
+    }
+    for (BoundVmNodeView *node = lists->second; node; node = node->next)
+    {
+        vm = node->vm;
+        if (vm->id == id) goto matched;
+    }
+    return;
+matched:
     if (!vm) return;
     reinterpret_cast<SecondaryActorAnimationView *>(vm)->event = 1;
-    BoundVmView *bound = reinterpret_cast<BoundVmView *>(vm);
-    if (!bound->marker018)
-        for (BoundVmNodeView *node = bound->related; node; node = node->next)
+    if (!vm->marker018)
+        for (BoundVmNodeView *node = vm->related; node; node = node->next)
             reinterpret_cast<SecondaryActorAnimationView *>(node->vm)->event = 1;
 }
 __forceinline void MoveScript(SecondaryDamageReferencesView *self, int script)
@@ -253,7 +256,7 @@ storeMovement:
             for (int i = 0; i < owner->patternSlot; ++i)
             {
                 SecondaryEmitterObjectView *emitter = &owner->emitters[i];
-                ReleaseSecondaryAnimation(reinterpret_cast<const AnimationVmId &>(emitter->idB0));
+                ReleaseSecondaryAnimation(emitter->idB0);
                 emitter->idB0 = 0;
                 emitter->idB0 = CreateAnimationVmId(self->file, Add(owner->multiplier, 0x22), 0xb).value;
             }
@@ -267,25 +270,26 @@ storeMovement:
     {
         SecondaryEmitterObjectView *emitter = &owner->emitters[i];
         if (!emitter->state) continue;
-        if (!(owner->flags & 8))
+        if (owner->flags & 8) goto collapseEmitter;
         {
             SecondaryIntegerPair *offset = owner->focused ? &emitter->offsets[1] : &emitter->offsets[0];
             emitter->pending = owner->fixedPosition + *offset;
             if (emitter->onUpdate) emitter->onUpdate(emitter);
+            goto blendEmitter;
         }
-        else
+    collapseEmitter:
+        const int collapseFrames = owner->collapseFrames;
+        emitter->pending.x = owner->fixedPosition.x;
+        emitter->pending.y = owner->fixedPosition.y;
+        if (collapseFrames >= 30)
         {
-            emitter->pending.x = owner->fixedPosition.x;
-            emitter->pending.y = owner->fixedPosition.y;
-            if (owner->collapseFrames >= 30)
-            {
-                emitter->state = 0;
-                SignalEmitter(renderer, emitter->idB0);
-                SignalEmitter(renderer, emitter->idB4);
-                owner->patternSlot = 0;
-                continue;
-            }
+            emitter->state = 0;
+            SignalEmitter(renderer, emitter->idB0);
+            SignalEmitter(renderer, emitter->idB4);
+            owner->patternSlot = 0;
+            continue;
         }
+    blendEmitter:
         if (emitter->refresh)
         {
             emitter->refresh = 0;
@@ -301,8 +305,8 @@ storeMovement:
         position.x = static_cast<float>(emitter->position.x * (1.0 / 128.0));
         position.y = static_cast<float>(emitter->position.y * (1.0 / 128.0));
         position.z = 0.0f;
-        PositionSecondaryAnimation(emitter->idB0, &position);
-        PositionSecondaryAnimation(emitter->idB4, &position);
+        PositionSecondaryAnimation(reinterpret_cast<const AnimationVmId &>(emitter->idB0), &position);
+        PositionSecondaryAnimation(reinterpret_cast<const AnimationVmId &>(emitter->idB4), &position);
         renderer = g_RenderBatch;
     }
     return 0;
