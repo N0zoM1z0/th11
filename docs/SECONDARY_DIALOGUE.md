@@ -937,3 +937,13 @@ still has the six-byte master load. The four ordinary follow-up binds in
 the cold image already differ by only four bytes in 200. Leave their
 source alone while correcting the mode-2 setup. Evidence:
 `.analysis/dialogue-next/{stage-seven-shifted-mode-bind-goal72,portrait-field-site-audit-goal69,stage-seven-bind-windows-goal73}.log`.
+
+After the scoped replay, the typed first plain-line lookup, stage-one
+opening value and stage-seven late-operand snapshots all tied 719. Passing
+the final portrait file by value kept the extent but moved switch cells,
+raising the residual to 3,707. The two stage-seven binders recover EAX for
+both late loads on one selection path but shorten the complete owner by
+four bytes. Adding the interpreter's real polar and angle objects instead
+changes both owners substantially: dialogue emits 6,584 bytes and HUD
+4,840. Keep the existing dialogue link. Evidence:
+`.analysis/dialogue-next/{post-clear-overlay-full-roles-goal77,stage-seven-after-plain-goal73,dialogue-with-real-interpreter-math-retry-goal77}.log`.

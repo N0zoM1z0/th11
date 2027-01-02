@@ -51,10 +51,11 @@ differences after diagnostic field replay. [Writer](REPLAY_WRITING.md#segment-al
 
 ## Where to resume
 
-Read the portrait and first plain-line overlay results in
-`.analysis/dialogue-next/`, then the warm link with the interpreter's real
-math objects. The second plain-line lookup already matches in place and
-is a control for the first.
+The portrait, plain-line and real-math overlays did not improve the complete
+dialogue owner. The second plain-line lookup is a matching control for the
+first; the shorter stage-seven probe isolates the remaining mode-2 register
+and width tradeoff. For movement, keep the local windows recovered in the
+wrap/reset control and work on the transition entry.
 
 | Owner | Evidence and next useful check |
 | --- | --- |
